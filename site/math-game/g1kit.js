@@ -114,7 +114,7 @@
     // otherwise the device's own voice reads it. K.task(html, en, cn) puts a speaker button on the task and says it.
     var said = null, aud = null, sayGen = 0;
     function vkey(lang, t) { t = String(t).replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim(); var h = 5381; for (var i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return lang + h.toString(36); }
-    K.vkey = vkey;
+    K.vkey = vkey; root.__vkey = vkey;
     function clip(lang, t) { var V = root.GAME_VOICE; var k = vkey(lang, t); if (V && V.data && V.data[k]) return V.data[k]; return V && V.files && V.files[k] ? "voice/" + V.dir + "/" + k + ".mp3" : null; }
     function sayOne(lang, t, gen, next) {
       if (gen !== sayGen) return;
