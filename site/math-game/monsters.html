@@ -34,9 +34,13 @@
 .star.used{opacity:0;transform:translate(-50%,-50%) scale(.3);transition:opacity .4s,transform .4s;pointer-events:none}
 .star.no{animation:sno .4s}@keyframes sno{25%{transform:translate(-60%,-50%)}75%{transform:translate(-40%,-50%)}}
 .star.hint{animation:shint .8s ease-in-out infinite}@keyframes shint{50%{transform:translate(-50%,-50%) scale(1.25)}}
-.rocket{position:absolute;z-index:4;transform:translate(-50%,-100%);transition:top 2.2s cubic-bezier(.6,0,.9,.6)}
+.rocket{position:absolute;z-index:4;transform:translate(-50%,-100%)}
+.rocket.fly{transition:top 3.2s cubic-bezier(.55,0,.9,.55)}
 .rocket svg{width:100%;height:100%;display:block;overflow:visible}
-.rocket .flame{opacity:0}.rocket.go .flame{opacity:1;animation:flick .12s infinite alternate}@keyframes flick{to{transform:scaleY(1.25)}}
+.rocket .flame{opacity:0;transition:opacity .3s}.rocket.lit .flame{opacity:1;animation:flick .09s infinite alternate}@keyframes flick{from{transform:scaleY(1) scaleX(1)}to{transform:scaleY(1.6) scaleX(.85)}}
+.rocket.fly .flame{animation:flick2 .08s infinite alternate}@keyframes flick2{from{transform:scaleY(1.5)}to{transform:scaleY(2.2) scaleX(.8)}}
+.puff{position:absolute;z-index:3;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#dfe3ea);pointer-events:none;transform:translate(-50%,-50%);animation:puff 1.5s ease-out forwards}
+@keyframes puff{to{transform:translate(calc(-50% + var(--dx)),calc(-50% + 26px)) scale(2.6);opacity:0}}
 .rocket.shake{animation:rsh .1s infinite}@keyframes rsh{50%{margin-left:2px}}
 .panel{position:absolute;z-index:5;transform:translate(-50%,0);background:#1e2a4a;color:#7dff9a;font:700 2rem/1 Fredoka,sans-serif;border-radius:12px;padding:6px 14px;border:3px solid #9fb3d9;min-width:64px;text-align:center}
 .pad{position:absolute;z-index:2;background:#9aa3ad;border-radius:8px 8px 0 0}
@@ -72,7 +76,7 @@
          '<div>🔊 听一听，点 🔊 可以再听一遍。</div><div>🍪 小怪兽举着数字牌，要几块就喂几块，喂好了点“饱了”。</div><div>🍽️ 数一数饼干。零就是一个也没有！</div><div>⚖️ 哪只小怪兽多？哪个数大？</div><div>🪨 跳石头：下一个数是几？</div><div>🚀 从十倒着数，让火箭发射！</div>'],
     shop:[{id:"mush",e:"🍄",p:5,x:"4%",y:"62%"},{id:"candy",e:"🍭",p:8,x:"92%",y:"62%"},{id:"moon",e:"🌙",p:12,x:"80%",y:"2%"},{id:"star",e:"⭐",p:16,x:"62%",y:"2%"},{id:"cake",e:"🎂",p:22,x:"86%",y:"62%"},{id:"ufo",e:"🛸",p:28,x:"44%",y:"2%"},{id:"rain",e:"🌈",p:36,x:"26%",y:"2%"},{id:"castle",e:"🏰",p:45,x:"12%",y:"62%"}],
     shopName:["Monster shop","怪兽商店"], welcome:["👾 The monsters are hungry!","👾 小怪兽饿啦！"], hello:["Let's feed the monsters!","一起喂小怪兽吧！"],
-    round:round, resize:function(){ if(Q) draw(); }
+    round:round, resize:function(){ if(Q&&!(Q.k==="rocket"&&(Q.go||Q.shake))) draw(); }
   });
   function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
   function ck(n){ return n===1?"cookie":"cookies"; }
@@ -186,7 +190,7 @@
     if(Q.k==="rocket"){
       var rs=Math.min(H*.5,W*.22), rx=G.wide?W*.8:W*.82, ry=Q.gone?-rs*1.2:H*.95;
       h+='<div class="pad" style="left:'+(rx-rs*.5)+'px;top:'+(H*.95)+'px;width:'+rs+'px;bottom:0"></div>';
-      h+='<div class="rocket'+(Q.go?" go":"")+(Q.shake?" shake":"")+'" id="rocket" style="left:'+rx+'px;top:'+ry+'px;width:'+rs*.5+'px;height:'+rs+'px">'+rocketSvg()+'</div>';
+      h+='<div class="rocket'+(Q.go?" lit":"")+(Q.shake?" shake":"")+'" id="rocket" style="left:'+rx+'px;top:'+ry+'px;width:'+rs*.5+'px;height:'+rs+'px">'+rocketSvg()+'</div>';
       h+='<div class="panel" style="left:'+rx+'px;top:'+(G.top-4)+'px">'+(Q.at<=10?(Q.at===10?"🚀":Q.at+1):"🚀")+'</div>';
       var cols=G.wide?4:3, sw2=Math.min((G.wide?W*.62:W*.62)/cols, (H-G.top-20)/Math.ceil(11/cols), 96);
       Q.stars.forEach(function(v,i){ var r=Math.floor(i/cols), cc=i%cols, x=W*.05+sw2*(cc+.5)+(cc%2?0:0), y=G.top+sw2*(r+.55);
@@ -301,11 +305,24 @@
     Q.miss++; Q.tries=Math.max(Q.tries,1); el.classList.remove("no"); void el.offsetWidth; el.classList.add("no"); K.tone([200,150],.12,"sawtooth");
     if(Q.miss%3===0){ Q.hint=Q.at; draw(); } else K.tell(P.rocketNo());
   }
+  // the launch: the rocket shakes on the pad, lights its engine (fire and smoke), lifts off slowly and speeds up until it is gone.
+  // The rocket that is already on the screen flies; the scene is not drawn again until it is out of sight.
   function launch(){
     K.busy=true; Q.shake=true; draw(); K.tell(P.blast());
-    K.later(function(){ Q.go=true; Q.shake=false; draw(); K.tone([200,260,330,420,520],.15,"sawtooth");
-      K.later(function(){ Q.gone=true; draw(); var r=$("rocket"); if(r) r.style.top=(-H*.6)+"px"; },60);
-      K.later(function(){ K.busy=false; good("10 → 0 🚀",null); },2300); },1900);
+    var r=$("rocket"), smoke=0;
+    function puffs(){
+      var el=$("rocket"); if(!el||!Q.go) return; var sr=$("stage").getBoundingClientRect(), z=W/sr.width, b=el.getBoundingClientRect();
+      var x=(b.left-sr.left+b.width/2)*z, y=(b.bottom-sr.top)*z;
+      if(y<-40) return;
+      for(var i=0;i<2;i++){ var p=document.createElement("div"), d=18+Math.random()*22; p.className="puff";
+        p.style.cssText="left:"+(x+(Math.random()-.5)*b.width*z*.6)+"px;top:"+(Math.min(y,H*.97)+6)+"px;width:"+d+"px;height:"+d+"px;--dx:"+((Math.random()-.5)*70)+"px";
+        $("scene").appendChild(p); (function(q){ setTimeout(function(){ q.remove(); },1600); })(p); }
+      smoke=setTimeout(puffs,110);
+    }
+    K.later(function(){ Q.go=true; if(r){ r.classList.add("lit"); } K.tone([80,90,100],.35,"sawtooth"); puffs(); },1500);
+    K.later(function(){ Q.shake=false; if(r){ r.classList.remove("shake"); r.classList.add("fly"); void r.offsetWidth; r.style.top=(-r.offsetHeight*1.2)+"px"; }
+      K.tone([200,260,330,420,520,640],.22,"sawtooth"); },2300);
+    K.later(function(){ Q.gone=true; Q.go=false; clearTimeout(smoke); K.busy=false; good("10 → 0 🚀",null); },5700);
   }
 
   // ---------- touch ----------
