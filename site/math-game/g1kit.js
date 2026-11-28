@@ -94,11 +94,33 @@
     var pet = root.MathPet ? root.MathPet.get() : null;
     $("pet").innerHTML = pet ? root.MathPet.pic(pet, "happy", 60) : "🐣";
     K.say = function (t) { $("bub").innerHTML = t; var p = $("pet"); p.classList.remove("cheer"); void p.offsetWidth; p.classList.add("cheer"); };
-    // reading aloud (for children who cannot read yet): K.task(html, "English to say") puts a speaker button on the task and says it
-    var lastEn = "";
-    K.speak = function (en) { if (en) lastEn = en; if (!S.sound || !lastEn) return; try { var sy = root.speechSynthesis; if (!sy) return; sy.cancel(); var u = new root.SpeechSynthesisUtterance(lastEn.replace(/<[^>]*>/g, "")); u.lang = "en-US"; u.rate = .88; u.pitch = 1.1;
-      var vs = sy.getVoices ? sy.getVoices() : [], v = null; vs.forEach(function (x) { if (!v && /^en[-_]US/i.test(x.lang) && /Samantha|Google US|Aria|Jenny|Female/i.test(x.name)) v = x; }); if (!v) vs.forEach(function (x) { if (!v && /^en[-_]US/i.test(x.lang)) v = x; }); if (v) u.voice = v; sy.speak(u); } catch (e) {} };
-    K.task = function (h, en) { if (en) { h = '<button type="button" class="spk" aria-label="Say it again">🔊</button>' + h; } $("task").innerHTML = h; if (en) { var b = $("task").querySelector(".spk"); b.onclick = function () { K.speak(en); }; K.speak(en); } };
+    // reading aloud (for children who cannot read yet): English, then Chinese. Recorded clips (voice_games.py makes them with
+    // OpenAI and lists them in math-game/voice/<game>.js as window.GAME_VOICE) are played when there is one for the sentence;
+    // otherwise the device's own voice reads it. K.task(html, en, cn) puts a speaker button on the task and says it.
+    var said = null, aud = null, sayGen = 0;
+    function vkey(lang, t) { t = String(t).replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim(); var h = 5381; for (var i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return lang + h.toString(36); }
+    K.vkey = vkey;
+    function clip(lang, t) { var V = root.GAME_VOICE; var k = vkey(lang, t); return V && V.files && V.files[k] ? "voice/" + V.dir + "/" + k + ".mp3" : null; }
+    function sayOne(lang, t, gen, next) {
+      if (gen !== sayGen) return;
+      var src = clip(lang, t);
+      if (src) { try { aud = new root.Audio(src); aud.onended = function () { if (gen === sayGen) next(); }; aud.onerror = function () { if (gen === sayGen) synth(lang, t, gen, next); }; var pr = aud.play(); if (pr && pr.catch) pr.catch(function () { if (gen === sayGen) next(); }); return; } catch (e) {} }
+      synth(lang, t, gen, next);
+    }
+    function synth(lang, t, gen, next) {
+      try { var sy = root.speechSynthesis; if (!sy) return next(); var u = new root.SpeechSynthesisUtterance(String(t).replace(/<[^>]*>/g, "")); u.lang = lang === "zh" ? "zh-CN" : "en-US"; u.rate = lang === "zh" ? .95 : .88; u.pitch = 1.1;
+        var vs = sy.getVoices ? sy.getVoices() : [], v = null, re = lang === "zh" ? /^zh[-_](CN|Hans)/i : /^en[-_]US/i, nice = lang === "zh" ? /Tingting|Ting-Ting|Google|Xiaoxiao|Female/i : /Samantha|Google US|Aria|Jenny|Female/i;
+        vs.forEach(function (x) { if (!v && re.test(x.lang) && nice.test(x.name)) v = x; }); if (!v) vs.forEach(function (x) { if (!v && re.test(x.lang)) v = x; }); if (v) u.voice = v;
+        var done = false; u.onend = function () { if (!done && gen === sayGen) { done = true; next(); } }; sy.speak(u);
+        setTimeout(function () { if (!done && gen === sayGen && !sy.speaking) { done = true; next(); } }, 400 + String(t).length * 140); } catch (e) { next(); } }
+    K.hush = function () { sayGen++; try { if (aud) aud.pause(); } catch (e) {} try { if (root.speechSynthesis) root.speechSynthesis.cancel(); } catch (e) {} };
+    K.speak = function (en, cn) { if (en || cn) said = { en: en || "", cn: cn || "" }; if (!S.sound || !said) return; K.hush(); var gen = sayGen, w = said;
+      sayOne("en", w.en, gen, function () { if (w.cn) setTimeout(function () { sayOne("zh", w.cn, gen, function () {}); }, 250); }); };
+    K.task = function (h, en, cn) { if (en) { h = '<button type="button" class="spk" aria-label="Say it again">🔊</button>' + h; } $("task").innerHTML = h; if (en) { var b = $("task").querySelector(".spk"); var w = { en: en, cn: cn || "" }; b.onclick = function () { K.speak(w.en, w.cn); }; K.speak(en, cn); } };
+    // every sentence a game can say, for voice_games.py: games add theirs with K.phrases(fn) (fn returns [[en, cn], ...])
+    var phraseFns = [];
+    K.phrases = function (fn) { phraseFns.push(fn); };
+    root.__gamePhrases = function () { var out = [], seen = {}; phraseFns.forEach(function (fn) { fn().forEach(function (p) { var k = p[0] + "|" + p[1]; if (!seen[k]) { seen[k] = 1; out.push(p); } }); }); return out; };
     K.zoom = function () { return parseFloat($("wrap").style.zoom) || 1; };
     K.fitted = function () { return $("wrap").classList.contains("fitted"); };
     var cv = $("fx"), cx = cv.getContext("2d"), parts = [], anim = 0;

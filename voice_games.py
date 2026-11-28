@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+# =====================================================================
+#  Readiverse — voices the math games (English, then Chinese) with OpenAI
+#  - reads site/math-game/voice/<game>.phrases.json (made by tools/game_phrases.js:
+#    every sentence a game can say, in English and in Chinese)
+#  - records each sentence once into site/math-game/voice/<game>/<key>.mp3
+#  - SKIPS clips that already exist (safe + fast to re-run; only new sentences cost anything)
+#  - writes site/math-game/voice/<game>.js, the list of clips the game plays
+#    (a sentence with no clip is read by the device's own voice instead)
+#  - checks the length of every clip against its text and records an odd one again
+#  Runs on your Mac. Your key stays on your computer.
+#
+#  RUN (Terminal):
+#    cd /Users/nadou/Desktop/learningenglishfun && python3 voice_games.py site
+#    then paste your key when asked (hidden while typing).
+# =====================================================================
+import os, sys, json, glob, getpass, time, urllib.request, urllib.error
+
+MODEL = "gpt-4o-mini-tts"
+VOICE = "coral"
+INSTR = {
+    "en": ("You are a warm, cheerful kindergarten teacher talking to a five-year-old child who is playing a math game. "
+           "Speak slowly and very clearly, with a happy, encouraging voice and clear American pronunciation. "
+           "Say numbers clearly. Do not rush."),
+    "zh": ("你是一位温柔、开心的幼儿园老师，正在跟一个五岁的小朋友说话，他在玩数学游戏。"
+           "用标准普通话，语速慢一点，吐字清楚，语气亲切、鼓励。数字要读清楚。"),
+}
+TIMEOUT = 60
+RETRIES = 4
+
+
+def get_key():
+    k = os.environ.get("OPENAI_API_KEY")
+    if not k:
+        print("Paste your OpenAI API key (starts with sk-). It stays hidden while typing.")
+        k = getpass.getpass("OpenAI key: ")
+    k = (k or "").strip()
+    if not k.startswith("sk-"):
+        sys.exit("That doesn't look like a key (should start with 'sk-'). Try again.")
+    print("Using key %s...%s  (%d characters)\n" % (k[:6], k[-4:], len(k)))
+    return k
+
+
+def tts(text, lang, key):
+    data = json.dumps({"model": MODEL, "voice": VOICE, "input": text, "response_format": "mp3",
+                       "instructions": INSTR[lang]}).encode("utf-8")
+    last = None
+    for attempt in range(1, RETRIES + 1):
+        try:
+            req = urllib.request.Request("https://api.openai.com/v1/audio/speech", data=data,
+                                         headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            msg = e.read().decode("utf-8", "ignore")
+            if 400 <= e.code < 500 and e.code != 429:
+                sys.exit("OpenAI error " + str(e.code) + ": " + msg)
+            last = "HTTP %d" % e.code
+        except Exception as e:
+            last = str(e)
+        print("      (retry %d/%d: %s)" % (attempt, RETRIES, last))
+        time.sleep(3 * attempt)
+    raise RuntimeError(str(last))
+
+
+def seconds(mp3):
+    # the clips are 24 kHz mono mp3 at about 64 kbit/s: 8000 bytes a second is close enough to catch a broken clip
+    return len(mp3) / 8000.0
+
+
+def odd(text, lang, mp3):
+    # about 13 English characters, or 4 Chinese characters, a second when read slowly; far off means the clip went wrong
+    want = len(text) / (13.0 if lang == "en" else 4.0)
+    got = seconds(mp3)
+    return got > want * 3 + 2 or got < want / 4
+
+
+def manifest(vdir, game):
+    files = sorted(os.path.basename(f)[:-4] for f in glob.glob(os.path.join(vdir, game, "*.mp3")))
+    body = ('/* Recorded voice clips of %s, written by voice_games.py (do not edit by hand): files[key] = 1 for voice/%s/<key>.mp3 */\n'
+            'window.GAME_VOICE={dir:"%s",files:{%s}};\n') % (game, game, game, ",".join('"%s":1' % f for f in files))
+    with open(os.path.join(vdir, game + ".js"), "w", encoding="utf-8") as fh:
+        fh.write(body)
+    return len(files)
+
+
+def main():
+    site = sys.argv[1] if len(sys.argv) > 1 else "site"
+    vdir = os.path.join(site, "math-game", "voice")
+    lists = sorted(glob.glob(os.path.join(vdir, "*.phrases.json")))
+    if not lists:
+        sys.exit("No sentence lists in " + vdir + " (is the path to the site folder right?)")
+    todo = []
+    for lf in lists:
+        d = json.load(open(lf, encoding="utf-8"))
+        game = d["game"]
+        os.makedirs(os.path.join(vdir, game), exist_ok=True)
+        seen = set()
+        for p in d["phrases"]:
+            for lang, k, t in (("en", p["ken"], p["en"]), ("zh", p["kzh"], p["zh"])):
+                if not t or k in seen:
+                    continue
+                seen.add(k)
+                if not os.path.exists(os.path.join(vdir, game, k + ".mp3")):
+                    todo.append((game, lang, k, t))
+    print("%d game(s), %d new clip(s) to record.\n" % (len(lists), len(todo)))
+    key = get_key() if todo else None
+    left_odd = []
+    for i, (game, lang, k, t) in enumerate(todo, 1):
+        print("[%d/%d] %s %s: %s" % (i, len(todo), game, lang, t))
+        mp3 = None
+        for n in range(3):
+            mp3 = tts(t, lang, key)
+            if not odd(t, lang, mp3):
+                break
+            print("      (the clip is %.1f s for %d characters: recording it again)" % (seconds(mp3), len(t)))
+        else:
+            left_odd.append((game, lang, t))
+        with open(os.path.join(vdir, game, k + ".mp3"), "wb") as fh:
+            fh.write(mp3)
+    for lf in lists:
+        game = json.load(open(lf, encoding="utf-8"))["game"]
+        print("%s: %d clips listed" % (game, manifest(vdir, game)))
+    if left_odd:
+        print("\nThese still sound odd (too long or too short); listen to them in the game:")
+        for g, l, t in left_odd:
+            print("  ", g, l, t)
+    print("\nDone. Tell Claude it is finished, or upload the site folder as usual.")
+
+
+if __name__ == "__main__":
+    main()
