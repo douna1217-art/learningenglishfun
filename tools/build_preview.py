@@ -92,10 +92,14 @@ def build():
             " var og=openGame, cb=closeBook, fr=function(){ return document.getElementById('readerFrame'); };\n"
             " openGame=function(x){ og(x); var t=window.__PREVIEW_FILES[x.file]; if(t){ fr().srcdoc=t; } };\n"
             " closeBook=function(){ fr().removeAttribute('srcdoc'); return cb.apply(this,arguments); };\n"
-            "})();\n</script>")
+            "})();\n"
+            "/* preview: books cannot be finished here, so the book eggs get test eggs (6 the first time, more from the banner button) */\n"
+            "window.__previewEggs=function(n){ if(!window.BookEggs) return; for(var i=0;i<n;i++) BookEggs.add('preview-'+Date.now()+'-'+i); if(typeof renderHomePet==='function') renderHomePet(); if(typeof st!=='undefined'&&st.tab==='eggs'&&typeof renderShop==='function') renderShop(); };\n"
+            "(function(){ try{ if(window.BookEggs&&!localStorage.getItem('lef_preview_eggs')){ localStorage.setItem('lef_preview_eggs','1'); window.__previewEggs(6); } }catch(e){} })();\n</script>")
     html = html.replace("</body>", hook + "\n</body>") if "</body>" in html else html + hook
     banner = ('<div style="background:#1E2A4A;color:#FFD84A;font:700 13px/1.4 sans-serif;padding:6px 12px;text-align:center">'
-              'Preview 预览 · only for looking: book pages, sign-in and sight words do not open here 书本页面、登录和单词课在预览里打不开</div>')
+              'Preview 预览 · only for looking: book pages, sign-in and sight words do not open here 书本页面、登录和单词课在预览里打不开'
+              ' · <button type="button" onclick="window.__previewEggs&&window.__previewEggs(3)" style="font:800 12px sans-serif;border:0;border-radius:8px;padding:2px 8px;background:#FFD84A;color:#1E2A4A;cursor:pointer">🥚 +3 test eggs 测试蛋</button></div>')
     html = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + banner, html, count=1)
     return html
 
