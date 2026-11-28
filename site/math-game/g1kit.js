@@ -29,6 +29,7 @@
     ".bub{background:#fff;border-radius:12px;padding:4px 8px;font-weight:900;font-size:.76rem;line-height:1.2;box-shadow:0 3px 0 rgba(0,0,0,.08)}" +
     ".decor{position:absolute;font-size:1.5rem;line-height:1;pointer-events:none;z-index:1}" +
     ".task{background:#fff;border-radius:18px;padding:9px 12px;margin-top:8px;text-align:center;font-weight:900;font-size:1.1rem;box-shadow:0 3px 0 var(--line)}" +
+    ".task .spk{float:left;border:0;background:#fff3c4;border-radius:50%;width:42px;height:42px;font-size:1.3rem;cursor:pointer;box-shadow:0 3px 0 #e8c75a;margin:-2px 6px 0 -4px}" +
     ".task .cn{display:block;font-size:.8rem;color:var(--muted);font-weight:800;margin-top:2px}.task b{font-family:Fredoka,sans-serif;font-size:1.3em;color:var(--accent)}" +
     ".eqbig{font-family:Fredoka,sans-serif;font-size:1.8rem;color:#2f9e5b}" +
     ".nums{display:none;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px}" +
@@ -93,7 +94,11 @@
     var pet = root.MathPet ? root.MathPet.get() : null;
     $("pet").innerHTML = pet ? root.MathPet.pic(pet, "happy", 60) : "🐣";
     K.say = function (t) { $("bub").innerHTML = t; var p = $("pet"); p.classList.remove("cheer"); void p.offsetWidth; p.classList.add("cheer"); };
-    K.task = function (h) { $("task").innerHTML = h; };
+    // reading aloud (for children who cannot read yet): K.task(html, "English to say") puts a speaker button on the task and says it
+    var lastEn = "";
+    K.speak = function (en) { if (en) lastEn = en; if (!S.sound || !lastEn) return; try { var sy = root.speechSynthesis; if (!sy) return; sy.cancel(); var u = new root.SpeechSynthesisUtterance(lastEn.replace(/<[^>]*>/g, "")); u.lang = "en-US"; u.rate = .88; u.pitch = 1.1;
+      var vs = sy.getVoices ? sy.getVoices() : [], v = null; vs.forEach(function (x) { if (!v && /^en[-_]US/i.test(x.lang) && /Samantha|Google US|Aria|Jenny|Female/i.test(x.name)) v = x; }); if (!v) vs.forEach(function (x) { if (!v && /^en[-_]US/i.test(x.lang)) v = x; }); if (v) u.voice = v; sy.speak(u); } catch (e) {} };
+    K.task = function (h, en) { if (en) { h = '<button type="button" class="spk" aria-label="Say it again">🔊</button>' + h; } $("task").innerHTML = h; if (en) { var b = $("task").querySelector(".spk"); b.onclick = function () { K.speak(en); }; K.speak(en); } };
     K.zoom = function () { return parseFloat($("wrap").style.zoom) || 1; };
     K.fitted = function () { return $("wrap").classList.contains("fitted"); };
     var cv = $("fx"), cx = cv.getContext("2d"), parts = [], anim = 0;
