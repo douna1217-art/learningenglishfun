@@ -14,7 +14,7 @@
 #    cd /Users/nadou/Desktop/learningenglishfun && python3 voice_games.py site
 #    then paste your key when asked (hidden while typing).
 # =====================================================================
-import os, sys, json, glob, getpass, time, urllib.request, urllib.error
+import os, sys, json, glob, getpass, time, shutil, subprocess, tempfile, urllib.request, urllib.error
 
 MODEL = "gpt-4o-mini-tts"
 VOICE = "coral"
@@ -64,8 +64,22 @@ def tts(text, lang, key):
 
 
 def seconds(mp3):
-    # the clips are 24 kHz mono mp3 at about 64 kbit/s: 8000 bytes a second is close enough to catch a broken clip
-    return len(mp3) / 8000.0
+    # OpenAI sends 24 kHz mono mp3 at 128 kbit/s: 16000 bytes a second
+    return len(mp3) / 16000.0
+
+
+def smaller(mp3):
+    # 128 kbit/s is far more than a voice needs: with ffmpeg on the Mac the clip is stored at 40 kbit/s (a third of the size).
+    # Without ffmpeg it is kept as it is (Claude makes it smaller when it reads the pushed clips).
+    ff = shutil.which("ffmpeg")
+    if not ff:
+        return mp3
+    with tempfile.TemporaryDirectory() as d:
+        a, b = os.path.join(d, "a.mp3"), os.path.join(d, "b.mp3")
+        open(a, "wb").write(mp3)
+        if subprocess.call([ff, "-v", "error", "-y", "-i", a, "-ac", "1", "-ar", "24000", "-b:a", "40k", b]) == 0 and os.path.exists(b):
+            return open(b, "rb").read()
+    return mp3
 
 
 def odd(text, lang, mp3):
@@ -117,7 +131,7 @@ def main():
         else:
             left_odd.append((game, lang, t))
         with open(os.path.join(vdir, game, k + ".mp3"), "wb") as fh:
-            fh.write(mp3)
+            fh.write(smaller(mp3))
     for lf in lists:
         game = json.load(open(lf, encoding="utf-8"))["game"]
         print("%s: %d clips listed" % (game, manifest(vdir, game)))
