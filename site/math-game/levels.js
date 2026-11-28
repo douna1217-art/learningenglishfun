@@ -26,7 +26,8 @@
     var test = testing(), opened = max;
     if (test) max = Math.max(max, TOP[game] || 6);
     if (max <= 1) return "";
-    var h = '<div class="lvlab">Choose a level 选关' + (test ? ' · 🧪 test: all levels open 测试版：每关都能选' : '') + '</div><div class="lvpick" id="lvpick">';
+    var lg = root.__gameLang, lab = lg === "zh" ? "选关" : lg === "en" ? "Choose a level" : "Choose a level 选关";
+    var h = '<div class="lvlab">' + lab + (test ? ' · 🧪 test: all levels open 测试版：每关都能选' : '') + '</div><div class="lvpick" id="lvpick">';
     for (var n = 1; n <= max; n++) {
       var c = crowns(game, n), cr = "";
       for (var i = 0; i < c; i++) cr += "👑";

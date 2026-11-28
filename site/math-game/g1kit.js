@@ -51,6 +51,8 @@
     ".shop{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-width:380px;margin-top:10px}" +
     ".shop button{border:0;border-radius:14px;background:#fff;padding:6px 2px;font:inherit;font-weight:900;font-size:.75rem;color:var(--ink);cursor:pointer}.shop button i{display:block;font-style:normal;font-size:1.8rem}" +
     ".shop button.own{background:#d6f5e6}.shop button:disabled{opacity:.45;cursor:default}" +
+    ".top>span{white-space:nowrap}.tbtn{white-space:nowrap}@media(max-width:430px){.top .ttl{font-size:1.02rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.top .tbtn{padding:7px 9px}}" +
+    ".lgpick{display:flex;gap:10px;justify-content:center;margin:8px 0 2px}.lgpick button{border:0;border-radius:16px;padding:10px 18px;font:900 1.15rem Nunito,sans-serif;background:rgba(255,255,255,.92);color:#2b2a3f;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.2)}.lgpick button.on{background:#f5b301;color:#3b2a00;box-shadow:0 4px 0 #b88a00;transform:scale(1.06)}" +
     "canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}" +
     ".wrap.fitted{max-width:none;display:flex;flex-direction:column;overflow:hidden}.wrap.fitted .stage{flex:1;height:auto;min-height:320px}" +
     ".wrap.fitted .pet{width:60px;height:60px}.wrap.fitted .bub{font-size:.95rem}.wrap.fitted .decor{font-size:2rem}" +
@@ -62,10 +64,18 @@
     var st = d.createElement("style");
     st.textContent = ":root{--ink:" + (c.ink || "#2b2a3f") + ";--muted:" + (c.muted || "#6f6a86") + ";--bg:" + (c.bg || "#f4f1ff") + ";--line:" + (c.line || "#dcd6f5") + ";--accent:" + (c.accent || "#d6453a") + ";--stage:" + (c.stage || "#bfe6ff") + "}" + CSS + (cfg.css || "");
     d.head.appendChild(st);
+    // one language at a time (cfg.lang, the Kindergarten games): English words and English voice, or Chinese words and Chinese voice.
+    // The choice is shared by all such games ("lef_game_lang"). Texts may be given as [English, Chinese]; LT picks one.
+    // Without cfg.lang the games show both languages as before.
+    var LANG = "en";
+    if (cfg.lang) { try { LANG = root.localStorage.getItem("lef_game_lang") === "zh" ? "zh" : "en"; } catch (e) {} root.__gameLang = LANG; }
+    function LT(x) { if (Object.prototype.toString.call(x) === "[object Array]") return cfg.lang ? (LANG === "zh" ? x[1] : x[0]) : x[0] + " " + x[1]; return x == null ? "" : x; }
+    function T2(en, zh) { return cfg.lang ? (LANG === "zh" ? zh : en) : en + " " + zh; }
+    ["title", "sub", "how", "shopName", "welcome", "hello"].forEach(function (k) { if (cfg[k] != null) cfg[k] = LT(cfg[k]); });
     var sc = cfg.score || ["Stars", "星星"];
     d.body.insertAdjacentHTML("afterbegin",
-      '<div class="wrap" id="wrap"><div class="top"><a class="tbtn" href="../index.html" id="home">← Home</a><b class="ttl">' + cfg.title + '</b><span><button class="tbtn" type="button" id="helpBtn" aria-label="How to play">?</button> <button class="tbtn" type="button" id="soundBtn">🔔</button></span></div>' +
-      '<div class="hud"><div><small>' + sc[0] + " " + sc[1] + '</small><b id="score">0</b></div><div><small>Level 关</small><b id="day">1</b></div><div><small>Coins 金币</small><b id="coins">0</b></div></div>' +
+      '<div class="wrap" id="wrap"><div class="top"><a class="tbtn" href="../index.html" id="home">' + (cfg.lang && LANG === "zh" ? "← 首页" : "← Home") + '</a><b class="ttl">' + cfg.title + '</b><span>' + (cfg.lang ? '<button class="tbtn" type="button" id="langBtn" aria-label="' + (LANG === "zh" ? "English" : "中文") + '">' + (LANG === "zh" ? "EN" : "中") + "</button> " : "") + '<button class="tbtn" type="button" id="helpBtn" aria-label="How to play">?</button> <button class="tbtn" type="button" id="soundBtn">🔔</button></span></div>' +
+      '<div class="hud"><div><small>' + T2(sc[0], sc[1]) + '</small><b id="score">0</b></div><div><small>' + T2("Level", "关卡") + '</small><b id="day">1</b></div><div><small>' + T2("Coins", "金币") + '</small><b id="coins">0</b></div></div>' +
       '<div class="stage" id="stage"><div id="decor"></div><div id="scene"></div><div class="helper"><div class="pet" id="pet"></div><div class="bub" id="bub"></div></div></div>' +
       '<div class="bottom" id="bottom"><div class="task" id="task"></div><div class="btns" id="btns"></div><div class="nums" id="nums"></div><div class="pad2" id="pad2"></div></div></div><canvas id="fx"></canvas>');
     var K = { busy: false, D: null };
@@ -78,6 +88,11 @@
     K.stop = function () { timers.forEach(clearTimeout); timers = []; };
     function rnd(n) { return Math.floor(Math.random() * n); }
     K.rnd = rnd;
+    K.lang = function () { return LANG; };
+    K.LT = LT;
+    // switching the language starts the page again in the other language (the level already opened stays open)
+    function setLang(l) { try { root.localStorage.setItem("lef_game_lang", l); } catch (e) {} root.location.reload(); }
+    if (cfg.lang) $("langBtn").onclick = function () { setLang(LANG === "zh" ? "en" : "zh"); };
     K.shuffle = function (a) { for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
     // ---------- sound, the pet, confetti ----------
     var actx = null;
@@ -93,7 +108,7 @@
     try { if (root.self !== root.top) $("home").style.visibility = "hidden"; } catch (e) {}
     var pet = root.MathPet ? root.MathPet.get() : null;
     $("pet").innerHTML = pet ? root.MathPet.pic(pet, "happy", 60) : "🐣";
-    K.say = function (t) { $("bub").innerHTML = t; var p = $("pet"); p.classList.remove("cheer"); void p.offsetWidth; p.classList.add("cheer"); };
+    K.say = function (t) { $("bub").innerHTML = LT(t); var p = $("pet"); p.classList.remove("cheer"); void p.offsetWidth; p.classList.add("cheer"); };
     // reading aloud (for children who cannot read yet): English, then Chinese. Recorded clips (voice_games.py makes them with
     // OpenAI and lists them in math-game/voice/<game>.js as window.GAME_VOICE) are played when there is one for the sentence;
     // otherwise the device's own voice reads it. K.task(html, en, cn) puts a speaker button on the task and says it.
@@ -115,8 +130,11 @@
         setTimeout(function () { if (!done && gen === sayGen && !sy.speaking) { done = true; next(); } }, 400 + String(t).length * 140); } catch (e) { next(); } }
     K.hush = function () { sayGen++; try { if (aud) aud.pause(); } catch (e) {} try { if (root.speechSynthesis) root.speechSynthesis.cancel(); } catch (e) {} };
     K.speak = function (en, cn) { if (en || cn) said = { en: en || "", cn: cn || "" }; if (!S.sound || !said) return; K.hush(); var gen = sayGen, w = said;
+      if (cfg.lang) { if (LANG === "zh") sayOne("zh", w.cn || w.en, gen, function () {}); else sayOne("en", w.en, gen, function () {}); return; }
       sayOne("en", w.en, gen, function () { if (w.cn) setTimeout(function () { sayOne("zh", w.cn, gen, function () {}); }, 250); }); };
-    K.task = function (h, en, cn) { if (en) { h = '<button type="button" class="spk" aria-label="Say it again">🔊</button>' + h; } $("task").innerHTML = h; if (en) { var b = $("task").querySelector(".spk"); var w = { en: en, cn: cn || "" }; b.onclick = function () { K.speak(w.en, w.cn); }; K.speak(en, cn); } };
+    // show a [English, Chinese] pair in the bubble and say it
+    K.tell = function (pr) { K.say(pr); K.speak(pr[0], pr[1]); };
+    K.task = function (h, en, cn) { h = LT(h); if (en) { h = '<button type="button" class="spk" aria-label="Say it again">🔊</button>' + h; } $("task").innerHTML = h; if (en) { var b = $("task").querySelector(".spk"); var w = { en: en, cn: cn || "" }; b.onclick = function () { K.speak(w.en, w.cn); }; K.speak(en, cn); } };
     // every sentence a game can say, for voice_games.py: games add theirs with K.phrases(fn) (fn returns [[en, cn], ...])
     var phraseFns = [];
     K.phrases = function (fn) { phraseFns.push(fn); };
@@ -182,20 +200,25 @@
       if (root.GameProgress) root.GameProgress.report({ game: cfg.id, level: "day" + lv, name: cfg.name + " Level " + lv, won: won, stars: won ? (D.miss ? 2 : 3) : 0, correct: D.ok, total: cfg.scoreText ? D.ok + D.miss : GOAL, best: D.ok });
       if (won) { if (K.L === S.day) S.day++; K.L++; K.save(); }
       K.tone(won ? [523, 659, 784, 1047] : [392, 330, 262], .2);
-      over("<h2>" + (won ? "🎉 Level " + lv + " done!" : "Level " + lv) + "</h2><p>" + (won ? "第 " + lv + " 关完成啦！" : "再试一次，做对 " + NEED + " 个就过关！") + '</p><p style="font-size:1.3rem">⭐ ' + D.ok + (cfg.scoreText ? " right 答对" : " / " + GOAL) + " · +" + D.coins + " 🪙</p>" + shopHtml() + levelPick() + '<button type="button" class="go" id="nextDay">' + playLabel() + "</button>");
+      var head = cfg.lang ? (LANG === "zh" ? (won ? "🎉 第 " + lv + " 关完成啦！" : "第 " + lv + " 关") : (won ? "🎉 Level " + lv + " done!" : "Level " + lv)) : (won ? "🎉 Level " + lv + " done!" : "Level " + lv);
+      var line = cfg.lang ? (won ? "" : T2("Try again! Get " + NEED + " right to pass.", "再试一次，做对 " + NEED + " 个就过关！")) : (won ? "第 " + lv + " 关完成啦！" : "再试一次，做对 " + NEED + " 个就过关！");
+      over("<h2>" + head + "</h2><p>" + line + '</p><p style="font-size:1.3rem">⭐ ' + D.ok + (cfg.scoreText ? " " + T2("right", "答对") : " / " + GOAL) + " · +" + D.coins + " 🪙</p>" + shopHtml() + levelPick() + '<button type="button" class="go" id="nextDay">' + playLabel() + "</button>");
       wireShop(); wirePick(); $("nextDay").onclick = startLevel;
     }
-    function shopHtml() { if (!cfg.shop) return ""; return '<p style="margin-top:10px">🛒 ' + (cfg.shopName || "Shop 商店") + " · 🪙 " + S.coins + '</p><div class="shop" id="shop">' + cfg.shop.map(function (x) { var own = S.deco[x.id]; return '<button type="button" data-id="' + x.id + '" class="' + (own ? "own" : "") + '"' + (!own && S.coins < x.p ? " disabled" : "") + "><i>" + x.e + "</i>" + (own ? "✓" : x.p + " 🪙") + "</button>"; }).join("") + "</div>"; }
+    function shopHtml() { if (!cfg.shop) return ""; return '<p style="margin-top:10px">🛒 ' + (cfg.shopName || T2("Shop", "商店")) + " · 🪙 " + S.coins + '</p><div class="shop" id="shop">' + cfg.shop.map(function (x) { var own = S.deco[x.id]; return '<button type="button" data-id="' + x.id + '" class="' + (own ? "own" : "") + '"' + (!own && S.coins < x.p ? " disabled" : "") + "><i>" + x.e + "</i>" + (own ? "✓" : x.p + " 🪙") + "</button>"; }).join("") + "</div>"; }
     function wireShop() { [].forEach.call(d.querySelectorAll("#shop button"), function (b) { b.onclick = function () { var x = cfg.shop.filter(function (y) { return y.id === b.getAttribute("data-id"); })[0]; if (!x || S.deco[x.id] || S.coins < x.p) return; S.coins -= x.p; S.deco[x.id] = 1; K.save(); drawDecor(); $("coins").textContent = S.coins; K.tone([660, 880, 1100], .08); $("shop").outerHTML = shopHtml().replace(/^<p[^>]*>.*?<\/p>/, ""); wireShop(); }; }); }
     function drawDecor() { if (cfg.decor) cfg.decor(S.deco); else if (cfg.shop) $("decor").innerHTML = cfg.shop.filter(function (x) { return S.deco[x.id]; }).map(function (x, i) { return '<span class="decor" style="left:' + (x.x || (8 + i * 10) + "%") + ";top:" + (x.y || "70%") + '">' + x.e + "</span>"; }).join(""); }
     function levelPick() { return root.LevelPick ? root.LevelPick.html(cfg.id, S.day, K.L) : ""; }
-    function playLabel() { return S.day > 1 || K.L > 1 ? "Level " + K.L + " ▶ 开始第 " + K.L + " 关" : "Play! 开始"; }
+    function playLabel() { if (cfg.lang) return S.day > 1 || K.L > 1 ? (LANG === "zh" ? "开始第 " + K.L + " 关 ▶" : "Level " + K.L + " ▶") : T2("Play!", "开始！"); return S.day > 1 || K.L > 1 ? "Level " + K.L + " ▶ 开始第 " + K.L + " 关" : "Play! 开始"; }
     function wirePick() { if (root.LevelPick) root.LevelPick.wire(function (n) { K.L = n; $("day").textContent = n; var b = $("play") || $("nextDay"); if (b) b.textContent = playLabel(); }); }
     function over(h) { closeOver(); var o = d.createElement("div"); o.className = "over"; o.id = "over"; o.innerHTML = h; $("wrap").appendChild(o); }
     function closeOver() { var o = $("over"); if (o) o.remove(); }
     var HOW = '<div class="how">' + (cfg.how || "") + "</div>";
-    function intro() { over("<h2>" + cfg.title + "</h2><p>" + (cfg.sub || "") + "</p>" + HOW + levelPick() + '<button type="button" class="go" id="play">' + playLabel() + "</button>"); wirePick(); $("play").onclick = startLevel; }
-    $("helpBtn").onclick = function () { var o = d.createElement("div"); o.className = "over"; o.innerHTML = "<h2>❓ How to play</h2>" + HOW + '<button type="button" class="go">Got it! 明白了</button>'; $("wrap").appendChild(o); o.querySelector(".go").onclick = function () { o.remove(); }; };
+    // the language choice on the start screen: two big buttons, the one in use lit
+    function langPick() { if (!cfg.lang) return ""; return '<div class="lgpick"><button type="button" data-lg="en" class="' + (LANG === "en" ? "on" : "") + '">🔊 English</button><button type="button" data-lg="zh" class="' + (LANG === "zh" ? "on" : "") + '">🔊 中文</button></div>'; }
+    function intro() { over("<h2>" + cfg.title + "</h2><p>" + (cfg.sub || "") + "</p>" + langPick() + HOW + levelPick() + '<button type="button" class="go" id="play">' + playLabel() + "</button>"); wirePick(); $("play").onclick = startLevel;
+      [].forEach.call(d.querySelectorAll(".lgpick button"), function (b) { b.onclick = function () { var l = b.getAttribute("data-lg"); if (l !== LANG) setLang(l); }; }); }
+    $("helpBtn").onclick = function () { var o = d.createElement("div"); o.className = "over"; o.innerHTML = "<h2>❓ " + T2("How to play", "怎么玩") + "</h2>" + HOW + '<button type="button" class="go">' + T2("Got it!", "明白了") + "</button>"; $("wrap").appendChild(o); o.querySelector(".go").onclick = function () { o.remove(); }; };
     // ---------- fitting the screen: the room changes (the window, the panel below): the game draws again ----------
     K.start = function () {
       if (root.FitScreen) root.FitScreen($("wrap"), { wide: [1000, 680], narrow: [520, 900], max: 1.7 });

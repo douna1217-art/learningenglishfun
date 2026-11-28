@@ -49,7 +49,7 @@
 .flower{position:absolute;z-index:0;pointer-events:none;font-size:1.3rem;opacity:.9}
 </style>
 </head><body>
-<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261209a"></script><script src="g1kit.js?v=20261204a"></script><script src="critters.js?v=20261130a"></script><script src="voice/critter-catch.js?v=1"></script>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261210a"></script><script src="g1kit.js?v=20261210a"></script><script src="critters.js?v=20261130a"></script><script src="voice/critter-catch.js?v=1"></script>
 <script>
 (function(){
   "use strict";
@@ -68,12 +68,13 @@
   var PL={snail:"snails",ladybug:"ladybugs",turtle:"turtles",chick:"chicks",mouse:"mice",bunny:"bunnies",hedgehog:"hedgehogs"};
   var WORDS=["zero","one","two","three","four","five","six","seven","eight","nine","ten"];
   var K=G1Kit({
-    id:"critter-catch", store:"critterCatch.v1", title:"🐞 Critter Catcher", name:"Critter Catcher", sub:"Sorting &amp; Counting Practice 分类和数数",
+    id:"critter-catch", store:"critterCatch.v1", title:["🐞 Critter Catcher","🐞 小动物捕手"], name:"Critter Catcher", sub:["Sorting &amp; Counting Practice","分类和数数"], lang:true,
     score:["Rounds","轮"], goal:6, need:5, pause:2600,
     colors:{bg:"#f1fbe9",line:"#cfe8bf",accent:"#2f8a3e",stage:"linear-gradient(180deg,#bfe6ff 0 22%,#a9df86 22%,#8fd06c)"},
-    how:'<div>🔊 Listen! Tap the speaker to hear it again.</div><div>👆 Tap the little animals to catch them, then count them.</div><div>🏠 Drag each animal to its own home (or tap it, then tap the home).</div><div>🍓 Give every animal one treat: who has more?</div><div>📦 Put the animal on, under, next to or in things.</div><div style="color:var(--muted)">听一听，点 🔊 可以再听一遍。点小动物把它们抓住，再数一数；把小动物送回自己的家；每只小动物分一个点心，看看谁多；把小动物放到盒子上面、桌子下面、盒子旁边或篮子里。</div>',
+    how:['<div>🔊 Listen! Tap the speaker to hear it again.</div><div>👆 Tap the little animals to catch them, then count them.</div><div>🏠 Drag each animal to its own home (or tap it, then tap the home).</div><div>🍓 Give every animal one treat: who has more?</div><div>📦 Put the animal on, under, next to or in things.</div>',
+         '<div>🔊 听一听，点 🔊 可以再听一遍。</div><div>👆 点小动物把它们抓住，再数一数。</div><div>🏠 把每只小动物拖回自己的家（或者先点小动物，再点它的家）。</div><div>🍓 每只小动物分一个点心：谁多？</div><div>📦 把小动物放到东西的上面、下面、旁边或里面。</div>'],
     shop:[{id:"flower",e:"🌼",p:5,x:"4%",y:"17%"},{id:"mush",e:"🍄",p:8,x:"92%",y:"17%"},{id:"bfly",e:"🦋",p:12,x:"78%",y:"2%"},{id:"sun",e:"🌻",p:16,x:"60%",y:"2%"},{id:"bee",e:"🐝",p:22,x:"42%",y:"2%"},{id:"tree",e:"🌳",p:28,x:"84%",y:"17%"},{id:"rain",e:"🌈",p:36,x:"24%",y:"2%"},{id:"house",e:"🏡",p:45,x:"14%",y:"17%"}],
-    shopName:"Meadow shop 草地商店", welcome:"🐞 Welcome to the meadow! 欢迎来草地！", hello:"Let's catch some critters! 一起抓小动物吧！",
+    shopName:["Meadow shop","草地商店"], welcome:["🐞 Welcome to the meadow!","🐞 欢迎来草地！"], hello:["Let's catch some critters!","一起抓小动物吧！"],
     round:round, resize:function(){ if(Q) draw(); }
   });
   function svgOf(k){ return Critters.svg(k); }
@@ -230,7 +231,7 @@
       for(var j=0;j<want+extra;j++) Q.items.push({k:kd,fx:pts2[j][0],fy:pts2[j][1],s:"free"});
       Q.run=true; Q.want=want; Q.kind=kd;
       say2('Catch <b>'+want+'</b> '+nm(kd,want)+'.',P.countN(kd,want),"Just "+want+"! 只要 "+want+" 只！");
-      var bt=K.btns('<span></span><button type="button" class="main" id="doneBtn">✅ Done 好了</button><span></span>'); $("doneBtn").onclick=countDone;
+      var bt=K.btns('<span></span><button type="button" class="main" id="doneBtn">'+K.LT(["✅ Done","✅ 好了"])+'</button><span></span>'); $("doneBtn").onclick=countDone;
     } else if(k==="sort"){
       var nk=(L>=5&&!easy)||hard?3:2, kz=all.slice(0,nk), cnt=[], tot=0;
       do{ cnt=kz.map(function(){ return 1+K.rnd(easy?4:5); }); tot=cnt.reduce(function(a,b){ return a+b; },0); }while(tot<4||tot>(nk===3?10:8));
@@ -256,7 +257,10 @@
     if(Q.run) wanderT=K.later(wander,600);
     if(tut) K.later(tutHand,700);
   }
-  function say2(task,pr,bub){ K.task(task+'<span class="cn">'+pr[1]+'</span>',pr[0],pr[1]); if(bub) K.say(bub); }
+  // a sentence written as "English 中文" becomes [English, 中文]
+  function bi(t){ var m=t.search(/[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]/); return m<0?[t,t]:[t.slice(0,m).trim(),t.slice(m).trim()]; }
+  function say(t){ K.say(typeof t==="string"?bi(t):t); }
+  function say2(task,pr,bub){ K.task([task,pr[1]],pr[0],pr[1]); if(bub) say(bub); }
   function talk(pr){ K.speak(pr[0],pr[1]); }
 
   // ---------- catching ----------
@@ -278,16 +282,16 @@
       if(v===Q.ans) return good(Q.ans+"",P.num(Q.ans));
       Q.tries++; K.bad(b); K.tone([200,150],.12,"sawtooth");
       if(Q.tries>=2){ K.busy=true; Q.reveal=1; draw(); var pr=P.thereAre(Q.ans); K.task('<span class="eqbig">'+Q.ans+'</span>',pr[0],pr[1]); K.later(function(){ K.done(false); },1800); return; }
-      K.say("Count again: touch each one with your finger. 再数一遍，用手指一个一个点着数。"); talk(P.again());
+      say("Count again: touch each one with your finger. 再数一遍，用手指一个一个点着数。"); talk(P.again());
     });
   }
   function countDone(){
     if(K.busy) return; var got=Q.items.filter(function(x){ return x.s==="jar"; }).length;
     if(got===Q.want){ Q.run=false; return good(got+"",P.gotN(Q.kind,got)); }
     Q.tries++; K.tone([200,150],.12,"sawtooth"); K.bad($("doneBtn")); K.later(function(){ var d=$("doneBtn"); if(d){ d.disabled=false; d.classList.remove("bad"); } },450);
-    if(Q.tries>=3){ Q.run=false; K.busy=true; Q.reveal=1; draw(); var pn=P.needed(Q.want); K.task('You have <b>'+got+'</b>. We needed <b>'+Q.want+'</b>.',pn[0],pn[1]); K.later(function(){ K.done(false); },2200); return; }
-    if(got<Q.want){ K.say("Not yet! Catch more. 还不够，再抓！"); talk(P.notYet()); }
-    else { K.say("Too many! Tap the jar to let one go. 太多了！点罐子放走一只。"); talk(P.tooMany()); }
+    if(Q.tries>=3){ Q.run=false; K.busy=true; Q.reveal=1; draw(); var pn=P.needed(Q.want); K.task(['You have <b>'+got+'</b>. We needed <b>'+Q.want+'</b>.','你抓了 <b>'+got+'</b> 只，我们要 <b>'+Q.want+'</b> 只。'],pn[0],pn[1]); K.later(function(){ K.done(false); },2200); return; }
+    if(got<Q.want){ say("Not yet! Catch more. 还不够，再抓！"); talk(P.notYet()); }
+    else { say("Too many! Tap the jar to let one go. 太多了！点罐子放走一只。"); talk(P.tooMany()); }
   }
   function letGo(){
     var idx=-1; Q.items.forEach(function(x,i){ if(x.s==="jar") idx=i; }); if(idx<0) return;
@@ -303,7 +307,7 @@
       return; }
     Q.tries++; K.tone([200,150],.12,"sawtooth");
     var hm=document.querySelector('.home[data-h="'+j+'"]'); if(hm){ hm.classList.remove("bad"); void hm.offsetWidth; hm.classList.add("bad"); }
-    var pw=P.wrongHome(Q.kinds[j]); K.say(pw[0]+" "+pw[1]); talk(pw);
+    var pw=P.wrongHome(Q.kinds[j]); say(pw); talk(pw);
     draw(); var el=document.querySelector('.cr[data-i="'+i+'"]'); if(el) el.classList.add("no");
   }
   function askSort(){
@@ -317,7 +321,7 @@
       K.nums(10,function(v,b){ if(v===Q.cnt[Q.ans]) return good(Q.cnt[Q.ans]+"",P.gotN(kk,Q.cnt[Q.ans]));
         Q.tries++; K.bad(b); K.tone([200,150],.12,"sawtooth");
         if(Q.tries>=2){ K.busy=true; Q.reveal=Q.ans+1; draw(); var pt2=P.thereAre(Q.cnt[Q.ans]); K.task('<span class="eqbig">'+Q.cnt[Q.ans]+'</span>',pt2[0],pt2[1]); K.later(function(){ K.done(false); },1800); return; }
-        K.say("Touch each one and count. 一个一个点着数。"); talk(P.touch()); });
+        say("Touch each one and count. 一个一个点着数。"); talk(P.touch()); });
     } else {
       var w=Q.ask==="more"?"more":"fewer";
       say2('Which home has <b>'+w+'</b>? Tap it.',P.which(Q.ask==="more"),"Compare! 比一比！");
@@ -329,7 +333,7 @@
     if(j===Q.ans){ draw(); return good(Q.kinds.map(function(k,i){ return Q.cnt[i]; }).join(" · "),P.yesHome(Q.ask==="more")); }
     Q.tries++; K.tone([200,150],.12,"sawtooth"); var hm=document.querySelector('.home[data-h="'+j+'"]'); if(hm){ hm.classList.remove("bad"); void hm.offsetWidth; hm.classList.add("bad"); }
     if(Q.tries>=2){ K.busy=true; Q.reveal=Q.ans+1; draw(); var ph=P.thisHome(Q.ask==="more"); K.task('<span class="eqbig">'+Q.cnt.join(" · ")+'</span>',ph[0],ph[1]); K.later(function(){ K.done(false); },2200); return; }
-    Q.pickHome=true; K.later(draw,420); K.say("Count each home, then compare. 数一数每个家，再比一比。"); talk(P.compare());
+    Q.pickHome=true; K.later(draw,420); say("Count each home, then compare. 数一数每个家，再比一比。"); talk(P.compare());
   }
 
   // ---------- treats ----------
@@ -346,12 +350,12 @@
   function askMatch(){
     if(Q.asked) return; Q.asked=true; var fn=FOODN[Q.kind], pl=PL[Q.kind];
     say2('More '+pl+', more '+fn[1]+', or the same?',P.moreQ(Q.kind),"Look: did everyone get one? 看看：每只都分到了吗？");
-    var b=K.btns('<button type="button" data-v="cr">'+svgOf(Q.kind)+'<br>More '+pl+'</button><button type="button" data-v="same">🟰<br>Same 一样多</button><button type="button" data-v="tr">'+FOOD[Q.kind]+'<br>More '+fn[1]+'</button>');
+    var b=K.btns('<button type="button" data-v="cr">'+svgOf(Q.kind)+'<br>'+K.LT(['More '+pl,Critters.cn(Q.kind)+'多'])+'</button><button type="button" data-v="same">🟰<br>'+K.LT(['Same','一样多'])+'</button><button type="button" data-v="tr">'+FOOD[Q.kind]+'<br>'+K.LT(['More '+fn[1],fn[2]+'多'])+'</button>');
     [].forEach.call(b.querySelectorAll("button"),function(x){ x.onclick=function(){ if(K.busy) return; var v=x.getAttribute("data-v");
       if(v===Q.ans) return good(Q.items.length+" "+svgOf(Q.kind).replace(/<svg/,'<svg style="width:40px;height:30px;vertical-align:middle"')+"  "+Q.treats.length+" "+FOOD[Q.kind],Q.ans==="same"?P.same():Q.ans==="cr"?P.moreCr(Q.kind):P.moreTr(Q.kind));
       Q.tries++; K.bad(x); K.tone([200,150],.12,"sawtooth");
-      if(Q.tries>=2){ K.busy=true; var pa=Q.ans==="same"?P.same():Q.ans==="cr"?P.moreCr(Q.kind):P.moreTr(Q.kind); K.task(pa[0]+'<span class="cn">'+pa[1]+'</span>',pa[0],pa[1]); K.later(function(){ K.done(false); },1900); return; }
-      var hn=P.hint(Q.ans); K.say(hn[0]+" "+hn[1]); talk(hn); }; });
+      if(Q.tries>=2){ K.busy=true; var pa=Q.ans==="same"?P.same():Q.ans==="cr"?P.moreCr(Q.kind):P.moreTr(Q.kind); K.task(pa,pa[0],pa[1]); K.later(function(){ K.done(false); },1900); return; }
+      var hn=P.hint(Q.ans); say(hn); talk(hn); }; });
   }
 
   // ---------- on, under, next to, in ----------
@@ -375,13 +379,13 @@
     var st=Q.steps[Q.step], cx=x, cy=y, w=whereIs(cx,cy), it=Q.items[0];
     if(w===st.where){
       var z=inZ(zone(w),cx,cy)?zone(w):zone2(w); it.at=[z.x+z.w/2-G.s/2, w==="in"?G.basket.y-G.s*.42:z.y+z.h-G.s*.72]; it.s="put"; Q.okZone=w; K.tone([660,880],.08); draw();
-      if(Q.step+1<Q.steps.length){ K.say("Yes! 对！"); talk(P.yes()); K.later(function(){ Q.step++; nextPlace(); },1100); }
-      else K.later(function(){ good(WHERE[st.where][0],P.yesPlace(st.k,st.where)); },500);
+      if(Q.step+1<Q.steps.length){ say("Yes! 对！"); talk(P.yes()); K.later(function(){ Q.step++; nextPlace(); },1100); }
+      else K.later(function(){ good([WHERE[st.where][0],CNW[st.where]],P.yesPlace(st.k,st.where)); },500);
       return; }
     Q.tries++; K.tone([200,150],.12,"sawtooth"); it.at=null; draw();
     var el=document.querySelector('.cr[data-i="0"]'); if(el) el.classList.add("no");
-    if(Q.tries>=3){ K.busy=true; Q.okZone=st.where; var z2=zone(st.where); it.at=[z2.x+z2.w/2-G.s/2, st.where==="in"?G.basket.y-G.s*.42:z2.y+z2.h-G.s*.72]; draw(); var pe=P.here(st.where); K.task(pe[0]+'<span class="cn">'+pe[1]+'</span>',pe[0],pe[1]); K.later(function(){ K.done(false); },2000); return; }
-    var pp=w?P.thatIs(w,st.where):P.putIt(st.where); K.say(pp[0]+" "+pp[1]); talk(pp);
+    if(Q.tries>=3){ K.busy=true; Q.okZone=st.where; var z2=zone(st.where); it.at=[z2.x+z2.w/2-G.s/2, st.where==="in"?G.basket.y-G.s*.42:z2.y+z2.h-G.s*.72]; draw(); var pe=P.here(st.where); K.task(pe,pe[0],pe[1]); K.later(function(){ K.done(false); },2000); return; }
+    var pp=w?P.thatIs(w,st.where):P.putIt(st.where); say(pp); talk(pp);
   }
 
   // ---------- touch: tap or drag ----------
@@ -411,7 +415,7 @@
   function up(e){
     if(!drag) return; var d=drag; drag=null; var p=pt(e);
     if(!d.moved){
-      if(Q.k==="sort"){ Q.sel=(Q.sel===d.i)?null:d.i; K.tone([880],.04); draw(); if(Q.sel!=null){ K.say("Now tap its home! 现在点它的家！"); talk(P.tapHome()); } }
+      if(Q.k==="sort"){ Q.sel=(Q.sel===d.i)?null:d.i; K.tone([880],.04); draw(); if(Q.sel!=null){ say("Now tap its home! 现在点它的家！"); talk(P.tapHome()); } }
       return; }
     // where the animal is now: the finger, less where it held the animal, plus half the animal (not its box, which may still be gliding)
     var el=d.el, sr=$("stage").getBoundingClientRect(), z=W/sr.width, cx=p[0]-d.ox+el.offsetWidth/2, cy=p[1]-d.oy+el.offsetHeight/2;
@@ -423,7 +427,7 @@
   $("stage").addEventListener("pointerup",up); $("stage").addEventListener("pointercancel",up);
 
   function good(eq,pr){
-    Q.run=false; K.hideAll(); K.task('<span class="eqbig">'+eq+'</span>',pr[0],pr[1]); K.say(["Great catching! 抓得真棒！","Yes! 对啦！","Super! 太棒了！"][K.rnd(3)]);
+    Q.run=false; K.hideAll(); eq=K.LT(eq); K.task('<span class="eqbig">'+eq+'</span>',pr[0],pr[1]); say(["Great catching! 抓得真棒！","Yes! 对啦！","Super! 太棒了！"][K.rnd(3)]);
     K.done(true,Q.tries);
   }
   function tutHand(){
