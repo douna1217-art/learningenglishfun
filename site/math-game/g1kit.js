@@ -128,10 +128,14 @@
         vs.forEach(function (x) { if (!v && re.test(x.lang) && nice.test(x.name)) v = x; }); if (!v) vs.forEach(function (x) { if (!v && re.test(x.lang)) v = x; }); if (v) u.voice = v;
         var done = false; u.onend = function () { if (!done && gen === sayGen) { done = true; next(); } }; sy.speak(u);
         setTimeout(function () { if (!done && gen === sayGen && !sy.speaking) { done = true; next(); } }, 400 + String(t).length * 140); } catch (e) { next(); } }
-    K.hush = function () { sayGen++; try { if (aud) aud.pause(); } catch (e) {} try { if (root.speechSynthesis) root.speechSynthesis.cancel(); } catch (e) {} };
+    // talking: the voice is still saying something (the next round waits for it to finish)
+    var talking = false;
+    K.talking = function () { return talking; };
+    K.hush = function () { sayGen++; talking = false; try { if (aud) aud.pause(); } catch (e) {} try { if (root.speechSynthesis) root.speechSynthesis.cancel(); } catch (e) {} };
     K.speak = function (en, cn) { if (en || cn) said = { en: en || "", cn: cn || "" }; if (!S.sound || !said) return; K.hush(); var gen = sayGen, w = said;
-      if (cfg.lang) { if (LANG === "zh") sayOne("zh", w.cn || w.en, gen, function () {}); else sayOne("en", w.en, gen, function () {}); return; }
-      sayOne("en", w.en, gen, function () { if (w.cn) setTimeout(function () { sayOne("zh", w.cn, gen, function () {}); }, 250); }); };
+      talking = true; var end = function () { if (gen === sayGen) talking = false; };
+      if (cfg.lang) { if (LANG === "zh") sayOne("zh", w.cn || w.en, gen, end); else sayOne("en", w.en, gen, end); return; }
+      sayOne("en", w.en, gen, function () { if (w.cn) setTimeout(function () { sayOne("zh", w.cn, gen, end); }, 250); else end(); }); };
     // show a [English, Chinese] pair in the bubble and say it
     K.tell = function (pr) { K.say(pr); K.speak(pr[0], pr[1]); };
     K.task = function (h, en, cn) { h = LT(h); if (en) { h = '<button type="button" class="spk" aria-label="Say it again">🔊</button>' + h; } $("task").innerHTML = h; if (en) { var b = $("task").querySelector(".spk"); var w = { en: en, cn: cn || "" }; b.onclick = function () { K.speak(w.en, w.cn); }; K.speak(en, cn); } };
@@ -186,7 +190,9 @@
         K.tone([660, 880, 1100], .08); var r = $("stage").getBoundingClientRect(); K.burst(r.left + r.width / 2, r.top + r.height / 3); K.float("+" + coins + " 🪙"); if (pet) root.MathPet.feed(1); }
       else { D.miss++; D.bad = true; D.streak = 0; }
       if (!S.tut && K.L === 1) { S.tut = 1; K.save(); }
-      hud(); K.later(next, cfg.pause || 2200);
+      // the next round comes after the pause, and only once the voice has finished what it is saying (6 s at most)
+      var waited = 0;
+      K.later(function wait() { if (talking && waited < 6000) { waited += 150; K.later(wait, 150); return; } K.later(next, talking || !waited ? 0 : 400); }, cfg.pause || 2200);
     };
     function next() {
       K.stop(); K.busy = false; K.hideAll();
