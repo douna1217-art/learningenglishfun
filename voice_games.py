@@ -20,6 +20,8 @@ import os, sys, json, glob, getpass, time, shutil, subprocess, tempfile, urllib.
 
 MODEL = "gpt-4o-mini-tts"
 VOICE = "nova"   # young, bright and lively
+# games that keep the clips they have (never recorded again); a sentence they add later is recorded in their own voice
+KEEP = {"critter-catch": "coral"}
 # how each sentence sounds: "say" (instructions), "happy" (the child got it right), "kind" (a mistake or a hint)
 INSTR = {
     ("en", "say"): ("You are a young, lively, warm kindergarten teacher with lots of energy talking to a five-year-old child who is playing a math game. "
@@ -54,8 +56,8 @@ def get_key():
     return k
 
 
-def tts(text, lang, key, mood="say"):
-    data = json.dumps({"model": MODEL, "voice": VOICE, "input": text, "response_format": "mp3",
+def tts(text, lang, key, mood="say", voice=None):
+    data = json.dumps({"model": MODEL, "voice": voice or VOICE, "input": text, "response_format": "mp3",
                        "instructions": INSTR.get((lang, mood), INSTR[(lang, "say")])}).encode("utf-8")
     last = None
     for attempt in range(1, RETRIES + 1):
@@ -134,7 +136,11 @@ def main():
                 if not t or k in seen:
                     continue
                 seen.add(k)
-                if not os.path.exists(os.path.join(vdir, game, k + ".mp3")) or moods[game].get(k, "coral/say") != VOICE + "/" + mood:
+                have = os.path.exists(os.path.join(vdir, game, k + ".mp3"))
+                if game in KEEP:
+                    if not have:
+                        todo.append((game, lang, k, t, mood))
+                elif not have or moods[game].get(k, "coral/say") != VOICE + "/" + mood:
                     todo.append((game, lang, k, t, mood))
     print("%d game(s), %d clip(s) to record (new sentences, or a new way to say them).\n" % (len(lists), len(todo)))
     key = get_key() if todo else None
@@ -143,7 +149,7 @@ def main():
         print("[%d/%d] %s %s (%s): %s" % (i, len(todo), game, lang, mood, t))
         mp3 = None
         for n in range(3):
-            mp3 = tts(t, lang, key, mood)
+            mp3 = tts(t, lang, key, mood, KEEP.get(game, VOICE))
             if not odd(t, lang, mp3):
                 break
             print("      (the clip is %.1f s for %d characters: recording it again)" % (seconds(mp3), len(t)))
@@ -151,7 +157,7 @@ def main():
             left_odd.append((game, lang, t))
         with open(os.path.join(vdir, game, k + ".mp3"), "wb") as fh:
             fh.write(smaller(mp3))
-        moods[game][k] = VOICE + "/" + mood
+        moods[game][k] = KEEP.get(game, VOICE) + "/" + mood
         with open(os.path.join(vdir, game + ".moods.json"), "w", encoding="utf-8") as fh:
             json.dump(moods[game], fh, indent=0, sort_keys=True)
     for lf in lists:
