@@ -8,6 +8,7 @@
 #  - writes site/math-game/voice/<game>.js, the list of clips the game plays
 #    (a sentence with no clip is read by the device's own voice instead)
 #  - checks the length of every clip against its text and records an odd one again
+#  - removes the clips of sentences a game no longer says
 #  Runs on your Mac. Your key stays on your computer.
 #
 #  RUN (Terminal):
@@ -133,8 +134,14 @@ def main():
         with open(os.path.join(vdir, game, k + ".mp3"), "wb") as fh:
             fh.write(smaller(mp3))
     for lf in lists:
-        game = json.load(open(lf, encoding="utf-8"))["game"]
-        print("%s: %d clips listed" % (game, manifest(vdir, game)))
+        d = json.load(open(lf, encoding="utf-8"))
+        game = d["game"]
+        # clips of sentences the game no longer says are removed (the game was changed)
+        keep = set(p["ken"] for p in d["phrases"]) | set(p["kzh"] for p in d["phrases"])
+        old = [f for f in glob.glob(os.path.join(vdir, game, "*.mp3")) if os.path.basename(f)[:-4] not in keep]
+        for f in old:
+            os.remove(f)
+        print("%s: %d clips listed%s" % (game, manifest(vdir, game), (", %d old ones removed" % len(old)) if old else ""))
     if left_odd:
         print("\nThese still sound odd (too long or too short); listen to them in the game:")
         for g, l, t in left_odd:

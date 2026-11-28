@@ -81,18 +81,20 @@
   function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
   function nm(k,n){ return n===1?Critters.name(k):PL[k]; }
   // ---------- everything the game says aloud, [English, Chinese] (voice_games.py records them all) ----------
+  // Chinese numbers in words, so the voice says 两只 (not 二只) and every number the way a child hears it
+  var ZH=["零","一","两","三","四","五","六","七","八","九","十"];
   var CNW={on:"盒子上面",under:"桌子下面",next:"盒子旁边",in:"篮子里"};
   var P={
     catchAll:function(){ return ["Catch all the animals! Tap each animal to catch it. Then count them.","点每只小动物，把它们都抓进罐子里，再数一数。"]; },
     jar:function(){ return ["How many animals are in the jar?","罐子里有几只小动物？"]; },
     again:function(){ return ["Count again. Touch each one.","再数一遍，用手指一个一个点着数。"]; },
-    thereAre:function(n){ return ["There are "+WORDS[n]+".","一共有 "+n+" 只。"]; },
-    num:function(n){ return [cap(WORDS[n])+"!",n+" 只！"]; },
-    countN:function(k,n){ return ["Catch "+WORDS[n]+" "+nm(k,n)+". Then tap Done.","抓 "+n+" 只"+Critters.cn(k)+"，抓好了点“好了”。"]; },
-    needed:function(n){ return ["We needed "+WORDS[n]+".","我们要的是 "+n+" 只。"]; },
+    thereAre:function(n){ return ["There are "+WORDS[n]+".","一共有"+ZH[n]+"只。"]; },
+    num:function(n){ return [cap(WORDS[n])+"!",ZH[n]+"只！"]; },
+    countN:function(k,n){ return ["Catch "+WORDS[n]+" "+nm(k,n)+". Then tap Done.","抓"+ZH[n]+"只"+Critters.cn(k)+"，抓好了点“好了”。"]; },
+    needed:function(n){ return ["We needed "+WORDS[n]+".","我们要的是"+ZH[n]+"只。"]; },
     notYet:function(){ return ["Not yet. Catch more.","还不够，再抓！"]; },
     tooMany:function(){ return ["Too many! Tap the jar to let one go.","太多了！点罐子放走一只。"]; },
-    gotN:function(k,n){ return [cap(WORDS[n])+" "+nm(k,n)+"!",n+" 只"+Critters.cn(k)+"！"]; },
+    gotN:function(k,n){ return [cap(WORDS[n])+" "+nm(k,n)+"!",ZH[n]+"只"+Critters.cn(k)+"！"]; },
     sortGo:function(){ return ["Help each animal go home! Drag each animal to its home.","把每只小动物拖回它自己的家。"]; },
     tapHome:function(){ return ["Now tap its home.","现在点它的家。"]; },
     wrongHome:function(k){ return ["That is the "+Critters.name(k)+" home.","那是"+Critters.cn(k)+"的家。"]; },
@@ -105,8 +107,9 @@
     give:function(k){ var f=FOODN[k]; return ["Give each "+Critters.name(k)+" one "+f[0]+". Tap a "+f[0]+".","每只"+Critters.cn(k)+"分一个"+f[2]+"，点一个"+f[2]+"。"]; },
     moreQ:function(k){ var f=FOODN[k]; return ["Are there more "+PL[k]+", more "+f[1]+", or the same?",Critters.cn(k)+"多，"+f[2]+"多，还是一样多？"]; },
     same:function(){ return ["The same! Everyone got one.","一样多！每只都分到一个。"]; },
-    moreCr:function(k){ var f=FOODN[k]; return ["More "+PL[k]+"! Someone has no "+f[0]+".",Critters.cn(k)+"多！有一只没分到。"]; },
-    moreTr:function(k){ var f=FOODN[k]; return ["More "+f[1]+"! There are some left over.",f[2]+"多！还剩下一些。"]; },
+    // d: how many animals got no treat, or how many treats are left over
+    moreCr:function(k,d){ var f=FOODN[k]; return ["More "+PL[k]+"! "+(d===1?"One "+Critters.name(k)+" has":cap(WORDS[d])+" "+PL[k]+" have")+" no "+f[0]+".",Critters.cn(k)+"多！有"+ZH[d]+"只没分到"+f[2]+"。"]; },
+    moreTr:function(k,d){ var f=FOODN[k]; return ["More "+f[1]+"! "+(d===1?"There is one":"There are "+WORDS[d])+" left over.",f[2]+"多！还剩下"+ZH[d]+"个。"]; },
     hint:function(a){ return a==="same"?["Everyone has one, and nothing is left.","每只都有一个，也没有剩下。"]:a==="cr"?["Look. Does every animal have one?","看看，每只都分到了吗？"]:["Look. Are there treats left over?","看看，有没有剩下的点心？"]; },
     place:function(k,w){ return ["Put the "+Critters.name(k)+" "+WHERE[w][0]+".","把"+Critters.cn(k)+WHERE[w][1]+"。"]; },
     thatIs:function(w,t){ return ["That is "+WHERE[w][0]+". Put it "+WHERE[t][0]+".","那是"+CNW[w]+"。要"+WHERE[t][1]+"。"]; },
@@ -122,7 +125,8 @@
     ["same","cr","tr"].forEach(function(a){ o.push(P.hint(a)); });
     for(var n=1;n<=10;n++){ o.push(P.thereAre(n),P.num(n),P.needed(n)); }
     ks.forEach(function(k){ for(var n=1;n<=10;n++){ o.push(P.countN(k,n),P.gotN(k,n)); }
-      o.push(P.wrongHome(k),P.howManyK(k),P.give(k),P.moreQ(k),P.moreCr(k),P.moreTr(k));
+      o.push(P.wrongHome(k),P.howManyK(k),P.give(k),P.moreQ(k));
+      for(var d=1;d<=3;d++) o.push(P.moreCr(k,d),P.moreTr(k,d));
       ws.forEach(function(w){ o.push(P.place(k,w),P.yesPlace(k,w)); }); });
     ws.forEach(function(w){ o.push(P.putIt(w),P.here(w)); ws.forEach(function(t){ if(t!==w) o.push(P.thatIs(w,t)); }); });
     return o;
@@ -230,7 +234,7 @@
       var want=easy?2+K.rnd(4):hard?5+K.rnd(6):3+K.rnd(5), extra=2+K.rnd(3), pts2=spread(want+extra), kd=all[0];
       for(var j=0;j<want+extra;j++) Q.items.push({k:kd,fx:pts2[j][0],fy:pts2[j][1],s:"free"});
       Q.run=true; Q.want=want; Q.kind=kd;
-      say2('Catch <b>'+want+'</b> '+nm(kd,want)+'.',P.countN(kd,want),"Just "+want+"! 只要 "+want+" 只！");
+      say2('Catch <b>'+want+'</b> '+nm(kd,want)+'.',P.countN(kd,want),["Just "+want+"!","只要"+ZH[want]+"只！"]);
       var bt=K.btns('<span></span><button type="button" class="main" id="doneBtn">'+K.LT(["✅ Done","✅ 好了"])+'</button><span></span>'); $("doneBtn").onclick=countDone;
     } else if(k==="sort"){
       var nk=(L>=5&&!easy)||hard?3:2, kz=all.slice(0,nk), cnt=[], tot=0;
@@ -245,7 +249,7 @@
       if(m>8) m=8;
       for(var a=0;a<n3;a++) Q.items.push({k:kd2,s:"wait"});
       Q.kind=kd2; Q.treats=[]; for(var b=0;b<m;b++) Q.treats.push({to:null});
-      Q.ans=n3>m?"cr":n3<m?"tr":"same";
+      Q.ans=n3>m?"cr":n3<m?"tr":"same"; Q.d=Math.abs(n3-m);
       var fn=FOODN[kd2];
       say2('Give each '+Critters.name(kd2)+' one '+fn[0]+'.',P.give(kd2),"One for each! 每只一个！");
     } else {
@@ -289,7 +293,7 @@
     if(K.busy) return; var got=Q.items.filter(function(x){ return x.s==="jar"; }).length;
     if(got===Q.want){ Q.run=false; return good(got+"",P.gotN(Q.kind,got)); }
     Q.tries++; K.tone([200,150],.12,"sawtooth"); K.bad($("doneBtn")); K.later(function(){ var d=$("doneBtn"); if(d){ d.disabled=false; d.classList.remove("bad"); } },450);
-    if(Q.tries>=3){ Q.run=false; K.busy=true; Q.reveal=1; draw(); var pn=P.needed(Q.want); K.task(['You have <b>'+got+'</b>. We needed <b>'+Q.want+'</b>.','你抓了 <b>'+got+'</b> 只，我们要 <b>'+Q.want+'</b> 只。'],pn[0],pn[1]); K.later(function(){ K.done(false); },2200); return; }
+    if(Q.tries>=3){ Q.run=false; K.busy=true; Q.reveal=1; draw(); var pn=P.needed(Q.want); K.task(['You have <b>'+got+'</b>. We needed <b>'+Q.want+'</b>.','你抓了<b>'+ZH[got]+'</b>只，我们要<b>'+ZH[Q.want]+'</b>只。'],pn[0],pn[1]); K.later(function(){ K.done(false); },2200); return; }
     if(got<Q.want){ say("Not yet! Catch more. 还不够，再抓！"); talk(P.notYet()); }
     else { say("Too many! Tap the jar to let one go. 太多了！点罐子放走一只。"); talk(P.tooMany()); }
   }
@@ -352,9 +356,9 @@
     say2('More '+pl+', more '+fn[1]+', or the same?',P.moreQ(Q.kind),"Look: did everyone get one? 看看：每只都分到了吗？");
     var b=K.btns('<button type="button" data-v="cr">'+svgOf(Q.kind)+'<br>'+K.LT(['More '+pl,Critters.cn(Q.kind)+'多'])+'</button><button type="button" data-v="same">🟰<br>'+K.LT(['Same','一样多'])+'</button><button type="button" data-v="tr">'+FOOD[Q.kind]+'<br>'+K.LT(['More '+fn[1],fn[2]+'多'])+'</button>');
     [].forEach.call(b.querySelectorAll("button"),function(x){ x.onclick=function(){ if(K.busy) return; var v=x.getAttribute("data-v");
-      if(v===Q.ans) return good(Q.items.length+" "+svgOf(Q.kind).replace(/<svg/,'<svg style="width:40px;height:30px;vertical-align:middle"')+"  "+Q.treats.length+" "+FOOD[Q.kind],Q.ans==="same"?P.same():Q.ans==="cr"?P.moreCr(Q.kind):P.moreTr(Q.kind));
+      if(v===Q.ans) return good(Q.items.length+" "+svgOf(Q.kind).replace(/<svg/,'<svg style="width:40px;height:30px;vertical-align:middle"')+"  "+Q.treats.length+" "+FOOD[Q.kind],Q.ans==="same"?P.same():Q.ans==="cr"?P.moreCr(Q.kind,Q.d):P.moreTr(Q.kind,Q.d));
       Q.tries++; K.bad(x); K.tone([200,150],.12,"sawtooth");
-      if(Q.tries>=2){ K.busy=true; var pa=Q.ans==="same"?P.same():Q.ans==="cr"?P.moreCr(Q.kind):P.moreTr(Q.kind); K.task(pa,pa[0],pa[1]); K.later(function(){ K.done(false); },1900); return; }
+      if(Q.tries>=2){ K.busy=true; var pa=Q.ans==="same"?P.same():Q.ans==="cr"?P.moreCr(Q.kind,Q.d):P.moreTr(Q.kind,Q.d); K.task(pa,pa[0],pa[1]); K.later(function(){ K.done(false); },1900); return; }
       var hn=P.hint(Q.ans); say(hn); talk(hn); }; });
   }
 
