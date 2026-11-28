@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shape Ninja</title>
+<meta name="theme-color" content="#2f86c4">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Shape Ninja: shapes fly up; slice only the shapes you are asked for (circles, squares, triangles, rectangles, hexagons, turned and big or small), find a shape in a picture, count the sides and corners of a shape, slice shapes by their number of sides, and put shapes together to build a house, a rocket, a tree or a new shape. Kindergarten flat shapes.">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+/* flying shapes, their halves, the swipe trail, the shape to count, the picture to build */
+.sh{position:absolute;z-index:4;pointer-events:none}
+.sh svg,.half svg,.pc svg,.slot svg,.big svg{width:100%;height:100%;display:block;overflow:visible}
+.half{position:absolute;z-index:4;pointer-events:none;animation:halfa .9s ease-in forwards}
+.half.l{clip-path:inset(0 50% 0 0)}.half.r{clip-path:inset(0 0 0 50%)}
+@keyframes halfa{to{transform:translate(var(--dx),120px) rotate(var(--dr));opacity:0}}
+.trail{position:absolute;z-index:8;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;box-shadow:0 0 10px #8fe3ff;pointer-events:none;animation:trail .35s linear forwards}@keyframes trail{to{transform:scale(.2);opacity:0}}
+.spark{position:absolute;z-index:9;pointer-events:none;font:700 1.3rem Fredoka,sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);animation:sp .9s forwards;transform:translate(-50%,-50%)}@keyframes sp{to{transform:translate(-50%,-150%);opacity:0}}
+.boing{position:absolute;z-index:9;pointer-events:none;font:700 1.4rem Fredoka,sans-serif;color:#d94f4f;background:#fff;border-radius:12px;padding:0 8px;transform:translate(-50%,-50%);animation:sp 1s forwards}
+.fshape{position:absolute;z-index:4;cursor:pointer;transform:translate(-50%,-50%);transition:transform .25s;touch-action:manipulation}
+.fshape:hover{transform:translate(-50%,-50%) scale(1.05)}.fshape.no{animation:fno .4s}@keyframes fno{25%{transform:translate(-58%,-50%)}75%{transform:translate(-42%,-50%)}}
+.fshape.ok{transform:translate(-50%,-50%) scale(1.15);filter:drop-shadow(0 0 8px #ffd84a) drop-shadow(0 0 6px #ffd84a)}
+.big{position:absolute;z-index:4;transform:translate(-50%,-50%)}
+.big .edge{cursor:pointer}.big .corner{cursor:pointer}
+.board{position:absolute;z-index:2;border-radius:20px;background:rgba(255,255,255,.55)}
+.slot{position:absolute;z-index:3;transform:translate(-50%,-50%);pointer-events:none}
+.pc{position:absolute;z-index:6;transform:translate(-50%,-50%);touch-action:none;transition:left .35s ease,top .35s ease;pointer-events:none}
+/* only the shape itself can be picked up, not the empty corners of its box (they would cover the pieces next to it) */
+.pc svg *{pointer-events:visiblePainted;cursor:grab}.pc.set svg *{pointer-events:none}
+.pc.held{transition:none;z-index:9;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}.pc.set{cursor:default;pointer-events:none}
+.pc.no{animation:fno .4s}
+.hand{position:absolute;font-size:2.3rem;z-index:11;pointer-events:none;animation:tap 1s ease-in-out infinite}@keyframes tap{50%{transform:translateY(10px)}}
+.cloud{position:absolute;z-index:0;pointer-events:none;background:#fff;border-radius:50px;opacity:.7}
+</style>
+</head><body>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261213a"></script><script src="g1kit.js?v=20261212a"></script><script src="voice/shape-ninja.js?v=1"></script>
+<script>
+(function(){
+  "use strict";
+  // Shape Ninja (Kindergarten, Unit 3: flat shapes). 6 rounds a level, 5 right opens the next; any level opened can be played again.
+  //   slice   shapes fly up: slice (swipe or tap) only the shapes asked for, turned or not, big or small, until enough are sliced
+  //   find    a picture of shapes: tap the one asked for
+  //   sides   one big shape: tap each side (or each corner) to light it, then say how many
+  //   bysides shapes fly up: slice only the shapes with that many sides (squares and rectangles both have four)
+  //   build   drag shapes into a picture (a house, a rocket, a tree, an ice cream) or make a new shape from two shapes
+  //   level 1 slice (circles, squares, triangles), level 2 find and slice (all five), level 3 sides and corners, slice by sides,
+  //   level 4 build, level 5 everything
+  // One language at a time; every sentence it says is in P (voice_games.py records them).
+  var $=function(id){ return document.getElementById(id); };
+  var Q=null, W=0, H=0, G={}, raf=0, drag=null, swipe=null;
+  var WORDS=["zero","one","two","three","four","five","six","seven","eight","nine","ten"];
+  var ZM=["零","一","两","三","四","五","六","七","八","九","十"];
+  var SH={circle:["circle","circles","圆形",0],square:["square","squares","正方形",4],triangle:["triangle","triangles","三角形",3],rectangle:["rectangle","rectangles","长方形",4],hexagon:["hexagon","hexagons","六边形",6]};
+  var TYPES=["circle","square","triangle","rectangle","hexagon"];
+  var FILL=["#ff7a8a","#ffb84a","#7cd67c","#6cc6ff","#b28cff","#ffd84a","#ff8fc8"];
+  var PIC={house:["house","房子"],rocket:["rocket","火箭"],tree:["tree","小树"],icecream:["ice cream","冰淇淋"]};
+  var K=G1Kit({
+    id:"shape-ninja", store:"shapeNinja.v1", title:["🥷 Shape Ninja","🥷 图形忍者"], name:"Shape Ninja", sub:["Flat Shapes Practice","平面图形"], lang:true,
+    score:["Rounds","轮"], goal:6, need:5, pause:2200,
+    colors:{bg:"#eef7ff",line:"#cfe3f5",accent:"#2f86c4",stage:"linear-gradient(180deg,#9fd8ff,#d9f1ff)"},
+    how:['<div>🔊 Listen! Tap the speaker to hear it again.</div><div>🗡️ Swipe or tap to slice only the shapes asked for.</div><div>🔍 Find the shape in the picture.</div><div>📐 Tap each side or corner, then say how many.</div><div>🏠 Drag the shapes to build a picture.</div>',
+         '<div>🔊 听一听，点 🔊 可以再听一遍。</div><div>🗡️ 用手指划一下或点一下，只切要求的图形。</div><div>🔍 在画里找图形。</div><div>📐 点亮每一条边或每一个角，再说出有几个。</div><div>🏠 把图形拖到对的位置，拼出一幅画。</div>'],
+    shop:[{id:"star",e:"⭐",p:5,x:"4%",y:"86%"},{id:"kite",e:"🪁",p:8,x:"92%",y:"20%"},{id:"sun",e:"☀️",p:12,x:"84%",y:"2%"},{id:"bal",e:"🎈",p:16,x:"64%",y:"2%"},{id:"rain",e:"🌈",p:22,x:"44%",y:"2%"},{id:"ufo",e:"🛸",p:28,x:"24%",y:"2%"},{id:"dragon",e:"🐉",p:36,x:"88%",y:"86%"},{id:"castle",e:"🏯",p:45,x:"14%",y:"86%"}],
+    shopName:["Ninja shop","忍者商店"], welcome:["🥷 Ready, little ninja?","🥷 小忍者，准备好了吗？"], hello:["Let's slice some shapes!","一起来切图形吧！"],
+    round:round, resize:function(){ if(Q&&!Q.fly) draw(); }
+  });
+  function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+  function an(w){ return /^[aeiou]/.test(w)?"an "+w:"a "+w; }
+  function nm(t,n){ return n===1?SH[t][0]:SH[t][1]; }
+
+  // ---------- everything the game says aloud, [English, Chinese] ----------
+  var FEAT={circle:["A circle is round. It has no sides and no corners.","圆形是圆圆的，没有边，也没有角。"],square:["A square has four sides, all the same length, and four corners.","正方形有四条一样长的边和四个角。"],
+    triangle:["A triangle has three sides and three corners.","三角形有三条边和三个角。"],rectangle:["A rectangle has four sides, two long and two short, and four corners.","长方形有四条边，两条长两条短，还有四个角。"],hexagon:["A hexagon has six sides and six corners.","六边形有六条边和六个角。"]};
+  var P={
+    slice:function(t,n){ return ["Slice "+WORDS[n]+" "+nm(t,n)+"! Swipe or tap them.","切"+ZM[n]+"个"+SH[t][2]+"！划一下或者点一下。"]; },
+    sliceSides:function(k,n){ return ["Slice "+WORDS[n]+" shapes with "+WORDS[k]+" sides!","切"+ZM[n]+"个有"+ZM[k]+"条边的图形！"]; },
+    wrong:function(g,t){ return ["That is "+an(SH[g][0])+". Look for "+SH[t][1]+".","那是"+SH[g][2]+"。找"+SH[t][2]+"。"]; },
+    wrongSides:function(g,k){ return [g==="circle"?"That is a circle. A circle has no sides.":"That is "+an(SH[g][0])+". It has "+WORDS[SH[g][3]]+" sides, not "+WORDS[k]+".",g==="circle"?"那是圆形。圆形没有边。":"那是"+SH[g][2]+"，它有"+ZM[SH[g][3]]+"条边，不是"+ZM[k]+"条。"]; },
+    sliced:function(t,n){ return ["You sliced "+WORDS[n]+" "+nm(t,n)+"!","你切了"+ZM[n]+"个"+SH[t][2]+"！"]; },
+    slicedSides:function(k,n){ return ["You sliced "+WORDS[n]+" shapes with "+WORDS[k]+" sides!","你切了"+ZM[n]+"个有"+ZM[k]+"条边的图形！"]; },
+    find:function(t){ return ["Tap the "+SH[t][0]+"!","点一下"+SH[t][2]+"！"]; },
+    findYes:function(t){ return ["Yes! That is "+an(SH[t][0])+".","对！这是"+SH[t][2]+"。"]; },
+    findNo:function(g,t){ var f=FEAT[t]; return ["That is "+an(SH[g][0])+". "+f[0],"那是"+SH[g][2]+"。"+f[1]]; },
+    sidesQ:function(c){ return c?["How many corners? Tap each corner, then tap the number.","有几个角？点每一个角，再点数字。"]:["How many sides? Tap each side, then tap the number.","有几条边？点每一条边，再点数字。"]; },
+    sidesA:function(t,c){ var k=SH[t][3]; return c?["Yes! "+cap(an(SH[t][0]))+" has "+WORDS[k]+" corners.","对！"+SH[t][2]+"有"+ZM[k]+"个角。"]:["Yes! "+cap(an(SH[t][0]))+" has "+WORDS[k]+" sides.","对！"+SH[t][2]+"有"+ZM[k]+"条边。"]; },
+    sidesShow:function(t,c){ var k=SH[t][3]; return c?[cap(an(SH[t][0]))+" has "+WORDS[k]+" corners.",SH[t][2]+"有"+ZM[k]+"个角。"]:[cap(an(SH[t][0]))+" has "+WORDS[k]+" sides.",SH[t][2]+"有"+ZM[k]+"条边。"]; },
+    tapAll:function(c){ return c?["Tap every corner first. Each one lights up.","先把每个角都点一下，点过的会亮起来。"]:["Tap every side first. Each one lights up.","先把每条边都点一下，点过的会亮起来。"]; },
+    countAgain:function(){ return ["Count the lit ones again, one by one.","把亮起来的再数一遍，一个一个数。"]; },
+    build:function(p){ return ["Build "+an(PIC[p][0])+"! Drag each shape to its place.","拼一个"+PIC[p][1]+"！把每个图形拖到它的位置。"]; },
+    built:function(p){ return ["You built "+an(PIC[p][0])+"!","你拼好了一个"+PIC[p][1]+"！"]; },
+    make:function(t,parts){ return ["Make "+an(SH[t][0])+" with two "+SH[parts][1]+"!","用两个"+SH[parts][2]+"拼一个"+SH[t][2]+"！"]; },
+    made:function(t,parts){ return ["Two "+SH[parts][1]+" make "+an(SH[t][0])+"!","两个"+SH[parts][2]+"拼成了一个"+SH[t][2]+"！"]; },
+    notFit:function(){ return ["That shape does not fit there. Look at the shape of the place.","这个图形放不进去。看看那个位置是什么形状。"]; }
+  };
+  var MOOD={sliced:"happy",slicedSides:"happy",findYes:"happy",sidesA:"happy",built:"happy",made:"happy",wrong:"kind",wrongSides:"kind",findNo:"kind",sidesShow:"kind",tapAll:"kind",countAgain:"kind",notFit:"kind"};
+  Object.keys(P).forEach(function(k){ var f=P[k]; P[k]=function(){ var r=f.apply(null,arguments); r[2]=MOOD[k]||"say"; return r; }; });
+  K.phrases(function(){
+    var o=[], n;
+    o.push(P.countAgain(),P.notFit(),P.make("square","triangle"),P.made("square","triangle"),P.make("rectangle","square"),P.made("rectangle","square"));
+    [true,false].forEach(function(c){ o.push(P.sidesQ(c),P.tapAll(c)); });
+    TYPES.forEach(function(t){ o.push(P.find(t),P.findYes(t)); for(n=2;n<=6;n++) o.push(P.slice(t,n),P.sliced(t,n));
+      TYPES.forEach(function(g){ if(g!==t){ o.push(P.wrong(g,t),P.findNo(g,t)); } });
+      if(t!=="circle"){ o.push(P.sidesA(t,true),P.sidesA(t,false),P.sidesShow(t,true),P.sidesShow(t,false)); } });
+    [3,4,6].forEach(function(k){ for(n=2;n<=6;n++) o.push(P.sliceSides(k,n),P.slicedSides(k,n)); TYPES.forEach(function(g){ if(SH[g][3]!==k) o.push(P.wrongSides(g,k)); }); });
+    Object.keys(PIC).forEach(function(p){ o.push(P.build(p),P.built(p)); });
+    return o;
+  });
+  function say2(task,pr,bub){ K.task([task,pr[1]],pr[0],pr[1]); if(bub) K.say(bub); }
+
+  // ---------- drawing shapes ----------
+  // the corners of a shape w by h, turned rot degrees, around (0,0); "rtri" is a right triangle with its square corner at o (0..3)
+  function poly(t,w,h,rot,o){
+    var p;
+    if(t==="square"||t==="rectangle") p=[[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]];
+    else if(t==="triangle") p=[[0,-h/2],[w/2,h/2],[-w/2,h/2]];
+    else if(t==="rtri"){ var c=[[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]]; p=[c[(o+3)%4],c[o],c[(o+1)%4]]; }
+    else if(t==="hexagon"){ p=[]; for(var i=0;i<6;i++){ var a=i*Math.PI/3; p.push([Math.cos(a)*w/2,Math.sin(a)*h/2]); } }
+    else return null;
+    var r=(rot||0)*Math.PI/180, cs=Math.cos(r), sn=Math.sin(r);
+    return p.map(function(q){ return [q[0]*cs-q[1]*sn,q[0]*sn+q[1]*cs]; });
+  }
+  function shapeSvg(t,w,h,rot,fill,o,extra){
+    var m=Math.max(w,h)*.75+6, pts=poly(t,w,h,rot,o), body;
+    if(t==="circle") body='<circle cx="0" cy="0" r="'+w/2+'" fill="'+fill+'" stroke="#2b2a3f" stroke-width="3"/>';
+    else body='<polygon points="'+pts.map(function(q){ return q[0].toFixed(1)+","+q[1].toFixed(1); }).join(" ")+'" fill="'+fill+'" stroke="#2b2a3f" stroke-width="3" stroke-linejoin="round"/>';
+    return '<svg viewBox="'+(-m)+' '+(-m)+' '+2*m+' '+2*m+'" aria-hidden="true">'+body+(extra||"")+'</svg>';
+  }
+  function kindOf(t){ return t==="rtri"?"triangle":t; }
+  // a random look for a shape of type t (turned, big or small, any colour)
+  function look(t,s){
+    var w=s, h=s, rot=K.rnd(4)*15*(Math.random()<.5?-1:1);
+    if(t==="rectangle"){ w=s*(1.25+Math.random()*.35); h=w/(1.6+Math.random()*.7); }
+    if(t==="triangle"){ h=s*(.75+Math.random()*.25); w=s*(.8+Math.random()*.35); if(Math.random()<.3){ t="rtri"; } }
+    if(t==="square"&&Math.random()<.3) rot=45;
+    var k=.75+Math.random()*.4; return {t:t,w:w*k,h:h*k,rot:rot,fill:FILL[K.rnd(FILL.length)],o:K.rnd(4)};
+  }
+
+  // ---------- the layout and drawing ----------
+  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.wide=W/H>1.15; G.top=Math.max(70,H*.15); G.s=Math.max(56,Math.min(110,W*.16,H*.16)); }
+  function draw(){
+    geom(); var h="";
+    h+='<div class="cloud" style="left:8%;top:20%;width:90px;height:30px"></div><div class="cloud" style="left:70%;top:32%;width:120px;height:36px"></div>';
+    if(Q.k==="find"){
+      Q.items.forEach(function(it,i){ var x=it.fx*W, y=G.top+it.fy*(H*.95-G.top);
+        h+='<div class="fshape'+(Q.okI===i?" ok":"")+'" data-f="'+i+'" style="left:'+x+'px;top:'+y+'px;width:'+it.w*1.5+'px;height:'+it.w*1.5+'px">'+shapeSvg(it.t,it.w,it.h,it.rot,it.fill,it.o)+'</div>'; });
+    }
+    if(Q.k==="sides"){
+      var s=Math.min(W*.62,H*.62), t=Q.t, w=s, hh=t==="rectangle"?s*.6:t==="triangle"?s*.9:s, pts=poly(t,w,hh,Q.rot,0), m=Math.max(w,hh)*.75+6, ex="";
+      pts.forEach(function(p,i){ var q=pts[(i+1)%pts.length], lit=Q.lit[i];
+        if(!Q.c) ex+='<line class="edge" data-e="'+i+'" x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+(lit?"#ffb000":"rgba(0,0,0,0)")+'" stroke-width="'+(lit?14:26)+'" stroke-linecap="round"/>';
+        else ex+='<circle class="corner" data-e="'+i+'" cx="'+p[0]+'" cy="'+p[1]+'" r="'+(lit?13:16)+'" fill="'+(lit?"#ffb000":"#fff")+'" stroke="#2b2a3f" stroke-width="3"/>'; });
+      h+='<div class="big" style="left:'+W/2+'px;top:'+(G.top+(H*.97-G.top)/2)+'px;width:'+2*m+'px;height:'+2*m+'px">'+shapeSvg(t,w,hh,Q.rot,Q.fill,0,ex)+'</div>';
+    }
+    if(Q.k==="build"){
+      var bw=G.wide?Math.min(W*.5,H*.8):Math.min(W*.86,H*.58), bx=G.wide?W*.06:W*.07, by=G.top+4, u=bw/12;
+      G.board={x:bx,y:by,u:u};
+      h+='<div class="board" style="left:'+bx+'px;top:'+by+'px;width:'+bw+'px;height:'+bw+'px"></div>';
+      Q.parts.forEach(function(pt){ var cx=bx+pt.cx*u, cy=by+pt.cy*u;
+        var ssz=Math.max(pt.w,pt.h)*u*1.5; h+='<div class="slot" style="left:'+cx+'px;top:'+cy+'px;width:'+ssz+'px;height:'+ssz+'px;z-index:'+(pt.set?2:3)+'">'+shapeSvg(pt.t,pt.w*u,pt.h*u,pt.rot,"rgba(255,255,255,.85)",pt.o).replace('stroke="#2b2a3f"','stroke="#7a8aa3"')+'</div>'; });
+      Q.pieces.forEach(function(pc,i){ var pt=Q.parts[pc.part], x,y;
+        if(pc.set){ x=bx+pt.cx*u; y=by+pt.cy*u; } else { var tr=tray(i); x=tr[0]; y=tr[1]; }
+        var sz=Math.max(pt.w,pt.h)*u*1.5;
+        h+='<div class="pc'+(pc.set?" set":"")+'" data-p="'+i+'" style="left:'+x+'px;top:'+y+'px;width:'+sz+'px;height:'+sz+'px">'+shapeSvg(pt.t,pt.w*u,pt.h*u,pt.rot,pc.fill,pt.o)+'</div>'; });
+    }
+    h+='<div id="fly"></div>';
+    $("scene").innerHTML=h;
+  }
+  // where the loose pieces wait: beside the board on a wide screen, under it on a narrow one
+  function tray(i){
+    var n=Q.pieces.length, b=G.board, bw=b.u*12;
+    if(G.wide){ var cols=n>3?2:1, rows=Math.ceil(n/cols), cw=(W*.94-(b.x+bw+20))/cols, rh=(H*.95-G.top)/rows; return [b.x+bw+20+cw*((Q.order[i]%cols)+.5), G.top+rh*(Math.floor(Q.order[i]/cols)+.5)]; }
+    var cw2=W*.9/n; return [W*.05+cw2*(Q.order[i]+.5), b.y+bw+(H-(b.y+bw))/2];
+  }
+
+  // ---------- a round ----------
+  function round(){
+    var L=K.L, easy=K.easy(), hard=K.hard(), kinds=L===1?["slice"]:L===2?["find","slice","find"]:L===3?["sides","sides","bysides"]:L===4?["build"]:["slice","find","sides","bysides","build"];
+    var k=kinds[K.rnd(kinds.length)], tut=K.D.tut&&K.D.n===1;
+    if(window.__ninjaOnly) k=window.__ninjaOnly;
+    stop(); geom(); Q={k:k,tries:0};
+    var pool=L===1?["circle","square","triangle"]:TYPES;
+    if(k==="slice"||k==="bysides"){
+      Q.fly=[]; Q.cut=0; Q.need=tut?2:easy?2+K.rnd(2):hard?4+K.rnd(3):3+K.rnd(2); Q.clock=0; Q.next=.4; Q.live=true; Q.speed=tut?.75:easy?.85:hard?1.15:1;
+      if(k==="slice"){ Q.t=pool[K.rnd(pool.length)]; Q.pool=pool; var pr=P.slice(Q.t,Q.need); say2('Slice <b>'+Q.need+'</b> '+nm(Q.t,Q.need)+'!',pr,["Swipe through them!","划过去！"]); }
+      else { Q.sides=[3,4,6][K.rnd(3)]; Q.pool=TYPES; say2('Slice <b>'+Q.need+'</b> with <b>'+Q.sides+'</b> sides!',P.sliceSides(Q.sides,Q.need),["Count the sides!","数一数边！"]); }
+      draw(); Q.last=0; raf=requestAnimationFrame(loop); if(tut) K.later(tutHand,1600); return;
+    }
+    if(k==="find"){
+      var n=easy?3:hard?6:4+K.rnd(2), types=K.shuffle(pool.slice()); while(types.length<n) types.push(pool[K.rnd(pool.length)]);
+      Q.t=types[0]; types=types.slice(0,n); var others=types.slice(1).filter(function(x){ return x!==Q.t; }); types=[Q.t].concat(others.length?others:[pool[(pool.indexOf(Q.t)+1)%pool.length]]);
+      types=K.shuffle(types); var cols=G.wide?Math.min(types.length,4):Math.min(types.length,3), rows=Math.ceil(types.length/cols);
+      Q.items=types.map(function(t,i){ var lk=look(t,G.s*(G.wide?1.1:1)); lk.fx=(i%cols+.5)/cols*.9+.05+(Math.random()-.5)*.06; lk.fy=(Math.floor(i/cols)+.5)/rows; return lk; });
+      say2('Tap the <b>'+SH[Q.t][0]+'</b>!',P.find(Q.t),["Look carefully!","仔细看！"]);
+    } else if(k==="sides"){
+      var t2=["triangle","square","rectangle","hexagon"][K.rnd(4)]; if(easy&&t2==="hexagon") t2="triangle";
+      Q.t=t2; Q.c=Math.random()<.4; Q.rot=t2==="square"&&Math.random()<.3?45:K.rnd(3)*10-10; Q.fill=FILL[K.rnd(FILL.length)]; Q.lit=[]; Q.n=SH[t2][3];
+      say2(Q.c?'How many <b>corners</b>?':'How many <b>sides</b>?',P.sidesQ(Q.c),Q.c?["Tap each corner!","点每一个角！"]:["Tap each side!","点每一条边！"]);
+      K.nums(8,function(v,b){ if(K.busy) return;
+        if(Q.lit.filter(Boolean).length<Q.n){ K.tell(P.tapAll(Q.c)); return; }
+        if(v===Q.n) return good(Q.n+"",P.sidesA(Q.t,Q.c));
+        Q.tries++; K.bad(b); K.tone([200,150],.12,"sawtooth");
+        if(Q.tries>=2){ K.busy=true; var ps=P.sidesShow(Q.t,Q.c); K.task('<span class="eqbig">'+Q.n+'</span>',ps[0],ps[1]); K.later(function(){ K.done(false); },2000); return; }
+        K.tell(P.countAgain()); });
+    } else {
+      var make=!easy&&Math.random()<.35;
+      if(make){ var sq=Math.random()<.5;
+        Q.make=sq?["square","triangle"]:["rectangle","square"];
+        Q.parts=sq?[{t:"rtri",cx:6,cy:6,w:7,h:7,rot:0,o:3},{t:"rtri",cx:6,cy:6,w:7,h:7,rot:0,o:1}]:[{t:"square",cx:4,cy:6,w:4,h:4,rot:0},{t:"square",cx:8,cy:6,w:4,h:4,rot:0}];
+        say2(sq?'Make a <b>square</b> with two triangles!':'Make a <b>rectangle</b> with two squares!',P.make(Q.make[0],Q.make[1]),["Drag the shapes!","拖动图形！"]); }
+      else { var pics=Object.keys(PIC); Q.pic=pics[K.rnd(pics.length)];
+        Q.parts={house:[{t:"triangle",cx:6,cy:3.6,w:8,h:4,rot:0},{t:"square",cx:6,cy:8,w:5.4,h:5.4,rot:0}],
+          rocket:[{t:"triangle",cx:6,cy:2.2,w:3.4,h:3,rot:0},{t:"rectangle",cx:6,cy:6.2,w:3.4,h:5.4,rot:0},{t:"triangle",cx:3.3,cy:8.1,w:2,h:1.8,rot:0},{t:"triangle",cx:8.7,cy:8.1,w:2,h:1.8,rot:0},{t:"circle",cx:6,cy:5.4,w:1.9,h:1.9,rot:0}],
+          tree:[{t:"triangle",cx:6,cy:4.3,w:8,h:6,rot:0},{t:"rectangle",cx:6,cy:9.3,w:1.8,h:3.6,rot:0},{t:"circle",cx:1.9,cy:1.9,w:2.4,h:2.4,rot:0}],
+          icecream:[{t:"circle",cx:6,cy:3.6,w:5,h:5,rot:0},{t:"triangle",cx:6,cy:8.3,w:4.6,h:5,rot:180}]}[Q.pic];
+        say2('Build '+an(PIC[Q.pic][0])+'!',P.build(Q.pic),["Drag each shape to its place!","把图形拖到它的位置！"]); }
+      Q.pieces=Q.parts.map(function(p,i){ return {part:i,fill:FILL[(i*3+K.rnd(2))%FILL.length],set:false}; });
+      Q.order=K.shuffle(Q.pieces.map(function(p,i){ return i; }));
+    }
+    draw();
+    if(tut) K.later(tutHand,700);
+  }
+
+  // ---------- flying shapes ----------
+  function stop(){ if(raf) cancelAnimationFrame(raf); raf=0; }
+  function isTarget(t){ var kt=kindOf(t); return Q.k==="slice"?kt===Q.t:SH[kt][3]===Q.sides; }
+  function spawn(){
+    var targets=Q.fly.filter(function(f){ return !f.dead&&isTarget(f.lk.t); }).length, want=Q.need-Q.cut;
+    var t; if(targets<Math.min(2,want)&&Math.random()<.7) t=Q.k==="slice"?Q.t:(Q.sides===3?"triangle":Q.sides===6?"hexagon":(Math.random()<.5?"square":"rectangle"));
+    else t=Q.pool[K.rnd(Q.pool.length)];
+    var lk=look(t,G.s), up=H*(.55+Math.random()*.2), T=1.35/Q.speed*(window.__ninjaSlow||1), g=2*up/(T*T);
+    var x=W*(.15+Math.random()*.7), f={lk:lk,x:x,y:H+G.s*.6,vx:(W/2-x)/(2*T)*(.4+Math.random()*.6),vy:-g*T,g:g,rot:lk.rot,vr:(Math.random()-.5)*90,r:Math.max(lk.w,lk.h)*.5};
+    var el=document.createElement("div"); el.className="sh"; var sz=Math.max(lk.w,lk.h)*1.5; el.style.width=sz+"px"; el.style.height=sz+"px"; f.sz=sz;
+    el.innerHTML=shapeSvg(lk.t,lk.w,lk.h,0,lk.fill,lk.o); f.el=el; $("fly").appendChild(el); Q.fly.push(f); place(f);
+  }
+  function place(f){ f.el.style.left=(f.x-f.sz/2)+"px"; f.el.style.top=(f.y-f.sz/2)+"px"; f.el.style.transform="rotate("+f.rot+"deg)"; }
+  function loop(now){
+    raf=0; if(!Q||!Q.live) return;
+    var dt=Q.last?Math.min(.05,(now-Q.last)/1000):0; Q.last=now; Q.clock+=dt;
+    if(Q.cut<Q.need&&Q.clock>=Q.next){ spawn(); Q.next=Q.clock+(1.05+Math.random()*.5)/Q.speed; }
+    Q.fly.forEach(function(f){ if(f.dead) return; f.vy+=f.g*dt; f.x+=f.vx*dt; f.y+=f.vy*dt; f.rot+=f.vr*dt; if(f.y>H+f.sz&&f.vy>0){ f.dead=true; f.el.remove(); } else place(f); });
+    Q.fly=Q.fly.filter(function(f){ return !f.dead; });
+    if(window.__ninjaAuto){ var tg=null; Q.fly.forEach(function(f){ if(!tg&&isTarget(f.lk.t)&&f.y<H*.75&&f.y>G.top) tg=f; }); if(tg) cut(tg); }
+    if(Q.cut>=Q.need&&!Q.fly.length){ Q.live=false; var pr=Q.k==="slice"?P.sliced(Q.t,Q.need):P.slicedSides(Q.sides,Q.need); return good(Q.need+" ✔",pr); }
+    raf=requestAnimationFrame(loop);
+  }
+  function cut(f){
+    if(f.dead) return; var hd=$("hand"); if(hd) hd.remove();
+    var kt=kindOf(f.lk.t);
+    if(isTarget(f.lk.t)&&Q.cut<Q.need){
+      f.dead=true; f.el.remove(); Q.cut++; K.tone([700+Q.cut*80,1050+Q.cut*80],.06); halves(f);
+      spark(f.x,f.y,Q.cut+""); return; }
+    if(isTarget(f.lk.t)) return;
+    // a wrong shape: it bounces off and the ninja is told what it was
+    if(f.hit) return; f.hit=true; f.vy=Math.min(f.vy,-f.g*.25); f.vx*=-1; Q.tries++;
+    K.tone([200,150],.12,"sawtooth"); var b=document.createElement("div"); b.className="boing"; b.textContent=K.LT(["Boing!","咚！"]); b.style.left=f.x+"px"; b.style.top=f.y+"px"; $("fly").appendChild(b); setTimeout(function(){ b.remove(); },1000);
+    K.tell(Q.k==="slice"?P.wrong(kt,Q.t):P.wrongSides(kt,Q.sides));
+  }
+  function halves(f){
+    ["l","r"].forEach(function(s){ var e=document.createElement("div"); e.className="half "+s; e.style.cssText="left:"+(f.x-f.sz/2)+"px;top:"+(f.y-f.sz/2)+"px;width:"+f.sz+"px;height:"+f.sz+"px;--dx:"+(s==="l"?-60:60)+"px;--dr:"+(s==="l"?-50:50)+"deg";
+      e.innerHTML='<div style="width:100%;height:100%;transform:rotate('+f.rot+'deg)">'+shapeSvg(f.lk.t,f.lk.w,f.lk.h,0,f.lk.fill,f.lk.o)+'</div>'; $("fly").appendChild(e); setTimeout(function(){ e.remove(); },950); });
+  }
+  function spark(x,y,t){ var s=document.createElement("div"); s.className="spark"; s.textContent=t; s.style.left=x+"px"; s.style.top=y+"px"; $("fly").appendChild(s); setTimeout(function(){ s.remove(); },900); }
+  // a swipe: every flying shape the finger passes through is cut
+  function hitAlong(x0,y0,x1,y1){
+    Q.fly.slice().forEach(function(f){ if(f.dead) return; var dx=x1-x0, dy=y1-y0, L2=dx*dx+dy*dy, t=L2?Math.max(0,Math.min(1,((f.x-x0)*dx+(f.y-y0)*dy)/L2)):0, px=x0+t*dx-f.x, py=y0+t*dy-f.y;
+      if(px*px+py*py<f.r*f.r*.8) cut(f); });
+  }
+  function pt(e){ var r=$("stage").getBoundingClientRect(), z=W/r.width; return [(e.clientX-r.left)*z,(e.clientY-r.top)*z]; }
+  function trail(x,y){ var d=document.createElement("div"); d.className="trail"; d.style.left=x+"px"; d.style.top=y+"px"; var fl=$("fly"); if(fl){ fl.appendChild(d); setTimeout(function(){ d.remove(); },360); } }
+
+  // ---------- touch ----------
+  $("stage").addEventListener("pointerdown",function(e){
+    if(!Q||K.busy) return; var p=pt(e), t=e.target;
+    if(Q.live){ swipe=p; trail(p[0],p[1]); hitAlong(p[0],p[1],p[0],p[1]); try{ $("stage").setPointerCapture(e.pointerId); }catch(x){} return; }
+    var f=t.closest?t.closest(".fshape"):null, ed=t.closest?t.closest(".edge,.corner"):null, pc=t.closest?t.closest(".pc"):null;
+    if(Q.k==="find"&&f) return pickFind(+f.getAttribute("data-f"),f);
+    if(Q.k==="sides"&&ed){ var i=+ed.getAttribute("data-e"); if(!Q.lit[i]){ Q.lit[i]=true; K.tone([520+Q.lit.filter(Boolean).length*70],.06); draw(); var hd=$("hand"); if(hd) hd.remove(); } return; }
+    if(Q.k==="build"&&pc&&!Q.pieces[+pc.getAttribute("data-p")].set){ var r=pc.getBoundingClientRect(), sr=$("stage").getBoundingClientRect(), z=W/sr.width;
+      drag={i:+pc.getAttribute("data-p"),el:pc,ox:p[0]-(r.left-sr.left+r.width/2)*z,oy:p[1]-(r.top-sr.top+r.height/2)*z}; pc.classList.add("held"); try{ pc.setPointerCapture(e.pointerId); }catch(x){} var hd2=$("hand"); if(hd2) hd2.remove(); e.preventDefault(); }
+  });
+  $("stage").addEventListener("pointermove",function(e){
+    if(swipe&&Q&&Q.live){ var p=pt(e); hitAlong(swipe[0],swipe[1],p[0],p[1]); trail(p[0],p[1]); swipe=p; return; }
+    if(drag){ var q=pt(e); drag.el.style.left=(q[0]-drag.ox)+"px"; drag.el.style.top=(q[1]-drag.oy)+"px"; }
+  });
+  function up(e){
+    swipe=null; if(!drag) return; var d=drag; drag=null; d.el.classList.remove("held");
+    var p=pt(e), x=p[0]-d.ox, y=p[1]-d.oy, pc=Q.pieces[d.i], b=G.board, best=-1, bd=1e9;
+    // the nearest empty place this piece fits (the same shape, size and turn); it has to be close
+    var mine=Q.parts[pc.part];
+    Q.parts.forEach(function(pt2,j){ var taken=Q.pieces.some(function(o){ return o.set&&o.part===j; }); if(taken||!same(pt2,mine)) return; var dx=b.x+pt2.cx*b.u-x, dy=b.y+pt2.cy*b.u-y, dd=dx*dx+dy*dy; if(dd<bd){ bd=dd; best=j; } });
+    if(best>=0&&Math.sqrt(bd)<b.u*2.6){ pc.part=best; pc.set=true; K.tone([660,880],.07); draw();
+      if(Q.pieces.every(function(o){ return o.set; })) K.later(function(){ good(Q.make?"✔":"🏆",Q.make?P.made(Q.make[0],Q.make[1]):P.built(Q.pic)); },350);
+      return; }
+    var onBoard=x>b.x&&x<b.x+b.u*12&&y>b.y&&y<b.y+b.u*12;
+    draw(); if(onBoard){ Q.tries++; K.tone([200,150],.12,"sawtooth"); var el=document.querySelector('.pc[data-p="'+d.i+'"]'); if(el){ el.classList.add("no"); } K.tell(P.notFit()); }
+  }
+  // two places take the same piece when they are the same shape at the same size and turn
+  function same(a,b){ return a.t===b.t&&Math.abs(a.w-b.w)<.01&&Math.abs(a.h-b.h)<.01&&(a.rot||0)===(b.rot||0)&&(a.o||0)===(b.o||0); }
+  $("stage").addEventListener("pointerup",up); $("stage").addEventListener("pointercancel",up);
+
+  function pickFind(i,el){
+    var it=Q.items[i], kt=kindOf(it.t);
+    if(kt===Q.t){ Q.okI=i; draw(); return good(K.LT([SH[Q.t][0],SH[Q.t][2]]),P.findYes(Q.t)); }
+    Q.tries++; el.classList.remove("no"); void el.offsetWidth; el.classList.add("no"); K.tone([200,150],.12,"sawtooth");
+    if(Q.tries>=2){ K.busy=true; Q.okI=Q.items.findIndex?Q.items.findIndex(function(x){ return kindOf(x.t)===Q.t; }):0; draw(); var py=P.findYes(Q.t); K.task(K.LT([SH[Q.t][0],SH[Q.t][2]]),py[0],py[1]); K.later(function(){ K.done(false); },2000); return; }
+    K.tell(P.findNo(kt,Q.t));
+  }
+  function good(eq,pr){
+    stop(); K.hideAll(); K.task('<span class="eqbig">'+eq+'</span>',pr[0],pr[1]);
+    K.say([["Ninja power!","忍者真厉害！"],["Yes!","对啦！"],["Super!","太棒了！"]][K.rnd(3)]);
+    K.done(true,Q.tries);
+  }
+  function tutHand(){
+    var el=Q.live?(Q.fly.filter(function(f){ return isTarget(f.lk.t); })[0]||{}).el:document.querySelector(Q.k==="build"?".pc":Q.k==="sides"?".big":".fshape");
+    if(!el) return; var r=el.getBoundingClientRect(), sr=$("stage").getBoundingClientRect(), z=W/sr.width;
+    $("scene").insertAdjacentHTML("beforeend",'<div class="hand" id="hand" style="left:'+((r.left-sr.left)*z+r.width*z*.3)+'px;top:'+((r.top-sr.top)*z+r.height*z*.5)+'px">👆</div>');
+    if(Q.live) K.later(function(){ var hd=$("hand"); if(hd) hd.remove(); },1800);
+  }
+  window.__ninja={q:function(){ return Q; },K:K,cut:function(f){ cut(f); }};
+  K.start();
+})();
+</script>
+</body></html>
