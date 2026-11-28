@@ -454,7 +454,7 @@ Grades K–6 · Read-aloud stories
 <div class="petbar"><div class="fd" id="petName"></div><div class="tummy"><div class="trow"><span>Tummy</span><span id="hungerTxt"></span></div><div class="bar"><i id="hungerBar"></i></div></div></div>
 </div>
 <div class="card shopcard">
-<div class="shoprow"><div class="tabs" id="shopTabs"><button data-tab="food">Snacks 零食</button><button data-tab="dress">Dress-up 服饰</button><button data-tab="toys">Toys 玩具</button><button data-tab="home">Home 家</button><button data-tab="badges">Badges 徽章</button></div><div class="stars" id="starBal"></div></div>
+<div class="shoprow"><div class="tabs" id="shopTabs"><button data-tab="food">Snacks 零食</button><button data-tab="dress">Dress-up 服饰</button><button data-tab="toys">Toys 玩具</button><button data-tab="home">Home 家</button><button data-tab="badges">Badges 徽章</button><button data-tab="eggs">Eggs 蛋</button></div><div class="stars" id="starBal"></div></div>
 <div id="shopPanel" style="display:none"><div class="shophead"><div id="shopNote"></div><button id="shopClose" type="button" aria-label="Close the shop 关闭商店">&times;</button></div><div class="foods" id="foods"></div></div>
 <div class="demo"><div class="row"><button id="dBack">Choose another pet 换一只宠物</button><button data-rules>How do stars work? 怎么赚星星？</button></div></div>
 </div>
@@ -530,7 +530,7 @@ var SHELF={},ALL=[];
 <script src="motion-guard.js?v=20261015a"></script><script src="pet-art.js?v=20261015b"></script><script src="subject-outfits.js?v=20261113a"></script><script src="pet-rig.js?v=20261015e"></script>
 <script src="pet-fest.js?v=20261015c"></script>
 <script src="pet-sound.js?v=20261014c"></script>
-<script src="badges.js?v=20261022a"></script><script src="game-progress.js?v=20261127a"></script><script src="daily-goals.js?v=20261127a"></script><script src="weekly-themes-data.js?v=20261113a"></script><script src="weekly-themes.js?v=20261113a"></script><script src="next-book.js?v=20261114a"></script><script src="reading-buddy.js?v=20261126a"></script><script src="sightwords-prizes.js?v=20261104a"></script><script src="game-prizes.js?v=20261128c"></script>
+<script src="badges.js?v=20261022a"></script><script src="game-progress.js?v=20261127a"></script><script src="daily-goals.js?v=20261127a"></script><script src="weekly-themes-data.js?v=20261113a"></script><script src="weekly-themes.js?v=20261113a"></script><script src="next-book.js?v=20261114a"></script><script src="reading-buddy.js?v=20261128a"></script><script src="sightwords-prizes.js?v=20261104a"></script><script src="game-prizes.js?v=20261128c"></script><script src="egg-prizes.js?v=20261128a"></script><script src="math-game/critters.js?v=20261128e"></script><script src="book-eggs.js?v=20261128a"></script>
 <script src="sightwords-data.js?v=20261022a"></script><script src="sightwords-data2.js?v=20261014a"></script><script src="sightwords-data3.js?v=20261016a"></script><script src="sightwords-data4.js?v=20261017a"></script><script src="sightwords-data5.js?v=20261018a"></script><script src="sightwords-data6.js?v=20261019a"></script><script src="sightwords-data7.js?v=20261020a"></script><script src="sightwords-data8.js?v=20261022a"></script>
 <script>
 /* The sight-words code (about 1.2 MB: the pictures, the games, the monsters) is fetched once the page is up, so the book pages open at once;
@@ -630,7 +630,7 @@ $('adoptBtn').onclick=function(e){st.type=sel;st.name=$('nameIn').value.trim();s
 /* home */
 function mood(){return st.hunger>=50?'happy':'sleepy';}
 function say(t){$('bubble').textContent=t;PetLife.say(t);}
-function render(){save();renderHomePet();PetLife.render();$('petName').textContent=st.name;var h=Math.max(0,Math.min(100,st.hunger));
+function render(){save();renderHomePet();PetLife.render();if(window.BookEggs)setTimeout(BookEggs.place,0);$('petName').textContent=st.name;var h=Math.max(0,Math.min(100,st.hunger));
  $('hungerBar').style.width=h+'%';$('hungerBar').style.background=h>=50?'#35B779':(h>=25?'#FFC93C':'#FF6B4A');
  $('hungerTxt').textContent=h>=80?'Full!':h>=50?'Happy':h>=25?'Hungry':'Very hungry';
  $('starBal').innerHTML=starSvg+st.stars;
@@ -656,7 +656,7 @@ function homeBubble(t){var b=$('heroBubble');if(!b)return;b.textContent=t;}
 function renderHomePet(){
  var has=ART_OK&&!!st.type,m=mood(),svg=has?petSvg(st.type,m==='happy'?'happy':'hungry',st.eq,'icon','width:100%;height:100%'):EGG;
  var pi=$('petBtnIcon');if(pi){pi.innerHTML=svg;pi.firstChild.style.cssText='width:100%;height:100%;overflow:'+(has?'hidden':'visible');}
- var fa0=FEST.active(),t=$('petBtnText');if(t)t.innerHTML=has?st.name+(fa0.length?'<span style="display:block;font-weight:800;font-size:13px;color:#D9531E">'+fa0[0].name+' '+fa0[0].cn+'!</span>':(m==='sleepy'?' misses you<span class="hb-s">想你了</span>':'<span class="hb-s">我的宠物</span>')):'Adopt a pet<span class="hb-s">领养宠物</span>';
+ var fa0=FEST.active(),t=$('petBtnText');if(t)t.innerHTML=has?st.name+(fa0.length?'<span style="display:block;font-weight:800;font-size:13px;color:#D9531E">'+fa0[0].name+' '+fa0[0].cn+'!</span>':(m==='sleepy'?' misses you<span class="hb-s">想你了</span>':'<span class="hb-s">我的宠物</span>')):'Adopt a pet<span class="hb-s">领养宠物</span>';if(t&&window.BookEggs)t.innerHTML+=BookEggs.badgeHtml();
  var sc=$('petStars');if(sc){sc.style.display=has?'inline-flex':'none';sc.innerHTML=starSvgH.replace('width="26" height="26"','width="20" height="20"')+'<span id="starNum">'+st.stars+'</span>';}
 }
 function showAdopt(){PetLife.stop();$('petHome').style.display='none';$('adopt').style.display='block';sel=null;$('nameIn').value='';renderPicks(true);renderSetup();}
@@ -818,14 +818,18 @@ function prizeCard(id){var it=ITEMS[id],P=SWPrizes.get(id),un=SWPrizes.unlocked(
 /* prizes of the math practice games: locked until won in the game, then worn like any other accessory */
 function gamePrizeCard(id){var it=ITEMS[id],P=GamePrizes.get(id),un=GamePrizes.won(id),on=st.eq[it.slot]===id;
  return shopCard('data-id="'+id+'"',thumb(id),it.name,it.cn,un?(on?'<span class="st" style="color:#2E6B43">Wearing ✓</span>':'<span class="st">Unlocked 已解锁</span>'):'<span class="st" style="color:#6A48E8">Potion Lab: 💎 '+P.price+'</span>',on,!un);}
+/* book-egg treasures: locked until hatched from an egg (book-eggs.js), then worn like any other accessory */
+function eggPrizeCard(id){var it=ITEMS[id],un=EggPrizes.owned(id),on=st.eq[it.slot]===id;
+ return shopCard('data-id="'+id+'"',thumb(id),it.name,it.cn,un?(on?'<span class="st" style="color:#2E6B43">Wearing ✓</span>':'<span class="st">Unlocked 已解锁</span>'):'<span class="st" style="color:#6A48E8">🥚 From a book egg</span>',on,!un);}
 function festDecoCard(id){var d=FEST.deco(id),own=have(id),on=(st.home.fest||[]).indexOf(id)>=0;
  return shopCard('data-fdeco="'+id+'"','<svg viewBox="0 0 60 60" aria-hidden="true">'+softSvg(d.icon)+'</svg>',d.name,d.cn,priceTag(own,on,d.price,'In the home','Owned · tap to place'),on,!own&&st.stars<d.price);}
 function renderShop(){
  Array.prototype.forEach.call(document.querySelectorAll('#shopTabs button'),function(b){b.classList.toggle('on',b.dataset.tab===st.tab);b.setAttribute('aria-expanded',b.dataset.tab===st.tab?'true':'false');b.onclick=function(){var was=st.tab;st.tab=(was===b.dataset.tab)?null:b.dataset.tab;renderShop();};});
- var el=$('foods'),h='',nt=$('shopNote'),pn=$('shopPanel'),ph=document.querySelector('#petHome .phome');if(pn)pn.style.display=(st.tab&&st.type&&ART_OK)?'block':'none';if(ph){ph.classList.toggle('shopOpen',!!(st.tab&&st.type&&ART_OK));PetLife.relayout();}if(!st.type||!ART_OK||!st.tab){el.innerHTML='';return;}
+ var el=$('foods'),h='',nt=$('shopNote'),pn=$('shopPanel'),ph=document.querySelector('#petHome .phome');if(pn)pn.style.display=(st.tab&&st.type&&ART_OK)?'block':'none';if(ph){ph.classList.toggle('shopOpen',!!(st.tab&&st.type&&ART_OK));PetLife.relayout();if(window.BookEggs)setTimeout(BookEggs.place,0);}if(!st.type||!ART_OK||!st.tab){el.innerHTML='';return;}
  if(st.tab==='food'){nt.textContent=noCn(LIKES[st.type]||'');
   h=MENU[st.type].map(function(f,i){var c=FCOST[i];return '<button class="food" data-f="'+f+'" data-i="'+i+'" '+(st.stars<c||st.busy?'disabled':'')+'><svg viewBox="0 0 60 60" aria-hidden="true">'+softSvg(FOOD[f])+'</svg>'+FNAME[f]+(i===0?'<span class="fav">fave</span>':'')+'<div class="gap"></div><small>'+SMALLSTAR+c+'</small></button>';}).join('');
   el.innerHTML=h;Array.prototype.forEach.call(el.querySelectorAll('.food'),function(b){b.onclick=function(e){feed(+b.dataset.i,e);};});return;}
+ if(st.tab==='eggs'){nt.textContent=noCn('Every book you finish gives a surprise egg. Tap an egg three times to hatch it! 每读完一本书得一颗惊喜蛋，点三下就能孵出来！');if(window.BookEggs)BookEggs.renderTab(el);return;}
  if(st.tab==='badges'){nt.textContent='Read and learn to earn badges. Some badges unlock special things for your pet! 读书学习就能得到徽章，有的徽章还会解锁宠物专属的东西。';if(window.Badges){Badges.check();Badges.renderTab(el);}return;}
  if(st.tab==='dress'){nt.textContent=noCn('Real clothes, plus hats, glasses and scarves. Tap to buy, tap again to take off. 衣服、帽子、眼镜和围巾，点一下买，再点一下脱掉。');
   var fa=FEST.active(),col=FEST.collection(st.owned);
@@ -836,6 +840,7 @@ function renderShop(){
     return shopCard('data-id="'+id+'"',thumb(id),it.name,it.cn,priceTag(own,on,it.price,'Wearing'),on,dis);}).join('');});
   if(window.Badges&&Badges.rewardIds().length)h+='<h4 class="shsec">Badge rewards 徽章奖励</h4>'+Badges.rewardIds().map(rewardCard).join('');
   if(window.SWPrizes&&SWPrizes.ids().length)h+='<h4 class="shsec">Chest and monster prizes 宝箱和怪兽奖励</h4>'+SWPrizes.ids().map(prizeCard).join('');
+  if(window.EggPrizes&&window.BookEggs)h+='<h4 class="shsec">Egg treasures 蛋里的装扮</h4>'+EggPrizes.ids().filter(function(id){return ITEMS[id];}).map(eggPrizeCard).join('');
   if(window.GamePrizes&&GamePrizes.ids().length)h+='<h4 class="shsec">Math game prizes 数学游戏奖励</h4>'+GamePrizes.ids().filter(function(id){return ITEMS[id];}).map(gamePrizeCard).join('');
   if(col.outfits.length+col.hats.length)h+='<h4 class="shsec">Festival collection 节日收藏</h4>'+col.outfits.concat(col.hats).map(clothCard).join('');
  }else if(st.tab==='toys'){nt.textContent=noCn('Toys sit in the home. Tap a toy in the picture to play! 点一下画面里的玩具，宠物会跳起来。');
@@ -849,7 +854,8 @@ function renderShop(){
   if(col2.decos.length)h+='<h4 class="shsec">Festival collection 节日收藏</h4>'+col2.decos.map(festDecoCard).join('');}
  el.innerHTML=noCn(h);Array.prototype.forEach.call(el.querySelectorAll('.food'),function(b){b.onclick=function(e){if(b.dataset.deco)buyDeco(b.dataset.deco,e);else if(b.dataset.fdeco)buyFestDeco(b.dataset.fdeco,e);else buyItem(b.dataset.id,e);};});}
 /* clothes, hats, glasses, scarves, toys: ITEMS holds the accessories and toys, OUTFITS the clothes (slot 'body') */
-function buyItem(id,e){var it=ITEMS[id]||OUTFITS[id],own=have(id)||!!(window.Badges&&Badges.unlocked(id))||!!(window.SWPrizes&&SWPrizes.unlocked(id))||!!(window.GamePrizes&&GamePrizes.won(id));
+function buyItem(id,e){var it=ITEMS[id]||OUTFITS[id],own=have(id)||!!(window.Badges&&Badges.unlocked(id))||!!(window.SWPrizes&&SWPrizes.unlocked(id))||!!(window.GamePrizes&&GamePrizes.won(id))||!!(window.EggPrizes&&EggPrizes.owned(id));
+ if(window.EggPrizes&&EggPrizes.isPrize(id)&&!own)return;   /* egg treasures hatch from book eggs, they are not bought */
  if(window.GamePrizes&&GamePrizes.isPrize(id)&&!own)return;   /* game prizes are won in the games, not bought */
  if(window.Badges&&Badges.isReward(id)&&!own)return;   /* badge rewards cannot be bought */
  if(window.SWPrizes&&SWPrizes.isPrize(id)&&!own)return;   /* chest prizes cannot be bought either */
@@ -1200,13 +1206,19 @@ function settleReading(){
  if(finished&&!bs.fin){bs.fin=1;fresh=true;n+=1;lines.push([1,'Finished the book','读完一本书']);
   if(!D.books.length){n+=1;lines.push([1,'First book today','今天的第一本书']);}
   var T=todayBook();if(T.book.file===file){var x=T.stretch?3:2;n+=x;lines.push([x,T.stretch?'Stretch book bonus':'Book of the day bonus',T.stretch?'挑战书奖励':'每日一书奖励']);}
-  D.books.push(b.slug);saveJ('lef_day_v1',D);st.hunger=Math.min(100,st.hunger+25);}
+  D.books.push(b.slug);saveJ('lef_day_v1',D);st.hunger=Math.min(100,st.hunger+25);if(window.BookEggs)BookEggs.add(b.slug);}
  if(finished&&!bs.quiz&&acc>=.8){bs.quiz=1;n+=2;lines.push([2,'80%+ on the first try','一次答对 80% 以上']);}
  setBook(b.slug,bs);
  if(!n){save();return {got:0,lines:[],fresh:fresh};}
- var got=award(n);save();toast(lines,got,got<n);return {got:got,lines:lines,fresh:fresh};}
+ var got=award(n);save();toast(lines,got,got<n);return {got:got,lines:lines,fresh:fresh,egg:fresh&&!!window.BookEggs};}
 /* the reading buddy (reading-buddy.js): the pet in the reader bar, and the little ceremony when a book is finished */
 if(window.ReadingBuddy)ReadingBuddy.init({pet:function(){return ART_OK&&st.type?{type:st.type,eq:st.eq,name:st.name}:null;},all:ALL,bookState:bookState,settle:function(){return settleReading();},openReader:function(b){openReader(b);},close:function(){closeBook();},sfx:function(){snd();},goals:window.DailyGoals||null,bonusGame:gameForBook,playGame:function(x){openGame(x);}});
+/* book eggs (book-eggs.js): one surprise egg for every book finished; it hatches a pet friend or something to wear */
+if(window.BookEggs)BookEggs.init({pet:function(){return ART_OK&&st.type?{type:st.type,eq:st.eq,name:st.name}:null;},
+ wear:function(id,toggle){var it=ITEMS[id];if(!it||!st.type)return;if(toggle&&st.eq[it.slot]===id)delete st.eq[it.slot];else st.eq[it.slot]=id;render();if(st.eq[it.slot]===id){try{PetLife.twirl('I love it!');}catch(e){}}},
+ award:function(n){var g=award(n);render();return g;},card:shopCard,
+ finished:function(){var B=loadJ('lef_books_v1',{}),n=0;Object.keys(B).forEach(function(k){if(B[k]&&B[k].fin)n++;});return n;},
+ changed:function(){renderHomePet();}});
 /* today's mini goals + the streak saver (daily-goals.js) */
 if(window.DailyGoals){DailyGoals.init({booksToday:function(){return dayState().books.length;},
  extra:function(){if(!window.GameProgress)return null;var x=null;(dayState().books||[]).forEach(function(sl){ALL.forEach(function(b){if(b.slug===sl){var g=gameForBook(b);if(g)x=g;}});});if(!x)return null;
@@ -1348,7 +1360,7 @@ window.addEventListener('resize',layoutBookcase);layoutBookcase();
 <script src="stats.js"></script>
 <script src="feedback.js"></script>
 <script src="placement-data.js"></script>
-<script src="state-sync.js?v=20261127a"></script>
+<script src="state-sync.js?v=20261128a"></script>
 <script src="book-finder.js?v=20261112a"></script><script src="parent-report.js?v=20261112a"></script><script src="report-card.js?v=20261113a"></script><script src="account.js?v=20261113a"></script>
 <script src="signin-hint.js?v=20261113c"></script>
 <script src="placement.js"></script>

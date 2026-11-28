@@ -399,6 +399,10 @@
       n +
       "</small></div></div>" +
       (lines ? '<div class="rbstars">' + lines + "</div>" : "") +
+      (res.egg && root.BookEggs && root.BookEggs.waiting().length
+        ? '<button type="button" class="rbgame" id="rbEgg"><span class="ge" style="width:46px;height:58px;display:inline-block">' + root.BookEggs.eggSvg(root.BookEggs.waiting()[0] || "", false) +
+          '</span><span><i>🎁 You got a surprise egg! 惊喜蛋</i><b>What is inside?</b><small>Tap it three times to hatch 点三下孵出来</small></span><span class="play">Hatch ▶</span></button>'
+        : "") +
       (bonus
         ? '<button type="button" class="rbgame" id="rbGame"><span class="ge">' + esc(bonus.e || "🎮") + '</span><span><i>🎁 Bonus game unlocked! 奖励游戏</i><b>' +
           esc(bonus.name) + "</b><small>Practice what you just read 练一练刚学的</small></span><span class=\"play\">Play ▶</span></button>"
@@ -420,6 +424,14 @@
     $("rbStay").onclick = function () {
       hideDone();
     };
+    var eg = $("rbEgg");
+    if (eg)
+      eg.onclick = function () {
+        root.BookEggs.hatch(function () {
+          var b = $("rbEgg");
+          if (b && !root.BookEggs.waiting().length) { b.disabled = true; b.querySelector("b").textContent = "Hatched! 孵出来啦"; b.querySelector(".play").textContent = "✓"; }
+        });
+      };
     var gm = $("rbGame");
     if (gm)
       gm.onclick = function () {

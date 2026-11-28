@@ -11,6 +11,7 @@
 //   (one row per item, readable only by that reader) and pulled back down on
 //   any other device signed in with the same email:
 //     lef_pet_v1     the pet, its stars, owned items
+//     lef_eggs_v1    book eggs: which books gave one, what each hatched, the friends in the home
 //     lef_day_v1     stars earned today
 //     lef_books_v1   per-book listen / vocab / quiz marks
 //     lef_hist_v1    recent reading history
@@ -63,7 +64,8 @@
   // the sight-word games (not on the home page, so a pull never reloads the page), and the prizes and crowns won in the math games
   var FISHLIST = "lef_fishlist_v1";
   var GAME_KEYS = ["lef_fish_v1", FISHLIST, "lef_mole_v1", "lef_snake_v1", "lef_runner_v1", "lef_slash_v1", "lef_detective_v1", "lef_hoops_v1", "lef_sling_v1", "lef_space_v1", "lef_dungeon_v1", "lef_deep_v1", "lef_pyramid_v1", "lef_sled_v1", "lef_gameprizes_v1", "lef_gameprog_v1"];
-  var HOME_KEYS = [PET, DAY, BOOKS, HIST, OPENS, GIFT, REVIEW, PLACEMENT, STATS, BADGES, WORDS, THEMES];
+  var EGGS = "lef_eggs_v1";
+  var HOME_KEYS = [PET, DAY, BOOKS, HIST, OPENS, GIFT, REVIEW, PLACEMENT, STATS, BADGES, WORDS, THEMES, EGGS];
   var BOOK_RE = /^les-.+-v1$/;
 
   function isHomeKey(k) {
