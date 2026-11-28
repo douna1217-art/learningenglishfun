@@ -10,6 +10,7 @@ Everything the page loads from the site is put inside it: every script (book lis
 
 The file is only for looking; it is not part of the site and is not committed.
 """
+import glob
 import base64
 import json
 import os
@@ -73,7 +74,18 @@ def game_files(html):
         # a game's own scripts (math-game/engine.js) go inside it too
         def inline(m):
             rel = os.path.normpath(os.path.join(base, m.group(1).split("?")[0]))
-            return "<script>/* " + rel + " */" + script_safe(read(rel)) + "</script>" if os.path.isfile(os.path.join(SITE, rel)) else m.group(0)
+            if not os.path.isfile(os.path.join(SITE, rel)):
+                return m.group(0)
+            js = read(rel)
+            # a game's recorded voice clips (math-game/voice/<game>.js lists them): put them in as data, so the preview speaks with them
+            vm = re.match(r"math-game/voice/([\w-]+)\.js$", rel.replace(os.sep, "/"))
+            if vm:
+                clips = {}
+                for mp3 in sorted(glob.glob(os.path.join(SITE, "math-game", "voice", vm.group(1), "*.mp3"))):
+                    with open(mp3, "rb") as fh:
+                        clips[os.path.basename(mp3)[:-4]] = "data:audio/mpeg;base64," + base64.b64encode(fh.read()).decode()
+                js += "\nwindow.GAME_VOICE.data=" + json.dumps(clips) + ";"
+            return "<script>/* " + rel + " */" + script_safe(js) + "</script>"
         g = re.sub(r'<script src="((?:\.\./)?[^":]+?\.js(?:\?[^"]*)?)"></script>', inline, g)
         # the preview is for testing: every level of every game can be picked (math-game/levels.js)
         g = g.replace("<head>", "<head><script>window.LEVEL_TEST=1;</script>", 1)
