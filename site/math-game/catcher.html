@@ -118,6 +118,9 @@
     here:function(w){ return ["Here. "+cap(WHERE[w][0])+".","在这里："+CNW[w]+"。"]; },
     yes:function(){ return ["Yes!","对！"]; }
   };
+  // how each sentence should sound: "happy" (the child got it right), "kind" (a mistake or a hint: gentle and encouraging), else "say"
+  var MOOD={num:"happy",gotN:"happy",yesHome:"happy",same:"happy",moreCr:"happy",moreTr:"happy",yesPlace:"happy",yes:"happy",again:"kind",notYet:"kind",tooMany:"kind",wrongHome:"kind",touch:"kind",compare:"kind",hint:"kind",thatIs:"kind",putIt:"kind",thereAre:"kind",needed:"kind",thisHome:"kind",here:"kind"};
+  Object.keys(P).forEach(function(k){ var f=P[k]; P[k]=function(){ var r=f.apply(null,arguments); r[2]=MOOD[k]||"say"; return r; }; });
   K.phrases(function(){
     var o=[], ks=Critters.list, ws=["on","under","next","in"];
     ["catchAll","jar","again","notYet","tooMany","sortGo","tapHome","touch","compare","same","yes"].forEach(function(f){ o.push(P[f]()); });

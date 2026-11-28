@@ -107,6 +107,9 @@
     rocketNo:function(){ return ["Not that one. What comes next when we count down?","不是这个。倒着数，下一个是几？"]; },
     blast:function(){ return ["Three, two, one, zero. Blast off!","三、二、一、零，发射！"]; }
   };
+  // how each sentence should sound: "happy" (the child got it right), "kind" (a mistake or a hint: gentle and encouraging), else "say"
+  var MOOD={yum:"happy",plateA:"happy",zeroA:"happy",moreA:"happy",bigA:"happy",nextA:"happy",blast:"happy",hungry:"kind",burp:"kind",count:"kind",zeroNo:"kind",cmpHint:"kind",bigHint:"kind",nextHint:"kind",rocketNo:"kind",wanted:"kind"};
+  Object.keys(P).forEach(function(k){ var f=P[k]; P[k]=function(){ var r=f.apply(null,arguments); r[2]=MOOD[k]||"say"; return r; }; });
   K.phrases(function(){
     var o=[], n, a, b;
     ["hungry","plateQ","count","zeroQ","zeroA","zeroNo","cmpHint","bigHint","rocketQ","rocketNo","blast"].forEach(function(f){ o.push(P[f]()); });

@@ -9,6 +9,7 @@
 #    (a sentence with no clip is read by the device's own voice instead)
 #  - checks the length of every clip against its text and records an odd one again
 #  - removes the clips of sentences a game no longer says
+#  - says each sentence in its mood: instructions friendly, right answers joyful, mistakes and hints gentle and encouraging
 #  Runs on your Mac. Your key stays on your computer.
 #
 #  RUN (Terminal):
@@ -19,12 +20,23 @@ import os, sys, json, glob, getpass, time, shutil, subprocess, tempfile, urllib.
 
 MODEL = "gpt-4o-mini-tts"
 VOICE = "coral"
+# how each sentence sounds: "say" (instructions), "happy" (the child got it right), "kind" (a mistake or a hint)
 INSTR = {
-    "en": ("You are a warm, cheerful kindergarten teacher talking to a five-year-old child who is playing a math game. "
-           "Speak slowly and very clearly, with a happy, encouraging voice and clear American pronunciation. "
-           "Say numbers clearly. Do not rush."),
-    "zh": ("你是一位温柔、开心的幼儿园老师，正在跟一个五岁的小朋友说话，他在玩数学游戏。"
-           "用标准普通话，语速慢一点，吐字清楚，语气亲切、鼓励。数字要读清楚。"),
+    ("en", "say"): ("You are a warm, cheerful kindergarten teacher talking to a five-year-old child who is playing a math game. "
+                    "Speak slowly and very clearly, with a friendly voice and clear American pronunciation. "
+                    "Say numbers clearly. Do not rush."),
+    ("en", "happy"): ("You are a kindergarten teacher, and the five-year-old child you are playing a math game with has just got it right. "
+                      "You are truly delighted: sound joyful, excited and proud, with a big smile in your voice, as if you are cheering for them. "
+                      "Clear American pronunciation. Say numbers clearly. Not too fast."),
+    ("en", "kind"): ("You are a gentle, patient kindergarten teacher. The five-year-old child playing a math game with you has just made a small mistake "
+                     "or needs a little help. Sound warm, calm and encouraging, never disappointed or stern, as if saying: it's okay, "
+                     "you can do it, let's try together. Speak slowly and clearly, with clear American pronunciation."),
+    ("zh", "say"): ("你是一位温柔、开心的幼儿园老师，正在跟一个五岁的小朋友说话，他在玩数学游戏。"
+                    "用标准普通话，语速慢一点，吐字清楚，语气亲切。数字要读清楚。"),
+    ("zh", "happy"): ("你是一位幼儿园老师，和你一起玩数学游戏的五岁小朋友刚刚答对了！你真心为他高兴："
+                      "声音里充满喜悦、兴奋和骄傲，笑着说，像在为他欢呼。用标准普通话，数字读清楚，不要太快。"),
+    ("zh", "kind"): ("你是一位温柔、有耐心的幼儿园老师。和你一起玩数学游戏的五岁小朋友刚刚出了一点小错，或者需要一点帮助。"
+                     "语气温暖、平和、鼓励，一点也不失望、不严厉，像在说：没关系，你可以的，我们一起再试试。用标准普通话，语速慢一点，吐字清楚。"),
 }
 TIMEOUT = 60
 RETRIES = 4
@@ -42,9 +54,9 @@ def get_key():
     return k
 
 
-def tts(text, lang, key):
+def tts(text, lang, key, mood="say"):
     data = json.dumps({"model": MODEL, "voice": VOICE, "input": text, "response_format": "mp3",
-                       "instructions": INSTR[lang]}).encode("utf-8")
+                       "instructions": INSTR.get((lang, mood), INSTR[(lang, "say")])}).encode("utf-8")
     last = None
     for attempt in range(1, RETRIES + 1):
         try:
@@ -106,26 +118,31 @@ def main():
     if not lists:
         sys.exit("No sentence lists in " + vdir + " (is the path to the site folder right?)")
     todo = []
+    moods = {}
     for lf in lists:
         d = json.load(open(lf, encoding="utf-8"))
         game = d["game"]
         os.makedirs(os.path.join(vdir, game), exist_ok=True)
+        # the mood each clip was recorded in (voice/<game>.moods.json); a clip whose sentence now asks for another mood is recorded again
+        mf = os.path.join(vdir, game + ".moods.json")
+        moods[game] = json.load(open(mf, encoding="utf-8")) if os.path.exists(mf) else {}
         seen = set()
         for p in d["phrases"]:
+            mood = p.get("mood", "say")
             for lang, k, t in (("en", p["ken"], p["en"]), ("zh", p["kzh"], p["zh"])):
                 if not t or k in seen:
                     continue
                 seen.add(k)
-                if not os.path.exists(os.path.join(vdir, game, k + ".mp3")):
-                    todo.append((game, lang, k, t))
-    print("%d game(s), %d new clip(s) to record.\n" % (len(lists), len(todo)))
+                if not os.path.exists(os.path.join(vdir, game, k + ".mp3")) or moods[game].get(k, "say") != mood:
+                    todo.append((game, lang, k, t, mood))
+    print("%d game(s), %d clip(s) to record (new sentences, or a new way to say them).\n" % (len(lists), len(todo)))
     key = get_key() if todo else None
     left_odd = []
-    for i, (game, lang, k, t) in enumerate(todo, 1):
-        print("[%d/%d] %s %s: %s" % (i, len(todo), game, lang, t))
+    for i, (game, lang, k, t, mood) in enumerate(todo, 1):
+        print("[%d/%d] %s %s (%s): %s" % (i, len(todo), game, lang, mood, t))
         mp3 = None
         for n in range(3):
-            mp3 = tts(t, lang, key)
+            mp3 = tts(t, lang, key, mood)
             if not odd(t, lang, mp3):
                 break
             print("      (the clip is %.1f s for %d characters: recording it again)" % (seconds(mp3), len(t)))
@@ -133,6 +150,9 @@ def main():
             left_odd.append((game, lang, t))
         with open(os.path.join(vdir, game, k + ".mp3"), "wb") as fh:
             fh.write(smaller(mp3))
+        moods[game][k] = mood
+        with open(os.path.join(vdir, game + ".moods.json"), "w", encoding="utf-8") as fh:
+            json.dump(moods[game], fh, indent=0, sort_keys=True)
     for lf in lists:
         d = json.load(open(lf, encoding="utf-8"))
         game = d["game"]

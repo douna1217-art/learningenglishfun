@@ -15,8 +15,8 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
   for (const [file, id] of GAMES) {
     const p = await b.newPage(); const errs = []; p.on("pageerror", (e) => errs.push(e.message));
     await p.goto(`http://localhost:${port}/math-game/${file}`); await p.waitForTimeout(400);
-    const list = await p.evaluate(() => (window.__gamePhrases ? window.__gamePhrases() : []).map((x) => ({ en: x[0], zh: x[1] })));
-    const keyed = await p.evaluate((l) => { const v = window.__vkey; return l.map((x) => ({ ken: v("en", x.en), en: x.en, kzh: v("zh", x.zh), zh: x.zh })); }, list);
+    const list = await p.evaluate(() => (window.__gamePhrases ? window.__gamePhrases() : []).map((x) => ({ en: x[0], zh: x[1], mood: x[2] || "say" })));
+    const keyed = await p.evaluate((l) => { const v = window.__vkey; return l.map((x) => ({ ken: v("en", x.en), en: x.en, kzh: v("zh", x.zh), zh: x.zh, mood: x.mood })); }, list);
     if (!keyed.length || errs.length) { bad++; console.log(`${id}: no sentences or errors: ${errs.join("|")}`); }
     const text = JSON.stringify({ game: id, phrases: keyed }, null, 1) + "\n", file2 = path.join(VOICE, id + ".phrases.json");
     if (CHECK) { const old = fs.existsSync(file2) ? fs.readFileSync(file2, "utf8") : ""; if (old !== text) { bad++; console.log(`${id}: the sentence list is out of date: run node tools/game_phrases.js`); } }
