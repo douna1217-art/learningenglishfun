@@ -458,7 +458,7 @@
       var l=Q.it.filter(function(o){ return o.at==="L"; }), r=Q.it.filter(function(o){ return o.at==="R"; });
       if(Q.mode!=="bal"&&l.length&&r.length&&Q.calm>.25){ var a=l[0].id, b=r[0].id, key=[a,b].sort().join("-");
         if(!Q.said[key]){ Q.said[key]=1; K.tell(TOY[a].w>TOY[b].w?P.heavier(a,b):P.heavier(b,a)); } }
-      if(Q.mode==="bal"&&r.length&&wl===wr&&Q.calm>.6){ Q.over=true; K.tone([523,659,784,1047],.1); var t=Q.it[0];
+      if(Q.mode==="bal"&&r.length&&wl===wr&&Q.calm>.35){ Q.over=true; K.tone([523,659,784,1047],.1); var t=Q.it[0];
         return good(t.id==="rock"?"🪨 = "+wr:TOY[t.id].e+" = "+wr,P.balYes(t.id,wr)); }
       return Q.calm<1; }          // keep watching a moment after it settles, then rest
     Q.calm=0; return true;
