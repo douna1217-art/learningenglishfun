@@ -248,7 +248,10 @@
           K.tell(P.hideNo(Q.n)); }); },1100); },3200);
   }
   function lift(ok){
+    // the bucket lifts, then the hidden chicks walk out into their places in the row (drawn on one spot they would look like one chick)
     Q.down=false; draw(); K.tone([523,659],.08);
+    K.later(function(){ var els=document.querySelectorAll(".chk");
+      Q.chicks.forEach(function(c,i){ c.under=false; if(els[i]) els[i].style.left=(W/2+(i-(Q.n-1)/2)*G.cw)+"px"; }); },450);
     var eq=Q.n+" = "+Q.v+" + "+Q.h, pr=P.hideYes(Q.n,Q.v,Q.h);
     if(ok) return good(eq,pr);
     K.task('<span class="eqbig">'+eq+'</span>',pr[0],pr[1]); K.later(function(){ K.done(false); },2200);
