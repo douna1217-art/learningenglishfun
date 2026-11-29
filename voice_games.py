@@ -83,6 +83,29 @@ def seconds(mp3):
     return len(mp3) / 16000.0
 
 
+TRIM = ("silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.05,areverse,"
+        "silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.15,areverse,"
+        "silenceremove=stop_periods=-1:stop_duration=0.5:stop_threshold=-42dB:stop_silence=0.4")
+
+
+def silent(mp3):
+    # now and then the voice comes back empty (a short clip with no sound): with ffmpeg it is caught and recorded again
+    ff = shutil.which("ffmpeg")
+    if not ff:
+        return False
+    with tempfile.TemporaryDirectory() as d:
+        a = os.path.join(d, "a.mp3")
+        open(a, "wb").write(mp3)
+        out = subprocess.run([ff, "-i", a, "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True).stderr
+    for line in out.splitlines():
+        if "max_volume:" in line:
+            try:
+                return float(line.split("max_volume:")[1].split()[0]) < -30
+            except ValueError:
+                return False
+    return True
+
+
 def smaller(mp3):
     # 128 kbit/s is far more than a voice needs: with ffmpeg on the Mac the clip is stored at 40 kbit/s (a third of the size).
     # Without ffmpeg it is kept as it is (Claude makes it smaller when it reads the pushed clips).
@@ -92,7 +115,8 @@ def smaller(mp3):
     with tempfile.TemporaryDirectory() as d:
         a, b = os.path.join(d, "a.mp3"), os.path.join(d, "b.mp3")
         open(a, "wb").write(mp3)
-        if subprocess.call([ff, "-v", "error", "-y", "-i", a, "-ac", "1", "-ar", "24000", "-b:a", "40k", b]) == 0 and os.path.exists(b):
+        # long silences before, between and after the sentences are cut too (see tools/trim_voice.py)
+        if subprocess.call([ff, "-v", "error", "-y", "-i", a, "-af", TRIM, "-ac", "1", "-ar", "24000", "-b:a", "40k", b]) == 0 and os.path.getsize(b) > 600:
             return open(b, "rb").read()
     return mp3
 
@@ -150,7 +174,7 @@ def main():
         mp3 = None
         for n in range(3):
             mp3 = tts(t, lang, key, mood, KEEP.get(game, VOICE))
-            if not odd(t, lang, mp3):
+            if not odd(t, lang, mp3) and not silent(mp3):
                 break
             print("      (the clip is %.1f s for %d characters: recording it again)" % (seconds(mp3), len(t)))
         else:
