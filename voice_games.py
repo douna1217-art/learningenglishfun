@@ -10,8 +10,11 @@
 #  - checks the length of every clip against its text and records an odd one again
 #  - removes the clips of sentences a game no longer says
 #  - says each sentence in its mood: instructions friendly, right answers joyful, mistakes and hints gentle and encouraging
+#  - most games are voiced by OpenAI; the games in AZURE_GAMES by Microsoft Azure (asks for the Azure key and region)
 #  Runs on your Mac. Your key stays on your computer.
 #
+#  TRY Azure's voices first (six sample clips into the folder azure_try next to the site folder):
+#    python3 voice_games.py site --try
 #  RUN (Terminal):
 #    cd /Users/nadou/Desktop/learningenglishfun && python3 voice_games.py site
 #    then paste your key when asked (hidden while typing).
@@ -22,6 +25,16 @@ MODEL = "gpt-4o-mini-tts"
 VOICE = "nova"   # young, bright and lively
 # games that keep the clips they have (never recorded again); a sentence they add later is recorded in their own voice
 KEEP = {"critter-catch": "coral"}
+# games voiced by Microsoft Azure instead of OpenAI (Azure's free tier: 500,000 characters a month)
+AZURE_GAMES = {"bunny-run"}
+AZURE_VOICE = {"en": "en-US-JennyNeural", "zh": "zh-CN-XiaoxiaoNeural"}
+# the speaking style for each mood (Azure ignores a style a voice does not have)
+AZURE_STYLE = {("en", "say"): "friendly", ("en", "happy"): "excited", ("en", "kind"): "hopeful",
+               ("zh", "say"): "affectionate", ("zh", "happy"): "cheerful", ("zh", "kind"): "gentle"}
+
+
+def voice_of(game):
+    return "azure" if game in AZURE_GAMES else KEEP.get(game, VOICE)
 # how each sentence sounds: "say" (instructions), "happy" (the child got it right), "kind" (a mistake or a hint)
 INSTR = {
     ("en", "say"): ("You are a young, lively, warm kindergarten teacher with lots of energy talking to a five-year-old child who is playing a math game. "
@@ -56,6 +69,49 @@ def get_key():
     return k
 
 
+def get_azure():
+    k = os.environ.get("AZURE_SPEECH_KEY")
+    r = os.environ.get("AZURE_SPEECH_REGION")
+    if not k:
+        print("Paste your Azure Speech key (Key 1 on the resource's 'Keys and Endpoint' page). It stays hidden while typing.")
+        k = getpass.getpass("Azure key: ")
+    if not r:
+        r = input("Azure region (the 'Location/Region' on the same page, for example eastus): ")
+    k, r = (k or "").strip(), (r or "").strip().lower().replace(" ", "")
+    if len(k) < 20 or not r:
+        sys.exit("That doesn't look like an Azure key and region. Try again.")
+    print("Using Azure key %s...%s in %s\n" % (k[:4], k[-4:], r))
+    return k, r
+
+
+def tts_azure(text, lang, az, mood="say"):
+    key, region = az
+    t = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    ssml = ('<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="%s">'
+            '<voice name="%s"><mstts:express-as style="%s"><prosody rate="-10%%">%s</prosody></mstts:express-as></voice></speak>') % (
+        "zh-CN" if lang == "zh" else "en-US", AZURE_VOICE[lang], AZURE_STYLE.get((lang, mood), "friendly"), t)
+    last = None
+    for attempt in range(1, RETRIES + 1):
+        try:
+            req = urllib.request.Request("https://%s.tts.speech.microsoft.com/cognitiveservices/v1" % region, data=ssml.encode("utf-8"),
+                                         headers={"Ocp-Apim-Subscription-Key": key, "Content-Type": "application/ssml+xml",
+                                                  "X-Microsoft-OutputFormat": "audio-24khz-48kbitrate-mono-mp3", "User-Agent": "voice_games"})
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            msg = e.read().decode("utf-8", "ignore")
+            if e.code in (401, 403):
+                sys.exit("Azure said the key or region is wrong (%d). Check Key 1 and the region on the resource's page." % e.code)
+            if 400 <= e.code < 500 and e.code != 429:
+                sys.exit("Azure error " + str(e.code) + ": " + msg)
+            last = "HTTP %d" % e.code
+        except Exception as e:
+            last = str(e)
+        print("      (retry %d/%d: %s)" % (attempt, RETRIES, last))
+        time.sleep(3 * attempt)
+    raise RuntimeError(str(last))
+
+
 def tts(text, lang, key, mood="say", voice=None):
     data = json.dumps({"model": MODEL, "voice": voice or VOICE, "input": text, "response_format": "mp3",
                        "instructions": INSTR.get((lang, mood), INSTR[(lang, "say")])}).encode("utf-8")
@@ -79,6 +135,20 @@ def tts(text, lang, key, mood="say", voice=None):
 
 
 def seconds(mp3):
+    # the clip's length: ffprobe when it is there, else from its size (OpenAI's clips are 128 kbit/s)
+    fp = shutil.which("ffprobe")
+    if fp:
+        with tempfile.TemporaryDirectory() as d:
+            a = os.path.join(d, "a.mp3")
+            open(a, "wb").write(mp3)
+            try:
+                return float(subprocess.check_output([fp, "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", a]).decode().strip())
+            except Exception:
+                pass
+    return seconds_by_size(mp3)
+
+
+def seconds_by_size(mp3):
     # OpenAI sends 24 kHz mono mp3 at 128 kbit/s: 16000 bytes a second
     return len(mp3) / 16000.0
 
@@ -137,8 +207,27 @@ def manifest(vdir, game):
     return len(files)
 
 
+def try_azure(site):
+    # --try: six sample clips (English and Chinese, each mood) from the Fun Park in Azure's voices, to listen to before recording a game
+    d = json.load(open(os.path.join(site, "math-game", "voice", "bunny-run.phrases.json"), encoding="utf-8"))
+    pick = []
+    for mood in ("say", "happy", "kind"):
+        p = [x for x in d["phrases"] if x["mood"] == mood][len(pick) * 7 % 5]
+        pick += [("en", mood, p["en"]), ("zh", mood, p["zh"])]
+    out = os.path.join(os.path.dirname(os.path.abspath(site)), "azure_try")
+    os.makedirs(out, exist_ok=True)
+    az = get_azure()
+    for i, (lang, mood, t) in enumerate(pick, 1):
+        print("[%d/6] %s (%s): %s" % (i, lang, mood, t))
+        with open(os.path.join(out, "%d_%s_%s.mp3" % (i, lang, mood)), "wb") as fh:
+            fh.write(smaller(tts_azure(t, lang, az, mood)))
+    print("\nListen to them in this folder: " + out)
+
+
 def main():
     site = sys.argv[1] if len(sys.argv) > 1 else "site"
+    if "--try" in sys.argv:
+        return try_azure(site)
     vdir = os.path.join(site, "math-game", "voice")
     lists = sorted(glob.glob(os.path.join(vdir, "*.phrases.json")))
     if not lists:
@@ -164,16 +253,18 @@ def main():
                 if game in KEEP:
                     if not have:
                         todo.append((game, lang, k, t, mood))
-                elif not have or moods[game].get(k, "coral/say") != VOICE + "/" + mood:
+                elif not have or moods[game].get(k, "coral/say") != voice_of(game) + "/" + mood:
                     todo.append((game, lang, k, t, mood))
     print("%d game(s), %d clip(s) to record (new sentences, or a new way to say them).\n" % (len(lists), len(todo)))
-    key = get_key() if todo else None
+    # a key for each service that has something to record
+    key = get_key() if any(voice_of(x[0]) != "azure" for x in todo) else None
+    az = get_azure() if any(voice_of(x[0]) == "azure" for x in todo) else None
     left_odd = []
     for i, (game, lang, k, t, mood) in enumerate(todo, 1):
         print("[%d/%d] %s %s (%s): %s" % (i, len(todo), game, lang, mood, t))
         mp3 = None
         for n in range(3):
-            mp3 = tts(t, lang, key, mood, KEEP.get(game, VOICE))
+            mp3 = tts_azure(t, lang, az, mood) if voice_of(game) == "azure" else tts(t, lang, key, mood, KEEP.get(game, VOICE))
             if not odd(t, lang, mp3) and not silent(mp3):
                 break
             print("      (the clip is %.1f s for %d characters: recording it again)" % (seconds(mp3), len(t)))
@@ -181,7 +272,7 @@ def main():
             left_odd.append((game, lang, t))
         with open(os.path.join(vdir, game, k + ".mp3"), "wb") as fh:
             fh.write(smaller(mp3))
-        moods[game][k] = KEEP.get(game, VOICE) + "/" + mood
+        moods[game][k] = voice_of(game) + "/" + mood
         with open(os.path.join(vdir, game + ".moods.json"), "w", encoding="utf-8") as fh:
             json.dump(moods[game], fh, indent=0, sort_keys=True)
     for lf in lists:
