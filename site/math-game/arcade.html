@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Number Arcade</title>
+<meta name="theme-color" content="#d9408c">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Number Arcade: a different game each round. Pop two bubbles that make 10 (or 5) and watch the others fall, give a ladybug the spots it still needs, find how many chicks hide under the bucket, and share cookies on two plates every way you can. Kindergarten making and taking apart numbers to 10.">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+/* bubbles to pop */
+.grid{position:absolute;z-index:2}
+.bb{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 var(--f) Fredoka,sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25);cursor:pointer;touch-action:manipulation;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.8) 0 10%,rgba(255,255,255,0) 12%),radial-gradient(circle at 50% 60%,var(--c),var(--d));box-shadow:inset 0 -4px 0 rgba(0,0,0,.15),0 3px 0 rgba(0,0,0,.12);
+  transition:top .35s cubic-bezier(.4,1.4,.6,1),transform .2s}
+.bb.sel{transform:scale(1.14);box-shadow:0 0 0 5px #fff,0 0 0 9px #ffd84a}
+.bb.no{animation:bno .4s}@keyframes bno{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.bb.boom{animation:boom .35s ease-out forwards;pointer-events:none}@keyframes boom{50%{transform:scale(1.35)}to{transform:scale(.2);opacity:0}}
+.bb.new{animation:drop .4s ease-out}@keyframes drop{from{transform:translateY(-120%);opacity:0}}
+.pairtag{position:absolute;z-index:8;transform:translate(-50%,-50%);font:700 1.6rem Fredoka,sans-serif;color:#fff;background:#d9408c;border-radius:14px;padding:2px 12px;pointer-events:none;animation:ptag 1.1s forwards;white-space:nowrap}
+@keyframes ptag{0%{transform:translate(-50%,-50%) scale(.5)}25%{transform:translate(-50%,-50%) scale(1.15)}80%{opacity:1}to{transform:translate(-50%,-140%);opacity:0}}
+.combo{position:absolute;z-index:9;left:50%;top:40%;transform:translate(-50%,-50%);font:700 2.6rem Fredoka,sans-serif;color:#ffd84a;text-shadow:0 3px 0 #b3306f,0 0 12px #fff;pointer-events:none;animation:ptag 1.2s forwards}
+.meter{position:absolute;z-index:3;display:flex;gap:6px}.meter i{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.55);border:3px solid #fff;display:block}.meter i.on{background:#ffd84a;border-color:#e0a800}
+/* the ladybug */
+.lb{position:absolute;z-index:4;transform:translate(-50%,-50%)}
+.lb svg{width:100%;height:100%;display:block;overflow:visible}
+.lb .wing{cursor:pointer}.lb.fly{transition:transform 1.6s ease-in,left 1.6s ease-in,top 1.6s ease-in}
+.lb.fly .wl{animation:wl .12s infinite alternate;transform-origin:100px 70px}.lb.fly .wr{animation:wr .12s infinite alternate;transform-origin:100px 70px}
+@keyframes wl{to{transform:rotate(-25deg)}}@keyframes wr{to{transform:rotate(25deg)}}
+.sign{position:absolute;z-index:5;transform:translate(-50%,-100%);background:#fff;border:4px solid #d9408c;border-radius:16px;font:700 2.2rem/1 Fredoka,sans-serif;color:#d9408c;padding:6px 16px 4px;box-shadow:0 4px 0 rgba(0,0,0,.15);pointer-events:none}
+/* hide and seek */
+.chk{position:absolute;z-index:4;transform:translate(-50%,-100%);transition:left .9s ease-in-out,top .9s ease-in-out,opacity .4s;pointer-events:none}
+.chk svg{width:100%;height:100%;display:block;overflow:visible}
+.bucket{position:absolute;z-index:6;transform:translate(-50%,-100%);transition:top .7s cubic-bezier(.5,0,.6,1.4);pointer-events:none}
+.bucket svg{width:100%;height:100%;display:block}
+/* cookies on two plates */
+.plate{position:absolute;z-index:2;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#fff 0 58%,#e4e9f2 59% 72%,#cfd6e3 73%);box-shadow:0 5px 0 rgba(0,0,0,.12)}
+.ck{position:absolute;z-index:5;border-radius:50%;width:var(--c);height:var(--c);margin:calc(var(--c) / -2) 0 0 calc(var(--c) / -2);cursor:pointer;touch-action:manipulation;
+  background:radial-gradient(circle at 30% 35%,#5a3416 0 7%,transparent 8%),radial-gradient(circle at 62% 30%,#5a3416 0 6%,transparent 7%),radial-gradient(circle at 48% 62%,#5a3416 0 7%,transparent 8%),radial-gradient(circle at 72% 66%,#5a3416 0 5%,transparent 6%),radial-gradient(circle at 40% 40%,#f2c98a,#d99a4e);
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 2px 2px rgba(0,0,0,.18);transition:left .35s ease,top .35s ease}
+.ck::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+.album{position:absolute;z-index:3;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.album b{background:#fff;border-radius:12px;padding:4px 10px;font:700 1.15rem Fredoka,sans-serif;color:#d9408c;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.album b.new{animation:pop .5s}@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.3)}}
+.album i{width:64px;height:30px;border-radius:12px;background:rgba(255,255,255,.5);border:3px solid #fff;display:block}
+.hand{position:absolute;font-size:2.3rem;z-index:11;pointer-events:none;animation:tap 1s ease-in-out infinite}@keyframes tap{50%{transform:translateY(10px)}}
+</style>
+</head><body>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261216a"></script><script src="g1kit.js?v=20261215a"></script><script src="critters.js?v=20261130a"></script><script src="voice/number-arcade.js?v=1"></script>
+<script>
+(function(){
+  "use strict";
+  // Number Arcade (Kindergarten, Unit 5: making and taking apart numbers to 10). 6 rounds a level, 5 right opens the next.
+  // A different game each round (never the same twice in a row):
+  //   pop      bubbles with numbers: tap two side by side that make 10 (5 on the first levels); they burst and the ones above
+  //            fall; pairs found quickly one after another make a combo. Pop the number of pairs asked for
+  //   ladybug  the ladybug needs this many spots; one wing has some: tap the other wing to give the rest, then Fly
+  //   hide     count the chicks; some hide under the bucket: how many are hiding? (the bucket lifts to show them)
+  //   plates   share the cookies on two plates (tap a cookie to move it): every new way goes in the album
+  //   level 1 five (plates, ladybug), level 2 to ten (plates, hide, ladybug), level 3 making ten (pop, ladybug),
+  //   level 4 the hidden part (hide, ladybug), level 5 everything
+  // One language at a time; every sentence it says is in P (voice_games.py records them).
+  var $=function(id){ return document.getElementById(id); };
+  var Q=null, W=0, H=0, G={}, last="";
+  // numbers in words up to 18 (two bubbles of 9 make 18)
+  var WORDS=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen"];
+  var ZM=["零","一","两","三","四","五","六","七","八","九","十"], ZN=["零","一","二","三","四","五","六","七","八","九","十","十一","十二","十三","十四","十五","十六","十七","十八"];
+  var BUB=[["#ff7a9c","#d9407a"],["#ffb347","#e07b1e"],["#6cc6ff","#2f86c4"],["#7cd67c","#3f9b4f"],["#b28cff","#7a4fd0"],["#ffd84a","#d6a800"],["#4ad9c8","#1f9e8e"],["#ff8f6b","#d9502a"],["#9aa8ff","#5966d6"]];
+  var K=G1Kit({
+    id:"number-arcade", store:"numberArcade.v1", title:["🕹️ Number Arcade","🕹️ 数字游戏厅"], name:"Number Arcade", sub:["Making 5 &amp; 10 Practice","5 和 10 的组成"], lang:true,
+    score:["Games","局"], goal:6, need:5, pause:2200,
+    colors:{bg:"#fff1f7",line:"#f5cfe1",accent:"#d9408c",stage:"linear-gradient(180deg,#ffe3f0,#ffd1e6)"},
+    how:['<div>🔊 Listen! Tap the speaker to hear it again.</div><div>🫧 Pop two bubbles that make 10.</div><div>🐞 Give the ladybug the spots it needs.</div><div>🪣 How many chicks are hiding?</div><div>🍪 Share the cookies on two plates, every way you can.</div>',
+         '<div>🔊 听一听，点 🔊 可以再听一遍。</div><div>🫧 点两个加起来是 10 的泡泡。</div><div>🐞 给瓢虫添上还差的斑点。</div><div>🪣 桶下面躲了几只小鸡？</div><div>🍪 把饼干分到两个盘子里，找出所有分法。</div>'],
+    shop:[{id:"joy",e:"🕹️",p:5,x:"4%",y:"2%"},{id:"star",e:"⭐",p:8,x:"92%",y:"2%"},{id:"gift",e:"🎁",p:12,x:"78%",y:"2%"},{id:"ball",e:"🎱",p:16,x:"60%",y:"2%"},{id:"dice",e:"🎲",p:22,x:"42%",y:"2%"},{id:"trophy",e:"🏆",p:28,x:"86%",y:"90%"},{id:"crown",e:"👑",p:36,x:"24%",y:"2%"},{id:"rocket",e:"🚀",p:45,x:"8%",y:"90%"}],
+    shopName:["Arcade shop","游戏厅商店"], welcome:["🕹️ Welcome to the Number Arcade!","🕹️ 欢迎来数字游戏厅！"], hello:["Which game is next?","下一个玩什么？"],
+    round:round, resize:function(){ if(Q&&!Q.anim) draw(); }
+  });
+  function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+
+  // ---------- everything the game says aloud, [English, Chinese] ----------
+  var P={
+    pop:function(t,n){ return ["Make "+WORDS[t]+"! Pop "+WORDS[n]+(n===1?" pair.":" pairs."),"凑"+ZN[t]+"！消掉"+ZM[n]+"对泡泡。"]; },
+    popYes:function(a,b,t){ return [cap(WORDS[a])+" and "+WORDS[b]+" make "+WORDS[t]+"!",ZN[a]+"和"+ZN[b]+"合起来是"+ZN[t]+"！"]; },
+    popNo:function(a,b,t){ return [cap(WORDS[a])+" and "+WORDS[b]+" make "+WORDS[a+b]+", not "+WORDS[t]+".",ZN[a]+"和"+ZN[b]+"合起来是"+ZN[a+b]+"，不是"+ZN[t]+"。"]; },
+    nextTo:function(){ return ["Pick two bubbles that are next to each other.","选两个挨在一起的泡泡。"]; },
+    popDone:function(){ return ["Great popping!","消得真棒！"]; },
+    lb:function(n){ return ["This ladybug needs "+WORDS[n]+" spots. Give it the spots it still needs, then tap Fly!","这只瓢虫要有"+ZM[n]+"个斑点。把还差的斑点添上，再点“飞”！"]; },
+    lbYes:function(n,a,b){ return [cap(WORDS[n])+" is "+WORDS[a]+" and "+WORDS[b]+"!",ZN[n]+"可以分成"+ZN[a]+"和"+ZN[b]+"！"]; },
+    lbNo:function(n){ return ["Count all the spots. The ladybug needs "+WORDS[n]+".","把所有斑点都数一数。瓢虫要"+ZM[n]+"个。"]; },
+    hide:function(n){ return ["Look! "+cap(WORDS[n])+" chicks. Count them!","看！有"+ZM[n]+"只小鸡。数一数！"]; },
+    hideQ:function(){ return ["Some chicks are hiding under the bucket. How many are hiding?","有几只小鸡躲到了桶下面。躲起来的有几只？"]; },
+    hideYes:function(n,v,h){ return ["Yes! "+cap(WORDS[h])+(h===1?" chick is":" chicks are")+" hiding. "+cap(WORDS[v])+" and "+WORDS[h]+" make "+WORDS[n]+".","对！躲了"+ZM[h]+"只。"+ZN[v]+"和"+ZN[h]+"合起来是"+ZN[n]+"。"]; },
+    hideNo:function(n){ return ["There were "+WORDS[n]+" chicks. Count the ones you can see, then count on to "+WORDS[n]+".","本来有"+ZM[n]+"只小鸡。先数看得见的，再接着数到"+ZN[n]+"。"]; },
+    plates:function(n,k){ return ["Share "+WORDS[n]+" cookies on two plates. Find "+WORDS[k]+" ways!","把"+ZM[n]+"块饼干分到两个盘子里。找出"+ZM[k]+"种分法！"]; },
+    plNew:function(a,b){ return [cap(WORDS[a])+" and "+WORDS[b]+"!",ZN[a]+"和"+ZN[b]+"！"]; },
+    plSame:function(){ return ["You found that one already. Try another way!","这种分法找过啦，换一种试试！"]; },
+    plZero:function(){ return ["Put some cookies on each plate.","每个盘子里都要放饼干。"]; },
+    plDone:function(n){ return ["You found ways to make "+WORDS[n]+"!","你找到了"+ZN[n]+"的分法！"]; }
+  };
+  var MOOD={popYes:"happy",popDone:"happy",lbYes:"happy",hideYes:"happy",plNew:"happy",plDone:"happy",popNo:"kind",nextTo:"kind",lbNo:"kind",hideNo:"kind",plSame:"kind",plZero:"kind"};
+  Object.keys(P).forEach(function(k){ var f=P[k]; P[k]=function(){ var r=f.apply(null,arguments); r[2]=MOOD[k]||"say"; return r; }; });
+  K.phrases(function(){
+    var o=[P.nextTo(),P.popDone(),P.hideQ(),P.plSame(),P.plZero()], a, b, n, t;
+    [5,10].forEach(function(t){ for(n=2;n<=6;n++) o.push(P.pop(t,n)); for(a=1;a<t;a++){ o.push(P.popYes(a,t-a,t)); for(b=1;b<t;b++) if(a+b!==t) o.push(P.popNo(a,b,t)); } });
+    for(n=3;n<=10;n++){ o.push(P.lb(n),P.lbNo(n),P.hide(n),P.hideNo(n)); for(a=1;a<n;a++){ o.push(P.lbYes(n,a,n-a),P.hideYes(n,a,n-a)); } }
+    for(n=3;n<=8;n++){ for(t=2;t<=3;t++) o.push(P.plates(n,t)); o.push(P.plDone(n)); }
+    for(a=1;a<=7;a++) for(b=1;a+b<=8;b++) o.push(P.plNew(a,b));
+    return o;
+  });
+  function say2(task,pr,bub,wait){ K.task([task,pr[1]],pr[0],pr[1],wait); if(bub) K.say(bub); }
+
+  // ---------- pictures ----------
+  function ladybugSvg(n,a,b,open){
+    // the left wing holds a spots, the right wing b; spots sit in fixed places so they never pile up
+    var SP=[[0,0],[-14,-16],[14,-14],[-16,14],[14,16],[0,-28],[0,26],[-26,0],[26,2],[-22,-28]];
+    function wing(cls,cx,k){ var h='<g class="'+cls+'"><ellipse class="wing" data-w="'+cls+'" cx="'+cx+'" cy="78" rx="44" ry="56" fill="#e8413c" stroke="#2b2a3f" stroke-width="4"/>';
+      for(var i=0;i<k;i++) h+='<circle cx="'+(cx+SP[i][0]*.95)+'" cy="'+(80+SP[i][1]*1.15)+'" r="9" fill="#2b2a3f" pointer-events="none"/>'; return h+'</g>'; }
+    return '<svg viewBox="0 0 200 160" aria-hidden="true"><path d="M60 140l-14 14M100 146v14M140 140l14 14M54 100l-20 4M146 100l20 4" stroke="#2b2a3f" stroke-width="5" stroke-linecap="round"/>'+
+      '<circle cx="100" cy="28" r="22" fill="#2b2a3f"/><circle cx="92" cy="22" r="5" fill="#fff"/><circle cx="108" cy="22" r="5" fill="#fff"/><path d="M90 12L80 0M110 12L120 0" stroke="#2b2a3f" stroke-width="4" stroke-linecap="round"/>'+
+      wing("wl",56,a)+wing("wr",144,b)+'<path d="M100 26V150" stroke="#2b2a3f" stroke-width="4"/></svg>'; }
+  function bucketSvg(){ return '<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M14 18H106L96 104H24Z" fill="#7aa6d9" stroke="#2b2a3f" stroke-width="4" stroke-linejoin="round"/><path d="M18 40H102M21 70H99" stroke="#5a86b9" stroke-width="5"/><ellipse cx="60" cy="18" rx="46" ry="9" fill="#a9c8ee" stroke="#2b2a3f" stroke-width="4"/><path d="M20 20Q60 -30 100 20" fill="none" stroke="#2b2a3f" stroke-width="4"/></svg>'; }
+
+  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.wide=W/H>1.15; G.top=Math.max(76,H*.17); }
+
+  // ---------- drawing ----------
+  function draw(){
+    geom(); var h='<div class="bg" style="background:'+Q.bg+'"></div>';
+    if(Q.k==="pop"){
+      var cs=Math.min((W*.92)/Q.cols,(H*.95-G.top-40)/Q.rows), gx=(W-cs*Q.cols)/2, gy=G.top+30; G.cs=cs; G.gx=gx; G.gy=gy;
+      h+='<div class="meter" style="left:'+(W/2-Q.need*16)+'px;top:'+(G.top-8)+'px">'; for(var m=0;m<Q.need;m++) h+='<i class="'+(m<Q.made?"on":"")+'"></i>'; h+='</div>';
+      h+='<div class="grid" id="grid">';
+      for(var c=0;c<Q.cols;c++) for(var r=0;r<Q.rows;r++){ var v=Q.g[c][r]; if(!v) continue; var col=BUB[(v.n-1)%BUB.length];
+        h+='<div class="bb'+(Q.sel&&Q.sel[0]===c&&Q.sel[1]===r?" sel":"")+(v.fresh?" new":"")+'" data-c="'+c+'" data-r="'+r+'" style="left:'+(gx+c*cs+cs*.06)+'px;top:'+(gy+r*cs+cs*.06)+'px;width:'+cs*.88+'px;height:'+cs*.88+'px;--f:'+cs*.46+'px;--c:'+col[0]+';--d:'+col[1]+'">'+v.n+'</div>'; v.fresh=false; }
+      h+='</div>';
+    }
+    if(Q.k==="ladybug"){
+      var s=Math.min(W*.7,H*.62); G.lbs=s;
+      h+='<div class="lb'+(Q.fly?" fly":"")+'" id="lb" style="left:'+W/2+'px;top:'+(G.top+(H*.95-G.top)/2+10)+'px;width:'+s+'px;height:'+s*.8+'px">'+ladybugSvg(Q.n,Q.a,Q.b)+'</div>';
+      h+='<div class="sign" style="left:'+W/2+'px;top:'+(G.top+12)+'px">'+Q.n+'</div>';
+    }
+    if(Q.k==="hide"){
+      var cw=Math.min(W*.86/Q.n,90,H*.16); G.cw=cw; G.row=H*.72;
+      Q.chicks.forEach(function(ch,i){ var x=ch.under?Q.bx:(W/2+(i-(Q.n-1)/2)*cw); h+='<div class="chk" style="left:'+x+'px;top:'+G.row+'px;width:'+cw*.95+'px;height:'+cw*.7+'px;opacity:'+(ch.under&&Q.down?0:1)+'">'+Critters.svg("chick")+'</div>'; });
+      var bw=Math.min(W*.3,H*.3,190); h+='<div class="bucket" id="bucket" style="left:'+Q.bx+'px;top:'+(Q.down?G.row+bw*.12:G.top+10)+'px;width:'+bw+'px;height:'+bw*.92+'px">'+bucketSvg()+'</div>';
+    }
+    if(Q.k==="plates"){
+      var pw=Math.min(W*.42,H*.5), py=G.top+(H*.62-G.top)/2+pw*.15; G.pw=pw; G.pl=[[W*.27,py],[W*.73,py]]; if(!G.wide){ G.pl=[[W*.26,py],[W*.74,py]]; pw=Math.min(W*.46,H*.4); G.pw=pw; }
+      G.pl.forEach(function(p){ h+='<div class="plate" style="left:'+(p[0]-pw/2)+'px;top:'+(p[1]-pw*.36)+'px;width:'+pw+'px;height:'+pw*.72+'px"></div>'; });
+      var c2=Math.min(46,pw/4.6); G.c=c2;
+      Q.ck.forEach(function(side,i){ var p=cookieXY(side,i); h+='<div class="ck" data-k="'+i+'" style="--c:'+c2+'px;left:'+p[0]+'px;top:'+p[1]+'px"></div>'; });
+      h+='<div class="album" style="left:4%;right:4%;top:'+(H*.78)+'px">'+Q.found.map(function(w,i){ return '<b class="'+(i===Q.found.length-1&&Q.fresh?"new":"")+'">'+w[0]+' + '+w[1]+'</b>'; }).join("");
+      for(var e=Q.found.length;e<Q.want;e++) h+='<i></i>'; h+='</div>';
+    }
+    $("scene").innerHTML=h;
+  }
+  // where a cookie sits on its plate: the k-th cookie on that plate, in a 4 by 2 grid
+  function cookieXY(side,i){ var k=0; for(var j=0;j<i;j++) if(Q.ck[j]===side) k++; var p=G.pl[side], cs=G.pw*.2;
+    return [p[0]+((k%4)-1.5)*cs, p[1]+(Math.floor(k/4)-.5)*cs*1.05]; }
+
+  // ---------- a round ----------
+  function round(){
+    var L=K.L, easy=K.easy(), tut=K.D.tut&&K.D.n===1;
+    var games=L===1?["plates","ladybug"]:L===2?["plates","hide","ladybug"]:L===3?["pop","ladybug","pop"]:L===4?["hide","ladybug","hide"]:["pop","ladybug","hide","plates"];
+    var pick=games.filter(function(g){ return g!==last; }); if(!pick.length) pick=games;
+    var g=tut?"plates":pick[K.rnd(pick.length)]; if(window.__arcadeOnly) g=window.__arcadeOnly;
+    last=g; Q={k:g,tries:0};
+    if(g==="pop") return startPop(L,easy);
+    if(g==="ladybug") return startLadybug(L,easy);
+    if(g==="hide") return startHide(L,easy);
+    return startPlates(L,easy,tut);
+  }
+
+  // ---------- pop ----------
+  function startPop(L,easy){
+    Q.t=L<=2?5:(easy&&L===5?5:10); Q.cols=G.wide?6:5; Q.rows=G.wide?4:5; Q.need=easy?3:4+K.rnd(2); Q.made=0; Q.bg="linear-gradient(180deg,#3b2a6e,#6a3d9a)";
+    Q.g=[]; for(var c=0;c<Q.cols;c++){ Q.g.push([]); for(var r=0;r<Q.rows;r++) Q.g[c].push({n:1+K.rnd(Q.t-1)}); }
+    ensurePairs(3); geom(); draw();
+    say2('Make <b>'+Q.t+'</b>!',P.pop(Q.t,Q.need),["Find a pair!","找一对！"]);
+    if(K.D.tut&&K.D.n===1) K.later(tutHand,700);
+  }
+  function pairs(){ var out=[]; for(var c=0;c<Q.cols;c++) for(var r=0;r<Q.rows;r++){ var v=Q.g[c][r]; if(!v) continue;
+    [[1,0],[0,1]].forEach(function(d){ var c2=c+d[0], r2=r+d[1]; if(c2<Q.cols&&r2<Q.rows&&Q.g[c2][r2]&&v.n+Q.g[c2][r2].n===Q.t) out.push([c,r,c2,r2]); }); } return out; }
+  // keep at least k pairs on the board, so there is always something to find
+  function ensurePairs(k){ var tries=0; while(pairs().length<k&&tries<60){ tries++; var c=K.rnd(Q.cols), r=K.rnd(Q.rows), d=Math.random()<.5?[1,0]:[0,1], c2=c+d[0], r2=r+d[1]; if(c2>=Q.cols||r2>=Q.rows) continue; Q.g[c2][r2].n=Q.t-Q.g[c][r].n; } }
+  function tapBubble(c,r,el){
+    if(Q.busy) return; var hd=$("hand"); if(hd) hd.remove();
+    if(!Q.sel){ Q.sel=[c,r]; el.classList.add("sel"); K.tone([700],.04); return; }
+    var s=Q.sel; if(s[0]===c&&s[1]===r){ Q.sel=null; el.classList.remove("sel"); return; }
+    var a=Q.g[s[0]][s[1]].n, b=Q.g[c][r].n, next=Math.abs(s[0]-c)+Math.abs(s[1]-r)===1;
+    if(!next){ var old=document.querySelector('.bb.sel'); if(old) old.classList.remove("sel"); Q.sel=[c,r]; el.classList.add("sel"); K.tone([700],.04); return; }
+    Q.sel=null;
+    if(a+b!==Q.t){ Q.tries++; K.tone([200,150],.12,"sawtooth"); [document.querySelector('.bb[data-c="'+s[0]+'"][data-r="'+s[1]+'"]'),el].forEach(function(x){ if(x){ x.classList.remove("sel","no"); void x.offsetWidth; x.classList.add("no"); } }); K.tell(P.popNo(a,b,Q.t)); return; }
+    burst([[s[0],s[1],c,r]]);
+  }
+  // pop the pair and let the bubbles above fall; pairs found quickly one after another make a combo
+  function burst(list){ var chain;
+    Q.busy=true; Q.anim=true; var tagged=false;
+    list.forEach(function(p){ var a=Q.g[p[0]][p[1]].n, b=Q.g[p[2]][p[3]].n;
+      [[p[0],p[1]],[p[2],p[3]]].forEach(function(q){ var el=document.querySelector('.bb[data-c="'+q[0]+'"][data-r="'+q[1]+'"]'); if(el) el.classList.add("boom"); });
+      if(!tagged){ tagged=true; var x=G.gx+(p[0]+p[2]+1)/2*G.cs, y=G.gy+(p[1]+p[3]+1)/2*G.cs; $("scene").insertAdjacentHTML("beforeend",'<div class="pairtag" style="left:'+x+'px;top:'+y+'px">'+a+' + '+b+' = '+Q.t+'</div>'); K.tell(P.popYes(a,b,Q.t)); } });
+    // a combo: this pair came within 6 seconds of the last one
+    var now=Date.now(); chain=(Q.lastPop&&now-Q.lastPop<6000)?(Q.chain||0)+1:0; Q.chain=chain; Q.lastPop=now;
+    if(chain){ $("scene").insertAdjacentHTML("beforeend",'<div class="combo">'+K.LT(["Combo!","连击！"])+' ×'+(chain+1)+'</div>'); }
+    K.tone([660+chain*120,880+chain*120,1100+chain*120],.07);
+    Q.made=Math.min(Q.need,Q.made+list.length);
+    K.later(function(){
+      list.forEach(function(p){ Q.g[p[0]][p[1]]=null; Q.g[p[2]][p[3]]=null; });
+      // gravity: each column falls down, new bubbles come in on top
+      for(var c=0;c<Q.cols;c++){ var col=Q.g[c].filter(Boolean); while(col.length<Q.rows) col.unshift({n:1+K.rnd(Q.t-1),fresh:true}); Q.g[c]=col; }
+      ensurePairs(2); Q.anim=false; draw(); Q.busy=false;
+      if(Q.made>=Q.need) return good("✔ ×"+Q.need,P.popDone());
+    },360);
+  }
+
+  // ---------- ladybug ----------
+  function startLadybug(L,easy){
+    var n=L===1?(easy?3+K.rnd(2):5):L===3?(Math.random()<.6?10:6+K.rnd(4)):(easy?4+K.rnd(3):5+K.rnd(6)); if(n>10) n=10;
+    Q.n=n; Q.a=1+K.rnd(n-1); Q.b=0; Q.bg="linear-gradient(180deg,#c9f0b0,#9fd57c)"; geom(); draw();
+    say2('This ladybug needs <b>'+n+'</b> spots!',P.lb(n),["Tap the empty wing!","点没有斑点的翅膀！"]);
+    K.btns('<button type="button" class="big" id="less" aria-label="'+K.LT(["One spot less","少一个斑点"])+'">➖</button><button type="button" class="main" id="fly">'+K.LT(["🐞 Fly!","🐞 飞！"])+'</button><span></span>'); $("fly").onclick=fly; $("less").onclick=function(){ if(!K.busy) removeSpot(); };
+    if(K.D.tut&&K.D.n===1) K.later(tutHand,700);
+  }
+  function addSpot(w){ if(Q.fly||K.busy) return; var hd=$("hand"); if(hd) hd.remove(); if(w==="wr"){ if(Q.b>=10) return; Q.b++; K.tone([600+Q.b*50],.05); } draw(); }
+  function removeSpot(){ if(Q.fly||Q.b<=0) return; Q.b--; K.tone([400],.05); draw(); }
+  function fly(){
+    if(K.busy||Q.fly) return; var tot=Q.a+Q.b;
+    if(tot===Q.n){ Q.fly=true; K.busy=true; draw(); var lb=$("lb"); void lb.offsetWidth; lb.style.left=(W*.9)+"px"; lb.style.top=(-H*.3)+"px"; lb.style.transform="translate(-50%,-50%) scale(.4) rotate(25deg)"; K.tone([523,659,784,1047],.1);
+      K.busy=false; return good(Q.n+" = "+Q.a+" + "+Q.b,P.lbYes(Q.n,Q.a,Q.b)); }
+    Q.tries++; K.tone([200,150],.12,"sawtooth"); K.bad($("fly")); K.later(function(){ var f=$("fly"); if(f){ f.disabled=false; f.classList.remove("bad"); } },450);
+    if(Q.tries>=3){ K.busy=true; Q.b=Q.n-Q.a; draw(); var pr=P.lbYes(Q.n,Q.a,Q.b); K.task('<span class="eqbig">'+Q.n+' = '+Q.a+' + '+Q.b+'</span>',pr[0],pr[1]); K.later(function(){ K.done(false); },2200); return; }
+    K.tell(P.lbNo(Q.n));
+  }
+
+  // ---------- hide and seek ----------
+  function startHide(L,easy){
+    var n=L<=2?(easy?4+K.rnd(2):5+K.rnd(4)):(easy?5+K.rnd(3):6+K.rnd(5)); if(n>10) n=10; var h=1+K.rnd(n-1);
+    Q.n=n; Q.h=h; Q.v=n-h; Q.bg="linear-gradient(180deg,#bfe6ff 0 55%,#a6dc8c 55%)"; Q.chicks=[]; for(var i=0;i<n;i++) Q.chicks.push({under:false}); Q.down=false; Q.anim=true;
+    geom(); Q.bx=W*.78; draw();
+    say2('Count the chicks!',P.hide(n),["Peep peep!","叽叽！"]);
+    // after a moment the last h chicks walk under the bucket and it comes down on them
+    K.later(function(){ for(var i=n-h;i<n;i++) Q.chicks[i].under=true; draw(); K.tone([880,990],.06);
+      K.later(function(){ Q.down=true; draw(); K.tone([200,140],.12,"square"); Q.anim=false;
+        say2('How many are hiding?',P.hideQ(),["Think!","想一想！"],true);
+        K.nums(10,function(v,b){ if(K.busy) return;
+          if(v===Q.h){ return lift(true); }
+          Q.tries++; K.bad(b); K.tone([200,150],.12,"sawtooth");
+          if(Q.tries>=2){ K.busy=true; lift(false); return; }
+          K.tell(P.hideNo(Q.n)); }); },1100); },3200);
+  }
+  function lift(ok){
+    Q.down=false; draw(); K.tone([523,659],.08);
+    var eq=Q.n+" = "+Q.v+" + "+Q.h, pr=P.hideYes(Q.n,Q.v,Q.h);
+    if(ok) return good(eq,pr);
+    K.task('<span class="eqbig">'+eq+'</span>',pr[0],pr[1]); K.later(function(){ K.done(false); },2200);
+  }
+
+  // ---------- plates ----------
+  function startPlates(L,easy,tut){
+    var n=L===1?5:(easy?4+K.rnd(3):5+K.rnd(4)); if(L===5&&!easy) n=5+K.rnd(4);
+    Q.n=n; Q.want=tut?2:Math.min(3,n-1); Q.found=[]; Q.ck=[]; for(var i=0;i<n;i++) Q.ck.push(0); Q.bg="linear-gradient(180deg,#fff3dc,#ffe0b8)";
+    geom(); draw();
+    say2('Share <b>'+n+'</b> cookies. Find <b>'+Q.want+'</b> ways!',P.plates(n,Q.want),["Tap a cookie!","点一块饼干！"]);
+    K.btns('<span></span><button type="button" class="main" id="save">'+K.LT(["✔ This way","✔ 就这样分"])+'</button><span></span>'); $("save").onclick=saveWay;
+    if(tut) K.later(tutHand,700);
+  }
+  function moveCookie(i){ if(K.busy) return; var hd=$("hand"); if(hd) hd.remove(); Q.ck[i]=1-Q.ck[i]; Q.fresh=false; K.tone([520+Q.ck[i]*120],.05); draw(); }
+  function saveWay(){
+    if(K.busy) return; var a=Q.ck.filter(function(s){ return s===0; }).length, b=Q.n-a;
+    if(!a||!b){ K.tone([200,150],.12,"sawtooth"); K.tell(P.plZero()); return; }
+    if(Q.found.some(function(w){ return w[0]===a&&w[1]===b; })){ Q.tries++; K.tone([300,250],.1,"square"); K.tell(P.plSame()); return; }
+    Q.found.push([a,b]); Q.fresh=true; draw(); K.tone([660,880],.08);
+    if(Q.found.length>=Q.want) return good(Q.found.map(function(w){ return w[0]+" + "+w[1]; }).join(" · "),P.plDone(Q.n));
+    K.tell(P.plNew(a,b));
+  }
+
+  // ---------- touch ----------
+  $("stage").addEventListener("pointerdown",function(e){
+    if(!Q||K.busy) return; var t=e.target;
+    if(Q.k==="pop"){ var bb=t.closest?t.closest(".bb"):null; if(bb) tapBubble(+bb.getAttribute("data-c"),+bb.getAttribute("data-r"),bb); return; }
+    // a tap anywhere on the right wing adds a spot (the minus button takes one off)
+    if(Q.k==="ladybug"){ var w=t.getAttribute&&t.getAttribute("data-w"); if(w==="wr") addSpot(w); else if(w==="wl"){ K.tone([300],.05); } return; }
+    if(Q.k==="plates"){ var ck=t.closest?t.closest(".ck"):null; if(ck) moveCookie(+ck.getAttribute("data-k")); }
+  });
+
+  function good(eq,pr){
+    K.hideAll(); K.task('<span class="eqbig">'+eq+'</span>',pr[0],pr[1]);
+    K.say([["You did it!","你做到了！"],["Yes!","对啦！"],["Super!","真厉害！"]][K.rnd(3)]);
+    K.done(true,Q.tries);
+  }
+  function tutHand(){
+    var el=document.querySelector(Q.k==="pop"?".bb":Q.k==="ladybug"?'[data-w="wr"]':".ck"); if(!el) return;
+    if(Q.k==="pop"){ var pr=pairs()[0]; if(pr) el=document.querySelector('.bb[data-c="'+pr[0]+'"][data-r="'+pr[1]+'"]')||el; }
+    var r=el.getBoundingClientRect(), sr=$("stage").getBoundingClientRect(), z=W/sr.width;
+    $("scene").insertAdjacentHTML("beforeend",'<div class="hand" id="hand" style="left:'+((r.left-sr.left+r.width*.4)*z)+'px;top:'+((r.top-sr.top+r.height*.6)*z)+'px">👆</div>');
+  }
+  window.__arcade={q:function(){ return Q; },K:K,pairs:function(){ return pairs(); }};
+  K.start();
+})();
+</script>
+</body></html>
