@@ -74,12 +74,12 @@
   var Q=null, W=0, H=0, G={}, raf=0, lastRide="", drag=null;
   var WORDS=["zero","one","two","three","four","five","six","seven","eight","nine","ten"];
   var ZM=["零","一","两","三","四","五","六","七","八","九","十"], ZN=["零","一","二","三","四","五","六","七","八","九","十"];
-  // the runners: who, the food, its name (one, many), its Chinese name and measure word, the colour of the place
+  // the runners: who, the food (an emoji, or a drawing), its name (one, many), its Chinese name and measure word, the colour of the place
   var RUN={bunny:{f:"🥕",en:["carrot","carrots"],zh:"胡萝卜",m:"根",bg:"linear-gradient(180deg,#bfe6ff 0 18%,#9fd57c 18%,#86c463)"},
     mouse:{f:"🧀",en:["piece of cheese","pieces of cheese"],zh:"奶酪",m:"块",bg:"linear-gradient(180deg,#fdf1dc 0 18%,#f0d9b5 18%),repeating-linear-gradient(90deg,#e9cfa6 0 40px,#f3dfbc 40px 80px)"},
     hedgehog:{f:"🍎",en:["apple","apples"],zh:"苹果",m:"个",bg:"linear-gradient(180deg,#d6f0ff 0 18%,#b6dd8a 18%,#9cc96f)"},
     turtle:{f:"🍓",en:["strawberry","strawberries"],zh:"草莓",m:"颗",bg:"linear-gradient(180deg,#9fdcff 0 18%,#f5dc9a 18%,#eccb7d)"},
-    chick:{f:"🍒",en:["cherry","cherries"],zh:"樱桃",m:"颗",bg:"linear-gradient(180deg,#ffe9c9 0 18%,#e8d38f 18%,#dcc173)"}};
+    chick:{f:'<svg viewBox="0 0 40 48" style="width:1em;height:1.15em;display:block;overflow:visible" aria-hidden="true"><path d="M20 6Q26 2 32 4Q27 10 21 9" fill="#5cbf4a" stroke="#2b6b2a" stroke-width="2" stroke-linejoin="round"/><path d="M21 8Q19 20 18 28" fill="none" stroke="#5a3a1a" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="35" r="11" fill="#e0233c" stroke="#8a1020" stroke-width="2.5"/><ellipse cx="14" cy="31" rx="3" ry="4" fill="#fff" opacity=".6"/></svg>',en:["cherry","cherries"],zh:"樱桃",m:"颗",bg:"linear-gradient(180deg,#ffe9c9 0 18%,#e8d38f 18%,#dcc173)"}};
   var RUNNERS=Object.keys(RUN);
   var K=G1Kit({
     id:"bunny-run", store:"bunnyRun.v1", title:["🎡 Fun Park","🎡 游乐园"], name:"Fun Park", sub:["Adding &amp; Taking Away Practice","加法和减法"], lang:true,
@@ -201,7 +201,7 @@
     $("scene").innerHTML=h;
     if(Q.k==="run"&&!Q.story) Q.cars.forEach(function(c){ if(!c.gone) addCar(c); });
   }
-  function addCar(c){ var e=document.createElement("div"); e.className="car"; e.style.setProperty("--c",G.c+"px"); e.textContent=RUN[Q.r].f; c.el=e; var cs=$("cars"); if(cs) cs.appendChild(e); placeCar(c); }
+  function addCar(c){ var e=document.createElement("div"); e.className="car"; e.style.setProperty("--c",G.c+"px"); e.innerHTML=RUN[Q.r].f; c.el=e; var cs=$("cars"); if(cs) cs.appendChild(e); placeCar(c); }
   function placeCar(c){ if(!c.el) return; c.el.style.left=(c.x*W)+"px"; c.el.style.top=laneY(c.l)+"px"; }
 
   // ---------- a round: choose a ride ----------
@@ -271,7 +271,7 @@
     d.style.left=(bk.x+bk.w/2+s*.2)+"px"; d.style.top=(bk.y-s*.9)+"px";
     var i=0;
     function one(){ if(i>=Q.b){ K.later(function(){ d.style.transition="left 1s ease-in,top 1s ease-in"; d.style.left=(-s)+"px"; d.style.top="0px"; K.later(function(){ d.remove(); Q.busyAnim=false; afterStory(); },900); },400); return; }
-      var c=document.createElement("div"); c.className="drop"; c.style.cssText="left:"+(bk.x+bk.w/2+s*.1)+"px;top:"+(bk.y-s*.6)+"px;font-size:"+G.c+"px"; c.textContent=RUN[Q.r].f; $("scene").appendChild(c); void c.offsetWidth;
+      var c=document.createElement("div"); c.className="drop"; c.style.cssText="left:"+(bk.x+bk.w/2+s*.1)+"px;top:"+(bk.y-s*.6)+"px;font-size:"+G.c+"px"; c.innerHTML=RUN[Q.r].f; $("scene").appendChild(c); void c.offsetWidth;
       c.style.left=(bk.x+bk.w*(.3+Math.random()*.4))+"px"; c.style.top=(bk.y+bk.h*.4)+"px"; K.tone([700+i*60],.06);
       K.later(function(){ c.remove(); Q.have++; Q.fresh=Q.have-1; var b2=$("bask"); if(b2) b2.outerHTML=basketHtml(); i++; K.later(one,350); },520); }
     K.later(one,1100);
@@ -284,7 +284,7 @@
         K.later(function(){ d.remove(); took.forEach(function(c){ c.remove(); }); Q.busyAnim=false; afterStory(); },1000); },400); return; }
       var items=document.querySelectorAll("#bask .in i"), last=items[items.length-1]; if(!last){ i=Q.b; return one(); }
       var r=last.getBoundingClientRect(), sr=$("stage").getBoundingClientRect(), z=W/sr.width, c=document.createElement("div"); c.className="drop";
-      c.style.cssText="left:"+((r.left-sr.left+r.width/2)*z)+"px;top:"+((r.top-sr.top+r.height/2)*z)+"px;font-size:"+G.c*.8+"px"; c.textContent=RUN[Q.r].f; $("scene").appendChild(c);
+      c.style.cssText="left:"+((r.left-sr.left+r.width/2)*z)+"px;top:"+((r.top-sr.top+r.height/2)*z)+"px;font-size:"+G.c*.8+"px"; c.innerHTML=RUN[Q.r].f; $("scene").appendChild(c);
       Q.have--; Q.fresh=null; var b2=$("bask"); if(b2) b2.outerHTML=basketHtml(); void c.offsetWidth;
       c.style.left=(bk.x+bk.w+s*.1+took.length*8)+"px"; c.style.top=(bk.y+bk.h*.1-took.length*6)+"px"; took.push(c); K.tone([500-i*40],.07,"square"); i++; K.later(one,650); }
     K.later(one,1200);

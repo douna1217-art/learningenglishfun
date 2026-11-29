@@ -154,9 +154,8 @@ def seconds_by_size(mp3):
     return len(mp3) / 16000.0
 
 
-TRIM = ("silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.05,areverse,"
-        "silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.15,areverse,"
-        "silenceremove=stop_periods=-1:stop_duration=0.5:stop_threshold=-42dB:stop_silence=0.4")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools"))
+from trim_voice import trim  # cuts long silences before, between and after the sentences
 
 
 def silent(mp3):
@@ -187,7 +186,7 @@ def smaller(mp3):
         a, b = os.path.join(d, "a.mp3"), os.path.join(d, "b.mp3")
         open(a, "wb").write(mp3)
         # long silences before, between and after the sentences are cut too (see tools/trim_voice.py)
-        if subprocess.call([ff, "-v", "error", "-y", "-i", a, "-af", TRIM, "-ac", "1", "-ar", "24000", "-b:a", "40k", b]) == 0 and os.path.getsize(b) > 600:
+        if trim(a, b) and os.path.getsize(b) > 600:
             return open(b, "rb").read()
     return mp3
 
