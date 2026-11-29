@@ -53,7 +53,7 @@
   // A different game each round (never the same twice in a row):
   //   pop      bubbles with numbers: tap two side by side that make 10 (5 on the first levels); they burst and the ones above
   //            fall; pairs found quickly one after another make a combo. Pop the number of pairs asked for
-  //   ladybug  the ladybug needs this many spots; one wing has some: tap the other wing to give the rest, then Fly
+  //   ladybug  the ladybug needs this many spots; it has some: tap a wing to give the rest (spots share both wings), then Fly
   //   hide     count the chicks; some hide under the bucket: how many are hiding? (the bucket lifts to show them)
   //   plates   share the cookies on two plates (tap a cookie to move it): every new way goes in the album
   //   level 1 five (plates, ladybug), level 2 to ten (plates, hide, ladybug), level 3 making ten (pop, ladybug),
@@ -111,13 +111,14 @@
 
   // ---------- pictures ----------
   function ladybugSvg(n,a,b,open){
-    // the left wing holds a spots, the right wing b; spots sit in fixed places so they never pile up
-    var SP=[[0,0],[-14,-16],[14,-14],[-16,14],[14,16],[0,-28],[0,26],[-26,0],[26,2],[-22,-28]];
-    function wing(cls,cx,k){ var h='<g class="'+cls+'"><ellipse class="wing" data-w="'+cls+'" cx="'+cx+'" cy="78" rx="44" ry="56" fill="#e8413c" stroke="#2b2a3f" stroke-width="4"/>';
-      for(var i=0;i<k;i++) h+='<circle cx="'+(cx+SP[i][0]*.95)+'" cy="'+(80+SP[i][1]*1.15)+'" r="9" fill="#2b2a3f" pointer-events="none"/>'; return h+'</g>'; }
+    // all a+b spots take turns on the left and right wing, mirrored like a real ladybug (left gets one more when odd);
+    // spots sit in fixed places so they never pile up
+    var SP=[[0,0],[-14,-16],[-16,14],[14,-14],[14,16],[0,-30]], t=a+b, nl=Math.ceil(t/2);
+    function wing(cls,cx,k,m){ var h='<g class="'+cls+'"><ellipse class="wing" data-w="'+cls+'" cx="'+cx+'" cy="78" rx="44" ry="56" fill="#e8413c" stroke="#2b2a3f" stroke-width="4"/>';
+      for(var i=0;i<k;i++) h+='<circle cx="'+(cx+m*SP[i][0]*.95)+'" cy="'+(80+SP[i][1]*1.15)+'" r="9" fill="#2b2a3f" pointer-events="none"/>'; return h+'</g>'; }
     return '<svg viewBox="0 0 200 160" aria-hidden="true"><path d="M60 140l-14 14M100 146v14M140 140l14 14M54 100l-20 4M146 100l20 4" stroke="#2b2a3f" stroke-width="5" stroke-linecap="round"/>'+
       '<circle cx="100" cy="28" r="22" fill="#2b2a3f"/><circle cx="92" cy="22" r="5" fill="#fff"/><circle cx="108" cy="22" r="5" fill="#fff"/><path d="M90 12L80 0M110 12L120 0" stroke="#2b2a3f" stroke-width="4" stroke-linecap="round"/>'+
-      wing("wl",56,a)+wing("wr",144,b)+'<path d="M100 26V150" stroke="#2b2a3f" stroke-width="4"/></svg>'; }
+      wing("wl",56,nl,1)+wing("wr",144,t-nl,-1)+'<path d="M100 26V150" stroke="#2b2a3f" stroke-width="4"/></svg>'; }
   function bucketSvg(){ return '<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M14 18H106L96 104H24Z" fill="#7aa6d9" stroke="#2b2a3f" stroke-width="4" stroke-linejoin="round"/><path d="M18 40H102M21 70H99" stroke="#5a86b9" stroke-width="5"/><ellipse cx="60" cy="18" rx="46" ry="9" fill="#a9c8ee" stroke="#2b2a3f" stroke-width="4"/><path d="M20 20Q60 -30 100 20" fill="none" stroke="#2b2a3f" stroke-width="4"/></svg>'; }
 
   function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.wide=W/H>1.15; G.top=Math.max(76,H*.17); }
@@ -216,11 +217,11 @@
   function startLadybug(L,easy){
     var n=L===1?(easy?3+K.rnd(2):5):L===3?(Math.random()<.6?10:6+K.rnd(4)):(easy?4+K.rnd(3):5+K.rnd(6)); if(n>10) n=10;
     Q.n=n; Q.a=1+K.rnd(n-1); Q.b=0; Q.bg="linear-gradient(180deg,#c9f0b0,#9fd57c)"; geom(); draw();
-    say2('This ladybug needs <b>'+n+'</b> spots!',P.lb(n),["Tap the empty wing!","点没有斑点的翅膀！"]);
+    say2('This ladybug needs <b>'+n+'</b> spots!',P.lb(n),["Spots, please!","我要斑点！"]);
     K.btns('<button type="button" class="big" id="less" aria-label="'+K.LT(["One spot less","少一个斑点"])+'">➖</button><button type="button" class="main" id="fly">'+K.LT(["🐞 Fly!","🐞 飞！"])+'</button><span></span>'); $("fly").onclick=fly; $("less").onclick=function(){ if(!K.busy) removeSpot(); };
     if(K.D.tut&&K.D.n===1) K.later(tutHand,700);
   }
-  function addSpot(w){ if(Q.fly||K.busy) return; var hd=$("hand"); if(hd) hd.remove(); if(w==="wr"){ if(Q.b>=10) return; Q.b++; K.tone([600+Q.b*50],.05); } draw(); }
+  function addSpot(w){ if(Q.fly||K.busy) return; var hd=$("hand"); if(hd) hd.remove(); if(w){ if(Q.a+Q.b>=12) return; Q.b++; K.tone([600+Q.b*50],.05); } draw(); }
   function removeSpot(){ if(Q.fly||Q.b<=0) return; Q.b--; K.tone([400],.05); draw(); }
   function fly(){
     if(K.busy||Q.fly) return; var tot=Q.a+Q.b;
@@ -277,8 +278,8 @@
   $("stage").addEventListener("pointerdown",function(e){
     if(!Q||K.busy) return; var t=e.target;
     if(Q.k==="pop"){ var bb=t.closest?t.closest(".bb"):null; if(bb) tapBubble(+bb.getAttribute("data-c"),+bb.getAttribute("data-r"),bb); return; }
-    // a tap anywhere on the right wing adds a spot (the minus button takes one off)
-    if(Q.k==="ladybug"){ var w=t.getAttribute&&t.getAttribute("data-w"); if(w==="wr") addSpot(w); else if(w==="wl"){ K.tone([300],.05); } return; }
+    // a tap anywhere on either wing adds a spot (the minus button takes one off)
+    if(Q.k==="ladybug"){ var w=t.getAttribute&&t.getAttribute("data-w"); if(w==="wr"||w==="wl") addSpot(w); return; }
     if(Q.k==="plates"){ var ck=t.closest?t.closest(".ck"):null; if(ck) moveCookie(+ck.getAttribute("data-k")); }
   });
 
