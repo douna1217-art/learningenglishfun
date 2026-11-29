@@ -53,7 +53,7 @@
   // A different game each round (never the same twice in a row):
   //   pop      bubbles with numbers: tap two side by side that make 10 (5 on the first levels); they burst and the ones above
   //            fall; pairs found quickly one after another make a combo. Pop the number of pairs asked for
-  //   ladybug  the ladybug needs this many spots; it has some: tap a wing to give the rest (spots share both wings), then Fly
+  //   ladybug  the ladybug needs this many spots; it has some (on both wings): tap either wing to give the rest, the child picks where, then Fly
   //   hide     count the chicks; some hide under the bucket: how many are hiding? (the bucket lifts to show them)
   //   plates   share the cookies on two plates (tap a cookie to move it): every new way goes in the album
   //   level 1 five (plates, ladybug), level 2 to ten (plates, hide, ladybug), level 3 making ten (pop, ladybug),
@@ -110,15 +110,14 @@
   function say2(task,pr,bub,wait){ K.task([task,pr[1]],pr[0],pr[1],wait); if(bub) K.say(bub); }
 
   // ---------- pictures ----------
-  function ladybugSvg(n,a,b,open){
-    // all a+b spots take turns on the left and right wing, mirrored like a real ladybug (left gets one more when odd);
-    // spots sit in fixed places so they never pile up
-    var SP=[[0,0],[-14,-16],[-16,14],[14,-14],[14,16],[0,-30]], t=a+b, nl=Math.ceil(t/2);
+  function ladybugSvg(l,r){
+    // l spots on the left wing, r on the right; spots fill fixed places (mirrored on the right) so they never pile up
+    var SP=[[0,0],[-10,-20],[10,20],[10,-20],[-10,20],[-20,0],[20,0],[0,-40],[0,40],[-30,-20],[30,20],[30,-20],[-30,20]];
     function wing(cls,cx,k,m){ var h='<g class="'+cls+'"><ellipse class="wing" data-w="'+cls+'" cx="'+cx+'" cy="78" rx="44" ry="56" fill="#e8413c" stroke="#2b2a3f" stroke-width="4"/>';
-      for(var i=0;i<k;i++) h+='<circle cx="'+(cx+m*SP[i][0]*.95)+'" cy="'+(80+SP[i][1]*1.15)+'" r="9" fill="#2b2a3f" pointer-events="none"/>'; return h+'</g>'; }
+      for(var i=0;i<k&&i<SP.length;i++) h+='<circle cx="'+(cx+m*SP[i][0])+'" cy="'+(78+SP[i][1])+'" r="7.5" fill="#2b2a3f" pointer-events="none"/>'; return h+'</g>'; }
     return '<svg viewBox="0 0 200 160" aria-hidden="true"><path d="M60 140l-14 14M100 146v14M140 140l14 14M54 100l-20 4M146 100l20 4" stroke="#2b2a3f" stroke-width="5" stroke-linecap="round"/>'+
       '<circle cx="100" cy="28" r="22" fill="#2b2a3f"/><circle cx="92" cy="22" r="5" fill="#fff"/><circle cx="108" cy="22" r="5" fill="#fff"/><path d="M90 12L80 0M110 12L120 0" stroke="#2b2a3f" stroke-width="4" stroke-linecap="round"/>'+
-      wing("wl",56,nl,1)+wing("wr",144,t-nl,-1)+'<path d="M100 26V150" stroke="#2b2a3f" stroke-width="4"/></svg>'; }
+      wing("wl",56,l,1)+wing("wr",144,r,-1)+'<path d="M100 26V150" stroke="#2b2a3f" stroke-width="4"/></svg>'; }
   function bucketSvg(){ return '<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M14 18H106L96 104H24Z" fill="#7aa6d9" stroke="#2b2a3f" stroke-width="4" stroke-linejoin="round"/><path d="M18 40H102M21 70H99" stroke="#5a86b9" stroke-width="5"/><ellipse cx="60" cy="18" rx="46" ry="9" fill="#a9c8ee" stroke="#2b2a3f" stroke-width="4"/><path d="M20 20Q60 -30 100 20" fill="none" stroke="#2b2a3f" stroke-width="4"/></svg>'; }
 
   function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.wide=W/H>1.15; G.top=Math.max(76,H*.17); }
@@ -136,7 +135,7 @@
     }
     if(Q.k==="ladybug"){
       var s=Math.min(W*.7,H*.62); G.lbs=s;
-      h+='<div class="lb'+(Q.fly?" fly":"")+'" id="lb" style="left:'+W/2+'px;top:'+(G.top+(H*.95-G.top)/2+10)+'px;width:'+s+'px;height:'+s*.8+'px">'+ladybugSvg(Q.n,Q.a,Q.b)+'</div>';
+      h+='<div class="lb'+(Q.fly?" fly":"")+'" id="lb" style="left:'+W/2+'px;top:'+(G.top+(H*.95-G.top)/2+10)+'px;width:'+s+'px;height:'+s*.8+'px">'+ladybugSvg(Q.gl+Q.al.filter(function(w){return w==="wl";}).length,Q.a-Q.gl+Q.al.filter(function(w){return w==="wr";}).length)+'</div>';
       h+='<div class="sign" style="left:'+W/2+'px;top:'+(G.top+12)+'px">'+Q.n+'</div>';
     }
     if(Q.k==="hide"){
@@ -216,19 +215,19 @@
   // ---------- ladybug ----------
   function startLadybug(L,easy){
     var n=L===1?(easy?3+K.rnd(2):5):L===3?(Math.random()<.6?10:6+K.rnd(4)):(easy?4+K.rnd(3):5+K.rnd(6)); if(n>10) n=10;
-    Q.n=n; Q.a=1+K.rnd(n-1); Q.b=0; Q.bg="linear-gradient(180deg,#c9f0b0,#9fd57c)"; geom(); draw();
+    Q.n=n; Q.a=1+K.rnd(n-1); Q.gl=Math.ceil(Q.a/2); Q.al=[]; Q.b=0; Q.bg="linear-gradient(180deg,#c9f0b0,#9fd57c)"; geom(); draw();
     say2('This ladybug needs <b>'+n+'</b> spots!',P.lb(n),["Spots, please!","我要斑点！"]);
     K.btns('<button type="button" class="big" id="less" aria-label="'+K.LT(["One spot less","少一个斑点"])+'">➖</button><button type="button" class="main" id="fly">'+K.LT(["🐞 Fly!","🐞 飞！"])+'</button><span></span>'); $("fly").onclick=fly; $("less").onclick=function(){ if(!K.busy) removeSpot(); };
     if(K.D.tut&&K.D.n===1) K.later(tutHand,700);
   }
-  function addSpot(w){ if(Q.fly||K.busy) return; var hd=$("hand"); if(hd) hd.remove(); if(w){ if(Q.a+Q.b>=12) return; Q.b++; K.tone([600+Q.b*50],.05); } draw(); }
-  function removeSpot(){ if(Q.fly||Q.b<=0) return; Q.b--; K.tone([400],.05); draw(); }
+  function addSpot(w){ if(Q.fly||K.busy) return; var hd=$("hand"); if(hd) hd.remove(); if(w){ if(Q.a+Q.b>=12) return; Q.al.push(w); Q.b++; K.tone([600+Q.b*50],.05); } draw(); }
+  function removeSpot(){ if(Q.fly||Q.b<=0) return; Q.al.pop(); Q.b--; K.tone([400],.05); draw(); }
   function fly(){
     if(K.busy||Q.fly) return; var tot=Q.a+Q.b;
     if(tot===Q.n){ Q.fly=true; K.busy=true; draw(); var lb=$("lb"); void lb.offsetWidth; lb.style.left=(W*.9)+"px"; lb.style.top=(-H*.3)+"px"; lb.style.transform="translate(-50%,-50%) scale(.4) rotate(25deg)"; K.tone([523,659,784,1047],.1);
       K.busy=false; return good(Q.n+" = "+Q.a+" + "+Q.b,P.lbYes(Q.n,Q.a,Q.b)); }
     Q.tries++; K.tone([200,150],.12,"sawtooth"); K.bad($("fly")); K.later(function(){ var f=$("fly"); if(f){ f.disabled=false; f.classList.remove("bad"); } },450);
-    if(Q.tries>=3){ K.busy=true; Q.b=Q.n-Q.a; draw(); var pr=P.lbYes(Q.n,Q.a,Q.b); K.task('<span class="eqbig">'+Q.n+' = '+Q.a+' + '+Q.b+'</span>',pr[0],pr[1]); K.later(function(){ K.done(false); },2200); return; }
+    if(Q.tries>=3){ K.busy=true; while(Q.b>Q.n-Q.a){ Q.al.pop(); Q.b--; } while(Q.b<Q.n-Q.a){ var nl=Q.gl+Q.al.filter(function(w){return w==="wl";}).length; Q.al.push(nl<=Q.a+Q.b-nl?"wl":"wr"); Q.b++; } draw(); var pr=P.lbYes(Q.n,Q.a,Q.b); K.task('<span class="eqbig">'+Q.n+' = '+Q.a+' + '+Q.b+'</span>',pr[0],pr[1]); K.later(function(){ K.done(false); },2200); return; }
     K.tell(P.lbNo(Q.n));
   }
 
