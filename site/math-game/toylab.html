@@ -263,15 +263,16 @@
 
   // ---------- solid shapes: the ramp and the tower ----------
   // t: ball (a sphere), cube, up (a cylinder standing), side (a cylinder lying), cone. Sizes in s (one shape wide).
-  var SH={ball:{h:1,round:true,top:"round"},cube:{h:1,top:"flat"},up:{h:1.15,top:"flat"},side:{h:1,round:true,top:"round"},cone:{h:1.1,top:"point"}};
+  var SH={ball:{h:1,round:true,top:"round",ov:0},cube:{h:1,top:"flat",ov:.12},up:{h:1.15,top:"flat",ov:.14},side:{h:1,round:true,top:"round",ov:0},cone:{h:1.1,top:"point",ov:0}};
+  // every picture fills its box to the edges, so shapes touch the ground and each other
   function shapeSvg(t){
     var o='<svg viewBox="0 0 100 '+SH[t].h*100+'" aria-hidden="true"><defs><radialGradient id="gb'+t+'" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".25" stop-color="#ff7a9c"/><stop offset="1" stop-color="#c2305a"/></radialGradient>'+
       '<linearGradient id="gc'+t+'" x1="0" x2="1"><stop offset="0" stop-color="#5aa8f0"/><stop offset=".45" stop-color="#9fd0ff"/><stop offset="1" stop-color="#2f6fb8"/></linearGradient></defs>';
-    if(t==="ball") o+='<circle cx="50" cy="50" r="46" fill="url(#gbball)" stroke="#2b2a3f" stroke-width="4"/><path d="M8 54Q50 72 92 54" fill="none" stroke="#8a1f3f" stroke-width="3" opacity=".5"/>';
-    if(t==="cube") o+='<path d="M8 30L30 8H92V70L70 92H8Z" fill="#f2b33d" stroke="#2b2a3f" stroke-width="4" stroke-linejoin="round"/><path d="M8 30H70V92" fill="none" stroke="#2b2a3f" stroke-width="4" stroke-linejoin="round"/><path d="M70 30L92 8" stroke="#2b2a3f" stroke-width="4"/><path d="M10 30L30 10H90L70 30Z" fill="#ffd77a"/><path d="M70 30L90 10V70L70 90Z" fill="#d1912a"/><path d="M8 30L30 8H92L70 30Z M70 30L92 8V70L70 92" fill="none" stroke="#2b2a3f" stroke-width="4" stroke-linejoin="round"/>';
-    if(t==="up") o+='<path d="M8 18V97Q50 113 92 97V18" fill="url(#gcup)" stroke="#2b2a3f" stroke-width="4"/><ellipse cx="50" cy="18" rx="42" ry="12" fill="#cfe8ff" stroke="#2b2a3f" stroke-width="4"/>';
-    if(t==="side") o+='<circle cx="50" cy="50" r="46" fill="#5aa8f0" stroke="#2b2a3f" stroke-width="4"/><circle cx="50" cy="50" r="34" fill="#cfe8ff" stroke="#2b2a3f" stroke-width="3"/><path d="M50 16V84M16 50H84" stroke="#9fc4ea" stroke-width="4"/>';
-    if(t==="cone") o+='<path d="M50 6L8 92Q50 112 92 92Z" fill="#7cd67c" stroke="#2b2a3f" stroke-width="4" stroke-linejoin="round"/><path d="M50 6L30 96" stroke="#b8f0b8" stroke-width="6" opacity=".7"/><path d="M8 92Q50 76 92 92" fill="none" stroke="#2b2a3f" stroke-width="3" opacity=".5"/>';
+    if(t==="ball") o+='<circle cx="50" cy="50" r="48" fill="url(#gbball)" stroke="#2b2a3f" stroke-width="4"/><path d="M6 54Q50 74 94 54" fill="none" stroke="#8a1f3f" stroke-width="3" opacity=".5"/>';
+    if(t==="cube") o+='<path d="M2 24H76V98H2Z" fill="#f2b33d"/><path d="M2 24L24 2H98L76 24Z" fill="#ffd77a"/><path d="M76 24L98 2V76L76 98Z" fill="#d1912a"/><path d="M2 24L24 2H98V76L76 98H2Z M2 24H76V98 M76 24L98 2" fill="none" stroke="#2b2a3f" stroke-width="4" stroke-linejoin="round"/>';
+    if(t==="up") o+='<path d="M2 14V101A48 12 0 0 0 98 101V14" fill="url(#gcup)" stroke="#2b2a3f" stroke-width="4"/><ellipse cx="50" cy="14" rx="48" ry="12" fill="#cfe8ff" stroke="#2b2a3f" stroke-width="4"/>';
+    if(t==="side") o+='<circle cx="50" cy="50" r="48" fill="#5aa8f0" stroke="#2b2a3f" stroke-width="4"/><circle cx="50" cy="50" r="35" fill="#cfe8ff" stroke="#2b2a3f" stroke-width="3"/><path d="M50 16V84M16 50H84" stroke="#9fc4ea" stroke-width="4"/>';
+    if(t==="cone") o+='<path d="M50 3L2 100A48 8 0 0 0 98 100Z" fill="#7cd67c" stroke="#2b2a3f" stroke-width="4" stroke-linejoin="round"/><path d="M50 4L30 104" stroke="#b8f0b8" stroke-width="6" opacity=".7"/><path d="M2 100A48 8 0 0 1 98 100" fill="none" stroke="#2b2a3f" stroke-width="3" opacity=".5"/>';
     return o+'</svg>'; }
   function startShapes(g,L){
     var set=g==="ramp"?(L===1?["ball","cube","side","up"]:["ball","cube","side","up","cone"]):(L<=2?["cube","cube","up","ball","cone","side"]:["cube","cube","up","cube","ball","cone","side"]);
@@ -293,7 +294,8 @@
     G.trayY=G.gy+Math.min((H-G.gy)*.55,G.s*1.25); G.trayX=function(i){ var n=Q.sh.length, w=Math.min(W*.94,n*G.s*1.25); return W/2+(i-(n-1)/2)*w/n; };
     // waiting in the tray, shapes are made a little smaller when they would not all fit side by side
     G.tk=Math.min(1,(W*.94/Q.sh.length)/(G.s*1.12));
-    G.starY=G.gy-(Q.need-.15)*G.s;
+    // the star: reached by need shapes (any of them stacked), never by one fewer
+    G.starY=G.gy-(Q.need-.4)*G.s;
   }
   function sDraw(){
     var u=G.u, s=G.s, h='<div class="bg" style="background:linear-gradient(180deg,#cdeeff,#e6f6ff)"></div>';
@@ -309,7 +311,7 @@
     Q.sh.forEach(function(b,j){ h+='<div class="sh" data-s="'+j+'" style="width:'+s+'px;height:'+s*SH[b.t].h+'px">'+shapeSvg(b.t)+'</div>'; });
     $("scene").innerHTML=h;
     Q.sh.forEach(function(b,j){ if(b.mode==="tray"){ b.x=G.trayX(j); b.y=G.trayY; b.a=0; } });
-    if(Q.k==="tower"){ var y=G.gy; Q.stack.forEach(function(b){ b.x=G.tx; b.y=y-G.s*SH[b.t].h/2; y-=G.s*SH[b.t].h; }); }
+    if(Q.k==="tower"){ var y=G.gy; Q.stack.forEach(function(b){ b.x=G.tx; b.y=y-G.s*SH[b.t].h/2; y-=G.s*(SH[b.t].h-SH[b.t].ov); }); }
     sRender();
   }
   function sRender(){ var s=G.s;
@@ -331,6 +333,8 @@
     loop(); }
   function backToTray(b,quiet){ b.mode="tray"; b.a=0; b.x=G.trayX(Q.sh.indexOf(b)); b.y=G.trayY; var el=shEl(b); if(el){ el.classList.remove("gone","back"); if(!quiet){ void el.offsetWidth; el.classList.add("back"); } } sRender(); }
   function onRamp(b,d){ var hh=G.s*SH[b.t].h; return [G.r0[0]+Math.cos(G.th)*d+Math.sin(G.th)*hh/2, G.r0[1]+Math.sin(G.th)*d-Math.cos(G.th)*hh/2]; }
+  // where the next shape's bottom goes: on the ground, or down onto the top face of the shape below
+  function towerTop(){ return G.gy-Q.stack.reduce(function(a,o){ return a+G.s*(SH[o.t].h-SH[o.t].ov); },0); }
   function sStep(dt){
     var moving=false, s=G.s;
     Q.sh.forEach(function(b){
@@ -348,10 +352,10 @@
           if(Q.inBasket>=Q.rollers) return good('✔',P.rampDone());
           K.tell(b.t==="ball"?P.rollBall():P.rollSide()); } }
       else if(b.mode==="fade"){ moving=true; b.t1+=dt; if(b.t1>.5){ b.said=false; backToTray(b); } }
-      else if(b.mode==="fall"){ moving=true; b.vy+=2600*dt; b.y+=b.vy*dt; var top=G.gy-Q.stack.reduce(function(a,o){ return a+s*SH[o.t].h; },0), hh=s*SH[b.t].h;
+      else if(b.mode==="fall"){ moving=true; b.vy+=2600*dt; b.y+=b.vy*dt; var top=towerTop(), hh=s*SH[b.t].h;
         if(b.y+hh/2>=top){ b.y=top-hh/2; var under=Q.stack[Q.stack.length-1];
           if(!under||SH[under.t].top==="flat"){ b.mode="stack"; Q.stack.push(b); K.tone([180],.06,"square"); K.tone([392,523],.06);
-            var ht=G.gy-top+hh; if(ht>=Q.need*s-s*.2){ var st=$("star"); if(st) st.classList.add("hit"); return good('⭐',P.towerDone()); } }
+            var ht=G.gy-top+hh; if(ht>=G.gy-G.starY-1){ var st=$("star"); if(st) st.classList.add("hit"); return good('⭐',P.towerDone()); } }
           else { b.mode="off"; b.va=(Math.random()<.5?-1:1)*5; b.vx=b.va*s*.35; b.vy=-s*1.5; Q.tries++; K.tone([200,150],.12,"sawtooth");
             K.tell(under.t==="ball"?P.offBall():under.t==="side"?P.offSide():P.offCone()); } } }
       // tipping off the top and tumbling down to the ground, then back to the tray
