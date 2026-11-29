@@ -283,7 +283,8 @@
   });
 
   function good(eq,pr){
-    K.hideAll(); K.task('<span class="eqbig">'+eq+'</span>',pr[0],pr[1]);
+    // waits for the voice: the last pair's "One and nine make ten!" is still being said when the round ends
+    K.hideAll(); K.task('<span class="eqbig">'+eq+'</span>',pr[0],pr[1],true);
     K.say([["You did it!","你做到了！"],["Yes!","对啦！"],["Super!","真厉害！"]][K.rnd(3)]);
     K.done(true,Q.tries);
   }
