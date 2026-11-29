@@ -29,8 +29,9 @@ KEEP = {"critter-catch": "coral"}
 AZURE_GAMES = {"bunny-run"}
 AZURE_VOICE = {"en": "en-US-JennyNeural", "zh": "zh-CN-XiaoxiaoNeural"}
 # the speaking style for each mood (Azure ignores a style a voice does not have)
-AZURE_STYLE = {("en", "say"): "friendly", ("en", "happy"): "excited", ("en", "kind"): "hopeful",
-               ("zh", "say"): "affectionate", ("zh", "happy"): "cheerful", ("zh", "kind"): "gentle"}
+# (chosen by listening to samples: English in Jenny's "hopeful" and Chinese in Xiaoxiao's "cheerful" sounded best, for every sentence)
+AZURE_STYLE = {("en", "say"): "hopeful", ("en", "happy"): "hopeful", ("en", "kind"): "hopeful",
+               ("zh", "say"): "cheerful", ("zh", "happy"): "cheerful", ("zh", "kind"): "cheerful"}
 
 
 def voice_of(game):
