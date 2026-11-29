@@ -45,6 +45,7 @@
     "@keyframes kshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}" +
     ".kfloat{position:absolute;font-family:Fredoka,sans-serif;font-weight:700;font-size:1.5rem;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);pointer-events:none;animation:kup 1.1s forwards;z-index:9}@keyframes kup{to{transform:translateY(-50px);opacity:0}}" +
     ".over{position:absolute;inset:0;background:rgba(30,40,60,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:16px;z-index:10}" +
+    ".mytoys{background:rgba(255,255,255,.14);border-radius:14px;padding:6px 12px;margin:6px 0;font-weight:900}.mytoys span{font-size:1.6rem;letter-spacing:3px}.toynote{font-size:.85rem;opacity:.9}" +
     ".over h2{font-family:Fredoka,sans-serif;margin:0 0 6px;font-size:1.9rem}.over p{margin:4px 0;font-weight:800}" +
     ".go{border:0;border-radius:999px;padding:13px 28px;font:inherit;font-weight:900;font-size:1.15rem;background:#f5b301;color:#3b2a00;box-shadow:0 5px 0 #b88a00;cursor:pointer;margin-top:12px}" +
     ".how{background:#fff;color:var(--ink);border-radius:16px;padding:10px 12px;font-weight:800;font-size:.92rem;text-align:left;margin-top:8px;max-width:420px}.how div{margin:4px 0}" +
@@ -132,13 +133,16 @@
     var talking = false;
     K.talking = function () { return talking; };
     K.hush = function () { sayGen++; talking = false; try { if (aud) aud.pause(); } catch (e) {} try { if (root.speechSynthesis) root.speechSynthesis.cancel(); } catch (e) {} };
-    K.speak = function (en, cn) { if (en || cn) said = { en: en || "", cn: cn || "" }; if (!S.sound || !said) return; K.hush(); var gen = sayGen, w = said;
+    // K.speak(en, cn, true) waits until the voice has finished what it is saying (a story told while something moves) instead of cutting it off
+    K.speak = function (en, cn, wait) {
+      if (wait && talking) { var g0 = sayGen, waited = 0; (function later() { if (sayGen !== g0) return; if (talking && waited < 9000) { waited += 120; setTimeout(later, 120); return; } K.speak(en, cn); })(); return; }
+      if (en || cn) said = { en: en || "", cn: cn || "" }; if (!S.sound || !said) return; K.hush(); var gen = sayGen, w = said;
       talking = true; var end = function () { if (gen === sayGen) talking = false; };
       if (cfg.lang) { if (LANG === "zh") sayOne("zh", w.cn || w.en, gen, end); else sayOne("en", w.en, gen, end); return; }
       sayOne("en", w.en, gen, function () { if (w.cn) setTimeout(function () { sayOne("zh", w.cn, gen, end); }, 250); else end(); }); };
     // show a [English, Chinese] pair in the bubble and say it
     K.tell = function (pr) { K.say(pr); K.speak(pr[0], pr[1]); };
-    K.task = function (h, en, cn) { h = LT(h); if (en) { h = '<button type="button" class="spk" aria-label="Say it again">🔊</button>' + h; } $("task").innerHTML = h; if (en) { var b = $("task").querySelector(".spk"); var w = { en: en, cn: cn || "" }; b.onclick = function () { K.speak(w.en, w.cn); }; K.speak(en, cn); } };
+    K.task = function (h, en, cn, wait) { h = LT(h); if (en) { h = '<button type="button" class="spk" aria-label="Say it again">🔊</button>' + h; } $("task").innerHTML = h; if (en) { var b = $("task").querySelector(".spk"); var w = { en: en, cn: cn || "" }; b.onclick = function () { K.speak(w.en, w.cn); }; K.speak(en, cn, wait); } };
     // every sentence a game can say, for voice_games.py: games add theirs with K.phrases(fn) (fn returns [[en, cn], ...])
     var phraseFns = [];
     K.phrases = function (fn) { phraseFns.push(fn); };
@@ -200,7 +204,7 @@
       K.D.n++; hud(); cfg.round(K); K.D.first = false;
     }
     K.next = next;
-    function startLevel() { K.D = { n: 0, ok: 0, miss: 0, coins: 0, streak: 0, bad: false, first: true, tut: !S.tut && K.L === 1 }; if (root.GameProgress) root.GameProgress.start(cfg.id, "day" + K.L); closeOver(); next(); }
+    function startLevel() { drawDecor(); K.D = { n: 0, ok: 0, miss: 0, coins: 0, streak: 0, bad: false, first: true, tut: !S.tut && K.L === 1 }; if (root.GameProgress) root.GameProgress.start(cfg.id, "day" + K.L); closeOver(); next(); }
     function endLevel() {
       var D = K.D, won = D.ok >= NEED, lv = K.L;
       if (root.GameProgress) root.GameProgress.report({ game: cfg.id, level: "day" + lv, name: cfg.name + " Level " + lv, won: won, stars: won ? (D.miss ? 2 : 3) : 0, correct: D.ok, total: cfg.scoreText ? D.ok + D.miss : GOAL, best: D.ok });
@@ -211,9 +215,15 @@
       over("<h2>" + head + "</h2><p>" + line + '</p><p style="font-size:1.3rem">⭐ ' + D.ok + (cfg.scoreText ? " " + T2("right", "答对") : " / " + GOAL) + " · +" + D.coins + " 🪙</p>" + shopHtml() + levelPick() + '<button type="button" class="go" id="nextDay">' + playLabel() + "</button>");
       wireShop(); wirePick(); $("nextDay").onclick = startLevel;
     }
-    function shopHtml() { if (!cfg.shop) return ""; return '<p style="margin-top:10px">🛒 ' + (cfg.shopName || T2("Shop", "商店")) + " · 🪙 " + S.coins + '</p><div class="shop" id="shop">' + cfg.shop.map(function (x) { var own = S.deco[x.id]; return '<button type="button" data-id="' + x.id + '" class="' + (own ? "own" : "") + '"' + (!own && S.coins < x.p ? " disabled" : "") + "><i>" + x.e + "</i>" + (own ? "✓" : x.p + " 🪙") + "</button>"; }).join("") + "</div>"; }
-    function wireShop() { [].forEach.call(d.querySelectorAll("#shop button"), function (b) { b.onclick = function () { var x = cfg.shop.filter(function (y) { return y.id === b.getAttribute("data-id"); })[0]; if (!x || S.deco[x.id] || S.coins < x.p) return; S.coins -= x.p; S.deco[x.id] = 1; K.save(); drawDecor(); $("coins").textContent = S.coins; K.tone([660, 880, 1100], .08); $("shop").outerHTML = shopHtml().replace(/^<p[^>]*>.*?<\/p>/, ""); wireShop(); }; }); }
-    function drawDecor() { if (cfg.decor) cfg.decor(S.deco); else if (cfg.shop) $("decor").innerHTML = cfg.shop.filter(function (x) { return S.deco[x.id]; }).map(function (x, i) { return '<span class="decor" style="left:' + (x.x || (8 + i * 10) + "%") + ";top:" + (x.y || "70%") + '">' + x.e + "</span>"; }).join(""); }
+    function shopHtml() { if (!cfg.shop) return ""; return '<p style="margin-top:10px">🛒 ' + (cfg.shopName || T2("Shop", "商店")) + ' · 🪙 <span id="shopCoins">' + S.coins + '</span></p><p class="toynote">' + T2("Toys you buy go into this game's playground!", "买的玩具会摆进这个游戏的场地里！") + '</p><div class="shop" id="shop">' + cfg.shop.map(function (x) { var own = S.deco[x.id]; return '<button type="button" data-id="' + x.id + '" class="' + (own ? "own" : "") + '"' + (!own && S.coins < x.p ? " disabled" : "") + "><i>" + x.e + "</i>" + (own ? "✓" : x.p + " 🪙") + "</button>"; }).join("") + "</div>"; }
+    // the toys bought in this game's shop, shown on the start screen so the child sees where they went
+    function toysHtml() { if (!cfg.shop) return ""; var t = cfg.shop.filter(function (x) { return S.deco[x.id]; }).map(function (x) { return x.e; }).join("");
+      return t ? '<div class="mytoys">🧸 ' + T2("My toys", "我的玩具") + ' <span>' + t + "</span></div>" : ""; }
+    function wireShop() { [].forEach.call(d.querySelectorAll("#shop button"), function (b) { b.onclick = function () { var x = cfg.shop.filter(function (y) { return y.id === b.getAttribute("data-id"); })[0]; if (!x || S.deco[x.id] || S.coins < x.p) return; S.coins -= x.p; S.deco[x.id] = 1; K.save(); drawDecor(); $("coins").textContent = S.coins; if ($("shopCoins")) $("shopCoins").textContent = S.coins; K.tone([660, 880, 1100], .08); $("shop").outerHTML = shopHtml().replace(/^[\s\S]*?(?=<div class="shop")/, ""); wireShop(); }; }); }
+    function drawDecor() { if (cfg.decor) cfg.decor(S.deco); else if (cfg.shop) { $("decor").innerHTML = cfg.shop.filter(function (x) { return S.deco[x.id]; }).map(function (x, i) { return '<span class="decor" style="left:' + (x.x || (8 + i * 10) + "%") + ";top:" + (x.y || "70%") + '">' + x.e + "</span>"; }).join("");
+      // a toy placed near the top would sit under the helper's speech bubble: it moves down just below it, so every toy can be seen
+      var st = $("stage"), hp = d.querySelector(".helper"); if (!st || !hp) return; var low = hp.offsetTop + Math.max(hp.offsetHeight, 56) + 6, sw = st.clientWidth;
+      [].forEach.call($("decor").children, function (e) { if (e.offsetLeft < hp.offsetLeft + sw * .72 && e.offsetTop < low) e.style.top = low + "px"; }); } }
     function levelPick() { return root.LevelPick ? root.LevelPick.html(cfg.id, S.day, K.L) : ""; }
     function playLabel() { if (cfg.lang) return S.day > 1 || K.L > 1 ? (LANG === "zh" ? "开始第 " + K.L + " 关 ▶" : "Level " + K.L + " ▶") : T2("Play!", "开始！"); return S.day > 1 || K.L > 1 ? "Level " + K.L + " ▶ 开始第 " + K.L + " 关" : "Play! 开始"; }
     function wirePick() { if (root.LevelPick) root.LevelPick.wire(function (n) { K.L = n; $("day").textContent = n; var b = $("play") || $("nextDay"); if (b) b.textContent = playLabel(); }); }
@@ -222,7 +232,7 @@
     var HOW = '<div class="how">' + (cfg.how || "") + "</div>";
     // the language choice on the start screen: two big buttons, the one in use lit
     function langPick() { if (!cfg.lang) return ""; return '<div class="lgpick"><button type="button" data-lg="en" class="' + (LANG === "en" ? "on" : "") + '">🔊 English</button><button type="button" data-lg="zh" class="' + (LANG === "zh" ? "on" : "") + '">🔊 中文</button></div>'; }
-    function intro() { over("<h2>" + cfg.title + "</h2><p>" + (cfg.sub || "") + "</p>" + langPick() + HOW + levelPick() + '<button type="button" class="go" id="play">' + playLabel() + "</button>"); wirePick(); $("play").onclick = startLevel;
+    function intro() { over("<h2>" + cfg.title + "</h2><p>" + (cfg.sub || "") + "</p>" + langPick() + HOW + toysHtml() + levelPick() + '<button type="button" class="go" id="play">' + playLabel() + "</button>"); wirePick(); $("play").onclick = startLevel;
       [].forEach.call(d.querySelectorAll(".lgpick button"), function (b) { b.onclick = function () { var l = b.getAttribute("data-lg"); if (l !== LANG) setLang(l); }; }); }
     $("helpBtn").onclick = function () { var o = d.createElement("div"); o.className = "over"; o.innerHTML = "<h2>❓ " + T2("How to play", "怎么玩") + "</h2>" + HOW + '<button type="button" class="go">' + T2("Got it!", "明白了") + "</button>"; $("wrap").appendChild(o); o.querySelector(".go").onclick = function () { o.remove(); }; };
     // ---------- fitting the screen: the room changes (the window, the panel below): the game draws again ----------
