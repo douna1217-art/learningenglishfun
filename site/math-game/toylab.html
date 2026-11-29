@@ -3,7 +3,7 @@
 <title>Toy Lab</title>
 <meta name="theme-color" content="#e07b1e">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<meta name="description" content="Toy Lab: build a bridge so the toy car can cross the river. Planks fall, tip and splash like real ones, so the child finds out which plank is long enough. Kindergarten comparing lengths.">
+<meta name="description" content="Toy Lab: build a bridge so the toy car can cross the river, find the shapes that roll down a ramp, and stack shapes into a tower up to the star. Planks and shapes fall, tip and roll like real ones. Kindergarten length and solid shapes.">
 <link href="/fonts/fonts.css" rel="stylesheet">
 <style>
 .bg{position:absolute;inset:0;z-index:0;pointer-events:none}
@@ -27,6 +27,19 @@
 @keyframes spl{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
 .beep{position:absolute;z-index:8;transform:translate(-50%,-100%);font:700 1.4rem Fredoka,sans-serif;color:#d9408c;background:#fff;border-radius:12px;padding:2px 10px;pointer-events:none;animation:bp 1s forwards}
 @keyframes bp{0%{transform:translate(-50%,-60%) scale(.5)}20%{transform:translate(-50%,-100%) scale(1.1)}80%{opacity:1}to{transform:translate(-50%,-160%);opacity:0}}
+.sh{position:absolute;left:0;top:0;z-index:5;cursor:grab;touch-action:none;will-change:transform;transform-origin:50% 50%}
+.sh svg{display:block;width:100%;height:100%;overflow:visible}
+.sh::after{content:"";position:absolute;inset:-10px}
+.sh.held{z-index:9;cursor:grabbing;filter:drop-shadow(0 8px 6px rgba(0,0,0,.25))}
+.sh.gone{opacity:0;transition:opacity .4s}.sh.back svg{animation:back .4s ease-out}
+.sh.fixed{cursor:default}
+.ground{position:absolute;z-index:1;left:0;right:0;bottom:0;background:linear-gradient(180deg,#7bc35a 0 12px,#6aa84d 12px 18px,#c9a06e 18px)}
+.ramp{position:absolute;z-index:2;left:0;top:0;pointer-events:none}
+.basket{position:absolute;z-index:7;pointer-events:none}
+.star{position:absolute;z-index:3;transform:translate(-50%,-50%);font-size:2.6rem;line-height:1;pointer-events:none;transition:transform .4s}
+.star.hit{transform:translate(-50%,-50%) scale(1.6) rotate(20deg)}
+.goal{position:absolute;z-index:2;height:0;border-top:4px solid rgba(255,190,0,.7);pointer-events:none}
+.found{position:absolute;z-index:3;display:flex;gap:6px;pointer-events:none}.found i{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.6);border:3px solid #fff;display:block}.found i.on{background:#ffd84a;border-color:#e0a800}
 .hand{position:absolute;font-size:2.3rem;z-index:11;pointer-events:none;animation:drag 2s ease-in-out infinite}@keyframes drag{0%,15%{transform:translate(0,0)}70%,100%{transform:translate(var(--hx),var(--hy))}}
 </style>
 </head><body>
@@ -35,11 +48,16 @@
 (function(){
   "use strict";
   // Toy Lab (Kindergarten, Unit 7: comparing length and weight, solid shapes). 6 rounds a level, 5 right opens the next.
-  // First station, the bridge: the toy car wants to cross the river. The child drags a plank over the water and lets go:
+  // A different station each round (never the same twice in a row); things fall, tip, roll and splash like real ones:
+  //   bridge  the toy car wants to cross the river. The child drags a plank over the water and lets go:
   // it falls and, like a real plank, lies across when it reaches both banks, or tips over the edge and splashes into the
   // river when it is too short (the river gives it back). Go! sends the car: it stops at a river with no bridge.
-  //   level 1 one river, two planks (one too short), level 2 one river, three planks close in length,
-  //   level 3 two rivers, two planks (the long one must go on the wide river), level 4 two rivers, three planks
+  //           level 1 one river, two planks (one too short), level 2 one river, three planks close in length,
+  //           level 3 two rivers, two planks (the long one must go on the wide river), level 4 two rivers, three planks
+  //   ramp    put solid shapes on the ramp: the sphere and the lying cylinder roll into the basket, the cube, the standing
+  //           cylinder and the cone stay. Find every shape that rolls
+  //   tower   build up to the star: what is put on a sphere, a lying cylinder or the point of a cone tips off; flat tops hold
+  //   level 1 bridge, ramp; level 2 bridge, tower; levels 3 and 4 all three
   // One language at a time; every sentence it says is in P (voice_games.py records them).
   var $=function(id){ return document.getElementById(id); };
   var Q=null, W=0, H=0, G={}, raf=0, lastT=0;
@@ -47,8 +65,8 @@
     id:"toy-lab", store:"toyLab.v1", title:["🧸 Toy Lab","🧸 玩具实验室"], name:"Toy Lab", sub:["Length &amp; Shapes Practice","长短和立体图形"], lang:true, top:4,
     score:["Games","局"], goal:6, need:5, pause:2200,
     colors:{bg:"#fff6ea",line:"#f3dcb8",accent:"#e07b1e",stage:"linear-gradient(180deg,#cdeeff,#e6f6ff)"},
-    how:['<div>🔊 Listen! Tap the speaker to hear it again.</div><div>🌉 Build a bridge so the car can cross the river.</div><div>🚗 Then send the car!</div>',
-         '<div>🔊 听一听，点 🔊 可以再听一遍。</div><div>🌉 搭一座桥，让小车过河。</div><div>🚗 然后让小车开过去！</div>'],
+    how:['<div>🔊 Listen! Tap the speaker to hear it again.</div><div>🌉 Build a bridge so the car can cross the river, then send the car!</div><div>🛝 Which shapes roll down the ramp?</div><div>⭐ Build a tower up to the star.</div>',
+         '<div>🔊 听一听，点 🔊 可以再听一遍。</div><div>🌉 搭一座桥，再让小车开过河！</div><div>🛝 哪些形状会从斜坡滚下去？</div><div>⭐ 搭一座塔，够到星星。</div>'],
     shop:[{id:"bear",e:"🧸",p:5,x:"4%",y:"2%"},{id:"kite",e:"🪁",p:8,x:"92%",y:"2%"},{id:"yoyo",e:"🪀",p:12,x:"78%",y:"2%"},{id:"balloon",e:"🎈",p:16,x:"60%",y:"2%"},{id:"puzzle",e:"🧩",p:22,x:"42%",y:"2%"},{id:"train",e:"🚂",p:28,x:"86%",y:"90%"},{id:"slide",e:"🛝",p:36,x:"24%",y:"2%"},{id:"robot",e:"🤖",p:45,x:"8%",y:"90%"}],
     shopName:["Toy shop","玩具店"], welcome:["🧸 Welcome to the Toy Lab!","🧸 欢迎来玩具实验室！"], hello:["Let's build!","一起来搭吧！"],
     round:round, resize:function(){ if(Q){ layout(); draw(); } }
@@ -61,9 +79,21 @@
     short:function(){ return ["Splash! That plank was too short.","扑通！这块木板太短了。"]; },
     stop:function(){ return ["Beep beep! There is no bridge here yet.","嘀嘀！这里还没有桥。"]; },
     yes:function(){ return ["We made it across!","我们过河啦！"]; },
-    hold:function(){ return ["Hold a plank over the river. Is it longer than the water?","把木板举到河上比一比。它比河长吗？"]; }
+    hold:function(){ return ["Hold a plank over the river. Is it longer than the water?","把木板举到河上比一比。它比河长吗？"]; },
+    ramp:function(){ return ["Which shapes can roll? Find them all!","哪些形状会滚？把它们都找出来！"]; },
+    rollBall:function(){ return ["The sphere rolls! It is round all over.","球滚下去了！它全身都是圆的。"]; },
+    rollSide:function(){ return ["The cylinder rolls on its round side!","圆柱躺着，用圆圆的侧面滚下去了！"]; },
+    stayCube:function(){ return ["The cube stays. All its faces are flat.","正方体停住了，它的面都是平的。"]; },
+    stayUp:function(){ return ["Standing up, the cylinder stays. Its bottom is flat.","圆柱站着就不滚，它的底面是平的。"]; },
+    stayCone:function(){ return ["The cone stays on its flat bottom.","圆锥用平平的底面站住了。"]; },
+    rampDone:function(){ return ["You found all the shapes that roll!","会滚的形状都找到啦！"]; },
+    tower:function(){ return ["Build a tower up to the star!","搭一座塔，够到星星！"]; },
+    offBall:function(){ return ["Oops! Nothing stays on top of a sphere.","哎呀！球的上面放不住东西。"]; },
+    offSide:function(){ return ["Oops! A lying cylinder is round on top.","哎呀！躺着的圆柱上面是圆的。"]; },
+    offCone:function(){ return ["Oops! A cone has a point on top.","哎呀！圆锥的上面是尖的。"]; },
+    towerDone:function(){ return ["Your tower reaches the star!","塔够到星星啦！"]; }
   };
-  var MOOD={yes:"happy",short:"kind",stop:"kind",hold:"kind"};
+  var MOOD={yes:"happy",short:"kind",stop:"kind",hold:"kind",rollBall:"happy",rollSide:"happy",rampDone:"happy",towerDone:"happy",offBall:"kind",offSide:"kind",offCone:"kind"};
   Object.keys(P).forEach(function(k){ var f=P[k]; P[k]=function(){ var r=f.apply(null,arguments); r[2]=MOOD[k]||"say"; return r; }; });
   K.phrases(function(){ return Object.keys(P).map(function(k){ return P[k](); }); });
   function say2(task,pr,bub,wait){ K.task([task,pr[1]],pr[0],pr[1],wait); if(bub) K.say(bub); }
@@ -79,7 +109,7 @@
   // ---------- the scene: banks, rivers and planks, all measured in u (one "step" of the scene) ----------
   function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; }
   // where everything is, from the round's plan (in u) and the stage size
-  function layout(){
+  function bLayout(){
     // the scene is 12 u across (a little of the outer banks may be cut off on a narrow screen) and about 4.6 u high
     var old=G.u?{u:G.u,x0:G.x0,gy:G.gy,th:G.th}:null;
     geom(); G.top=Math.max(76,H*.17); var u=Math.min(W/11.4,(H-G.top)/4.6,96); G.u=u; G.x0=(W-12*u)/2;
@@ -90,7 +120,7 @@
     G.sup=Q.banks.map(function(b){ return [G.x0+b[0]*u,G.x0+b[1]*u]; });
     G.pileY=function(i){ var rows=Q.planks.length, sh=H-G.shelf-10; return G.shelf+sh*(i+.5)/rows; };
   }
-  function draw(){
+  function bDraw(){
     var u=G.u, h='<div class="bg" style="background:linear-gradient(180deg,#cdeeff 0 40%,#e6f6ff)"></div>', i;
     // water under the gaps, then the banks
     for(i=0;i<G.sup.length-1;i++){ var a=G.sup[i][1], b=G.sup[i+1][0]; h+='<div class="water" style="left:'+(a-4)+'px;top:'+G.wy+'px;width:'+(b-a+8)+'px;height:'+(H-G.wy)+'px"></div>'; }
@@ -103,16 +133,31 @@
     Q.planks.forEach(function(p,j){ if(p.mode==="pile"){ p.x=W/2; p.y=G.pileY(j); p.a=0; } });
     render();
   }
-  function render(){
+  function bRender(){
     var u=G.u;
     Q.planks.forEach(function(p,j){ var el=document.querySelector('.pl[data-p="'+j+'"]'); if(!el) return; var L=p.len*u;
       el.style.transform="translate("+(p.x-L/2)+"px,"+(p.y-G.th/2)+"px) rotate("+p.a+"rad)"; });
     var c=$("car"); if(c) c.style.transform="translate("+(Q.car.x-u*.625)+"px,"+(Q.car.y-u*.8)+"px) rotate("+(Q.car.a||0)+"rad)";
   }
 
-  // ---------- a round ----------
+  // ---------- a round: a different station each time ----------
+  var last="";
   function round(){
-    var L=K.L, n2=L>=3, many=L===2||L===4, r=function(a,b){ return a+Math.random()*(b-a); };
+    var L=K.L, tut=K.D.tut&&K.D.n===1;
+    var games=L===1?["bridge","ramp"]:L===2?["bridge","tower"]:L===3?["bridge","ramp","tower"]:["bridge","ramp","tower"];
+    var pick=games.filter(function(g){ return g!==last; }); if(!pick.length) pick=games;
+    var g=tut?"bridge":pick[K.rnd(pick.length)]; if(window.__labOnly) g=window.__labOnly; last=g;
+    if(g==="bridge") return startBridge(L);
+    return startShapes(g,L);
+  }
+  function layout(){ if(Q.k==="bridge") bLayout(); else sLayout(); }
+  function draw(){ if(Q.k==="bridge") bDraw(); else sDraw(); }
+  function render(){ if(Q.k==="bridge") bRender(); else sRender(); }
+  function step(dt){ return Q.k==="bridge"?bStep(dt):sStep(dt); }
+
+  // ---------- the bridge ----------
+  function startBridge(L){
+    var n2=L>=3, many=L===2||L===4, r=function(a,b){ return a+Math.random()*(b-a); };
     // banks and rivers in u, 12 u across
     var banks, gaps;
     if(!n2){ var g=r(3,4.4), a=r(3.4,4.4); banks=[[0,a],[a+g,12]]; gaps=[g]; }
@@ -133,6 +178,7 @@
   // ---------- dragging a plank ----------
   function toStage(e){ var sr=$("stage").getBoundingClientRect(), z=W/sr.width; return [(e.clientX-sr.left)*z,(e.clientY-sr.top)*z]; }
   $("stage").addEventListener("pointerdown",function(e){
+    if(Q&&Q.k!=="bridge") return shDown(e);
     if(!Q||K.busy||Q.car.go) return; var el=e.target.closest?e.target.closest(".pl"):null; if(!el) return;
     var p=Q.planks[+el.getAttribute("data-p")]; if(!p||p.mode==="fall"||p.mode==="tip"||p.mode==="water"||p.mode==="settle") return;
     var hd=$("hand"); if(hd) hd.remove();
@@ -140,8 +186,9 @@
     K.tone([500],.04); e.preventDefault(); render();
   });
   $("stage").addEventListener("pointermove",function(e){ var p=Q&&Q.held; if(!p) return; var at=toStage(e);
+    if(Q.k!=="bridge"){ p.x=Math.max(G.u*.6,Math.min(W-G.u*.6,at[0]+p.dx)); p.y=Math.max(G.top,Math.min(H-8,at[1]+p.dy)); render(); return; }
     p.x=Math.max(p.len*G.u/2,Math.min(W-p.len*G.u/2,at[0]+p.dx)); p.y=Math.max(G.top,Math.min(H-8,at[1]+p.dy)); render(); });
-  function letGo(){ var p=Q&&Q.held; if(!p) return; Q.held=null; var el=document.querySelector('.pl[data-p="'+Q.planks.indexOf(p)+'"]'); if(el) el.classList.remove("held");
+  function letGo(){ var p=Q&&Q.held; if(!p) return; if(Q.k!=="bridge") return shUp(); Q.held=null; var el=document.querySelector('.pl[data-p="'+Q.planks.indexOf(p)+'"]'); if(el) el.classList.remove("held");
     // let go low down (on the shelf): it goes back to its place; up high: it falls
     if(p.y>G.gy+G.u*.4){ p.mode="pile"; p.x=W/2; p.y=G.pileY(Q.planks.indexOf(p)); render(); return; }
     p.mode="fall"; p.vy=0; p.vx=0; p.va=0; loop(); }
@@ -154,7 +201,7 @@
   // another plank already lying across here: this one lands on top of it
   function restTop(p){ var L=p.len*G.u, top=G.gy;
     Q.planks.forEach(function(o){ if(o===p||o.mode!=="rest") return; var oL=o.len*G.u; if(Math.min(p.x+L/2,o.x+oL/2)-Math.max(p.x-L/2,o.x-oL/2)>G.u*.3) top=Math.min(top,o.y-G.th/2); }); return top; }
-  function step(dt){
+  function bStep(dt){
     var moving=false, u=G.u;
     Q.planks.forEach(function(p){
       if(p.mode==="fall"){ moving=true; p.vy+=GRAV*dt; p.y+=p.vy*dt; p.x+=p.vx*dt; p.a+=p.va*dt;
@@ -214,14 +261,113 @@
     K.tell(P.stop()); }
   function arrive(){ K.tone([523,659,784,1047],.1); good(); }
 
+  // ---------- solid shapes: the ramp and the tower ----------
+  // t: ball (a sphere), cube, up (a cylinder standing), side (a cylinder lying), cone. Sizes in s (one shape wide).
+  var SH={ball:{h:1,round:true,top:"round"},cube:{h:1,top:"flat"},up:{h:1.15,top:"flat"},side:{h:1,round:true,top:"round"},cone:{h:1.1,top:"point"}};
+  function shapeSvg(t){
+    var o='<svg viewBox="0 0 100 '+SH[t].h*100+'" aria-hidden="true"><defs><radialGradient id="gb'+t+'" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".25" stop-color="#ff7a9c"/><stop offset="1" stop-color="#c2305a"/></radialGradient>'+
+      '<linearGradient id="gc'+t+'" x1="0" x2="1"><stop offset="0" stop-color="#5aa8f0"/><stop offset=".45" stop-color="#9fd0ff"/><stop offset="1" stop-color="#2f6fb8"/></linearGradient></defs>';
+    if(t==="ball") o+='<circle cx="50" cy="50" r="46" fill="url(#gbball)" stroke="#2b2a3f" stroke-width="4"/><path d="M8 54Q50 72 92 54" fill="none" stroke="#8a1f3f" stroke-width="3" opacity=".5"/>';
+    if(t==="cube") o+='<path d="M8 30L30 8H92V70L70 92H8Z" fill="#f2b33d" stroke="#2b2a3f" stroke-width="4" stroke-linejoin="round"/><path d="M8 30H70V92" fill="none" stroke="#2b2a3f" stroke-width="4" stroke-linejoin="round"/><path d="M70 30L92 8" stroke="#2b2a3f" stroke-width="4"/><path d="M10 30L30 10H90L70 30Z" fill="#ffd77a"/><path d="M70 30L90 10V70L70 90Z" fill="#d1912a"/><path d="M8 30L30 8H92L70 30Z M70 30L92 8V70L70 92" fill="none" stroke="#2b2a3f" stroke-width="4" stroke-linejoin="round"/>';
+    if(t==="up") o+='<path d="M8 18V97Q50 113 92 97V18" fill="url(#gcup)" stroke="#2b2a3f" stroke-width="4"/><ellipse cx="50" cy="18" rx="42" ry="12" fill="#cfe8ff" stroke="#2b2a3f" stroke-width="4"/>';
+    if(t==="side") o+='<circle cx="50" cy="50" r="46" fill="#5aa8f0" stroke="#2b2a3f" stroke-width="4"/><circle cx="50" cy="50" r="34" fill="#cfe8ff" stroke="#2b2a3f" stroke-width="3"/><path d="M50 16V84M16 50H84" stroke="#9fc4ea" stroke-width="4"/>';
+    if(t==="cone") o+='<path d="M50 6L8 92Q50 112 92 92Z" fill="#7cd67c" stroke="#2b2a3f" stroke-width="4" stroke-linejoin="round"/><path d="M50 6L30 96" stroke="#b8f0b8" stroke-width="6" opacity=".7"/><path d="M8 92Q50 76 92 92" fill="none" stroke="#2b2a3f" stroke-width="3" opacity=".5"/>';
+    return o+'</svg>'; }
+  function startShapes(g,L){
+    var set=g==="ramp"?(L===1?["ball","cube","side","up"]:["ball","cube","side","up","cone"]):(L<=2?["cube","cube","up","ball","cone","side"]:["cube","cube","up","cube","ball","cone","side"]);
+    for(var i=set.length-1;i>0;i--){ var j=K.rnd(i+1), t=set[i]; set[i]=set[j]; set[j]=t; }
+    G.u=0; Q={k:g,tries:0,sh:set.map(function(t){ return {t:t,mode:"tray",x:0,y:0,a:0,vx:0,vy:0,va:0}; }),stack:[],need:g==="tower"?(L<=2?3:4):0};
+    Q.rollers=set.filter(function(t){ return SH[t].round; }).length; Q.inBasket=0;
+    layout(); draw();
+    if(g==="ramp") say2('Which shapes roll? 🛝',P.ramp(),["Try one!","试一个！"]);
+    else say2('Up to the star! ⭐',P.tower(),["Build it up!","往上搭！"]);
+    loop();
+  }
+  function sLayout(){
+    // the ramp needs 12 u across; a tower only about 6, so its shapes can be bigger
+    geom(); G.top=Math.max(76,H*.17); var u=Math.min(W/(Q.k==="tower"?6.5:11.4),(H-G.top)/5.8,84); G.u=u; G.s=u*.95; G.x0=(W-12*u)/2;
+    G.gy=G.top+(Q.k==="tower"?4.1:3.4)*u; if(G.gy>H-u*1.5) G.gy=H-u*1.5;
+    // the ramp: from high on the left down to the ground, then a basket at the end of the floor
+    G.r0=[G.x0+.6*u,G.gy-2.3*u]; G.r1=[G.x0+5.8*u,G.gy]; G.th=Math.atan2(G.r1[1]-G.r0[1],G.r1[0]-G.r0[0]); G.rl=Math.hypot(G.r1[0]-G.r0[0],G.r1[1]-G.r0[1]);
+    G.bx=G.x0+10.6*u; G.tx=Q.k==="tower"?W/2-u*.4:G.x0+6.6*u;
+    G.trayY=G.gy+Math.min((H-G.gy)*.55,G.s*1.25); G.trayX=function(i){ var n=Q.sh.length, w=Math.min(W*.94,n*G.s*1.25); return W/2+(i-(n-1)/2)*w/n; };
+    // waiting in the tray, shapes are made a little smaller when they would not all fit side by side
+    G.tk=Math.min(1,(W*.94/Q.sh.length)/(G.s*1.12));
+    G.starY=G.gy-(Q.need-.15)*G.s;
+  }
+  function sDraw(){
+    var u=G.u, s=G.s, h='<div class="bg" style="background:linear-gradient(180deg,#cdeeff,#e6f6ff)"></div>';
+    h+='<div class="ground" style="top:'+G.gy+'px"></div>';
+    if(Q.k==="ramp"){
+      h+='<svg class="ramp" width="'+W+'" height="'+H+'"><path d="M'+G.r0[0]+' '+G.r0[1]+'L'+G.r1[0]+' '+G.r1[1]+'L'+G.r0[0]+' '+G.r1[1]+'Z" fill="#e0a868" stroke="#7a4a1e" stroke-width="5" stroke-linejoin="round"/><path d="M'+(G.r0[0]+12)+' '+(G.r1[1]-8)+'h'+(G.r1[0]-G.r0[0])*.45+'" stroke="#c48a4c" stroke-width="4"/></svg>';
+      var bw=s*1.9, bh=s*1.05;
+      h+='<svg class="basket" style="left:'+(G.bx-bw/2)+'px;top:'+(G.gy-bh)+'px" width="'+bw+'" height="'+bh+'" viewBox="0 0 100 56"><path d="M4 10H96L86 54H14Z" fill="#c98a4b" stroke="#7a4a1e" stroke-width="4" stroke-linejoin="round"/><path d="M10 24H90M13 38H87" stroke="#7a4a1e" stroke-width="3"/><path d="M30 10V54M50 10V54M70 10V54" stroke="#a86c35" stroke-width="3"/></svg>';
+      h+='<div class="found" style="left:'+(G.bx-Q.rollers*14)+'px;top:'+(G.gy-s*1.05-34)+'px">'; for(var i=0;i<Q.rollers;i++) h+='<i class="'+(i<Q.inBasket?"on":"")+'"></i>'; h+='</div>';
+    } else {
+      h+='<div class="goal" style="left:'+(G.tx-s*1.6)+'px;width:'+s*3.2+'px;top:'+G.starY+'px"></div><div class="star" id="star" style="left:'+(G.tx+s*1.4)+'px;top:'+G.starY+'px">⭐</div>';
+    }
+    Q.sh.forEach(function(b,j){ h+='<div class="sh" data-s="'+j+'" style="width:'+s+'px;height:'+s*SH[b.t].h+'px">'+shapeSvg(b.t)+'</div>'; });
+    $("scene").innerHTML=h;
+    Q.sh.forEach(function(b,j){ if(b.mode==="tray"){ b.x=G.trayX(j); b.y=G.trayY; b.a=0; } });
+    if(Q.k==="tower"){ var y=G.gy; Q.stack.forEach(function(b){ b.x=G.tx; b.y=y-G.s*SH[b.t].h/2; y-=G.s*SH[b.t].h; }); }
+    sRender();
+  }
+  function sRender(){ var s=G.s;
+    Q.sh.forEach(function(b,j){ var el=document.querySelector('.sh[data-s="'+j+'"]'); if(!el) return; var hh=s*SH[b.t].h;
+      el.style.transform="translate("+(b.x-s/2)+"px,"+(b.y-hh/2)+"px) rotate("+b.a+"rad)"+(b.mode==="tray"&&G.tk<1?" scale("+G.tk+")":""); el.classList.toggle("fixed",b.mode==="stack"&&Q.stack[Q.stack.length-1]!==b); }); }
+  function shEl(b){ return document.querySelector('.sh[data-s="'+Q.sh.indexOf(b)+'"]'); }
+  function shDown(e){
+    if(K.busy) return; var el=e.target.closest?e.target.closest(".sh"):null; if(!el) return; var b=Q.sh[+el.getAttribute("data-s")];
+    // a shape can be picked up from the tray, or the top of the tower
+    if(!b||!(b.mode==="tray"||(b.mode==="stack"&&Q.stack[Q.stack.length-1]===b))) return;
+    if(b.mode==="stack") Q.stack.pop();
+    var at=toStage(e); b.mode="held"; b.dx=b.x-at[0]; b.dy=b.y-at[1]; b.a=0; Q.held=b; el.classList.add("held"); try{ el.setPointerCapture(e.pointerId); }catch(x){}
+    K.tone([500],.04); e.preventDefault(); sRender(); }
+  function shUp(){ var b=Q.held; Q.held=null; var el=shEl(b); if(el) el.classList.remove("held");
+    // let go low (on the tray): back to its place. Up high: onto the ramp, or onto the tower
+    if(b.y>G.gy-G.s*.3){ backToTray(b,true); return; }
+    if(Q.k==="ramp"){ b.mode="ramp"; b.d=G.s*.6; b.v=0; b.drop=G.s*.6; K.tone([300],.05); }
+    else { b.mode="fall"; b.x=G.tx; b.vy=0; }
+    loop(); }
+  function backToTray(b,quiet){ b.mode="tray"; b.a=0; b.x=G.trayX(Q.sh.indexOf(b)); b.y=G.trayY; var el=shEl(b); if(el){ el.classList.remove("gone","back"); if(!quiet){ void el.offsetWidth; el.classList.add("back"); } } sRender(); }
+  function onRamp(b,d){ var hh=G.s*SH[b.t].h; return [G.r0[0]+Math.cos(G.th)*d+Math.sin(G.th)*hh/2, G.r0[1]+Math.sin(G.th)*d-Math.cos(G.th)*hh/2]; }
+  function sStep(dt){
+    var moving=false, s=G.s;
+    Q.sh.forEach(function(b){
+      if(b.mode==="ramp"){ moving=true;
+        // a little drop onto the ramp first
+        if(b.drop>0){ b.drop=Math.max(0,b.drop-s*6*dt); var q0=onRamp(b,b.d); b.x=q0[0]; b.y=q0[1]-b.drop; b.a=G.th*(1-b.drop/(s*.6)); if(!b.drop) K.tone([160],.06,"square"); return; }
+        if(SH[b.t].round){ b.v+=s*7*Math.sin(G.th)*dt; b.d+=b.v*dt; b.a+=b.v*dt/(s/2);
+          if(b.d>=G.rl){ b.mode="floor"; b.x=G.r1[0]; } else { var q=onRamp(b,b.d); b.x=q[0]; b.y=q[1]; } }
+        else { b.v=(b.v||0)+s*.6*dt; b.d+=Math.max(0,s*.35-b.v)*dt; b.a=G.th; var q2=onRamp(b,b.d); b.x=q2[0]; b.y=q2[1];
+          if(!b.said){ b.said=true; b.t0=0; K.tone([200],.08); K.tell(b.t==="cube"?P.stayCube():b.t==="up"?P.stayUp():P.stayCone()); }
+          b.t0+=dt; if(b.t0>2.2){ b.mode="fade"; b.t1=0; var el=shEl(b); if(el) el.classList.add("gone"); } } }
+      else if(b.mode==="floor"){ moving=true; b.v=Math.max(s*1.5,b.v-s*.8*dt); b.x+=b.v*dt; b.y=G.gy-s/2; b.a+=b.v*dt/(s/2);
+        if(b.x>=G.bx-s*.2){ b.mode="basket"; b.x=G.bx-s*.35+Q.inBasket*s*.35; b.y=G.gy-s*.55; Q.inBasket++; K.tone([660,880],.08);
+          var m=document.querySelectorAll(".found i"); if(m[Q.inBasket-1]) m[Q.inBasket-1].classList.add("on");
+          if(Q.inBasket>=Q.rollers) return good('✔',P.rampDone());
+          K.tell(b.t==="ball"?P.rollBall():P.rollSide()); } }
+      else if(b.mode==="fade"){ moving=true; b.t1+=dt; if(b.t1>.5){ b.said=false; backToTray(b); } }
+      else if(b.mode==="fall"){ moving=true; b.vy+=2600*dt; b.y+=b.vy*dt; var top=G.gy-Q.stack.reduce(function(a,o){ return a+s*SH[o.t].h; },0), hh=s*SH[b.t].h;
+        if(b.y+hh/2>=top){ b.y=top-hh/2; var under=Q.stack[Q.stack.length-1];
+          if(!under||SH[under.t].top==="flat"){ b.mode="stack"; Q.stack.push(b); K.tone([180],.06,"square"); K.tone([392,523],.06);
+            var ht=G.gy-top+hh; if(ht>=Q.need*s-s*.2){ var st=$("star"); if(st) st.classList.add("hit"); return good('⭐',P.towerDone()); } }
+          else { b.mode="off"; b.va=(Math.random()<.5?-1:1)*5; b.vx=b.va*s*.35; b.vy=-s*1.5; Q.tries++; K.tone([200,150],.12,"sawtooth");
+            K.tell(under.t==="ball"?P.offBall():under.t==="side"?P.offSide():P.offCone()); } } }
+      // tipping off the top and tumbling down to the ground, then back to the tray
+      else if(b.mode==="off"){ moving=true; b.vy+=2600*dt; b.y+=b.vy*dt; b.x+=b.vx*dt; b.a+=b.va*dt; var hh2=s*SH[b.t].h;
+        if(b.y+hh2/2>=G.gy){ b.y=G.gy-hh2/2; b.vy=0; b.vx*=.9; b.va*=.9; b.t0=(b.t0||0)+dt; if(b.t0>.9){ b.t0=0; b.mode="fade"; b.t1=0; var e2=shEl(b); if(e2) e2.classList.add("gone"); } } }
+    });
+    sRender(); return moving; }
+
   function loop(){ if(raf) return; lastT=0; raf=requestAnimationFrame(function f(t){ var dt=lastT?Math.min(.033,(t-lastT)/1000):.016; lastT=t; var more=Q&&step(dt); if(more){ raf=requestAnimationFrame(f); } else raf=0; }); }
 
   function tutHand(){ var el=document.querySelector(".pl"); if(!el) return; var r=el.getBoundingClientRect(), sr=$("stage").getBoundingClientRect(), z=W/sr.width;
     var x=(r.left-sr.left+r.width/2)*z, y=(r.top-sr.top)*z, tx=(G.sup[0][1]+G.sup[1][0])/2;
     $("scene").insertAdjacentHTML("beforeend",'<div class="hand" id="hand" style="left:'+x+'px;top:'+y+'px;--hx:'+(tx-x)+'px;--hy:'+(G.gy-G.u*1.4-y)+'px">👆</div>'); }
 
-  function good(){
-    var pr=P.yes(); K.hideAll(); K.task('<span class="eqbig">🚗 🏁</span>',pr[0],pr[1],true);
+  function good(eq,pr){
+    pr=pr||P.yes(); K.hideAll(); K.task('<span class="eqbig">'+(eq||'🚗 🏁')+'</span>',pr[0],pr[1],true);
     K.say([["You did it!","你做到了！"],["Yes!","对啦！"],["Super!","真厉害！"]][K.rnd(3)]);
     K.done(true,Q.tries);
   }
