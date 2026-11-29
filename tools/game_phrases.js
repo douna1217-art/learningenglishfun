@@ -7,7 +7,7 @@ const { chromium } = require(process.env.PLAYWRIGHT || "playwright");
 const SITE = path.join(__dirname, "..", "site"), VOICE = path.join(SITE, "math-game", "voice");
 // the games that are read aloud: [file in math-game/, game id]
 const CHECK = process.argv.includes("--check");
-const GAMES = [["catcher.html", "critter-catch"], ["monsters.html", "hungry-monsters"], ["shapeninja.html", "shape-ninja"], ["bunnyrun.html", "bunny-run"], ["arcade.html", "number-arcade"]];
+const GAMES = [["catcher.html", "critter-catch"], ["monsters.html", "hungry-monsters"], ["shapeninja.html", "shape-ninja"], ["bunnyrun.html", "bunny-run"], ["arcade.html", "number-arcade"], ["blocktown.html", "block-town"]];
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".json": "application/json", ".png": "image/png", ".woff2": "font/woff2", ".mp3": "audio/mpeg" };
 (async () => {
   const srv = http.createServer((q, r) => { const f = path.join(SITE, decodeURIComponent(q.url.split("?")[0])); fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { "Content-Type": TYPES[path.extname(f)] || "application/octet-stream" }); r.end(d); }); }).listen(0);

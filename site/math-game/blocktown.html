@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Block Town</title>
+<meta name="theme-color" content="#2f7fd9">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Block Town: a different game each round. Pack apples into a box of ten, ride the lift up by tens, find the missing number on the train, bop the mole with the right number, and build a tower from ten-bars and blocks. Kindergarten numbers to 20 and counting to 100.">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hand{position:absolute;font-size:2.3rem;z-index:11;pointer-events:none;animation:tap 1s ease-in-out infinite}@keyframes tap{50%{transform:translateY(10px)}}
+.sign{position:absolute;z-index:5;transform:translate(-50%,-100%);background:#fff;border:4px solid #2f7fd9;border-radius:16px;font:700 2.2rem/1 Fredoka,sans-serif;color:#2f7fd9;padding:6px 16px 4px;box-shadow:0 4px 0 rgba(0,0,0,.15);pointer-events:none}
+/* packing apples */
+.belt{position:absolute;z-index:1;left:0;right:0;background:repeating-linear-gradient(90deg,#5b6472 0 22px,#4a525e 22px 44px);border-top:6px solid #2e333b;border-bottom:6px solid #2e333b}
+.box{position:absolute;z-index:2;background:#c98a4b;border:5px solid #7a4a1e;border-radius:10px;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.box i{position:absolute;border-radius:50%;background:rgba(0,0,0,.14);display:block}
+.lid{position:absolute;z-index:6;background:#b5743a;border:5px solid #7a4a1e;border-radius:10px;display:flex;align-items:center;justify-content:center;font:700 2.4rem Fredoka,sans-serif;color:#fff;text-shadow:0 3px 0 #7a4a1e;transform-origin:50% 0;animation:shut .45s ease-out;pointer-events:none}
+@keyframes shut{from{transform:scaleY(0)}}
+.tray{position:absolute;z-index:1;background:rgba(255,255,255,.45);border:4px solid #fff;border-radius:16px}
+.ap{position:absolute;z-index:4;transform:translate(-50%,-50%);line-height:1;text-align:center;cursor:pointer;touch-action:manipulation;transition:left .35s ease,top .35s cubic-bezier(.4,1.6,.6,1)}
+.ap::after{content:"";position:absolute;inset:-6px}
+.ap.in{cursor:default}
+/* the lift */
+.bld{position:absolute;z-index:1;background:#e9eef6;border:5px solid #2b2a3f;border-radius:8px 8px 0 0}
+.fl{position:absolute;left:0;right:0;border-top:3px solid #b9c3d3;display:flex;align-items:center;justify-content:space-evenly}
+.fl b{display:block;border-radius:3px;background:#a9b7cc;border:2px solid #7d8ba3;transition:background .3s}
+.fl.lit b{background:#ffd84a;border-color:#d6a800}
+.shaft{position:absolute;z-index:1;background:#cfd6e3;border:4px solid #2b2a3f}
+.car{position:absolute;z-index:4;transform:translate(-50%,-100%);background:#2f7fd9;border:4px solid #2b2a3f;border-radius:10px;transition:top .5s ease-in-out;overflow:visible}
+.car svg{position:absolute;left:8%;bottom:4%;width:84%;height:86%}
+.car .dr{position:absolute;top:6%;bottom:6%;width:44%;background:rgba(190,225,255,.35);border:3px solid #2b2a3f;transition:transform .5s}
+.car .dr.l{left:4%;transform-origin:0 50%}.car .dr.r{right:4%;transform-origin:100% 50%}
+.car.open .dr{transform:scaleX(.12)}
+.car .num{position:absolute;left:50%;top:-6px;transform:translate(-50%,-100%);background:#2b2a3f;color:#ffd84a;font:700 1.3rem/1 Fredoka,sans-serif;border-radius:8px;padding:4px 8px 2px;white-space:nowrap}
+/* the train */
+.train{position:absolute;z-index:3;left:0;top:0;transition:transform 1.8s ease-in}
+.rail{position:absolute;z-index:1;height:8px;background:#6b4a2a;border-radius:4px;box-shadow:0 6px 0 #9c7a52}
+.tc{position:absolute;z-index:3;transform:translate(-50%,-100%);border-radius:10px 10px 6px 6px;border:4px solid #2b2a3f;display:flex;align-items:center;justify-content:center;font:700 var(--f) Fredoka,sans-serif;color:#2b2a3f;transition:left .5s ease-in-out,top .5s ease-in-out}
+.tc::before,.tc::after{content:"";position:absolute;bottom:calc(var(--w) * -.55);width:var(--w);height:var(--w);border-radius:50%;background:#2b2a3f;border:3px solid #8a8fa0;box-sizing:border-box}
+.tc::before{left:12%}.tc::after{right:12%}
+.tc.opt{cursor:pointer;touch-action:manipulation}.tc.empty{background:#d8dde6}
+.tc.no{animation:tno .4s}@keyframes tno{25%{margin-left:-8px}75%{margin-left:8px}}
+.eng{position:absolute;z-index:3;transform:translate(-50%,-100%);line-height:1}
+.puff{position:absolute;z-index:3;font-size:2rem;animation:puff 1.4s ease-out forwards;pointer-events:none}@keyframes puff{to{transform:translate(-30px,-80px) scale(1.8);opacity:0}}
+/* bop the mole */
+.hole{position:absolute;z-index:2}
+.pit{position:absolute;left:0;right:0;top:0;bottom:16%;overflow:hidden}
+.mole{position:absolute;left:12%;right:12%;bottom:0;height:88%;transform:translateY(105%);transition:transform .22s ease-out;cursor:pointer;touch-action:manipulation}
+.mole.up{transform:translateY(0)}
+.mole.bop{transform:translateY(40%) scaleY(.7);transition:transform .12s}
+.mole.no{animation:mno .4s}@keyframes mno{25%{margin-left:-7px}75%{margin-left:7px}}
+.mole svg{position:absolute;left:0;bottom:0;width:100%;height:62%}
+.msign{position:absolute;left:50%;top:0;transform:translateX(-50%);background:#fff;border:4px solid #7a4a1e;border-radius:12px;font:700 var(--f)/1 Fredoka,sans-serif;color:#2b2a3f;padding:4px 10px 2px;white-space:nowrap}
+.rim{position:absolute;left:0;right:0;bottom:4%;height:26%;border-radius:50%;background:radial-gradient(ellipse at 50% 35%,#2a1a10 0 55%,#6b4a2a 56% 100%);z-index:-1}
+.lip{position:absolute;left:2%;right:2%;bottom:0;height:16%;border-radius:0 0 50% 50%/0 0 100% 100%;background:#7d5631;z-index:3;pointer-events:none}
+.star{position:absolute;z-index:9;font-size:2.4rem;transform:translate(-50%,-50%);animation:ptag 1s forwards;pointer-events:none}
+@keyframes ptag{0%{transform:translate(-50%,-50%) scale(.5)}25%{transform:translate(-50%,-50%) scale(1.2)}80%{opacity:1}to{transform:translate(-50%,-140%);opacity:0}}
+.combo{position:absolute;z-index:9;left:50%;top:40%;transform:translate(-50%,-50%);font:700 2.6rem Fredoka,sans-serif;color:#ffd84a;text-shadow:0 3px 0 #1f5fa8,0 0 12px #fff;pointer-events:none;animation:ptag 1.2s forwards}
+.meter{position:absolute;z-index:3;display:flex;gap:6px;transform:translateX(-50%)}.meter i{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.55);border:3px solid #fff;display:block}.meter i.on{background:#ffd84a;border-color:#e0a800}
+/* the tower */
+.tw{position:absolute;z-index:3;transform-origin:50% 100%}
+.tw.wob{animation:wob .9s ease-in-out}@keyframes wob{20%{transform:rotate(-6deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(2deg)}}
+.rod{position:absolute;display:flex;border:3px solid #1f4f8f;border-radius:6px;background:#3d8be0;overflow:hidden}
+.rod b{flex:1;border-right:2px solid #1f4f8f;display:block}.rod b:last-child{border-right:0}
+.cube{position:absolute;background:#ff9a3c;border:3px solid #b8600f;border-radius:5px}
+.cube.new,.rod.new{animation:drop .35s ease-out}@keyframes drop{from{transform:translateY(-60px);opacity:0}}
+.ground{position:absolute;z-index:1;left:0;right:0;bottom:0;background:#9fd57c;border-top:5px solid #7bb85a}
+.flag{position:absolute;z-index:4;font-size:2.6rem;line-height:1;transform:translate(-20%,-100%);animation:flag .7s ease-out}@keyframes flag{from{transform:translate(-20%,0);opacity:0}}
+.btns .tb{display:inline-block;width:2.6em;height:.8em;border-radius:4px;background:#3d8be0;border:2px solid #1f4f8f;vertical-align:middle}
+.btns .ob{display:inline-block;width:.8em;height:.8em;border-radius:3px;background:#ff9a3c;border:2px solid #b8600f;vertical-align:middle}
+</style>
+</head><body>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261218a"></script><script src="g1kit.js?v=20261217a"></script><script src="critters.js?v=20261130a"></script><script src="voice/block-town.js?v=1"></script>
+<script>
+(function(){
+  "use strict";
+  // Block Town (Kindergarten, Unit 6: numbers 0 to 20, counting to 100 by ones and tens). 6 rounds a level, 5 right opens the next.
+  // A different game each round (never the same twice in a row):
+  //   pack   tap the apples on the belt: they go into a box of ten, the rest wait beside it. How many apples? (ten and some more)
+  //   lift   ride the lift up and down a block of flats, ten windows a floor (it counts by tens), open the door at the floor asked for
+  //   train  one car of the number train is empty: tap the car that belongs there (by ones to 100, or by tens)
+  //   mole   moles pop up holding numbers: bop the ones with the number asked for (13 and 31 look alike!)
+  //   tower  build the tower asked for from ten-bars and single blocks; ten single blocks snap into a ten-bar
+  //   level 1 counting to 20 (pack, train, mole), level 2 ten and some more (pack, tower, mole), level 3 tens to 100 (lift, train, mole),
+  //   level 4 counting on to 100 (train, lift, mole), level 5 everything
+  // One language at a time; every sentence it says is in P (voice_games.py records them).
+  var $=function(id){ return document.getElementById(id); };
+  var Q=null, W=0, H=0, G={}, last="";
+  var ONES=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
+  var TENS=["","ten","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+  var ZD=["零","一","二","三","四","五","六","七","八","九","十"];
+  // a number in words, 0 to 100
+  function WD(n){ if(n<20) return ONES[n]; if(n===100) return "one hundred"; return TENS[Math.floor(n/10)]+(n%10?"-"+ONES[n%10]:""); }
+  function ZH(n){ if(n<=10) return ZD[n]; if(n===100) return "一百"; var t=Math.floor(n/10), u=n%10; return (t===1?"":ZD[t])+"十"+(u?ZD[u]:""); }
+  function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+  var K=G1Kit({
+    id:"block-town", store:"blockTown.v1", title:["🏙️ Block Town","🏙️ 方块小镇"], name:"Block Town", sub:["Numbers to 20 &amp; Counting to 100","20 以内的数，数到 100"], lang:true,
+    score:["Games","局"], goal:6, need:5, pause:2200,
+    colors:{bg:"#eef5ff",line:"#cfe0f7",accent:"#2f7fd9",stage:"linear-gradient(180deg,#dcecff,#c6defa)"},
+    how:['<div>🔊 Listen! Tap the speaker to hear it again.</div><div>🍎 Pack the apples: ten fill a box.</div><div>🛗 Ride the lift up by tens.</div><div>🚂 Which number car is missing?</div><div>🔨 Bop the mole with the right number.</div><div>🧱 Build a tower from tens and ones.</div>',
+         '<div>🔊 听一听，点 🔊 可以再听一遍。</div><div>🍎 装苹果：十个装满一箱。</div><div>🛗 坐电梯，十个十个往上数。</div><div>🚂 小火车少了哪个数？</div><div>🔨 打举着对的数的地鼠。</div><div>🧱 用十块条和单块积木搭高塔。</div>'],
+    shop:[{id:"house",e:"🏠",p:5,x:"4%",y:"2%"},{id:"tree",e:"🌳",p:8,x:"92%",y:"2%"},{id:"car",e:"🚗",p:12,x:"78%",y:"2%"},{id:"light",e:"🚦",p:16,x:"60%",y:"2%"},{id:"crane",e:"🏗️",p:22,x:"42%",y:"2%"},{id:"fountain",e:"⛲",p:28,x:"86%",y:"90%"},{id:"tent",e:"🎪",p:36,x:"24%",y:"2%"},{id:"heli",e:"🚁",p:45,x:"8%",y:"90%"}],
+    shopName:["Town shop","小镇商店"], welcome:["🏙️ Welcome to Block Town!","🏙️ 欢迎来方块小镇！"], hello:["Where shall we go?","去哪里玩？"],
+    round:round, resize:function(){ if(Q&&!Q.anim) draw(); }
+  });
+
+  // ---------- everything the game says aloud, [English, Chinese] ----------
+  var P={
+    pack:function(){ return ["Pack the apples into the box!","把苹果装进箱子！"]; },
+    packFull:function(){ return ["Ten apples. The box is full!","十个苹果，箱子装满啦！"]; },
+    packQ:function(){ return ["How many apples are there in all?","一共有多少个苹果？"]; },
+    packNo:function(){ return ["The box has ten. Count on from ten.","箱子里有十个，从十接着往下数。"]; },
+    tenAnd:function(n){ return ["Ten and "+WD(n-10)+" make "+WD(n)+"!","十和"+ZH(n-10)+"合起来是"+ZH(n)+"！"]; },
+    lift:function(t){ return ["Take the bunny up to "+WD(t)+"!","带小兔坐电梯到"+ZH(t)+"！"]; },
+    cnt:function(x){ return [cap(WD(x))+"!",ZH(x)+"！"]; },
+    liftYes:function(t){ return [cap(WD(t))+"! Here we are!",ZH(t)+"！到啦！"]; },
+    liftNo:function(x,t){ return ["This is "+WD(x)+". We need "+WD(t)+".","这里是"+ZH(x)+"，我们要去"+ZH(t)+"。"]; },
+    train:function(){ return ["Which number is missing?","少了哪个数？"]; },
+    trainYes:function(a,b,c){ return [cap(WD(a))+", "+WD(b)+", "+WD(c)+"!",ZH(a)+"、"+ZH(b)+"、"+ZH(c)+"！"]; },
+    trainNo1:function(p){ return ["Count on from "+WD(p)+".","从"+ZH(p)+"接着往下数。"]; },
+    trainNo10:function(p){ return ["Count by tens from "+WD(p)+".","从"+ZH(p)+"开始，十个十个地数。"]; },
+    mole:function(t){ return ["Bop the moles with "+WD(t)+"!","打举着"+ZH(t)+"的地鼠！"]; },
+    moleNo:function(x){ return ["That one is "+WD(x)+".","这只是"+ZH(x)+"。"]; },
+    moleDone:function(t){ return ["Great bopping! That was "+WD(t)+"!","打得真好！那就是"+ZH(t)+"！"]; },
+    tower:function(n){ return ["Build a tower of "+WD(n)+" blocks!","搭一座"+ZH(n)+"块积木的高塔！"]; },
+    towerMany:function(n){ return ["Too many! The tower wobbles. It needs "+WD(n)+".","太多啦，塔晃起来了！要"+ZH(n)+"块。"]; },
+    towerFew:function(n){ return ["Not tall enough yet. It needs "+WD(n)+".","还不够高，要"+ZH(n)+"块。"]; },
+    snap:function(){ return ["Ten blocks make a ten-bar!","十块积木变成一个十块条！"]; }
+  };
+  var MOOD={packFull:"happy",tenAnd:"happy",liftYes:"happy",trainYes:"happy",moleDone:"happy",snap:"happy",packNo:"kind",liftNo:"kind",trainNo1:"kind",trainNo10:"kind",moleNo:"kind",towerMany:"kind",towerFew:"kind"};
+  Object.keys(P).forEach(function(k){ var f=P[k]; P[k]=function(){ var r=f.apply(null,arguments); r[2]=MOOD[k]||"say"; return r; }; });
+  K.phrases(function(){
+    var o=[P.pack(),P.packFull(),P.packQ(),P.packNo(),P.train(),P.snap()], n, x, t;
+    for(n=11;n<=20;n++) o.push(P.tenAnd(n));
+    for(n=11;n<=19;n++) o.push(P.tower(n),P.towerMany(n),P.towerFew(n));
+    for(t=10;t<=100;t+=10){ o.push(P.cnt(t)); if(t>=20){ o.push(P.lift(t),P.liftYes(t)); for(x=10;x<=100;x+=10) if(x!==t) o.push(P.liftNo(x,t)); } }
+    for(x=2;x<=99;x++) o.push(P.trainYes(x-1,x,x+1));
+    for(x=20;x<=90;x+=10) o.push(P.trainYes(x-10,x,x+10));
+    for(x=1;x<=98;x++) o.push(P.trainNo1(x));
+    for(x=10;x<=80;x+=10) o.push(P.trainNo10(x));
+    MOLE_T.forEach(function(t){ o.push(P.mole(t),P.moleDone(t)); });
+    for(x=1;x<=100;x++) o.push(P.moleNo(x));
+    return o;
+  });
+  function say2(task,pr,bub,wait){ K.task([task,pr[1]],pr[0],pr[1],wait); if(bub) K.say(bub); }
+
+  // ---------- pictures ----------
+  function moleSvg(){ return '<svg viewBox="0 0 100 70" aria-hidden="true"><ellipse cx="50" cy="52" rx="40" ry="44" fill="#8a5a3c" stroke="#2b2a3f" stroke-width="4"/><ellipse cx="50" cy="56" rx="22" ry="18" fill="#c99a72"/>'+
+    '<circle cx="36" cy="34" r="6" fill="#2b2a3f"/><circle cx="64" cy="34" r="6" fill="#2b2a3f"/><circle cx="38" cy="32" r="2" fill="#fff"/><circle cx="66" cy="32" r="2" fill="#fff"/><ellipse cx="50" cy="46" rx="9" ry="7" fill="#f08aa0" stroke="#2b2a3f" stroke-width="3"/><rect x="45" y="56" width="10" height="8" rx="2" fill="#fff" stroke="#2b2a3f" stroke-width="2"/></svg>'; }
+  var TRAINC=["#ffd84a","#7cd67c","#6cc6ff","#ff9ab8","#ffb347","#b28cff"];
+
+  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.wide=W/H>1.15; G.top=Math.max(76,H*.17); }
+
+  // ---------- drawing ----------
+  function draw(){
+    geom(); var h='<div class="bg" style="background:'+Q.bg+'"></div>', i;
+    if(Q.k==="pack"){
+      var a=Math.min(W*.085,52,H*.085); G.a=a; G.by=H*.86; var bs=a*1.2;
+      G.box=[G.wide?W*.34:W*.36,G.top+(G.by-a*2-G.top)/2+a*.2]; G.bs=bs;
+      G.tray=[G.wide?W*.72:W*.82,G.box[1]]; G.tc=G.wide?5:3;
+      h+='<div class="belt" style="top:'+(G.by-a*.9)+'px;height:'+a*1.8+'px"></div>';
+      h+='<div class="box" style="left:'+(G.box[0]-bs*2.5-10)+'px;top:'+(G.box[1]-bs-10)+'px;width:'+(bs*5+20)+'px;height:'+(bs*2+20)+'px">';
+      for(i=0;i<10;i++) h+='<i style="left:'+(10+(i%5)*bs+bs*.1-5)+'px;top:'+(10+Math.floor(i/5)*bs+bs*.1-5)+'px;width:'+bs*.8+'px;height:'+bs*.8+'px"></i>';
+      h+='</div>';
+      if(Q.inBox>=10) h+='<div class="lid" style="left:'+(G.box[0]-bs*2.5-10)+'px;top:'+(G.box[1]-bs-10)+'px;width:'+(bs*5+20)+'px;height:'+(bs*2+20)+'px">10</div>';
+      var tw=G.tc*bs+16, th=Math.ceil(9/G.tc)*bs+16; h+='<div class="tray" style="left:'+(G.tray[0]-tw/2)+'px;top:'+(G.tray[1]-th/2)+'px;width:'+tw+'px;height:'+th+'px"></div>';
+      Q.ap.forEach(function(p,j){ var xy=appleXY(p); h+='<div class="ap'+(p.at!=="belt"?" in":"")+'" data-a="'+j+'" style="left:'+xy[0]+'px;top:'+xy[1]+'px;font-size:'+a*.85+'px;z-index:'+(p.at==="box"?3:4)+'">🍎</div>'; });
+    }
+    if(Q.k==="lift"){
+      var fh=(H*.93-G.top-34)/11; G.fh=fh; G.g0=H*.93; var bw=Math.min(W*.5,fh*12), bx=W*.58; G.bx=bx; var cw=Math.min(fh*1.15,70); G.cw=cw; G.sx=bx-bw/2-cw/2-10;
+      h+='<div class="bld" style="left:'+(bx-bw/2)+'px;top:'+(G.g0-fh*11)+'px;width:'+bw+'px;height:'+fh*11+'px">';
+      for(i=1;i<=10;i++){ h+='<div class="fl'+(i<=Q.f?" lit":"")+'" style="top:'+((10-i)*fh)+'px;height:'+fh+'px">'; var ws=Math.min(bw/14,fh*.55); for(var k=0;k<10;k++) h+='<b style="width:'+ws+'px;height:'+ws*1.1+'px"></b>'; h+='</div>'; }
+      h+='</div>';
+      h+='<div class="shaft" style="left:'+(G.sx-cw/2-6)+'px;top:'+(G.g0-fh*11)+'px;width:'+(cw+12)+'px;height:'+fh*11+'px"></div>';
+      h+='<div class="car'+(Q.open?" open":"")+'" id="car" style="left:'+G.sx+'px;top:'+(G.g0-Q.f*fh-2)+'px;width:'+cw+'px;height:'+fh*.92+'px">'+Critters.svg("bunny")+'<div class="dr l"></div><div class="dr r"></div><div class="num">'+Q.f*10+'</div></div>';
+    }
+    if(Q.k==="train"){
+      var cs=Math.min(W*.94/6.4,118,H*.17); G.cs=cs; G.ty=H*.48; G.oy=H*.84; var x0=W/2-cs*1.63, cv='--f:'+cs*.46+'px;--w:'+cs*.22+'px'; // the engine and five cars, centred
+      // the rails sit right under the wheels (they hang .55 of their size below each car)
+      var wb=cs*.22*.55-6; // (less the car's 4px border: the wheels hang from inside it)
+      h+='<div class="rail" style="left:2%;right:2%;top:'+(G.ty+wb)+'px"></div><div class="rail" style="left:10%;right:10%;top:'+(G.oy+wb)+'px"></div>';
+      h+='<div class="train" id="train"><div class="eng" style="left:'+(x0-cs*1.05)+'px;top:'+(G.ty+wb+cs*.08)+'px;font-size:'+cs*1.05+'px">🚂</div>';
+      Q.seq.forEach(function(v,j){ var x=x0+j*cs*1.08; if(j===Q.gap) G.gx=x;
+        h+=j===Q.gap&&Q.put===null?'<div class="tc empty" style="left:'+x+'px;top:'+G.ty+'px;width:'+cs*.98+'px;height:'+cs*.78+'px;'+cv+'"></div>'
+          :'<div class="tc" style="left:'+x+'px;top:'+G.ty+'px;width:'+cs*.98+'px;height:'+cs*.78+'px;'+cv+';background:'+TRAINC[j%TRAINC.length]+'">'+(j===Q.gap?Q.opts[Q.put]:v)+'</div>'; });
+      h+='</div>';
+      Q.opts.forEach(function(v,j){ if(Q.put===j) return; h+='<div class="tc opt" data-o="'+j+'" style="left:'+(W/2+(j-1)*cs*1.5)+'px;top:'+G.oy+'px;width:'+cs*.98+'px;height:'+cs*.78+'px;'+cv+';background:'+TRAINC[(j+3)%TRAINC.length]+'">'+v+'</div>'; });
+    }
+    if(Q.k==="mole"){
+      var cols=3, rows=2, area=H*.95-G.top-40, hs=Math.min(W*.92/cols,area/rows*.98,190); G.hs=hs; var gx=(W-hs*cols)/2, gy=G.top+40+(area-hs*rows)/2;
+      h+='<div class="meter" style="left:'+W/2+'px;top:'+(G.top-6)+'px">'; for(var m=0;m<Q.need;m++) h+='<i class="'+(m<Q.hits?"on":"")+'"></i>'; h+='</div>';
+      Q.holes.forEach(function(o,j){ var x=gx+(j%cols)*hs, y=gy+Math.floor(j/cols)*hs; o.x=x+hs/2; o.y=y+hs*.3;
+        h+='<div class="hole" style="left:'+(x+hs*.06)+'px;top:'+(y+hs*.06)+'px;width:'+hs*.88+'px;height:'+hs*.88+'px"><div class="rim"></div><div class="pit"><div class="mole'+(o.up?" up":"")+'" data-h="'+j+'"><div class="msign" style="--f:'+hs*.2+'px">'+o.n+'</div>'+moleSvg()+'</div></div><div class="lip"></div></div>'; });
+    }
+    if(Q.k==="tower"){
+      var c=Math.min(W*.8/10.5,(H*.88-G.top-60)/5.2,56); G.c=c; var gy2=H*.9, x1=W/2-c*5;
+      h+='<div class="ground" style="height:'+(H-gy2)+'px"></div>';
+      h+='<div class="tw'+(Q.wob?" wob":"")+'" id="tw" style="left:0;top:0;width:'+W+'px;height:'+gy2+'px;transform-origin:'+W/2+'px '+gy2+'px">';
+      var row=0;
+      for(i=0;i<Q.tens;i++){ h+='<div class="rod'+(Q.fresh==="t"&&i===Q.tens-1?" new":"")+'" style="left:'+x1+'px;top:'+(gy2-(row+1)*c)+'px;width:'+c*10+'px;height:'+c+'px">'+new Array(11).join("<b></b>")+'</div>'; row++; }
+      for(i=0;i<Q.ones;i++) h+='<div class="cube'+(Q.fresh==="o"&&i===Q.ones-1?" new":"")+'" style="left:'+(x1+i*c+2)+'px;top:'+(gy2-(row+1)*c+2)+'px;width:'+(c-4)+'px;height:'+(c-4)+'px"></div>';
+      if(Q.ones) row++;
+      if(Q.flag) h+='<div class="flag" style="left:'+(x1+(Q.ones?Q.ones:10)*c/2)+'px;top:'+(gy2-row*c)+'px">🚩</div>';
+      h+='</div>';
+      Q.fresh=null;
+    }
+    $("scene").innerHTML=h;
+  }
+  // where an apple is: on the belt (two rows of ten), in the box (two rows of five), or beside it on the tray
+  function appleXY(p){
+    var a=G.a, bs=G.bs;
+    if(p.at==="box") return [G.box[0]+((p.k%5)-2)*bs, G.box[1]+(Math.floor(p.k/5)-.5)*bs];
+    if(p.at==="tray"){ var tr=Math.ceil(9/G.tc); return [G.tray[0]+((p.k%G.tc)-(G.tc-1)/2)*bs, G.tray[1]+(Math.floor(p.k/G.tc)-(tr-1)/2)*bs]; }
+    var r=Math.floor(p.k/10), c=p.k%10; return [W/2+(c-4.5)*Math.min(a*1.12,W*.092), G.by-(r?a*.95:0)+(r?0:a*.15)];
+  }
+
+  // ---------- a round ----------
+  function round(){
+    var L=K.L, easy=K.easy(), tut=K.D.tut&&K.D.n===1;
+    var games=L===1?["pack","train","mole"]:L===2?["pack","tower","mole"]:L===3?["lift","train","mole"]:L===4?["train","lift","mole"]:["pack","lift","train","mole","tower"];
+    var pick=games.filter(function(g){ return g!==last; }); if(!pick.length) pick=games;
+    var g=tut?"pack":pick[K.rnd(pick.length)]; if(window.__btOnly) g=window.__btOnly;
+    last=g; Q={k:g,tries:0};
+    if(g==="pack") return startPack(L,easy,tut);
+    if(g==="lift") return startLift(L,easy);
+    if(g==="train") return startTrain(L,easy);
+    if(g==="mole") return startMole(L,easy);
+    return startTower(L,easy);
+  }
+  // three choices: the right one and two others (never a number in skip, e.g. one already on the train)
+  function choices(right,others,skip){ skip=skip||[]; var o=[right], fine=function(v){ return v>=0&&v<=100&&o.indexOf(v)<0&&skip.indexOf(v)<0; };
+    others.forEach(function(v){ if(o.length<3&&fine(v)) o.push(v); });
+    for(var d=1;o.length<3&&d<200;d++){ if(fine(right+d)) o.push(right+d); else if(fine(right-d)) o.push(right-d); }
+    for(var i=o.length-1;i>0;i--){ var j=K.rnd(i+1), t=o[i]; o[i]=o[j]; o[j]=t; } return o; }
+  function hand(el){ if(!el) return; var r=el.getBoundingClientRect(), sr=$("stage").getBoundingClientRect(), z=W/sr.width;
+    $("scene").insertAdjacentHTML("beforeend",'<div class="hand" id="hand" style="left:'+((r.left-sr.left+r.width*.4)*z)+'px;top:'+((r.top-sr.top+r.height*.6)*z)+'px">👆</div>'); }
+  function noHand(){ var hd=$("hand"); if(hd) hd.remove(); }
+
+  // ---------- pack the apples ----------
+  function startPack(L,easy,tut){
+    var n=(L===1||easy||tut)?11+K.rnd(4):11+K.rnd(9);
+    Q.n=n; Q.ap=[]; for(var i=0;i<n;i++) Q.ap.push({at:"belt",k:i}); Q.inBox=0; Q.inTray=0; Q.bg="linear-gradient(180deg,#e6f3ff 0 70%,#cfd8e3 70%)";
+    geom(); draw();
+    say2('Pack the apples! 🍎',P.pack(),["Ten fit in a box!","一箱装十个！"]);
+    if(tut) K.later(function(){ hand(document.querySelector(".ap")); },700);
+  }
+  function packApple(j){
+    var p=Q.ap[j]; if(!p||p.at!=="belt"||Q.asked) return; noHand();
+    if(Q.inBox<10){ p.at="box"; p.k=Q.inBox++; K.tone([520+Q.inBox*40],.05); }
+    else { p.at="tray"; p.k=Q.inTray++; K.tone([700],.05); }
+    var el=document.querySelector('.ap[data-a="'+j+'"]'), xy=appleXY(p); if(el){ el.style.left=xy[0]+"px"; el.style.top=xy[1]+"px"; el.classList.add("in"); }
+    if(Q.inBox===10&&p.at==="box"){ K.later(function(){ draw(); K.tone([660,880,1100],.08); K.tell(P.packFull()); },380); }
+    if(Q.inBox+Q.inTray===Q.n){ Q.asked=true; K.later(askPack,900); }
+  }
+  function askPack(){
+    var n=Q.n, o=choices(n,[n-10,Math.random()<.5?n+1:n-1]);
+    say2('How many apples? 🍎',P.packQ(),null,true);
+    K.btns(o.map(function(v){ return '<button type="button" class="big" data-v="'+v+'">'+v+'</button>'; }).join(""));
+    [].forEach.call(document.querySelectorAll("#btns button"),function(b){ b.onclick=function(){ if(K.busy) return; var v=+b.getAttribute("data-v");
+      if(v===n) return good(n+" = 10 + "+(n-10),P.tenAnd(n));
+      Q.tries++; K.bad(b); K.tone([200,150],.12,"sawtooth");
+      if(Q.tries>=2){ K.busy=true; K.hideAll(); var pr=P.tenAnd(n); K.task('<span class="eqbig">'+n+' = 10 + '+(n-10)+'</span>',pr[0],pr[1]); K.later(function(){ K.done(false); },2400); return; }
+      K.tell(P.packNo()); }; });
+  }
+
+  // ---------- the lift ----------
+  function startLift(L,easy){
+    var t=(easy?2+K.rnd(4):3+K.rnd(8))*10; if(t>100) t=100;
+    Q.t=t; Q.f=0; Q.open=false; Q.bg="linear-gradient(180deg,#bfe0ff 0 93%,#9fd57c 93%)"; geom(); draw();
+    say2('Go up to <b>'+t+'</b>!',P.lift(t),["Going up!","往上走！"]);
+    K.btns('<button type="button" class="big" id="dn" aria-label="'+K.LT(["Down","下"])+'">⬇</button><button type="button" class="main" id="opn">'+K.LT(["🚪 Open","🚪 开门"])+'</button><button type="button" class="big" id="up" aria-label="'+K.LT(["Up","上"])+'">⬆</button>');
+    $("up").onclick=function(){ ride(1); }; $("dn").onclick=function(){ ride(-1); }; $("opn").onclick=openDoor;
+    if(K.D.tut&&K.D.n<=2&&K.L===3) K.later(function(){ hand($("up")); },900);
+  }
+  function ride(d){
+    if(K.busy||Q.moving||Q.open) return; var f=Q.f+d; if(f<0||f>10){ K.tone([200],.08); return; } noHand();
+    Q.f=f; Q.moving=true; var car=$("car"); if(car){ car.style.top=(G.g0-f*G.fh-2)+"px"; car.querySelector(".num").textContent=f*10; }
+    [].forEach.call(document.querySelectorAll(".fl"),function(e,i){ e.classList.toggle("lit",i+1<=f); });
+    K.tone([400+f*50],.08); if(f) { var c=P.cnt(f*10); K.speak(c[0],c[1]); }
+    K.later(function(){ Q.moving=false; },520);
+  }
+  function openDoor(){
+    if(K.busy||Q.moving||Q.open) return;
+    if(Q.f===0){ K.tone([200,150],.12,"sawtooth"); return; }
+    if(Q.f*10===Q.t){ Q.open=true; var car=$("car"); if(car) car.classList.add("open"); K.tone([523,659,784,1047],.1); return good(""+Q.t,P.liftYes(Q.t)); }
+    Q.tries++; K.tone([200,150],.12,"sawtooth"); var b=$("opn"); if(b){ b.classList.remove("bad"); void b.offsetWidth; b.classList.add("bad"); }
+    if(Q.tries>=3){ K.busy=true; K.hideAll(); Q.f=Q.t/10; Q.open=true; draw(); var pr=P.liftYes(Q.t); K.task('<span class="eqbig">'+Q.t+'</span>',pr[0],pr[1]); K.later(function(){ K.done(false); },2400); return; }
+    K.tell(P.liftNo(Q.f*10,Q.t));
+  }
+
+  // ---------- the number train ----------
+  function startTrain(L,easy){
+    var s=1, a;
+    if(L===1){ a=1+K.rnd(easy?8:16); }
+    else if(L===3||(L===5&&Math.random()<.4)){ s=10; a=10*(1+K.rnd(easy?3:6)); }
+    else { a=easy?11+K.rnd(30):20+K.rnd(76); }
+    var seq=[]; for(var i=0;i<5;i++) seq.push(a+i*s); if(seq[4]>100){ var sh=seq[4]-100; seq=seq.map(function(v){ return v-sh; }); }
+    var gap=1+K.rnd(3), right=seq[gap];
+    // the cars to choose from: the right one, a near one, and one that looks alike (17 and 71) or is ten away
+    var sw=right>=10&&right<100&&right%10?(right%10)*10+Math.floor(right/10):-1, near=s===1?[right+(Math.random()<.5?1:-1)*(K.rnd(2)?1:2),sw>100?-1:sw,right+10,right-10]:[right+10,right-10,right/10,right+1];
+    Q.seq=seq; Q.s=s; Q.gap=gap; Q.put=null; Q.opts=choices(right,near.filter(function(v){ return v>0&&seq.indexOf(v)<0; }),seq); Q.bg="linear-gradient(180deg,#cfeaff 0 62%,#bfe3a0 62%)";
+    geom(); draw();
+    say2('Which number is missing? 🚂',P.train(),["Choo choo!","呜呜！"]);
+  }
+  function pickCar(j){
+    if(K.busy||Q.put!==null||Q.anim) return; var el=document.querySelector('.tc.opt[data-o="'+j+'"]'); if(!el) return;
+    Q.anim=true; el.style.left=G.gx+"px"; el.style.top=G.ty+"px"; K.tone([600],.05);
+    K.later(function(){
+      var v=Q.opts[j], right=Q.seq[Q.gap];
+      if(v===right){ Q.put=j; draw(); var tr=$("train"); K.tone([392,523,659],.12);
+        K.later(function(){ if(tr){ tr.style.transform="translateX("+(-W*1.4)+"px)"; $("scene").insertAdjacentHTML("beforeend",'<div class="puff" style="left:'+(W/2-G.cs*3.4)+'px;top:'+(G.ty-G.cs*1.3)+'px">💨</div>'); } },400);
+        var pr=P.trainYes(Q.seq[Q.gap-1],right,Q.seq[Q.gap+1]); return good(Q.seq.join(", "),pr); }
+      Q.tries++; K.tone([200,150],.12,"sawtooth"); el.classList.add("no");
+      K.later(function(){ Q.anim=false;
+        if(Q.tries>=2){ K.busy=true; K.hideAll(); Q.put=Q.opts.indexOf(right); draw(); var pr=P.trainYes(Q.seq[Q.gap-1],right,Q.seq[Q.gap+1]); K.task('<span class="eqbig">'+Q.seq.join(", ")+'</span>',pr[0],pr[1]); K.later(function(){ K.done(false); },2600); return; }
+        draw(); K.tell(Q.s===10?P.trainNo10(Q.seq[Q.gap-1]):P.trainNo1(Q.seq[Q.gap-1])); },450);
+    },520);
+  }
+
+  // ---------- bop the mole ----------
+  // the numbers a mole may be asked for, and the ones that look or sound alike
+  var MOLE_T=[]; (function(){ for(var t=11;t<=20;t++) MOLE_T.push(t); for(t=30;t<=90;t+=10) MOLE_T.push(t); for(t=21;t<=99;t++) if(t%10) MOLE_T.push(t); })();
+  function alike(t){ var o=[], tn=Math.floor(t/10), u=t%10;
+    if(t>=11&&t<=19){ o.push(u*10,t+1,t-1,u,t+10); }
+    else if(u===0){ o.push(10+tn,t+10,t-10,tn); }
+    else { o.push(u*10+tn,t+1,t-1,t+10,t-10); }
+    return o.filter(function(v,i){ return v>0&&v<=100&&v!==t&&o.indexOf(v)===i; }); }
+  function startMole(L,easy){
+    var t;
+    if(L===1) t=11+K.rnd(10);
+    else if(L===2) t=11+K.rnd(9);
+    else if(L===3) t=10*(3+K.rnd(7));
+    else if(L===4) do{ t=21+K.rnd(79); }while(t%10===0);
+    else t=MOLE_T[K.rnd(MOLE_T.length)];
+    Q.t=t; Q.al=alike(t); Q.need=3; Q.hits=0; Q.up=easy?2800:2100; Q.holes=[]; for(var i=0;i<6;i++) Q.holes.push({up:false,n:0,until:0}); Q.since=0;
+    Q.bg="linear-gradient(180deg,#bfe6ff 0 14%,#a6dc8c 14%)"; geom(); draw();
+    say2('Bop <b>'+t+'</b>! 🔨',P.mole(t),["Quick!","快！"]);
+    var me=Q; K.later(function(){ tick(me); },1400);
+  }
+  function tick(me){
+    if(Q!==me||me.over) return; var now=Date.now(), upN=0;
+    me.holes.forEach(function(o,j){ if(o.up&&now>o.until){ o.up=false; var el=document.querySelector('.mole[data-h="'+j+'"]'); if(el) el.classList.remove("up"); } if(o.up) upN++; });
+    if(upN<(me.need-me.hits>1?3:2)){
+      var free=[]; me.holes.forEach(function(o,j){ if(!o.up&&now>o.until+300) free.push(j); });
+      if(free.length){ var j=free[K.rnd(free.length)], o=me.holes[j], showing=me.holes.some(function(x){ return x.up&&x.n===me.t; });
+        // the number asked for comes up often enough (at least every third mole), never twice at once
+        o.n=(!showing&&(me.since>=2||Math.random()<.45))?me.t:me.al[K.rnd(me.al.length)]; me.since=o.n===me.t?0:me.since+1;
+        o.up=true; o.until=now+me.up; var el=document.querySelector('.mole[data-h="'+j+'"]'); if(el){ el.querySelector(".msign").textContent=o.n; el.classList.remove("bop","no"); void el.offsetWidth; el.classList.add("up"); } }
+    }
+    K.later(function(){ tick(me); },650);
+  }
+  function bop(j){
+    var o=Q.holes[j]; if(!o||!o.up||Q.over) return; var el=document.querySelector('.mole[data-h="'+j+'"]');
+    if(o.n===Q.t){ o.up=false; o.until=Date.now(); if(el){ el.classList.remove("up"); el.classList.add("bop"); K.later(function(){ el.classList.remove("bop"); },380); } Q.hits++;
+      var now=Date.now(), chain=(Q.lastHit&&now-Q.lastHit<3000)?(Q.chain||0)+1:0; Q.chain=chain; Q.lastHit=now;
+      $("scene").insertAdjacentHTML("beforeend",'<div class="star" style="left:'+o.x+'px;top:'+o.y+'px">⭐</div>'+(chain?'<div class="combo">'+K.LT(["Combo!","连击！"])+' ×'+(chain+1)+'</div>':''));
+      K.tone([660+chain*120,880+chain*120],.07);
+      var m=document.querySelectorAll(".meter i"); if(m[Q.hits-1]) m[Q.hits-1].classList.add("on");
+      if(Q.hits>=Q.need){ Q.over=true; K.later(function(){ Q.holes.forEach(function(x){ x.up=false; }); [].forEach.call(document.querySelectorAll(".mole.up"),function(e){ e.classList.remove("up"); }); },300); return good(""+Q.t,P.moleDone(Q.t)); }
+      return; }
+    Q.tries++; K.tone([200,150],.12,"sawtooth"); if(el){ el.classList.remove("no"); void el.offsetWidth; el.classList.add("no"); }
+    o.until=Math.min(o.until,Date.now()+500);
+    if(!K.talking()) K.tell(P.moleNo(o.n));
+  }
+
+  // ---------- the tower ----------
+  function startTower(L,easy){
+    var n=easy?11+K.rnd(4):11+K.rnd(9);
+    Q.n=n; Q.tens=0; Q.ones=0; Q.hist=[]; Q.flag=false; Q.wob=false; Q.bg="linear-gradient(180deg,#dcecff,#c6defa)"; geom(); draw();
+    say2('Build a tower of <b>'+n+'</b>! 🧱',P.tower(n),["Up, up, up!","往上搭！"]);
+    K.btns('<button type="button" class="big" id="tenb" aria-label="'+K.LT(["A ten-bar","一个十块条"])+'"><span class="tb"></span></button><button type="button" class="big" id="oneb" aria-label="'+K.LT(["One block","一块积木"])+'"><span class="ob"></span></button><button type="button" class="big" id="less" aria-label="'+K.LT(["Take one off","拿掉一个"])+'">➖</button><button type="button" class="main" id="done">🚩</button>',4);
+    $("tenb").onclick=function(){ addPart("t"); }; $("oneb").onclick=function(){ addPart("o"); }; $("less").onclick=takePart; $("done").onclick=towerDone;
+  }
+  function addPart(w){
+    if(K.busy||Q.flag) return; Q.wob=false;
+    if(w==="t"){ if(Q.tens>=2){ K.tone([200],.08); return; } Q.tens++; Q.hist.push("t"); Q.fresh="t"; K.tone([440,660],.06); draw(); return; }
+    Q.ones++; Q.hist.push("o"); Q.fresh="o"; K.tone([600+Q.ones*30],.05); draw();
+    // ten single blocks snap together into a ten-bar
+    if(Q.ones===10){ K.busy=true; K.later(function(){ if(Q.tens<2){ Q.ones=0; Q.tens++; Q.hist=Q.hist.filter(function(x){ return x!=="o"; }); Q.hist.push("t"); Q.fresh="t"; K.tone([660,880,1100],.08); draw(); K.tell(P.snap()); } K.busy=false; },450); }
+  }
+  function takePart(){ if(K.busy||Q.flag||!Q.hist.length) return; var w=Q.hist.pop(); if(w==="t") Q.tens--; else Q.ones--; Q.wob=false; K.tone([400],.05); draw(); }
+  function towerDone(){
+    if(K.busy||Q.flag) return; var tot=Q.tens*10+Q.ones;
+    if(tot===Q.n){ Q.flag=true; draw(); K.tone([523,659,784,1047],.1); return good(Q.n+" = "+(Q.tens?"10 + "+Q.ones:Q.ones),Q.n>=11?P.tenAnd(Q.n):P.tower(Q.n)); }
+    Q.tries++; K.tone([200,150],.12,"sawtooth");
+    if(Q.tries>=3){ K.busy=true; K.hideAll(); Q.tens=1; Q.ones=Q.n-10; Q.flag=true; draw(); var pr=P.tenAnd(Q.n); K.task('<span class="eqbig">'+Q.n+' = 10 + '+(Q.n-10)+'</span>',pr[0],pr[1]); K.later(function(){ K.done(false); },2400); return; }
+    if(tot>Q.n){ Q.wob=true; draw(); K.tell(P.towerMany(Q.n)); } else K.tell(P.towerFew(Q.n));
+  }
+
+  // ---------- touch ----------
+  $("stage").addEventListener("pointerdown",function(e){
+    if(!Q||K.busy) return; var t=e.target, c=t.closest?t:null; if(!c) return;
+    if(Q.k==="pack"){ var ap=t.closest(".ap"); if(ap) packApple(+ap.getAttribute("data-a")); return; }
+    if(Q.k==="train"){ var op=t.closest(".tc.opt"); if(op) pickCar(+op.getAttribute("data-o")); return; }
+    if(Q.k==="mole"){ var ml=t.closest(".mole"); if(ml) bop(+ml.getAttribute("data-h")); }
+  });
+
+  function good(eq,pr){
+    // waits for the voice, so the last thing said is heard to the end
+    K.hideAll(); K.task('<span class="eqbig">'+eq+'</span>',pr[0],pr[1],true);
+    K.say([["You did it!","你做到了！"],["Yes!","对啦！"],["Super!","真厉害！"]][K.rnd(3)]);
+    K.done(true,Q.tries);
+  }
+  window.__blocktown={q:function(){ return Q; },K:K,alike:alike};
+  K.start();
+})();
+</script>
+</body></html>
