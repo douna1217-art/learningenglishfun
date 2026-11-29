@@ -26,7 +26,7 @@ VOICE = "nova"   # young, bright and lively
 # games that keep the clips they have (never recorded again); a sentence they add later is recorded in their own voice
 KEEP = {"critter-catch": "coral"}
 # games voiced by Microsoft Azure instead of OpenAI (Azure's free tier: 500,000 characters a month)
-AZURE_GAMES = {"bunny-run"}
+AZURE_GAMES = {"bunny-run", "number-arcade"}
 AZURE_VOICE = {"en": "en-US-JennyNeural", "zh": "zh-CN-XiaoxiaoNeural"}
 # the speaking style for each mood (Azure ignores a style a voice does not have)
 # (chosen by listening to samples: English in Jenny's "hopeful" and Chinese in Xiaoxiao's "cheerful" sounded best, for every sentence)
