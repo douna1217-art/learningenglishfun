@@ -316,7 +316,9 @@
   }
   function sRender(){ var s=G.s;
     Q.sh.forEach(function(b,j){ var el=document.querySelector('.sh[data-s="'+j+'"]'); if(!el) return; var hh=s*SH[b.t].h;
-      el.style.transform="translate("+(b.x-s/2)+"px,"+(b.y-hh/2)+"px) rotate("+b.a+"rad)"+(b.mode==="tray"&&G.tk<1?" scale("+G.tk+")":""); el.classList.toggle("fixed",b.mode==="stack"&&Q.stack[Q.stack.length-1]!==b); }); }
+      el.style.transform="translate("+(b.x-s/2)+"px,"+(b.y-hh/2)+"px) rotate("+b.a+"rad)"+(b.mode==="tray"&&G.tk<1?" scale("+G.tk+")":""); el.classList.toggle("fixed",b.mode==="stack"&&Q.stack[Q.stack.length-1]!==b);
+      // in a tower each shape is drawn in front of the one below it, so it sits on top and not inside
+      var k=Q.stack.indexOf(b); el.style.zIndex=b.mode==="held"?"":k>=0?String(5+k):(b.mode==="fall"?String(5+Q.stack.length):""); }); }
   function shEl(b){ return document.querySelector('.sh[data-s="'+Q.sh.indexOf(b)+'"]'); }
   function shDown(e){
     if(K.busy) return; var el=e.target.closest?e.target.closest(".sh"):null; if(!el) return; var b=Q.sh[+el.getAttribute("data-s")];
