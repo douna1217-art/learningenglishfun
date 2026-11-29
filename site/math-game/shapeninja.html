@@ -71,7 +71,7 @@
   var FEAT={circle:["A circle is round. It has no sides and no corners.","圆形是圆圆的，没有边，也没有角。"],square:["A square has four sides, all the same length, and four corners.","正方形有四条一样长的边和四个角。"],
     triangle:["A triangle has three sides and three corners.","三角形有三条边和三个角。"],rectangle:["A rectangle has four sides, two long and two short, and four corners.","长方形有四条边，两条长两条短，还有四个角。"],hexagon:["A hexagon has six sides and six corners.","六边形有六条边和六个角。"]};
   var P={
-    slice:function(t,n){ return ["Slice "+WORDS[n]+" "+nm(t,n)+"! Swipe or tap them.","切"+ZM[n]+"个"+SH[t][2]+"！划一下或者点一下。"]; },
+    slice:function(t,n){ return ["Slice "+WORDS[n]+" "+nm(t,n)+"!","切"+ZM[n]+"个"+SH[t][2]+"！"]; },
     sliceSides:function(k,n){ return ["Slice "+WORDS[n]+" shapes with "+WORDS[k]+" sides!","切"+ZM[n]+"个有"+ZM[k]+"条边的图形！"]; },
     wrong:function(g,t){ return ["That is "+an(SH[g][0])+". Look for "+SH[t][1]+".","那是"+SH[g][2]+"。找"+SH[t][2]+"。"]; },
     wrongSides:function(g,k){ return [g==="circle"?"That is a circle. A circle has no sides.":"That is "+an(SH[g][0])+". It has "+WORDS[SH[g][3]]+" sides, not "+WORDS[k]+".",g==="circle"?"那是圆形。圆形没有边。":"那是"+SH[g][2]+"，它有"+ZM[SH[g][3]]+"条边，不是"+ZM[k]+"条。"]; },
@@ -182,7 +182,7 @@
     var pool=L===1||(L===4&&K.D.n<=2)?["circle","square","triangle"]:TYPES;
     if(k==="slice"||k==="bysides"){
       Q.fly=[]; Q.cut=0; Q.need=tut?2:easy?2+K.rnd(2):hard?4+K.rnd(3):3+K.rnd(2); Q.clock=0; Q.next=.4; Q.live=true; Q.speed=tut?.75:easy?.85:hard?1.15:1;
-      if(k==="slice"){ Q.t=pool[K.rnd(pool.length)]; Q.pool=pool; var pr=P.slice(Q.t,Q.need); say2('Slice <b>'+Q.need+'</b> '+nm(Q.t,Q.need)+'!',pr,["Swipe through them!","划过去！"]); }
+      if(k==="slice"){ Q.t=pool[K.rnd(pool.length)]; Q.pool=pool; var pr=P.slice(Q.t,Q.need); say2('Slice <b>'+Q.need+'</b> '+nm(Q.t,Q.need)+'!',pr,["Ready, ninja!","准备好了，小忍者！"]); }
       else { Q.sides=[3,4,6][K.rnd(3)]; Q.pool=TYPES; say2('Slice <b>'+Q.need+'</b> with <b>'+Q.sides+'</b> sides!',P.sliceSides(Q.sides,Q.need),["Count the sides!","数一数边！"]); }
       draw(); Q.last=0; raf=requestAnimationFrame(loop); if(tut) K.later(tutHand,1600); return;
     }
