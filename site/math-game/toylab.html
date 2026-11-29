@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Toy Lab</title>
+<meta name="theme-color" content="#e07b1e">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Toy Lab: build a bridge so the toy car can cross the river. Planks fall, tip and splash like real ones, so the child finds out which plank is long enough. Kindergarten comparing lengths.">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.bank{position:absolute;z-index:2;background:linear-gradient(180deg,#7bc35a 0 14px,#6aa84d 14px 20px,#b98552 20px,#9c6a3c);border-radius:6px 6px 0 0;box-shadow:inset 0 -6px 0 rgba(0,0,0,.08)}
+.water{position:absolute;z-index:1;overflow:hidden;background:linear-gradient(180deg,#5cc3f0,#2f86c4)}
+.water::before{content:"";position:absolute;left:-60px;right:-60px;top:0;height:14px;background:radial-gradient(circle at 15px 0,transparent 12px,#8fd8f7 13px) 0 0/30px 14px;animation:wave 2.4s linear infinite}
+@keyframes wave{to{transform:translateX(30px)}}
+.pl{position:absolute;left:0;top:0;z-index:5;transform-origin:50% 50%;cursor:grab;touch-action:none;will-change:transform}
+.pl svg{display:block;width:100%;height:100%;overflow:visible}
+.pl::after{content:"";position:absolute;left:-6px;right:-6px;top:-16px;bottom:-16px}
+.pl.held{z-index:9;cursor:grabbing;filter:drop-shadow(0 8px 6px rgba(0,0,0,.25))}
+.pl.gone{opacity:0;transition:opacity .5s}
+.pl.back{animation:back .4s ease-out}@keyframes back{from{transform:scale(.3);opacity:0}}
+.shelf{position:absolute;z-index:3;left:3%;right:3%;border-radius:16px;background:rgba(255,248,230,.85);border:4px solid #e0b070}
+.car{position:absolute;left:0;top:0;z-index:6;pointer-events:none;will-change:transform}
+.car svg{display:block;width:100%;height:100%;overflow:visible}
+.flag{position:absolute;z-index:4;font-size:2.4rem;line-height:1;transform:translate(-30%,-100%);pointer-events:none}
+.splash{position:absolute;z-index:7;pointer-events:none;width:12px;height:12px;border-radius:50%;background:#bfeaff;border:2px solid #fff;animation:spl .8s ease-out forwards}
+@keyframes spl{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
+.beep{position:absolute;z-index:8;transform:translate(-50%,-100%);font:700 1.4rem Fredoka,sans-serif;color:#d9408c;background:#fff;border-radius:12px;padding:2px 10px;pointer-events:none;animation:bp 1s forwards}
+@keyframes bp{0%{transform:translate(-50%,-60%) scale(.5)}20%{transform:translate(-50%,-100%) scale(1.1)}80%{opacity:1}to{transform:translate(-50%,-160%);opacity:0}}
+.hand{position:absolute;font-size:2.3rem;z-index:11;pointer-events:none;animation:drag 2s ease-in-out infinite}@keyframes drag{0%,15%{transform:translate(0,0)}70%,100%{transform:translate(var(--hx),var(--hy))}}
+</style>
+</head><body>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261219a"></script><script src="g1kit.js?v=20261217a"></script><script src="voice/toy-lab.js?v=1"></script>
+<script>
+(function(){
+  "use strict";
+  // Toy Lab (Kindergarten, Unit 7: comparing length and weight, solid shapes). 6 rounds a level, 5 right opens the next.
+  // First station, the bridge: the toy car wants to cross the river. The child drags a plank over the water and lets go:
+  // it falls and, like a real plank, lies across when it reaches both banks, or tips over the edge and splashes into the
+  // river when it is too short (the river gives it back). Go! sends the car: it stops at a river with no bridge.
+  //   level 1 one river, two planks (one too short), level 2 one river, three planks close in length,
+  //   level 3 two rivers, two planks (the long one must go on the wide river), level 4 two rivers, three planks
+  // One language at a time; every sentence it says is in P (voice_games.py records them).
+  var $=function(id){ return document.getElementById(id); };
+  var Q=null, W=0, H=0, G={}, raf=0, lastT=0;
+  var K=G1Kit({
+    id:"toy-lab", store:"toyLab.v1", title:["🧸 Toy Lab","🧸 玩具实验室"], name:"Toy Lab", sub:["Length &amp; Shapes Practice","长短和立体图形"], lang:true, top:4,
+    score:["Games","局"], goal:6, need:5, pause:2200,
+    colors:{bg:"#fff6ea",line:"#f3dcb8",accent:"#e07b1e",stage:"linear-gradient(180deg,#cdeeff,#e6f6ff)"},
+    how:['<div>🔊 Listen! Tap the speaker to hear it again.</div><div>🌉 Build a bridge so the car can cross the river.</div><div>🚗 Then send the car!</div>',
+         '<div>🔊 听一听，点 🔊 可以再听一遍。</div><div>🌉 搭一座桥，让小车过河。</div><div>🚗 然后让小车开过去！</div>'],
+    shop:[{id:"bear",e:"🧸",p:5,x:"4%",y:"2%"},{id:"kite",e:"🪁",p:8,x:"92%",y:"2%"},{id:"yoyo",e:"🪀",p:12,x:"78%",y:"2%"},{id:"balloon",e:"🎈",p:16,x:"60%",y:"2%"},{id:"puzzle",e:"🧩",p:22,x:"42%",y:"2%"},{id:"train",e:"🚂",p:28,x:"86%",y:"90%"},{id:"slide",e:"🛝",p:36,x:"24%",y:"2%"},{id:"robot",e:"🤖",p:45,x:"8%",y:"90%"}],
+    shopName:["Toy shop","玩具店"], welcome:["🧸 Welcome to the Toy Lab!","🧸 欢迎来玩具实验室！"], hello:["Let's build!","一起来搭吧！"],
+    round:round, resize:function(){ if(Q){ layout(); draw(); } }
+  });
+
+  // ---------- everything the game says aloud, [English, Chinese] ----------
+  var P={
+    one:function(){ return ["The car wants to cross the river. Can you make a bridge?","小车想过河。你能搭一座桥吗？"]; },
+    two:function(){ return ["Two rivers! Make a bridge over each one.","有两条河！每条河上都要搭一座桥。"]; },
+    short:function(){ return ["Splash! That plank was too short.","扑通！这块木板太短了。"]; },
+    stop:function(){ return ["Beep beep! There is no bridge here yet.","嘀嘀！这里还没有桥。"]; },
+    yes:function(){ return ["We made it across!","我们过河啦！"]; },
+    hold:function(){ return ["Hold a plank over the river. Is it longer than the water?","把木板举到河上比一比。它比河长吗？"]; }
+  };
+  var MOOD={yes:"happy",short:"kind",stop:"kind",hold:"kind"};
+  Object.keys(P).forEach(function(k){ var f=P[k]; P[k]=function(){ var r=f.apply(null,arguments); r[2]=MOOD[k]||"say"; return r; }; });
+  K.phrases(function(){ return Object.keys(P).map(function(k){ return P[k](); }); });
+  function say2(task,pr,bub,wait){ K.task([task,pr[1]],pr[0],pr[1],wait); if(bub) K.say(bub); }
+
+  // ---------- pictures ----------
+  function plankSvg(len,th){ var h='<svg viewBox="0 0 '+len+' '+th+'" preserveAspectRatio="none" aria-hidden="true"><rect x="1" y="1" width="'+(len-2)+'" height="'+(th-2)+'" rx="'+Math.min(5,th/3)+'" fill="#d9a066" stroke="#7a4a1e" stroke-width="2.5"/>';
+    for(var x=len*.18;x<len-8;x+=len*.27) h+='<path d="M'+x+' '+th*.35+'h'+len*.12+'" stroke="#a8743f" stroke-width="2" stroke-linecap="round"/>';
+    return h+'<circle cx="7" cy="'+th/2+'" r="2" fill="#7a4a1e"/><circle cx="'+(len-7)+'" cy="'+th/2+'" r="2" fill="#7a4a1e"/></svg>'; }
+  function carSvg(){ return '<svg viewBox="0 0 100 64" aria-hidden="true"><path d="M8 40Q8 26 22 24L32 8Q36 4 44 4H66Q74 4 78 10L88 24Q96 26 96 36V44Q96 48 92 48H12Q8 48 8 44Z" fill="#ef4b4b" stroke="#2b2a3f" stroke-width="4" stroke-linejoin="round"/>'+
+    '<path d="M38 10H52V24H30Z" fill="#bfe6ff" stroke="#2b2a3f" stroke-width="3" stroke-linejoin="round"/><path d="M58 10H68Q72 10 74 14L80 24H58Z" fill="#bfe6ff" stroke="#2b2a3f" stroke-width="3" stroke-linejoin="round"/>'+
+    '<circle cx="28" cy="50" r="11" fill="#2b2a3f"/><circle cx="28" cy="50" r="4" fill="#ccc"/><circle cx="76" cy="50" r="11" fill="#2b2a3f"/><circle cx="76" cy="50" r="4" fill="#ccc"/><circle cx="92" cy="32" r="3" fill="#ffd84a"/></svg>'; }
+
+  // ---------- the scene: banks, rivers and planks, all measured in u (one "step" of the scene) ----------
+  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; }
+  // where everything is, from the round's plan (in u) and the stage size
+  function layout(){
+    // the scene is 12 u across (a little of the outer banks may be cut off on a narrow screen) and about 4.6 u high
+    var old=G.u?{u:G.u,x0:G.x0,gy:G.gy,th:G.th}:null;
+    geom(); G.top=Math.max(76,H*.17); var u=Math.min(W/11.4,(H-G.top)/4.6,96); G.u=u; G.x0=(W-12*u)/2;
+    G.gy=Math.max(G.top+u*1.6,G.top+(H-G.top)*.42); G.th=Math.max(13,u*.32); G.wy=G.gy+u*.9; G.shelf=G.gy+u*1.5;
+    // the stage changed size (the buttons below it came up, or the screen turned): the car and the planks move with the ground
+    if(old&&(old.u!==u||old.gy!==G.gy||old.x0!==G.x0)){ var mv=function(o){ o.x=G.x0+(o.x-old.x0)/old.u*u; o.y=G.gy+(o.y-old.gy)/old.u*u; };
+      mv(Q.car); Q.planks.forEach(function(p){ if(p.mode!=="pile"){ mv(p); if(p.mode==="tip"){ p.px=G.x0+(p.px-old.x0)/old.u*u; p.py=G.gy+(p.py-old.gy)/old.u*u; p.d=p.d/old.u*u; } } }); }
+    G.sup=Q.banks.map(function(b){ return [G.x0+b[0]*u,G.x0+b[1]*u]; });
+    G.pileY=function(i){ var rows=Q.planks.length, sh=H-G.shelf-10; return G.shelf+sh*(i+.5)/rows; };
+  }
+  function draw(){
+    var u=G.u, h='<div class="bg" style="background:linear-gradient(180deg,#cdeeff 0 40%,#e6f6ff)"></div>', i;
+    // water under the gaps, then the banks
+    for(i=0;i<G.sup.length-1;i++){ var a=G.sup[i][1], b=G.sup[i+1][0]; h+='<div class="water" style="left:'+(a-4)+'px;top:'+G.wy+'px;width:'+(b-a+8)+'px;height:'+(H-G.wy)+'px"></div>'; }
+    G.sup.forEach(function(s,j){ var l=j===0?0:s[0], r=j===G.sup.length-1?W:s[1]; h+='<div class="bank" style="left:'+l+'px;top:'+G.gy+'px;width:'+(r-l)+'px;height:'+(H-G.gy)+'px"></div>'; });
+    h+='<div class="shelf" style="top:'+G.shelf+'px;bottom:6px"></div>';
+    h+='<div class="flag" style="left:'+(G.sup[G.sup.length-1][1]-u*.6)+'px;top:'+G.gy+'px">🏁</div>';
+    Q.planks.forEach(function(p,j){ h+='<div class="pl" data-p="'+j+'" style="width:'+p.len*u+'px;height:'+G.th+'px">'+plankSvg(p.len*u,G.th)+'</div>'; });
+    h+='<div class="car" id="car" style="width:'+u*1.25+'px;height:'+u*.8+'px">'+carSvg()+'</div>';
+    $("scene").innerHTML=h;
+    Q.planks.forEach(function(p,j){ if(p.mode==="pile"){ p.x=W/2; p.y=G.pileY(j); p.a=0; } });
+    render();
+  }
+  function render(){
+    var u=G.u;
+    Q.planks.forEach(function(p,j){ var el=document.querySelector('.pl[data-p="'+j+'"]'); if(!el) return; var L=p.len*u;
+      el.style.transform="translate("+(p.x-L/2)+"px,"+(p.y-G.th/2)+"px) rotate("+p.a+"rad)"; });
+    var c=$("car"); if(c) c.style.transform="translate("+(Q.car.x-u*.625)+"px,"+(Q.car.y-u*.8)+"px) rotate("+(Q.car.a||0)+"rad)";
+  }
+
+  // ---------- a round ----------
+  function round(){
+    var L=K.L, n2=L>=3, many=L===2||L===4, r=function(a,b){ return a+Math.random()*(b-a); };
+    // banks and rivers in u, 12 u across
+    var banks, gaps;
+    if(!n2){ var g=r(3,4.4), a=r(3.4,4.4); banks=[[0,a],[a+g,12]]; gaps=[g]; }
+    else { var g1=r(1.8,2.4), g2=g1+r(1.1,1.5), a1=r(1.8,2.2), isl=r(2.8,3.2); banks=[[0,a1],[a1+g1,a1+g1+isl],[a1+g1+isl+g2,12]]; gaps=[g1,g2]; }
+    var lens;
+    if(!n2) lens=many?[gaps[0]+.7,gaps[0]-.5,gaps[0]-1.1]:[gaps[0]+.8,gaps[0]-1.2];
+    else lens=many?[gaps[1]+.6,gaps[0]+.6,gaps[0]-.6]:[gaps[1]+.6,gaps[0]+.6];
+    // the order on the shelf is mixed, so the first plank is not always the right one
+    for(var i=lens.length-1;i>0;i--){ var j=K.rnd(i+1), t=lens[i]; lens[i]=lens[j]; lens[j]=t; }
+    G.u=0; Q={k:"bridge",tries:0,banks:banks,gaps:gaps,planks:lens.map(function(l){ return {len:l,mode:"pile",x:0,y:0,a:0,vx:0,vy:0,va:0}; }),car:{x:0,y:0,a:0,go:false}};
+    layout(); Q.car.x=G.sup[0][0]+G.u*.9; Q.car.y=G.gy; draw();
+    say2(n2?'Two rivers! 🌉':'Make a bridge! 🌉',n2?P.two():P.one(),["Choose a plank!","选一块木板！"]);
+    K.btns('<span></span><button type="button" class="main" id="go">'+K.LT(["🚗 Go!","🚗 出发！"])+'</button><span></span>'); $("go").onclick=go;
+    if(K.D.tut&&K.D.n===1) K.later(tutHand,900);
+    loop();
+  }
+
+  // ---------- dragging a plank ----------
+  function toStage(e){ var sr=$("stage").getBoundingClientRect(), z=W/sr.width; return [(e.clientX-sr.left)*z,(e.clientY-sr.top)*z]; }
+  $("stage").addEventListener("pointerdown",function(e){
+    if(!Q||K.busy||Q.car.go) return; var el=e.target.closest?e.target.closest(".pl"):null; if(!el) return;
+    var p=Q.planks[+el.getAttribute("data-p")]; if(!p||p.mode==="fall"||p.mode==="tip"||p.mode==="water") return;
+    var hd=$("hand"); if(hd) hd.remove();
+    var at=toStage(e); p.mode="held"; p.dx=p.x-at[0]; p.dy=p.y-at[1]; p.a=0; Q.held=p; el.classList.add("held"); try{ el.setPointerCapture(e.pointerId); }catch(x){}
+    K.tone([500],.04); e.preventDefault(); render();
+  });
+  $("stage").addEventListener("pointermove",function(e){ var p=Q&&Q.held; if(!p) return; var at=toStage(e);
+    p.x=Math.max(p.len*G.u/2,Math.min(W-p.len*G.u/2,at[0]+p.dx)); p.y=Math.max(G.top,Math.min(H-8,at[1]+p.dy)); render(); });
+  function letGo(){ var p=Q&&Q.held; if(!p) return; Q.held=null; var el=document.querySelector('.pl[data-p="'+Q.planks.indexOf(p)+'"]'); if(el) el.classList.remove("held");
+    // let go low down (on the shelf): it goes back to its place; up high: it falls
+    if(p.y>G.gy+G.u*.4){ p.mode="pile"; p.x=W/2; p.y=G.pileY(Q.planks.indexOf(p)); render(); return; }
+    p.mode="fall"; p.vy=0; p.vx=0; p.va=0; loop(); }
+  $("stage").addEventListener("pointerup",letGo); $("stage").addEventListener("pointercancel",letGo);
+
+  // ---------- falling, tipping and splashing like a real plank ----------
+  var GRAV=2600;
+  function supportsUnder(p){ var L=p.len*G.u, a=p.x-L/2, b=p.x+L/2, min=Math.max(6,G.u*.12);
+    return G.sup.filter(function(s){ return Math.min(b,s[1])-Math.max(a,s[0])>min; }); }
+  // another plank already lying across here: this one lands on top of it
+  function restTop(p){ var L=p.len*G.u, top=G.gy;
+    Q.planks.forEach(function(o){ if(o===p||o.mode!=="rest") return; var oL=o.len*G.u; if(Math.min(p.x+L/2,o.x+oL/2)-Math.max(p.x-L/2,o.x-oL/2)>G.u*.3) top=Math.min(top,o.y-G.th/2); }); return top; }
+  function step(dt){
+    var moving=false, u=G.u;
+    Q.planks.forEach(function(p){
+      if(p.mode==="fall"){ moving=true; p.vy+=GRAV*dt; p.y+=p.vy*dt; p.x+=p.vx*dt; p.a+=p.va*dt;
+        var S=supportsUnder(p), floor=restTop(p);
+        if(Math.abs(p.a)<.05&&S.length&&p.y+G.th/2>=floor){ p.y=floor-G.th/2; p.a=0; land(p,S); }
+        else if(p.y>G.wy+G.th){ splash(p); } }
+      else if(p.mode==="tip"){ moving=true; var d=p.d;
+        p.va+=p.sg*9*Math.cos(p.a)*dt*(u/60+.6); p.a+=p.va*dt;
+        p.x=p.px+p.sg*d*Math.cos(p.a); p.y=p.py-G.th/2+p.sg*d*Math.sin(p.a);
+        // once it has turned far enough it slides off the edge and drops into the river
+        if(Math.abs(p.a)>.7){ p.mode="fall"; p.vx=p.sg*d*Math.abs(p.va)*.5; p.vy=d*Math.abs(p.va)*.6; } }
+      else if(p.mode==="water"){ moving=true; p.t+=dt; p.y+=(G.wy+G.th*.2-p.y)*Math.min(1,dt*6); p.a*=(1-Math.min(1,dt*4)); p.x+=u*.5*dt;
+        if(p.t>1.3&&!p.gone){ p.gone=true; var el=elOf(p); if(el) el.classList.add("gone"); }
+        if(p.t>1.9){ backToShelf(p); } }
+    });
+    if(Q.car.go){ moving=true; drive(dt); }
+    render(); return moving;
+  }
+  function elOf(p){ return document.querySelector('.pl[data-p="'+Q.planks.indexOf(p)+'"]'); }
+  function land(p,S){
+    K.tone([180],.06,"square");
+    if(S.length>=2){ p.mode="rest"; K.tone([392,523],.08); return; }
+    var s=S[0];
+    if(p.x>=s[0]&&p.x<=s[1]){ p.mode="rest"; return; }          // lying on a bank, all of its middle on the ground
+    // its middle hangs over the water: it tips over the edge
+    p.mode="tip"; p.sg=p.x>s[1]?1:-1; p.px=p.sg>0?s[1]:s[0]; p.py=p.y+G.th/2; p.d=Math.abs(p.x-p.px); p.a=0; p.va=0;
+  }
+  function splash(p){
+    p.mode="water"; p.t=0; p.gone=false; Q.tries++; K.tone([300,160],.15,"sine");
+    var h=""; for(var i=0;i<9;i++) h+='<div class="splash" style="left:'+(p.x+(Math.random()-.5)*p.len*G.u*.6)+'px;top:'+G.wy+'px;--dx:'+((Math.random()-.5)*90)+'px;--dy:'+(-30-Math.random()*70)+'px"></div>';
+    $("scene").insertAdjacentHTML("beforeend",h);
+    K.tell(Q.tries>=3?P.hold():P.short());
+  }
+  function backToShelf(p){ p.mode="pile"; p.gone=false; p.a=0; p.x=W/2; p.y=G.pileY(Q.planks.indexOf(p)); var el=elOf(p); if(el){ el.classList.remove("gone"); el.classList.remove("back"); void el.offsetWidth; el.classList.add("back"); } }
+
+  // ---------- the car ----------
+  // a river is bridged when a plank lies on both of its banks
+  function bridgeOver(i){ var a=G.sup[i][1], b=G.sup[i+1][0], min=Math.max(6,G.u*.12);
+    return Q.planks.filter(function(p){ var L=p.len*G.u; return p.mode==="rest"&&p.x-L/2<a-min&&p.x+L/2>b+min; })[0]||null; }
+  function go(){ if(K.busy||Q.car.go||Q.held) return; if(Q.planks.some(function(p){ return p.mode==="fall"||p.mode==="tip"; })) return;
+    Q.car.go=true; Q.car.stopAt=null; K.tone([440,550],.08); var b=$("go"); if(b) b.disabled=true; loop(); }
+  function drive(dt){
+    var u=G.u, c=Q.car, front=c.x+u*.55, sp=u*3;
+    // the river ahead
+    for(var i=0;i<G.sup.length-1;i++){ var a=G.sup[i][1]; if(front<a+2&&front+sp*dt>=a-1&&!bridgeOver(i)){ c.go=false; c.x=a-u*.55-1; honk(); return; } }
+    c.x+=sp*dt;
+    // on a plank the car rides a little higher, and the plank bends a little
+    var on=null; Q.planks.forEach(function(p){ var L=p.len*u; if(p.mode==="rest"&&c.x>p.x-L/2&&c.x<p.x+L/2&&p.y<G.gy) on=p; });
+    var onGap=false; for(i=0;i<G.sup.length-1;i++) if(c.x>G.sup[i][1]&&c.x<G.sup[i+1][0]) onGap=true;
+    c.y=on?on.y-G.th/2+(onGap?2:0):G.gy;
+    if(c.x>=G.sup[G.sup.length-1][1]-u*.9){ c.go=false; arrive(); }
+  }
+  function honk(){ Q.tries++; var b=$("go"); if(b) b.disabled=false; K.tone([660,660],.09,"square");
+    $("scene").insertAdjacentHTML("beforeend",'<div class="beep" style="left:'+(Q.car.x+G.u*.4)+'px;top:'+(Q.car.y-G.u*.9)+'px">'+K.LT(["Beep!","嘀嘀！"])+'</div>');
+    K.tell(P.stop()); }
+  function arrive(){ K.tone([523,659,784,1047],.1); good(); }
+
+  function loop(){ if(raf) return; lastT=0; raf=requestAnimationFrame(function f(t){ var dt=lastT?Math.min(.033,(t-lastT)/1000):.016; lastT=t; var more=Q&&step(dt); if(more){ raf=requestAnimationFrame(f); } else raf=0; }); }
+
+  function tutHand(){ var el=document.querySelector(".pl"); if(!el) return; var r=el.getBoundingClientRect(), sr=$("stage").getBoundingClientRect(), z=W/sr.width;
+    var x=(r.left-sr.left+r.width/2)*z, y=(r.top-sr.top)*z, tx=(G.sup[0][1]+G.sup[1][0])/2;
+    $("scene").insertAdjacentHTML("beforeend",'<div class="hand" id="hand" style="left:'+x+'px;top:'+y+'px;--hx:'+(tx-x)+'px;--hy:'+(G.gy-G.u*1.4-y)+'px">👆</div>'); }
+
+  function good(){
+    var pr=P.yes(); K.hideAll(); K.task('<span class="eqbig">🚗 🏁</span>',pr[0],pr[1],true);
+    K.say([["You did it!","你做到了！"],["Yes!","对啦！"],["Super!","真厉害！"]][K.rnd(3)]);
+    K.done(true,Q.tries);
+  }
+  window.__toylab={q:function(){ return Q; },K:K,G:G,bridged:function(i){ return !!bridgeOver(i); }};
+  K.start();
+})();
+</script>
+</body></html>
