@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bunny Run</title>
+<meta name="theme-color" content="#4f9e3a">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Bunny Run: the bunny runs along three paths and catches carrots; then a bird brings more carrots or a fox takes some away, and the child says how many there are now. Later, pick the number sentence that tells the story, and quick adding and taking away within 5. Kindergarten adding and subtracting within 10.">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+/* the paths, the bunny, the carrots, the basket, the bird and the fox */
+.lane{position:absolute;left:0;right:0;z-index:1;cursor:pointer;background:repeating-linear-gradient(90deg,rgba(255,255,255,.0) 0 60px,rgba(255,255,255,.18) 60px 64px);background-size:64px 100%;touch-action:manipulation}
+.lane.run{animation:scroll .5s linear infinite}@keyframes scroll{to{background-position:-64px 0}}
+.lane:nth-child(odd){background-color:rgba(255,255,255,.08)}
+.bun{position:absolute;z-index:5;transform:translate(-50%,-60%);transition:top .22s ease-out;pointer-events:none}
+.bun svg{width:100%;height:100%;display:block;overflow:visible}.bun .hop{display:block;width:100%;height:100%;animation:runhop .36s ease-in-out infinite}@keyframes runhop{50%{transform:translateY(-12%)}}
+.bun.still .hop{animation:none}
+.car{position:absolute;z-index:4;transform:translate(-50%,-50%);font-size:var(--c);line-height:1;pointer-events:none}
+.car.got{transition:left .5s ease-in,top .5s ease-in,transform .5s;transform:translate(-50%,-50%) scale(.5)}
+.bask{position:absolute;z-index:3;border:4px solid #8a5a22;border-top:0;border-radius:0 0 28px 28px;background:repeating-linear-gradient(45deg,#e2b36b 0 9px,#cf9a4f 9px 18px)}
+.bask::before{content:"";position:absolute;left:14%;right:14%;top:-40%;height:50%;border:5px solid #8a5a22;border-bottom:0;border-radius:50% 50% 0 0}
+.bask .in{position:absolute;left:5%;right:5%;bottom:-2%;height:120%;display:flex;flex-wrap:wrap-reverse;align-content:flex-start;justify-content:center}
+.bask .in i{font-style:normal;line-height:1;display:block;transition:transform .3s}.bask .in i.new{animation:pop .4s}@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.3)}}
+.actor{position:absolute;z-index:6;transform:translate(-50%,-50%);pointer-events:none}
+.actor svg{width:100%;height:100%;display:block;overflow:visible}
+.actor.flap svg .wing{animation:flap .25s ease-in-out infinite;transform-origin:50% 60%}@keyframes flap{50%{transform:scaleY(-.6)}}
+.drop{position:absolute;z-index:7;transform:translate(-50%,-50%);pointer-events:none;transition:left .5s ease-in,top .5s cubic-bezier(.5,0,1,.6)}
+.hand{position:absolute;font-size:2.3rem;z-index:11;pointer-events:none;animation:tap 1s ease-in-out infinite}@keyframes tap{50%{transform:translateY(10px)}}
+.eqcard{position:absolute;z-index:6;transform:translate(-50%,-50%);background:#fff;border-radius:18px;padding:6px 18px;font:700 2.2rem Fredoka,sans-serif;color:#2f8a3e;box-shadow:0 4px 0 rgba(0,0,0,.12);white-space:nowrap}
+.btns button.eq{font-family:Fredoka,sans-serif;font-size:1.7rem}
+</style>
+</head><body>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261214a"></script><script src="g1kit.js?v=20261212a"></script><script src="critters.js?v=20261130a"></script><script src="voice/bunny-run.js?v=1"></script>
+<script>
+(function(){
+  "use strict";
+  // Bunny Run (Kindergarten, Unit 4: understanding addition and subtraction). 6 rounds a level, 5 right opens the next.
+  //   run     the bunny runs along three paths; tap a path and it hops there to catch the carrots coming its way (into the basket)
+  //   then a story: a bird brings some more carrots (adding) or a fox runs off with some (taking away); how many carrots now?
+  //   eq      (level 4 on) first pick the number sentence that tells the story, then the answer
+  //   quick   adding and taking away within 5, quickly (level 5)
+  //   level 1 adding to 5, level 2 taking away from 5, level 3 both to 10, level 4 the number sentence first, level 5 everything
+  // One language at a time; every sentence it says is in P (voice_games.py records them).
+  var $=function(id){ return document.getElementById(id); };
+  var Q=null, W=0, H=0, G={}, raf=0;
+  var WORDS=["zero","one","two","three","four","five","six","seven","eight","nine","ten"];
+  var ZM=["零","一","两","三","四","五","六","七","八","九","十"], ZN=["零","一","二","三","四","五","六","七","八","九","十"];
+  var K=G1Kit({
+    id:"bunny-run", store:"bunnyRun.v1", title:["🐰 Bunny Run","🐰 小兔快跑"], name:"Bunny Run", sub:["Adding &amp; Taking Away Practice","加法和减法"], lang:true,
+    score:["Rounds","轮"], goal:6, need:5, pause:2200,
+    colors:{bg:"#f1fbe9",line:"#cfe8bf",accent:"#2f8a3e",stage:"linear-gradient(180deg,#bfe6ff 0 18%,#9fd57c 18%,#86c463)"},
+    how:['<div>🔊 Listen! Tap the speaker to hear it again.</div><div>🥕 Help the bunny catch carrots.</div><div>🐦 A bird brings more carrots, or 🦊 a fox takes some away.</div><div>🔢 How many carrots now?</div>',
+         '<div>🔊 听一听，点 🔊 可以再听一遍。</div><div>🥕 帮小兔接胡萝卜。</div><div>🐦 小鸟送来更多胡萝卜，或者 🦊 狐狸拿走一些。</div><div>🔢 现在有几根胡萝卜？</div>'],
+    shop:[{id:"flower",e:"🌷",p:5,x:"4%",y:"12%"},{id:"mush",e:"🍄",p:8,x:"92%",y:"12%"},{id:"bfly",e:"🦋",p:12,x:"78%",y:"2%"},{id:"sun",e:"🌻",p:16,x:"60%",y:"2%"},{id:"bee",e:"🐝",p:22,x:"42%",y:"2%"},{id:"tree",e:"🌳",p:28,x:"86%",y:"12%"},{id:"rain",e:"🌈",p:36,x:"24%",y:"2%"},{id:"house",e:"🏡",p:45,x:"14%",y:"12%"}],
+    shopName:["Garden shop","菜园商店"], welcome:["🐰 Ready, set, run!","🐰 准备，跑！"], hello:["Let's catch carrots!","一起接胡萝卜吧！"],
+    round:round, resize:function(){ if(Q&&!Q.busyAnim) draw(); }
+  });
+  function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+  function ct(n){ return n===1?"carrot":"carrots"; }
+
+  // ---------- everything the game says aloud, [English, Chinese] ----------
+  var P={
+    run:function(){ return ["Catch the carrots!","接住胡萝卜！"]; },
+    add:function(a,b){ return ["You have "+WORDS[a]+" "+ct(a)+". A bird brings "+WORDS[b]+" more. How many carrots now?","你有"+ZM[a]+"根胡萝卜。小鸟又送来"+ZM[b]+"根。现在一共有几根？"]; },
+    take:function(a,b){ return ["You have "+WORDS[a]+" "+ct(a)+". The fox takes "+WORDS[b]+". How many are left?","你有"+ZM[a]+"根胡萝卜。狐狸拿走了"+ZM[b]+"根。还剩几根？"]; },
+    addA:function(a,b){ return [cap(WORDS[a])+" plus "+WORDS[b]+" is "+WORDS[a+b]+"!",ZN[a]+"加"+ZN[b]+"等于"+ZN[a+b]+"！"]; },
+    takeA:function(a,b){ return [cap(WORDS[a])+" minus "+WORDS[b]+" is "+WORDS[a-b]+"!",ZN[a]+"减"+ZN[b]+"等于"+ZN[a-b]+"！"]; },
+    addHint:function(){ return ["Count all the carrots in the basket.","数一数篮子里所有的胡萝卜。"]; },
+    takeHint:function(){ return ["Count the carrots that are still in the basket.","数一数篮子里还剩下的胡萝卜。"]; },
+    pickEq:function(){ return ["Which number sentence tells the story?","哪个算式讲的是这个故事？"]; },
+    eqYes:function(){ return ["Yes! Now, how many carrots?","对！那现在有几根胡萝卜？"]; },
+    eqNo:function(){ return ["Did the carrots come or go away? Look again.","胡萝卜是变多了，还是变少了？再看看。"]; },
+    quick:function(a,b,plus){ return plus?["What is "+WORDS[a]+" plus "+WORDS[b]+"?",ZN[a]+"加"+ZN[b]+"等于几？"]:["What is "+WORDS[a]+" minus "+WORDS[b]+"?",ZN[a]+"减"+ZN[b]+"等于几？"]; },
+    quickHint:function(plus){ return plus?["Hold up fingers for both numbers, then count them all.","两个数都用手指比出来，再一起数一数。"]:["Hold up fingers for the first number, put some down, and count what is left.","先用手指比出第一个数，放下几根，再数剩下的。"]; }
+  };
+  var MOOD={addA:"happy",takeA:"happy",eqYes:"happy",addHint:"kind",takeHint:"kind",eqNo:"kind",quickHint:"kind"};
+  Object.keys(P).forEach(function(k){ var f=P[k]; P[k]=function(){ var r=f.apply(null,arguments); r[2]=MOOD[k]||"say"; return r; }; });
+  K.phrases(function(){
+    var o=[P.run(),P.addHint(),P.takeHint(),P.pickEq(),P.eqYes(),P.eqNo(),P.quickHint(true),P.quickHint(false)], a, b;
+    for(a=0;a<=6;a++) for(b=1;a+b<=10;b++){ o.push(P.add(a,b),P.addA(a,b)); }
+    for(a=1;a<=6;a++) for(b=1;b<=a;b++){ o.push(P.take(a,b),P.takeA(a,b)); }
+    for(a=0;a<=5;a++) for(b=0;b<=5;b++){ if(a+b<=5&&b>0) o.push(P.quick(a,b,true),P.addA(a,b)); if(b<=a&&b>0) o.push(P.quick(a,b,false),P.takeA(a,b)); }
+    return o;
+  });
+  function say2(task,pr,bub){ K.task([task,pr[1]],pr[0],pr[1]); if(bub) K.say(bub); }
+
+  // ---------- the bird and the fox ----------
+  function birdSvg(){ return '<svg viewBox="0 0 100 80" aria-hidden="true"><ellipse cx="50" cy="46" rx="26" ry="20" fill="#6cc6ff" stroke="#2b2a3f" stroke-width="3"/><circle cx="72" cy="34" r="13" fill="#6cc6ff" stroke="#2b2a3f" stroke-width="3"/>'+
+    '<path d="M83 33L96 37L83 41Z" fill="#ffb84a" stroke="#2b2a3f" stroke-width="2.5" stroke-linejoin="round"/><circle cx="75" cy="31" r="3" fill="#2b2a3f"/><path class="wing" d="M40 40Q50 10 64 36Z" fill="#3a9ad9" stroke="#2b2a3f" stroke-width="3" stroke-linejoin="round"/>'+
+    '<path d="M24 44L8 38L14 52Z" fill="#3a9ad9" stroke="#2b2a3f" stroke-width="2.5" stroke-linejoin="round"/></svg>'; }
+  function foxSvg(){ return '<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M8 52Q2 30 22 34Q30 46 40 50Z" fill="#ff8a3d" stroke="#2b2a3f" stroke-width="3" stroke-linejoin="round"/><path d="M8 52Q4 42 12 38Q16 46 20 46Z" fill="#fff"/>'+
+    '<ellipse cx="58" cy="56" rx="30" ry="18" fill="#ff8a3d" stroke="#2b2a3f" stroke-width="3"/><path d="M42 72v14M52 72v14M68 72v14M78 72v14" stroke="#2b2a3f" stroke-width="5" stroke-linecap="round"/>'+
+    '<path d="M80 26L84 8L94 24ZM96 26L106 10L108 30Z" fill="#ff8a3d" stroke="#2b2a3f" stroke-width="3" stroke-linejoin="round"/><path d="M78 30Q96 20 110 36L118 46Q104 54 90 50Q78 46 78 30Z" fill="#ff8a3d" stroke="#2b2a3f" stroke-width="3" stroke-linejoin="round"/>'+
+    '<path d="M104 46Q112 48 118 46L110 52Z" fill="#fff"/><circle cx="117" cy="46" r="3" fill="#2b2a3f"/><circle cx="98" cy="36" r="3" fill="#2b2a3f"/></svg>'; }
+
+  // ---------- the layout and drawing ----------
+  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.wide=W/H>1.15; G.top=Math.max(76,H*.2); G.lh=(H*.97-G.top)/3; G.bx=W*.2; G.c=Math.min(52,G.lh*.5,W*.1);
+    var bw=G.story?Math.min(W*.5,H*.42):Math.min(W*.24,H*.2,150); G.bask=G.story?{x:W/2-bw/2,y:H*.9-bw*.55,w:bw,h:bw*.55}:{x:W*.97-bw,y:Math.max(8,G.top-bw*.55-12),w:bw,h:bw*.5}; }
+  function laneY(l){ return G.top+G.lh*(l+.5); }
+  function basketHtml(){
+    var b=G.bask, n=Q.have, cs=Math.min(G.c*(G.story?1:.7),b.w/Math.max(4,Math.ceil(Math.sqrt(n*2.2)))*1.05);
+    var h='<div class="bask" id="bask" style="left:'+b.x+'px;top:'+b.y+'px;width:'+b.w+'px;height:'+b.h+'px"><div class="in">';
+    for(var i=0;i<n;i++) h+='<i data-k="'+i+'" class="'+(Q.fresh===i?"new":"")+'" style="font-size:'+cs+'px">🥕</i>';
+    return h+'</div></div>';
+  }
+  function draw(){
+    G.story=!!Q.story; geom(); var h="";
+    if(Q.k==="run"&&!Q.story){
+      for(var l=0;l<3;l++) h+='<div class="lane'+(Q.run?" run":"")+'" data-l="'+l+'" style="top:'+(G.top+G.lh*l)+'px;height:'+G.lh+'px"></div>';
+      var bs=Math.min(G.lh*1.05,W*.2,110);
+      h+='<div class="bun'+(Q.run?"":" still")+'" id="bun" style="left:'+G.bx+'px;top:'+laneY(Q.lane)+'px;width:'+bs+'px;height:'+bs*.72+'px"><span class="hop">'+Critters.svg("bunny")+'</span></div>';
+      h+='<div id="cars"></div>';
+    }
+    if(Q.k==="quick"){ h+='<div class="eqcard" style="left:'+W/2+'px;top:'+H*.45+'px;font-size:'+Math.min(80,W*.14)+'px">'+Q.a+(Q.plus?" + ":" − ")+Q.b+' = ?</div>'; }
+    else h+=basketHtml();
+    if(Q.eqShow) h+='<div class="eqcard" style="left:'+W/2+'px;top:'+(G.top+H*.1)+'px">'+Q.eqShow+'</div>';
+    $("scene").innerHTML=h;
+    if(Q.k==="run"&&!Q.story) Q.cars.forEach(function(c){ if(!c.gone) addCar(c); });
+  }
+  function addCar(c){ var e=document.createElement("div"); e.className="car"; e.style.setProperty("--c",G.c+"px"); e.textContent="🥕"; c.el=e; var cs=$("cars"); if(cs) cs.appendChild(e); placeCar(c); }
+  function placeCar(c){ if(!c.el) return; c.el.style.left=(c.x*W)+"px"; c.el.style.top=laneY(c.l)+"px"; }
+
+  // ---------- a round ----------
+  function round(){
+    var L=K.L, easy=K.easy(), hard=K.hard(), tut=K.D.tut&&K.D.n===1, k="run";
+    if(L===5&&Math.random()<.34) k="quick";
+    if(window.__bunnyOnly) k=window.__bunnyOnly;
+    stop(); Q={k:k,tries:0,have:0,lane:1};
+    if(k==="quick"){
+      var plus=Math.random()<.5, a, b; if(plus){ a=K.rnd(5); b=1+K.rnd(5-a); if(a+b>5) b=5-a; if(b<1){ a=2; b=2; } } else { a=1+K.rnd(5); b=1+K.rnd(a); }
+      Q.a=a; Q.b=b; Q.plus=plus; Q.ans=plus?a+b:a-b; geom(); draw();
+      say2(a+(plus?" + ":" − ")+b+" = ?",P.quick(a,b,plus),["Quick!","快！"]); askAnswer(); return;
+    }
+    // what the story will be: adding (level 1), taking away (level 2), either after that
+    Q.op=L===1?"add":L===2?"take":(Math.random()<.5?"add":"take");
+    if(window.__bunnyOp) Q.op=window.__bunnyOp;
+    Q.max=L<=2?5:10; Q.eq=L>=4&&!(L===5&&easy);
+    var n=tut?2:Q.op==="take"?(easy?2+K.rnd(2):3+K.rnd(Math.min(4,Q.max-2))):(easy?1+K.rnd(2):1+K.rnd(L<=1?3:5));
+    Q.plan=Math.min(n,6);
+    // the carrots coming: one at a time, each in some path, far enough apart to hop between them
+    Q.cars=[]; for(var i=0;i<Q.plan;i++) Q.cars.push({x:1.12+i*.55,l:i===0?(tut?0:K.rnd(3)):K.rnd(3)});
+    Q.run=true; Q.speed=(tut?.17:easy?.19:hard?.26:.22)*(window.__bunnyFast||1); geom(); draw();
+    say2('Catch the carrots!',P.run(),["Go, bunny, go!","小兔，冲呀！"]);
+    Q.last=0; raf=requestAnimationFrame(loop);
+    if(tut) K.later(tutHand,900);
+  }
+  function stop(){ if(raf) cancelAnimationFrame(raf); raf=0; }
+  function loop(now){
+    raf=0; if(!Q||!Q.run) return;
+    var dt=Q.last?Math.min(.05,(now-Q.last)/1000):0; Q.last=now;
+    var bxf=G.bx/W;
+    Q.cars.forEach(function(c){ if(c.gone) return; c.x-=Q.speed*dt;
+      if(window.__bunnyAuto&&c.x<bxf+.35&&c.x>bxf) setLane(c.l);
+      if(!c.past&&c.x<=bxf+.02){ c.past=true; if(c.l===Q.lane) return grab(c); }
+      if(c.x<-.1){ c.gone=true; if(c.el) c.el.remove(); return; }
+      placeCar(c); });
+    if(Q.cars.every(function(c){ return c.gone; })){ Q.run=false; K.later(story,500); return; }
+    raf=requestAnimationFrame(loop);
+  }
+  function grab(c){
+    c.gone=true; var e=c.el; Q.have++; K.tone([600+Q.have*60,900+Q.have*60],.06);
+    if(e){ var b=G.bask; e.classList.add("got"); e.style.left=(b.x+b.w/2)+"px"; e.style.top=(b.y+b.h/2)+"px"; setTimeout(function(){ e.remove(); var bk=$("bask"); if(bk) bk.outerHTML=basketHtml(); },500); }
+  }
+  function setLane(l){ if(!Q||!Q.run||l===Q.lane) return; Q.lane=l; var b=$("bun"); if(b) b.style.top=laneY(l)+"px"; K.tone([500+l*80],.04); var hd=$("hand"); if(hd) hd.remove(); }
+
+  // ---------- the story ----------
+  function story(){
+    Q.story=true; Q.busyAnim=true; var a=Q.have, b;
+    if(Q.op==="take"&&a<1) Q.op="add";
+    if(Q.op==="add"){ b=1+K.rnd(Math.max(1,Math.min(Q.max-a,a<=1?3:4))); if(a+b>Q.max) b=Math.max(1,Q.max-a); }
+    else b=1+K.rnd(a);
+    Q.a=a; Q.b=b; Q.ans=Q.op==="add"?a+b:a-b; draw();
+    var pr=Q.op==="add"?P.add(a,b):P.take(a,b);
+    say2(Q.op==="add"?'A bird brings <b>'+b+'</b> more!':'The fox takes <b>'+b+'</b>!',pr,Q.op==="add"?["Here comes a bird!","小鸟来了！"]:["Oh no, a fox!","哎呀，狐狸来了！"]);
+    K.later(Q.op==="add"?birdComes:foxComes,600);
+  }
+  function birdComes(){
+    var bk=G.bask, s=Math.min(W*.2,H*.2,130), d=document.createElement("div"); d.className="actor flap"; d.style.cssText="width:"+s+"px;height:"+s*.8+"px;left:"+(W+s)+"px;top:"+(G.top*.7)+"px;transition:left 1s ease-out,top 1s ease-out";
+    d.innerHTML=birdSvg(); $("scene").appendChild(d); void d.offsetWidth; d.style.transform="translate(-50%,-50%) scaleX(-1)";
+    d.style.left=(bk.x+bk.w/2+s*.2)+"px"; d.style.top=(bk.y-s*.9)+"px";
+    var i=0;
+    function one(){ if(i>=Q.b){ K.later(function(){ d.style.transition="left 1s ease-in,top 1s ease-in"; d.style.left=(-s)+"px"; d.style.top="0px"; K.later(function(){ d.remove(); Q.busyAnim=false; afterStory(); },900); },400); return; }
+      var c=document.createElement("div"); c.className="drop"; c.style.cssText="left:"+(bk.x+bk.w/2+s*.1)+"px;top:"+(bk.y-s*.6)+"px;font-size:"+G.c+"px"; c.textContent="🥕"; $("scene").appendChild(c); void c.offsetWidth;
+      c.style.left=(bk.x+bk.w*(.3+Math.random()*.4))+"px"; c.style.top=(bk.y+bk.h*.4)+"px"; K.tone([700+i*60],.06);
+      K.later(function(){ c.remove(); Q.have++; Q.fresh=Q.have-1; var b2=$("bask"); if(b2) b2.outerHTML=basketHtml(); i++; K.later(one,350); },520); }
+    K.later(one,1100);
+  }
+  function foxComes(){
+    var bk=G.bask, s=Math.min(W*.26,H*.24,170), d=document.createElement("div"); d.className="actor"; d.style.cssText="width:"+s+"px;height:"+s*.75+"px;left:"+(W+s)+"px;top:"+(bk.y+bk.h*.2)+"px;transition:left 1s ease-out";
+    d.innerHTML=foxSvg(); d.style.transform="translate(-50%,-50%) scaleX(-1)"; $("scene").appendChild(d); void d.offsetWidth; d.style.left=(bk.x+bk.w+s*.35)+"px";
+    var i=0, took=[];
+    function one(){ if(i>=Q.b){ K.later(function(){ d.style.transition="left 1.1s ease-in"; d.style.left=(W+s*1.2)+"px"; took.forEach(function(c){ c.style.transition="left 1.1s ease-in"; c.style.left=(W+s*1.2)+"px"; });
+        K.later(function(){ d.remove(); took.forEach(function(c){ c.remove(); }); Q.busyAnim=false; afterStory(); },1000); },400); return; }
+      var items=document.querySelectorAll("#bask .in i"), last=items[items.length-1]; if(!last){ i=Q.b; return one(); }
+      var r=last.getBoundingClientRect(), sr=$("stage").getBoundingClientRect(), z=W/sr.width, c=document.createElement("div"); c.className="drop";
+      c.style.cssText="left:"+((r.left-sr.left+r.width/2)*z)+"px;top:"+((r.top-sr.top+r.height/2)*z)+"px;font-size:"+G.c*.8+"px"; c.textContent="🥕"; $("scene").appendChild(c);
+      Q.have--; Q.fresh=null; var b2=$("bask"); if(b2) b2.outerHTML=basketHtml(); void c.offsetWidth;
+      c.style.left=(bk.x+bk.w+s*.1+took.length*8)+"px"; c.style.top=(bk.y+bk.h*.1-took.length*6)+"px"; took.push(c); K.tone([500-i*40],.07,"square"); i++; K.later(one,650); }
+    K.later(one,1200);
+  }
+  function afterStory(){ if(Q.eq) askEq(); else askAnswer(); }
+  function askEq(){
+    // the story's number sentence, the same numbers the other way (+ or −), and one with a wrong number; never two alike
+    // (a take-away is offered only when it does not go below zero: kindergarten has no negative numbers)
+    var a=Q.a, b=Q.b, add=Q.op==="add", right=add?a+" + "+b:a+" − "+b, opts=[right];
+    function offer(x,y,plus){ var o=x+(plus?" + ":" − ")+y; if(opts.length<3&&opts.indexOf(o)<0&&(plus||x>=y)&&(!plus||x+y<=10)) opts.push(o); }
+    offer(a,b,!add); offer(a+b,b,false); offer(b,a,false); offer(a+1,b,add); offer(a,b+1,add); offer(a+2,b,add); offer(b,b,true);
+    opts=K.shuffle(opts); Q.right=right;
+    say2('Which number sentence?',P.pickEq(),["Think about the story!","想一想这个故事！"]);
+    var bt=K.btns(opts.map(function(o){ return '<button type="button" class="eq" data-v="'+o+'">'+o+'</button>'; }).join(""));
+    [].forEach.call(bt.querySelectorAll("button"),function(x){ x.onclick=function(){ if(K.busy) return; var v=x.getAttribute("data-v");
+      if(v===Q.right){ Q.eqShow=v+" = ?"; draw(); K.hideBtns(); var py=P.eqYes(); K.task([Q.eqShow,Q.eqShow],py[0],py[1]); return askAnswer(true); }
+      Q.tries++; K.bad(x); K.tone([200,150],.12,"sawtooth");
+      if(Q.tries>=2){ Q.eqShow=Q.right+" = ?"; draw(); K.hideBtns(); return askAnswer(true); }
+      K.tell(P.eqNo()); }; });
+  }
+  function askAnswer(keepTask){
+    if(!keepTask&&Q.k!=="quick"){ var pr=Q.op==="add"?P.add(Q.a,Q.b):P.take(Q.a,Q.b); K.task([Q.op==="add"?'How many carrots now?':'How many are left?',pr[1]],pr[0],pr[1]); }
+    K.nums(10,function(v,b){ if(K.busy) return;
+      var plus=Q.k==="quick"?Q.plus:Q.op==="add", eq=Q.a+(plus?" + ":" − ")+Q.b+" = "+Q.ans;
+      if(v===Q.ans){ Q.eqShow=null; return good(eq,plus?P.addA(Q.a,Q.b):P.takeA(Q.a,Q.b)); }
+      Q.tries++; K.bad(b); K.tone([200,150],.12,"sawtooth");
+      if(Q.tries>=(Q.k==="quick"?2:3)){ K.busy=true; var pa=plus?P.addA(Q.a,Q.b):P.takeA(Q.a,Q.b); K.task('<span class="eqbig">'+eq+'</span>',pa[0],pa[1]); K.later(function(){ K.done(false); },2200); return; }
+      K.tell(Q.k==="quick"?P.quickHint(plus):plus?P.addHint():P.takeHint()); });
+  }
+
+  // ---------- touch ----------
+  $("stage").addEventListener("pointerdown",function(e){
+    if(!Q||!Q.run) return; var r=$("stage").getBoundingClientRect(), z=W/r.width, y=(e.clientY-r.top)*z;
+    if(y<G.top-10) return; setLane(Math.max(0,Math.min(2,Math.floor((y-G.top)/G.lh))));
+  });
+  document.addEventListener("keydown",function(e){ if(!Q||!Q.run) return; if(e.key==="ArrowUp") setLane(Math.max(0,Q.lane-1)); if(e.key==="ArrowDown") setLane(Math.min(2,Q.lane+1)); });
+
+  function good(eq,pr){
+    stop(); K.hideAll(); K.task('<span class="eqbig">'+eq+'</span>',pr[0],pr[1]);
+    K.say([["Hop hop hooray!","跳跳跳，太棒了！"],["Yes!","对啦！"],["Super!","太棒了！"]][K.rnd(3)]);
+    var bn=$("bun"); if(bn) bn.classList.remove("still");
+    K.done(true,Q.tries);
+  }
+  function tutHand(){
+    if(!Q||!Q.run) return; var c=Q.cars[0]; if(!c||c.gone) return;
+    $("scene").insertAdjacentHTML("beforeend",'<div class="hand" id="hand" style="left:'+(W*.5)+'px;top:'+(laneY(c.l)-10)+'px">👆</div>');
+  }
+  window.__bunny={q:function(){ return Q; },K:K,lane:setLane};
+  K.start();
+})();
+</script>
+</body></html>
