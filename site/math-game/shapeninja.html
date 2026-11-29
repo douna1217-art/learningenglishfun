@@ -41,8 +41,9 @@
   //   sides   one big shape: tap each side (or each corner) to light it, then say how many
   //   bysides shapes fly up: slice only the shapes with that many sides (squares and rectangles both have four)
   //   build   drag shapes into a picture (a house, a rocket, a tree, an ice cream) or make a new shape from two shapes
-  //   level 1 slice (circles, squares, triangles), level 2 find and slice (all five), level 3 sides and corners, slice by sides,
-  //   level 4 build, level 5 everything
+  //   the child first gets to know the shapes, and slices them only at the end (slicing too early is just guessing):
+  //   level 1 find (circles, squares, triangles), level 2 find (all five) and sides and corners, level 3 build,
+  //   level 4 slice (circles, squares, triangles first, then all five), level 5 slice by sides and everything
   // One language at a time; every sentence it says is in P (voice_games.py records them).
   var $=function(id){ return document.getElementById(id); };
   var Q=null, W=0, H=0, G={}, raf=0, drag=null, swipe=null;
@@ -123,6 +124,8 @@
     else body='<polygon points="'+pts.map(function(q){ return q[0].toFixed(1)+","+q[1].toFixed(1); }).join(" ")+'" fill="'+fill+'" stroke="#2b2a3f" stroke-width="3" stroke-linejoin="round"/>';
     return '<svg viewBox="'+(-m)+' '+(-m)+' '+2*m+' '+2*m+'" aria-hidden="true">'+body+(extra||"")+'</svg>';
   }
+  // the box a shape is drawn in: exactly the size of its picture (shapeSvg leaves 6 px round the shape), so a shape is drawn at its true size
+  function box(w,h){ return Math.max(w,h)*1.5+12; }
   function kindOf(t){ return t==="rtri"?"triangle":t; }
   // a random look for a shape of type t (turned, big or small, any colour)
   function look(t,s){
@@ -140,7 +143,7 @@
     h+='<div class="cloud" style="left:8%;top:20%;width:90px;height:30px"></div><div class="cloud" style="left:70%;top:32%;width:120px;height:36px"></div>';
     if(Q.k==="find"){
       Q.items.forEach(function(it,i){ var x=it.fx*W, y=G.top+it.fy*(H*.95-G.top);
-        h+='<div class="fshape'+(Q.okI===i?" ok":"")+'" data-f="'+i+'" style="left:'+x+'px;top:'+y+'px;width:'+it.w*1.5+'px;height:'+it.w*1.5+'px">'+shapeSvg(it.t,it.w,it.h,it.rot,it.fill,it.o)+'</div>'; });
+        h+='<div class="fshape'+(Q.okI===i?" ok":"")+'" data-f="'+i+'" style="left:'+x+'px;top:'+y+'px;width:'+box(it.w,it.h)+'px;height:'+box(it.w,it.h)+'px">'+shapeSvg(it.t,it.w,it.h,it.rot,it.fill,it.o)+'</div>'; });
     }
     if(Q.k==="sides"){
       var s=Math.min(W*.62,H*.62), t=Q.t, w=s, hh=t==="rectangle"?s*.6:t==="triangle"?s*.9:s, pts=poly(t,w,hh,Q.rot,0), m=Math.max(w,hh)*.75+6, ex="";
@@ -154,10 +157,10 @@
       G.board={x:bx,y:by,u:u};
       h+='<div class="board" style="left:'+bx+'px;top:'+by+'px;width:'+bw+'px;height:'+bw+'px"></div>';
       Q.parts.forEach(function(pt){ var cx=bx+pt.cx*u, cy=by+pt.cy*u;
-        var ssz=Math.max(pt.w,pt.h)*u*1.5; h+='<div class="slot" style="left:'+cx+'px;top:'+cy+'px;width:'+ssz+'px;height:'+ssz+'px;z-index:'+(pt.set?2:3)+'">'+shapeSvg(pt.t,pt.w*u,pt.h*u,pt.rot,"rgba(255,255,255,.85)",pt.o).replace('stroke="#2b2a3f"','stroke="#7a8aa3"')+'</div>'; });
+        var ssz=box(pt.w*u,pt.h*u); h+='<div class="slot" style="left:'+cx+'px;top:'+cy+'px;width:'+ssz+'px;height:'+ssz+'px;z-index:'+(pt.set?2:3)+'">'+shapeSvg(pt.t,pt.w*u,pt.h*u,pt.rot,"rgba(255,255,255,.85)",pt.o).replace('stroke="#2b2a3f"','stroke="#7a8aa3"')+'</div>'; });
       Q.pieces.forEach(function(pc,i){ var pt=Q.parts[pc.part], x,y;
         if(pc.set){ x=bx+pt.cx*u; y=by+pt.cy*u; } else { var tr=tray(i); x=tr[0]; y=tr[1]; }
-        var sz=Math.max(pt.w,pt.h)*u*1.5;
+        var sz=box(pt.w*u,pt.h*u);
         h+='<div class="pc'+(pc.set?" set":"")+'" data-p="'+i+'" style="left:'+x+'px;top:'+y+'px;width:'+sz+'px;height:'+sz+'px">'+shapeSvg(pt.t,pt.w*u,pt.h*u,pt.rot,pc.fill,pt.o)+'</div>'; });
     }
     h+='<div id="fly"></div>';
@@ -172,11 +175,11 @@
 
   // ---------- a round ----------
   function round(){
-    var L=K.L, easy=K.easy(), hard=K.hard(), kinds=L===1?["slice"]:L===2?["find","slice","find"]:L===3?["sides","sides","bysides"]:L===4?["build"]:["slice","find","sides","bysides","build"];
+    var L=K.L, easy=K.easy(), hard=K.hard(), kinds=L===1?["find"]:L===2?["find","sides","sides"]:L===3?["build"]:L===4?["slice"]:["slice","bysides","bysides","find","sides","build"];
     var k=kinds[K.rnd(kinds.length)], tut=K.D.tut&&K.D.n===1;
     if(window.__ninjaOnly) k=window.__ninjaOnly;
     stop(); geom(); Q={k:k,tries:0};
-    var pool=L===1?["circle","square","triangle"]:TYPES;
+    var pool=L===1||(L===4&&K.D.n<=2)?["circle","square","triangle"]:TYPES;
     if(k==="slice"||k==="bysides"){
       Q.fly=[]; Q.cut=0; Q.need=tut?2:easy?2+K.rnd(2):hard?4+K.rnd(3):3+K.rnd(2); Q.clock=0; Q.next=.4; Q.live=true; Q.speed=tut?.75:easy?.85:hard?1.15:1;
       if(k==="slice"){ Q.t=pool[K.rnd(pool.length)]; Q.pool=pool; var pr=P.slice(Q.t,Q.need); say2('Slice <b>'+Q.need+'</b> '+nm(Q.t,Q.need)+'!',pr,["Swipe through them!","划过去！"]); }
@@ -200,13 +203,13 @@
         if(Q.tries>=2){ K.busy=true; var ps=P.sidesShow(Q.t,Q.c); K.task('<span class="eqbig">'+Q.n+'</span>',ps[0],ps[1]); K.later(function(){ K.done(false); },2000); return; }
         K.tell(P.countAgain()); });
     } else {
-      var make=!easy&&Math.random()<.35;
-      if(make){ var sq=Math.random()<.5;
+      var make=window.__ninjaMake?true:!easy&&Math.random()<.35;
+      if(make){ var sq=window.__ninjaMake?window.__ninjaMake==="square":Math.random()<.5;
         Q.make=sq?["square","triangle"]:["rectangle","square"];
         Q.parts=sq?[{t:"rtri",cx:6,cy:6,w:7,h:7,rot:0,o:3},{t:"rtri",cx:6,cy:6,w:7,h:7,rot:0,o:1}]:[{t:"square",cx:4,cy:6,w:4,h:4,rot:0},{t:"square",cx:8,cy:6,w:4,h:4,rot:0}];
         say2(sq?'Make a <b>square</b> with two triangles!':'Make a <b>rectangle</b> with two squares!',P.make(Q.make[0],Q.make[1]),["Drag the shapes!","拖动图形！"]); }
       else { var pics=Object.keys(PIC); Q.pic=pics[K.rnd(pics.length)];
-        Q.parts={house:[{t:"triangle",cx:6,cy:3.6,w:8,h:4,rot:0},{t:"square",cx:6,cy:8,w:5.4,h:5.4,rot:0}],
+        Q.parts={house:[{t:"triangle",cx:6,cy:3.6,w:8,h:4,rot:0},{t:"square",cx:6,cy:8.3,w:5.4,h:5.4,rot:0}],
           rocket:[{t:"triangle",cx:6,cy:2.2,w:3.4,h:3,rot:0},{t:"rectangle",cx:6,cy:6.2,w:3.4,h:5.4,rot:0},{t:"triangle",cx:3.3,cy:8.1,w:2,h:1.8,rot:0},{t:"triangle",cx:8.7,cy:8.1,w:2,h:1.8,rot:0},{t:"circle",cx:6,cy:5.4,w:1.9,h:1.9,rot:0}],
           tree:[{t:"triangle",cx:6,cy:4.3,w:8,h:6,rot:0},{t:"rectangle",cx:6,cy:9.3,w:1.8,h:3.6,rot:0},{t:"circle",cx:1.9,cy:1.9,w:2.4,h:2.4,rot:0}],
           icecream:[{t:"circle",cx:6,cy:3.6,w:5,h:5,rot:0},{t:"triangle",cx:6,cy:8.3,w:4.6,h:5,rot:180}]}[Q.pic];
@@ -227,7 +230,7 @@
     else t=Q.pool[K.rnd(Q.pool.length)];
     var lk=look(t,G.s), up=H*(.55+Math.random()*.2), T=1.35/Q.speed*(window.__ninjaSlow||1), g=2*up/(T*T);
     var x=W*(.15+Math.random()*.7), f={lk:lk,x:x,y:H+G.s*.6,vx:(W/2-x)/(2*T)*(.4+Math.random()*.6),vy:-g*T,g:g,rot:lk.rot,vr:(Math.random()-.5)*90,r:Math.max(lk.w,lk.h)*.5};
-    var el=document.createElement("div"); el.className="sh"; var sz=Math.max(lk.w,lk.h)*1.5; el.style.width=sz+"px"; el.style.height=sz+"px"; f.sz=sz;
+    var el=document.createElement("div"); el.className="sh"; var sz=box(lk.w,lk.h); el.style.width=sz+"px"; el.style.height=sz+"px"; f.sz=sz;
     el.innerHTML=shapeSvg(lk.t,lk.w,lk.h,0,lk.fill,lk.o); f.el=el; $("fly").appendChild(el); Q.fly.push(f); place(f);
   }
   function place(f){ f.el.style.left=(f.x-f.sz/2)+"px"; f.el.style.top=(f.y-f.sz/2)+"px"; f.el.style.transform="rotate("+f.rot+"deg)"; }
