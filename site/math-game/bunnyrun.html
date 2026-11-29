@@ -55,7 +55,7 @@
 .btns button.eq{font-family:Fredoka,sans-serif;font-size:1.7rem}
 </style>
 </head><body>
-<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261214a"></script><script src="g1kit.js?v=20261212a"></script><script src="critters.js?v=20261130a"></script><script src="voice/bunny-run.js?v=1"></script>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261214a"></script><script src="g1kit.js?v=20261215a"></script><script src="critters.js?v=20261130a"></script><script src="voice/bunny-run.js?v=1"></script>
 <script>
 (function(){
   "use strict";
@@ -131,7 +131,8 @@
     for(a=0;a<=5;a++) for(b=1;b<=5;b++){ if(a+b<=5) o.push(P.quick(a,b,true)); if(b<=a) o.push(P.quick(a,b,false)); }
     return o;
   });
-  function say2(task,pr,bub){ K.task([task,pr[1]],pr[0],pr[1]); if(bub) K.say(bub); }
+  // wait: let the voice finish the story it is telling first (the wind and the fox go on while it talks)
+  function say2(task,pr,bub,wait){ K.task([task,pr[1]],pr[0],pr[1],wait); if(bub) K.say(bub); }
 
   // ---------- pictures ----------
   function birdSvg(){ return '<svg viewBox="0 0 100 80" aria-hidden="true"><ellipse cx="50" cy="46" rx="26" ry="20" fill="#6cc6ff" stroke="#2b2a3f" stroke-width="3"/><circle cx="72" cy="34" r="13" fill="#6cc6ff" stroke="#2b2a3f" stroke-width="3"/>'+
@@ -374,7 +375,7 @@
     function offer(x,y,plus){ var o=x+(plus?" + ":" − ")+y; if(opts.length<3&&opts.indexOf(o)<0&&(plus||x>=y)&&(!plus||x+y<=10)) opts.push(o); }
     offer(a,b,!add); offer(a+b,b,false); offer(b,a,false); offer(a+1,b,add); offer(a,b+1,add); offer(a+2,b,add); offer(b,b,true);
     opts=K.shuffle(opts); Q.right=right;
-    say2('Which number sentence?',P.pickEq(),["Think about the story!","想一想这个故事！"]);
+    say2('Which number sentence?',P.pickEq(),["Think about the story!","想一想这个故事！"],true);
     var bt=K.btns(opts.map(function(o){ return '<button type="button" class="eq" data-v="'+o+'">'+o+'</button>'; }).join(""));
     [].forEach.call(bt.querySelectorAll("button"),function(x){ x.onclick=function(){ if(K.busy) return; var v=x.getAttribute("data-v");
       if(v===Q.right){ Q.eqShow=v+" = ?"; draw(); K.hideBtns(); var py=P.eqYes(); K.task([Q.eqShow,Q.eqShow],py[0],py[1]); return askAnswer(true); }
@@ -383,7 +384,7 @@
       K.tell(P.eqNo()); }; });
   }
   function askAnswer(keepTask){
-    if(!keepTask){ var pr=Q.askPr; K.task([{run:Q.op==="add"?'How many now?':'How many are left?',bowling:'How many are still standing?',bubbles:'How many bubbles are left?',balloons:Q.op==="add"?'How many balloons now?':'How many are left?'}[Q.k],pr[1]],pr[0],pr[1]); }
+    if(!keepTask){ var pr=Q.askPr; K.task([{run:Q.op==="add"?'How many now?':'How many are left?',bowling:'How many are still standing?',bubbles:'How many bubbles are left?',balloons:Q.op==="add"?'How many balloons now?':'How many are left?'}[Q.k],pr[1]],pr[0],pr[1],true); }
     K.nums(10,function(v,b){ if(K.busy) return;
       var plus=Q.op==="add", eq=Q.a+(plus?" + ":" − ")+Q.b+" = "+Q.ans;
       if(v===Q.ans){ Q.eqShow=null; return good(eq,plus?P.addA(Q.a,Q.b):P.takeA(Q.a,Q.b)); }
