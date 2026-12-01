@@ -106,7 +106,7 @@
   //   next    fix the path: some stepping stones are blank; drag the number cards onto them (counting up or back). A wrong card
   //           splashes into the water and floats back; when the path is whole the monster hops across
   //   rocket  count down from 10: tap the stars 10, 9, 8 ... 0 and the rocket blasts off
-  //   toss    flick the food into the monster's open mouth (a miss flies past); feed it the number on its sign, then tap Full
+  //   toss    drag the food into the monster's open mouth (let go anywhere else and it goes back); feed it the number on its sign, then tap Full
   //   lunch   pack the lunchbox, two rows of five (a ten-frame): tap a place to put food in or take it out, then serve
   //   balloon each monster holds a number: tap its bunch to tie on balloons; when both are right they float up, the more balloons the higher
   //   cake    a birthday: put the age's candles on the cake (they light), then blow them out one by one down to zero
@@ -125,8 +125,8 @@
     id:"hungry-monsters", store:"hungryMonsters.v1", title:["👾 Hungry Monsters","👾 饥饿小怪兽"], name:"Hungry Monsters", sub:["Numbers to 10 Practice","10 以内的数"], lang:true,
     score:["Rounds","轮"], goal:6, need:5, pause:2400,
     colors:{bg:"#f6f1ff",line:"#dccdf7",accent:"#7a4fd0",stage:"linear-gradient(180deg,#e3d7ff 0 60%,#c9b6f2 60%)"},
-    how:['<div>🔊 Listen! Tap the speaker to hear it again.</div><div>🍪 Feed the monster the number on its sign, then tap Full.</div><div>🍽️ Put the number on the sign on the plate. Zero means none!</div><div>⚖️ Make it fair: the same for both monsters.</div><div>🧱 Build a tower for each monster: the greater number is taller.</div><div>🪨 Fix the path with the missing numbers.</div><div>🎯 Toss food into the mouth, 🍱 pack the lunchbox, 🎈 tie on balloons, 🎂 put candles on the cake, 🙈 find the hiding monsters!</div><div>🚀 Count down from 10 to launch the rocket!</div>',
-         '<div>🔊 听一听，点 🔊 可以再听一遍。</div><div>🍪 小怪兽举着数字牌，要几块就喂几块，喂好了点“饱了”。</div><div>🍽️ 牌子上是几，盘子里就放几块。零就是一个也没有！</div><div>⚖️ 要公平：两只小怪兽一样多。</div><div>🧱 给小怪兽搭塔：数大的塔更高。</div><div>🪨 把缺的数放回路上。</div><div>🎯 把食物扔进嘴里，🍱 装便当，🎈 系气球，🎂 插蜡烛，🙈 找出躲起来的小怪兽！</div><div>🚀 从十倒着数，让火箭发射！</div>'],
+    how:['<div>🔊 Listen! Tap the speaker to hear it again.</div><div>🍪 Feed the monster the number on its sign, then tap Full.</div><div>🍽️ Put the number on the sign on the plate. Zero means none!</div><div>⚖️ Make it fair: the same for both monsters.</div><div>🧱 Build a tower for each monster: the greater number is taller.</div><div>🪨 Fix the path with the missing numbers.</div><div>🎯 Drag food into the mouth, 🍱 pack the lunchbox, 🎈 tie on balloons, 🎂 put candles on the cake, 🙈 find the hiding monsters!</div><div>🚀 Count down from 10 to launch the rocket!</div>',
+         '<div>🔊 听一听，点 🔊 可以再听一遍。</div><div>🍪 小怪兽举着数字牌，要几块就喂几块，喂好了点“饱了”。</div><div>🍽️ 牌子上是几，盘子里就放几块。零就是一个也没有！</div><div>⚖️ 要公平：两只小怪兽一样多。</div><div>🧱 给小怪兽搭塔：数大的塔更高。</div><div>🪨 把缺的数放回路上。</div><div>🎯 把食物拖进嘴里，🍱 装便当，🎈 系气球，🎂 插蜡烛，🙈 找出躲起来的小怪兽！</div><div>🚀 从十倒着数，让火箭发射！</div>'],
     shop:[{id:"mush",e:"🍄",p:5,x:"4%",y:"62%"},{id:"candy",e:"🍭",p:8,x:"92%",y:"62%"},{id:"moon",e:"🌙",p:12,x:"80%",y:"2%"},{id:"star",e:"⭐",p:16,x:"62%",y:"2%"},{id:"cake",e:"🎂",p:22,x:"86%",y:"62%"},{id:"ufo",e:"🛸",p:28,x:"44%",y:"2%"},{id:"rain",e:"🌈",p:36,x:"26%",y:"2%"},{id:"castle",e:"🏰",p:45,x:"12%",y:"62%"}],
     shopName:["Monster shop","怪兽商店"], welcome:["👾 The monsters are hungry!","👾 小怪兽饿啦！"], hello:["Let's feed the monsters!","一起喂小怪兽吧！"],
     round:round, resize:function(){ if(Q&&!(Q.k==="rocket"&&(Q.go||Q.shake))) draw(); }
@@ -397,7 +397,7 @@
       say2('Build the towers! 🧱',P.tower(),["Tap a crate!","点一个箱子！"]);
     } else if(k==="toss"){
       var n6=tut?3:easy?1+K.rnd(5):2+K.rnd(8); Q.n=n6; Q.fed=0; Q.pile=[]; for(var t6=0;t6<6;t6++) Q.pile.push({});
-      say2('Toss me <b>'+n6+'</b> '+FOOD[f].e+'!',P.feed(n6,f),["Throw it!","扔过去！"]);
+      say2('Feed me <b>'+n6+'</b> '+FOOD[f].e+'!',P.feed(n6,f),["Yum yum!","好吃好吃！"]);
       K.btns('<span></span><button type="button" class="main" id="full">'+K.LT(["😋 Full!","😋 饱了"])+'</button><span></span>'); $("full").onclick=full;
     } else if(k==="lunch"){
       var n7=Math.random()<.12?0:(easy?1+K.rnd(6):1+K.rnd(10)), m7; do{ m7=K.rnd(easy?6:11); }while(m7===n7||(n7===0&&m7===0));
@@ -508,16 +508,17 @@
   function tossDown(e,el){ var i=+el.getAttribute("data-t"), it=Q.pile[i]; if(!it||it.fly||it.gone||K.busy) return; var at=stageXY(e);
     toss={i:i,el:el,hist:[[at[0],at[1],performance.now()]]}; el.classList.add("held"); try{ el.setPointerCapture(e.pointerId); }catch(x){} e.preventDefault(); }
   function tossMove(e){ if(!toss) return false; var at=stageXY(e); toss.hist.push([at[0],at[1],performance.now()]); if(toss.hist.length>5) toss.hist.shift(); toss.el.style.left=at[0]+"px"; toss.el.style.top=at[1]+"px"; return true; }
-  function tossUp(){ if(!toss) return false; var t=toss; toss=null; t.el.classList.remove("held"); var a=t.hist[0], b=t.hist[t.hist.length-1], dt=Math.max(.016,(b[2]-a[2])/1000);
-    var vx=(b[0]-a[0])/dt, vy=(b[1]-a[1])/dt, sp=Math.hypot(vx,vy);
-    // a little throw is not a throw: it goes back to the pile
-    if(sp<250){ t.el.style.left=G.pile[t.i][0]+"px"; t.el.style.top=G.pile[t.i][1]+"px"; return true; }
-    var k=Math.min(1,2200/sp); fly(t.i,t.el,b[0],b[1],vx*k,vy*k); return true; }
+  function tossUp(){ if(!toss) return false; var t=toss; toss=null; t.el.classList.remove("held"); var b=t.hist[t.hist.length-1], p0=G.pile[t.i], mb=G.mon;
+    // dragged onto the monster and let go: it goes into the mouth. Let go anywhere else: back to the pile
+    if(Math.abs(b[0]-mb.x)<mb.s*.55&&b[1]<mb.y&&b[1]>mb.y-mb.s*1.1) return lob(t.i,t.el,b[0],b[1],.25), true;
+    t.el.style.left=p0[0]+"px"; t.el.style.top=p0[1]+"px"; return true; }
+  // an arc from (x, y) that lands in the open mouth after T seconds
+  function lob(i,el,x,y,T){ T=T||.7; fly(i,el,x,y,(G.mouth[0]-x)/T,(G.mouth[1]-y-.5*1500*T*T)/T); }
   function fly(i,el,x,y,vx,vy){ var it=Q.pile[i], me=Q, last=0; it.fly=true; K.tone([520],.04);
     requestAnimationFrame(function step(now){ if(Q!==me) return; var dt=last?Math.min(.033,(now-last)/1000):.016; last=now;
       vy+=1500*dt; x+=vx*dt; y+=vy*dt; el.style.left=x+"px"; el.style.top=y+"px";
       // into the open mouth: eaten. Off the stage: missed, and a new one comes to the pile
-      if(Math.hypot(x-G.mouth[0],y-G.mouth[1])<G.mr){ el.classList.add("eat"); Q.fed++; K.tone([330+Q.fed*30],.05); var m=$("mon"); if(m){ m.classList.remove("chomp"); void m.offsetWidth; m.classList.add("chomp"); } K.tone([140,110],.06,"square");
+      if(Math.hypot(x-G.mouth[0],y-G.mouth[1])<G.mr*1.6){ el.classList.add("eat"); Q.fed++; K.tone([330+Q.fed*30],.05); var m=$("mon"); if(m){ m.classList.remove("chomp"); void m.offsetWidth; m.classList.add("chomp"); } K.tone([140,110],.06,"square");
         K.later(function(){ refill(i); },300); return; }
       if(y>H+60||x>W+60||x<-60){ K.tone([220],.06); refill(i); return; }
       requestAnimationFrame(step); }); }
