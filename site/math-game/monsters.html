@@ -44,6 +44,25 @@
 .rocket.shake{animation:rsh .1s infinite}@keyframes rsh{50%{margin-left:2px}}
 .panel{position:absolute;z-index:5;transform:translate(-50%,0);background:#1e2a4a;color:#7dff9a;font:700 2rem/1 Fredoka,sans-serif;border-radius:12px;padding:6px 14px;border:3px solid #9fb3d9;min-width:64px;text-align:center}
 .pad{position:absolute;z-index:2;background:#9aa3ad;border-radius:8px 8px 0 0}
+.jar{position:absolute;z-index:4;transform:translate(-50%,-100%);cursor:pointer;touch-action:manipulation}
+.jar svg{width:100%;height:100%;display:block;overflow:visible}
+.jar.pop{animation:jpop .25s}@keyframes jpop{50%{transform:translate(-50%,-100%) scale(1.08,.94)}}
+.ck.extra{box-shadow:0 0 0 4px #ffd84a,0 0 12px 4px #ffd84a}
+.ck.row{transition:left .6s ease,top .6s ease}
+.plate[data-p]{z-index:5}
+.band{position:absolute;z-index:5;transform:translate(0,-50%);border-radius:999px;pointer-events:none;animation:bandin .4s ease-out}@keyframes bandin{from{opacity:0}}
+.band svg{position:absolute;left:-4px;top:50%;transform:translate(-100%,-50%);display:block}   /* the plates you tap to add a cookie sit in front of the monsters */
+.blk{position:absolute;z-index:3;border-radius:6px;background:linear-gradient(180deg,#7cc8ff,#3d8be0);border:3px solid #1f4f8f;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15);cursor:pointer;touch-action:manipulation}
+.blk.new{animation:bdrop .3s ease-out}@keyframes bdrop{from{transform:translateY(-40px);opacity:0}}
+.blk.wob{animation:bwob .5s}@keyframes bwob{25%{transform:rotate(-12deg)}75%{transform:rotate(10deg)}}
+.crate{position:absolute;z-index:7;transform:translate(-50%,-100%);cursor:pointer;touch-action:manipulation;border-radius:8px;background:repeating-linear-gradient(90deg,#c98a4b 0 10px,#b5743a 10px 12px);border:3px solid #7a4a1e;display:flex;align-items:center;justify-content:center}
+.crate i{display:block;width:44%;height:44%;border-radius:4px;background:linear-gradient(180deg,#7cc8ff,#3d8be0);border:2px solid #1f4f8f}
+.treat{position:absolute;z-index:7;transform:translate(-50%,-50%);font-size:2.2rem;line-height:1;pointer-events:none;transition:left .6s,top .6s}
+.card{position:absolute;left:0;top:0;z-index:7;border-radius:12px;background:#fff;border:4px solid #7a4fd0;color:#7a4fd0;display:flex;align-items:center;justify-content:center;font:700 var(--f) Fredoka,sans-serif;cursor:grab;touch-action:none;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.card::after{content:"";position:absolute;inset:-8px}.card.held{z-index:9;cursor:grabbing}
+.card.sink{transition:transform .6s,opacity .6s;transform:translateY(40px) scale(.6) !important;opacity:0}
+.stone.blank{background:radial-gradient(ellipse at 40% 30%,#e9ecf2,#b8bfcc);box-shadow:0 5px 0 #8a92a3}
+.stone.set{animation:sset .4s}@keyframes sset{50%{transform:translate(-50%,-50%) scale(1.15)}}
 .hand{position:absolute;font-size:2.3rem;z-index:11;pointer-events:none;animation:tap 1s ease-in-out infinite}@keyframes tap{50%{transform:translateY(10px)}}
 .burpw{position:absolute;z-index:9;transform:translate(-50%,-100%);font:700 1.6rem Fredoka,sans-serif;color:#7a4fd0;background:#fff;border-radius:16px;padding:2px 12px;animation:bw 1s forwards;pointer-events:none}@keyframes bw{0%{opacity:0;transform:translate(-50%,-60%) scale(.5)}20%{opacity:1;transform:translate(-50%,-100%) scale(1.15)}80%{opacity:1}to{opacity:0;transform:translate(-50%,-140%)}}
 .btns button.big{font-family:Fredoka,sans-serif;font-size:2rem}
@@ -55,10 +74,14 @@
   "use strict";
   // Hungry Monsters (Kindergarten, Unit 2: numbers 1-10). 6 rounds a level, 5 right opens the next; any level opened can be played again.
   //   feed    a monster holds up a number: tap that many cookies into its mouth, then tap Full (too many: it burps and gives them back)
-  //   plate   how many cookies are on the plate (zero too), or which plate has zero
-  //   more    two monsters, two plates of cookies: which has more (or fewer)?
-  //   bigger  two monsters hold up numbers: which number is greater (or less)?
-  //   next    the monster hops along numbered stepping stones: what number comes next (counting up, or counting back)?
+  //   plate   the monster holds up a number (0 to 10): tap the cookie jar to put cookies on its plate, tap a cookie to put it back,
+  //           then serve. Zero: the plate has to be emptied
+  //   more    make it fair: two monsters, two plates; add or take cookies until both have the same. The scales button lines the
+  //           cookies up in two rows, one opposite the other: the ones left over show who has more
+  //   bigger  each monster holds a number: tap its crate to build its tower block by block (tap the top block to take it off);
+  //           when both towers are right, the monster on the taller one reaches the cookie: the greater number
+  //   next    fix the path: some stepping stones are blank; drag the number cards onto them (counting up or back). A wrong card
+  //           splashes into the water and floats back; when the path is whole the monster hops across
   //   rocket  count down from 10: tap the stars 10, 9, 8 ... 0 and the rocket blasts off
   //   level 1 feed, level 2 feed and plate, level 3 more and plate, level 4 next and bigger, level 5 everything
   // One language at a time (English or Chinese, words and voice); every sentence it says is in P (voice_games.py records them).
@@ -72,8 +95,8 @@
     id:"hungry-monsters", store:"hungryMonsters.v1", title:["👾 Hungry Monsters","👾 饥饿小怪兽"], name:"Hungry Monsters", sub:["Numbers to 10 Practice","10 以内的数"], lang:true,
     score:["Rounds","轮"], goal:6, need:5, pause:2400,
     colors:{bg:"#f6f1ff",line:"#dccdf7",accent:"#7a4fd0",stage:"linear-gradient(180deg,#e3d7ff 0 60%,#c9b6f2 60%)"},
-    how:['<div>🔊 Listen! Tap the speaker to hear it again.</div><div>🍪 Feed the monster the number on its sign, then tap Full.</div><div>🍽️ Count the cookies. Zero means none!</div><div>⚖️ Which monster has more? Which number is greater?</div><div>🪨 Hop on the stones: what number comes next?</div><div>🚀 Count down from 10 to launch the rocket!</div>',
-         '<div>🔊 听一听，点 🔊 可以再听一遍。</div><div>🍪 小怪兽举着数字牌，要几块就喂几块，喂好了点“饱了”。</div><div>🍽️ 数一数饼干。零就是一个也没有！</div><div>⚖️ 哪只小怪兽多？哪个数大？</div><div>🪨 跳石头：下一个数是几？</div><div>🚀 从十倒着数，让火箭发射！</div>'],
+    how:['<div>🔊 Listen! Tap the speaker to hear it again.</div><div>🍪 Feed the monster the number on its sign, then tap Full.</div><div>🍽️ Put the number on the sign on the plate. Zero means none!</div><div>⚖️ Make it fair: the same for both monsters.</div><div>🧱 Build a tower for each monster: the greater number is taller.</div><div>🪨 Fix the path with the missing numbers.</div><div>🚀 Count down from 10 to launch the rocket!</div>',
+         '<div>🔊 听一听，点 🔊 可以再听一遍。</div><div>🍪 小怪兽举着数字牌，要几块就喂几块，喂好了点“饱了”。</div><div>🍽️ 牌子上是几，盘子里就放几块。零就是一个也没有！</div><div>⚖️ 要公平：两只小怪兽一样多。</div><div>🧱 给小怪兽搭塔：数大的塔更高。</div><div>🪨 把缺的数放回路上。</div><div>🚀 从十倒着数，让火箭发射！</div>'],
     shop:[{id:"mush",e:"🍄",p:5,x:"4%",y:"62%"},{id:"candy",e:"🍭",p:8,x:"92%",y:"62%"},{id:"moon",e:"🌙",p:12,x:"80%",y:"2%"},{id:"star",e:"⭐",p:16,x:"62%",y:"2%"},{id:"cake",e:"🎂",p:22,x:"86%",y:"62%"},{id:"ufo",e:"🛸",p:28,x:"44%",y:"2%"},{id:"rain",e:"🌈",p:36,x:"26%",y:"2%"},{id:"castle",e:"🏰",p:45,x:"12%",y:"62%"}],
     shopName:["Monster shop","怪兽商店"], welcome:["👾 The monsters are hungry!","👾 小怪兽饿啦！"], hello:["Let's feed the monsters!","一起喂小怪兽吧！"],
     round:round, resize:function(){ if(Q&&!(Q.k==="rocket"&&(Q.go||Q.shake))) draw(); }
@@ -88,34 +111,32 @@
     burp:function(n){ return ["Burp! Too many! I wanted "+WORDS[n]+".","嗝！太多了！我只要"+ZM[n]+"块。"]; },
     yum:function(n){ return ["Yum! "+cap(WORDS[n])+" "+ck(n)+"!","好吃！"+ZM[n]+"块饼干！"]; },
     wanted:function(n){ return ["I wanted "+WORDS[n]+" "+ck(n)+".","我要的是"+ZM[n]+"块饼干。"]; },
-    plateQ:function(){ return ["How many cookies are on the plate?","盘子里有几块饼干？"]; },
-    plateA:function(n){ return n===0?["Zero! There are no cookies.","零！一块饼干也没有。"]:[cap(WORDS[n])+" "+ck(n)+"!",ZM[n]+"块饼干！"]; },
-    count:function(){ return ["Count again. Touch each cookie.","再数一遍，一块一块点着数。"]; },
-    zeroQ:function(){ return ["Which plate has zero cookies? Tap it.","哪个盘子里是零块饼干？点它。"]; },
-    zeroA:function(){ return ["Yes! Zero means none.","对！零就是一个也没有。"]; },
-    zeroNo:function(){ return ["That plate has some cookies. Zero means none.","这个盘子里有饼干。零就是一个也没有。"]; },
-    moreQ:function(m){ return m?["Which monster has more cookies? Tap it.","哪只小怪兽的饼干多？点它。"]:["Which monster has fewer cookies? Tap it.","哪只小怪兽的饼干少？点它。"]; },
-    moreA:function(m,a,b){ return m?[cap(WORDS[a])+" is more than "+WORDS[b]+".",ZM[a]+"块比"+ZM[b]+"块多。"]:[cap(WORDS[a])+" is fewer than "+WORDS[b]+".",ZM[a]+"块比"+ZM[b]+"块少。"]; },
-    cmpHint:function(){ return ["Count each plate. Then compare.","数一数每个盘子，再比一比。"]; },
-    bigQ:function(g){ return g?["Which number is greater? Tap it.","哪个数大？点它。"]:["Which number is less? Tap it.","哪个数小？点它。"]; },
-    bigA:function(g,a,b){ return g?[cap(WORDS[a])+" is greater than "+WORDS[b]+".",ZN[a]+"比"+ZN[b]+"大。"]:[cap(WORDS[a])+" is less than "+WORDS[b]+".",ZN[a]+"比"+ZN[b]+"小。"]; },
-    bigHint:function(){ return ["Count up from one. The number you say later is greater.","从一往上数，后数到的数更大。"]; },
-    nextQ:function(up){ return up?["What number comes next?","下一个数是几？"]:["We are counting back. What number comes next?","我们在倒着数。下一个数是几？"]; },
-    nextA:function(n){ return [cap(WORDS[n])+"!",ZN[n]+"！"]; },
-    nextHint:function(up){ return up?["Say the numbers on the stones out loud, then say the next one.","把石头上的数念出来，再接着念下一个。"]:["Say the numbers on the stones out loud. Each one is one less.","把石头上的数念出来。每次少一。"]; },
+    plate:function(n){ return n===0?["I'm not hungry. Zero cookies on my plate, please!","我不饿。盘子里要零块饼干！"]:["Put "+WORDS[n]+" "+ck(n)+" on my plate!","在我的盘子里放"+ZM[n]+"块饼干！"]; },
+    tooMany:function(n){ return n===0?["Zero means none. Take them all off!","零就是一个也没有。全部拿走！"]:["Too many! I want "+WORDS[n]+".","太多啦！我要"+ZM[n]+"块。"]; },
+    tooFew:function(n){ return ["Not enough! I want "+WORDS[n]+".","不够！我要"+ZM[n]+"块。"]; },
+    zeroYes:function(){ return ["Zero cookies! An empty plate. Thank you!","零块饼干，空盘子！谢谢！"]; },
+    fair:function(){ return ["Make it fair! Both monsters should have the same number of cookies.","要公平！两只小怪兽的饼干要一样多。"]; },
+    notSame:function(){ return ["Not the same yet. Look at the rows. Who has more?","还不一样多。看看这两排，谁的多？"]; },
+    same:function(n){ return ["Fair! "+cap(WORDS[n])+" and "+WORDS[n]+". The same!","公平啦！"+ZM[n]+"块和"+ZM[n]+"块，一样多！"]; },
+    tower:function(){ return ["Build each monster a tower. One block for each number on its sign!","给每只小怪兽搭塔，牌子上是几就搭几块！"]; },
+    towerTop:function(n){ return ["My sign says "+WORDS[n]+"!","我的牌子上是"+ZN[n]+"！"]; },
+    bigA:function(g,a,b){ return [cap(WORDS[a])+" is greater than "+WORDS[b]+". The taller tower wins the cookie!",ZN[a]+"比"+ZN[b]+"大，高的塔够到了饼干！"]; },
+    path:function(up){ return up?["Fix the path! Put the missing numbers on the stones.","把路修好！把缺的数放到石头上。"]:["Fix the path! These numbers count back.","把路修好！这些数是倒着数的。"]; },
+    pathNo:function(){ return ["Splash! That number does not go there. Say the numbers out loud.","扑通！这个数不在这里。把数念出来试试。"]; },
+    pathYes:function(){ return ["The path is fixed! Hop, hop, hop!","路修好啦！跳，跳，跳！"]; },
     rocketQ:function(){ return ["Count down from ten! Tap the numbers: ten, nine, eight, all the way to zero.","从十倒着数！按顺序点数字：十、九、八……一直到零。"]; },
     rocketNo:function(){ return ["Not that one. What comes next when we count down?","不是这个。倒着数，下一个是几？"]; },
     blast:function(){ return ["Three, two, one, zero. Blast off!","三、二、一、零，发射！"]; }
   };
   // how each sentence should sound: "happy" (the child got it right), "kind" (a mistake or a hint: gentle and encouraging), else "say"
-  var MOOD={yum:"happy",plateA:"happy",zeroA:"happy",moreA:"happy",bigA:"happy",nextA:"happy",blast:"happy",hungry:"kind",burp:"kind",count:"kind",zeroNo:"kind",cmpHint:"kind",bigHint:"kind",nextHint:"kind",rocketNo:"kind",wanted:"kind"};
+  var MOOD={yum:"happy",zeroYes:"happy",same:"happy",bigA:"happy",pathYes:"happy",blast:"happy",hungry:"kind",burp:"kind",tooMany:"kind",tooFew:"kind",notSame:"kind",towerTop:"kind",pathNo:"kind",rocketNo:"kind",wanted:"kind"};
   Object.keys(P).forEach(function(k){ var f=P[k]; P[k]=function(){ var r=f.apply(null,arguments); r[2]=MOOD[k]||"say"; return r; }; });
   K.phrases(function(){
     var o=[], n, a, b;
-    ["hungry","plateQ","count","zeroQ","zeroA","zeroNo","cmpHint","bigHint","rocketQ","rocketNo","blast"].forEach(function(f){ o.push(P[f]()); });
-    for(n=0;n<=10;n++){ o.push(P.plateA(n),P.nextA(n)); if(n>0) o.push(P.feed(n),P.burp(n),P.yum(n),P.wanted(n)); }
-    [true,false].forEach(function(m){ o.push(P.moreQ(m),P.bigQ(m),P.nextQ(m),P.nextHint(m)); });
-    for(a=0;a<=10;a++) for(b=0;b<=10;b++) if(a!==b){ if(a>b){ o.push(P.moreA(true,a,b),P.bigA(true,a,b)); } else { o.push(P.moreA(false,a,b),P.bigA(false,a,b)); } }
+    ["hungry","zeroYes","fair","notSame","tower","pathNo","pathYes","rocketQ","rocketNo","blast"].forEach(function(f){ o.push(P[f]()); });
+    for(n=0;n<=10;n++){ o.push(P.plate(n),P.tooMany(n),P.towerTop(n)); if(n>0) o.push(P.feed(n),P.burp(n),P.yum(n),P.wanted(n),P.tooFew(n),P.same(n)); }
+    o.push(P.path(true),P.path(false));
+    for(a=0;a<=10;a++) for(b=0;b<a;b++) o.push(P.bigA(true,a,b));
     return o;
   });
   function say2(task,pr,bub){ K.task([task,pr[1]],pr[0],pr[1]); if(bub) K.say(bub); }
@@ -135,6 +156,8 @@
       '<g class="mo">'+(open?'<path d="M36 70Q60 110 84 70Z" fill="#5a1d3a" stroke="#2b2a3f" stroke-width="3" stroke-linejoin="round"/><path d="M48 92Q60 100 72 92Q66 84 60 86Q54 84 48 92Z" fill="#ff6f91"/><path d="M42 72L46 80L50 72M70 72L74 80L78 72" fill="#fff"/>':
         '<path d="M42 76Q60 92 78 76" fill="none" stroke="#2b2a3f" stroke-width="3.5" stroke-linecap="round"/>')+'</g></svg>';
   }
+  function jarSvg(){ return '<svg viewBox="0 0 100 120" aria-hidden="true"><rect x="22" y="4" width="56" height="14" rx="5" fill="#c98a4b" stroke="#2b2a3f" stroke-width="3"/><path d="M18 22H82Q92 22 92 34V104Q92 116 80 116H20Q8 116 8 104V34Q8 22 18 22Z" fill="rgba(220,240,255,.75)" stroke="#2b2a3f" stroke-width="3.5"/>'+
+    '<g fill="#e0a85c" stroke="#8a5a22" stroke-width="2"><circle cx="30" cy="98" r="11"/><circle cx="54" cy="100" r="11"/><circle cx="74" cy="96" r="10"/><circle cx="42" cy="80" r="11"/><circle cx="64" cy="78" r="10"/><circle cx="50" cy="60" r="10"/></g><path d="M20 34V96" stroke="#fff" stroke-width="5" opacity=".6" stroke-linecap="round"/></svg>'; }
   function starSvg(){ return '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4L62 36L96 38L69 59L79 93L50 73L21 93L31 59L4 38L38 36Z" fill="#ffd84a" stroke="#c99400" stroke-width="5" stroke-linejoin="round"/></svg>'; }
   function rocketSvg(){ return '<svg viewBox="0 0 80 160" aria-hidden="true"><g class="flame" style="transform-origin:40px 138px"><path d="M26 136Q40 176 54 136Z" fill="#ff9a3c"/><path d="M32 136Q40 160 48 136Z" fill="#ffe14a"/></g>'+
     '<path d="M40 4C18 26 16 70 18 120H62C64 70 62 26 40 4Z" fill="#f4f6fb" stroke="#2b2a3f" stroke-width="3.5"/><path d="M40 4C30 14 25 26 23 38H57C55 26 50 14 40 4Z" fill="#ff5a5a" stroke="#2b2a3f" stroke-width="3"/>'+
@@ -172,23 +195,43 @@
       var fc=Math.min(c,pw*.15); Q.cookies.forEach(function(k,i){ if(k.s!=="plate") return; var p=cookieXY(i); h+='<div class="ck" data-c="'+i+'" style="--c:'+fc+'px;left:'+p[0]+'px;top:'+p[1]+'px"></div>'; });
     }
     if(Q.k==="plate"){
-      if(Q.zero){ var n3=Q.plates.length, pw3=Math.min(W*.9/n3-14,H*.42);
-        Q.plates.forEach(function(v,i){ h+=plateHtml(W*(i+.5)/n3,H*.6,pw3,v,Q.seed+i,'data-p="'+i+'"',Q.okP===i?"ok":""); }); }
-      else { var pw2=Math.min(W*.6,H*.62); h+=plateHtml(W/2,H*.58,pw2,Q.n,Q.seed,"",""); }
+      // the monster with its sign on the right, its plate in the middle, the cookie jar on the left
+      var ms=Math.min(W*(G.wide?.26:.38),H*.4), mx=G.wide?W*.8:W*.76, my=H*.97; G.mon={x:mx,y:my,s:ms}; G.mouth=[mx,my-ms*1.08*.38];
+      var pw=Math.min(W*(G.wide?.4:.5),H*.46), px=G.wide?W*.46:W*.44, py=H*.6; G.plate={x:px,y:py,w:pw}; var js=Math.min(W*.2,H*.3,150); G.jar=[G.wide?W*.13:W*.13,H*.97,js];
+      h+='<div class="plate big" id="plate" style="left:'+(px-pw/2)+'px;top:'+(py-pw*.4)+'px;width:'+pw+'px;height:'+pw*.8+'px"></div>';
+      h+='<div class="jar" id="jar" style="left:'+G.jar[0]+'px;top:'+G.jar[1]+'px;width:'+js*.84+'px;height:'+js+'px">'+jarSvg()+'</div>';
+      h+='<div class="mon idle'+(Q.anim?" "+Q.anim:"")+'" id="mon" style="left:'+mx+'px;top:'+my+'px;width:'+ms+'px;height:'+ms*1.08+'px">'+monsterSvg(Q.col,Q.eyes,true)+'</div>';
+      h+='<div class="sign" style="left:'+(mx+ms*.38)+'px;top:'+(my-ms*1.02)+'px">'+Q.n+'</div>';
+      var fc=Math.min(c,pw*.15); for(var i=0;i<Q.on;i++){ var pp=plateXY(i); h+='<div class="ck" data-c="'+i+'" style="--c:'+fc+'px;left:'+pp[0]+'px;top:'+pp[1]+'px"></div>'; }
     }
-    if(Q.k==="more"||Q.k==="bigger"){
-      var ms2=Math.min(W*(G.wide?.22:.36),H*.36);
-      [0,1].forEach(function(i){ var x=W*(i?.72:.28), y=Q.k==="more"?H*.62:H*.92;
-        h+='<div class="mon idle'+(Q.pick===i?" happy":"")+'" data-m="'+i+'" style="left:'+x+'px;top:'+y+'px;width:'+ms2+'px;height:'+ms2*1.08+'px">'+monsterSvg(Q.cols[i],i+1,false)+'</div>';
-        if(Q.k==="more") h+=plateHtml(x,H*.8,Math.min(W*.4,H*.36),Q.v[i],Q.seed+i,'data-m="'+i+'"',"");
-        else h+='<div class="sign" style="left:'+x+'px;top:'+(y-ms2*1.06)+'px;font-size:3rem">'+Q.v[i]+'</div>'; });
+    if(Q.k==="more"){
+      // two monsters, each with its plate in front; the cookie jar between them
+      var ms2=Math.min(W*(G.wide?.2:.3),H*.3), pw2=Math.min(W*(G.wide?.3:.4),H*.34); G.pw2=pw2; G.fc=Math.min(c,pw2*.15);
+      G.mons=[[W*.22,H*.62],[W*.78,H*.62]]; G.plates=[[W*.22,H*.8],[W*.78,H*.8]]; var js2=Math.min(W*.15,H*.24,120); G.jar=[W*.5,H*.97,js2];
+      [0,1].forEach(function(m){ h+='<div class="mon idle'+(Q.joy?" happy":"")+'" data-m="'+m+'" style="left:'+G.mons[m][0]+'px;top:'+G.mons[m][1]+'px;width:'+ms2+'px;height:'+ms2*1.08+'px">'+monsterSvg(Q.cols[m],m+1,false)+'</div>';
+        h+='<div class="plate" data-p="'+m+'" style="left:'+(G.plates[m][0]-pw2/2)+'px;top:'+(G.plates[m][1]-pw2*.36)+'px;width:'+pw2+'px;height:'+pw2*.72+'px"></div>';
+        for(var j=0;j<Q.v[m];j++){ var q=moreXY(m,j); h+='<div class="ck'+(Q.rows&&Q.extra&&Q.extra[m]&&j>=Q.v[1-m]?" extra":"")+'" data-c="'+m+'-'+j+'" style="--c:'+G.fc+'px;left:'+q[0]+'px;top:'+q[1]+'px"></div>'; } });
+      h+='<div class="jar" id="jar" style="left:'+G.jar[0]+'px;top:'+G.jar[1]+'px;width:'+js2*.84+'px;height:'+js2+'px">'+jarSvg()+'</div>';
+    }
+    if(Q.k==="bigger"){
+      // two towers on the ground, a crate of blocks beside each; the monster stands on top of its tower
+      var gy=H*.96, ms4=Math.min(W*(G.wide?.17:.24),H*.22), bs=Math.min((gy-G.top-ms4*1.2)/11,W*(G.wide?.08:.13),46); G.bs=bs; G.gy=gy; G.tx=[W*.3,W*.7];
+      [0,1].forEach(function(m){ var tx=G.tx[m], n=Q.b[m];
+        for(var j=0;j<n;j++) h+='<div class="blk'+(Q.newB===m&&j===n-1?" new":"")+(Q.wob===m&&j===n-1?" wob":"")+'" data-t="'+m+'" style="left:'+(tx-bs/2)+'px;top:'+(gy-(j+1)*bs)+'px;width:'+bs+'px;height:'+bs+'px"></div>';
+        // the crate is big enough for a small finger, beside the tower on the outside
+        var cw=Math.max(bs*1.7,56), ch=Math.max(bs*1.3,44); h+='<div class="crate" data-k="'+m+'" style="left:'+(tx+(m?1:-1)*(Math.max(bs/2,ms4*.42)+cw/2+6))+'px;top:'+gy+'px;width:'+cw+'px;height:'+ch+'px"><i></i></div>';
+        var top=gy-n*bs; h+='<div class="mon idle'+(Q.win===m?" happy":"")+'" data-m="'+m+'" style="left:'+tx+'px;top:'+top+'px;width:'+ms4+'px;height:'+ms4*1.08+'px;transition:top .3s">'+monsterSvg(Q.cols[m],m+1,Q.win===m)+'</div>';
+        h+='<div class="sign" style="left:'+(tx+(m?1:-1)*ms4*.62)+'px;top:'+(top-ms4*.6)+'px;transition:top .3s">'+Q.v[m]+'</div>'; });
+      Q.cookieY=gy-Math.max(Q.v[0],Q.v[1])*bs-ms4*1.2; h+='<div class="treat" id="treat" style="left:'+(Q.win!=null?G.tx[Q.win]:W/2)+'px;top:'+(Q.win!=null?gy-Q.v[Q.win]*bs-ms4*.45:Math.max(G.top,Q.cookieY))+'px">🍪</div>';
     }
     if(Q.k==="next"){
-      var n=Q.seq.length, sw=Math.min(W*.86/n,H*.2,110), y0=H*.68;
-      h+='<div class="water" style="top:'+(H*.52)+'px;bottom:0"></div>';
-      Q.seq.forEach(function(v,i){ var x=W*.07+sw*(i+.5)+(W*.86-sw*n)/2; h+='<div class="stone'+(i===n-1&&!Q.shown?" q":"")+'" style="left:'+x+'px;top:'+(y0+(i%2?-sw*.18:0))+'px;width:'+sw*.86+'px;height:'+sw*.62+'px">'+(i===n-1&&!Q.shown?"?":v)+'</div>'; });
-      var on=Q.on, sx=W*.07+sw*(on+.5)+(W*.86-sw*n)/2, ms3=Math.min(sw*1.1,H*.28);
-      h+='<div class="mon idle'+(Q.anim?" "+Q.anim:"")+'" style="left:'+sx+'px;top:'+(y0+(on%2?-sw*.18:0)-sw*.12)+'px;width:'+ms3+'px;height:'+ms3*1.08+'px;transition:left .45s ease,top .45s ease">'+monsterSvg(Q.col,2,false)+'</div>';
+      var n=Q.seq.length, sw=Math.min(W*.9/n,H*.2,110), y0=H*.56; G.sw=sw; G.sy=y0;
+      h+='<div class="water" style="top:'+(H*.44)+'px;bottom:0"></div>';
+      Q.seq.forEach(function(v,i){ var x=stoneX(i), y=y0+(i%2?-sw*.16:0), blank=Q.blank.indexOf(i)>=0&&Q.put[i]==null;
+        h+='<div class="stone'+(blank?" blank":"")+(Q.justSet===i?" set":"")+'" data-st="'+i+'" style="left:'+x+'px;top:'+y+'px;width:'+sw*.86+'px;height:'+sw*.62+'px">'+(blank?"":v)+'</div>'; });
+      var on=Q.on, ms3=Math.min(sw*1.05,H*.24);
+      h+='<div class="mon idle'+(Q.anim?" "+Q.anim:"")+'" id="hopper" style="left:'+stoneX(on)+'px;top:'+(y0+(on%2?-sw*.16:0)-sw*.12)+'px;width:'+ms3+'px;height:'+ms3*1.08+'px;transition:left .35s ease,top .35s ease">'+monsterSvg(Q.col,2,false)+'</div>';
+      var cw=Math.min(sw*.8,72); G.cw=cw; Q.cards.forEach(function(cd,i){ if(cd.used) return; h+='<div class="card" data-cd="'+i+'" style="width:'+cw+'px;height:'+cw*.8+'px;--f:'+cw*.46+'px">'+cd.v+'</div>'; });
     }
     if(Q.k==="rocket"){
       var rs=Math.min(H*.5,W*.22), rx=G.wide?W*.8:W*.82, ry=Q.gone?-rs*1.2:H*.95;
@@ -200,7 +243,13 @@
         h+='<button type="button" class="star'+(v.used?" used":"")+(Q.hint===v.n?" hint":"")+'" data-s="'+i+'" style="--s:'+sw2*.92+'px;left:'+x+'px;top:'+y+'px">'+starSvg()+'<span>'+v.n+'</span></button>'; });
     }
     $("scene").innerHTML=h;
+    if(Q.k==="next") placeCards();
   }
+  // the plate's cookies (up to 12) in the fixed places of this round
+  function plateXY(i){ var p=G.plate, pts=Q.spots; return [p.x+pts[i][0]*p.w*.38, p.y+pts[i][1]*p.w*.8*.33]; }
+  function moreXY(m,j){ if(Q.rows){ var gap=Math.min(G.fc*1.35,W*.85/10), n=Math.max(Q.v[0],Q.v[1]); return [W/2+(j-(n-1)/2)*gap, H*(m?.5:.4)]; }
+    var p=G.plates[m], sp=Q.spots[m][j]; return [p[0]+sp[0]*G.pw2*.38, p[1]+sp[1]*G.pw2*.72*.33]; }
+  function stoneX(i){ var n=Q.seq.length; return W*.05+G.sw*(i+.5)+(W*.9-G.sw*n)/2; }
   function cookieXY(i){ var p=G.plate, pts=Q.spots; return [p.x+pts[i][0]*p.w*.38, p.y+pts[i][1]*p.w*.8*.33]; }
 
   // ---------- a round ----------
@@ -216,34 +265,29 @@
       say2('Feed me <b>'+n+'</b>!',P.feed(n),["Tap a cookie!","点一块饼干！"]);
       K.btns('<span></span><button type="button" class="main" id="full">'+K.LT(["😋 Full!","😋 饱了"])+'</button><span></span>'); $("full").onclick=full;
     } else if(k==="plate"){
-      var z=!easy&&Math.random()<.45;
-      if(z){ Q.zero=true; var a=1+K.rnd(5), b; do{ b=1+K.rnd(6); }while(b===a); Q.plates=K.shuffle([0,a,b]); Q.ans=Q.plates.indexOf(0);
-        say2('Which plate has <b>0</b> cookies?',P.zeroQ(),["Zero means none.","零就是一个也没有。"]); }
-      else { Q.n=Math.random()<.18?0:(easy?1+K.rnd(5):1+K.rnd(10)); Q.ans=Q.n;
-        say2('How many cookies?',P.plateQ(),["Count them!","数一数！"]);
-        K.nums(10,function(v,b2){ if(v===Q.ans) return good(Q.n+"",P.plateA(Q.n));
-          Q.tries++; K.bad(b2); K.tone([200,150],.12,"sawtooth");
-          if(Q.tries>=2){ K.busy=true; var pa=P.plateA(Q.n); K.task('<span class="eqbig">'+Q.n+'</span>',pa[0],pa[1]); K.later(function(){ K.done(false); },1800); return; }
-          K.tell(P.count()); }); }
+      // the number on the sign, and a different number of cookies on the plate to begin with (zero now and then)
+      var n2=Math.random()<.15?0:(easy?1+K.rnd(5):1+K.rnd(10)), m2; do{ m2=K.rnd(easy?6:11); }while(m2===n2||(n2===0&&m2===0));
+      Q.n=n2; Q.on=m2; Q.spots=scatter(12,Q.seed);
+      say2(n2===0?'Zero cookies! <b>0</b>':'Put <b>'+n2+'</b> on the plate!',P.plate(n2),["Tap the jar!","点饼干罐！"]);
+      K.btns('<span></span><button type="button" class="main" id="serve">'+K.LT(["🍽️ Here you go!","🍽️ 给你！"])+'</button><span></span>'); $("serve").onclick=serve;
     } else if(k==="more"){
-      var a2, b3; do{ a2=1+K.rnd(easy?6:10); b3=1+K.rnd(easy?6:10); }while(a2===b3||(easy&&Math.abs(a2-b3)<2));
-      Q.v=[a2,b3]; Q.m=Math.random()<.6; Q.ans=Q.m?(a2>b3?0:1):(a2<b3?0:1); Q.cols=K.shuffle(COL.slice()).slice(0,2);
-      say2(Q.m?'Who has <b>more</b>?':'Who has <b>fewer</b>?',P.moreQ(Q.m),["Count and compare!","数一数，比一比！"]);
+      var a2, b3; do{ a2=1+K.rnd(easy?6:9); b3=1+K.rnd(easy?6:9); }while(a2===b3||(easy&&Math.abs(a2-b3)>3));
+      Q.v=[a2,b3]; Q.cols=K.shuffle(COL.slice()).slice(0,2); Q.spots=[scatter(12,Q.seed),scatter(12,Q.seed+7)];
+      say2('Make it <b>fair</b>! ⚖️',P.fair(),["The same for both!","两边一样多！"]);
+      K.btns('<span></span><button type="button" class="main" id="check">'+K.LT(["⚖️ The same?","⚖️ 一样多吗？"])+'</button><span></span>'); $("check").onclick=checkFair;
     } else if(k==="bigger"){
-      var a3, b4; do{ a3=K.rnd(11); b4=K.rnd(11); }while(a3===b4||(easy&&Math.abs(a3-b4)<2));
-      Q.v=[a3,b4]; Q.m=Math.random()<.6; Q.ans=Q.m?(a3>b4?0:1):(a3<b4?0:1); Q.cols=K.shuffle(COL.slice()).slice(0,2);
-      say2(Q.m?'Which number is <b>greater</b>?':'Which number is <b>less</b>?',P.bigQ(Q.m),["Tap a monster!","点一只小怪兽！"]);
+      var a3, b4; do{ a3=K.rnd(easy?7:11); b4=K.rnd(easy?7:11); }while(a3===b4||(easy&&Math.abs(a3-b4)<2));
+      Q.v=[a3,b4]; Q.b=[0,0]; Q.cols=K.shuffle(COL.slice()).slice(0,2); Q.win=null;
+      say2('Build the towers! 🧱',P.tower(),["Tap a crate!","点一个箱子！"]);
     } else if(k==="next"){
-      var up=easy||Math.random()<.6, len=easy?3:4, start;
-      if(up){ start=K.rnd(11-len); Q.seq=[]; for(var s=0;s<=len;s++) Q.seq.push(start+s); }
-      else { start=len+K.rnd(11-len); Q.seq=[]; for(var s2=0;s2<=len;s2++) Q.seq.push(start-s2); }
-      Q.up=up; Q.ans=Q.seq[len]; Q.on=len-1;
-      var opts=[Q.ans], cand=[Q.ans+1,Q.ans-1,Q.ans+2,Q.ans-2,Q.seq[len-1]].filter(function(v){ return v>=0&&v<=10&&opts.indexOf(v)<0; });
-      while(opts.length<3&&cand.length) opts.push(cand.splice(K.rnd(cand.length),1)[0]);
-      opts=K.shuffle(opts);
-      say2(up?'What comes next?':'Counting back: what comes next?',P.nextQ(up),up?["Count along the stones!","沿着石头数一数！"]:["Count back!","倒着数！"]);
-      var bt=K.btns(opts.map(function(v){ return '<button type="button" class="big" data-v="'+v+'">'+v+'</button>'; }).join(""));
-      [].forEach.call(bt.querySelectorAll("button"),function(x){ x.onclick=function(){ if(!K.busy) pickNext(+x.getAttribute("data-v"),x); }; });
+      // a path of six stones counting up (or back); one to three of them blank, and number cards for them plus one or two others
+      var up=easy||Math.random()<.6, len=6, start;
+      if(up){ start=K.rnd(11-len+1); Q.seq=[]; for(var s=0;s<len;s++) Q.seq.push(start+s); }
+      else { start=len-1+K.rnd(11-len+1); Q.seq=[]; for(var s2=0;s2<len;s2++) Q.seq.push(start-s2); }
+      var nb=easy?1:hard?3:2, pos=K.shuffle([1,2,3,4,5]).slice(0,nb).sort(); Q.blank=pos; Q.put={}; Q.up=up; Q.on=0;
+      var vals=pos.map(function(i){ return Q.seq[i]; }), extra=[]; [Q.seq[0]-1,Q.seq[len-1]+1,Q.seq[0]+(up?len:-len)].forEach(function(v){ if(v>=0&&v<=10&&vals.indexOf(v)<0&&Q.seq.indexOf(v)<0&&extra.length<(easy?1:2)) extra.push(v); });
+      Q.cards=K.shuffle(vals.concat(extra)).map(function(v){ return {v:v}; });
+      say2(up?'Fix the path! 🪨':'Fix the path! Count back 🪨',P.path(up),["Drag a number!","拖一个数！"]);
     } else {
       Q.at=10; Q.stars=K.shuffle([0,1,2,3,4,5,6,7,8,9,10].map(function(v){ return {n:v}; })); Q.miss=0;
       say2('Count down from <b>10</b>!',P.rocketQ(),["Find ten first!","先找十！"]);
@@ -275,29 +319,74 @@
   }
   function reveal(){ K.busy=true; var pw=P.wanted(Q.n); K.task('<span class="eqbig">'+Q.n+'</span>',pw[0],pw[1]); K.later(function(){ K.done(false); },2000); }
 
-  // ---------- plates, more, greater ----------
-  function pickPlate(i,el){
-    if(i===Q.ans){ Q.okP=i; draw(); return good("0",P.zeroA()); }
-    Q.tries++; K.tone([200,150],.12,"sawtooth"); el.classList.remove("no"); void el.offsetWidth; el.classList.add("no");
-    if(Q.tries>=2){ K.busy=true; Q.okP=Q.ans; draw(); var pz=P.zeroA(); K.task('<span class="eqbig">0</span>',pz[0],pz[1]); K.later(function(){ K.done(false); },1900); return; }
-    K.tell(P.zeroNo());
-  }
-  function pickMon(i){
-    var a=Q.v[i], b=Q.v[1-i];
-    if(i===Q.ans){ Q.pick=i; draw(); return good(Q.v[0]+(Q.v[0]>Q.v[1]?" &gt; ":" &lt; ")+Q.v[1],Q.k==="more"?P.moreA(Q.m,a,b):P.bigA(Q.m,a,b)); }
-    Q.tries++; K.tone([200,150],.12,"sawtooth");
-    var el=document.querySelector('.mon[data-m="'+i+'"]'); if(el){ el.classList.remove("no"); void el.offsetWidth; el.classList.add("no"); }
-    if(Q.tries>=2){ K.busy=true; Q.pick=Q.ans; draw(); var x=Q.v[Q.ans], y=Q.v[1-Q.ans], pr=Q.k==="more"?P.moreA(Q.m,x,y):P.bigA(Q.m,x,y); K.task('<span class="eqbig">'+Q.v[0]+(Q.v[0]>Q.v[1]?" &gt; ":" &lt; ")+Q.v[1]+'</span>',pr[0],pr[1]); K.later(function(){ K.done(false); },2100); return; }
-    K.tell(Q.k==="more"?P.cmpHint():P.bigHint());
+  // ---------- match the sign: cookies from the jar onto the plate, and back ----------
+  function flyCookie(from,to,cb){ var el=document.createElement("div"); el.className="ck"; el.style.cssText="--c:"+Math.min(G.c,(G.plate?G.plate.w:G.pw2)*.15)+"px;left:"+from[0]+"px;top:"+from[1]+"px;pointer-events:none"; $("scene").appendChild(el);
+    void el.offsetWidth; el.style.left=to[0]+"px"; el.style.top=to[1]+"px"; K.later(function(){ el.remove(); cb(); },560); }
+  function jarTop(){ return [G.jar[0],G.jar[1]-G.jar[2]*.55]; }
+  function jarTap(){ var j=$("jar"); if(j){ j.classList.remove("pop"); void j.offsetWidth; j.classList.add("pop"); } }
+  function plateAdd(){ if(Q.on>=12||Q.flying) return; Q.flying=true; jarTap(); K.tone([500+Q.on*30],.05); flyCookie(jarTop(),plateXY(Q.on),function(){ Q.on++; Q.flying=false; draw(); }); }
+  function plateTake(i){ if(Q.flying) return; Q.flying=true; var from=plateXY(i); Q.on--; draw(); K.tone([400],.05); flyCookie(from,jarTop(),function(){ Q.flying=false; }); }
+  function serve(){
+    if(K.busy||Q.flying) return;
+    if(Q.on===Q.n){ K.busy=true; var m=$("mon");
+      // the monster eats the plate's cookies (or, for zero, is happy with the empty plate)
+      [].forEach.call(document.querySelectorAll(".ck[data-c]"),function(el){ el.style.left=G.mouth[0]+"px"; el.style.top=G.mouth[1]+"px"; el.classList.add("eat"); });
+      if(m&&Q.n){ m.classList.remove("chomp"); void m.offsetWidth; m.classList.add("chomp"); }
+      K.later(function(){ K.busy=false; good(Q.n+(Q.n?" 🍪":""),Q.n?P.yum(Q.n):P.zeroYes()); },Q.n?600:100); return; }
+    Q.tries++; K.tone([200,150],.12,"sawtooth"); var mm=$("mon"); if(mm){ mm.classList.remove("no"); void mm.offsetWidth; mm.classList.add("no"); }
+    if(Q.tries>=3){ K.busy=true; Q.on=Q.n; draw(); var pw=Q.n?P.yum(Q.n):P.zeroYes(); K.task('<span class="eqbig">'+Q.n+'</span>',pw[0],pw[1]); K.later(function(){ K.done(false); },2200); return; }
+    K.tell(Q.on>Q.n?P.tooMany(Q.n):P.tooFew(Q.n));
   }
 
-  // ---------- stepping stones ----------
-  function pickNext(v,b){
-    if(v===Q.ans){ Q.shown=true; Q.on=Q.seq.length-1; Q.anim="happy"; draw(); K.tone([523,659,784],.07); return good(Q.seq.join(", "),P.nextA(Q.ans)); }
-    Q.tries++; K.bad(b); K.tone([200,150],.12,"sawtooth");
-    if(Q.tries>=2){ K.busy=true; Q.shown=true; Q.on=Q.seq.length-1; draw(); var pn=P.nextA(Q.ans); K.task('<span class="eqbig">'+Q.seq.join(", ")+'</span>',pn[0],pn[1]); K.later(function(){ K.done(false); },2000); return; }
-    K.tell(P.nextHint(Q.up));
+  // ---------- make it fair: add or take cookies, then line them up ----------
+  function moreAdd(m){ if(Q.flying||Q.rows||Q.v[m]>=10) return; Q.flying=true; jarTap(); K.tone([500+Q.v[m]*30],.05); var to=moreXY(m,Q.v[m]); flyCookie(jarTop(),to,function(){ Q.v[m]++; Q.flying=false; draw(); }); }
+  function moreTake(m,j){ if(Q.flying||Q.rows||Q.v[m]<=0) return; Q.flying=true; var from=moreXY(m,Q.v[m]-1); Q.v[m]--; draw(); K.tone([400],.05); flyCookie(from,jarTop(),function(){ Q.flying=false; }); }
+  function checkFair(){
+    if(K.busy||Q.flying||Q.rows) return; K.busy=true;
+    // the cookies walk off the plates into two rows, one opposite the other; the ones with no partner glow
+    Q.extra=[Q.v[0]>Q.v[1],Q.v[1]>Q.v[0]]; Q.rows=true;
+    var n=Math.max(Q.v[0],Q.v[1]), a0=moreXY(0,0), a1=moreXY(0,n-1), bh=G.fc*1.5, fs=bh*1.25, bands="";
+    [0,1].forEach(function(m){ var y=moreXY(m,0)[1]; bands+='<div class="band" style="left:'+(a0[0]-bh*.6)+'px;top:'+y+'px;width:'+(a1[0]-a0[0]+bh*1.2)+'px;height:'+bh+'px;background:'+Q.cols[m][0]+'55;border:3px solid '+Q.cols[m][1]+'"><svg width="'+fs+'" height="'+fs*1.08+'" viewBox="0 0 120 130">'+monsterSvg(Q.cols[m],m+1,false).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"")+'</svg></div>'; });
+    $("scene").insertAdjacentHTML("beforeend",bands);
+    [].forEach.call(document.querySelectorAll(".ck[data-c]"),function(el){ var p=el.getAttribute("data-c").split("-"), m=+p[0], j=+p[1], q=moreXY(m,j);
+      el.classList.add("row"); el.style.left=q[0]+"px"; el.style.top=q[1]+"px"; if(Q.extra[m]&&j>=Q.v[1-m]) el.classList.add("extra"); });
+    if(Q.v[0]===Q.v[1]){ K.tone([523,659,784],.08); K.later(function(){ Q.joy=true; draw(); K.busy=false; good(Q.v[0]+" = "+Q.v[1],P.same(Q.v[0])); },900); return; }
+    Q.tries++; K.tone([300,250],.1,"square"); K.tell(P.notSame());
+    // a moment to look, then back onto the plates
+    K.later(function(){ Q.rows=false; draw(); K.busy=false; },2600);
   }
+
+  // ---------- the tower race ----------
+  function addBlock(m){ if(Q.win!=null||Q.b[m]>=11) return; Q.b[m]++; Q.newB=m; Q.wob=null; K.tone([400+Q.b[m]*40],.05); draw(); Q.newB=null;
+    if(Q.b[m]>Q.v[m]){ // one too many: it wobbles and falls off
+      Q.wob=m; draw(); K.tone([200,150],.12,"sawtooth"); Q.tries++; K.tell(P.towerTop(Q.v[m])); K.later(function(){ Q.b[m]=Q.v[m]; Q.wob=null; draw(); },500); return; }
+    towersDone(); }
+  function takeBlock(m){ if(Q.win!=null||Q.b[m]<=0) return; Q.b[m]--; K.tone([350],.05); draw(); towersDone(); }
+  function towersDone(){ if(Q.b[0]!==Q.v[0]||Q.b[1]!==Q.v[1]) return;
+    // both towers are right: the monster on the taller one reaches up and gets the cookie
+    K.busy=true; var w=Q.v[0]>Q.v[1]?0:1; K.later(function(){ Q.win=w; draw(); K.tone([523,659,784,1047],.09); K.busy=false;
+      good(Q.v[w]+" &gt; "+Q.v[1-w],P.bigA(true,Q.v[w],Q.v[1-w])); },500); }
+
+  // ---------- fix the path ----------
+  var drag=null;
+  function cardDown(e,el){ var i=+el.getAttribute("data-cd"), cd=Q.cards[i]; if(!cd||cd.used||Q.hopping) return; var sr=$("stage").getBoundingClientRect(), z=W/sr.width;
+    drag={cd:cd,el:el,i:i}; el.classList.add("held"); try{ el.setPointerCapture(e.pointerId); }catch(x){} K.tone([500],.04); e.preventDefault(); }
+  function cardMove(e){ if(!drag) return; var sr=$("stage").getBoundingClientRect(), z=W/sr.width, x=(e.clientX-sr.left)*z, y=(e.clientY-sr.top)*z;
+    drag.cd.x=x; drag.cd.y=y; drag.el.style.transform="translate("+(x-G.cw/2)+"px,"+(y-G.cw*.4)+"px)"; }
+  function cardUp(){ if(!drag) return; var d=drag; drag=null; d.el.classList.remove("held"); var cd=d.cd;
+    // the blank stone it was let go over
+    var best=-1, bd=1e9; Q.blank.forEach(function(i){ if(Q.put[i]!=null) return; var x=stoneX(i), y=G.sy+(i%2?-G.sw*.16:0), dd=Math.hypot((cd.x||0)-x,(cd.y||0)-y); if(dd<bd){ bd=dd; best=i; } });
+    if(best<0||bd>G.sw*.75){ placeCards(); return; }
+    if(Q.seq[best]===cd.v){ cd.used=true; Q.put[best]=cd.v; Q.justSet=best; K.tone([523,659],.07); draw(); Q.justSet=null;
+      if(Q.blank.every(function(i){ return Q.put[i]!=null; })) return hopAcross(); return; }
+    // the wrong number: it splashes into the water and floats back to the others
+    Q.tries++; K.tone([300,160],.15); d.el.classList.add("sink"); K.tell(P.pathNo()); K.later(function(){ d.el.classList.remove("sink"); placeCards(); },700);
+  }
+  function placeCards(){ var left=Q.cards.filter(function(c){ return !c.used; }), k=0; Q.cards.forEach(function(cd,i){ if(cd.used) return; var el=document.querySelector('.card[data-cd="'+i+'"]'); if(!el) return;
+    var x=W/2+(k-(left.length-1)/2)*G.cw*1.35, y=H*.86; k++; cd.x=x; cd.y=y; el.style.transform="translate("+(x-G.cw/2)+"px,"+(y-G.cw*.4)+"px)"; }); }
+  function hopAcross(){ K.busy=true; Q.hopping=true; var me=Q;
+    (function next(){ if(Q!==me) return; if(Q.on>=Q.seq.length-1){ Q.anim="happy"; draw(); K.busy=false; return good(Q.seq.join(", "),P.pathYes()); }
+      Q.on++; var el=$("hopper"); if(el){ el.style.left=stoneX(Q.on)+"px"; el.style.top=(G.sy+(Q.on%2?-G.sw*.16:0)-G.sw*.12)+"px"; } K.tone([400+Q.on*60],.06); K.later(next,380); })(); }
 
   // ---------- the rocket ----------
   function pickStar(i,el){
@@ -333,11 +422,15 @@
     if(!Q||K.busy) return; var t=e.target;
     var c=t.closest?t.closest(".ck[data-c]"):null, p=t.closest?t.closest(".plate[data-p]"):null, m=t.closest?t.closest("[data-m]"):null, s=t.closest?t.closest(".star"):null;
     if(Q.k==="feed"&&c) return feedOne(+c.getAttribute("data-c"),c);
-    if(Q.k==="plate"&&Q.zero&&p) return pickPlate(+p.getAttribute("data-p"),p);
-    if((Q.k==="more"||Q.k==="bigger")&&m) return pickMon(+m.getAttribute("data-m"));
+    var jar=t.closest?t.closest("#jar"):null, crate=t.closest?t.closest(".crate"):null, blk=t.closest?t.closest(".blk"):null, card=t.closest?t.closest(".card"):null;
+    if(Q.k==="plate"){ if(jar) return plateAdd(); if(c) return plateTake(+c.getAttribute("data-c")); return; }
+    if(Q.k==="more"){ if(c) return moreTake(+c.getAttribute("data-c").split("-")[0]); if(p) return moreAdd(+p.getAttribute("data-p")); if(m) return moreAdd(+m.getAttribute("data-m")); return; }
+    if(Q.k==="bigger"){ if(crate) return addBlock(+crate.getAttribute("data-k")); if(blk) return takeBlock(+blk.getAttribute("data-t")); return; }
+    if(Q.k==="next"&&card) return cardDown(e,card);
     if(Q.k==="rocket"&&s) return pickStar(+s.getAttribute("data-s"),s);
   });
 
+  $("stage").addEventListener("pointermove",cardMove); $("stage").addEventListener("pointerup",cardUp); $("stage").addEventListener("pointercancel",cardUp);
   function good(eq,pr){
     K.hideAll(); if(pr) K.task('<span class="eqbig">'+eq+'</span>',pr[0],pr[1]); else K.task('<span class="eqbig">'+eq+'</span>');
     K.say([["Yum! You did it!","好吃！你做到了！"],["Yes!","对啦！"],["Super!","太棒了！"]][K.rnd(3)]);
@@ -345,7 +438,7 @@
     K.done(true,Q.tries);
   }
   function tutHand(){
-    var el=document.querySelector(Q.k==="feed"?".ck[data-c]":Q.k==="rocket"?".star":".mon"); if(!el) return; var r=el.getBoundingClientRect(), sr=$("stage").getBoundingClientRect(), z=W/sr.width;
+    var el=document.querySelector(Q.k==="feed"?".ck[data-c]":Q.k==="rocket"?".star":Q.k==="plate"?"#jar":Q.k==="bigger"?".crate":Q.k==="next"?".card":".plate"); if(!el) return; var r=el.getBoundingClientRect(), sr=$("stage").getBoundingClientRect(), z=W/sr.width;
     $("scene").insertAdjacentHTML("beforeend",'<div class="hand" id="hand" style="left:'+((r.left-sr.left)*z+r.width*z*.3)+'px;top:'+((r.top-sr.top)*z+r.height*z*.6)+'px">👆</div>');
   }
   window.__mon={q:function(){ return Q; },K:K};
