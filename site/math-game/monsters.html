@@ -490,7 +490,9 @@
     if(Q.v[0]===Q.v[1]){ K.tone([523,659,784],.08); K.later(function(){ Q.joy=true; draw(); K.busy=false; good(Q.v[0]+" = "+Q.v[1],P.same(Q.v[0])); },900); return; }
     Q.tries++; K.tone([300,250],.1,"square"); K.tell(P.notSame());
     // a moment to look, then back onto the plates
-    K.later(function(){ Q.rows=false; draw(); K.busy=false; },2600);
+    // (the rows stay until the voice has finished, then a moment more)
+    var me=Q; function back(){ if(Q!==me) return; if(K.talking()) return K.later(back,200); K.later(function(){ if(Q!==me) return; Q.rows=false; draw(); K.busy=false; },900); }
+    K.later(back,2600);
   }
 
   // ---------- the tower race ----------
