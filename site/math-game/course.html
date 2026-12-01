@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Obstacle Course</title>
+<meta name="theme-color" content="#2f9e5b">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Obstacle Course: the Kindergarten review. Help the bunny across six obstacles: hop on the stepping stones in counting order, fill the brick wall with two bricks that make ten, find the key that fits the shape lock, count the apples in the zip-line basket, and pick a rope long enough to swing across.">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.gnd{position:absolute;z-index:1;bottom:0;background:linear-gradient(180deg,#7bc35a 0 12px,#6aa84d 12px 18px,#c9a06e 18px)}
+.pond{position:absolute;z-index:1;bottom:0;background:linear-gradient(180deg,#6fcdf5,#2f86c4);overflow:hidden}
+.pond::before{content:"";position:absolute;left:-60px;right:-60px;top:0;height:12px;background:radial-gradient(circle at 15px 0,transparent 11px,#a5e2fa 12px) 0 0/30px 12px;animation:wave 2.4s linear infinite}
+@keyframes wave{to{transform:translateX(30px)}}
+.run{position:absolute;left:0;top:0;z-index:8;pointer-events:none;will-change:transform}
+.run svg{display:block;width:100%;height:100%;overflow:visible}
+.run.flip svg{transform:scaleX(-1)}
+.stone{position:absolute;z-index:3;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse at 40% 35%,#c9ced8,#8e96a5);border:4px solid #4d5563;box-shadow:0 5px 0 rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;font:700 var(--f) Fredoka,sans-serif;color:#2b2a3f;cursor:pointer;touch-action:manipulation;transition:transform .5s,opacity .5s}
+.stone::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+.stone.sink{transform:translate(-50%,10%) scale(.7);opacity:0;pointer-events:none}
+.stone.used{cursor:default}
+.splash{position:absolute;z-index:9;pointer-events:none;width:12px;height:12px;border-radius:50%;background:#bfeaff;border:2px solid #fff;animation:spl .8s ease-out forwards}
+@keyframes spl{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
+.sign{position:absolute;z-index:4;transform:translate(-50%,-100%);background:#fff;border:4px solid #2f9e5b;border-radius:14px;font:700 1.8rem/1 Fredoka,sans-serif;color:#2f9e5b;padding:5px 12px 3px;pointer-events:none;white-space:nowrap}
+.wall{position:absolute;z-index:3;pointer-events:none}
+.slot{position:absolute;z-index:3;border-radius:6px;background:#5a3a2a;box-shadow:inset 0 4px 8px rgba(0,0,0,.5)}
+.brick{position:absolute;left:0;top:0;z-index:5;border-radius:6px;background:linear-gradient(180deg,#e2734a,#c4532c);border:3px solid #7a2f14;display:flex;align-items:center;justify-content:center;font:700 var(--f) Fredoka,sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.3);cursor:grab;touch-action:none;will-change:transform}
+.brick::after{content:"";position:absolute;inset:-8px}
+.brick.held{z-index:9;cursor:grabbing;filter:drop-shadow(0 8px 6px rgba(0,0,0,.25))}.brick.fixed{cursor:default}
+.wall.glow{filter:drop-shadow(0 0 10px #ffd84a)}
+.gate{position:absolute;z-index:3;pointer-events:none}
+.door{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(90deg,#8a5a3c 0 14px,#7a4a2e 14px 16px);border:4px solid #4a2e1a;transition:transform .8s ease-in-out}
+.door.l{left:0;transform-origin:0 50%}.door.r{right:0;transform-origin:100% 50%}
+.gate.open .door.l{transform:perspective(500px) rotateY(75deg)}.gate.open .door.r{transform:perspective(500px) rotateY(-75deg)}
+.lock{position:absolute;z-index:4;left:50%;transform:translate(-50%,-50%);background:#ffd84a;border:4px solid #a07a00;border-radius:16px;display:flex;align-items:center;justify-content:center;font:700 2rem Fredoka,sans-serif;color:#a07a00}
+.lock svg{width:72%;height:72%;display:block}
+.key{position:absolute;left:0;top:0;z-index:5;cursor:grab;touch-action:none;will-change:transform;background:#fff;border-radius:16px;border:3px solid #d8dbe3;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.key svg{display:block;width:100%;height:100%}
+.key::after{content:"";position:absolute;inset:-8px}
+.key.held{z-index:9;cursor:grabbing;filter:drop-shadow(0 8px 6px rgba(0,0,0,.25))}
+.zip{position:absolute;z-index:2;left:0;top:0;pointer-events:none}
+.bask{position:absolute;left:0;top:0;z-index:6;pointer-events:none;will-change:transform}
+.bask svg{display:block;width:100%;height:100%;overflow:visible}
+.ap.inb{z-index:7}
+.ap{position:absolute;z-index:7;transform:translate(-50%,-50%);line-height:1;pointer-events:none}
+.bird{position:absolute;z-index:9;transform:translate(-50%,-50%);font-size:2.2rem;line-height:1;pointer-events:none}
+.tree{position:absolute;z-index:2;pointer-events:none}
+.rope{position:absolute;left:0;top:0;z-index:4;cursor:pointer;touch-action:manipulation}
+.rope svg{display:block;overflow:visible}
+.hand{position:absolute;font-size:2.3rem;z-index:11;pointer-events:none;animation:tap 1s ease-in-out infinite}@keyframes tap{50%{transform:translateY(10px)}}
+.flag{position:absolute;z-index:3;font-size:2.2rem;line-height:1;transform:translate(-30%,-100%);pointer-events:none}
+</style>
+</head><body>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261220a"></script><script src="g1kit.js?v=20261217a"></script><script src="critters.js?v=20261130a"></script><script src="voice/obstacle-course.js?v=1"></script>
+<script>
+(function(){
+  "use strict";
+  // Obstacle Course (Kindergarten, Unit 8: the year's review). 6 obstacles a level, 5 right opens the next.
+  // The bunny runs the course: a different obstacle each round (never the same twice in a row), each one a unit of the year:
+  //   stones  each column of the pond has two stepping stones: hop on the next number (count on, back from ten, by tens)
+  //   wall    two bricks fill the gap in the wall when they make 10 (5 on level 1); on levels 4 and 5 one brick is already in
+  //   gate    the key whose shape fits the lock opens the gate; from level 3 the lock is covered and only a riddle is told
+  //   zip     apples fall into the zip-line basket, or a bird takes some: how many now? Then the bunny zips across
+  //   rope    pick a rope long enough to swing across; the ropes hang from a slanting branch, so the lowest end is not always the longest rope
+  // One language at a time; every sentence it says is in P (voice_games.py records them).
+  var $=function(id){ return document.getElementById(id); };
+  var Q=null, W=0, H=0, G={}, last="";
+  var ONES=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
+  var TENS=["","ten","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"], ZD=["零","一","二","三","四","五","六","七","八","九","十"];
+  function WD(n){ if(n<20) return ONES[n]; if(n===100) return "one hundred"; return TENS[Math.floor(n/10)]+(n%10?"-"+ONES[n%10]:""); }
+  function ZH(n){ if(n<=10) return ZD[n]; if(n===100) return "一百"; var t=Math.floor(n/10), u=n%10; return (t===1?"":ZD[t])+"十"+(u?ZD[u]:""); }
+  function ZM(n){ return n===2?"两":ZH(n); }   // before a measure word: 两个
+  function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+  var K=G1Kit({
+    id:"obstacle-course", store:"obstacleCourse.v1", title:["🏃 Obstacle Course","🏃 闯关障碍赛"], name:"Obstacle Course", sub:["Kindergarten Review","K 班总复习"], lang:true,
+    score:["Obstacles","关卡"], goal:6, need:5, pause:2000,
+    colors:{bg:"#effaf1",line:"#cdebd5",accent:"#2f9e5b",stage:"linear-gradient(180deg,#cdeeff,#e6f6ff)"},
+    how:['<div>🔊 Listen! Tap the speaker to hear it again.</div><div>🏃 Help the bunny across every obstacle:</div><div>🪨 hop on the next number, 🧱 make ten, 🔑 find the key that fits, 🧺 count the apples, 🪢 pick a rope long enough.</div>',
+         '<div>🔊 听一听，点 🔊 可以再听一遍。</div><div>🏃 帮小兔闯过每一关：</div><div>🪨 跳到下一个数，🧱 凑十，🔑 找到对的钥匙，🧺 数苹果，🪢 选一根够长的绳子。</div>'],
+    shop:[{id:"medal",e:"🏅",p:5,x:"4%",y:"2%"},{id:"gold",e:"🥇",p:8,x:"92%",y:"2%"},{id:"shirt",e:"🎽",p:12,x:"78%",y:"2%"},{id:"flag",e:"🚩",p:16,x:"60%",y:"2%"},{id:"golf",e:"⛳",p:22,x:"42%",y:"2%"},{id:"ribbon",e:"🎖️",p:28,x:"86%",y:"90%"},{id:"cup",e:"🏆",p:36,x:"24%",y:"2%"},{id:"crown",e:"👑",p:45,x:"8%",y:"90%"}],
+    shopName:["Sports shop","运动商店"], welcome:["🏃 On your marks!","🏃 各就各位！"], hello:["Ready, set, go!","预备，跑！"],
+    round:round, resize:function(){ if(Q&&!Q.anim){ layout(); draw(); } }
+  });
+
+  // ---------- everything the game says aloud, [English, Chinese] ----------
+  var SHAPE={circle:{en:"circle",zh:"圆形"},square:{en:"square",zh:"正方形"},triangle:{en:"triangle",zh:"三角形"},rectangle:{en:"rectangle",zh:"长方形"},hexagon:{en:"hexagon",zh:"六边形"}};
+  var P={
+    stones1:function(a){ return ["Hop across! Count on from "+WD(a)+".","跳过去！从"+ZH(a)+"接着往下数。"]; },
+    stonesBack:function(a){ return ["Hop across! Count back from "+WD(a)+".","跳过去！从"+ZH(a)+"倒着数。"]; },
+    stones10:function(a){ return ["Hop across! Count by tens from "+WD(a)+".","跳过去！从"+ZH(a)+"开始，十个十个地数。"]; },
+    splash:function(){ return ["Splash! That is not the next number.","扑通！这不是下一个数。"]; },
+    across:function(){ return ["Across the pond!","过河啦！"]; },
+    wall:function(t){ return ["Fill the gap! Two bricks that make "+WD(t)+".","把缺口补上！两块砖合起来是"+ZH(t)+"。"]; },
+    wallOne:function(a,t){ return ["One brick is "+WD(a)+". Which brick makes "+WD(t)+"?","一块砖是"+ZH(a)+"。哪块砖和它合起来是"+ZH(t)+"？"]; },
+    wallYes:function(a,b,t){ return [cap(WD(a))+" and "+WD(b)+" make "+WD(t)+"! Up and over!",ZH(a)+"和"+ZH(b)+"合起来是"+ZH(t)+"！爬过去啦！"]; },
+    wallNo:function(n,t){ return ["Those make "+WD(n)+", not "+WD(t)+".","合起来是"+ZH(n)+"，不是"+ZH(t)+"。"]; },
+    gate:function(){ return ["Which key fits the lock?","哪把钥匙能插进锁里？"]; },
+    riddle:function(s){ return {triangle:["The key has three sides and three corners.","钥匙有三条边、三个角。"],square:["The key has four sides, all the same.","钥匙有四条边，四条边一样长。"],
+      rectangle:["The key has four sides: two long and two short.","钥匙有四条边：两条长，两条短。"],hexagon:["The key has six sides and six corners.","钥匙有六条边、六个角。"],circle:["The key is round. It has no corners.","钥匙是圆的，没有角。"]}[s]; },
+    gateNo:function(){ return ["That key does not fit. Look at the sides and corners.","这把钥匙插不进去。看看边和角。"]; },
+    gateYes:function(s){ return ["A "+SHAPE[s].en+"! The gate opens.","是"+SHAPE[s].zh+"！门开了。"]; },
+    zipAdd:function(a,b){ return [cap(WD(a))+(a===1?" apple":" apples")+" in the basket. "+cap(WD(b))+" more "+(b===1?"falls":"fall")+" in. How many now?","篮子里有"+ZM(a)+"个苹果，又掉进来"+ZM(b)+"个。现在有几个？"]; },
+    zipSub:function(a,b){ return [cap(WD(a))+" apples in the basket. A bird takes "+WD(b)+". How many now?","篮子里有"+ZM(a)+"个苹果，小鸟叼走了"+ZM(b)+"个。现在有几个？"]; },
+    zipYesAdd:function(a,b){ return [cap(WD(a))+" and "+WD(b)+" make "+WD(a+b)+"! Zip!",ZH(a)+"加"+ZH(b)+"等于"+ZH(a+b)+"！滑过去啦！"]; },
+    zipYesSub:function(a,b){ return [cap(WD(a))+" take away "+WD(b)+" is "+WD(a-b)+"! Zip!",ZH(a)+"减"+ZH(b)+"等于"+ZH(a-b)+"！滑过去啦！"]; },
+    zipNo:function(){ return ["Count the apples in the basket.","数一数篮子里的苹果。"]; },
+    rope:function(){ return ["Which rope is long enough to swing across?","哪根绳子够长，能荡过去？"]; },
+    ropeShort:function(){ return ["Too short! Find a longer rope.","太短啦！找一根更长的绳子。"]; },
+    ropeYes:function(){ return ["Wheee! That rope was long enough!","呜——这根绳子够长！"]; }
+  };
+  var MOOD={across:"happy",wallYes:"happy",gateYes:"happy",zipYesAdd:"happy",zipYesSub:"happy",ropeYes:"happy",splash:"kind",wallNo:"kind",gateNo:"kind",zipNo:"kind",ropeShort:"kind"};
+  Object.keys(P).forEach(function(k){ var f=P[k]; P[k]=function(){ var r=f.apply(null,arguments); r[2]=MOOD[k]||"say"; return r; }; });
+  K.phrases(function(){
+    var o=[P.splash(),P.across(),P.gate(),P.gateNo(),P.zipNo(),P.rope(),P.ropeShort(),P.ropeYes()], a, b;
+    for(a=0;a<=95;a++) o.push(P.stones1(a)); for(a=10;a<=10;a++) o.push(P.stonesBack(a)); for(a=10;a<=60;a+=10) o.push(P.stones10(a));
+    [5,10].forEach(function(t){ o.push(P.wall(t)); for(a=1;a<t;a++) o.push(P.wallYes(a,t-a,t),P.wallOne(a,t)); for(a=2;a<=18;a++) if(a!==t&&(t===10||a<=8)) o.push(P.wallNo(a,t)); });
+    Object.keys(SHAPE).forEach(function(s){ o.push(P.riddle(s),P.gateYes(s)); });
+    for(a=1;a<=9;a++) for(b=1;a+b<=10;b++) o.push(P.zipAdd(a,b),P.zipYesAdd(a,b));
+    for(a=2;a<=10;a++) for(b=1;b<a;b++) o.push(P.zipSub(a,b),P.zipYesSub(a,b));
+    return o;
+  });
+  function say2(task,pr,bub,wait){ K.task([task,pr[1]],pr[0],pr[1],wait); if(bub) K.say(bub); }
+
+  // ---------- pictures ----------
+  function shapeSvg(s,fill,stroke){ fill=fill||"#4aa3ff"; stroke=stroke||"#1f5fa8"; var a=' fill="'+fill+'" stroke="'+stroke+'" stroke-width="6" stroke-linejoin="round"';
+    var p={circle:'<circle cx="50" cy="50" r="40"'+a+'/>',square:'<rect x="14" y="14" width="72" height="72" rx="3"'+a+'/>',triangle:'<path d="M50 10L92 86H8Z"'+a+'/>',
+      rectangle:'<rect x="6" y="28" width="88" height="44" rx="3"'+a+'/>',hexagon:'<path d="M28 12H72L94 50L72 88H28L6 50Z"'+a+'/>'}[s];
+    return '<svg viewBox="0 0 100 100" aria-hidden="true">'+p+'</svg>'; }
+  function basketSvg(){ return '<svg viewBox="0 0 100 70" aria-hidden="true"><path d="M50 -60V2M30 2L50 -14L70 2" fill="none" stroke="#5a3a1a" stroke-width="3"/><path d="M4 8H96L84 66H16Z" fill="#c98a4b" stroke="#7a4a1e" stroke-width="4" stroke-linejoin="round"/><path d="M8 24H92M12 40H88M14 54H86" stroke="#7a4a1e" stroke-width="3"/><path d="M30 8V66M50 8V66M70 8V66" stroke="#a86c35" stroke-width="3"/></svg>'; }
+
+  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.top=Math.max(76,H*.17); G.R=Math.min(W*.13,(H-G.top)*.2,86); G.gy=G.top+(H-G.top)*.62; }
+  function layout(){ geom(); if(LAY[Q.k]) LAY[Q.k](); }
+  var LAY={}, DRAW={};
+  function draw(){ var h='<div class="bg" style="background:linear-gradient(180deg,#cdeeff,#e6f6ff)"></div>'; h+=DRAW[Q.k](); h+='<div class="run'+(Q.flip?" flip":"")+'" id="run" style="width:'+G.R+'px;height:'+G.R*.75+'px">'+Critters.svg("bunny")+'</div>'; $("scene").innerHTML=h; putRunner(); if(Q.after) Q.after(); }
+  function putRunner(){ var r=$("run"); if(r) r.style.transform="translate("+(Q.rx-G.R/2)+"px,"+(Q.ry-G.R*.75)+"px) rotate("+(Q.ra||0)+"rad)"; }
+  // a little animation over ms: f(t) with t from 0 to 1
+  function anim(ms,f,done){ var t0=0; Q.anim=true; var me=Q; requestAnimationFrame(function fr(now){ if(Q!==me) return; if(!t0) t0=now; var t=Math.min(1,(now-t0)/ms); f(t); if(t<1) requestAnimationFrame(fr); else { Q.anim=false; if(done) done(); } }); }
+  // the bunny hops to (x, y) in an arc
+  function hop(x,y,ms,hgt,done){ var x0=Q.rx, y0=Q.ry; K.tone([520,780],.05); anim(ms,function(t){ Q.rx=x0+(x-x0)*t; Q.ry=y0+(y-y0)*t-Math.sin(Math.PI*t)*hgt; putRunner(); },done); }
+  function runOff(done){ var x0=Q.rx; anim(700,function(t){ Q.rx=x0+(W+G.R-x0)*t; Q.ry=Q.ry; putRunner(); },done); }
+  function toStage(e){ var sr=$("stage").getBoundingClientRect(), z=W/sr.width; return [(e.clientX-sr.left)*z,(e.clientY-sr.top)*z]; }
+  function noHand(){ var h=$("hand"); if(h) h.remove(); }
+  function hand(el){ if(!el) return; var r=el.getBoundingClientRect(), sr=$("stage").getBoundingClientRect(), z=W/sr.width;
+    $("scene").insertAdjacentHTML("beforeend",'<div class="hand" id="hand" style="left:'+((r.left-sr.left+r.width*.4)*z)+'px;top:'+((r.top-sr.top+r.height*.6)*z)+'px">👆</div>'); }
+  function splashAt(x,y){ var h=""; for(var i=0;i<9;i++) h+='<div class="splash" style="left:'+x+'px;top:'+y+'px;--dx:'+((Math.random()-.5)*90)+'px;--dy:'+(-30-Math.random()*70)+'px"></div>'; $("scene").insertAdjacentHTML("beforeend",h); }
+
+  // ---------- a round ----------
+  function round(){
+    var L=K.L, tut=K.D.tut&&K.D.n===1, games=["stones","wall","gate","zip","rope"];
+    var pick=games.filter(function(g){ return g!==last; });
+    var g=tut?"stones":pick[K.rnd(pick.length)]; if(window.__courseOnly) g=window.__courseOnly; last=g;
+    Q={k:g,tries:0,rx:0,ry:0,ra:0}; geom(); START[g](L,tut);
+  }
+  var START={};
+  function good(eq,pr){ K.hideAll(); K.task('<span class="eqbig">'+eq+'</span>',pr[0],pr[1],true); K.say([["You did it!","你做到了！"],["Yes!","对啦！"],["Super!","真厉害！"]][K.rnd(3)]); K.done(true,Q.tries); }
+  function reveal(eq,pr){ K.hideAll(); K.task('<span class="eqbig">'+eq+'</span>',pr[0],pr[1]); K.later(function(){ K.done(false); },2600); }
+
+  // ---------- 1. stepping stones ----------
+  START.stones=function(L,tut){
+    var s=1, a;
+    if(L===1||tut) a=K.rnd(6); else if(L===2) a=9+K.rnd(7); else if(L===3){ s=-1; a=10; } else if(L===4){ s=10; a=10*(1+K.rnd(5)); } else { if(Math.random()<.4){ s=10; a=10*(1+K.rnd(5)); } else a=20+K.rnd(76); }
+    var cols=[]; for(var c=1;c<=4;c++){ var r=a+c*s, d;
+      // the other stone: a number that is easy to take for the next one
+      var cand=s===10?[r+1,r-1,r+10]:s===-1?[r-1,r+2]:[r+1,r+2,(r%10)*10+Math.floor(r/10)];
+      cand=cand.filter(function(v){ return v>=0&&v<=100&&v!==r&&v!==r-s; }); d=cand[K.rnd(cand.length)];
+      cols.push({r:r,d:d,up:Math.random()<.5,done:false}); }
+    Q.a=a; Q.s=s; Q.cols=cols; Q.at=0; layout(); Q.rx=G.x0-G.R*.6; Q.ry=G.gy; draw();
+    say2('<b>'+a+'</b> → ?',s===10?P.stones10(a):s===-1?P.stonesBack(a):P.stones1(a),["Hop, hop!","跳，跳！"]);
+    if(tut) K.later(function(){ hand(document.querySelector('.stone[data-c="0"][data-w="r"]')); },800);
+  };
+  LAY.stones=function(){ G.x0=W*.24; G.x1=W*.84; G.cw=(G.x1-G.x0)/4; G.st=Math.min(G.cw*.82,G.R*1.1,96); G.lu=G.gy-G.st*.45; G.ld=G.gy+G.st*.75; };
+  DRAW.stones=function(){ var h='<div class="pond" style="left:'+G.x0+'px;width:'+(G.x1-G.x0)+'px;top:'+(G.gy-6)+'px"></div><div class="gnd" style="left:0;width:'+G.x0+'px;top:'+G.gy+'px"></div><div class="gnd" style="left:'+G.x1+'px;right:0;top:'+G.gy+'px"></div>';
+    h+='<div class="sign" style="left:'+(G.x0*.45)+'px;top:'+(G.gy-G.R*.9)+'px">'+Q.a+'</div><div class="flag" style="left:'+(G.x1+(W-G.x1)*.6)+'px;top:'+G.gy+'px">🏁</div>';
+    Q.cols.forEach(function(c,i){ var x=G.x0+(i+.5)*G.cw;
+      [["r",c.r,c.up],["d",c.d,!c.up]].forEach(function(st){ if(st[0]==="d"&&c.sunk) return; if(st[0]==="r"&&false) return;
+        h+='<div class="stone'+(c.done&&st[0]==="r"?" used":"")+'" data-c="'+i+'" data-w="'+st[0]+'" style="left:'+x+'px;top:'+(st[2]?G.lu:G.ld)+'px;width:'+G.st+'px;height:'+G.st*.62+'px;--f:'+G.st*.34+'px">'+st[1]+'</div>'; }); });
+    return h; };
+  function tapStone(el){
+    if(K.busy||Q.anim) return; var i=+el.getAttribute("data-c"), w=el.getAttribute("data-w"); if(i!==Q.at) return; noHand(); var c=Q.cols[i];
+    if(w==="d"){ Q.tries++; c.sunk=true; el.classList.add("sink"); K.tone([300,160],.15); splashAt(parseFloat(el.style.left),parseFloat(el.style.top)); K.tell(P.splash());
+      if(Q.tries>=3&&!Q.revealed){ Q.revealed=true; } return; }
+    c.done=true; el.classList.add("used"); var x=parseFloat(el.style.left), y=parseFloat(el.style.top)-G.st*.18;
+    hop(x,y,420,G.R*.6,function(){ Q.at++;
+      if(Q.at>=Q.cols.length){ hop(G.x1+G.R*.7,G.gy,480,G.R*.6,function(){ var seq=[Q.a].concat(Q.cols.map(function(c){ return c.r; })).join(", "); good(seq,P.across()); runOff(); }); } });
+  }
+
+  // ---------- 2. the brick wall ----------
+  START.wall=function(L){
+    var t=L===1?5:10, one=L>=4, i;
+    var a=1+K.rnd(t-1), b=t-a, pile=[b];
+    if(!one) pile.push(a);
+    while(pile.length<(t===5?4:6)){ var v=1+K.rnd(9); if(v<t&&pile.indexOf(v)<0) pile.push(v); }
+    for(i=pile.length-1;i>0;i--){ var j=K.rnd(i+1), x=pile[i]; pile[i]=pile[j]; pile[j]=x; }
+    Q.t=t; Q.fix=one?a:null; Q.br=pile.map(function(v){ return {v:v,at:"pile",x:0,y:0}; }); if(one) Q.br.push({v:a,at:"s0",fixed:true,x:0,y:0});
+    layout(); Q.rx=W*.14; Q.ry=G.gy; draw();
+    if(one) say2('<b>'+a+'</b> + ? = '+t,P.wallOne(a,t),["Fill the gap!","补上缺口！"]); else say2('? + ? = <b>'+t+'</b>',P.wall(t),["Fill the gap!","补上缺口！"]);
+  };
+  LAY.wall=function(){ G.bw=Math.min(W*.13,G.R*1.15,100); G.bh=G.bw*.5; G.wx=W*.55; G.wy=G.gy; G.rows=4; G.gapRow=1;
+    G.slot=[[G.wx-G.bw*.52,G.gy-G.bh*(G.rows-G.gapRow-.5)],[G.wx+G.bw*.52,G.gy-G.bh*(G.rows-G.gapRow-.5)]];
+    G.pileY=G.gy+(H-G.gy)*.5; };
+  DRAW.wall=function(){ var h='<div class="gnd" style="left:0;right:0;top:'+G.gy+'px"></div>', bw=G.bw, bh=G.bh, r, c;
+    h+='<svg class="wall'+(Q.won?" glow":"")+'" width="'+W+'" height="'+H+'">';
+    for(r=0;r<G.rows;r++){ var off=(r%2)*bw*.5, y=G.gy-(r+1)*bh;
+      for(c=-2;c<=2;c++){ var x=G.wx+c*bw-bw/2+off-bw*.25; if(r===G.rows-1-G.gapRow&&(x+bw/2>G.wx-bw*1.04&&x+bw/2<G.wx+bw*1.04)) continue;
+        if(x<G.wx-bw*2.3||x+bw>G.wx+bw*2.3) continue;
+        h+='<rect x="'+(x+1.5)+'" y="'+(y+1.5)+'" width="'+(bw-3)+'" height="'+(bh-3)+'" rx="5" fill="#b9b2a6" stroke="#6b6258" stroke-width="3"/>'; } }
+    h+='</svg>';
+    G.slot.forEach(function(s){ h+='<div class="slot" style="left:'+(s[0]-bw/2)+'px;top:'+(s[1]-bh/2)+'px;width:'+bw+'px;height:'+bh+'px"></div>'; });
+    h+='<div class="flag" style="left:'+(W*.9)+'px;top:'+G.gy+'px">🏁</div>';
+    Q.br.forEach(function(b,i){ h+='<div class="brick'+(b.fixed?" fixed":"")+'" data-b="'+i+'" style="width:'+bw+'px;height:'+bh+'px;--f:'+bh*.62+'px">'+b.v+'</div>'; });
+    Q.after=placeBricks; return h; };
+  function placeBricks(){ var n=Q.br.filter(function(b){ return !b.fixed; }).length, k=0;
+    Q.br.forEach(function(b,i){ if(b.at==="pile"){ var j=Q.br.filter(function(x){ return !x.fixed; }).indexOf(b); b.x=W/2+(j-(n-1)/2)*Math.min(G.bw*1.2,W*.94/n); b.y=G.pileY; }
+      else if(b.at==="s0"||b.at==="s1"){ var s=G.slot[b.at==="s0"?0:1]; b.x=s[0]; b.y=s[1]; }
+      var el=document.querySelector('.brick[data-b="'+i+'"]'); if(el) el.style.transform="translate("+(b.x-G.bw/2)+"px,"+(b.y-G.bh/2)+"px)"; }); }
+  function brickDrop(b){
+    var d0=Math.hypot(b.x-G.slot[0][0],b.y-G.slot[0][1]), d1=Math.hypot(b.x-G.slot[1][0],b.y-G.slot[1][1]), near=d0<d1?"s0":"s1";
+    if(Math.min(d0,d1)>G.bw*1.2||Q.br.some(function(x){ return x!==b&&x.at===near; })){ b.at="pile"; placeBricks(); return; }
+    b.at=near; K.tone([180],.06,"square"); placeBricks();
+    var a=Q.br.filter(function(x){ return x.at==="s0"; })[0], c=Q.br.filter(function(x){ return x.at==="s1"; })[0]; if(!a||!c) return;
+    if(a.v+c.v===Q.t){ Q.won=true; K.busy=true; K.tone([523,659,784],.08); draw(); K.busy=false;
+      var pr=P.wallYes(a.v,c.v,Q.t); good(a.v+" + "+c.v+" = "+Q.t,pr);
+      var top=G.gy-G.bh*G.rows; hop(G.wx-G.bw*.3,top,600,G.R*.9,function(){ hop(W*.82,G.gy,600,G.R*.6,function(){ runOff(); }); }); return; }
+    Q.tries++; K.tone([200,150],.12,"sawtooth"); K.tell(P.wallNo(a.v+c.v,Q.t));
+    K.later(function(){ [a,c].forEach(function(x){ if(!x.fixed) x.at="pile"; }); placeBricks(); },700);
+  }
+
+  // ---------- 3. the shape gate ----------
+  START.gate=function(L){
+    var all=L===1?["circle","square","triangle","rectangle"]:["circle","square","triangle","rectangle","hexagon"], right=all[K.rnd(all.length)];
+    var keys=[right]; while(keys.length<4){ var s=all[K.rnd(all.length)]; if(keys.indexOf(s)<0) keys.push(s); }
+    for(var i=keys.length-1;i>0;i--){ var j=K.rnd(i+1), x=keys[i]; keys[i]=keys[j]; keys[j]=x; }
+    Q.shape=right; Q.riddle=L>=3; Q.keys=keys.map(function(s){ return {s:s,at:"tray",x:0,y:0}; }); Q.open=false;
+    layout(); Q.rx=W*.14; Q.ry=G.gy; draw();
+    if(Q.riddle) say2('A riddle! 🔑',P.riddle(right),["Which key?","哪把钥匙？"]); else say2('Which key fits? 🔑',P.gate(),["Which key?","哪把钥匙？"]);
+  };
+  LAY.gate=function(){ G.gw=Math.min(W*.34,G.R*2.4,230); G.gh=Math.min(G.gw*1.1,G.gy-G.top-10); G.gx=W*.56; G.ls=Math.min(G.gw*.42,96); G.ly=G.gy-G.gh*.55; G.ks=Math.min(W*.18,G.ls*1.05,90); G.trayY=G.gy+(H-G.gy)*.5; };
+  DRAW.gate=function(){ var h='<div class="gnd" style="left:0;right:0;top:'+G.gy+'px"></div>';
+    h+='<div class="gate'+(Q.open?" open":"")+'" style="left:'+(G.gx-G.gw/2)+'px;top:'+(G.gy-G.gh)+'px;width:'+G.gw+'px;height:'+G.gh+'px"><div class="door l"></div><div class="door r"></div></div>';
+    if(!Q.open) h+='<div class="lock" style="left:'+G.gx+'px;top:'+G.ly+'px;width:'+G.ls+'px;height:'+G.ls+'px">'+(Q.riddle?"?":shapeSvg(Q.shape,"#3a2a00","#3a2a00"))+'</div>';
+    h+='<div class="flag" style="left:'+(W*.9)+'px;top:'+G.gy+'px">🏁</div>';
+    Q.keys.forEach(function(k,i){ h+='<div class="key" data-k="'+i+'" style="width:'+G.ks+'px;height:'+G.ks+'px">'+shapeSvg(k.s)+'</div>'; });
+    Q.after=placeKeys; return h; };
+  function placeKeys(){ var n=Q.keys.length; Q.keys.forEach(function(k,i){ if(k.at==="tray"){ k.x=W/2+(i-(n-1)/2)*Math.min(G.ks*1.3,W*.94/n); k.y=G.trayY; } else if(k.at==="lock"){ k.x=G.gx; k.y=G.ly; }
+    var el=document.querySelector('.key[data-k="'+i+'"]'); if(el){ el.style.transform="translate("+(k.x-G.ks/2)+"px,"+(k.y-G.ks/2)+"px)"; el.style.display=k.at==="gone"?"none":""; } }); }
+  function keyDrop(k){
+    if(Math.hypot(k.x-G.gx,k.y-G.ly)>G.ls*1.1){ k.at="tray"; placeKeys(); return; }
+    if(k.s===Q.shape){ k.at="lock"; placeKeys(); K.tone([392,523,659],.08); var el=document.querySelector('.key[data-k="'+Q.keys.indexOf(k)+'"]');
+      K.busy=true; K.later(function(){ k.at="gone"; Q.open=true; draw(); K.busy=false; good("🔑 "+shapeSvg(k.s).replace("<svg ","<svg style=\"width:1.4em;height:1.4em;vertical-align:middle\" "),P.gateYes(k.s)); K.later(function(){ hop(G.gx,G.gy,500,G.R*.3,function(){ runOff(); }); },500); },450); return; }
+    Q.tries++; k.at="tray"; K.tone([200,150],.12,"sawtooth"); placeKeys(); K.tell(P.gateNo());
+  }
+
+  // ---------- 4. the zip-line basket ----------
+  START.zip=function(L){
+    var add=L<=2||(L>=4&&Math.random()<.5), a, b;
+    if(L===1){ a=1+K.rnd(3); b=1+K.rnd(5-a); } else if(add){ a=1+K.rnd(7); b=1+K.rnd(Math.min(9,10-a)); if(a+b>10) b=10-a; } else { a=3+K.rnd(8); if(a>10) a=10; b=1+K.rnd(a-1); }
+    Q.add=add; Q.a=a; Q.b=b; Q.n=a; Q.ans=add?a+b:a-b; Q.apples=[]; for(var i=0;i<a;i++) Q.apples.push(1);
+    layout(); Q.rx=G.zx0; Q.ry=G.gy; Q.bx=G.zx0; Q.by=G.zy0; draw();
+    var pr=add?P.zipAdd(a,b):P.zipSub(a,b); say2(add?'🍎 '+a+' + '+b+' = ?':'🍎 '+a+' − '+b+' = ?',pr,null);
+    K.later(function(){ story(); },1600);
+  };
+  LAY.zip=function(){ G.zx0=W*.16; G.zx1=W*.86; G.zy0=G.top+G.R*1.1; G.zy1=G.gy-G.R*1.9; G.bw=Math.min(W*.28,G.R*1.8,170); G.bh=G.bw*.7; G.as=G.bw*.18; G.cx=W*.5; };
+  DRAW.zip=function(){ var h='<div class="gnd" style="left:0;width:'+W*.3+'px;top:'+G.gy+'px"></div><div class="pond" style="left:'+W*.3+'px;width:'+W*.42+'px;top:'+(G.gy+6)+'px"></div><div class="gnd" style="left:'+W*.72+'px;right:0;top:'+G.gy+'px"></div>';
+    h+='<svg class="zip" width="'+W+'" height="'+H+'"><path d="M'+(G.zx0-G.bw*.2)+' '+(G.zy0-G.bh*1.6)+'L'+(G.zx1+G.bw*.2)+' '+(G.zy1-G.bh*1.6)+'" stroke="#5a3a1a" stroke-width="4"/><path d="M'+(G.zx0-G.bw*.25)+' '+(G.zy0-G.bh*1.6)+'V'+G.gy+'M'+(G.zx1+G.bw*.25)+' '+(G.zy1-G.bh*1.6)+'V'+G.gy+'" stroke="#7a4a1e" stroke-width="8"/></svg>';
+    h+='<div class="flag" style="left:'+(W*.92)+'px;top:'+G.gy+'px">🏁</div>';
+    h+='<div class="bask" id="bask" style="width:'+G.bw+'px;height:'+G.bh+'px"></div>';
+    Q.after=placeBasket; return h; };
+  function placeBasket(){ var b=$("bask"); if(b){ b.innerHTML=basketSvg(); b.style.transform="translate("+(Q.bx-G.bw/2)+"px,"+(Q.by-G.bh*.55)+"px)"; }
+    [].forEach.call(document.querySelectorAll(".ap.inb"),function(e){ e.remove(); }); var h="";
+    for(var i=0;i<Q.n;i++){ var p=appleXY(i,Q.n); h+='<div class="ap inb" style="left:'+p[0]+'px;top:'+p[1]+'px;font-size:'+G.as+'px">🍎</div>'; }
+    $("scene").insertAdjacentHTML("beforeend",h); }
+  // where the i-th of n apples sits: piled on the basket in rows of up to five, each row centred, all in plain sight to count
+  function appleXY(i,n){ var r=Math.floor(i/5), inRow=Math.min(5,n-r*5); return [Q.bx+((i%5)-(inRow-1)/2)*G.as*1.15, Q.by-G.bh*.44-G.as*.38-r*G.as*.9]; }
+  // the story plays: apples fall in one by one, or the bird takes them one by one
+  function story(){ if(Q.k!=="zip") return; var me=Q, k=0;
+    (function one(){ if(Q!==me) return; if(k>=Q.b){ return ask(); } k++;
+      if(Q.add){ var y0=G.top-20, pn=appleXY(Q.n,Q.n+1), x=pn[0], y1=pn[1]; $("scene").insertAdjacentHTML("beforeend",'<div class="ap" id="fall" style="left:'+x+'px;top:'+y0+'px;font-size:'+G.as+'px">🍎</div>');
+        var f=$("fall"); anim(520,function(t){ f.style.top=(y0+(y1-y0)*t*t)+"px"; },function(){ f.remove(); Q.n++; K.tone([500+Q.n*40],.06); placeBasket(); K.later(one,350); }); }
+      else { var bx0=W+40, by0=G.top, pt=appleXY(Q.n-1,Q.n), tx=pt[0], ty=pt[1]-G.as*.4;
+        $("scene").insertAdjacentHTML("beforeend",'<div class="bird" id="bird" style="left:'+bx0+'px;top:'+by0+'px">🐦</div>'); var bd=$("bird");
+        anim(500,function(t){ bd.style.left=(bx0+(tx-bx0)*t)+"px"; bd.style.top=(by0+(ty-by0)*t)+"px"; },function(){ Q.n--; K.tone([700,500],.06); placeBasket();
+          bd.innerHTML='🐦🍎'; anim(500,function(t){ bd.style.left=(tx+(bx0-tx)*t)+"px"; bd.style.top=(ty+(by0-ty)*t)+"px"; },function(){ bd.remove(); K.later(one,250); }); }); } })();
+  }
+  function ask(){ var r=Q.ans, o=[r]; [r+1,r-1,Q.a,Q.b].forEach(function(v){ if(o.length<3&&v>=0&&v<=10&&o.indexOf(v)<0) o.push(v); }); for(var d=2;o.length<3;d++) if(o.indexOf(r+d)<0) o.push(r+d);
+    for(var i=o.length-1;i>0;i--){ var j=K.rnd(i+1), x=o[i]; o[i]=o[j]; o[j]=x; }
+    K.btns(o.map(function(v){ return '<button type="button" class="big" data-v="'+v+'">'+v+'</button>'; }).join(""));
+    [].forEach.call(document.querySelectorAll("#btns button"),function(b){ b.onclick=function(){ if(K.busy||Q.anim) return; var v=+b.getAttribute("data-v");
+      // right: it is said while the bunny zips across; the round ends once it has landed on the other side
+      if(v===Q.ans){ var eq=Q.add?Q.a+" + "+Q.b+" = "+Q.ans:Q.a+" − "+Q.b+" = "+Q.ans, pr=Q.add?P.zipYesAdd(Q.a,Q.b):P.zipYesSub(Q.a,Q.b);
+        K.hideAll(); K.task('<span class="eqbig">'+eq+'</span>',pr[0],pr[1],true); K.busy=true; var tr=Q.tries;
+        return zipAcross(function(){ K.busy=false; K.say([["You did it!","你做到了！"],["Yes!","对啦！"],["Super!","真厉害！"]][K.rnd(3)]); K.done(true,tr); }); }
+      Q.tries++; K.bad(b); K.tone([200,150],.12,"sawtooth");
+      if(Q.tries>=2){ K.busy=true; var eq2=Q.add?Q.a+" + "+Q.b+" = "+Q.ans:Q.a+" − "+Q.b+" = "+Q.ans; reveal(eq2,Q.add?P.zipYesAdd(Q.a,Q.b):P.zipYesSub(Q.a,Q.b)); K.busy=false; return; }
+      K.tell(P.zipNo()); }; }); }
+  // the bunny jumps into the basket and they zip across together
+  function zipAcross(done){ hop(Q.bx,Q.by-G.bh*.35,500,G.R*.8,function(){ var x0=Q.bx, y0=Q.by;
+    anim(1300,function(t){ var e=t*t; Q.bx=x0+(G.zx1-x0)*e; Q.by=y0+(G.zy1-y0)*e; Q.rx=Q.bx; Q.ry=Q.by-G.bh*.35; placeBasket(); putRunner(); },function(){ hop(W*.86,G.gy,500,G.R*.4,function(){ if(done) done(); runOff(); }); }); }); }
+
+  // ---------- 5. the rope swing ----------
+  START.rope=function(L){
+    var n=L===1?2:3; Q.ropes=[]; for(var i=0;i<n;i++) Q.ropes.push({len:1}); layout();
+    // the length each rope needs to reach the far side from where it hangs; the long one reaches from any of them,
+    // the short ones fall clearly short. The branch slants, so the ends do not line up with the lengths
+    var req=G.anc.map(function(a){ return Math.hypot(G.edge1+G.R*.3-a[0],G.gy-G.R*.2-a[1])/G.u; }), hi=Math.max.apply(null,req), lo=Math.min.apply(null,req);
+    // the short ones are clearly apart from each other (no endless search for lengths)
+    var lens=[hi*(1.06+Math.random()*.06)], base=lo*(.6+Math.random()*.06); for(var k=1;k<n;k++) lens.push(base+(k-1)*lo*.14);
+    for(i=lens.length-1;i>0;i--){ var j=K.rnd(i+1), x=lens[i]; lens[i]=lens[j]; lens[j]=x; }
+    Q.ropes=lens.map(function(l){ return {len:l}; }); Q.rx=G.px0; Q.ry=G.gy; draw();
+    say2('Which rope? 🪢',P.rope(),["Swing!","荡过去！"]);
+  };
+  LAY.rope=function(){ var n=Q.ropes.length, dy=G.gy-G.top;
+    // the scene is as wide as the height allows, so a long rope only dips into the pond and never hangs out of the picture
+    var sw=Math.min(W*.9,dy*2.3), cx=W/2; G.u=dy/3.4; G.edge0=cx-sw*.18; G.edge1=cx+sw*.18; G.px0=G.edge0-G.R*.7;
+    // anchors along a branch above the pond that slants up to the left: the lower anchors are further right
+    G.anc=Q.ropes.map(function(r,i){ var x=cx-sw*.06+(i-(n-1)/2)*sw*.07, y=G.top+dy*.08+i*dy*.09; return [x,y]; }); };
+  DRAW.rope=function(){ var h='<div class="gnd" style="left:0;width:'+G.edge0+'px;top:'+G.gy+'px"></div><div class="pond" style="left:'+G.edge0+'px;width:'+(G.edge1-G.edge0)+'px;top:'+(G.gy+G.u*.6)+'px"></div><div class="gnd" style="left:'+G.edge1+'px;right:0;top:'+G.gy+'px"></div>';
+    var a0=G.anc[0], a1=G.anc[G.anc.length-1];
+    var dx=a1[0]-a0[0]||1, sl=(a1[1]-a0[1])/dx, bx0=G.edge0-G.R*.4, bx1=G.edge1;
+    h+='<svg class="tree" width="'+W+'" height="'+H+'"><path d="M'+bx0+' '+(a0[1]+(bx0-a0[0])*sl-4)+'L'+bx1+' '+(a0[1]+(bx1-a0[0])*sl-4)+'" stroke="#7a4a1e" stroke-width="'+Math.max(10,G.u*.22)+'" stroke-linecap="round"/><path d="M'+(bx0-G.R*.15)+' '+G.gy+'L'+(bx0+G.R*.05)+' '+(a0[1]+(bx0-a0[0])*sl)+'" stroke="#6b4226" stroke-width="'+Math.max(22,G.u*.5)+'" stroke-linecap="round"/>'+
+      // a leafy crown on top of the trunk and along the branch: a tree, not a post
+      (function(){ var o='', cy=a0[1]+(bx0-a0[0])*sl-G.u*.35, r=G.u*.55; [[-.9,0,1.1],[0,-.6,1.2],[.9,-.1,1],[1.8,.35,.9],[-.2,.45,.9]].forEach(function(c){ o+='<circle cx="'+(bx0+c[0]*r)+'" cy="'+(cy+c[1]*r)+'" r="'+(r*c[2])+'" fill="#5cbf4a" stroke="#2f7a2a" stroke-width="3"/>'; }); return o; })()+'</svg>';
+    h+='<div class="flag" style="left:'+(W*.9)+'px;top:'+G.gy+'px">🏁</div>';
+    Q.ropes.forEach(function(r,i){ var a=G.anc[i], L=r.len*G.u; if(Q.on===i) return;
+      h+='<div class="rope" data-r="'+i+'" style="transform:translate('+(a[0]-14)+'px,'+a[1]+'px);width:28px;height:'+L+'px"><svg width="28" height="'+L+'"><path d="M14 0V'+(L-8)+'" stroke="#c9a06e" stroke-width="7" stroke-linecap="round"/><path d="M14 0V'+(L-8)+'" stroke="#8a6a3a" stroke-width="7" stroke-dasharray="2 9" stroke-linecap="round"/><circle cx="14" cy="'+(L-6)+'" r="7" fill="#8a6a3a"/></svg></div>'; });
+    if(Q.on!=null){ var ar=G.anc[Q.on], Lr=Q.ropes[Q.on].len*G.u; h+='<svg class="tree" width="'+W+'" height="'+H+'" style="z-index:7"><path id="swingRope" d="M'+ar[0]+' '+ar[1]+'L'+ar[0]+' '+(ar[1]+Lr)+'" stroke="#8a6a3a" stroke-width="7" stroke-linecap="round"/></svg>'; }
+    return h; };
+  function pickRope(i){
+    if(K.busy||Q.anim||Q.on!=null) return; var a=G.anc[i], L=Q.ropes[i].len*G.u, hit=G.edge1+G.R*.3;
+    // the bunny jumps to the rope's end, then swings: the arc reaches as far as the rope is long
+    var th0=-Math.asin(Math.min(.95,(a[0]-G.px0+G.R*.2)/L)); Q.on=i; draw();
+    var rope=$("swingRope"), bx=function(th){ return [a[0]+Math.sin(th)*L, a[1]+Math.cos(th)*L+G.R*.55]; };
+    var p0=bx(th0); hop(p0[0],p0[1],420,G.R*.5,function(){
+      var reach=L>=Math.hypot(hit-a[0],(G.gy-G.R*.2)-a[1]), thMax=Math.min(1.25,Math.abs(th0)*1.05);
+      var thEnd=reach?Math.asin(Math.min(.99,(hit-a[0])/L)):thMax;
+      anim(900,function(t){ var th=th0+(thEnd-th0)*(1-Math.cos(Math.PI*t))/2, p=bx(th); Q.rx=p[0]; Q.ry=p[1]; Q.ra=th*.5; putRunner(); if(rope) rope.setAttribute("d","M"+a[0]+" "+a[1]+"L"+p[0]+" "+(p[1]-G.R*.55)); },function(){
+        if(reach){ Q.ra=0; hop(hit+G.R*.4,G.gy,450,G.R*.3,function(){ Q.on=null; draw(); runOff(); }); good("🪢",P.ropeYes()); return; }
+        // too short: it swings back and the bunny drops back on the start
+        Q.tries++; K.tell(P.ropeShort()); K.tone([300,200],.12);
+        anim(900,function(t){ var th=thEnd+(th0-thEnd)*(1-Math.cos(Math.PI*t))/2, p=bx(th); Q.rx=p[0]; Q.ry=p[1]; Q.ra=th*.5; putRunner(); if(rope) rope.setAttribute("d","M"+a[0]+" "+a[1]+"L"+p[0]+" "+(p[1]-G.R*.55)); },function(){
+          Q.ra=0; hop(G.px0,G.gy,380,G.R*.2,function(){ Q.on=null; draw(); }); }); }); });
+  }
+
+  // ---------- touch and drag ----------
+  var drag=null;
+  $("stage").addEventListener("pointerdown",function(e){
+    if(!Q||K.busy) return; var t=e.target;
+    if(Q.k==="stones"){ var st=t.closest&&t.closest(".stone"); if(st) tapStone(st); return; }
+    if(Q.k==="rope"){ var rp=t.closest&&t.closest(".rope"); if(rp) pickRope(+rp.getAttribute("data-r")); return; }
+    var el=t.closest&&t.closest(Q.k==="wall"?".brick":".key"); if(!el||Q.anim) return;
+    var o=Q.k==="wall"?Q.br[+el.getAttribute("data-b")]:Q.keys[+el.getAttribute("data-k")]; if(!o||o.fixed||Q.won||Q.open) return; noHand();
+    var at=toStage(e); drag={o:o,el:el,dx:o.x-at[0],dy:o.y-at[1]}; o.at="held"; el.classList.add("held"); try{ el.setPointerCapture(e.pointerId); }catch(x){} K.tone([500],.04); e.preventDefault();
+  });
+  $("stage").addEventListener("pointermove",function(e){ if(!drag) return; var at=toStage(e), o=drag.o, sz=Q.k==="wall"?[G.bw,G.bh]:[G.ks,G.ks];
+    o.x=Math.max(sz[0]/2,Math.min(W-sz[0]/2,at[0]+drag.dx)); o.y=Math.max(G.top,Math.min(H-sz[1]/2,at[1]+drag.dy)); drag.el.style.transform="translate("+(o.x-sz[0]/2)+"px,"+(o.y-sz[1]/2)+"px)"; });
+  function up(){ if(!drag) return; var d=drag; drag=null; d.el.classList.remove("held"); if(Q.k==="wall") brickDrop(d.o); else keyDrop(d.o); }
+  $("stage").addEventListener("pointerup",up); $("stage").addEventListener("pointercancel",up);
+
+  window.__course={q:function(){ return Q; },K:K,G:G};
+  K.start();
+})();
+</script>
+</body></html>
