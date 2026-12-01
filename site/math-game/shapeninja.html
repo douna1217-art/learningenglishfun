@@ -67,7 +67,8 @@
   //           bounces off a hole of another shape, and falls back down when let go anywhere else
   //   hunt    a room full of things (a clock, a door, a slice of pizza, a nut...): tap every thing of one shape
   //   geo     a peg board: stretch a rubber band from peg to peg (tap or drag) round to the first peg to make a triangle,
-  //           a square, a rectangle or any shape with four sides (pegs in a straight line are not corners)
+  //           a square, a rectangle or any shape with four sides (pegs in a straight line are not corners);
+  //           a drag hooks the band only on the peg where it is let go, so a wobbly finger never picks up pegs on the way
   //   cut     one swipe cuts a square or a rectangle in two (down, across or corner to corner); the halves come apart
   //   the child first gets to know the shapes, and slices them only at the end (slicing too early is just guessing):
   //   level 1 find, shape box, room (circles, squares, triangles), level 2 also sides and corners and the peg board,
@@ -364,7 +365,7 @@
   });
   $("stage").addEventListener("pointermove",function(e){
     if(swipe&&Q&&Q.live){ var p=pt(e); hitAlong(swipe[0],swipe[1],p[0],p[1]); trail(p[0],p[1]); swipe=p; return; }
-    if(Q&&Q.k==="geo"&&Q.hold){ if(e.pointerType!=="touch"&&!(e.buttons&1)){ Q.hold=false; Q.hov=null; drawGeo(); return; } var g1=pt(e); Q.hov=g1; var pg=nearPeg(g1,.2); if(pg>=0) geoAdd(pg); drawGeo(); return; }
+    if(Q&&Q.k==="geo"&&Q.hold){ if(e.pointerType!=="touch"&&!(e.buttons&1)){ Q.hold=false; Q.hov=null; drawGeo(); return; } var g1=pt(e), pg=nearPeg(g1,.45); Q.hov=pg>=0?pegXY(pg):g1; drawGeo(); return; }
     if(swipe&&Q&&Q.k==="cut"){ var c1=pt(e); trail(c1[0],c1[1]); swipe=c1; return; }
     if(drag){ var q=pt(e); drag.el.style.left=(q[0]-drag.ox)+"px"; drag.el.style.top=(q[1]-drag.oy)+"px"; }
   });
@@ -534,7 +535,8 @@
   // what the band makes: its corners (pegs in a straight line are not corners), whether it crosses itself, and which shape it is
   function geoShape(band){
     var N=Q.N, p=band.map(function(k){ return [k%N,Math.floor(k/N)]; }), ch=true;
-    while(ch&&p.length>2){ ch=false; for(var i=0;i<p.length;i++){ var a=p[(i+p.length-1)%p.length], b=p[i], c=p[(i+1)%p.length]; if((b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0])===0){ p.splice(i,1); ch=true; break; } } }
+    if(p.every(function(q){ return (p[1][0]-p[0][0])*(q[1]-p[0][1])-(p[1][1]-p[0][1])*(q[0]-p[0][0])===0; })) return {k:2,flat:true};
+    while(ch&&p.length>2){ ch=false; for(var i=0;i<p.length;i++){ var a=p[(i+p.length-1)%p.length], b=p[i], c=p[(i+1)%p.length]; if((b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0])===0){ if((b[0]-a[0])*(c[0]-b[0])+(b[1]-a[1])*(c[1]-b[1])<0) return {k:p.length,cross:true}; p.splice(i,1); ch=true; break; } } }
     var k=p.length; if(k<3) return {k:k,flat:true};
     function crs(o,a,b){ return (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]); }
     function onSeg(a,b,q){ return Math.min(a[0],b[0])<=q[0]&&q[0]<=Math.max(a[0],b[0])&&Math.min(a[1],b[1])<=q[1]&&q[1]<=Math.max(a[1],b[1]); }
