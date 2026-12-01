@@ -256,7 +256,8 @@
   // ---------- 4. the zip-line basket ----------
   START.zip=function(L){
     var add=L<=2||(L>=4&&Math.random()<.5), a, b;
-    if(L===1){ a=1+K.rnd(3); b=1+K.rnd(5-a); } else if(add){ a=1+K.rnd(7); b=1+K.rnd(Math.min(9,10-a)); if(a+b>10) b=10-a; } else { a=3+K.rnd(8); if(a>10) a=10; b=1+K.rnd(a-1); }
+    // at most six apples come or go, so the story stays short
+    if(L===1){ a=1+K.rnd(3); b=1+K.rnd(5-a); } else if(add){ a=1+K.rnd(7); b=1+K.rnd(Math.min(6,10-a)); } else { a=3+K.rnd(8); if(a>10) a=10; b=1+K.rnd(Math.min(6,a-1)); }
     Q.add=add; Q.a=a; Q.b=b; Q.n=a; Q.ans=add?a+b:a-b; Q.apples=[]; for(var i=0;i<a;i++) Q.apples.push(1);
     layout(); Q.rx=G.zx0; Q.ry=G.gy; Q.bx=G.zx0; Q.by=G.zy0; draw();
     var pr=add?P.zipAdd(a,b):P.zipSub(a,b); say2(add?'🍎 '+a+' + '+b+' = ?':'🍎 '+a+' − '+b+' = ?',pr,null);
@@ -275,14 +276,14 @@
   // where the i-th of n apples sits: piled on the basket in rows of up to five, each row centred, all in plain sight to count
   function appleXY(i,n){ var r=Math.floor(i/5), inRow=Math.min(5,n-r*5); return [Q.bx+((i%5)-(inRow-1)/2)*G.as*1.15, Q.by-G.bh*.44-G.as*.38-r*G.as*.9]; }
   // the story plays: apples fall in one by one, or the bird takes them one by one
-  function story(){ if(Q.k!=="zip") return; var me=Q, k=0;
+  function story(){ if(Q.k!=="zip") return; var me=Q, k=0, sp=Math.max(.55,1-Q.b*.07);   // more apples: each one a little quicker
     (function one(){ if(Q!==me) return; if(k>=Q.b){ return ask(); } k++;
       if(Q.add){ var y0=G.top-20, pn=appleXY(Q.n,Q.n+1), x=pn[0], y1=pn[1]; $("scene").insertAdjacentHTML("beforeend",'<div class="ap" id="fall" style="left:'+x+'px;top:'+y0+'px;font-size:'+G.as+'px">🍎</div>');
-        var f=$("fall"); anim(520,function(t){ f.style.top=(y0+(y1-y0)*t*t)+"px"; },function(){ f.remove(); Q.n++; K.tone([500+Q.n*40],.06); placeBasket(); K.later(one,350); }); }
+        var f=$("fall"); anim(520*sp,function(t){ f.style.top=(y0+(y1-y0)*t*t)+"px"; },function(){ f.remove(); Q.n++; K.tone([500+Q.n*40],.06); placeBasket(); K.later(one,300*sp); }); }
       else { var bx0=W+40, by0=G.top, pt=appleXY(Q.n-1,Q.n), tx=pt[0], ty=pt[1]-G.as*.4;
         $("scene").insertAdjacentHTML("beforeend",'<div class="bird" id="bird" style="left:'+bx0+'px;top:'+by0+'px">🐦</div>'); var bd=$("bird");
-        anim(500,function(t){ bd.style.left=(bx0+(tx-bx0)*t)+"px"; bd.style.top=(by0+(ty-by0)*t)+"px"; },function(){ Q.n--; K.tone([700,500],.06); placeBasket();
-          bd.innerHTML='🐦🍎'; anim(500,function(t){ bd.style.left=(tx+(bx0-tx)*t)+"px"; bd.style.top=(ty+(by0-ty)*t)+"px"; },function(){ bd.remove(); K.later(one,250); }); }); } })();
+        anim(480*sp,function(t){ bd.style.left=(bx0+(tx-bx0)*t)+"px"; bd.style.top=(by0+(ty-by0)*t)+"px"; },function(){ Q.n--; K.tone([700,500],.06); placeBasket();
+          bd.innerHTML='🐦🍎'; anim(480*sp,function(t){ bd.style.left=(tx+(bx0-tx)*t)+"px"; bd.style.top=(ty+(by0-ty)*t)+"px"; },function(){ bd.remove(); K.later(one,250); }); }); } })();
   }
   function ask(){ var r=Q.ans, o=[r]; [r+1,r-1,Q.a,Q.b].forEach(function(v){ if(o.length<3&&v>=0&&v<=10&&o.indexOf(v)<0) o.push(v); }); for(var d=2;o.length<3;d++) if(o.indexOf(r+d)<0) o.push(r+d);
     for(var i=o.length-1;i>0;i--){ var j=K.rnd(i+1), x=o[i]; o[i]=o[j]; o[j]=x; }
