@@ -45,7 +45,7 @@
 .obj.no{animation:fno .4s}
 .onum{position:absolute;right:-6px;top:-8px;min-width:30px;height:30px;border-radius:15px;background:#2f86c4;color:#fff;font:700 1.15rem/30px Fredoka,sans-serif;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.2)}
 /* the peg board */
-#geo{position:absolute;z-index:4;touch-action:none}#geo svg{width:100%;height:100%;display:block}
+#geo{position:absolute;z-index:4;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}#geo svg{width:100%;height:100%;display:block}
 .geoclr{position:absolute;z-index:6;width:52px;height:46px;border-radius:14px;border:0;background:#fff;color:#2f86c4;font:700 1.6rem Fredoka,sans-serif;box-shadow:0 3px 0 #cfe3f5;cursor:pointer}
 /* ninja cut */
 .cutw{position:absolute;inset:0;z-index:4;pointer-events:none}.cutw svg,.slash{width:100%;height:100%;display:block;overflow:visible}
@@ -364,7 +364,7 @@
   });
   $("stage").addEventListener("pointermove",function(e){
     if(swipe&&Q&&Q.live){ var p=pt(e); hitAlong(swipe[0],swipe[1],p[0],p[1]); trail(p[0],p[1]); swipe=p; return; }
-    if(Q&&Q.k==="geo"&&Q.hold){ var g1=pt(e); Q.hov=g1; var pg=nearPeg(g1,.2); if(pg>=0) geoAdd(pg); drawGeo(); return; }
+    if(Q&&Q.k==="geo"&&Q.hold){ if(e.pointerType!=="touch"&&!(e.buttons&1)){ Q.hold=false; Q.hov=null; drawGeo(); return; } var g1=pt(e); Q.hov=g1; var pg=nearPeg(g1,.2); if(pg>=0) geoAdd(pg); drawGeo(); return; }
     if(swipe&&Q&&Q.k==="cut"){ var c1=pt(e); trail(c1[0],c1[1]); swipe=c1; return; }
     if(drag){ var q=pt(e); drag.el.style.left=(q[0]-drag.ox)+"px"; drag.el.style.top=(q[1]-drag.oy)+"px"; }
   });
@@ -386,6 +386,9 @@
   // two places take the same piece when they are the same shape at the same size and turn
   function same(a,b){ return a.t===b.t&&Math.abs(a.w-b.w)<.01&&Math.abs(a.h-b.h)<.01&&(a.rot||0)===(b.rot||0)&&(a.o||0)===(b.o||0); }
   $("stage").addEventListener("pointerup",up); $("stage").addEventListener("pointercancel",up);
+  // a press let go outside the page (or lost by the browser) must not leave the rubber band following the pointer
+  window.addEventListener("pointerup",function(e){ if(Q&&Q.k==="geo"&&Q.hold&&!$("stage").contains(e.target)){ Q.hold=false; Q.hov=null; drawGeo(); } });
+  window.addEventListener("blur",function(){ if(Q&&Q.k==="geo"&&Q.hold){ Q.hold=false; Q.hov=null; drawGeo(); } });
 
   function pickFind(i,el){
     var it=Q.items[i], kt=kindOf(it.t);
