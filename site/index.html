@@ -102,7 +102,7 @@ h1,.hero h2,.cat h3,.section-title h2,.rev-hero h3,.cover-title h3,.brand h1{fon
 #recommendedCard{display:none;margin-bottom:8px}
 
 /* the unit label on a game card: smaller on a phone's narrow cards */
-@media (max-width:600px){.ubadge{font-size:11.5px !important;padding:3px 8px !important;left:7px !important;top:7px !important}.ttgame > div:first-child{padding-top:24px}}
+@media (max-width:600px){.ubadge{font-size:11.5px !important;padding:3px 8px !important;left:7px !important;top:7px !important;white-space:normal !important;max-width:calc(100% - 14px);line-height:1.25}.ttgame > div:first-child{padding-top:24px}}
 </style>
 <style>
 body{margin:0;background:#F4FAFF;font-family:'Nunito',ui-rounded,sans-serif;color:#1E2A4A}
@@ -1088,14 +1088,17 @@ var SHELF_GAMES={'Math|Grade 2':[
 ]};
 // the unit of the year each game practises ('R' the review); on a shelf whose games have one, they are in unit order with the review last
 var GAME_UNIT={'critter-catch':1,'hungry-monsters':2,'shape-ninja':3,'bunny-run':4,'number-arcade':5,'block-town':6,'toy-lab':7,'obstacle-course':'R',
- 'duck-pond':1,'story':2,'ten-frame':3,'eggs':4,'beads':5,'rescue':6,'shapes1':7,'island':'R'};
-function unitKey(x){var u=GAME_UNIT[x.id];return u==='R'?99:(u||50);}
+ 'duck-pond':1,'story':2,'ten-frame':3,'eggs':4,'beads':5,'rescue':6,'shapes1':7,'island':'R',
+ 'ten-pop':1,'data':1,'add-subtract':2,'length':3,'number-line':4,'place-value':[5,7],'shop-day':6,'clock':6,'shapes2':6,'equal-groups':8,
+ 'times-tables':1,'graphs':1,'pets':2,'numbers':3,'division':4,'fractions':5,'cookies':6,'measure':6,'shapes':7};
+// (a game over two units, such as Block City's place value then adding within 1000, is listed with both and placed at the first)
+function unitKey(x){var u=GAME_UNIT[x.id];return u==='R'?99:(u&&u.length?u[0]:(u||50));}
 function shelfGames(sj,g){var a=(SHELF_GAMES[sj+'|'+g]||[]).map(function(x,i){return [x,i];});
  if(a.some(function(p){return GAME_UNIT[p[0].id]!=null;}))a.sort(function(p,q){return (unitKey(p[0])-unitKey(q[0]))||(p[1]-q[1]);});
  return a.map(function(p){return p[0];});}
 // it comes after the picture's parts (the phone rules size those by their place), and keeps its own size
 function unitBadge(x){var u=GAME_UNIT[x.id];if(u==null)return '';
- return '<div class="ubadge" style="position:absolute;left:12px;top:12px;background:#1E2A4A;color:#fff;border-radius:999px;padding:5px 13px;font-weight:800;font-size:15px;letter-spacing:.2px;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.18)">'+(u==='R'?'Review · 总复习':'Unit '+u+' · 第 '+u+' 单元')+'</div>';}
+ return '<div class="ubadge" style="position:absolute;left:12px;top:12px;background:#1E2A4A;color:#fff;border-radius:999px;padding:5px 13px;font-weight:800;font-size:15px;letter-spacing:.2px;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.18)">'+(u==='R'?'Review · 总复习':u.length?'<span style="white-space:nowrap">Units '+u.join(' &amp; ')+' ·</span> <span style="white-space:nowrap">第'+u.join('、')+'单元</span>':'Unit '+u+' · 第 '+u+' 单元')+'</div>';}
 /* the reward game of a book: offered in the "Book finished!" window (reading-buddy.js) the first time the book is finished */
 var BOOK_GAMES={'longer-or-shorter':'toy-lab','heavier-or-lighter':'toy-lab','solid-shapes':'toy-lab','measuring-with-objects':'toy-lab','counting-to-twenty':'block-town','count-to-100':'block-town','counting-by-tens':'block-town','ways-to-make-five':'number-arcade','making-ten':'number-arcade','taking-numbers-apart':'number-arcade','putting-together':'bunny-run','taking-apart':'bunny-run','shapes-around-us-k':'shape-ninja','two-shapes-one-new-shape':'shape-ninja','counting-to-ten':'hungry-monsters','what-comes-next':'hungry-monsters','more-or-fewer':'hungry-monsters','comparing-numbers':'hungry-monsters','zero-means-none':'hungry-monsters','counting-backward-from-ten':'hungry-monsters','counting-on':'hungry-monsters','sorting-and-counting':'critter-catch','same-number':'critter-catch','position-words':'critter-catch','shapes-all-around':'shapes1','building-new-shapes':'shapes1','halves-and-fourths':'shapes1','what-time-is-it':'shapes1','long-and-short':'rescue','ordering-by-length':'rescue','counting-to-120':'rescue','ten-more-ten-less':'beads','adding-two-digit-numbers':'beads','adding-and-subtracting-tens':'beads','tens-and-ones':'eggs','count-by-tens':'eggs','comparing-two-digit-numbers':'eggs','more-less-or-equal':'eggs','ways-to-make-ten':'ten-frame','doubles-and-near-doubles':'ten-frame','fact-families':'ten-frame','add-in-any-order':'ten-frame','adding-three-numbers':'ten-frame','word-problems-add-to-or-take-from':'story','missing-numbers-in-equations':'story','ten-red-apples':'duck-pond','how-many-are-left':'duck-pond','the-fruit-graph':'duck-pond','shapes-and-equal-shares':'shapes2','telling-time':'clock','graphs-and-data':'data','line-plots-measuring-and-recording-data':'data','odd-even-and-arrays':'equal-groups','rows-and-columns':'equal-groups','measuring-with-tools':'length','estimate-then-measure':'length','how-much-longer':'length','number-lines-and-lengths':'number-line','making-ten-to-add-within-20':'ten-pop','adding-to-100':'add-subtract','adding-bigger-numbers':'add-subtract','doubling-and-halving-numbers':'add-subtract','two-step-story-problems':'add-subtract','hundreds-tens-and-ones':'place-value','which-number-is-greater':'place-value','skip-counting-to-1000':'place-value','mentally-adding-and-subtracting-10-or-100':'place-value','counting-money':'shop-day','coins-and-their-values':'shop-day','word-problems-with-money':'shop-day','meet-multiplication':'times-tables','arrays-and-multiplication':'times-tables','multiplying-by-multiples-of-ten':'times-tables','patterns-in-the-multiplication-table':'times-tables','the-distributive-property':'times-tables',
  'division-as-sharing':'division','multiplication-division-fact-families':'division','finding-the-unknown-number':'division',
