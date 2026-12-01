@@ -64,6 +64,28 @@
 .card.sink{transition:transform .6s,opacity .6s;transform:translateY(40px) scale(.6) !important;opacity:0}
 .stone.blank{background:radial-gradient(ellipse at 40% 30%,#e9ecf2,#b8bfcc);box-shadow:0 5px 0 #8a92a3}
 .stone.set{animation:sset .4s}@keyframes sset{50%{transform:translate(-50%,-50%) scale(1.15)}}
+.ck.toss{cursor:grab;touch-action:none;transition:none}.ck.toss.held{z-index:9;cursor:grabbing}
+.box{position:absolute;z-index:3;background:#ff9fbf;border:5px solid #b84a72;border-radius:16px;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+.cell{position:absolute;z-index:4;border-radius:10px;background:#fff3f7;border:3px solid #e07ba0;cursor:pointer;touch-action:manipulation}
+.bal{position:absolute;z-index:4;transform:translate(-50%,-50%);cursor:pointer;touch-action:manipulation;transition:left .25s,top .25s}
+.bal svg{display:block;width:100%;height:100%;overflow:visible}
+.bal.pop{animation:bpop .3s forwards}@keyframes bpop{to{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
+.strs{position:absolute;z-index:3;left:0;top:0;pointer-events:none}
+.flier{position:absolute;z-index:5;left:0;top:0;transition:transform 1.6s cubic-bezier(.3,.1,.3,1)}
+.goalstar{position:absolute;z-index:2;transform:translate(-50%,-50%);font-size:2.4rem;line-height:1;pointer-events:none}
+.cake{position:absolute;z-index:3;pointer-events:none}
+.cake svg{display:block;width:100%;height:100%;overflow:visible}
+.candle{position:absolute;z-index:5;transform:translate(-50%,-100%);cursor:pointer;touch-action:manipulation}
+.candle i{position:absolute;left:50%;bottom:100%;width:70%;height:70%;margin-left:-35%;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff6a8,#ffb52e 55%,#ff6a2e);opacity:0;transform:scale(.3);transition:opacity .3s,transform .3s;pointer-events:none}
+.candle.lit i{opacity:1;transform:scale(1);animation:flame .18s infinite alternate}@keyframes flame{to{transform:scale(.9,1.1)}}
+.smoke{position:absolute;z-index:6;width:14px;height:14px;border-radius:50%;background:#d8dde6;pointer-events:none;animation:smk 1s ease-out forwards}@keyframes smk{to{transform:translate(8px,-46px) scale(2.4);opacity:0}}
+.bush{position:absolute;z-index:5;transform:translate(-50%,-100%);cursor:pointer;touch-action:manipulation}
+.bush svg{display:block;width:100%;height:100%;overflow:visible}
+.bush.shake{animation:bsh .35s}@keyframes bsh{25%{transform:translate(-54%,-100%) rotate(-4deg)}75%{transform:translate(-46%,-100%) rotate(4deg)}}
+.peek{position:absolute;z-index:4;transform:translate(-50%,-100%);pointer-events:none;transition:left .7s ease,top .7s ease}
+.peek svg{display:block;width:100%;height:100%;overflow:visible}
+.nb{position:absolute;z-index:6;transform:translate(-50%,-100%);background:#7a4fd0;color:#fff;border-radius:999px;font:700 1.1rem/1 Fredoka,sans-serif;padding:3px 9px;pointer-events:none}
+.nobody{position:absolute;z-index:8;transform:translate(-50%,-100%);font:700 1.4rem Fredoka,sans-serif;color:#7a4fd0;pointer-events:none;animation:bw 1s forwards}
 .hand{position:absolute;font-size:2.3rem;z-index:11;pointer-events:none;animation:tap 1s ease-in-out infinite}@keyframes tap{50%{transform:translateY(10px)}}
 .burpw{position:absolute;z-index:9;transform:translate(-50%,-100%);font:700 1.6rem Fredoka,sans-serif;color:#7a4fd0;background:#fff;border-radius:16px;padding:2px 12px;animation:bw 1s forwards;pointer-events:none}@keyframes bw{0%{opacity:0;transform:translate(-50%,-60%) scale(.5)}20%{opacity:1;transform:translate(-50%,-100%) scale(1.15)}80%{opacity:1}to{opacity:0;transform:translate(-50%,-140%)}}
 .btns button.big{font-family:Fredoka,sans-serif;font-size:2rem}
@@ -84,7 +106,14 @@
   //   next    fix the path: some stepping stones are blank; drag the number cards onto them (counting up or back). A wrong card
   //           splashes into the water and floats back; when the path is whole the monster hops across
   //   rocket  count down from 10: tap the stars 10, 9, 8 ... 0 and the rocket blasts off
-  //   level 1 feed, level 2 feed and plate, level 3 more and plate, level 4 next and bigger, level 5 everything
+  //   toss    flick the food into the monster's open mouth (a miss flies past); feed it the number on its sign, then tap Full
+  //   lunch   pack the lunchbox, two rows of five (a ten-frame): tap a place to put food in or take it out, then serve
+  //   balloon each monster holds a number: tap its bunch to tie on balloons; when both are right they float up, the more balloons the higher
+  //   cake    a birthday: put the age's candles on the cake (they light), then blow them out one by one down to zero
+  //   hide    hide and seek: look behind the bushes until all the monsters on the sign are found; each found one gets its number
+  //   each round the monsters want a different food (cookies, strawberries, donuts, carrots, fish); never the same part twice running
+  //   level 1 feed, toss, lunch, hide; level 2 feed, plate, lunch, cake, hide; level 3 more, plate, balloon, hide;
+  //   level 4 next, bigger, balloon, cake; level 5 everything (and the rocket as the third round)
   // One language at a time (English or Chinese, words and voice); every sentence it says is in P (voice_games.py records them).
   var $=function(id){ return document.getElementById(id); };
   var Q=null, W=0, H=0, G={};
@@ -96,8 +125,8 @@
     id:"hungry-monsters", store:"hungryMonsters.v1", title:["👾 Hungry Monsters","👾 饥饿小怪兽"], name:"Hungry Monsters", sub:["Numbers to 10 Practice","10 以内的数"], lang:true,
     score:["Rounds","轮"], goal:6, need:5, pause:2400,
     colors:{bg:"#f6f1ff",line:"#dccdf7",accent:"#7a4fd0",stage:"linear-gradient(180deg,#e3d7ff 0 60%,#c9b6f2 60%)"},
-    how:['<div>🔊 Listen! Tap the speaker to hear it again.</div><div>🍪 Feed the monster the number on its sign, then tap Full.</div><div>🍽️ Put the number on the sign on the plate. Zero means none!</div><div>⚖️ Make it fair: the same for both monsters.</div><div>🧱 Build a tower for each monster: the greater number is taller.</div><div>🪨 Fix the path with the missing numbers.</div><div>🚀 Count down from 10 to launch the rocket!</div>',
-         '<div>🔊 听一听，点 🔊 可以再听一遍。</div><div>🍪 小怪兽举着数字牌，要几块就喂几块，喂好了点“饱了”。</div><div>🍽️ 牌子上是几，盘子里就放几块。零就是一个也没有！</div><div>⚖️ 要公平：两只小怪兽一样多。</div><div>🧱 给小怪兽搭塔：数大的塔更高。</div><div>🪨 把缺的数放回路上。</div><div>🚀 从十倒着数，让火箭发射！</div>'],
+    how:['<div>🔊 Listen! Tap the speaker to hear it again.</div><div>🍪 Feed the monster the number on its sign, then tap Full.</div><div>🍽️ Put the number on the sign on the plate. Zero means none!</div><div>⚖️ Make it fair: the same for both monsters.</div><div>🧱 Build a tower for each monster: the greater number is taller.</div><div>🪨 Fix the path with the missing numbers.</div><div>🎯 Toss food into the mouth, 🍱 pack the lunchbox, 🎈 tie on balloons, 🎂 put candles on the cake, 🙈 find the hiding monsters!</div><div>🚀 Count down from 10 to launch the rocket!</div>',
+         '<div>🔊 听一听，点 🔊 可以再听一遍。</div><div>🍪 小怪兽举着数字牌，要几块就喂几块，喂好了点“饱了”。</div><div>🍽️ 牌子上是几，盘子里就放几块。零就是一个也没有！</div><div>⚖️ 要公平：两只小怪兽一样多。</div><div>🧱 给小怪兽搭塔：数大的塔更高。</div><div>🪨 把缺的数放回路上。</div><div>🎯 把食物扔进嘴里，🍱 装便当，🎈 系气球，🎂 插蜡烛，🙈 找出躲起来的小怪兽！</div><div>🚀 从十倒着数，让火箭发射！</div>'],
     shop:[{id:"mush",e:"🍄",p:5,x:"4%",y:"62%"},{id:"candy",e:"🍭",p:8,x:"92%",y:"62%"},{id:"moon",e:"🌙",p:12,x:"80%",y:"2%"},{id:"star",e:"⭐",p:16,x:"62%",y:"2%"},{id:"cake",e:"🎂",p:22,x:"86%",y:"62%"},{id:"ufo",e:"🛸",p:28,x:"44%",y:"2%"},{id:"rain",e:"🌈",p:36,x:"26%",y:"2%"},{id:"castle",e:"🏰",p:45,x:"12%",y:"62%"}],
     shopName:["Monster shop","怪兽商店"], welcome:["👾 The monsters are hungry!","👾 小怪兽饿啦！"], hello:["Let's feed the monsters!","一起喂小怪兽吧！"],
     round:round, resize:function(){ if(Q&&!(Q.k==="rocket"&&(Q.go||Q.shake))) draw(); }
@@ -106,7 +135,7 @@
   // each round the monsters want one food (never the same twice running), with its own word and Chinese measure word
   var FOOD={cookie:{e:"🍪",en:["cookie","cookies"],zh:"饼干",m:"块"},strawberry:{e:"🍓",en:["strawberry","strawberries"],zh:"草莓",m:"颗"},
     donut:{e:"🍩",en:["donut","donuts"],zh:"甜甜圈",m:"个"},carrot:{e:"🥕",en:["carrot","carrots"],zh:"胡萝卜",m:"根"},fish:{e:"🐟",en:["fish","fish"],zh:"小鱼",m:"条"}};
-  var FOODS=Object.keys(FOOD), lastFood="";
+  var FOODS=Object.keys(FOOD), lastFood="", lastKind="";
   function fw(n,f){ return FOOD[f].en[n===1?0:1]; }
   function fz(n,f){ return ZM[n]+FOOD[f].m+FOOD[f].zh; }
   // a food on the screen: the drawn cookie, or the food's picture
@@ -114,12 +143,12 @@
 
   // ---------- everything the game says aloud, [English, Chinese] ----------
   var P={
-    feed:function(n,f){ return ["Feed me "+WORDS[n]+" "+fw(n,f)+"! Tap the "+fw(2,f)+". Then tap Full.","喂我"+fz(n,f)+"！点"+FOOD[f].zh+"，喂好了点“饱了”。"]; },
+    feed:function(n,f){ return ["Feed me "+WORDS[n]+" "+fw(n,f)+"!","喂我"+fz(n,f)+"！"]; },
     hungry:function(){ return ["More, please! I'm still hungry.","还要！我还饿。"]; },
     burp:function(n){ return ["Burp! Too many! My sign says "+WORDS[n]+".","嗝！太多了！我的牌子上是"+ZN[n]+"。"]; },
     yum:function(n,f){ return ["Yum! "+cap(WORDS[n])+" "+fw(n,f)+"!","好吃！"+fz(n,f)+"！"]; },
     wanted:function(n,f){ return ["I wanted "+WORDS[n]+" "+fw(n,f)+".","我要的是"+fz(n,f)+"。"]; },
-    plate:function(n,f){ return n===0?["I'm not hungry. Zero "+fw(0,f)+" on my plate, please!","我不饿。盘子里要零"+FOOD[f].m+FOOD[f].zh+"！"]:["Put "+WORDS[n]+" "+fw(n,f)+" on my plate!","在我的盘子里放"+fz(n,f)+"！"]; },
+    plate:function(n,f){ return n===0?["I'm not hungry. Zero "+fw(0,f)+", please!","我不饿。我要零"+FOOD[f].m+FOOD[f].zh+"！"]:["I want "+WORDS[n]+" "+fw(n,f)+"!","我要"+fz(n,f)+"！"]; },
     tooMany:function(n){ return n===0?["Zero means none. Take them all off!","零就是一个也没有。全部拿走！"]:["Too many! My sign says "+WORDS[n]+".","太多啦！牌子上是"+ZN[n]+"。"]; },
     tooFew:function(n){ return ["Not enough! My sign says "+WORDS[n]+".","不够！牌子上是"+ZN[n]+"。"]; },
     zeroYes:function(f){ return ["Zero "+fw(0,f)+"! An empty plate. Thank you!","零"+FOOD[f].m+FOOD[f].zh+"，空盘子！谢谢！"]; },
@@ -131,17 +160,27 @@
     bigA:function(g,a,b){ return [cap(WORDS[a])+" is greater than "+WORDS[b]+". The taller tower reaches the treat!",ZN[a]+"比"+ZN[b]+"大，高的塔够到了好吃的！"]; },
     path:function(up){ return up?["Fix the path! Put the missing numbers on the stones.","把路修好！把缺的数放到石头上。"]:["Fix the path! These numbers count back.","把路修好！这些数是倒着数的。"]; },
     pathNo:function(){ return ["Splash! That number does not go there. Say the numbers out loud.","扑通！这个数不在这里。把数念出来试试。"]; },
+    balloon:function(){ return ["Give each monster balloons. One balloon for each number on its sign!","给小怪兽系气球，牌子上是几就系几个！"]; },
+    balA:function(a,b){ return [cap(WORDS[a])+" is greater than "+WORDS[b]+". More balloons fly higher!",ZN[a]+"比"+ZN[b]+"大，气球多的飞得更高！"]; },
+    cake:function(n){ return ["It's my birthday! I am "+WORDS[n]+". Put "+WORDS[n]+" candles on my cake!","今天是我的生日！我"+ZN[n]+"岁了。在蛋糕上插"+ZM[n]+"根蜡烛！"]; },
+    old:function(n){ return ["I am "+WORDS[n]+" years old!","我"+ZN[n]+"岁！"]; },
+    blow:function(){ return ["Now blow them out, one by one!","现在一根一根吹灭吧！"]; },
+    cakeZero:function(){ return ["Zero candles are burning. Happy birthday!","零根蜡烛还亮着。生日快乐！"]; },
+    hide:function(n){ return ["Hide and seek! Find all "+WORDS[n]+(n===1?" monster!":" monsters!"),"捉迷藏！把"+ZM[n]+"只小怪兽都找出来！"]; },
+    nobody:function(){ return ["Nobody here!","这里没有！"]; },
+    hideYes:function(n){ return ["You found all "+WORDS[n]+(n===1?" monster!":" monsters!"),"找到了"+ZM[n]+"只小怪兽！"]; },
     pathYes:function(){ return ["The path is fixed! Hop, hop, hop!","路修好啦！跳，跳，跳！"]; },
     rocketQ:function(){ return ["Count down from ten! Tap the numbers: ten, nine, eight, all the way to zero.","从十倒着数！按顺序点数字：十、九、八……一直到零。"]; },
     rocketNo:function(){ return ["Not that one. What comes next when we count down?","不是这个。倒着数，下一个是几？"]; },
     blast:function(){ return ["Three, two, one, zero. Blast off!","三、二、一、零，发射！"]; }
   };
   // how each sentence should sound: "happy" (the child got it right), "kind" (a mistake or a hint: gentle and encouraging), else "say"
-  var MOOD={yum:"happy",zeroYes:"happy",same:"happy",bigA:"happy",pathYes:"happy",blast:"happy",hungry:"kind",burp:"kind",tooMany:"kind",tooFew:"kind",notSame:"kind",towerTop:"kind",pathNo:"kind",rocketNo:"kind",wanted:"kind"};
+  var MOOD={balA:"happy",cakeZero:"happy",hideYes:"happy",old:"kind",yum:"happy",zeroYes:"happy",same:"happy",bigA:"happy",pathYes:"happy",blast:"happy",hungry:"kind",burp:"kind",tooMany:"kind",tooFew:"kind",notSame:"kind",towerTop:"kind",pathNo:"kind",rocketNo:"kind",wanted:"kind"};
   Object.keys(P).forEach(function(k){ var f=P[k]; P[k]=function(){ var r=f.apply(null,arguments); r[2]=MOOD[k]||"say"; return r; }; });
   K.phrases(function(){
     var o=[], n, a, b;
-    ["hungry","fair","notSame","tower","pathNo","pathYes","rocketQ","rocketNo","blast"].forEach(function(f){ o.push(P[f]()); });
+    ["hungry","fair","notSame","tower","pathNo","pathYes","rocketQ","rocketNo","blast","balloon","blow","cakeZero","nobody"].forEach(function(f){ o.push(P[f]()); });
+    for(n=3;n<=10;n++) o.push(P.cake(n),P.old(n)); for(n=1;n<=6;n++) o.push(P.hide(n),P.hideYes(n)); for(a=1;a<=10;a++) for(b=1;b<a;b++) o.push(P.balA(a,b));
     for(n=0;n<=10;n++){ o.push(P.tooMany(n),P.towerTop(n)); if(n>0) o.push(P.burp(n),P.tooFew(n),P.same(n)); }
     FOODS.forEach(function(f){ o.push(P.zeroYes(f)); for(n=0;n<=10;n++){ o.push(P.plate(n,f)); if(n>0) o.push(P.feed(n,f),P.yum(n,f),P.wanted(n,f)); } });
     o.push(P.path(true),P.path(false));
@@ -169,6 +208,12 @@
       [[30,108],[56,110],[78,104],[42,88],[66,86],[52,66]].map(function(p){ return '<text x="'+p[0]+'" y="'+p[1]+'" font-size="24" text-anchor="middle">'+FOOD[f].e+'</text>'; }).join("");
     return '<svg viewBox="0 0 100 120" aria-hidden="true"><rect x="22" y="4" width="56" height="14" rx="5" fill="#c98a4b" stroke="#2b2a3f" stroke-width="3"/><path d="M18 22H82Q92 22 92 34V104Q92 116 80 116H20Q8 116 8 104V34Q8 22 18 22Z" fill="rgba(220,240,255,.75)" stroke="#2b2a3f" stroke-width="3.5"/>'+
     inside+'<path d="M20 34V96" stroke="#fff" stroke-width="5" opacity=".6" stroke-linecap="round"/></svg>'; }
+  function balloonSvg(c){ return '<svg viewBox="0 0 40 52" aria-hidden="true"><path d="M20 2C9 2 3 11 3 20C3 32 13 40 20 42C27 40 37 32 37 20C37 11 31 2 20 2Z" fill="'+c+'" stroke="#2b2a3f" stroke-width="2.5"/><path d="M17 42L20 47L23 42Z" fill="'+c+'" stroke="#2b2a3f" stroke-width="2"/><ellipse cx="13" cy="14" rx="4" ry="7" fill="#fff" opacity=".45"/></svg>'; }
+  function cakeSvg(){ return '<svg viewBox="0 0 200 110" aria-hidden="true"><ellipse cx="100" cy="104" rx="98" ry="6" fill="rgba(0,0,0,.12)"/><rect x="8" y="58" width="184" height="44" rx="10" fill="#ffb0c8" stroke="#2b2a3f" stroke-width="3.5"/><rect x="22" y="14" width="156" height="48" rx="10" fill="#fff1e0" stroke="#2b2a3f" stroke-width="3.5"/>'+
+    '<path d="M22 30Q40 44 58 30T94 30T130 30T166 30L178 30V22H22Z" fill="#ff7aa2"/><path d="M8 74Q30 86 52 74T96 74T140 74T184 74L192 74V66H8Z" fill="#fff"/><g fill="#ff5a5a"><circle cx="40" cy="86" r="4"/><circle cx="80" cy="90" r="4"/><circle cx="120" cy="86" r="4"/><circle cx="160" cy="90" r="4"/></g></svg>'; }
+  function candleSvg(c){ return '<svg viewBox="0 0 12 40" aria-hidden="true" style="display:block;width:100%;height:100%"><rect x="2" y="4" width="8" height="36" rx="2" fill="'+c+'" stroke="#2b2a3f" stroke-width="1.5"/><path d="M2 14L10 10M2 24L10 20M2 34L10 30" stroke="#fff" stroke-width="2" opacity=".7"/><path d="M6 4V0" stroke="#2b2a3f" stroke-width="1.5"/></svg>'; }
+  function bushSvg(){ return '<svg viewBox="0 0 120 80" aria-hidden="true"><g fill="#5cbf4a" stroke="#2f7a2a" stroke-width="3"><circle cx="30" cy="50" r="26"/><circle cx="90" cy="50" r="26"/><circle cx="60" cy="36" r="32"/></g><path d="M10 78H110" stroke="#2f7a2a" stroke-width="4" stroke-linecap="round"/><circle cx="46" cy="30" r="5" fill="#ff8fb3"/><circle cx="82" cy="44" r="5" fill="#ffd84a"/></svg>'; }
+  var BAL=["#ff6b8b","#ffb347","#6cc6ff","#7cd67c","#b28cff","#ffd84a"];
   function starSvg(){ return '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4L62 36L96 38L69 59L79 93L50 73L21 93L31 59L4 38L38 36Z" fill="#ffd84a" stroke="#c99400" stroke-width="5" stroke-linejoin="round"/></svg>'; }
   function rocketSvg(){ return '<svg viewBox="0 0 80 160" aria-hidden="true"><g class="flame" style="transform-origin:40px 138px"><path d="M26 136Q40 176 54 136Z" fill="#ff9a3c"/><path d="M32 136Q40 160 48 136Z" fill="#ffe14a"/></g>'+
     '<path d="M40 4C18 26 16 70 18 120H62C64 70 62 26 40 4Z" fill="#f4f6fb" stroke="#2b2a3f" stroke-width="3.5"/><path d="M40 4C30 14 25 26 23 38H57C55 26 50 14 40 4Z" fill="#ff5a5a" stroke="#2b2a3f" stroke-width="3"/>'+
@@ -235,6 +280,58 @@
         h+='<div class="sign" style="left:'+(tx+(m?1:-1)*ms4*.62)+'px;top:'+(top-ms4*.6)+'px;transition:top .3s">'+Q.v[m]+'</div>'; });
       Q.cookieY=gy-Math.max(Q.v[0],Q.v[1])*bs-ms4*1.2; h+='<div class="treat" id="treat" style="left:'+(Q.win!=null?G.tx[Q.win]:W/2)+'px;top:'+(Q.win!=null?gy-Q.v[Q.win]*bs-ms4*.45:Math.max(G.top,Q.cookieY))+'px">'+FOOD[Q.f].e+'</div>';
     }
+    if(Q.k==="toss"){
+      // the monster on the right with its mouth open; the food waits in a pile on the left, ready to be thrown
+      var mst=Math.min(W*(G.wide?.28:.42),H*.42), mxt=G.wide?W*.78:W*.72, myt=H*.97; G.mon={x:mxt,y:myt,s:mst}; G.mouth=[mxt,myt-mst*1.08*.38]; G.mr=mst*.3;
+      h+='<div class="mon idle'+(Q.anim?" "+Q.anim:"")+'" id="mon" style="left:'+mxt+'px;top:'+myt+'px;width:'+mst+'px;height:'+mst*1.08+'px">'+monsterSvg(Q.col,Q.eyes,true)+'</div>';
+      h+='<div class="sign" style="left:'+(mxt-mst*.5)+'px;top:'+(myt-mst*1.02)+'px">'+Q.n+'</div>';
+      var tc=Math.min(c*1.15,W*.12); G.tc=tc; G.pile=Q.pile.map(function(_,i){ return [W*.1+(i%3)*tc*1.15, H*.9-Math.floor(i/3)*tc*1.1]; });
+      Q.pile.forEach(function(it,i){ if(it.gone) return; var pp=it.fly?[it.x,it.y]:G.pile[i]; h+=foodEl("toss",'data-t="'+i+'"','--c:'+tc+'px;left:'+pp[0]+'px;top:'+pp[1]+'px'); });
+    }
+    if(Q.k==="lunch"){
+      // the lunchbox: ten places, two rows of five (a ten-frame); the monster with its sign beside it
+      var ms5=Math.min(W*(G.wide?.24:.34),H*.36), mx5=G.wide?W*.84:W*.8, my5=H*.97; G.mon={x:mx5,y:my5,s:ms5}; G.mouth=[mx5,my5-ms5*1.08*.38];
+      var cs=Math.min((G.wide?W*.55:W*.7)/5.4,(H*.6)/2.6,96); G.cs=cs; var bx=(G.wide?W*.4:W*.42)-cs*2.5, by=H*.56-cs; G.box=[bx,by];
+      h+='<div class="box" style="left:'+(bx-cs*.2)+'px;top:'+(by-cs*.2)+'px;width:'+(cs*5.4)+'px;height:'+(cs*2.4)+'px"></div>';
+      for(var q=0;q<10;q++){ var cx=bx+(q%5)*cs*1.0+cs*.5, cy=by+Math.floor(q/5)*cs+cs*.5; h+='<div class="cell" data-l="'+q+'" style="left:'+(cx-cs*.44)+'px;top:'+(cy-cs*.44)+'px;width:'+cs*.88+'px;height:'+cs*.88+'px"></div>';
+        if(Q.cells[q]) h+=foodEl("",'data-l="'+q+'" ','--c:'+cs*.62+'px;left:'+cx+'px;top:'+cy+'px;z-index:5'); }
+      h+='<div class="mon idle'+(Q.anim?" "+Q.anim:"")+'" id="mon" style="left:'+mx5+'px;top:'+my5+'px;width:'+ms5+'px;height:'+ms5*1.08+'px">'+monsterSvg(Q.col,Q.eyes,true)+'</div>';
+      h+='<div class="sign" style="left:'+mx5+'px;top:'+(my5-ms5*1.12)+'px">'+Q.n+'</div>';
+    }
+    if(Q.k==="balloon"){
+      // two monsters on the ground, each with its balloons above it; when both have the right number they float up: more balloons, higher
+      var gy2=H*.95, ms6=Math.min(W*(G.wide?.16:.22),H*.2), bw=Math.min(W*.07,ms6*.42,46); G.bw=bw; G.gy2=gy2; G.ms6=ms6; G.bx2=[W*.3,W*.7];
+      // how high each floats: more balloons, higher (the stage keeps both in sight)
+      G.lift=[0,1].map(function(m){ return Math.min(gy2-G.top-ms6*1.3-bw*2.6-(Math.ceil(Q.b[m]/4)-1)*bw*1.05,Q.b[m]*(gy2-G.top)*.085); });
+      if(Q.fly){ var w=Q.win; h+='<div class="goalstar" id="gstar" style="z-index:6;left:'+G.bx2[w]+'px;top:'+(gy2-G.lift[w]-ms6*1.15-bw*.7-(Math.ceil(Q.b[w]/4)-1)*bw*1.05-bw*1.5)+'px;opacity:'+(Q.flown?1:0)+';transition:opacity .4s 1.2s">⭐</div>'; }
+      [0,1].forEach(function(m){ var x=G.bx2[m], y=gy2;
+        h+='<div class="flier" data-f="'+m+'"'+(Q.flown?' style="transition:none;transform:translate(0,'+(-G.lift[m])+'px)"':'')+'>';
+        var hand=[x,y-ms6*.62]; var strs='';
+        for(var j=0;j<Q.b[m];j++){ var p=balXY(m,j,x,y); strs+='<path d="M'+hand[0]+' '+hand[1]+'Q'+((hand[0]+p[0])/2)+' '+(hand[1]-bw)+' '+p[0]+' '+(p[1]+bw*.55)+'" stroke="#2b2a3f" stroke-width="1.5" fill="none"/>';
+          h+='<div class="bal" data-b="'+m+'-'+j+'" style="left:'+p[0]+'px;top:'+p[1]+'px;width:'+bw+'px;height:'+bw*1.3+'px">'+balloonSvg(BAL[(j+m*2)%BAL.length])+'</div>'; }
+        h+='<svg class="strs" width="'+W+'" height="'+H+'">'+strs+'</svg>';
+        h+='<div class="mon idle'+(Q.win===m?" happy":"")+'" data-m="'+m+'" style="left:'+x+'px;top:'+y+'px;width:'+ms6+'px;height:'+ms6*1.08+'px">'+monsterSvg(Q.cols[m],m+1,Q.win===m)+'</div>';
+        h+='<div class="sign" style="left:'+(x+(m?1:-1)*ms6*.7)+'px;top:'+(y-ms6*.5)+'px">'+Q.v[m]+'</div></div>';
+        if(!Q.fly) h+='<div class="crate" data-k="'+m+'" style="left:'+(x+(m?1:-1)*(ms6*.5+34))+'px;top:'+gy2+'px;width:56px;height:56px;background:#fff;border-color:#b28cff;font-size:2rem">🎈</div>'; });
+    }
+    if(Q.k==="cake"){
+      // the birthday cake; candles go on top, a box of candles beside it; the monster behind
+      var cw=Math.min(W*(G.wide?.42:.6),H*.55*1.8,460), ch=cw*.55, cx2=G.wide?W*.56:W*.6, cy2=H*.95; G.cake={x:cx2,y:cy2,w:cw,h:ch};
+      var ms7=Math.min(W*(G.wide?.2:.3),H*.36), mx7=Math.max(ms7*.55,cx2-cw/2-ms7*.42); h+='<div class="mon idle'+(Q.anim?" "+Q.anim:"")+'" id="mon" style="left:'+mx7+'px;top:'+cy2+'px;width:'+ms7+'px;height:'+ms7*1.08+'px">'+monsterSvg(Q.col,Q.eyes,Q.lit)+'</div>';
+      h+='<div class="cake" style="left:'+(cx2-cw/2)+'px;top:'+(cy2-ch)+'px;width:'+cw+'px;height:'+ch+'px">'+cakeSvg()+'</div>';
+      h+='<div class="sign" style="left:'+(cx2+cw*.42)+'px;top:'+(cy2-ch*1.25)+'px">'+Q.n+'</div>';
+      var cl=Math.min(cw*.075,34); G.cl=cl; for(var k2=0;k2<Q.c;k2++){ var pc=candleXY(k2); h+='<div class="candle'+(Q.lit&&!Q.out[k2]?" lit":"")+'" data-cd2="'+k2+'" style="left:'+pc[0]+'px;top:'+pc[1]+'px;width:'+cl*.45+'px;height:'+cl*1.5+'px">'+candleSvg(["#6cc6ff","#ffd84a","#7cd67c","#b28cff","#ff8fb3"][k2%5])+'<i></i></div>'; }
+      if(!Q.lit) h+='<div class="crate" data-k="c" style="left:'+Math.min(W-36,cx2+cw*.5+40)+'px;top:'+cy2+'px;width:60px;height:60px;background:#fff;border-color:#ff8fb3;font-size:2rem">🕯️</div>';
+    }
+    if(Q.k==="hide"){
+      // bushes; some hide a monster. Found ones walk to the line at the top, each with its number
+      var nbsh=Q.bush.length, bw2=Math.min(W*.9/((nbsh+1)/2),H*.22,150), rows=[H*.62,H*.92]; G.bw2=bw2; G.found=Math.max(G.top+bw2*.9,H*.38);
+      Q.bush.forEach(function(b,i){ var r=i%2, col=Math.floor(i/2), per=r?Math.floor(nbsh/2):Math.ceil(nbsh/2), x=W*(col+.5)/per+(r?W*.5/per:0)*(per===Math.ceil(nbsh/2)?0:0);
+        b.x=r?W*(col+1)/(Math.floor(nbsh/2)+1):W*(col+.5)/Math.ceil(nbsh/2); b.y=rows[r]; });
+      Q.bush.forEach(function(b,i){ h+='<div class="bush" data-u="'+i+'" style="left:'+b.x+'px;top:'+b.y+'px;width:'+bw2+'px;height:'+bw2*.66+'px">'+bushSvg()+'</div>'; });
+      var ms8=bw2*.62; G.ms8=ms8; Q.found.forEach(function(fd,j){ var x=foundX(j), y=G.found; h+='<div class="peek" style="left:'+x+'px;top:'+y+'px;width:'+ms8+'px;height:'+ms8*1.08+'px">'+monsterSvg(COL[fd%COL.length],1+fd%2,false)+'</div><div class="nb" style="left:'+x+'px;top:'+(y-ms8*1.1)+'px">'+(j+1)+'</div>'; });
+      h+='<div class="sign" style="left:'+(W*.06+30)+'px;top:'+(G.found-ms8*.2)+'px">'+Q.n+'</div>';
+    }
     if(Q.k==="next"){
       var n=Q.seq.length, sw=Math.min(W*.9/n,H*.2,110), y0=H*.56; G.sw=sw; G.sy=y0;
       h+='<div class="water" style="top:'+(H*.44)+'px;bottom:0"></div>';
@@ -255,20 +352,27 @@
     }
     $("scene").innerHTML=h;
     if(Q.k==="next") placeCards();
+    // the balloons lift their monsters: drawn on the ground, then they float up (the star shows at the top of the higher one)
+    if(Q.k==="balloon"&&Q.fly&&!Q.flown){ Q.flown=true; requestAnimationFrame(function(){ requestAnimationFrame(function(){ [].forEach.call(document.querySelectorAll(".flier"),function(f){ f.style.transform="translate(0,"+(-G.lift[+f.getAttribute("data-f")])+"px)"; }); var st=$("gstar"); if(st) st.style.opacity=1; }); }); }
   }
   // the plate's cookies (up to 12) in the fixed places of this round
   function plateXY(i){ var p=G.plate, pts=Q.spots; return [p.x+pts[i][0]*p.w*.38, p.y+pts[i][1]*p.w*.8*.33]; }
   function moreXY(m,j){ if(Q.rows){ var gap=Math.min(G.fc*1.35,W*.85/10), n=Math.max(Q.v[0],Q.v[1]); return [W/2+(j-(n-1)/2)*gap, H*(m?.5:.4)]; }
     var p=G.plates[m], sp=Q.spots[m][j]; return [p[0]+sp[0]*G.pw2*.38, p[1]+sp[1]*G.pw2*.72*.33]; }
+  function balXY(m,j,x,y){ var bw=G.bw, n=Q.b[m], per=4, r=Math.floor(j/per), inRow=Math.min(per,n-r*per); return [x+((j%per)-(inRow-1)/2)*bw*.95, y-G.ms6*1.15-bw*.7-r*bw*1.05]; }
+  function candleXY(k){ var c=G.cake, per=5, r=Math.floor(k/per), inRow=Math.min(per,Q.c-r*per); return [c.x+((k%per)-(inRow-1)/2)*c.w*.15, c.y-c.h*.84+r*c.h*.18]; }
+  function foundX(j){ var s0=W*.06+G.ms8*.9+40; return s0+j*Math.min(G.ms8*1.15,(W*.94-s0)/6); }
   function stoneX(i){ var n=Q.seq.length; return W*.05+G.sw*(i+.5)+(W*.9-G.sw*n)/2; }
   function cookieXY(i){ var p=G.plate, pts=Q.spots; return [p.x+pts[i][0]*p.w*.38, p.y+pts[i][1]*p.w*.8*.33]; }
 
   // ---------- a round ----------
   function round(){
-    var L=K.L, easy=K.easy(), hard=K.hard(), kinds=L===1?["feed"]:L===2?["feed","plate","plate"]:L===3?["more","more","plate"]:L===4?["next","next","bigger"]:["feed","plate","more","bigger","next","rocket"];
+    var L=K.L, easy=K.easy(), hard=K.hard(), kinds=L===1?["feed","toss","lunch","hide"]:L===2?["feed","plate","lunch","cake","hide"]:L===3?["more","plate","balloon","hide"]:L===4?["next","bigger","balloon","cake"]:["feed","toss","plate","lunch","more","bigger","balloon","cake","hide","next"];
+    // never the same part twice running
+    if(kinds.length>1){ var kk=kinds.filter(function(x){ return x!==lastKind; }); if(kk.length) kinds=kk; }
     if(L===5&&K.D.n===3) kinds=["rocket"];
     var k=kinds[K.rnd(kinds.length)], tut=K.D.tut&&K.D.n===1;
-    if(window.__monOnly) k=window.__monOnly;
+    if(tut) k="feed"; if(window.__monOnly) k=window.__monOnly; lastKind=k;
     var fs=FOODS.filter(function(x){ return x!==lastFood; }), f=tut?"cookie":fs[K.rnd(fs.length)]; if(window.__monFood) f=window.__monFood; lastFood=f;
     geom(); Q={k:k,tries:0,col:COL[K.rnd(COL.length)],eyes:1+K.rnd(2),seed:1+K.rnd(9999),f:f};
     if(k==="feed"){
@@ -291,6 +395,26 @@
       var a3, b4; do{ a3=K.rnd(easy?7:11); b4=K.rnd(easy?7:11); }while(a3===b4||(easy&&Math.abs(a3-b4)<2));
       Q.v=[a3,b4]; Q.b=[0,0]; Q.cols=K.shuffle(COL.slice()).slice(0,2); Q.win=null;
       say2('Build the towers! 🧱',P.tower(),["Tap a crate!","点一个箱子！"]);
+    } else if(k==="toss"){
+      var n6=tut?3:easy?1+K.rnd(5):2+K.rnd(8); Q.n=n6; Q.fed=0; Q.pile=[]; for(var t6=0;t6<6;t6++) Q.pile.push({});
+      say2('Toss me <b>'+n6+'</b> '+FOOD[f].e+'!',P.feed(n6,f),["Throw it!","扔过去！"]);
+      K.btns('<span></span><button type="button" class="main" id="full">'+K.LT(["😋 Full!","😋 饱了"])+'</button><span></span>'); $("full").onclick=full;
+    } else if(k==="lunch"){
+      var n7=Math.random()<.12?0:(easy?1+K.rnd(6):1+K.rnd(10)), m7; do{ m7=K.rnd(easy?6:11); }while(m7===n7||(n7===0&&m7===0));
+      Q.n=n7; Q.cells=[]; for(var c7=0;c7<10;c7++) Q.cells.push(false); K.shuffle([0,1,2,3,4,5,6,7,8,9]).slice(0,m7).forEach(function(i){ Q.cells[i]=true; });
+      say2(n7===0?'Zero! <b>0</b> '+FOOD[f].e:'<b>'+n7+'</b> '+FOOD[f].e+' in the lunchbox!',P.plate(n7,f),["Pack it!","装便当！"]);
+      K.btns('<span></span><button type="button" class="main" id="serve">'+K.LT(["🍱 Here you go!","🍱 给你！"])+'</button><span></span>'); $("serve").onclick=serveLunch;
+    } else if(k==="balloon"){
+      var a8, b8; do{ a8=1+K.rnd(easy?6:10); b8=1+K.rnd(easy?6:10); }while(a8===b8||(easy&&Math.abs(a8-b8)<2));
+      Q.v=[a8,b8]; Q.b=[0,0]; Q.cols=K.shuffle(COL.slice()).slice(0,2); Q.win=null; Q.fly=false;
+      say2('Balloons! 🎈',P.balloon(),["Tap the balloons!","点气球！"]);
+    } else if(k==="cake"){
+      var n9=easy?3+K.rnd(4):3+K.rnd(8); Q.n=n9; Q.c=0; Q.lit=false; Q.out=[];
+      say2('Happy birthday! <b>'+n9+'</b> 🎂',P.cake(n9),["Candles!","插蜡烛！"]);
+    } else if(k==="hide"){
+      var n10=easy?1+K.rnd(3):1+K.rnd(6), nb10=Math.max(n10+2,easy?5:7); Q.n=n10; Q.found=[]; Q.bush=[]; for(var u=0;u<nb10;u++) Q.bush.push({m:false,seen:false});
+      K.shuffle(Q.bush.map(function(_,i){ return i; })).slice(0,n10).forEach(function(i){ Q.bush[i].m=true; });
+      say2('Find <b>'+n10+'</b>! 🙈',P.hide(n10),["Where are they?","在哪儿呢？"]);
     } else if(k==="next"){
       // a path of six stones counting up (or back); one to three of them blank, and number cards for them plus one or two others
       var up=easy||Math.random()<.6, len=6, start;
@@ -327,7 +451,7 @@
     K.busy=true; var m=$("mon"); if(m){ m.classList.remove("burp"); void m.offsetWidth; m.classList.add("burp"); }
     $("scene").insertAdjacentHTML("beforeend",'<div class="burpw" style="left:'+G.mon.x+'px;top:'+(G.mon.y-G.mon.s*1.1)+'px">'+K.LT(["BURP!","嗝！"])+'</div>');
     K.tone([90,70,60],.18,"sawtooth"); K.tell(P.burp(Q.n));
-    K.later(function(){ Q.cookies.forEach(function(c){ c.s="plate"; }); Q.fed=0; draw(); K.busy=false; if(Q.tries>=3) reveal(); },1300);
+    K.later(function(){ if(Q.cookies) Q.cookies.forEach(function(c){ c.s="plate"; }); Q.fed=0; draw(); K.busy=false; if(Q.tries>=3) reveal(); },1300);
   }
   function reveal(){ K.busy=true; var pw=P.wanted(Q.n,Q.f); K.task('<span class="eqbig">'+Q.n+'</span>',pw[0],pw[1]); K.later(function(){ K.done(false); },2000); }
 
@@ -378,6 +502,67 @@
     // both towers are right: the monster on the taller one reaches up and gets the cookie
     K.busy=true; var w=Q.v[0]>Q.v[1]?0:1; K.later(function(){ Q.win=w; draw(); K.tone([523,659,784,1047],.09); K.busy=false;
       good(Q.v[w]+" &gt; "+Q.v[1-w],P.bigA(true,Q.v[w],Q.v[1-w])); },500); }
+
+  // ---------- toss the food into the mouth ----------
+  var toss=null;
+  function tossDown(e,el){ var i=+el.getAttribute("data-t"), it=Q.pile[i]; if(!it||it.fly||it.gone||K.busy) return; var at=stageXY(e);
+    toss={i:i,el:el,hist:[[at[0],at[1],performance.now()]]}; el.classList.add("held"); try{ el.setPointerCapture(e.pointerId); }catch(x){} e.preventDefault(); }
+  function tossMove(e){ if(!toss) return false; var at=stageXY(e); toss.hist.push([at[0],at[1],performance.now()]); if(toss.hist.length>5) toss.hist.shift(); toss.el.style.left=at[0]+"px"; toss.el.style.top=at[1]+"px"; return true; }
+  function tossUp(){ if(!toss) return false; var t=toss; toss=null; t.el.classList.remove("held"); var a=t.hist[0], b=t.hist[t.hist.length-1], dt=Math.max(.016,(b[2]-a[2])/1000);
+    var vx=(b[0]-a[0])/dt, vy=(b[1]-a[1])/dt, sp=Math.hypot(vx,vy);
+    // a little throw is not a throw: it goes back to the pile
+    if(sp<250){ t.el.style.left=G.pile[t.i][0]+"px"; t.el.style.top=G.pile[t.i][1]+"px"; return true; }
+    var k=Math.min(1,2200/sp); fly(t.i,t.el,b[0],b[1],vx*k,vy*k); return true; }
+  function fly(i,el,x,y,vx,vy){ var it=Q.pile[i], me=Q, last=0; it.fly=true; K.tone([520],.04);
+    requestAnimationFrame(function step(now){ if(Q!==me) return; var dt=last?Math.min(.033,(now-last)/1000):.016; last=now;
+      vy+=1500*dt; x+=vx*dt; y+=vy*dt; el.style.left=x+"px"; el.style.top=y+"px";
+      // into the open mouth: eaten. Off the stage: missed, and a new one comes to the pile
+      if(Math.hypot(x-G.mouth[0],y-G.mouth[1])<G.mr){ el.classList.add("eat"); Q.fed++; K.tone([330+Q.fed*30],.05); var m=$("mon"); if(m){ m.classList.remove("chomp"); void m.offsetWidth; m.classList.add("chomp"); } K.tone([140,110],.06,"square");
+        K.later(function(){ refill(i); },300); return; }
+      if(y>H+60||x>W+60||x<-60){ K.tone([220],.06); refill(i); return; }
+      requestAnimationFrame(step); }); }
+  function refill(i){ Q.pile[i]={}; draw(); }
+  function stageXY(e){ var sr=$("stage").getBoundingClientRect(), z=W/sr.width; return [(e.clientX-sr.left)*z,(e.clientY-sr.top)*z]; }
+
+  // ---------- the lunchbox ----------
+  function lunchTap(q){ if(K.busy) return; Q.cells[q]=!Q.cells[q]; K.tone([Q.cells[q]?520:380],.05); draw(); }
+  function serveLunch(){ if(K.busy) return; var c=Q.cells.filter(Boolean).length;
+    if(c===Q.n){ K.busy=true; [].forEach.call(document.querySelectorAll(".ck[data-l]"),function(el){ el.style.transition="left .55s,top .55s,transform .55s"; el.style.left=G.mouth[0]+"px"; el.style.top=G.mouth[1]+"px"; el.classList.add("eat"); });
+      var m=$("mon"); if(m&&Q.n){ m.classList.remove("chomp"); void m.offsetWidth; m.classList.add("chomp"); }
+      return K.later(function(){ K.busy=false; good(Q.n+(Q.n?" "+FOOD[Q.f].e:""),Q.n?P.yum(Q.n,Q.f):P.zeroYes(Q.f)); },Q.n?600:100); }
+    Q.tries++; K.tone([200,150],.12,"sawtooth"); var mm=$("mon"); if(mm){ mm.classList.remove("no"); void mm.offsetWidth; mm.classList.add("no"); }
+    if(Q.tries>=3){ K.busy=true; Q.cells=Q.cells.map(function(_,i){ return i<Q.n; }); draw(); var pw=Q.n?P.yum(Q.n,Q.f):P.zeroYes(Q.f); K.task('<span class="eqbig">'+Q.n+'</span>',pw[0],pw[1]); K.later(function(){ K.done(false); },2200); return; }
+    K.tell(c>Q.n?P.tooMany(Q.n):P.tooFew(Q.n)); }
+
+  // ---------- the balloons ----------
+  function addBalloon(m){ if(Q.fly||K.busy||Q.b[m]>=11) return; Q.b[m]++; K.tone([600+Q.b[m]*30],.05); draw();
+    if(Q.b[m]>Q.v[m]){ // one too many: it pops
+      Q.tries++; var el=document.querySelector('.bal[data-b="'+m+'-'+(Q.b[m]-1)+'"]'); if(el) el.classList.add("pop"); K.tone([900,200],.08,"square"); K.tell(P.towerTop(Q.v[m]));
+      K.later(function(){ Q.b[m]=Q.v[m]; draw(); },320); return; }
+    balloonsDone(); }
+  function takeBalloon(m){ if(Q.fly||K.busy||Q.b[m]<=0) return; Q.b[m]--; K.tone([900,300],.06); draw(); }
+  function balloonsDone(){ if(Q.b[0]!==Q.v[0]||Q.b[1]!==Q.v[1]) return; K.busy=true;
+    // both are right: up they go, more balloons higher; the higher one reaches the star
+    K.later(function(){ Q.fly=true; var w=Q.v[0]>Q.v[1]?0:1; Q.win=w; draw(); K.tone([523,659,784,1047],.09);
+      K.later(function(){ K.busy=false; good(Q.v[w]+" &gt; "+Q.v[1-w],P.balA(Q.v[w],Q.v[1-w])); },500); },400); }
+
+  // ---------- the birthday cake ----------
+  function addCandle(){ if(Q.lit||K.busy||Q.c>=11) return; Q.c++; K.tone([500+Q.c*30],.05); draw();
+    if(Q.c>Q.n){ Q.tries++; K.tone([200,150],.12,"sawtooth"); K.tell(P.old(Q.n)); K.later(function(){ Q.c=Q.n; draw(); },450); return; }
+    if(Q.c===Q.n){ K.busy=true; K.later(function(){ Q.lit=true; Q.out=[]; draw(); K.tone([660,880],.08); K.tell(P.blow()); K.busy=false; },500); } }
+  function takeCandle(){ if(Q.lit||K.busy||Q.c<=0) return; Q.c--; K.tone([380],.05); draw(); }
+  function blowOut(k){ if(!Q.lit||Q.out[k]) return; Q.out[k]=true; var p=candleXY(k); K.tone([300,200],.06);
+    $("scene").insertAdjacentHTML("beforeend",'<div class="smoke" style="left:'+(p[0]-7)+'px;top:'+(p[1]-G.cl*2.2)+'px"></div>'); var el=document.querySelector('.candle[data-cd2="'+k+'"]'); if(el) el.classList.remove("lit");
+    var left=0; for(var i=0;i<Q.c;i++) if(!Q.out[i]) left++;
+    if(!left){ Q.anim="happy"; K.later(function(){ draw(); good(Q.n+" → 0 🎂",P.cakeZero()); },400); } }
+
+  // ---------- hide and seek ----------
+  function lookBush(i){ if(K.busy) return; var b=Q.bush[i]; if(!b||b.seen) return; b.seen=true; var el=document.querySelector('.bush[data-u="'+i+'"]'); if(el){ el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
+    if(!b.m){ K.tone([300],.06); $("scene").insertAdjacentHTML("beforeend",'<div class="nobody" style="left:'+b.x+'px;top:'+(b.y-G.bw2*.7)+'px">'+K.LT(["Nobody!","没有！"])+'</div>'); if(!K.talking()) K.tell(P.nobody()); return; }
+    // a monster jumps out and walks up to the line, where it gets its number
+    var j=Q.found.length, me=Q; Q.found.push(i); K.tone([523,659],.07); var pk=document.createElement("div"); pk.className="peek"; pk.style.cssText="left:"+b.x+"px;top:"+(b.y-G.bw2*.3)+"px;width:"+G.ms8+"px;height:"+G.ms8*1.08+"px";
+    pk.innerHTML=monsterSvg(COL[i%COL.length],1+i%2,false); $("scene").appendChild(pk); void pk.offsetWidth; pk.style.left=foundX(j)+"px"; pk.style.top=G.found+"px";
+    K.busy=true; K.later(function(){ if(Q!==me) return; draw(); K.busy=false; if(Q.found.length>=Q.n) good(Q.n+" 🙈",P.hideYes(Q.n)); },750); }
 
   // ---------- fix the path ----------
   var drag=null;
@@ -439,10 +624,15 @@
     if(Q.k==="more"){ if(c) return moreTake(+c.getAttribute("data-c").split("-")[0]); if(p) return moreAdd(+p.getAttribute("data-p")); if(m) return moreAdd(+m.getAttribute("data-m")); return; }
     if(Q.k==="bigger"){ if(crate) return addBlock(+crate.getAttribute("data-k")); if(blk) return takeBlock(+blk.getAttribute("data-t")); return; }
     if(Q.k==="next"&&card) return cardDown(e,card);
+    if(Q.k==="toss"){ var tf=t.closest?t.closest(".ck[data-t]"):null; if(tf) return tossDown(e,tf); return; }
+    if(Q.k==="lunch"){ var cell=t.closest?t.closest("[data-l]"):null; if(cell) return lunchTap(+cell.getAttribute("data-l")); return; }
+    if(Q.k==="balloon"){ var bl=t.closest?t.closest(".bal"):null; if(crate) return addBalloon(+crate.getAttribute("data-k")); if(bl) return takeBalloon(+bl.getAttribute("data-b").split("-")[0]); if(m) return addBalloon(+m.getAttribute("data-m")); return; }
+    if(Q.k==="cake"){ var cn=t.closest?t.closest(".candle"):null; if(crate) return addCandle(); if(cn) return Q.lit?blowOut(+cn.getAttribute("data-cd2")):takeCandle(); return; }
+    if(Q.k==="hide"){ var bu=t.closest?t.closest(".bush"):null; if(bu) return lookBush(+bu.getAttribute("data-u")); return; }
     if(Q.k==="rocket"&&s) return pickStar(+s.getAttribute("data-s"),s);
   });
 
-  $("stage").addEventListener("pointermove",cardMove); $("stage").addEventListener("pointerup",cardUp); $("stage").addEventListener("pointercancel",cardUp);
+  $("stage").addEventListener("pointermove",function(e){ if(!tossMove(e)) cardMove(e); }); $("stage").addEventListener("pointerup",function(e){ if(!tossUp()) cardUp(e); }); $("stage").addEventListener("pointercancel",function(e){ if(!tossUp()) cardUp(e); });
   function good(eq,pr){
     K.hideAll(); if(pr) K.task('<span class="eqbig">'+eq+'</span>',pr[0],pr[1]); else K.task('<span class="eqbig">'+eq+'</span>');
     K.say([["Yum! You did it!","好吃！你做到了！"],["Yes!","对啦！"],["Super!","太棒了！"]][K.rnd(3)]);
