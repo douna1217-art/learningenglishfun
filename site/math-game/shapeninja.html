@@ -3,7 +3,7 @@
 <title>Shape Ninja</title>
 <meta name="theme-color" content="#2f86c4">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<meta name="description" content="Shape Ninja: shapes fly up; slice only the shapes you are asked for (circles, squares, triangles, rectangles, hexagons, turned and big or small), find a shape in a picture, count the sides and corners of a shape, slice shapes by their number of sides, and put shapes together to build a house, a rocket, a tree or a new shape. Kindergarten flat shapes.">
+<meta name="description" content="Shape Ninja: shapes fly up; slice only the shapes you are asked for (circles, squares, triangles, rectangles, hexagons, turned and big or small), find a shape in a picture, count the sides and corners of a shape, slice shapes by their number of sides, put shapes together to build a house, a rocket, a tree or a new shape, drop shapes into the holes of a shape box, find every circle (or square...) in a room, stretch a rubber band on a peg board to make a shape, and cut a square or rectangle into two triangles, rectangles or squares with one swipe. Kindergarten flat shapes.">
 <link href="/fonts/fonts.css" rel="stylesheet">
 <style>
 /* flying shapes, their halves, the swipe trail, the shape to count, the picture to build */
@@ -29,6 +29,28 @@
 .pc.no{animation:fno .4s}
 .hand{position:absolute;font-size:2.3rem;z-index:11;pointer-events:none;animation:tap 1s ease-in-out infinite}@keyframes tap{50%{transform:translateY(10px)}}
 .cloud{position:absolute;z-index:0;pointer-events:none;background:#fff;border-radius:50px;opacity:.7}
+/* the shape box: a wooden lid with holes, the shapes waiting beside or under it */
+.sbox{position:absolute;z-index:2;border-radius:18px 18px 6px 6px;background:linear-gradient(180deg,#d9a066,#c98a4b);border:4px solid #8a5a2b;box-sizing:border-box}
+.sbox.shake{animation:shk .5s}@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.sfront{position:absolute;z-index:2;background:linear-gradient(180deg,#a86b34,#8a5a2b);border:4px solid #6e4520;border-top:0;border-radius:0 0 14px 14px;box-sizing:border-box}
+.hole{position:absolute;z-index:3;transform:translate(-50%,-50%);pointer-events:none}
+.spc{position:absolute;z-index:6;touch-action:none;pointer-events:none}
+.spc svg *{pointer-events:visiblePainted;cursor:grab}
+.spc.held{z-index:9;filter:drop-shadow(0 8px 6px rgba(0,0,0,.3))}
+/* the room to find shapes in */
+.room{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,#fff4dc 0,#ffe9c2 68%,#d9a066 68%,#c98a4b 100%)}
+.obj{position:absolute;z-index:4;transform:translate(-50%,-50%);cursor:pointer;touch-action:manipulation}
+.obj svg{width:100%;height:100%;display:block;overflow:visible}
+.obj.got svg{filter:drop-shadow(0 0 7px #ffd84a) drop-shadow(0 0 5px #ffb000)}
+.obj.no{animation:fno .4s}
+.onum{position:absolute;right:-6px;top:-8px;min-width:30px;height:30px;border-radius:15px;background:#2f86c4;color:#fff;font:700 1.15rem/30px Fredoka,sans-serif;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+/* the peg board */
+#geo{position:absolute;z-index:4;touch-action:none}#geo svg{width:100%;height:100%;display:block}
+.geoclr{position:absolute;z-index:6;width:52px;height:46px;border-radius:14px;border:0;background:#fff;color:#2f86c4;font:700 1.6rem Fredoka,sans-serif;box-shadow:0 3px 0 #cfe3f5;cursor:pointer}
+/* ninja cut */
+.cutw{position:absolute;inset:0;z-index:4;pointer-events:none}.cutw svg,.slash{width:100%;height:100%;display:block;overflow:visible}
+.cpc{transition:transform .55s cubic-bezier(.2,.8,.3,1)}
+.slash{position:absolute;inset:0;z-index:7;pointer-events:none;animation:slash .45s ease-out forwards;filter:drop-shadow(0 0 6px #8fe3ff)}@keyframes slash{to{opacity:0}}
 </style>
 </head><body>
 <script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261220a"></script><script src="g1kit.js?v=20261217a"></script><script src="voice/shape-ninja.js?v=1"></script>
@@ -41,24 +63,31 @@
   //   sides   one big shape: tap each side (or each corner) to light it, then say how many
   //   bysides shapes fly up: slice only the shapes with that many sides (squares and rectangles both have four)
   //   build   drag shapes into a picture (a house, a rocket, a tree, an ice cream) or make a new shape from two shapes
+  //   sort    a shape box: drag each shape (turned any way) into the hole of its shape; it turns straight and drops in,
+  //           bounces off a hole of another shape, and falls back down when let go anywhere else
+  //   hunt    a room full of things (a clock, a door, a slice of pizza, a nut...): tap every thing of one shape
+  //   geo     a peg board: stretch a rubber band from peg to peg (tap or drag) round to the first peg to make a triangle,
+  //           a square, a rectangle or any shape with four sides (pegs in a straight line are not corners)
+  //   cut     one swipe cuts a square or a rectangle in two (down, across or corner to corner); the halves come apart
   //   the child first gets to know the shapes, and slices them only at the end (slicing too early is just guessing):
-  //   level 1 find (circles, squares, triangles), level 2 find (all five) and sides and corners, level 3 build,
-  //   level 4 slice (circles, squares, triangles first, then all five), level 5 slice by sides and everything
+  //   level 1 find, shape box, room (circles, squares, triangles), level 2 also sides and corners and the peg board,
+  //   level 3 build, cut, peg board, room, level 4 slice, cut, shape box, peg board, level 5 everything (never the same part twice running)
   // One language at a time; every sentence it says is in P (voice_games.py records them).
   var $=function(id){ return document.getElementById(id); };
-  var Q=null, W=0, H=0, G={}, raf=0, drag=null, swipe=null;
+  var Q=null, W=0, H=0, G={}, raf=0, drag=null, swipe=null, lastKind="";
   var WORDS=["zero","one","two","three","four","five","six","seven","eight","nine","ten"];
   var ZM=["零","一","两","三","四","五","六","七","八","九","十"];
   var SH={circle:["circle","circles","圆形",0],square:["square","squares","正方形",4],triangle:["triangle","triangles","三角形",3],rectangle:["rectangle","rectangles","长方形",4],hexagon:["hexagon","hexagons","六边形",6]};
   var TYPES=["circle","square","triangle","rectangle","hexagon"];
   var FILL=["#ff7a8a","#ffb84a","#7cd67c","#6cc6ff","#b28cff","#ffd84a","#ff8fc8"];
+  var CUTS=[["square","triangle"],["square","rectangle"],["rectangle","square"],["rectangle","triangle"]];
   var PIC={house:["house","房子"],rocket:["rocket","火箭"],tree:["tree","小树"],icecream:["ice cream","冰淇淋"]};
   var K=G1Kit({
     id:"shape-ninja", store:"shapeNinja.v1", title:["🥷 Shape Ninja","🥷 图形忍者"], name:"Shape Ninja", sub:["Flat Shapes Practice","平面图形"], lang:true,
     score:["Rounds","轮"], goal:6, need:5, pause:2200,
     colors:{bg:"#eef7ff",line:"#cfe3f5",accent:"#2f86c4",stage:"linear-gradient(180deg,#9fd8ff,#d9f1ff)"},
-    how:['<div>🔊 Listen! Tap the speaker to hear it again.</div><div>🗡️ Swipe or tap to slice only the shapes asked for.</div><div>🔍 Find the shape in the picture.</div><div>📐 Tap each side or corner, then say how many.</div><div>🏠 Drag the shapes to build a picture.</div>',
-         '<div>🔊 听一听，点 🔊 可以再听一遍。</div><div>🗡️ 用手指划一下或点一下，只切要求的图形。</div><div>🔍 在画里找图形。</div><div>📐 点亮每一条边或每一个角，再说出有几个。</div><div>🏠 把图形拖到对的位置，拼出一幅画。</div>'],
+    how:['<div>🔊 Listen! Tap the speaker to hear it again.</div><div>🗡️ Swipe or tap to slice only the shapes asked for.</div><div>🔍 Find the shape in the picture.</div><div>📐 Tap each side or corner, then say how many.</div><div>🏠 Drag the shapes to build a picture.</div><div>📦 Drag each shape into its hole.</div><div>🪢 Stretch the band from peg to peg.</div><div>🔪 One swipe cuts a shape in two.</div>',
+         '<div>🔊 听一听，点 🔊 可以再听一遍。</div><div>🗡️ 用手指划一下或点一下，只切要求的图形。</div><div>🔍 在画里找图形。</div><div>📐 点亮每一条边或每一个角，再说出有几个。</div><div>🏠 把图形拖到对的位置，拼出一幅画。</div><div>📦 把每个图形拖进它的洞里。</div><div>🪢 把橡皮筋从一个钉子拉到另一个钉子。</div><div>🔪 划一刀，把图形切成两半。</div>'],
     shop:[{id:"star",e:"⭐",p:5,x:"4%",y:"86%"},{id:"kite",e:"🪁",p:8,x:"92%",y:"20%"},{id:"sun",e:"☀️",p:12,x:"84%",y:"2%"},{id:"bal",e:"🎈",p:16,x:"64%",y:"2%"},{id:"rain",e:"🌈",p:22,x:"44%",y:"2%"},{id:"ufo",e:"🛸",p:28,x:"24%",y:"2%"},{id:"dragon",e:"🐉",p:36,x:"88%",y:"86%"},{id:"castle",e:"🏯",p:45,x:"14%",y:"86%"}],
     shopName:["Ninja shop","忍者商店"], welcome:["🥷 Ready, little ninja?","🥷 小忍者，准备好了吗？"], hello:["Let's slice some shapes!","一起来切图形吧！"],
     round:round, resize:function(){ if(Q&&!Q.fly) draw(); }
@@ -89,9 +118,29 @@
     built:function(p){ return ["You built "+an(PIC[p][0])+"!","你拼好了一个"+PIC[p][1]+"！"]; },
     make:function(t,parts){ return ["Make "+an(SH[t][0])+" with two "+SH[parts][1]+"!","用两个"+SH[parts][2]+"拼一个"+SH[t][2]+"！"]; },
     made:function(t,parts){ return ["Two "+SH[parts][1]+" make "+an(SH[t][0])+"!","两个"+SH[parts][2]+"拼成了一个"+SH[t][2]+"！"]; },
-    notFit:function(){ return ["That shape does not fit there. Look at the shape of the place.","这个图形放不进去。看看那个位置是什么形状。"]; }
+    notFit:function(){ return ["That shape does not fit there. Look at the shape of the place.","这个图形放不进去。看看那个位置是什么形状。"]; },
+    sort:function(){ return ["Put every shape in its hole!","把每个图形放进它的洞里！"]; },
+    noHole:function(g,h){ return ["The "+SH[g][0]+" does not fit in the "+SH[h][0]+" hole.","这个"+SH[g][2]+"放不进"+SH[h][2]+"的洞。"]; },
+    sorted:function(){ return ["Every shape is in the box!","每个图形都放进盒子里了！"]; },
+    hunt:function(t){ return ["Find every "+SH[t][0]+" in the room!","找出房间里所有的"+SH[t][2]+"！"]; },
+    objIs:function(o){ return ["This "+OBJ[o][1]+" is "+an(SH[OBJ[o][0]][0])+".",OBJ[o][2]+"是"+SH[OBJ[o][0]][2]+"的。"]; },
+    found:function(t,n){ return ["You found "+WORDS[n]+" "+nm(t,n)+"!","你找到了"+ZM[n]+"个"+SH[t][2]+"！"]; },
+    geo:function(t){ return t==="four"?["Make a shape with four sides!","围一个有四条边的图形！"]:["Make "+an(SH[t][0])+" with the rubber band!","用橡皮筋围一个"+SH[t][2]+"！"]; },
+    geoYes:function(t){ return t==="four"?["You made a shape with four sides!","你围出了一个有四条边的图形！"]:["You made "+an(SH[t][0])+"!","你围出了一个"+SH[t][2]+"！"]; },
+    geoShow:function(t){ return t==="four"?["Here is a shape with four sides.","这是一个有四条边的图形。"]:["Here is "+an(SH[t][0])+".","这是一个"+SH[t][2]+"。"]; },
+    geoSides:function(k,t){ var need=t==="triangle"?3:4; return ["That shape has "+WORDS[k]+" sides. "+(t==="four"?"We need four sides.":cap(an(SH[t][0]))+" has "+WORDS[need]+" sides."),"这个图形有"+ZM[k]+"条边。"+(t==="four"?"要四条边。":SH[t][2]+"有"+ZM[need]+"条边。")]; },
+    geoMany:function(){ return ["That shape has too many sides.","这个图形的边太多了。"]; },
+    geoFlat:function(){ return ["That is a line, not a shape.","那是一条线，不是图形。"]; },
+    geoCross:function(){ return ["The rubber band crosses over itself. Make a new shape.","橡皮筋交叉了。再围一个新的图形。"]; },
+    geoNotSqR:function(){ return ["That is a rectangle. A square has four sides, all the same length.","那是长方形。正方形的四条边一样长。"]; },
+    geoNotSq:function(){ return ["That shape has four sides, but it is not a square.","这个图形有四条边，但它不是正方形。"]; },
+    geoRectSq:function(){ return ["That is a square. A rectangle has two long sides and two short sides.","那是正方形。长方形有两条长边和两条短边。"]; },
+    geoNotRect:function(){ return ["That shape has four sides, but it is not a rectangle.","这个图形有四条边，但它不是长方形。"]; },
+    cut:function(t,p){ return ["Cut the "+SH[t][0]+" into two "+SH[p][1]+"!","把"+SH[t][2]+"切成两个"+SH[p][2]+"！"]; },
+    cutYes:function(t,p){ return ["You cut the "+SH[t][0]+" into two "+SH[p][1]+"!","你把"+SH[t][2]+"切成了两个"+SH[p][2]+"！"]; },
+    cutNo:function(p){ return ["Oops! That makes two "+SH[p][1]+".","哎呀！切成了两个"+SH[p][2]+"。"]; }
   };
-  var MOOD={sliced:"happy",slicedSides:"happy",findYes:"happy",sidesA:"happy",built:"happy",made:"happy",wrong:"kind",wrongSides:"kind",findNo:"kind",sidesShow:"kind",tapAll:"kind",countAgain:"kind",notFit:"kind"};
+  var MOOD={sliced:"happy",slicedSides:"happy",findYes:"happy",sidesA:"happy",built:"happy",made:"happy",wrong:"kind",wrongSides:"kind",findNo:"kind",sidesShow:"kind",tapAll:"kind",countAgain:"kind",notFit:"kind",sorted:"happy",found:"happy",geoYes:"happy",cutYes:"happy",noHole:"kind",objIs:"kind",geoSides:"kind",geoMany:"kind",geoFlat:"kind",geoCross:"kind",geoNotSqR:"kind",geoNotSq:"kind",geoRectSq:"kind",geoNotRect:"kind",cutNo:"kind"};
   Object.keys(P).forEach(function(k){ var f=P[k]; P[k]=function(){ var r=f.apply(null,arguments); r[2]=MOOD[k]||"say"; return r; }; });
   K.phrases(function(){
     var o=[], n;
@@ -102,6 +151,11 @@
       if(t!=="circle"){ o.push(P.sidesA(t,true),P.sidesA(t,false),P.sidesShow(t,true),P.sidesShow(t,false)); } });
     [3,4,6].forEach(function(k){ for(n=2;n<=6;n++) o.push(P.sliceSides(k,n),P.slicedSides(k,n)); TYPES.forEach(function(g){ if(SH[g][3]!==k) o.push(P.wrongSides(g,k)); }); });
     Object.keys(PIC).forEach(function(p){ o.push(P.build(p),P.built(p)); });
+    o.push(P.sort(),P.sorted(),P.geoMany(),P.geoFlat(),P.geoCross(),P.geoNotSqR(),P.geoNotSq(),P.geoRectSq(),P.geoNotRect());
+    TYPES.forEach(function(g){ TYPES.forEach(function(h){ if(g!==h) o.push(P.noHole(g,h)); }); o.push(P.hunt(g)); for(n=2;n<=4;n++) o.push(P.found(g,n)); });
+    Object.keys(OBJ).forEach(function(ob){ o.push(P.objIs(ob)); });
+    ["triangle","square","rectangle","four"].forEach(function(t){ o.push(P.geo(t),P.geoYes(t),P.geoShow(t)); for(n=3;n<=8;n++) if(n!==(t==="triangle"?3:4)) o.push(P.geoSides(n,t)); });
+    CUTS.forEach(function(c){ o.push(P.cut(c[0],c[1]),P.cutYes(c[0],c[1])); }); ["triangle","rectangle","square"].forEach(function(p){ o.push(P.cutNo(p)); });
     return o;
   });
   function say2(task,pr,bub){ K.task([task,pr[1]],pr[0],pr[1]); if(bub) K.say(bub); }
@@ -146,7 +200,8 @@
         h+='<div class="fshape'+(Q.okI===i?" ok":"")+'" data-f="'+i+'" style="left:'+x+'px;top:'+y+'px;width:'+box(it.w,it.h)+'px;height:'+box(it.w,it.h)+'px">'+shapeSvg(it.t,it.w,it.h,it.rot,it.fill,it.o)+'</div>'; });
     }
     if(Q.k==="sides"){
-      var s=Math.min(W*.62,H*.62), t=Q.t, w=s, hh=t==="rectangle"?s*.6:t==="triangle"?s*.9:s, pts=poly(t,w,hh,Q.rot,0), m=Math.max(w,hh)*.75+6, ex="";
+      var t=Q.t, k0=t==="rectangle"?.6:t==="triangle"?.9:1, p0=poly(t,1,k0,Q.rot,0), ex0=[0,1].map(function(j){ return Math.max.apply(null,p0.map(function(q){ return q[j]; }))-Math.min.apply(null,p0.map(function(q){ return q[j]; })); }),
+        s=Math.min(W*.62,H*.62,W*.8/ex0[0],(H*.97-G.top-28)/ex0[1]), w=s, hh=s*k0, pts=poly(t,w,hh,Q.rot,0), m=Math.max(w,hh)*.75+6, ex="";
       pts.forEach(function(p,i){ var q=pts[(i+1)%pts.length], lit=Q.lit[i];
         if(!Q.c) ex+='<line class="edge" data-e="'+i+'" x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+(lit?"#ffb000":"rgba(0,0,0,0)")+'" stroke-width="'+(lit?14:26)+'" stroke-linecap="round"/>';
         else ex+='<circle class="corner" data-e="'+i+'" cx="'+p[0]+'" cy="'+p[1]+'" r="'+(lit?13:16)+'" fill="'+(lit?"#ffb000":"#fff")+'" stroke="#2b2a3f" stroke-width="3"/>'; });
@@ -163,8 +218,13 @@
         var sz=box(pt.w*u,pt.h*u);
         h+='<div class="pc'+(pc.set?" set":"")+'" data-p="'+i+'" style="left:'+x+'px;top:'+y+'px;width:'+sz+'px;height:'+sz+'px">'+shapeSvg(pt.t,pt.w*u,pt.h*u,pt.rot,pc.fill,pt.o)+'</div>'; });
     }
+    if(Q.k==="sort") h+=sortHtml();
+    if(Q.k==="hunt") h+=huntHtml();
+    if(Q.k==="geo") h+=geoHtml();
+    if(Q.k==="cut") h+=cutHtml();
     h+='<div id="fly"></div>';
     $("scene").innerHTML=h;
+    if(Q.k==="geo") drawGeo();
   }
   // where the loose pieces wait: beside the board on a wide screen, under it on a narrow one
   function tray(i){
@@ -175,9 +235,11 @@
 
   // ---------- a round ----------
   function round(){
-    var L=K.L, easy=K.easy(), hard=K.hard(), kinds=L===1?["find"]:L===2?["find","sides","sides"]:L===3?["build"]:L===4?["slice"]:["slice","bysides","bysides","find","sides","build"];
+    var L=K.L, easy=K.easy(), hard=K.hard(), kinds=L===1?["find","sort","hunt"]:L===2?["find","sides","sort","hunt","geo"]:L===3?["build","cut","geo","hunt"]:L===4?["slice","cut","sort","geo"]:["slice","bysides","hunt","geo","cut","sides","build","sort"];
+    if(kinds.length>1){ var kk=kinds.filter(function(x){ return x!==lastKind; }); if(kk.length) kinds=kk; }
     var k=kinds[K.rnd(kinds.length)], tut=K.D.tut&&K.D.n===1;
-    if(window.__ninjaOnly) k=window.__ninjaOnly;
+    if(tut) k=L===3?"build":L===4?"slice":"find";
+    if(window.__ninjaOnly) k=window.__ninjaOnly; lastKind=k;
     stop(); geom(); Q={k:k,tries:0};
     var pool=L===1||(L===4&&K.D.n<=2)?["circle","square","triangle"]:TYPES;
     if(k==="slice"||k==="bysides"){
@@ -192,6 +254,22 @@
       types=K.shuffle(types); var cols=G.wide?Math.min(types.length,4):Math.min(types.length,3), rows=Math.ceil(types.length/cols);
       Q.items=types.map(function(t,i){ var lk=look(t,G.s*(G.wide?1.1:1)); lk.fx=(i%cols+.5)/cols*.9+.05+(Math.random()-.5)*.06; lk.fy=(Math.floor(i/cols)+.5)/rows; return lk; });
       say2('Tap the <b>'+SH[Q.t][0]+'</b>!',P.find(Q.t),["Look carefully!","仔细看！"]);
+    } else if(k==="sort"){
+      var hp=pool.length===3?pool.slice():K.shuffle(TYPES.slice()).slice(0,easy?3:4);
+      Q.holes=K.shuffle(hp.slice()); var pt=hp.slice(), extra=easy?1:2; for(var e2=0;e2<extra;e2++) pt.push(hp[K.rnd(hp.length)]);
+      Q.pcs=K.shuffle(pt).map(function(t){ return {t:t,rot:t==="circle"?0:(K.rnd(5)-2)*20+(Math.random()<.3?45:0),fill:FILL[K.rnd(FILL.length)],inn:false}; }); Q.inBox=0;
+      say2('Put every shape in its <b>hole</b>!',P.sort(),["Drag a shape to its hole!","把图形拖到它的洞里！"]);
+    } else if(k==="hunt"){
+      var ht=pool[K.rnd(pool.length)], want=easy?2:hard?3:2+K.rnd(2), mine=K.shuffle(Object.keys(OBJ).filter(function(o){ return OBJ[o][0]===ht; })).slice(0,want);
+      var others=K.shuffle(Object.keys(OBJ).filter(function(o){ return OBJ[o][0]!==ht&&pool.indexOf(OBJ[o][0])>=0; })).slice(0,(easy?6:G.wide?10:9)-want);
+      Q.t=ht; Q.want=mine.length; Q.found=[]; Q.objs=K.shuffle(mine.concat(others)).map(function(o){ return {o:o,jx:Math.random()-.5,jy:Math.random()-.5}; });
+      say2('Find every <b>'+SH[ht][0]+'</b>!',P.hunt(ht),["Look all around!","到处看一看！"]);
+    } else if(k==="geo"){
+      var gt=L<=2?["triangle","square","four"]:["triangle","square","rectangle","four"]; Q.t=gt[K.rnd(gt.length)]; Q.N=5; Q.band=[]; Q.closed=false;
+      say2(Q.t==="four"?'Make a shape with <b>4</b> sides!':'Make '+an('<b>'+SH[Q.t][0]+'</b>')+'!',P.geo(Q.t),["Stretch the band from peg to peg!","把橡皮筋从一个钉子拉到另一个钉子！"]);
+    } else if(k==="cut"){
+      var cc=CUTS[K.rnd(CUTS.length)]; Q.t=cc[0]; Q.p=cc[1]; Q.fill=FILL[K.rnd(FILL.length)]; Q.cutA=null;
+      say2('Cut the <b>'+SH[Q.t][0]+'</b> into two <b>'+SH[Q.p][1]+'</b>!',P.cut(Q.t,Q.p),["One swipe, ninja!","忍者，划一刀！"]);
     } else if(k==="sides"){
       var t2=["triangle","square","rectangle","hexagon"][K.rnd(4)]; if(easy&&t2==="hexagon") t2="triangle";
       Q.t=t2; Q.c=Math.random()<.4; Q.rot=t2==="square"&&Math.random()<.3?45:K.rnd(3)*10-10; Q.fill=FILL[K.rnd(FILL.length)]; Q.lit=[]; Q.n=SH[t2][3];
@@ -273,6 +351,11 @@
   $("stage").addEventListener("pointerdown",function(e){
     if(!Q||K.busy) return; var p=pt(e), t=e.target;
     if(Q.live){ swipe=p; trail(p[0],p[1]); hitAlong(p[0],p[1],p[0],p[1]); try{ $("stage").setPointerCapture(e.pointerId); }catch(x){} return; }
+    if(Q.k==="sort"){ var sp=t.closest?t.closest(".spc"):null; if(sp) sortDown(e,p,sp); return; }
+    if(Q.k==="hunt"){ var ob=t.closest?t.closest(".obj"):null; if(ob) pickObj(+ob.getAttribute("data-o"),ob); return; }
+    if(Q.k==="geo"){ if(t.closest&&t.closest("#geoclr")){ if(!Q.closed&&!Q.lock){ Q.band=[]; drawGeo(); } return; }
+      var pg=nearPeg(p,.45); if(pg<0) return; var hd3=$("hand"); if(hd3) hd3.remove(); geoAdd(pg); if(!Q.closed){ Q.hold=true; Q.hov=p; try{ $("stage").setPointerCapture(e.pointerId); }catch(x){} } drawGeo(); e.preventDefault(); return; }
+    if(Q.k==="cut"){ if(Q.lock) return; swipe=p; Q.sw0=p; trail(p[0],p[1]); try{ $("stage").setPointerCapture(e.pointerId); }catch(x){} return; }
     var f=t.closest?t.closest(".fshape"):null, ed=t.closest?t.closest(".edge,.corner"):null, pc=t.closest?t.closest(".pc"):null;
     if(Q.k==="find"&&f) return pickFind(+f.getAttribute("data-f"),f);
     if(Q.k==="sides"&&ed){ var i=+ed.getAttribute("data-e"); if(!Q.lit[i]){ Q.lit[i]=true; K.tone([520+Q.lit.filter(Boolean).length*70],.06); draw(); var hd=$("hand"); if(hd) hd.remove(); } return; }
@@ -281,10 +364,15 @@
   });
   $("stage").addEventListener("pointermove",function(e){
     if(swipe&&Q&&Q.live){ var p=pt(e); hitAlong(swipe[0],swipe[1],p[0],p[1]); trail(p[0],p[1]); swipe=p; return; }
+    if(Q&&Q.k==="geo"&&Q.hold){ var g1=pt(e); Q.hov=g1; var pg=nearPeg(g1,.2); if(pg>=0) geoAdd(pg); drawGeo(); return; }
+    if(swipe&&Q&&Q.k==="cut"){ var c1=pt(e); trail(c1[0],c1[1]); swipe=c1; return; }
     if(drag){ var q=pt(e); drag.el.style.left=(q[0]-drag.ox)+"px"; drag.el.style.top=(q[1]-drag.oy)+"px"; }
   });
   function up(e){
+    if(Q&&Q.k==="geo"&&Q.hold){ var g2=nearPeg(pt(e),.45); Q.hold=false; Q.hov=null; if(g2>=0) geoAdd(g2); drawGeo(); }
+    if(swipe&&Q&&Q.k==="cut"&&Q.sw0&&!Q.lock&&!K.busy){ var c2=pt(e), s0=Q.sw0; swipe=null; Q.sw0=null; cutSwipe(s0,c2); return; }
     swipe=null; if(!drag) return; var d=drag; drag=null; d.el.classList.remove("held");
+    if(d.sort){ var sp2=pt(e); return sortUp(d,sp2[0]-d.ox,sp2[1]-d.oy); }
     var p=pt(e), x=p[0]-d.ox, y=p[1]-d.oy, pc=Q.pieces[d.i], b=G.board, best=-1, bd=1e9;
     // the nearest empty place this piece fits (the same shape, size and turn); it has to be close
     var mine=Q.parts[pc.part];
@@ -312,12 +400,213 @@
     K.done(true,Q.tries);
   }
   function tutHand(){
-    var el=Q.live?(Q.fly.filter(function(f){ return isTarget(f.lk.t); })[0]||{}).el:document.querySelector(Q.k==="build"?".pc":Q.k==="sides"?".big":".fshape");
+    var el=Q.live?(Q.fly.filter(function(f){ return isTarget(f.lk.t); })[0]||{}).el:document.querySelector(Q.k==="build"?".pc":Q.k==="sides"?".big":Q.k==="sort"?".spc":".fshape");
     if(!el) return; var r=el.getBoundingClientRect(), sr=$("stage").getBoundingClientRect(), z=W/sr.width;
     $("scene").insertAdjacentHTML("beforeend",'<div class="hand" id="hand" style="left:'+((r.left-sr.left)*z+r.width*z*.3)+'px;top:'+((r.top-sr.top)*z+r.height*z*.5)+'px">👆</div>');
     if(Q.live) K.later(function(){ var hd=$("hand"); if(hd) hd.remove(); },1800);
   }
-  window.__ninja={q:function(){ return Q; },K:K,cut:function(f){ cut(f); }};
+  // ---------- the shape box: drag each shape into the hole of its shape ----------
+  // a shape's width and height at size s (the hole and its piece are drawn from the same numbers, the piece a little smaller)
+  function sq(v){ return v*v; }
+  function dims(t,s){ return t==="square"?[s*.84,s*.84]:t==="rectangle"?[s*1.32,s*.66]:t==="triangle"?[s,s*.88]:[s,s]; }
+  function sortGeom(){
+    var n=Q.holes.length, g={}, m=Q.pcs.length;
+    if(G.wide){ g.lx=W*.04; g.lw=W*.55; g.ly=G.top+4; g.lh=(H*.96-G.top)*.7; g.tr=[W*.63,G.top+4,W*.34,H*.96-G.top-4]; }
+    else { g.lx=W*.05; g.lw=W*.9; g.ly=G.top+2; g.lh=Math.min((H-G.top)*.36,W*.62); var ty=g.ly+g.lh*1.3+10; g.tr=[W*.04,ty,W*.92,H*.98-ty]; }
+    g.cols=n<=4?n:3; g.rows=Math.ceil(n/g.cols);
+    g.hs=Math.min(G.s*1.15,g.lw/g.cols*.6,g.lh/g.rows*.62);
+    g.holes=Q.holes.map(function(t,i){ var r=Math.floor(i/g.cols), inRow=Math.min(g.cols,n-r*g.cols), c=i-r*g.cols;
+      return [g.lx+g.lw*(c+.5)/inRow, g.ly+g.lh*(r+.5)/g.rows]; });
+    var c2=G.wide?2:Math.min(m,3), r2=Math.ceil(m/c2);
+    g.home=Q.pcs.map(function(p,i){ var r=Math.floor(i/c2), inRow=Math.min(c2,m-r*c2), c=i-r*c2; return [g.tr[0]+g.tr[2]*(c+.5)/inRow, g.tr[1]+g.tr[3]*(r+.5)/r2]; });
+    G.sort=g; return g;
+  }
+  function sortHtml(){
+    var g=sortGeom(), h='', fh=g.lh*.3;
+    h+='<div class="sbox" style="left:'+g.lx+'px;top:'+g.ly+'px;width:'+g.lw+'px;height:'+g.lh+'px"></div><div class="sfront" style="left:'+g.lx+'px;top:'+(g.ly+g.lh)+'px;width:'+g.lw+'px;height:'+fh+'px"></div>';
+    Q.holes.forEach(function(t,i){ var d=dims(t,g.hs), sz=box(d[0],d[1]);
+      h+='<div class="hole" data-h="'+i+'" style="left:'+g.holes[i][0]+'px;top:'+g.holes[i][1]+'px;width:'+sz+'px;height:'+sz+'px">'+shapeSvg(t,d[0],d[1],0,"#3a2412").replace('stroke="#2b2a3f"','stroke="#24150a"')+'</div>'; });
+    Q.pcs.forEach(function(p,i){ if(p.inn) return; var d=dims(p.t,g.hs*.86), sz=box(d[0],d[1]);
+      h+='<div class="spc" data-s="'+i+'" style="left:'+g.home[i][0]+'px;top:'+g.home[i][1]+'px;width:'+sz+'px;height:'+sz+'px;transform:translate(-50%,-50%) rotate('+p.rot+'deg)">'+shapeSvg(p.t,d[0],d[1],0,p.fill)+'</div>'; });
+    return h;
+  }
+  function sortDown(e,p,el){
+    var i=+el.getAttribute("data-s"); if(Q.pcs[i].inn||Q.pcs[i].busy) return;
+    var r=el.getBoundingClientRect(), sr=$("stage").getBoundingClientRect(), z=W/sr.width;
+    drag={sort:true,i:i,el:el,ox:p[0]-(r.left-sr.left+r.width/2)*z,oy:p[1]-(r.top-sr.top+r.height/2)*z};
+    el.style.transition="none"; el.classList.add("held"); try{ el.setPointerCapture(e.pointerId); }catch(x){} var hd=$("hand"); if(hd) hd.remove(); e.preventDefault();
+  }
+  // let go: into the hole of its own shape it turns straight and drops in; on another hole it bounces off; anywhere else it falls back down
+  function sortUp(d,x,y){
+    var g=G.sort, pc=Q.pcs[d.i], el=d.el, best=-1, bd=1e9; el.classList.remove("held");
+    g.holes.forEach(function(c,j){ var dd=Math.sqrt(sq(c[0]-x)+sq(c[1]-y)); if(dd<bd){ bd=dd; best=j; } });
+    if(best>=0&&bd<g.hs*.75){
+      var ht=Q.holes[best];
+      if(ht===pc.t){ pc.inn=true; Q.inBox++; var c=g.holes[best];
+        el.style.transition="left .18s ease-out,top .18s ease-out,transform .22s ease-out"; el.style.left=c[0]+"px"; el.style.top=c[1]+"px"; el.style.transform="translate(-50%,-50%) rotate(0deg)";
+        setTimeout(function(){ el.style.transition="transform .32s ease-in,opacity .32s ease-in"; el.style.transform="translate(-50%,-50%) rotate(0deg) scale(.25)"; el.style.opacity="0"; K.tone([520,330],.08); },230);
+        setTimeout(function(){ el.remove(); },600);
+        if(Q.inBox===Q.pcs.length){ K.busy=true; K.later(function(){ var bx=document.querySelector(".sbox"); if(bx) bx.classList.add("shake"); K.tone([660,880,1100],.08); good("📦 ✔",P.sorted()); },700); }
+        return; }
+      Q.tries++; K.tone([200,150],.12,"sawtooth"); el.style.left=x+"px"; el.style.top=y+"px";
+      if(el.animate) el.animate([{translate:"0 0"},{translate:"0 -28px"},{translate:"0 0"}],{duration:280,easing:"ease-out"});
+      K.tell(P.noHole(pc.t,ht)); setTimeout(function(){ fallHome(el,d.i); },300); return;
+    }
+    fallHome(el,d.i);
+  }
+  // a dropped shape falls back to its place in the tray and lands with a little bounce
+  function fallHome(el,i){
+    var h=G.sort.home[i]; Q.pcs[i].busy=true;
+    el.style.transition="left .42s ease-out,top .42s cubic-bezier(.5,0,1,.6)"; el.style.left=h[0]+"px"; el.style.top=h[1]+"px";
+    setTimeout(function(){ el.style.transition=""; if(Q&&Q.pcs&&Q.pcs[i]) Q.pcs[i].busy=false; if(el.animate) el.animate([{scale:"1 1"},{scale:"1.08 .9"},{scale:"1 1"}],{duration:220}); },430);
+  }
+
+  // ---------- shapes around us: find every shape of one kind in a room ----------
+  var OBJ={clock:["circle","clock","这个钟"],ball:["circle","ball","这个皮球"],plate:["circle","plate","这个盘子"],
+    window:["square","window","这扇窗户"],gift:["square","present","这个礼物盒"],frame:["square","picture frame","这个相框"],
+    sign:["triangle","sign","这块路牌"],pizza:["triangle","slice of pizza","这块披萨"],flag:["triangle","flag","这面小旗子"],
+    door:["rectangle","door","这扇门"],book:["rectangle","book","这本书"],rug:["rectangle","rug","这块地毯"],
+    nut:["hexagon","nut","这个螺母"],tile:["hexagon","tile","这块地砖"]};
+  // each thing drawn in a 100 by 100 box round (0,0): its outline is exactly its shape
+  function objSvg(o){
+    var b={
+      clock:'<circle r="44" fill="#fff" stroke="#2b2a3f" stroke-width="5"/>'+[0,1,2,3,4,5,6,7,8,9,10,11].map(function(i){ var a=i*Math.PI/6; return '<circle cx="'+(Math.cos(a)*34).toFixed(1)+'" cy="'+(Math.sin(a)*34).toFixed(1)+'" r="'+(i%3?2:3.5)+'" fill="#2b2a3f"/>'; }).join("")+'<line x1="0" y1="0" x2="0" y2="-24" stroke="#2b2a3f" stroke-width="5" stroke-linecap="round"/><line x1="0" y1="0" x2="17" y2="8" stroke="#d94f4f" stroke-width="4" stroke-linecap="round"/><circle r="4" fill="#2b2a3f"/>',
+      ball:'<circle r="44" fill="#ff6b6b" stroke="#2b2a3f" stroke-width="4"/><path d="M-44 0 Q0 -30 44 0 Q0 30 -44 0Z" fill="#fff" opacity=".95"/><path d="M-30 -32 Q0 -14 30 -32" fill="none" stroke="#ffd84a" stroke-width="8"/><circle cx="-16" cy="-24" r="6" fill="#fff" opacity=".6"/>',
+      plate:'<circle r="45" fill="#f2f5f8" stroke="#2b2a3f" stroke-width="4"/><circle r="31" fill="#fff" stroke="#b8c4d2" stroke-width="3"/>',
+      window:'<rect x="-42" y="-42" width="84" height="84" fill="#bfe6ff" stroke="#8a5a2b" stroke-width="7"/><line x1="0" y1="-42" x2="0" y2="42" stroke="#8a5a2b" stroke-width="6"/><line x1="-42" y1="0" x2="42" y2="0" stroke="#8a5a2b" stroke-width="6"/><path d="M-34 -14 L-14 -34" stroke="#fff" stroke-width="5" stroke-linecap="round"/>',
+      gift:'<rect x="-40" y="-40" width="80" height="80" fill="#ff7aa8" stroke="#2b2a3f" stroke-width="4"/><rect x="-7" y="-40" width="14" height="80" fill="#ffd84a"/><rect x="-40" y="-7" width="80" height="14" fill="#ffd84a"/><path d="M0 -40 C-22 -62 -30 -38 0 -40 C30 -38 22 -62 0 -40Z" fill="#ffd84a" stroke="#2b2a3f" stroke-width="3"/>',
+      frame:'<rect x="-42" y="-42" width="84" height="84" fill="#c98a4b" stroke="#2b2a3f" stroke-width="4"/><rect x="-30" y="-30" width="60" height="60" fill="#dff3ff"/><path d="M-30 30 L-8 2 L6 18 L16 8 L30 30Z" fill="#7cd67c"/><circle cx="16" cy="-14" r="7" fill="#ffd84a"/>',
+      sign:'<polygon points="0,-42 46,38 -46,38" fill="#ffd84a" stroke="#d94f4f" stroke-width="7" stroke-linejoin="round"/><rect x="-4" y="-14" width="8" height="30" rx="3" fill="#2b2a3f"/><circle cy="27" r="5" fill="#2b2a3f"/>',
+      pizza:'<polygon points="-44,-38 44,-38 0,44" fill="#ffd36b" stroke="#2b2a3f" stroke-width="4" stroke-linejoin="round"/><path d="M-44 -38 L44 -38" stroke="#c98a4b" stroke-width="12" stroke-linecap="round"/><circle cx="-12" cy="-16" r="7" fill="#d94f4f"/><circle cx="14" cy="-12" r="6" fill="#d94f4f"/><circle cx="0" cy="12" r="6" fill="#d94f4f"/>',
+      flag:'<line x1="-38" y1="-44" x2="-38" y2="46" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/><polygon points="-35,-42 44,-16 -35,10" fill="#6cc6ff" stroke="#2b2a3f" stroke-width="4" stroke-linejoin="round"/>',
+      door:'<rect x="-27" y="-46" width="54" height="92" rx="2" fill="#b0703a" stroke="#2b2a3f" stroke-width="4"/><rect x="-18" y="-36" width="36" height="30" fill="none" stroke="#8a5a2b" stroke-width="3"/><rect x="-18" y="4" width="36" height="32" fill="none" stroke="#8a5a2b" stroke-width="3"/><circle cx="17" cy="0" r="4.5" fill="#ffd84a" stroke="#2b2a3f" stroke-width="2"/>',
+      book:'<rect x="-32" y="-44" width="64" height="88" fill="#6c8cff" stroke="#2b2a3f" stroke-width="4"/><rect x="-32" y="-44" width="11" height="88" fill="#4a64d4"/><rect x="-10" y="-26" width="32" height="10" rx="3" fill="#fff"/>',
+      rug:'<rect x="-46" y="-28" width="92" height="56" fill="#ff9f5a" stroke="#2b2a3f" stroke-width="4"/><rect x="-36" y="-18" width="72" height="36" fill="none" stroke="#fff" stroke-width="4"/><rect x="-22" y="-6" width="44" height="12" fill="#ffd84a"/>',
+      nut:'<polygon points="44,0 22,38 -22,38 -44,0 -22,-38 22,-38" fill="#b9c3cf" stroke="#2b2a3f" stroke-width="4" stroke-linejoin="round"/><circle r="17" fill="#eef7ff" stroke="#2b2a3f" stroke-width="4"/>',
+      tile:'<polygon points="44,0 22,38 -22,38 -44,0 -22,-38 22,-38" fill="#5fd0c0" stroke="#2b2a3f" stroke-width="4" stroke-linejoin="round"/><polygon points="26,0 13,22.5 -13,22.5 -26,0 -13,-22.5 13,-22.5" fill="#9ae6da"/>'
+    }[o];
+    return '<svg viewBox="-50 -50 100 100" aria-hidden="true">'+b+'</svg>';
+  }
+  function huntHtml(){
+    var n=Q.objs.length, cols=G.wide?Math.min(5,Math.ceil(n/2)):3, rows=Math.ceil(n/cols), top=G.top+4, ch=(H*.97-top)/rows, cw=W*.94/cols, os=Math.min(G.s*1.25,cw*.8,ch*.8), h='<div class="room"></div>';
+    Q.objs.forEach(function(ob,i){ var r=Math.floor(i/cols), c=i%cols, x=W*.03+cw*(c+.5)+ob.jx*cw*.12, y=top+ch*(r+.5)+ob.jy*ch*.1, fi=Q.found.indexOf(i);
+      h+='<div class="obj'+(fi>=0?" got":"")+(Q.show&&OBJ[ob.o][0]===Q.t?" got":"")+'" data-o="'+i+'" style="left:'+x+'px;top:'+y+'px;width:'+os+'px;height:'+os+'px">'+objSvg(ob.o)+(fi>=0?'<b class="onum">'+(fi+1)+'</b>':'')+'</div>'; });
+    return h;
+  }
+  function pickObj(i,el){
+    var ob=Q.objs[i], ot=OBJ[ob.o][0];
+    if(ot===Q.t){ if(Q.found.indexOf(i)>=0) return; Q.found.push(i); K.tone([600+Q.found.length*90],.07); draw();
+      if(Q.found.length===Q.want){ K.busy=true; K.later(function(){ good(Q.want+" ✔",P.found(Q.t,Q.want)); },500); } return; }
+    Q.tries++; el.classList.remove("no"); void el.offsetWidth; el.classList.add("no"); K.tone([200,150],.12,"sawtooth");
+    if(Q.tries>=3){ K.busy=true; Q.show=true; draw(); K.task('<span class="eqbig">'+Q.want+'</span>',P.objIs(ob.o)[0],P.objIs(ob.o)[1]); K.later(function(){ K.done(false); },2600); return; }
+    K.tell(P.objIs(ob.o));
+  }
+
+  // ---------- the peg board: stretch a rubber band round the pegs to make a shape ----------
+  function geoGeom(){
+    var N=Q.N, top=G.top+4, room=H*.97-top, bs=G.wide?Math.min(room,W*.55):Math.min(W*.9,room-56), g={N:N,bs:bs,x:(W-bs)/2,y:top+(G.wide?(room-bs)/2:0)};
+    g.d=bs/N; G.geo=g; return g;
+  }
+  function pegXY(k){ var g=G.geo; return [g.x+(k%g.N+.5)*g.d, g.y+(Math.floor(k/g.N)+.5)*g.d]; }
+  function geoHtml(){ var g=geoGeom(); return '<div id="geo" style="left:'+g.x+'px;top:'+g.y+'px;width:'+g.bs+'px;height:'+g.bs+'px"></div><button type="button" class="geoclr" id="geoclr" style="left:'+(G.wide?g.x+g.bs+12:W/2-26)+'px;top:'+(G.wide?g.y+g.bs-52:g.y+g.bs+6)+'px" aria-label="Start again">↺</button>'; }
+  function drawGeo(){
+    var g=G.geo, el=$("geo"); if(!el) return; var s='<svg viewBox="0 0 '+g.bs+' '+g.bs+'" aria-hidden="true"><rect x="2" y="2" width="'+(g.bs-4)+'" height="'+(g.bs-4)+'" rx="18" fill="#e2b77c" stroke="#a8743f" stroke-width="4"/>';
+    var loc=function(k){ var p=pegXY(k); return [p[0]-g.x,p[1]-g.y]; }, pts=Q.band.map(loc);
+    if(Q.closed&&pts.length>2) s+='<polygon points="'+pts.map(function(p){ return p.join(","); }).join(" ")+'" fill="'+(Q.good?"rgba(255,216,74,.55)":"rgba(255,111,145,.28)")+'" stroke="none"/>';
+    var line=pts.slice(); if(Q.closed&&pts.length) line.push(pts[0]); else if(Q.hov&&pts.length) line.push([Q.hov[0]-g.x,Q.hov[1]-g.y]);
+    for(var k=0;k<g.N*g.N;k++){ var p=loc(k); s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+Math.max(6,g.d*.1)+'" fill="#7d8a99" stroke="#4b5563" stroke-width="2"/><circle cx="'+(p[0]-2)+'" cy="'+(p[1]-2)+'" r="'+Math.max(2,g.d*.03)+'" fill="#fff" opacity=".7"/>'; }
+    if(line.length>1) s+='<polyline points="'+line.map(function(p){ return p.join(","); }).join(" ")+'" fill="none" stroke="'+(Q.good?"#ffb000":"#ff4f7a")+'" stroke-width="'+Math.max(6,g.d*.11)+'" stroke-linejoin="round" stroke-linecap="round"/>';
+    if(pts.length&&!Q.closed) s+='<circle cx="'+pts[0][0]+'" cy="'+pts[0][1]+'" r="'+Math.max(9,g.d*.16)+'" fill="none" stroke="#ff4f7a" stroke-width="3"/>';
+    el.innerHTML=s+'</svg>';
+  }
+  function nearPeg(p,r){ var g=G.geo, c=Math.round((p[0]-g.x)/g.d-.5), rr=Math.round((p[1]-g.y)/g.d-.5); if(c<0||rr<0||c>=g.N||rr>=g.N) return -1; var k=rr*g.N+c, q=pegXY(k); return Math.sqrt(sq(q[0]-p[0])+sq(q[1]-p[1]))<=g.d*r?k:-1; }
+  function geoAdd(k){
+    var b=Q.band; if(Q.closed||Q.lock) return;
+    if(!b.length){ b.push(k); K.tone([520],.05); return; }
+    if(k===b[b.length-1]) return;
+    if(k===b[0]&&b.length>=3){ Q.closed=true; Q.hold=false; Q.hov=null; K.tone([780,1040],.06); drawGeo(); return geoCheck(); }
+    if(b.indexOf(k)>=0) return;
+    b.push(k); K.tone([520+b.length*60],.05);
+  }
+  // what the band makes: its corners (pegs in a straight line are not corners), whether it crosses itself, and which shape it is
+  function geoShape(band){
+    var N=Q.N, p=band.map(function(k){ return [k%N,Math.floor(k/N)]; }), ch=true;
+    while(ch&&p.length>2){ ch=false; for(var i=0;i<p.length;i++){ var a=p[(i+p.length-1)%p.length], b=p[i], c=p[(i+1)%p.length]; if((b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0])===0){ p.splice(i,1); ch=true; break; } } }
+    var k=p.length; if(k<3) return {k:k,flat:true};
+    function crs(o,a,b){ return (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]); }
+    function onSeg(a,b,q){ return Math.min(a[0],b[0])<=q[0]&&q[0]<=Math.max(a[0],b[0])&&Math.min(a[1],b[1])<=q[1]&&q[1]<=Math.max(a[1],b[1]); }
+    function meet(a,b,c,d){ var d1=crs(c,d,a), d2=crs(c,d,b), d3=crs(a,b,c), d4=crs(a,b,d);
+      if(((d1>0&&d2<0)||(d1<0&&d2>0))&&((d3>0&&d4<0)||(d3<0&&d4>0))) return true;
+      return (d1===0&&onSeg(c,d,a))||(d2===0&&onSeg(c,d,b))||(d3===0&&onSeg(a,b,c))||(d4===0&&onSeg(a,b,d)); }
+    for(var i2=0;i2<k;i2++) for(var j=i2+1;j<k;j++){ if(j===i2+1||(i2===0&&j===k-1)) continue; if(meet(p[i2],p[(i2+1)%k],p[j],p[(j+1)%k])) return {k:k,cross:true}; }
+    var t="other";
+    if(k===3) t="triangle";
+    if(k===4){ var e=p.map(function(q,i){ var n2=p[(i+1)%4]; return [n2[0]-q[0],n2[1]-q[1]]; }), right=e.every(function(v,i){ var w=e[(i+1)%4]; return v[0]*w[0]+v[1]*w[1]===0; }), L=e.map(function(v){ return v[0]*v[0]+v[1]*v[1]; });
+      t=right?(L[0]===L[1]?"square":"rectangle"):"four"; }
+    return {k:k,t:t};
+  }
+  function geoCheck(){
+    var r=geoShape(Q.band), w=Q.t, msg=null;
+    if(r.flat) msg=P.geoFlat(); else if(r.cross) msg=P.geoCross();
+    else if(w==="triangle"?r.k!==3:r.k!==4) msg=r.k>8?P.geoMany():P.geoSides(r.k,w);
+    else if(w==="square"&&r.t!=="square") msg=r.t==="rectangle"?P.geoNotSqR():P.geoNotSq();
+    else if(w==="rectangle"&&r.t!=="rectangle") msg=r.t==="square"?P.geoRectSq():P.geoNotRect();
+    if(!msg){ Q.good=true; drawGeo(); return good("✔",P.geoYes(w)); }
+    Q.tries++; Q.lock=true; K.tone([200,150],.12,"sawtooth");
+    if(Q.tries>=3){ K.busy=true; K.later(function(){ Q.band=GEOX[w].map(function(q){ return q[1]*Q.N+q[0]; }); Q.good=true; drawGeo(); var ps=P.geoShow(w); K.task('✔',ps[0],ps[1]); K.later(function(){ K.done(false); },2600); },1800); K.tell(msg); return; }
+    K.tell(msg);
+    // the band snaps off the pegs and the child makes a new one
+    K.later(function(){ if(!Q||Q.k!=="geo") return; Q.band=[]; Q.closed=false; Q.lock=false; K.tone([300,180],.06); drawGeo(); },1700);
+  }
+  var GEOX={triangle:[[1,3],[3,3],[2,1]],square:[[1,1],[3,1],[3,3],[1,3]],rectangle:[[0,1],[4,1],[4,3],[0,3]],four:[[1,1],[3,1],[4,3],[0,3]]};
+
+  // ---------- ninja cut: one swipe cuts a square or a rectangle in two ----------
+  function cutGeom(){ var room=H*.97-G.top, s=Math.min(W*(G.wide?.42:.7),room*.62), w=Q.t==="square"?s*.78:s, h=Q.t==="square"?s*.78:s/2; return {cx:W/2,cy:G.top+room/2,w:w,h:h,s:s}; }
+  function cutPoly(g){ return [[g.cx-g.w/2,g.cy-g.h/2],[g.cx+g.w/2,g.cy-g.h/2],[g.cx+g.w/2,g.cy+g.h/2],[g.cx-g.w/2,g.cy+g.h/2]]; }
+  // the cuts there are: down the middle, across the middle, corner to corner (both ways); each makes two of a kind
+  function cutLines(g){ var a=Math.atan2(g.h,g.w)*180/Math.PI; return [{a:90,p:Q.t==="square"?"rectangle":"square"},{a:0,p:"rectangle"},{a:a,p:"triangle"},{a:180-a,p:"triangle"}]; }
+  // one side of the line through the middle at angle a (degrees)
+  function halfOf(pts,g,a,sg){
+    var nx=-Math.sin(a*Math.PI/180), ny=Math.cos(a*Math.PI/180), f=function(q){ return sg*((q[0]-g.cx)*nx+(q[1]-g.cy)*ny); }, out=[];
+    pts.forEach(function(q,i){ var r=pts[(i+1)%pts.length], fq=f(q), fr=f(r);
+      if(fq>=-1e-6) out.push(q);
+      if((fq>1e-6&&fr<-1e-6)||(fq<-1e-6&&fr>1e-6)){ var t=fq/(fq-fr); out.push([q[0]+(r[0]-q[0])*t,q[1]+(r[1]-q[1])*t]); } });
+    return {pts:out,nx:nx*sg,ny:ny*sg};
+  }
+  function cutHtml(){
+    var g=cutGeom(), pts=cutPoly(g), s='<svg class="cutsvg" viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><rect x="'+(g.cx-g.s*.62)+'" y="'+(g.cy-g.h/2-g.s*.16)+'" width="'+g.s*1.24+'" height="'+(g.h+g.s*.32)+'" rx="22" fill="#e9c08b" stroke="#b98447" stroke-width="4"/>';
+    var poly=function(p){ return '<polygon points="'+p.map(function(q){ return q[0].toFixed(1)+","+q[1].toFixed(1); }).join(" ")+'" fill="'+Q.fill+'" stroke="#2b2a3f" stroke-width="4" stroke-linejoin="round"/>'; };
+    if(Q.cutA==null) s+=poly(pts);
+    else [1,-1].forEach(function(sg,i){ var hp=halfOf(pts,g,Q.cutA,sg), cx=0, cy=0; hp.pts.forEach(function(q){ cx+=q[0]/hp.pts.length; cy+=q[1]/hp.pts.length; });
+      var tr=Q.apart?"translate("+(hp.nx*g.s*.1).toFixed(1)+"px,"+(hp.ny*g.s*.1+g.s*.03).toFixed(1)+"px) rotate("+(i?-5:5)+"deg)":"translate(0px,0px) rotate(0deg)";
+      s+='<g class="cpc" style="transform-origin:'+cx.toFixed(1)+'px '+cy.toFixed(1)+'px;transform:'+tr+'">'+poly(hp.pts)+'</g>'; });
+    return '<div class="cutw">'+s+'</svg></div>';
+  }
+  function cutSwipe(a0,a1){
+    var g=cutGeom(), dx=a1[0]-a0[0], dy=a1[1]-a0[1], L=Math.sqrt(sq(dx)+sq(dy));
+    if(L<g.s*.35) return;
+    // the swipe has to pass over the shape
+    var t=Math.max(0,Math.min(1,((g.cx-a0[0])*dx+(g.cy-a0[1])*dy)/(L*L))), px=a0[0]+t*dx-g.cx, py=a0[1]+t*dy-g.cy;
+    if(Math.abs(px)>g.w*.5+10||Math.abs(py)>g.h*.5+10) return;
+    var ang=(Math.atan2(dy,dx)*180/Math.PI+360)%180, best=null, bd=1e9;
+    cutLines(g).forEach(function(c){ var d=Math.abs(ang-c.a)%180; d=Math.min(d,180-d); if(d<bd){ bd=d; best=c; } });
+    doCut(best,true);
+  }
+  function doCut(c,kid){
+    Q.lock=true; Q.cutA=c.a; Q.apart=false; draw(); K.tone([1200,600],.05,"triangle");
+    var g=cutGeom(), r=Math.max(g.w,g.h)*.75, ca=Math.cos(c.a*Math.PI/180), sa=Math.sin(c.a*Math.PI/180);
+    $("scene").insertAdjacentHTML("beforeend",'<svg class="slash" viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><line x1="'+(g.cx-ca*r)+'" y1="'+(g.cy-sa*r)+'" x2="'+(g.cx+ca*r)+'" y2="'+(g.cy+sa*r)+'" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>');
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ Q.apart=true; Array.prototype.forEach.call(document.querySelectorAll(".cpc"),function(e,i){ var hp=halfOf(cutPoly(g),g,c.a,i?-1:1); e.style.transform="translate("+(hp.nx*g.s*.1).toFixed(1)+"px,"+(hp.ny*g.s*.1+g.s*.03).toFixed(1)+"px) rotate("+(i?-5:5)+"deg)"; }); }); });
+    if(!kid) return;
+    if(c.p===Q.p) return K.later(function(){ good("✔",P.cutYes(Q.t,Q.p)); },650);
+    Q.tries++; K.later(function(){ K.tell(P.cutNo(c.p)); },500);
+    if(Q.tries>=2){ K.busy=true; K.later(function(){ rejoin(function(){ var right=cutLines(g).filter(function(x){ return x.p===Q.p; })[0]; doCut(right,false); var pc=P.cutYes(Q.t,Q.p); K.task('✔',pc[0],pc[1]); K.later(function(){ K.done(false); },2600); }); },2600); return; }
+    // the halves slide back together and the child can cut again
+    K.later(function(){ rejoin(function(){ Q.lock=false; }); },2600);
+  }
+  function rejoin(then){ Array.prototype.forEach.call(document.querySelectorAll(".cpc"),function(e){ e.style.transform="translate(0px,0px) rotate(0deg)"; }); K.later(function(){ if(!Q||Q.k!=="cut") return; Q.cutA=null; Q.apart=false; draw(); then(); },560); }
+
+  window.__ninja={q:function(){ return Q; },K:K,round:function(){ round(); },cut:function(f){ cut(f); },geoAdd:function(k){ geoAdd(k); },geoShape:geoShape,pegXY:function(k){ return pegXY(k); },cutGeom:function(){ return cutGeom(); },sortG:function(){ return G.sort; }};
   K.start();
 })();
 </script>
