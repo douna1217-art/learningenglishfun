@@ -28,9 +28,9 @@
 .brick.held{z-index:9;cursor:grabbing;filter:drop-shadow(0 8px 6px rgba(0,0,0,.25))}.brick.fixed{cursor:default}
 .wall.glow{filter:drop-shadow(0 0 10px #ffd84a)}
 .gate{position:absolute;z-index:3;pointer-events:none}
-.door{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(90deg,#8a5a3c 0 14px,#7a4a2e 14px 16px);border:4px solid #4a2e1a;transition:transform .8s ease-in-out}
-.door.l{left:0;transform-origin:0 50%}.door.r{right:0;transform-origin:100% 50%}
-.gate.open .door.l{transform:perspective(500px) rotateY(75deg)}.gate.open .door.r{transform:perspective(500px) rotateY(-75deg)}
+/* one gate across the path, hinged at its foot on the far side: it falls forward, the way the bunny runs, and lies flat like a little drawbridge */
+.door{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#8a5a3c 0 14px,#7a4a2e 14px 16px);border:4px solid #4a2e1a;border-radius:6px 6px 0 0;transform-origin:100% 100%;transition:transform .9s cubic-bezier(.5,0,.9,.6)}
+.gate.open .door{transform:rotate(90deg) scaleX(.16)}  /* lying down it is a thin board, seen from the side */
 .lock{position:absolute;z-index:4;left:50%;transform:translate(-50%,-50%);background:#ffd84a;border:4px solid #a07a00;border-radius:16px;display:flex;align-items:center;justify-content:center;font:700 2rem Fredoka,sans-serif;color:#a07a00}
 .lock svg{width:72%;height:72%;display:block}
 .key{position:absolute;left:0;top:0;z-index:5;cursor:grab;touch-action:none;will-change:transform;background:#fff;border-radius:16px;border:3px solid #d8dbe3;box-shadow:0 4px 0 rgba(0,0,0,.12)}
@@ -152,6 +152,9 @@
   }
   var START={};
   function good(eq,pr){ K.hideAll(); K.task('<span class="eqbig">'+eq+'</span>',pr[0],pr[1],true); K.say([["You did it!","你做到了！"],["Yes!","对啦！"],["Super!","真厉害！"]][K.rnd(3)]); K.done(true,Q.tries); }
+  // right, with a crossing still to come: it is said now; the round ends when the bunny has landed (call the function then)
+  function goodThen(eq,pr){ K.hideAll(); K.task('<span class="eqbig">'+eq+'</span>',pr[0],pr[1],true); K.busy=true; var tr=Q.tries;
+    return function(){ K.busy=false; K.say([["You did it!","你做到了！"],["Yes!","对啦！"],["Super!","真厉害！"]][K.rnd(3)]); K.done(true,tr); }; }
   function reveal(eq,pr){ K.hideAll(); K.task('<span class="eqbig">'+eq+'</span>',pr[0],pr[1]); K.later(function(){ K.done(false); },2600); }
 
   // ---------- 1. stepping stones ----------
@@ -218,8 +221,8 @@
     b.at=near; K.tone([180],.06,"square"); placeBricks();
     var a=Q.br.filter(function(x){ return x.at==="s0"; })[0], c=Q.br.filter(function(x){ return x.at==="s1"; })[0]; if(!a||!c) return;
     if(a.v+c.v===Q.t){ Q.won=true; K.busy=true; K.tone([523,659,784],.08); draw(); K.busy=false;
-      var pr=P.wallYes(a.v,c.v,Q.t); good(a.v+" + "+c.v+" = "+Q.t,pr);
-      var top=G.gy-G.bh*G.rows; hop(G.wx-G.bw*.3,top,600,G.R*.9,function(){ hop(W*.82,G.gy,600,G.R*.6,function(){ runOff(); }); }); return; }
+      var fin=goodThen(a.v+" + "+c.v+" = "+Q.t,P.wallYes(a.v,c.v,Q.t));
+      var top=G.gy-G.bh*G.rows; hop(G.wx-G.bw*.3,top,600,G.R*.9,function(){ hop(W*.82,G.gy,600,G.R*.6,function(){ fin(); runOff(); }); }); return; }
     Q.tries++; K.tone([200,150],.12,"sawtooth"); K.tell(P.wallNo(a.v+c.v,Q.t));
     K.later(function(){ [a,c].forEach(function(x){ if(!x.fixed) x.at="pile"; }); placeBricks(); },700);
   }
@@ -233,9 +236,9 @@
     layout(); Q.rx=W*.14; Q.ry=G.gy; draw();
     if(Q.riddle) say2('A riddle! 🔑',P.riddle(right),["Which key?","哪把钥匙？"]); else say2('Which key fits? 🔑',P.gate(),["Which key?","哪把钥匙？"]);
   };
-  LAY.gate=function(){ G.gw=Math.min(W*.34,G.R*2.4,230); G.gh=Math.min(G.gw*1.1,G.gy-G.top-10); G.gx=W*.56; G.ls=Math.min(G.gw*.42,96); G.ly=G.gy-G.gh*.55; G.ks=Math.min(W*.18,G.ls*1.05,90); G.trayY=G.gy+(H-G.gy)*.5; };
+  LAY.gate=function(){ G.gw=Math.min(W*.2,G.R*1.3,120); G.gh=Math.min(G.gw*2.1,G.gy-G.top-10); G.ls=Math.min(G.gw*.8,96); G.gx=W*.5; G.ly=G.gy-G.gh*.55; G.ks=Math.min(W*.18,G.ls*1.05,90); G.trayY=G.gy+(H-G.gy)*.5; };
   DRAW.gate=function(){ var h='<div class="gnd" style="left:0;right:0;top:'+G.gy+'px"></div>';
-    h+='<div class="gate'+(Q.open?" open":"")+'" style="left:'+(G.gx-G.gw/2)+'px;top:'+(G.gy-G.gh)+'px;width:'+G.gw+'px;height:'+G.gh+'px"><div class="door l"></div><div class="door r"></div></div>';
+    h+='<div class="gate'+(Q.open?" open":"")+'" style="left:'+(G.gx-G.gw/2)+'px;top:'+(G.gy-G.gh)+'px;width:'+G.gw+'px;height:'+G.gh+'px"><div class="door"></div></div>';
     if(!Q.open) h+='<div class="lock" style="left:'+G.gx+'px;top:'+G.ly+'px;width:'+G.ls+'px;height:'+G.ls+'px">'+(Q.riddle?"?":shapeSvg(Q.shape,"#3a2a00","#3a2a00"))+'</div>';
     h+='<div class="flag" style="left:'+(W*.9)+'px;top:'+G.gy+'px">🏁</div>';
     Q.keys.forEach(function(k,i){ h+='<div class="key" data-k="'+i+'" style="width:'+G.ks+'px;height:'+G.ks+'px">'+shapeSvg(k.s)+'</div>'; });
@@ -245,7 +248,8 @@
   function keyDrop(k){
     if(Math.hypot(k.x-G.gx,k.y-G.ly)>G.ls*1.1){ k.at="tray"; placeKeys(); return; }
     if(k.s===Q.shape){ k.at="lock"; placeKeys(); K.tone([392,523,659],.08); var el=document.querySelector('.key[data-k="'+Q.keys.indexOf(k)+'"]');
-      K.busy=true; K.later(function(){ k.at="gone"; Q.open=true; draw(); K.busy=false; good("🔑 "+shapeSvg(k.s).replace("<svg ","<svg style=\"width:1.4em;height:1.4em;vertical-align:middle\" "),P.gateYes(k.s)); K.later(function(){ hop(G.gx,G.gy,500,G.R*.3,function(){ runOff(); }); },500); },450); return; }
+      var fin=goodThen("🔑 "+shapeSvg(k.s).replace("<svg ","<svg style=\"width:1.4em;height:1.4em;vertical-align:middle\" "),P.gateYes(k.s));
+      K.later(function(){ k.at="gone"; Q.open=true; draw(); K.later(function(){ K.tone([140],.12,"square"); hop(G.gx+G.gw/2+G.gh*.55,G.gy,800,G.R*.5,function(){ fin(); runOff(); }); },900); },450); return; }
     Q.tries++; k.at="tray"; K.tone([200,150],.12,"sawtooth"); placeKeys(); K.tell(P.gateNo());
   }
 
