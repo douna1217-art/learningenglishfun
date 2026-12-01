@@ -285,7 +285,7 @@
       var mst=Math.min(W*(G.wide?.28:.42),H*.42), mxt=G.wide?W*.78:W*.72, myt=H*.97; G.mon={x:mxt,y:myt,s:mst}; G.mouth=[mxt,myt-mst*1.08*.38]; G.mr=mst*.3;
       h+='<div class="mon idle'+(Q.anim?" "+Q.anim:"")+'" id="mon" style="left:'+mxt+'px;top:'+myt+'px;width:'+mst+'px;height:'+mst*1.08+'px">'+monsterSvg(Q.col,Q.eyes,true)+'</div>';
       h+='<div class="sign" style="left:'+(mxt-mst*.5)+'px;top:'+(myt-mst*1.02)+'px">'+Q.n+'</div>';
-      var tc=Math.min(c*1.15,W*.12); G.tc=tc; G.pile=Q.pile.map(function(_,i){ return [W*.1+(i%3)*tc*1.15, H*.9-Math.floor(i/3)*tc*1.1]; });
+      var tc=Math.min(c*1.15,W*.12); G.tc=tc; G.pile=Q.pile.map(function(_,i){ return [W*.1+(i%3)*tc*1.15, H*.92-Math.floor(i/3)*tc*1.1]; });
       Q.pile.forEach(function(it,i){ if(it.gone) return; var pp=it.fly?[it.x,it.y]:G.pile[i]; h+=foodEl("toss",'data-t="'+i+'"','--c:'+tc+'px;left:'+pp[0]+'px;top:'+pp[1]+'px'); });
     }
     if(Q.k==="lunch"){
@@ -396,7 +396,8 @@
       Q.v=[a3,b4]; Q.b=[0,0]; Q.cols=K.shuffle(COL.slice()).slice(0,2); Q.win=null;
       say2('Build the towers! 🧱',P.tower(),["Tap a crate!","点一个箱子！"]);
     } else if(k==="toss"){
-      var n6=tut?3:easy?1+K.rnd(5):2+K.rnd(8); Q.n=n6; Q.fed=0; Q.pile=[]; for(var t6=0;t6<6;t6++) Q.pile.push({});
+      // a few more than the sign asks for, so it can be too many
+      var n6=tut?3:easy?1+K.rnd(5):2+K.rnd(8); Q.n=n6; Q.fed=0; Q.pile=[]; for(var t6=0;t6<Math.min(12,n6+2+K.rnd(2));t6++) Q.pile.push({});
       say2('Feed me <b>'+n6+'</b> '+FOOD[f].e+'!',P.feed(n6,f),["Yum yum!","好吃好吃！"]);
       K.btns('<span></span><button type="button" class="main" id="full">'+K.LT(["😋 Full!","😋 饱了"])+'</button><span></span>'); $("full").onclick=full;
     } else if(k==="lunch"){
@@ -451,7 +452,7 @@
     K.busy=true; var m=$("mon"); if(m){ m.classList.remove("burp"); void m.offsetWidth; m.classList.add("burp"); }
     $("scene").insertAdjacentHTML("beforeend",'<div class="burpw" style="left:'+G.mon.x+'px;top:'+(G.mon.y-G.mon.s*1.1)+'px">'+K.LT(["BURP!","嗝！"])+'</div>');
     K.tone([90,70,60],.18,"sawtooth"); K.tell(P.burp(Q.n));
-    K.later(function(){ if(Q.cookies) Q.cookies.forEach(function(c){ c.s="plate"; }); Q.fed=0; draw(); K.busy=false; if(Q.tries>=3) reveal(); },1300);
+    K.later(function(){ if(Q.cookies) Q.cookies.forEach(function(c){ c.s="plate"; }); if(Q.pile) Q.pile.forEach(function(it){ it.gone=false; it.fly=false; }); Q.fed=0; draw(); K.busy=false; if(Q.tries>=3) reveal(); },1300);
   }
   function reveal(){ K.busy=true; var pw=P.wanted(Q.n,Q.f); K.task('<span class="eqbig">'+Q.n+'</span>',pw[0],pw[1]); K.later(function(){ K.done(false); },2000); }
 
@@ -519,10 +520,10 @@
       vy+=1500*dt; x+=vx*dt; y+=vy*dt; el.style.left=x+"px"; el.style.top=y+"px";
       // into the open mouth: eaten. Off the stage: missed, and a new one comes to the pile
       if(Math.hypot(x-G.mouth[0],y-G.mouth[1])<G.mr*1.6){ el.classList.add("eat"); Q.fed++; K.tone([330+Q.fed*30],.05); var m=$("mon"); if(m){ m.classList.remove("chomp"); void m.offsetWidth; m.classList.add("chomp"); } K.tone([140,110],.06,"square");
-        K.later(function(){ refill(i); },300); return; }
-      if(y>H+60||x>W+60||x<-60){ K.tone([220],.06); refill(i); return; }
+        // eaten: it is gone from the pile (the pile gets smaller as the monster eats)
+        K.later(function(){ it.fly=false; it.gone=true; draw(); },300); return; }
+      if(y>H+60||x>W+60||x<-60){ K.tone([220],.06); it.fly=false; draw(); return; }
       requestAnimationFrame(step); }); }
-  function refill(i){ Q.pile[i]={}; draw(); }
   function stageXY(e){ var sr=$("stage").getBoundingClientRect(), z=W/sr.width; return [(e.clientX-sr.left)*z,(e.clientY-sr.top)*z]; }
 
   // ---------- the lunchbox ----------
