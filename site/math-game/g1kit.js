@@ -165,7 +165,7 @@
     K.bad = function (b) { if (!b) return; b.classList.remove("bad"); void b.offsetWidth; b.classList.add("bad"); b.disabled = true; };
     var pad = { t: null, o: null, at: "t", cb: null };
     function drawPad() {
-      var h = '<div class="show"><div class="slot' + (pad.at === "t" ? " on" : "") + '" id="ps_t">' + (pad.t == null ? "?" : pad.t) + '<small>tens 十位</small></div><div class="slot' + (pad.at === "o" ? " on" : "") + '" id="ps_o">' + (pad.o == null ? "?" : pad.o) + '<small>ones 个位</small></div></div><div class="keys">';
+      var h = '<div class="show"><div class="slot' + (pad.at === "t" ? " on" : "") + '" id="ps_t">' + (pad.t == null ? "?" : pad.t) + '<small>' + T2("tens", "十位") + '</small></div><div class="slot' + (pad.at === "o" ? " on" : "") + '" id="ps_o">' + (pad.o == null ? "?" : pad.o) + '<small>' + T2("ones", "个位") + '</small></div></div><div class="keys">';
       for (var i = 1; i <= 9; i++) h += '<button type="button" data-k="' + i + '">' + i + "</button>";
       $("pad2").innerHTML = h + '<button type="button" data-k="0">0</button><button type="button" data-k="x">⌫</button><button type="button" class="ok" data-k="ok">✓</button></div>';
     }

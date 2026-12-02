@@ -25,6 +25,12 @@
 .cust.on{transform:translate(-50%,-50%) scale(1);opacity:1}.cust.on.hop{animation:hop .5s .6s 2}@keyframes hop{50%{transform:translate(-50%,-62%) scale(1.05)}}
 .dim .tray,.dim .area,.dim .bar{opacity:.18}
 .hand{position:absolute;font-size:2.1rem;z-index:9;pointer-events:none;animation:tap 1s ease-in-out infinite}@keyframes tap{50%{transform:translateY(10px)}}
+.cl{position:absolute;display:flex;align-items:center;justify-content:center;font-family:Fredoka,sans-serif;font-weight:700;color:#6b4a7a;background:#fff;border:1px solid #ecd3ea;z-index:1;cursor:pointer;touch-action:none}
+.cl.start{background:#ffe9a8}.cl.tried{background:#ffd6d0}.cl.ans{background:#c9f2d6}
+.cl.row{box-shadow:inset 0 0 0 3px #d9a8d4}
+.bug{position:absolute;z-index:5;cursor:grab;touch-action:none;transition:left .17s ease-out,top .17s ease-out;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+.bug svg{width:100%;height:100%;display:block;overflow:visible}.bug.drag{transition:none;transform:scale(1.2);z-index:9}
+.bug.hop svg{animation:bhop .17s ease-out}@keyframes bhop{50%{transform:translateY(-35%)}}
 .wrap.fitted .tray .tl{font-size:1rem}.wrap.fitted .area .al{font-size:.85rem}
 </style>
 </head><body>
@@ -44,13 +50,14 @@
   var Q=null, W=0, H=0, G={}, rods=[], ones=[];
   var RODC=["#4a8cff","#2fb36b","#ff8a3d","#9b5cff","#ff4f7b","#18b5c4","#e8b100","#6b7cff","#d65db1","#46a34a"], ONEC="#ff6fa8";
   var K=G1Kit({
-    id:"beads", store:"beadShop.v1", title:"📿 Bead Shop", name:"Bead Shop", sub:"Adding Within 100 加法（100 以内）",
+    id:"beads", store:"beadShop.v1", title:["📿 Bead Shop","📿 珠子店"], name:"Bead Shop", sub:["Adding Within 100","100 以内加法"], lang:true, read:"button",
     score:["Necklaces","项链"], goal:6, need:5, pause:2800,
     colors:{bg:"#fbf3fa",line:"#ecd3ea",accent:"#a0459b",stage:"linear-gradient(180deg,#ffe9f6,#f6e3ff)"},
-    how:'<div>📿 A rod is 10 beads (one ten). A loose bead is one.</div><div>👆 Tap the box to move beads onto your necklace, or tap your tens to give some back.</div><div>✨ 10 loose beads snap into a new rod!</div><div>🔢 Then say how many beads: tens first, then ones.</div><div style="color:var(--muted)">一串是 10 颗珠子（一个十），单颗是一。点盒子把珠子放到你的项链上，或者点你的十把它还回去。10 颗单珠会扣成一串！最后说一共几颗：先十位，再个位。</div>',
+    how:['<div>📿 A rod is 10 beads (one ten). A loose bead is one.</div><div>👆 Tap the box to move beads onto your necklace, or tap your tens to give some back.</div><div>✨ 10 loose beads snap into a new rod!</div><div>🐞 On the hundred chart, move the ladybug: one row down is 10 more.</div><div>🔢 Then say how many: tens first, then ones.</div><div>🔊 Can\'t read a question? Tap the speaker.</div>',
+         '<div>📿 一串是 10 颗珠子（一个十），单颗是一。</div><div>👆 点盒子把珠子放到你的项链上，或者点你的十把它还回去。</div><div>✨ 10 颗单珠会扣成一串！</div><div>🐞 在百数表上移动瓢虫：往下一行就是多 10。</div><div>🔢 最后说一共几颗：先十位，再个位。</div><div>🔊 题目读不懂？点小喇叭听一听。</div>'],
     shop:[{id:"rib",e:"🎀",p:5,x:"3%",y:"86%"},{id:"gem",e:"💎",p:8,x:"92%",y:"86%"},{id:"crown",e:"👑",p:12,x:"84%",y:"2%"},{id:"star",e:"🌟",p:16,x:"66%",y:"2%"},{id:"shell",e:"🐚",p:22,x:"12%",y:"86%"},{id:"bal",e:"🎈",p:28,x:"48%",y:"2%"},{id:"rain",e:"🌈",p:36,x:"30%",y:"86%"},{id:"unic",e:"🦄",p:45,x:"75%",y:"86%"}],
-    shopName:"Bead shop 珠子商店", welcome:"📿 Welcome to the Bead Shop! 欢迎来珠子店！", hello:"10 beads make a rod! 10 颗珠子串成一串！",
-    round:round, resize:function(){ if(Q) layout(); }
+    shopName:["Bead shop","珠子商店"], welcome:["📿 Welcome to the Bead Shop!","📿 欢迎来珠子店！"], hello:["10 beads make a rod!","10 颗珠子串成一串！"],
+    round:round, resize:function(){ if(!Q) return; if(Q.k==="chart"){ chartGeom(); [].forEach.call(document.querySelectorAll(".cl"),function(c){ var n=+c.getAttribute("data-n"), p=cell(n); c.style.left=(p[0]-G.cs/2)+"px"; c.style.top=(p[1]-G.cs/2)+"px"; c.style.width=c.style.height=G.cs+"px"; }); placeBug(); return; } layout(); }
   });
   // ---------- the layout: your necklace tray and the box (side by side on a wide screen, one above the other on a narrow one) ----------
   function geom(){
@@ -91,9 +98,9 @@
   function drawTrays(){
     var old=document.querySelectorAll("#scene .tray,#scene .area"); [].forEach.call(old,function(e){ e.remove(); });
     var me=G.me, bx=G.bx, h="";
-    h+='<div class="tray" style="left:'+me.x+'px;top:'+me.y+'px;width:'+me.w+'px;height:'+me.h+'px"><span class="tl">Your necklace 你的项链</span></div>';
+    h+='<div class="tray" style="left:'+me.x+'px;top:'+me.y+'px;width:'+me.w+'px;height:'+me.h+'px"><span class="tl">'+K.LT(["Your necklace","你的项链"])+'</span></div>';
     h+='<div class="tray box" style="left:'+bx.x+'px;top:'+bx.y+'px;width:'+bx.w+'px;height:'+bx.h+'px"><span class="tl">'+(Q?Q.boxLab:"")+'</span></div>';
-    [["me","t",G.A.t,"tens 十"],["me","o",G.A.o,"ones 一"],["bx","t",G.B.t,"tens 十"],["bx","o",G.B.o,"ones 一"]].forEach(function(a){ var r=a[2];
+    [["me","t",G.A.t,K.LT(["tens","十"])],["me","o",G.A.o,K.LT(["ones","一"])],["bx","t",G.B.t,K.LT(["tens","十"])],["bx","o",G.B.o,K.LT(["ones","一"])]].forEach(function(a){ var r=a[2];
       var live=Q&&!Q.ask&&!Q.neck&&((Q.give&&a[0]==="me"&&a[1]==="t")||(!Q.give&&a[0]==="bx"&&left(a[1])>0));
       h+='<div class="area'+(live?" live":"")+'" data-a="'+a[0]+a[1]+'" style="left:'+r.x+'px;top:'+r.y+'px;width:'+r.w+'px;height:'+r.h+'px"><span class="al">'+a[3]+'</span></div>'; });
     $("scene").insertAdjacentHTML("afterbegin",h);
@@ -102,9 +109,9 @@
   function count(at){ return rods.filter(function(r){ return r.at===at; }).length*10+ones.filter(function(o){ return o.at===at; }).length; }
   // ---------- a round ----------
   function round(){
-    var L=K.L, easy=K.easy(), hard=K.hard(), kinds=L===1?["more","less"]:L===2?["addtens","subtens"]:L===3?["addones"]:L===4?["add2"]:["more","less","addtens","subtens","addones","add2"];
+    var L=K.L, easy=K.easy(), hard=K.hard(), kinds=L===1?["more","less","chart"]:L===2?["addtens","subtens","chart"]:L===3?["addones"]:L===4?["add2"]:["more","less","addtens","subtens","addones","add2","chart"];
     if(L===5&&easy) kinds=["more","less","addtens"];
-    var k=kinds[K.rnd(kinds.length)], a, b, i;
+    var k=kinds[K.rnd(kinds.length)], a, b, i; if(window.__beadsOnly) k=window.__beadsOnly;
     $("scene").innerHTML=""; $("scene").classList.remove("dim"); rods=[]; ones=[];
     if(k==="more"){ a=easy?11+K.rnd(40):11+K.rnd(79); b=10; }
     else if(k==="less"){ a=easy?20+K.rnd(30):20+K.rnd(79); b=10; }
@@ -114,18 +121,20 @@
       do{ a=11+K.rnd(easy?50:85); b=2+K.rnd(8); }while(a+b>99||((a%10+b>=10)!==mk)); }
     else { var mk2=hard?Math.random()<.6:Math.random()<.3;
       do{ a=11+K.rnd(easy?40:70); b=11+K.rnd(easy?30:50); }while(a+b>99||b%10===0||((a%10+b%10>=10)!==mk2)); }
-    if(K.D.tut&&K.D.n===1){ k="more"; a=23; b=10; }   // the first round of the first visit: an easy one, with a pointing hand
+    if(K.D.tut&&K.D.n===1){ k="more"; a=23; b=10; }
+    if(k==="chart") return startChart(L,easy);   // the first round of the first visit: an easy one, with a pointing hand
     var sub=k==="less"||k==="subtens";
     Q={k:k,a:a,b:b,sub:sub,give:sub,ans:sub?a-b:a+b,tries:0,ask:false,neck:false,eq:a+(sub?" − ":" + ")+b,
-       boxLab:sub?"Give back 还回去":'Add 加上 <b>'+b+'</b>', cust:Critters.list[K.rnd(Critters.list.length)]};
+       boxLab:sub?K.LT(["Give back","还回去"]):K.LT(["Add","加上"])+' <b>'+b+'</b>', cust:Critters.list[K.rnd(Critters.list.length)]};
     for(i=0;i<Math.floor(a/10);i++) newRod("me",RODC[i%RODC.length]);
     for(i=0;i<a%10;i++) newOne("me");
     if(!sub){ for(i=0;i<Math.floor(b/10);i++) newRod("bx",RODC[(Math.floor(a/10)+i)%RODC.length]); for(i=0;i<b%10;i++) newOne("bx"); }
     Q.need=sub?b/10:0;
     layout();
-    K.task('<b>'+Q.eq+'</b> = ?<span class="cn">'+(sub?"先把 "+b/10+" 串十还回去":"先把盒子里的珠子放到你的项链上")+'</span>');
-    K.say(sub?(b===10?"10 less! Tap your tens to give one back. 少 10！点你的十，还回去一串。":"Give back "+b+": tap your tens! 还回去 "+b+"：点你的十！")
-             :(k==="addones"?"Tap the ones: one bead at a time! 点个位：一次一颗！":"Tap the box to add the beads! 点盒子，把珠子加上！"));
+    var en=sub?(b===10?"10 less! Tap your tens to give one back.":"Give back "+b+": tap your tens to give back "+(b/10)+" tens."):(k==="addones"?"Add "+b+": tap the ones, one bead at a time.":"Add "+b+": tap the box to put the beads on your necklace.");
+    var zh=sub?(b===10?"少 10！点你的十，还回去一串。":"还回去 "+b+"：点你的十，还回去 "+(b/10)+" 串。"):(k==="addones"?"加 "+b+"：点个位，一次一颗。":"加 "+b+"：点盒子，把珠子放到你的项链上。");
+    K.task(['<b>'+Q.eq+'</b> = ?<br>'+en,'<b>'+Q.eq+'</b> = ?<br>'+zh],Q.eq+" equals what? "+en,Q.eq.replace("−","减").replace("+","加")+"等于几？"+zh);
+    K.say(sub?["Tap your tens!","点你的十！"]:(k==="addones"?["One bead at a time!","一次一颗！"]:["Tap the box!","点盒子！"]));
     if(K.D.tut&&K.D.n===1) K.later(tutHand,400);
   }
   // ---------- moving beads ----------
@@ -142,7 +151,7 @@
     if(a==="bxo"){ var o=ones.filter(function(x){ return x.at==="bx"; })[0]; if(!o) return nudge(); o.at="me"; K.tone([700+ones.filter(function(x){ return x.at==="me"; }).length*40],.05); layout(); return afterMove(); }
     nudge();
   });
-  function nudge(){ K.tone([220],.08,"sawtooth"); K.say(Q.give?"Tap your tens to give them back. 点你的十，把它还回去。":"Tap the box: tens or ones. 点盒子里的十或一。"); }
+  function nudge(){ K.tone([220],.08,"sawtooth"); K.say(Q.give?["Tap your tens to give them back.","点你的十，把它还回去。"]:["Tap the box: tens or ones.","点盒子里的十或一。"]); }
   function afterMove(){
     var mo=ones.filter(function(x){ return x.at==="me"; });
     if(mo.length>=10){ K.busy=true; K.later(function(){ snapTen(mo.slice(0,10)); },550); return; }
@@ -151,7 +160,7 @@
   // ten loose beads click together into a new rod of ten, which slides over to the tens
   function snapTen(ten){
     var p=oneSpot(G.A.o,2); $("scene").insertAdjacentHTML("beforeend",'<div class="snap" style="left:'+p[0]+'px;top:'+(p[1]-G.d*1.2)+'px">10!</div>');
-    K.tone([523,659,784,1047],.07); K.say("10 ones make a new ten! 10 个一变成一个新的十！");
+    K.tone([523,659,784,1047],.07); K.say(["10 ones make a new ten!","10 个一变成一个新的十！"]);
     ten.forEach(function(o){ o.el.classList.add("pop"); });
     K.later(function(){
       var r={at:"me",c:ONEC,beads:ten.map(function(o){ return o.el; }),bar:make("bar")}; var s=G.A.o; r.bar.style.cssText="left:"+(s.x+s.w/2)+"px;top:"+s.y+"px;width:3px;height:"+s.h*.8+"px;opacity:0";
@@ -163,17 +172,17 @@
   // ---------- how many now? ----------
   function ask(){
     Q.ask=true; K.busy=false; layout();
-    K.task('<b>'+Q.eq+'</b> = ?<span class="cn">一共几颗？先数十，再数一。</span>'); K.say("How many beads now? 现在一共几颗？");
+    K.task(['<b>'+Q.eq+'</b> = ?<br>How many beads now? Count the tens, then the ones.','<b>'+Q.eq+'</b> = ?<br>现在一共几颗？先数十，再数一。'],Q.eq+" equals what? How many beads now?",Q.eq.replace("−","减").replace("+","加")+"等于几？现在一共几颗？"); K.say(["How many beads now?","现在一共几颗？"]);
     K.pad2(function(v){
       if(v===Q.ans) return good();
       Q.tries++; K.tone([200,150],.12,"sawtooth"); K.padBad();
-      if(Q.tries>=2){ K.busy=true; K.say("It's "+Q.ans+"! 是 "+Q.ans+"！"); K.task('<span class="eqbig">'+Q.eq+' = '+Q.ans+'</span>'); K.later(function(){ K.done(false); },900); return; }
-      K.say("Count the rods by tens, then the loose beads. 先十个十个数串，再数单颗。");
+      if(Q.tries>=2){ K.busy=true; K.say(["It's "+Q.ans+"!","是 "+Q.ans+"！"]); K.task('<span class="eqbig">'+Q.eq+' = '+Q.ans+'</span>'); K.later(function(){ K.done(false); },900); return; }
+      K.say(["Count the rods by tens, then the loose beads.","先十个十个数串，再数单颗。"]);
     });
   }
   function good(){
     K.hideAll(); K.task('<span class="eqbig">'+Q.eq+' = '+Q.ans+'</span>');
-    K.say(["A beautiful necklace! 好漂亮的项链！","Yes! 对啦！","Super! 太棒了！"][K.rnd(3)]);
+    K.say([["A beautiful necklace!","好漂亮的项链！"],["Yes!","对啦！"],["Super!","太棒了！"]][K.rnd(3)]);
     Q.neck=true; $("scene").classList.add("dim");
     var c=make("cust"); c.id="cust"; c.innerHTML=Critters.svg(Q.cust);
     layout(); void c.offsetWidth; c.classList.add("on","hop");
@@ -190,6 +199,51 @@
   }
   function tutHand(){ var a=document.querySelector('.area[data-a="bxt"]'); if(!a) return;
     $("scene").insertAdjacentHTML("beforeend",'<div class="hand" id="hand" style="left:'+(parseFloat(a.style.left)+a.offsetWidth/2-14)+'px;top:'+(parseFloat(a.style.top)+a.offsetHeight/2)+'px">👆</div>'); }
+  // ---------- the hundred chart: the ladybug hops; one row down is 10 more, one row up is 10 less ----------
+  function startChart(L,easy){
+    var tens=L===1||easy?1:1+K.rnd(4), down=Math.random()<.5, a;
+    do{ a=1+K.rnd(100); }while(down?a+tens*10>100:a-tens*10<1);
+    var b=(down?1:-1)*tens*10;
+    Q={k:"chart",a:a,b:b,at:a,ans:a+b,tries:0,eq:a+(b>0?" + ":" − ")+Math.abs(b),tried:[]};
+    chartGeom(); var h='';
+    for(var n=1;n<=100;n++){ var p=cell(n); h+='<div class="cl'+(n===a?" start":"")+'" data-n="'+n+'" style="left:'+(p[0]-G.cs/2)+'px;top:'+(p[1]-G.cs/2)+'px;width:'+G.cs+'px;height:'+G.cs+'px;font-size:'+Math.max(.6,G.cs/38)+'rem">'+n+'</div>'; }
+    $("scene").innerHTML=h+'<div class="bug" id="bug">'+Critters.svg("ladybug")+'</div>'; placeBug();
+    var en=tens===1?(down?"Move the ladybug to 10 more than "+a+".":"Move the ladybug to 10 less than "+a+"."):"Move the ladybug to "+Q.eq+".";
+    var zh=tens===1?(down?"把瓢虫移到比 "+a+" 多 10 的数上。":"把瓢虫移到比 "+a+" 少 10 的数上。"):"把瓢虫移到 "+Q.eq+" 的答案上。";
+    K.task(['<b>'+Q.eq+'</b> = ?<br>'+en,'<b>'+Q.eq+'</b> = ?<br>'+zh],en,zh);
+    K.say(["Drag the ladybug, or tap a number!","拖动瓢虫，或者点一个数！"]);
+  }
+  function chartGeom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; var top=Math.max(62,H*.13), cs=Math.min(W*.94/10,(H*.97-top)/10); G.cs=cs; G.cx0=(W-cs*10)/2; G.cy0=top+((H*.97-top)-cs*10)/2; }
+  function cell(n){ var r=Math.floor((n-1)/10), c=(n-1)%10; return [G.cx0+(c+.5)*G.cs, G.cy0+(r+.5)*G.cs]; }
+  function placeBug(){ var b=$("bug"); if(!b) return; var p=cell(Q.at), s=G.cs*.95; b.style.width=s+"px"; b.style.height=s*.72+"px"; b.style.left=(p[0]-s/2)+"px"; b.style.top=(p[1]-s*.36)+"px"; }
+  function cellAt(x,y){ var c=Math.floor((x-G.cx0)/G.cs), r=Math.floor((y-G.cy0)/G.cs); if(c<0||c>9||r<0||r>9) return 0; return r*10+c+1; }
+  // the ladybug hops one cell at a time: up or down the rows first, then along
+  function hopTo(n,done){
+    var path=[], at=Q.at; while(Math.floor((at-1)/10)!==Math.floor((n-1)/10)){ at+=Math.floor((n-1)/10)>Math.floor((at-1)/10)?10:-10; path.push(at); } while(at!==n){ at+=n>at?1:-1; path.push(at); }
+    var i=0; K.busy=true;
+    (function step(){ if(i>=path.length){ K.busy=false; return done(); } Q.at=path[i++]; var b=$("bug"); b.classList.remove("hop"); void b.offsetWidth; b.classList.add("hop"); placeBug(); K.tone([480+Q.at*4],.04); K.later(step,190); })();
+  }
+  function chartPick(n){
+    if(!n||Q.done) return; var hd=$("hand"); if(hd) hd.remove();
+    hopTo(n,function(){
+      if(n===Q.ans){ Q.done=true; var c=document.querySelector('.cl[data-n="'+n+'"]'); if(c) c.classList.add("ans"); K.hideAll(); K.task('<span class="eqbig">'+Q.eq+' = '+Q.ans+'</span>'); K.say([["Hop hop! Yes!","跳跳跳！对啦！"],["You found it!","找到啦！"]][K.rnd(2)]); return K.done(true,Q.tries); }
+      Q.tries++; K.tone([200,150],.12,"sawtooth"); var c2=document.querySelector('.cl[data-n="'+n+'"]'); if(c2) c2.classList.add("tried");
+      var down=Q.b>0, rows=Math.abs(Q.b)/10;
+      if(Q.tries>=2){ Q.done=true; K.say(["Here it is.","答案在这里。"]); K.later(function(){ hopTo(Q.a,function(){ hopTo(Q.ans,function(){ var c3=document.querySelector('.cl[data-n="'+Q.ans+'"]'); if(c3) c3.classList.add("ans"); K.task('<span class="eqbig">'+Q.eq+' = '+Q.ans+'</span>'); K.later(function(){ K.done(false); },1300); }); }); },500); return; }
+      K.say([(n+" is not it. ")+(down?"One row down is 10 more"+(rows>1?": go down "+rows+" rows.":"."):"One row up is 10 less"+(rows>1?": go up "+rows+" rows.":".")), n+" 不对。"+(down?"往下一行就是多 10"+(rows>1?"，要往下 "+rows+" 行。":"。"):"往上一行就是少 10"+(rows>1?"，要往上 "+rows+" 行。":"。"))]);
+      K.later(function(){ hopTo(Q.a,function(){}); },600);
+    });
+  }
+  $("stage").addEventListener("pointerdown",function(e){
+    if(!Q||Q.k!=="chart"||K.busy||Q.done) return; var t=e.target;
+    if(t.closest&&t.closest("#bug")){ var r=$("stage").getBoundingClientRect(), z=W/r.width; Q.drag={z:z,r:r}; $("bug").classList.add("drag"); try{ $("stage").setPointerCapture(e.pointerId); }catch(x){} e.preventDefault(); return; }
+    var c=t.closest?t.closest(".cl"):null; if(c) chartPick(+c.getAttribute("data-n"));
+  });
+  $("stage").addEventListener("pointermove",function(e){ if(!Q||!Q.drag) return; var d=Q.drag, x=(e.clientX-d.r.left)*d.z, y=(e.clientY-d.r.top)*d.z, b=$("bug"), s=G.cs*.95; b.style.left=(x-s/2)+"px"; b.style.top=(y-s*.36)+"px"; });
+  function bugUp(e){ if(!Q||!Q.drag) return; var d=Q.drag, x=(e.clientX-d.r.left)*d.z, y=(e.clientY-d.r.top)*d.z; Q.drag=null; $("bug").classList.remove("drag"); var n=cellAt(x,y);
+    if(!n||n===Q.at){ placeBug(); return; } // it lands on the cell, then the ladybug's hop path is shown from where it started
+    placeBug(); chartPick(n); }
+  $("stage").addEventListener("pointerup",bugUp); $("stage").addEventListener("pointercancel",bugUp);
   window.__beads={q:function(){ return Q; },K:K,mine:function(){ return count("me"); },box:function(){ return {t:left("t"),o:left("o")}; }};
   K.start();
 })();
