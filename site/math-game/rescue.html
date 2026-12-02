@@ -25,7 +25,7 @@
 .cabin{position:absolute;z-index:2;background:rgba(255,255,255,.75);border:3px solid #6b7480;border-radius:5px;transition:top .45s ease-in-out}
 .who{position:absolute;transform:translate(-50%,-100%);line-height:1;z-index:5;transition:left .5s ease,top 1.2s ease-in-out;pointer-events:none}
 .cat{position:absolute;transform:translate(-50%,-100%);line-height:1;z-index:4;transition:left .4s ease,top 1.2s ease-in-out;pointer-events:none}
-.cat.meow::after{content:"Meow! 喵！";position:absolute;left:70%;bottom:90%;background:#fff;border-radius:10px;padding:2px 7px;font:900 .8rem Nunito,sans-serif;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.cat.meow::after{content:var(--meow,"Meow!");position:absolute;left:70%;bottom:90%;background:#fff;border-radius:10px;padding:2px 7px;font:900 .8rem Nunito,sans-serif;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.12)}
 .cat.happy{animation:hop .45s 3}@keyframes hop{50%{margin-top:-10px}}
 .wall{position:absolute;background:#f2d7b6;border:3px solid #c79b6c;border-bottom:0;z-index:1}
 .wall i{position:absolute;background:#bfe6ff;border:3px solid #c79b6c;border-radius:4px}
@@ -43,6 +43,13 @@
 .plate.q{background:#ffd84a;animation:qpulse 1s ease-in-out infinite}@keyframes qpulse{50%{transform:scale(1.12)}}
 .plate.fill{background:#c9f0c0;animation:none}
 .hand{position:absolute;font-size:2.1rem;z-index:9;pointer-events:none;animation:tap 1s ease-in-out infinite}@keyframes tap{50%{transform:translateY(10px)}}
+.tube{position:absolute;z-index:4;height:var(--hh);border-radius:calc(var(--hh) / 2);border:3px solid rgba(0,0,0,.28);cursor:grab;touch-action:none;transition:left .4s ease,top .4s ease;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
+.tube::after{content:"";position:absolute;right:-12px;top:20%;width:14px;height:60%;border-radius:3px;background:#c9ced6;border:2px solid #8a929e}
+.tube.drag{transition:none;z-index:9;transform:scale(1.04);box-shadow:0 8px 8px rgba(0,0,0,.2)}
+.tube.no{animation:rshake .4s}
+.slot{position:absolute;z-index:1;border-radius:12px;background:rgba(255,255,255,.55);border:3px solid #d9b08a}
+.slot b{position:absolute;right:calc(100% + 6px);top:50%;transform:translateY(-50%);font:700 .85rem Fredoka,sans-serif;color:#8a5a22;white-space:nowrap}
+.slot.glow{box-shadow:0 0 0 4px #ffe36e}
 .wrap.fitted .plate{font-size:1.6rem}
 </style>
 </head><body>
@@ -62,14 +69,16 @@
   var Q=null, W=0, H=0, G={};
   var CUBEC=["#ff8a3d","#4a8cff","#2fb36b","#ffcf3a","#9b5cff","#ff4f7b"];
   var K=G1Kit({
-    id:"rescue", store:"rescueLadder.v1", title:"🚒 Rescue Ladder", name:"Rescue Ladder", sub:"Length Practice 测量长度",
+    id:"rescue", store:"rescueLadder.v1", title:["🚒 Rescue Ladder","🚒 救援云梯"], name:"Rescue Ladder", sub:["Length Practice","测量长度"], lang:true, read:"button",
     score:["Rescues","救援"], goal:6, need:5, pause:2600,
     colors:{bg:"#fff4f0",line:"#f3d6cc",accent:"#d63a2a",stage:"linear-gradient(180deg,#bfe6ff,#e6f6ff)"},
-    how:'<div>🐱 A kitten is stuck! How high is it?</div><div>🧊 Stack cubes next to the ladder, from the ground up: no gaps, no overlaps.</div><div>🪜 Give the ladder just as many sections as cubes, then Go!</div><div>🔢 Count up to 120 to ride the tower.</div><div style="color:var(--muted)">小猫被困住了！用方块从地面往上一块一块叠，不留空隙、不重叠，量一量有多高；梯子接上同样多节，消防员就能救下小猫。数到 120，坐电梯上高楼。</div>',
+    how:['<div>🐱 A kitten is stuck! How high is it?</div><div>🧊 Stack cubes next to the ladder, from the ground up: no gaps, no overlaps.</div><div>🪜 Give the ladder just as many sections as cubes, then Go!</div><div>📏 Put the hoses in order, from the shortest to the longest.</div><div>🔢 Count up to 120 to ride the tower.</div><div>🔊 Can\'t read a question? Tap the speaker.</div>',
+         '<div>🐱 小猫被困住了！它有多高？</div><div>🧊 在梯子旁边从地面往上叠方块：不留空隙，不重叠。</div><div>🪜 梯子接上和方块一样多的节数，然后出发！</div><div>📏 把水管从最短排到最长。</div><div>🔢 数到 120，坐电梯上高楼。</div><div>🔊 题目读不懂？点小喇叭听一听。</div>'],
     shop:[{id:"dog",e:"🐶",p:5,x:"86%",y:"84%"},{id:"hyd",e:"🧯",p:8,x:"4%",y:"84%"},{id:"tree",e:"🌳",p:12,x:"92%",y:"60%"},{id:"sun",e:"🌞",p:16,x:"86%",y:"2%"},{id:"bird",e:"🐦",p:22,x:"70%",y:"6%"},{id:"flow",e:"🌷",p:28,x:"14%",y:"84%"},{id:"bal",e:"🎈",p:36,x:"56%",y:"4%"},{id:"rain",e:"🌈",p:45,x:"36%",y:"2%"}],
-    shopName:"Fire station shop 消防站商店", welcome:"🚒 Welcome to the fire station! 欢迎来消防站！", hello:"Let's save the kittens! 一起救小猫！",
+    shopName:["Fire station shop","消防站商店"], welcome:["🚒 Welcome to the fire station!","🚒 欢迎来消防站！"], hello:["Let's save the kittens!","一起救小猫！"],
     round:round, resize:function(){ if(Q) draw(); }
   });
+  if(K.lang()==="zh") $("stage").style.setProperty("--meow",'"喵！"');
   // ---------- layout ----------
   function geom(){
     var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.gy=H*.9; G.top=Math.max(70,H*.15);
@@ -81,6 +90,7 @@
   function truckHtml(x,w){ var h=Math.max(30,G.u*1.5); return '<div class="truck" style="left:'+px(x)+';top:'+px(G.gy-h-12)+';width:'+px(w)+';height:'+px(h)+'"><div class="body"></div><i class="win"></i><i class="stripe"></i><i class="wh" style="left:14%"></i><i class="wh" style="right:14%"></i></div>'; }
   // ---------- drawing ----------
   function draw(){
+    if(Q&&Q.k==="order") return placeHoses();
     geom(); var u=G.u, gy=G.gy, h=el("gnd","top:"+px(gy)), s=u*1.25;
     if(Q.k==="measure"||Q.k==="ladder"){
       var tx=Math.max(W*.08,W*.5-u*4.2), tw=u*1.3, by=gy-Q.n*u;   // the branch's top edge is the height to measure
@@ -133,37 +143,39 @@
   function placeWho(x,y,now){ var w=$("who"); if(!w) return; if(now){ w.style.transition="none"; } w.style.left=px(x); w.style.top=px(y); if(now){ void w.offsetWidth; w.style.transition=""; } }
   // ---------- a round ----------
   function round(){
-    var L=K.L, easy=K.easy(), hard=K.hard(), kinds=L===1?["compare"]:L===2?["measure"]:L===3?["ladder"]:L===4?["find"]:["count","count","ladder","find"];
-    var k=kinds[K.rnd(kinds.length)], n=easy?4+K.rnd(4):hard?7+K.rnd(6):5+K.rnd(6);
+    var L=K.L, easy=K.easy(), hard=K.hard(), kinds=L===1?["compare"]:L===2?["measure"]:L===3?["ladder"]:L===4?["find","order"]:["count","count","ladder","find","order"];
+    var k=kinds[K.rnd(kinds.length)]; if(window.__rescueOnly) k=window.__rescueOnly; var n=easy?4+K.rnd(4):hard?7+K.rnd(6):5+K.rnd(6);
     Q={k:k,n:n,tries:0,cubes:0,len:0,who:null};
     // compare: the other ladder is 2..12 long, so there is always one far enough from a
     if(k==="compare"){ var a=n, b; do{ b=2+K.rnd(11); }while(Math.abs(a-b)<(easy?3:1)); if(K.rnd(2)){ Q.a=a; Q.b=b; } else { Q.a=b; Q.b=a; } Q.ans=Q.a>Q.b?0:1;
-      K.task('Which ladder is <b>longer</b>? Tap it!<span class="cn">哪架梯子更长？点它！长的梯子才够得着小猫。</span>'); K.say("Help! The kitten is on the roof! 小猫在屋顶上！"); }
+      K.task(['Which ladder is <b>longer</b>? Tap it!','哪架梯子更长？点它！长的梯子才够得着小猫。'],'Which ladder is longer? Tap it!','哪架梯子更长？点它！长的梯子才够得着小猫。'); K.say(["Help! The kitten is on the roof!","小猫在屋顶上！"]); }
     // measure: the ladder already stands by the tree, and the cubes measure it side by side
     else if(k==="measure"){ Q.len=n;
-      K.task('How tall is the ladder? Stack cubes next to it, up to the branch!<span class="cn">梯子有多高？在梯子旁边往上叠方块，叠到和梯子一样高！</span>');
-      ctrl('<button type="button" id="add">🧊 + Cube 加一块</button><button type="button" id="sub">➖ Take off 拿走</button><button type="button" class="main" id="ok">✓ Done 好了</button>');
-      $("add").onclick=function(){ if(K.busy) return; if(Q.cubes>=Q.n+3){ K.say("Way too high! 太高啦！"); return; } Q.cubes++; Q.drop=true; draw(); K.tone([400+Q.cubes*40],.06); var c=document.querySelector('.cube[data-i="'+(Q.cubes-1)+'"]'); if(c){ void c.offsetWidth; c.style.top=px(G.gy-Q.cubes*G.u); } Q.drop=false; };
+      K.task(['How tall is the ladder? Stack cubes next to it, up to the branch!','梯子有多高？在梯子旁边往上叠方块，叠到和梯子一样高！'],'How tall is the ladder? Stack cubes next to it, up to the branch!','梯子有多高？在梯子旁边往上叠方块，叠到和梯子一样高！');
+      ctrl('<button type="button" id="add">'+K.LT(["🧊 + Cube","🧊 加一块"])+'</button><button type="button" id="sub">'+K.LT(["➖ Take off","➖ 拿走"])+'</button><button type="button" class="main" id="ok">'+K.LT(["✓ Done","✓ 好了"])+'</button>');
+      $("add").onclick=function(){ if(K.busy) return; if(Q.cubes>=Q.n+3){ K.say(["Way too high!","太高啦！"]); return; } Q.cubes++; Q.drop=true; draw(); K.tone([400+Q.cubes*40],.06); var c=document.querySelector('.cube[data-i="'+(Q.cubes-1)+'"]'); if(c){ void c.offsetWidth; c.style.top=px(G.gy-Q.cubes*G.u); } Q.drop=false; };
       $("sub").onclick=function(){ if(K.busy||!Q.cubes) return; Q.cubes--; draw(); K.tone([300],.05); };
-      $("ok").onclick=measureDone; K.say("Start at the ground! 从地面开始！"); }
+      $("ok").onclick=measureDone; K.say(["Start at the ground!","从地面开始！"]); }
     else if(k==="ladder"){ Q.cubes=n;
-      K.task('Build the ladder just as high as the cubes, then Go!<span class="cn">梯子要和方块一样高，接好了就出发！</span>');
-      ctrl('<button type="button" id="add">🪜 + Section 加一节</button><button type="button" id="sub">➖ Shorter 减一节</button><button type="button" class="main" id="ok">🚒 Go! 出发</button>');
+      K.task(['Build the ladder just as high as the cubes, then Go!','梯子要和方块一样高，接好了就出发！'],'Build the ladder just as high as the cubes, then Go!','梯子要和方块一样高，接好了就出发！');
+      ctrl(ladBtns());
       $("add").onclick=function(){ if(K.busy) return; if(Q.len>=Q.n+4) return; Q.len++; setLad(); K.tone([520],.05); };
       $("sub").onclick=function(){ if(K.busy||!Q.len) return; Q.len--; setLad(); K.tone([360],.05); };
-      $("ok").onclick=climb; K.say("Count the cubes! 数一数有几块！"); }
+      $("ok").onclick=climb; K.say(["Count the cubes!","数一数有几块！"]); }
+    else if(k==="order"){ startOrder(easy,hard); return; }
     else if(k==="find"){ n=easy?4+K.rnd(3):5+K.rnd(4); Q.n=n;
       var right=[], gaps=[], over=[], i; for(i=0;i<n;i++) right.push(i);
       var gn=Math.max(2,n-2); for(i=0;i<gn;i++) gaps.push(i*(n-1)/(gn-1));   // fewer cubes spread out: gaps
       var on=n+2; for(i=0;i<on;i++) over.push(i*(n-1)/(on-1));   // more cubes squeezed in: overlaps
       Q.rows=K.shuffle([{ok:true,cubes:right},{ok:false,why:"gap",cubes:gaps},{ok:false,why:"over",cubes:over}]);
-      K.task('Who measured the hose the right way? Tap!<span class="cn">谁量对了水管？点一下！</span>'); K.say("No gaps, no overlaps! 不留空隙，不重叠！"); }
+      K.task(['Who measured the hose the right way? Tap!','谁量对了水管？点一下！'],'Who measured the hose the right way? Tap!','谁量对了水管？点一下！'); K.say(["No gaps, no overlaps!","不留空隙，不重叠！"]); }
     else { var start=96+K.rnd(19), fl=6, blanks=easy?1:2; Q.floors=[]; for(i=0;i<fl;i++) Q.floors.push({v:start+i}); if(start+fl-1>120){ start=120-fl+1; Q.floors.forEach(function(f,j){ f.v=start+j; }); }
       var idx=K.shuffle([1,2,3,4,5]).slice(0,blanks).sort(); idx.forEach(function(j){ Q.floors[j].blank=true; });
-      K.say("Fill in the floor numbers! 填上楼层的数！"); askFloor(); }
+      K.say(["Fill in the floor numbers!","填上楼层的数！"]); askFloor(); }
     draw();
   }
   function ctrl(html){ K.btns(html,3); }
+  function ladBtns(){ return '<button type="button" id="add">'+K.LT(["🪜 + Section","🪜 加一节"])+'</button><button type="button" id="sub">'+K.LT(["➖ Shorter","➖ 减一节"])+'</button><button type="button" class="main" id="ok">'+K.LT(["🚒 Go!","🚒 出发"])+'</button>'; }
   function setLad(){ var l=$("lad"); if(!l) return; l.style.height=px(Q.len*G.u); l.style.top=px(G.gy-Q.len*G.u); }
   // ---------- compare ----------
   $("scene").addEventListener("click",function(e){
@@ -176,8 +188,8 @@
     K.busy=true; var L=j?Q.b:Q.a, x=G.lx[j];
     climbTo(x,G.gy-L*G.u,function(){
       if(j===Q.ans) return save();
-      var c=$("cat"); if(c) c.classList.add("meow"); Q.tries++; K.say("Too short! It can't reach. 太短了，够不着！"); K.tone([200,150],.12,"sawtooth");
-      K.later(function(){ climbTo(W*.08,G.gy,function(){ if(c) c.classList.remove("meow"); if(Q.tries>=2){ K.task('<span class="eqbig">The other ladder is longer.</span>'); K.later(function(){ K.done(false); },900); } else K.busy=false; }); },700); });
+      var c=$("cat"); if(c) c.classList.add("meow"); Q.tries++; K.say(["Too short! It can't reach.","太短了，够不着！"]); K.tone([200,150],.12,"sawtooth");
+      K.later(function(){ climbTo(W*.08,G.gy,function(){ if(c) c.classList.remove("meow"); if(Q.tries>=2){ K.task('<span class="eqbig">'+K.LT(["The other ladder is longer.","另一架梯子更长。"])+'</span>'); K.later(function(){ K.done(false); },900); } else K.busy=false; }); },700); });
   }
   // the firefighter walks to the ladder, climbs, then calls back
   // y is the top of the ladder: the firefighter stands on a rung just below it, hands up at the top
@@ -196,27 +208,27 @@
     var c=$("cat"); K.tone([523,659,784,1047],.08); Q.cat=[Q.who[0]+G.u*.45,Q.who[1]-G.u*.35]; if(c){ c.classList.remove("meow"); c.style.left=px(Q.cat[0]); c.style.top=px(Q.cat[1]); }
     // down the ladder rung by rung with the kitten in arm, a little quicker than going up
     K.later(function(){ Q.carry=true; climbTo(Q.who[0],G.gy-G.u*1.1,function(){ Q.carry=false; var cc=$("cat"); if(cc) cc.classList.add("happy"); }); },500);
-    good(Q.k==="compare"?"The longer ladder reaches! 长梯子够得着！":Q.k==="ladder"?Q.n+" cubes = "+Q.n+" sections":"");
+    good(Q.k==="compare"?["The longer ladder reaches!","长梯子够得着！"]:Q.k==="ladder"?[Q.n+" cubes = "+Q.n+" sections",Q.n+" 块 = "+Q.n+" 节"]:"");
   }
   // ---------- measure ----------
   function measureDone(){
     if(K.busy) return;
-    if(Q.cubes!==Q.n){ Q.tries++; K.tone([200,150],.12,"sawtooth"); K.say(Q.cubes<Q.n?"Not up to the branch yet! 还没到树枝！":"Too high! Take some off. 太高了，拿走几块。"); if(Q.tries>=3){ Q.cubes=Q.n; draw(); } return; }
-    K.busy=true; K.hideBtns(); K.say("Now count the cubes! 现在数一数方块！");
-    K.task('How many cubes tall is the ladder?<span class="cn">梯子有几块方块那么高？</span>');
+    if(Q.cubes!==Q.n){ Q.tries++; K.tone([200,150],.12,"sawtooth"); K.say(Q.cubes<Q.n?["Not up to the branch yet!","还没到树枝！"]:["Too high! Take some off.","太高了，拿走几块。"]); if(Q.tries>=3){ Q.cubes=Q.n; draw(); } return; }
+    K.busy=true; K.hideBtns(); K.say(["Now count the cubes!","现在数一数方块！"]);
+    K.task(['How many cubes tall is the ladder?','梯子有几块方块那么高？'],'How many cubes tall is the ladder?','梯子有几块方块那么高？');
     K.later(function(){ K.busy=false; K.nums(15,function(v,b){ if(v===Q.n){ return K.later(function(){ climbAfterMeasure(); },50); } Q.tries++; K.bad(b); K.tone([200,150],.12,"sawtooth");
-      if(Q.tries>=4){ K.busy=true; K.task('<span class="eqbig">'+Q.n+' cubes high</span>'); K.later(function(){ K.done(false); },1400); return; } K.say("Count each cube from the bottom. 从下往上一块一块数。"); }); },300);
+      if(Q.tries>=4){ K.busy=true; K.task('<span class="eqbig">'+K.LT([Q.n+' cubes high',Q.n+' 块高'])+'</span>'); K.later(function(){ K.done(false); },1400); return; } K.say(["Count each cube from the bottom.","从下往上一块一块数。"]); }); },300);
   }
-  function climbAfterMeasure(){ K.hideNums(); K.busy=true; K.say(Q.n+" cubes high! Up we go! "+Q.n+" 块高！上去救它！");
+  function climbAfterMeasure(){ K.hideNums(); K.busy=true; K.say([Q.n+" cubes high! Up we go!",Q.n+" 块高！上去救它！"]);
     K.later(function(){ climbTo(G.ladX+G.ladW/2,G.gy-Q.n*G.u,save); },400); }
   // ---------- ladder ----------
   function climb(){
-    if(K.busy) return; if(!Q.len){ K.say("Add some sections first! 先接几节梯子！"); return; }
+    if(K.busy) return; if(!Q.len){ K.say(["Add some sections first!","先接几节梯子！"]); return; }
     K.busy=true; K.hideBtns(); var l=$("lad");
-    if(Q.len>Q.n){ if(l){ l.classList.remove("shake"); void l.offsetWidth; l.classList.add("shake"); } Q.tries++; K.tone([200,150],.12,"sawtooth"); K.say("Too long! It bumps into the branch. 太长了，撞到树枝了！"); return K.later(retryLadder,1100); }
+    if(Q.len>Q.n){ if(l){ l.classList.remove("shake"); void l.offsetWidth; l.classList.add("shake"); } Q.tries++; K.tone([200,150],.12,"sawtooth"); K.say(["Too long! It bumps into the branch.","太长了，撞到树枝了！"]); return K.later(retryLadder,1100); }
     climbTo(G.ladX+G.ladW/2,G.gy-Q.len*G.u,function(){
       if(Q.len===Q.n) return save();
-      var c=$("cat"); if(c) c.classList.add("meow"); Q.tries++; K.tone([200,150],.12,"sawtooth"); K.say("Too short! The kitten is higher. 太短了，小猫在更高的地方！");
+      var c=$("cat"); if(c) c.classList.add("meow"); Q.tries++; K.tone([200,150],.12,"sawtooth"); K.say(["Too short! The kitten is higher.","太短了，小猫在更高的地方！"]);
       K.later(function(){ climbTo(G.ladX+G.ladW/2,G.gy,function(){ if(c) c.classList.remove("meow"); walkHome(); retryLadder(); }); },700); });
   }
   // ---------- the elevator ----------
@@ -233,13 +245,13 @@
     var c=$("cat"); K.tone([523,659,784,1047],.08); Q.cat=[Q.who[0]+G.u*.45,Q.who[1]-G.u*.35]; if(c){ c.style.left=px(Q.cat[0]); c.style.top=px(Q.cat[1]); }
     var top=Q.floors.length-1; Q.carry=true;
     K.later(function(){ moveWho(G.sx,G.gy-top*G.fh-3); Q.cat=[G.sx+G.u*.45,G.gy-top*G.fh-3-G.u*.35]; var cc=$("cat"); if(cc){ cc.style.left=px(Q.cat[0]); cc.style.top=px(Q.cat[1]); } },500);
-    K.say("Got you, kitty! 抓到你了，小猫！");
-    K.later(function(){ ride(top,0,function(){ Q.carry=false; var c2=$("cat"); if(c2) c2.classList.add("happy"); good("Floors "+Q.floors[0].v+" to "+Q.floors[Q.floors.length-1].v+"!"); }); },1200);
+    K.say(["Got you, kitty!","抓到你了，小猫！"]);
+    K.later(function(){ ride(top,0,function(){ Q.carry=false; var c2=$("cat"); if(c2) c2.classList.add("happy"); good(["Floors "+Q.floors[0].v+" to "+Q.floors[Q.floors.length-1].v+"!","从 "+Q.floors[0].v+" 楼到 "+Q.floors[Q.floors.length-1].v+" 楼！"]); }); },1200);
   }
   function walkHome(){ var w=$("who"); if(!w) return; Q.who=[G.whoX,G.gy]; w.style.left=px(G.whoX); }
   function retryLadder(){
-    if(Q.tries>=3){ K.task('<span class="eqbig">'+Q.n+' cubes = '+Q.n+' sections</span>'); K.say("It needs "+Q.n+" sections. 需要 "+Q.n+" 节。"); K.later(function(){ K.done(false); },1500); return; }
-    K.busy=false; ctrl('<button type="button" id="add">🪜 + Section 加一节</button><button type="button" id="sub">➖ Shorter 减一节</button><button type="button" class="main" id="ok">🚒 Go! 出发</button>');
+    if(Q.tries>=3){ K.task('<span class="eqbig">'+K.LT([Q.n+' cubes = '+Q.n+' sections',Q.n+' 块 = '+Q.n+' 节'])+'</span>'); K.say(["It needs "+Q.n+" sections.","需要 "+Q.n+" 节。"]); K.later(function(){ K.done(false); },1500); return; }
+    K.busy=false; ctrl(ladBtns());
     $("add").onclick=function(){ if(K.busy) return; if(Q.len>=Q.n+4) return; Q.len++; setLad(); K.tone([520],.05); };
     $("sub").onclick=function(){ if(K.busy||!Q.len) return; Q.len--; setLad(); K.tone([360],.05); };
     $("ok").onclick=climb;
@@ -247,30 +259,76 @@
   // ---------- find ----------
   function pickRow(j,el){
     var r=Q.rows[j];
-    if(r.ok){ Q.picked=true; el.classList.add("good"); K.tone([523,659],.07); K.say("Yes! Cubes end to end, no gaps! 对！一块接一块，没有空隙！");
-      K.task('How long is the hose?<span class="cn">水管有几块方块长？</span>');
-      K.nums(12,function(v,b){ if(v===Q.n) return good(Q.n+" cubes long"); Q.tries++; K.bad(b); K.tone([200,150],.12,"sawtooth");
-        if(Q.tries>=3){ K.busy=true; K.task('<span class="eqbig">'+Q.n+' cubes long</span>'); K.later(function(){ K.done(false); },1400); return; } K.say("Count the cubes under the hose. 数一数水管下面的方块。"); });
+    if(r.ok){ Q.picked=true; el.classList.add("good"); K.tone([523,659],.07); K.say(["Yes! Cubes end to end, no gaps!","对！一块接一块，没有空隙！"]);
+      K.task(['How long is the hose?','水管有几块方块长？'],'How long is the hose?','水管有几块方块长？');
+      K.nums(12,function(v,b){ if(v===Q.n) return good([Q.n+" cubes long",Q.n+" 块长"]); Q.tries++; K.bad(b); K.tone([200,150],.12,"sawtooth");
+        if(Q.tries>=3){ K.busy=true; K.task('<span class="eqbig">'+K.LT([Q.n+' cubes long',Q.n+' 块长'])+'</span>'); K.later(function(){ K.done(false); },1400); return; } K.say(["Count the cubes under the hose.","数一数水管下面的方块。"]); });
       return; }
     Q.tries++; el.classList.remove("bad"); void el.offsetWidth; el.classList.add("bad"); K.tone([200,150],.12,"sawtooth");
-    K.say(r.why==="gap"?"Look: there are gaps between the cubes. 看：方块之间有空隙。":"Look: the cubes overlap. 看：方块叠在一起了。");
+    K.say(r.why==="gap"?["Look: there are gaps between the cubes.","看：方块之间有空隙。"]:["Look: the cubes overlap.","看：方块叠在一起了。"]);
     if(Q.tries>=3){ K.busy=true; K.later(function(){ K.done(false); },1200); }
   }
   // ---------- count to 120 ----------
   function askFloor(){
     var f=null, j; for(j=0;j<Q.floors.length;j++) if(Q.floors[j].blank&&!Q.floors[j].got){ f=Q.floors[j]; break; }
-    if(!f){ K.hideBtns(); K.busy=true; K.say("Up we go! The elevator stops at every floor. 坐电梯，每层都停一下！"); var top=Q.floors.length-1;
+    if(!f){ K.hideBtns(); K.busy=true; K.say(["Up we go! The elevator stops at every floor.","坐电梯，每层都停一下！"]); var top=Q.floors.length-1;
       return ride(0,top,function(){ moveWho(W/2-G.u*.8,G.gy-G.th-G.u*.35); K.later(saveTower,900); }); }
     Q.cur=f; Q.ftries=0; var v=f.v, opts=[v]; [v+10,v-10,v+1,v-1].forEach(function(x){ if(opts.length<3&&x>=90&&x<=130&&opts.indexOf(x)<0&&!Q.floors.some(function(g){ return !g.blank&&g.v===x; })) opts.push(x); });
     while(opts.length<3) opts.push(v+opts.length*11);
-    K.task('Which number is on this floor?<span class="cn">这一层是几？</span>');
+    K.task(['Which number is on this floor?','这一层是几？'],'Which number is on this floor?','这一层是几？');
     var bt=K.btns(K.shuffle(opts).map(function(x){ return '<button type="button" class="big" data-v="'+x+'">'+x+'</button>'; }).join(""),3);
     [].forEach.call(bt.querySelectorAll("button"),function(b){ b.onclick=function(){ if(K.busy) return; var x=+b.getAttribute("data-v");
       if(x===Q.cur.v){ Q.cur.got=true; K.tone([660,880],.06); draw(); return askFloor(); }
-      Q.tries++; Q.ftries++; K.bad(b); K.tone([200,150],.12,"sawtooth"); K.say("Count up: one more each floor. 往上数：每层多 1。");
+      Q.tries++; Q.ftries++; K.bad(b); K.tone([200,150],.12,"sawtooth"); K.say(["Count up: one more each floor.","往上数：每层多 1。"]);
       if(Q.ftries>=2){ Q.cur.got=true; draw(); K.later(askFloor,600); } }; });
   }
-  function good(eq){ K.hideAll(); if(eq) K.task('<span class="eqbig">'+eq+'</span>'); if(Q.k==="find"){ K.say(["Great measuring! 量得真好！","Yes! 对啦！"][K.rnd(2)]); } else K.say(["The kitten is safe! 小猫得救啦！","Hooray! 太好了！"][K.rnd(2)]); K.done(true,Q.tries); }
+  function good(eq){ K.hideAll(); if(eq) K.task('<span class="eqbig">'+K.LT(eq)+'</span>'); if(Q.k==="find"||Q.k==="order"){ K.say([["Great measuring!","量得真好！"],["Yes!","对啦！"]][K.rnd(2)]); } else K.say([["The kitten is safe!","小猫得救啦！"],["Hooray!","太好了！"]][K.rnd(2)]); K.done(true,Q.tries); }
+  // ---------- order: three hoses, from the shortest to the longest ----------
+  var HOSEC=["#2fb36b","#ff7a3d","#4a8cff"];
+  function startOrder(easy,hard){
+    var l; do{ l=[2+K.rnd(9),2+K.rnd(9),2+K.rnd(9)].sort(function(a,b){ return a-b; }); }while(l[1]-l[0]<(easy?3:hard?1:2)||l[2]-l[1]<(easy?3:hard?1:2));
+    var order=K.shuffle([0,1,2]);
+    Q.hoses=order.map(function(j,i){ return {len:l[j],c:HOSEC[i],slot:-1,i:i}; });
+    Q.long=!easy&&Math.random()<.35;   // sometimes: the longest first
+    $("scene").innerHTML=Q.hoses.map(function(h,i){ return '<div class="tube" data-h="'+i+'" style="background:'+h.c+'"></div>'; }).join("")+[0,1,2].map(function(j){ return '<div class="slot" data-s="'+j+'"><b>'+(j===0?K.LT(Q.long?["longest","最长"]:["shortest","最短"]):j===2?K.LT(Q.long?["shortest","最短"]:["longest","最长"]):"")+'</b></div>'; }).join("");
+    placeHoses();
+    var en=Q.long?"Put the hoses in order, from the longest to the shortest. Drag each hose to a shelf.":"Put the hoses in order, from the shortest to the longest. Drag each hose to a shelf.";
+    var zh=Q.long?"把水管从最长排到最短。把每根水管拖到架子上。":"把水管从最短排到最长。把每根水管拖到架子上。";
+    K.task([en,zh],en,zh); K.say(["Line up the ends to compare!","把一头对齐再比一比！"]);
+    ctrl('<span></span><button type="button" class="main" id="ok">'+K.LT(["✓ Done","✓ 好了"])+'</button><span></span>'); $("ok").onclick=orderDone;
+  }
+  function orderGeom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.top=Math.max(70,H*.15);
+    var maxl=Math.max.apply(null,Q.hoses.map(function(h){ return h.len; })); G.ou=Math.min((W*.62)/maxl,(W*.8)/maxl,44); G.hh=Math.max(18,Math.min(G.ou*.75,(H-G.top)/9));
+    G.sx=W*.26; G.sy=[0,1,2].map(function(j){ return G.top+(H-G.top)*.5+j*G.hh*2; }); G.pile=[0,1,2].map(function(i){ return [W*.1+i*W*.08, G.top+i*G.hh*1.7+6]; }); }
+  function placeHoses(){
+    orderGeom(); $("scene").style.setProperty("--hh",G.hh+"px");
+    [].forEach.call(document.querySelectorAll(".slot"),function(e,j){ e.style.left=(G.sx-6)+"px"; e.style.top=(G.sy[j]-6)+"px"; e.style.width=(W*.7)+"px"; e.style.height=(G.hh+12)+"px"; });
+    Q.hoses.forEach(function(h,i){ var e=document.querySelector('.tube[data-h="'+i+'"]'); if(!e||e.classList.contains("drag")) return; e.style.width=(h.len*G.ou)+"px";
+      var p=h.slot>=0?[G.sx,G.sy[h.slot]]:G.pile[i]; e.style.left=p[0]+"px"; e.style.top=p[1]+"px"; });
+  }
+  function slotAt(y){ var r=-1; G.sy.forEach(function(sy,j){ if(y>=sy-G.hh*.9&&y<=sy+G.hh*1.9) r=j; }); return r; }
+  function dropHose(i,y){
+    var h=Q.hoses[i], j=slotAt(y);
+    if(j<0){ h.slot=-1; placeHoses(); return; }
+    var o=Q.hoses.filter(function(x){ return x.slot===j&&x!==h; })[0]; if(o) o.slot=h.slot;   // a hose already on that shelf swaps places
+    h.slot=j; K.tone([520+j*80],.05); placeHoses();
+  }
+  function orderDone(){
+    if(K.busy) return;
+    if(Q.hoses.some(function(h){ return h.slot<0; })){ K.say(["Put every hose on a shelf.","把每根水管都放到架子上。"]); return; }
+    var by=[0,1,2].map(function(j){ return Q.hoses.filter(function(h){ return h.slot===j; })[0].len; }), ok=Q.long?by[0]>by[1]&&by[1]>by[2]:by[0]<by[1]&&by[1]<by[2];
+    if(ok) return good(Q.long?["Longest to shortest!","从最长到最短！"]:["Shortest to longest!","从最短到最长！"]);
+    Q.tries++; K.tone([200,150],.12,"sawtooth"); [].forEach.call(document.querySelectorAll(".tube"),function(e){ e.classList.remove("no"); void e.offsetWidth; e.classList.add("no"); });
+    if(Q.tries>=2){ K.busy=true; K.hideBtns(); var srt=Q.hoses.slice().sort(function(a,b){ return Q.long?b.len-a.len:a.len-b.len; }); srt.forEach(function(h,j){ h.slot=j; }); placeHoses(); K.task('<span class="eqbig">'+K.LT(Q.long?["Longest to shortest","从最长到最短"]:["Shortest to longest","从最短到最长"])+'</span>'); K.later(function(){ K.done(false); },1800); return; }
+    K.say(["Look at the right ends: which one sticks out the most?","看右边那一头：哪根伸出来最多？"]);
+  }
+  (function(){ var d=null;
+    $("stage").addEventListener("pointerdown",function(e){ if(!Q||Q.k!=="order"||K.busy) return; var t=e.target.closest?e.target.closest(".tube"):null; if(!t) return;
+      var r=$("stage").getBoundingClientRect(), z=W/r.width; d={i:+t.getAttribute("data-h"),el:t,z:z,r:r,ox:(e.clientX-r.left)*z-parseFloat(t.style.left),oy:(e.clientY-r.top)*z-parseFloat(t.style.top)}; t.classList.add("drag"); try{ $("stage").setPointerCapture(e.pointerId); }catch(x){} e.preventDefault(); });
+    $("stage").addEventListener("pointermove",function(e){ if(!d) return; var x=(e.clientX-d.r.left)*d.z-d.ox, y=(e.clientY-d.r.top)*d.z-d.oy; d.el.style.left=x+"px"; d.el.style.top=y+"px";
+      var j=slotAt(y); [].forEach.call(document.querySelectorAll(".slot"),function(s,k){ s.classList.toggle("glow",k===j); }); });
+    function up(e){ if(!d) return; var y=(e.clientY-d.r.top)*d.z-d.oy, i=d.i; d.el.classList.remove("drag"); d=null; [].forEach.call(document.querySelectorAll(".slot"),function(s){ s.classList.remove("glow"); }); dropHose(i,y); }
+    $("stage").addEventListener("pointerup",up); $("stage").addEventListener("pointercancel",up); })();
   window.__rescue={q:function(){ return Q; },K:K};
   K.start();
 })();
