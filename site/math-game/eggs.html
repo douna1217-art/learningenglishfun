@@ -55,12 +55,13 @@
   var $=function(id){ return document.getElementById(id); };
   var Q=null, W=0, H=0, G={}, raf=0;
   var K=G1Kit({
-    id:"eggs", store:"eggFarm.v1", title:"🥚 Egg Farm", name:"Egg Farm", sub:"Tens &amp; Ones Practice 十位和个位",
+    id:"eggs", store:"eggFarm.v1", title:["🥚 Egg Farm","🥚 鸡蛋农场"], name:"Egg Farm", sub:["Tens &amp; Ones Practice","十位和个位"], lang:true, read:"button",
     score:["Trucks","卡车"], goal:6, need:5,
     colors:{bg:"#fff8ea",line:"#f0dfb8",accent:"#d9822b",stage:"linear-gradient(180deg,#bfe6ff 0 30%,#cdeaa0 30%)"},
-    how:'<div>🧺 Move the basket (slide your finger or the mouse) to catch the eggs!</div><div>📦 10 eggs fill a carton: one ten. Full cartons ride on the truck.</div><div>🔢 Cartons are the tens, loose eggs are the ones.</div><div>🚚 Orders: catch just the right number, then send the truck.</div><div style="color:var(--muted)">移动篮子接鸡蛋！10 个鸡蛋装满一盒，就是一个十，满盒放上卡车。盒数是十位，散蛋是个位。接够订单要的数，再把卡车送走。</div>',
+    how:['<div>🧺 Move the basket (slide your finger or the mouse) to catch the eggs!</div><div>📦 10 eggs fill a carton: one ten. Full cartons ride on the truck.</div><div>🔢 Cartons are the tens, loose eggs are the ones.</div><div>🚚 Orders: catch just the right number, then send the truck.</div><div>🔊 Can\'t read a question? Tap the speaker.</div>',
+         '<div>🧺 移动篮子（用手指或鼠标左右滑）接鸡蛋！</div><div>📦 10 个鸡蛋装满一盒，就是一个十。满盒放上卡车。</div><div>🔢 盒数是十位，散蛋是个位。</div><div>🚚 订单：接够订单要的数，再把卡车送走。</div><div>🔊 题目读不懂？点小喇叭听一听。</div>'],
     shop:[{id:"chick",e:"🐤",p:5,x:"6%",y:"26%"},{id:"sun",e:"🌻",p:8,x:"92%",y:"26%"},{id:"pig",e:"🐖",p:12,x:"80%",y:"2%"},{id:"barn",e:"🏡",p:16,x:"62%",y:"2%"},{id:"tractor",e:"🚜",p:22,x:"44%",y:"2%"},{id:"cow",e:"🐄",p:28,x:"26%",y:"26%"},{id:"rooster",e:"🐓",p:36,x:"72%",y:"26%"},{id:"rainbow",e:"🌈",p:45,x:"88%",y:"2%"}],
-    shopName:"Farm shop 农场商店", welcome:"🥚 Welcome to Egg Farm! 欢迎来鸡蛋农场！", hello:"10 eggs fill a carton! 10 个鸡蛋装满一盒！",
+    shopName:["Farm shop","农场商店"], welcome:["🥚 Welcome to Egg Farm!","🥚 欢迎来鸡蛋农场！"], hello:["10 eggs fill a carton!","10 个鸡蛋装满一盒！"],
     round:round, resize:function(){ if(Q) draw(); }
   });
   // ---------- the layout ----------
@@ -93,7 +94,7 @@
     if(Q.k==="count"||Q.k==="exact"){
       h+='<div class="ground" style="top:'+(G.load.y-8)+'px;bottom:0"></div><div class="perch" style="left:'+W*.04+'px;width:'+W*.92+'px;top:'+G.hy+'px"></div>';
       for(var i=0;i<G.nh;i++) h+='<div class="hen" id="hen'+i+'" style="left:'+W*(i+.5)/G.nh+'px;top:'+G.hy+'px;font-size:'+G.hs+'px">🐔</div>';
-      if(Q.k==="exact") h+='<div class="goal">Order 订单: <b>'+Q.n+'</b></div>';
+      if(Q.k==="exact") h+='<div class="goal">'+K.LT(["Order","订单"])+': <b>'+Q.n+'</b></div>';
       h+='<div id="bask" style="left:'+Q.bx+'px;top:'+G.by+'px;font-size:'+G.bw*.62+'px">🧺</div><div id="load"></div><div id="fall"></div>';
       $("scene").innerHTML=h; $("scene").style.setProperty("--e",G.e+"px");
       Q.fall.forEach(function(f){ $("fall").appendChild(f.el); f.x=Math.min(f.x,W-10); f.el.style.left=f.x+"px"; });
@@ -118,21 +119,21 @@
     Q={k:k,tries:0,t:0,o:0,ts:0,os:0,fall:[],bx:W/2,clock:0,nextAt:.6,live:false,
        v:H*(tut?.22:easy?.26:hard?.4:.32), gap:tut?1.4:easy?1.2:hard?.85:1.0};
     if(k==="count"){ Q.t=Q.ts=tut||easy?K.rnd(2):1+K.rnd(3); Q.left=tut?12:easy?10+K.rnd(7):hard?16+K.rnd(13):12+K.rnd(11);
-      K.task('Catch the eggs! 接鸡蛋！<span class="cn">移动篮子接住鸡蛋，10 个装满一盒。</span>'); K.say(tut?"Slide to move the basket! 左右移动篮子！":"Catch them all! 全部接住！"); }
+      K.task(['Catch the eggs! Move the basket. 10 eggs fill a carton.','接鸡蛋！移动篮子接住鸡蛋，10 个装满一盒。'],'Catch the eggs! Move the basket. 10 eggs fill a carton.','接鸡蛋！移动篮子接住鸡蛋，十个装满一盒。'); K.say(tut?"Slide to move the basket! 左右移动篮子！":"Catch them all! 全部接住！"); }
     else if(k==="exact"){ var n=easy?14+K.rnd(20):hard?35+K.rnd(55):18+K.rnd(52); if(n%10===0) n++; Q.n=n; Q.left=-1;
       Q.t=Q.ts=Math.max(0,Math.floor(n/10)-1-K.rnd(2));
-      K.task('Catch eggs for the order: <b>'+n+'</b> eggs, then send the truck.<span class="cn">订单要 '+n+' 个鸡蛋：接够了就把卡车送走。</span>');
-      K.btns('<span></span><button type="button" class="main" id="send">🚚 Send 送走</button><span></span>');
-      $("send").onclick=send; K.say("Too many? Tap to take some out. 多了？点一下拿出来。"); }
+      K.task(['Catch eggs for the order: <b>'+n+'</b> eggs, then send the truck.','订单要 <b>'+n+'</b> 个鸡蛋：接够了就把卡车送走。'],'Catch eggs for the order: '+n+' eggs, then send the truck.','订单要'+n+'个鸡蛋：接够了就把卡车送走。');
+      K.btns('<span></span><button type="button" class="main" id="send">'+K.LT(["🚚 Send","🚚 送走"])+'</button><span></span>');
+      $("send").onclick=send; K.say(["Too many? Tap to take some out.","多了？点一下拿出来。"]); }
     else if(k==="compare"){ var a,b; do{ a=easy?11+K.rnd(40):11+K.rnd(88); b=Math.random()<.35?Math.floor(a/10)*10+K.rnd(10):11+K.rnd(88); if(Math.random()<.12) b=a; }while(b<10||(easy&&Math.abs(a-b)<3&&a!==b));
       Q.A=a; Q.B=b; Q.ans=a>b?">":a<b?"<":"=";
-      K.task('Which truck has more eggs? Pick the sign.<span class="cn">哪辆车的鸡蛋多？选 &gt;、&lt; 或 =</span>');
-      var bt=K.btns('<button type="button" class="big" data-v="&gt;">&gt;<br><small style="font-size:.7rem">greater 大于</small></button><button type="button" class="big" data-v="=">=<br><small style="font-size:.7rem">equal 等于</small></button><button type="button" class="big" data-v="&lt;">&lt;<br><small style="font-size:.7rem">less 小于</small></button>');
+      K.task(['Which truck has more eggs? Pick the sign.','哪辆车的鸡蛋多？选 &gt;、&lt; 或 =。'],'Which truck has more eggs? Pick the sign.','哪辆车的鸡蛋多？选大于、小于或等于。');
+      var bt=K.btns('<button type="button" class="big" data-v="&gt;">&gt;<br><small style="font-size:.7rem">'+K.LT(["greater","大于"])+'</small></button><button type="button" class="big" data-v="=">=<br><small style="font-size:.7rem">'+K.LT(["equal","等于"])+'</small></button><button type="button" class="big" data-v="&lt;">&lt;<br><small style="font-size:.7rem">'+K.LT(["less","小于"])+'</small></button>');
       [].forEach.call(bt.querySelectorAll("button"),function(x){ x.onclick=function(){ if(!K.busy) pickSign(x.getAttribute("data-v"),x); }; });
-      K.say("Compare the cartons first! 先比盒数！"); }
+      K.say(["Compare the cartons first!","先比盒数！"]); }
     else { Q.t=easy?2+K.rnd(3):2+K.rnd(6); Q.o=K.rnd(easy?5:10); Q.n=Q.t*10+Q.o; Q.cs=[Q.o]; Q.cut=false;
-      K.task('The truck has <b>'+Q.n+'</b> eggs. Tap a carton to open it!<span class="cn">卡车上有 '+Q.n+' 个鸡蛋。点一盒，把它打开！</span>');
-      K.say("1 ten = 10 ones! 一个十等于十个一！"); }
+      K.task(['The truck has <b>'+Q.n+'</b> eggs. Tap a carton to open it!','卡车上有 <b>'+Q.n+'</b> 个鸡蛋。点一盒，把它打开！'],'The truck has '+Q.n+' eggs. Tap a carton to open it!','卡车上有'+Q.n+'个鸡蛋。点一盒，把它打开！');
+      K.say(["1 ten = 10 ones!","一个十等于十个一！"]); }
     draw();
     if(k==="count"||k==="exact"){ Q.live=true; Q.last=0; raf=requestAnimationFrame(loop); if(tut) K.later(tutHand,300); }
   }
@@ -171,7 +172,7 @@
   function fullCarton(){
     var cart=document.querySelector('#load .carton'); if(!cart) return;
     var fl=cart.cloneNode(true); fl.classList.add("close"); $("fall").appendChild(fl);
-    K.tone([523,659,784],.07); K.say(["10 eggs: a full carton! 10 个，装满一盒！","One more ten! 又一个十！"][K.rnd(2)]);
+    K.tone([523,659,784],.07); K.say([["10 eggs: a full carton!","10 个，装满一盒！"],["One more ten!","又一个十！"]][K.rnd(2)]);
     Q.os=0; drawLoad();
     var tr=G.truck, s=miniXY(Q.ts,tr.mw,tr.mh,tr.bedH);
     setTimeout(function(){ fl.classList.add("fly"); fl.style.left=(tr.x+s[0])+"px"; fl.style.top=(tr.y+s[1])+"px"; fl.style.transform="scale("+(tr.mw/G.cart.w)+","+(tr.mh/G.cart.h)+")"; },300);
@@ -193,41 +194,41 @@
   // ---------- how many? ----------
   function ask(){
     K.busy=false; Q.ans=Q.t*10+Q.o; drawLoad();
-    K.task('How many eggs did you catch?<span class="cn">你一共有几个鸡蛋？先数盒，再数散蛋。</span>'); K.say("Tens first, then ones! 先说十位，再说个位！");
+    K.task(['How many eggs did you catch? Count the cartons, then the loose eggs.','你一共有几个鸡蛋？先数盒，再数散蛋。'],'How many eggs did you catch?','你一共有几个鸡蛋？'); K.say(["Tens first, then ones!","先说十位，再说个位！"]);
     K.pad2(function(v){ if(v===Q.ans) return good(TO(Q.t," ",Q.o)+" = "+Q.ans);
       Q.tries++; K.tone([200,150],.12,"sawtooth"); K.padBad();
-      if(Q.tries>=2){ K.busy=true; K.say("It's "+Q.ans+"! 是 "+Q.ans+"！"); K.task('<span class="eqbig">'+TO(Q.t," + ",Q.o)+' = '+Q.ans+'</span>'); K.later(function(){ K.done(false); },900); return; }
-      K.say("Each carton is 10. Count the cartons by tens, then the loose eggs. 一盒是 10。先十个十个数盒子，再数散蛋。"); });
+      if(Q.tries>=2){ K.busy=true; K.say(["It's "+Q.ans+"!","是 "+Q.ans+"！"]); K.task('<span class="eqbig">'+TO(Q.t," + ",Q.o)+' = '+Q.ans+'</span>'); K.later(function(){ K.done(false); },900); return; }
+      K.say(["Each carton is 10. Count the cartons by tens, then the loose eggs.","一盒是 10。先十个十个数盒子，再数散蛋。"]); });
   }
   function send(){
     if(K.busy||!Q.live) return; var v=Q.t*10+Q.o;
     if(v===Q.n){ Q.live=false; Q.left=0; return good(Q.n+" = "+TO(Q.t," ",Q.o)); }
     Q.tries++; K.tone([200,150],.12,"sawtooth"); K.bad($("send")); setTimeout(function(){ var s=$("send"); if(s){ s.disabled=false; s.classList.remove("bad"); } },450);
-    if(Q.tries>=3){ Q.live=false; K.busy=true; K.say("The order was "+Q.n+": "+TO(Math.floor(Q.n/10)," and ",Q.n%10)+". 订单是 "+Q.n+"。"); K.task('<span class="eqbig">'+Q.n+' = '+TO(Math.floor(Q.n/10)," ",Q.n%10)+'</span>'); K.later(function(){ K.done(false); },1800); return; }
-    K.say(v<Q.n?"Not yet: the order needs more eggs. Keep catching! 还不够，继续接！":"Too many eggs! Tap the eggs or a carton to take some out. 太多了！点散蛋或一盒拿出来。");
+    if(Q.tries>=3){ Q.live=false; K.busy=true; K.say(["The order was "+Q.n+": "+TO(Math.floor(Q.n/10)," and ",Q.n%10)+".","订单是 "+Q.n+"："+TO(Math.floor(Q.n/10)," ",Q.n%10)+"。"]); K.task('<span class="eqbig">'+Q.n+' = '+TO(Math.floor(Q.n/10)," ",Q.n%10)+'</span>'); K.later(function(){ K.done(false); },1800); return; }
+    K.say(v<Q.n?["Not yet: the order needs more eggs. Keep catching!","还不够，继续接！"]:["Too many eggs! Tap the eggs or a carton to take some out.","太多了！点散蛋或一盒拿出来。"]);
   }
   function pickSign(v,btn){
     if(v===Q.ans){ Q.sign=v; draw(); return good(Q.A+" "+v+" "+Q.B,true); }
     Q.tries++; K.bad(btn); K.tone([200,150],.12,"sawtooth");
     if(Q.tries>=2){ K.busy=true; Q.sign=Q.ans; draw(); K.task('<span class="eqbig">'+Q.A+' '+Q.ans+' '+Q.B+'</span>'); K.later(function(){ K.done(false); },1500); return; }
-    K.say(Math.floor(Q.A/10)!==Math.floor(Q.B/10)?"Count the cartons: more cartons is more eggs! 数盒子：盒多的鸡蛋多！":"Same cartons: compare the loose eggs! 盒数一样，比散蛋！");
+    K.say(Math.floor(Q.A/10)!==Math.floor(Q.B/10)?["Count the cartons: more cartons is more eggs!","数盒子：盒多的鸡蛋多！"]:["Same cartons: compare the loose eggs!","盒数一样，比散蛋！"]);
   }
   function openCarton(m){
     Q.cut=true; K.busy=true; m.classList.add("out"); K.tone([784,659,523],.07);
-    K.later(function(){ Q.t--; Q.o+=10; Q.cs=[Q.cs[0],10]; draw(); var c=document.querySelector('.carton[data-c="1"]'); if(c) c.classList.add("pop"); K.say("Now 10 more loose eggs! 多了 10 个散蛋！"); K.later(function(){ K.busy=false; askTens(); },500); },450);
+    K.later(function(){ Q.t--; Q.o+=10; Q.cs=[Q.cs[0],10]; draw(); var c=document.querySelector('.carton[data-c="1"]'); if(c) c.classList.add("pop"); K.say(["Now 10 more loose eggs!","多了 10 个散蛋！"]); K.later(function(){ K.busy=false; askTens(); },500); },450);
   }
   function askTens(){
-    K.task('How many <b>tens</b> now?<span class="cn">现在有几个十？</span>');
-    K.nums(9,function(v,b){ if(v===Q.t) return askOnes(); Q.tries++; K.bad(b); K.tone([200,150],.12,"sawtooth"); if(Q.tries>=2){ K.say("Count the cartons on the truck: "+Q.t+". 数卡车上的盒子：有 "+Q.t+" 盒。"); return askOnes(); } K.say("Count the cartons on the truck. 数一数卡车上有几盒。"); });
+    K.task(['How many <b>tens</b> now?','现在有几个<b>十</b>？'],'How many tens now?','现在有几个十？');
+    K.nums(9,function(v,b){ if(v===Q.t) return askOnes(); Q.tries++; K.bad(b); K.tone([200,150],.12,"sawtooth"); if(Q.tries>=2){ K.say(["Count the cartons on the truck: "+Q.t+".","数卡车上的盒子：有 "+Q.t+" 盒。"]); return askOnes(); } K.say(["Count the cartons on the truck.","数一数卡车上有几盒。"]); });
   }
   function askOnes(){
-    K.task('How many <b>ones</b> now?<span class="cn">现在有几个一？</span>');
+    K.task(['How many <b>ones</b> now?','现在有几个<b>一</b>？'],'How many ones now?','现在有几个一？');
     K.nums(20,function(v,b){ if(v===Q.o) return good(Q.n+" = "+TO(Q.t," ",Q.o)); Q.tries++; K.bad(b); K.tone([200,150],.12,"sawtooth");
-      if(Q.tries>=3){ K.busy=true; K.task('<span class="eqbig">'+Q.n+' = '+TO(Q.t," ",Q.o)+'</span>'); K.later(function(){ K.done(false); },1500); return; } K.say("Count the loose eggs in both cartons. 数一数两个盒子里的散蛋。"); });
+      if(Q.tries>=3){ K.busy=true; K.task('<span class="eqbig">'+Q.n+' = '+TO(Q.t," ",Q.o)+'</span>'); K.later(function(){ K.done(false); },1500); return; } K.say(["Count the loose eggs in both cartons.","数一数两个盒子里的散蛋。"]); });
   }
-  function TO(t,mid,o){ return t+(t===1?" ten":" tens")+mid+o+(o===1?" one":" ones"); }
+  function TO(t,mid,o){ if(K.lang()==="zh") return t+" 个十"+(mid.indexOf("+")>=0?" + ":" ")+o+" 个一"; return t+(t===1?" ten":" tens")+mid+o+(o===1?" one":" ones"); }
   function good(eq,still){
-    K.hideAll(); K.task('<span class="eqbig">'+eq+'</span>'); K.say(["Great farming! 种田高手！","Yes! 对啦！","Super! 太棒了！"][K.rnd(3)]);
+    K.hideAll(); K.task('<span class="eqbig">'+eq+'</span>'); K.say([["Great farming!","养鸡高手！"],["Yes!","对啦！"],["Super!","太棒了！"]][K.rnd(3)]);
     if(!still) K.later(function(){ [].forEach.call(document.querySelectorAll(".truck"),function(t){ t.classList.add("go"); }); K.tone([392,523,659],.1); },350);
     K.done(true,Q.tries);
   }
