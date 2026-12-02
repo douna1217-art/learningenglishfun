@@ -28,6 +28,7 @@
 /* the register (one customer at a time) */
 .reg{margin-top:10px;background:#fff;border-radius:20px;padding:10px;box-shadow:0 4px 0 var(--line)}.reg h3{margin:0 0 6px;font-size:1rem;text-align:center}.reg h3 small{display:block;font-weight:800;color:var(--muted);font-size:.75rem}
 .till{background:linear-gradient(180deg,#f3c9a0,#e9b385);border-radius:16px;min-height:76px;display:flex;flex-wrap:wrap;gap:3px;align-items:center;justify-content:center;padding:6px}.till .empty{font-weight:800;color:#8a5a37;font-size:.85rem}
+.money{display:block;filter:drop-shadow(0 2px 1px rgba(0,0,0,.25));-webkit-user-drag:none;user-select:none}.money.bill{border-radius:3px}
 .tc,.cc{border:0;background:none;padding:0;cursor:pointer;line-height:0}.cc.fresh{animation:drop .25s ease-out}@keyframes drop{from{transform:translateY(-24px);opacity:.3}}
 .tray{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:8px}.tray .tc{background:#fff4f8;border-radius:14px;padding:5px 5px 3px;box-shadow:0 3px 0 var(--line);display:flex;flex-direction:column;align-items:center;line-height:1}.tray .tc small{font-weight:800;font-size:.68rem;color:var(--muted)}
 .btns{display:flex;justify-content:center;gap:8px;margin-top:10px}.go{border:0;border-radius:999px;padding:12px 24px;font:inherit;font-weight:900;font-size:1.1rem;background:var(--brand);color:#fff;box-shadow:0 5px 0 var(--dark);cursor:pointer}.go.light{background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--line)}
@@ -192,10 +193,12 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
   function say(t){ $("cmsg").textContent=t; }
   $("queue").addEventListener("click",function(e){ if(!D) return; var b=e.target.closest?e.target.closest(".cust"):null; if(!b) return; var c=D.q[+b.dataset.i]; if(!c) return; serve(c); });
   // ---------- the register ----------
+  // real coins and the real dollar bill (photos from the US Mint, public domain), each at its own real size
+  var MONEY={1:"money/penny.png",5:"money/nickel.png",10:"money/dime.png",25:"money/quarter.png",100:"money/dollar.jpg"};
   function coinSvg(v,size){
-    if(v===100) return '<svg viewBox="0 0 80 38" width="'+(size*1.9)+'" height="'+(size*.9)+'"><rect x="1.5" y="1.5" width="77" height="35" rx="5" fill="#a8dba0" stroke="#3f7a39" stroke-width="3"/><circle cx="40" cy="19" r="9" fill="#8bc985" stroke="#3f7a39" stroke-width="1.5"/><text x="40" y="24" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="13" fill="#1f4a1c">$1</text></svg>';
-    var sc={1:.88,5:1,10:.8,25:1.12}[v], r=Math.round(size*sc/2), cu=v===1;
-    return '<svg viewBox="0 0 '+(2*r+4)+' '+(2*r+4)+'" width="'+(2*r+4)+'" height="'+(2*r+4)+'"><circle cx="'+(r+2)+'" cy="'+(r+2)+'" r="'+r+'" fill="'+(cu?"#d9884a":"#d8dce2")+'" stroke="'+(cu?"#8a4a1c":"#868d97")+'" stroke-width="3"/><text x="'+(r+2)+'" y="'+(r+2+Math.round(r*.32))+'" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="'+Math.round(r*.82)+'" fill="'+(cu?"#5a2a08":"#3c434c")+'">'+v+'¢</text></svg>';
+    if(v===100) return '<img class="money bill" src="'+MONEY[100]+'" alt="one dollar" width="'+Math.round(size*1.9)+'" height="'+Math.round(size*1.9*205/480)+'" draggable="false">';
+    var d=Math.round(size*{1:.9,5:1,10:.84,25:1.14}[v]);
+    return '<img class="money" src="'+MONEY[v]+'" alt="'+NAMES[v]+'" width="'+d+'" height="'+d+'" draggable="false">';
   }
   var NAMES={1:"penny",5:"nickel",10:"dime",25:"quarter"};
   function serve(c){
@@ -203,10 +206,10 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
     var goal=c.change?c.paid-c.price:c.price;
     var head=c.change?"buys "+c.e+" for <b>"+money(c.price)+"</b> and pays <b>$1.00</b>. Give the change!":c.two?"wants "+c.two.e1+" <b>"+money(c.two.a)+"</b> and "+c.two.e2+" <b>"+money(c.two.b)+"</b>: add them and ring up both!":c.few?"wants "+c.e+": ring up <b>"+money(c.price)+"</b> with the <b>fewest coins</b> for a bonus!":"wants "+c.e+": ring up <b>"+money(c.price)+"</b>!";
     var cn=c.change?"找零：$1.00 − "+money(c.price):c.two?"两样一起买：先把两个价钱加起来":c.few?"用最少的硬币收钱，有奖励":"把 "+money(c.price)+" 放进收银台";
-    $("reg").innerHTML='<div class="reg"><h3>'+c.who+' '+head+'<small>'+cn+'</small></h3><div class="till" id="till"></div><div class="tray" id="tray">'+kinds().map(function(v){ return '<button type="button" class="tc" data-v="'+v+'">'+coinSvg(v,42)+'<small>'+NAMES[v]+'</small></button>'; }).join("")+'</div>'+
+    $("reg").innerHTML='<div class="reg"><h3>'+c.who+' '+head+'<small>'+cn+'</small></h3><div class="till" id="till"></div><div class="tray" id="tray">'+kinds().map(function(v){ return '<button type="button" class="tc" data-v="'+v+'">'+coinSvg(v,50)+'<small>'+NAMES[v]+' '+v+'¢</small></button>'; }).join("")+'</div>'+
       '<div class="fb" id="fb"></div><div class="btns"><button type="button" class="go light" id="clear">Clear 清空</button><button type="button" class="go" id="ring">'+(c.change?"Give change ✓":"Ring it up ✓")+'</button></div></div>';
     var fresh=-1;
-    function draw(){ $("till").innerHTML=D.tray.map(function(v,i){ return '<button type="button" class="cc'+(i===fresh?" fresh":"")+'" data-i="'+i+'">'+coinSvg(v,34)+'</button>'; }).join("")||'<span class="empty">Tap coins below 点下面的硬币</span>'; }
+    function draw(){ $("till").innerHTML=D.tray.map(function(v,i){ return '<button type="button" class="cc'+(i===fresh?" fresh":"")+'" data-i="'+i+'">'+coinSvg(v,40)+'</button>'; }).join("")||'<span class="empty">Tap coins below 点下面的硬币</span>'; }
     $("tray").onclick=function(e){ var b=e.target.closest?e.target.closest(".tc"):null; if(!b||D.cur!==c||D.tray.length>=15) return; var v=+b.dataset.v; D.tray.push(v); D.tray.sort(function(a,b2){ return b2-a; }); fresh=D.tray.lastIndexOf(v); tone([1320,1760],.04); draw(); guide(); };
     $("till").onclick=function(e){ var b=e.target.closest?e.target.closest(".cc"):null; if(!b) return; D.tray.splice(+b.dataset.i,1); fresh=-1; tone([520],.04); draw(); guide(); };
     $("clear").onclick=function(){ D.tray=[]; draw(); guide(); };

@@ -71,6 +71,15 @@ def game_files(html):
     def one(f):
         g = read(f)
         base = os.path.dirname(f)
+        # a game's pictures (math-game/money/penny.png): put them in as data, so the preview shows them
+        def pic(m):
+            path = os.path.join(SITE, base, m.group(1))
+            if not os.path.isfile(path):
+                return m.group(0)
+            with open(path, "rb") as fh:
+                kind = "png" if path.endswith(".png") else "jpeg"
+                return '"data:image/' + kind + ';base64,' + base64.b64encode(fh.read()).decode() + '"'
+        g = re.sub(r'"(money/[\w-]+\.(?:png|jpg))"', pic, g)
         # a game's own scripts (math-game/engine.js) go inside it too
         def inline(m):
             rel = os.path.normpath(os.path.join(base, m.group(1).split("?")[0]))
