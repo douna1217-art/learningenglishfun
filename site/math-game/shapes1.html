@@ -28,6 +28,7 @@
 .friend{position:absolute;z-index:3;transform:translate(-50%,-50%)}
 .friend svg{width:100%;height:100%}
 .clockbig{position:absolute;z-index:2}
+.setclk{cursor:grab;touch-action:none}.setclk.no{animation:no .4s}
 .clockbig svg,.optclk svg{width:100%;height:100%;display:block}
 .act{position:absolute;z-index:3;transform:translate(-50%,-50%);font-size:3rem;line-height:1;animation:pop .5s}@keyframes pop{from{transform:translate(-50%,-50%) scale(.2)}}
 .btns .opt svg,.btns .optclk{width:64px;height:64px;display:block;margin:0 auto}
@@ -48,14 +49,17 @@
   var $=function(id){ return document.getElementById(id); };
   var Q=null, W=0, H=0, G={}, anim=0;
   var COLS=["#ff6b6b","#4a8cff","#2fb36b","#ffb020","#9b5cff","#ff7ac0","#18b5c4"];
-  var NAME={triangle:["triangle","三角形","3 sides and 3 corners. 三条边，三个角。"],square:["square","正方形","4 sides the same and 4 square corners. 四条一样长的边，四个直角。"],rectangle:["rectangle","长方形","4 sides and 4 square corners: 2 long, 2 short. 四条边、四个直角，两长两短。"],circle:["circle","圆形","round, no sides, no corners. 圆圆的，没有边也没有角。"],hexagon:["hexagon","六边形","6 sides and 6 corners. 六条边，六个角。"]};
+  // [English, Chinese, [what it is like: English, Chinese]]
+  var NAME={triangle:["triangle","三角形",["3 sides and 3 corners.","三条边，三个角。"]],square:["square","正方形",["4 sides the same and 4 square corners.","四条一样长的边，四个直角。"]],rectangle:["rectangle","长方形",["4 sides and 4 square corners: 2 long, 2 short.","四条边、四个直角，两长两短。"]],circle:["circle","圆形",["round, no sides, no corners.","圆圆的，没有边也没有角。"]],hexagon:["hexagon","六边形",["6 sides and 6 corners.","六条边，六个角。"]]};
+  function nm(t){ return K.LT([NAME[t][0],NAME[t][1]]); }
   var K=G1Kit({
-    id:"shapes1", store:"shapeWorkshop.v1", title:"🔷 Shape Workshop", name:"Shape Workshop", sub:"Shapes, Halves &amp; Time Practice 图形、平分和时间",
+    id:"shapes1", store:"shapeWorkshop.v1", title:["🔷 Shape Workshop","🔷 图形工坊"], name:"Shape Workshop", sub:["Shapes, Halves &amp; Time Practice","图形、平分和时间"], lang:true, read:"button",
     score:["Jobs","任务"], goal:6, need:5, pause:2700,
     colors:{bg:"#f2f4ff",line:"#dde2fb",accent:"#5a6fd6",stage:"linear-gradient(180deg,#e9eeff 0 68%,#d6dcf5 68%)"},
-    how:'<div>🔺 Tap the shapes the box wants. Count the sides and corners!</div><div>🚀 Build a picture: pick the shape that fits the glowing space.</div><div>🍕 Cut the food into equal parts: halves for 2, fourths for 4.</div><div>🕐 Read the clock: o\'clock and half past.</div><div style="color:var(--muted)">点盒子要的图形，数一数边和角！拼图：选能放进发亮空位的图形。把食物切成一样大的几份：两份是一半，四份是四分之一。读钟：几点整、几点半。</div>',
+    how:['<div>🔺 Tap the shapes the box wants. Count the sides and corners!</div><div>🚀 Build a picture: pick the shape that fits the glowing space.</div><div>🍕 Cut the food into equal parts: halves for 2, fourths for 4.</div><div>🕐 Read the clock: o\'clock and half past.</div><div>👆 Set the clock: drag the long hand and the short hand.</div><div>🔊 Can\'t read a question? Tap the speaker.</div>',
+         '<div>🔺 点盒子要的图形，数一数边和角！</div><div>🚀 拼图：选能放进发亮空位的图形。</div><div>🍕 把食物切成一样大的几份：两份是一半，四份是四分之一。</div><div>🕐 读钟：几点整、几点半。</div><div>👆 拨钟：拖动长针和短针。</div><div>🔊 题目读不懂？点小喇叭听一听。</div>'],
     shop:[{id:"star",e:"⭐",p:5,x:"4%",y:"72%"},{id:"robot",e:"🤖",p:8,x:"90%",y:"72%"},{id:"kite",e:"🪁",p:12,x:"84%",y:"4%"},{id:"ball",e:"🏀",p:16,x:"10%",y:"74%"},{id:"block",e:"🧱",p:22,x:"80%",y:"74%"},{id:"gift",e:"🎁",p:28,x:"70%",y:"4%"},{id:"crown",e:"👑",p:36,x:"56%",y:"4%"},{id:"rainbow",e:"🌈",p:45,x:"40%",y:"3%"}],
-    shopName:"Toy shop 玩具店", welcome:"🔷 Welcome to the Shape Workshop! 欢迎来图形工坊！", hello:"Shapes, shares and clocks! 图形、平分和时钟！",
+    shopName:["Toy shop","玩具店"], welcome:["🔷 Welcome to the Shape Workshop!","🔷 欢迎来图形工坊！"], hello:["Shapes, shares and clocks!","图形、平分和时钟！"],
     round:round, resize:function(){ if(Q) draw(); }
   });
   function rnd(n){ return K.rnd(n); }
@@ -78,7 +82,7 @@
     car:[["rectangle",[[12,52],[88,52],[88,76],[12,76]]],["triangle",[[30,52],[50,30],[70,52]]],["circle",[30,80,10]],["circle",[70,80,10]]],
     tree:[["triangle",[[22,62],[50,10],[78,62]]],["rectangle",[[44,62],[56,62],[56,92],[44,92]]],["circle",[50,30,6]]]
   };
-  NAME.trapezoid=["trapezoid","梯形","4 sides; 2 of them go the same way. 四条边，有两条是平行的。"];
+  NAME.trapezoid=["trapezoid","梯形",["4 sides; 2 of them go the same way.","四条边，有两条是平行的。"]];
   function pieceSvg(p,cls,fill){ if(p[0]==="circle") return '<circle class="'+cls+'" cx="'+p[1][0]+'" cy="'+p[1][1]+'" r="'+p[1][2]+'"'+(fill?' fill="'+fill+'" stroke="rgba(0,0,0,.25)" stroke-width="1.2"':'')+'/>';
     return '<polygon class="'+cls+'" points="'+poly(p[1])+'"'+(fill?' fill="'+fill+'" stroke="rgba(0,0,0,.25)" stroke-width="1.2" stroke-linejoin="round"':'')+'/>'; }
   function genericSvg(t,col){ if(t==="trapezoid") return '<svg viewBox="0 0 100 100"><polygon points="8,30 92,30 74,74 26,74" fill="'+col+'" stroke="rgba(0,0,0,.25)" stroke-width="3" stroke-linejoin="round"/></svg>'; return shapeSvg(t,col,0,0); }
@@ -116,13 +120,14 @@
   }
   function tstr(h,m){ return h+":"+(m?"30":"00"); }
   function tsay(h,m){ return m?"half past "+h:h+" o'clock"; }
+  function tzh(h,m){ return m?h+" 点半":h+" 点"; }
   // ---------- layout ----------
   function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.top=Math.max(66,H*.14); }
   function draw(){
     geom(); var h="";
     if(Q.k==="sort"){ G.by=H*.5; G.bh=Math.min(110,H*.26); G.sz=Math.min(G.bh*.9,90);
       h+='<div class="belt" style="top:'+(G.by-G.bh/2)+'px;height:'+G.bh+'px"></div>';
-      var bw=Math.min(150,W*.34); G.box=[W/2,H*.86]; h+='<div class="box" id="box" style="left:'+(W/2-bw/2)+'px;top:'+(H*.76)+'px;width:'+bw+'px;height:'+(H*.2)+'px">'+NAME[Q.t][0]+' · '+Q.got+'</div>';
+      var bw=Math.min(150,W*.34); G.box=[W/2,H*.86]; h+='<div class="box" id="box" style="left:'+(W/2-bw/2)+'px;top:'+(H*.76)+'px;width:'+bw+'px;height:'+(H*.2)+'px">'+nm(Q.t)+' · '+Q.got+'</div>';
       $("scene").innerHTML=h; Q.items.forEach(function(it){ if(!it.done) $("scene").appendChild(it.el); place(); }); return; }
     if(Q.k==="build"){ var S=Math.min(W*.8,H-G.top-12); G.S=S;
       h+='<div class="pic" id="pic" style="left:'+(W/2-S/2)+'px;top:'+(G.top+(H-G.top-S)/2)+'px;width:'+S+'px;height:'+S+'px"><svg viewBox="0 0 100 100">'+PICS[Q.pic].map(function(p,i){ return Q.filled[i]?pieceSvg(p,"",Q.cols[i]):pieceSvg(p,"slot"+(i===Q.at?" on":"")); }).join("")+'</svg></div>';
@@ -133,6 +138,10 @@
       spots.forEach(function(sp,i){ var x=W/2+sp[0]*(F/2+fs*.55), y=G.top+(H-G.top)/2+sp[1]*(F*.32); h+='<div class="friend" style="left:'+Math.max(fs/2,Math.min(W-fs/2,x))+'px;top:'+y+'px;width:'+fs+'px;height:'+fs+'px">'+Critters.svg(Q.friends[i])+'</div>'; });
       $("scene").innerHTML=h; return; }
     var C=Math.min(W*.5,H-G.top-16,240);
+    if(Q.ask==="set"){ C=Math.min(W*.8,H-G.top-16,320); G.C=C; G.cc=[W/2,G.top+(H-G.top)/2];
+      h+='<div class="clockbig setclk" id="setclk" style="left:'+(W/2-C/2)+'px;top:'+(G.top+(H-G.top-C)/2)+'px;width:'+C+'px;height:'+C+'px">'+setSvg()+'</div>';
+      if(Q.done) h+='<div class="act" style="left:'+(W/2+C*.56)+'px;top:'+(G.top+(H-G.top)/2)+'px">'+Q.e+'</div>';
+      $("scene").innerHTML=h; return; }
     h+='<div class="clockbig" style="left:'+(W/2-C/2)+'px;top:'+(G.top+(H-G.top-C)/2)+'px;width:'+C+'px;height:'+C+'px">'+(Q.show?clockSvg(Q.h,Q.m):'<svg viewBox="-55 -55 110 110"><circle r="50" fill="#5a6fd6"/><circle r="45" fill="#fff"/><text y="14" text-anchor="middle" font-size="40">'+Q.e+'</text></svg>')+'</div>';
     if(Q.done) h+='<div class="act" style="left:'+(W/2+C*.62)+'px;top:'+(G.top+(H-G.top)/2)+'px">'+Q.e+'</div>';
     $("scene").innerHTML=h;
@@ -143,19 +152,21 @@
   // ---------- a round ----------
   function round(){
     cancelAnimationFrame(anim);
-    var L=K.L, easy=K.easy(), kinds=L===1?["sort"]:L===2?["build"]:L===3?["share"]:L===4?["clock"]:["sort","build","share","clock"];
+    var L=K.L, easy=K.easy(), kinds=L===1?["sort"]:L===2?["build"]:L===3?["share"]:L===4?["clock","set"]:["sort","build","share","clock","set"];
     if(window.__shapesOnly) kinds=[window.__shapesOnly];
     var k=kinds[rnd(kinds.length)];
     Q={k:k,tries:0};
     if(k==="sort") startSort(easy);
     else if(k==="build"){ var names=Object.keys(PICS); Q.pic=names[rnd(names.length)]; Q.filled=PICS[Q.pic].map(function(){ return false; }); Q.cols=PICS[Q.pic].map(function(){ return COLS[rnd(COLS.length)]; }); Q.at=0;
-      K.task('Build the '+Q.pic+'! Which shape fits the glowing space?<span class="cn">拼一个'+{rocket:"火箭",house:"房子",boat:"小船",car:"汽车",tree:"大树"}[Q.pic]+'！哪个图形放得进发亮的空位？</span>'); K.say("Look at the sides and corners! 看看边和角！"); draw(); askPiece(); return; }
+      var pz={rocket:"火箭",house:"房子",boat:"小船",car:"汽车",tree:"大树"}[Q.pic];
+      K.task(['Build the '+Q.pic+'! Which shape fits the glowing space?','拼一个'+pz+'！哪个图形放得进发亮的空位？'],'Build the '+Q.pic+'! Which shape fits the glowing space?','拼一个'+pz+'！哪个图形放得进发亮的空位？'); K.say(["Look at the sides and corners!","看看边和角！"]); draw(); askPiece(); return; }
     else if(k==="share"){ Q.food=["pizza","sandwich","cake"][rnd(3)]; Q.n=easy||rnd(2)?2:4; Q.friends=K.shuffle(Critters.list.slice()).slice(0,Q.n); Q.cut=false;
-      K.task('Share the '+Q.food+' with <b>'+Q.n+'</b> friends: everyone gets the same! Which cut?<span class="cn">把'+{pizza:"披萨",sandwich:"三明治",cake:"蛋糕"}[Q.food]+'分给 '+Q.n+' 个朋友，每人一样多！怎么切？</span>');
-      K.say("Equal parts: the same size! 相等的部分：一样大！"); draw(); askCut(); return; }
-    else { var acts=[["🍳",7,0,"breakfast 早饭"],["🏫",8,30,"school 上学"],["🍎",10,0,"snack 点心"],["🥪",12,0,"lunch 午饭"],["⚽",3,30,"play 玩"],["🎨",4,0,"art 画画"],["🛁",6,30,"bath 洗澡"],["📚",7,30,"story 讲故事"],["🛏️",8,0,"bed 睡觉"]], a=acts[rnd(acts.length)];
-      Q.e=a[0]; Q.h=a[1]; Q.m=easy?0:a[2]; Q.what=a[3]; Q.ask=rnd(2)?"read":"show"; Q.show=Q.ask==="read";
-      if(Q.ask==="read") askRead(); else askShow(); draw(); return; }
+      var fz={pizza:"披萨",sandwich:"三明治",cake:"蛋糕"}[Q.food], zq=Q.n===2?"两":"四";
+      K.task(['Share the '+Q.food+' with <b>'+Q.n+'</b> friends: everyone gets the same! Which cut?','把'+fz+'分给 <b>'+Q.n+'</b> 个朋友，每人一样多！怎么切？'],'Share the '+Q.food+' with '+Q.n+' friends: everyone gets the same! Which cut?','把'+fz+'分给'+zq+'个朋友，每人一样多！怎么切？');
+      K.say(["Equal parts: the same size!","相等的部分：一样大！"]); draw(); askCut(); return; }
+    else { var acts=[["🍳",7,0,["breakfast","吃早饭"]],["🏫",8,30,["school","上学"]],["🍎",10,0,["snack","吃点心"]],["🥪",12,0,["lunch","吃午饭"]],["⚽",3,30,["play","玩"]],["🎨",4,0,["art","画画"]],["🛁",6,30,["bath","洗澡"]],["📚",7,30,["a story","讲故事"]],["🛏️",8,0,["bed","睡觉"]]], a=acts[rnd(acts.length)];
+      Q.e=a[0]; Q.h=a[1]; Q.m=easy?0:a[2]; Q.what=a[3]; Q.ask=k==="set"?"set":rnd(2)?"read":"show"; Q.show=Q.ask==="read";
+      if(Q.ask==="set") return startSet(); if(Q.ask==="read") askRead(); else askShow(); draw(); return; }
     draw();
   }
   // ---------- sort: the belt ----------
@@ -171,7 +182,7 @@
     list.forEach(function(ty,i){ var el=document.createElement("div"); el.className="shp"; var sc=.62+Math.random()*.38, sz=G.sz*sc; el.style.width=el.style.height=sz+"px";
       el.innerHTML=shapeSvg(ty,COLS[rnd(COLS.length)],rnd(4)*25-30,rnd(5)); var it={t:ty,el:el,x:W+60+i*W*.28*Math.max(.8,1.4-W/1400),sz:sz,done:false}; el.onclick=function(){ tapShape(it); }; Q.items.push(it); $("scene").appendChild(el); });
     place();
-    K.task('Tap every <b>'+NAME[t][0]+'</b>!<span class="cn">点所有的'+NAME[t][1]+'！</span>'); K.say("A "+NAME[t][0]+": "+NAME[t][2]);
+    K.task(['Tap every <b>'+NAME[t][0]+'</b>!','点所有的<b>'+NAME[t][1]+'</b>！'],'Tap every '+NAME[t][0]+'!','点所有的'+NAME[t][1]+'！'); K.say(["A "+NAME[t][0]+": "+NAME[t][2][0],NAME[t][1]+"："+NAME[t][2][1]]);
     var last=0; anim=requestAnimationFrame(function step(ts){ var dt=last?Math.min(.05,(ts-last)/1000):0; last=ts; if(!Q||Q.k!=="sort") return;
       var left=0; Q.items.forEach(function(it){ if(it.done) return; it.x-=W*Q.v*dt; if(it.x<-it.sz){ it.done=true; it.el.remove(); if(it.t===Q.t){ Q.miss++; missFlash(); } } else left++; });
       place(); if(left) anim=requestAnimationFrame(step); else endSort(); });
@@ -182,29 +193,30 @@
     if(it.t===Q.t){ it.done=true; Q.got++; K.tone([520+Q.got*80],.06);
       // all caught: no waiting for the rest of the belt
       if(Q.got===Q.need){ cancelAnimationFrame(anim); K.busy=true; K.later(endSort,800); }
-      var b=$("box"); it.el.classList.add("got"); it.el.style.left=(G.box[0]-it.sz/2)+"px"; it.el.style.top=(G.box[1]-it.sz/2)+"px"; setTimeout(function(){ it.el.remove(); if(b) b.textContent=NAME[Q.t][0]+" · "+Q.got; },500); return; }
-    Q.wrong++; it.el.classList.remove("no"); void it.el.offsetWidth; it.el.classList.add("no"); K.tone([200,150],.1,"sawtooth"); K.say("That's a "+NAME[it.t][0]+". A "+NAME[Q.t][0]+": "+NAME[Q.t][2]);
+      var b=$("box"); it.el.classList.add("got"); it.el.style.left=(G.box[0]-it.sz/2)+"px"; it.el.style.top=(G.box[1]-it.sz/2)+"px"; setTimeout(function(){ it.el.remove(); if(b) b.textContent=nm(Q.t)+" · "+Q.got; },500); return; }
+    Q.wrong++; it.el.classList.remove("no"); void it.el.offsetWidth; it.el.classList.add("no"); K.tone([200,150],.1,"sawtooth"); K.say(["That's a "+NAME[it.t][0]+". A "+NAME[Q.t][0]+": "+NAME[Q.t][2][0],"那是"+NAME[it.t][1]+"。"+NAME[Q.t][1]+"："+NAME[Q.t][2][1]]);
   }
-  function missFlash(){ $("scene").insertAdjacentHTML("beforeend",'<div class="miss" style="left:10px;top:'+(G.by-G.bh)+'px">missed one! 漏了一个！</div>'); K.tone([300,200],.1); }
+  function missFlash(){ $("scene").insertAdjacentHTML("beforeend",'<div class="miss" style="left:10px;top:'+(G.by-G.bh)+'px">'+K.LT(["missed one!","漏了一个！"])+'</div>'); K.tone([300,200],.1); }
   function endSort(){
     Q.tries=Q.miss+Q.wrong;
-    if(Q.miss===0&&Q.wrong<=1) return good("All "+Q.need+" "+NAME[Q.t][0]+"s!");
-    K.task('<span class="eqbig">'+Q.got+' of '+Q.need+' '+NAME[Q.t][0]+'s</span>'); K.say("A "+NAME[Q.t][0]+": "+NAME[Q.t][2]); K.busy=true; K.later(function(){ K.done(false); },1600);
+    if(Q.miss===0&&Q.wrong<=1) return good(["All "+Q.need+" "+NAME[Q.t][0]+"s!",Q.need+" 个"+NAME[Q.t][1]+"全找到了！"]);
+    K.task('<span class="eqbig">'+K.LT([Q.got+' of '+Q.need+' '+NAME[Q.t][0]+'s',Q.need+' 个'+NAME[Q.t][1]+'找到了 '+Q.got+' 个'])+'</span>'); K.say(["A "+NAME[Q.t][0]+": "+NAME[Q.t][2][0],NAME[Q.t][1]+"："+NAME[Q.t][2][1]]); K.busy=true; K.later(function(){ K.done(false); },1600);
   }
   // ---------- build ----------
   function askPiece(){
     var p=PICS[Q.pic][Q.at], t=p[0], all=["triangle","square","rectangle","circle","hexagon","trapezoid"].filter(function(x){ return x!==t; }), opts=K.shuffle([t].concat(K.shuffle(all).slice(0,2)));
-    var bt=K.btns(opts.map(function(x){ return '<button type="button" class="opt" data-t="'+x+'">'+genericSvg(x,Q.cols[Q.at])+'<small style="font-size:.7rem">'+NAME[x][0]+'</small></button>'; }).join(""),3);
+    var bt=K.btns(opts.map(function(x){ return '<button type="button" class="opt" data-t="'+x+'">'+genericSvg(x,Q.cols[Q.at])+'<small style="font-size:.7rem">'+nm(x)+'</small></button>'; }).join(""),3);
     [].forEach.call(bt.querySelectorAll("button"),function(b){ b.onclick=function(){ if(!K.busy) pickPiece(b.getAttribute("data-t"),b); }; });
   }
   function pickPiece(t,b){
     var p=PICS[Q.pic][Q.at];
-    if(t!==p[0]){ Q.tries++; K.bad(b); K.tone([200,150],.12,"sawtooth"); K.say("That's a "+NAME[t][0]+". This space has "+NAME[p[0]][2]); return; }
+    if(t!==p[0]){ Q.tries++; K.bad(b); K.tone([200,150],.12,"sawtooth"); K.say(["That's a "+NAME[t][0]+". This space has "+NAME[p[0]][2][0],"那是"+NAME[t][1]+"。这个空位："+NAME[p[0]][2][1]]); return; }
     Q.filled[Q.at]=true; K.tone([523,659],.07); Q.at++; draw();
     if(Q.at<PICS[Q.pic].length){ askPiece(); return; }
     K.hideBtns(); var pic=$("pic"); if(pic) pic.classList.add("go-"+Q.pic); K.tone([523,659,784,1047],.08);
-    good(Q.tries?"The "+Q.pic+" is done!":"Perfect "+Q.pic+"!");
+    good(Q.tries?["The "+Q.pic+" is done!",pz2(Q.pic)+"拼好了！"]:["Perfect "+Q.pic+"!",pz2(Q.pic)+"拼得真棒！"]);
   }
+  function pz2(p){ return {rocket:"火箭",house:"房子",boat:"小船",car:"汽车",tree:"大树"}[p]; }
   // ---------- share ----------
   function askCut(){
     var cuts=K.shuffle(["ok","off",Q.n===4?"two":"three"]);
@@ -215,36 +227,73 @@
   function threeSvg(f){ var col=f==="pizza"?"#f4b860":f==="sandwich"?"#f7d98a":"#ff9ec3"; var s=wholeSvg(f).replace("</svg>",""); var y0=f==="cake"?24:8, y1=f==="cake"?76:92; return s+'<line x1="37" y1="'+y0+'" x2="37" y2="'+y1+'" stroke="#8a5a2b" stroke-width="2"/><line x1="63" y1="'+y0+'" x2="63" y2="'+y1+'" stroke="#8a5a2b" stroke-width="2"/></svg>'; }
   function pickCut(c,b){
     if(c!=="ok"){ Q.tries++; K.bad(b); K.tone([200,150],.12,"sawtooth");
-      K.say(c==="off"?"Those parts are not the same size! 这几块不一样大！":c==="two"?"That's only 2 parts. We need "+Q.n+"! 只有 2 块，要 "+Q.n+" 块！":"That's 3 parts. We need 2! 那是 3 块，要 2 块！"); return; }
+      K.say(c==="off"?["Those parts are not the same size!","这几块不一样大！"]:c==="two"?["That's only 2 parts. We need "+Q.n+"!","只有 2 块，要 "+Q.n+" 块！"]:["That's 3 parts. We need 2!","那是 3 块，要 2 块！"]); return; }
     K.hideBtns(); K.busy=true; Q.cut=true; K.tone([700,500],.05); draw();
-    K.later(function(){ Q.apart=true; draw(); K.tone([523,659],.07); K.say("Everyone gets the same! 每人一样多！");
-      K.later(function(){ K.busy=false; K.task('What does each friend get?<span class="cn">每个朋友得到多少？</span>');
-        var bt=K.btns('<button type="button" class="big" data-v="half">a half<br><small style="font-size:.7rem">一半</small></button><button type="button" class="big" data-v="fourth">a fourth<br><small style="font-size:.7rem">四分之一</small></button><button type="button" class="big" data-v="whole">the whole<br><small style="font-size:.7rem">整个</small></button>',3);
+    K.later(function(){ Q.apart=true; draw(); K.tone([523,659],.07); K.say(["Everyone gets the same!","每人一样多！"]);
+      K.later(function(){ K.busy=false; K.task(['What does each friend get?','每个朋友得到多少？'],'What does each friend get?','每个朋友得到多少？');
+        var bt=K.btns('<button type="button" class="big" data-v="half">'+K.LT(["a half","一半"])+'</button><button type="button" class="big" data-v="fourth">'+K.LT(["a fourth","四分之一"])+'</button><button type="button" class="big" data-v="whole">'+K.LT(["the whole","整个"])+'</button>',3);
         [].forEach.call(bt.querySelectorAll("button"),function(x){ x.onclick=function(){ if(K.busy) return; var v=x.getAttribute("data-v"), want=Q.n===2?"half":"fourth";
-          if(v===want) return good(Q.n===2?"2 halves: each gets a half":"4 fourths: each gets a fourth");
-          Q.tries++; K.bad(x); K.tone([200,150],.12,"sawtooth"); K.say(Q.n===2?"2 equal parts are called halves. 分成 2 份，每份是一半。":"4 equal parts are called fourths (quarters). 分成 4 份，每份是四分之一。"); }; }); },900); },600);
+          if(v===want) return good(Q.n===2?["2 halves: each gets a half","分成 2 份：每人一半"]:["4 fourths: each gets a fourth","分成 4 份：每人四分之一"]);
+          Q.tries++; K.bad(x); K.tone([200,150],.12,"sawtooth"); K.say(Q.n===2?["2 equal parts are called halves.","分成 2 份，每份是一半。"]:["4 equal parts are called fourths (quarters).","分成 4 份，每份是四分之一。"]); }; }); },900); },600);
   }
   // ---------- clock ----------
   function askRead(){
     var opts=[tstr(Q.h,Q.m)], h2=Q.h%12+1;
     [Q.m?tstr(h2,30):tstr(Q.h,30),Q.m?tstr(Q.h,0):tstr(h2,0),tstr(Q.h===12?6:12,0)].forEach(function(x){ if(opts.length<3&&opts.indexOf(x)<0) opts.push(x); });
-    K.task('It\'s time for '+Q.what.split(" ")[0]+'! What time is it?<span class="cn">'+Q.what.split(" ")[1]+'的时间到了！现在几点？</span>'); K.say("Short hand: the hour. Long hand on 12: o'clock. On 6: half past. 短针看几时；长针指 12 是整点，指 6 是半点。");
+    K.task(['It\'s time for '+Q.what[0]+'! What time is it?','该'+Q.what[1]+'了！现在几点？'],'It\'s time for '+Q.what[0]+'! What time is it?','该'+Q.what[1]+'了！现在几点？'); K.say(["Short hand: the hour. Long hand on 12: o'clock. On 6: half past.","短针看几时；长针指 12 是整点，指 6 是半点。"]);
     var bt=K.btns(K.shuffle(opts).map(function(x){ return '<button type="button" class="big" data-v="'+x+'">'+x+'</button>'; }).join(""),3);
     [].forEach.call(bt.querySelectorAll("button"),function(b){ b.onclick=function(){ if(K.busy) return; var v=b.getAttribute("data-v");
-      if(v===tstr(Q.h,Q.m)){ Q.done=true; draw(); return good(tsay(Q.h,Q.m)+": "+tstr(Q.h,Q.m)); }
-      Q.tries++; K.bad(b); K.tone([200,150],.12,"sawtooth"); K.say(Q.m?"At half past, the short hand is between two numbers: it has passed "+Q.h+". 半点时，短针在两个数中间，刚走过 "+Q.h+"。":"The long hand is on 12: o'clock. Look where the short hand points. 长针指 12 是整点，看短针指着几。"); }; });
+      if(v===tstr(Q.h,Q.m)){ Q.done=true; draw(); return good([tsay(Q.h,Q.m)+": "+tstr(Q.h,Q.m),tzh(Q.h,Q.m)+"："+tstr(Q.h,Q.m)]); }
+      Q.tries++; K.bad(b); K.tone([200,150],.12,"sawtooth"); K.say(Q.m?["At half past, the short hand is between two numbers: it has passed "+Q.h+".","半点时，短针在两个数中间，刚走过 "+Q.h+"。"]:["The long hand is on 12: o'clock. Look where the short hand points.","长针指 12 是整点，看短针指着几。"]); }; });
   }
   function askShow(){
-    K.task('It\'s time for '+Q.what.split(" ")[0]+' at <b>'+tsay(Q.h,Q.m)+'</b>. Which clock?<span class="cn">'+Q.what.split(" ")[1]+'时间是 '+tstr(Q.h,Q.m)+'，哪个钟对？</span>'); K.say("Find the right clock! 找对的钟！");
+    K.task(['It\'s time for '+Q.what[0]+' at <b>'+tsay(Q.h,Q.m)+'</b>. Which clock?',Q.what[1]+'的时间是 <b>'+tzh(Q.h,Q.m)+'</b>，哪个钟对？'],'It\'s time for '+Q.what[0]+' at '+tsay(Q.h,Q.m)+'. Which clock?',Q.what[1]+'的时间是'+tzh(Q.h,Q.m)+'，哪个钟对？'); K.say(["Find the right clock!","找对的钟！"]);
     var c=[["ok",Q.h,Q.m,false],Q.m?["bad",Q.h,30,true]:["bad",Q.h,30,false],Q.m?["bad2",Q.h,0,false]:["bad2",Q.h===12?6:12,0,false]];
     if(!Q.m) c[2]=["bad2",(Q.h%12)+1,0,false];
     var bt=K.btns(K.shuffle(c).map(function(x){ return '<button type="button" class="opt" data-v="'+x[0]+'"><span class="optclk">'+clockSvg(x[1],x[2],x[3])+'</span></button>'; }).join(""),3);
     [].forEach.call(bt.querySelectorAll("button"),function(b){ b.onclick=function(){ if(K.busy) return; var v=b.getAttribute("data-v");
-      if(v==="ok"){ Q.show=true; Q.done=true; draw(); return good(tsay(Q.h,Q.m)+": "+tstr(Q.h,Q.m)); }
-      Q.tries++; K.bad(b); K.tone([200,150],.12,"sawtooth"); K.say(Q.m?"Half past: the long hand on 6, the short hand just past "+Q.h+". 半点：长针指 6，短针刚过 "+Q.h+"。":"O'clock: the long hand on 12, the short hand on "+Q.h+". 整点：长针指 12，短针指 "+Q.h+"。"); }; });
+      if(v==="ok"){ Q.show=true; Q.done=true; draw(); return good([tsay(Q.h,Q.m)+": "+tstr(Q.h,Q.m),tzh(Q.h,Q.m)+"："+tstr(Q.h,Q.m)]); }
+      Q.tries++; K.bad(b); K.tone([200,150],.12,"sawtooth"); K.say(Q.m?["Half past: the long hand on 6, the short hand just past "+Q.h+".","半点：长针指 6，短针刚过 "+Q.h+"。"]:["O'clock: the long hand on 12, the short hand on "+Q.h+".","整点：长针指 12，短针指 "+Q.h+"。"]); }; });
   }
-  function good(eq){ K.hideAll(); K.task('<span class="eqbig">'+eq+'</span>'); K.say(["Great work! 做得好！","Yes! 对啦！","Super! 太棒了！"][rnd(3)]); K.done(true,Q.tries); }
-  window.__shapes={q:function(){ return Q; },K:K,need:function(){ return Q&&Q.k==="build"&&Q.at<PICS[Q.pic].length?PICS[Q.pic][Q.at][0]:null; }};
+  // ---------- set the clock: drag the long hand (near the edge) and the short hand (near the middle) ----------
+  function setSvg(){
+    var s='<svg viewBox="-55 -55 110 110"><circle r="50" fill="#5a6fd6"/><circle r="45" fill="#fff"/>', i;
+    for(i=0;i<60;i+=5){ var a0=i*Math.PI/30; s+='<line x1="'+(Math.sin(a0)*42).toFixed(1)+'" y1="'+(-Math.cos(a0)*42).toFixed(1)+'" x2="'+(Math.sin(a0)*45).toFixed(1)+'" y2="'+(-Math.cos(a0)*45).toFixed(1)+'" stroke="#9aa6d8" stroke-width="1.4"/>'; }
+    for(i=1;i<=12;i++){ var a=i*Math.PI/6; s+='<text x="'+(Math.sin(a)*35).toFixed(1)+'" y="'+(-Math.cos(a)*35+4.5).toFixed(1)+'" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="11" fill="#2b2b3a">'+i+'</text>'; }
+    return s+'<line id="hh" x1="0" y1="4" x2="0" y2="-23" stroke="#2b2b3a" stroke-width="6" stroke-linecap="round" transform="rotate('+Q.ha+')"/><line id="mh" x1="0" y1="5" x2="0" y2="-38" stroke="#e0533f" stroke-width="3.6" stroke-linecap="round" transform="rotate('+Q.ma+')"/><circle r="3.8" fill="#2b2b3a"/></svg>';
+  }
+  function startSet(){
+    // the hands start somewhere that is not the answer
+    do{ Q.ha=rnd(24)*15; Q.ma=rnd(12)*30; }while(Q.ma===Q.m*6&&Q.ha===((Q.h%12)+Q.m/60)*30);
+    Q.ha=Math.round(Q.ha/15)*15; Q.done=false;
+    K.task(['It\'s time for '+Q.what[0]+'! Set the clock to <b>'+tsay(Q.h,Q.m)+'</b>.','该'+Q.what[1]+'了！把钟拨到 <b>'+tzh(Q.h,Q.m)+'</b>。'],'It\'s time for '+Q.what[0]+'! Set the clock to '+tsay(Q.h,Q.m)+'.','该'+Q.what[1]+'了！把钟拨到'+tzh(Q.h,Q.m)+'。');
+    K.say(["Drag the long hand and the short hand!","拖动长针和短针！"]);
+    K.btns('<span></span><button type="button" class="main" id="setok">'+K.LT(["✓ Done","✓ 好了"])+'</button><span></span>',3); $("setok").onclick=setDone;
+    draw();
+  }
+  function handsTo(){ var hh=$("hh"), mh=$("mh"); if(hh) hh.setAttribute("transform","rotate("+Q.ha+")"); if(mh) mh.setAttribute("transform","rotate("+Q.ma+")"); }
+  function setDone(){
+    if(K.busy||Q.ask!=="set"||Q.done) return;
+    var wantM=Q.m*6, wantH=((Q.h%12)+Q.m/60)*30, mOk=((Q.ma%360)+360)%360===wantM, hOk=((Q.ha%360)+360)%360===wantH%360;
+    if(mOk&&hOk){ Q.done=true; K.hideBtns(); K.tone([523,659,784],.07); draw(); return good([tsay(Q.h,Q.m)+": "+tstr(Q.h,Q.m),tzh(Q.h,Q.m)+"："+tstr(Q.h,Q.m)]); }
+    Q.tries++; K.tone([200,150],.12,"sawtooth"); var c=$("setclk"); if(c){ c.classList.remove("no"); void c.offsetWidth; c.classList.add("no"); }
+    if(Q.tries>=3){ K.busy=true; K.hideBtns(); Q.ma=wantM; Q.ha=wantH; handsTo(); K.task('<span class="eqbig">'+K.LT([tsay(Q.h,Q.m)+": "+tstr(Q.h,Q.m),tzh(Q.h,Q.m)+"："+tstr(Q.h,Q.m)])+'</span>'); K.later(function(){ K.done(false); },1800); return; }
+    if(!mOk) K.say(Q.m?["For half past, the long hand points to 6.","半点时，长针指着 6。"]:["For o'clock, the long hand points to 12.","整点时，长针指着 12。"]);
+    else K.say(Q.m?["At half past "+Q.h+", the short hand is between "+Q.h+" and "+(Q.h%12+1)+".","半点时，短针在 "+Q.h+" 和 "+(Q.h%12+1)+" 中间。"]:["The short hand points to the hour: "+Q.h+".","短针指着几点：指着 "+Q.h+"。"]);
+  }
+  (function(){ var d=null;
+    function ang(e){ var r=$("setclk").getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2, dx=e.clientX-cx, dy=e.clientY-cy; return {a:(Math.atan2(dx,-dy)*180/Math.PI+360)%360, r:Math.sqrt(dx*dx+dy*dy)/(r.width/2)}; }
+    $("stage").addEventListener("pointerdown",function(e){ if(!Q||Q.ask!=="set"||Q.done||K.busy) return; var c=e.target.closest?e.target.closest("#setclk"):null; if(!c) return;
+      var p=ang(e); // near the middle: the short hand; further out: the long hand (or whichever hand the finger is on)
+      var dm=Math.abs(((p.a-Q.ma)%360+540)%360-180), dh=Math.abs(((p.a-Q.ha)%360+540)%360-180);
+      d={hand:p.r<.45?"h":p.r>.7?"m":(dm<=dh?"m":"h")}; try{ $("stage").setPointerCapture(e.pointerId); }catch(x){} move(e); e.preventDefault(); });
+    function move(e){ if(!d) return; var p=ang(e); if(d.hand==="m") Q.ma=p.a; else Q.ha=p.a; handsTo(); }
+    $("stage").addEventListener("pointermove",move);
+    function up(){ if(!d) return; // the long hand clicks onto the minute marks (5 minutes apart), the short hand onto the hours and the halves between them
+      if(d.hand==="m") Q.ma=(Math.round(Q.ma/30)*30)%360; else Q.ha=(Math.round(Q.ha/15)*15)%360; d=null; handsTo(); K.tone([880],.03); }
+    $("stage").addEventListener("pointerup",up); $("stage").addEventListener("pointercancel",up); })();
+  function good(eq){ K.hideAll(); K.task('<span class="eqbig">'+K.LT(eq)+'</span>'); K.say([["Great work!","做得好！"],["Yes!","对啦！"],["Super!","太棒了！"]][rnd(3)]); K.done(true,Q.tries); }
+  window.__shapes={setDone:function(){ setDone(); },q:function(){ return Q; },K:K,need:function(){ return Q&&Q.k==="build"&&Q.at<PICS[Q.pic].length?PICS[Q.pic][Q.at][0]:null; }};
   K.start();
 })();
 </script>
