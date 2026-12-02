@@ -3,26 +3,14 @@
 <title>Ten Frame Train</title>
 <meta name="theme-color" content="#d6453a">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<meta name="description" content="Ten Frame Train: each train car is a ten frame. Board passengers to make ten, let them off to take away, ride doubles, and swap the cars to see a fact family. Grade 1 adding and subtracting within 20.">
+<meta name="description" content="Ten Frame Train: each train car is a ten frame. Board passengers to make ten, let them off to take away, ride doubles, board three groups making ten first, and swap the cars to see a fact family. Grade 1 adding and subtracting within 20.">
 <link href="/fonts/fonts.css" rel="stylesheet">
 <style>
-:root{--ink:#2b2a3f;--muted:#6f6a86;--bg:#f4f1ff}
-*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font-family:Nunito,ui-rounded,"Trebuchet MS",Arial,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-.wrap{max-width:560px;margin:0 auto;padding:10px 12px 20px;position:relative}
-.top{display:flex;align-items:center;gap:8px;justify-content:space-between}
-.tbtn{background:#fff;border:1px solid #dcd6f5;border-radius:13px;padding:8px 12px;color:var(--ink);text-decoration:none;font:inherit;font-weight:900;cursor:pointer}
-.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.hud div{background:#fff;border-radius:14px;text-align:center;padding:4px;box-shadow:0 3px 0 #dcd6f5}
-.hud small{display:block;font-weight:800;color:var(--muted);font-size:.7rem}.hud b{font-family:Fredoka,sans-serif;font-size:1.35rem}
 /* the station: sky, hills, the track, the platform */
-.stage{position:relative;height:max(360px,calc(100vh - 440px));border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#bfe6ff 0 42%,#a6dc8c 42% 60%,#d9c9a8 60%);touch-action:none}
 .hill{position:absolute;bottom:40%;width:45%;height:22%;border-radius:50% 50% 0 0;background:#8fd16f}
 .track{position:absolute;left:0;right:0;height:8px;background:repeating-linear-gradient(90deg,#7a5230 0 6px,transparent 6px 22px),linear-gradient(180deg,#888 0 2px,transparent 2px 6px,#888 6px 8px);z-index:1}
 .platform{position:absolute;left:0;right:0;bottom:0;height:24%;background:repeating-linear-gradient(90deg,#c9b48a 0 50px,#bda57a 50px 52px);border-top:6px solid #ffd84a}
 .sign{position:absolute;right:3%;bottom:25%;background:#2f6fc8;color:#fff;border-radius:6px;padding:1px 8px;font-weight:900;font-size:.75rem;z-index:1}
-.decor{position:absolute;font-size:1.5rem;line-height:1;pointer-events:none;z-index:1}
-.helper{position:absolute;left:8px;top:6px;display:flex;align-items:flex-start;gap:5px;z-index:8;max-width:70%}
-.pet{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;font-size:2rem}.pet.cheer{animation:bob .5s 2}@keyframes bob{50%{transform:translateY(-8px)}}
-.bub{background:#fff;border-radius:12px;padding:4px 8px;font-weight:900;font-size:.74rem;line-height:1.2;box-shadow:0 3px 0 rgba(0,0,0,.08)}
 /* the train: an engine and two cars; each car is a ten frame */
 .train{position:absolute;left:0;top:0;z-index:2;transition:transform 1.6s cubic-bezier(.5,0,.8,.4)}
 .train.in{transition:transform 1.4s cubic-bezier(.2,.6,.4,1)}
@@ -52,84 +40,49 @@
 .door.on{border-color:#ffb000;box-shadow:0 0 0 3px #ffe36e}.door.ok{background:#d6f5e6;border-color:#2f9e5b}.door .bl{display:inline-block;min-width:1.4em;border-bottom:3px solid #c98a4b;color:#c2306a}
 .door.bad{animation:shake .4s}
 .house.lit .walls{background:#fff8b0}
-/* the bottom */
-.task{background:#fff;border-radius:18px;padding:9px 12px;margin-top:8px;text-align:center;font-weight:900;font-size:1.1rem;box-shadow:0 3px 0 #dcd6f5}
-.task .cn{display:block;font-size:.8rem;color:var(--muted);font-weight:800;margin-top:2px}.task b{font-family:Fredoka,sans-serif;font-size:1.3em;color:#d6453a}
-.nums{display:none;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px}
-.nums button{border:0;border-radius:12px;background:#fff;font-family:Fredoka,sans-serif;font-weight:700;font-size:1.4rem;padding:7px 0;box-shadow:0 4px 0 #dcd6f5;cursor:pointer;color:var(--ink)}
-.nums button.bad,.tiles button.bad{background:#ffd6d0;animation:shake .4s}
-.tiles{display:none;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.tiles button{border:0;border-radius:16px;background:#fff;font-family:Fredoka,sans-serif;font-weight:700;font-size:1.8rem;padding:10px 0;box-shadow:0 5px 0 #dcd6f5;cursor:pointer;color:var(--ink)}
-.go2{display:none;width:100%;margin-top:8px;border:0;border-radius:16px;background:#f5b301;color:#3b2a00;font:inherit;font-weight:900;font-size:1.15rem;padding:11px;box-shadow:0 5px 0 #b88a00;cursor:pointer}
-.eqbig{font-family:Fredoka,sans-serif;font-size:1.8rem;color:#2f9e5b}
+
+.facts{display:block;color:#2f9e5b;font-size:1rem;margin-top:4px;font-family:Fredoka,sans-serif}
+.board .s{color:#ffe36e}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .hand{position:absolute;font-size:2.1rem;z-index:9;pointer-events:none;animation:tap 1s ease-in-out infinite}@keyframes tap{50%{transform:translateY(10px)}}
-.float{position:absolute;font-family:Fredoka,sans-serif;font-weight:700;font-size:1.5rem;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);pointer-events:none;animation:up 1.1s forwards;z-index:9}@keyframes up{to{transform:translateY(-50px);opacity:0}}
-.over{position:absolute;inset:0;background:rgba(40,30,80,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:16px;z-index:10}
-.over h2{font-family:Fredoka,sans-serif;margin:0 0 6px;font-size:1.9rem}.over p{margin:4px 0;font-weight:800}
-.go{border:0;border-radius:999px;padding:13px 28px;font:inherit;font-weight:900;font-size:1.15rem;background:#f5b301;color:#3b2a00;box-shadow:0 5px 0 #b88a00;cursor:pointer;margin-top:12px}
-.how{background:#fff;color:var(--ink);border-radius:16px;padding:10px 12px;font-weight:800;font-size:.92rem;text-align:left;margin-top:8px;max-width:400px}.how div{margin:4px 0}
-.shop{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-width:380px;margin-top:10px}
-.shop button{border:0;border-radius:14px;background:#fff;padding:6px 2px;font:inherit;font-weight:900;font-size:.75rem;color:var(--ink);cursor:pointer}.shop button i{display:block;font-style:normal;font-size:1.8rem}
-.shop button.own{background:#d6f5e6}.shop button:disabled{opacity:.45;cursor:default}
-canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
-.wrap.fitted{max-width:none;display:flex;flex-direction:column;overflow:hidden}
-.wrap.fitted .stage{flex:1;height:auto;min-height:320px}
-.wrap.fitted .pet{width:60px;height:60px}.wrap.fitted .bub{font-size:.92rem}.wrap.fitted .board{font-size:1.6rem}.wrap.fitted .door{font-size:1.7rem}
-@media(min-width:900px){.wrap.fitted .top,.wrap.fitted .hud,.wrap.fitted .bottom{width:100%;max-width:820px;margin-left:auto;margin-right:auto}.wrap.fitted .nums{grid-template-columns:repeat(11,1fr)}}
 </style>
 </head><body>
-<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261220a"></script>
-<div class="wrap" id="wrap">
-  <div class="top"><a class="tbtn" href="../index.html" id="home">← Home</a><b style="font-family:Fredoka,sans-serif;font-size:1.25rem">🚂 Ten Frame Train</b><span><button class="tbtn" type="button" id="helpBtn" aria-label="How to play">?</button> <button class="tbtn" type="button" id="soundBtn">🔔</button></span></div>
-  <div class="hud"><div><small>Trains 火车</small><b id="score">0/6</b></div><div><small>Level 关</small><b id="day">1</b></div><div><small>Coins 金币</small><b id="coins">0</b></div></div>
-  <div class="stage" id="stage">
-    <div class="hill" style="left:-8%"></div><div class="hill" style="left:52%;width:55%"></div><div id="decor"></div>
-    <div class="track" id="track"></div><div class="platform"></div><div class="sign">🚉 Ten Town</div>
-    <div class="train" id="train"></div><div id="people"></div><div id="house"></div>
-    <div class="board" id="board"></div>
-    <div class="helper"><div class="pet" id="pet"></div><div class="bub" id="bub">All aboard! 上车啦！</div></div>
-  </div>
-  <div class="bottom">
-    <div class="task" id="task"></div>
-    <div class="nums" id="nums"></div>
-    <div class="tiles" id="tiles"></div>
-    <button type="button" class="go2" id="go2">✓ Done! 好了</button>
-  </div>
-</div>
-<canvas id="fx"></canvas>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261220a"></script><script src="g1kit.js?v=20261202a"></script>
 <script>
 (function(){
   "use strict";
   // Ten Frame Train (Grade 1, Unit 3: adding and subtracting within 20). Each train car is a ten frame (2 rows of 5 seats).
+  // One language at a time; the children read, and the speaker button reads the question aloud when asked.
   //   add     8 + 5: 8 sit in the first car; tap the 5 on the platform: they fill the first car to 10, then the second car (make a ten);
   //           then 8 + 5 = ?; afterwards the board shows the ten: 8 + 2 = 10, 10 + 3 = 13; the train toots and leaves
   //   sub     13 − 5: tap 5 passengers to get off (the second car first makes a ten: 13 − 3 = 10, 10 − 2 = 8)
   //   double  7 + 7 / 7 + 8: each tap sends the next passenger to the car with fewer: doubles and doubles plus one
+  //   three   7 + 4 + 3: three groups wait on the platform; tap a group and it boards; two that make ten first is the trick
   //   missing 9 + ? = 15: board passengers until there are 15, then: how many got on?
   //   swap    a fact family on the train: 8 in the red car, 5 in the blue: 8 + 5. Tap the train, the cars swap: 5 + 8.
   //           The blue car's 5 get off: 13 − 5. They get back on, the red car's 8 get off: 13 − 8. The four lines fill the board.
-  //   level 1 add (making ten), level 2 take away (from the teens), level 3 doubles and near doubles, level 4 missing numbers and fact
-  //   families, level 5 all of them. 6 trains a level, 5 right opens the next; any level opened can be played again.
+  //   level 1 add (making ten), level 2 take away (from the teens), level 3 doubles, near doubles and three numbers,
+  //   level 4 missing numbers and fact families, level 5 all of them. 6 trains a level, 5 right opens the next.
   var $=function(id){ return document.getElementById(id); };
-  var STORE="tenTrain.v1", S={day:1,coins:0,deco:{},tut:0,sound:true};
-  try{ var s0=JSON.parse(localStorage.getItem(STORE)); if(s0) for(var k in s0) S[k]=s0[k]; }catch(e){}
-  function save(){ try{ localStorage.setItem(STORE,JSON.stringify(S)); }catch(e){} }
-  var L=S.day, D=null, Q=null, busy=false, GOAL=6, timers=[];
-  function rnd(n){ return Math.floor(Math.random()*n); }
-  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=rnd(i+1), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
-  function later(f,ms){ var t=setTimeout(f,ms); timers.push(t); return t; }
-  var actx=null;
-  function tone(fs,len,type){ if(!S.sound) return; try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); fs.forEach(function(f,i){ var t=actx.currentTime+i*len*.7, o=actx.createOscillator(), g=actx.createGain(); o.type=type||"triangle"; o.frequency.value=f; g.gain.setValueAtTime(.13,t); g.gain.exponentialRampToValueAtTime(.001,t+len); o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+len+.02); }); }catch(e){} }
-  function toot(){ tone([392,494],.25,"square"); }
-  $("soundBtn").onclick=function(){ S.sound=!S.sound; $("soundBtn").textContent=S.sound?"🔔":"🔕"; save(); };
-  $("soundBtn").textContent=S.sound?"🔔":"🔕";
-  try{ if(window.self!==window.top) $("home").style.visibility="hidden"; }catch(e){}
-  var pet=window.MathPet?MathPet.get():null;
-  $("pet").innerHTML=pet?MathPet.pic(pet,"happy",60):"🐣";
-  function say(t){ $("bub").innerHTML=t; var p=$("pet"); p.classList.remove("cheer"); void p.offsetWidth; p.classList.add("cheer"); }
-  var DECO=[{id:"flower",e:"🌼",p:5,x:"6%",y:"36%"},{id:"tree",e:"🌳",p:8,x:"88%",y:"30%"},{id:"bench",e:"🪑",p:12,x:"70%",y:"82%"},{id:"clock",e:"🕰️",p:16,x:"52%",y:"79%"},{id:"balloon",e:"🎈",p:22,x:"30%",y:"80%"},{id:"house",e:"🏠",p:28,x:"76%",y:"28%"},{id:"rainbow",e:"🌈",p:36,x:"40%",y:"8%"},{id:"castle",e:"🏰",p:45,x:"20%",y:"26%"}];
-  function drawDeco(){ $("decor").innerHTML=DECO.filter(function(d){ return S.deco[d.id]; }).map(function(d){ return '<span class="decor" style="left:'+d.x+';top:'+d.y+'">'+d.e+'</span>'; }).join(""); }
+  var Q=null, P=[], lastKind="";
+  var ZH=["零","一","两","三","四","五","六","七","八","九","十","十一","十二","十三","十四","十五","十六","十七","十八","十九","二十"];
+  function zn(n){ return n<=20?ZH[n]:String(n); }
+  var K=G1Kit({
+    id:"ten-frame", store:"tenTrain.v1", title:["🚂 Ten Frame Train","🚂 十格小火车"], name:"Ten Frame Train", sub:["Adding &amp; Subtracting Within 20","20 以内加减"], lang:true, read:"button",
+    score:["Trains","火车"], goal:6, need:5, pause:3600,
+    colors:{bg:"#f4f1ff",line:"#dcd6f5",accent:"#d6453a",stage:"linear-gradient(180deg,#bfe6ff 0 42%,#a6dc8c 42% 60%,#d9c9a8 60%)"},
+    how:['<div>🚃 Each car is a ten frame: 10 seats.</div><div>👆 Tap passengers to get on: the red car fills up to 10 first!</div><div>🚶 Tap passengers on the train to get off.</div><div>👨‍👩‍👧 Three groups? Board two that make 10 first.</div><div>🔁 Swap the cars, let one car get off: the same three numbers make four facts!</div><div>🔊 Can\'t read a question? Tap the speaker.</div>',
+         '<div>🚃 每节车厢是一个十格：10 个座位。</div><div>👆 点站台上的乘客上车，先坐满红车厢！</div><div>🚶 点车上的乘客让他下车。</div><div>👨‍👩‍👧 三组乘客？先让能凑成 10 的两组上车。</div><div>🔁 交换车厢、让一节车厢下车：同样三个数，组成四个算式！</div><div>🔊 题目读不懂？点小喇叭听一听。</div>'],
+    shop:[{id:"flower",e:"🌼",p:5,x:"6%",y:"36%"},{id:"tree",e:"🌳",p:8,x:"88%",y:"30%"},{id:"bench",e:"🪑",p:12,x:"70%",y:"82%"},{id:"clock",e:"🕰️",p:16,x:"52%",y:"79%"},{id:"balloon",e:"🎈",p:22,x:"30%",y:"80%"},{id:"house",e:"🏠",p:28,x:"76%",y:"28%"},{id:"rainbow",e:"🌈",p:36,x:"40%",y:"8%"},{id:"castle",e:"🏰",p:45,x:"20%",y:"26%"}],
+    shopName:["Station shop","车站商店"], welcome:["🚂 Welcome to Ten Town Station!","🚂 欢迎来十镇车站！"], hello:["All aboard!","上车啦！"],
+    round:round, resize:function(){ relayout(); }
+  });
+  function LT(x){ return K.LT(x); }
+  function say(x){ K.say(x); }
+  function toot(){ K.tone([392,494],.25,"square"); }
   var FACES=["🐻","🐰","🐼","🐱","🐶","🐵","🐯","🐨","🐷","🐸","🦊","🐮"];
+  // the station: hills, the track, the platform; the train, the passengers and the board go on top
+  $("scene").innerHTML='<div class="hill" style="left:-8%"></div><div class="hill" style="left:52%;width:55%"></div><div class="track" id="track"></div><div class="platform"></div><div class="sign">🚉 '+LT(["Ten Town","十镇"])+'</div><div class="train" id="train"></div><div id="people"></div><div class="board" id="board"></div>';
   // ---------- the train's measurements ----------
   var G={};
   function geom(){
@@ -141,6 +94,9 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
   // seat i (0..19): car 0 then car 1, rows of 5 (a ten frame)
   function seatXY(i){ var c=Math.floor(i/10), j=i%10, cx=G.x0+c*(G.cw+7), x=cx+G.seat*.42+(j%5)*G.seat*1.03+G.seat*.43, y=G.ty+G.seat*.38+Math.floor(j/5)*G.seat*1.05+G.seat*.43; return [x,y]; }
   function platXY(i,n){ var cols=Math.min(n>5?Math.ceil(n/2):5,Math.max(5,Math.floor(G.w*.86/(G.ps*1.05)))), w=G.w*.86, x=G.w*.07+w*((i%cols)+.5)/cols, y=G.h*.87-Math.floor(i/cols)*G.ps*1.02; return [x,y]; }
+  // three numbers: three groups side by side on the platform, rows of 3 (or 4)
+  function grpXY(g,i,n){ var gw=G.w*.3, cx=G.w*(.18+g*.32), cols=n>6?4:3, sz=Math.min(G.ps,gw/(cols+.3)), r=Math.floor(i/cols), c=i%cols, inRow=Math.min(cols,n-r*cols);
+    return [cx+(c-(inRow-1)/2)*sz*1.02, G.h*.9-r*sz*1.02, sz]; }
   function drawTrain(){
     var h="";
     for(var c=0;c<2;c++){ var x=G.x0+c*(G.cw+7);
@@ -154,221 +110,203 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     $("train").innerHTML=h;
   }
   // ---------- passengers ----------
-  var P=[];   // {el, seat (-1 on the platform), plat}
+  // P: {el, seat (-1 on the platform), plat, grp}
   function person(face){ var el=document.createElement("div"); el.className="ps"; el.textContent=face; el.style.width=el.style.height=G.seat*.9+"px"; el.style.fontSize=(G.seat*.75)+"px"; el.style.marginLeft=el.style.marginTop=(-G.seat*.45)+"px"; $("people").appendChild(el); return el; }
   // the passengers on the platform wait out of sight until the train has stopped (revealPeople), then walk up
-  function addPerson(where,i,n){ var p={el:person(FACES[rnd(FACES.length)]),seat:-1,plat:-1}; P.push(p); if(where==="seat") sitAt(p,i); else standAt(p,i,n); p.el.dataset.i=P.length-1;
-    // the ones already on the train ride in with it; the ones on the platform come along after it has stopped
-    if(where==="seat"){ $("train").appendChild(p.el); later(function(){ $("people").appendChild(p.el); },1450); }   // inside the train while it rolls in
+  function addPerson(where,i,n,face){ var p={el:person(face||FACES[K.rnd(FACES.length)]),seat:-1,plat:-1}; P.push(p); if(where==="seat") sitAt(p,i); else standAt(p,i,n); p.el.setAttribute("data-i",P.length-1);
+    if(where==="seat"){ $("train").appendChild(p.el); K.later(function(){ $("people").appendChild(p.el); },1450); }   // inside the train while it rolls in
     else { p.tx=p.el.style.left; p.el.style.left=(G.w+50)+"px"; p.hidden=true; } return p; }
   function revealPeople(done){
     var plat=P.filter(function(p){ return p.seat<0; }), t=0;
     showCounts();
-    plat.forEach(function(p,i){ later(function(){ p.hidden=false; p.el.style.left=p.tx; },t+i*110); });
+    plat.forEach(function(p,i){ K.later(function(){ p.hidden=false; p.el.style.left=p.tx; },t+i*110); });
     t+=plat.length*110+500;
-    later(function(){ busy=false; if(done) done(); },t);
+    K.later(function(){ K.busy=false; if(done) done(); },t);
   }
   function size(p,sz){ p.el.style.width=p.el.style.height=sz*.9+"px"; p.el.style.fontSize=(sz*.75)+"px"; p.el.style.marginLeft=p.el.style.marginTop=(-sz*.45)+"px"; }
   // a passenger who just got on (missing-number trains) keeps a gold seat, so the child can count how many got on
   function sitAt(p,i){ p.seat=i; p.plat=-1; var xy=seatXY(i); p.el.className="ps"+(p.fresh?" fresh":""); size(p,G.seat); p.el.style.left=xy[0]+"px"; p.el.style.top=xy[1]+"px"; }
-  function standAt(p,i,n){ p.seat=-1; p.plat=i; p.n=n; var xy=platXY(i,n); p.el.className="ps wait"; size(p,G.ps); p.el.style.left=xy[0]+"px"; p.el.style.top=xy[1]+"px"; }
+  function standAt(p,i,n){ p.seat=-1; p.plat=i; p.n=n; var xy=p.grp3!=null?grpXY(p.grp3,i,n):platXY(i,n); p.el.className="ps wait"; size(p,xy[2]||G.ps); p.el.style.left=xy[0]+"px"; p.el.style.top=xy[1]+"px"; }
   function onBoard(){ return P.filter(function(p){ return p.seat>=0; }); }
   function freeSeat(car){ for(var i=(car||0)*10;i<20;i++) if(!P.some(function(p){ return p.seat===i; })) return i; return -1; }
   function counts(){ var a=0,b=0; P.forEach(function(p){ if(p.seat>=0){ if(p.seat<10) a++; else b++; } }); return [a,b]; }
-  function showCounts(){ if(Q&&Q.t==="swap") return; var c=counts(); $("cnt0").textContent=c[0]?c[0]:""; $("cnt1").textContent=c[1]?c[1]:""; $("cnt0").style.display=c[0]?"":"none"; $("cnt1").style.display=c[1]?"":"none"; }
-  $("people").addEventListener("click",function(e){ var el=e.target.closest?e.target.closest(".ps"):null; if(!el||busy||!Q||Q.phase!=="act") return; tapPerson(P[+el.dataset.i]); });
+  function showCounts(){ if(Q&&Q.t==="swap") return; var c=counts(), c0=$("cnt0"), c1=$("cnt1"); if(!c0) return; c0.textContent=c[0]?c[0]:""; c1.textContent=c[1]?c[1]:""; c0.style.display=c[0]?"":"none"; c1.style.display=c[1]?"":"none"; }
+  $("stage").addEventListener("click",function(e){ var t=e.target, el=t.closest?t.closest(".ps"):null;
+    if(!Q||K.busy) return;
+    if(!el){ if(Q.t==="swap"&&Q.step===1&&!Q.swapped&&t.closest&&t.closest("#train")){ Q.swapped=true; swapCars(); } return; }
+    if(Q.phase!=="act") return; tapPerson(P[+el.getAttribute("data-i")]); });
+  function fullCar(){ var car=$("car0"); car.classList.remove("full"); void car.offsetWidth; car.classList.add("full"); K.tone([660,880,1100],.08); say(["Ten! The first car is full!","十个！第一节坐满了！"]); }
   function tapPerson(p){
     var t=Q.t, hd=$("hand"); if(hd) hd.remove();
     if(t==="swap"){
       if(Q.step===1&&!Q.swapped){ Q.swapped=true; return swapCars(); }
-      var want=Q.step===2?1:Q.step===3?0:-1; if(want<0||$("nums").style.display==="grid"||p.out) return;
-      if(p.grp!==want){ say(want?"The blue car gets off! 蓝车厢的下车！":"The red car gets off! 红车厢的下车！"); return; }
-      busy=true; group(want,false); later(askSwap,P.filter(function(x){ return x.grp===want; }).length*90+600); return; }
+      var want=Q.step===2?1:Q.step===3?0:-1; if(want<0||Q.asking||p.out) return;
+      if(p.grp!==want){ say(want?["The blue car gets off!","蓝车厢的下车！"]:["The red car gets off!","红车厢的下车！"]); return; }
+      K.busy=true; group(want,false); K.later(function(){ K.busy=false; askSwap(); },P.filter(function(x){ return x.grp===want; }).length*90+600); return; }
+    if(t==="three"&&p.seat<0){ return boardGroup(p.grp3); }
     if((t==="add"||t==="missing"||t==="double")&&p.seat<0){
       var s;
       if(t==="double"){ var c=counts(); s=freeSeat(c[0]<=c[1]?0:1); if(s>=10&&c[0]<=c[1]) s=freeSeat(0); } else s=freeSeat(0);
-      if(s<0) return; if(t==="missing") p.fresh=true; sitAt(p,s); tone([500+s*30,700],.05); showCounts();
-      var c2=counts(); if(c2[0]===10&&!Q.fullShown&&t!=="double"){ Q.fullShown=true; var car=$("car0"); car.classList.remove("full"); void car.offsetWidth; car.classList.add("full"); tone([660,880,1100],.08); say("Ten! The first car is full! 十个！第一节坐满了！"); }
-      if(t==="add"&&!P.some(function(x){ return x.seat<0&&!x.gone; })) later(ask,700);
-      if(t==="double"&&!P.some(function(x){ return x.seat<0&&!x.gone; })) later(ask,700);
+      if(s<0) return; if(t==="missing") p.fresh=true; sitAt(p,s); K.tone([500+s*30,700],.05); showCounts();
+      var c2=counts(); if(c2[0]===10&&!Q.fullShown&&t!=="double"){ Q.fullShown=true; fullCar(); }
+      if((t==="add"||t==="double")&&!P.some(function(x){ return x.seat<0&&!x.gone; })) K.later(ask,700);
       return;
     }
     if(t==="sub"&&p.seat>=0){
-      if(Q.off>=Q.b){ say("That's enough! "+Q.b+" got off. 够了！已经下车 "+Q.b+" 个。"); return; }
-      Q.off++; p.seat=-1; p.gone=true; p.el.className="ps off"; p.el.style.top=(G.h*.84)+"px"; tone([700,500],.06);
-      later(function(){ p.el.style.left=(G.w+60)+"px"; p.el.style.opacity="0"; },350); showCounts();
-      if(Q.off>=Q.b) later(ask,1100); return;
+      if(Q.off>=Q.b){ say(["That's enough! "+Q.b+" got off.","够了！已经下车 "+Q.b+" 个。"]); return; }
+      Q.off++; p.seat=-1; p.gone=true; p.el.className="ps off"; p.el.style.top=(G.h*.84)+"px"; K.tone([700,500],.06);
+      K.later(function(){ p.el.style.left=(G.w+60)+"px"; p.el.style.opacity="0"; },350); showCounts();
+      if(Q.off>=Q.b) K.later(ask,1100); return;
     }
-    if(t==="missing"&&p.seat>=0&&p.seat>=Q.a){ var at=0; while(P.some(function(x){ return x.seat<0&&x.plat===at&&!x.gone; })) at++; standAt(p,at,p.n||10); tone([400],.05); showCounts(); }
+    if(t==="missing"&&p.seat>=0&&p.seat>=Q.a){ var at=0; while(P.some(function(x){ return x.seat<0&&x.plat===at&&!x.gone; })) at++; p.fresh=false; standAt(p,at,p.n||10); K.tone([400],.05); showCounts(); }
+  }
+  // three numbers: a whole group boards, one after another, into the next free seats
+  function boardGroup(g){
+    if(Q.boarding||Q.order.indexOf(g)>=0) return; Q.boarding=true; Q.order.push(g);
+    var l=P.filter(function(p){ return p.grp3===g; });
+    l.forEach(function(p,i){ K.later(function(){ var s=freeSeat(0); sitAt(p,s); K.tone([500+s*30,700],.05); showCounts(); var c=counts(); if(c[0]===10&&!Q.fullShown){ Q.fullShown=true; var car=$("car0"); car.classList.remove("full"); void car.offsetWidth; car.classList.add("full"); K.tone([660,880,1100],.08); } },i*160); });
+    K.later(function(){ Q.boarding=false;
+      if(Q.order.length===2){ var two=Q.g[Q.order[0]]+Q.g[Q.order[1]]; if(two===10){ Q.ten=true; say(["You made a ten first! Clever!","你先凑成了 10！真聪明！"]); } else say(["All aboard! (Tip: two groups can make 10.)","上车啦！（小窍门：有两组能凑成 10。）"]); }
+      if(Q.order.length===3) K.later(ask,500); },l.length*160+350);
   }
   // ---------- a train ----------
   function gen(){
-    var easy=D.n<=2||D.bad, hard=!easy&&D.streak>=3;
-    var types=L===1?["add"]:L===2?["sub"]:L===3?["double"]:L===4?["missing","swap"]:["add","sub","double","missing","swap"];
+    var L=K.L, easy=K.easy(), hard=K.hard();
+    var types=L===1?["add"]:L===2?["sub"]:L===3?["double","three"]:L===4?["missing","swap"]:["add","sub","double","three","missing","swap"];
     if(L===5&&easy) types=["add","sub"];
-    var t=types[rnd(types.length)], q={t:t,tries:0,phase:"act"}, a, b;
+    if(types.length>1){ var tx=types.filter(function(x){ return x!==lastKind; }); if(tx.length) types=tx; }
+    var t=types[K.rnd(types.length)]; if(window.__trainOnly) t=window.__trainOnly; lastKind=t;
+    var q={t:t,tries:0,phase:"act"}, a, b;
     // adding crosses ten (8 + 5), taking away crosses ten (13 − 5): that is what the two cars show
-    if(t==="add"){ a=easy?8+rnd(2):6+rnd(4); var lo=11-a, hi=Math.min(9,18-a); if(easy) hi=Math.min(hi,lo+2); if(hard) lo=Math.max(lo,hi-2); b=lo+rnd(hi-lo+1); q.a=a; q.b=b; q.ans=a+b; q.eq=a+" + "+b+" = ?"; }
-    else if(t==="sub"){ a=11+rnd(easy?4:8); var lo2=a-10+1, hi2=9; if(easy) hi2=Math.min(9,lo2+2); b=lo2+rnd(hi2-lo2+1); q.a=a; q.b=b; q.ans=a-b; q.eq=a+" − "+b+" = ?"; }
-    else if(t==="double"){ a=easy?2+rnd(5):3+rnd(7); var near=!easy&&Math.random()<.5; b=near?a+1:a; if(b>9){ a=8; b=near?9:8; } q.a=a; q.b=b; q.ans=a+b; q.near=near; q.eq=a+" + "+b+" = ?"; }
-    else if(t==="missing"){ a=easy?5+rnd(5):3+rnd(7); var c=Math.max(a+2,11)+rnd(Math.max(1,(easy?14:18)-Math.max(a+2,11)+1)); if(c-a>9) c=a+9; q.a=a; q.c=c; q.ans=c-a; q.eq=a+" + ? = "+c; }
-    else { do{ a=2+rnd(8); b=2+rnd(8); }while(a===b||(easy&&a+b>10)); q.a=a; q.b=b; q.c=a+b; q.step=0; q.lines=[]; q.eq=a+" + "+b+" = "+q.c; }
-    if(!S.tut&&L===1&&D.first) q={t:"add",a:8,b:3,ans:11,eq:"8 + 3 = ?",tries:0,phase:"act",tut:true};
+    if(t==="add"){ a=easy?8+K.rnd(2):6+K.rnd(4); var lo=11-a, hi=Math.min(9,18-a); if(easy) hi=Math.min(hi,lo+2); if(hard) lo=Math.max(lo,hi-2); b=lo+K.rnd(hi-lo+1); q.a=a; q.b=b; q.ans=a+b; q.eq=a+" + "+b+" = ?"; }
+    else if(t==="sub"){ a=11+K.rnd(easy?4:8); var lo2=a-10+1, hi2=9; if(easy) hi2=Math.min(9,lo2+2); b=lo2+K.rnd(hi2-lo2+1); q.a=a; q.b=b; q.ans=a-b; q.eq=a+" − "+b+" = ?"; }
+    else if(t==="double"){ a=easy?2+K.rnd(5):3+K.rnd(7); var near=!easy&&Math.random()<.5; b=near?a+1:a; if(b>9){ a=8; b=near?9:8; } q.a=a; q.b=b; q.ans=a+b; q.near=near; q.eq=a+" + "+b+" = ?"; }
+    else if(t==="three"){ var x=1+K.rnd(9), z=(easy?1:2)+K.rnd(easy?4:8); if(z>9) z=9; var gs=K.shuffle([x,10-x,z]); q.g=gs; q.ans=x+10-x+z; q.order=[]; q.eq=gs.join(" + ")+" = ?"; }
+    else if(t==="missing"){ a=easy?5+K.rnd(5):3+K.rnd(7); var c=Math.max(a+2,11)+K.rnd(Math.max(1,(easy?14:18)-Math.max(a+2,11)+1)); if(c-a>9) c=a+9; q.a=a; q.c=c; q.ans=c-a; q.eq=a+" + ? = "+c; }
+    else { do{ a=2+K.rnd(8); b=2+K.rnd(8); }while(a===b||(easy&&a+b>10)); q.a=a; q.b=b; q.c=a+b; q.step=0; q.lines=[]; q.eq=a+" + "+b+" = "+q.c; }
+    if(K.D.tut&&K.D.n===1&&L===1) q={t:"add",a:8,b:3,ans:11,eq:"8 + 3 = ?",tries:0,phase:"act",tut:true};
     return q;
   }
-  function next(){
-    busy=false; timers.forEach(clearTimeout); timers=[];
-    $("people").innerHTML=""; P=[]; $("house").innerHTML=""; $("board").style.display="none"; showNums(false); $("tiles").style.display="none"; $("go2").style.display="none";
-    if(D.n>=GOAL) return endLevel();
-    D.n++; Q=gen(); D.first=false; hud(); geom(); drawTrain();
-    $("train").style.display="";
-    // the train rolls in from the left
-    // the train jumps off-screen (no animation), then rolls in
-    var tr=$("train"); tr.className="train"; tr.style.transition="none"; tr.style.transform="translateX(-"+(G.w+50)+"px)"; void tr.offsetWidth; tr.style.transition=""; tr.className="train in go"; tr.style.transform="translateX(0)"; later(function(){ tr.className="train"; },1450); toot();
-    var i; busy=true;
+  function task(h,sp){ K.task(h,sp[0],sp[1]); }
+  function round(){
+    $("people").innerHTML=""; P=[]; $("board").style.display="none";
+    Q=gen(); geom(); drawTrain();
+    // the train jumps off-screen (no animation), then rolls in from the left
+    var tr=$("train"); tr.className="train"; tr.style.transition="none"; tr.style.transform="translateX(-"+(G.w+50)+"px)"; void tr.offsetWidth; tr.style.transition=""; tr.className="train in go"; tr.style.transform="translateX(0)"; K.later(function(){ tr.className="train"; },1450); toot();
+    var i; K.busy=true;
     if(Q.t==="add"){ for(i=0;i<Q.a;i++) addPerson("seat",i); for(i=0;i<Q.b;i++) addPerson("plat",i,Q.b);
-      $("task").innerHTML='<b>'+Q.a+'</b> are on the train. <b>'+Q.b+'</b> more get on! Tap them.<span class="cn">车上有 '+Q.a+' 个，又上来 '+Q.b+' 个！点站台上的乘客。</span>';
-      say(Q.tut?"Tap a passenger: they fill the first car! 点乘客，先坐满第一节！":"Fill the first car to 10! 先把第一节坐满 10 个！"); }
+      task(['<b>'+Q.a+'</b> are on the train. <b>'+Q.b+'</b> more get on! Tap them.','车上有 <b>'+Q.a+'</b> 个，又上来 <b>'+Q.b+'</b> 个！点站台上的乘客。'],[Q.a+" are on the train. "+Q.b+" more get on! Tap them.","车上有"+zn(Q.a)+"个，又上来"+zn(Q.b)+"个！点站台上的乘客。"]);
+      say(Q.tut?["Tap a passenger: they fill the first car!","点乘客，先坐满第一节！"]:["Fill the first car to 10!","先把第一节坐满 10 个！"]); }
     else if(Q.t==="sub"){ for(i=0;i<Q.a;i++) addPerson("seat",i); Q.off=0;
-      $("task").innerHTML='<b>'+Q.a+'</b> are on the train. <b>'+Q.b+'</b> get off! Tap them.<span class="cn">车上有 '+Q.a+' 个，下车 '+Q.b+' 个！点乘客让他们下车。</span>';
-      say("Tip: the blue car first, then the red one! 小窍门：先下蓝色车厢的！"); }
+      task(['<b>'+Q.a+'</b> are on the train. <b>'+Q.b+'</b> get off! Tap them.','车上有 <b>'+Q.a+'</b> 个，下车 <b>'+Q.b+'</b> 个！点乘客让他们下车。'],[Q.a+" are on the train. "+Q.b+" get off! Tap them.","车上有"+zn(Q.a)+"个，下车"+zn(Q.b)+"个！点乘客让他们下车。"]);
+      say(["Tip: the blue car first, then the red one!","小窍门：先下蓝色车厢的！"]); }
     else if(Q.t==="double"){ for(i=0;i<Q.a+Q.b;i++) addPerson("plat",i,Q.a+Q.b);
-      $("task").innerHTML=(Q.near?'Near doubles! ':'Doubles! ')+'<b>'+(Q.a+Q.b)+'</b> friends board: each car gets its turn.<span class="cn">'+(Q.near?"接近双数！":"双数！")+'点乘客，他们轮流坐进两节车厢。</span>';
-      say("Two cars, the same number! 两节车厢，一样多！"); }
+      task([(Q.near?'Near doubles! ':'Doubles! ')+'<b>'+(Q.a+Q.b)+'</b> friends board: each car gets its turn.',(Q.near?"接近双数！":"双数！")+'<b>'+(Q.a+Q.b)+'</b> 个朋友上车，两节车厢轮流坐。'],[(Q.near?"Near doubles! ":"Doubles! ")+(Q.a+Q.b)+" friends board: each car gets its turn.",(Q.near?"接近双数！":"双数！")+zn(Q.a+Q.b)+"个朋友上车，两节车厢轮流坐。"]);
+      say(["Two cars, the same number!","两节车厢，一样多！"]); }
+    else if(Q.t==="three"){ var fs=K.shuffle(FACES.slice()); Q.g.forEach(function(n,g){ for(var j=0;j<n;j++){ var p=addPerson("plat",j,n,fs[g]); p.grp3=g; standAt(p,j,n); p.tx=p.el.style.left; p.el.style.left=(G.w+50)+"px"; } });
+      task(['Three groups get on: <b>'+Q.g.join(" + ")+'</b>. Tap a group. Can you make a ten first?','三组乘客上车：<b>'+Q.g.join(" + ")+'</b>。点一组让它上车。能先凑成 10 吗？'],["Three groups get on: "+Q.g.join(" plus ")+". Tap a group. Can you make a ten first?","三组乘客上车："+Q.g.join("加")+"。点一组让它上车。能先凑成十吗？"]);
+      say(["Which two make 10?","哪两组能凑成 10？"]); }
     else if(Q.t==="missing"){ for(i=0;i<Q.a;i++) addPerson("seat",i); for(i=0;i<10;i++) addPerson("plat",i,10);
-      $("task").innerHTML='<b>'+Q.a+'</b> are on the train. We need <b>'+Q.c+'</b>! Board more, then tap Done.<span class="cn">车上有 '+Q.a+' 个，要 '+Q.c+' 个！再上几个，然后点“好了”。</span>';
-      $("go2").style.display="block"; say("Count on from "+Q.a+"! 从 "+Q.a+" 往后数！"); }
-    else if(Q.t==="swap"){ for(i=0;i<Q.a;i++) addPerson("seat",i).grp=0; for(i=0;i<Q.b;i++) addPerson("seat",10+i).grp=1;
-      $("task").innerHTML='<b>'+Q.a+'</b> in the red car, <b>'+Q.b+'</b> in the blue car.<span class="cn">红车厢 '+Q.a+' 个，蓝车厢 '+Q.b+' 个。</span>';
-      say("A number family is riding! 一家人坐火车！"); later(askSwap,1500); }
+      task(['<b>'+Q.a+'</b> are on the train. We need <b>'+Q.c+'</b>! Board more, then tap Done.','车上有 <b>'+Q.a+'</b> 个，要 <b>'+Q.c+'</b> 个！再上几个，然后点“好了”。'],[Q.a+" are on the train. We need "+Q.c+"! Board more, then tap Done.","车上有"+zn(Q.a)+"个，要"+zn(Q.c)+"个！再上几个，然后点好了。"]);
+      K.btns('<span></span><button type="button" class="main" id="doneBtn">'+LT(["✅ Done","✅ 好了"])+'</button><span></span>'); $("doneBtn").onclick=missingDone;
+      say(["Count on from "+Q.a+"!","从 "+Q.a+" 往后数！"]); }
+    else { for(i=0;i<Q.a;i++) addPerson("seat",i).grp=0; for(i=0;i<Q.b;i++) addPerson("seat",10+i).grp=1;
+      task(['<b>'+Q.a+'</b> in the red car, <b>'+Q.b+'</b> in the blue car.','红车厢 <b>'+Q.a+'</b> 个，蓝车厢 <b>'+Q.b+'</b> 个。'],[Q.a+" in the red car, "+Q.b+" in the blue car.","红车厢"+zn(Q.a)+"个，蓝车厢"+zn(Q.b)+"个。"]);
+      say(["A number family is riding!","一家人坐火车！"]); K.later(askSwap,1500); }
     $("cnt0").style.display="none"; $("cnt1").style.display="none";
-    later(function(){ revealPeople(function(){ if(Q.tut) tutHand(); }); },1450);   // first the train comes in and stops
+    K.later(function(){ revealPeople(function(){ if(Q.tut) tutHand(); }); },1450);   // first the train comes in and stops
   }
-  $("go2").onclick=function(){ if(busy||!Q||Q.t!=="missing"||Q.phase!=="act") return; var n=onBoard().length;
-    if(n!==Q.c){ Q.tries++; tone([200,150],.12,"sawtooth"); say("There are "+n+" on the train. We need "+Q.c+"! 车上有 "+n+" 个，要 "+Q.c+" 个！"+(n>Q.c?" Tap one to get off. 点一个下车。":"")); return; }
-    $("go2").style.display="none"; ask(); };
+  function missingDone(){ if(K.busy||!Q||Q.t!=="missing"||Q.phase!=="act") return; var n=onBoard().length;
+    if(n!==Q.c){ Q.tries++; K.tone([200,150],.12,"sawtooth"); var d=$("doneBtn"); K.bad(d); K.later(function(){ var x=$("doneBtn"); if(x){ x.disabled=false; x.classList.remove("bad"); } },450);
+      say(n>Q.c?["There are "+n+" on the train. We need "+Q.c+"! Tap one to get off.","车上有 "+n+" 个，要 "+Q.c+" 个！点一个下车。"]:["There are "+n+" on the train. We need "+Q.c+"!","车上有 "+n+" 个，要 "+Q.c+" 个！"]); return; }
+    K.hideBtns(); ask(); }
   function ask(){
-    Q.phase="ask"; busy=false;
-    $("task").innerHTML=(Q.t==="missing"?'<b>'+Q.eq+'</b> How many got on?<span class="cn">上来了几个？</span>':'<b>'+Q.eq+'</b><span class="cn">'+(Q.t==="sub"?"还剩几个？":"一共几个？")+'</span>');
-    showNums(true); say(Q.t==="sub"?"How many are still on the train? 车上还剩几个？":Q.t==="missing"?"How many did you board? 你让几个上车了？":"10 and some more! 10 再加几个！");
+    Q.phase="ask"; Q.aTries=0;
+    var q=Q.t==="missing"?["How many got on?","上来了几个？"]:Q.t==="sub"?["How many are still on the train?","车上还剩几个？"]:["How many in all?","一共几个？"];
+    task(['<span class="eqbig">'+Q.eq+'</span><br>'+q[0],'<span class="eqbig">'+Q.eq+'</span><br>'+q[1]],[Q.eq.replace("?","what")+". "+q[0],Q.eq.replace("?","几")+"。"+q[1]]);
+    say(Q.t==="sub"?["How many are still on the train?","车上还剩几个？"]:Q.t==="missing"?["How many did you board?","你让几个上车了？"]:["10 and some more!","10 再加几个！"]);
+    K.nums(20,answer);
   }
-  function showNums(on){ var n=$("nums"); n.style.display=on?"grid":"none"; if(on&&!n.firstChild){ var h=""; for(var i=0;i<=20;i++) h+='<button type="button" data-v="'+i+'">'+i+'</button>'; n.innerHTML=h; [].forEach.call(n.querySelectorAll("button"),function(b){ b.onclick=function(){ if(!busy) answer(+b.dataset.v,b); }; }); }
-    if(on) [].forEach.call(n.querySelectorAll("button"),function(b){ b.classList.remove("bad"); b.disabled=false; }); }
   function answer(v,btn){
     if(Q.t==="swap") return swapAnswer(v,btn);
     if(v===Q.ans) return win();
-    Q.tries++; btn.classList.add("bad"); btn.disabled=true; tone([200,150],.12,"sawtooth");
-    if(Q.tries>=2){ busy=true; countOut(); later(function(){ say("It's "+Q.ans+"! 答案是 "+Q.ans+"！"); later(lose,1400); },onBoard().length*300+200); return; }
-    say(Q.t==="sub"||Q.t==="add"||Q.t==="missing"?"The red car has 10. Count on from 10! 红车厢是 10，从 10 往后数！":"Double "+Q.a+(Q.near?", plus one":"")+"! 双数 "+Q.a+(Q.near?"，再加 1":"")+"！");
+    Q.tries++; Q.aTries++; K.bad(btn); K.tone([200,150],.12,"sawtooth");
+    // two wrong numbers (a wrong Done before does not count here): the passengers are counted out and the answer shown
+    if(Q.aTries>=2){ K.busy=true; countOut(); K.later(function(){ say(["It's "+Q.ans+"!","答案是 "+Q.ans+"！"]); K.later(lose,1400); },onBoard().length*300+200); return; }
+    say(Q.t==="double"?["Double "+Q.a+(Q.near?", plus one":"")+"!","双数 "+Q.a+(Q.near?"，再加 1":"")+"！"]:["The red car has 10. Count on from 10!","红车厢是 10，从 10 往后数！"]);
   }
   function countOut(){ var list=Q.t==="missing"?onBoard().filter(function(p){ return p.seat>=Q.a; }):onBoard(); list.sort(function(a,b){ return a.seat-b.seat; });
-    list.forEach(function(p,i){ later(function(){ var n=document.createElement("span"); n.className="n"; n.textContent=i+1; p.el.appendChild(n); tone([500+i*30],.05); },i*300); }); }
+    list.forEach(function(p,i){ K.later(function(){ var n=document.createElement("span"); n.className="n"; n.textContent=i+1; p.el.appendChild(n); K.tone([500+i*30],.05); },i*300); }); }
   // the ten, made clear on the board
   function strategy(){
     var t=Q.t, a=Q.a, b=Q.b;
     if(t==="add"){ var f=10-a; return a+' + <span class="s">'+f+'</span> = 10<br>10 + '+(b-f)+' = '+(a+b); }
     if(t==="sub"){ var o=a-10; return a+' − <span class="s">'+o+'</span> = 10<br>10 − '+(b-o)+' = '+(a-b); }
     if(t==="double") return Q.near?a+' + '+a+' = '+(2*a)+'<br><span class="s">+ 1</span> = '+(2*a+1):a+' + '+a+' = '+(2*a);
+    if(t==="three"){ var g=Q.g, ti=[[0,1],[0,2],[1,2]].filter(function(p){ return g[p[0]]+g[p[1]]===10; })[0], o2=3-ti[0]-ti[1]; return g[ti[0]]+' + '+g[ti[1]]+' = <span class="s">10</span><br>10 + '+g[o2]+' = '+(10+g[o2]); }
     if(t==="missing") return a+' + <span class="s">'+Q.ans+'</span> = '+Q.c;
-    if(t==="swap") return "";
     return "";
   }
-  function win(){
-    busy=true; var coins=Q.tries?1:3; D.ok++; D.coins+=coins; S.coins+=coins; D.streak=Q.tries?0:D.streak+1; D.bad=!!Q.tries; save();
-    tone([660,880,1100],.08); var r=$("stage").getBoundingClientRect(); burst(r.left+r.width/2,r.top+r.height/3); if(pet) MathPet.feed(1);
-    var fx=document.createElement("span"); fx.className="float"; fx.textContent="+"+coins+" 🪙"; fx.style.left="45%"; fx.style.top="30%"; $("stage").appendChild(fx); setTimeout(function(){ fx.remove(); },1100);
-    showNums(false); $("task").innerHTML='<span class="eqbig">'+(Q.eq?Q.eq.replace("?",Q.ans):"")+'</span>';
-    var s=strategy(); if(s){ $("board").innerHTML=s; $("board").style.display="block"; }
-    say(["Toot toot! 嘟嘟！","All aboard! 全部上车！","Great counting! 数得真棒！"][rnd(3)]); if(Q.tut){ S.tut=1; save(); }
-    hud(); later(depart,2200);
-  }
-  function lose(){ D.miss++; D.bad=true; D.streak=0; if(Q.tut){ S.tut=1; save(); } showNums(false); $("task").innerHTML='<span class="eqbig">'+(Q.eq?Q.eq.replace("?",Q.ans):"")+'</span>'; var s=strategy(); if(s){ $("board").innerHTML=s; $("board").style.display="block"; } hud(); later(depart,1500); }
+  function showEnd(){ K.hideAll(); K.task('<span class="eqbig">'+(Q.eq?Q.eq.replace("?",Q.ans):"")+'</span>'); var s=strategy(); if(s){ $("board").innerHTML=s; $("board").style.display="block"; } }
+  function win(){ showEnd(); say([["Toot toot!","嘟嘟！"],["All aboard!","全部上车！"],["Great counting!","数得真棒！"]][K.rnd(3)]); K.done(true,Q.tries); K.later(depart,2000); }
+  function lose(){ showEnd(); K.done(false); K.later(depart,1600); }
   // the train leaves: smoke, wheels turning, the passengers ride along
   function depart(){
     $("board").style.display="none"; toot(); var tr=$("train"); var dx=G.w+50;
     P.forEach(function(p){ if(p.seat>=0) tr.appendChild(p.el); });   // the passengers ride inside the train: they leave with it
     void tr.offsetWidth; tr.className="train go"; tr.style.transform="translateX("+dx+"px)";
-    var e=$("engine"); for(var i=0;i<5;i++) later(function(){ var r=e.getBoundingClientRect(), st=$("stage").getBoundingClientRect(), z=parseFloat($("wrap").style.zoom)||1, s=document.createElement("i"); s.className="smoke"; s.style.left=((r.left-st.left)/z+G.ew*.6)+"px"; s.style.top=((r.top-st.top)/z)+"px"; $("stage").appendChild(s); setTimeout(function(){ s.remove(); },1200); },i*250);
-    later(next,1700);
+    var e=$("engine"); for(var i=0;i<5;i++) setTimeout(function(){ if(!e.parentNode) return; var r=e.getBoundingClientRect(), st=$("stage").getBoundingClientRect(), z=st.width/G.w, s=document.createElement("i"); s.className="smoke"; s.style.left=((r.left-st.left)/z+G.ew*.6)+"px"; s.style.top=((r.top-st.top)/z)+"px"; $("scene").appendChild(s); setTimeout(function(){ s.remove(); },1200); },i*250);
   }
   // ---------- swap the cars: a fact family ----------
   // step 0: a + b   step 1 (after the cars swap): b + a   step 2 (blue car off): c − b   step 3 (red car off): c − a
   function swapEq(){ var a=Q.a, b=Q.b, c=Q.c; return [[a+" + "+b,c],[b+" + "+a,c],[c+" − "+b,a],[c+" − "+a,b]][Q.step]; }
+  function facts(){ return Q.lines.length?'<span class="facts">'+Q.lines.join(" &nbsp;·&nbsp; ")+'</span>':""; }
   function askSwap(){
-    var e=swapEq(); Q.sAns=e[1]; Q.sTries=0; busy=false;
-    $("task").innerHTML='<b>'+e[0]+' = ?</b><span class="cn">'+["一共几个？","换了车厢，一共几个？","蓝车厢的下车了，车上还剩几个？","红车厢的下车了，车上还剩几个？"][Q.step]+'</span>'+facts();
-    showNums(true);
+    var e=swapEq(); Q.sAns=e[1]; Q.sTries=0; Q.asking=true;
+    var w=[["How many in all?","一共几个？"],["The cars swapped. How many in all?","换了车厢，一共几个？"],["The blue car got off. How many are still on the train?","蓝车厢的下车了，车上还剩几个？"],["The red car got off. How many are still on the train?","红车厢的下车了，车上还剩几个？"]][Q.step];
+    task(['<b>'+e[0]+' = ?</b><br>'+w[0]+facts(),'<b>'+e[0]+' = ?</b><br>'+w[1]+facts()],[e[0]+" equals what? "+w[0],e[0].replace("−","减").replace("+","加")+"等于几？"+w[1]]);
+    K.nums(20,answer);
   }
-  function facts(){ return Q.lines.length?'<span class="cn" style="color:#2f9e5b;font-size:1rem">'+Q.lines.join(" &nbsp;·&nbsp; ")+'</span>':""; }
   function swapAnswer(v,btn){
-    if(v!==Q.sAns){ Q.tries++; Q.sTries++; btn.classList.add("bad"); btn.disabled=true; tone([200,150],.12,"sawtooth");
-      if(Q.sTries<2){ say(["Count everyone in both cars. 两节车厢的都数一数。","The same friends! Did anyone get on or off? 还是这些朋友，有人上下车吗？","Count who is still on the train. 数一数车上还剩几个。","Count who is still on the train. 数一数车上还剩几个。"][Q.step]); return; }
-      Q.shown=true; say("It's "+Q.sAns+". 是 "+Q.sAns+"。"); }
-    else tone([660,880],.06);
-    var e=swapEq(); Q.lines.push(e[0]+" = "+e[1]); showNums(false); busy=true;
-    if(Q.step===0){ Q.step=1; later(function(){ busy=false; $("task").innerHTML='Tap the train: the cars swap places!<span class="cn">点火车：两节车厢换位置！</span>'+facts(); say("Swap the cars! 交换车厢！"); },700); return; }
-    if(Q.step===1){ Q.step=2; later(function(){ busy=false; $("task").innerHTML='This is the station! The <b>blue</b> car gets off. Tap them!<span class="cn">到站了！蓝车厢的乘客下车，点他们！</span>'+facts(); say("Blue car, everybody off! 蓝车厢的，下车啦！"); },700); return; }
-    if(Q.step===2){ Q.step=3; later(function(){ group(1,true); later(function(){ busy=false; $("task").innerHTML='All aboard! Now the <b>red</b> car gets off. Tap them!<span class="cn">回到车上！现在红车厢的乘客下车，点他们！</span>'+facts(); say("Red car, your turn! 红车厢的，下车啦！"); },900); },500); return; }
+    if(v!==Q.sAns){ Q.tries++; Q.sTries++; K.bad(btn); K.tone([200,150],.12,"sawtooth");
+      if(Q.sTries<2){ say([["Count everyone in both cars.","两节车厢的都数一数。"],["The same friends! Did anyone get on or off?","还是这些朋友，有人上下车吗？"],["Count who is still on the train.","数一数车上还剩几个。"],["Count who is still on the train.","数一数车上还剩几个。"]][Q.step]); return; }
+      Q.shown=true; say(["It's "+Q.sAns+".","是 "+Q.sAns+"。"]); }
+    else K.tone([660,880],.06);
+    var e=swapEq(); Q.lines.push(e[0]+" = "+e[1]); K.hideNums(); Q.asking=false; K.busy=true;
+    if(Q.step===0){ Q.step=1; K.later(function(){ K.busy=false; task(['Tap the train: the cars swap places!'+facts(),'点火车：两节车厢换位置！'+facts()],["Tap the train: the cars swap places!","点火车：两节车厢换位置！"]); say(["Swap the cars!","交换车厢！"]); },700); return; }
+    if(Q.step===1){ Q.step=2; K.later(function(){ K.busy=false; task(['This is the station! The <b>blue</b> car gets off. Tap them!'+facts(),'到站了！<b>蓝车厢</b>的乘客下车，点他们！'+facts()],["This is the station! The blue car gets off. Tap them!","到站了！蓝车厢的乘客下车，点他们！"]); say(["Blue car, everybody off!","蓝车厢的，下车啦！"]); },700); return; }
+    if(Q.step===2){ Q.step=3; K.later(function(){ group(1,true); K.later(function(){ K.busy=false; task(['All aboard! Now the <b>red</b> car gets off. Tap them!'+facts(),'回到车上！现在<b>红车厢</b>的乘客下车，点他们！'+facts()],["All aboard! Now the red car gets off. Tap them!","回到车上！现在红车厢的乘客下车，点他们！"]); say(["Red car, your turn!","红车厢的，下车啦！"]); },900); },500); return; }
     // the four facts, two by two, are the answer shown at the end
     Q.eq=Q.lines[0]+" &nbsp; "+Q.lines[1]+"<br>"+Q.lines[2]+" &nbsp; "+Q.lines[3]; Q.ans="";
-    later(function(){ group(0,true); later(function(){ if(Q.shown) lose(); else win(); },900); },500);
+    K.later(function(){ group(0,true); K.later(function(){ if(Q.shown) lose(); else win(); },900); },500);
   }
   // the cars swap: the red car lifts, rolls over the blue one, and sets down on the other side; the passengers ride along
   function swapCars(){
-    busy=true; toot();
+    K.busy=true; toot();
     var dx=G.cw+7, dn=G.ch*1.2, A=[], B=[];   // the red car dips down over the platform and comes up on the other side
     [].forEach.call(document.querySelectorAll('#train [data-k]'),function(e){ (e.getAttribute("data-k")==="0"?A:B).push(e); });
     P.forEach(function(p){ if(p.seat>=0) (p.grp===0?A:B).push(p.el); });
     function move(list,tr,z){ list.forEach(function(e){ e.style.transition="transform .45s ease"; e.style.transform=tr; if(z) e.style.zIndex=z; }); }
     move(A,"translate(0,"+dn+"px)",8);
-    later(function(){ move(A,"translate("+dx+"px,"+dn+"px)"); move(B,"translate(-"+dx+"px,0)"); },500);
-    later(function(){ move(A,"translate("+dx+"px,0)"); tone([523,659],.07); },1050);
-    later(function(){ A.concat(B).forEach(function(e){ e.style.transition=""; e.style.zIndex=""; }); askSwap(); },1600);
+    K.later(function(){ move(A,"translate("+dx+"px,"+dn+"px)"); move(B,"translate(-"+dx+"px,0)"); },500);
+    K.later(function(){ move(A,"translate("+dx+"px,0)"); K.tone([523,659],.07); },1050);
+    K.later(function(){ A.concat(B).forEach(function(e){ e.style.transition=""; e.style.zIndex=""; }); K.busy=false; askSwap(); },1600);
   }
   // one car's passengers get off onto the platform (on=false) or back into their seats (on=true)
   function group(g,on){
     var list=P.filter(function(p){ return p.grp===g; });
-    list.forEach(function(p,i){ later(function(){
-      if(!on){ p.home={l:p.el.style.left,t:p.el.style.top,tr:p.el.style.transform}; var xy=platXY(i,list.length); p.el.className="ps wait"; p.el.style.transform=""; size(p,G.ps); p.el.style.left=xy[0]+"px"; p.el.style.top=xy[1]+"px"; p.out=true; tone([700-i*20,500],.04); }
-      else if(p.home){ p.el.className="ps"; size(p,G.seat); p.el.style.left=p.home.l; p.el.style.top=p.home.t; p.el.style.transform=p.home.tr; p.out=false; tone([500+i*20,700],.04); }
+    list.forEach(function(p,i){ K.later(function(){
+      if(!on){ p.home={l:p.el.style.left,t:p.el.style.top,tr:p.el.style.transform}; var xy=platXY(i,list.length); p.el.className="ps wait"; p.el.style.transform=""; size(p,G.ps); p.el.style.left=xy[0]+"px"; p.el.style.top=xy[1]+"px"; p.out=true; K.tone([700-i*20,500],.04); }
+      else if(p.home){ p.el.className="ps"; size(p,G.seat); p.el.style.left=p.home.l; p.el.style.top=p.home.t; p.el.style.transform=p.home.tr; p.out=false; K.tone([500+i*20,700],.04); }
     },i*90); });
   }
-  $("train").addEventListener("click",function(){ if(!busy&&Q&&Q.t==="swap"&&Q.step===1&&!Q.swapped){ Q.swapped=true; swapCars(); } });
-  function tutHand(){ var p=P.filter(function(x){ return x.seat<0; })[0]; if(!p) return; $("stage").insertAdjacentHTML("beforeend",'<div class="hand" id="hand" style="left:'+(parseFloat(p.el.style.left)-10)+'px;top:'+(parseFloat(p.el.style.top)+6)+'px">👆</div>'); }
-  function hud(){ $("score").textContent=(D?D.ok:0)+"/"+GOAL; $("day").textContent=L; $("coins").textContent=S.coins; }
-  function startLevel(){ D={n:0,ok:0,miss:0,coins:0,streak:0,bad:false,first:true}; if(window.GameProgress) GameProgress.start("ten-frame","day"+L); closeOver(); next(); }
-  function endLevel(){
-    var won=D.ok>=5, d=L; $("train").innerHTML="";
-    if(window.GameProgress) GameProgress.report({game:"ten-frame",level:"day"+d,name:"Ten Frame Train Level "+d,won:won,stars:won?(D.miss?2:3):0,correct:D.ok,total:GOAL,best:D.ok});
-    if(won){ if(L===S.day) S.day++; L++; save(); }
-    tone(won?[523,659,784,1047]:[392,330,262],.2);
-    over('<h2>'+(won?"🎉 Level "+d+" done!":"Level "+d)+'</h2><p>'+(won?"第 "+d+" 关完成啦！":"再试一次，完成 5 列火车就过关！")+'</p><p style="font-size:1.3rem">🚂 '+D.ok+' / '+GOAL+' · +'+D.coins+' 🪙</p>'+shopHtml()+levelPick()+'<button type="button" class="go" id="nextDay">'+playLabel()+'</button>');
-    wireShop(); wirePick(); $("nextDay").onclick=startLevel;
-  }
-  function shopHtml(){ return '<p style="margin-top:10px">🛒 Station shop 车站商店 · 🪙 '+S.coins+'</p><div class="shop" id="shop">'+DECO.map(function(d){ var own=S.deco[d.id]; return '<button type="button" data-id="'+d.id+'" class="'+(own?"own":"")+'"'+(!own&&S.coins<d.p?" disabled":"")+'><i>'+d.e+'</i>'+(own?"✓":d.p+" 🪙")+'</button>'; }).join("")+'</div>'; }
-  function wireShop(){ [].forEach.call(document.querySelectorAll("#shop button"),function(b){ b.onclick=function(){ var d=DECO.filter(function(x){ return x.id===b.dataset.id; })[0]; if(!d||S.deco[d.id]||S.coins<d.p) return; S.coins-=d.p; S.deco[d.id]=1; save(); drawDeco(); $("coins").textContent=S.coins; tone([660,880,1100],.08); $("shop").outerHTML=shopHtml().replace(/^<p[^>]*>.*?<\/p>/,""); wireShop(); }; }); }
-  function levelPick(){ return window.LevelPick?LevelPick.html("ten-frame",S.day,L):""; }
-  function playLabel(){ return S.day>1||L>1?"Level "+L+" ▶ 开始第 "+L+" 关":"Play! 开始"; }
-  function wirePick(){ if(window.LevelPick) LevelPick.wire(function(n){ L=n; $("day").textContent=L; var b=$("play")||$("nextDay"); if(b) b.textContent=playLabel(); }); }
-  function over(html){ var o0=$("over"); if(o0) o0.remove(); var o=document.createElement("div"); o.className="over"; o.id="over"; o.innerHTML=html; $("wrap").appendChild(o); }
-  function closeOver(){ var o=$("over"); if(o) o.remove(); }
-  var HOW='<div class="how"><div>🚃 Each car is a ten frame: 10 seats.</div><div>👆 Tap passengers to get on: the red car fills up to 10 first!</div><div>🚶 Tap passengers on the train to get off.</div><div>🔁 Swap the cars, let one car get off: the same three numbers make four facts!</div><div style="color:var(--muted)">每节车厢是一个十格。点站台上的乘客上车，先坐满红车厢；点车上的乘客让他下车；交换车厢、让一节车厢下车：同样三个数，组成四个算式！</div></div>';
-  function intro(){ over('<h2>🚂 Ten Frame Train</h2><p>Adding &amp; Subtracting Within 20 Practice 20 以内加减</p>'+HOW+levelPick()+'<button type="button" class="go" id="play">'+playLabel()+'</button>'); wirePick(); $("play").onclick=startLevel; }
-  $("helpBtn").onclick=function(){ var o=document.createElement("div"); o.className="over"; o.innerHTML='<h2>❓ How to play</h2>'+HOW+'<button type="button" class="go">Got it! 明白了</button>'; $("wrap").appendChild(o); o.querySelector(".go").onclick=function(){ o.remove(); }; };
-  var cv=$("fx"), cx=cv.getContext("2d"), parts=[], anim=0;
-  function burst(x,y){ cv.width=innerWidth; cv.height=innerHeight; for(var i=0;i<18;i++) parts.push({x:x,y:y,vx:(Math.random()-.5)*7,vy:-Math.random()*6-1,l:34,c:["#f5b301","#ff7a8a","#7cc47f","#4aa3ff","#a46bff"][i%5]}); if(!anim) anim=requestAnimationFrame(fx); }
-  function fx(){ cx.clearRect(0,0,cv.width,cv.height); parts=parts.filter(function(p){ p.x+=p.vx; p.y+=p.vy; p.vy+=.3; p.l--; cx.fillStyle=p.c; cx.fillRect(p.x,p.y,6,6); return p.l>0; }); anim=parts.length?requestAnimationFrame(fx):0; if(!anim) cx.clearRect(0,0,cv.width,cv.height); }
-  if(window.FitScreen) FitScreen($("wrap"),{wide:[1000,680],narrow:[520,900],max:1.7});
+  function tutHand(){ var p=P.filter(function(x){ return x.seat<0; })[0]; if(!p) return; $("scene").insertAdjacentHTML("beforeend",'<div class="hand" id="hand" style="left:'+(parseFloat(p.el.style.left)-10)+'px;top:'+(parseFloat(p.el.style.top)+6)+'px">👆</div>'); }
   // the room changes: draw the train again and put everyone back in place
+  var rt=0;
   function relayout(){ if(!Q||Q.t==="swap") return; if($("train").className.indexOf("go")>=0){ clearTimeout(rt); rt=setTimeout(relayout,500); return; }   // moving: try again once it stops
-    geom(); drawTrain(); P.forEach(function(p){ if(p.gone) return; if(p.hidden){ if(p.seat<0){ var xy=platXY(p.plat,p.n); p.tx=xy[0]+"px"; p.el.style.top=xy[1]+"px"; size(p,G.ps); } return; } var sz=G.seat; p.el.style.width=p.el.style.height=sz*.9+"px"; p.el.style.fontSize=(sz*.75)+"px"; p.el.style.marginLeft=p.el.style.marginTop=(-sz*.45)+"px"; if(p.seat>=0) sitAt(p,p.seat); else standAt(p,p.plat,p.n); }); showCounts(); }
-  var rt=0; window.addEventListener("resize",function(){ clearTimeout(rt); rt=setTimeout(relayout,150); });
-  // the answer buttons below can grow or shrink the stage too: lay the platform out again then, or the waiting animals end up under the buttons
-  var bot=document.querySelector(".bottom"); if(bot&&window.MutationObserver) new MutationObserver(function(){ clearTimeout(rt); rt=setTimeout(relayout,150); }).observe(bot,{childList:true,subtree:true,attributes:true,attributeFilter:["style"]});
-  new MutationObserver(function(){ requestAnimationFrame(relayout); }).observe($("wrap").querySelector(".bottom"),{childList:true,subtree:true,attributes:true,attributeFilter:["style"]});
-  drawDeco(); hud(); $("task").innerHTML="🚂 Welcome to Ten Town Station! 欢迎来十镇车站！";
-  window.__train={q:function(){ return Q; },d:function(){ return D; },s:function(){ return S; },p:function(){ return P.map(function(p,i){ return {i:i,seat:p.seat,gone:!!p.gone}; }); },busy:function(){ return busy; },start:startLevel};
-  intro();
+    geom(); drawTrain(); P.forEach(function(p){ if(p.gone) return; if(p.hidden){ if(p.seat<0){ var xy=p.grp3!=null?grpXY(p.grp3,p.plat,p.n):platXY(p.plat,p.n); p.tx=xy[0]+"px"; p.el.style.top=xy[1]+"px"; size(p,xy[2]||G.ps); } return; } if(p.seat>=0) sitAt(p,p.seat); else standAt(p,p.plat,p.n); }); showCounts(); }
+  window.__train={q:function(){ return Q; },K:K,p:function(){ return P.map(function(p,i){ return {i:i,seat:p.seat,gone:!!p.gone,grp3:p.grp3,grp:p.grp}; }); }};
+  K.start();
 })();
 </script>
 </body></html>
