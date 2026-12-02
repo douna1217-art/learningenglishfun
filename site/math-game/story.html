@@ -25,6 +25,8 @@
 /* the things in the story */
 .it{position:absolute;width:var(--s,40px);height:var(--s,40px);margin:calc(var(--s,40px) / -2) 0 0 calc(var(--s,40px) / -2);display:flex;align-items:center;justify-content:center;font-size:calc(var(--s,40px) * .82);line-height:1;z-index:3;transition:left .5s ease,top .5s ease,transform .4s,opacity .4s;cursor:pointer;touch-action:none}
 .it svg{width:100%;height:auto;display:block}
+.ring{position:absolute;z-index:2;pointer-events:none;border:4px solid #ff8a3d;background:rgba(255,214,120,.25);transition:left .5s ease,top .5s ease,width .5s ease,height .5s ease,opacity .3s;opacity:0}
+.ring.on{opacity:1}
 .it.new{filter:drop-shadow(0 0 5px #ffd84a) drop-shadow(0 0 3px #ffd84a)}
 .it.drag{transition:none;z-index:9;transform:scale(1.15)}
 .it.eat{transform:scale(0) rotate(90deg);opacity:0;pointer-events:none}
@@ -122,11 +124,13 @@ svg.links{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointe
   // ---------- the stage ----------
   function geom(){
     var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.top=Math.max(64,H*.14);
-    var n=Math.max(Q?Q.a+Q.b:10,5), rows=Math.ceil(Math.min(20,Math.max(Q?Math.max(Q.a,Q.c,Q.a+(Q.k.indexOf("join")===0||Q.k==="put-tot"?Q.b:0)):5,5))/5);
+    var n=Math.max(Q?Q.a+Q.b:10,5), rg=Q&&ringed(), rows=rg?Math.ceil(Math.max(rg[0],1)/5)+Math.ceil(Math.max(rg[1],1)/5):Math.ceil(Math.min(20,Math.max(Q?Math.max(Q.a,Q.c,Q.a+(Q.k.indexOf("join")===0||Q.k==="put-tot"?Q.b:0)):5,5))/5);
     G.s=Math.round(Math.max(24,Math.min(62,W*.8/6.2,(H-G.top)/(rows*1.25+4.4))));
     // if it does not all fit (two rows in the tray or up above), everything gets a little smaller
     for(var t=0;t<10;t++){ lay(rows); var low=Q&&Q.k==="put-add"?G.home.y+G.home.h+G.s*3.2:G.home.y+G.home.h+G.s*.2; if(low<=(Q&&Q.k==="put-add"?H:G.tray.y)||G.s<=24) break; G.s=Math.max(24,Math.round(G.s*.92)); }
   }
+  // the stories where new ones join: they sit in their own circle, so you see how many were there and how many came
+  function ringed(){ var k=Q.k; return k==="join-res"||k==="join-start"?[Q.a,Q.b]:k==="join-chg"?[Q.a,Q.b+3]:k==="sep-start"?[Q.c,Q.b]:null; }
   function lay(rows){
     var s=G.s;
     var fit=Math.floor(W*.82/(s*1.05)), an=Q&&(Q.k==="sep-chg"||Q.k==="sep-start")?Q.b+(Q.k==="sep-chg"?2:0):0, ar=an>fit?2:1;
@@ -149,15 +153,16 @@ svg.links{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointe
     if(k!=="cmp"&&k!=="put-add") h+='<div class="spot '+(k.indexOf("put")===0?"basket":th.home)+'" id="spot"></div>';
     if(k==="put-add") h+='<div class="spot basket" id="spot"></div>'+[0,1].map(function(j){ return '<div class="bin" data-b="'+j+'"><span class="lab">'+(j?th.b:th.a)+'</span></div>'; }).join("");
     if(k==="join-res"||k==="join-chg"||k==="join-start"||k==="put-tot") h+='<div class="tray" id="tray"></div>';
+    if(ringed()) h+='<div class="ring" id="ring"></div>';
     if(k==="sep-chg"||k==="sep-start") h+='<div class="away" id="away"><span>'+LT(["away","离开的"])+'</span></div>';
     if(k==="cmp") h+='<div class="who" id="who1">'+LT([th.p1,th.c1])+'</div><div class="who" id="who2">'+LT([th.p2,th.c2])+'</div><svg class="links" id="links"></svg>';
     $("scene").innerHTML=h;
-    if(k==="join-res"){ for(i=0;i<Q.a;i++) add(th.e,"home"); for(i=0;i<Q.b;i++) add(th.e,"tray"); }
+    if(k==="join-res"){ for(i=0;i<Q.a;i++) add(th.e,"home"); for(i=0;i<Q.b;i++) add(th.e,"tray",{nw:true}); }
     else if(k==="sep-res"){ for(i=0;i<Q.a;i++) add(th.e,"home"); Q.gone=0; }
     else if(k==="join-chg"){ for(i=0;i<Q.a;i++) add(th.e,"home"); for(i=0;i<Q.b+3;i++) add(th.e,"tray",{nw:true}); }
     else if(k==="sep-chg"){ for(i=0;i<Q.a;i++) add(th.e,"home"); }
     else if(k==="join-start"){ for(i=0;i<Q.a;i++) add(th.e,"home"); for(i=0;i<Q.b;i++){ var it=add(th.e,"home",{nw:true}); it.el.classList.add("new"); } }
-    else if(k==="sep-start"){ for(i=0;i<Q.c;i++) add(th.e,"home"); for(i=0;i<Q.b;i++) add(th.e,"away"); }
+    else if(k==="sep-start"){ for(i=0;i<Q.c;i++) add(th.e,"home"); for(i=0;i<Q.b;i++) add(th.e,"away",{nw:true}); }
     else if(k==="put-tot"){ for(i=0;i<Q.a;i++) add(th.a,"tray",{kd:0}); for(i=0;i<Q.b;i++) add(th.b,"tray",{kd:1}); }
     else if(k==="put-add"){ var l=[]; for(i=0;i<Q.a;i++) l.push(0); for(i=0;i<Q.b;i++) l.push(1); K.shuffle(l).forEach(function(kd){ add(kd?th.b:th.a,"home",{kd:kd}); }); }
     else { for(i=0;i<Q.a;i++) add(th.e,"r1"); for(i=0;i<Q.b;i++) add(th.e,"r2"); }
@@ -168,14 +173,28 @@ svg.links{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointe
     return [r.x+r.w/2+(col-(inRow-1)/2)*s*1.12, r.y+r.h/2+(row-(rows-1)/2)*s*1.15]; }
   function line1(r,i,n){ var s=G.s, rows=n>Math.floor(r.w/(s*1.05))?2:1, per=Math.ceil(n/rows), row=Math.floor(i/per), j=i%per, inRow=Math.min(per,n-row*per), sp=Math.min(s*1.08,r.w/Math.max(per,1));
     return [r.x+r.w/2+(j-(inRow-1)/2)*sp, r.y+r.h/2+(row-(rows-1)/2)*s*1.1]; }
+  // the ones there first on the left, the new ones on the right in their circle (one above the other if the stage is narrow)
+  function homeXY(){ var r=G.home, s=G.s, sp=s*1.12, old=[], nw=[], out={};
+    Q.its.forEach(function(it){ if(it.st==="home") (ringed()&&it.nw?nw:old).push(it); });
+    var ring=$("ring");
+    if(!nw.length){ old.forEach(function(it,i){ out[it.i]=grid(r,i,old.length); }); if(ring) ring.classList.remove("on"); return out; }
+    var co=Math.min(5,old.length), cn=Math.min(5,nw.length), gap=s*.9, side=(co+cn)*sp+gap+s*.4<=r.w*.84, a, b;
+    if(side){ var x0=r.x+(r.w-(co+cn)*sp-gap)/2; a={x:x0,y:r.y,w:co*sp,h:r.h}; b={x:x0+co*sp+gap,y:r.y,w:cn*sp,h:r.h}; }
+    else { var ro=Math.ceil(old.length/5)||0, rn=Math.ceil(nw.length/5), rh=s*1.15, top=r.y+(r.h-(ro+rn)*rh-s*.25)/2;
+      a={x:r.x,y:top,w:r.w,h:ro*rh}; b={x:r.x,y:top+ro*rh+s*.25,w:r.w,h:rn*rh}; }
+    old.forEach(function(it,i){ out[it.i]=grid(a,i,old.length); });
+    var xs=[], ys=[]; nw.forEach(function(it,i){ var p=grid(b,i,nw.length); out[it.i]=p; xs.push(p[0]); ys.push(p[1]); });
+    var pd=s*.62, l=Math.min.apply(null,xs)-pd, t=Math.min.apply(null,ys)-pd, w=Math.max.apply(null,xs)+pd-l, h=Math.max.apply(null,ys)+pd-t;
+    ring.style.left=l+"px"; ring.style.top=t+"px"; ring.style.width=w+"px"; ring.style.height=h+"px"; ring.style.borderRadius=Math.min(w,h)/2+"px"; ring.classList.add("on");
+    return out; }
   function place(){
-    var s=G.s, k=Q.k;
+    var s=G.s, k=Q.k, hp=homeXY();
     box("spot",G.home); box("tray",G.tray); box("away",G.away);
     if(G.bins) [].forEach.call(document.querySelectorAll(".bin"),function(el,j){ var r=G.bins[j]; el.style.left=r.x+"px"; el.style.top=r.y+"px"; el.style.width=r.w+"px"; el.style.height=r.h+"px"; });
     var groups={}; Q.its.forEach(function(it){ (groups[it.st]=groups[it.st]||[]).push(it); });
     Object.keys(groups).forEach(function(st){ var l=groups[st], n=l.length;
       l.forEach(function(it,i){ var p;
-        if(st==="home") p=grid(G.home,i,n); else if(st==="tray") p=line1(G.tray,i,n); else if(st==="away") p=line1(G.away,i,n);
+        if(st==="home") p=hp[it.i]; else if(st==="tray") p=line1(G.tray,i,n); else if(st==="away") p=line1(G.away,i,n);
         else if(st==="bin0"||st==="bin1"){ var r=G.bins[+st.charAt(3)], per=Math.max(2,Math.floor(r.w/(s*1.05))), sp=r.w/per; p=[r.x+(i%per+.5)*sp, r.y+r.h-s*.6-Math.floor(i/per)*s*1.02]; }
         else if(st==="r1") p=[G.cx0+i*G.cdx,G.row1]; else if(st==="r2") p=[G.cx0+i*G.cdx2,G.row2]; else return;
         if(!it.el.classList.contains("drag")){ it.el.style.left=p[0]+"px"; it.el.style.top=p[1]+"px"; } it.el.style.setProperty("--s",s+"px"); }); });
