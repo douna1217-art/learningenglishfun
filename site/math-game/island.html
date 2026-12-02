@@ -15,6 +15,8 @@
 .tok.hop{animation:thop .26s}@keyframes thop{50%{margin-top:-14px}}
 .tok svg{width:100%;height:100%}
 .die{position:absolute;z-index:6;width:64px;height:64px;border-radius:14px;background:#fff;border:3px solid #2b2b3a;box-shadow:0 5px 0 rgba(0,0,0,.2);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:7px;transform:translate(-50%,-50%)}
+.die.idle{cursor:grab;touch-action:none;animation:dglow 1.2s ease-in-out infinite}@keyframes dglow{50%{box-shadow:0 5px 0 rgba(0,0,0,.2),0 0 0 7px rgba(255,216,74,.85)}}
+.flyaway{display:inline-block;transform:translateY(-10px) rotate(-18deg)}
 .die b{border-radius:50%;background:#2b2b3a;margin:3px;visibility:hidden}.die b.on{visibility:visible}
 .die.spin{animation:spin .12s linear infinite}@keyframes spin{50%{transform:translate(-50%,-50%) rotate(18deg) scale(1.08)}}
 .card{position:absolute;z-index:8;left:50%;transform:translateX(-50%);background:#fff;border-radius:20px;box-shadow:0 8px 0 rgba(0,0,0,.15),0 0 0 4px var(--c,#1e9bb8);padding:10px 14px;text-align:center;animation:cin .35s cubic-bezier(.3,1.4,.6,1)}
@@ -53,12 +55,13 @@
     shapes:["🔷","Shape Workshop","图形工坊","#9fb0ff"], zap:["⚡","Lightning!","闪电挑战","#ffe066"], gift:["🎁","Surprise!","惊喜","#9be3a5"]
   };
   var K=G1Kit({
-    id:"island", store:"mathIsland.v1", title:"🏝️ Math Island Adventure", name:"Math Island Adventure", sub:"Grade 1 Review 一年级总复习",
+    id:"island", store:"mathIsland.v1", title:["🏝️ Math Island Adventure","🏝️ 数学岛大冒险"], name:"Math Island Adventure", sub:["Grade 1 Review","一年级总复习"], lang:true, read:"button",
     score:["Space","格"], goal:99, need:1, pause:1500, scoreText:function(){ return B?(Math.min(B.pos,B.len)+"/"+B.len):"0"; },
     colors:{bg:"#eaf8fb",line:"#c6e8ef",accent:"#1e9bb8",stage:"linear-gradient(180deg,#bfeaff 0 12%,#7fd0e8 12%,#62bfdc)"},
-    how:'<div>🎲 Roll the die: your pet walks along the islands.</div><div>❓ Where it lands, answer a question from that island.</div><div>⚡ Lightning: answer as many as you can in 10 seconds!</div><div>💰 Reach the treasure chest to finish the map.</div><div style="color:var(--muted)">掷骰子，宠物沿着小岛往前走；停在哪个岛，就答那个岛的题。闪电挑战：10 秒内答得越多越好！走到宝箱就完成这张地图。</div>',
+    how:['<div>🎲 Flick the die (or tap it): your pet walks along the islands.</div><div>❓ Where it lands, answer a question from that island.</div><div>⚡ Lightning: answer as many as you can in 10 seconds!</div><div>💰 Reach the treasure chest to finish the map.</div><div>🔊 Can\'t read a question? Tap the speaker.</div>',
+         '<div>🎲 用手指甩一下骰子（或点一下）：宠物沿着小岛往前走。</div><div>❓ 停在哪个岛，就答那个岛的题。</div><div>⚡ 闪电挑战：10 秒内答得越多越好！</div><div>💰 走到宝箱就完成这张地图。</div><div>🔊 题目读不懂？点小喇叭听一听。</div>'],
     shop:[{id:"palm",e:"🌴",p:5,x:"2%",y:"3%"},{id:"shell",e:"🐚",p:8,x:"92%",y:"88%"},{id:"crab",e:"🦀",p:12,x:"4%",y:"88%"},{id:"boat",e:"⛵",p:16,x:"86%",y:"3%"},{id:"fish",e:"🐠",p:22,x:"70%",y:"88%"},{id:"whale",e:"🐳",p:28,x:"50%",y:"90%"},{id:"sun",e:"🌞",p:36,x:"72%",y:"1%"},{id:"rainbow",e:"🌈",p:45,x:"30%",y:"1%"}],
-    shopName:"Island shop 小岛商店", welcome:"🏝️ Welcome to Math Island! 欢迎来数学岛！", hello:"Roll the die and set off! 掷骰子出发吧！",
+    shopName:["Island shop","小岛商店"], welcome:["🏝️ Welcome to Math Island!","🏝️ 欢迎来数学岛！"], hello:["Roll the die and set off!","掷骰子出发吧！"],
     round:round, resize:function(){ if(B) draw(); }
   });
   function rnd(n){ return K.rnd(n); }
@@ -84,17 +87,49 @@
     var tp=spot(B.pos), ts=G.s*.9, pet=window.MathPet&&MathPet.get?MathPet.get():null;
     h+='<div class="tok" id="tok" style="left:'+tp[0]+'px;top:'+tp[1]+'px;width:'+ts+'px;height:'+ts+'px">'+(pet?MathPet.pic(pet,"happy",Math.round(ts)):'<span style="font-size:'+ts*.8+'px">🐣</span>')+'</div>';
     $("scene").innerHTML=h+'<div id="over2"></div>';
+    if(DIE){ $("scene").appendChild(DIE.el); if(DIE.state==="idle"){ DIE.x=W/2; DIE.y=H*.82; } drawDie(); }   // the board was drawn again: the die stays on it
     if(Q&&Q.cardHtml) showCard(Q.cardHtml,Q.cardCol,true);
   }
   // ---------- a turn ----------
   function round(){
     if(K.D.n===1||!B) newBoard();
     Q={tries:0}; draw(); K.hud();
-    K.task('Roll the die!<span class="cn">掷骰子！</span>'); K.say(B.pos?"Where will we land? 会停在哪里？":"Let's go to the treasure! 去找宝藏吧！");
-    K.btns('<span></span><button type="button" class="main" id="roll">🎲 Roll 掷骰子</button><span></span>',3).querySelector("#roll").onclick=roll;
+    K.task(['Flick the die to throw it!','用手指甩一下骰子，把它扔出去！'],'Flick the die to throw it!','用手指甩一下骰子，把它扔出去！'); K.say(B.pos?["Where will we land?","会停在哪里？"]:["Let's go to the treasure!","去找宝藏吧！"]);
+    K.btns('<span></span><button type="button" class="main" id="roll">'+K.LT(["🎲 Roll","🎲 掷骰子"])+'</button><span></span>',3).querySelector("#roll").onclick=function(){ throwDie(null); };
+    putDie();
   }
   var PIPS={1:[4],2:[0,8],3:[0,4,8]};
   function dieHtml(v){ var h=""; for(var i=0;i<9;i++) h+='<b class="'+(PIPS[v].indexOf(i)>=0?"on":"")+'"></b>'; return h; }
+  // ---------- the die: flick it (or tap it); it flies, bounces off the edges, tumbles and slows, and the top face is the move ----------
+  var DIE=null, draf=0;
+  function putDie(){ var d=document.createElement("div"); d.className="die idle"; d.id="die"; d.innerHTML=dieHtml(1+rnd(3)); $("scene").appendChild(d); DIE={x:W/2,y:H*.82,vx:0,vy:0,rot:0,el:d,state:"idle"}; drawDie(); }
+  function drawDie(){ if(!DIE) return; DIE.el.style.left=DIE.x+"px"; DIE.el.style.top=DIE.y+"px"; DIE.el.style.transform="translate(-50%,-50%) rotate("+DIE.rot+"deg)"; }
+  function throwDie(v){
+    if(K.busy||!DIE||DIE.state!=="idle"&&DIE.state!=="held") return; K.busy=true; K.hideBtns(); var hd=$("hand"); if(hd) hd.remove();
+    if(!v||Math.sqrt(v[0]*v[0]+v[1]*v[1])<W*.6){ var a=-Math.PI/2+(Math.random()-.5)*1.6, sp=W*(1.6+Math.random()); v=[Math.cos(a)*sp,Math.sin(a)*sp]; }
+    DIE.vx=v[0]; DIE.vy=v[1]; DIE.state="fly"; DIE.el.classList.remove("idle"); DIE.face=0; var last=0, flip=0;
+    draf=requestAnimationFrame(function step(t){ var dt=last?Math.min(.033,(t-last)/1000):0; last=t; if(!DIE) return;
+      var s=DIE.el.offsetWidth/2, sp=Math.sqrt(DIE.vx*DIE.vx+DIE.vy*DIE.vy);
+      DIE.x+=DIE.vx*dt; DIE.y+=DIE.vy*dt; DIE.rot+=sp*dt*.9*(DIE.vx>=0?1:-1);
+      var top=Math.max(60,H*.14);
+      if(DIE.x<s){ DIE.x=s; DIE.vx=Math.abs(DIE.vx)*.7; K.tone([240],.03,"square"); } if(DIE.x>W-s){ DIE.x=W-s; DIE.vx=-Math.abs(DIE.vx)*.7; K.tone([240],.03,"square"); }
+      if(DIE.y<top+s){ DIE.y=top+s; DIE.vy=Math.abs(DIE.vy)*.7; K.tone([240],.03,"square"); } if(DIE.y>H-s){ DIE.y=H-s; DIE.vy=-Math.abs(DIE.vy)*.7; K.tone([240],.03,"square"); }
+      var f=Math.max(0,1-dt*1.6); DIE.vx*=f; DIE.vy*=f;
+      flip+=sp*dt; if(flip>W*.12){ flip=0; DIE.el.innerHTML=dieHtml(1+rnd(3)); K.tone([300+rnd(300)],.02); }
+      drawDie();
+      if(sp<W*.08){ var val=window.__die||1+rnd(3); DIE.el.innerHTML=dieHtml(val); DIE.state="still"; DIE.rot=Math.round(DIE.rot/90)*90; drawDie(); K.tone([660],.08);
+        return K.later(function(){ if(DIE){ DIE.el.remove(); DIE=null; } walk(val); },700); }
+      draf=requestAnimationFrame(step); });
+  }
+  (function(){ var d=null;
+    $("stage").addEventListener("pointerdown",function(e){ if(!DIE||DIE.state!=="idle"||K.busy) return; var t=e.target.closest?e.target.closest("#die"):null; if(!t) return;
+      var r=$("stage").getBoundingClientRect(), z=W/r.width; d={z:z,r:r,pts:[]}; DIE.state="held"; try{ $("stage").setPointerCapture(e.pointerId); }catch(x){} e.preventDefault(); });
+    $("stage").addEventListener("pointermove",function(e){ if(!d) return; var x=(e.clientX-d.r.left)*d.z, y=(e.clientY-d.r.top)*d.z; d.pts.push([x,y,Date.now()]); if(d.pts.length>6) d.pts.shift(); DIE.x=x; DIE.y=y; drawDie(); });
+    function up(){ if(!d) return; var p=d.pts, v=null; d=null;
+      // the throw: how fast the finger was moving just before it let go
+      if(p.length>=2){ var a=p[0], b=p[p.length-1], dt=Math.max(16,b[2]-a[2])/1000; v=[(b[0]-a[0])/dt,(b[1]-a[1])/dt]; }
+      throwDie(v); }
+    $("stage").addEventListener("pointerup",up); $("stage").addEventListener("pointercancel",up); })();
   function roll(){
     if(K.busy) return; K.busy=true; K.hideBtns(); var v=window.__die||1+rnd(3), d=document.createElement("div"); d.className="die spin"; d.id="die"; d.style.left=(W/2)+"px"; d.style.top=(H*.5)+"px"; $("scene").appendChild(d);
     var k=0, t=setInterval(function(){ d.innerHTML=dieHtml(1+rnd(3)); K.tone([300+rnd(300)],.02); if(++k>8){ clearInterval(t); d.classList.remove("spin"); d.innerHTML=dieHtml(v); K.tone([660],.08); K.later(function(){ d.remove(); walk(v); },650); } },80);
@@ -106,30 +141,30 @@
     var n=B.len+1;
     if(B.pos>=n) return treasure();
     var t=B.sp[B.pos-1];
-    if(t==="gift"){ K.say("🌈 A rainbow bridge! Jump 2 spaces! 彩虹桥！往前跳 2 格！"); K.tone([523,659,784,1047],.07); B.done[B.pos]=1; return K.later(function(){ walk(2); },900); }
+    if(t==="gift"){ K.say(["🌈 A rainbow bridge! Jump 2 spaces!","🌈 彩虹桥！往前跳 2 格！"]); K.tone([523,659,784,1047],.07); B.done[B.pos]=1; return K.later(function(){ walk(2); },900); }
     if(t==="zap") return sprint();
     ask(t);
   }
-  function treasure(){ K.task('<span class="eqbig">💰 The treasure! 找到宝藏了！</span>'); K.say("You did it! 你做到了！"); K.tone([523,659,784,1047,1319],.09); K.finish(); K.done(true,0); }
+  function treasure(){ K.task('<span class="eqbig">'+K.LT(["💰 The treasure!","💰 找到宝藏了！"])+'</span>'); K.say(["You did it!","你做到了！"]); K.tone([523,659,784,1047,1319],.09); K.finish(); K.done(true,0); }
   // ---------- the challenge card ----------
   function showCard(h,col,again){ var o=$("over2"); if(!o) return; o.innerHTML='<div class="card" style="--c:'+col+';top:'+Math.max(60,H*.14)+'px;max-width:'+(W*.92)+'px'+(again?';animation:none':'')+'">'+h+'</div>'; }
   function hideCard(){ Q.cardHtml=null; var o=$("over2"); if(o) o.innerHTML=""; }
-  function card(t,vis,eq,say,cn){ var is=ISL[t]; Q.cardCol=is[3]; Q.cardHtml='<div class="ctop">'+is[0]+' '+is[1]+' '+is[2]+'</div>'+(vis?'<div class="vis">'+vis+'</div>':'')+(eq?'<div class="eq">'+eq+'</div>':'')+(say?'<div class="say">'+say+'<small>'+cn+'</small></div>':''); showCard(Q.cardHtml,Q.cardCol); }
+  function card(t,vis,eq,say,cn){ var is=ISL[t]; Q.cardCol=is[3]; Q.cardHtml='<div class="ctop">'+is[0]+' '+K.LT([is[1],is[2]])+'</div>'+(vis?'<div class="vis">'+vis+'</div>':'')+(eq?'<div class="eq">'+eq+'</div>':'')+(say?'<div class="say">'+K.LT([say,cn])+'</div>':''); showCard(Q.cardHtml,Q.cardCol); }
   function rep(e,n){ return new Array(n+1).join(e); }
   function tf(n,cls){ var h='<span class="tf '+(cls||"")+'">'; for(var i=0;i<10;i++) h+='<i>'+(i<n?"●":"")+'</i>'; return h+'</span>'; }
   // each island makes a quick question: {vis, eq, say, cn, ans, kind ("nums" max | "pad" | "opts" list), why}
   function make(t){
     var L=K.L, a, b, c, q={};
     if(t==="pond"){ if(rnd(2)){ a=2+rnd(6); b=1+rnd(10-a); q={vis:rep("🦆",a)+' ➕ '+rep("🦆",b),eq:a+" + "+b+" = ?",ans:a+b,say:"How many ducks in all?",cn:"一共几只鸭子？"}; }
-      else { a=4+rnd(7); b=1+rnd(a-1); q={vis:rep("🦆",a-b)+'<span style="opacity:.35">'+rep("🦆",b)+'</span> 🛫',eq:a+" − "+b+" = ?",ans:a-b,say:b+" fly away. How many are left?",cn:"飞走了 "+b+" 只，还剩几只？"}; }
+      else { a=4+rnd(7); b=1+rnd(a-1); q={vis:rep("🦆",a-b)+' <span class="flyaway">'+rep("🦆",b)+'</span>',eq:a+" − "+b+" = ?",ans:a-b,say:b+" fly away. How many are left?",cn:"飞走了 "+b+" 只，还剩几只？"}; }
       q.kind="nums"; q.max=10; q.why="Count them. 数一数。"; }
-    else if(t==="story"){ var th=K.shuffle([["Ben","apples","个苹果"],["Mia","stickers","张贴纸"],["Sam","shells","个贝壳"],["Ava","cars","辆小汽车"]])[0];
-      if(rnd(2)){ a=5+rnd(6); b=3+rnd(6); q={say:th[0]+" has "+a+" "+th[1]+". "+th[0]+" gets "+b+" more. How many now?",cn:th[0]+" 有 "+a+th[2]+"，又得到 "+b+th[2]+"。现在有多少？",ans:a+b,eq:a+" + "+b+" = ?"}; }
-      else { a=11+rnd(8); b=3+rnd(7); q={say:th[0]+" has "+a+" "+th[1]+" and gives "+b+" away. How many are left?",cn:th[0]+" 有 "+a+th[2]+"，送出 "+b+th[2]+"。还剩多少？",ans:a-b,eq:a+" − "+b+" = ?"}; }
+    else if(t==="story"){ var th=K.shuffle([["Ben","apples","个苹果","小本"],["Mia","stickers","张贴纸","米娅"],["Sam","shells","个贝壳","山姆"],["Ava","cars","辆小汽车","艾娃"]])[0];
+      if(rnd(2)){ a=5+rnd(6); b=3+rnd(6); q={say:th[0]+" has "+a+" "+th[1]+". "+th[0]+" gets "+b+" more. How many now?",cn:th[3]+"有 "+a+th[2]+"，又得到 "+b+th[2]+"。现在有多少？",ans:a+b,eq:a+" + "+b+" = ?"}; }
+      else { a=11+rnd(8); b=3+rnd(7); q={say:th[0]+" has "+a+" "+th[1]+" and gives "+b+" away. How many are left?",cn:th[3]+"有 "+a+th[2]+"，送出 "+b+th[2]+"。还剩多少？",ans:a-b,eq:a+" − "+b+" = ?"}; }
       q.kind="nums"; q.max=20; q.why=q.eq.replace("?",q.ans); }
     else if(t==="train"){ if(L===1){ a=1+rnd(9); q={vis:tf(a),say:"How many more make 10?",cn:"再要几个凑成 10？",eq:a+" + ? = 10",ans:10-a,kind:"nums",max:10,why:"Count the empty seats. 数一数空座位。"}; }
-      else { a=6+rnd(4); b=11-a+rnd(Math.max(1,9-(11-a))); q={vis:tf(10)+tf(a+b-10,"b"),eq:a+" + "+b+" = ?",ans:a+b,say:"How many passengers?",cn:"一共几位乘客？",kind:"nums",max:20,why:"10 and "+(a+b-10)+" more. 10 再加 "+(a+b-10)+"。"}; } }
-    else if(t==="eggs"){ if(rnd(2)){ a=1+rnd(8); b=rnd(10); q={vis:rep('<span class="ct">10</span>',a)+' '+rep("🥚",b),say:"How many eggs?",cn:"一共几个鸡蛋？",ans:a*10+b,kind:"pad",why:a+" tens and "+b+" ones. "+a+" 个十和 "+b+" 个一。"}; }
+      else { a=6+rnd(4); b=11-a+rnd(Math.max(1,9-(11-a))); q={vis:tf(10)+tf(a+b-10,"b"),eq:a+" + "+b+" = ?",ans:a+b,say:"How many passengers?",cn:"一共几位乘客？",kind:"nums",max:20,why:["10 and "+(a+b-10)+" more.","10 再加 "+(a+b-10)+"。"]}; } }
+    else if(t==="eggs"){ if(rnd(2)){ a=1+rnd(8); b=rnd(10); q={vis:rep('<span class="ct">10</span>',a)+' '+rep("🥚",b),say:"How many eggs?",cn:"一共几个鸡蛋？",ans:a*10+b,kind:"pad",why:[a+" tens and "+b+" ones.",a+" 个十和 "+b+" 个一。"]}; }
       else { a=11+rnd(88); do{ b=11+rnd(88); }while(b===a&&rnd(4)); q={eq:a+" ◯ "+b,say:"Which sign?",cn:"填哪个符号？",ans:a>b?">":a<b?"<":"=",kind:"opts",opts:[">","=","<"],why:"Compare the tens first. 先比十位。"}; } }
     else if(t==="beads"){ var k=rnd(3); a=12+rnd(70);
       if(k===0){ q={eq:"10 more than "+a+" = ?",say:"Ten more!",cn:"比 "+a+" 多 10 是几？",ans:a+10}; }
@@ -137,7 +172,7 @@
       else { b=1+rnd(9); if(a+b>99) a=99-b; q={eq:a+" + "+b+" = ?",say:"Add the ones!",cn:"加个位！",ans:a+b}; }
       q.kind="pad"; q.why=q.eq.replace("?",q.ans); }
     else if(t==="rescue"){ if(rnd(2)){ a=3+rnd(6); b=3+rnd(6); if(a===b) b=a+1; var cA="#ff8a3d", cB="#4a8cff";
-        q={vis:'<div><span class="stick">'+rep('<i style="background:'+cA+'"></i>',a)+'</span></div><div><span class="stick">'+rep('<i style="background:'+cB+'"></i>',b)+'</span></div>',say:"Which ladder is longer?",cn:"哪架梯子更长？",ans:a>b?"orange 橙色":"blue 蓝色",kind:"opts",opts:["orange 橙色","blue 蓝色"],why:"Line them up and look at the ends. 对齐，看哪个长出来。"}; }
+        q={vis:'<div><span class="stick">'+rep('<i style="background:'+cA+'"></i>',a)+'</span></div><div><span class="stick">'+rep('<i style="background:'+cB+'"></i>',b)+'</span></div>',say:"Which ladder is longer?",cn:"哪架梯子更长？",ans:a>b?"orange":"blue",kind:"opts",opts:["orange","blue"],labels:{orange:["orange","橙色"],blue:["blue","蓝色"]},why:"Line them up and look at the ends. 对齐，看哪个长出来。"}; }
       else { a=95+rnd(20); q={eq:a+", "+(a+1)+", ?",say:"What comes next?",cn:"下一个是几？",ans:a+2,kind:"opts",opts:K.shuffle([a+2,a+12,a+3]).map(String),why:"Count on by 1. 一个一个往后数。"}; q.ans=String(q.ans); } }
     else { if(rnd(2)){ var sh=K.shuffle([["triangle",3,"三角形"],["square",4,"正方形"],["hexagon",6,"六边形"],["rectangle",4,"长方形"]])[0];
         q={say:"How many sides does a "+sh[0]+" have?",cn:sh[2]+"有几条边？",ans:sh[1],kind:"nums",max:8,vis:{triangle:"🔺",square:"🟦",hexagon:"⬡",rectangle:"▭"}[sh[0]],why:"Count the sides. 数一数边。"}; }
@@ -149,31 +184,34 @@
     return s+'<line y1="4" y2="-23" stroke="#2b2b3a" stroke-width="5" stroke-linecap="round" transform="rotate('+((h%12)+m/60)*30+')"/><line y1="5" y2="-38" stroke="#e0533f" stroke-width="3" stroke-linecap="round" transform="rotate('+m*6+')"/><circle r="3.5" fill="#2b2b3a"/></svg>'; }
   function ask(t){
     var q=make(t); Q.q=q; Q.t=t; card(t,q.vis,q.eq,q.say,q.cn);
-    K.task((q.say||"")+'<span class="cn">'+(q.cn||"")+'</span>'); K.say(ISL[t][0]+" "+ISL[t][1]+"!"); K.busy=false;
+    K.task([q.say||"",q.cn||""],q.say||"",q.cn||""); K.say(ISL[t][0]+" "+K.LT([ISL[t][1],ISL[t][2]])+"!"); K.busy=false;
     var answer=function(v,b){ if(K.busy) return; if(String(v)===String(q.ans)) return right(); wrong(b); };
     if(q.kind==="nums") K.nums(q.max,answer);
     else if(q.kind==="pad") K.pad2(function(v){ answer(v,null); });
-    else { var bt=K.btns(q.opts.map(function(o){ return '<button type="button" class="big" data-v="'+o+'">'+o+'</button>'; }).join(""),q.opts.length); [].forEach.call(bt.querySelectorAll("button"),function(x){ x.onclick=function(){ answer(x.getAttribute("data-v"),x); }; }); }
+    else { var bt=K.btns(q.opts.map(function(o){ return '<button type="button" class="big" data-v="'+o+'">'+(q.labels?K.LT(q.labels[o]):o)+'</button>'; }).join(""),q.opts.length); [].forEach.call(bt.querySelectorAll("button"),function(x){ x.onclick=function(){ answer(x.getAttribute("data-v"),x); }; }); }
   }
-  function right(){ B.done[B.pos]=1; hideCard(); K.hideAll(); K.task('<span class="eqbig">'+(Q.q.eq?Q.q.eq.replace("?",Q.q.ans).replace("◯",Q.q.ans):Q.q.ans)+'</span>'); K.say(["Yes! 对啦！","Great! 真棒！","Super! 太好了！"][rnd(3)]); K.done(true,0); }
+  function right(){ B.done[B.pos]=1; hideCard(); K.hideAll(); K.task('<span class="eqbig">'+(Q.q.eq?Q.q.eq.replace("?",Q.q.ans).replace("◯",Q.q.ans):Q.q.ans)+'</span>'); K.say([["Yes!","对啦！"],["Great!","真棒！"],["Super!","太好了！"]][rnd(3)]); K.done(true,0); }
+  // a sentence written as "English 中文" becomes [English, 中文]
+  function bi(t){ if(Object.prototype.toString.call(t)==="[object Array]") return t; t=String(t); var m=t.search(/[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]/); if(m<0) return [t,t]; var e=t.slice(0,m).trim(); if(/^[0-9 ]+$/.test(e)){ return [t,t]; } return [e,t.slice(m).trim()]; }
   function wrong(b){
     Q.tries++; if(b) K.bad(b); else K.padBad(); K.tone([200,150],.12,"sawtooth");
     var w=K.S.weak||(K.S.weak={}); w[Q.t]=(w[Q.t]||0)+1; K.save();
-    K.busy=true; K.hideAll(); K.say(Q.q.why); K.task('<span class="eqbig">'+(Q.q.eq?Q.q.eq.replace("?",Q.q.ans).replace("◯",Q.q.ans):Q.q.ans)+'</span><span class="cn">The answer is '+Q.q.ans+'. We stay here this turn. 答案是 '+Q.q.ans+'。这次先停在这里。</span>');
+    var av=Q.q.labels?K.LT(Q.q.labels[Q.q.ans]):Q.q.ans;
+    K.busy=true; K.hideAll(); K.say(bi(Q.q.why)); K.task('<span class="eqbig">'+(Q.q.eq?Q.q.eq.replace("?",Q.q.ans).replace("◯",Q.q.ans):av)+'</span><br>'+K.LT(["The answer is "+av+". We stay here this turn.","答案是 "+av+"。这次先停在这里。"]));
     K.later(function(){ hideCard(); K.done(false); },1800);
   }
   // ---------- lightning: 10 seconds of facts within 10 ----------
   function sprint(){
     var got=0, end=Date.now()+(window.__sprintMs||10000), f=null;
     function fact(){ var a, b; if(rnd(2)){ a=rnd(6); b=rnd(11-a); f={eq:a+" + "+b,ans:a+b}; } else { a=2+rnd(9); b=rnd(a+1); f={eq:a+" − "+b,ans:a-b}; }
-      card("zap",'<div class="sprint" id="secs"></div><div class="fuel"><b id="fuel" style="width:'+Math.min(100,got*12)+'%"></b></div>',f.eq+" = ?","🚀 Fuel: "+got,"燃料："+got); }
-    K.task('⚡ Lightning! Answer as many as you can!<span class="cn">闪电挑战！10 秒内答得越多越好！</span>'); K.say("Go go go! 快快快！"); K.busy=false; fact();
+      card("zap",'<div class="sprint" id="secs"></div><div class="fuel"><b id="fuel" style="width:'+Math.min(100,got*12)+'%"></b></div>',f.eq+" = ?","🚀 Fuel: "+got,"🚀 燃料："+got); }
+    K.task(['⚡ Lightning! Answer as many as you can in 10 seconds!','⚡ 闪电挑战！10 秒内答得越多越好！'],'Lightning! Answer as many as you can in 10 seconds!','闪电挑战！十秒内答得越多越好！'); K.say(["Go go go!","快快快！"]); K.busy=false; fact();
     var tick=setInterval(function(){ var s=$("secs"), left=Math.max(0,Math.ceil((end-Date.now())/1000)); if(s) s.textContent="⏱ "+left; if(Date.now()>=end){ clearInterval(tick); over(); } },200);
     K.nums(10,function(v,b){ if(Date.now()>=end) return; if(v===f.ans){ got++; K.tone([600+got*40],.05); fact(); var s=$("secs"); if(s) s.textContent="⏱ "+Math.max(0,Math.ceil((end-Date.now())/1000)); } else { K.bad(b); K.tone([200],.05); setTimeout(function(){ if(b){ b.disabled=false; b.classList.remove("bad"); } },300); } });
-    function over(){ K.hideAll(); B.done[B.pos]=1; card("zap",'<div style="font-size:3rem">'+(got>=5?"🚀":"🛸")+'</div>',"",got+" right!","答对 "+got+" 题！"); K.task('<span class="eqbig">⚡ '+got+' right in 10 seconds!</span>'); K.say(got>=5?"Blast off! 发射！":"Nice try! Every one counts! 每一题都算数！");
+    function over(){ K.hideAll(); B.done[B.pos]=1; card("zap",'<div style="font-size:3rem">'+(got>=5?"🚀":"🛸")+'</div>',"",got+" right!","答对 "+got+" 题！"); K.task('<span class="eqbig">⚡ '+K.LT([got+' right in 10 seconds!','10 秒答对 '+got+' 题！'])+'</span>'); K.say(got>=5?["Blast off!","发射！"]:["Nice try! Every one counts!","每一题都算数！"]);
       K.later(function(){ hideCard(); K.done(true,0); },1500); }
   }
-  window.__island={q:function(){ return Q; },b:function(){ return B; },K:K,make:make};
+  window.__island={die:function(){ return DIE&&{x:DIE.x,y:DIE.y,state:DIE.state}; },q:function(){ return Q; },b:function(){ return B; },K:K,make:make};
   K.start();
 })();
 </script>
