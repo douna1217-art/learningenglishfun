@@ -31,6 +31,39 @@
 .setclk{cursor:grab;touch-action:none}.setclk.no{animation:no .4s}
 .clockbig svg,.optclk svg{width:100%;height:100%;display:block}
 .act{position:absolute;z-index:3;transform:translate(-50%,-50%);font-size:3rem;line-height:1;animation:pop .5s}@keyframes pop{from{transform:translate(-50%,-50%) scale(.2)}}
+/* after the clock: the pet does it */
+.pscn{position:absolute;left:0;top:0;right:0;bottom:0;z-index:7;overflow:hidden;touch-action:none;animation:pin .4s;transition:background .6s}@keyframes pin{from{opacity:0}}
+.pscn.eat{background:linear-gradient(#fff4dc 0 62%,#f0d9b5 62%)}
+.pscn.bath{background:linear-gradient(90deg,rgba(255,255,255,.7) 2px,transparent 2px) 0 0/44px 44px,linear-gradient(rgba(255,255,255,.7) 2px,transparent 2px) 0 0/44px 44px,#bfe4fb}
+.pscn.school,.pscn.play{background:linear-gradient(#bfe6ff 0 64%,#8fd16f 64%)}
+.pscn.art{background:linear-gradient(#fff0f6 0 70%,#e9c79a 70%)}
+.pscn.story{background:linear-gradient(#ffe9c7 0 70%,#c98a4b 70%)}
+.pscn.bed{background:linear-gradient(#b7c4f2 0 66%,#8b6ab8 66%)}.pscn.bed.dark{background:linear-gradient(#1d2350 0 66%,#2d2257 66%)}
+.pp{position:absolute;transform:translate(-50%,-50%);line-height:1;user-select:none;-webkit-user-select:none}
+.pp.ppet{z-index:3}.pp.held{z-index:9}.pp.slide{transition:left .35s ease,top .35s ease,height .35s ease}
+.pp.food,.pp.sponge,.pp.bag,.pp.ball{z-index:5;filter:drop-shadow(0 4px 0 rgba(0,0,0,.18))}
+.pp.eaten{transition:transform .3s;transform:translate(-50%,-50%) scale(0)}
+.pp.table{z-index:1;background:#c98a4b;border:4px solid #8a5a2b;border-radius:12px}
+.pp.crumb{width:7px;height:7px;border-radius:2px;background:#c98a4b;z-index:6;animation:crumb .6s ease-out forwards}@keyframes crumb{to{transform:translate(calc(-50% + var(--x)),40px);opacity:0}}
+.pp.tub{z-index:4;background:linear-gradient(#ffffff 0 18%,#e8f4fb 18%);border:4px solid #8bb7d6;border-radius:12px 12px 50% 50%/12px 12px 40% 40%}
+.pp.bub2{z-index:5;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 30%,#e6f6ff 31%);border:2px solid #9fd3f2}
+.pp.bub2.popb{transition:transform .25s;transform:translate(-50%,-50%) scale(0)}
+.pp.drop{z-index:6;animation:fall .7s ease-in forwards}@keyframes fall{to{transform:translate(-50%,calc(-50% + var(--fall)));opacity:0}}
+.pp.wiggle{animation:wig 1s ease-in-out infinite}@keyframes wig{25%{transform:translate(-50%,-50%) rotate(-10deg) scale(1.08)}75%{transform:translate(-50%,-50%) rotate(10deg) scale(1.08)}}
+.pp.spark{z-index:7;animation:spk 1s ease-out forwards}@keyframes spk{from{transform:translate(-50%,-50%) scale(.2)}to{transform:translate(-50%,-90%) scale(1.2);opacity:0}}
+.pp.bag.on{z-index:4}
+.pp.grass{z-index:0;background:#6fbf4f}
+.pp.easel{z-index:2;background:#fff;border:6px solid #8a5a2b;border-radius:6px;box-shadow:0 6px 0 rgba(0,0,0,.15)}.pp.easel canvas{width:100%;height:100%;display:block;cursor:crosshair}
+.pp.easel.framed{border-color:#e8b923;box-shadow:0 0 0 6px #ffe36e,0 6px 0 rgba(0,0,0,.15)}
+.pp.palette{z-index:3;display:flex;gap:10px}.pp.palette button{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.25);cursor:pointer;padding:0}.pp.palette button.on{transform:scale(1.25);border-color:#2b2b3a}
+.pp.book{z-index:2;display:flex;cursor:pointer;filter:drop-shadow(0 6px 0 rgba(0,0,0,.15));perspective:900px}
+.pp.book .pg{flex:1;background:#fffdf4;border:3px solid #c9b98a;display:flex;align-items:center;justify-content:center;position:relative;font-family:Fredoka,sans-serif;font-weight:700;color:#7a3a1a}
+.pp.book .pg.l{border-radius:12px 0 0 12px;border-right-width:1px}.pp.book .pg.r{border-radius:0 12px 12px 0;border-left-width:1px}
+.pp.book .pg i{position:absolute;right:8px;bottom:6px;font-style:normal;font-size:1.3rem;color:#c98a4b}
+.pp.book .flip{position:absolute;right:0;top:0;width:50%;height:100%;background:#fffdf4;border:3px solid #c9b98a;border-radius:0 12px 12px 0;transform-origin:left center;animation:flip .45s ease-in forwards}@keyframes flip{to{transform:rotateY(-180deg)}}
+.pp.bed{z-index:1;background:#8a5a2b;border-radius:14px 14px 6px 6px;box-shadow:inset 0 10px 0 #f5f0e6}
+.pp.blanket{z-index:5;transform:translate(-50%,0);border-radius:16px 16px 8px 8px;background:repeating-linear-gradient(45deg,#ff8fb1 0 14px,#ffb3c9 14px 28px);border:3px solid #d95f86;cursor:ns-resize}
+.pp.lamp{z-index:4;cursor:pointer}.pp.win{z-index:1}.pp.star{z-index:1;animation:pop .5s}
 .btns .opt svg,.btns .optclk{width:64px;height:64px;display:block;margin:0 auto}
 .wrap.fitted .btns .opt svg,.wrap.fitted .btns .optclk{width:84px;height:84px}
 </style>
@@ -151,7 +184,7 @@
     var y0=f==="cake"?24:12, y1=f==="cake"?76:88, x0=f==="cake"?6:12, x1=f==="cake"?94:88; return '<svg viewBox="0 0 100 100"><rect x="'+x0+'" y="'+y0+'" width="'+(x1-x0)+'" height="'+(y1-y0)+'" fill="'+col+'" stroke="#8a5a2b" stroke-width="1.6"/></svg>'; }
   // ---------- a round ----------
   function round(){
-    cancelAnimationFrame(anim);
+    cancelAnimationFrame(anim); var ps=$("pscn"); if(ps) ps.parentNode.removeChild(ps);
     var L=K.L, easy=K.easy(), kinds=L===1?["sort"]:L===2?["build"]:L===3?["share"]:L===4?["clock","set"]:["sort","build","share","clock","set"];
     if(window.__shapesOnly) kinds=[window.__shapesOnly];
     var k=kinds[rnd(kinds.length)];
@@ -243,7 +276,7 @@
     K.task(['It\'s time for '+Q.what[0]+'! What time is it?','该'+Q.what[1]+'了！现在几点？'],'It\'s time for '+Q.what[0]+'! What time is it?','该'+Q.what[1]+'了！现在几点？'); K.say(["Short hand: the hour. Long hand on 12: o'clock. On 6: half past.","短针看几时；长针指 12 是整点，指 6 是半点。"]);
     var bt=K.btns(K.shuffle(opts).map(function(x){ return '<button type="button" class="big" data-v="'+x+'">'+x+'</button>'; }).join(""),3);
     [].forEach.call(bt.querySelectorAll("button"),function(b){ b.onclick=function(){ if(K.busy) return; var v=b.getAttribute("data-v");
-      if(v===tstr(Q.h,Q.m)){ Q.done=true; draw(); return good([tsay(Q.h,Q.m)+": "+tstr(Q.h,Q.m),tzh(Q.h,Q.m)+"："+tstr(Q.h,Q.m)]); }
+      if(v===tstr(Q.h,Q.m)){ Q.done=true; draw(); return clockGood([tsay(Q.h,Q.m)+": "+tstr(Q.h,Q.m),tzh(Q.h,Q.m)+"："+tstr(Q.h,Q.m)]); }
       Q.tries++; K.bad(b); K.tone([200,150],.12,"sawtooth"); K.say(Q.m?["At half past, the short hand is between two numbers: it has passed "+Q.h+".","半点时，短针在两个数中间，刚走过 "+Q.h+"。"]:["The long hand is on 12: o'clock. Look where the short hand points.","长针指 12 是整点，看短针指着几。"]); }; });
   }
   function askShow(){
@@ -252,7 +285,7 @@
     if(!Q.m) c[2]=["bad2",(Q.h%12)+1,0,false];
     var bt=K.btns(K.shuffle(c).map(function(x){ return '<button type="button" class="opt" data-v="'+x[0]+'"><span class="optclk">'+clockSvg(x[1],x[2],x[3])+'</span></button>'; }).join(""),3);
     [].forEach.call(bt.querySelectorAll("button"),function(b){ b.onclick=function(){ if(K.busy) return; var v=b.getAttribute("data-v");
-      if(v==="ok"){ Q.show=true; Q.done=true; draw(); return good([tsay(Q.h,Q.m)+": "+tstr(Q.h,Q.m),tzh(Q.h,Q.m)+"："+tstr(Q.h,Q.m)]); }
+      if(v==="ok"){ Q.show=true; Q.done=true; draw(); return clockGood([tsay(Q.h,Q.m)+": "+tstr(Q.h,Q.m),tzh(Q.h,Q.m)+"："+tstr(Q.h,Q.m)]); }
       Q.tries++; K.bad(b); K.tone([200,150],.12,"sawtooth"); K.say(Q.m?["Half past: the long hand on 6, the short hand just past "+Q.h+".","半点：长针指 6，短针刚过 "+Q.h+"。"]:["O'clock: the long hand on 12, the short hand on "+Q.h+".","整点：长针指 12，短针指 "+Q.h+"。"]); }; });
   }
   // ---------- set the clock: drag the long hand (near the edge) and the short hand (near the middle) ----------
@@ -275,7 +308,7 @@
   function setDone(){
     if(K.busy||Q.ask!=="set"||Q.done) return;
     var wantM=Q.m*6, wantH=((Q.h%12)+Q.m/60)*30, mOk=((Q.ma%360)+360)%360===wantM, hOk=((Q.ha%360)+360)%360===wantH%360;
-    if(mOk&&hOk){ Q.done=true; K.hideBtns(); K.tone([523,659,784],.07); draw(); return good([tsay(Q.h,Q.m)+": "+tstr(Q.h,Q.m),tzh(Q.h,Q.m)+"："+tstr(Q.h,Q.m)]); }
+    if(mOk&&hOk){ Q.done=true; K.hideBtns(); K.tone([523,659,784],.07); draw(); return clockGood([tsay(Q.h,Q.m)+": "+tstr(Q.h,Q.m),tzh(Q.h,Q.m)+"："+tstr(Q.h,Q.m)]); }
     Q.tries++; K.tone([200,150],.12,"sawtooth"); var c=$("setclk"); if(c){ c.classList.remove("no"); void c.offsetWidth; c.classList.add("no"); }
     if(Q.tries>=3){ K.busy=true; K.hideBtns(); Q.ma=wantM; Q.ha=wantH; handsTo(); K.task('<span class="eqbig">'+K.LT([tsay(Q.h,Q.m)+": "+tstr(Q.h,Q.m),tzh(Q.h,Q.m)+"："+tstr(Q.h,Q.m)])+'</span>'); K.later(function(){ K.done(false); },1800); return; }
     if(!mOk) K.say(Q.m?["For half past, the long hand points to 6.","半点时，长针指着 6。"]:["For o'clock, the long hand points to 12.","整点时，长针指着 12。"]);
@@ -292,6 +325,134 @@
     function up(){ if(!d) return; // the long hand clicks onto the minute marks (5 minutes apart), the short hand onto the hours and the halves between them
       if(d.hand==="m") Q.ma=(Math.round(Q.ma/30)*30)%360; else Q.ha=(Math.round(Q.ha/15)*15)%360; d=null; handsTo(); K.tone([880],.03); }
     $("stage").addEventListener("pointerup",up); $("stage").addEventListener("pointercancel",up); })();
+  // ---------- the clock is right: now do it! The child's pet (or a bunny) eats, takes a bath, goes to school, plays, paints, hears a story, goes to bed ----------
+  function clockGood(eq){
+    K.hideAll(); K.task('<span class="eqbig">'+K.LT(eq)+'</span>'); K.say([["Great work!","做得好！"],["Yes!","对啦！"],["Super!","太棒了！"]][rnd(3)]); K.busy=true;
+    K.later(function(){ petScene(function(){ K.done(true,Q.tries); }); },1300);
+  }
+  var SCN={"🍳":"eat","🍎":"eat","🥪":"eat","🏫":"school","⚽":"play","🎨":"art","🛁":"bath","📚":"story","🛏️":"bed"};
+  function petScene(done){
+    var kind=window.__sceneOnly||SCN[Q.e]||"eat", st=$("stage"), old=$("pscn"); if(old) old.parentNode.removeChild(old);
+    var Wd=st.clientWidth, Ht=st.clientHeight, top=Math.max(66,Ht*.14), P=Math.round(Math.min(Wd*.36,(Ht-top)*.4,190));
+    var pet=window.MathPet?MathPet.get():null, pn=pet?pet.name:K.LT(["Bunny","小兔"]);
+    var el=document.createElement("div"); el.id="pscn"; el.className="pscn "+kind; st.appendChild(el);
+    var S={kind:kind,step:0,n:0,over:false}; Q.scene=S;
+    function node(cls,html,x,y,fs){ var d=document.createElement("div"); d.className="pp "+cls; d.innerHTML=html; d.style.left=x+"px"; d.style.top=y+"px"; if(fs) d.style.fontSize=fs+"px"; el.appendChild(d); return d; }
+    function pos(d){ return [parseFloat(d.style.left),parseFloat(d.style.top)]; }
+    function moveTo(d,x,y){ d.style.left=x+"px"; d.style.top=y+"px"; }
+    function xy(e){ var r=el.getBoundingClientRect(), z=r.width/(el.offsetWidth||r.width); return [(e.clientX-r.left)/z,(e.clientY-r.top)/z]; } // the page may be zoomed to fit a big screen
+    function near(d,p,r){ var c=pos(d); return Math.abs(c[0]-p[0])<r&&Math.abs(c[1]-p[1])<r; }
+    // the pet: drawn again for each mood
+    var me=node("ppet","",0,0); me.style.width=me.style.height=P+"px";
+    function mood(m){ me.innerHTML=pet?MathPet.pic(pet,m,P):'<div style="width:'+P+'px;height:'+P+'px;display:flex;align-items:center">'+Critters.svg("bunny")+'</div>'; S.mood=m; }
+    mood("happy");
+    function tell(t){ K.task(t,t[0],t[1]); }
+    // a finger on a thing: tap (it did not move) or drag, then let go
+    function grab(d,on){ d.style.touchAction="none"; d.style.cursor="grab";
+      d.addEventListener("pointerdown",function(e){ if(S.over||(on.ok&&!on.ok())) return; e.preventDefault(); e.stopPropagation(); var p0=xy(e), c0=pos(d), moved=0, last=[p0[0],p0[1],Date.now()], v=[0,0];
+        try{ d.setPointerCapture(e.pointerId); }catch(x){} d.classList.add("held"); if(on.down) on.down(p0);
+        function mv(ev){ var p=xy(ev), now=Date.now(), dt=Math.max(8,now-last[2]); moved=Math.max(moved,Math.abs(p[0]-p0[0])+Math.abs(p[1]-p0[1])); v=[(p[0]-last[0])/dt*1000,(p[1]-last[1])/dt*1000]; last=[p[0],p[1],now];
+          if(on.move) on.move(p,c0[0]+p[0]-p0[0],c0[1]+p[1]-p0[1]); else moveTo(d,c0[0]+p[0]-p0[0],c0[1]+p[1]-p0[1]); }
+        function up(ev){ d.removeEventListener("pointermove",mv); d.removeEventListener("pointerup",up); d.removeEventListener("pointercancel",up); d.classList.remove("held");
+          if(Date.now()-last[2]>120) v=[0,0]; on.up(moved<10,xy(ev),v,c0); }
+        d.addEventListener("pointermove",mv); d.addEventListener("pointerup",up); d.addEventListener("pointercancel",up); }); }
+    function home(d,c){ d.classList.add("slide"); moveTo(d,c[0],c[1]); K.later(function(){ d.classList.remove("slide"); },350); }
+    function sparkle(x,y,ch){ for(var i=0;i<6;i++){ var s=node("spark",ch||"✨",x+(Math.random()-.5)*P*.9,y+(Math.random()-.5)*P*.7,P*.18); s.style.animationDelay=(i*.08)+"s"; } }
+    function finish(t,m){ if(S.over) return; S.over=true; K.hideBtns(); mood(m||"love"); K.say(t); K.task('<span class="eqbig">'+K.LT(t)+'</span>'); K.tone([523,659,784,1047],.08); var c=pos(me); sparkle(c[0],c[1]-P*.2,m==="asleep"?"💤":"✨");
+      K.later(function(){ if(el.parentNode) el.parentNode.removeChild(el); done(); },2200); }
+    var gy=top+(Ht-top)*.62; // the floor (or the table)
+    // ----- eat: drag (or tap) each food to the pet -----
+    if(kind==="eat"){
+      var F={"🍳":["🥞","🍳","🥛"],"🍎":["🍎","🍪","🧃"],"🥪":["🥪","🍌","🥕"]}[Q.e]||["🍎","🍪","🧃"], meal=K.LT(Q.what);
+      moveTo(me,Wd*.72,gy-P*.38); node("table","",Wd/2,gy+P*.02).style.cssText+="width:"+Wd*.92+"px;height:"+P*.22+"px";
+      tell(["Time for "+Q.what[0]+"! Drag the food to "+pn+".","该"+Q.what[1]+"了！把吃的拖给"+pn+"。"]);
+      F.forEach(function(f,i){ var c=[Wd*(.12+i*.15),gy-P*.12], d=node("food",f,c[0],c[1],P*.3);
+        grab(d,{up:function(tap,p){ var m=pos(me);
+          if(tap||near(me,p,P*.55)){ d.classList.add("slide"); moveTo(d,m[0]-P*.05,m[1]); K.later(function(){ d.classList.add("eaten"); mood("eat"); K.tone([300,250,300],.06,"square");
+              for(var j=0;j<4;j++){ var cr=node("crumb","",m[0]+(Math.random()-.5)*P*.4,m[1]+P*.1); cr.style.setProperty("--x",(Math.random()-.5)*60+"px"); }
+              S.n++; K.later(function(){ if(S.n>=F.length) finish(["Yum! "+pn+" is full.","真好吃！"+pn+"吃饱了。"]); else mood("happy"); },700); },350); return; }
+          home(d,c); } }); });
+    }
+    // ----- bath: scrub with the sponge until there are lots of bubbles, then tap the shower to rinse -----
+    else if(kind==="bath"){
+      var tx=Wd*.55, ty=gy+P*.05; moveTo(me,tx,ty-P*.6); node("tub","",tx,ty).style.cssText+="width:"+P*1.6+"px;height:"+P*.55+"px";
+      var sp=node("sponge","🧽",Wd*.14,top+P*.6,P*.34), sp0=pos(sp), bubs=[], need=12, trav=0, lastP=null;
+      tell(["Bath time! Scrub "+pn+" with the sponge.","洗澡啦！用海绵给"+pn+"擦一擦。"]);
+      grab(sp,{ok:function(){ return S.step===0; },move:function(p,x,y){ moveTo(sp,x,y); var m=pos(me);
+          if(Math.abs(x-m[0])<P*.5&&Math.abs(y-m[1])<P*.5){ if(lastP) trav+=Math.abs(x-lastP[0])+Math.abs(y-lastP[1]); lastP=[x,y];
+            if(trav>P*.22&&bubs.length<need+6){ trav=0; var b=node("bub2","",x+(Math.random()-.5)*P*.3,y+(Math.random()-.5)*P*.3); var r=P*(.1+Math.random()*.08); b.style.width=b.style.height=r+"px"; bubs.push(b); K.tone([900+bubs.length*40],.03);
+              if(bubs.length===need){ S.step=1; home(sp,sp0); shower(); } } } else lastP=null; },
+        up:function(){ if(S.step===0) home(sp,sp0); } });
+      function shower(){ var sh=node("shower","🚿",tx+P*.55,top+P*.35,P*.5); sh.classList.add("wiggle"); tell(["So many bubbles! Tap the shower to rinse.","好多泡泡！点花洒冲一冲。"]); K.say(["Rinse time!","冲水啦！"]);
+        sh.addEventListener("pointerdown",function(e){ e.preventDefault(); if(S.step!==1) return; S.step=2; sh.classList.remove("wiggle"); var c=pos(sh), m=pos(me);
+          for(var i=0;i<14;i++){ var w=node("drop","💧",c[0]-P*.5+Math.random()*P*.7,c[1]+P*.2,P*.14); w.style.setProperty("--fall",(m[1]-c[1]+P*.2)+"px"); w.style.animationDelay=(i*.07)+"s"; }
+          K.tone([500,450,400,350],.12,"sine"); bubs.forEach(function(b,i){ K.later(function(){ b.classList.add("popb"); K.tone([1200],.02); },300+i*70); });
+          K.later(function(){ finish(["All clean! "+pn+" smells nice.","洗干净啦！"+pn+"香喷喷的。"]); },400+bubs.length*70); }); }
+    }
+    // ----- school: put the backpack on, then walk the pet to school -----
+    else if(kind==="school"){
+      var sc=node("schoolh","🏫",Wd*.82,gy-P*.45,P*.95); moveTo(me,Wd*.2,gy-P*.4); var bp=node("bag","🎒",Wd*.5,gy+P*.25,P*.32), bp0=pos(bp);
+      tell(["Time for school! Put the backpack on "+pn+".","该上学了！给"+pn+"背上书包。"]);
+      grab(bp,{ok:function(){ return S.step===0; },up:function(tap,p){ if(tap||near(me,p,P*.55)){ S.step=1; bp.classList.add("on"); bp.style.pointerEvents="none"; follow(); K.tone([660,880],.06);
+          tell(["Now drag "+pn+" to school!","现在把"+pn+"拖到学校去！"]); K.say(["Off to school!","上学去！"]); return; } home(bp,bp0); } });
+      function follow(){ var m=pos(me); moveTo(bp,m[0]-P*.38,m[1]+P*.05); }
+      grab(me,{ok:function(){ return S.step===1; },move:function(p,x,y){ moveTo(me,Math.max(P*.4,Math.min(Wd-P*.3,x)),gy-P*.4+Math.min(0,y-(gy-P*.4))*.3); follow(); },
+        up:function(tap,p){ var m=pos(me); if(Math.abs(m[0]-pos(sc)[0])<P*.6){ S.step=2; me.classList.add("slide"); bp.classList.add("slide"); moveTo(me,pos(sc)[0],gy-P*.4); follow(); K.tone([880,1175,880,1175],.15,"sine"); K.later(function(){ finish(["Ding! "+pn+" is at school.","叮！"+pn+"到学校了。"],"excited"); },600); } else if(tap) K.say(["Drag "+pn+" to the school!","把"+pn+"拖到学校！"]); } });
+    }
+    // ----- play: flick the ball; the pet kicks it back. 3 kicks -----
+    else if(kind==="play"){
+      var R=P*.17, floor=gy+P*.1, ball=node("ball","⚽",Wd*.18,floor-R,R*2.1), b={x:Wd*.18,y:floor-R,vx:0,vy:0,fly:false}, mx=Wd*.78; moveTo(me,mx,floor-P*.45); node("grass","",Wd/2,floor+P*.2).style.cssText+="width:"+Wd+"px;height:"+P*.4+"px";
+      tell(["Play time! Flick the ball to "+pn+".","玩的时间到！把球甩给"+pn+"。"]); S.ball=b;
+      grab(ball,{down:function(){ b.fly=false; },move:function(p,x,y){ b.x=Math.max(R,Math.min(mx-P*.4,x)); b.y=Math.min(floor-R,y); moveTo(ball,b.x,b.y); },
+        up:function(tap,p,v){ b.vx=tap?650:Math.max(-900,Math.min(1400,v[0])); b.vy=tap?-650:Math.max(-1300,Math.min(600,v[1])); if(tap||Math.abs(b.vx)+Math.abs(b.vy)>60){ b.fly=true; K.tone([300],.05,"square"); } } });
+      var t0=0; (function step(t){ if(!el.parentNode) return; var dt=t0?Math.min(.033,(t-t0)/1000):0; t0=t;
+        if(b.fly&&!S.over){ b.vy+=1800*dt; b.x+=b.vx*dt; b.y+=b.vy*dt;
+          if(b.y>floor-R){ b.y=floor-R; b.vy=-b.vy*.55; b.vx*=.82; if(Math.abs(b.vy)<60){ b.vy=0; } }
+          if(b.x<R){ b.x=R; b.vx=-b.vx*.6; } if(b.x>Wd-R){ b.x=Wd-R; b.vx=-b.vx*.6; }
+          if(b.vx>0&&Math.abs(b.x-mx)<P*.48&&b.y>floor-P*1.3){ S.n++; mood("excited"); K.tone([440,660],.06,"square"); b.vx=-(380+Math.random()*120); b.vy=-620; b.x=mx-P*.48;
+            if(S.n>=3) K.later(function(){ finish(["What a game! "+pn+" had fun.","玩得真开心！"+pn+"好高兴。"],"excited"); },900); else K.later(function(){ if(!S.over) mood("happy"); },600); }
+          if(b.vy===0&&Math.abs(b.vx)<25){ b.fly=false; b.vx=0; }
+          moveTo(ball,b.x,b.y); ball.style.transform="translate(-50%,-50%) rotate("+(b.x*2)+"deg)"; }
+        requestAnimationFrame(step); })(0);
+    }
+    // ----- art: paint on the easel with a finger and the colours, then Done -----
+    else if(kind==="art"){
+      var cw=Math.min(Wd*.62,(Ht-top)*.7,340), ch=cw*.72, cx=Wd*.4, cy=top+(Ht-top)*.42; moveTo(me,Math.min(Wd-P*.35,cx+cw/2+P*.38),cy+ch*.2);
+      var ez=node("easel",'<canvas width="'+Math.round(cw*2)+'" height="'+Math.round(ch*2)+'"></canvas>',cx,cy); ez.style.width=cw+"px"; ez.style.height=ch+"px";
+      var cv=ez.querySelector("canvas"), g=cv.getContext("2d"), col="#e0533f", ink=0, drawing=null; g.lineCap="round"; g.lineJoin="round"; g.lineWidth=cw*.045;
+      var cols=["#e0533f","#ffb020","#2fb36b","#4a8cff","#9b5cff"], pal=node("palette",cols.map(function(c,i){ return '<button type="button" data-c="'+c+'" style="background:'+c+'"'+(i?'':' class="on"')+'></button>'; }).join(""),cx,cy+ch/2+P*.32);
+      [].forEach.call(pal.querySelectorAll("button"),function(bn){ bn.addEventListener("pointerdown",function(e){ e.preventDefault(); col=bn.getAttribute("data-c"); [].forEach.call(pal.querySelectorAll("button"),function(x){ x.classList.toggle("on",x===bn); }); K.tone([700],.03); }); });
+      tell(["Art time! Paint a picture for "+pn+" with your finger.","画画时间！用手指给"+pn+"画一幅画。"]);
+      function cp(e){ var r=cv.getBoundingClientRect(); return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]; }
+      cv.style.touchAction="none";
+      cv.addEventListener("pointerdown",function(e){ if(S.over) return; e.preventDefault(); drawing=cp(e); try{ cv.setPointerCapture(e.pointerId); }catch(x){} g.strokeStyle=col; g.beginPath(); g.arc(drawing[0],drawing[1],g.lineWidth/2,0,7); g.fillStyle=col; g.fill(); });
+      cv.addEventListener("pointermove",function(e){ if(!drawing||S.over) return; var p=cp(e); g.strokeStyle=col; g.beginPath(); g.moveTo(drawing[0],drawing[1]); g.lineTo(p[0],p[1]); g.stroke(); ink+=Math.abs(p[0]-drawing[0])+Math.abs(p[1]-drawing[1]); drawing=p; S.ink=ink/cv.width;
+        if(S.ink>2.2&&S.step===0){ S.step=1; K.btns('<span></span><button type="button" class="main" id="artok">'+K.LT(["🖼️ Done","🖼️ 画好了"])+'</button><span></span>',3); $("artok").onclick=function(){ ez.classList.add("framed"); finish(["What a picture! "+pn+" loves it.","画得真好！"+pn+"好喜欢。"]); }; } });
+      function stop(){ drawing=null; } cv.addEventListener("pointerup",stop); cv.addEventListener("pointercancel",stop);
+    }
+    // ----- story: turn 3 pages; the pet gets sleepy -----
+    else if(kind==="story"){
+      var bw=Math.min(Wd*.7,(Ht-top)*.9,420), bh=bw*.6, bx=Wd*.42, by=top+(Ht-top)*.42; moveTo(me,Math.min(Wd-P*.35,bx+bw/2+P*.3),by+bh*.45);
+      var PG=[["🐻","🌲","A bear walks in the woods.","小熊在森林里散步。"],["🌙","⭐","The moon comes up.","月亮升起来了。"],["🏠","🛏️","The bear goes home to bed.","小熊回家睡觉了。"]];
+      var bk=node("book","",bx,by); bk.style.width=bw+"px"; bk.style.height=bh+"px";
+      function page(){ var p=PG[S.n]; bk.innerHTML='<div class="pg l"><span style="font-size:'+bh*.4+'px">'+p[0]+'</span></div><div class="pg r"><span style="font-size:'+bh*.4+'px">'+p[1]+'</span><i>➜</i></div>'; K.say([p[2],p[3]]); }
+      page(); tell(["Story time! Tap the page to turn it.","讲故事啦！点书页翻到下一页。"]);
+      bk.addEventListener("pointerdown",function(e){ e.preventDefault(); if(S.over||S.turning) return; S.turning=true; var f=document.createElement("div"); f.className="flip"; bk.appendChild(f); K.tone([400,600],.05,"sine");
+        K.later(function(){ S.turning=false; S.n++; if(S.n>=PG.length){ bk.innerHTML='<div class="pg l"><span style="font-size:'+bh*.22+'px">'+K.LT(["The End","完"])+'</span></div><div class="pg r"></div>'; finish(["The end. "+pn+" is getting sleepy.","讲完了。"+pn+"困了。"],"sleepy"); } else { page(); if(S.n===PG.length-1) mood("sleepy"); } },450); });
+    }
+    // ----- bed: pull the blanket up, then tap the lamp off -----
+    else if(kind==="bed"){
+      var bx2=Wd*.45, bed=node("bed","",bx2,gy+P*.05); bed.style.width=P*1.9+"px"; bed.style.height=P*.5+"px"; moveTo(me,bx2,gy-P*.3);
+      var bl=node("blanket","",bx2,0), lo=gy+P*.18, hi=gy-P*.28; bl.style.width=P*1.6+"px"; function blTo(y){ S.bt=y; bl.style.top=y+"px"; bl.style.height=(lo+P*.12-y)+"px"; } blTo(lo); bl.style.transform="translate(-50%,0)";
+      var lamp=node("lamp","💡",Math.min(Wd-P*.3,bx2+P*1.25),gy-P*.25,P*.4), win=node("win","🌙",Wd*.18,top+P*.45,P*.4);
+      tell(["Bedtime! Pull the blanket up over "+pn+".","该睡觉了！把被子拉上来给"+pn+"盖好。"]);
+      grab(bl,{ok:function(){ return S.step===0; },move:function(p,x,y){ blTo(Math.max(hi,Math.min(lo,y))); },
+        up:function(){ if(S.bt<=hi+P*.15){ S.step=1; bl.classList.add("slide"); blTo(hi); mood("sleepy"); K.tone([500,400],.08,"sine"); lamp.classList.add("wiggle"); tell(["Now tap the lamp to turn off the light.","现在点台灯，把灯关掉。"]); } else { bl.classList.add("slide"); blTo(lo); K.later(function(){ bl.classList.remove("slide"); },350); } } });
+      lamp.addEventListener("pointerdown",function(e){ e.preventDefault(); if(S.step!==1) return; S.step=2; lamp.classList.remove("wiggle"); el.classList.add("dark"); K.tone([300],.06,"square");
+        for(var i=0;i<7;i++) node("star","⭐",Wd*(.05+Math.random()*.9),top+Math.random()*P*.9,P*.12);
+        K.later(function(){ finish(["Good night, "+pn+"!",pn+"，晚安！"],"asleep"); },500); });
+    }
+  }
   function good(eq){ K.hideAll(); K.task('<span class="eqbig">'+K.LT(eq)+'</span>'); K.say([["Great work!","做得好！"],["Yes!","对啦！"],["Super!","太棒了！"]][rnd(3)]); K.done(true,Q.tries); }
   window.__shapes={setDone:function(){ setDone(); },q:function(){ return Q; },K:K,need:function(){ return Q&&Q.k==="build"&&Q.at<PICS[Q.pic].length?PICS[Q.pic][Q.at][0]:null; }};
   K.start();
