@@ -134,15 +134,19 @@
     K.talking = function () { return talking; };
     K.hush = function () { sayGen++; talking = false; try { if (aud) aud.pause(); } catch (e) {} try { if (root.speechSynthesis) root.speechSynthesis.cancel(); } catch (e) {} };
     // K.speak(en, cn, true) waits until the voice has finished what it is saying (a story told while something moves) instead of cutting it off
+    // cfg.read "button" (the Grade 1 games: the children read): nothing is said by itself; the speaker button on the task reads it
+    // with the device's voice when a child asks for it (even with the bell off: the child asked)
+    var asked = false;
     K.speak = function (en, cn, wait) {
+      if (cfg.read === "button" && !asked) { if (en || cn) said = { en: en || "", cn: cn || "" }; return; }
       if (wait && talking) { var g0 = sayGen, waited = 0; (function later() { if (sayGen !== g0) return; if (talking && waited < 9000) { waited += 120; setTimeout(later, 120); return; } K.speak(en, cn); })(); return; }
-      if (en || cn) said = { en: en || "", cn: cn || "" }; if (!S.sound || !said) return; K.hush(); var gen = sayGen, w = said;
+      if (en || cn) said = { en: en || "", cn: cn || "" }; if ((!S.sound && !asked) || !said) return; K.hush(); var gen = sayGen, w = said;
       talking = true; var end = function () { if (gen === sayGen) talking = false; };
       if (cfg.lang) { if (LANG === "zh") sayOne("zh", w.cn || w.en, gen, end); else sayOne("en", w.en, gen, end); return; }
       sayOne("en", w.en, gen, function () { if (w.cn) setTimeout(function () { sayOne("zh", w.cn, gen, end); }, 250); else end(); }); };
     // show a [English, Chinese] pair in the bubble and say it
     K.tell = function (pr) { K.say(pr); K.speak(pr[0], pr[1]); };
-    K.task = function (h, en, cn, wait) { h = LT(h); if (en) { h = '<button type="button" class="spk" aria-label="Say it again">🔊</button>' + h; } $("task").innerHTML = h; if (en) { var b = $("task").querySelector(".spk"); var w = { en: en, cn: cn || "" }; b.onclick = function () { K.speak(w.en, w.cn); }; K.speak(en, cn, wait); } };
+    K.task = function (h, en, cn, wait) { h = LT(h); if (en) { h = '<button type="button" class="spk" aria-label="Say it again">🔊</button>' + h; } $("task").innerHTML = h; if (en) { var b = $("task").querySelector(".spk"); var w = { en: en, cn: cn || "" }; b.onclick = function () { asked = true; K.speak(w.en, w.cn); asked = false; }; K.speak(en, cn, wait); } };
     // every sentence a game can say, for voice_games.py: games add theirs with K.phrases(fn) (fn returns [[en, cn], ...])
     var phraseFns = [];
     K.phrases = function (fn) { phraseFns.push(fn); };

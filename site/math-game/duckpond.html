@@ -3,35 +3,20 @@
 <title>Duck Pond</title>
 <meta name="theme-color" content="#2fa6c9">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<meta name="description" content="Duck Pond: bring ducks into the pond, make them fly away, and sort ducks, frogs and fish into baskets that make a picture graph. Grade 1 adding and subtracting within 10, and data.">
+<meta name="description" content="Duck Pond: bring ducks into the pond, make them fly away, shake apples off the tree, hop the frog along the lily pads, and sort ducks, frogs and fish into a picture graph. Grade 1 adding and subtracting within 10, and data.">
 <link href="/fonts/fonts.css" rel="stylesheet">
 <style>
-:root{--ink:#21384a;--muted:#5f7888;--bg:#e8f7fb}
-*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font-family:Nunito,ui-rounded,"Trebuchet MS",Arial,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-.wrap{max-width:560px;margin:0 auto;padding:10px 12px 20px;position:relative}
-.top{display:flex;align-items:center;gap:8px;justify-content:space-between}
-.tbtn{background:#fff;border:1px solid #cfe9f1;border-radius:13px;padding:8px 12px;color:var(--ink);text-decoration:none;font:inherit;font-weight:900;cursor:pointer}
-.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.hud div{background:#fff;border-radius:14px;text-align:center;padding:4px;box-shadow:0 3px 0 #cfe9f1}
-.hud small{display:block;font-weight:800;color:var(--muted);font-size:.7rem}.hud b{font-family:Fredoka,sans-serif;font-size:1.35rem}
-/* the scene: sky, grass, the pond, the bank where ducks wait */
-.stage{position:relative;height:max(380px,calc(100vh - 400px));border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#bfe8ff 0 16%,#9fdc86 16%,#86cf6c);touch-action:none}
-.cloud{position:absolute;top:2%;font-size:1.6rem;opacity:.9;animation:drift 30s linear infinite}@keyframes drift{from{transform:translateX(-60px)}to{transform:translateX(110vw)}}
-.pond{position:absolute;left:5%;right:5%;top:20%;bottom:26%;border-radius:50%/40%;background:radial-gradient(ellipse at 50% 40%,#7fd6f0,#3aa9d6 70%,#2f8fc0);box-shadow:inset 0 -8px 0 rgba(0,0,0,.08),0 0 0 6px #7fbf5e}
+/* the pond, the bank where the ducks wait */
+.pond{position:absolute;z-index:1;border-radius:50%/40%;background:radial-gradient(ellipse at 50% 40%,#7fd6f0,#3aa9d6 70%,#2f8fc0);box-shadow:inset 0 -8px 0 rgba(0,0,0,.08),0 0 0 6px #7fbf5e}
 .pond:before{content:"";position:absolute;left:12%;top:18%;width:22%;height:8%;border-radius:50%;background:rgba(255,255,255,.35);animation:shine 3s ease-in-out infinite}@keyframes shine{50%{transform:translateX(20px);opacity:.6}}
 .pond.drop{box-shadow:inset 0 -8px 0 rgba(0,0,0,.08),0 0 0 8px #ffe36e}
-.bank{position:absolute;left:4%;right:4%;bottom:3%;height:20%}
-.decor{position:absolute;font-size:1.5rem;line-height:1;pointer-events:none;z-index:1}
-.helper{position:absolute;left:8px;top:6px;display:flex;align-items:flex-start;gap:5px;z-index:6;max-width:72%}
-.pet{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;font-size:2rem}.pet.cheer{animation:bob .5s 2}@keyframes bob{50%{transform:translateY(-8px)}}
-.bub{background:#fff;border-radius:12px;padding:4px 8px;font-weight:900;font-size:.76rem;line-height:1.2;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.cloud{position:absolute;top:2%;font-size:1.6rem;opacity:.9;animation:drift 30s linear infinite;pointer-events:none}@keyframes drift{from{transform:translateX(-60px)}to{transform:translateX(110vw)}}
 /* the animals */
 .an{position:absolute;width:var(--s,54px);margin-left:calc(var(--s,54px) / -2);margin-top:calc(var(--s,54px) / -2);line-height:0;z-index:3;transition:left .45s ease,top .45s ease,transform .3s,opacity .4s;cursor:pointer;touch-action:none}
 .an svg{width:100%;height:auto;display:block;overflow:visible}
 .an.swim svg{animation:swim 2.4s ease-in-out infinite}@keyframes swim{50%{transform:translateY(-3px) rotate(-3deg)}}
 .an.wait svg{animation:wait 1.2s ease-in-out infinite}@keyframes wait{50%{transform:translateY(-4px)}}
 .an.drag{transition:none;z-index:9;transform:scale(1.15)}
-.an.fly{z-index:9;transition:left 1s ease-in,top 1s ease-in,opacity 1s;pointer-events:none}
-/* a grown-up duck takes off: a hop and a splash, the wings beat, it flies up and away in an arc (it is not faded out: it leaves the sky) */
 .an.flying{z-index:9;pointer-events:none;transition:none;animation:takeoff 2.3s cubic-bezier(.45,.05,.7,.4) forwards}
 .an.flying svg{transform:rotate(-14deg);animation:none}
 @keyframes takeoff{0%{transform:translate(0,0)}10%{transform:translate(2px,8px)}22%{transform:translate(10px,-14px)}100%{transform:translate(var(--dx),var(--dy)) scale(.5)}}
@@ -39,94 +24,70 @@
 .an.flying .fw.far{animation-delay:-.05s}.an.flying .wg{display:none}
 @keyframes beat{from{transform:scaleY(1)}to{transform:scaleY(-.55)}}
 .drop{position:absolute;width:6px;height:6px;border-radius:50%;background:#e6f7ff;z-index:8;pointer-events:none;animation:drop .6s ease-out forwards}@keyframes drop{to{transform:translate(var(--x),var(--y));opacity:0}}
-.an .num{position:absolute;left:50%;top:-6px;transform:translate(-50%,-100%);background:#fff;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-family:Fredoka,sans-serif;font-weight:700;font-size:1rem;line-height:1;box-shadow:0 2px 0 rgba(0,0,0,.15);animation:pop .3s}
+.num{position:absolute;left:50%;top:-6px;transform:translate(-50%,-100%);background:#fff;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-family:Fredoka,sans-serif;font-weight:700;font-size:1rem;line-height:1;box-shadow:0 2px 0 rgba(0,0,0,.15);animation:pop .3s;z-index:9}
 @keyframes pop{from{transform:translate(-50%,-100%) scale(0)}}
 .an.no{animation:no .4s}@keyframes no{25%{margin-left:calc(var(--s,54px) / -2 - 6px)}75%{margin-left:calc(var(--s,54px) / -2 + 6px)}}
 .ripple{position:absolute;width:20px;height:8px;margin:-4px 0 0 -10px;border:3px solid rgba(255,255,255,.8);border-radius:50%;z-index:2;pointer-events:none;animation:rip .7s ease-out forwards}@keyframes rip{to{transform:scale(4);opacity:0}}
 .feather{position:absolute;font-size:1rem;z-index:8;pointer-events:none;animation:fall 1s ease-in forwards}@keyframes fall{to{transform:translate(var(--x),40px) rotate(90deg);opacity:0}}
 /* sorting baskets: each one is a column of a picture graph */
-.baskets{position:absolute;left:4%;right:4%;top:20%;bottom:26%;display:flex;gap:8px;z-index:2}
+.baskets{position:absolute;display:flex;gap:8px;z-index:2}
 .bk{flex:1;background:rgba(255,255,255,.75);border:3px solid #c98a4b;border-radius:14px;display:flex;flex-direction:column;position:relative;overflow:hidden}
 .bk .stack{flex:1;display:flex;flex-direction:column-reverse;align-items:center;gap:2px;padding:4px 2px 2px}
 .bk .foot{flex:none;display:flex;align-items:center;justify-content:center;gap:4px;background:#f3dcbc;border-top:3px solid #c98a4b;padding:3px 2px}
-.bk.glow{box-shadow:0 0 0 5px #ffe36e}.bk .lab{font-family:Fredoka,sans-serif;font-size:.8rem;font-weight:700;color:#7a5230;line-height:1}
+.bk.glow{box-shadow:0 0 0 5px #ffe36e}.bk .lab{font-family:Fredoka,sans-serif;font-size:.9rem;font-weight:700;color:#7a5230;line-height:1}
 .bk .ic{width:var(--g,30px);line-height:0}.bk .ic svg{width:100%;height:auto}.bk .ic.new{animation:land .4s cubic-bezier(.3,1.6,.6,1)}@keyframes land{from{transform:translateY(-30px) scale(.5)}}
-.bk .head{width:34px;line-height:0}.wrap.fitted .bk .head{width:44px}.wrap.fitted .bk .lab{font-size:1rem}
-/* the bottom: the question, the number buttons */
-.task{background:#fff;border-radius:18px;padding:9px 12px;margin-top:8px;text-align:center;font-weight:900;font-size:1.12rem;box-shadow:0 3px 0 #cfe9f1}
-.task .cn{display:block;font-size:.82rem;color:var(--muted);font-weight:800;margin-top:2px}.task b{font-family:Fredoka,sans-serif;font-size:1.35em;color:#1f8ab8}
-.eq{font-family:Fredoka,sans-serif;font-size:1.8rem;color:#2f9e5b}
-.nums{display:none;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
-.nums button{border:0;border-radius:14px;background:#fff;font-family:Fredoka,sans-serif;font-weight:700;font-size:1.7rem;padding:8px 0;box-shadow:0 4px 0 #cfe9f1;cursor:pointer;color:var(--ink)}
-.nums button.bad{background:#ffd6d0;animation:shake .4s}
-.picks{display:none;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.picks button{border:0;border-radius:14px;background:#fff;padding:6px;box-shadow:0 4px 0 #cfe9f1;cursor:pointer;line-height:0}.picks button svg{width:52px;height:auto}.picks button.bad{background:#ffd6d0;animation:shake .4s}
-.go2{display:none;width:100%;margin-top:8px;border:0;border-radius:16px;background:#f5b301;color:#3b2a00;font:inherit;font-weight:900;font-size:1.15rem;padding:11px;box-shadow:0 5px 0 #b88a00;cursor:pointer}
-@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.bk .head{width:40px;line-height:0}
+.btns button svg{width:52px;height:auto;vertical-align:middle}
+/* the apple tree */
+.tree{position:absolute;z-index:2;transform-origin:50% 100%;transition:transform .25s cubic-bezier(.3,1.6,.6,1);cursor:grab;touch-action:none}
+.tree.held{transition:none}
+.tree .trunk{position:absolute;left:43%;width:14%;bottom:0;height:42%;background:linear-gradient(90deg,#8a5a2b,#a8733d 50%,#8a5a2b);border:3px solid #5e3a17;border-radius:8px 8px 4px 4px}
+.tree .crown{position:absolute;left:0;top:0;width:100%;height:72%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#7fd06a,#4aa64a 60%,#3a8e3c);border:4px solid #2f6b33}
+.apple{position:absolute;z-index:4;line-height:0;pointer-events:none}.apple svg{width:100%;height:100%;display:block}
+.apple .num{top:-2px}
+/* lily pads in a row: a number line from 0 to 10 */
+.pad{position:absolute;z-index:2;border-radius:50%;background:radial-gradient(circle at 40% 35%,#8fdc74,#4fae4a);border:3px solid #2f7a33;display:flex;align-items:center;justify-content:center;font-family:Fredoka,sans-serif;font-weight:700;color:#fff;text-shadow:0 1px 0 #2f6b33;pointer-events:none}
+.pad.start{box-shadow:0 0 0 4px #ffe36e}
+.hopn{position:absolute;z-index:6;transform:translate(-50%,-50%);background:#fff;border-radius:12px;padding:0 7px;font:700 .95rem Fredoka,sans-serif;color:#1f8ab8;box-shadow:0 2px 0 rgba(0,0,0,.15);pointer-events:none;animation:popn .3s}@keyframes popn{from{transform:translate(-50%,-50%) scale(0)}}
+.frog{position:absolute;z-index:5;cursor:pointer;touch-action:none;transition:left .5s ease-in-out,top .5s ease-in-out}
+.frog .jump{display:block;width:100%;height:100%}.frog.hop .jump{animation:jump .5s ease-in-out}@keyframes jump{50%{transform:translateY(-70%) scale(1.08)}}
+.frog svg{width:100%;height:100%;display:block;overflow:visible}
 .hand{position:absolute;font-size:2.2rem;z-index:9;pointer-events:none;transition:left 1s ease-in-out,top 1s ease-in-out}
-.float{position:absolute;font-family:Fredoka,sans-serif;font-weight:700;font-size:1.5rem;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);pointer-events:none;animation:up 1.1s forwards;z-index:9}@keyframes up{to{transform:translateY(-50px);opacity:0}}
-.over{position:absolute;inset:0;background:rgba(20,60,80,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:16px;z-index:10}
-.over h2{font-family:Fredoka,sans-serif;margin:0 0 6px;font-size:1.9rem}.over p{margin:4px 0;font-weight:800}
-.go{border:0;border-radius:999px;padding:13px 28px;font:inherit;font-weight:900;font-size:1.15rem;background:#f5b301;color:#3b2a00;box-shadow:0 5px 0 #b88a00;cursor:pointer;margin-top:12px}
-.how{background:#fff;color:var(--ink);border-radius:16px;padding:10px 12px;font-weight:800;font-size:.92rem;text-align:left;margin-top:8px;max-width:400px}.how div{margin:4px 0}
-.shop{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-width:380px;margin-top:10px}
-.shop button{border:0;border-radius:14px;background:#fff;padding:6px 2px;font:inherit;font-weight:900;font-size:.75rem;color:var(--ink);cursor:pointer}.shop button i{display:block;font-style:normal;font-size:1.8rem}
-.shop button.own{background:#d6f5e6}.shop button:disabled{opacity:.45;cursor:default}
-canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
-.wrap.fitted{max-width:none;display:flex;flex-direction:column;overflow:hidden}
-.wrap.fitted .stage{flex:1;height:auto;min-height:320px}
-.wrap.fitted .pet{width:60px;height:60px}.wrap.fitted .bub{font-size:.95rem}.wrap.fitted .decor{font-size:2rem}
-@media(min-width:900px){.wrap.fitted .top,.wrap.fitted .hud,.wrap.fitted .bottom{width:100%;max-width:820px;margin-left:auto;margin-right:auto}.wrap.fitted .nums{grid-template-columns:repeat(11,1fr)}}
 </style>
 </head><body>
-<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261220a"></script>
-<div class="wrap" id="wrap">
-  <div class="top"><a class="tbtn" href="../index.html" id="home">← Home</a><b style="font-family:Fredoka,sans-serif;font-size:1.25rem">🦆 Duck Pond</b><span><button class="tbtn" type="button" id="helpBtn" aria-label="How to play">?</button> <button class="tbtn" type="button" id="soundBtn">🔔</button></span></div>
-  <div class="hud"><div><small>Stars 星星</small><b id="score">0/6</b></div><div><small>Level 关</small><b id="day">1</b></div><div><small>Coins 金币</small><b id="coins">0</b></div></div>
-  <div class="stage" id="stage">
-    <span class="cloud" style="animation-delay:-6s">☁️</span><span class="cloud" style="animation-delay:-19s;top:6%;font-size:1.2rem">☁️</span>
-    <div id="decor"></div>
-    <div class="pond" id="pond"></div>
-    <div class="bank" id="bank"></div>
-    <div id="sortArea"></div>
-    <div id="ans"></div>
-    <div class="helper"><div class="pet" id="pet"></div><div class="bub" id="bub">Quack quack! 嘎嘎！</div></div>
-  </div>
-  <div class="bottom">
-    <div class="task" id="task"></div>
-    <div class="nums" id="nums"></div>
-    <div class="picks" id="picks"></div>
-    <button type="button" class="go2" id="go2">✓ Done! 好了</button>
-  </div>
-</div>
-<canvas id="fx"></canvas>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261220a"></script><script src="g1kit.js?v=20261202a"></script>
 <script>
 (function(){
   "use strict";
   // Duck Pond (Grade 1, Unit 1: adding and subtracting within 10, and data). 6 stars a level; 5 opens the next; any level opened can be played again.
+  // One language at a time (chosen on the start screen); the children read the questions, and the speaker button reads one aloud.
   //   add      "3 ducks swim. 2 more come!" - drag (or tap) the waiting ducks into the pond (a splash), then: how many now?
-  //   sub      "5 ducks. 2 fly away!" - tap 2 ducks: they flap and fly off; then: how many are left?
-  //   want     "We want 7 ducks in the pond!" - bring them in (tap one in the pond to send it back), then: how many did you bring?
-  //   sort     ducks, frogs and fish on the bank: drag each into its basket; the baskets fill up like a picture graph; then questions
+  //   fly      "5 ducks swim. 2 fly away!" - tap 2 ducks: they flap and fly off; then: how many are left?
+  //   want     "We want 7 ducks in the pond!" - bring them in (tap a new one in the pond to send it back), then: how many did you bring?
+  //   apples   the apple tree (Ten Red Apples): drag the tree from side to side (or tap it) to shake it; an apple falls at each shake,
+  //            bounces and rolls in the grass; when the number asked has fallen: how many are still on the tree?
+  //   hop      lily pads make a number line from 0 to 10; tap the frog to hop it one pad on (or back); hop the number asked,
+  //            tap Done, then finish the number sentence (4 + 3 = ?)
+  //   graph    ducks, frogs and fish on the bank: drag each into its basket; the baskets fill up like a picture graph; then questions
   //            (how many frogs? which has the most? how many more fish than frogs? how many ducks and frogs in all?)
-  //   level 1 add (sums to 5 first, then 10), level 2 take away, level 3 add, take away and "we want", level 4 sorting, level 5 everything
-  // A wrong answer: "count them one by one". Two: numbers pop up on each animal, one by one, and the answer is said.
+  //   level 1 add and hop on (sums to 5 first, then 10), level 2 fly, apples and hop back, level 3 add, fly, want, apples, hop,
+  //   level 4 the picture graph, level 5 everything (never the same part twice running)
+  // A wrong answer: "count them one by one". Two: numbers pop up one by one, and the answer is shown.
   var $=function(id){ return document.getElementById(id); };
-  var STORE="duckPond.v1", S={day:1,coins:0,deco:{},tut:0,sound:true};
-  try{ var s0=JSON.parse(localStorage.getItem(STORE)); if(s0) for(var k in s0) S[k]=s0[k]; }catch(e){}
-  function save(){ try{ localStorage.setItem(STORE,JSON.stringify(S)); }catch(e){} }
-  var L=S.day, D=null, Q=null, busy=false, GOAL=6;
-  function rnd(n){ return Math.floor(Math.random()*n); }
-  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=rnd(i+1), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
-  var actx=null;
-  function tone(fs,len,type){ if(!S.sound) return; try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); fs.forEach(function(f,i){ var t=actx.currentTime+i*len*.7, o=actx.createOscillator(), g=actx.createGain(); o.type=type||"triangle"; o.frequency.value=f; g.gain.setValueAtTime(.13,t); g.gain.exponentialRampToValueAtTime(.001,t+len); o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+len+.02); }); }catch(e){} }
-  function quack(){ tone([520,440],.07,"square"); }
-  $("soundBtn").onclick=function(){ S.sound=!S.sound; $("soundBtn").textContent=S.sound?"🔔":"🔕"; save(); };
-  $("soundBtn").textContent=S.sound?"🔔":"🔕";
-  try{ if(window.self!==window.top) $("home").style.visibility="hidden"; }catch(e){}
-  var pet=window.MathPet?MathPet.get():null;
-  $("pet").innerHTML=pet?MathPet.pic(pet,"happy",60):"🐣";
-  function say(t){ $("bub").innerHTML=t; var p=$("pet"); p.classList.remove("cheer"); void p.offsetWidth; p.classList.add("cheer"); }
-  function Z(){ return parseFloat($("wrap").style.zoom)||1; }
+  var Q=null, W=0, H=0, G={}, A=[], drag=null, raf=0, lastKind="";
+  var ZH=["零","一","两","三","四","五","六","七","八","九","十"];
+  var K=G1Kit({
+    id:"duck-pond", store:"duckPond.v1", title:["🦆 Duck Pond","🦆 小鸭池塘"], name:"Duck Pond", sub:["Adding, Subtracting &amp; Data","加减法和数据"], lang:true, read:"button",
+    score:["Stars","星星"], goal:6, need:5, pause:2200,
+    colors:{bg:"#e8f7fb",line:"#cfe9f1",accent:"#1f8ab8",stage:"linear-gradient(180deg,#bfe8ff 0 16%,#9fdc86 16%,#86cf6c)"},
+    how:['<div>🦆 Drag (or tap) ducks into the pond, then count them.</div><div>🪶 Tap ducks to make them fly away. How many are left?</div><div>🍎 Shake the apple tree! How many apples are still on the tree?</div><div>🐸 Tap the frog to hop along the lily pads.</div><div>🧺 Sort ducks, frogs and fish into baskets, then answer.</div><div>🔊 Can\'t read a question? Tap the speaker.</div>',
+         '<div>🦆 把小鸭拖进池塘（或点一下），再数一数。</div><div>🪶 点鸭子让它飞走，还剩几只？</div><div>🍎 摇一摇苹果树！树上还剩几个苹果？</div><div>🐸 点青蛙，让它在荷叶上跳。</div><div>🧺 把鸭子、青蛙、小鱼放进篮子，再回答问题。</div><div>🔊 题目读不懂？点小喇叭听一听。</div>'],
+    shop:[{id:"lily",e:"🪷",p:5,x:"12%",y:"70%"},{id:"tulip",e:"🌷",p:8,x:"88%",y:"12%"},{id:"snail",e:"🐌",p:12,x:"4%",y:"16%"},{id:"butterfly",e:"🦋",p:16,x:"60%",y:"4%"},{id:"tree",e:"🌳",p:22,x:"92%",y:"2%"},{id:"rainbow",e:"🌈",p:28,x:"38%",y:"1%"},{id:"swan",e:"🦢",p:36,x:"80%",y:"60%"},{id:"house",e:"🏡",p:45,x:"72%",y:"2%"}],
+    shopName:["Pond shop","池塘商店"], welcome:["🦆 Welcome to Duck Pond!","🦆 欢迎来小鸭池塘！"], hello:["Quack quack!","嘎嘎！"],
+    round:round, resize:function(){ if(Q) relayout(); }
+  });
+  function LT(x){ return K.LT(x); }
+  function T(en,cn){ return K.lang()==="zh"?cn:en; }
   // ---------- the animals (drawn, facing right) ----------
   var INK='stroke-linejoin="round" stroke-linecap="round"';
   var ART={
@@ -135,238 +96,332 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
       '<circle cx="50" cy="19" r="10.5" fill="#1f8a4a" stroke="#145c31" stroke-width="2.4"/><path d="M45 13Q49 10 53 12" fill="none" stroke="#5fd18c" stroke-width="2" stroke-linecap="round"/><path d="M42 28Q49 32 57 27" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>'+
       '<path d="M59 17L69 20L59 24Z" fill="#f5c84a" stroke="#c99a1c" stroke-width="1.6" '+INK+'/><circle cx="53" cy="16" r="2.4" fill="#21384a"/><circle cx="53.7" cy="15.3" r=".8" fill="#fff"/>'+
       '<g class="wg"><path d="M17 33Q30 21 43 30Q31 40 17 33Z" fill="#a89478" stroke="#6b5a45" stroke-width="2.2" '+INK+'/><path d="M24 34Q31 30 38 32" fill="none" stroke="#3a6fd8" stroke-width="3" stroke-linecap="round"/></g>'+
-      // the wings spread for flying: a far one (darker) and a near one, beating from the shoulder
       '<g class="fw far"><path d="M26 28Q22 6 10 -6Q20 -6 28 2Q32 -8 40 -10Q38 6 38 27Z" fill="#8a7a62" stroke="#5a4a38" stroke-width="2" '+INK+'/></g>'+
       '<g class="fw"><path d="M24 30Q16 8 2 -2Q14 -4 22 4Q24 -6 32 -10Q30 2 32 8Q38 0 44 -2Q38 14 40 29Z" fill="#b8a486" stroke="#6b5a45" stroke-width="2.2" '+INK+'/><path d="M26 22Q32 18 38 20" fill="none" stroke="#3a6fd8" stroke-width="3.2" stroke-linecap="round"/></g></svg>',
     duck:'<svg viewBox="0 0 64 50"><path d="M6 30Q0 22 5 16Q12 23 15 27Z" fill="#ffd84a" stroke="#c99a1c" stroke-width="2.4" '+INK+'/><ellipse cx="27" cy="33" rx="21" ry="13" fill="#ffd84a" stroke="#c99a1c" stroke-width="2.6"/><circle cx="44" cy="17" r="11" fill="#ffd84a" stroke="#c99a1c" stroke-width="2.6"/><path d="M53 15L63 19L53 23Z" fill="#ff9f43" stroke="#d8742a" stroke-width="1.8" '+INK+'/><circle cx="47" cy="14" r="2.6" fill="#21384a"/><circle cx="47.8" cy="13.2" r=".9" fill="#fff"/><path d="M17 31Q28 21 36 32Q27 40 17 31Z" fill="#ffc72c" stroke="#c99a1c" stroke-width="2" '+INK+'/></svg>',
     frog:'<svg viewBox="0 0 64 50"><ellipse cx="14" cy="44" rx="10" ry="4.5" fill="#4aa64a" stroke="#2f6b33" stroke-width="2"/><ellipse cx="50" cy="44" rx="10" ry="4.5" fill="#4aa64a" stroke="#2f6b33" stroke-width="2"/><ellipse cx="32" cy="32" rx="22" ry="15" fill="#6cc35a" stroke="#2f6b33" stroke-width="2.6"/><circle cx="21" cy="15" r="8" fill="#6cc35a" stroke="#2f6b33" stroke-width="2.6"/><circle cx="43" cy="15" r="8" fill="#6cc35a" stroke="#2f6b33" stroke-width="2.6"/><circle cx="21" cy="14" r="4.5" fill="#fff"/><circle cx="43" cy="14" r="4.5" fill="#fff"/><circle cx="22" cy="15" r="2.4" fill="#21384a"/><circle cx="44" cy="15" r="2.4" fill="#21384a"/><path d="M22 34Q32 42 42 34" fill="none" stroke="#2f6b33" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="18" cy="31" rx="3.5" ry="2.2" fill="#ff9fb6"/><ellipse cx="46" cy="31" rx="3.5" ry="2.2" fill="#ff9fb6"/></svg>',
-    fish:'<svg viewBox="0 0 64 50"><path d="M4 12L20 25L4 38Z" fill="#ff8a4c" stroke="#c2501f" stroke-width="2.4" '+INK+'/><ellipse cx="36" cy="25" rx="24" ry="15" fill="#ffa25c" stroke="#c2501f" stroke-width="2.6"/><path d="M30 11Q36 3 44 10" fill="#ff8a4c" stroke="#c2501f" stroke-width="2" '+INK+'/><circle cx="48" cy="21" r="3.6" fill="#fff"/><circle cx="49" cy="21" r="2.2" fill="#21384a"/><path d="M28 16Q24 25 28 34M36 14Q32 25 36 36" fill="none" stroke="#e0703a" stroke-width="1.8"/><path d="M54 29Q57 30 58 28" fill="none" stroke="#c2501f" stroke-width="2" stroke-linecap="round"/></svg>'
+    fish:'<svg viewBox="0 0 64 50"><path d="M4 12L20 25L4 38Z" fill="#ff8a4c" stroke="#c2501f" stroke-width="2.4" '+INK+'/><ellipse cx="36" cy="25" rx="24" ry="15" fill="#ffa25c" stroke="#c2501f" stroke-width="2.6"/><path d="M30 11Q36 3 44 10" fill="#ff8a4c" stroke="#c2501f" stroke-width="2" '+INK+'/><circle cx="48" cy="21" r="3.6" fill="#fff"/><circle cx="49" cy="21" r="2.2" fill="#21384a"/><path d="M28 16Q24 25 28 34M36 14Q32 25 36 36" fill="none" stroke="#e0703a" stroke-width="1.8"/><path d="M54 29Q57 30 58 28" fill="none" stroke="#c2501f" stroke-width="2" stroke-linecap="round"/></svg>',
+    apple:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 10Q19 4 23 1" fill="none" stroke="#6b3e1a" stroke-width="2.6" stroke-linecap="round"/><path d="M22 6Q29 2 32 7Q27 10 22 6Z" fill="#5fb84a" stroke="#2f6b33" stroke-width="1.6"/><path d="M20 11Q12 6 6 12Q1 19 5 28Q9 38 16 38Q18 37 20 36Q22 37 24 38Q31 38 35 28Q39 19 34 12Q28 6 20 11Z" fill="#e8413c" stroke="#9e2420" stroke-width="2.2"/><ellipse cx="13" cy="17" rx="3" ry="5" fill="#fff" opacity=".45"/></svg>'
   };
-  var KIND={mallard:["ducks","鸭子"],duck:["ducks","鸭子"],frog:["frogs","青蛙"],fish:["fish","小鱼"]};
-  // ---------- pond decorations bought with coins ----------
-  var DECO=[{id:"lily",e:"🪷",p:5,x:"12%",y:"70%"},{id:"tulip",e:"🌷",p:8,x:"88%",y:"12%"},{id:"snail",e:"🐌",p:12,x:"4%",y:"16%"},{id:"butterfly",e:"🦋",p:16,x:"60%",y:"4%"},{id:"tree",e:"🌳",p:22,x:"92%",y:"2%"},{id:"rainbow",e:"🌈",p:28,x:"38%",y:"1%"},{id:"swan",e:"🦢",p:36,x:"80%",y:"60%"},{id:"house",e:"🏡",p:45,x:"72%",y:"2%"}];
-  function drawDeco(){ $("decor").innerHTML=DECO.filter(function(d){ return S.deco[d.id]; }).map(function(d){ return '<span class="decor" style="left:'+d.x+';top:'+d.y+'">'+d.e+'</span>'; }).join(""); }
-  // ---------- places: 10 spots in the pond (two rows of five, easy to count), up to 10 on the bank ----------
-  function stageBox(){ var s=$("stage"); return {w:s.clientWidth,h:s.clientHeight}; }
-  function pondSpot(i){ var p=$("pond"), x=p.offsetLeft+p.offsetWidth*(.18+.16*(i%5)), y=p.offsetTop+p.offsetHeight*(i<5?.36:.68); return [x,y]; }
-  function bankSpot(i,n){ var b=$("bank"), cols=Math.max(5,n), x=b.offsetLeft+b.offsetWidth*((i%cols)+.5)/cols, y=b.offsetTop+b.offsetHeight*.55; return [x,y]; }
-  function size(){ var p=$("pond"), st=$("stage"), w=p.offsetWidth||st.clientWidth*.9, h=p.offsetHeight||st.clientHeight*.54;   // the pond is hidden while sorting
-    return Math.round(Math.max(38,Math.min(96,w/7,h/2.7))); }
-  var A=[];   // the animals on the scene: {el, where:"pond"|"bank"|"gone", spot, kind}
-  function addAnimal(kind,where,spot,n){
-    var el=document.createElement("div"); el.className="an "+(where==="pond"?"swim":"wait"); el.innerHTML=ART[kind]; el.style.setProperty("--s",size()+"px");
-    var p=where==="pond"?pondSpot(spot):bankSpot(spot,n); el.style.left=p[0]+"px"; el.style.top=p[1]+"px";
-    el.dataset.i=A.length; $("stage").appendChild(el); var a={el:el,where:where,spot:spot,kind:kind,n:n||10}; A.push(a); wire(a); return a;
+  // [plural English, Chinese, Chinese measure word]
+  var KIND={mallard:["ducks","鸭子","只"],duck:["ducks","鸭子","只"],frog:["frogs","青蛙","只"],fish:["fish","小鱼","条"]};
+  // a number before a measure word, as a child says it: 两只 (not 二只)
+  function zn(n){ return n<=10?ZH[n]:String(n); }
+
+  // ---------- the layout ----------
+  function geom(){
+    var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.wide=W/H>1.15; G.top=Math.max(64,H*.14);
+    G.pond={x:W*.05,y:G.top+4,w:W*.9,h:H*.72-G.top-4};
+    G.s=Math.round(Math.max(38,Math.min(96,G.pond.w/7,G.pond.h/2.7)));
   }
-  function clearAnimals(){ A.forEach(function(a){ a.el.remove(); }); A=[]; }
+  function pondSpot(i){ var p=G.pond; return [p.x+p.w*(.18+.16*(i%5)), p.y+p.h*(i<5?.36:.7)]; }
+  function bankSpot(i,n){ var cols=Math.max(5,n); return [W*.04+W*.92*((i%cols)+.5)/cols, H*.87]; }
+
+  // ---------- the animals on the scene: {el, where:"pond"|"bank"|"gone", spot, kind} ----------
+  function addAnimal(kind,where,spot,n){
+    var el=document.createElement("div"); el.className="an "+(where==="pond"?"swim":"wait"); el.innerHTML=ART[kind]; el.style.setProperty("--s",(Q.k==="graph"?sortSize(n):G.s)+"px");
+    var p=where==="pond"?pondSpot(spot):bankSpot(spot,n); el.style.left=p[0]+"px"; el.style.top=p[1]+"px";
+    el.setAttribute("data-a",A.length); $("scene").appendChild(el); var a={el:el,where:where,spot:spot,kind:kind,n:n||10}; A.push(a); return a;
+  }
   function freePondSpot(){ for(var i=0;i<10;i++) if(!A.some(function(a){ return a.where==="pond"&&a.spot===i; })) return i; return -1; }
   function inPond(){ return A.filter(function(a){ return a.where==="pond"; }).length; }
-  function ripple(x,y){ var r=document.createElement("i"); r.className="ripple"; r.style.left=x+"px"; r.style.top=(y+10)+"px"; $("stage").appendChild(r); setTimeout(function(){ r.remove(); },700); }
+  function quack(){ K.tone([520,440],.07,"square"); }
+  function ripple(x,y){ var r=document.createElement("i"); r.className="ripple"; r.style.left=x+"px"; r.style.top=(y+10)+"px"; $("scene").appendChild(r); setTimeout(function(){ r.remove(); },700); }
   function toPond(a){
     var s=freePondSpot(); if(s<0) return false;
     a.where="pond"; a.spot=s; var p=pondSpot(s); a.el.className="an swim"; a.el.style.left=p[0]+"px"; a.el.style.top=p[1]+"px";
-    setTimeout(function(){ ripple(p[0],p[1]); tone([700,500],.06,"sine"); },380); quack(); return true;
+    setTimeout(function(){ ripple(p[0],p[1]); K.tone([700,500],.06,"sine"); },380); quack(); return true;
   }
   function toBank(a){ var used=A.filter(function(b){ return b.where==="bank"; }).map(function(b){ return b.spot; }), s=0; while(used.indexOf(s)>=0) s++;
     a.where="bank"; a.spot=s; a.n=10; var p=bankSpot(s,10); a.el.className="an wait"; a.el.style.left=p[0]+"px"; a.el.style.top=p[1]+"px"; }
+  function back(a){ var p=a.where==="pond"?pondSpot(a.spot):bankSpot(a.spot,a.n); a.el.style.left=p[0]+"px"; a.el.style.top=p[1]+"px"; }
   function flyAway(a){
-    a.where="gone"; var w=stageBox().w, x=parseFloat(a.el.style.left), y=parseFloat(a.el.style.top);
-    a.el.style.setProperty("--dx",(w*.25+rnd(Math.round(w*.25))+80)+"px"); a.el.style.setProperty("--dy",(-y-140)+"px");
-    a.el.className="an flying";
-    // the splash as it lifts off the water
-    ripple(x,y); for(var d=0;d<8;d++){ var dr=document.createElement("i"); dr.className="drop"; dr.style.left=x+"px"; dr.style.top=(y+8)+"px"; dr.style.setProperty("--x",(rnd(50)-25)+"px"); dr.style.setProperty("--y",(-rnd(30)-6)+"px"); $("stage").appendChild(dr); (function(e){ setTimeout(function(){ e.remove(); },650); })(dr); }
-    tone([600,800,1000],.06,"square"); setTimeout(quack,300);
-    for(var i=0;i<3;i++){ var f=document.createElement("span"); f.className="feather"; f.textContent="🪶"; f.style.left=a.el.style.left; f.style.top=a.el.style.top; f.style.setProperty("--x",(rnd(40)-20)+"px"); $("stage").appendChild(f); (function(e){ setTimeout(function(){ e.remove(); },1000); })(f); }
+    a.where="gone"; var x=parseFloat(a.el.style.left), y=parseFloat(a.el.style.top);
+    a.el.style.setProperty("--dx",(W*.25+K.rnd(Math.round(W*.25))+80)+"px"); a.el.style.setProperty("--dy",(-y-140)+"px"); a.el.className="an flying";
+    ripple(x,y); for(var d=0;d<8;d++){ var dr=document.createElement("i"); dr.className="drop"; dr.style.left=x+"px"; dr.style.top=(y+8)+"px"; dr.style.setProperty("--x",(K.rnd(50)-25)+"px"); dr.style.setProperty("--y",(-K.rnd(30)-6)+"px"); $("scene").appendChild(dr); (function(e){ setTimeout(function(){ e.remove(); },650); })(dr); }
+    K.tone([600,800,1000],.06,"square"); setTimeout(quack,300);
+    for(var i=0;i<3;i++){ var f=document.createElement("span"); f.className="feather"; f.textContent="🪶"; f.style.left=a.el.style.left; f.style.top=a.el.style.top; f.style.setProperty("--x",(K.rnd(40)-20)+"px"); $("scene").appendChild(f); (function(e){ setTimeout(function(){ e.remove(); },1000); })(f); }
     setTimeout(function(){ a.el.remove(); },2350);
   }
-  // dragging an animal (or just tapping it)
-  function wire(a){
-    var el=a.el, sx=0, sy=0, x0=0, y0=0, moved=false, down=false;
-    el.onpointerdown=function(e){ if(busy||!Q) return; down=true; moved=false; sx=e.clientX; sy=e.clientY; x0=parseFloat(el.style.left); y0=parseFloat(el.style.top); try{ el.setPointerCapture(e.pointerId); }catch(er){} e.preventDefault(); };
-    el.onpointermove=function(e){ if(!down) return; var dx=(e.clientX-sx)/Z(), dy=(e.clientY-sy)/Z(); if(!moved&&Math.abs(dx)+Math.abs(dy)<8) return; if(!canDrag(a)) return; moved=true; el.classList.add("drag"); el.style.left=(x0+dx)+"px"; el.style.top=(y0+dy)+"px"; hover(e); };
-    el.onpointerup=el.onpointercancel=function(e){ if(!down) return; down=false; el.classList.remove("drag"); var hd=$("hand"); if(hd) hd.remove();
-      if(moved) drop(a,e); else tap(a); };
+  // numbers pop up on each thing, one by one
+  function countOut(els,done){ var i=0; (function one(){ if(i>=els.length) return done(); var n=document.createElement("span"); n.className="num"; n.textContent=i+1; els[i].appendChild(n); K.tone([500+i*50],.06); i++; K.later(one,420); })(); }
+
+  // ---------- a round ----------
+  function stop(){ if(raf) cancelAnimationFrame(raf); raf=0; }
+  function round(){
+    var L=K.L, easy=K.easy(), hard=K.hard(), kinds=L===1?["add","hop"]:L===2?["fly","apples","hop"]:L===3?["add","fly","want","apples","hop"]:L===4?["graph"]:["add","fly","want","apples","hop","graph"];
+    var tut=K.D.tut&&K.D.n===1;
+    if(kinds.length>1){ var kx=kinds.filter(function(x){ return x!==lastKind; }); if(kx.length) kinds=kx; }
+    var k=tut?(L===4?"graph":L===2?"fly":"add"):kinds[K.rnd(kinds.length)];
+    if(window.__duckOnly) k=window.__duckOnly; lastKind=k;
+    stop(); drag=null; A=[]; geom(); $("scene").innerHTML="";
+    var max=easy?5:10, a, b, i;
+    Q={k:k,tries:0,phase:"act"};
+    if(k!=="graph"&&k!=="apples") $("scene").insertAdjacentHTML("beforeend",'<span class="cloud" style="animation-delay:-6s">☁️</span><div class="pond" id="pond" style="left:'+G.pond.x+'px;top:'+G.pond.y+'px;width:'+G.pond.w+'px;height:'+G.pond.h+'px"></div>');
+    if(k==="add"){
+      do{ a=1+K.rnd(max-1); b=1+K.rnd(max-a); }while(hard&&a+b<7);
+      if(tut){ a=2; b=1; } Q.a=a; Q.b=b; Q.ans=a+b;
+      for(i=0;i<a;i++) addAnimal("duck","pond",i); for(i=0;i<b;i++) addAnimal("duck","bank",i,b);
+      var e1=a===1?" duck swims. ":" ducks swim. ", e2=b===1?" more comes! Bring it in.":" more come! Bring them in.";
+      task(['<b>'+a+'</b>'+e1+'<b>'+b+'</b>'+e2,'<b>'+a+'</b> 只鸭子在游，又来了 <b>'+b+'</b> 只！把'+(b===1?"它":"它们")+'拖进池塘。'],
+           [a+e1+b+e2,zn(a)+"只鸭子在游，又来了"+zn(b)+"只！把"+(b===1?"它":"它们")+"拖进池塘。"]);
+      K.say(tut?["Drag the duck into the pond!","把小鸭拖进池塘！"]:["Drag or tap the ducks!","拖或点小鸭！"]); if(tut) K.later(tutHand,500);
+    } else if(k==="fly"){
+      a=(easy?3:5)+K.rnd(max-(easy?2:4)); b=1+K.rnd(a-1); if(hard&&a<7){ a=7+K.rnd(4); b=2+K.rnd(a-3); }
+      Q.a=a; Q.b=b; Q.ans=a-b; Q.flown=0;
+      for(i=0;i<a;i++) addAnimal("mallard","pond",i);
+      var f1=b===1?" flies away! Tap 1 duck.":" fly away! Tap "+b+" ducks.";
+      task(['<b>'+a+'</b> ducks swim. <b>'+b+'</b>'+f1,'<b>'+a+'</b> 只鸭子，飞走了 <b>'+b+'</b> 只！点 '+b+' 只鸭子让它飞走。'],
+           [a+" ducks swim. "+b+f1,zn(a)+"只鸭子，飞走了"+zn(b)+"只！点"+zn(b)+"只鸭子让它飞走。"]);
+      K.say(["Tap a duck to make it fly!","点鸭子，它就飞走！"]);
+    } else if(k==="want"){
+      a=1+K.rnd(5); var c=Math.min(10,a+1+K.rnd(10-a)); Q.a=a; Q.c=c; Q.ans=c-a;
+      for(i=0;i<a;i++) addAnimal("duck","pond",i); for(i=0;i<10-a;i++) addAnimal("duck","bank",i,10-a);
+      task(['We want <b>'+c+'</b> ducks in the pond! Bring more, then tap Done.','池塘里要有 <b>'+c+'</b> 只鸭子！再带几只过来，然后点“好了”。'],
+           ["We want "+c+" ducks in the pond! Bring more, then tap Done.","池塘里要有"+zn(c)+"只鸭子！再带几只过来，然后点好了。"]);
+      doneBtn(wantDone); K.say(["Count as they come in!","一边带一边数！"]);
+    } else if(k==="apples"){ startApples(easy,hard); }
+    else if(k==="hop"){ startHop(L,easy,hard); }
+    else startGraph(easy);
   }
-  function canDrag(a){ return (Q.t==="add"||Q.t==="want")&&a.where==="bank"||Q.t==="sort"&&a.where==="bank"; }
-  function hover(e){ var p=$("pond").getBoundingClientRect(); $("pond").classList.toggle("drop",Q.t!=="sort"&&e.clientX>p.left&&e.clientX<p.right&&e.clientY>p.top&&e.clientY<p.bottom);
-    if(Q.t==="sort") [].forEach.call(document.querySelectorAll(".bk"),function(b){ var r=b.getBoundingClientRect(); b.classList.toggle("glow",e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom); }); }
-  function drop(a,e){
-    $("pond").classList.remove("drop");
-    if(Q.t==="sort"){ var bk=null; [].forEach.call(document.querySelectorAll(".bk"),function(b){ b.classList.remove("glow"); var r=b.getBoundingClientRect(); if(e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom) bk=b; });
-      if(!bk){ back(a); return; } return sortInto(a,bk.dataset.k); }
-    var p=$("pond").getBoundingClientRect();
-    if(e.clientX>p.left&&e.clientX<p.right&&e.clientY>p.top&&e.clientY<p.bottom) return bring(a);
-    back(a);
-  }
-  function back(a){ var p=a.where==="pond"?pondSpot(a.spot):bankSpot(a.spot,a.n); a.el.style.left=p[0]+"px"; a.el.style.top=p[1]+"px"; }
-  function tap(a){
-    if(Q.t==="add"||Q.t==="want"){ if(a.where==="bank") return bring(a); if(Q.t==="want"&&a.where==="pond"&&Q.phase==="act"){ toBank(a); tone([400],.05); return; } }
-    if(Q.t==="sub"&&a.where==="pond"&&Q.phase==="act"){ if(Q.flown>=Q.b){ say("That's enough! "+Q.b+" flew away. 够了！已经飞走 "+Q.b+" 只。"); return; } Q.flown++; flyAway(a); if(Q.flown>=Q.b) setTimeout(askHowMany,2300); return; }
-    if(Q.t==="sort"&&a.where==="bank"){ say("Drag me into my basket! 把我拖进我的篮子！"); }
+  // the question: html shown (one language), and the words the speaker button reads
+  function task(h,sp){ K.task(h,sp[0],sp[1]); }
+  function doneBtn(fn){ K.btns('<span></span><button type="button" class="main" id="doneBtn">'+LT(["✅ Done","✅ 好了"])+'</button><span></span>'); $("doneBtn").onclick=function(){ if(!K.busy) fn(); }; }
+  function good(eq){ K.hideAll(); K.task('<span class="eqbig">'+LT(eq)+'</span>'); K.say([["Quack! Great job!","嘎嘎，真棒！"],["You got it!","答对啦！"],["Super counting!","数得真好！"]][K.rnd(3)]);
+    quack(); A.forEach(function(a){ if(a.where==="pond"){ a.el.classList.remove("no"); void a.el.offsetWidth; a.el.classList.add("no"); } }); K.done(true,Q.tries); }
+  function lose(eq,ms){ K.busy=true; K.hideAll(); if(eq) K.task('<span class="eqbig">'+LT(eq)+'</span>'); K.later(function(){ K.done(false); },ms||1500); }
+  function eqText(){ return Q.k==="add"?Q.a+" + "+Q.b+" = "+Q.ans:Q.k==="fly"?Q.a+" − "+Q.b+" = "+Q.ans:Q.k==="want"?Q.a+" + "+Q.ans+" = "+Q.c:Q.k==="apples"?Q.a+" − "+Q.b+" = "+Q.ans:""; }
+
+  // ---------- ducks: bring in, fly away, we want ----------
+  function wantDone(){
+    var n=inPond();
+    if(n!==Q.c){ Q.tries++; K.tone([200,150],.12,"sawtooth"); K.bad($("doneBtn")); K.later(function(){ var d=$("doneBtn"); if(d){ d.disabled=false; d.classList.remove("bad"); } },450);
+      K.say(n>Q.c?["There are "+n+" ducks in the pond. We want "+Q.c+"! Tap one to send it back.","池塘里有 "+n+" 只，要 "+Q.c+" 只！点一只让它回岸上。"]:["There are "+n+" ducks in the pond. We want "+Q.c+"!","池塘里有 "+n+" 只，要 "+Q.c+" 只！"]); return; }
+    K.hideBtns(); Q.tries=0; askHowMany();
   }
   function bring(a){
     if(Q.phase!=="act") return;
-    if(Q.t==="add"&&!toPond(a)) return;
-    if(Q.t==="want"){ if(inPond()>=10) return back(a); toPond(a); return; }
-    if(Q.t==="add"&&!A.some(function(x){ return x.where==="bank"; })) setTimeout(askHowMany,700);
+    if(Q.k==="add"){ if(!toPond(a)) return; if(!A.some(function(x){ return x.where==="bank"; })) K.later(askHowMany,700); return; }
+    if(Q.k==="want"){ if(inPond()>=10) return back(a); toPond(a); }
   }
-  // ---------- a question ----------
-  function gen(){
-    var easy=D.n<=2||D.bad, hard=!easy&&D.streak>=3, max=easy?5:10;
-    var types=L===1?["add"]:L===2?["sub"]:L===3?["add","sub","want"]:L===4?["sort"]:["add","sub","want","sort"];
-    if(L===5&&easy) types=["add","sub"];
-    var t=types[rnd(types.length)], q={t:t,tries:0,phase:"act"}, a, b;
-    if(t==="add"){ do{ a=1+rnd(max-1); b=1+rnd(max-a); }while(hard&&a+b<7); q.a=a; q.b=b; q.ans=a+b; }
-    else if(t==="sub"){ a=(easy?3:5)+rnd(max-(easy?2:4)); b=1+rnd(a-1); if(hard&&a<7){ a=7+rnd(4); b=2+rnd(a-3); } q.a=a; q.b=b; q.ans=a-b; q.flown=0; }
-    else if(t==="want"){ a=1+rnd(5); var c=a+1+rnd(10-a-1+1); if(c>10) c=10; q.a=a; q.c=c; q.ans=c-a; }
-    else { var kinds=["duck","frog","fish"], cnt; do{ cnt=kinds.map(function(){ return 1+rnd(easy?4:5); }); var s=cnt.slice().sort(function(x,y){ return x-y; }); }while(s[1]===s[2]||s[0]===s[1]); q.kinds=kinds; q.cnt=cnt; q.got=[0,0,0]; q.qi=0; }
-    if(!S.tut&&L===1&&D.first) q={t:"add",a:2,b:1,ans:3,tries:0,phase:"act",tut:true};
-    return q;
-  }
-  function next(){
-    busy=false; clearAnimals(); $("sortArea").innerHTML=""; $("pond").style.display=""; showNums(false); $("picks").style.display="none"; $("go2").style.display="none";
-    if(D.n>=GOAL) return endLevel();
-    D.n++; Q=gen(); D.first=false; hud();
-    var t=Q.t, i;
-    if(t==="add"){ for(i=0;i<Q.a;i++) addAnimal("duck","pond",i); for(i=0;i<Q.b;i++) addAnimal("duck","bank",i,Q.b);
-      $("task").innerHTML='<b>'+Q.a+'</b> ducks swim. <b>'+Q.b+'</b> more come! Bring them in.<span class="cn">'+Q.a+' 只鸭子在游，又来了 '+Q.b+' 只！把它们拖进池塘。</span>';
-      say(Q.tut?"Drag the duck into the pond! 把小鸭拖进池塘！":"Drag or tap the ducks! 拖或点小鸭！"); if(Q.tut) tutHand(); }
-    else if(t==="sub"){ for(i=0;i<Q.a;i++) addAnimal("mallard","pond",i);
-      $("task").innerHTML='<b>'+Q.a+'</b> ducks swim. <b>'+Q.b+'</b> fly away! Tap '+Q.b+' ducks.<span class="cn">'+Q.a+' 只鸭子，飞走了 '+Q.b+' 只！点 '+Q.b+' 只鸭子让它飞走。</span>';
-      say("Tap a duck to make it fly! 点鸭子，它就飞走！"); }
-    else if(t==="want"){ for(i=0;i<Q.a;i++) addAnimal("duck","pond",i); for(i=0;i<10-Q.a;i++) addAnimal("duck","bank",i,10-Q.a);
-      $("task").innerHTML='We want <b>'+Q.c+'</b> ducks in the pond! Bring more, then tap Done.<span class="cn">池塘里要有 '+Q.c+' 只鸭子！再带几只过来，然后点“好了”。</span>';
-      $("go2").style.display="block"; say("Count as they come in! 一边带一边数！"); }
-    else startSort();
-  }
-  $("go2").onclick=function(){
-    if(busy||!Q||Q.phase!=="act") return;
-    if(Q.t==="want"){ var n=inPond(); if(n!==Q.c){ Q.tries++; tone([200,150],.12,"sawtooth"); say("There are "+n+" ducks in the pond. We want "+Q.c+"! 池塘里有 "+n+" 只，要 "+Q.c+" 只！"+(n>Q.c?" Tap one to send it back. 点一只让它回岸上。":"")); return; }
-      $("go2").style.display="none"; Q.tries=0; askHowMany(); }
-    else if(Q.t==="sort") checkSort();
-  };
   function askHowMany(){
-    Q.phase="ask"; busy=false;
-    var h=Q.t==="add"?'How many ducks <b>now</b>?<span class="cn">现在一共有几只鸭子？</span>':Q.t==="sub"?'How many ducks are <b>left</b>?<span class="cn">还剩几只鸭子？</span>':'How many ducks did you <b>bring</b>?<span class="cn">你带来了几只鸭子？</span>';
-    $("task").innerHTML=h; showNums(true); say("Count them! 数一数！");
+    Q.phase="ask";
+    var h=Q.k==="add"?["How many ducks <b>now</b>?","现在一共有几只鸭子？"]:Q.k==="fly"?["How many ducks are <b>left</b>?","还剩几只鸭子？"]:Q.k==="apples"?["How many apples are still <b>on the tree</b>?","树上还剩几个苹果？"]:["How many ducks did you <b>bring</b>?","你带来了几只鸭子？"];
+    task(h,[h[0].replace(/<[^>]+>/g,""),h[1]]); K.say(["Count them!","数一数！"]);
+    K.nums(10,function(v,btn){
+      if(v===Q.ans) return good(eqText());
+      Q.tries++; K.bad(btn); K.tone([200,150],.12,"sawtooth");
+      if(Q.tries>=2){ K.busy=true; countOut(counted(),function(){ lose(eqText(),1300); }); return; }
+      K.say(Q.k==="want"?["Count the ducks you brought.","数一数你带来的鸭子。"]:Q.k==="apples"?["Count the apples on the tree one by one.","把树上的苹果一个一个数。"]:["Count them one by one.","一只一只数。"]);
+    });
   }
-  function showNums(on){ var n=$("nums"); n.style.display=on?"grid":"none"; if(on&&!n.firstChild){ var h=""; for(var i=0;i<=10;i++) h+='<button type="button" data-v="'+i+'">'+i+'</button>'; n.innerHTML=h;
-      [].forEach.call(n.querySelectorAll("button"),function(b){ b.onclick=function(){ if(!busy) answer(+b.dataset.v,b); }; }); }
-    if(on) [].forEach.call(n.querySelectorAll("button"),function(b){ b.classList.remove("bad"); b.disabled=false; }); }
-  function eqText(){ return Q.t==="add"?Q.a+" + "+Q.b+" = "+Q.ans:Q.t==="sub"?Q.a+" − "+Q.b+" = "+Q.ans:Q.t==="want"?Q.a+" + "+Q.ans+" = "+Q.c:""; }
-  function counted(){ return Q.t==="want"?A.filter(function(a){ return a.where==="pond"&&a.spot>=Q.a; }):A.filter(function(a){ return a.where==="pond"; }); }
-  function answer(v,btn){
-    if(v===Q.ans) return win();
-    Q.tries++; btn.classList.add("bad"); btn.disabled=true; tone([200,150],.12,"sawtooth");
-    if(Q.tries>=2){ busy=true; countOut(counted(),function(){ say("It's "+Q.ans+"! "+eqText()+" 是 "+Q.ans+"！"); setTimeout(function(){ lose(); },1300); }); return; }
-    say(Q.t==="want"?"Count the ducks you brought. 数一数你带来的鸭子。":"Count them one by one. 一只一只数。");
+  function counted(){
+    if(Q.k==="apples") return Q.apples.filter(function(p){ return !p.fell; }).map(function(p){ return p.el; });
+    var l=Q.k==="want"?A.filter(function(a){ return a.where==="pond"&&a.spot>=Q.a; }):A.filter(function(a){ return a.where==="pond"; });
+    l.sort(function(x,y){ return x.spot-y.spot; }); return l.map(function(a){ return a.el; });
   }
-  // numbers pop up on each animal, one by one
-  function countOut(list,done){ list.sort(function(a,b){ return a.spot-b.spot; }); var i=0;
-    (function one(){ if(i>=list.length) return done(); var n=document.createElement("span"); n.className="num"; n.textContent=i+1; list[i].el.appendChild(n); tone([500+i*50],.06); i++; setTimeout(one,420); })(); }
+
+  // ---------- the apple tree: shake it, apples fall and bounce ----------
+  // places for ten apples in the crown (as parts of its width and height)
+  var APOS=[[.3,.3],[.52,.22],[.72,.34],[.22,.52],[.44,.46],[.64,.54],[.82,.56],[.34,.72],[.56,.74],[.74,.78]];
+  function startApples(easy,hard){
+    var a=easy?3+K.rnd(3):hard?7+K.rnd(4):5+K.rnd(5), b=1+K.rnd(Math.min(a-1,easy?2:5)); if(hard&&b<3&&a>4) b=3;
+    Q.a=a; Q.b=b; Q.ans=a-b; Q.shakes=0; Q.fell=0;
+    var th=H*.93-G.top-6, tw=Math.min(W*.6,th*.95), tx=G.wide?W*.32-tw/2:W/2-tw/2, ty=H*.93-th;
+    G.tree={x:tx,y:ty,w:tw,h:th}; G.floor=H*.95;
+    $("scene").insertAdjacentHTML("beforeend",'<span class="cloud" style="animation-delay:-6s">☁️</span><div class="tree" id="tree" style="left:'+tx+'px;top:'+ty+'px;width:'+tw+'px;height:'+th+'px"><div class="crown"></div><div class="trunk"></div></div>');
+    var r=Math.min(tw*.11,G.s*.55); G.ar=r; Q.apples=[];
+    K.shuffle(APOS.slice()).slice(0,a).forEach(function(p,i){ var el=document.createElement("div"); el.className="apple"; el.innerHTML=ART.apple; el.style.width=el.style.height=2*r+"px"; $("tree").appendChild(el);
+      var ap={el:el,px:p[0],py:p[1],fell:false}; el.style.left=(p[0]*tw-r)+"px"; el.style.top=(p[1]*th*.72-r)+"px"; Q.apples.push(ap); });
+    task(['There are <b>'+a+'</b> apples on the tree. Shake the tree! <b>'+b+'</b> apple'+(b===1?"":"s")+' will fall.','树上有 <b>'+a+'</b> 个苹果。摇一摇树！会掉下来 <b>'+b+'</b> 个。'],
+         ["There are "+a+" apples on the tree. Shake the tree! "+b+" apple"+(b===1?"":"s")+" will fall.","树上有"+zn(a)+"个苹果。摇一摇树！会掉下来"+zn(b)+"个。"]);
+    K.say(["Drag the tree from side to side!","左右拖动大树，摇一摇！"]);
+  }
+  function shake(dir){
+    if(Q.phase!=="act"||Q.fell>=Q.b) return;
+    Q.shakes++; var t=$("tree"); K.tone([180+K.rnd(40)],.08,"triangle");
+    if(t&&!(drag&&drag.tree)){ t.style.transform="rotate("+(dir*6)+"deg)"; K.later(function(){ if($("tree")) $("tree").style.transform=""; },220); }
+    // one apple falls at each shake
+    var on=Q.apples.filter(function(p){ return !p.fell; }); if(!on.length) return;
+    var ap=on[K.rnd(on.length)], tr=G.tree, r=G.ar; ap.fell=true; Q.fell++;
+    var x=tr.x+ap.px*tr.w, y=tr.y+ap.py*tr.h*.72; ap.el.remove(); $("scene").appendChild(ap.el); ap.el.style.zIndex=4;
+    ap.x=x; ap.y=y; ap.vx=(Math.random()-.5)*W*.5+dir*W*.15; ap.vy=-H*.1; ap.rest=false; ap.spin=0; drawApple(ap);
+    if(!raf){ Q.lt=0; raf=requestAnimationFrame(loop); }
+    if(Q.fell>=Q.b){ Q.phase="falling"; K.later(function(){ if(Q&&Q.k==="apples") askHowMany(); },1500); }
+  }
+  function drawApple(ap){ var r=G.ar; ap.el.style.left=(ap.x-r)+"px"; ap.el.style.top=(ap.y-r)+"px"; ap.el.firstChild.style.transform="rotate("+ap.spin+"deg)"; }
+  function loop(t){
+    raf=0; if(!Q||Q.k!=="apples") return;
+    var dt=Math.min(.033,Math.max(0,(t-(Q.lt||t))/1000)); Q.lt=t; var g=H*3, fl=G.floor-G.ar, moving=false;
+    Q.apples.forEach(function(ap){ if(!ap.fell||ap.rest) return; moving=true;
+      ap.vy+=g*dt; ap.x+=ap.vx*dt; ap.y+=ap.vy*dt; ap.spin+=ap.vx*dt*2;
+      if(ap.y>fl){ ap.y=fl; if(ap.vy>H*.3){ K.tone([300+K.rnd(80)],.05,"sine"); ap.vy*=-.38; ap.vx*=.75; } else { ap.vy=0; ap.vx*=Math.max(0,1-4*dt); if(Math.abs(ap.vx)<4) ap.rest=true; } }
+      if(ap.x<G.ar){ ap.x=G.ar; ap.vx=Math.abs(ap.vx)*.5; } if(ap.x>W-G.ar){ ap.x=W-G.ar; ap.vx=-Math.abs(ap.vx)*.5; }
+      drawApple(ap); });
+    // apples in the grass do not sit on top of each other
+    var gr=Q.apples.filter(function(p){ return p.fell&&p.y>=fl-1; });
+    for(var i=0;i<gr.length;i++) for(var j=i+1;j<gr.length;j++){ var dx=gr[j].x-gr[i].x, o=2*G.ar*.95-Math.abs(dx); if(o>0){ var s=dx>=0?1:-1; gr[i].x-=s*o/2; gr[j].x+=s*o/2; drawApple(gr[i]); drawApple(gr[j]); } }
+    if(moving) raf=requestAnimationFrame(loop);
+  }
+
+  // ---------- the frog on the lily pads: a number line ----------
+  function startHop(L,easy,hard){
+    var back=L===2||(L>=3&&Math.random()<.5), s, b;
+    if(back){ s=(easy?3:4)+K.rnd(easy?3:7); b=1+K.rnd(Math.min(s,easy?2:5)); } else { s=K.rnd(easy?3:6); b=1+K.rnd(Math.min(10-s,easy?3:5)); if(easy&&s+b>5) b=Math.max(1,5-s); }
+    if(hard&&b<3){ if(back&&s>=3) b=3; else if(!back&&s<=7) b=3; }
+    Q.s=s; Q.b=b; Q.back=back; Q.at=s; Q.hops=0; Q.ans=back?s-b:s+b;
+    padGeom(); var h='';
+    for(var i=0;i<=10;i++){ var p=G.pads[i]; h+='<div class="pad'+(i===s?" start":"")+'" style="left:'+(p[0]-G.pr)+'px;top:'+(p[1]-G.pr*.75)+'px;width:'+2*G.pr+'px;height:'+1.5*G.pr+'px;font-size:'+Math.max(.8,G.pr/18)+'rem">'+i+'</div>'; }
+    $("scene").insertAdjacentHTML("beforeend",h+'<div class="frog" id="frog"><span class="jump">'+ART.frog+'</span></div>'); placeFrog();
+    task(back?['The frog is on <b>'+s+'</b>. Hop back <b>'+b+'</b>!','青蛙在 <b>'+s+'</b> 上。往回跳 <b>'+b+'</b> 下！']:['The frog is on <b>'+s+'</b>. Hop <b>'+b+'</b> more!','青蛙在 <b>'+s+'</b> 上。再往前跳 <b>'+b+'</b> 下！'],
+         back?["The frog is on "+s+". Hop back "+b+"!","青蛙在"+s+"上。往回跳"+zn(b)+"下！"]:["The frog is on "+s+". Hop "+b+" more!","青蛙在"+s+"上。再往前跳"+zn(b)+"下！"]);
+    K.btns('<button type="button" id="againBtn">'+LT(["↺ Start again","↺ 重来"])+'</button><span></span><button type="button" class="main" id="doneBtn">'+LT(["✅ Done","✅ 好了"])+'</button>');
+    $("doneBtn").onclick=function(){ if(!K.busy) hopDone(); }; $("againBtn").onclick=function(){ if(!K.busy&&Q.phase==="act") hopReset(); };
+    K.say(["Tap the frog (or the pond) to hop!","点青蛙（或者池塘），让它跳！"]);
+  }
+  function padGeom(){
+    var p=G.pond, n=11, x0=p.x+p.w*.06, x1=p.x+p.w*.94, sp=(x1-x0)/10; G.pr=Math.min(sp*.49,G.s*.5); G.pads=[];
+    for(var i=0;i<n;i++){ var t=i/10; G.pads.push([x0+i*sp, p.y+p.h*(.68-.22*Math.sin(Math.PI*t))]); }
+    G.fs=Math.min(sp*1.05,G.s*.95);
+  }
+  function placeFrog(){ var f=$("frog"); if(!f) return; var p=G.pads[Q.at], s=G.fs; f.style.width=s+"px"; f.style.height=s*.78+"px"; f.style.left=(p[0]-s/2)+"px"; f.style.top=(p[1]-s*.78*.85)+"px"; }
+  function hop(){
+    if(Q.phase!=="act"||Q.moving) return; var to=Q.at+(Q.back?-1:1); if(to<0||to>10){ K.tone([200],.08,"square"); return; }
+    Q.moving=true; Q.at=to; Q.hops++; var f=$("frog"); f.classList.remove("hop"); void f.offsetWidth; f.classList.add("hop"); placeFrog(); K.tone([500+Q.hops*60,700+Q.hops*60],.05,"sine");
+    var hd=$("hand"); if(hd) hd.remove();
+    var p=G.pads[to], n=Q.hops;
+    K.later(function(){ ripple(p[0],p[1]); var m=document.createElement("div"); m.className="hopn"; m.textContent=n; m.style.left=p[0]+"px"; m.style.top=(p[1]-G.fs*1.05)+"px"; m.setAttribute("data-h","1"); $("scene").appendChild(m); Q.moving=false; },480);
+  }
+  function hopReset(){ Q.at=Q.s; Q.hops=0; [].forEach.call(document.querySelectorAll(".hopn"),function(e){ e.remove(); }); placeFrog(); K.tone([400,300],.06); }
+  function hopDone(){
+    if(Q.phase!=="act"||Q.moving) return;
+    if(Q.hops===Q.b){ Q.phase="ask"; K.hideBtns(); Q.tries=0;
+      var eq=Q.s+(Q.back?" − ":" + ")+Q.b+" = ?"; task(['<span class="eqbig">'+eq+'</span>','<span class="eqbig">'+eq+'</span>'],[Q.s+(Q.back?" minus ":" plus ")+Q.b+" equals what?",Q.s+(Q.back?"减":"加")+Q.b+"等于几？"]);
+      K.say(["Where is the frog now?","青蛙现在在哪里？"]);
+      K.nums(10,function(v,btn){ if(v===Q.ans) return good(Q.s+(Q.back?" − ":" + ")+Q.b+" = "+Q.ans);
+        Q.tries++; K.bad(btn); K.tone([200,150],.12,"sawtooth");
+        if(Q.tries>=2){ var pd=document.querySelectorAll(".pad")[Q.ans]; if(pd) pd.classList.add("start"); return lose(Q.s+(Q.back?" − ":" + ")+Q.b+" = "+Q.ans,1600); }
+        K.say(["Look at the lily pad the frog is on.","看看青蛙停在哪片荷叶上。"]); });
+      return; }
+    Q.tries++; K.tone([200,150],.12,"sawtooth");
+    if(Q.tries>=3){ K.busy=true; K.hideBtns(); hopReset(); var n=0; (function step(){ if(n>=Q.b){ K.later(function(){ lose(Q.s+(Q.back?" − ":" + ")+Q.b+" = "+Q.ans,1400); },500); return; } Q.phase="act"; Q.moving=false; hop(); n++; K.later(step,650); })(); return; }
+    var tm=function(n){ return n===1?"once":n+" times"; };
+    K.say(Q.hops<Q.b?["You hopped "+tm(Q.hops)+". Hop "+tm(Q.b)+". Try again!","你跳了 "+Q.hops+" 下，要跳 "+Q.b+" 下。再试一次！"]:["You hopped "+tm(Q.hops)+". Hop just "+tm(Q.b)+". Try again!","你跳了 "+Q.hops+" 下，只要跳 "+Q.b+" 下。再试一次！"]);
+    K.later(hopReset,700);
+  }
+
   // ---------- sorting: the baskets are a picture graph ----------
-  function startSort(){
-    $("pond").style.display="none";
-    var h='<div class="baskets" id="baskets">'+Q.kinds.map(function(k,i){ return '<div class="bk" data-k="'+i+'"><div class="stack" id="st'+i+'"></div><div class="foot"><div class="head">'+ART[k]+'</div><span class="lab">'+KIND[k][0]+'</span></div></div>'; }).join("")+'</div>';
-    $("sortArea").innerHTML=h;
-    var all=[]; Q.kinds.forEach(function(k,i){ for(var j=0;j<Q.cnt[i];j++) all.push(k); }); shuffle(all);
-    all.forEach(function(k,i){ var a=addAnimal(k,"bank",i,all.length); a.small=true; a.el.style.setProperty("--s",sortSize(all.length)+"px"); });
-    $("task").innerHTML='Sort the animals! Drag each one into its basket.<span class="cn">分一分！把每只小动物拖进它的篮子。</span>';
-    say("Ducks, frogs and fish! 鸭子、青蛙和小鱼！");
+  function startGraph(easy){
+    var kinds=["duck","frog","fish"], cnt, s;
+    do{ cnt=kinds.map(function(){ return 1+K.rnd(easy?4:5); }); s=cnt.slice().sort(function(x,y){ return x-y; }); }while(s[1]===s[2]||s[0]===s[1]);
+    Q.kinds=kinds; Q.cnt=cnt; Q.got=[0,0,0];
+    var bx=W*.04, by=G.top+4, bw=W*.92, bh=H*.74-G.top-4; G.bk={x:bx,y:by,w:bw,h:bh};
+    $("scene").insertAdjacentHTML("beforeend",'<div class="baskets" id="baskets" style="left:'+bx+'px;top:'+by+'px;width:'+bw+'px;height:'+bh+'px">'+kinds.map(function(k,i){ return '<div class="bk" data-k="'+i+'"><div class="stack" id="st'+i+'"></div><div class="foot"><div class="head">'+ART[k]+'</div><span class="lab">'+LT([KIND[k][0],KIND[k][1]])+'</span></div></div>'; }).join("")+'</div>');
+    var all=[]; kinds.forEach(function(k,i){ for(var j=0;j<cnt[i];j++) all.push(k); }); K.shuffle(all);
+    all.forEach(function(k,i){ addAnimal(k,"bank",i,all.length); });
+    task(["Sort the animals! Drag each one into its basket.","分一分！把每只小动物拖进它的篮子。"],["Sort the animals! Drag each one into its basket.","分一分！把每只小动物拖进它的篮子。"]);
+    K.say(["Ducks, frogs and fish!","鸭子、青蛙和小鱼！"]);
   }
-  function sortSize(n){ return Math.min(size(),Math.round($("bank").offsetWidth/Math.max(5,n)*.95)); }
+  function sortSize(n){ return Math.min(G.s,Math.round(W*.92/Math.max(5,n)*.95)); }
+  function basketAt(cx,cy){ var hit=-1; [].forEach.call(document.querySelectorAll(".bk"),function(b){ var r=b.getBoundingClientRect(); if(cx>r.left&&cx<r.right&&cy>r.top&&cy<r.bottom) hit=+b.getAttribute("data-k"); }); return hit; }
   function sortInto(a,i){
-    i=+i; var k=Q.kinds[i];
-    if(a.kind!==k){ tone([200,150],.1,"sawtooth"); a.el.classList.remove("no"); void a.el.offsetWidth; a.el.classList.add("no"); back(a); say("I'm a "+(a.kind==="fish"?"fish":a.kind)+"! 我是"+KIND[a.kind][1]+"！"); return; }
-    a.where="gone"; a.el.remove(); Q.got[i]++; tone([600+i*100,800],.06);
+    var k=Q.kinds[i];
+    if(a.kind!==k){ K.tone([200,150],.1,"sawtooth"); a.el.classList.remove("no"); void a.el.offsetWidth; a.el.classList.add("no"); back(a); K.say(["I'm a "+(a.kind==="fish"?"fish":a.kind)+"!","我是"+KIND[a.kind][1]+"！"]); return; }
+    a.where="gone"; a.el.remove(); Q.got[i]++; K.tone([600+i*100,800],.06);
     var st=$("st"+i), g=Math.max(18,Math.min(64,(st.clientHeight-8)/5.6,st.clientWidth*.6));
     st.insertAdjacentHTML("beforeend",'<div class="ic new" style="--g:'+g+'px">'+ART[k]+'</div>');
-    if(!A.some(function(x){ return x.where==="bank"; })) setTimeout(sortQuestions,600);
+    if(!A.some(function(x){ return x.where==="bank"; })) K.later(graphQuestions,600);
   }
-  function sortQuestions(){
-    Q.phase="ask"; clearAnimals();
-    var c=Q.cnt, idx=[0,1,2], mx=c.indexOf(Math.max.apply(null,c)), mn=c.indexOf(Math.min.apply(null,c)), p=shuffle(idx.slice()), x=p[0], y=p[1]; if(c[x]<c[y]){ var t=x; x=y; y=t; }
-    var easy=D.bad||D.n<=2;
-    Q.qs=shuffle([{t:"count",a:p[2],ans:c[p[2]]},{t:Math.random()<.5?"most":"least",ans:null},easy?{t:"count",a:p[0],ans:c[p[0]]}:(Math.random()<.5&&c[x]!==c[y]?{t:"more",a:x,b:y,ans:c[x]-c[y]}:{t:"both",a:p[0],b:p[1],ans:c[p[0]]+c[p[1]]})]);
+  function graphQuestions(){
+    Q.phase="ask"; var c=Q.cnt, mx=c.indexOf(Math.max.apply(null,c)), mn=c.indexOf(Math.min.apply(null,c)), p=K.shuffle([0,1,2]), x=p[0], y=p[1]; if(c[x]<c[y]){ var t=x; x=y; y=t; }
+    var easy=K.easy();
+    Q.qs=K.shuffle([{t:"count",a:p[2],ans:c[p[2]]},{t:Math.random()<.5?"most":"least",ans:null},easy?{t:"count",a:p[0],ans:c[p[0]]}:(Math.random()<.5&&c[x]!==c[y]?{t:"more",a:x,b:y,ans:c[x]-c[y]}:{t:"both",a:p[0],b:p[1],ans:c[p[0]]+c[p[1]]})]);
     Q.qs.forEach(function(q){ if(q.t==="most") q.ans=mx; if(q.t==="least") q.ans=mn; });
-    Q.qi=0; askSort();
+    Q.qi=0; Q.anyMiss=false; askGraph();
   }
-  function askSort(){
-    if(Q.qi>=Q.qs.length) return;
-    var q=Q.qs[Q.qi]; Q.cur=q; Q.tries=0; var k=Q.kinds, nm=function(i){ return KIND[k[i]][0]; }, cn=function(i){ return KIND[k[i]][1]; };
-    [].forEach.call(document.querySelectorAll(".bk"),function(b){ b.classList.toggle("glow",q.a!=null&&(+b.dataset.k===q.a||+b.dataset.k===q.b)); });
+  function askGraph(){
+    var q=Q.qs[Q.qi]; Q.cur=q; Q.tries=0; var k=Q.kinds, nm=function(i){ return KIND[k[i]][0]; }, cn=function(i){ return KIND[k[i]][1]; }, mw=function(i){ return KIND[k[i]][2]; };
+    [].forEach.call(document.querySelectorAll(".bk"),function(b){ var j=+b.getAttribute("data-k"); b.classList.toggle("glow",q.a!=null&&(j===q.a||j===q.b)); });
     var h;
-    if(q.t==="count") h='How many <b>'+nm(q.a)+'</b>?<span class="cn">有几只'+cn(q.a)+'？</span>';
-    else if(q.t==="most") h='Which basket has the <b>most</b>?<span class="cn">哪个篮子里最多？</span>';
-    else if(q.t==="least") h='Which basket has the <b>fewest</b>?<span class="cn">哪个篮子里最少？</span>';
-    else if(q.t==="more") h='How many <b>more</b> '+nm(q.a)+' than '+nm(q.b)+'?<span class="cn">'+cn(q.a)+'比'+cn(q.b)+'多几只？</span>';
-    else h='How many '+nm(q.a)+' and '+nm(q.b)+' <b>in all</b>?<span class="cn">'+cn(q.a)+'和'+cn(q.b)+'一共几只？</span>';
-    $("task").innerHTML=h;
-    var pick=q.t==="most"||q.t==="least"; showNums(!pick); var pk=$("picks"); pk.style.display=pick?"grid":"none";
-    if(pick){ pk.innerHTML=k.map(function(kk,i){ return '<button type="button" data-i="'+i+'">'+ART[kk]+'</button>'; }).join(""); [].forEach.call(pk.querySelectorAll("button"),function(b){ b.onclick=function(){ if(!busy) sortAnswer(+b.dataset.i,b); }; }); }
-    say(["Look at the baskets! 看篮子！","Count carefully! 仔细数！"][rnd(2)]);
+    if(q.t==="count") h=['How many <b>'+nm(q.a)+'</b>?','有几'+mw(q.a)+cn(q.a)+'？'];
+    else if(q.t==="most") h=['Which basket has the <b>most</b>?','哪个篮子里<b>最多</b>？'];
+    else if(q.t==="least") h=['Which basket has the <b>fewest</b>?','哪个篮子里<b>最少</b>？'];
+    else if(q.t==="more") h=['How many <b>more</b> '+nm(q.a)+' than '+nm(q.b)+'?',cn(q.a)+'比'+cn(q.b)+'<b>多</b>几'+mw(q.a)+'？'];
+    else h=['How many '+nm(q.a)+' and '+nm(q.b)+' <b>in all</b>?',cn(q.a)+'和'+cn(q.b)+'<b>一共</b>几'+mw(q.a)+'？'];
+    task(h,[h[0].replace(/<[^>]+>/g,""),h[1].replace(/<[^>]+>/g,"")]);
+    if(q.t==="most"||q.t==="least"){ K.hideNums(); var b=K.btns(k.map(function(kk,i){ return '<button type="button" data-i="'+i+'">'+ART[kk]+'</button>'; }).join(""));
+      [].forEach.call(b.querySelectorAll("button"),function(x){ x.onclick=function(){ if(!K.busy) graphAnswer(+x.getAttribute("data-i"),x); }; }); }
+    else { K.hideBtns(); K.nums(10,function(v,btn){ graphAnswer(v,btn); }); }
+    K.say([["Look at the baskets!","看篮子！"],["Count carefully!","仔细数！"]][K.rnd(2)]);
   }
-  // in sorting, the number buttons answer the current question
-  function sortAnswer(v,btn){
-    var q=Q.cur;
-    if(v===q.ans){ D.okQ=(D.okQ||0); tone([660,880],.07); say("Yes! 对！"); Q.qi++; if(Q.tries) Q.anyMiss=true; if(Q.qi>=Q.qs.length) return Q.anyMiss?lose(true):win(); return setTimeout(askSort,700); }
-    Q.tries++; btn.classList.add("bad"); btn.disabled=true; tone([200,150],.12,"sawtooth");
-    if(Q.tries>=2){ Q.anyMiss=true; busy=true; say("It's "+(q.t==="most"||q.t==="least"?KIND[Q.kinds[q.ans]][0]:q.ans)+". 答案是 "+(q.t==="most"||q.t==="least"?KIND[Q.kinds[q.ans]][1]:q.ans)+"。"); setTimeout(function(){ busy=false; Q.qi++; if(Q.qi>=Q.qs.length) return lose(true); askSort(); },1500); return; }
-    say(q.t==="most"?"Find the tallest stack! 找最高的一摞！":q.t==="least"?"Find the shortest stack! 找最矮的一摞！":q.t==="more"?"Match them up: how many are extra? 一个对一个，多出几个？":"Count them one by one. 一个一个数。");
+  function graphAnswer(v,btn){
+    var q=Q.cur, pick=q.t==="most"||q.t==="least";
+    if(v===q.ans){ K.tone([660,880],.07); K.say(["Yes!","对！"]); if(Q.tries) Q.anyMiss=true; Q.qi++;
+      if(Q.qi>=Q.qs.length){ if(Q.anyMiss){ Q.tries=1; return lose(null,900); } return good(["⭐ Great sorting!","⭐ 分得真棒！"]); }
+      K.busy=true; K.later(function(){ K.busy=false; askGraph(); },700); return; }
+    Q.tries++; K.bad(btn); K.tone([200,150],.12,"sawtooth");
+    if(Q.tries>=2){ Q.anyMiss=true; K.busy=true; K.say(pick?["It's the "+KIND[Q.kinds[q.ans]][0]+".","答案是"+KIND[Q.kinds[q.ans]][1]+"。"]:["It's "+q.ans+".","答案是 "+q.ans+"。"]);
+      K.later(function(){ K.busy=false; Q.qi++; if(Q.qi>=Q.qs.length) return lose(null,600); askGraph(); },1500); return; }
+    K.say(q.t==="most"?["Find the tallest stack!","找最高的一摞！"]:q.t==="least"?["Find the shortest stack!","找最矮的一摞！"]:q.t==="more"?["Match them up: how many are extra?","一个对一个，多出几个？"]:["Count them one by one.","一个一个数。"]);
   }
-  function checkSort(){}
-  // ---------- win / lose ----------
-  function win(){
-    busy=true; var coins=Q.tries?1:3; D.ok++; D.coins+=coins; S.coins+=coins; D.streak=Q.tries?0:D.streak+1; D.bad=!!Q.tries; save();
-    tone([660,880,1100],.08); quack(); var r=$("stage").getBoundingClientRect(); burst(r.left+r.width/2,r.top+r.height/3); if(pet) MathPet.feed(1);
-    var fx=document.createElement("span"); fx.className="float"; fx.textContent="+"+coins+" 🪙"; fx.style.left="45%"; fx.style.top="35%"; $("stage").appendChild(fx); setTimeout(function(){ fx.remove(); },1100);
-    var eq=eqText(); $("task").innerHTML=eq?'<span class="eq">'+eq+'</span>':'⭐ Great sorting! 分得真棒！';
-    say(["Quack! Great job! 嘎嘎，真棒！","You got it! 答对啦！","Super counting! 数得真好！"][rnd(3)]);
-    A.forEach(function(a){ if(a.where==="pond"){ a.el.classList.remove("no"); void a.el.offsetWidth; a.el.classList.add("no"); } });
-    if(Q.tut){ S.tut=1; save(); }
-    hud(); setTimeout(next,2000);
+
+  // ---------- touch: tap or drag ----------
+  function pt(e){ var r=$("stage").getBoundingClientRect(), z=W/r.width; return [(e.clientX-r.left)*z,(e.clientY-r.top)*z]; }
+  function canDrag(a){ return (Q.k==="add"||Q.k==="want"||Q.k==="graph")&&a.where==="bank"; }
+  $("stage").addEventListener("pointerdown",function(e){
+    if(!Q||K.busy) return; var t=e.target;
+    if(Q.k==="hop"){ if(t.closest&&(t.closest("#frog")||t.closest("#pond"))) hop(); return; }
+    if(Q.k==="apples"){ var tr=t.closest?t.closest("#tree"):null; if(!tr) return; var p0=pt(e); drag={tree:true,sx:p0[0],last:p0[0],dir:0,moved:false,far:0}; tr.classList.add("held"); try{ $("stage").setPointerCapture(e.pointerId); }catch(x){} e.preventDefault(); return; }
+    var el=t.closest?t.closest(".an"):null; if(!el) return; var a=A[+el.getAttribute("data-a")]; if(!a||a.where==="gone") return;
+    var p=pt(e); drag={a:a,sx:p[0],sy:p[1],x0:parseFloat(el.style.left),y0:parseFloat(el.style.top),moved:false};
+    try{ $("stage").setPointerCapture(e.pointerId); }catch(x){} e.preventDefault();
+  });
+  $("stage").addEventListener("pointermove",function(e){
+    if(!drag) return; var p=pt(e);
+    if(drag.tree){ var dx=p[0]-drag.last, tot=p[0]-drag.sx, tr=$("tree");
+      if(tr) tr.style.transform="rotate("+Math.max(-9,Math.min(9,tot/W*40))+"deg)";
+      // a shake is a swing one way and then back: each turn of the drag drops an apple
+      if(Math.abs(dx)>3){ var d=dx>0?1:-1; if(drag.dir&&d!==drag.dir&&drag.far>W*.03){ shake(d); drag.far=0; } if(d!==drag.dir) drag.far=0; drag.dir=d; drag.far+=Math.abs(dx); drag.last=p[0]; drag.moved=true; }
+      return; }
+    var dx2=p[0]-drag.sx, dy2=p[1]-drag.sy;
+    if(!drag.moved&&Math.abs(dx2)+Math.abs(dy2)<8) return; if(!canDrag(drag.a)) return;
+    drag.moved=true; var el=drag.a.el; el.classList.add("drag"); el.style.left=(drag.x0+dx2)+"px"; el.style.top=(drag.y0+dy2)+"px";
+    if(Q.k!=="graph"){ var pd=$("pond"); if(pd){ var r=pd.getBoundingClientRect(); pd.classList.toggle("drop",e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom); } }
+    else [].forEach.call(document.querySelectorAll(".bk"),function(b){ var r=b.getBoundingClientRect(); b.classList.toggle("glow",e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom); });
+  });
+  function up(e){
+    if(!drag) return; var d=drag; drag=null;
+    if(d.tree){ var tr=$("tree"); if(tr){ tr.classList.remove("held"); tr.style.transform=""; } if(!d.moved) shake(Math.random()<.5?1:-1); return; }
+    var a=d.a, hd=$("hand"); if(hd) hd.remove(); a.el.classList.remove("drag"); var pd=$("pond"); if(pd) pd.classList.remove("drop");
+    if(!d.moved) return tapAnimal(a);
+    if(Q.k==="graph"){ [].forEach.call(document.querySelectorAll(".bk"),function(b){ b.classList.remove("glow"); }); var bi=basketAt(e.clientX,e.clientY); if(bi<0||K.busy) return back(a); return sortInto(a,bi); }
+    if(pd){ var r=pd.getBoundingClientRect(); if(e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom&&!K.busy) return bring(a); }
+    back(a);
   }
-  function lose(sortRound){ D.miss++; D.bad=true; D.streak=0; if(Q.tut){ S.tut=1; save(); } var eq=eqText(); if(eq) $("task").innerHTML='<span class="eq">'+eq+'</span>'; hud(); setTimeout(next,sortRound?900:1600); }
-  // number buttons: the main questions or the sorting questions
-  $("nums").addEventListener("click",function(e){ var b=e.target.closest?e.target.closest("button"):null; if(!b||busy||!Q||Q.t!=="sort"||Q.phase!=="ask") return; e.stopImmediatePropagation(); sortAnswer(+b.dataset.v,b); },true);
+  $("stage").addEventListener("pointerup",up); $("stage").addEventListener("pointercancel",up);
+  function tapAnimal(a){
+    if(Q.k==="add"||Q.k==="want"){ if(a.where==="bank") return bring(a); if(Q.k==="want"&&a.where==="pond"&&Q.phase==="act"&&a.spot>=Q.a){ toBank(a); K.tone([400],.05); return; } }
+    if(Q.k==="fly"&&a.where==="pond"&&(Q.phase==="act"||Q.phase==="wait")){ if(Q.flown>=Q.b){ K.say(["That's enough! "+Q.b+" flew away.","够了！已经飞走 "+Q.b+" 只。"]); return; } Q.flown++; flyAway(a); if(Q.flown>=Q.b){ Q.phase="wait"; K.later(askHowMany,2300); } return; }
+    if(Q.k==="graph"&&a.where==="bank") K.say(["Drag me into my basket!","把我拖进我的篮子！"]);
+  }
   function tutHand(){
     var a=A.filter(function(x){ return x.where==="bank"; })[0]; if(!a) return; var p=pondSpot(freePondSpot());
-    $("stage").insertAdjacentHTML("beforeend",'<div class="hand" id="hand" style="left:'+a.el.style.left+';top:'+a.el.style.top+'">👆</div>');
+    $("scene").insertAdjacentHTML("beforeend",'<div class="hand" id="hand" style="left:'+a.el.style.left+';top:'+a.el.style.top+'">👆</div>');
     var h=$("hand"), from=[a.el.style.left,a.el.style.top];
     var go=function(){ if(!h.parentNode) return; h.style.transition="none"; h.style.left=from[0]; h.style.top=from[1]; void h.offsetWidth; h.style.transition=""; h.style.left=p[0]+"px"; h.style.top=p[1]+"px"; setTimeout(go,1600); }; setTimeout(go,300);
   }
-  function hud(){ $("score").textContent=(D?D.ok:0)+"/"+GOAL; $("day").textContent=L; $("coins").textContent=S.coins; }
-  // ---------- levels ----------
-  function startLevel(){ D={n:0,ok:0,miss:0,coins:0,streak:0,bad:false,first:true}; if(window.GameProgress) GameProgress.start("duck-pond","day"+L); closeOver(); next(); }
-  function endLevel(){
-    clearAnimals(); var won=D.ok>=5, d=L;
-    if(window.GameProgress) GameProgress.report({game:"duck-pond",level:"day"+d,name:"Duck Pond Level "+d,won:won,stars:won?(D.miss?2:3):0,correct:D.ok,total:GOAL,best:D.ok});
-    if(won){ if(L===S.day) S.day++; L++; save(); }
-    tone(won?[523,659,784,1047]:[392,330,262],.2);
-    over('<h2>'+(won?"🎉 Level "+d+" done!":"Level "+d)+'</h2><p>'+(won?"第 "+d+" 关完成啦！":"再试一次，拿到 5 颗星就过关！")+'</p><p style="font-size:1.3rem">⭐ '+D.ok+' / '+GOAL+' · +'+D.coins+' 🪙</p>'+shopHtml()+levelPick()+'<button type="button" class="go" id="nextDay">'+playLabel()+'</button>');
-    wireShop(); wirePick(); $("nextDay").onclick=startLevel;
+  // the room changes (the panel below, the window): everything goes back to its place
+  function relayout(){
+    var W0=W, H0=H; geom(); if(W===W0&&H===H0) return;
+    var pd=$("pond"); if(pd){ pd.style.left=G.pond.x+"px"; pd.style.top=G.pond.y+"px"; pd.style.width=G.pond.w+"px"; pd.style.height=G.pond.h+"px"; }
+    A.forEach(function(a){ if(a.where==="gone") return; a.el.style.setProperty("--s",(Q.k==="graph"?sortSize(a.n):G.s)+"px"); if(!a.el.classList.contains("drag")) back(a); });
+    var bs=$("baskets"); if(bs){ bs.style.left=W*.04+"px"; bs.style.top=(G.top+4)+"px"; bs.style.width=W*.92+"px"; bs.style.height=(H*.74-G.top-4)+"px"; }
+    if(Q.k==="hop"){ padGeom(); [].forEach.call(document.querySelectorAll(".pad"),function(el,i){ var p=G.pads[i]; el.style.left=(p[0]-G.pr)+"px"; el.style.top=(p[1]-G.pr*.75)+"px"; el.style.width=2*G.pr+"px"; el.style.height=1.5*G.pr+"px"; }); [].forEach.call(document.querySelectorAll(".hopn"),function(e){ e.remove(); }); placeFrog(); }
+    if(Q.k==="apples"){ var sx=W/W0, sy=H/H0, tr=$("tree"), g=G.tree; g.x*=sx; g.y*=sy; g.w*=sx; g.h*=sy; G.floor=H*.95; if(tr){ tr.style.left=g.x+"px"; tr.style.top=g.y+"px"; tr.style.width=g.w+"px"; tr.style.height=g.h+"px"; }
+      var r0=G.ar; G.ar=Math.min(g.w*.11,G.s*.55); Q.apples.forEach(function(ap){ ap.el.style.width=ap.el.style.height=2*G.ar+"px"; if(ap.fell){ ap.x*=sx; ap.y=Math.min(G.floor-G.ar,ap.y*sy); drawApple(ap); } else { ap.el.style.left=(ap.px*g.w-G.ar)+"px"; ap.el.style.top=(ap.py*g.h*.72-G.ar)+"px"; } }); }
   }
-  function shopHtml(){ return '<p style="margin-top:10px">🛒 Pond shop 池塘商店 · 🪙 '+S.coins+'</p><div class="shop" id="shop">'+DECO.map(function(d){ var own=S.deco[d.id]; return '<button type="button" data-id="'+d.id+'" class="'+(own?"own":"")+'"'+(!own&&S.coins<d.p?" disabled":"")+'><i>'+d.e+'</i>'+(own?"✓":d.p+" 🪙")+'</button>'; }).join("")+'</div>'; }
-  function wireShop(){ [].forEach.call(document.querySelectorAll("#shop button"),function(b){ b.onclick=function(){ var d=DECO.filter(function(x){ return x.id===b.dataset.id; })[0]; if(!d||S.deco[d.id]||S.coins<d.p) return; S.coins-=d.p; S.deco[d.id]=1; save(); drawDeco(); $("coins").textContent=S.coins; tone([660,880,1100],.08); $("shop").outerHTML=shopHtml().replace(/^<p[^>]*>.*?<\/p>/,""); wireShop(); }; }); }
-  function levelPick(){ return window.LevelPick?LevelPick.html("duck-pond",S.day,L):""; }
-  function playLabel(){ return S.day>1||L>1?"Level "+L+" ▶ 开始第 "+L+" 关":"Play! 开始"; }
-  function wirePick(){ if(window.LevelPick) LevelPick.wire(function(n){ L=n; $("day").textContent=L; var b=$("play")||$("nextDay"); if(b) b.textContent=playLabel(); }); }
-  function over(html){ closeOver(); var o=document.createElement("div"); o.className="over"; o.id="over"; o.innerHTML=html; $("wrap").appendChild(o); }
-  function closeOver(){ var o=$("over"); if(o) o.remove(); }
-  var HOW='<div class="how"><div>🦆 Drag (or tap) ducks into the pond, then count them.</div><div>🪶 Tap ducks to make them fly away. How many are left?</div><div>🧺 Sort ducks, frogs and fish into baskets, then answer.</div><div style="color:var(--muted)">把小鸭拖进池塘（或点一下），再数一数；点鸭子让它飞走，还剩几只；把鸭子、青蛙、小鱼放进篮子，再回答问题。</div></div>';
-  function intro(){ over('<h2>🦆 Duck Pond</h2><p>Adding, Subtracting &amp; Data 加减法和数据</p>'+HOW+levelPick()+'<button type="button" class="go" id="play">'+playLabel()+'</button>'); wirePick(); $("play").onclick=startLevel; }
-  $("helpBtn").onclick=function(){ var o=document.createElement("div"); o.className="over"; o.innerHTML='<h2>❓ How to play</h2>'+HOW+'<button type="button" class="go">Got it! 明白了</button>'; $("wrap").appendChild(o); o.querySelector(".go").onclick=function(){ o.remove(); }; };
-  var cv=$("fx"), cx=cv.getContext("2d"), parts=[], anim=0;
-  function burst(x,y){ cv.width=innerWidth; cv.height=innerHeight; for(var i=0;i<18;i++) parts.push({x:x,y:y,vx:(Math.random()-.5)*7,vy:-Math.random()*6-1,l:34,c:["#f5b301","#ff7a8a","#7cc47f","#4aa3ff","#a46bff"][i%5]}); if(!anim) anim=requestAnimationFrame(fx); }
-  function fx(){ cx.clearRect(0,0,cv.width,cv.height); parts=parts.filter(function(p){ p.x+=p.vx; p.y+=p.vy; p.vy+=.3; p.l--; cx.fillStyle=p.c; cx.fillRect(p.x,p.y,6,6); return p.l>0; }); anim=parts.length?requestAnimationFrame(fx):0; if(!anim) cx.clearRect(0,0,cv.width,cv.height); }
-  if(window.FitScreen) FitScreen($("wrap"),{wide:[1000,680],narrow:[520,900],max:1.7});
-  // the room changes (the panel below, the window): put every animal back on its spot
-  function relayout(){ A.forEach(function(a){ if(a.where==="gone") return; a.el.style.setProperty("--s",(a.small?sortSize(a.n):size())+"px"); var p=a.where==="pond"?pondSpot(a.spot):bankSpot(a.spot,a.n); if(!a.el.classList.contains("drag")){ a.el.style.left=p[0]+"px"; a.el.style.top=p[1]+"px"; } }); }
-  var rt=0; window.addEventListener("resize",function(){ clearTimeout(rt); rt=setTimeout(relayout,150); });
-  new MutationObserver(function(){ requestAnimationFrame(relayout); }).observe($("wrap").querySelector(".bottom"),{childList:true,subtree:true,attributes:true,attributeFilter:["style"]});
-  drawDeco(); hud(); $("task").innerHTML="🦆 Welcome to Duck Pond! 欢迎来小鸭池塘！";
-  window.__duck={q:function(){ return Q; },d:function(){ return D; },s:function(){ return S; },a:function(){ return A.map(function(a){ return {where:a.where,spot:a.spot,kind:a.kind}; }); },start:startLevel};
-  intro();
+  window.__duck={q:function(){ return Q; },K:K,G:function(){ return G; },a:function(){ return A.map(function(a){ return {where:a.where,spot:a.spot,kind:a.kind}; }); },hop:function(){ hop(); },shake:function(d){ shake(d||1); }};
+  K.start();
 })();
 </script>
 </body></html>
