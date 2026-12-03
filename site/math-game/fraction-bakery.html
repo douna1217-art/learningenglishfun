@@ -24,6 +24,8 @@
 /* chocolate bars */
 .choc{position:absolute;z-index:2;background:#6b3a1f;border-radius:10px;box-shadow:0 5px 0 rgba(0,0,0,.18);padding:5px;display:grid;gap:3px}
 .choc u{display:block;border-radius:5px;background:#e9d7c4;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
+.choc u{display:flex;align-items:center;justify-content:center;overflow:hidden}
+.choc u .pl{font:700 1rem Fredoka,sans-serif;color:#8a6a55;line-height:1}.choc u.on .pl{color:#f5dcc4}
 .choc u.on{background:linear-gradient(160deg,#9a5a32,#7a4322);box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.18)}
 .choc.ask{background:#c9b3a0;display:flex;align-items:center;justify-content:center;font:700 2.2rem Fredoka,sans-serif;color:#fff}
 .choc.new{animation:cpop .45s}@keyframes cpop{40%{transform:scale(1.05)}}
@@ -226,12 +228,11 @@
     keypad();
     if(Q.ea&&Q.eb&&!Q.okSaid&&k!=="x"){ Q.okSaid=true; tell(["Tap ✓ to cut the chocolate.","点 ✓ 切巧克力。"]); }
   }
-  // a bar of d pieces with n filled: cut into b columns of d/b rows when d is a multiple of b (filled column by column, so an equal
-  // fraction lines up with the first bar); otherwise d columns
+  // a bar of d pieces side by side in one row (like a fraction wall), the first n filled from the left; a piece wide enough says
+  // its size (1/d), so bars one under another line up and can be compared
   function bar(x,y,w,hh,d,n,cols,extra){
-    var rows=cols?d/cols:1; cols=cols||d; var gap=d>40?1:3, h='<div class="choc'+(extra||"")+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+hh+'px;grid-template-columns:repeat('+cols+',1fr);grid-template-rows:repeat('+rows+',1fr);gap:'+gap+'px;padding:'+(d>40?3:5)+'px">';
-    var on={}; for(var k=0;k<Math.min(n,d);k++) on[k]=1;
-    for(var r=0;r<rows;r++) for(var c=0;c<cols;c++){ var idx=c*rows+r; h+='<u class="'+(on[idx]?"on":"")+'"'+(d>40?' style="border-radius:1px"':'')+'></u>'; }
+    var thin=d>40, gap=thin?1:3, pad=thin?3:5, pw=(w-pad*2-gap*(d-1))/d, lf=Math.min(pw*.34,hh*.26,22), h='<div class="choc'+(extra||"")+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+hh+'px;grid-template-columns:repeat('+d+',1fr);gap:'+gap+'px;padding:'+pad+'px">';
+    for(var k=0;k<d;k++) h+='<u class="'+(k<n?"on":"")+'"'+(thin?' style="border-radius:1px"':'')+'>'+(lf>=11?'<span class="pl" style="font-size:'+lf+'px">'+F(1,d)+'</span>':'')+'</u>';
     return h+'</div>';
   }
   function drawChoc(){
