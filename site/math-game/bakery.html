@@ -62,13 +62,13 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
 @media(min-width:900px){.wrap.fitted .top,.wrap.fitted .hud,.wrap.fitted .bottom{width:100%;max-width:820px;margin-left:auto;margin-right:auto}.wrap.fitted .keys{grid-template-columns:repeat(12,1fr)}}
 </style>
 </head><body>
-<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261220a"></script><script src="critters.js?v=20261130a"></script>
+<script src="lang.js?v=20261203a"></script><script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261220a"></script><script src="critters.js?v=20261130a"></script>
 <div class="wrap" id="wrap">
-  <div class="top"><a class="tbtn" href="../index.html" id="home">← Home</a><b style="font-family:Fredoka,sans-serif;font-size:1.25rem">🧁 Party Bakery</b><span><button class="tbtn" type="button" id="helpBtn" aria-label="How to play">?</button> <button class="tbtn" type="button" id="soundBtn">🔔</button></span></div>
-  <div class="hud"><div><small>Orders 订单</small><b id="score">0/6</b></div><div><small>Level 关</small><b id="day">1</b></div><div><small>Coins 金币</small><b id="coins">0</b></div></div>
+  <div class="top"><a class="tbtn" href="../index.html" id="home"><span class="en">← Home</span><span class="zh">← 首页</span></a><b style="font-family:Fredoka,sans-serif;font-size:1.25rem">🧁 <span class="en">Party Bakery</span><span class="zh">派对烘焙坊</span></b><span><script>document.write(GL.btn())</script> <button class="tbtn" type="button" id="helpBtn" aria-label="How to play">?</button> <button class="tbtn" type="button" id="soundBtn">🔔</button></span></div>
+  <div class="hud"><div><small><span class="en">Orders</span><span class="zh">订单</span></small><b id="score">0/6</b></div><div><small><span class="en">Level</span><span class="zh">关</span></small><b id="day">1</b></div><div><small><span class="en">Coins</span><span class="zh">金币</span></small><b id="coins">0</b></div></div>
   <div class="stage" id="stage">
     <div class="shop" id="shop"><div class="awn"></div><div id="decor"></div>
-      <div class="helper"><div class="pet" id="pet"></div><div class="bub" id="bub">Welcome to the bakery! 欢迎来烘焙坊！</div></div>
+      <div class="helper"><div class="pet" id="pet"></div><div class="bub" id="bub"><span class="en">Welcome to the bakery!</span><span class="zh">欢迎来烘焙坊！</span></div></div>
       <div id="actor"></div></div>
     <div class="table" id="table"><svg id="work"></svg></div>
   </div>
@@ -140,10 +140,10 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
   function tapPeg(i){
     if(busy||Q.closed) return;
     var at=Q.path.indexOf(i);
-    if(at===0&&Q.path.length>=3){ Q.closed=true; tone([660,880],.07); drawBoard(); say("Closed! Tap <b>Bake</b>. 围好了！点“烤”。"); return; }
+    if(at===0&&Q.path.length>=3){ Q.closed=true; tone([660,880],.07); drawBoard(); say(Lg("Closed! Tap <b>Bake</b>.","围好了！点<b>“烤”</b>。")); return; }
     if(at>=0){ tone([200],.05); return; }
     Q.path.push(i); tone([500+Q.path.length*40],.04); drawBoard();
-    if(Q.path.length===1) say("Now the next corner… and back to the first peg to close! 再点下一个角，最后回到第一颗钉子！");
+    if(Q.path.length===1) say(Lg("Now the next corner… and back to the first peg to close!","再点下一个角，最后回到第一颗钉子！"));
   }
   $("work").addEventListener("click",function(e){
     var t=e.target; if(!Q||busy) return;
@@ -152,16 +152,16 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
   });
   function bake(){
     if(busy) return;
-    if(!Q.closed){ say("Close the shape: tap the first peg again! 回到第一颗钉子把形状围起来！"); return; }
+    if(!Q.closed){ say(Lg("Close the shape: tap the first peg again!","回到第一颗钉子把形状围起来！")); return; }
     var pts=Q.path.map(pegXY), c=corners(Q.path);
-    if(crosses(pts)||area(pts)===0||c.length<3){ Q.tries++; tone([200,150],.12,"sawtooth"); say("The sides cross! A cookie can't have crossing sides. Start over. 边交叉了，重新围一个！"); Q.path=[]; Q.closed=false; drawBoard(); return checkMiss(); }
-    if(c.length!==Q.n){ Q.tries++; tone([200,150],.12,"sawtooth"); Q.baked=true; drawBoard(); say("That cookie has "+c.length+" sides. We need "+Q.n+"! 这个有 "+c.length+" 条边，要 "+Q.n+" 条！");
+    if(crosses(pts)||area(pts)===0||c.length<3){ Q.tries++; tone([200,150],.12,"sawtooth"); say(Lg("The sides cross! A cookie can't have crossing sides. Start over.","边交叉了，重新围一个！")); Q.path=[]; Q.closed=false; drawBoard(); return checkMiss(); }
+    if(c.length!==Q.n){ Q.tries++; tone([200,150],.12,"sawtooth"); Q.baked=true; drawBoard(); say(Lg("That cookie has "+c.length+" sides. We need "+Q.n+"!","这个有 "+c.length+" 条边，要 "+Q.n+" 条！"));
       setTimeout(function(){ if(Q.t==="board"&&!Q.fixedDone){ Q.path=[]; Q.closed=false; Q.baked=false; drawBoard(); } },1400); return checkMiss(); }
     Q.baked=true; busy=true; $("table").insertAdjacentHTML("beforeend",'<div class="oven" id="oven">♨️</div>'); setTimeout(function(){ var o=$("oven"); if(o) o.remove(); },900);
     tone([300,400,500],.12,"sine"); var sv=$("work"); sv.classList.remove("bake"); void sv.offsetWidth; sv.classList.add("bake");
-    setTimeout(function(){ drawBoard(); say(c.length+" sides, "+c.length+" angles: a "+NAMES[c.length][0]+"! "+c.length+" 条边、"+c.length+" 个角："+NAMES[c.length][1]+"！"); setTimeout(function(){ done(true); },1300); },700);
+    setTimeout(function(){ drawBoard(); say(Lg(c.length+" sides, "+c.length+" angles: a "+NAMES[c.length][0]+"!",c.length+" 条边、"+c.length+" 个角："+NAMES[c.length][1]+"！")); setTimeout(function(){ done(true); },1300); },700);
   }
-  function checkMiss(){ if(Q.tries>=2){ busy=true; Q.fixedDone=true; Q.path=Q.example; Q.closed=true; Q.baked=true; setTimeout(function(){ drawBoard(); say("Like this: "+Q.n+" sides! 像这样："+Q.n+" 条边！"); setTimeout(function(){ done(false); },1800); },900); } }
+  function checkMiss(){ if(Q.tries>=2){ busy=true; Q.fixedDone=true; Q.path=Q.example; Q.closed=true; Q.baked=true; setTimeout(function(){ drawBoard(); say(Lg("Like this: "+Q.n+" sides!","像这样："+Q.n+" 条边！")); setTimeout(function(){ done(false); },1800); },900); } }
   var EXAMPLES={3:[0,4,22],4:[5,8,23,20],5:[2,9,23,21,5],6:[1,3,14,23,21,10]};
   // ---------- level 2: name and count ----------
   var SHAPES=[[3,[2,20,24]],[3,[0,4,20]],[3,[1,23,10]],[4,[6,8,18,16]],[4,[5,9,24,20]],[4,[1,3,19,15]],[4,[2,14,22,10]],[5,[2,14,24,20,10]],[5,[2,9,18,16,5]],[6,[1,3,14,23,21,10]],[6,[2,8,18,22,16,6]]];
@@ -240,10 +240,10 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     setup(); hud();
   }
   function orderText(){
-    if(Q.t==="board") return Q.named?"a "+NAMES[Q.n][0]+" 🍪":Q.n+" sides 🍪";
-    if(Q.t==="tray") return Q.r+" rows × "+Q.c+" columns 🟫";
-    if(Q.t==="share") return (Q.food==="pizza"?"🍕":"🍰")+" "+FR[Q.parts][0];
-    if(Q.t==="equal") return (Q.food==="pizza"?"🍕":"🍰")+" "+FR[Q.parts][0]+" ?";
+    if(Q.t==="board") return Q.named?Lg("a "+NAMES[Q.n][0],NAMES[Q.n][1])+" 🍪":Lg(Q.n+" sides",Q.n+" 条边")+" 🍪";
+    if(Q.t==="tray") return Lg(Q.r+" rows × "+Q.c+" columns",Q.r+" 行 × "+Q.c+" 列")+" 🟫";
+    if(Q.t==="share") return (Q.food==="pizza"?"🍕":"🍰")+" "+Lg(FR[Q.parts][0],FR[Q.parts][2]);
+    if(Q.t==="equal") return (Q.food==="pizza"?"🍕":"🍰")+" "+Lg(FR[Q.parts][0],FR[Q.parts][2])+" ?";
     return "🍪 ?";
   }
   function btns(html,cls){ var b=$("btns"); b.className="btns"+(cls?" "+cls:""); b.innerHTML=html; b.style.display=html?"grid":"none"; }
@@ -251,36 +251,36 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     var t=Q.t;
     if(t==="board"){
       drawBoard();
-      $("task").innerHTML=Q.named?'Make a <b>'+NAMES[Q.n][0]+'</b> cookie on the peg board!<span class="cn">在钉板上做一个'+NAMES[Q.n][1]+'饼干！</span>':'Make a cookie with <b>'+Q.n+' sides</b>! Tap the pegs, then the first peg again.<span class="cn">做一个有 '+Q.n+' 条边的饼干！依次点钉子，最后再点第一颗。</span>';
-      btns('<button type="button" id="undo">↩ Undo</button><button type="button" id="clr">↺ Clear</button><button type="button" class="main" id="go">♨️ Bake! 烤</button>');
+      $("task").innerHTML=Q.named?Lg('Make a <b>'+NAMES[Q.n][0]+'</b> cookie on the peg board!','在钉板上做一个<b>'+NAMES[Q.n][1]+'</b>饼干！'):Lg('Make a cookie with <b>'+Q.n+' sides</b>! Tap the pegs, then the first peg again.','做一个有 <b>'+Q.n+' 条边</b>的饼干！依次点钉子，最后再点第一颗。');
+      btns('<button type="button" id="undo">↩ '+Lg('Undo','撤回')+'</button><button type="button" id="clr">↺ '+Lg('Clear','清空')+'</button><button type="button" class="main" id="go">♨️ '+Lg('Bake!','烤！')+'</button>');
       $("undo").onclick=function(){ if(busy) return; if(Q.closed){ Q.closed=false; } else Q.path.pop(); drawBoard(); };
       $("clr").onclick=function(){ if(busy) return; Q.path=[]; Q.closed=false; drawBoard(); };
       $("go").onclick=bake;
-      say(Q.tut?"Tap 3 pegs, then the first one again: a triangle! 点 3 颗钉子，再点第一颗：三角形！":"Count the sides as you go! 边做边数！");
+      say(Q.tut?Lg("Tap 3 pegs, then the first one again: a triangle!","点 3 颗钉子，再点第一颗：三角形！"):Lg("Count the sides as you go!","边做边数！"));
     } else if(t==="count"||t==="name"||t==="cube"){
       var vw=GP*2+(G-1)*GS;
       $("work").innerHTML=t==="cube"?drawCube():drawShape(Q.shape); sizeWork(vw,vw);
-      if(Q.what==="name"){ $("task").innerHTML='What shape is this cookie?<span class="cn">这块饼干是什么形状？</span>';
-        btns([3,4,5,6].map(function(n){ return '<button type="button" data-v="'+n+'">'+NAMES[n][0]+'<br><small>'+NAMES[n][1]+'</small></button>'; }).join(""),"pick4");
+      if(Q.what==="name"){ $("task").innerHTML=Lg('What shape is this cookie?','这块饼干是什么形状？');
+        btns([3,4,5,6].map(function(n){ return '<button type="button" data-v="'+n+'">'+Lg(NAMES[n][0],NAMES[n][1])+'</button>'; }).join(""),"pick4");
         [].forEach.call($("btns").querySelectorAll("button"),function(b){ b.onclick=function(){ if(!busy) pick(+b.dataset.v===Q.n,b); }; });
-        say("Count its sides! 数一数有几条边！");
-      } else { $("task").innerHTML=Q.what==="faces"?'How many <b>faces</b> does a cube have?<span class="cn">正方体有几个面？（后面看不到的也要算）</span>':'How many <b>'+Q.what+'</b> does this cookie have?<span class="cn">这块饼干有几个'+(Q.what==="sides"?"边":"角")+'？</span>';
+        say(Lg("Count its sides!","数一数有几条边！"));
+      } else { $("task").innerHTML=Q.what==="faces"?Lg('How many <b>faces</b> does a cube have?','正方体有几个<b>面</b>？（后面看不到的也要算）'):Lg('How many <b>'+Q.what+'</b> does this cookie have?','这块饼干有几个<b>'+(Q.what==="sides"?"边":"角")+'</b>？');
         btns(""); $("ans").style.display="grid"; setVal("");
-        say(Q.what==="faces"?"Don't forget the faces you can't see! 别忘了看不见的面！":Q.what==="angles"?"An angle is where two sides meet. 两条边相交的地方是角。":"Count each straight side once. 每条直边数一次。"); }
+        say(Q.what==="faces"?Lg("Don't forget the faces you can't see!","别忘了看不见的面！"):Q.what==="angles"?Lg("An angle is where two sides meet.","两条边相交的地方是角。"):Lg("Count each straight side once.","每条直边数一次。")); }
     } else if(t==="tray"){
       drawTray();
-      $("task").innerHTML='Cut the brownies into <b>'+Q.r+' rows</b> and <b>'+Q.c+' columns</b> of same-size squares! Tap the marks.<span class="cn">切成 '+Q.r+' 行、'+Q.c+' 列一样大的小方块！点边上的记号。</span>';
-      btns('<button type="button" id="clr">↺ Clear</button><span></span><button type="button" class="main" id="go">🔪 Cut! 切</button>');
+      $("task").innerHTML=Lg('Cut the brownies into <b>'+Q.r+' rows</b> and <b>'+Q.c+' columns</b> of same-size squares! Tap the marks.','把布朗尼切成 <b>'+Q.r+' 行</b>、<b>'+Q.c+' 列</b>一样大的小方块！点边上的记号。');
+      btns('<button type="button" id="clr">↺ '+Lg('Clear','清空')+'</button><span></span><button type="button" class="main" id="go">🔪 '+Lg('Cut!','切！')+'</button>');
       $("clr").onclick=function(){ if(busy) return; Q.cuts={}; drawTray(); };
       $("go").onclick=checkTray;
-      say("Rows go across ↔, columns go up and down ↕. 行是横的，列是竖的。");
+      say(Lg("Rows go across ↔, columns go up and down ↕.","行是横的，列是竖的。"));
     } else if(t==="share"){
       drawShare();
-      $("task").innerHTML='Cut the '+(Q.food==="pizza"?"pizza":"cake")+' into <b>'+FR[Q.parts][0]+'</b>: '+Q.parts+' equal shares! Tap the marks.<span class="cn">把'+(Q.food==="pizza"?"披萨":"蛋糕")+'平均分成 '+Q.parts+' 份（'+FR[Q.parts][2]+'）！点边上的记号。</span>';
-      btns('<button type="button" id="clr">↺ Clear</button><span></span><button type="button" class="main" id="go">🔪 Share! 分</button>');
+      $("task").innerHTML=Lg('Cut the '+(Q.food==="pizza"?"pizza":"cake")+' into <b>'+FR[Q.parts][0]+'</b>: '+Q.parts+' equal shares! Tap the marks.','把'+(Q.food==="pizza"?"披萨":"蛋糕")+'平均分成 <b>'+Q.parts+' 份</b>（'+FR[Q.parts][2]+'）！点边上的记号。');
+      btns('<button type="button" id="clr">↺ '+Lg('Clear','清空')+'</button><span></span><button type="button" class="main" id="go">🔪 '+Lg('Share!','分！')+'</button>');
       $("clr").onclick=function(){ if(busy) return; Q.cuts={}; drawShare(); };
       $("go").onclick=checkShare;
-      say(Q.food==="pizza"?"Each cut goes from the middle to a mark. 每一刀从中心切到记号。":"Each cut goes across the cake. 每一刀切过整个蛋糕。");
+      say(Q.food==="pizza"?Lg("Each cut goes from the middle to a mark.","每一刀从中心切到记号。"):Lg("Each cut goes across the cake.","每一刀切过整个蛋糕。"));
     } else if(t==="equal"){ showEqual(); }
   }
   function setVal(v){ val=v; $("show").textContent=v||"?"; $("show").className="show"+(v?"":" blank"); }
@@ -295,42 +295,42 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     var right=Q.t==="tray"?Q.r*Q.c:Q.n;
     if(v===right) return done(!Q.fixed);
     Q.tries++; tone([200,150],.12,"sawtooth"); $("show").classList.remove("shake"); void $("show").offsetWidth; $("show").classList.add("shake"); setVal("");
-    if(Q.tries>=2){ busy=true; say("It's "+right+". 答案是 "+right+"。"); setTimeout(function(){ done(false); },1600); return; }
-    say(Q.t==="tray"?"Count by rows: "+Q.c+" in each row. 一行一行数：每行 "+Q.c+" 个。":Q.what==="faces"?"Top, bottom, front, back, and two sides. 上、下、前、后、左、右。":"Start at one corner and go around. 从一个角开始绕一圈数。");
+    if(Q.tries>=2){ busy=true; say(Lg("It's "+right+".","答案是 "+right+"。")); setTimeout(function(){ done(false); },1600); return; }
+    say(Q.t==="tray"?Lg("Count by rows: "+Q.c+" in each row.","一行一行数：每行 "+Q.c+" 个。"):Q.what==="faces"?Lg("Top, bottom, front, back, and two sides.","上、下、前、后、左、右。"):Lg("Start at one corner and go around.","从一个角开始绕一圈数。"));
   }
   function pick(ok,btn){
     if(ok) return done(true);
     Q.tries++; btn.classList.add("bad"); btn.disabled=true; tone([200,150],.12,"sawtooth");
-    if(Q.tries>=2){ busy=true; say("It's a "+NAMES[Q.n][0]+": "+Q.n+" sides. 是"+NAMES[Q.n][1]+"："+Q.n+" 条边。"); setTimeout(function(){ done(false); },1600); return; }
-    say("Count the sides: 3 triangle, 4 quadrilateral, 5 pentagon, 6 hexagon. 3 三角形，4 四边形，5 五边形，6 六边形。");
+    if(Q.tries>=2){ busy=true; say(Lg("It's a "+NAMES[Q.n][0]+": "+Q.n+" sides.","是"+NAMES[Q.n][1]+"："+Q.n+" 条边。")); setTimeout(function(){ done(false); },1600); return; }
+    say(Lg("Count the sides: 3 triangle, 4 quadrilateral, 5 pentagon, 6 hexagon.","3 三角形，4 四边形，5 五边形，6 六边形。"));
   }
   function checkTray(){
     if(busy) return;
     var all=true; for(var c=1;c<Q.c;c++) if(!Q.cuts["c"+c]) all=false; for(var r=1;r<Q.r;r++) if(!Q.cuts["r"+r]) all=false;
-    if(!all){ Q.tries++; tone([200,150],.12,"sawtooth"); say("Some pieces are too big! Cut at every mark to make same-size squares. 有的块太大，每个记号都要切！");
+    if(!all){ Q.tries++; tone([200,150],.12,"sawtooth"); say(Lg("Some pieces are too big! Cut at every mark to make same-size squares.","有的块太大，每个记号都要切！"));
       if(Q.tries>=2){ busy=true; for(var c2=1;c2<Q.c;c2++) Q.cuts["c"+c2]=1; for(var r2=1;r2<Q.r;r2++) Q.cuts["r"+r2]=1; drawTray(); Q.fixed=true; setTimeout(askCount,1300); } return; }
-    tone([660,880],.08); say(Q.r+" rows of "+Q.c+"! Now: how many brownies? "+Q.r+" 行，每行 "+Q.c+" 块！一共几块？"); askCount();
+    tone([660,880],.08); say(Lg(Q.r+" rows of "+Q.c+"! Now: how many brownies?",Q.r+" 行，每行 "+Q.c+" 块！一共几块？")); askCount();
   }
-  function askCount(){ busy=false; Q.tries=Q.fixed?1:0; btns(""); $("ans").style.display="grid"; setVal(""); $("task").innerHTML='How many brownies in all?<span class="cn">一共有几块布朗尼？</span>'; }
+  function askCount(){ busy=false; Q.tries=Q.fixed?1:0; btns(""); $("ans").style.display="grid"; setVal(""); $("task").innerHTML=Lg('How many brownies in all?','一共有几块布朗尼？'); }
   function checkShare(){
     if(busy) return;
     var r=shareCheck();
     if(r.pieces===Q.parts&&r.equal){ tone([660,880],.08); Q.locked=true; return askName(); }
     Q.tries++; tone([200,150],.12,"sawtooth");
-    say(r.pieces!==Q.parts?"That's "+r.pieces+" piece"+(r.pieces===1?"":"s")+". We need "+Q.parts+"! 这是 "+r.pieces+" 块，要 "+Q.parts+" 块！":"The pieces are not the same size! Equal shares must match. 每块不一样大！要平均分。");
+    say(r.pieces!==Q.parts?Lg("That's "+r.pieces+" piece"+(r.pieces===1?"":"s")+". We need "+Q.parts+"!","这是 "+r.pieces+" 块，要 "+Q.parts+" 块！"):Lg("The pieces are not the same size! Equal shares must match.","每块不一样大！要平均分。"));
     if(Q.tries>=2){ busy=true; Q.cuts={}; var step=12/Q.parts;
       if(Q.food==="pizza"){ for(var i=0;i<Q.parts;i++) Q.cuts[i*step]=1; } else { for(var j=1;j<Q.parts;j++) Q.cuts[j*step]=1; }
       drawShare(); Q.locked=true; Q.fixed=true; setTimeout(function(){ busy=false; askName(); },1300); }
   }
   // what is each piece called?
   function askName(){
-    $("task").innerHTML='Each piece is one <b>___</b> of the '+(Q.food==="pizza"?"pizza":"cake")+'.<span class="cn">每一块是整个的几分之一？</span>';
-    btns([2,3,4].map(function(n){ return '<button type="button" data-v="'+n+'">one '+FR[n][1]+'<br><small>'+FR[n][3]+'</small></button>'; }).join(""),"pick3");
+    $("task").innerHTML=Lg('Each piece is one <b>___</b> of the '+(Q.food==="pizza"?"pizza":"cake")+'.','每一块是整个'+(Q.food==="pizza"?"披萨":"蛋糕")+'的<b>几分之一</b>？');
+    btns([2,3,4].map(function(n){ return '<button type="button" data-v="'+n+'">'+Lg('one '+FR[n][1],FR[n][3])+'</button>'; }).join(""),"pick3");
     [].forEach.call($("btns").querySelectorAll("button"),function(b){ b.onclick=function(){ if(busy) return;
       if(+b.dataset.v===Q.parts){ return done(!Q.fixed); }
-      Q.tries++; b.classList.add("bad"); b.disabled=true; tone([200,150],.12,"sawtooth"); say("Count the pieces: 2 halves, 3 thirds, 4 fourths. 数一数有几块：2 块是二分之一，3 块是三分之一，4 块是四分之一。");
+      Q.tries++; b.classList.add("bad"); b.disabled=true; tone([200,150],.12,"sawtooth"); say(Lg("Count the pieces: 2 halves, 3 thirds, 4 fourths.","数一数有几块：2 块是二分之一，3 块是三分之一，4 块是四分之一。"));
       if(Q.tries>=2){ busy=true; setTimeout(function(){ done(false); },1400); } }; });
-    say("How many equal pieces are there? 一共几块一样大的？");
+    say(Lg("How many equal pieces are there?","一共几块一样大的？"));
   }
   // which one is cut into equal shares? (one right, two wrong)
   function showEqual(){
@@ -347,13 +347,13 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
       return h+'</svg>';
     }
     $("work").innerHTML='<text x="150" y="120" text-anchor="middle" font-size="90">'+(food==="pizza"?"🍕":"🍰")+'</text>'; sizeWork(300,160);
-    $("task").innerHTML='Which '+(food==="pizza"?"pizza":"cake")+' is cut into <b>'+FR[n][0]+'</b>?<span class="cn">哪一个是平均分成 '+n+' 份（'+FR[n][2]+'）的？</span>';
+    $("task").innerHTML=Lg('Which '+(food==="pizza"?"pizza":"cake")+' is cut into <b>'+FR[n][0]+'</b>?','哪一个'+(food==="pizza"?"披萨":"蛋糕")+'是平均分成 <b>'+n+' 份</b>（'+FR[n][2]+'）的？');
     btns(opts.map(function(o,i){ return '<button type="button" data-i="'+i+'">'+pic(o)+'</button>'; }).join(""),"pick3");
     [].forEach.call($("btns").querySelectorAll("button"),function(b){ b.onclick=function(){ if(busy) return; var o=opts[+b.dataset.i];
       if(o.ok) return done(true);
-      Q.tries++; b.classList.add("bad"); b.disabled=true; tone([200,150],.12,"sawtooth"); say(o.kind==="count"?"Count the pieces! 数一数有几块！":"Those pieces are not the same size! 那些块不一样大！");
+      Q.tries++; b.classList.add("bad"); b.disabled=true; tone([200,150],.12,"sawtooth"); say(o.kind==="count"?Lg("Count the pieces!","数一数有几块！"):Lg("Those pieces are not the same size!","那些块不一样大！"));
       if(Q.tries>=2){ busy=true; setTimeout(function(){ done(false); },1400); } }; });
-    say("Equal shares are all the same size! 平均分：每一块一样大！");
+    say(Lg("Equal shares are all the same size!","平均分：每一块一样大！"));
   }
   // ---------- the order is ready ----------
   function done(good){
@@ -361,7 +361,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     if(good){ var coins=Q.tries?1:3; D.ok++; D.coins+=coins; S.coins+=coins; D.streak=Q.tries?0:D.streak+1; D.bad=!!Q.tries; save();
       tone([660,880,1100],.08); var r=$("work").getBoundingClientRect(); burst(r.left+r.width/2,r.top+r.height/3); if(pet) MathPet.feed(1);
       var fx=document.createElement("span"); fx.className="float"; fx.textContent="+"+coins+" 🪙"; fx.style.left="45%"; fx.style.top="35%"; $("stage").appendChild(fx); setTimeout(function(){ fx.remove(); },1100);
-      say(["Delicious! 好吃！","Perfect order! 订单完成！","Super baker! 烘焙高手！"][rnd(3)]); }
+      say([Lg("Delicious!","好吃！"),Lg("Perfect order!","订单完成！"),Lg("Super baker!","烘焙高手！")][rnd(3)]); }
     else { D.miss++; D.bad=true; D.streak=0; }
     if(Q.tut){ S.tut=1; save(); }
     // the treat flies to the customer, who hops and walks off
@@ -383,14 +383,14 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
   }
   function endLevel(){
     var won=D.ok>=5, d=L;
-    if(window.GameProgress) GameProgress.report({game:"shapes2",level:"day"+d,name:"Party Bakery Level "+d,won:won,stars:won?(D.miss?2:3):0,correct:D.ok,total:GOAL,best:D.ok});
+    if(window.GameProgress) GameProgress.report({game:"shapes2",level:"day"+d,name:"Party Bakery Level "+d,nameZh:"派对烘焙坊 第 "+d+" 关",won:won,stars:won?(D.miss?2:3):0,correct:D.ok,total:GOAL,best:D.ok});
     if(won){ if(L===S.day) S.day++; L++; save(); }
     tone(won?[523,659,784,1047]:[392,330,262],.2);
-    over('<h2>'+(won?"🎉 Level "+d+" done!":"Level "+d)+'</h2><p>'+(won?"第 "+d+" 关完成啦！":"再试一次，完成 5 个订单就过关！")+'</p><p style="font-size:1.3rem">🧁 '+D.ok+' / '+GOAL+' · +'+D.coins+' 🪙</p>'+shopHtml()+levelPick()+'<button type="button" class="go" id="nextDay">'+playLabel()+'</button>');
+    over('<h2>'+(won?Lg("🎉 Level "+d+" done!","🎉 第 "+d+" 关完成啦！"):Lg("Level "+d,"第 "+d+" 关"))+'</h2><p>'+(won?"":Lg("Try again! Finish 5 orders to pass.","再试一次，完成 5 个订单就过关！"))+'</p><p style="font-size:1.3rem">🧁 '+D.ok+' / '+GOAL+' · +'+D.coins+' 🪙</p>'+shopHtml()+levelPick()+'<button type="button" class="go" id="nextDay">'+playLabel()+'</button>');
     wireShop(); wirePick(); $("nextDay").onclick=startLevel;
   }
   function shopHtml(){
-    return '<p style="margin-top:10px">🎉 Party shop 派对商店 · 🪙 '+S.coins+'</p><div class="shopg" id="shopg">'+DECO.map(function(d){
+    return '<p style="margin-top:10px">🎉 '+Lg('Party shop','派对商店')+' · 🪙 '+S.coins+'</p><div class="shopg" id="shopg">'+DECO.map(function(d){
       var own=S.deco[d.id]; return '<button type="button" data-id="'+d.id+'" class="'+(own?"own":"")+'"'+(!own&&S.coins<d.p?" disabled":"")+'><i>'+d.e+'</i>'+(own?"✓":d.p+" 🪙")+'</button>'; }).join("")+'</div>';
   }
   function wireShop(){
@@ -401,13 +401,13 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     }; });
   }
   function levelPick(){ return window.LevelPick?LevelPick.html("shapes2",S.day,L):""; }
-  function playLabel(){ return S.day>1||L>1?"Level "+L+" ▶ 开始第 "+L+" 关":"Play! 开始"; }
+  function playLabel(){ return S.day>1||L>1?Lg("Level "+L+" ▶","开始第 "+L+" 关 ▶"):Lg("Play!","开始！"); }
   function wirePick(){ if(window.LevelPick) LevelPick.wire(function(n){ L=n; $("day").textContent=L; var b=$("play")||$("nextDay"); if(b) b.textContent=playLabel(); }); }
   function over(html){ closeOver(); var o=document.createElement("div"); o.className="over"; o.id="over"; o.innerHTML=html; $("wrap").appendChild(o); }
   function closeOver(){ var o=$("over"); if(o) o.remove(); }
-  var HOW='<div class="how"><div>🍪 Shape cookies: tap pegs to stretch the dough, then the first peg again to close it. Bake!</div><div>🔢 Count sides and angles, and name the shape.</div><div>🟫 Brownies: tap the marks on the edges to cut rows and columns.</div><div>🍕 Share pizzas and cakes in equal pieces: halves, thirds, fourths.</div><div style="color:var(--muted)">点钉子围出形状再烤成饼干；数边和角、说出形状名称；点边上的记号把布朗尼切成几行几列；把披萨和蛋糕平均分成 2、3、4 份。</div></div>';
-  function intro(){ over('<h2>🧁 Party Bakery</h2><p>Shapes &amp; Equal Shares Practice 图形和平均分</p>'+HOW+levelPick()+'<button type="button" class="go" id="play">'+playLabel()+'</button>'); wirePick(); $("play").onclick=startLevel; }
-  $("helpBtn").onclick=function(){ var o=document.createElement("div"); o.className="over"; o.innerHTML='<h2>❓ How to play</h2>'+HOW+'<button type="button" class="go">Got it! 明白了</button>'; $("wrap").appendChild(o); o.querySelector(".go").onclick=function(){ o.remove(); }; };
+  var HOW='<div class="how">'+Lg('<div>🍪 Shape cookies: tap pegs to stretch the dough, then the first peg again to close it. Bake!</div><div>🔢 Count sides and angles, and name the shape.</div><div>🟫 Brownies: tap the marks on the edges to cut rows and columns.</div><div>🍕 Share pizzas and cakes in equal pieces: halves, thirds, fourths.</div>','<div>🍪 形状饼干：点钉子围出形状，最后再点第一颗钉子，然后烤！</div><div>🔢 数一数边和角，说出形状的名字。</div><div>🟫 布朗尼：点边上的记号，切成几行几列。</div><div>🍕 把披萨和蛋糕平均分：二分之一、三分之一、四分之一。</div>')+'</div>';
+  function intro(){ over('<h2>🧁 '+Lg('Party Bakery','派对烘焙坊')+'</h2><p>'+Lg('Shapes &amp; Equal Shares Practice','图形和平均分')+'</p>'+GL.pick()+HOW+levelPick()+'<button type="button" class="go" id="play">'+playLabel()+'</button>'); wirePick(); $("play").onclick=startLevel; }
+  $("helpBtn").onclick=function(){ var o=document.createElement("div"); o.className="over"; o.innerHTML='<h2>'+Lg('❓ How to play','❓ 怎么玩')+'</h2>'+HOW+'<button type="button" class="go">'+Lg('Got it!','明白了')+'</button>'; $("wrap").appendChild(o); o.querySelector(".go").onclick=function(){ o.remove(); }; };
   var cv=$("fx"), cx=cv.getContext("2d"), parts=[], anim=0;
   function burst(x,y){ cv.width=innerWidth; cv.height=innerHeight; for(var i=0;i<16;i++) parts.push({x:x,y:y,vx:(Math.random()-.5)*7,vy:-Math.random()*6-1,l:32,c:["#f5b301","#ff7a8a","#7cc47f","#4aa3ff","#a46bff"][i%5]}); if(!anim) anim=requestAnimationFrame(fx); }
   function fx(){ cx.clearRect(0,0,cv.width,cv.height); parts=parts.filter(function(p){ p.x+=p.vx; p.y+=p.vy; p.vy+=.3; p.l--; cx.fillStyle=p.c; cx.fillRect(p.x,p.y,6,6); return p.l>0; }); anim=parts.length?requestAnimationFrame(fx):0; if(!anim) cx.clearRect(0,0,cv.width,cv.height); }
@@ -416,7 +416,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
   function resize(){ if(!Q) return; if(Q.t==="board") drawBoard(); else if(Q.t==="tray") drawTray(); else if(Q.t==="share") drawShare(); else { var sv=$("work"), vb=sv.viewBox.baseVal; if(vb&&vb.width) sizeWork(vb.width,vb.height); } }
   var rt=0; window.addEventListener("resize",function(){ clearTimeout(rt); rt=setTimeout(resize,150); });
   new MutationObserver(function(){ requestAnimationFrame(function(){ if(Q){ var sv=$("work"), vb=sv.viewBox.baseVal; if(vb&&vb.width) sizeWork(vb.width,vb.height); } }); }).observe($("wrap").querySelector(".bottom"),{childList:true,subtree:true,attributes:true,attributeFilter:["style","class"]});
-  drawDeco(); hud(); $("task").innerHTML="🧁 Welcome to the Party Bakery! 欢迎来派对烘焙坊！";
+  drawDeco(); hud(); $("task").innerHTML=Lg("🧁 Welcome to the Party Bakery!","🧁 欢迎来派对烘焙坊！");
   window.__bake={q:function(){ return Q; },d:function(){ return D; },s:function(){ return S; },start:startLevel,peg:pegXY};
   intro();
 })();

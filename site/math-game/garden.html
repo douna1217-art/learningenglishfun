@@ -76,20 +76,20 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
   .wrap.fitted .ans{grid-template-columns:auto 1fr}.wrap.fitted .keys{grid-template-columns:repeat(12,1fr)}}
 </style>
 </head><body>
-<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261220a"></script>
+<script src="lang.js?v=20261203a"></script><script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261220a"></script>
 <div class="wrap" id="wrap">
-  <div class="top"><a class="tbtn" href="../index.html" id="home">← Home</a><b style="font-family:Fredoka,sans-serif;font-size:1.25rem">🥕 Veggie Garden</b><span><button class="tbtn" type="button" id="helpBtn" aria-label="How to play">?</button> <button class="tbtn" type="button" id="soundBtn">🔔</button></span></div>
-  <div class="hud"><div><small>Orders 订单</small><b id="orders">0/6</b></div><div><small>Level 关</small><b id="day">1</b></div><div><small>Coins 金币</small><b id="coins">0</b></div></div>
+  <div class="top"><a class="tbtn" href="../index.html" id="home"><span class="en">← Home</span><span class="zh">← 首页</span></a><b style="font-family:Fredoka,sans-serif;font-size:1.25rem">🥕 <span class="en">Veggie Garden</span><span class="zh">小菜园</span></b><span><script>document.write(GL.btn())</script> <button class="tbtn" type="button" id="helpBtn" aria-label="How to play">?</button> <button class="tbtn" type="button" id="soundBtn">🔔</button></span></div>
+  <div class="hud"><div><small><span class="en">Orders</span><span class="zh">订单</span></small><b id="orders">0/6</b></div><div><small><span class="en">Level</span><span class="zh">关</span></small><b id="day">1</b></div><div><small><span class="en">Coins</span><span class="zh">金币</span></small><b id="coins">0</b></div></div>
   <div class="stage" id="stage">
     <div class="sky" id="sky"><div class="sun"></div><div id="decor"></div>
-      <div class="helper"><div class="pet" id="pet"></div><div class="bub" id="bub">Let's grow veggies! 一起种菜吧！</div></div>
+      <div class="helper"><div class="pet" id="pet"></div><div class="bub" id="bub"><span class="en">Let's grow veggies!</span><span class="zh">一起种菜吧！</span></div></div>
       <div class="cust" id="cust"><div class="order" id="order"></div><span class="who" id="who"></span></div>
     </div>
     <div class="field" id="field"></div>
   </div>
   <div class="bottom">
     <div class="task" id="task"></div>
-    <div class="tools" id="tools"><button type="button" class="tool" id="clear">↺ Start over 重来</button><button type="button" class="tool main" id="plant">💧 Grow! 浇水</button></div>
+    <div class="tools" id="tools"><button type="button" class="tool" id="clear">↺ <span class="en">Start over</span><span class="zh">重来</span></button><button type="button" class="tool main" id="plant">💧 <span class="en">Grow!</span><span class="zh">浇水</span></button></div>
     <div class="ans" id="ans"><div class="show blank" id="show">?</div><div class="keys" id="keys"></div></div>
     <div class="choices" id="choices"></div>
   </div>
@@ -136,6 +136,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     if(!S.tut&&D.first&&L===1) q={type:"plant",who:"🐰",veg:"🥕",tries:0,rows:2,cols:3,total:6,tut:true};
     return q;
   }
+  function pluralZh(){ return {"🥕":"胡萝卜","🍓":"草莓","🌽":"玉米","🥬":"生菜","🍅":"番茄","🍆":"茄子","🥦":"西兰花"}[Q.veg]||"蔬菜"; }
   function plural(){ return {"🥕":"carrots","🍓":"strawberries","🌽":"corn","🥬":"lettuces","🍅":"tomatoes","🍆":"eggplants","🥦":"broccoli"}[Q.veg]||"veggies"; }
   function rep(n,times){ var a=[]; for(var i=0;i<times;i++) a.push(n); return a.join(" + "); }
   // ---------- the garden grid ----------
@@ -171,10 +172,10 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
       down=a; moved=false; sel=null; anchor=null; paint(rect(a,a)); tone([440],.04); };
     g.onpointermove=function(e){ if(!down) return; var b=cellAt(e.clientX,e.clientY); if(!b) return; var rc=rect(down,b); if(rc.r1!==rc.r0||rc.c1!==rc.c0) moved=true; sel=rc; paint(rc); };
     g.onpointerup=g.onpointercancel=function(e){ if(!down) return; var b=cellAt(e.clientX,e.clientY)||down;
-      if(!moved&&b[0]===down[0]&&b[1]===down[1]){ anchor=down; sel=null; paint(null); down=null; say("Now tap the other corner! 再点另一个角！"); return; }
+      if(!moved&&b[0]===down[0]&&b[1]===down[1]){ anchor=down; sel=null; paint(null); down=null; say(Lg("Now tap the other corner!","再点另一个角！")); return; }
       sel=rect(down,b); down=null; paint(sel); tone([523,659],.06); afterPick(); };
   }
-  function afterPick(){ $("plant").classList.toggle("glow",!!Q.tut); if(Q.tut) say("Count the rows and columns. Then tap <b>Grow!</b> 数一数，再点“浇水”！"); }
+  function afterPick(){ $("plant").classList.toggle("glow",!!Q.tut); if(Q.tut) say(Lg("Count the rows and columns. Then tap <b>Grow!</b>","数一数行和列，再点<b>“浇水”</b>！")); }
   $("clear").onclick=function(){ if(busy||planted) return; sel=null; anchor=null; paint(null); tone([330],.05); };
   // water: check the rows and columns, then the veggies grow
   $("plant").onclick=function(){
@@ -183,7 +184,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     $("plant").classList.remove("glow");
     if(rows!==Q.rows||cols!==Q.cols){
       Q.tries++; tone([200,150],.12,"sawtooth"); $("grid").classList.remove("shake"); void $("grid").offsetWidth; $("grid").classList.add("shake");
-      var msg=rows===Q.cols&&cols===Q.rows?"That's "+rows+" rows of "+cols+". Rows go across ↔. 这是 "+rows+" 行，每行 "+cols+" 个。行是横着的！":"You made "+rows+" rows of "+cols+". The order is "+Q.rows+" rows of "+Q.cols+". 你种了 "+rows+" 行，每行 "+cols+" 个，再看看订单。";
+      var msg=rows===Q.cols&&cols===Q.rows?Lg("That's "+rows+" rows of "+cols+". Rows go across ↔.","这是 "+rows+" 行，每行 "+cols+" 个。行是横着的 ↔！"):Lg("You made "+rows+" rows of "+cols+". The order is "+Q.rows+" rows of "+Q.cols+".","你种了 "+rows+" 行，每行 "+cols+" 个。订单是 "+Q.rows+" 行，每行 "+Q.cols+" 个。");
       say(msg); if(Q.tries>=2){ sel={r0:0,r1:Q.rows-1,c0:0,c1:Q.cols-1}; paint(sel); D.miss++; Q.fixed=true; setTimeout(grow,900); } return;
     }
     grow();
@@ -203,9 +204,9 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
   // ---------- how many in all? ----------
   function askTotal(){
     $("tools").style.display="none"; $("choices").style.display="none"; $("ans").style.display="grid"; setVal("");
-    $("task").innerHTML=Q.rows+' rows of '+Q.cols+': <b>'+rep(Q.cols,Q.rows)+' = ?</b><span class="cn">'+Q.rows+' 行，每行 '+Q.cols+' 个，一共多少？</span>';
+    $("task").innerHTML=Lg(Q.rows+' rows of '+Q.cols+': <b>'+rep(Q.cols,Q.rows)+' = ?</b>',Q.rows+' 行，每行 '+Q.cols+' 个，一共多少？<b>'+rep(Q.cols,Q.rows)+' = ?</b>');
     fitGrid();
-    say(Q.tut?"Count by 3s: 3, … 三个三个地数！":"Add the rows! 把每一行加起来！");
+    say(Q.tut?Lg("Count by 3s: 3, …","三个三个地数：3, …"):Lg("Add the rows!","把每一行加起来！"));
   }
   function setVal(v){ val=v; $("show").textContent=v||"?"; $("show").className="show"+(v?"":" blank"); }
   var kh=""; for(var d=1;d<=9;d++) kh+='<button type="button" class="k" data-k="'+d+'">'+d+'</button>'; kh+='<button type="button" class="k" data-k="0">0</button><button type="button" class="k" data-k="x">⌫</button><button type="button" class="k ok" data-k="ok">✓</button>';
@@ -219,8 +220,8 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     if(+val===Q.total) return harvest();
     Q.tries++; Q.tt=(Q.tt||0)+1; tone([200,150],.12,"sawtooth"); $("show").classList.add("shake"); setTimeout(function(){ $("show").classList.remove("shake"); },400);
     [].forEach.call(document.querySelectorAll(".cell .pl"),function(p){ p.classList.remove("wiggle"); void p.offsetWidth; p.classList.add("wiggle"); });
-    if(Q.tt>=2){ if(!Q.fixed){ Q.fixed=true; D.miss++; } setVal(String(Q.total)); say("Count by "+Q.cols+"s: "+skip(Q.cols,Q.rows)+". 一共 "+Q.total+" 个！"); busy=true; setTimeout(function(){ busy=false; harvest(); },1600); return; }
-    say("Count by "+Q.cols+"s, one row at a time! "+Q.cols+" 个 "+Q.cols+" 个地数，一行一行加！"); setVal("");
+    if(Q.tt>=2){ if(!Q.fixed){ Q.fixed=true; D.miss++; } setVal(String(Q.total)); say(Lg("Count by "+Q.cols+"s: "+skip(Q.cols,Q.rows)+".",Q.cols+" 个 "+Q.cols+" 个地数："+skip(Q.cols,Q.rows)+"。一共 "+Q.total+" 个！")); busy=true; setTimeout(function(){ busy=false; harvest(); },1600); return; }
+    say(Lg("Count by "+Q.cols+"s, one row at a time!",Q.cols+" 个 "+Q.cols+" 个地数，一行一行加！")); setVal("");
   }
   function skip(n,t){ var a=[]; for(var i=1;i<=t;i++) a.push(n*i); return a.join(", "); }
   // ---------- patch: the block is already growing ----------
@@ -228,7 +229,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     planted={r0:0,r1:Q.rows-1,c0:0,c1:Q.cols-1}; sel=planted;
     [].forEach.call(document.querySelectorAll(".cell"),function(el){ var r=+el.dataset.r, c=+el.dataset.c; if(r<Q.rows&&c<Q.cols){ el.classList.add("sel"); setTimeout(function(){ el.innerHTML='<span class="pl grow">'+Q.veg+'</span>'; },r*160+c*40); } });
     $("tools").style.display="none"; $("ans").style.display="none";
-    $("task").innerHTML='Which addition matches the <b>rows</b>?<span class="cn">哪个加法算式和这几<b>行</b>一样？</span>';
+    $("task").innerHTML=Lg('Which addition matches the <b>rows</b>?','哪个加法算式和这几<b>行</b>一样？');
     var right=rep(Q.cols,Q.rows), opts=[right], wrongs=[rep(Q.cols,Q.rows+1),rep(Q.cols+1,Q.rows),rep(Q.cols,Math.max(1,Q.rows-1)),rep(Q.rows+1,Q.cols)];
     wrongs.forEach(function(v){ if(opts.length<3&&opts.indexOf(v)<0&&v!==rep(Q.rows,Q.cols)) opts.push(v); });
     opts.sort(function(){ return Math.random()-.5; });
@@ -236,11 +237,11 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     box.innerHTML=opts.map(function(o){ return '<button type="button">'+o+'</button>'; }).join("");
     [].forEach.call(box.querySelectorAll("button"),function(b){ b.onclick=function(){
       if(busy) return;
-      if(b.textContent===right){ tone([660,880],.08); say("Yes! "+Q.rows+" rows of "+Q.cols+". 对！"+Q.rows+" 行，每行 "+Q.cols+" 个。"); return askTotal(); }
-      Q.tries++; b.classList.add("bad"); b.disabled=true; tone([200,150],.12,"sawtooth"); say("Count how many in one row, and how many rows. 数数一行有几个，一共几行。");
+      if(b.textContent===right){ tone([660,880],.08); say(Lg("Yes! "+Q.rows+" rows of "+Q.cols+".","对！"+Q.rows+" 行，每行 "+Q.cols+" 个。")); return askTotal(); }
+      Q.tries++; b.classList.add("bad"); b.disabled=true; tone([200,150],.12,"sawtooth"); say(Lg("Count how many in one row, and how many rows.","数数一行有几个，一共几行。"));
       if(Q.tries>=2){ Q.fixed=true; D.miss++; setTimeout(askTotal,700); }
     }; });
-    say("Look at the rows ↔ 看横着的一行一行！"); fitGrid();
+    say(Lg("Look at the rows ↔","看横着的一行一行 ↔")); fitGrid();
   }
   // ---------- pairs: odd or even ----------
   var picked=null, left=0, slots=0;
@@ -256,8 +257,8 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     left=n; slots=0; picked=null;
     [].forEach.call(f.querySelectorAll(".veg"),function(v){ v.onclick=function(){ pickVeg(v); }; });
     $("tools").style.display="none"; $("ans").style.display="none"; $("choices").style.display="none";
-    $("task").innerHTML='Put the '+plural()+' in <b>pairs</b>: tap two! Is the number odd or even?<span class="cn">两个两个配对：点两个！这个数是单数还是双数？</span>';
-    say("Tap two to make a pair! 点两个，配成一对！");
+    $("task").innerHTML=Lg('Put the '+plural()+' in <b>pairs</b>: tap two! Is the number odd or even?','把'+pluralZh()+'两个两个<b>配对</b>：点两个！这个数是单数还是双数？');
+    say(Lg("Tap two to make a pair!","点两个，配成一对！"));
   }
   function pickVeg(v){
     if(busy||v.dataset.done) return;
@@ -271,16 +272,16 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
   }
   function askOddEven(){
     if(left===1){ var lone=[].filter.call(document.querySelectorAll(".veg"),function(e){ return !e.dataset.done; })[0]; if(lone){ lone.style.transform="translate(-50%,-50%) scale(1.25)"; } }
-    $("task").innerHTML='<b>'+Q.n+'</b> '+plural()+': odd or even?<span class="cn">'+Q.n+' 是单数还是双数？</span>';
+    $("task").innerHTML=Lg('<b>'+Q.n+'</b> '+plural()+': odd or even?','<b>'+Q.n+'</b> 是单数还是双数？');
     var box=$("choices"); box.className="choices two"; box.style.display="grid"; box.style.gridTemplateColumns="";
-    box.innerHTML='<button type="button" data-v="odd">Odd 单数</button><button type="button" data-v="even">Even 双数</button>';
-    say(left===1?"One is left over! 剩下一个！":"No one is left over! 没有剩下的！");
+    box.innerHTML='<button type="button" data-v="odd">'+Lg('Odd','单数')+'</button><button type="button" data-v="even">'+Lg('Even','双数')+'</button>';
+    say(left===1?Lg("One is left over!","剩下一个！"):Lg("No one is left over!","没有剩下的！"));
     var right=Q.n%2?"odd":"even";
     [].forEach.call(box.querySelectorAll("button"),function(b){ b.onclick=function(){
       if(busy) return;
       if(b.dataset.v===right) return harvest();
       Q.tries++; b.classList.add("bad"); tone([200,150],.12,"sawtooth");
-      say("Even: everyone has a partner. Odd: one is left alone. 双数：每个都有伙伴；单数：剩下一个。");
+      say(Lg("Even: everyone has a partner. Odd: one is left alone.","双数：每个都有伙伴；单数：剩下一个。"));
       if(Q.tries>=2){ Q.fixed=true; D.miss++; busy=true; setTimeout(function(){ busy=false; harvest(); },1400); }
     }; });
   }
@@ -304,8 +305,8 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
       if(good){ D.ok++; D.coins+=coins; S.coins+=coins; save();
         var fx=document.createElement("span"); fx.className="float"; fx.textContent="+"+coins+" 🪙"; fx.style.left=(tx-20)+"px"; fx.style.top=(ty+40)+"px"; $("stage").appendChild(fx); setTimeout(function(){ fx.remove(); },1100);
         burst(who.left+who.width/2,who.top); if(pet) MathPet.feed(1); }
-      var eq=Q.type==="pairs"?Q.n+" is "+(Q.n%2?"odd 单数":"even 双数"):rep(Q.cols,Q.rows)+" = "+Q.total;
-      say((good?["Yummy! Thank you! 好吃，谢谢！","Perfect order! 订单完成！","Super gardener! 种菜高手！"][rnd(3)]:"Here you go! 给你！")+"<br>"+eq);
+      var eq=Q.type==="pairs"?Lg(Q.n+" is "+(Q.n%2?"odd":"even"),Q.n+" 是"+(Q.n%2?"单数":"双数")):rep(Q.cols,Q.rows)+" = "+Q.total;
+      say((good?[Lg("Yummy! Thank you!","好吃，谢谢！"),Lg("Perfect order!","订单完成！"),Lg("Super gardener!","种菜高手！")][rnd(3)]:Lg("Here you go!","给你！"))+"<br>"+eq);
       if(Q.tut){ S.tut=1; save(); }
       hud();
       setTimeout(function(){ $("cust").classList.add("away"); },1300);
@@ -319,7 +320,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     D.n++; Q=gen(); D.first=false; planted=null; sel=null; anchor=null;
     var cu=$("cust"); cu.classList.remove("away","come"); void cu.offsetWidth; cu.classList.add("come");
     $("who").className="who"; $("who").textContent=Q.who;
-    $("order").innerHTML=Q.type==="pairs"?'<b>'+Q.n+'</b> '+Q.veg+'<br>odd or even?':Q.type==="patch"?'This patch '+Q.veg+'<br>please!':'<b>'+Q.rows+'</b> rows of <b>'+Q.cols+'</b><br>'+Q.veg;
+    $("order").innerHTML=Q.type==="pairs"?'<b>'+Q.n+'</b> '+Q.veg+'<br>'+Lg('odd or even?','单数还是双数？'):Q.type==="patch"?Lg('This patch '+Q.veg+'<br>please!','要这块地的 '+Q.veg+'<br>谢谢！'):Lg('<b>'+Q.rows+'</b> rows of <b>'+Q.cols+'</b>','<b>'+Q.rows+'</b> 行，每行 <b>'+Q.cols+'</b> 个')+'<br>'+Q.veg;
     $("choices").style.display="none"; $("ans").style.display="none";
     if(Q.type==="pairs"){ startPairs(); }
     else { drawGrid(); if(Q.type==="patch") startPatch(); else startPlant(); }
@@ -327,13 +328,13 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
   }
   function startPlant(){
     $("tools").style.display="flex";
-    $("task").innerHTML='Plant <b>'+Q.rows+' rows</b> of <b>'+Q.cols+'</b> '+plural()+'. Drag across the soil!<span class="cn">种 '+Q.rows+' 行，每行 '+Q.cols+' 个。在地里从一个角拖到另一个角！</span>';
+    $("task").innerHTML=Lg('Plant <b>'+Q.rows+' rows</b> of <b>'+Q.cols+'</b> '+plural()+'. Drag across the soil!','种 <b>'+Q.rows+' 行</b>'+pluralZh()+'，每行 <b>'+Q.cols+'</b> 个。在地里从一个角拖到另一个角！');
     fitGrid();
     if(Q.tut){
       var a=document.querySelector('.cell[data-r="0"][data-c="0"]'), b=document.querySelector('.cell[data-r="1"][data-c="2"]'), st=$("stage").getBoundingClientRect(), z=Z(), ra=a.getBoundingClientRect(), rb=b.getBoundingClientRect();
       $("stage").insertAdjacentHTML("beforeend",'<div class="hand" id="hand" style="left:'+((ra.left-st.left)/z+ra.width/z/3)+'px;top:'+((ra.top-st.top)/z+ra.height/z/3)+'px;--dx:'+((rb.left-ra.left)/z)+'px;--dy:'+((rb.top-ra.top)/z)+'px">👆</div>');
-      say("Drag from one corner to the other: 2 rows of 3! 从一个角拖到另一个角：2 行，每行 3 个！");
-    } else say(Q.who+" wants "+Q.rows+" rows of "+Q.cols+"! Rows go across ↔ 行是横着的");
+      say(Lg("Drag from one corner to the other: 2 rows of 3!","从一个角拖到另一个角：2 行，每行 3 个！"));
+    } else say(Lg(Q.who+" wants "+Q.rows+" rows of "+Q.cols+"! Rows go across ↔",Q.who+" 要 "+Q.rows+" 行，每行 "+Q.cols+" 个！行是横着的 ↔"));
   }
   function startDay(){
     D={n:0,ok:0,first:true,miss:0,coins:0,streak:0,bad:false};
@@ -342,14 +343,14 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
   }
   function endDay(){
     var won=D.ok>=5, d=L;
-    if(window.GameProgress) GameProgress.report({game:"equal-groups",level:"day"+d,name:"Veggie Garden Level "+d,won:won,stars:won?(D.miss?2:3):0,correct:D.ok,total:GOAL,best:D.ok});
+    if(window.GameProgress) GameProgress.report({game:"equal-groups",level:"day"+d,name:"Veggie Garden Level "+d,nameZh:"小菜园 第 "+d+" 关",won:won,stars:won?(D.miss?2:3):0,correct:D.ok,total:GOAL,best:D.ok});
     if(won){ if(L===S.day) S.day++; L++; save(); }
     tone(won?[523,659,784,1047]:[392,330,262],.2);
-    over('<h2>'+(won?"🎉 Level "+d+" done!":"Level "+d)+'</h2><p>'+(won?"第 "+d+" 关完成啦！":"再试一次，完成 5 个订单就过关！")+'</p><p style="font-size:1.3rem">🧺 '+D.ok+' / '+GOAL+' · +'+D.coins+' 🪙</p>'+shopHtml()+levelPick()+'<button type="button" class="go" id="nextDay">'+playLabel()+'</button>');
+    over('<h2>'+(won?Lg("🎉 Level "+d+" done!","🎉 第 "+d+" 关完成啦！"):Lg("Level "+d,"第 "+d+" 关"))+'</h2><p>'+(won?"":Lg("Try again! Finish 5 orders to pass.","再试一次，完成 5 个订单就过关！"))+'</p><p style="font-size:1.3rem">🧺 '+D.ok+' / '+GOAL+' · +'+D.coins+' 🪙</p>'+shopHtml()+levelPick()+'<button type="button" class="go" id="nextDay">'+playLabel()+'</button>');
     wireShop(); wirePick(); $("nextDay").onclick=startDay;
   }
   function shopHtml(){
-    return '<p style="margin-top:10px">🛒 Garden shop 菜园商店 · 🪙 '+S.coins+'</p><div class="shop" id="shop">'+DECO.map(function(d){
+    return '<p style="margin-top:10px">🛒 '+Lg('Garden shop','菜园商店')+' · 🪙 '+S.coins+'</p><div class="shop" id="shop">'+DECO.map(function(d){
       var own=S.deco[d.id]; return '<button type="button" data-id="'+d.id+'" class="'+(own?"own":"")+'"'+(!own&&S.coins<d.p?" disabled":"")+'><i>'+d.e+'</i>'+(own?"✓":d.p+" 🪙")+'</button>'; }).join("")+'</div>';
   }
   function wireShop(){
@@ -361,19 +362,19 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
   }
   function over(html){ closeOver(); var o=document.createElement("div"); o.className="over"; o.id="over"; o.innerHTML=html; $("wrap").appendChild(o); }
   function closeOver(){ var o=$("over"); if(o) o.remove(); }
-  var HOW='<div class="how"><div>🌱 Read the order: "3 rows of 4". Drag across the soil from one corner to the other (or tap two corners).</div><div>↔ Rows go across. Then tap <b>Grow!</b></div><div>➕ Add the rows: 4 + 4 + 4 = ?</div><div>🥕🥕 Pairs: tap two at a time. One left over = <b>odd</b>, none = <b>even</b>.</div><div style="color:var(--muted)">按订单种菜：在地里从一个角拖到另一个角，横着的是“行”。再把每行加起来。配对时剩下一个就是单数，没有剩下就是双数。</div></div>';
+  var HOW='<div class="how">'+Lg('<div>🌱 Read the order: "3 rows of 4". Drag across the soil from one corner to the other (or tap two corners).</div><div>↔ Rows go across. Then tap <b>Grow!</b></div><div>➕ Add the rows: 4 + 4 + 4 = ?</div><div>🥕🥕 Pairs: tap two at a time. One left over = <b>odd</b>, none = <b>even</b>.</div>','<div>🌱 看订单：“3 行，每行 4 个”。在地里从一个角拖到另一个角（或者点两个角）。</div><div>↔ 横着的是“行”。再点<b>“浇水”</b>！</div><div>➕ 把每行加起来：4 + 4 + 4 = ?</div><div>🥕🥕 配对：一次点两个。剩下一个是<b>单数</b>，没有剩下是<b>双数</b>。</div>')+'</div>';
   function levelPick(){ return window.LevelPick?LevelPick.html("equal-groups",S.day,L):""; }
-  function playLabel(){ return S.day>1||L>1?"Level "+L+" ▶ 开始第 "+L+" 关":"Play! 开始"; }
+  function playLabel(){ return S.day>1||L>1?Lg("Level "+L+" ▶","开始第 "+L+" 关 ▶"):Lg("Play!","开始！"); }
   function wirePick(){ if(window.LevelPick) LevelPick.wire(function(n){ L=n; $("day").textContent=L; var b=$("play")||$("nextDay"); if(b) b.textContent=playLabel(); }); }
-  function intro(){ over('<h2>🥕 Veggie Garden</h2><p>Equal Groups Practice 相等的组</p>'+HOW+levelPick()+'<button type="button" class="go" id="play">'+playLabel()+'</button>'); wirePick(); $("play").onclick=startDay; }
-  $("helpBtn").onclick=function(){ var o=document.createElement("div"); o.className="over"; o.innerHTML='<h2>❓ How to play</h2>'+HOW+'<button type="button" class="go">Got it! 明白了</button>'; $("wrap").appendChild(o); o.querySelector(".go").onclick=function(){ o.remove(); }; };
+  function intro(){ over('<h2>🥕 '+Lg('Veggie Garden','小菜园')+'</h2><p>'+Lg('Equal Groups Practice','相等的组')+'</p>'+GL.pick()+HOW+levelPick()+'<button type="button" class="go" id="play">'+playLabel()+'</button>'); wirePick(); $("play").onclick=startDay; }
+  $("helpBtn").onclick=function(){ var o=document.createElement("div"); o.className="over"; o.innerHTML='<h2>'+Lg('❓ How to play','❓ 怎么玩')+'</h2>'+HOW+'<button type="button" class="go">'+Lg('Got it!','明白了')+'</button>'; $("wrap").appendChild(o); o.querySelector(".go").onclick=function(){ o.remove(); }; };
   var cv=$("fx"), cx=cv.getContext("2d"), parts=[], anim=0;
   function burst(x,y){ cv.width=innerWidth; cv.height=innerHeight; for(var i=0;i<16;i++) parts.push({x:x,y:y,vx:(Math.random()-.5)*7,vy:-Math.random()*6-1,l:32,c:["#f5b301","#ff7a8a","#7cc47f","#4aa3ff","#a46bff"][i%5]}); if(!anim) anim=requestAnimationFrame(fx); }
   function fx(){ cx.clearRect(0,0,cv.width,cv.height); parts=parts.filter(function(p){ p.x+=p.vx; p.y+=p.vy; p.vy+=.3; p.l--; cx.fillStyle=p.c; cx.fillRect(p.x,p.y,6,6); return p.l>0; }); anim=parts.length?requestAnimationFrame(fx):0; if(!anim) cx.clearRect(0,0,cv.width,cv.height); }
   if(window.FitScreen) FitScreen($("wrap"),{wide:[1000,680],narrow:[520,900],max:1.7});
   var rt=0; window.addEventListener("resize",function(){ clearTimeout(rt); rt=setTimeout(fitGrid,150); });
   drawDeco(); $("day").textContent=L; $("coins").textContent=S.coins;
-  Q={type:"plant",rows:0,cols:0,who:"🐰",veg:"🥕"}; drawGrid(); $("who").textContent="🐰"; $("order").innerHTML="🥕🥕🥕"; $("task").innerHTML="🥕 Grow veggies for the animals! 给小动物种菜！"; $("tools").style.display="none";
+  Q={type:"plant",rows:0,cols:0,who:"🐰",veg:"🥕"}; drawGrid(); $("who").textContent="🐰"; $("order").innerHTML="🥕🥕🥕"; $("task").innerHTML=Lg("🥕 Grow veggies for the animals!","🥕 给小动物种菜！"); $("tools").style.display="none";
   window.__gar={q:function(){ return Q; },d:function(){ return D; },s:function(){ return S; },start:startDay};
   intro();
 })();
