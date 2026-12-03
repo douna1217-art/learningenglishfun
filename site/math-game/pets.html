@@ -44,14 +44,15 @@
   //   level 1 grass, level 2 area, level 3 fence, level 4 perim, level 5 best (with area and perim)
   var $=function(id){ return document.getElementById(id); };
   var Q=null, W=0, H=0, G={};
+  function Z(e,z){ return K.LT([e,z]); }
   var PETS=["🐶","🐰","🐑","🐱","🐹","🐥"];
   var K=G1Kit({
-    id:"pets", store:"petPen.v1", title:"🐶 Pet Pen Builder", name:"Pet Pen Builder", sub:"Area &amp; Perimeter Practice 面积和周长",
+    id:"pets", store:"petPen.v1", title:["🐶 Pet Pen Builder","🐶 宠物围栏"], name:"Pet Pen Builder", nameZh:"宠物围栏", sub:["Area &amp; Perimeter Practice","面积和周长"], lang:true,
     score:["Pens","围栏"], goal:6, need:5, pause:2800,
     colors:{bg:"#f2f8ea",line:"#d6e8c4",accent:"#4c9a3a",stage:"linear-gradient(180deg,#cfeaff 0 16%,#a9d88a 16%)"},
-    how:'<div>👆 Drag on the grid to stretch the pen: the corner follows your finger.</div><div>🌱 Area: the squares of grass inside. Rows × squares in a row.</div><div>🧱 Perimeter: the fence pieces all the way round.</div><div>🐶 Too few fence pieces? The puppy runs out of the gap!</div><div style="color:var(--muted)">在方格地上拖动，拉大拉小围栏。面积：里面有几格草地，行数 × 每行格数。周长：围一圈要几块栅栏。栅栏不够？小狗会从缺口跑掉！</div>',
+    how:['<div>👆 Drag on the grid to stretch the pen: the corner follows your finger.</div><div>🌱 Area: the squares of grass inside. Rows × squares in a row.</div><div>🧱 Perimeter: the fence pieces all the way round.</div><div>🐶 Too few fence pieces? The puppy runs out of the gap!</div>','<div>👆 在方格地上拖动，拉大拉小围栏：角跟着手指走。</div><div>🌱 面积：里面有几格草地。行数 × 每行格数。</div><div>🧱 周长：围一圈要几块栅栏。</div><div>🐶 栅栏不够？小狗会从缺口跑掉！</div>'],
     shop:[{id:"tree",e:"🌳",p:5,x:"2%",y:"2%"},{id:"flower",e:"🌷",p:8,x:"92%",y:"4%"},{id:"house",e:"🏠",p:12,x:"80%",y:"2%"},{id:"sun",e:"🌞",p:16,x:"64%",y:"1%"},{id:"bone",e:"🦴",p:22,x:"48%",y:"3%"},{id:"ball",e:"⚽",p:28,x:"34%",y:"3%"},{id:"carrot",e:"🥕",p:36,x:"20%",y:"3%"},{id:"rainbow",e:"🌈",p:45,x:"8%",y:"1%"}],
-    shopName:"Pet shop 宠物商店", welcome:"🐶 Welcome to Pet Pen Builder! 欢迎来宠物乐园！", hello:"Let's build pens for the pets! 一起给宠物围院子！",
+    shopName:["Pet shop","宠物商店"], welcome:["🐶 Welcome to Pet Pen Builder!","🐶 欢迎来宠物乐园！"], hello:["Let's build pens for the pets!","一起给宠物围院子！"],
     round:round, resize:function(){ if(Q) draw(); }
   });
   function rnd(n){ return K.rnd(n); }
@@ -108,23 +109,23 @@
     Q={k:k,tries:0,pet:pet,w:2,h:2,fence:false,grass:true,drag:false};
     if(k==="grass"){ Q.w=easy?2+rnd(3):3+rnd(6); Q.h=easy?2+rnd(2):2+rnd(4); Q.fence=true; Q.grass=false; Q.ans=Q.w*Q.h; askGrass(); }
     else if(k==="area"){ var A=[[6],[8],[10],[12],[12],[15],[16],[18],[20],[24]][easy?rnd(4):rnd(10)][0]; Q.need=A; Q.drag=true; Q.w=1+rnd(3); Q.h=1+rnd(2);
-      Q.sign=pet+' needs <b>'+A+'</b> squares of grass<br><span style="color:var(--muted);font-size:.8em">要 '+A+' 格草地</span>';
-      K.task('Stretch the pen to <b>'+A+'</b> squares, then open the gate!<span class="cn">把围栏拉成 '+A+' 格，然后开门！</span>'); K.say("There is more than one way! 不止一种围法！");
-      K.btns('<span></span><button type="button" class="main" id="go">🚪 Open the gate! 开门</button><span></span>').querySelector("#go").onclick=checkArea; }
+      Q.sign=pet+Z(' needs <b>'+A+'</b> squares of grass',' 要 <b>'+A+'</b> 格草地');
+      K.task(['Stretch the pen to <b>'+A+'</b> squares, then open the gate!','把围栏拉成 <b>'+A+'</b> 格，然后开门！']); K.say(["There is more than one way!","不止一种围法！"]);
+      K.btns('<span></span><button type="button" class="main" id="go">🚪 '+Z('Open the gate!','开门')+'</button><span></span>').querySelector("#go").onclick=checkArea; }
     else if(k==="fence"){ Q.w=easy?2+rnd(3):2+rnd(7); Q.h=easy?2+rnd(2):2+rnd(4); Q.ans=2*(Q.w+Q.h);
-      K.task('How many fence pieces go all the way round?<span class="cn">围一圈要几块栅栏？</span>'); K.say("One piece for each side of a square on the edge. 边上每一格的边要一块。");
+      K.task(['How many fence pieces go all the way round?','围一圈要几块栅栏？']); K.say(["One piece for each side of a square on the edge.","边上每一格的边要一块。"]);
       K.pad2(function(v){ buildFence(v); }); }
     else { var P=[10,12,14,16,18,20][easy?rnd(3):rnd(6)]; Q.need=P; Q.drag=true; Q.w=1+rnd(2); Q.h=1+rnd(2); Q.grass=true;
-      Q.sign='🧱 <b>'+P+'</b> fence pieces<br><span style="color:var(--muted);font-size:.8em">'+P+' 块栅栏</span>';
-      K.task(k==="best"?'Use all <b>'+P+'</b> pieces and make the <b>biggest</b> yard!<span class="cn">用完 '+P+' 块栅栏，围出最大的院子！</span>':'Stretch a pen that uses all <b>'+P+'</b> fence pieces!<span class="cn">拉一个正好用完 '+P+' 块栅栏的围栏！</span>');
-      K.say(k==="best"?"The same fence can hold a big yard or a thin one! 同样的栅栏，院子可大可小！":"Count all the way round! 一圈都要数！");
-      K.btns('<span></span><button type="button" class="main" id="go">🧱 Build the fence! 围栅栏</button><span></span>').querySelector("#go").onclick=function(){ if(!K.busy) buildFence(2*(Q.w+Q.h),true); }; }
+      Q.sign='🧱 <b>'+P+'</b>'+Z(' fence pieces',' 块栅栏');
+      K.task(k==="best"?['Use all <b>'+P+'</b> pieces and make the <b>biggest</b> yard!','用完 <b>'+P+'</b> 块栅栏，围出<b>最大</b>的院子！']:['Stretch a pen that uses all <b>'+P+'</b> fence pieces!','拉一个正好用完 <b>'+P+'</b> 块栅栏的围栏！']);
+      K.say(k==="best"?["The same fence can hold a big yard or a thin one!","同样的栅栏，院子可大可小！"]:["Count all the way round!","一圈都要数！"]);
+      K.btns('<span></span><button type="button" class="main" id="go">🧱 '+Z('Build the fence!','围栅栏')+'</button><span></span>').querySelector("#go").onclick=function(){ if(!K.busy) buildFence(2*(Q.w+Q.h),true); }; }
     draw();
     if(Q.drag&&K.D.n===1) K.later(function(){ if(!$("hand")) $("scene").insertAdjacentHTML("beforeend",'<div class="hand" id="hand" style="left:'+(G.px+Q.w*G.u-8)+'px;top:'+(G.py+Q.h*G.u-4)+'px">👆</div>'); },400);
   }
   // ---------- grass: how many squares of grass does the pen need? They are laid one by one, row by row ----------
   function askGrass(){
-    K.task('How many squares of grass does the pen need?<span class="cn">这个围栏要订几块草皮？</span>'); K.say(Q.h+" rows, "+Q.w+" in each row. "+Q.h+" 排，每排 "+Q.w+" 块。");
+    K.task(['How many squares of grass does the pen need?','这个围栏要订几块草皮？']); K.say([Q.h+" rows, "+Q.w+" in each row.",Q.h+" 排，每排 "+Q.w+" 块。"]);
     K.pad2(function(v){ layGrass(v); });
   }
   function gsq(i,cls){ var u=G.u, x=G.px+(i%Q.w)*u, y=G.py+Math.floor(i/Q.w)*u; return '<div class="'+cls+'" style="left:'+x+'px;top:'+y+'px;width:'+u+'px;height:'+u+'px"></div>'; }
@@ -133,15 +134,15 @@
     (function next(){
       if(i<put){ $("fly").insertAdjacentHTML("beforeend",gsq(i,"gsq")); K.tone([500+(i%10)*40],.03); i++; Q.gN=i; return K.later(next,Math.max(45,900/A)); }
       if(n<A){ Q.tries++; Q.mudFrom=put; for(var k=put;k<A;k++) $("fly").insertAdjacentHTML("beforeend",gsq(k,"mud")); mudPet(put);
-        K.say("Too few! Some mud is left, and the "+Q.pet+" rolled in it! 太少了！剩下一块泥地，"+Q.pet+"在泥里打滚！"); return K.later(retryGrass,2800); }
+        K.say(["Too few! Some mud is left, and the "+Q.pet+" rolled in it!","太少了！剩下一块泥地，"+Q.pet+"在泥里打滚！"]); return K.later(retryGrass,2800); }
       if(n>A){ Q.tries++; Q.pile="🌱 +"+(n-A); $("fly").insertAdjacentHTML("beforeend",'<div class="pile" style="left:'+(G.px+Q.w*u+u*.6)+'px;top:'+(G.py+Q.h*u/2)+'px">'+Q.pile+'</div>');
-        K.say("Too many: "+(n-A)+" squares of grass left over. 多了 "+(n-A)+" 块草皮。"); return K.later(retryGrass,2400); }
-      Q.grass=true; Q.gN=0; good(Q.h+" × "+Q.w+" = "+A+" squares");
+        K.say(["Too many: "+(n-A)+" squares of grass left over.","多了 "+(n-A)+" 块草皮。"]); return K.later(retryGrass,2400); }
+      Q.grass=true; Q.gN=0; good(Q.h+" × "+Q.w+" = "+A+Z(" squares"," 格"));
     })();
   }
   function retryGrass(){
     if(Q.tries>=2){ Q.grass=true; draw(); K.task('<span class="eqbig">'+Q.h+' × '+Q.w+' = '+(Q.w*Q.h)+'</span>'); K.later(function(){ K.done(false); },1600); return; }
-    K.busy=false; Q.gN=0; Q.mudFrom=null; Q.pile=0; draw(); askGrass(); K.say("Count by "+Q.w+"s, one row at a time. 一排一排地 "+Q.w+" 个 "+Q.w+" 个数。");
+    K.busy=false; Q.gN=0; Q.mudFrom=null; Q.pile=0; draw(); askGrass(); K.say(["Count by "+Q.w+"s, one row at a time.","一排一排地 "+Q.w+" 个 "+Q.w+" 个数。"]);
   }
   // the pet runs into the mud and rolls in it: it comes out muddy
   function mudPet(at){ var u=G.u, x=G.px+(at%Q.w+.5)*u, y=G.py+(Math.floor(at/Q.w)+.5)*u;
@@ -150,10 +151,10 @@
   // ---------- area: exactly the squares needed ----------
   function checkArea(){
     if(K.busy) return; var a=Q.w*Q.h;
-    if(a===Q.need){ Q.drag=false; draw(); return good(Q.h+" × "+Q.w+" = "+a+" squares"); }
+    if(a===Q.need){ Q.drag=false; draw(); return good(Q.h+" × "+Q.w+" = "+a+Z(" squares"," 格")); }
     Q.tries++; K.tone([200,150],.12,"sawtooth");
     if(Q.tries>=3){ K.busy=true; Q.drag=false; var f=[[1,Q.need]]; for(var i=2;i*i<=Q.need;i++) if(Q.need%i===0) f.push([i,Q.need/i]); var p=f[f.length-1]; Q.h=Math.min(p[0],R-2); Q.w=Q.need/Q.h; draw(); K.task('<span class="eqbig">'+Q.h+' × '+Q.w+' = '+Q.need+'</span>'); K.later(function(){ K.done(false); },1600); return; }
-    K.say(a<Q.need?"Too small: "+Q.h+" rows of "+Q.w+" is "+a+". 太小了。":"Too big: "+Q.h+" rows of "+Q.w+" is "+a+". 太大了。");
+    K.say(a<Q.need?["Too small: "+Q.h+" rows of "+Q.w+" is "+a+".",Q.h+" 排，每排 "+Q.w+"，是 "+a+"。太小了。"]:["Too big: "+Q.h+" rows of "+Q.w+" is "+a+".",Q.h+" 排，每排 "+Q.w+"，是 "+a+"。太大了。"]);
   }
   // ---------- the fence goes up piece by piece; n pieces for a fence that needs 2(w+h) ----------
   function buildFence(n,mine){
@@ -161,28 +162,28 @@
     var put=Math.min(have,P), i=0;
     (function next(){
       if(i<put){ $("fly").insertAdjacentHTML("beforeend",fpHtml(e[i]," pop")); K.tone([400+(i%10)*40],.03); i++; Q.laid=i; return K.later(next,Math.max(40,700/P)); }
-      if(have<P){ escape(e[put]); Q.tries++; K.say((mine?"Not enough pieces to go round! ":"Too few! ")+"The "+Q.pet+" ran out of the gap! "+(mine?"栅栏不够围一圈！":"太少了！")+"从缺口跑掉了！"); return K.later(retry,2400); }
+      if(have<P){ escape(e[put]); Q.tries++; K.say([(mine?"Not enough pieces to go round! ":"Too few! ")+"The "+Q.pet+" ran out of the gap!",(mine?"栅栏不够围一圈！":"太少了！")+Q.pet+"从缺口跑掉了！"]); return K.later(retry,2400); }
       if(have>P){ Q.pile="🧱 +"+(have-P); $("fly").insertAdjacentHTML("beforeend",'<div class="pile" style="left:'+(G.px+Q.w*u+u*.6)+'px;top:'+(G.py+Q.h*u/2)+'px">'+Q.pile+'</div>'); Q.tries++;
-        K.say((mine?"There are "+(have-P)+" pieces left over: the pen is too small. 还剩 "+(have-P)+" 块：围栏太小了。":"Too many: "+(have-P)+" left over. 多了 "+(have-P)+" 块。")); return K.later(retry,2200); }
+        K.say(mine?["There are "+(have-P)+" pieces left over: the pen is too small.","还剩 "+(have-P)+" 块：围栏太小了。"]:["Too many: "+(have-P)+" left over.","多了 "+(have-P)+" 块。"]); return K.later(retry,2200); }
       if(Q.k==="best"){ var side=Q.need/4, best=Math.floor(side)*Math.ceil(side), a=Q.w*Q.h;
-        if(a<best){ Q.tries++; K.say("All "+Q.need+" pieces used! This yard is "+a+" squares. Can you make it bigger? 用完了！院子有 "+a+" 格。还能更大吗？"); return K.later(retry,2600); } }
-      Q.fence=true; good(Q.k==="fence"?Q.w+" + "+Q.h+" + "+Q.w+" + "+Q.h+" = "+P:Q.k==="best"?"Biggest: "+Q.h+" × "+Q.w+" = "+(Q.w*Q.h)+" squares":"Fence: "+P+" pieces");
+        if(a<best){ Q.tries++; K.say(["All "+Q.need+" pieces used! This yard is "+a+" squares. Can you make it bigger?","用完了！院子有 "+a+" 格。还能更大吗？"]); return K.later(retry,2600); } }
+      Q.fence=true; good(Q.k==="fence"?Q.w+" + "+Q.h+" + "+Q.w+" + "+Q.h+" = "+P:Q.k==="best"?Z("Biggest: "+Q.h+" × "+Q.w+" = "+(Q.w*Q.h)+" squares","最大："+Q.h+" × "+Q.w+" = "+(Q.w*Q.h)+" 格"):Z("Fence: "+P+" pieces","栅栏："+P+" 块"));
     })();
   }
   function retry(){
     if(Q.tries>=3){ if(Q.k==="fence"){ K.task('<span class="eqbig">'+Q.w+' + '+Q.h+' + '+Q.w+' + '+Q.h+' = '+(2*(Q.w+Q.h))+'</span>'); }
-      else { var s=Q.need/2, bw=Math.ceil(s/2), bh=Math.floor(s/2); Q.w=bw; Q.h=bh; Q.fence=true; draw(); K.task('<span class="eqbig">'+bh+' × '+bw+' = '+(bw*bh)+' · fence '+Q.need+'</span>'); }
+      else { var s=Q.need/2, bw=Math.ceil(s/2), bh=Math.floor(s/2); Q.w=bw; Q.h=bh; Q.fence=true; draw(); K.task('<span class="eqbig">'+bh+' × '+bw+' = '+(bw*bh)+Z(' · fence ',' · 栅栏 ')+Q.need+'</span>'); }
       K.later(function(){ K.done(false); },1600); return; }
     K.busy=false; Q.fence=false; Q.laid=0; Q.pile=0;
-    if(Q.k==="fence"){ draw(); K.task('How many fence pieces go all the way round?<span class="cn">围一圈要几块栅栏？</span>'); K.say("Count the edges on all four sides. 四条边都要数。"); K.pad2(function(v){ buildFence(v); }); return; }
+    if(Q.k==="fence"){ draw(); K.task(['How many fence pieces go all the way round?','围一圈要几块栅栏？']); K.say(["Count the edges on all four sides.","四条边都要数。"]); K.pad2(function(v){ buildFence(v); }); return; }
     Q.drag=true; draw();
-    K.btns('<span></span><button type="button" class="main" id="go">🧱 Build the fence! 围栅栏</button><span></span>').querySelector("#go").onclick=function(){ if(!K.busy) buildFence(2*(Q.w+Q.h),true); };
+    K.btns('<span></span><button type="button" class="main" id="go">🧱 '+Z('Build the fence!','围栅栏')+'</button><span></span>').querySelector("#go").onclick=function(){ if(!K.busy) buildFence(2*(Q.w+Q.h),true); };
   }
   // the pet runs out through the gap
   function escape(edge){ var u=G.u, x=G.px+edge[0]*u+(edge[2]==="h"?u/2:0), y=G.py+edge[1]*u+(edge[2]==="v"?u/2:0);
     var p=document.createElement("div"); p.className="critr hop"; p.textContent=Q.pet; p.style.cssText="font-size:"+u*.9+"px;left:"+(G.px+Q.w*u/2)+"px;top:"+(G.py+Q.h*u/2)+"px"; $("fly").appendChild(p);
     K.tone([700,500,300],.1); setTimeout(function(){ p.style.left=x+"px"; p.style.top=y+"px"; },60); setTimeout(function(){ p.style.left=(x+(edge[2]==="v"?(edge[0]===0?-3:3)*u:0))+"px"; p.style.top=(y+(edge[2]==="h"?(edge[1]===0?-3:3)*u:0))+"px"; },900); }
-  function good(eq){ K.hideAll(); K.task('<span class="eqbig">'+eq+'</span>'); K.say(["Happy pets! 宠物好开心！","Great builder! 建造高手！","Yes! 对啦！"][rnd(3)]); K.done(true,Q.tries); }
+  function good(eq){ K.hideAll(); K.task('<span class="eqbig">'+eq+'</span>'); K.say([["Happy pets!","宠物好开心！"],["Great builder!","建造高手！"],["Yes!","对啦！"]][rnd(3)]); K.done(true,Q.tries); }
   window.__pets={q:function(){ return Q; },K:K,size:function(w,h){ Q.w=w; Q.h=h; draw(); }};
   K.start();
 })();

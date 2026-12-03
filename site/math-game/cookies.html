@@ -61,16 +61,17 @@
   var Q=null, W=0, H=0, G={}, anim=0;
   var RAW="#f6e3b8", GOLD="#d9963f", BURNT="#3a2416";
   var K=G1Kit({
-    id:"cookies", store:"cookieBakery.v1", title:"🍪 Cookie Bakery", name:"Cookie Bakery", sub:"Telling Time Practice 认识时间",
+    id:"cookies", store:"cookieBakery.v1", title:["🍪 Cookie Bakery","🍪 饼干店"], name:"Cookie Bakery", nameZh:"饼干店", sub:["Telling Time Practice","认识时间"], lang:true,
     score:["Cookies","饼干"], goal:6, need:5, pause:5600,
     colors:{bg:"#fff6ec",line:"#f1dcc2",accent:"#c0502f",stage:"linear-gradient(180deg,#ffe9d2 0 62%,#e8c79f 62%)"},
-    how:'<div>🕐 Drag the long hand round to turn the clock (the short hand follows). Or tap −5 −1 +1 +5.</div><div>🍪 Cookies need just the right minutes: too early they are raw, too late they burn!</div><div>🔔 Read the clock to the minute for the customers.</div><div style="color:var(--muted)">拖动长针转动时钟（短针会跟着走），也可以点 −5 −1 +1 +5。饼干要烤刚好的分钟数：太早是生的，太晚就烤焦了！给顾客读准到分钟的时间。</div>',
+    how:['<div>🕐 Drag the long hand round to turn the clock (the short hand follows). Or tap −5 −1 +1 +5.</div><div>🍪 Cookies need just the right minutes: too early they are raw, too late they burn!</div><div>🔔 Read the clock to the minute for the customers.</div>','<div>🕐 拖动长针转动时钟（短针会跟着走），也可以点 −5 −1 +1 +5。</div><div>🍪 饼干要烤刚好的分钟数：太早是生的，太晚就烤焦了！</div><div>🔔 给顾客读准到分钟的时间。</div>'],
     shop:[{id:"cake",e:"🎂",p:5,x:"4%",y:"64%"},{id:"donut",e:"🍩",p:8,x:"90%",y:"64%"},{id:"milk",e:"🥛",p:12,x:"14%",y:"66%"},{id:"cup",e:"🧁",p:16,x:"80%",y:"66%"},{id:"pie",e:"🥧",p:22,x:"70%",y:"4%"},{id:"bread",e:"🥐",p:28,x:"54%",y:"4%"},{id:"choc",e:"🍫",p:36,x:"38%",y:"4%"},{id:"star",e:"🌟",p:45,x:"88%",y:"4%"}],
-    shopName:"Bakery shop 面包店商店", welcome:"🍪 Welcome to the Cookie Bakery! 欢迎来饼干店！", hello:"Cookies need just the right time! 饼干要烤刚好的时间！",
+    shopName:["Bakery shop","面包店商店"], welcome:["🍪 Welcome to the Cookie Bakery!","🍪 欢迎来饼干店！"], hello:["Cookies need just the right time!","饼干要烤刚好的时间！"],
     round:round, resize:function(){ if(Q) draw(); }
   });
   // ---------- times ----------
   // a time is minutes after 12:00 (0..719); shown as h:mm with h from 1 to 12
+  function Z(e,z){ return K.LT([e,z]); }
   function fmt(m){ m=((m%720)+720)%720; var h=Math.floor(m/60), mm=m%60; return (h===0?12:h)+":"+(mm<10?"0":"")+mm; }
   function rnd(n){ return K.rnd(n); }
   // ---------- layout ----------
@@ -100,10 +101,10 @@
     h+='<div id="clk" style="left:'+(G.cx-R)+'px;top:'+(G.cy-R)+'px;width:'+(2*R)+'px;height:'+(2*R)+'px">'+clockSvg()+'</div>';
     h+='<div class="oven" style="left:'+o.x+'px;top:'+o.y+'px;width:'+o.w+'px;height:'+o.h+'px"><div class="knobs"><i></i><i></i><i></i></div><div class="win'+(Q.k==="bake"||Q.k==="howlong"||Q.lit?"":" off")+'" id="win"><div class="tray" id="tray">'+cookiesHtml()+'</div></div></div>';
     if((Q.k==="read"||Q.k==="set")&&!Q.gone){ var cs=Math.min(H*.2,W*.16,90); h+='<div class="cust" id="cust" style="left:'+G.cust[0]+'px;top:'+G.cust[1]+'px;width:'+cs+'px;height:'+cs+'px">'+Critters.svg(Q.cust)+'</div>';
-      h+='<div class="ticket'+(Q.tb?'':' jump')+'" style="left:'+Math.max(92,Math.min(G.cust[0],W-92))+'px;top:'+Math.max(G.cust[1]-cs-6,46)+'px">'+(Q.k==="set"?'I\'ll pick up at <b>'+fmt(Q.t)+'</b>':'What time is it? 几点了？')+'</div>'; if(!Q.tb){ var q0=Q; K.later(function(){ q0.tb=true; },2000); } }
+      h+='<div class="ticket'+(Q.tb?'':' jump')+'" style="left:'+Math.max(92,Math.min(G.cust[0],W-92))+'px;top:'+Math.max(G.cust[1]-cs-6,46)+'px">'+(Q.k==="set"?Z('I\'ll pick up at <b>'+fmt(Q.t)+'</b>','我 <b>'+fmt(Q.t)+'</b> 来拿'):Z('What time is it?','几点了？'))+'</div>'; if(!Q.tb){ var q0=Q; K.later(function(){ q0.tb=true; },2000); } }
     var rpos=G.wide?'left:'+o.x+'px;top:'+Math.max(4,o.y-58)+'px':'left:'+(o.x+o.w+8)+'px;top:'+o.y+'px;right:6px';
-    if(Q.k==="bake"){ h+='<div class="recipe" style="'+rpos+'">In at <b>'+fmt(Q.s)+'</b> · bake <b>'+Q.d+'</b> min<br><span style="color:var(--muted);font-size:.8em">'+fmt(Q.s)+' 放进去，烤 '+Q.d+' 分钟</span></div>'; }
-    if(Q.k==="howlong"){ h+='<div class="recipe" style="'+rpos+'">In <b>'+fmt(Q.s)+'</b> · out <b>'+fmt(Q.e)+'</b><br><span style="color:var(--muted);font-size:.8em">'+fmt(Q.s)+' 放进去，'+fmt(Q.e)+' 拿出来</span></div>'; }
+    if(Q.k==="bake"){ h+='<div class="recipe" style="'+rpos+'">'+Z('In at <b>'+fmt(Q.s)+'</b> · bake <b>'+Q.d+'</b> min','<b>'+fmt(Q.s)+'</b> 放进去 · 烤 <b>'+Q.d+'</b> 分钟')+'</div>'; }
+    if(Q.k==="howlong"){ h+='<div class="recipe" style="'+rpos+'">'+Z('In <b>'+fmt(Q.s)+'</b> · out <b>'+fmt(Q.e)+'</b>','<b>'+fmt(Q.s)+'</b> 放进去 · <b>'+fmt(Q.e)+'</b> 拿出来')+'</div>'; }
     $("scene").innerHTML=h; showTime(Q.m); if(Q.wedge) wedge(Q.wedge[0],Q.wedge[1]); paint(Q.p||0);
     wireClock();
   }
@@ -137,18 +138,18 @@
       var opts=[fmt(Q.t)], sw=(Math.round(mm/5)%12||12)*60+(h%12)*5, soon=mm>=30?((h+1)%12||12)*60+mm:null, off=Q.t+(rnd(2)?5:-5);
       [sw,soon,off,Q.t+60,Q.t-60].forEach(function(x){ if(x!==null&&opts.length<3&&opts.indexOf(fmt(x))<0) opts.push(fmt(x)); });
       Q.ans=fmt(Q.t);
-      K.task('What time does the clock show?<span class="cn">钟上是几点几分？</span>'); K.say("Short hand: the hour. Long hand: the minutes. 短针看时，长针看分。");
+      K.task(['What time does the clock show?','钟上是几点几分？']); K.say(["Short hand: the hour. Long hand: the minutes.","短针看时，长针看分。"]);
       var bt=K.btns(K.shuffle(opts).map(function(x){ return '<button type="button" class="big" data-v="'+x+'">'+x+'</button>'; }).join(""),3);
       [].forEach.call(bt.querySelectorAll("button"),function(x){ x.onclick=function(){ if(!K.busy) pickRead(x.getAttribute("data-v"),x); }; }); }
     else if(k==="set"){ Q.t=h*60+mm; do{ Q.m=(1+rnd(11))*60+5*rnd(12); }while(Math.abs(Q.m-Q.t)<20); Q.turn=true;
-      K.task('Turn the clock to <b>'+fmt(Q.t)+'</b>, then ring the bell!<span class="cn">把钟拨到 '+fmt(Q.t)+'，然后按铃！</span>'); K.say("Drag the long hand round! 拖着长针转！");
-      turnButtons("🔔 Ready! 好了","ok").onclick=checkSet; }
+      K.task(['Turn the clock to <b>'+fmt(Q.t)+'</b>, then ring the bell!','把钟拨到 <b>'+fmt(Q.t)+'</b>，然后按铃！']); K.say(["Drag the long hand round!","拖着长针转！"]);
+      turnButtons(Z("🔔 Ready!","🔔 好了"),"ok").onclick=checkSet; }
     else if(k==="bake"){ var d=easy?5*(2+rnd(5)):hard?12+rnd(37):5*(2+rnd(8)); var s;
       do{ s=h*60+(easy?5*rnd(12):rnd(60)); }while(cross?((s%60)+d<60):((s%60)+d>=60)); Q.s=s; Q.d=d; Q.m=s; Q.turn=true;
-      K.task('When do the cookies come out? Turn the clock, then take them out!<span class="cn">饼干几点出炉？拨好钟，再把饼干拿出来！</span>'); K.say("They need "+d+" minutes. 要烤 "+d+" 分钟。");
-      turnButtons("🧤 Take out! 拿出来","ok").onclick=takeOut; }
+      K.task(['When do the cookies come out? Turn the clock, then take them out!','饼干几点出炉？拨好钟，再把饼干拿出来！']); K.say(["They need "+d+" minutes.","要烤 "+d+" 分钟。"]);
+      turnButtons(Z("🧤 Take out!","🧤 拿出来"),"ok").onclick=takeOut; }
     else { var d2=easy?5*(2+rnd(6)):10+rnd(45), s2; do{ s2=h*60+(easy?5*rnd(12):rnd(60)); }while(cross?((s2%60)+d2<60):((s2%60)+d2>=60)); Q.s=s2; Q.e=s2+d2; Q.d=d2; Q.m=s2; Q.p=0;
-      K.task('How many minutes did the cookies bake?<span class="cn">饼干烤了几分钟？</span>'); K.say("Watch the long hand go! 看长针走了多少！");
+      K.task(['How many minutes did the cookies bake?','饼干烤了几分钟？']); K.say(["Watch the long hand go!","看长针走了多少！"]);
       K.later(function(){ run(Q.s,Q.e,Q.d,function(){ Q.wedge=[Q.s,Q.e]; askLong(); },true); },500); }
     draw();
     if(Q.turn&&K.D.n===1&&K.L<=3) K.later(function(){ if(!$("hand")) $("scene").insertAdjacentHTML("beforeend",'<div class="hand" id="hand" style="left:'+(G.cx+G.R*.2)+'px;top:'+(G.cy-G.R*.8)+'px">👆</div>'); },400);
@@ -158,7 +159,7 @@
     if(v===Q.ans){ good(Q.ans); return serve(); }
     Q.tries++; K.bad(b); K.tone([200,150],.12,"sawtooth");
     if(Q.tries>=2){ K.busy=true; K.task('<span class="eqbig">'+Q.ans+'</span>'); K.later(function(){ K.done(false); },1400); return; }
-    K.say("The short hand points to the hour it has passed. Count the long hand by 5s, then by 1s. 短针刚走过的数是几时；长针先 5 个 5 个数，再 1 个 1 个数。");
+    K.say(["The short hand points to the hour it has passed. Count the long hand by 5s, then by 1s.","短针刚走过的数是几时；长针先 5 个 5 个数，再 1 个 1 个数。"]);
   }
   // ---------- set ----------
   function checkSet(){
@@ -166,7 +167,7 @@
     if(m===Q.t){ Q.turn=false; good(fmt(Q.t)); return serve(); }
     Q.tries++; K.tone([200,150],.12,"sawtooth");
     if(Q.tries>=3){ K.busy=true; Q.turn=false; Q.m=Q.t; showTime(Q.t); K.task('<span class="eqbig">'+fmt(Q.t)+'</span>'); K.later(function(){ K.done(false); },1500); return; }
-    K.say("Your clock says "+fmt(m)+". The ticket says "+fmt(Q.t)+". 你的钟是 "+fmt(m)+"，单子上是 "+fmt(Q.t)+"。");
+    K.say(["Your clock says "+fmt(m)+". The ticket says "+fmt(Q.t)+".","你的钟是 "+fmt(m)+"，单子上是 "+fmt(Q.t)+"。"]);
   }
   // the cookies are ready: the oven dings, the child's own pet carries them from the oven to the customer, who hops and goes
   // (they live on the stage, outside the scene, so a redraw of the scene does not lose them)
@@ -215,17 +216,17 @@
   function smoke(){ var w=$("win"); if(!w) return; var o=G.oven, s=document.createElement("i"); s.className="smoke"; s.style.left=(o.x+o.w*(.3+Math.random()*.4))+"px"; s.style.top=(o.y+o.h*.2)+"px"; s.style.setProperty("--x",(Math.random()*40-20)+"px"); $("scene").appendChild(s); setTimeout(function(){ s.remove(); },1500); }
   function takeOut(){
     if(K.busy) return; var e=Q.m-Q.s;
-    if(e<=0){ K.say("Time only goes forward! Turn the clock on. 时间只会往前走！把钟往后拨。"); K.tone([220],.08,"sawtooth"); return; }
+    if(e<=0){ K.say(["Time only goes forward! Turn the clock on.","时间只会往前走！把钟往后拨。"]); K.tone([220],.08,"sawtooth"); return; }
     Q.turn=false; var set=Q.m; Q.m=Q.s;
     run(Q.s,set,Q.d,function(){
-      if(e===Q.d){ petReact("good"); return good(fmt(Q.s)+" + "+Q.d+" min = "+fmt(Q.e=Q.s+Q.d)); }
+      if(e===Q.d){ petReact("good"); return good(fmt(Q.s)+" + "+Q.d+Z(" min = "," 分钟 = ")+fmt(Q.e=Q.s+Q.d)); }
       petReact(e<Q.d?"raw":"burnt");
       Q.tries++; K.tone([200,150],.12,"sawtooth");
-      if(e<Q.d) K.say("Too early! They're still raw dough. They baked "+e+" minutes. 太早了！还是生面团，只烤了 "+e+" 分钟。");
-      else { K.say("Too late! They burned! They baked "+e+" minutes. 太晚了！烤焦了！烤了 "+e+" 分钟。"); alarm(); }
+      if(e<Q.d) K.say(["Too early! They're still raw dough. They baked "+e+" minutes.","太早了！还是生面团，只烤了 "+e+" 分钟。"]);
+      else { K.say(["Too late! They burned! They baked "+e+" minutes.","太晚了！烤焦了！烤了 "+e+" 分钟。"]); alarm(); }
       K.later(function(){
-        if(Q.tries>=2){ K.say("They come out at "+fmt(Q.s+Q.d)+". "+fmt(Q.s+Q.d)+" 出炉。"); Q.m=Q.s; Q.p=0; showTime(Q.s); paint(0); run(Q.s,Q.s+Q.d,Q.d,function(){ K.task('<span class="eqbig">'+fmt(Q.s)+' + '+Q.d+' min = '+fmt(Q.s+Q.d)+'</span>'); K.later(function(){ K.done(false); },1500); }); return; }
-        K.busy=false; Q.turn=true; Q.m=Q.s; Q.p=0; showTime(Q.s); paint(0); [].forEach.call(document.querySelectorAll(".smoke,.alarm"),function(x){ x.remove(); }); K.say("New cookies! Try again. 再放一盘，再试一次！");
+        if(Q.tries>=2){ K.say(["They come out at "+fmt(Q.s+Q.d)+".",fmt(Q.s+Q.d)+" 出炉。"]); Q.m=Q.s; Q.p=0; showTime(Q.s); paint(0); run(Q.s,Q.s+Q.d,Q.d,function(){ K.task('<span class="eqbig">'+fmt(Q.s)+' + '+Q.d+Z(' min = ',' 分钟 = ')+fmt(Q.s+Q.d)+'</span>'); K.later(function(){ K.done(false); },1500); }); return; }
+        K.busy=false; Q.turn=true; Q.m=Q.s; Q.p=0; showTime(Q.s); paint(0); [].forEach.call(document.querySelectorAll(".smoke,.alarm"),function(x){ x.remove(); }); K.say(["New cookies! Try again.","再放一盘，再试一次！"]);
       },2600);
     });
   }
@@ -234,16 +235,16 @@
   // the cookies as they would be after v minutes (raw if too few, burnt if too many), then back to how they really came out
   function bakeFor(v){ var to=v/Q.d, from=1, t0=Date.now(); petReact(v<Q.d?"raw":"burnt"); if(v>Q.d) alarm();
     (function go(){ var f=Math.min(1,(Date.now()-t0)/700); Q.p=from+(to-from)*f; paint(Q.p); if(Q.p>1.15&&Math.random()<.2) smoke(); if(f<1) requestAnimationFrame(go); })();
-    K.say(v<Q.d?"Only "+v+" minutes? They would still be raw! 只烤 "+v+" 分钟？还是生的！":v+" minutes? They would burn! 烤 "+v+" 分钟？会烤焦！");
+    K.say(v<Q.d?["Only "+v+" minutes? They would still be raw!","只烤 "+v+" 分钟？还是生的！"]:[v+" minutes? They would burn!","烤 "+v+" 分钟？会烤焦！"]);
     K.later(function(){ Q.p=1; paint(1); [].forEach.call(document.querySelectorAll(".alarm,.smoke"),function(x){ x.remove(); }); },2400); }
   function askLong(){
-    K.busy=false; K.task('<b>'+fmt(Q.s)+'</b> to <b>'+fmt(Q.e)+'</b>: how many minutes?<span class="cn">从 '+fmt(Q.s)+' 到 '+fmt(Q.e)+'，一共几分钟？</span>');
-    K.pad2(function(v){ if(v===Q.d){ petReact("good"); return good(fmt(Q.e)+" − "+fmt(Q.s)+" = "+Q.d+" min"); }
+    K.busy=false; K.task(['<b>'+fmt(Q.s)+'</b> to <b>'+fmt(Q.e)+'</b>: how many minutes?','从 <b>'+fmt(Q.s)+'</b> 到 <b>'+fmt(Q.e)+'</b>，一共几分钟？']);
+    K.pad2(function(v){ if(v===Q.d){ petReact("good"); return good(fmt(Q.e)+" − "+fmt(Q.s)+" = "+Q.d+Z(" min"," 分钟")); }
       Q.tries++; K.tone([200,150],.12,"sawtooth"); K.padBad(); bakeFor(v);
       if(Q.tries>=2){ K.busy=true; K.task('<span class="eqbig">'+Q.d+' minutes</span>'); K.later(function(){ K.done(false); },1400); return; }
-      K.say((Q.s%60)+Q.d>=60?"Count to the hour first, then the minutes after it. 先数到整点，再数整点以后的分钟。":"Count the minutes in the yellow part: 5, 10, 15… 数黄色部分：5、10、15……"); });
+      K.say((Q.s%60)+Q.d>=60?["Count to the hour first, then the minutes after it.","先数到整点，再数整点以后的分钟。"]:["Count the minutes in the yellow part: 5, 10, 15…","数黄色部分：5、10、15……"]); });
   }
-  function good(eq){ K.hideAll(); K.task('<span class="eqbig">'+eq+'</span>'); K.say(["Yummy! 好香！","Just right! 刚刚好！","Super baker! 烘焙高手！"][rnd(3)]); K.done(true,Q.tries); }
+  function good(eq){ K.hideAll(); K.task('<span class="eqbig">'+eq+'</span>'); K.say([["Yummy!","好香！"],["Just right!","刚刚好！"],["Super baker!","烘焙高手！"]][rnd(3)]); K.done(true,Q.tries); }
   window.__cookies={q:function(){ return Q; },K:K,set:function(m){ Q.m=m; showTime(m); }};
   K.start();
 })();
