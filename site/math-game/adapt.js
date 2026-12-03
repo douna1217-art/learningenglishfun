@@ -38,7 +38,8 @@
     var t = root.document.getElementById("qtag");
     if (!t) { t = root.document.createElement("div"); t.id = "qtag"; before.parentNode.insertBefore(t, before); }
     t.className = "qtag " + (X.mode || "none");
-    t.innerHTML = X.mode === "hard" ? "⚡ Challenge question! +3 <small>挑战题：答错也不扣心</small>" : X.mode === "easy" ? "🌱 Warm-up question <small>热身题</small>" : "";
+    var Lg = window.Lg || function (e, z) { return e + " <small>" + z + "</small>"; };
+    t.innerHTML = X.mode === "hard" ? Lg("⚡ Challenge question! +3", "⚡ 挑战题！+3（答错也不扣心）") : X.mode === "easy" ? Lg("🌱 Warm-up question", "🌱 热身题") : "";
   }
   root.Adapt = {
     pick: pick,

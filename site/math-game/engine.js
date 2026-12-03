@@ -28,6 +28,9 @@
   function $(id) { return doc.getElementById(id); }
   function rnd(n) { return Math.floor(Math.random() * n); }
   function pickOne(a) { return a[rnd(a.length)]; }
+  // one language at a time: lang.js (loaded before this file) gives Lg(english, chinese); without it, English
+  function Lg(en, zh) { return root.Lg ? root.Lg(en, zh) : en; }
+  var ZH = root.__gameLang === "zh";
 
   var CSS = ':root{--ink:#22302a;--muted:#6c7a72;--line:#dfe8e1;--brand:#3a7bd5;--dark:#2a5ea8;--bg:#eef3fb;--good:#2f9e5b;--bad:#e0554f;--gold:#f5b301;--shadow:0 14px 34px rgba(0,0,0,.12)}' +
     '*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,ui-rounded,"Trebuchet MS",Arial,sans-serif;min-height:100vh}' +
@@ -88,19 +91,19 @@
     '@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}' +
     '@media(max-width:620px){.lvls{gap:8px}.lv .tag{font-size:.9rem}.choice{font-size:1.5rem}.choice.text{font-size:1rem}}';
 
-  var HTML = '<div class="top" id="topRow"><a class="home" id="homeLink" href="../index.html">← Home</a><div class="wallet"><span class="chip" id="coinChip"><span id="coinE"></span> <span id="coinTotal">0</span></span>' +
+  var HTML = '<div class="top" id="topRow"><a class="home" id="homeLink" href="../index.html">' + Lg("← Home", "← 首页") + '</a><div class="wallet">' + (root.GL ? root.GL.btn() : "") + '<span class="chip" id="coinChip"><span id="coinE"></span> <span id="coinTotal">0</span></span>' +
     '<button class="tbtn" type="button" id="soundBtn">🔔 Sound on</button></div></div><div class="wrap">' +
     '<section id="map"><div class="hero" id="hero"><h1 id="gTitle"></h1><p id="gTag"></p><div class="owned" id="owned"></div><div class="progress" id="progress"></div></div>' +
     '<div class="lvls" id="lvls"></div>' +
     '<details class="panel" id="xPanel" hidden open><summary id="xTitle"></summary><div id="xBody" style="padding-bottom:14px"></div></details>' +
     '<details class="panel" open><summary id="shopTitle"></summary><div class="shop" id="shop"></div></details>' +
-    '<details class="panel"><summary>📋 For parents: what is going well <small>给家长看：掌握情况</small></summary><table class="skills" id="skills"></table></details></section>' +
-    '<section id="play" hidden><div class="bar-top"><button class="tbtn" type="button" id="quitBtn">✕ Leave</button><span class="hearts" id="hearts"></span><span class="chip"><span id="coinE2"></span> +<span id="pCoins">0</span></span><button class="tbtn snd" type="button" id="soundBtn2" aria-label="Sound">🔔</button></div>' +
+    '<details class="panel"><summary>📋 ' + Lg("For parents: what is going well", "给家长看：掌握情况") + '</summary><table class="skills" id="skills"></table></details></section>' +
+    '<section id="play" hidden><div class="bar-top"><button class="tbtn" type="button" id="quitBtn">✕ ' + Lg("Leave", "离开") + '</button><span class="hearts" id="hearts"></span><span class="chip"><span id="coinE2"></span> +<span id="pCoins">0</span></span><button class="tbtn snd" type="button" id="soundBtn2" aria-label="Sound">🔔</button></div>' +
     '<div class="stage"><div class="task" id="task"></div><div id="field"></div></div><div class="words" id="words"></div><div class="msg" id="msg"></div>' +
     '<div class="choices" id="choices"></div><div class="teach" id="teach" hidden></div><div class="hint" id="hint"></div></section>' +
     '<section id="result" hidden><div class="result"><div class="big" id="rBig"></div><h2 id="rTitle"></h2><div class="stars" id="rStars"></div><div class="reward" id="rReward"></div><p id="rSub"></p>' +
-    '<div id="rMissBox"><p>Practice these again:</p><div class="mistakes" id="rMiss"></div></div>' +
-    '<div class="row"><button class="btn" type="button" id="againBtn">Play again</button><button class="btn light" type="button" id="mapBtn">Back to the map</button></div></div></section></div><canvas id="confetti"></canvas>';
+    '<div id="rMissBox"><p>' + Lg("Practice these again:", "再练练这些：") + '</p><div class="mistakes" id="rMiss"></div></div>' +
+    '<div class="row"><button class="btn" type="button" id="againBtn">' + Lg("Play again", "再玩一次") + '</button><button class="btn light" type="button" id="mapBtn">' + Lg("Back to the map", "回到地图") + '</button></div></div></section></div><canvas id="confetti"></canvas>';
 
   function run(C) {
     var th = C.theme || {};
@@ -109,10 +112,10 @@
       (th.choice || ["#d6efc4", "#ffe7a8", "#cfe7ff", "#ffd1e3"]).map(function (c, i) { return ".choice:nth-child(" + (i + 1) + "){background:" + c + "}"; }).join("") + (C.css || "");
     var st = doc.createElement("style"); st.textContent = css; doc.head.appendChild(st);
     var host = doc.createElement("div"); host.innerHTML = HTML; while (host.firstChild) doc.body.appendChild(host.firstChild);
-    $("gTitle").textContent = C.icon + " " + C.title; $("gTag").textContent = C.tagline;
+    $("gTitle").textContent = C.icon + " " + C.title; $("gTag").textContent = C.tagline; if (root.GL) $("gTag").insertAdjacentHTML("afterend", root.GL.pick());
     $("coinE").textContent = C.coin.e; $("coinE2").textContent = C.coin.e;
-    $("shopTitle").innerHTML = "🛍️ " + C.shopTitle + " <small>" + C.shopCn + "</small>";
-    $("quitBtn").textContent = "✕ " + (C.leave || "Leave");
+    $("shopTitle").innerHTML = "🛍️ " + Lg(C.shopTitle, C.shopCn);
+    $("quitBtn").textContent = "✕ " + (C.leave || Lg("Leave", "离开"));
 
     var BOSS = { id: "boss", n: C.boss.n, ic: C.boss.ic, gen: C.boss.gen || function () { return pickOne(C.levels).gen(); } };
     var PRACTICE = { id: "practice", n: C.practice.n, ic: C.practice.ic };
@@ -163,7 +166,7 @@
       $("coinTotal").textContent = data.coins;
       if (C.hero) { $("owned").innerHTML = C.hero(); $("owned").style.letterSpacing = "normal"; $("owned").style.fontSize = "1rem"; }
       else $("owned").textContent = C.shop.filter(function (it) { return owns(it); }).map(function (it) { return it.e; }).join("") || (C.emptyOwned || "");
-      $("progress").textContent = (C.doneWord || "Done") + ": " + (playedCount() + (starsOf("boss") ? 1 : 0)) + " / " + (C.levels.length + 1);
+      $("progress").textContent = (C.doneWord || Lg("Done", "完成")) + ": " + (playedCount() + (starsOf("boss") ? 1 : 0)) + " / " + (C.levels.length + 1);
       var box = $("lvls"); box.innerHTML = "";
       C.levels.forEach(function (L, i) {
         var s = starsOf(L.id), b = doc.createElement("button");
@@ -175,16 +178,16 @@
       var bs = starsOf("boss"), open = playedCount() >= BOSS_NEED, left = BOSS_NEED - playedCount(), bb = doc.createElement("button");
       bb.type = "button"; bb.className = "lv wide boss" + (open ? "" : " locked") + (bs === 3 ? " gold" : "");
       bb.innerHTML = '<span class="ic">' + (open ? BOSS.ic : "🔒") + '</span><span class="txt"><span class="tag">' + BOSS.n + '</span><span class="name">' +
-        (open ? (bs ? "Everything mixed up " + starText(bs) + crown("boss") : C.boss.desc) : "Finish " + left + " more " + (left === 1 ? LW : LW + "s") + " to unlock") + "</span></span>";
+        (open ? (bs ? Lg("Everything mixed up ", "全部混在一起 ") + starText(bs) + crown("boss") : C.boss.desc) : Lg("Finish " + left + " more " + (left === 1 ? LW : LW + "s") + " to unlock", "再完成 " + left + " " + (C.levelWordZh || "关") + "就能解锁")) + "</span></span>";
       bb.onclick = function () { if (open) start(BOSS); };
       box.appendChild(bb);
       var n = missList().length, pb = doc.createElement("button");
       pb.type = "button"; pb.className = "lv wide practice"; pb.disabled = !n;
       pb.innerHTML = '<span class="ic">' + PRACTICE.ic + '</span><span class="txt"><span class="tag">' + PRACTICE.n + '</span><span class="name">' +
-        (n ? ("You missed " + n + " " + (n === 1 ? "question" : "questions") + ". Let's practice! No hearts lost here.") : "Nothing to practice. Great job!") + "</span></span>";
+        (n ? Lg("You missed " + n + " " + (n === 1 ? "question" : "questions") + ". Let's practice! No hearts lost here.", "有 " + n + " 道题做错了。来练练吧！这里不会扣心。") : Lg("Nothing to practice. Great job!", "没有要练的。真棒！")) + "</span></span>";
       pb.onclick = function () { if (n) start(PRACTICE); };
       box.appendChild(pb);
-      if (C.panel) { $("xPanel").hidden = false; $("xTitle").innerHTML = C.panel.title + " <small>" + C.panel.cn + "</small>"; $("xBody").innerHTML = C.panel.html(); }
+      if (C.panel) { $("xPanel").hidden = false; $("xTitle").innerHTML = Lg(C.panel.title, C.panel.cn); $("xBody").innerHTML = C.panel.html(); }
       renderShop(); renderSkills();
     }
     function owns(it) { return !!data.owned[it.id] || !!(C.isOwned && C.isOwned(it)); }
@@ -193,7 +196,7 @@
       C.shop.forEach(function (it) {
         var own = owns(it), b = doc.createElement("button");
         b.type = "button"; b.className = "item" + (own ? " own" : ""); b.disabled = own ? !C.useOwned : data.coins < it.p;
-        b.innerHTML = '<span class="e">' + (it.icon || it.e) + '</span><span class="n">' + it.n + '</span><span class="p">' + (own ? (C.ownedText ? C.ownedText(it) : "✓ " + (C.ownedWord || "Yours")) : C.coin.e + " " + it.p) + "</span>";
+        b.innerHTML = '<span class="e">' + (it.icon || it.e) + '</span><span class="n">' + it.n + '</span><span class="p">' + (own ? (C.ownedText ? C.ownedText(it) : "✓ " + (C.ownedWord || Lg("Yours", "已拥有"))) : C.coin.e + " " + it.p) + "</span>";
         b.onclick = function () {
           if (own) { if (C.useOwned) { C.useOwned(it); renderMap(); } return; }
           if (data.coins < it.p) return;
@@ -208,12 +211,12 @@
       var h = "";
       Object.keys(C.kinds).forEach(function (k) {
         var s = data.kinds[k] || { ok: 0, miss: 0 }, tot = s.ok + s.miss, pct = tot ? Math.round(100 * s.ok / tot) : 0;
-        h += "<tr><td>" + C.kinds[k] + "</td><td>" + (tot ? pct + "% right of " + tot : "not tried yet 还没练") + '<span class="meter"><i style="width:' + pct + '%"></i></span></td></tr>';
+        h += "<tr><td>" + C.kinds[k] + "</td><td>" + (tot ? Lg(pct + "% right of " + tot, tot + " 题，对了 " + pct + "%") : Lg("not tried yet", "还没练")) + '<span class="meter"><i style="width:' + pct + '%"></i></span></td></tr>';
       });
       $("skills").innerHTML = h;
     }
     $("soundBtn").onclick = $("soundBtn2").onclick = function () { data.sound = !data.sound; save(); renderSound(); };
-    function renderSound() { $("soundBtn").textContent = data.sound ? "🔔 Sound on" : "🔕 Sound off"; $("soundBtn2").textContent = data.sound ? "🔔" : "🔕"; }
+    function renderSound() { $("soundBtn").textContent = data.sound ? Lg("🔔 Sound on", "🔔 声音开") : Lg("🔕 Sound off", "🔕 声音关"); $("soundBtn2").textContent = data.sound ? "🔔" : "🔕"; }
 
     // ---------- playing ----------
     var G = null, pending = 0;
@@ -231,7 +234,7 @@
       track("game_level_start", { game: C.gameId, level: P.id });
     }
     function renderHearts() {
-      if (G.hearts === Infinity) { $("hearts").textContent = "💪 Practice"; return; }
+      if (G.hearts === Infinity) { $("hearts").textContent = Lg("💪 Practice", "💪 练习"); return; }
       var h = ""; for (var i = 0; i < 3; i++) h += i < G.hearts ? C.heart : '<span class="lost">' + C.heart + "</span>";
       $("hearts").innerHTML = h + ' <span style="font-size:1rem">' + C.icon + " " + G.left + "</span>";
     }
@@ -287,15 +290,17 @@
       var tag = $("qtag");
       if (!tag) { tag = doc.createElement("div"); tag.id = "qtag"; $("task").parentNode.insertBefore(tag, $("task")); }
       tag.className = G.mode ? "qtag " + G.mode : "";
-      tag.innerHTML = G.mode === "hard" ? "⚡ Challenge question! +3 " + C.coin.e + " <small>挑战题：答错也不扣心</small>" : G.mode === "easy" ? "🌱 Warm-up question <small>热身题</small>" : "";
+      tag.innerHTML = G.mode === "hard" ? Lg("⚡ Challenge question! +3 " + C.coin.e, "⚡ 挑战题！+3 " + C.coin.e + "（答错也不扣心）") : G.mode === "easy" ? Lg("🌱 Warm-up question", "🌱 热身题") : "";
       if (fitPlay) fitPlay();   // the question fills the window (fit.js)
     }
     function say(text, cls) { var m = $("msg"); m.className = "msg " + cls; void m.offsetWidth; m.textContent = text; m.classList.add("pop"); }
     function later(fn, ms) { clearTimeout(pending); pending = setTimeout(fn, ms); }
     function teachShow(t, cont) {
       var el = $("teach");
-      el.innerHTML = '<h3>💡 Let\'s see why <small>看看为什么</small></h3>' + (t.pic || "") + "<ol><li>" + t.steps.join("</li><li>") + "</li></ol>" +
-        (t.cn ? '<div class="cn">' + t.cn + "</div>" : "") + '<button type="button" class="ok" id="teachOk">Got it! Next ➜ <small>明白了</small></button>';
+      // in Chinese: the game's Chinese steps (stepsZh), else its one Chinese line; in English: the steps only
+      var steps = ZH ? (t.stepsZh || (t.cn ? [t.cn] : t.steps)) : t.steps;
+      el.innerHTML = "<h3>💡 " + Lg("Let's see why", "看看为什么") + "</h3>" + (t.pic || "") + "<ol><li>" + steps.join("</li><li>") + "</li></ol>" +
+        '<button type="button" class="ok" id="teachOk">' + Lg("Got it! Next ➜", "明白了！下一题 ➜") + "</button>";
       el.hidden = false;
       $("teachOk").onclick = function () { el.hidden = true; cont(); };
       setTimeout(function () { try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); $("teachOk").focus({ preventScroll: true }); } catch (e) {} }, 400);
@@ -316,15 +321,15 @@
         if (C.cheer) confetti(60, 1300);
         if (G.mode === "hard") { G.coins += 3; $("pCoins").textContent = G.coins; }
         G.slump = 0;
-        if (G.mode === "hard") say("⚡ Challenge solved! +3 " + C.coin.n + "!", "combo");
-        else if (G.streak >= 3) say("🔥 " + G.streak + " right in a row!", "combo");
-        else say(C.rightText ? C.rightText(q, fast) : fast ? "⚡ Speedy! Two " + C.coin.n + "!" : pickOne(["Great job!", "You got it!", "Awesome!", "Well done!"]), "good");
+        if (G.mode === "hard") say(Lg("⚡ Challenge solved! +3 " + C.coin.n + "!", "⚡ 挑战成功！+3 " + C.coin.e), "combo");
+        else if (G.streak >= 3) say(Lg("🔥 " + G.streak + " right in a row!", "🔥 连对 " + G.streak + " 题！"), "combo");
+        else say(C.rightText ? C.rightText(q, fast) : fast ? Lg("⚡ Speedy! Two " + C.coin.n + "!", "⚡ 真快！两个 " + C.coin.e + "！") : pickOne(ZH ? ["真棒！", "答对了！", "太厉害了！", "做得好！"] : ["Great job!", "You got it!", "Awesome!", "Well done!"]), "good");
       } else {
         var free = G.mode === "hard";   // a challenge question from further on: no heart lost, and not put in the practice list
         if (!free) { f.miss++; ks.miss++; G.miss[q.key] = q; G.again.push(q.key); G.slump++; }
         G.streak = 0;
         SFX.oops(); if (G.hearts !== Infinity && !free) G.hearts--;
-        say(C.wrongText ? C.wrongText(q, val) : "Oops! The right answer is green.", "bad");
+        say(C.wrongText ? C.wrongText(q, val) : Lg("Oops! The right answer is green.", "哎呀！绿色的是正确答案。"), "bad");
       }
       save(); renderHearts();
       var cont = G.hearts <= 0 ? function () { finish(false); } : G.left <= 0 ? function () { SFX.win(); finish(true); } : next;
@@ -335,14 +340,14 @@
       var P = G.P, stars = 0, bonus = 0;
       if (won) { if (P === PRACTICE) bonus = 5; else { stars = G.hearts; if (stars > starsOf(P.id)) data.lv[P.id] = { stars: stars }; bonus = stars * 5; } }
       data.coins += G.coins + bonus; save();
-      var end = { game: C.gameId, level: P.id, name: P.n, title: C.title, practice: P === PRACTICE, won: !!won, stars: stars, correct: G.correct, total: G.total - G.left, best: G.best };
+      var end = { game: C.gameId, level: P.id, name: P.n, nameZh: ZH ? P.n : undefined, title: C.title, practice: P === PRACTICE, won: !!won, stars: stars, correct: G.correct, total: G.total - G.left, best: G.best };
       if (root.GameProgress && C.gameId) root.GameProgress.report(end);   // crowns, today's wins, the event log, the home page's goals
       else track("game_level_end", end);
       $("rBig").textContent = won ? (P === PRACTICE ? PRACTICE.ic : C.icon) : "💫";
-      $("rTitle").textContent = won ? (P === PRACTICE ? "Practice done!" : "You did it: " + P.n + (/[?!]$/.test(P.n) ? "" : "!")) : "So close! Try again!";
+      $("rTitle").textContent = won ? (P === PRACTICE ? Lg("Practice done!", "练习完成！") : Lg("You did it: " + P.n + (/[?!]$/.test(P.n) ? "" : "!"), "完成啦：" + P.n + "！")) : Lg("So close! Try again!", "差一点！再试一次！");
       $("rStars").textContent = (won && P !== PRACTICE) ? starText(stars) : "";
-      $("rReward").textContent = C.coin.e + " +" + (G.coins + bonus) + (bonus ? " (bonus +" + bonus + ")" : "");
-      $("rSub").textContent = G.correct + " right · best streak " + G.best + (won && P !== PRACTICE && stars < 3 ? " · Keep all your hearts to get 3 stars" : "");
+      $("rReward").textContent = C.coin.e + " +" + (G.coins + bonus) + (bonus ? Lg(" (bonus +" + bonus + ")", "（奖励 +" + bonus + "）") : "");
+      $("rSub").textContent = Lg(G.correct + " right · best streak " + G.best + (won && P !== PRACTICE && stars < 3 ? " · Keep all your hearts to get 3 stars" : ""), "答对 " + G.correct + " 题 · 最多连对 " + G.best + (won && P !== PRACTICE && stars < 3 ? " · 一颗心都不丢就能得 3 颗星" : ""));
       var miss = Object.keys(G.miss);
       $("rMissBox").hidden = !miss.length;
       $("rMiss").innerHTML = miss.map(function (k) { return "<span>" + C.miss(G.miss[k]) + "</span>"; }).join("");

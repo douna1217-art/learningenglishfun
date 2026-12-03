@@ -6,7 +6,7 @@
 <meta name="description" content="Number Park: round on the roller coaster, add and subtract tickets within 1,000, estimate and solve two-step problems. Grade 3 math in English.">
 <link href="/fonts/fonts.css" rel="stylesheet">
 </head><body>
-<script src="../game-progress.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script><script src="engine.js"></script>
+<script src="lang.js?v=20261203a"></script><script src="../game-progress.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script><script src="engine.js?v=20261203a"></script>
 <script>
 (function(){
   "use strict";
@@ -26,12 +26,12 @@
   ];
   function two(){ return TWO[0](); }
   var LEVELS=[
-    {id:"c1",n:"Round to Tens",ic:"🎢",gen:r10},
-    {id:"c2",n:"Round to Hundreds",ic:"🎡",gen:r100},
-    {id:"c3",n:"Add Tickets",ic:"➕",gen:add},
-    {id:"c4",n:"Spend Tickets",ic:"➖",gen:sub},
-    {id:"c5",n:"Estimate First",ic:"🤔",gen:est},
-    {id:"c6",n:"Two-Step Problems",ic:"🧩",gen:two}
+    {id:"c1",n:Lg("Round to Tens","四舍五入到整十"),ic:"🎢",gen:r10},
+    {id:"c2",n:Lg("Round to Hundreds","四舍五入到整百"),ic:"🎡",gen:r100},
+    {id:"c3",n:Lg("Add Tickets","加票"),ic:"➕",gen:add},
+    {id:"c4",n:Lg("Spend Tickets","花票"),ic:"➖",gen:sub},
+    {id:"c5",n:Lg("Estimate First","先估算"),ic:"🤔",gen:est},
+    {id:"c6",n:Lg("Two-Step Problems","两步题"),ic:"🧩",gen:two}
   ];
 
   // ---------- answers ----------
@@ -55,7 +55,7 @@
     var s='<svg viewBox="0 0 360 175" style="width:100%;display:block"><polyline points="'+pts.join(" ")+'" fill="none" stroke="#d1477a" stroke-width="6" stroke-linecap="round"/>';
     for(i=0;i<=10;i++){ x=30+i*30; y=140-90*Math.sin(Math.PI*i/10);
       s+='<line x1="'+x+'" y1="'+(y+4)+'" x2="'+x+'" y2="160" stroke="#c9a3b6" stroke-width="2"/>';
-      if(i===0||i===10||i===5) s+='<text x="'+x+'" y="173" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="'+(i===5?12:16)+'" fill="'+(i===5?"#9a6a80":"#3a2030")+'">'+(lo+i*step)+(i===5?" (halfway)":"")+'</text>'; }
+      if(i===0||i===10||i===5) s+='<text x="'+x+'" y="173" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="'+(i===5?12:16)+'" fill="'+(i===5?"#9a6a80":"#3a2030")+'">'+(lo+i*step)+(i===5?Lg(" (halfway)","（一半）"):"")+'</text>'; }
     s+='</svg>';
     var cx=(30+pos*30)/360*100, cy=(140-90*Math.sin(Math.PI*pos/10))/175*100;
     return '<div style="position:relative;max-width:460px;margin:8px auto 0">'+s+'<span id="car" style="position:absolute;left:'+cx+'%;top:'+cy+'%;transform:translate(-50%,-92%);font-size:2rem;transition:left 1s ease-in,top 1s ease-in">🚃</span></div>';
@@ -74,7 +74,7 @@
   // right(q) is "ok"; a wrong try comes back as "x:..." with what the child did. ans(q) is the number itself.
   function right(q){ return "ok"; }
   var tick=function(){ M.blip&&M.blip(440,.05); }, pop=function(){ M.blip&&M.blip(720,.1); };
-  function goBtn(t,cn,dis){ return '<button type="button" class="go" id="goBtn"'+(dis?" disabled":"")+'>'+t+' <small>'+cn+'</small></button>'; }
+  function goBtn(t,cn,dis){ return '<button type="button" class="go" id="goBtn"'+(dis?" disabled":"")+'>'+Lg(t,cn)+'</button>'; }
   function lockGo(){ [].forEach.call(document.querySelectorAll("#field button"),function(b){ b.disabled=true; }); }
   function carAt(car,pos){ car.style.left=((30+pos*30)/360*100)+"%"; car.style.top=((140-90*Math.sin(Math.PI*pos/10))/175*100)+"%"; }
   // the hill with a station flag at each end
@@ -86,9 +86,9 @@
 
   function roundGame(q,ui){
     var tens=q.kind==="r10", step=tens?1:10, to=step*10, lo=Math.floor(q.a/to)*to, want=(q.a-lo)/step, pos=tens?0:want, placed=!tens, guess=null;
-    ui.task(tens?"Round <b>"+q.a+"</b> to the nearest <b>ten</b>. Put the car at "+q.a+" on the hill, then tap the station it will roll to! <small>把 "+q.a+" 四舍五入到最近的整十：先把小车放到 "+q.a+"，再点它会滑到哪个站</small>"
-                :"Round <b>"+q.a+"</b> to the nearest <b>hundred</b>. The car is at "+q.a+": tap the station it will roll to! <small>把 "+q.a+" 四舍五入到最近的整百：点小车会滑到哪个站</small>");
-    var f=ui.stage(hill(lo,step,pos,"h1")+'<div class="tip" id="tip">'+(tens?"Drag the car along the track. 拖动小车":"Is "+q.a+" past the halfway mark? 过了一半吗？")+'</div>');
+    ui.task(tens?Lg("Round <b>"+q.a+"</b> to the nearest <b>ten</b>. Put the car at "+q.a+" on the hill, then tap the station it will roll to!","把 <b>"+q.a+"</b> 四舍五入到最近的<b>整十</b>：先把小车放到 "+q.a+"，再点它会滑到哪个站！")
+                :Lg("Round <b>"+q.a+"</b> to the nearest <b>hundred</b>. The car is at "+q.a+": tap the station it will roll to!","把 <b>"+q.a+"</b> 四舍五入到最近的<b>整百</b>：小车在 "+q.a+"，点它会滑到哪个站！"));
+    var f=ui.stage(hill(lo,step,pos,"h1")+'<div class="tip" id="tip">'+(tens?Lg("Drag the car along the track.","沿着轨道拖动小车。"):Lg("Is "+q.a+" past the halfway mark?",q.a+" 过了一半吗？"))+'</div>');
     var box=f.querySelector("#h1"), car=box.querySelector(".car"), on=false;
     if(tens){
       car.classList.add("drag"); car.style.transition="none";
@@ -100,7 +100,7 @@
     }
     [].forEach.call(box.querySelectorAll(".flag"),function(fl){ fl.onclick=function(){
       if(ui.locked()) return;
-      if(tens&&!placed){ f.querySelector("#tip").textContent="First put the car at "+q.a+". 先放小车"; return; }
+      if(tens&&!placed){ f.querySelector("#tip").textContent=Lg("First put the car at "+q.a+".","先把小车放到 "+q.a+"。"); return; }
       guess=+fl.dataset.v; fl.classList.add("pick"); [].forEach.call(box.querySelectorAll(".flag"),function(x){ x.disabled=true; });
       if(tens&&pos!==want){ ui.answer("x:place:"+(lo+pos)); return; }
       roll(box,pos,function(){ ui.answer(guess===round(q.a,to)?"ok":"x:"+guess); });
@@ -113,14 +113,14 @@
   // the ticket machine: three digit wheels (and carry marks for adding)
   function wheels(q,ui){
     var addQ=q.kind==="add", d=[0,0,0], carry=[0,0];
-    ui.task(addQ?"A ride costs <b>"+q.a+"</b> tickets and a snack costs <b>"+q.b+"</b>. How many tickets <b>in all</b>? Set the machine! <small>转动数字轮</small>"
-                :"You have <b>"+q.a+"</b> tickets and spend <b>"+q.b+"</b>. How many are <b>left</b>? Set the machine! <small>转动数字轮</small>");
+    ui.task(addQ?Lg("A ride costs <b>"+q.a+"</b> tickets and a snack costs <b>"+q.b+"</b>. How many tickets <b>in all</b>? Set the machine!","坐一次车要 <b>"+q.a+"</b> 张票，零食要 <b>"+q.b+"</b> 张。<b>一共</b>要几张？转动数字轮！")
+                :Lg("You have <b>"+q.a+"</b> tickets and spend <b>"+q.b+"</b>. How many are <b>left</b>? Set the machine!","你有 <b>"+q.a+"</b> 张票，花了 <b>"+q.b+"</b> 张。<b>还剩</b>几张？转动数字轮！"));
     var x=digits(q.a), y=digits(q.b);
-    var f=ui.stage('<div class="mach"><div class="mT">🎟️ Ticket machine</div>'+(addQ?'<div class="crow"><span></span>'+[0,1].map(function(i){ return '<button type="button" class="cm" data-c="'+i+'">'+"&nbsp;"+'</button>'; }).join("")+'<span></span></div>':'')+
+    var f=ui.stage('<div class="mach"><div class="mT">🎟️ '+Lg('Ticket machine','出票机')+'</div>'+(addQ?'<div class="crow"><span></span>'+[0,1].map(function(i){ return '<button type="button" class="cm" data-c="'+i+'">'+"&nbsp;"+'</button>'; }).join("")+'<span></span></div>':'')+
       '<div class="drow"><span class="op"></span>'+x.map(function(v){ return '<span class="dg">'+v+'</span>'; }).join("")+'</div>'+
       '<div class="drow"><span class="op">'+(addQ?"+":"−")+'</span>'+y.map(function(v){ return '<span class="dg">'+v+'</span>'; }).join("")+'</div>'+
       '<div class="bar"></div>'+wheelRow()+
-      '<div class="mH">'+(addQ?"Start with the ones. Tap a little box to carry 1. 从个位算起，满十点小格进 1":"Start with the ones. Not enough? Borrow 1 from the next place. 从个位减起，不够就借 1")+'</div></div>'+goBtn("Print tickets 🎟️","出票"));
+      '<div class="mH">'+(addQ?Lg("Start with the ones. Tap a little box to carry 1.","从个位算起，满十点小格进 1。"):Lg("Start with the ones. Not enough? Borrow 1 from the next place.","从个位减起，不够减就向前一位借 1。"))+'</div></div>'+goBtn("Print tickets 🎟️","出票"));
     function show(){ showWheels(f,d); [].forEach.call(f.querySelectorAll(".cm"),function(b){ var c=+b.dataset.c; b.innerHTML=carry[c]?"1":"&nbsp;"; b.classList.toggle("on",!!carry[c]); }); }
     f.querySelector(".mach").addEventListener("click",function(e){ if(ui.locked()) return; var t=e.target.closest?e.target.closest("button"):null; if(!t) return;
       if(spin(d,t)) tick();
@@ -132,7 +132,7 @@
   // estimate: send both cars to their hundreds, then the sum is made from the stations
   function estGame(q,ui){
     var picks={};
-    ui.task("<b>About</b> how much is "+q.a+" + "+q.b+"? Round each number to the nearest <b>hundred</b>: tap the station each car rolls to! <small>先把两个数四舍五入到整百</small>");
+    ui.task(Lg("<b>About</b> how much is "+q.a+" + "+q.b+"? Round each number to the nearest <b>hundred</b>: tap the station each car rolls to!",q.a+" + "+q.b+" <b>大约</b>是多少？先把每个数四舍五入到<b>整百</b>：点每辆小车会滑到哪个站！"));
     var la=Math.floor(q.a/100)*100, lb=Math.floor(q.b/100)*100;
     var f=ui.stage(hill(la,10,(q.a-la)/10,"ea")+hill(lb,10,(q.b-lb)/10,"eb")+'<div class="sum" id="sum">? + ? ≈ ?</div>');
     function upd(){ f.querySelector("#sum").textContent=(picks.ea!=null?picks.ea:"?")+" + "+(picks.eb!=null?picks.eb:"?")+" ≈ "+(picks.ea!=null&&picks.eb!=null?picks.ea+picks.eb:"?"); }
@@ -144,17 +144,17 @@
   // two steps: pay from the wallet (hundreds and tens), break a 100 into ten 10s when needed
   function wallet(q,ui){
     var h=Math.floor(q.a/100), t=(q.a%100)/10, paid=[0,0], stage=0, NEED=[q.b,q.c];
-    ui.task("You have <b>"+q.a+"</b> tickets. Pay <b>"+q.b+"</b> for the ride, then <b>"+q.c+"</b> for the snack. How many are left? <small>先付游乐项目，再付零食</small>");
-    var f=ui.stage('<div class="wal" id="wal"></div><div class="pay"><div class="box" id="b0">🎢 Ride: <b id="p0">0</b> / '+q.b+'</div><div class="box" id="b1">🍿 Snack: <b id="p1">0</b> / '+q.c+'</div></div>'+
-      '<div class="tip" id="tip">Tap a 10 to pay with it. Tap a 100 to break it into ten 10s. 点 10 付款，点 100 换成十张 10</div>'+
-      '<div class="mach" id="left" hidden><div class="mT">How many tickets are left? 还剩几张？</div>'+wheelRow()+'</div>'+goBtn("That's what is left ✓","就剩这么多",true)), d=[0,0,0];
+    ui.task(Lg("You have <b>"+q.a+"</b> tickets. Pay <b>"+q.b+"</b> for the ride, then <b>"+q.c+"</b> for the snack. How many are left?","你有 <b>"+q.a+"</b> 张票。先付 <b>"+q.b+"</b> 张坐车，再付 <b>"+q.c+"</b> 张买零食。还剩几张？"));
+    var f=ui.stage('<div class="wal" id="wal"></div><div class="pay"><div class="box" id="b0">🎢 '+Lg('Ride','坐车')+': <b id="p0">0</b> / '+q.b+'</div><div class="box" id="b1">🍿 '+Lg('Snack','零食')+': <b id="p1">0</b> / '+q.c+'</div></div>'+
+      '<div class="tip" id="tip">'+Lg('Tap a 10 to pay with it. Tap a 100 to break it into ten 10s.','点 10 付款。点 100 换成十张 10。')+'</div>'+
+      '<div class="mach" id="left" hidden><div class="mT">'+Lg('How many tickets are left?','还剩几张票？')+'</div>'+wheelRow()+'</div>'+goBtn("That's what is left ✓","就剩这么多",true)), d=[0,0,0];
     function draw(){
       var s=""; for(var i=0;i<h;i++) s+='<button type="button" class="tk h" data-v="100">100</button>'; for(var j=0;j<t;j++) s+='<button type="button" class="tk t" data-v="10">10</button>';
-      f.querySelector("#wal").innerHTML=s||'<span class="empty">empty</span>';
+      f.querySelector("#wal").innerHTML=s||'<span class="empty">'+Lg('empty','空了')+'</span>';
       f.querySelector("#p0").textContent=paid[0]; f.querySelector("#p1").textContent=paid[1];
       f.querySelector("#b0").className="box"+(stage===0?" on":"")+(paid[0]===q.b?" full":""); f.querySelector("#b1").className="box"+(stage===1?" on":"")+(paid[1]===q.c?" full":"");
       f.querySelector("#goBtn").disabled=stage<2;
-      if(stage>=2){ f.querySelector("#left").hidden=false; f.querySelector("#tip").textContent="All paid! Now count what is left in the wallet. 付完了！数一数还剩多少"; }
+      if(stage>=2){ f.querySelector("#left").hidden=false; f.querySelector("#tip").textContent=Lg("All paid! Now count what is left in the wallet.","付完了！数一数钱包里还剩多少。"); }
     }
     f.querySelector("#left").addEventListener("click",function(e){ if(ui.locked()) return; var b=e.target.closest?e.target.closest("button"):null; if(b&&spin(d,b)){ tick(); showWheels(f,d); } });
     f.querySelector("#wal").addEventListener("click",function(e){ if(ui.locked()||stage>1) return; var b=e.target.closest?e.target.closest(".tk"):null; if(!b) return;
@@ -176,14 +176,14 @@
   }
   function explain(q){
     var r=ans(q);
-    if(q.kind==="r10"||q.kind==="r100") return q.a+" rounded to the nearest "+(q.kind==="r10"?"ten":"hundred")+" is "+r+".";
+    if(q.kind==="r10"||q.kind==="r100") return Lg(q.a+" rounded to the nearest "+(q.kind==="r10"?"ten":"hundred")+" is "+r+".",q.a+" 四舍五入到"+(q.kind==="r10"?"整十":"整百")+"是 "+r+"。");
     if(q.kind==="add") return q.a+" + "+q.b+" = "+r+".";
     if(q.kind==="sub") return q.a+" − "+q.b+" = "+r+".";
-    if(q.kind==="est") return Math.round(q.a/100)*100+" + "+Math.round(q.b/100)*100+" = "+r+", so about "+r+".";
+    if(q.kind==="est") return Math.round(q.a/100)*100+" + "+Math.round(q.b/100)*100+" = "+r+Lg(", so about "+r+".","，所以大约是 "+r+"。");
     return q.a+" − "+q.b+" − "+q.c+" = "+r+".";
   }
   function teach(q,given){
-    var r=ans(q), x=digits(q.a), y=digits(q.b), steps, cn, pic="", gs=String(given||""), gp=gs.indexOf("x:place:")===0?+gs.slice(8):null;
+    var r=ans(q), x=digits(q.a), y=digits(q.b), steps, zs=[], pic="", gs=String(given||""), gp=gs.indexOf("x:place:")===0?+gs.slice(8):null;
     given=gs.indexOf("x:")===0&&gp===null?gs.slice(2):"";
     if(q.kind==="r10"||q.kind==="r100"){
       var to=q.kind==="r10"?10:100, lo=Math.floor(q.a/to)*to, d=q.kind==="r10"?x[2]:x[1], place=q.kind==="r10"?"ones":"tens";
@@ -193,7 +193,12 @@
              q.a+" rounded to the nearest "+(to===10?"ten":"hundred")+" is <b>"+r+"</b>."];
       if(gp!==null) steps.unshift("You put the car at <b>"+gp+"</b>, but the number is <b>"+q.a+"</b>. Count the marks from "+lo+": "+lo+", "+(lo+1)+", "+(lo+2)+" … one mark for each 1.");
       if(q.kind==="r100"&&+given===round(q.a,10)) steps.push("Careful: "+given+" is the nearest <i>ten</i>. This question asks for the nearest <i>hundred</i>.");
-      cn=q.kind==="r10"?"看个位：5 或以上，往上进到下一个整十；比 5 小，退回到这个整十。":"看十位：5 或以上，往上进到下一个整百；比 5 小，退回到这个整百。";
+      var pz=q.kind==="r10"?"个位":"十位", tz=to===10?"整十":"整百";
+      zs=[q.a+" 在 <b>"+lo+"</b> 和 <b>"+(lo+to)+"</b> 之间。一半是 "+(lo+to/2)+"。","看<b>"+pz+"上的数</b>："+d+"。",
+          d>=5?d+" 是 5 或比 5 大，小车翻过山顶，滑到 <b>"+(lo+to)+"</b>。":d+" 比 5 小，小车退回到 <b>"+lo+"</b>。",
+          q.a+" 四舍五入到"+tz+"是 <b>"+r+"</b>。"];
+      if(gp!==null) zs.unshift("你把小车放在 <b>"+gp+"</b>，可是这个数是 <b>"+q.a+"</b>。从 "+lo+" 开始数刻度："+lo+"、"+(lo+1)+"、"+(lo+2)+"……每格是 1。");
+      if(q.kind==="r100"&&+given===round(q.a,10)) zs.push("注意："+given+" 是最近的<i>整十</i>，这道题要的是最近的<i>整百</i>。");
     }else if(q.kind==="add"){
       var c1=x[2]+y[2]>=10?1:0, c2=x[1]+y[1]+c1>=10?1:0;
       steps=["<b>Ones:</b> "+x[2]+" + "+y[2]+" = "+(x[2]+y[2])+(c1?". Write "+((x[2]+y[2])%10)+" and carry 1 ten.":"."),
@@ -202,7 +207,11 @@
              "So "+q.a+" + "+q.b+" = <b>"+r+"</b> tickets."];
       if(+given===noCarry(q.a,q.b)) steps.push("Your answer forgot to carry. When a column makes 10 or more, carry 1 to the next column.");
       pic='<div class="pic">'+column(q.a,q.b,"+",r)+'</div>';
-      cn="竖式加法：从个位加起，满十向前一位进 1。";
+      zs=["<b>个位：</b>"+x[2]+" + "+y[2]+" = "+(x[2]+y[2])+(c1?"。写 "+((x[2]+y[2])%10)+"，向十位进 1。":"。"),
+          "<b>十位：</b>"+x[1]+" + "+y[1]+(c1?" + 1":"")+" = "+(x[1]+y[1]+c1)+(c2?"。写 "+((x[1]+y[1]+c1)%10)+"，向百位进 1。":"。"),
+          "<b>百位：</b>"+x[0]+" + "+y[0]+(c2?" + 1":"")+" = "+(x[0]+y[0]+c2)+"。",
+          "所以 "+q.a+" + "+q.b+" = <b>"+r+"</b> 张票。"];
+      if(+given===noCarry(q.a,q.b)) zs.push("你的答案忘了进位。哪一位加起来满 10，就向前一位进 1。");
     }else if(q.kind==="sub"){
       var o=x[2], t=x[1], h=x[0], s1=[], b1=o<y[2], b2;
       if(b1){ s1.push("<b>Ones:</b> "+o+" − "+y[2]+" is too small, so borrow 1 ten: "+(o+10)+" − "+y[2]+" = "+(o+10-y[2])+"."); t-=1; }
@@ -215,18 +224,25 @@
       if(+given===flipSub(q.a,q.b)) s1.push("Your answer took the small digit from the big one in each column. Borrow instead when the top digit is too small.");
       s1.push("Check: "+r+" + "+q.b+" = "+q.a+". ✓");
       steps=s1; pic='<div class="pic">'+column(q.a,q.b,"−",r)+'</div>';
-      cn="竖式减法：从个位减起，不够减就向前一位借 1 当 10。最后用加法检查。";
+      var o2=x[2], t2=x[1], h2=x[0];
+      if(o2<y[2]){ zs.push("<b>个位：</b>"+o2+" − "+y[2]+" 不够减，向十位借 1：" +(o2+10)+" − "+y[2]+" = "+(o2+10-y[2])+"。"); t2-=1; } else zs.push("<b>个位：</b>"+o2+" − "+y[2]+" = "+(o2-y[2])+"。");
+      if(t2<y[1]){ zs.push("<b>十位：</b>"+t2+" − "+y[1]+" 不够减，向百位借 1："+(t2+10)+" − "+y[1]+" = "+(t2+10-y[1])+"。"); h2-=1; } else zs.push("<b>十位：</b>"+t2+" − "+y[1]+" = "+(t2-y[1])+"。");
+      zs.push("<b>百位：</b>"+h2+" − "+y[0]+" = "+(h2-y[0])+"。");
+      zs.push("所以 "+q.a+" − "+q.b+" = <b>"+r+"</b>，还剩 "+r+" 张票。");
+      if(+given===flipSub(q.a,q.b)) zs.push("你的答案在每一位都用大数减小数了。上面的数不够减时，要借位。");
+      zs.push("检查："+r+" + "+q.b+" = "+q.a+"。✓");
     }else if(q.kind==="est"){
       var ra=round(q.a,100), rb=round(q.b,100);
       steps=[q.a+" rounds to <b>"+ra+"</b>.",q.b+" rounds to <b>"+rb+"</b>.",ra+" + "+rb+" = <b>"+r+"</b>. So the answer is <b>about "+r+"</b>.",
              "(The exact answer is "+(q.a+q.b)+", close to "+r+". Estimating is quick and helps you check.)"];
-      cn="估算：先把每个数四舍五入到整百，再相加。";
+      zs=[q.a+" 四舍五入是 <b>"+ra+"</b>。",q.b+" 四舍五入是 <b>"+rb+"</b>。",ra+" + "+rb+" = <b>"+r+"</b>。所以答案<b>大约是 "+r+"</b>。","（准确答案是 "+(q.a+q.b)+"，和 "+r+" 很接近。估算又快，又能帮你检查。）"];
     }else{
       steps=["<b>Step 1:</b> after the rides: "+q.a+" − "+q.b+" = "+(q.a-q.b)+".","<b>Step 2:</b> after the snacks: "+(q.a-q.b)+" − "+q.c+" = "+r+".",
              "So <b>"+r+"</b> tickets are left.","(You could also add the spending first: "+q.b+" + "+q.c+" = "+(q.b+q.c)+", and "+q.a+" − "+(q.b+q.c)+" = "+r+".)"];
-      cn="两步题：先算第一步，再用第一步的结果算第二步。";
+      zs=["<b>第一步：</b>坐完车："+q.a+" − "+q.b+" = "+(q.a-q.b)+"。","<b>第二步：</b>买完零食："+(q.a-q.b)+" − "+q.c+" = "+r+"。",
+          "所以还剩 <b>"+r+"</b> 张票。","（也可以先把花的加起来："+q.b+" + "+q.c+" = "+(q.b+q.c)+"，"+q.a+" − "+(q.b+q.c)+" = "+r+"。）"];
     }
-    return {steps:steps,cn:cn,pic:pic};
+    return {steps:steps,stepsZh:zs,pic:pic};
   }
   function miss(q){
     if(q.kind==="r10"||q.kind==="r100") return q.a+" → "+ans(q);
@@ -237,22 +253,22 @@
   }
   function wrongText(q,v){
     var g=String(v);
-    if(g.indexOf("x:place:")===0) return "The car is at "+g.slice(8)+", not "+q.a+".";
+    if(g.indexOf("x:place:")===0) return Lg("The car is at "+g.slice(8)+", not "+q.a+".","小车在 "+g.slice(8)+"，不在 "+q.a+"。");
     g=g.slice(2);
-    if(q.kind==="r10"||q.kind==="r100") return "Whoosh! The car rolled to "+ans(q)+", not "+g+".";
-    if(q.kind==="est") return g+" is not it: round each number first.";
-    return "The machine printed "+g+". Check each column!";
+    if(q.kind==="r10"||q.kind==="r100") return Lg("Whoosh! The car rolled to "+ans(q)+", not "+g+".","呼！小车滑到了 "+ans(q)+"，不是 "+g+"。");
+    if(q.kind==="est") return Lg(g+" is not it: round each number first.","不是 "+g+"：先把每个数四舍五入。");
+    return Lg("The machine printed "+g+". Check each column!","机器打出了 "+g+"。检查每一位！");
   }
-  function rightText(q){ return pickOne(q.kind==="r10"||q.kind==="r100"||q.kind==="est"?["🎢 Wheee!","🎢 Right on the station!","🎢 Great ride!"]:["🎟️ Tickets printed!","🎟️ Exactly right!","🎟️ Great counting!"]); }
-  M.run({title:"Number Park",gameId:"numbers",icon:"🎢",tagline:"Ride the coaster, count the tickets, have fun with big numbers!",store:"numberPark.v1",
-    coin:{e:"🎟️",n:"tickets"},heart:"❤️",leave:"Leave the park",levelWord:"ride",doneWord:"Rides done",ownedWord:"In your park",
+  function rightText(q){ return pickOne(q.kind==="r10"||q.kind==="r100"||q.kind==="est"?[Lg("🎢 Wheee!","🎢 呜呼！"),Lg("🎢 Right on the station!","🎢 正好到站！"),Lg("🎢 Great ride!","🎢 坐得真棒！")]:[Lg("🎟️ Tickets printed!","🎟️ 出票啦！"),Lg("🎟️ Exactly right!","🎟️ 完全正确！"),Lg("🎟️ Great counting!","🎟️ 算得真好！")]); }
+  M.run({title:Lg("Number Park","数字乐园"),gameId:"numbers",icon:"🎢",tagline:Lg("Ride the coaster, count the tickets, have fun with big numbers!","坐过山车、数票，和大数一起玩！"),store:"numberPark.v1",
+    coin:{e:"🎟️",n:"tickets"},heart:"❤️",leave:Lg("Leave the park","离开乐园"),levelWord:"ride",levelWordZh:"个项目",doneWord:Lg("Rides done","玩过的项目"),ownedWord:Lg("In your park","已在乐园里"),
     theme:{brand:"#d1477a",dark:"#9c2f59",bg:"#fdf0f5",line:"#f3d9e4",ink:"#3a2030",muted:"#86687a",hero:"linear-gradient(180deg,#ff8fb8,#ffc6a8)"},
-    levels:LEVELS,boss:{n:"Busy Park Day",ic:"🎆",desc:"Everything mixed up. The park is full!"},practice:{n:"Practice Booth",ic:"🎪"},
-    shop:[{id:"carousel",e:"🎠",n:"Carousel",p:10},{id:"wheel",e:"🎡",n:"Big wheel",p:15},{id:"coaster",e:"🎢",n:"Roller coaster",p:20},{id:"popcorn",e:"🍿",n:"Popcorn stand",p:20},
-          {id:"candy",e:"🍭",n:"Candy shop",p:25},{id:"balloons",e:"🎈",n:"Balloons",p:30},{id:"tent",e:"🎪",n:"Circus tent",p:40},{id:"train",e:"🚂",n:"Park train",p:50},
-          {id:"slide",e:"🛝",n:"Big slide",p:60},{id:"fireworks",e:"🎆",n:"Fireworks",p:90}],
+    levels:LEVELS,boss:{n:Lg("Busy Park Day","热闹的乐园日"),ic:"🎆",desc:Lg("Everything mixed up. The park is full!","全部混在一起。乐园挤满啦！")},practice:{n:Lg("Practice Booth","练习亭"),ic:"🎪"},
+    shop:[{id:"carousel",e:"🎠",n:Lg("Carousel","旋转木马"),p:10},{id:"wheel",e:"🎡",n:Lg("Big wheel","摩天轮"),p:15},{id:"coaster",e:"🎢",n:Lg("Roller coaster","过山车"),p:20},{id:"popcorn",e:"🍿",n:Lg("Popcorn stand","爆米花摊"),p:20},
+          {id:"candy",e:"🍭",n:Lg("Candy shop","糖果店"),p:25},{id:"balloons",e:"🎈",n:Lg("Balloons","气球"),p:30},{id:"tent",e:"🎪",n:Lg("Circus tent","马戏团帐篷"),p:40},{id:"train",e:"🚂",n:Lg("Park train","乐园小火车"),p:50},
+          {id:"slide",e:"🛝",n:Lg("Big slide","大滑梯"),p:60},{id:"fireworks",e:"🎆",n:Lg("Fireworks","烟花"),p:90}],
     shopTitle:"Park shop: tickets build your own park",shopCn:"用票建造你的游乐园",emptyOwned:"🌳",
-    kinds:{r10:"Place on the hill and round to the nearest ten",r100:"Round to the nearest hundred",add:"Add within 1,000",sub:"Subtract within 1,000",est:"Estimate by rounding",two:"Two-step problems"},
+    kinds:{r10:Lg("Place on the hill and round to the nearest ten","在山坡上找位置，四舍五入到整十"),r100:Lg("Round to the nearest hundred","四舍五入到整百"),add:Lg("Add within 1,000","1000 以内的加法"),sub:Lg("Subtract within 1,000","1000 以内的减法"),est:Lg("Estimate by rounding","用四舍五入来估算"),two:Lg("Two-step problems","两步应用题")},
     css:'.task small{display:block;font-size:.8rem;opacity:.7;font-weight:800;margin-top:2px}'+
       '.go{display:block;margin:10px auto 0;border:0;border-radius:999px;padding:12px 26px;font:inherit;font-weight:900;font-size:1.1rem;background:var(--brand);color:#fff;box-shadow:0 5px 0 var(--dark);cursor:pointer}.go small{font-weight:800;opacity:.8}.go:disabled{opacity:.45}'+
       '.hill{position:relative;max-width:min(460px,44vh);margin:4px auto 0;touch-action:none}.hill .car{position:absolute;transform:translate(-50%,-92%);font-size:2rem;pointer-events:none}.hill .car.drag{filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}'+
