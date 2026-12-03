@@ -165,7 +165,7 @@
       zh: ["你太棒了！", "真厉害！", "好极了！", "做得真好！", "太聪明了！", "完全正确！", "了不起！", "真不错！", "你真行！", "棒极了！"] };
     var CHEER_TRIED = { en: ["You did it!", "You kept trying. Great job!", "You didn't give up. Well done!"], zh: ["你做到了！", "坚持就会成功，真棒！", "没有放弃，做得好！"] };
     var CHEER_ROW = { en: ["Three in a row! Excellent!", "Wow! You're on a roll!", "Another one right! Amazing!"], zh: ["连续答对，太厉害了！", "一连答对三个，真了不起！", "又对了！你太棒了！"] };
-    var lastCheer = "", cheered = false;
+    var lastCheer = "", lastSnd = "", cheered = false;
     K.praise = function (tries) {
       if (cfg.read !== "button" || cheered || !K.D) return; cheered = true;
       var row = tries ? 0 : K.D.streak + 1, lang = cfg.lang ? LANG : "en";
@@ -173,7 +173,15 @@
       do { t = pool[Math.floor(Math.random() * pool.length)]; } while (t === lastCheer && pool.length > 1);
       lastCheer = t; root.__lastCheer = t;
       var f = d.createElement("span"); f.className = "kcheer"; f.textContent = t; $("stage").appendChild(f); setTimeout(function () { f.remove(); }, 1700);
-      if (!S.sound) return; K.hush(); var gen = sayGen; talking = true; sayOne(lang, t, gen, function () { if (gen === sayGen) talking = false; });
+      if (!S.sound) return; K.hush(); var gen = sayGen; talking = true;
+      // cfg.cheer: recorded claps and cheers (names of math-game/sfx/*.mp3) play instead of the device voice saying the word (the word still floats up):
+      // a different one from last time, and cfg.cheerBig for every third right answer in a row
+      if (cfg.cheer) { var cs = [].concat(cfg.cheer), snd;
+        if (cfg.cheerBig && !tries && row >= 3 && row % 3 === 0) snd = cfg.cheerBig;
+        else { do { snd = cs[Math.floor(Math.random() * cs.length)]; } while (snd === lastSnd && cs.length > 1); }
+        lastSnd = snd; root.__lastCheerSnd = snd;
+        try { aud = new root.Audio((root.GAME_SFX && root.GAME_SFX[snd]) || "sfx/" + snd + ".mp3"); aud.volume = .8; var end = function () { if (gen === sayGen) talking = false; }; aud.onended = end; aud.onerror = end; var pr = aud.play(); if (pr && pr.catch) pr.catch(end); } catch (e) { talking = false; } return; }
+      sayOne(lang, t, gen, function () { if (gen === sayGen) talking = false; });
     };
     K.float = function (t) { var f = d.createElement("span"); f.className = "kfloat"; f.textContent = t; f.style.left = "45%"; f.style.top = "30%"; $("stage").appendChild(f); setTimeout(function () { f.remove(); }, 1100); };
     // ---------- answers: number buttons, a two-digit pad, buttons ----------

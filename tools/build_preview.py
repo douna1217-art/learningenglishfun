@@ -96,8 +96,8 @@ def game_files(html):
                 js += "\nwindow.GAME_VOICE.data=" + json.dumps(clips) + ";"
             return "<script>/* " + rel + " */" + script_safe(js) + "</script>"
         g = re.sub(r'<script src="((?:\.\./)?[^":]+?\.js(?:\?[^"]*)?)"></script>', inline, g)
-        # a game's sound effects (math-game/sfx/*.mp3, the farm clock's animals): put them in as data too
-        if '"sfx/"' in g:
+        # a game's sound effects (math-game/sfx/*.mp3: the farm clock's animals, the claps and cheers of a game with cfg.cheer): put them in as data too
+        if '"sfx/"' in g or re.search(r"\bcheer:\[", g):
             sfx = {}
             for mp3 in sorted(glob.glob(os.path.join(SITE, "math-game", "sfx", "*.mp3"))):
                 with open(mp3, "rb") as fh:
