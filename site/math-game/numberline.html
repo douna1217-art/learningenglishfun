@@ -25,6 +25,7 @@
 .log{position:absolute;bottom:46px;height:12px;border-radius:6px;background:linear-gradient(180deg,#9a6b3d,#6b4a2b)}
 .tk{position:absolute;bottom:46px;width:2px;margin-left:-1px;height:8px;background:var(--line);transform:translateY(100%)}
 .tk.m5{height:13px}.tk.m10{height:19px;width:3px;margin-left:-1.5px}
+.spot{position:absolute;bottom:46px;width:6px;margin-left:-3px;height:16px;border-radius:0 0 3px 3px;background:#ff6a00;transform:translateY(100%);transition:left .38s ease;z-index:2;box-shadow:0 0 0 2px #fff}
 .lb{position:absolute;bottom:12px;transform:translateX(-50%);font-family:Fredoka,sans-serif;font-weight:700;font-size:.85rem;color:#123}
 .lb.m10{font-size:1.05rem}
 .arcs{position:absolute;left:0;bottom:58px;overflow:visible;pointer-events:none}
@@ -196,7 +197,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
       if(lab) h+='<span class="lb'+m+'" style="left:'+X(v)+'px">'+(v*Q.step)+'</span>';
     }
     h+='<svg class="arcs" id="arcs" width="'+(X(100)+M)+'" height="120" viewBox="0 -120 '+(X(100)+M)+' 120" style="height:120px"></svg>';
-    h+='<div class="tongue off" id="tongue"></div><div class="frog" id="frog" style="left:'+X(Q.pos)+'px"><span>'+FROG+'</span></div>';
+    h+='<i class="spot" id="spot" style="left:'+X(Q.pos)+'px"></i><div class="tongue off" id="tongue"></div><div class="frog" id="frog" style="left:'+X(Q.pos)+'px"><span>'+FROG+'</span></div>';
     if(Q.type==="gap"||Q.type==="where") h+='<i class="pin" id="pin" style="left:'+X(Q.target)+'px;height:'+(flyB()-58)+'px"></i><div class="fly" id="fly" style="left:'+X(Q.target)+'px;bottom:'+flyB()+'px">'+FLY+'</div>';
     $("strip").style.width=(X(100)+M)+"px"; $("strip").innerHTML=h;
     drawArcs(); camera(true);
@@ -248,7 +249,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     var to=Q.pos+h;
     if(to<0||to>100){ tone([180],.1,"sine"); say(Lg("That's the end of the log!","到头啦！")); return; }
     busy=true; Q.path.push([Q.pos,to]); Q.pos=to; Q.hops++; $("hops").textContent=Q.hops;
-    var f=$("frog"); f.style.left=X(to)+"px"; f.classList.remove("hop","splash"); void f.offsetWidth; f.classList.add("hop");
+    var f=$("frog"); f.style.left=X(to)+"px"; $("spot").style.left=X(to)+"px"; f.classList.remove("hop","splash"); void f.offsetWidth; f.classList.add("hop");
     boing(h); drawArcs(); camera();
     setTimeout(function(){ busy=false; if(Q.type==="gap"&&Q.pos===Q.target) askGap(); else guide(); },400);
   }
@@ -256,7 +257,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
   $("undo").onclick=function(){
     if(busy||!Q||Q.done||!Q.path.length) return;
     var p=Q.path.pop(); Q.pos=p[0]; Q.hops--; $("hops").textContent=Q.hops;
-    $("frog").style.left=X(Q.pos)+"px"; drawArcs(); camera(); tone([330],.06); guide();
+    $("frog").style.left=X(Q.pos)+"px"; $("spot").style.left=X(Q.pos)+"px"; drawArcs(); camera(); tone([330],.06); guide();
   };
   $("catch").onclick=function(){
     if(busy||!Q||Q.done) return;
