@@ -287,7 +287,7 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
   ];
   var BOSS={id:"boss",e:"🌊",n:Lg("Big Pond","大池塘"),gen:function(){ return pickOne(PONDS).gen(); }};
   var PRACTICE={id:"practice",e:"🪷",n:Lg("Practice Pond","练习池塘")};
-  var BOSS_NEED=3;
+  var BOSS_NEED=3, PREVIEW_TEST=(function(){try{return !!(window.LEVEL_TEST||(window.parent!==window&&window.parent.LEVEL_TEST));}catch(e){return !!window.LEVEL_TEST;}})(); // the testing preview opens the boss too
   var SHOP=[
     {id:"bow",t:"hat",e:"🎀",n:Lg("Bow","蝴蝶结"),p:10},{id:"cap",t:"hat",e:"🧢",n:Lg("Cap","帽子"),p:20},{id:"glasses",t:"hat",e:"🕶️",n:Lg("Sunglasses","墨镜"),p:25},
     {id:"tophat",t:"hat",e:"🎩",n:Lg("Top hat","礼帽"),p:35},{id:"crown",t:"hat",e:"👑",n:Lg("Crown","皇冠"),p:60},
@@ -359,7 +359,7 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
       b.onclick=function(){ start(P); };
       box.appendChild(b);
     });
-    var bs=starsOf("boss"), open=playedCount()>=BOSS_NEED, left=BOSS_NEED-playedCount(), bb=document.createElement("button");
+    var bs=starsOf("boss"), open=PREVIEW_TEST||playedCount()>=BOSS_NEED, left=BOSS_NEED-playedCount(), bb=document.createElement("button");
     bb.type="button"; bb.className="pond wide boss"+(open?"":" locked")+(bs===3?" gold":"");
     bb.innerHTML='<span class="ic" style="font-size:2.4rem">'+(open?BOSS.e:"🔒")+'</span><span class="txt"><span class="tag">'+BOSS.n+'</span><span class="name">'+
       (open?(bs?Lg("Everything mixed up ","全部混在一起 ")+starText(bs)+crown("boss"):Lg("Everything mixed up. Can you cross the big pond?","全部混在一起。你能跳过大池塘吗？")):Lg("Finish "+left+" more "+(left===1?"pond":"ponds")+" to unlock","再完成 "+left+" 个池塘就能解锁"))+'</span></span>';

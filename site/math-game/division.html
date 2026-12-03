@@ -237,7 +237,7 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
   });
   var BUSY={id:"busy",e:"🎉",n:Lg("Busy Day","忙碌的一天")};
   var KITCHEN={id:"kitchen",e:"👩‍🍳",n:Lg("Practice Kitchen","练习厨房")};
-  var BUSY_NEED=3;
+  var BUSY_NEED=3, PREVIEW_TEST=(function(){try{return !!(window.LEVEL_TEST||(window.parent!==window&&window.parent.LEVEL_TEST));}catch(e){return !!window.LEVEL_TEST;}})(); // the testing preview opens the busy day too
   var TREATS=[["🍪","cookie","cookies","块饼干"],["🧁","cupcake","cupcakes","个纸杯蛋糕"],["🍩","donut","donuts","个甜甜圈"],["🍓","strawberry","strawberries","颗草莓"],["🥐","croissant","croissants","个牛角包"],["🍬","candy","candies","颗糖果"],["🍒","cherry","cherries","颗樱桃"],["🥨","pretzel","pretzels","个椒盐卷饼"]];
   var GUESTS=["🐻","🐰","🐼","🦊","🐨","🐯","🐷","🐸","🐵","🐶","🐱","🦁","🐮","🐹","🐧","🦄"];
   var THANKS=Lg(["Thank you!","Yummy!","Perfect!","Just right!","Wonderful!","So fair!"],["谢谢！","真好吃！","太完美了！","刚刚好！","太棒了！","分得真公平！"]);
@@ -349,7 +349,7 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
       b.onclick=function(){ startDay(D); };
       box.appendChild(b);
     });
-    var bs=starsOf("busy"), open=playedCount()>=BUSY_NEED, bb=document.createElement("button"), left=BUSY_NEED-playedCount();
+    var bs=starsOf("busy"), open=PREVIEW_TEST||playedCount()>=BUSY_NEED, bb=document.createElement("button"), left=BUSY_NEED-playedCount();
     bb.type="button"; bb.className="day wide busy"+(open?"":" locked")+(bs===3?" gold":"");
     bb.innerHTML='<span class="ic">'+(open?BUSY.e:"🔒")+'</span><span class="txt"><span class="tag">'+BUSY.n+'</span><span class="name">'+
       (open?(bs?Lg("All the days mixed up ","所有的天混在一起 ")+starText(bs)+crown("busy"):Lg("All the days mixed up. Lots of hungry customers!","所有的天混在一起。好多饿肚子的顾客！")):Lg("Finish "+left+" more "+(left===1?"day":"days")+" to unlock","再完成 "+left+" 天就能解锁"))+'</span></span>';

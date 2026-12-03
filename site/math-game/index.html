@@ -229,7 +229,7 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
   ];
   var BOSS={id:"boss",e:"👾",n:Lg("Alien King","外星大王"),a:["#cbb8f5","#f1ebff","#8b6fd1"]};
   var TRAIN={id:"train",e:"🥊",n:Lg("Punching Bag","沙袋"),a:["#ffe8c2","#fff9ee","#f2cf8f"]};
-  var BOSS_NEED=3;
+  var BOSS_NEED=3, PREVIEW_TEST=(function(){try{return !!(window.LEVEL_TEST||(window.parent!==window&&window.parent.LEVEL_TEST));}catch(e){return !!window.LEVEL_TEST;}})(); // the testing preview opens the boss too
 
   // ---------- saved progress (this browser only) ----------
   var STORE="ttGame.v2";
@@ -311,7 +311,7 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
       b.onclick=function(){ startBattle(L); };
       box.appendChild(b);
     });
-    var bs=starsOf("boss"), open=beatenCount()>=BOSS_NEED, bb=document.createElement("button");
+    var bs=starsOf("boss"), open=PREVIEW_TEST||beatenCount()>=BOSS_NEED, bb=document.createElement("button");
     bb.type="button"; bb.className="lv boss"+(open?"":" locked")+(bs===3?" gold":"");
     bb.innerHTML='<span class="mon">'+(open?BOSS.e:"🔒")+'</span><span class="txt"><span class="tag">'+Lg('Boss Battle','大王之战')+'</span><span class="name">'+
       (open?(bs?BOSS.n+" "+starText(bs)+crown("boss"):Lg("All the tables from 2 to 9, mixed up. Are you brave enough?","2 到 9 的乘法全部混在一起。你敢来挑战吗？")):Lg("Beat "+(BOSS_NEED-beatenCount())+" more "+(BOSS_NEED-beatenCount()===1?"monster":"monsters")+" to unlock","再打败 "+(BOSS_NEED-beatenCount())+" 只怪兽就能解锁"))+'</span></span>';

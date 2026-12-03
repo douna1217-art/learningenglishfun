@@ -119,6 +119,8 @@
 
     var BOSS = { id: "boss", n: C.boss.n, ic: C.boss.ic, gen: C.boss.gen || function () { return pickOne(C.levels).gen(); } };
     var PRACTICE = { id: "practice", n: C.practice.n, ic: C.practice.ic };
+    // the preview made for testing (tools/build_preview.py sets LEVEL_TEST) opens the boss level too
+    var PREVIEW_TEST = (function(){try{return !!(window.LEVEL_TEST||(window.parent!==window&&window.parent.LEVEL_TEST));}catch(e){return !!window.LEVEL_TEST;}})();
     var BOSS_NEED = 3, LW = C.levelWord || "level";
 
     // ---------- saved progress (this browser only) ----------
@@ -175,7 +177,7 @@
         b.onclick = function () { start(L); };
         box.appendChild(b);
       });
-      var bs = starsOf("boss"), open = playedCount() >= BOSS_NEED, left = BOSS_NEED - playedCount(), bb = doc.createElement("button");
+      var bs = starsOf("boss"), open = PREVIEW_TEST || playedCount() >= BOSS_NEED, left = BOSS_NEED - playedCount(), bb = doc.createElement("button");
       bb.type = "button"; bb.className = "lv wide boss" + (open ? "" : " locked") + (bs === 3 ? " gold" : "");
       bb.innerHTML = '<span class="ic">' + (open ? BOSS.ic : "🔒") + '</span><span class="txt"><span class="tag">' + BOSS.n + '</span><span class="name">' +
         (open ? (bs ? Lg("Everything mixed up ", "全部混在一起 ") + starText(bs) + crown("boss") : C.boss.desc) : Lg("Finish " + left + " more " + (left === 1 ? LW : LW + "s") + " to unlock", "再完成 " + left + " " + (C.levelWordZh || "关") + "就能解锁")) + "</span></span>";
