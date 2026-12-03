@@ -145,12 +145,13 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
 .dn{background:#fff;border-radius:20px;padding:6px 18px;text-align:center;min-width:120px;box-shadow:0 4px 0 #ead7c9}.dn b{display:block;font-family:Fredoka,sans-serif;font-size:2.6rem;line-height:1.05}.dn small{font-weight:800;color:var(--muted);font-size:.75rem}
 .pileNote{text-align:center;font-weight:900;margin:10px 0 0;color:var(--muted)}.pileNote.good{color:#2f9e5b}.pileNote.bad{color:#d9443b}.pileDone{font-weight:900;color:#2f9e5b}
 .serveBtn{display:block;margin:10px auto 0;border:0;border-radius:999px;padding:13px 30px;font:inherit;font-weight:900;font-size:1.15rem;background:#2f9e5b;color:#fff;box-shadow:0 5px 0 #1f7041;cursor:pointer}.serveBtn:disabled{opacity:.5}
-</style><script src="../game-progress.js?v=20261127a"></script><script src="adapt.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script>
+</style><script src="lang.js?v=20261203a"></script><script src="../game-progress.js?v=20261127a"></script><script src="adapt.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script>
 </head>
 <body>
 <div class="top" id="topRow">
-  <a class="home" id="homeLink" href="../index.html">← Home</a>
+  <a class="home" id="homeLink" href="../index.html"><span class="en">← Home</span><span class="zh">← 首页</span></a>
   <div class="wallet">
+    <script>document.write(GL.btn())</script>
     <span class="chip" id="coinChip">🪙 <span id="coinTotal">0</span></span>
     <button class="tbtn" type="button" id="soundBtn">🔔 Sound on</button>
   </div>
@@ -161,24 +162,25 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
 <section id="map">
   <div class="cafe hero" id="heroCafe">
     <div class="title">
-      <h1>☕ Division Café</h1>
-      <p>Share the treats fairly and make every customer happy!</p>
+      <h1>☕ <span class="en">Division Café</span><span class="zh">除法咖啡馆</span></h1>
+      <p><span class="en">Share the treats fairly and make every customer happy!</span><span class="zh">把点心平均分，让每位顾客都开心！</span></p>
+      <script>document.write(GL.pick())</script>
       <div class="progress" id="progress"></div>
     </div>
   </div>
   <div class="days" id="days"></div>
   <details class="panel" id="shopPanel" open>
-    <summary>🛍️ Café shop: decorate your café <small>用金币装饰你的咖啡馆</small></summary>
+    <summary>🛍️ <span class="en">Café shop: decorate your café</span><span class="zh">咖啡馆商店：用金币装饰你的咖啡馆</span></summary>
     <div class="shop" id="shop"></div>
   </details>
   <details class="panel">
-    <summary>📋 For parents: division chart <small>给家长看：除法掌握表</small></summary>
+    <summary>📋 <span class="en">For parents: division chart</span><span class="zh">给家长看：除法掌握表</span></summary>
     <div class="chart" id="chart"></div>
     <div class="legend">
-      <span><i style="background:#f4efea"></i>Not tried 还没练</span>
-      <span><i style="background:#fff1c4"></i>Tried 练过</span>
-      <span><i style="background:#cdeed6"></i>Almost 快会了</span>
-      <span><i style="background:#315f47"></i>Got it! 掌握啦</span>
+      <span><i style="background:#f4efea"></i><span class="en">Not tried</span><span class="zh">还没练</span></span>
+      <span><i style="background:#fff1c4"></i><span class="en">Tried</span><span class="zh">练过</span></span>
+      <span><i style="background:#cdeed6"></i><span class="en">Almost</span><span class="zh">快会了</span></span>
+      <span><i style="background:#315f47"></i><span class="en">Got it!</span><span class="zh">掌握啦</span></span>
     </div>
   </details>
 </section>
@@ -186,7 +188,7 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
 <!-- ===== SERVING ===== -->
 <section id="serve" hidden>
   <div class="bar-top">
-    <button class="tbtn" type="button" id="quitBtn">✕ Close the café</button>
+    <button class="tbtn" type="button" id="quitBtn">✕ <span class="en">Close the café</span><span class="zh">关门</span></button>
     <span class="hearts" id="hearts"></span>
     <span class="chip">🪙 +<span id="sCoins">0</span></span>
     <button class="tbtn snd" type="button" id="soundBtn2" aria-label="Sound">🔔</button>
@@ -214,12 +216,12 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
     <div class="reward" id="rReward"></div>
     <p id="rSub"></p>
     <div id="rMissBox">
-      <p>Practice these again:</p>
+      <p><span class="en">Practice these again:</span><span class="zh">再练练这些：</span></p>
       <div class="mistakes" id="rMiss"></div>
     </div>
     <div class="row">
-      <button class="btn" type="button" id="againBtn">Play again</button>
-      <button class="btn light" type="button" id="mapBtn">Back to the café</button>
+      <button class="btn" type="button" id="againBtn"><span class="en">Play again</span><span class="zh">再玩一次</span></button>
+      <button class="btn light" type="button" id="mapBtn"><span class="en">Back to the café</span><span class="zh">回到咖啡馆</span></button>
     </div>
   </div>
 </section>
@@ -231,25 +233,25 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
   "use strict";
   // one day for each divisor; Busy Day mixes them all; the Practice Kitchen repeats the facts that were missed
   var DAYS=[2,3,4,5,6,7,8,9].map(function(d,i){
-    return {id:"d"+d,d:d,n:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday","Funday"][i],e:["🍪","🧁","🍩","🍓","🥐","🍰","🍬","🍒"][i]};
+    return {id:"d"+d,d:d,n:Lg(["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday","Funday"],["星期一","星期二","星期三","星期四","星期五","星期六","星期日","快乐日"])[i],e:["🍪","🧁","🍩","🍓","🥐","🍰","🍬","🍒"][i]};
   });
-  var BUSY={id:"busy",e:"🎉",n:"Busy Day"};
-  var KITCHEN={id:"kitchen",e:"👩‍🍳",n:"Practice Kitchen"};
+  var BUSY={id:"busy",e:"🎉",n:Lg("Busy Day","忙碌的一天")};
+  var KITCHEN={id:"kitchen",e:"👩‍🍳",n:Lg("Practice Kitchen","练习厨房")};
   var BUSY_NEED=3;
-  var TREATS=[["🍪","cookie","cookies"],["🧁","cupcake","cupcakes"],["🍩","donut","donuts"],["🍓","strawberry","strawberries"],["🥐","croissant","croissants"],["🍬","candy","candies"],["🍒","cherry","cherries"],["🥨","pretzel","pretzels"]];
+  var TREATS=[["🍪","cookie","cookies","块饼干"],["🧁","cupcake","cupcakes","个纸杯蛋糕"],["🍩","donut","donuts","个甜甜圈"],["🍓","strawberry","strawberries","颗草莓"],["🥐","croissant","croissants","个牛角包"],["🍬","candy","candies","颗糖果"],["🍒","cherry","cherries","颗樱桃"],["🥨","pretzel","pretzels","个椒盐卷饼"]];
   var GUESTS=["🐻","🐰","🐼","🦊","🐨","🐯","🐷","🐸","🐵","🐶","🐱","🦁","🐮","🐹","🐧","🦄"];
-  var THANKS=["Thank you!","Yummy!","Perfect!","Just right!","Wonderful!","So fair!"];
+  var THANKS=Lg(["Thank you!","Yummy!","Perfect!","Just right!","Wonderful!","So fair!"],["谢谢！","真好吃！","太完美了！","刚刚好！","太棒了！","分得真公平！"]);
   var SHOP=[
-    {id:"plant",e:"🪴",n:"Plant",p:10,x:"6%",y:"40%"},
-    {id:"lamp",e:"💡",n:"Lights",p:15,x:"22%",y:"6%"},
-    {id:"flowers",e:"💐",n:"Flowers",p:20,x:"86%",y:"40%"},
-    {id:"picture",e:"🖼️",n:"Picture",p:25,x:"72%",y:"8%"},
-    {id:"clock",e:"🕰️",n:"Clock",p:30,x:"8%",y:"8%"},
-    {id:"radio",e:"📻",n:"Music",p:35,x:"90%",y:"10%"},
-    {id:"cat",e:"🐈",n:"Café cat",p:45,x:"78%",y:"70%"},
-    {id:"balloons",e:"🎈",n:"Balloons",p:55,x:"36%",y:"4%"},
-    {id:"cake",e:"🎂",n:"Big cake",p:70,x:"14%",y:"72%"},
-    {id:"sign",e:"⭐",n:"Golden sign",p:100,x:"0",y:"0"}
+    {id:"plant",e:"🪴",n:Lg("Plant","盆栽"),p:10,x:"6%",y:"40%"},
+    {id:"lamp",e:"💡",n:Lg("Lights","彩灯"),p:15,x:"22%",y:"6%"},
+    {id:"flowers",e:"💐",n:Lg("Flowers","鲜花"),p:20,x:"86%",y:"40%"},
+    {id:"picture",e:"🖼️",n:Lg("Picture","挂画"),p:25,x:"72%",y:"8%"},
+    {id:"clock",e:"🕰️",n:Lg("Clock","挂钟"),p:30,x:"8%",y:"8%"},
+    {id:"radio",e:"📻",n:Lg("Music","音乐"),p:35,x:"90%",y:"10%"},
+    {id:"cat",e:"🐈",n:Lg("Café cat","咖啡馆猫咪"),p:45,x:"78%",y:"70%"},
+    {id:"balloons",e:"🎈",n:Lg("Balloons","气球"),p:55,x:"36%",y:"4%"},
+    {id:"cake",e:"🎂",n:Lg("Big cake","大蛋糕"),p:70,x:"14%",y:"72%"},
+    {id:"sign",e:"⭐",n:Lg("Golden sign","金色招牌"),p:100,x:"0",y:"0"}
   ];
 
   // ---------- saved progress (this browser only) ----------
@@ -288,7 +290,8 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
   var ONES=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
   var TENS=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
   function inWords(n){ if(n<20) return ONES[n]; var t=TENS[Math.floor(n/10)], o=n%10; return o?t+"-"+ONES[o]:t; }
-  function sayFact(a,b,q){ return inWords(a)+" divided by "+inWords(b)+(q==null?"":" is "+inWords(q)); }
+  function zhNum(n){ var D="零一二三四五六七八九"; if(n<10) return D[n]; var t=Math.floor(n/10), o=n%10; return (t>1?D[t]:"")+"十"+(o?D[o]:""); }
+  function sayFact(a,b,q){ return Lg(inWords(a)+" divided by "+inWords(b)+(q==null?"":" is "+inWords(q)),zhNum(a)+"除以"+zhNum(b)+(q==null?"":"等于"+zhNum(q))); }
 
   // ---------- sound effects (no voice) ----------
   var actx=null;
@@ -335,9 +338,9 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
   function renderMap(){
     $("coinTotal").textContent=data.coins;
     var hero=$("heroCafe");
-    if(!hero.querySelector(".sign")){ var sg=document.createElement("div"); sg.className="sign"; sg.textContent="OPEN"; hero.appendChild(sg); }
+    if(!hero.querySelector(".sign")){ var sg=document.createElement("div"); sg.className="sign"; sg.textContent=Lg("OPEN","营业中"); hero.appendChild(sg); }
     decorate(hero);
-    $("progress").textContent="Days done: "+(playedCount()+(starsOf("busy")?1:0))+" / 9";
+    $("progress").textContent=Lg("Days done: ","完成的天数：")+(playedCount()+(starsOf("busy")?1:0))+" / 9";
     var box=$("days"); box.innerHTML="";
     DAYS.forEach(function(D){
       var s=starsOf(D.id), b=document.createElement("button");
@@ -348,14 +351,14 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
     });
     var bs=starsOf("busy"), open=playedCount()>=BUSY_NEED, bb=document.createElement("button"), left=BUSY_NEED-playedCount();
     bb.type="button"; bb.className="day wide busy"+(open?"":" locked")+(bs===3?" gold":"");
-    bb.innerHTML='<span class="ic">'+(open?BUSY.e:"🔒")+'</span><span class="txt"><span class="tag">Busy Day</span><span class="name">'+
-      (open?(bs?"All the days mixed up "+starText(bs)+crown("busy"):"All the days mixed up. Lots of hungry customers!"):"Finish "+left+" more "+(left===1?"day":"days")+" to unlock")+'</span></span>';
+    bb.innerHTML='<span class="ic">'+(open?BUSY.e:"🔒")+'</span><span class="txt"><span class="tag">'+BUSY.n+'</span><span class="name">'+
+      (open?(bs?Lg("All the days mixed up ","所有的天混在一起 ")+starText(bs)+crown("busy"):Lg("All the days mixed up. Lots of hungry customers!","所有的天混在一起。好多饿肚子的顾客！")):Lg("Finish "+left+" more "+(left===1?"day":"days")+" to unlock","再完成 "+left+" 天就能解锁"))+'</span></span>';
     bb.onclick=function(){ if(open) startDay(BUSY); };
     box.appendChild(bb);
     var n=missList().length, kb=document.createElement("button");
     kb.type="button"; kb.className="day wide kitchen"; kb.disabled=!n;
-    kb.innerHTML='<span class="ic">'+KITCHEN.e+'</span><span class="txt"><span class="tag">Practice Kitchen</span><span class="name">'+
-      (n?("You missed "+n+" "+(n===1?"fact":"facts")+". Let's practice! No hearts lost here."):"No missed facts. Great job!")+'</span></span>';
+    kb.innerHTML='<span class="ic">'+KITCHEN.e+'</span><span class="txt"><span class="tag">'+KITCHEN.n+'</span><span class="name">'+
+      (n?Lg("You missed "+n+" "+(n===1?"fact":"facts")+". Let's practice! No hearts lost here.","有 "+n+" 道题做错了。来练练吧！这里不会扣心。"):Lg("No missed facts. Great job!","没有做错的题。真棒！"))+'</span></span>';
     kb.onclick=function(){ if(n) startDay(KITCHEN); };
     box.appendChild(kb);
     renderShop(); renderChart();
@@ -365,7 +368,7 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
     SHOP.forEach(function(it){
       var own=!!data.owned[it.id], b=document.createElement("button");
       b.type="button"; b.className="item"+(own?" own":""); b.disabled=own||data.coins<it.p;
-      b.innerHTML='<span class="e">'+it.e+'</span><span class="n">'+it.n+'</span><span class="p">'+(own?"✓ In your café":"🪙 "+it.p)+'</span>';
+      b.innerHTML='<span class="e">'+it.e+'</span><span class="n">'+it.n+'</span><span class="p">'+(own?Lg("✓ In your café","✓ 已在咖啡馆里"):"🪙 "+it.p)+'</span>';
       b.onclick=function(){ if(own||data.coins<it.p) return; data.coins-=it.p; data.owned[it.id]=1; save(); SFX.buy(); renderMap(); };
       box.appendChild(b);
     });
@@ -379,7 +382,7 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
     }
   }
   $("soundBtn").onclick=$("soundBtn2").onclick=function(){ data.sound=!data.sound; save(); renderSound(); };
-  function renderSound(){ $("soundBtn").textContent=data.sound?"🔔 Sound on":"🔕 Sound off"; $("soundBtn2").textContent=data.sound?"🔔":"🔕"; }
+  function renderSound(){ $("soundBtn").textContent=data.sound?Lg("🔔 Sound on","🔔 声音开"):Lg("🔕 Sound off","🔕 声音关"); $("soundBtn2").textContent=data.sound?"🔔":"🔕"; }
 
   // ---------- serving ----------
   var S=null, raf=0, pending=0;
@@ -406,13 +409,13 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
     var guests = D===BUSY?12 : D===KITCHEN?Math.max(4,Math.min(10,pool.length*2)) : 8;
     S={D:D,pool:pool,left:guests,total:guests,hearts:D===KITCHEN?Infinity:3,coins:0,streak:0,best:0,correct:0,miss:{},f:null,locked:false,
        limit:D===BUSY?12000:15000};
-    $("daySign").textContent=D===BUSY?"🎉 Busy Day":D===KITCHEN?"👩‍🍳 Practice Kitchen":D.e+" "+D.n+" · ÷ "+D.d;
+    $("daySign").textContent=D===BUSY?"🎉 "+BUSY.n:D===KITCHEN?"👩‍🍳 "+KITCHEN.n:D.e+" "+D.n+" · ÷ "+D.d;
     decorate($("counter"));
     $("sCoins").textContent="0"; $("msg").textContent=""; $("msg").className="msg";
     renderHearts(); show("serve"); nextGuest();
   }
   function renderHearts(){
-    if(S.hearts===Infinity){ $("hearts").textContent="💪 Practice"; return; }
+    if(S.hearts===Infinity){ $("hearts").textContent=Lg("💪 Practice","💪 练习"); return; }
     var h=""; for(var i=0;i<3;i++) h+= i<S.hearts ? "😊" : '<span class="lost">😊</span>';
     $("hearts").innerHTML=h+' <span style="font-size:1rem">👥 '+S.left+'</span>';
   }
@@ -433,15 +436,15 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
     var a=S.f[0], b=S.f[1], tr=TREATS[Math.floor(Math.random()*TREATS.length)];
     S.tr=tr;
     var c=$("cust"); c.textContent=GUESTS[Math.floor(Math.random()*GUESTS.length)]; c.className="cust"; void c.offsetWidth; c.className="cust in";
-    $("bubble").innerHTML="Please share <b>"+a+" "+(a===1?tr[1]:tr[2])+"</b> on <b>"+b+" plates</b>. The same on each plate!";
+    $("bubble").innerHTML=Lg("Please share <b>"+a+" "+(a===1?tr[1]:tr[2])+"</b> on <b>"+b+" plates</b>. The same on each plate!","请把 <b>"+a+" "+tr[3]+"</b>分到 <b>"+b+" 个盘子</b>里。每盘一样多！");
     $("pile").innerHTML=treatGrid(tr[0],a,a>40?12:a>20?10:9);
     var pl=""; for(var i=0;i<b;i++) pl+='<div class="plate"><div class="t">&nbsp;</div></div>';
     $("plates").innerHTML=pl;
     $("question").innerHTML=a+" ÷ "+b+' = <span class="ans">?</span>'; Adapt.tag($("question"),S);
     $("qWords").textContent=sayFact(a,b);
     // hands-on: choose how many go on each plate; the plates fill and the pile shrinks as you go, and the plates are served when the pile is empty
-    var box=$("choices"); box.innerHTML='<div class="dealer"><button type="button" class="dl" id="dMinus">−</button><div class="dn"><b id="dN">0</b><small>on each plate 每盘几个</small></div><button type="button" class="dl" id="dPlus">+</button></div>'+
-      '<div class="pileNote" id="pileNote"></div><button type="button" class="serveBtn" id="serveBtn">🍽️ Serve 上菜</button>';
+    var box=$("choices"); box.innerHTML='<div class="dealer"><button type="button" class="dl" id="dMinus">−</button><div class="dn"><b id="dN">0</b><small>'+Lg('on each plate','每盘几个')+'</small></div><button type="button" class="dl" id="dPlus">+</button></div>'+
+      '<div class="pileNote" id="pileNote"></div><button type="button" class="serveBtn" id="serveBtn">🍽️ '+Lg('Serve','上菜')+'</button>';
     box.className="choices dealbox"; S.n=0; deal();
     $("dPlus").onclick=function(){ if(S.locked||S.n>=12) return; S.n++; SFX.pop?SFX.pop():SFX.ding(); deal(); };
     $("dMinus").onclick=function(){ if(S.locked||S.n<=0) return; S.n--; SFX.pop?SFX.pop():SFX.ding(); deal(); };
@@ -460,12 +463,12 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
   }
   function deal(){
     var a=S.f[0], b=S.f[1], n=S.n, left=a-b*n, dn=$("dN"); if(dn) dn.textContent=n;
-    $("pile").innerHTML=left>0?treatGrid(S.tr[0],left,left>40?12:left>20?10:9):left===0?'<span class="pileDone">✨ empty</span>':'';
+    $("pile").innerHTML=left>0?treatGrid(S.tr[0],left,left>40?12:left>20?10:9):left===0?'<span class="pileDone">✨ '+Lg('empty','分完了')+'</span>':'';
     var pl=""; for(var i=0;i<b;i++) pl+='<div class="plate'+(n?" full":"")+'"><div class="t" style="font-size:'+(n>6?".85rem":"1.05rem")+'">'+(n?treatGrid(S.tr[0],n,n>4?Math.ceil(n/2):n):"&nbsp;")+'</div></div>';
     $("plates").innerHTML=pl;
     var note=$("pileNote");
     note.className="pileNote"+(left<0?" bad":left===0?" good":"");
-    note.textContent=left>0?left+" left in the pile 还剩 "+left+" 个":left===0?"The pile is empty! 正好分完":"Not enough! "+(-left)+" more needed 不够分了";
+    note.textContent=left>0?Lg(left+" left in the pile","还剩 "+left+" 个"):left===0?Lg("The pile is empty!","正好分完！"):Lg("Not enough! "+(-left)+" more needed","不够分了！还差 "+(-left)+" 个");
   }
   function share(){
     // the treats move from the pile onto the plates, the same number on each
@@ -477,8 +480,8 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
   // ---------- the explanation after a wrong answer ----------
   function teachShow(t,cont){
     var el=$("teach");
-    el.innerHTML='<h3>💡 Let\'s see why <small>看看为什么</small></h3>'+(t.pic||"")+'<ol><li>'+t.steps.join("</li><li>")+'</li></ol>'+
-      (t.cn?'<div class="cn">'+t.cn+'</div>':"")+'<button type="button" class="ok" id="teachOk">Got it! Next ➜ <small>明白了</small></button>';
+    el.innerHTML='<h3>💡 '+Lg("Let's see why","看看为什么")+'</h3>'+(t.pic||"")+'<ol><li>'+Lg(t.steps,t.stepsZh||t.steps).join("</li><li>")+'</li></ol>'+
+      '<button type="button" class="ok" id="teachOk">'+Lg('Got it! Next ➜','明白了！下一题 ➜')+'</button>';
     el.hidden=false;
     $("teachOk").onclick=function(){ el.hidden=true; cont(); };
     setTimeout(function(){ try{ el.scrollIntoView({behavior:"smooth",block:"nearest"}); $("teachOk").focus({preventScroll:true}); }catch(e){} },400);
@@ -497,7 +500,12 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
       "Think of the times table: "+b+" × <b>?</b> = "+a+". Count by "+b+"s: "+countBy(b,a)+". That is "+q+" "+(q===1?"jump":"jumps")+".",
       "So "+a+" ÷ "+b+" = <b>"+q+"</b>, "+sayFact(a,b,q)+".",
       "Check: "+b+" × "+q+" = "+a+". ✓"
-    ],cn:"除法就是平均分。想一想："+b+" 乘几等于 "+a+"？"+b+" × "+q+" = "+a+"，所以 "+a+" ÷ "+b+" = "+q+"。"};
+    ],stepsZh:[
+      "<b>"+a+" ÷ "+b+"</b> 就是：把 "+a+" 平均分成 <b>"+b+" 份</b>。每份有几个？",
+      "想一想乘法："+b+" × <b>?</b> = "+a+"。"+b+" 个 "+b+" 个地数："+countBy(b,a)+"。一共数了 "+q+" 次。",
+      "所以 "+a+" ÷ "+b+" = <b>"+q+"</b>，"+sayFact(a,b,q)+"。",
+      "检查："+b+" × "+q+" = "+a+"。✓"
+    ]};
   }
 
   function say(text,cls){ var m=$("msg"); m.className="msg "+cls; void m.offsetWidth; m.textContent=text; m.classList.add("pop"); }
@@ -519,20 +527,20 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
       var extra=Adapt.right(S);
       S.coins+=gain+extra; $("sCoins").textContent=S.coins;
       c.className="cust happy";
-      $("bubble").innerHTML=THANKS[Math.floor(Math.random()*THANKS.length)]+" "+q+" on each plate. "+(fast?"Here is a tip! 🪙🪙":"🪙");
+      $("bubble").innerHTML=THANKS[Math.floor(Math.random()*THANKS.length)]+" "+Lg(q+" on each plate. "+(fast?"Here is a tip! 🪙🪙":"🪙"),"每盘 "+q+" 个。"+(fast?"给你小费！🪙🪙":"🪙"));
       if(fast) SFX.tip(); else SFX.ding();
-      if(extra) say("⚡ Challenge solved! +"+extra+" coins!","combo");
-      else if(S.streak>=3) say("🔥 "+S.streak+" happy customers in a row!","combo");
-      else say(fast?"⚡ Super fast! You got a tip!":["Great job!","Nice sharing!","You got it!","Awesome!"][Math.floor(Math.random()*4)],"good");
+      if(extra) say(Lg("⚡ Challenge solved! +"+extra+" coins!","⚡ 挑战成功！+"+extra+" 金币！"),"combo");
+      else if(S.streak>=3) say(Lg("🔥 "+S.streak+" happy customers in a row!","🔥 连续 "+S.streak+" 位顾客都开心！"),"combo");
+      else say(fast?Lg("⚡ Super fast! You got a tip!","⚡ 超快！你拿到小费了！"):Lg(["Great job!","Nice sharing!","You got it!","Awesome!"],["真棒！","分得真好！","答对了！","太厉害了！"])[Math.floor(Math.random()*4)],"good");
     }else{
       var free=Adapt.wrong(S);   // a missed challenge costs no heart and is not practised later
       S.streak=0;
       if(!free){ f.miss++; S.miss[k]=1; S.pool.push([a,b],[a,b]); }   // a missed fact comes back soon
       c.className="cust sad";
-      $("bubble").innerHTML="Hmm… "+a+" shared on "+b+" plates is <b>"+q+"</b> on each plate.";
+      $("bubble").innerHTML=Lg("Hmm… "+a+" shared on "+b+" plates is <b>"+q+"</b> on each plate.","嗯……"+a+" 个分到 "+b+" 个盘子里，每盘是 <b>"+q+"</b> 个。");
       SFX.oops();
       if(S.hearts!==Infinity&&!free) S.hearts--;
-      say((v==null?"Too slow! ":v*b>a?"Not enough treats! ":"Treats were left over! ")+a+" ÷ "+b+" = "+q,"bad");
+      say((v==null?Lg("Too slow! ","太慢了！"):v*b>a?Lg("Not enough treats! ","点心不够分！"):Lg("Treats were left over! ","点心还剩下了！"))+a+" ÷ "+b+" = "+q,"bad");
     }
     save(); renderHearts();
     var cont=S.hearts<=0?function(){ finish(false); }:S.left<=0?function(){ SFX.win(); finish(true); }:nextGuest;
@@ -551,12 +559,12 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
       }
     }
     data.coins+=S.coins+bonus; save();
-    if(window.GameProgress) GameProgress.report({game:GID,level:S.D.id,name:S.D.n,practice:S.D===KITCHEN,won:!!won,stars:stars,correct:S.correct,total:S.total!=null?S.total-S.left:S.correct+Object.keys(S.miss).length,best:S.best});
+    if(window.GameProgress) GameProgress.report({game:GID,level:S.D.id,name:S.D.n,nameZh:S.D.n,practice:S.D===KITCHEN,won:!!won,stars:stars,correct:S.correct,total:S.total!=null?S.total-S.left:S.correct+Object.keys(S.miss).length,best:S.best});
     $("rBig").textContent = won?(D===KITCHEN?KITCHEN.e:"☕"):"🌧️";
-    $("rTitle").textContent = won ? (D===KITCHEN?"Practice done!":"The café had a great "+(D===BUSY?"Busy Day":D.n)+"!") : "The customers left. Try again!";
+    $("rTitle").textContent = won ? (D===KITCHEN?Lg("Practice done!","练习完成！"):Lg("The café had a great "+D.n+"!","咖啡馆度过了很棒的"+D.n+"！")) : Lg("The customers left. Try again!","顾客都走了。再试一次！");
     $("rStars").textContent = (won&&D!==KITCHEN) ? starText(stars) : "";
-    $("rReward").textContent = "🪙 +"+(S.coins+bonus)+(bonus?" (bonus +"+bonus+")":"");
-    $("rSub").textContent = S.correct+" happy customers · best streak "+S.best+(won&&D!==KITCHEN&&stars<3?" · Keep every customer happy to get 3 stars":"");
+    $("rReward").textContent = "🪙 +"+(S.coins+bonus)+(bonus?Lg(" (bonus +"+bonus+")","（奖励 +"+bonus+"）"):"");
+    $("rSub").textContent = Lg(S.correct+" happy customers · best streak "+S.best+(won&&D!==KITCHEN&&stars<3?" · Keep every customer happy to get 3 stars":""),S.correct+" 位开心的顾客 · 最多连续 "+S.best+(won&&D!==KITCHEN&&stars<3?" · 让每位顾客都开心就能得 3 颗星":""));
     var miss=Object.keys(S.miss);
     $("rMissBox").hidden=!miss.length;
     $("rMiss").innerHTML=miss.map(function(k){ var p=k.split("/"); return "<span>"+p[0]+" ÷ "+p[1]+" = "+(p[0]/p[1])+"</span>"; }).join("");
