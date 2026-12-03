@@ -10,7 +10,7 @@
 *{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font-family:Nunito,ui-rounded,"Trebuchet MS",Arial,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .wrap{max-width:520px;margin:0 auto;padding:10px 12px 30px}
 
-.top{display:flex;align-items:center;gap:8px;justify-content:space-between}.tbtn{background:#fff;border:1px solid var(--line);border-radius:13px;padding:8px 12px;font:inherit;font-weight:900;color:var(--ink);text-decoration:none;cursor:pointer}
+.top{display:flex;align-items:center;gap:6px;justify-content:space-between}.top>b{min-width:0;text-align:center;line-height:1.15}.top>span{white-space:nowrap;flex-shrink:0}#dayN{white-space:nowrap;display:inline-block}.tbtn{white-space:nowrap;background:#fff;border:1px solid var(--line);border-radius:13px;padding:8px 12px;font:inherit;font-weight:900;color:var(--ink);text-decoration:none;cursor:pointer}
 .hud{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:6px;margin:8px 0}.hud div{background:#fff;border-radius:14px;text-align:center;padding:4px;box-shadow:0 3px 0 var(--line)}.hud small{display:block;font-weight:800;color:var(--muted);font-size:.7rem}.hud b{font-family:Fredoka,sans-serif;font-size:1.25rem}
 .goal{height:12px;border-radius:7px;background:#f7d6e3;overflow:hidden;margin:2px 0 8px;position:relative}.goal i{display:block;height:100%;background:linear-gradient(90deg,#f5b301,#2f9e5b);width:0;transition:width .4s}
 /* the shop */
@@ -61,7 +61,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
 </head><body>
 <script src="lang.js?v=20261203a"></script><script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="fit.js?v=20261129a"></script><script src="levels.js?v=20261221a"></script><script src="../game-progress.js?v=20261203a"></script>
 <div class="wrap">
-  <div class="top"><a class="tbtn" href="../index.html" id="home"><span class="en">← Home</span><span class="zh">← 首页</span></a><b style="font-family:Fredoka,sans-serif;font-size:1.2rem">🍭 <span class="en">Shop Day</span><span class="zh">糖果店</span> <span id="dayN"></span></b><span><script>document.write(GL.btn())</script> <button class="tbtn" type="button" id="helpBtn" aria-label="How to play">?</button> <button class="tbtn" type="button" id="soundBtn">🔔</button></span></div>
+  <div class="top"><a class="tbtn" href="../index.html" id="home"><span class="en">← Home</span><span class="zh">← 首页</span></a><b style="font-family:Fredoka,sans-serif;font-size:1.1rem">🍭 <span class="en">Shop Day</span><span class="zh">糖果店</span> <span id="dayN"></span></b><span><script>document.write(GL.btn())</script> <button class="tbtn" type="button" id="helpBtn" aria-label="How to play">?</button> <button class="tbtn" type="button" id="soundBtn">🔔</button></span></div>
   <div class="hud"><div><small><span class="en">Money earned</span><span class="zh">赚的钱</span></small><b id="cash">$0.00</b></div><div><small><span class="en">Time</span><span class="zh">时间</span></small><b id="clock">2:30</b></div><div><small><span class="en">Happy</span><span class="zh">满意</span></small><b id="stars">⭐⭐⭐</b></div></div>
   <div class="goal"><i id="goalBar"></i></div>
   <div class="tipbar" id="tip" hidden></div>
