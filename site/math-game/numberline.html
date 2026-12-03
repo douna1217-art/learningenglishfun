@@ -62,6 +62,8 @@
 .undo{border:0;border-radius:16px;background:#fff;font:inherit;font-weight:900;font-size:.95rem;white-space:nowrap;color:var(--ink);box-shadow:0 4px 0 #cde9e2;cursor:pointer;padding:10px}
 .catch{border:0;border-radius:16px;background:#f5b301;color:#3b2a00;font:inherit;font-weight:900;font-size:1.2rem;box-shadow:0 5px 0 #b88a00;cursor:pointer;padding:10px}
 .choices{display:none;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.choices button{border:0;border-radius:16px;background:#fff;font-family:Fredoka,sans-serif;font-weight:700;font-size:1.7rem;padding:12px 4px;box-shadow:0 5px 0 #cde9e2;cursor:pointer;color:var(--ink)}
+.choices.keys{grid-template-columns:repeat(6,1fr);gap:6px}.choices.keys button{font-size:1.5rem;padding:10px 2px}.choices.keys button.ok{background:#f5b301;color:#3b2a00;box-shadow:0 5px 0 #b88a00}
+.task .slot{display:inline-block;min-width:2.2em;padding:0 8px;margin:0 2px;border:3px solid #1a7f72;border-radius:12px;font-family:Fredoka,sans-serif;font-size:1.35em;color:#9bb;background:#f2fbf8;line-height:1.25}.task .slot.on{color:#1a7f72;background:#fff}.task .slot.bad{border-color:#d6394e;animation:shake .4s}
 .choices button.bad{background:#ffd6d0;animation:shake .4s}
 .glow{animation:glow 1s ease-in-out infinite;outline:4px solid #ffe36e;outline-offset:2px}@keyframes glow{50%{transform:scale(.94)}}
 .float{position:absolute;font-family:Fredoka,sans-serif;font-weight:700;font-size:1.5rem;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);pointer-events:none;animation:up 1.1s forwards;z-index:5}@keyframes up{to{transform:translateY(-50px);opacity:0}}
@@ -229,8 +231,8 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     var hop=t!=="where";
     $("pad").style.display=hop?"":"none"; $("row2").style.display=hop?"":"none";
     $("catch").style.display=(t==="add"||t==="sub")?"":"none"; $("row2").style.gridTemplateColumns=(t==="add"||t==="sub")?"1fr 2fr":"1fr";
-    $("choices").style.display="none"; $("hops").textContent=Q.hops;
-    if(t==="where") showChoices();
+    closeKeys(); $("hops").textContent=Q.hops;
+    if(t==="where") askNumber(Q.target, hopTo);
     guide();
   }
   // the first fly shows how: the button to press next glows
@@ -239,7 +241,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     if(!Q.tut) return;
     var r=Q.target-Q.pos, sel=r>=10?'[data-h="10"]':r>0?'[data-h="1"]':r<0?'[data-h="-1"]':"#catch";
     var el=document.querySelector(sel); if(el) el.classList.add("glow");
-    say(r>=10?Lg("Tap <b>+10</b>: a big hop!","点 <b>+10</b>，跳一大步！"):r>0?Lg("Now tap <b>+1</b>: a little hop.","再点 <b>+1</b>，跳一小步。"):Lg("20 + 12 = 32. Tap <b>Catch!</b>","20 + 12 = 32。点<b>“吃虫”</b>！"));
+    say(r>=10?Lg("Tap <b>+10</b>: a big hop!","点 <b>+10</b>，跳一大步！"):r>0?Lg("Now tap <b>+1</b>: a little hop.","再点 <b>+1</b>，跳一小步。"):Lg("You are at the fly! Tap <b>Catch!</b>","跳到虫子那里啦！点<b>“吃虫”</b>！"));
   }
   function hop(h){
     if(busy||!Q||Q.done) return;
@@ -258,7 +260,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
   };
   $("catch").onclick=function(){
     if(busy||!Q||Q.done) return;
-    if(Q.pos===Q.target) return win();
+    if(Q.pos===Q.target) return askSum();
     Q.tries++; busy=true; if(Q.tries>=2) Q.done=true;
     tongue(flyB()-20);
     setTimeout(function(){ busy=false; tone([200,150],.12,"sawtooth"); var f=$("frog"); f.classList.remove("hop","splash"); void f.offsetWidth; f.classList.add("splash"); },520);
@@ -270,25 +272,53 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     $("pad").style.display="none"; $("row2").style.display="none";
     $("task").innerHTML=Lg('How far did you hop? <b>'+num(Q.start)+' + ? = '+num(Q.target)+'</b>','一共跳了多远？<b>'+num(Q.start)+' + ? = '+num(Q.target)+'</b>');
     say(Lg("You reached the fly! How far was that?","跳到啦！一共跳了多远？把每一跳加起来。"));
-    showChoices();
+    askNumber(Q.target-Q.start, win);
   }
-  function showChoices(){
-    var right=Q.type==="gap"?Q.target-Q.start:Q.target, opts=[right], c=[right+1,right-1,right+10,right-10,right+2];
-    c.forEach(function(v){ if(opts.length<3&&v>0&&v<100&&opts.indexOf(v)<0&&!(Q.type==="where"&&v%10===0)) opts.push(v); });
-    opts.sort(function(){ return Math.random()-.5; });
-    var box=$("choices"); box.style.display="grid";
-    box.innerHTML=opts.map(function(v){ return '<button type="button" data-v="'+v+'">'+num(v)+'</button>'; }).join("");
-    [].forEach.call(box.querySelectorAll("button"),function(b){ b.onclick=function(){
+  // the frog is at the fly: before it eats, the child types the answer of the number sentence
+  function askSum(){
+    [].forEach.call(document.querySelectorAll(".glow"),function(e){ e.classList.remove("glow"); });
+    $("pad").style.display="none"; $("row2").style.display="none";
+    say(Q.tut?Lg("Look at the number under the frog. Type it, then tap ✓.","看看青蛙脚下是几。输进去，再点 ✓。"):Lg("You found the fly! Type the answer to catch it.","找到虫子啦！填对答案就能吃掉它。"));
+    askNumber(Q.target, win);
+  }
+  // a keypad: the digits go straight into the ? of the number sentence in the task bar. Right: done(). Wrong twice: the fly gets away.
+  var keyFn=null;
+  function slotTask(){
+    var a=num(Q.start), t=num(Q.target), d=Math.abs(num(Q.target-Q.start)), sl='<span class="slot" id="slot">?</span>';
+    if(Q.type==="add") return '<b>'+a+' + '+d+' = </b>'+sl;
+    if(Q.type==="sub") return '<b>'+a+' − '+d+' = </b>'+sl;
+    if(Q.type==="gap") return Lg('How far did you hop? ','一共跳了多远？')+'<b>'+a+' + </b>'+sl+'<b> = '+t+'</b>';
+    return Lg('What number is the fly on? ','虫子停在哪个数上？')+sl;
+  }
+  function askNumber(right, done){
+    var typed="", box=$("choices");
+    $("task").innerHTML=slotTask();
+    box.className="choices keys"; box.style.display="grid";
+    box.innerHTML=[1,2,3,4,5,6,7,8,9,0].map(function(n){ return '<button type="button" data-k="'+n+'">'+n+'</button>'; }).join("")+'<button type="button" data-k="del" aria-label="'+Lg("Delete","删除")+'">⌫</button><button type="button" class="ok" data-k="ok" aria-label="'+Lg("Check","确定")+'">✓</button>';
+    function show(){ var sl=$("slot"); if(sl){ sl.textContent=typed||"?"; sl.classList.toggle("on",!!typed); } }
+    function key(k){
       if(busy||Q.done) return;
-      if(+b.dataset.v===right){ if(Q.type==="where") return hopTo(); return win(); }
-      Q.tries++; b.classList.add("bad"); b.disabled=true; tone([200,150],.12,"sawtooth");
-      if(Q.tries>=2) return reveal();
-      say(Q.type==="gap"?Lg("Add up the hops again.","再把每一跳加一加。"):Lg("Count on from the ten before it.","从前面的整十数往后数。"));
-    }; });
+      if(k==="del"){ typed=typed.slice(0,-1); return show(); }
+      if(k==="ok"){
+        if(!typed) return;
+        var v=+typed;
+        if(v===num(right)){ closeKeys(); return done(); }
+        Q.tries++; tone([200,150],.12,"sawtooth"); var sl=$("slot"); if(sl){ sl.classList.remove("bad"); void sl.offsetWidth; sl.classList.add("bad"); }
+        typed=""; setTimeout(show,450);
+        if(Q.tries>=2){ closeKeys(); return reveal(); }
+        say(Q.type==="gap"?Lg("Add up the hops again.","再把每一跳加一加。"):Q.type==="where"?Lg("Count on from the ten before it.","从前面的整十数往后数。"):Lg("Not quite. Look at the number under the frog.","不对哦。看看青蛙脚下是几。"));
+        return;
+      }
+      if(typed.length<4&&!(typed==="0")){ typed+=k; tone([520+(+k)*30],.04); show(); }
+    }
+    [].forEach.call(box.querySelectorAll("button"),function(b){ b.onclick=function(){ key(b.dataset.k); }; });
+    keyFn=function(e){ if(/^[0-9]$/.test(e.key)) key(e.key); else if(e.key==="Backspace") key("del"); else if(e.key==="Enter") key("ok"); else return; e.preventDefault(); };
+    document.addEventListener("keydown",keyFn);
   }
+  function closeKeys(){ var box=$("choices"); box.style.display="none"; box.innerHTML=""; box.className="choices"; if(keyFn){ document.removeEventListener("keydown",keyFn); keyFn=null; } }
   // where: the right number makes the frog hop there (tens, then ones) and catch the fly
   function hopTo(){
-    busy=true; Q.done=true; $("choices").style.display="none";
+    busy=true; Q.done=true; closeKeys();
     var seq=[], p=Q.pos; while(Q.target-p>=10){ seq.push(10); p+=10; } while(p<Q.target){ seq.push(1); p++; }
     var i=0; (function next(){
       if(i>=seq.length){ busy=false; Q.done=false; return win(); }
@@ -336,7 +366,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     hud(); setTimeout(nextFly,3000);
   }
   function reveal(){
-    Q.done=true; busy=true; D.miss++; D.streak=0; lastMiss=true; flyAway();
+    closeKeys(); Q.done=true; busy=true; D.miss++; D.streak=0; lastMiss=true; flyAway();
     var eq=Q.type==="add"?num(Q.start)+" + "+num(Q.target-Q.start)+" = "+num(Q.target):Q.type==="sub"?num(Q.start)+" − "+num(Q.start-Q.target)+" = "+num(Q.target):Q.type==="gap"?num(Q.start)+" + "+num(Q.target-Q.start)+" = "+num(Q.target):Lg("It was "+num(Q.target)+".","是 "+num(Q.target)+"。");
     say(Lg("The fly got away!","虫子飞走了！")+"<br>"+eq);
     showAnswer();
@@ -386,7 +416,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
   }
   function over(html){ closeOver(); var o=document.createElement("div"); o.className="over"; o.id="over"; o.innerHTML=html; $("wrap").appendChild(o); }
   function closeOver(){ var o=$("over"); if(o) o.remove(); }
-  var HOW='<div class="how">'+Lg('<div>🐸 Tap <b>+10</b> for a big hop, <b>+1</b> for a little hop (and <b>−10</b>, <b>−1</b> to hop back).</div><div>🪰 Hop to where the fly is, then tap <b>Catch!</b></div><div>⭐ Fewest hops = a golden fly! (29 is 3 big hops and 1 hop back.)</div><div>🪙 Coins buy things for your pond.</div>','<div>🐸 点 <b>+10</b> 跳一大步，点 <b>+1</b> 跳一小步（<b>−10</b>、<b>−1</b> 往回跳）。</div><div>🪰 跳到虫子那里，再点<b>“吃虫”</b>！</div><div>⭐ 跳的次数最少，就能得到金色虫子！（29 是跳 3 大步再往回跳 1 步。）</div><div>🪙 金币可以给池塘买东西。</div>')+'</div>';
+  var HOW='<div class="how">'+Lg('<div>🐸 Tap <b>+10</b> for a big hop, <b>+1</b> for a little hop (and <b>−10</b>, <b>−1</b> to hop back).</div><div>🪰 Hop to where the fly is, tap <b>Catch!</b>, then type the answer. Right answer: the frog eats the fly!</div><div>⭐ Fewest hops = a golden fly! (29 is 3 big hops and 1 hop back.)</div><div>🪙 Coins buy things for your pond.</div>','<div>🐸 点 <b>+10</b> 跳一大步，点 <b>+1</b> 跳一小步（<b>−10</b>、<b>−1</b> 往回跳）。</div><div>🪰 跳到虫子那里，点<b>“吃虫”</b>，再填上答案。答对了，青蛙就吃掉虫子！</div><div>⭐ 跳的次数最少，就能得到金色虫子！（29 是跳 3 大步再往回跳 1 步。）</div><div>🪙 金币可以给池塘买东西。</div>')+'</div>';
   // the level buttons: any level opened so far
   function levelPick(){ return window.LevelPick?LevelPick.html("number-line",S.day,L):""; }
   function playLabel(){ return S.day>1||L>1?Lg("Level "+L+" ▶","开始第 "+L+" 关 ▶"):Lg("Play!","开始！"); }
