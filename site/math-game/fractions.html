@@ -159,12 +159,13 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
 @keyframes pop{0%{transform:scale(.5);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media(max-width:620px){.ponds{gap:8px}.pond .tag{font-size:.92rem}.pond .name{font-size:.66rem}.choice{font-size:1.6rem;min-height:76px}.nl{margin:4px 8px 0}.tick{width:28px;height:30px;margin-left:-14px}}
-</style><script src="../game-progress.js?v=20261127a"></script><script src="adapt.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script>
+</style><script src="lang.js?v=20261203a"></script><script src="../game-progress.js?v=20261127a"></script><script src="adapt.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script>
 </head>
 <body>
 <div class="top" id="topRow">
-  <a class="home" id="homeLink" href="../index.html">← Home</a>
+  <a class="home" id="homeLink" href="../index.html"><span class="en">← Home</span><span class="zh">← 首页</span></a>
   <div class="wallet">
+    <script>document.write(GL.btn())</script>
     <span class="chip" id="coinChip">🪰 <span id="coinTotal">0</span></span>
     <button class="tbtn" type="button" id="soundBtn">🔔 Sound on</button>
   </div>
@@ -174,19 +175,20 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
 <!-- ===== MAP ===== -->
 <section id="map">
   <div class="hero">
-    <h1>🪷 Fraction Frog</h1>
-    <p>Jump to the right place on the number line!</p>
+    <h1>🪷 <span class="en">Fraction Frog</span><span class="zh">分数青蛙</span></h1>
+    <p><span class="en">Jump to the right place on the number line!</span><span class="zh">跳到数轴上正确的位置！</span></p>
+    <script>document.write(GL.pick())</script>
     <div class="me" id="heroFrog">🐸</div>
     <div class="friends" id="friends"></div>
     <div class="progress" id="progress"></div>
   </div>
   <div class="ponds" id="ponds"></div>
   <details class="panel" open>
-    <summary>🛍️ Frog shop: flies buy hats and pond friends <small>用苍蝇换帽子和池塘朋友</small></summary>
+    <summary>🛍️ <span class="en">Frog shop: flies buy hats and pond friends</span><span class="zh">青蛙商店：用苍蝇换帽子和池塘朋友</span></summary>
     <div class="shop" id="shop"></div>
   </details>
   <details class="panel">
-    <summary>📋 For parents: what is going well <small>给家长看：掌握情况</small></summary>
+    <summary>📋 <span class="en">For parents: what is going well</span><span class="zh">给家长看：掌握情况</span></summary>
     <table class="skills" id="skills"></table>
   </details>
 </section>
@@ -194,7 +196,7 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
 <!-- ===== JUMPING ===== -->
 <section id="play" hidden>
   <div class="bar-top">
-    <button class="tbtn" type="button" id="quitBtn">✕ Leave the pond</button>
+    <button class="tbtn" type="button" id="quitBtn">✕ <span class="en">Leave the pond</span><span class="zh">离开池塘</span></button>
     <span class="hearts" id="hearts"></span>
     <span class="chip">🪰 +<span id="pCoins">0</span></span>
     <button class="tbtn snd" type="button" id="soundBtn2" aria-label="Sound">🔔</button>
@@ -219,12 +221,12 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
     <div class="reward" id="rReward"></div>
     <p id="rSub"></p>
     <div id="rMissBox">
-      <p>Practice these again:</p>
+      <p><span class="en">Practice these again:</span><span class="zh">再练练这些：</span></p>
       <div class="mistakes" id="rMiss"></div>
     </div>
     <div class="row">
-      <button class="btn" type="button" id="againBtn">Play again</button>
-      <button class="btn light" type="button" id="mapBtn">Back to the ponds</button>
+      <button class="btn" type="button" id="againBtn"><span class="en">Play again</span><span class="zh">再玩一次</span></button>
+      <button class="btn light" type="button" id="mapBtn"><span class="en">Back to the ponds</span><span class="zh">回到池塘</span></button>
     </div>
   </div>
 </section>
@@ -237,7 +239,10 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
   // ---------- fractions in words: "three fourths", "one half" ----------
   var NUM=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen"];
   var DEN={1:["whole","wholes"],2:["half","halves"],3:["third","thirds"],4:["fourth","fourths"],6:["sixth","sixths"],8:["eighth","eighths"]};
-  function frWords(p,q){ return NUM[p]+" "+DEN[q][p===1?0:1]; }
+  var ZD="零一二三四五六七八九";
+  function zn(n){ return n<10?ZD[n]:n<20?"十"+(n%10?ZD[n%10]:""):ZD[Math.floor(n/10)]+"十"+(n%10?ZD[n%10]:""); }
+  function frWords(p,q){ return Lg(NUM[p]+" "+DEN[q][p===1?0:1],q===1?zn(p):(q===2?"二":zn(q))+"分之"+zn(p)); }
+  function den1(q){ return Lg("one "+DEN[q][0],frWords(1,q)); }
   function frHtml(p,q){ return '<span class="fr"><b>'+p+'</b><b>'+q+'</b></span>'; }
   function frText(p,q){ return p+"/"+q; }
   function same(a,b,c,d){ return a*d===b*c; }
@@ -273,23 +278,23 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
     return cmpQ(a,b,c,d);
   }
   var PONDS=[
-    {id:"p1",e:"½ ¼",n:"Halves & Fourths",gen:function(){ return lineQ([2,4],1,false); }},
-    {id:"p2",e:"⅓ ⅙",n:"Thirds & Sixths",gen:function(){ return lineQ([3,6],1,false); }},
-    {id:"p3",e:"⅛",n:"Eighths",gen:function(){ return lineQ([8,8,4,2],1,false); }},
-    {id:"p4",e:"1 2",n:"Past One",gen:function(){ return lineQ([2,3,4],2,true); }},
-    {id:"p5",e:"= =",n:"The Same Spot",gen:equivGen},
-    {id:"p6",e:"< >",n:"Farther Jump",gen:cmpGen}
+    {id:"p1",e:"½ ¼",n:Lg("Halves & Fourths","二分之一和四分之一"),gen:function(){ return lineQ([2,4],1,false); }},
+    {id:"p2",e:"⅓ ⅙",n:Lg("Thirds & Sixths","三分之一和六分之一"),gen:function(){ return lineQ([3,6],1,false); }},
+    {id:"p3",e:"⅛",n:Lg("Eighths","八分之一"),gen:function(){ return lineQ([8,8,4,2],1,false); }},
+    {id:"p4",e:"1 2",n:Lg("Past One","超过 1"),gen:function(){ return lineQ([2,3,4],2,true); }},
+    {id:"p5",e:"= =",n:Lg("The Same Spot","同一个位置"),gen:equivGen},
+    {id:"p6",e:"< >",n:Lg("Farther Jump","谁跳得远"),gen:cmpGen}
   ];
-  var BOSS={id:"boss",e:"🌊",n:"Big Pond",gen:function(){ return pickOne(PONDS).gen(); }};
-  var PRACTICE={id:"practice",e:"🪷",n:"Practice Pond"};
+  var BOSS={id:"boss",e:"🌊",n:Lg("Big Pond","大池塘"),gen:function(){ return pickOne(PONDS).gen(); }};
+  var PRACTICE={id:"practice",e:"🪷",n:Lg("Practice Pond","练习池塘")};
   var BOSS_NEED=3;
   var SHOP=[
-    {id:"bow",t:"hat",e:"🎀",n:"Bow",p:10},{id:"cap",t:"hat",e:"🧢",n:"Cap",p:20},{id:"glasses",t:"hat",e:"🕶️",n:"Sunglasses",p:25},
-    {id:"tophat",t:"hat",e:"🎩",n:"Top hat",p:35},{id:"crown",t:"hat",e:"👑",n:"Crown",p:60},
-    {id:"duck",t:"friend",e:"🦆",n:"Duck",p:15},{id:"turtle",t:"friend",e:"🐢",n:"Turtle",p:25},{id:"fish",t:"friend",e:"🐟",n:"Fish",p:30},
-    {id:"snail",t:"friend",e:"🐌",n:"Snail",p:35},{id:"butterfly",t:"friend",e:"🦋",n:"Butterfly",p:45},{id:"swan",t:"friend",e:"🦢",n:"Swan",p:70}
+    {id:"bow",t:"hat",e:"🎀",n:Lg("Bow","蝴蝶结"),p:10},{id:"cap",t:"hat",e:"🧢",n:Lg("Cap","帽子"),p:20},{id:"glasses",t:"hat",e:"🕶️",n:Lg("Sunglasses","墨镜"),p:25},
+    {id:"tophat",t:"hat",e:"🎩",n:Lg("Top hat","礼帽"),p:35},{id:"crown",t:"hat",e:"👑",n:Lg("Crown","皇冠"),p:60},
+    {id:"duck",t:"friend",e:"🦆",n:Lg("Duck","鸭子"),p:15},{id:"turtle",t:"friend",e:"🐢",n:Lg("Turtle","乌龟"),p:25},{id:"fish",t:"friend",e:"🐟",n:Lg("Fish","鱼"),p:30},
+    {id:"snail",t:"friend",e:"🐌",n:Lg("Snail","蜗牛"),p:35},{id:"butterfly",t:"friend",e:"🦋",n:Lg("Butterfly","蝴蝶"),p:45},{id:"swan",t:"friend",e:"🦢",n:Lg("Swan","天鹅"),p:70}
   ];
-  var KIND_NAME={place:"Find the place on the number line",name:"Name the fraction",equiv:"Equal fractions (the same spot)",cmp:"Compare fractions"};
+  var KIND_NAME={place:Lg("Find the place on the number line","在数轴上找位置"),name:Lg("Name the fraction","说出分数"),equiv:Lg("Equal fractions (the same spot)","相等的分数（同一个位置）"),cmp:Lg("Compare fractions","比较分数")};
 
   // ---------- saved progress (this browser only) ----------
   var STORE="fracFrog.v1";
@@ -345,7 +350,7 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
     $("coinTotal").textContent=data.coins;
     $("heroFrog").innerHTML="🐸"+(data.hat?'<span class="hat">'+data.hat+'</span>':"");
     $("friends").textContent=SHOP.filter(function(it){ return it.t==="friend"&&data.owned[it.id]; }).map(function(it){ return it.e; }).join("");
-    $("progress").textContent="Ponds done: "+(playedCount()+(starsOf("boss")?1:0))+" / 7";
+    $("progress").textContent=Lg("Ponds done: ","完成的池塘：")+(playedCount()+(starsOf("boss")?1:0))+" / 7";
     var box=$("ponds"); box.innerHTML="";
     PONDS.forEach(function(P){
       var s=starsOf(P.id), b=document.createElement("button");
@@ -356,14 +361,14 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
     });
     var bs=starsOf("boss"), open=playedCount()>=BOSS_NEED, left=BOSS_NEED-playedCount(), bb=document.createElement("button");
     bb.type="button"; bb.className="pond wide boss"+(open?"":" locked")+(bs===3?" gold":"");
-    bb.innerHTML='<span class="ic" style="font-size:2.4rem">'+(open?BOSS.e:"🔒")+'</span><span class="txt"><span class="tag">Big Pond</span><span class="name">'+
-      (open?(bs?"Everything mixed up "+starText(bs)+crown("boss"):"Everything mixed up. Can you cross the big pond?"):"Finish "+left+" more "+(left===1?"pond":"ponds")+" to unlock")+'</span></span>';
+    bb.innerHTML='<span class="ic" style="font-size:2.4rem">'+(open?BOSS.e:"🔒")+'</span><span class="txt"><span class="tag">'+BOSS.n+'</span><span class="name">'+
+      (open?(bs?Lg("Everything mixed up ","全部混在一起 ")+starText(bs)+crown("boss"):Lg("Everything mixed up. Can you cross the big pond?","全部混在一起。你能跳过大池塘吗？")):Lg("Finish "+left+" more "+(left===1?"pond":"ponds")+" to unlock","再完成 "+left+" 个池塘就能解锁"))+'</span></span>';
     bb.onclick=function(){ if(open) start(BOSS); };
     box.appendChild(bb);
     var n=missList().length, pb=document.createElement("button");
     pb.type="button"; pb.className="pond wide practice"; pb.disabled=!n;
-    pb.innerHTML='<span class="ic" style="font-size:2.4rem">'+PRACTICE.e+'</span><span class="txt"><span class="tag">Practice Pond</span><span class="name">'+
-      (n?("You missed "+n+" "+(n===1?"jump":"jumps")+". Let's practice! No hearts lost here."):"No missed jumps. Great job!")+'</span></span>';
+    pb.innerHTML='<span class="ic" style="font-size:2.4rem">'+PRACTICE.e+'</span><span class="txt"><span class="tag">'+PRACTICE.n+'</span><span class="name">'+
+      (n?Lg("You missed "+n+" "+(n===1?"jump":"jumps")+". Let's practice! No hearts lost here.","有 "+n+" 次没跳对。来练练吧！这里不会扣心。"):Lg("No missed jumps. Great job!","没有跳错的。真棒！"))+'</span></span>';
     pb.onclick=function(){ if(n) start(PRACTICE); };
     box.appendChild(pb);
     renderShop(); renderSkills();
@@ -374,7 +379,7 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
       var own=!!data.owned[it.id], on=it.t==="hat"&&data.hat===it.e, b=document.createElement("button");
       b.type="button"; b.className="item"+(own?" own":"")+(on?" on":"");
       b.disabled=!own&&data.coins<it.p || (own&&it.t==="friend");
-      b.innerHTML='<span class="e">'+it.e+'</span><span class="n">'+it.n+'</span><span class="p">'+(own?(it.t==="hat"?(on?"✓ Wearing":"Tap to wear"):"✓ In your pond"):"🪰 "+it.p)+'</span>';
+      b.innerHTML='<span class="e">'+it.e+'</span><span class="n">'+it.n+'</span><span class="p">'+(own?(it.t==="hat"?(on?Lg("✓ Wearing","✓ 戴着"):Lg("Tap to wear","点一下戴上")):Lg("✓ In your pond","✓ 已在池塘里")):"🪰 "+it.p)+'</span>';
       b.onclick=function(){
         if(own){ if(it.t==="hat"){ data.hat=on?"":it.e; save(); renderMap(); } return; }
         if(data.coins<it.p) return;
@@ -387,12 +392,12 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
     var h="";
     Object.keys(KIND_NAME).forEach(function(k){
       var s=data.kinds[k]||{ok:0,miss:0}, tot=s.ok+s.miss, pct=tot?Math.round(100*s.ok/tot):0;
-      h+="<tr><td>"+KIND_NAME[k]+"</td><td>"+(tot?pct+"% right of "+tot:"not tried yet 还没练")+'<span class="meter"><i style="width:'+pct+'%"></i></span></td></tr>';
+      h+="<tr><td>"+KIND_NAME[k]+"</td><td>"+(tot?Lg(pct+"% right of "+tot,tot+" 题，对了 "+pct+"%"):Lg("not tried yet","还没练"))+'<span class="meter"><i style="width:'+pct+'%"></i></span></td></tr>';
     });
     $("skills").innerHTML=h;
   }
   $("soundBtn").onclick=$("soundBtn2").onclick=function(){ data.sound=!data.sound; save(); renderSound(); };
-  function renderSound(){ $("soundBtn").textContent=data.sound?"🔔 Sound on":"🔕 Sound off"; $("soundBtn2").textContent=data.sound?"🔔":"🔕"; }
+  function renderSound(){ $("soundBtn").textContent=data.sound?Lg("🔔 Sound on","🔔 声音开"):Lg("🔕 Sound off","🔕 声音关"); $("soundBtn2").textContent=data.sound?"🔔":"🔕"; }
 
   // ---------- drawing a number line ----------
   function lineHtml(q,W,opts){
@@ -401,7 +406,7 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
     var n=q*W, h='<div class="nl'+(opts.small?" small":"")+'"><div class="axis"></div>';
     for(var i=0;i<=n;i++){
       var x=(i/n*100).toFixed(3), whole=i%q===0;
-      h+='<button type="button" class="tick'+(whole?" whole":"")+(opts.pick?" pick":"")+'" data-i="'+i+'" style="left:'+x+'%"'+(opts.pick?' aria-label="mark '+i+'"':' tabindex="-1" disabled')+'></button>';
+      h+='<button type="button" class="tick'+(whole?" whole":"")+(opts.pick?" pick":"")+'" data-i="'+i+'" style="left:'+x+'%"'+(opts.pick?' aria-label="'+Lg('mark ','刻度 ')+i+'"':' tabindex="-1" disabled')+'></button>';
       if(whole) h+='<span class="lbl" style="left:'+x+'%">'+(i/q)+'</span>';
       else if(opts.labels) h+='<span class="lbl" style="left:'+x+'%">'+frHtml(i,q)+'</span>';
     }
@@ -426,7 +431,7 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
     $("pCoins").textContent="0"; renderHearts(); show("play"); next();
   }
   function renderHearts(){
-    if(G.hearts===Infinity){ $("hearts").textContent="💪 Practice"; return; }
+    if(G.hearts===Infinity){ $("hearts").textContent=Lg("💪 Practice","💪 练习"); return; }
     var h=""; for(var i=0;i<3;i++) h+= i<G.hearts ? "💚" : '<span class="lost">💚</span>';
     $("hearts").innerHTML=h+' <span style="font-size:1rem">🪷 '+G.left+'</span>';
   }
@@ -478,59 +483,59 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
   // Jump to p/q: hop one piece at a time, then land
   function hopGame(q){
     var lines=$("lines"), n=q.q*q.W, at=0;
-    $("task").innerHTML="Jump to "+frHtml(q.p,q.q)+" ! <small>每跳一下是 1/"+q.q+"</small>";
-    lines.innerHTML=lineHtml(q.q,q.W,{})+fbar('<button type="button" class="fb" id="back">⟵ back</button><button type="button" class="fb big" id="hop">🐸 Hop ➜</button><button type="button" class="fb go" id="land">Land here ✓</button>');
+    $("task").innerHTML=Lg("Jump to "+frHtml(q.p,q.q)+" !","跳到 "+frHtml(q.p,q.q)+"！<small>每跳一下是 "+frWords(1,q.q)+"</small>");
+    lines.innerHTML=lineHtml(q.q,q.W,{})+fbar('<button type="button" class="fb" id="back">⟵ '+Lg('back','往回')+'</button><button type="button" class="fb big" id="hop">🐸 '+Lg('Hop','跳')+' ➜</button><button type="button" class="fb go" id="land">'+Lg('Land here ✓','停在这里 ✓')+'</button>');
     var nl=lines.firstChild, fr=putFrog(nl,0,n);
     $("hop").onclick=function(){ if(G.locked||at>=n) return; at++; moveFrog(fr,at,n); SFX.boing(); };
     $("back").onclick=function(){ if(G.locked||at<=0) return; at--; moveFrog(fr,at,n); SFX.boing(); };
     $("land").onclick=function(){ answer(at,null); };
-    $("words").textContent="Where is "+frWords(q.p,q.q)+"?";
-    $("hint").textContent="Each hop is one "+DEN[q.q][0]+". The top number says how many hops.";
+    $("words").textContent=Lg("Where is "+frWords(q.p,q.q)+"?",frWords(q.p,q.q)+"在哪里？");
+    $("hint").textContent=Lg("Each hop is one "+DEN[q.q][0]+". The top number says how many hops.","每跳一下是"+frWords(1,q.q)+"。上面的数（分子）是跳几下。");
   }
   // Where did the frog land?: build the fraction card (parts from 0 to 1 on the bottom, hops on the top)
   function cardGame(q){
     var lines=$("lines"), top=0, bot=1;
-    $("task").innerHTML="Where did the frog land? Make the fraction card! <small>做出青蛙落点的分数卡</small>";
-    lines.innerHTML=lineHtml(q.q,q.W,{})+'<div class="fcard"><div class="fw"><button type="button" data-w="t" data-d="1">▲</button><b id="ft">0</b><button type="button" data-w="t" data-d="-1">▼</button><small>hops 跳了几下</small></div>'+
-      '<div class="fline"></div><div class="fw"><button type="button" data-w="b" data-d="1">▲</button><b id="fb">1</b><button type="button" data-w="b" data-d="-1">▼</button><small>equal parts from 0 to 1 · 0 到 1 分成几份</small></div></div>'+fbar('<button type="button" class="fb go" id="land">That\'s it ✓</button>');
+    $("task").innerHTML=Lg("Where did the frog land? Make the fraction card!","青蛙落在哪里？做出它的分数卡！");
+    lines.innerHTML=lineHtml(q.q,q.W,{})+'<div class="fcard"><div class="fw"><button type="button" data-w="t" data-d="1">▲</button><b id="ft">0</b><button type="button" data-w="t" data-d="-1">▼</button><small>'+Lg('hops','跳了几下')+'</small></div>'+
+      '<div class="fline"></div><div class="fw"><button type="button" data-w="b" data-d="1">▲</button><b id="fb">1</b><button type="button" data-w="b" data-d="-1">▼</button><small>'+Lg('equal parts from 0 to 1','0 到 1 平均分成几份')+'</small></div></div>'+fbar('<button type="button" class="fb go" id="land">'+Lg("That's it ✓","就是这个 ✓")+'</button>');
     putFrog(lines.firstChild,q.p,q.q*q.W,"",0);
     lines.querySelector(".fcard").addEventListener("click",function(e){ if(G.locked) return; var b=e.target.closest?e.target.closest("button"):null; if(!b) return;
       if(b.dataset.w==="t") top=Math.max(0,Math.min(16,top+ +b.dataset.d)); else bot=Math.max(1,Math.min(8,bot+ +b.dataset.d)); SFX.boing();
       $("ft").textContent=top; $("fb").textContent=bot; });
     // the same amount written another way (2/4 for 1/2) is right too
     $("land").onclick=function(){ answer(top*q.q===q.p*bot?q.p+"/"+q.q:top+"/"+bot,null); };
-    $("hint").textContent="Count the equal parts from 0 to 1, then count the hops from 0.";
+    $("hint").textContent=Lg("Count the equal parts from 0 to 1, then count the hops from 0.","先数 0 到 1 分成几份，再从 0 开始数跳了几下。");
   }
   // The Same Spot: put the blue frog on the second line at the same spot
   function sameGame(q){
     var lines=$("lines"), W=Math.max(1,Math.ceil(q.a/q.b));
-    $("task").innerHTML="The green frog is at "+frHtml(q.a,q.b)+". Put the blue frog on the <b>same spot</b> on the other line! <small>把蓝青蛙放到一样的位置</small>";
+    $("task").innerHTML=Lg("The green frog is at "+frHtml(q.a,q.b)+". Put the blue frog on the <b>same spot</b> on the other line!","绿青蛙在 "+frHtml(q.a,q.b)+"。把蓝青蛙放到另一条线上<b>同样的位置</b>！");
     lines.innerHTML=lineHtml(q.b,W,{small:true})+lineHtml(q.d,W,{small:true,pick:true});
     putFrog(lines.children[0],q.a,q.b*W,"",0);
     var bl=putFrog(lines.children[1],0,q.d*W,"b");
     [].forEach.call(lines.children[1].querySelectorAll(".tick"),function(t){ t.onclick=function(){ if(G.locked) return; var i=+t.dataset.i; moveFrog(bl,i,q.d*W); SFX.boing(); setTimeout(function(){ answer(i+"/"+q.d,null); },450); }; });
-    $("words").textContent="Which "+DEN[q.d][0]+" is the same spot as "+frWords(q.a,q.b)+"?";
-    $("hint").textContent="The bottom line is cut into "+q.d+" parts. Tap the spot right under the green frog.";
+    $("words").textContent=Lg("Which "+DEN[q.d][0]+" is the same spot as "+frWords(q.a,q.b)+"?","几个"+frWords(1,q.d)+"和"+frWords(q.a,q.b)+"在同一个位置？");
+    $("hint").textContent=Lg("The bottom line is cut into "+q.d+" parts. Tap the spot right under the green frog.","下面的线分成了 "+q.d+" 份。点绿青蛙正下方的位置。");
   }
   // Farther Jump: send each frog to its fraction, then give the trophy to the one that went farther
   function raceGame(q){
     var lines=$("lines"), done=[false,false];
-    $("task").innerHTML="Frog race! Tap where each frog lands, then give the 🏆 to the frog that jumped farther. <small>先让两只青蛙跳到各自的位置，再把奖杯给跳得远的</small>";
-    lines.innerHTML='<div class="rl">🐸 green: '+frHtml(q.a,q.b)+'</div>'+lineHtml(q.b,1,{small:true,pick:true})+'<div class="rl">🐸 blue: '+frHtml(q.c,q.d)+'</div>'+lineHtml(q.d,1,{small:true,pick:true})+
-      fbar('<button type="button" class="fb trophy" data-v="L" disabled>🏆 green</button><button type="button" class="fb trophy" data-v="R" disabled>🏆 blue</button>');
+    $("task").innerHTML=Lg("Frog race! Tap where each frog lands, then give the 🏆 to the frog that jumped farther.","青蛙比赛！先点每只青蛙落在哪里，再把 🏆 给跳得远的青蛙。");
+    lines.innerHTML='<div class="rl">🐸 '+Lg('green','绿青蛙')+': '+frHtml(q.a,q.b)+'</div>'+lineHtml(q.b,1,{small:true,pick:true})+'<div class="rl">🐸 '+Lg('blue','蓝青蛙')+': '+frHtml(q.c,q.d)+'</div>'+lineHtml(q.d,1,{small:true,pick:true})+
+      fbar('<button type="button" class="fb trophy" data-v="L" disabled>🏆 '+Lg('green','绿青蛙')+'</button><button type="button" class="fb trophy" data-v="R" disabled>🏆 '+Lg('blue','蓝青蛙')+'</button>');
     var L=lines.querySelectorAll(".nl"), frogs=[putFrog(L[0],0,q.b),putFrog(L[1],0,q.d,"b")], want=[q.a,q.c], dens=[q.b,q.d];
     [0,1].forEach(function(k){ [].forEach.call(L[k].querySelectorAll(".tick"),function(t){ t.onclick=function(){ if(G.locked||done[k]) return; var i=+t.dataset.i;
       moveFrog(frogs[k],i,dens[k]); SFX.boing();
-      if(i!==want[k]){ setTimeout(function(){ frogs[k].classList.add("splash"); moveFrog(frogs[k],0,dens[k]); $("hint").textContent="Not there: count "+want[k]+" "+(want[k]===1?"jump":"jumps")+" of one "+DEN[dens[k]][0]+". 再数一数"; },500); return; }
-      done[k]=true; if(done[0]&&done[1]){ [].forEach.call(lines.querySelectorAll(".trophy"),function(b){ b.disabled=false; }); $("hint").textContent="Who is farther from 0? 谁离 0 更远？"; } }; }); });
+      if(i!==want[k]){ setTimeout(function(){ frogs[k].classList.add("splash"); moveFrog(frogs[k],0,dens[k]); $("hint").textContent=Lg("Not there: count "+want[k]+" "+(want[k]===1?"jump":"jumps")+" of one "+DEN[dens[k]][0]+".","不在那里：数 "+want[k]+" 下，每下是"+frWords(1,dens[k])+"。"); },500); return; }
+      done[k]=true; if(done[0]&&done[1]){ [].forEach.call(lines.querySelectorAll(".trophy"),function(b){ b.disabled=false; }); $("hint").textContent=Lg("Who is farther from 0?","谁离 0 更远？"); } }; }); });
     [].forEach.call(lines.querySelectorAll(".trophy"),function(b){ b.onclick=function(){ answer(b.dataset.v,null); }; });
-    $("words").textContent=frWords(q.a,q.b)+" or "+frWords(q.c,q.d)+"?";
+    $("words").textContent=frWords(q.a,q.b)+Lg(" or ","还是")+frWords(q.c,q.d)+"？";
   }
   // ---------- the explanation after a wrong answer ----------
   function teachShow(t,cont){
     var el=$("teach");
-    el.innerHTML='<h3>💡 Let\'s see why <small>看看为什么</small></h3>'+(t.pic||"")+'<ol><li>'+t.steps.join("</li><li>")+'</li></ol>'+
-      (t.cn?'<div class="cn">'+t.cn+'</div>':"")+'<button type="button" class="ok" id="teachOk">Got it! Next ➜ <small>明白了</small></button>';
+    el.innerHTML='<h3>💡 '+Lg("Let's see why","看看为什么")+'</h3>'+(t.pic||"")+'<ol><li>'+Lg(t.steps,t.stepsZh||t.steps).join("</li><li>")+'</li></ol>'+
+      '<button type="button" class="ok" id="teachOk">'+Lg('Got it! Next ➜','明白了！下一题 ➜')+'</button>';
     el.hidden=false;
     $("teachOk").onclick=function(){ el.hidden=true; cont(); };
     setTimeout(function(){ try{ el.scrollIntoView({behavior:"smooth",block:"nearest"}); $("teachOk").focus({preventScroll:true}); }catch(e){} },400);
@@ -542,7 +547,7 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
   }
   function countBy(step,upto){ var a=[]; for(var v=step;v<=upto;v+=step) a.push(v); return a.join(", "); }
   function teachFrac(q,val){
-    var steps, cn;
+    var steps, zs;
     if(q.kind==="place"||q.kind==="name"){
       var unit=frHtml(1,q.q);
       steps=["The space from 0 to 1 is cut into <b>"+q.q+" equal parts</b>. Each part is "+unit+", one "+DEN[q.q][0]+".",
@@ -551,28 +556,36 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
       if(q.p%q.q===0) steps.push(q.p+" jumps land right on "+(q.p/q.q)+": "+frHtml(q.p,q.q)+" = "+(q.p/q.q)+".");
       steps.push("You land on "+frHtml(q.p,q.q)+", <b>"+frWords(q.p,q.q)+"</b>.");
       if(q.kind==="place"&&typeof val==="number") steps.push("You tapped "+(val%q.q===0?String(val/q.q):frHtml(val,q.q))+": that is "+val+" "+(val===1?"jump":"jumps")+", not "+q.p+".");
-      cn="分母 "+q.q+"：把 0 到 1 平均分成 "+q.q+" 份，每份是 1/"+q.q+"。分子 "+q.p+"：从 0 开始数 "+q.p+" 份。";
+      zs=["0 到 1 平均分成 <b>"+q.q+" 份</b>。每份是 "+unit+"，就是"+frWords(1,q.q)+"。",
+          "下面的数（分母）"+q.q+" 说的是每跳一下有多大。上面的数（分子）<b>"+q.p+"</b> 说的是跳几下。从 0 开始数 <b>"+q.p+" 下</b>。"];
+      if(q.p>q.q&&q.p%q.q) zs.push("跳 "+q.q+" 下到 1。再跳 "+(q.p-q.q)+" 下。");
+      if(q.p%q.q===0) zs.push("跳 "+q.p+" 下正好落在 "+(q.p/q.q)+"："+frHtml(q.p,q.q)+" = "+(q.p/q.q)+"。");
+      zs.push("你落在 "+frHtml(q.p,q.q)+"，<b>"+frWords(q.p,q.q)+"</b>。");
+      if(q.kind==="place"&&typeof val==="number") zs.push("你点的是 "+(val%q.q===0?String(val/q.q):frHtml(val,q.q))+"：那是跳 "+val+" 下，不是 "+q.p+" 下。");
     }else if(q.kind==="equiv"){
       steps=["Look at the two lines above: "+frHtml(q.a,q.b)+" and "+frHtml(q.c,q.d)+" land on the <b>same spot</b>."];
       if(q.d%q.b===0){ var k=q.d/q.b; steps.push("Cut every "+frHtml(1,q.b)+" piece into "+k+" smaller pieces. Then "+q.a+" "+(q.a===1?"piece becomes":"pieces become")+" "+q.a+" × "+k+" = "+q.c+" pieces of "+frHtml(1,q.d)+"."); }
       else if(q.b%q.d===0){ var k2=q.b/q.d; steps.push("Put every "+k2+" small "+frHtml(1,q.b)+" pieces together into one "+frHtml(1,q.d)+" piece. Then "+q.a+" pieces become "+q.a+" ÷ "+k2+" = "+q.c+"."); }
       steps.push("Multiply (or divide) the top and the bottom by the same number, and the size does not change: "+frHtml(q.a,q.b)+" = "+frHtml(q.c,q.d)+".");
-      cn="分子和分母同时乘（或除以）同一个数，分数的大小不变："+q.a+"/"+q.b+" = "+q.c+"/"+q.d+"。";
+      zs=["看上面的两条线："+frHtml(q.a,q.b)+" 和 "+frHtml(q.c,q.d)+" 落在<b>同一个位置</b>。"];
+      if(q.d%q.b===0){ zs.push("把每一份 "+frHtml(1,q.b)+" 再切成 "+(q.d/q.b)+" 小份。"+q.a+" 份就变成 "+q.a+" × "+(q.d/q.b)+" = "+q.c+" 份 "+frHtml(1,q.d)+"。"); }
+      else if(q.b%q.d===0){ zs.push("把每 "+(q.b/q.d)+" 小份 "+frHtml(1,q.b)+" 合成一份 "+frHtml(1,q.d)+"。"+q.a+" 份就变成 "+q.a+" ÷ "+(q.b/q.d)+" = "+q.c+" 份。"); }
+      zs.push("分子和分母同时乘（或除以）同一个数，分数的大小不变："+frHtml(q.a,q.b)+" = "+frHtml(q.c,q.d)+"。");
     }else{
       var big=q.a*q.d>q.c*q.b, B=big?[q.a,q.b]:[q.c,q.d], Sm=big?[q.c,q.d]:[q.a,q.b];
       if(q.b===q.d){
         steps=["Both are cut into <b>"+q.b+" equal pieces</b>, so all the pieces are the same size.",
                "So just compare the top numbers: "+B[0]+" pieces is more than "+Sm[0]+" pieces.",
                "So "+frHtml(B[0],B[1])+" &gt; "+frHtml(Sm[0],Sm[1])+": "+frWords(B[0],B[1])+" is greater."];
-        cn="分母相同，每一份一样大，只比分子：分子大的分数大。";
+        zs=["两个都平均分成 <b>"+q.b+" 份</b>，所以每一份一样大。","只要比上面的数（分子）："+B[0]+" 份比 "+Sm[0]+" 份多。","所以 "+frHtml(B[0],B[1])+" &gt; "+frHtml(Sm[0],Sm[1])+"："+frWords(B[0],B[1])+"更大。"];
       }else{
         steps=["Both have <b>"+q.a+" "+(q.a===1?"piece":"pieces")+"</b>. But the pieces are different sizes.",
                "Cutting 1 into "+Math.min(q.b,q.d)+" pieces makes <b>bigger</b> pieces than cutting it into "+Math.max(q.b,q.d)+" pieces. (Look at the lines above.)",
                "Bigger pieces go farther, so "+frHtml(B[0],B[1])+" &gt; "+frHtml(Sm[0],Sm[1])+": "+frWords(B[0],B[1])+" is greater."];
-        cn="分子相同，分母越小，每一份越大，所以分数越大。";
+        zs=["两个都有 <b>"+q.a+" 份</b>，可是每一份大小不一样。","把 1 分成 "+Math.min(q.b,q.d)+" 份，每份比分成 "+Math.max(q.b,q.d)+" 份的<b>更大</b>。（看上面的线。）","每份更大就跳得更远，所以 "+frHtml(B[0],B[1])+" &gt; "+frHtml(Sm[0],Sm[1])+"："+frWords(B[0],B[1])+"更大。"];
       }
     }
-    return {steps:steps,cn:cn};
+    return {steps:steps,stepsZh:zs};
   }
 
   function say(text,cls){ var m=$("msg"); m.className="msg "+cls; void m.offsetWidth; m.textContent=text; m.classList.add("pop"); }
@@ -584,10 +597,10 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
     return q.a*q.d>q.c*q.b?"L":"R";
   }
   function explain(q){
-    if(q.kind==="place"||q.kind==="name") return frWords(q.p,q.q)+" means "+q.p+" "+(q.p===1?"jump":"jumps")+" of one "+DEN[q.q][0]+" from 0";
-    if(q.kind==="equiv") return frWords(q.a,q.b)+" and "+frWords(q.c,q.d)+" are at the same spot";
+    if(q.kind==="place"||q.kind==="name") return Lg(frWords(q.p,q.q)+" means "+q.p+" "+(q.p===1?"jump":"jumps")+" of one "+DEN[q.q][0]+" from 0",frWords(q.p,q.q)+"就是从 0 开始跳 "+q.p+" 下，每下是"+frWords(1,q.q));
+    if(q.kind==="equiv") return Lg(frWords(q.a,q.b)+" and "+frWords(q.c,q.d)+" are at the same spot",frWords(q.a,q.b)+"和"+frWords(q.c,q.d)+"在同一个位置");
     var big=q.a*q.d>q.c*q.b;
-    return (big?frWords(q.a,q.b):frWords(q.c,q.d))+" is greater than "+(big?frWords(q.c,q.d):frWords(q.a,q.b));
+    return (big?frWords(q.a,q.b):frWords(q.c,q.d))+Lg(" is greater than ","比")+(big?frWords(q.c,q.d):frWords(q.a,q.b))+Lg("","大");
   }
   function showAfter(q,ok){
     // draw what the right answer looks like
@@ -623,9 +636,9 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
       f.ok++; ks.ok++; G.correct++; G.streak++; G.best=Math.max(G.best,G.streak);
       var fast=ms<6000, gain=fast?2:1; var extra=Adapt.right(G); G.coins+=gain+extra; $("pCoins").textContent=G.coins;
       if(fast) SFX.yum(); else SFX.boing();
-      if(extra) say("⚡ Challenge solved! +"+extra+" coins!","combo");
-      else if(G.streak>=3) say("🔥 "+G.streak+" good jumps in a row!","combo");
-      else say(fast?"⚡ Quick jump! Two flies!":pickOne(["Great jump!","Nice landing!","You got it!","Ribbit! Right!"]),"good");
+      if(extra) say(Lg("⚡ Challenge solved! +"+extra+" coins!","⚡ 挑战成功！+"+extra+" 金币！"),"combo");
+      else if(G.streak>=3) say(Lg("🔥 "+G.streak+" good jumps in a row!","🔥 连续跳对 "+G.streak+" 次！"),"combo");
+      else say(fast?Lg("⚡ Quick jump! Two flies!","⚡ 跳得真快！两只苍蝇！"):pickOne(Lg(["Great jump!","Nice landing!","You got it!","Ribbit! Right!"],["跳得真好！","落得真准！","答对了！","呱呱！对了！"])),"good");
     }else{
       var free=Adapt.wrong(G); G.streak=0;   // a missed challenge costs no heart and is not practised later
       if(!free){ f.miss++; ks.miss++; G.miss[q.key]=q; }
@@ -633,7 +646,7 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
       var fr=document.querySelector("#lines .frog"); if(fr){ fr.classList.add("splash"); }
       SFX.splash();
       if(G.hearts!==Infinity&&!free) G.hearts--;
-      say("Splash! Look where it really is.","bad");
+      say(Lg("Splash! Look where it really is.","扑通！看看它真正在哪里。"),"bad");
     }
     save(); renderHearts();
     var cont=G.hearts<=0?function(){ finish(false); }:G.left<=0?function(){ SFX.win(); finish(true); }:next;
@@ -652,12 +665,12 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
       else{ stars=G.hearts; if(stars>starsOf(P.id)) data.ponds[P.id]={stars:stars}; bonus=stars*5; }
     }
     data.coins+=G.coins+bonus; save();
-    if(window.GameProgress) GameProgress.report({game:GID,level:G.P.id,name:G.P.n,practice:G.P===PRACTICE,won:!!won,stars:stars,correct:G.correct,total:G.total!=null?G.total-G.left:G.correct+Object.keys(G.miss).length,best:G.best});
+    if(window.GameProgress) GameProgress.report({game:GID,level:G.P.id,name:G.P.n,nameZh:G.P.n,practice:G.P===PRACTICE,won:!!won,stars:stars,correct:G.correct,total:G.total!=null?G.total-G.left:G.correct+Object.keys(G.miss).length,best:G.best});
     $("rBig").textContent=won?(P===PRACTICE?"🪷":"🐸"):"💦";
-    $("rTitle").textContent=won?(P===PRACTICE?"Practice done!":"You crossed "+(P===BOSS?"the Big Pond":P.n)+"!"):"Splash! Try again!";
+    $("rTitle").textContent=won?(P===PRACTICE?Lg("Practice done!","练习完成！"):Lg("You crossed "+(P===BOSS?"the Big Pond":P.n)+"!","你跳过了"+P.n+"！")):Lg("Splash! Try again!","扑通！再试一次！");
     $("rStars").textContent=(won&&P!==PRACTICE)?starText(stars):"";
-    $("rReward").textContent="🪰 +"+(G.coins+bonus)+(bonus?" (bonus +"+bonus+")":"");
-    $("rSub").textContent=G.correct+" good jumps · best streak "+G.best+(won&&P!==PRACTICE&&stars<3?" · Keep all your hearts to get 3 stars":"");
+    $("rReward").textContent="🪰 +"+(G.coins+bonus)+(bonus?Lg(" (bonus +"+bonus+")","（奖励 +"+bonus+"）"):"");
+    $("rSub").textContent=Lg(G.correct+" good jumps · best streak "+G.best+(won&&P!==PRACTICE&&stars<3?" · Keep all your hearts to get 3 stars":""),"跳对 "+G.correct+" 次 · 最多连对 "+G.best+(won&&P!==PRACTICE&&stars<3?" · 一颗心都不丢就能得 3 颗星":""));
     var miss=Object.keys(G.miss);
     $("rMissBox").hidden=!miss.length;
     $("rMiss").innerHTML=miss.map(function(k){ return "<span>"+missText(G.miss[k])+"</span>"; }).join("");
