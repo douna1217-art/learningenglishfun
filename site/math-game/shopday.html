@@ -59,13 +59,13 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
 .float{position:absolute;font-family:Fredoka,sans-serif;font-weight:700;color:#2f9e5b;font-size:1.3rem;animation:up 1s forwards;pointer-events:none;z-index:5}@keyframes up{to{transform:translateY(-40px);opacity:0}}
 </style>
 </head><body>
-<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="fit.js?v=20261129a"></script><script src="levels.js?v=20261220a"></script><script src="../game-progress.js?v=20261127a"></script>
+<script src="lang.js?v=20261203a"></script><script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="fit.js?v=20261129a"></script><script src="levels.js?v=20261220a"></script><script src="../game-progress.js?v=20261127a"></script>
 <div class="wrap">
-  <div class="top"><a class="tbtn" href="../index.html" id="home">← Home</a><b style="font-family:Fredoka,sans-serif;font-size:1.2rem">🍭 Shop Day <span id="dayN"></span></b><span><button class="tbtn" type="button" id="helpBtn" aria-label="How to play">?</button> <button class="tbtn" type="button" id="soundBtn">🔔</button></span></div>
-  <div class="hud"><div><small>Money earned 赚的钱</small><b id="cash">$0.00</b></div><div><small>Time 时间</small><b id="clock">2:30</b></div><div><small>Happy 满意</small><b id="stars">⭐⭐⭐</b></div></div>
+  <div class="top"><a class="tbtn" href="../index.html" id="home"><span class="en">← Home</span><span class="zh">← 首页</span></a><b style="font-family:Fredoka,sans-serif;font-size:1.2rem">🍭 <span class="en">Shop Day</span><span class="zh">糖果店</span> <span id="dayN"></span></b><span><script>document.write(GL.btn())</script> <button class="tbtn" type="button" id="helpBtn" aria-label="How to play">?</button> <button class="tbtn" type="button" id="soundBtn">🔔</button></span></div>
+  <div class="hud"><div><small><span class="en">Money earned</span><span class="zh">赚的钱</span></small><b id="cash">$0.00</b></div><div><small><span class="en">Time</span><span class="zh">时间</span></small><b id="clock">2:30</b></div><div><small><span class="en">Happy</span><span class="zh">满意</span></small><b id="stars">⭐⭐⭐</b></div></div>
   <div class="goal"><i id="goalBar"></i></div>
   <div class="tipbar" id="tip" hidden></div>
-  <div class="main"><div class="shop" id="shop"><div class="awning"></div><div class="shelves" aria-hidden="true"><div class="shelfrow">🍭🍬🍫🍩🧁🍪🍭🍬</div><div class="shelfrow">🍪🧁🍩🍫🍬🍭🍪🧁</div></div><div id="decor"></div><div class="queue" id="queue"></div><div class="counter"><span class="keeper" id="keeper"></span><span class="jarS" id="jar">🫙 0</span><span class="cmsg" id="cmsg">Tap a customer to serve them! 点顾客来招待</span></div></div>
+  <div class="main"><div class="shop" id="shop"><div class="awning"></div><div class="shelves" aria-hidden="true"><div class="shelfrow">🍭🍬🍫🍩🧁🍪🍭🍬</div><div class="shelfrow">🍪🧁🍩🍫🍬🍭🍪🧁</div></div><div id="decor"></div><div class="queue" id="queue"></div><div class="counter"><span class="keeper" id="keeper"></span><span class="jarS" id="jar">🫙 0</span><span class="cmsg" id="cmsg"><span class="en">Tap a customer to serve them!</span><span class="zh">点顾客来招待！</span></span></div></div>
   <div id="reg"></div></div>
 </div>
 <canvas id="fx"></canvas>
@@ -99,14 +99,14 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
 
   // ---------- upgrades ----------
   var UPS=[
-    {id:"chairs",e:"🪑",n:"Comfy chairs",cn:"舒服的椅子",p:150,d:"Customers wait longer. 顾客更有耐心"},
-    {id:"music",e:"🎶",n:"Happy music",cn:"快乐的音乐",p:120,d:"Bigger tips. 小费变多"},
-    {id:"icecream",e:"🍦",n:"Ice cream machine",cn:"冰淇淋机",p:250,d:"Sell ice cream for more money. 卖冰淇淋，赚得更多"},
-    {id:"neon",e:"✨",n:"Neon sign",cn:"霓虹招牌",p:200,d:"More customers come in. 来的顾客更多"},
-    {id:"flowers",e:"🌷",n:"Flowers",cn:"鲜花",p:80,d:"A prettier shop. 店更漂亮"},
-    {id:"balloons",e:"🎈",n:"Balloons",cn:"气球",p:100,d:"A party shop! 派对气氛"},
-    {id:"cake",e:"🎂",n:"Cake counter",cn:"蛋糕柜台",p:400,d:"Sell cakes: big prices with dollars. 卖蛋糕，要用美元"},
-    {id:"cat",e:"🐈",n:"Shop cat",cn:"店猫",p:300,d:"Customers smile: one extra happy star. 多一颗满意星"}
+    {id:"chairs",e:"🪑",n:"Comfy chairs",cn:"舒服的椅子",p:150,d:"Customers wait longer.",dz:"顾客更有耐心。"},
+    {id:"music",e:"🎶",n:"Happy music",cn:"快乐的音乐",p:120,d:"Bigger tips.",dz:"小费变多。"},
+    {id:"icecream",e:"🍦",n:"Ice cream machine",cn:"冰淇淋机",p:250,d:"Sell ice cream for more money.",dz:"卖冰淇淋，赚得更多。"},
+    {id:"neon",e:"✨",n:"Neon sign",cn:"霓虹招牌",p:200,d:"More customers come in.",dz:"来的顾客更多。"},
+    {id:"flowers",e:"🌷",n:"Flowers",cn:"鲜花",p:80,d:"A prettier shop.",dz:"店更漂亮。"},
+    {id:"balloons",e:"🎈",n:"Balloons",cn:"气球",p:100,d:"A party shop!",dz:"派对气氛！"},
+    {id:"cake",e:"🎂",n:"Cake counter",cn:"蛋糕柜台",p:400,d:"Sell cakes: big prices with dollars.",dz:"卖蛋糕：价钱大，要用美元。"},
+    {id:"cat",e:"🐈",n:"Shop cat",cn:"店猫",p:300,d:"Customers smile: one extra happy star.",dz:"顾客笑眯眯：多一颗满意星。"}
   ];
   function has(id){ return !!S.ups[id]; }
   // ---------- one day ----------
@@ -132,21 +132,21 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
     setTimeout(drawJar,0);
     D={t:DAY_SECONDS,cash:0,served:0,lost:0,stars:3+(has("cat")?1:0),q:[],next:2,cur:null,tray:[],goal:goalFor(L),tut:!S.tut&&L===1,paused:false,jar:[],made:0,easy:false};
     if(D.tut){ var first=newCustomer(); first.price=11; first.e="🍭"; first.vip=false; first.change=false; D.q.push(first); D.next=999; }
-    $("dayN").textContent="· Level "+L; drawDecor(); drawQueue(); drawHud(); $("reg").innerHTML="";
-    say("Open! 开门营业！"); tone([523,659,784],.12);
+    $("dayN").textContent=Lg("· Level "+L,"· 第 "+L+" 关"); drawDecor(); drawQueue(); drawHud(); $("reg").innerHTML="";
+    say(Lg("Open!","开门营业！")); tone([523,659,784],.12);
     cancelAnimationFrame(raf); tickT=0; raf=requestAnimationFrame(loop);
     guide();
   }
   // ---------- learning by doing: on the very first day the next thing to tap is shown ----------
-  function tip(en,cn){ var t=$("tip"); if(!en){ t.hidden=true; return; } t.hidden=false; t.innerHTML=en+"<small>"+cn+"</small>"; }
+  function tip(en,cn){ var t=$("tip"); if(!en){ t.hidden=true; return; } t.hidden=false; t.innerHTML=Lg(en,cn); }
   function mark(el){ [].forEach.call(document.querySelectorAll(".guide"),function(x){ x.classList.remove("guide"); }); [].forEach.call(document.querySelectorAll(".finger"),function(x){ x.remove(); });
     if(!el) return; el.classList.add("guide"); var f=document.createElement("span"); f.className="finger"; f.textContent="👆"; f.style.left="50%"; f.style.bottom="-30px"; f.style.marginLeft="-14px"; el.appendChild(f); }
   function guide(){
     if(!D||!D.tut) { tip(); mark(null); return; }
-    if(!D.cur){ tip("👆 A customer! Tap them to serve them.","来顾客了！点一下顾客来招待"); mark(document.querySelector(".cust")); return; }
+    if(!D.cur){ tip("👆 A customer! Tap them to serve them.","👆 来顾客了！点一下顾客来招待。"); mark(document.querySelector(".cust")); return; }
     var sum=D.tray.reduce(function(a,b){ return a+b; },0), goal=D.cur.price;
-    if(sum!==goal){ tip("🪙 Tap the coins to make <b>"+money(goal)+"</b>: a dime (10¢) and a penny (1¢)!","点硬币凑出 "+money(goal)+"：一个 10 美分和一个 1 美分"); mark($("tray")); return; }
-    tip("✅ That's "+money(goal)+"! Now press <b>Ring it up</b>.","凑好了！按 Ring it up 收钱"); mark($("ring"));
+    if(sum!==goal){ tip("🪙 Tap the coins to make <b>"+money(goal)+"</b>: a dime (10¢) and a penny (1¢)!","🪙 点硬币凑出 <b>"+money(goal)+"</b>：一个 10 美分和一个 1 美分！"); mark($("tray")); return; }
+    tip("✅ That's "+money(goal)+"! Now press <b>Ring it up</b>.","✅ 凑好了，是 "+money(goal)+"！按<b>“收钱”</b>。"); mark($("ring"));
   }
   function loop(t){
     if(!D) return;
@@ -164,7 +164,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
     var i=D.q.indexOf(c); if(i<0) return;
     D.q.splice(i,1); D.lost++; D.stars--; D.easy=true;
     if(D.cur===c){ D.cur=null; $("reg").innerHTML=""; }
-    say(c.who+" got tired of waiting! 😠 顾客等太久走了"); tone([300,220],.15,"sawtooth"); drawQueue();
+    say(c.who+Lg(" got tired of waiting! 😠"," 等太久，走了！😠")); tone([300,220],.15,"sawtooth"); drawQueue();
   }
   function drawHud(){
     $("cash").textContent=dollars(D.cash);
@@ -173,7 +173,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
     $("goalBar").style.width=Math.min(100,D.cash/D.goal*100)+"%";
   }
   function drawDecor(){
-    var h=""; if(has("neon")) h+='<div class="sign">✨ SWEET SHOP ✨</div>';
+    var h=""; if(has("neon")) h+='<div class="sign">'+Lg('✨ SWEET SHOP ✨','✨ 甜甜糖果店 ✨')+'</div>';
     if(has("flowers")) h+='<span class="decor" style="left:6px;top:150px">🌷</span><span class="decor" style="right:6px;top:150px">🌷</span>';
     if(has("balloons")) h+='<span class="decor" style="left:10px;top:30px">🎈</span><span class="decor" style="right:12px;top:34px">🎈</span>';
     if(has("music")) h+='<span class="decor" style="left:46%;top:150px;font-size:1.2rem">🎶</span>';
@@ -196,27 +196,27 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
   // real coins and the real dollar bill (photos from the US Mint, public domain), each at its own real size
   var MONEY={1:"money/penny.png",5:"money/nickel.png",10:"money/dime.png",25:"money/quarter.png",100:"money/dollar.jpg"};
   function coinSvg(v,size){
-    if(v===100) return '<img class="money bill" src="'+MONEY[100]+'" alt="one dollar" width="'+Math.round(size*1.9)+'" height="'+Math.round(size*1.9*205/480)+'" draggable="false">';
+    if(v===100) return '<img class="money bill" src="'+MONEY[100]+'" alt="'+Lg('one dollar','1 美元')+'" width="'+Math.round(size*1.9)+'" height="'+Math.round(size*1.9*205/480)+'" draggable="false">';
     var d=Math.round(size*{1:.9,5:1,10:.84,25:1.14}[v]);
-    return '<img class="money" src="'+MONEY[v]+'" alt="'+NAMES[v]+'" width="'+d+'" height="'+d+'" draggable="false">';
+    return '<img class="money" src="'+MONEY[v]+'" alt="'+Lg(NAMES[v],ZN[v])+'" width="'+d+'" height="'+d+'" draggable="false">';
   }
-  var NAMES={1:"penny",5:"nickel",10:"dime",25:"quarter"};
+  var NAMES={1:"penny",5:"nickel",10:"dime",25:"quarter"}, ZN={1:"1 美分",5:"5 美分",10:"10 美分",25:"25 美分"};
   function serve(c){
     D.cur=c; D.tray=[]; tone([660],.05);
     var goal=c.change?c.paid-c.price:c.price;
-    var head=c.change?"buys "+c.e+" for <b>"+money(c.price)+"</b> and pays <b>$1.00</b>. Give the change!":c.two?"wants "+c.two.e1+" <b>"+money(c.two.a)+"</b> and "+c.two.e2+" <b>"+money(c.two.b)+"</b>: add them and ring up both!":c.few?"wants "+c.e+": ring up <b>"+money(c.price)+"</b> with the <b>fewest coins</b> for a bonus!":"wants "+c.e+": ring up <b>"+money(c.price)+"</b>!";
-    var cn=c.change?"找零：$1.00 − "+money(c.price):c.two?"两样一起买：先把两个价钱加起来":c.few?"用最少的硬币收钱，有奖励":"把 "+money(c.price)+" 放进收银台";
-    $("reg").innerHTML='<div class="reg"><h3>'+c.who+' '+head+'<small>'+cn+'</small></h3><div class="till" id="till"></div><div class="tray" id="tray">'+kinds().map(function(v){ return '<button type="button" class="tc" data-v="'+v+'">'+coinSvg(v,50)+'<small>'+NAMES[v]+' '+v+'¢</small></button>'; }).join("")+'</div>'+
-      '<div class="fb" id="fb"></div><div class="btns"><button type="button" class="go light" id="clear">Clear 清空</button><button type="button" class="go" id="ring">'+(c.change?"Give change ✓":"Ring it up ✓")+'</button></div></div>';
+    var head=c.change?Lg("buys "+c.e+" for <b>"+money(c.price)+"</b> and pays <b>$1.00</b>. Give the change!","买 "+c.e+"，价钱 <b>"+money(c.price)+"</b>，付了 <b>$1.00</b>。找零钱给他！"):c.two?Lg("wants "+c.two.e1+" <b>"+money(c.two.a)+"</b> and "+c.two.e2+" <b>"+money(c.two.b)+"</b>: add them and ring up both!","要买 "+c.two.e1+" <b>"+money(c.two.a)+"</b> 和 "+c.two.e2+" <b>"+money(c.two.b)+"</b>：先把两个价钱加起来，一起收钱！"):c.few?Lg("wants "+c.e+": ring up <b>"+money(c.price)+"</b> with the <b>fewest coins</b> for a bonus!","要买 "+c.e+"：用<b>最少的硬币</b>收 <b>"+money(c.price)+"</b>，有奖励！"):Lg("wants "+c.e+": ring up <b>"+money(c.price)+"</b>!","要买 "+c.e+"：收 <b>"+money(c.price)+"</b>！");
+    var cn=c.change?"$1.00 − "+money(c.price)+" = ?":"";
+    $("reg").innerHTML='<div class="reg"><h3>'+c.who+' '+head+(cn?'<small>'+cn+'</small>':'')+'</h3><div class="till" id="till"></div><div class="tray" id="tray">'+kinds().map(function(v){ return '<button type="button" class="tc" data-v="'+v+'">'+coinSvg(v,50)+'<small>'+Lg(NAMES[v]+' '+v+'¢',ZN[v])+'</small></button>'; }).join("")+'</div>'+
+      '<div class="fb" id="fb"></div><div class="btns"><button type="button" class="go light" id="clear">'+Lg('Clear','清空')+'</button><button type="button" class="go" id="ring">'+(c.change?Lg("Give change ✓","找零 ✓"):Lg("Ring it up ✓","收钱 ✓"))+'</button></div></div>';
     var fresh=-1;
-    function draw(){ $("till").innerHTML=D.tray.map(function(v,i){ return '<button type="button" class="cc'+(i===fresh?" fresh":"")+'" data-i="'+i+'">'+coinSvg(v,40)+'</button>'; }).join("")||'<span class="empty">Tap coins below 点下面的硬币</span>'; }
+    function draw(){ $("till").innerHTML=D.tray.map(function(v,i){ return '<button type="button" class="cc'+(i===fresh?" fresh":"")+'" data-i="'+i+'">'+coinSvg(v,40)+'</button>'; }).join("")||'<span class="empty">'+Lg('Tap coins below','点下面的硬币')+'</span>'; }
     $("tray").onclick=function(e){ var b=e.target.closest?e.target.closest(".tc"):null; if(!b||D.cur!==c||D.tray.length>=15) return; var v=+b.dataset.v; D.tray.push(v); D.tray.sort(function(a,b2){ return b2-a; }); fresh=D.tray.lastIndexOf(v); tone([1320,1760],.04); draw(); guide(); };
     $("till").onclick=function(e){ var b=e.target.closest?e.target.closest(".cc"):null; if(!b) return; D.tray.splice(+b.dataset.i,1); fresh=-1; tone([520],.04); draw(); guide(); };
     $("clear").onclick=function(){ D.tray=[]; draw(); guide(); };
     $("ring").onclick=function(){
       if(D.cur!==c) return;
       var sum=D.tray.reduce(function(a,b2){ return a+b2; },0);
-      if(sum!==goal){ $("fb").className="fb bad"; $("fb").textContent="That is "+money(sum)+". "+(sum<goal?"Not enough: count again! 不够，再数数":"Too much: take some back! 太多了")+""; tone([260,200],.12,"sawtooth"); c.left-=2; return; }
+      if(sum!==goal){ $("fb").className="fb bad"; $("fb").textContent=Lg("That is "+money(sum)+". "+(sum<goal?"Not enough: count again!":"Too much: take some back!"),"这是 "+money(sum)+"。"+(sum<goal?"不够，再数数！":"太多了，拿回一些！")); tone([260,200],.12,"sawtooth"); c.left-=2; return; }
       done(c);
     };
     draw(); guide();
@@ -225,14 +225,14 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
   function drawJar(){ var j=$("jar"); if(j) j.textContent="🫙 "+(D?D.jar.length:0); }
   function done(c){
     if(D.tut){ D.tut=false; S.tut=1; save(); D.next=1.5; mark(null);
-      tip("🎉 Great! Now more customers will come. Serve them before their patience bar runs out!","太棒了！接下来会有更多顾客，在耐心条用完前招待他们！"); setTimeout(function(){ if(D&&!D.tut) tip(); },5000); }
+      tip("🎉 Great! Now more customers will come. Serve them before their patience bar runs out!","🎉 太棒了！接下来会有更多顾客，在耐心条用完前招待他们！"); setTimeout(function(){ if(D&&!D.tut) tip(); },5000); }
     var fast=c.left/c.pat, tipC=fast>.6?(has("music")?10:5):fast>.3?(has("music")?5:0):0, earn=c.price*(c.vip?2:1);
     var fewBonus=c.few&&D.tray.length===fewest(c.price).length?10:0; earn+=fewBonus;
     D.cash+=earn; D.served++;
     if(tipC){ D.jar.push(tipC===10?10:5); if(Math.random()<.5) D.jar.push(1); drawJar(); }   // the tip goes in the jar, counted at closing time
     var i=D.q.indexOf(c); if(i>=0) D.q.splice(i,1);
     D.cur=null; $("reg").innerHTML="";
-    say(pick(["Yummy! Thank you! 😋","Ka-ching! 💰","Best shop ever! 💖"])+(tipC?" A tip in the jar! 🫙":"")+(c.vip?" VIP ×2!":"")+(fewBonus?" Fewest coins +10¢!":""));
+    say(pick([Lg("Yummy! Thank you! 😋","真好吃！谢谢！😋"),Lg("Ka-ching! 💰","叮！💰"),Lg("Best shop ever! 💖","最棒的店！💖")])+(tipC?Lg(" A tip in the jar! 🫙"," 小费放进罐子啦！🫙"):"")+(c.vip?Lg(" VIP ×2!"," 贵宾 ×2！"):"")+(fewBonus?Lg(" Fewest coins +10¢!"," 硬币最少 +10¢！"):""));
     tone([784,988,1319],.08); confetti(); drawQueue(); drawHud();
     var f=document.createElement("span"); f.className="float"; f.textContent="+"+money(earn); f.style.left="44%"; f.style.top="60px"; $("shop").appendChild(f); setTimeout(function(){ f.remove(); },1000);
     if(pet) MathPet.feed(1);
@@ -246,9 +246,9 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
   // closing time: count the tip jar (right = the tips and a 10 cent counting bonus go to the bank; wrong = the tips still do)
   function countJar(d){
     var sum=d.jar.reduce(function(a,b){ return a+b; },0), w=[0,0,0], coins=d.jar.slice().sort(function(a,b){ return b-a; });
-    overlay('<h2>🫙 Count the tip jar!</h2><p>打烊了！数一数小费罐里有多少钱</p><div class="jarBig">'+coins.map(function(v){ return coinSvg(v,40); }).join("")+'</div>'+
+    overlay('<h2>🫙 '+Lg('Count the tip jar!','数一数小费罐！')+'</h2><p>'+Lg('Closing time! How much money is in the tip jar?','打烊了！小费罐里有多少钱？')+'</p><div class="jarBig">'+coins.map(function(v){ return coinSvg(v,40); }).join("")+'</div>'+
       '<div class="wheels" id="jw">'+["dollars","dimes","pennies"].map(function(l,i){ return '<span class="wh"><small>'+["$","10¢","1¢"][i]+'</small><button type="button" data-i="'+i+'" data-d="1">▲</button><b data-i="'+i+'">0</b><button type="button" data-i="'+i+'" data-d="-1">▼</button></span>'; }).join("")+'</div>'+
-      '<p style="color:var(--muted);font-size:.85rem">Count right: the tips go to the bank, plus a 10¢ counting bonus! 数对了：小费存进银行，再奖励 10¢</p><div class="btns"><button type="button" class="go" id="jarOk">That is the tip ✓</button></div>');
+      '<p style="color:var(--muted);font-size:.85rem">'+Lg('Count right: the tips go to the bank, plus a 10¢ counting bonus!','数对了：小费存进银行，再奖励 10¢！')+'</p><div class="btns"><button type="button" class="go" id="jarOk">'+Lg('That is the tip ✓','就是这么多 ✓')+'</button></div>');
     $("jw").onclick=function(e){ var b=e.target.closest?e.target.closest("button"):null; if(!b) return; var i=+b.dataset.i; w[i]=(w[i]+ +b.dataset.d+10)%10; tone([520],.04); [].forEach.call($("jw").querySelectorAll("b"),function(x){ x.textContent=w[+x.dataset.i]; }); };
     $("jarOk").onclick=function(){ var v=w[0]*100+w[1]*10+w[2], ok=v===sum;
       tone(ok?[784,988,1319]:[300,220],.1); if(ok) confetti();
@@ -258,11 +258,11 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
     var met=d.cash>=d.goal&&d.stars>0, lv=L;
     S.bank+=d.cash+tips; if(met){ S.best[lv]=Math.max(S.best[lv]||0,d.cash); if(L===S.day) S.day++; L++; } save();
     try{ if(window.parent&&window.parent!==window&&window.parent.__trackEvent) window.parent.__trackEvent("game_level_end",{game:"shop-day",level:"day"+lv,won:met,cash:d.cash,served:d.served,lost:d.lost}); }catch(e){}
-    if(window.GameProgress) GameProgress.report({game:"shop-day",level:"day"+lv,name:"Shop Day Level "+lv,won:met,stars:met?Math.max(1,Math.min(3,d.stars)):0,correct:d.served,total:d.served+d.lost,best:d.served});
+    if(window.GameProgress) GameProgress.report({game:"shop-day",level:"day"+lv,name:"Shop Day Level "+lv,nameZh:"糖果店 第 "+lv+" 关",won:met,stars:met?Math.max(1,Math.min(3,d.stars)):0,correct:d.served,total:d.served+d.lost,best:d.served});
     tone(met?[523,659,784,1047]:[392,330,262],.16);
-    overlay('<h2>'+(met?"🎉 Level "+lv+" done!":d.stars<=0?"😟 Too many unhappy customers":"⏰ Closing time!")+'</h2><p>'+(met?"第 "+lv+" 关完成啦！":"目标还差一点，再试一次！")+'</p>'+
-      '<p style="font-size:1.6rem;font-family:Fredoka,sans-serif">'+dollars(d.cash)+' <small style="font-size:.9rem;color:var(--muted)">/ goal '+dollars(d.goal)+'</small></p><p>'+d.served+' customers served · '+d.lost+' walked off</p>'+(d.tips!=null?'<p>🫙 Tips: '+money(d.tips)+(counted?' ✓ counted right! +10¢':' (you counted '+money(given)+')')+'</p>':'')+''+
-      '<p>🏦 Bank 存款: <b>'+dollars(S.bank)+'</b></p>'+levelPick()+'<div class="btns"><button type="button" class="go light" id="upBtn">🛠️ Upgrade shop 升级店铺</button><button type="button" class="go" id="nextBtn">'+playLabel()+'</button></div>');
+    overlay('<h2>'+(met?Lg("🎉 Level "+lv+" done!","🎉 第 "+lv+" 关完成啦！"):d.stars<=0?Lg("😟 Too many unhappy customers","😟 不开心的顾客太多了"):Lg("⏰ Closing time!","⏰ 打烊啦！"))+'</h2><p>'+(met?"":Lg("Almost made the goal. Try again!","目标还差一点，再试一次！"))+'</p>'+
+      '<p style="font-size:1.6rem;font-family:Fredoka,sans-serif">'+dollars(d.cash)+' <small style="font-size:.9rem;color:var(--muted)">/ '+Lg('goal','目标')+' '+dollars(d.goal)+'</small></p><p>'+Lg(d.served+' customers served · '+d.lost+' walked off','招待了 '+d.served+' 位顾客 · '+d.lost+' 位走了')+'</p>'+(d.tips!=null?'<p>🫙 '+Lg('Tips','小费')+': '+money(d.tips)+(counted?Lg(' ✓ counted right! +10¢',' ✓ 数对了！+10¢'):Lg(' (you counted '+money(given)+')','（你数的是 '+money(given)+'）'))+'</p>':'')+''+
+      '<p>🏦 '+Lg('Bank','存款')+': <b>'+dollars(S.bank)+'</b></p>'+levelPick()+'<div class="btns"><button type="button" class="go light" id="upBtn">🛠️ '+Lg('Upgrade shop','升级店铺')+'</button><button type="button" class="go" id="nextBtn">'+playLabel()+'</button></div>');
     wirePick(); $("upBtn").onclick=upgrades; $("nextBtn").onclick=function(){ closeOverlay(); startDay(); };
   }
   // the pet's prizes (the four candy prizes), bought with the bank's money
@@ -270,36 +270,36 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
   function prizes(){ return (window.GamePrizes?GamePrizes.forGame("candy"):[]).filter(function(p){ return PRIZE_PRICE[p.id]&&window.ITEMS&&window.ITEMS[p.id]; }); }
   function upgrades(){
     var pz=prizes();
-    overlay('<h2>🛠️ Upgrade your shop</h2><p>🏦 Bank 存款: <b>'+dollars(S.bank)+'</b></p><div class="ups">'+UPS.map(function(u){ var own=has(u.id);
-      return '<button type="button" class="up'+(own?" own":"")+'" data-id="'+u.id+'"'+(own||S.bank<u.p?" disabled":"")+'><b>'+u.e+" "+u.n+'</b><small>'+u.cn+'</small><small>'+u.d+'</small><span class="pr">'+(own?"✓ In your shop":dollars(u.p))+'</span></button>'; }).join("")+'</div>'+
-      (pz.length?'<h3 style="margin:14px 0 0">🎁 Prizes for your pet 宠物奖品</h3><div class="ups">'+pz.map(function(p){ var own=GamePrizes.won(p.id), on=own&&MathPet.wearing(p.id);
-        return '<button type="button" class="up pz'+(own?" own":"")+'" data-p="'+p.id+'"'+(!own&&S.bank<PRIZE_PRICE[p.id]?" disabled":"")+'><span class="pzi">'+GamePrizes.thumb(p.id)+'</span><b>'+p.name+'</b><small>'+p.cn+'</small><span class="pr">'+(own?(on?"✓ Wearing":"Tap to wear"):dollars(PRIZE_PRICE[p.id]))+'</span></button>'; }).join("")+'</div>':'')+
-      '<div class="btns"><button type="button" class="go" id="backBtn">Back ▶</button></div>');
+    overlay('<h2>🛠️ '+Lg('Upgrade your shop','升级你的店')+'</h2><p>🏦 '+Lg('Bank','存款')+': <b>'+dollars(S.bank)+'</b></p><div class="ups">'+UPS.map(function(u){ var own=has(u.id);
+      return '<button type="button" class="up'+(own?" own":"")+'" data-id="'+u.id+'"'+(own||S.bank<u.p?" disabled":"")+'><b>'+u.e+" "+Lg(u.n,u.cn)+'</b><small>'+Lg(u.d,u.dz)+'</small><span class="pr">'+(own?Lg("✓ In your shop","✓ 已经有了"):dollars(u.p))+'</span></button>'; }).join("")+'</div>'+
+      (pz.length?'<h3 style="margin:14px 0 0">🎁 '+Lg('Prizes for your pet','宠物奖品')+'</h3><div class="ups">'+pz.map(function(p){ var own=GamePrizes.won(p.id), on=own&&MathPet.wearing(p.id);
+        return '<button type="button" class="up pz'+(own?" own":"")+'" data-p="'+p.id+'"'+(!own&&S.bank<PRIZE_PRICE[p.id]?" disabled":"")+'><span class="pzi">'+GamePrizes.thumb(p.id)+'</span><b>'+Lg(p.name,p.cn)+'</b><span class="pr">'+(own?(on?Lg("✓ Wearing","✓ 穿着"):Lg("Tap to wear","点一下穿上")):dollars(PRIZE_PRICE[p.id]))+'</span></button>'; }).join("")+'</div>':'')+
+      '<div class="btns"><button type="button" class="go" id="backBtn">'+Lg('Back ▶','返回 ▶')+'</button></div>');
     [].forEach.call(document.querySelectorAll(".up[data-id]"),function(b){ b.onclick=function(){ var u=UPS.filter(function(x){ return x.id===b.dataset.id; })[0]; if(!u||has(u.id)||S.bank<u.p) return; S.bank-=u.p; S.ups[u.id]=1; save(); tone([659,880,1047],.12); confetti(); upgrades(); }; });
     [].forEach.call(document.querySelectorAll(".up[data-p]"),function(b){ b.onclick=function(){ var id=b.dataset.p;
-      if(GamePrizes.won(id)){ if(!MathPet.get()){ alert("Adopt a pet on the home page first! 先在首页领养宠物"); return; } MathPet.wear(id); refreshPet(); upgrades(); return; }
+      if(GamePrizes.won(id)){ if(!MathPet.get()){ alert(Lg("Adopt a pet on the home page first!","先在首页领养宠物！")); return; } MathPet.wear(id); refreshPet(); upgrades(); return; }
       if(S.bank<PRIZE_PRICE[id]) return; S.bank-=PRIZE_PRICE[id]; save(); GamePrizes.win(id); if(MathPet.get()) MathPet.wear(id); tone([659,880,1047],.12); confetti(); refreshPet(); upgrades(); }; });
     $("backBtn").onclick=function(){ closeOverlay(); intro(); };
   }
   $("helpBtn").onclick=function(){
     if(D) D.paused=true;
-    overlay('<h2>❓ How to play 怎么玩</h2><div style="text-align:left;font-weight:800;font-size:.95rem;line-height:1.6">👆 Tap a customer to serve them. 点顾客来招待<br>🪙 Tap coins to make the price, then <b>Ring it up</b>. 点硬币凑出价钱，再按 Ring it up<br>💵 If they pay $1, give the <b>change</b>. 付 1 美元的要找零<br>⏳ The bar under each customer is their patience. Be quick! 顾客下面的条是耐心<br>👑 VIP customers pay double. 戴皇冠的付双倍<br>🎯 Earn the day\'s goal, then spend your money on upgrades! 赚够目标，再用钱升级店铺</div><div class="btns"><button type="button" class="go" id="okHelp">Got it! 明白了</button></div>');
+    overlay('<h2>'+Lg('❓ How to play','❓ 怎么玩')+'</h2><div style="text-align:left;font-weight:800;font-size:.95rem;line-height:1.6">'+Lg('👆 Tap a customer to serve them.<br>🪙 Tap coins to make the price, then <b>Ring it up</b>.<br>💵 If they pay $1, give the <b>change</b>.<br>⏳ The bar under each customer is their patience. Be quick!<br>👑 VIP customers pay double.<br>🎯 Earn the day\'s goal, then spend your money on upgrades!','👆 点顾客来招待。<br>🪙 点硬币凑出价钱，再按<b>“收钱”</b>。<br>💵 付 1 美元的顾客，要给他<b>找零</b>。<br>⏳ 顾客下面的条是耐心。要快！<br>👑 戴皇冠的贵宾付双倍。<br>🎯 赚够今天的目标，再用钱升级店铺！')+'</div><div class="btns"><button type="button" class="go" id="okHelp">'+Lg('Got it!','明白了')+'</button></div>');
     $("okHelp").onclick=function(){ closeOverlay(); if(D){ D.paused=false; } else intro(); };
   };
   function overlay(h){ closeOverlay(); var o=document.createElement("div"); o.className="over"; o.id="over"; o.innerHTML='<div class="card">'+h+'</div>'; document.body.appendChild(o); }
   function closeOverlay(){ var o=$("over"); if(o) o.remove(); }
   function intro(){
-    $("dayN").textContent="· Level "+L; drawDecorIdle();
-    overlay('<h2>🍭 Shop Day · Level <span id="lvN">'+L+'</span></h2><p>Money Practice 第 <span id="lvN2">'+L+'</span> 关</p><p style="font-size:1.1rem">Goal 目标: <b id="lvGoal">'+dollars(goalFor(L))+'</b> in 2½ minutes</p>'+
-      '<div style="text-align:left;font-weight:800;font-size:.9rem;margin-top:8px;line-height:1.5">👆 Tap a customer to serve them. 点顾客来招待<br>🪙 Put the right coins in the till. 放对硬币<br>⏳ Be quick: watch their patience bar! 注意耐心条<br>'+
-      (L>=3?"💵 Some pay with $1: give the change! 有的付 1 美元，要找零<br>":"")+(L>=2?"🪙 Quarters (25¢) in this level! 这一关有 25 美分<br>":"")+'</div>'+
-      '<p>🏦 Bank 存款: '+dollars(S.bank)+'</p>'+levelPick()+'<div class="btns"><button type="button" class="go light" id="upBtn">🛠️ Upgrades</button><button type="button" class="go" id="openBtn">Open the shop! 开门 ▶</button></div>');
+    $("dayN").textContent=Lg("· Level "+L,"· 第 "+L+" 关"); drawDecorIdle();
+    overlay('<h2>'+Lg('🍭 Shop Day · Level <span id="lvN">'+L+'</span>','🍭 糖果店 · 第 <span id="lvN">'+L+'</span> 关')+'</h2><p>'+Lg('Money Practice','认识钱币')+'</p>'+GL.pick()+'<p style="font-size:1.1rem">'+Lg('Goal: <b id="lvGoal">'+dollars(goalFor(L))+'</b> in 2½ minutes','目标：2 分半钟赚到 <b id="lvGoal">'+dollars(goalFor(L))+'</b>')+'</p>'+
+      '<div style="text-align:left;font-weight:800;font-size:.9rem;margin-top:8px;line-height:1.5">'+Lg('👆 Tap a customer to serve them.<br>🪙 Put the right coins in the till.<br>⏳ Be quick: watch their patience bar!<br>','👆 点顾客来招待。<br>🪙 把对的硬币放进收银台。<br>⏳ 要快：注意顾客的耐心条！<br>')+
+      (L>=3?Lg("💵 Some pay with $1: give the change!<br>","💵 有的顾客付 1 美元，要找零！<br>"):"")+(L>=2?Lg("🪙 Quarters (25¢) in this level!<br>","🪙 这一关有 25 美分的硬币！<br>"):"")+'</div>'+
+      '<p>🏦 '+Lg('Bank','存款')+': '+dollars(S.bank)+'</p>'+levelPick()+'<div class="btns"><button type="button" class="go light" id="upBtn">🛠️ '+Lg('Upgrades','升级')+'</button><button type="button" class="go" id="openBtn">'+Lg('Open the shop! ▶','开门 ▶')+'</button></div>');
     wirePick(); $("upBtn").onclick=upgrades; $("openBtn").onclick=function(){ closeOverlay(); startDay(); };
   }
   function levelPick(){ return window.LevelPick?LevelPick.html("shop-day",S.day,L):""; }
-  function playLabel(){ return "Level "+L+" ▶"; }
-  function wirePick(){ if(window.LevelPick) LevelPick.wire(function(n){ L=n; if($("openBtn")){ intro(); return; } $("dayN").textContent="· Level "+L; ["lvN","lvN2"].forEach(function(id){ if($(id)) $(id).textContent=L; }); if($("lvGoal")) $("lvGoal").textContent=dollars(goalFor(L)); if($("nextBtn")) $("nextBtn").textContent=playLabel(); }); }
-  function drawDecorIdle(){ var tmp=D; D={}; drawDecor(); D=tmp; $("queue").innerHTML='<div class="spot"></div><div class="idle">Closed 打烊</div><div class="spot"></div>'; }
+  function playLabel(){ return Lg("Level "+L+" ▶","第 "+L+" 关 ▶"); }
+  function wirePick(){ if(window.LevelPick) LevelPick.wire(function(n){ L=n; if($("openBtn")){ intro(); return; } $("dayN").textContent=Lg("· Level "+L,"· 第 "+L+" 关"); ["lvN","lvN2"].forEach(function(id){ if($(id)) $(id).textContent=L; }); if($("lvGoal")) $("lvGoal").textContent=dollars(goalFor(L)); if($("nextBtn")) $("nextBtn").textContent=playLabel(); }); }
+  function drawDecorIdle(){ var tmp=D; D={}; drawDecor(); D=tmp; $("queue").innerHTML='<div class="spot"></div><div class="idle">'+Lg('Closed','打烊')+'</div><div class="spot"></div>'; }
   // ---------- confetti ----------
   var cv=$("fx"), cx=cv.getContext("2d"), parts=[], an=0;
   function confetti(){ cv.width=innerWidth; cv.height=innerHeight; for(var i=0;i<40;i++) parts.push({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.3,vx:(Math.random()-.5)*8,vy:-Math.random()*8-2,l:50,c:["#f5b301","#ff7a8a","#7cc47f","#4aa3ff","#a46bff"][i%5]}); if(!an) an=requestAnimationFrame(fx); }

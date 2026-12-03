@@ -49,13 +49,13 @@
 canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
 </style>
 </head><body>
-<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="fit.js?v=20261129a"></script><script src="levels.js?v=20261220a"></script><script src="../game-progress.js?v=20261127a"></script>
+<script src="lang.js?v=20261203a"></script><script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="fit.js?v=20261129a"></script><script src="levels.js?v=20261220a"></script><script src="../game-progress.js?v=20261127a"></script>
 <div class="wrap">
-  <div class="top"><a class="tbtn" href="../index.html" id="home">← Home</a><b style="font-family:Fredoka,sans-serif;font-size:1.15rem">🏗️ Block City <span id="dayN"></span></b><span><button class="tbtn" type="button" id="helpBtn">?</button> <button class="tbtn" type="button" id="soundBtn">🔔</button></span></div>
-  <div class="hud"><div><small>Coins earned 赚的金币</small><b id="cash">0</b></div><div><small>Time 时间</small><b id="clock">2:30</b></div><div><small>Trucks 卡车</small><b id="done">0</b></div></div>
+  <div class="top"><a class="tbtn" href="../index.html" id="home"><span class="en">← Home</span><span class="zh">← 首页</span></a><b style="font-family:Fredoka,sans-serif;font-size:1.15rem">🏗️ <span class="en">Block City</span><span class="zh">积木城</span> <span id="dayN"></span></b><span><script>document.write(GL.btn())</script> <button class="tbtn" type="button" id="helpBtn" aria-label="How to play">?</button> <button class="tbtn" type="button" id="soundBtn">🔔</button></span></div>
+  <div class="hud"><div><small><span class="en">Coins earned</span><span class="zh">赚的金币</span></small><b id="cash">0</b></div><div><small><span class="en">Time</span><span class="zh">时间</span></small><b id="clock">2:30</b></div><div><small><span class="en">Trucks</span><span class="zh">卡车</span></small><b id="done">0</b></div></div>
   <div class="goal"><i id="goalBar"></i></div>
   <div class="tipbar" id="tip" hidden></div>
-  <div class="main"><div class="left"><div class="yard"><div class="sky2" aria-hidden="true"><span>☀️</span><span>☁️</span><span>☁️</span></div><div class="skyline" id="skyline"></div><div class="bays" id="bays"></div></div><div class="dockrow"><span class="keeper" id="keeper"></span><span class="cmsg" id="cmsg">Tap a truck to load it! 点卡车来装货</span></div></div><div id="dock"></div></div>
+  <div class="main"><div class="left"><div class="yard"><div class="sky2" aria-hidden="true"><span>☀️</span><span>☁️</span><span>☁️</span></div><div class="skyline" id="skyline"></div><div class="bays" id="bays"></div></div><div class="dockrow"><span class="keeper" id="keeper"></span><span class="cmsg" id="cmsg"><span class="en">Tap a truck to load it!</span><span class="zh">点卡车来装货！</span></span></div></div><div id="dock"></div></div>
 </div>
 <canvas id="fx"></canvas>
 <script>
@@ -93,27 +93,34 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
     // the first trucks of a level, and the one after a truck drove off, bring plain numbers; the new kinds of order come after
     var r=Math.random(); if(D&&(D.made<2||D.easy)){ r=1; D.easy=false; } if(D) D.made++;
     if(d>=4&&r<(d>=5?.6:.45)){ var add=Math.random()<.5, a, b;
-      if(add){ do{ a=101+rnd(600); b=11+rnd(Math.min(389,898-a)); }while(Math.random()<.75&&(a%10+b%10<10)); n=a+b; kind="add"; label=a+" + "+b; cn="加法：车上有 "+a+" 块，再加 "+b+" 块"; }
-      else { do{ a=200+rnd(780); b=11+rnd(a-120); }while(Math.random()<.75&&(a%10>=b%10)); n=a-b; kind="sub"; label=a+" − "+b; cn="减法：车上有 "+a+" 块，拿走 "+b+" 块"; }
+      if(add){ do{ a=101+rnd(600); b=11+rnd(Math.min(389,898-a)); }while(Math.random()<.75&&(a%10+b%10<10)); n=a+b; kind="add"; label=a+" + "+b; cn=""; }
+      else { do{ a=200+rnd(780); b=11+rnd(a-120); }while(Math.random()<.75&&(a%10>=b%10)); n=a-b; kind="sub"; label=a+" − "+b; cn=""; }
       var pat2=58+(S.city&&countB("🏫")?6:0);
       return {n:n,kind:kind,label:label,cn:cn,pat:pat2,left:pat2,a:a,b:b};
     }
-    if(d>=2&&r<.3){ kind="expand"; var dg=[Math.floor(n/100),Math.floor(n/10)%10,n%10], parts=[]; if(dg[0]) parts.push(dg[0]*100); if(dg[1]) parts.push(dg[1]*10); if(dg[2]) parts.push(dg[2]); if(Math.random()<.5) parts.reverse(); label=parts.join(" + "); cn="按展开式装货"; }
-    else if(d>=3&&r<.6){ kind="more"; var by=pick([10,100]), up=Math.random()<.6; var base=up?101+rnd(899-by):101+by+rnd(899-by); n=up?base+by:base-by; label=(up?by+" more than ":by+" less than ")+base; cn=up?"比 "+base+" 多 "+by:"比 "+base+" 少 "+by; }
-    else if(d>=2&&r<.75){ kind="words"; label=words(n); cn="读英文数字"; }
-    else { label=String(n); cn="装 "+n+" 块"; }
+    if(d>=2&&r<.3){ kind="expand"; var dg=[Math.floor(n/100),Math.floor(n/10)%10,n%10], parts=[]; if(dg[0]) parts.push(dg[0]*100); if(dg[1]) parts.push(dg[1]*10); if(dg[2]) parts.push(dg[2]); if(Math.random()<.5) parts.reverse(); label=parts.join(" + "); cn=""; }
+    else if(d>=3&&r<.6){ kind="more"; var by=pick([10,100]), up=Math.random()<.6; var base=up?101+rnd(899-by):101+by+rnd(899-by); n=up?base+by:base-by; label=Lg((up?by+" more than ":by+" less than ")+base,up?"比 "+base+" 多 "+by:"比 "+base+" 少 "+by); cn=""; }
+    else if(d>=2&&r<.75){ kind="words"; label=Lg(words(n),zhWords(n)); cn=""; }
+    else { label=String(n); cn=""; }
     var pat=(kind==="plain"?26:34)+(S.city&&countB("🏫")?6:0);
     return {n:n,kind:kind,label:label,cn:cn,pat:pat,left:pat};
   }
   var ONES=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"],TENS=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+  // the same number in Chinese words: 342 三百四十二, 305 三百零五, 310 三百一十, 15 十五
+  var ZD="零一二三四五六七八九";
+  function zhWords(n){ var h=Math.floor(n/100), t=Math.floor(n/10)%10, o=n%10, s="";
+    if(h) s+=ZD[h]+"百";
+    if(t) s+=(t===1&&!h?"":ZD[t])+"十"; else if(h&&o) s+="零";
+    if(o) s+=ZD[o];
+    return s||"零"; }
   function words(n){ if(n<20) return ONES[n]; if(n<100) return TENS[Math.floor(n/10)]+(n%10?"-"+ONES[n%10]:""); return ONES[Math.floor(n/100)]+" hundred"+(n%100?" "+words(n%100):""); }
   // ---------- one day ----------
   var DAY=150, D=null, raf=0, tt=0;
   function goalFor(d){ return d>=4?6:4+d; }
   function startDay(){
     D={t:DAY,cash:0,done:0,lost:0,q:[],next:1,cur:null,c:null,tut:!S.tut&&L===1,paused:false,made:0,easy:false};
-    if(D.tut){ var o=newOrder(); o.n=23; o.kind="plain"; o.label="23"; o.cn="装 23 块"; D.q.push(o); D.next=999; }
-    $("dayN").textContent="· Level "+L; drawSkyline(); drawBays(); hud(); $("dock").innerHTML=""; say("Factory open! 开工啦！");
+    if(D.tut){ var o=newOrder(); o.n=23; o.kind="plain"; o.label="23"; o.cn=""; D.q.push(o); D.next=999; }
+    $("dayN").textContent=Lg("· Level "+L,"· 第 "+L+" 关"); drawSkyline(); drawBays(); hud(); $("dock").innerHTML=""; say(Lg("Factory open!","开工啦！"));
     tone([523,659,784],.12); cancelAnimationFrame(raf); tt=0; raf=requestAnimationFrame(loop); guide();
   }
   function loop(t){
@@ -130,61 +137,61 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
   function hud(){ if(!D) return; $("cash").textContent=D.cash; var s=Math.max(0,Math.ceil(D.t)); $("clock").textContent=Math.floor(s/60)+":"+(s%60<10?"0":"")+(s%60); $("done").textContent=D.done+" / "+goalFor(L); $("goalBar").style.width=Math.min(100,D.done/goalFor(L)*100)+"%"; }
   function say(t){ $("cmsg").textContent=t; }
   function drawBays(){ var h=""; for(var i=0;i<3;i++){ var o=D.q[i]; h+=o?'<button type="button" class="truck" data-i="'+i+'"><span class="order">'+o.label+'</span><span class="t">🚚</span><span class="pat"><i style="width:'+(o.left/o.pat*100)+'%"></i></span></button>':'<span></span>'; } $("bays").innerHTML=h; }
-  function driveOff(o){ var i=D.q.indexOf(o); if(i<0) return; D.q.splice(i,1); D.lost++; if(D.cur===o){ D.cur=null; $("dock").innerHTML=""; } say("A truck drove off empty! 🚚💨 卡车等太久开走了"); tone([300,220],.15,"sawtooth"); drawBays(); }
+  function driveOff(o){ var i=D.q.indexOf(o); if(i<0) return; D.q.splice(i,1); D.lost++; if(D.cur===o){ D.cur=null; $("dock").innerHTML=""; } say(Lg("A truck drove off empty! 🚚💨","卡车等太久，空着开走了！🚚💨")); tone([300,220],.15,"sawtooth"); drawBays(); }
   $("bays").addEventListener("click",function(e){ if(!D) return; var b=e.target.closest?e.target.closest(".truck"):null; if(!b) return; var o=D.q[+b.dataset.i]; if(o) load(o); });
   function load(o){
     D.cur=o; D.c={h:0,t:0,o:0}; var fresh=null; tone([660],.05);
     var calc=o.kind==="add"||o.kind==="sub";
     if(calc){ D.c={h:Math.floor(o.a/100),t:Math.floor(o.a/10)%10,o:o.a%10};   // the truck already has a blocks
       if(!S["calc"+o.kind]){ S["calc"+o.kind]=1; save(); tip(o.kind==="add"?"➕ Add "+o.b+": tap 100, 10 and 1. 10 ones or more? Tap <b>🔁 10 ones → 1 ten</b>!":"➖ Take away "+o.b+": tap blocks on the mat to take them off. Not enough ones? Tap <b>🔨 1 ten → 10 ones</b>!",
-        o.kind==="add"?"加 "+o.b+"：点 100、10、1。个位满 10 个，就点“10 个一换 1 个十”！":"拿走 "+o.b+"：点垫子上的积木拿走。个位不够，就点“1 个十拆成 10 个一”！"); setTimeout(function(){ if(D&&!D.tut) tip(); },9000); } }
-    $("dock").innerHTML='<div class="dock"><h3>'+(calc?(o.kind==="add"?'The mat has <b>'+o.a+'</b>. Add <b>'+o.b+'</b> more!':'The mat has <b>'+o.a+'</b>. Take away <b>'+o.b+'</b>!'):'Load <b>'+o.label+'</b>'+(o.kind==="plain"?" blocks":"")+'!')+'<small>'+o.cn+(calc?" · "+o.label+" = ?":o.kind!=="plain"?" · Load the number 装这个数":"")+'</small></h3><div id="mat"></div><div class="tray" id="tray">'+(L>1?'<button type="button" class="tb" data-k="h">'+blockSvg("h",.8)+'<b>100</b><small>hundred</small></button>':'')+
-      '<button type="button" class="tb" data-k="t">'+blockSvg("t",.8)+'<b>10</b><small>ten</small></button><button type="button" class="tb" data-k="o">'+blockSvg("o",1.4)+'<b>1</b><small>one</small></button></div><div class="fb" id="fb"></div><div class="btns"><button type="button" class="go light" id="clear">Clear 清空</button><button type="button" class="go" id="ship">Load it! 🚚</button></div></div>';
+        o.kind==="add"?"➕ 加 "+o.b+"：点 100、10、1。个位满 10 个，就点<b>“🔁 10 个一 → 1 个十”</b>！":"➖ 拿走 "+o.b+"：点垫子上的积木拿走。个位不够，就点<b>“🔨 1 个十 → 10 个一”</b>！"); setTimeout(function(){ if(D&&!D.tut) tip(); },9000); } }
+    $("dock").innerHTML='<div class="dock"><h3>'+(calc?(o.kind==="add"?Lg('The mat has <b>'+o.a+'</b>. Add <b>'+o.b+'</b> more!','垫子上有 <b>'+o.a+'</b> 块。再加 <b>'+o.b+'</b> 块！'):Lg('The mat has <b>'+o.a+'</b>. Take away <b>'+o.b+'</b>!','垫子上有 <b>'+o.a+'</b> 块。拿走 <b>'+o.b+'</b> 块！')):Lg('Load <b>'+o.label+'</b>'+(o.kind==="plain"?" blocks":"")+'!','装 <b>'+o.label+'</b>'+(o.kind==="plain"?" 块":"")+'！'))+'<small>'+(calc?o.label+" = ?":o.kind!=="plain"?Lg("Load the number","装这个数"):"")+'</small></h3><div id="mat"></div><div class="tray" id="tray">'+(L>1?'<button type="button" class="tb" data-k="h">'+blockSvg("h",.8)+'<b>100</b><small>'+Lg('hundred','百')+'</small></button>':'')+
+      '<button type="button" class="tb" data-k="t">'+blockSvg("t",.8)+'<b>10</b><small>'+Lg('ten','十')+'</small></button><button type="button" class="tb" data-k="o">'+blockSvg("o",1.4)+'<b>1</b><small>'+Lg('one','一')+'</small></button></div><div class="fb" id="fb"></div><div class="btns"><button type="button" class="go light" id="clear">'+Lg('Clear','清空')+'</button><button type="button" class="go" id="ship">'+Lg('Load it! 🚚','装车！🚚')+'</button></div></div>';
     function draw(){ var c=D.c; $("mat").innerHTML='<div class="mat">'+["h","t","o"].map(function(k){ var b=""; for(var i=0;i<c[k];i++) b+='<button type="button" class="pb'+(fresh===k&&i===c[k]-1?" fresh":"")+'" data-k="'+k+'">'+blockSvg(k,k==="o"?1.8:.9)+'</button>';
       var tr="";
-      if(L>=4){ if(k==="o"&&c.o>=10) tr+='<button type="button" class="trade" data-trade="o">🔁 10 ones → 1 ten</button>';
-        if(k==="t"&&c.t>=10) tr+='<button type="button" class="trade" data-trade="t">🔁 10 tens → 1 hundred</button>';
-        if(o.kind==="sub"&&k==="t"&&c.t>0) tr+='<button type="button" class="trade brk" data-brk="t">🔨 1 ten → 10 ones</button>';
-        if(o.kind==="sub"&&k==="h"&&c.h>0) tr+='<button type="button" class="trade brk" data-brk="h">🔨 1 hundred → 10 tens</button>'; }
-      return '<div class="col '+k+'"><div class="colT">'+{h:"Hundreds 百位",t:"Tens 十位",o:"Ones 个位"}[k]+'</div>'+tr+'<div class="colIn" id="ci'+k+'">'+b+'</div></div>'; }).join("")+'</div>'; }
+      if(L>=4){ if(k==="o"&&c.o>=10) tr+='<button type="button" class="trade" data-trade="o">🔁 '+Lg('10 ones → 1 ten','10 个一 → 1 个十')+'</button>';
+        if(k==="t"&&c.t>=10) tr+='<button type="button" class="trade" data-trade="t">🔁 '+Lg('10 tens → 1 hundred','10 个十 → 1 个百')+'</button>';
+        if(o.kind==="sub"&&k==="t"&&c.t>0) tr+='<button type="button" class="trade brk" data-brk="t">🔨 '+Lg('1 ten → 10 ones','1 个十 → 10 个一')+'</button>';
+        if(o.kind==="sub"&&k==="h"&&c.h>0) tr+='<button type="button" class="trade brk" data-brk="h">🔨 '+Lg('1 hundred → 10 tens','1 个百 → 10 个十')+'</button>'; }
+      return '<div class="col '+k+'"><div class="colT">'+{h:Lg("Hundreds","百位"),t:Lg("Tens","十位"),o:Lg("Ones","个位")}[k]+'</div>'+tr+'<div class="colIn" id="ci'+k+'">'+b+'</div></div>'; }).join("")+'</div>'; }
     $("tray").onclick=function(e){ var b=e.target.closest?e.target.closest(".tb"):null; if(!b||D.cur!==o) return; var k=b.dataset.k; if(D.c[k]>=19) return; D.c[k]++; fresh=k; tone([880,1180],.05); draw(); guide(); };
     var UP={o:"t",t:"h"}, DOWN={t:"o",h:"t"}, busyT=false;
     $("mat").onclick=function(e){
       var tb=e.target.closest?e.target.closest(".trade"):null;
       if(tb){ if(busyT) return; busyT=true;
         if(tb.dataset.trade){ var k1=tb.dataset.trade; $("ci"+k1).classList.add("merge"); tone([523,659,784],.06);   // ten blocks squeeze together into one
-          setTimeout(function(){ D.c[k1]-=10; D.c[UP[k1]]++; fresh=UP[k1]; busyT=false; draw(); $("fb").className="fb"; $("fb").textContent=(k1==="o"?"10 ones = 1 ten! 10 个一换成 1 个十！":"10 tens = 1 hundred! 10 个十换成 1 个百！"); },450); }
+          setTimeout(function(){ D.c[k1]-=10; D.c[UP[k1]]++; fresh=UP[k1]; busyT=false; draw(); $("fb").className="fb"; $("fb").textContent=(k1==="o"?Lg("10 ones = 1 ten!","10 个一换成 1 个十！"):Lg("10 tens = 1 hundred!","10 个十换成 1 个百！")); },450); }
         else { var k2=tb.dataset.brk; if(D.c[DOWN[k2]]>9){ busyT=false; return; } D.c[k2]--; D.c[DOWN[k2]]+=10; fresh=DOWN[k2]; tone([784,659,523],.06); busyT=false; draw();
-          $("fb").className="fb"; $("fb").textContent=(k2==="t"?"1 ten = 10 ones! 1 个十拆成 10 个一！":"1 hundred = 10 tens! 1 个百拆成 10 个十！"); }
+          $("fb").className="fb"; $("fb").textContent=(k2==="t"?Lg("1 ten = 10 ones!","1 个十拆成 10 个一！"):Lg("1 hundred = 10 tens!","1 个百拆成 10 个十！")); }
         return; }
       var b=e.target.closest?e.target.closest(".pb"):null; if(!b) return; D.c[b.dataset.k]--; fresh=null; tone([520],.04); draw(); guide(); };
     $("clear").onclick=function(){ D.c=calc?{h:Math.floor(o.a/100),t:Math.floor(o.a/10)%10,o:o.a%10}:{h:0,t:0,o:0}; draw(); guide(); };
-    if(calc) $("clear").textContent="Start over 重来";
+    if(calc) $("clear").textContent=Lg("Start over","重来");
     $("ship").onclick=function(){ if(D.cur!==o) return; var v=D.c.h*100+D.c.t*10+D.c.o;
-      if(calc&&v===o.n&&(D.c.o>9||D.c.t>9)){ $("fb").className="fb bad"; $("fb").textContent=(D.c.o>9?"Right number, but "+D.c.o+" ones is too many in one place: trade 10 ones for a ten! 个位满十了，换成一个十！":"Trade 10 tens for a hundred! 十位满十了，换成一个百！"); tone([330],.1); return; }
-      if(v!==o.n){ $("fb").className="fb bad"; $("fb").textContent=calc?"That is "+v+". "+(o.kind==="add"?"Did you add all "+o.b+"? 是不是加了 "+o.b+" 块？":"Did you take away "+o.b+"? 是不是拿走了 "+o.b+" 块？"):"That is "+v+". "+(v<o.n?"More blocks! 不够":"Too many! 太多了")+" The truck needs "+o.n+"."; tone([260,200],.12,"sawtooth"); o.left-=3; return; }
+      if(calc&&v===o.n&&(D.c.o>9||D.c.t>9)){ $("fb").className="fb bad"; $("fb").textContent=(D.c.o>9?Lg("Right number, but "+D.c.o+" ones is too many in one place: trade 10 ones for a ten!","数对了，可是个位有 "+D.c.o+" 个，满十了：换成一个十！"):Lg("Trade 10 tens for a hundred!","十位满十了，换成一个百！")); tone([330],.1); return; }
+      if(v!==o.n){ $("fb").className="fb bad"; $("fb").textContent=calc?Lg("That is "+v+". "+(o.kind==="add"?"Did you add all "+o.b+"?":"Did you take away "+o.b+"?"),"这是 "+v+"。"+(o.kind==="add"?"是不是加了 "+o.b+" 块？":"是不是拿走了 "+o.b+" 块？")):Lg("That is "+v+". "+(v<o.n?"More blocks!":"Too many!")+" The truck needs "+o.n+".","这是 "+v+"。"+(v<o.n?"不够！":"太多了！")+"卡车要 "+o.n+" 块。"); tone([260,200],.12,"sawtooth"); o.left-=3; return; }
       shipped(o); };
     draw(); guide();
   }
   function shipped(o){
-    if(D.tut){ D.tut=false; S.tut=1; save(); D.next=2; tip("🎉 Great! More trucks are coming. Load them before they drive off!","太棒了！还会有更多卡车，在它们开走前装好货！"); mark(null); setTimeout(function(){ if(D&&!D.tut) tip(); },5000); }
+    if(D.tut){ D.tut=false; S.tut=1; save(); D.next=2; tip("🎉 Great! More trucks are coming. Load them before they drive off!","🎉 太棒了！还会有更多卡车，在它们开走前装好货！"); mark(null); setTimeout(function(){ if(D&&!D.tut) tip(); },5000); }
     var quick=o.left/o.pat, pay=10+(o.kind!=="plain"?5:0)+(quick>.5?5:0)+(countB("🏪")?2:0);
     D.cash+=pay; D.done++; var i=D.q.indexOf(o); if(i>=0) D.q.splice(i,1); D.cur=null; $("dock").innerHTML="";
-    say(pick(["Delivered! 🚚✨","Perfect load! 💯","Off it goes! 🎉"])+" +"+pay); tone([784,988,1319],.08); confetti(); drawBays(); hud();
+    say(pick([Lg("Delivered! 🚚✨","送到啦！🚚✨"),Lg("Perfect load! 💯","装得真准！💯"),Lg("Off it goes! 🎉","出发喽！🎉")])+" +"+pay); tone([784,988,1319],.08); confetti(); drawBays(); hud();
     if(pet) MathPet.feed(1);
   }
   function endDay(){
     cancelAnimationFrame(raf); var d=D; D=null; $("dock").innerHTML="";
     var lv=L, met=d.done>=goalFor(lv);
     S.coins+=d.cash; if(met){ if(L===S.day) S.day++; L++; } save();
-    if(window.GameProgress) GameProgress.report({game:"place-value",level:"day"+lv,name:"Block City Level "+lv,won:met,stars:met?(d.lost?2:3):0,correct:d.done,total:d.done+d.lost,best:d.done});
+    if(window.GameProgress) GameProgress.report({game:"place-value",level:"day"+lv,name:"Block City Level "+lv,nameZh:"积木城 第 "+lv+" 关",won:met,stars:met?(d.lost?2:3):0,correct:d.done,total:d.done+d.lost,best:d.done});
     tone(met?[523,659,784,1047]:[392,330,262],.16);
-    over('<h2>'+(met?"🎉 Level "+lv+" done!":"⏰ Closing time!")+'</h2><p>'+(met?"第 "+lv+" 关完成啦！":"还差一点，再试一次！")+'</p><p style="font-size:1.4rem;font-family:Fredoka,sans-serif">'+d.done+' / '+goalFor(lv)+' trucks loaded · 🚚</p><p>+'+d.cash+' coins · '+d.lost+' drove off</p><p>🪙 Coins: <b>'+S.coins+'</b></p>'+levelPick()+
-      '<div class="btns"><button type="button" class="go light" id="cityBtn">🏙️ Build my city 建城</button><button type="button" class="go" id="nextBtn">'+playLabel()+'</button></div>');
+    over('<h2>'+(met?Lg("🎉 Level "+lv+" done!","🎉 第 "+lv+" 关完成啦！"):Lg("⏰ Closing time!","⏰ 下班啦！"))+'</h2><p>'+(met?"":Lg("Almost! Try again!","还差一点，再试一次！"))+'</p><p style="font-size:1.4rem;font-family:Fredoka,sans-serif">'+Lg(d.done+' / '+goalFor(lv)+' trucks loaded · 🚚','装好 '+d.done+' / '+goalFor(lv)+' 辆卡车 · 🚚')+'</p><p>'+Lg('+'+d.cash+' coins · '+d.lost+' drove off','+'+d.cash+' 金币 · '+d.lost+' 辆开走了')+'</p><p>🪙 '+Lg('Coins','金币')+': <b>'+S.coins+'</b></p>'+levelPick()+
+      '<div class="btns"><button type="button" class="go light" id="cityBtn">🏙️ '+Lg('Build my city','建我的城市')+'</button><button type="button" class="go" id="nextBtn">'+playLabel()+'</button></div>');
     wirePick(); $("cityBtn").onclick=cityScreen; $("nextBtn").onclick=function(){ closeOver(); startDay(); };
   }
   // ---------- the city: 6 x 5 lots; buy a building, then tap the lot for it ----------
-  var BUILD=[["🌳",10,"Tree 树"],["🏠",30,"House 房子"],["🛣️",15,"Road 路"],["⛲",50,"Park 公园"],["🏪",60,"Shop 商店: +2 coins a truck"],["🏫",80,"School 学校: trucks wait longer"],["🏥",100,"Hospital 医院"],["🏢",120,"Tower 大楼"],["🎡",150,"Big wheel 摩天轮"],["🏰",250,"Castle 城堡"]];
+  var BUILD=[["🌳",10,"Tree","树"],["🏠",30,"House","房子"],["🛣️",15,"Road","路"],["⛲",50,"Park","公园"],["🏪",60,"Shop: +2 coins a truck","商店：每辆卡车多 2 金币"],["🏫",80,"School: trucks wait longer","学校：卡车等得更久"],["🏥",100,"Hospital","医院"],["🏢",120,"Tower","大楼"],["🎡",150,"Big wheel","摩天轮"],["🏰",250,"Castle","城堡"]];
   function countB(e){ var n=0; for(var k in S.city) if(S.city[k]===e) n++; return n; }
   function drawSkyline(){ var e=[]; for(var k in S.city) if(["🌳","🛣️"].indexOf(S.city[k])<0) e.push(S.city[k]); $("skyline").textContent=e.slice(0,14).join(""); }
   var picked=null;
@@ -192,39 +199,39 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
   function cityScreen(){
     var h='<div class="city">'; for(var i=0;i<30;i++){ var b=S.city[i]; h+='<button type="button" class="lot'+(b==="🛣️"?" road":"")+'" data-i="'+i+'">'+(b&&b!=="🛣️"?b:b==="🛣️"?"":"")+'</button>'; } h+='</div>';
     var pz=(window.GamePrizes?GamePrizes.forGame("blocks"):[]).filter(function(p){ return PRIZE[p.id]&&window.ITEMS&&window.ITEMS[p.id]; });
-    over('<h2>🏙️ My Block City</h2><p>🪙 Coins: <b>'+S.coins+'</b> · '+(picked?"Now tap an empty lot for "+picked[0]+" 点空地放下":"Pick a building, then tap a lot 先选建筑，再点空地")+'</p>'+h+
-      '<div class="shop">'+BUILD.map(function(b,i){ return '<button type="button" class="bld'+(picked&&picked[0]===b[0]?" on":"")+'" data-b="'+i+'"'+(S.coins<b[1]?" disabled":"")+' title="'+b[2]+'"><span class="e">'+b[0]+'</span><small>🪙'+b[1]+'</small></button>'; }).join("")+'</div>'+
-      (pz.length?'<p style="margin-top:10px">🎁 Prizes for your pet 宠物奖品</p><div class="shop">'+pz.map(function(p){ var own=GamePrizes.won(p.id); return '<button type="button" class="bld pzb" data-p="'+p.id+'"'+(!own&&S.coins<PRIZE[p.id]?" disabled":"")+'><span class="e" style="width:56px;height:38px;display:block">'+GamePrizes.thumb(p.id)+'</span><small>'+(own?(MathPet.wearing(p.id)?"✓ Wearing":"Wear"):"🪙"+PRIZE[p.id])+'</small></button>'; }).join("")+'</div>':'')+
-      '<div class="btns"><button type="button" class="go" id="backBtn">Back to the factory ▶</button></div>');
+    over('<h2>🏙️ '+Lg('My Block City','我的积木城')+'</h2><p>🪙 '+Lg('Coins','金币')+': <b>'+S.coins+'</b> · '+(picked?Lg("Now tap an empty lot for "+picked[0],"点一块空地放下 "+picked[0]):Lg("Pick a building, then tap a lot","先选建筑，再点空地"))+'</p>'+h+
+      '<div class="shop">'+BUILD.map(function(b,i){ return '<button type="button" class="bld'+(picked&&picked[0]===b[0]?" on":"")+'" data-b="'+i+'"'+(S.coins<b[1]?" disabled":"")+' title="'+Lg(b[2],b[3])+'"><span class="e">'+b[0]+'</span><small>🪙'+b[1]+'</small></button>'; }).join("")+'</div>'+
+      (pz.length?'<p style="margin-top:10px">🎁 '+Lg('Prizes for your pet','宠物奖品')+'</p><div class="shop">'+pz.map(function(p){ var own=GamePrizes.won(p.id); return '<button type="button" class="bld pzb" data-p="'+p.id+'"'+(!own&&S.coins<PRIZE[p.id]?" disabled":"")+'><span class="e" style="width:56px;height:38px;display:block">'+GamePrizes.thumb(p.id)+'</span><small>'+(own?(MathPet.wearing(p.id)?Lg("✓ Wearing","✓ 穿着"):Lg("Wear","穿上")):"🪙"+PRIZE[p.id])+'</small></button>'; }).join("")+'</div>':'')+
+      '<div class="btns"><button type="button" class="go" id="backBtn">'+Lg('Back to the factory ▶','回工厂 ▶')+'</button></div>');
     [].forEach.call(document.querySelectorAll(".bld[data-b]"),function(b){ b.onclick=function(){ picked=BUILD[+b.dataset.b]; tone([660],.05); cityScreen(); }; });
     [].forEach.call(document.querySelectorAll(".lot"),function(l){ l.onclick=function(){ var i=+l.dataset.i; if(!picked||S.city[i]||S.coins<picked[1]) return; S.coins-=picked[1]; S.city[i]=picked[0]; save(); tone([659,880,1047],.12); confetti(); if(S.coins<picked[1]) picked=null; cityScreen(); }; });
     [].forEach.call(document.querySelectorAll(".pzb"),function(b){ b.onclick=function(){ var id=b.dataset.p; if(!GamePrizes.won(id)){ if(S.coins<PRIZE[id]) return; S.coins-=PRIZE[id]; save(); GamePrizes.win(id); } if(MathPet.get()) MathPet.wear(id); refreshPet(); tone([659,880,1047],.12); cityScreen(); }; });
     $("backBtn").onclick=function(){ picked=null; closeOver(); intro(); };
   }
   // ---------- learning by doing on the first day ----------
-  function tip(en,cn){ var t=$("tip"); if(!en){ t.hidden=true; return; } t.hidden=false; t.innerHTML=en+"<small>"+cn+"</small>"; }
+  function tip(en,cn){ var t=$("tip"); if(!en){ t.hidden=true; return; } t.hidden=false; t.innerHTML=Lg(en,cn); }
   function mark(el){ [].forEach.call(document.querySelectorAll(".guide"),function(x){ x.classList.remove("guide"); }); if(el) el.classList.add("guide"); }
   function guide(){
     if(!D||!D.tut){ return; }
-    if(!D.cur){ tip("👆 A truck! Tap it to load it.","来卡车了！点一下来装货"); mark(document.querySelector(".truck")); return; }
+    if(!D.cur){ tip("👆 A truck! Tap it to load it.","👆 来卡车了！点一下来装货。"); mark(document.querySelector(".truck")); return; }
     var c=D.c, v=c.h*100+c.t*10+c.o;
-    if(c.t<2){ tip("23 = 2 tens and 3 ones. Tap the <b>10</b> rod 2 times!","23 是 2 个十和 3 个一：点 2 次 10"); mark(document.querySelector('.tb[data-k="t"]')); return; }
-    if(v!==23){ tip("Now tap the <b>1</b> cube 3 times!","再点 3 次 1"); mark(document.querySelector('.tb[data-k="o"]')); return; }
-    tip("✅ That's 23! Press <b>Load it!</b>","装好了！按 Load it!"); mark($("ship"));
+    if(c.t<2){ tip("23 = 2 tens and 3 ones. Tap the <b>10</b> rod 2 times!","23 是 2 个十和 3 个一：点 2 次 <b>10</b>！"); mark(document.querySelector('.tb[data-k="t"]')); return; }
+    if(v!==23){ tip("Now tap the <b>1</b> cube 3 times!","再点 3 次 <b>1</b>！"); mark(document.querySelector('.tb[data-k="o"]')); return; }
+    tip("✅ That's 23! Press <b>Load it!</b>","✅ 是 23！按<b>“装车！”</b>"); mark($("ship"));
   }
   function over(h){ closeOver(); var o=document.createElement("div"); o.className="over"; o.id="over"; o.innerHTML='<div class="card">'+h+'</div>'; document.body.appendChild(o); }
   function closeOver(){ var o=$("over"); if(o) o.remove(); }
   function levelPick(){ return window.LevelPick?LevelPick.html("place-value",S.day,L):""; }
-  function playLabel(){ return "Level "+L+" ▶"; }
-  function wirePick(){ if(window.LevelPick) LevelPick.wire(function(n){ L=n; if($("openBtn")){ intro(); return; } $("dayN").textContent="· Level "+L; ["lvN","lvN2"].forEach(function(id){ if($(id)) $(id).textContent=L; }); if($("lvGoal")) $("lvGoal").textContent=goalFor(L); if($("nextBtn")) $("nextBtn").textContent=playLabel(); }); }
+  function playLabel(){ return Lg("Level "+L+" ▶","第 "+L+" 关 ▶"); }
+  function wirePick(){ if(window.LevelPick) LevelPick.wire(function(n){ L=n; if($("openBtn")){ intro(); return; } $("dayN").textContent=Lg("· Level "+L,"· 第 "+L+" 关"); ["lvN","lvN2"].forEach(function(id){ if($(id)) $(id).textContent=L; }); if($("lvGoal")) $("lvGoal").textContent=goalFor(L); if($("nextBtn")) $("nextBtn").textContent=playLabel(); }); }
   function intro(){
-    $("dayN").textContent="· Level "+L; drawSkyline(); $("bays").innerHTML="";
-    over('<h2>🏗️ Block City · Level <span id="lvN">'+L+'</span></h2><p>Place Value Practice 第 <span id="lvN2">'+L+'</span> 关</p><p>Goal 目标: <b><span id="lvGoal">'+goalFor(L)+'</span> trucks</b> in 2½ minutes</p>'+
-      '<div style="text-align:left;font-weight:800;font-size:.9rem;line-height:1.5;margin-top:6px">🚚 Tap a truck to load it. 点卡车装货<br>🧱 Build its number with 100s, 10s and 1s. 用百、十、一搭出它的数<br>⏳ Be quick: trucks drive off! 卡车会开走<br>🏙️ Spend your coins on your own city! 用金币建你的城市<br>'+(L>=2?"🧩 New orders: 300 + 40 + 7, and numbers in words! 新订单：展开式和英文数字<br>":"")+(L>=3?"⚙️ New orders: 10 more than 256! 新订单：比 256 多 10<br>":"")+(L>=4?"🔁 New: add and subtract on the mat! Trade 10 ones for a ten, break a ten into 10 ones. 新：在垫子上做加减法，满十换一个十，不够就拆一个十！<br>":"")+'</div>'+
-      '<p>🪙 Coins: '+S.coins+'</p>'+levelPick()+'<div class="btns"><button type="button" class="go light" id="cityBtn">🏙️ My city</button><button type="button" class="go" id="openBtn">Open! 开工 ▶</button></div>');
+    $("dayN").textContent=Lg("· Level "+L,"· 第 "+L+" 关"); drawSkyline(); $("bays").innerHTML="";
+    over('<h2>🏗️ '+Lg('Block City · Level <span id="lvN">'+L+'</span>','积木城 · 第 <span id="lvN">'+L+'</span> 关')+'</h2><p>'+Lg('Place Value Practice','百位、十位、个位')+'</p>'+GL.pick()+'<p>'+Lg('Goal: <b><span id="lvGoal">'+goalFor(L)+'</span> trucks</b> in 2½ minutes','目标：2 分半钟装好 <b><span id="lvGoal">'+goalFor(L)+'</span> 辆卡车</b>')+'</p>'+
+      '<div style="text-align:left;font-weight:800;font-size:.9rem;line-height:1.5;margin-top:6px">'+Lg('🚚 Tap a truck to load it.<br>🧱 Build its number with 100s, 10s and 1s.<br>⏳ Be quick: trucks drive off!<br>🏙️ Spend your coins on your own city!<br>','🚚 点卡车来装货。<br>🧱 用百、十、一搭出它的数。<br>⏳ 要快：卡车会开走！<br>🏙️ 用金币建你自己的城市！<br>')+(L>=2?Lg("🧩 New orders: 300 + 40 + 7, and numbers in words!<br>","🧩 新订单：300 + 40 + 7 这样的展开式，还有用汉字写的数！<br>"):"")+(L>=3?Lg("⚙️ New orders: 10 more than 256!<br>","⚙️ 新订单：比 256 多 10！<br>"):"")+(L>=4?Lg("🔁 New: add and subtract on the mat! Trade 10 ones for a ten, break a ten into 10 ones.<br>","🔁 新：在垫子上做加减法！满十换一个十，不够就拆一个十！<br>"):"")+'</div>'+
+      '<p>🪙 '+Lg('Coins','金币')+': '+S.coins+'</p>'+levelPick()+'<div class="btns"><button type="button" class="go light" id="cityBtn">🏙️ '+Lg('My city','我的城市')+'</button><button type="button" class="go" id="openBtn">'+Lg('Open! ▶','开工 ▶')+'</button></div>');
     wirePick(); $("cityBtn").onclick=cityScreen; $("openBtn").onclick=function(){ closeOver(); startDay(); };
   }
-  $("helpBtn").onclick=function(){ if(D) D.paused=true; over('<h2>❓ How to play 怎么玩</h2><div style="text-align:left;font-weight:800;line-height:1.6">🚚 Tap a truck. 点卡车<br>🧱 Tap 100, 10 and 1 to build its number on the mat (tap a block on the mat to take it back). 点积木搭出卡车上的数（点垫子上的积木可以拿回）<br>✅ Press <b>Load it!</b> 按 Load it!<br>⏳ The bar under a truck is its patience. 卡车下面的条是耐心<br>🏙️ Coins build your city. 金币用来建城市</div><div class="btns"><button type="button" class="go" id="okH">Got it! 明白了</button></div>'); $("okH").onclick=function(){ closeOver(); if(D) D.paused=false; else intro(); }; };
+  $("helpBtn").onclick=function(){ if(D) D.paused=true; over('<h2>'+Lg('❓ How to play','❓ 怎么玩')+'</h2><div style="text-align:left;font-weight:800;line-height:1.6">'+Lg('🚚 Tap a truck.<br>🧱 Tap 100, 10 and 1 to build its number on the mat (tap a block on the mat to take it back).<br>✅ Press <b>Load it!</b><br>⏳ The bar under a truck is its patience.<br>🏙️ Coins build your city.','🚚 点一辆卡车。<br>🧱 点 100、10、1，在垫子上搭出卡车上的数（点垫子上的积木可以拿回来）。<br>✅ 按<b>“装车！”</b><br>⏳ 卡车下面的条是它的耐心。<br>🏙️ 金币用来建城市。')+'</div><div class="btns"><button type="button" class="go" id="okH">'+Lg('Got it!','明白了')+'</button></div>'); $("okH").onclick=function(){ closeOver(); if(D) D.paused=false; else intro(); }; };
   var cv=$("fx"), cx=cv.getContext("2d"), parts=[], an=0;
   function confetti(){ cv.width=innerWidth; cv.height=innerHeight; for(var i=0;i<36;i++) parts.push({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.3,vx:(Math.random()-.5)*8,vy:-Math.random()*8-2,l:50,c:["#f5b301","#5fb7d4","#7cc47f","#e8916d","#a493d6"][i%5]}); if(!an) an=requestAnimationFrame(fx); }
   function fx(){ cx.clearRect(0,0,cv.width,cv.height); parts=parts.filter(function(p){ p.x+=p.vx; p.y+=p.vy; p.vy+=.35; p.l--; cx.fillStyle=p.c; cx.fillRect(p.x,p.y,7,7); return p.l>0; }); an=parts.length?requestAnimationFrame(fx):0; if(!an) cx.clearRect(0,0,cv.width,cv.height); }
