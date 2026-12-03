@@ -1085,12 +1085,17 @@ var SHELF_GAMES={'Math|Grade 2':[
   art:'<div style="font-size:64px;line-height:1">🧪</div><div style="font-size:30px;letter-spacing:4px">⚖️🔮🧙</div>',q:'5 L · 2 kg',bg:'linear-gradient(180deg,#6a4fc4,#b38cf0)'},
  {id:'shapes',e:'🔷',file:'math-game/shapes.html',name:'Quadrilaterals Practice',title:'Quadrilaterals Practice',sub:'Sort the shapes and solve shape riddles! 四边形',
   art:'<div style="font-size:64px;line-height:1">🔷</div><div style="font-size:30px;letter-spacing:4px">🟦🔶🟨🪁</div>',q:'4 sides?',bg:'linear-gradient(180deg,#3f8fd8,#7cc0f0)'}
+ ],
+ 'Math|Grade 4':[
+ {id:'factors',e:'🏰',file:'math-game/factors.html',name:'Factors & Multiples Practice',title:'Factors & Multiples Practice',sub:'Cookie trays, frog hops, prime or composite, balloons and bunnies: build the castle! 因数和倍数：因数城堡',
+  art:'<div style="font-size:64px;line-height:1">🏰</div><div style="font-size:30px;letter-spacing:4px">🍪🐸🎈🐰</div>',q:'24 = 4 × 6',bg:'linear-gradient(180deg,#d8f3f1,#9fdcd6)'}
 ]};
 // the unit of the year each game practises ('R' the review); on a shelf whose games have one, they are in unit order with the review last
 var GAME_UNIT={'critter-catch':1,'hungry-monsters':2,'shape-ninja':3,'bunny-run':4,'number-arcade':5,'block-town':6,'toy-lab':7,'obstacle-course':'R',
  'duck-pond':1,'story':2,'ten-frame':3,'eggs':4,'beads':5,'rescue':6,'shapes1':7,'island':'R',
  'ten-pop':1,'data':1,'add-subtract':2,'length':3,'number-line':4,'place-value':[5,7],'shop-day':6,'clock':6,'shapes2':6,'equal-groups':8,
- 'times-tables':1,'graphs':1,'pets':2,'numbers':3,'division':4,'fractions':5,'cookies':6,'measure':6,'shapes':7};
+ 'times-tables':1,'graphs':1,'pets':2,'numbers':3,'division':4,'fractions':5,'cookies':6,'measure':6,'shapes':7,
+ 'factors':1};
 // (a game over two units, such as Block City's place value then adding within 1000, is listed with both and placed at the first)
 function unitKey(x){var u=GAME_UNIT[x.id];return u==='R'?99:(u&&u.length?u[0]:(u||50));}
 function shelfGames(sj,g){var a=(SHELF_GAMES[sj+'|'+g]||[]).map(function(x,i){return [x,i];});

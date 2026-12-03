@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Factor Castle</title>
+<meta name="theme-color" content="#3FA9A3">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Factor Castle: a different game each round. Put cookies in equal rows to find factor pairs, help a frog hop on multiples, sort prime and composite numbers, pop balloons that multiply to the number, and find where two bunnies first land on the same square. Each round won builds the castle. Grade 4 factors and multiples.">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.lbl{position:absolute;z-index:3;left:0;right:0;text-align:center;font:700 1.15rem Fredoka,sans-serif;color:#2b2a3f;pointer-events:none}
+.lbl b{color:#c0502f}
+/* the castle being built (top right) */
+.castle{position:absolute;right:6px;top:6px;z-index:7;width:78px;height:66px;background:rgba(255,255,255,.75);border-radius:14px;padding:3px;box-shadow:0 3px 0 rgba(0,0,0,.1);pointer-events:none}
+.castle svg{width:100%;height:100%;display:block}
+.castle.grow{animation:cgrow .7s}@keyframes cgrow{40%{transform:scale(1.25)}}
+.brick{position:absolute;z-index:9;font-size:1.6rem;pointer-events:none;transition:left .8s ease-in,top .8s ease-in,transform .8s ease-in}
+.goldf{z-index:5;border-radius:22px;box-shadow:inset 0 0 0 6px #f5b301,inset 0 0 22px 8px rgba(255,216,74,.7);animation:gpulse 1.6s infinite alternate}
+@keyframes gpulse{to{box-shadow:inset 0 0 0 6px #ffd84a,inset 0 0 30px 12px rgba(255,216,74,.9)}}
+.goldtag{display:block;font:700 .95rem Fredoka,sans-serif;color:#a06a00;margin-bottom:2px}
+/* cookies in rows */
+.tray{position:absolute;z-index:2;background:#c98b5e;border-radius:14px;box-shadow:inset 0 0 0 5px #a86c43,0 4px 0 rgba(0,0,0,.15)}
+.ck{position:absolute;z-index:4;border-radius:50%;
+  background:radial-gradient(circle at 30% 35%,#5a3416 0 7%,transparent 8%),radial-gradient(circle at 62% 30%,#5a3416 0 6%,transparent 7%),radial-gradient(circle at 48% 62%,#5a3416 0 7%,transparent 8%),radial-gradient(circle at 72% 66%,#5a3416 0 5%,transparent 6%),radial-gradient(circle at 40% 40%,#f2c98a,#d99a4e);
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.18);transition:left .3s ease,top .3s ease,width .3s,height .3s}
+.ck.short{box-shadow:0 0 0 3px #ff6b5a}
+.album{position:absolute;z-index:3;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.album b{background:#fff;border-radius:12px;padding:3px 10px;font:700 1.1rem Fredoka,sans-serif;color:#c0502f;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.album b.new{animation:pop .5s}@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.3)}}
+.album i{width:60px;height:28px;border-radius:12px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 3px #fff;display:block}
+/* number pads (frog and bunnies) */
+.pad{position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;border-radius:50%;font:700 var(--f) Fredoka,sans-serif;color:#24543a;cursor:pointer;touch-action:manipulation;
+  background:radial-gradient(circle at 50% 45%,#8fd98a,#4fae5c);box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.pad.on{background:radial-gradient(circle at 50% 45%,#ffe680,#f5b301);color:#5a3b00}
+.pad.no{animation:kno .4s;background:#ffb3a8}@keyframes kno{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.sq{position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;border-radius:10px;font:700 var(--f) Fredoka,sans-serif;color:#3b3550;cursor:pointer;touch-action:manipulation;background:#fffaf0;box-shadow:0 3px 0 rgba(0,0,0,.14)}
+.sq.a{background:#ffc9de}.sq.b{background:#bfe0ff}.sq.ab{background:linear-gradient(135deg,#ffc9de 50%,#bfe0ff 50%)}
+.sq.no{animation:kno .4s}.sq.win{box-shadow:0 0 0 4px #f5b301,0 3px 0 rgba(0,0,0,.14)}
+.mover{position:absolute;z-index:5;transform:translate(-50%,-70%);pointer-events:none;line-height:1;transition:left .35s ease-out,top .35s ease-out}
+.mover.jump{animation:jump .35s}@keyframes jump{50%{margin-top:-18px}}
+.fly{position:absolute;z-index:4;transform:translate(-50%,-80%);pointer-events:none;line-height:1;animation:buzz .5s infinite alternate}@keyframes buzz{to{margin-left:4px;margin-top:-3px}}
+/* prime or composite */
+.card{position:absolute;z-index:6;width:var(--w);height:var(--w);margin:calc(var(--w) / -2) 0 0 calc(var(--w) / -2);border-radius:20px;background:#fff;display:flex;align-items:center;justify-content:center;
+  font:700 calc(var(--w) * .5) Fredoka,sans-serif;color:#3b3550;box-shadow:0 6px 0 rgba(0,0,0,.16);cursor:grab;touch-action:none}
+.card.back{transition:left .3s,top .3s}.card.drag{cursor:grabbing;transform:scale(1.08)}
+.card.no{animation:kno .4s}
+.basket{position:absolute;z-index:3;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:8px 6px;text-align:center;cursor:pointer;touch-action:manipulation;font-weight:900;color:#3b3550;box-shadow:0 5px 0 rgba(0,0,0,.14)}
+.basket b{font:700 1.35rem Fredoka,sans-serif}.basket small{font-size:.8rem;font-weight:800;opacity:.85}
+.basket.p{background:#ffe7a8}.basket.c{background:#cde8ff}.basket.hot{box-shadow:0 0 0 5px #f5b301,0 5px 0 rgba(0,0,0,.14)}
+.basket .in{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin-bottom:4px;min-height:24px}
+.basket .in span{background:#fff;border-radius:8px;padding:0 6px;font:700 1rem Fredoka,sans-serif}
+.meter{position:absolute;z-index:3;display:flex;gap:6px}.meter i{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 3px #fff;display:block}.meter i.on{background:#ffd84a;box-shadow:inset 0 0 0 3px #e0a800}
+/* balloons */
+.bl{position:absolute;z-index:3;display:flex;align-items:center;justify-content:center;font:700 var(--f) Fredoka,sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25);cursor:pointer;touch-action:manipulation;
+  border-radius:50% 50% 48% 48% / 55% 55% 45% 45%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.75) 0 10%,rgba(255,255,255,0) 12%),radial-gradient(circle at 50% 60%,var(--c),var(--d));
+  box-shadow:inset 0 -4px 0 rgba(0,0,0,.15);animation:bob 2.4s ease-in-out infinite alternate}
+.bl::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:40%;background:rgba(80,80,80,.5)}
+@keyframes bob{to{transform:translateY(-7px)}}
+.bl.sel{box-shadow:0 0 0 5px #fff,0 0 0 9px #ffd84a}
+.bl.no{animation:kno .4s}
+.bl.boom{animation:boom .35s ease-out forwards;pointer-events:none}@keyframes boom{50%{transform:scale(1.35)}to{transform:scale(.2);opacity:0}}
+.tag{position:absolute;z-index:8;transform:translate(-50%,-50%);font:700 1.5rem Fredoka,sans-serif;color:#fff;background:#3FA9A3;border-radius:14px;padding:2px 12px;pointer-events:none;animation:ptag 1.2s forwards;white-space:nowrap}
+@keyframes ptag{0%{transform:translate(-50%,-50%) scale(.5)}25%{transform:translate(-50%,-50%) scale(1.15)}80%{opacity:1}to{transform:translate(-50%,-140%);opacity:0}}
+.hand{position:absolute;font-size:2.3rem;z-index:11;pointer-events:none;animation:tap 1s ease-in-out infinite}@keyframes tap{50%{transform:translateY(10px)}}
+.wrap .stage{height:max(400px,calc(100vh - 350px))}
+.endcastle{width:170px;height:140px;margin:4px auto 0}.endcastle svg{width:100%;height:100%}
+</style>
+</head><body>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261222a"></script><script src="g1kit.js?v=20261218a"></script>
+<script>
+(function(){
+  "use strict";
+  // Factor Castle (Grade 4, Unit 1: factors and multiples). 6 rounds a level, 5 right opens the next. A different game each round,
+  // never the same twice in a row; the kinds the child gets wrong more often come up more often (no hints are given).
+  //   trays    put N cookies in equal rows (➖ ➕ rows); every new rectangle is a factor pair, find them all
+  //   hop      the frog hops k at a time: tap every pad it lands on, up to the fly (multiples of k)
+  //   sort     drag (or tap) each number to Prime (only one rectangle: 1 × n) or Composite (more than one)
+  //   balloons tap two balloons that multiply to the number
+  //   bunnies  one bunny hops a at a time, one b at a time: tap the first square where both land (a common multiple)
+  //   level 1 trays, hop · level 2 trays, balloons, hop · level 3 sort, trays, balloons · level 4 bunnies, hop, sort · level 5 everything
+  // Round 4 of a level is the golden round: harder numbers, double coins. Each round won adds to this level's part of the castle;
+  // five levels build the whole castle. One language at a time; the children read (the speaker button reads it aloud).
+  var $=function(id){ return document.getElementById(id); };
+  var Q=null, W=0, H=0, G={}, last="", drag=null;
+  var BAL=[["#ff7a9c","#d9407a"],["#ffb347","#e07b1e"],["#6cc6ff","#2f86c4"],["#7cd67c","#3f9b4f"],["#b28cff","#7a4fd0"],["#4ad9c8","#1f9e8e"],["#ff8f6b","#d9502a"],["#9aa8ff","#5966d6"]];
+  var K=G1Kit({
+    id:"factors", store:"factorCastle.v1", title:["🏰 Factor Castle","🏰 因数城堡"], name:"Factor Castle", nameZh:"因数城堡", sub:["Factors &amp; Multiples","因数和倍数"], lang:true, read:"button",
+    score:["Games","局"], goal:6, need:5, pause:2600,
+    colors:{bg:"#eefaf9",line:"#c4e8e5",accent:"#2f8f89",stage:"linear-gradient(180deg,#d8f3f1,#b9e6e2)"},
+    how:['<div>🍪 Put the cookies in equal rows. Every new rectangle is a factor pair!</div><div>🐸 The frog hops the same number each time. Tap every pad it lands on.</div><div>🔢 Prime or composite? Drag each number to its basket.</div><div>🎈 Pop two balloons that multiply to the number.</div><div>🐰 Two bunnies hop. Where do they first land on the same square?</div><div>🏰 Every round you win builds the castle!</div>',
+         '<div>🍪 把饼干排成每行一样多。每排出一种新的长方形，就找到一对因数！</div><div>🐸 青蛙每次跳一样远。点出它落脚的每一片荷叶。</div><div>🔢 质数还是合数？把每个数拖进它的篮子。</div><div>🎈 点两个乘起来等于这个数的气球。</div><div>🐰 两只兔子在跳格子。它们第一次落在同一格是哪一格？</div><div>🏰 每赢一局，城堡就多建一点！</div>'],
+    shop:[{id:"flag",e:"🚩",p:5,x:"4%",y:"90%"},{id:"tree",e:"🌳",p:8,x:"88%",y:"90%"},{id:"horse",e:"🐴",p:12,x:"16%",y:"90%"},{id:"crown",e:"👑",p:16,x:"76%",y:"90%"},{id:"dragon",e:"🐉",p:22,x:"30%",y:"91%"},{id:"knight",e:"🛡️",p:28,x:"62%",y:"91%"},{id:"gem",e:"💎",p:36,x:"46%",y:"91%"},{id:"unicorn",e:"🦄",p:45,x:"94%",y:"80%"}],
+    shopName:["Castle shop","城堡商店"], welcome:["🏰 Welcome to Factor Castle!","🏰 欢迎来到因数城堡！"], hello:["Let's build a castle!","一起建城堡吧！"],
+    round:round, resize:function(){ if(Q&&!Q.anim) draw(); }
+  });
+  var S=K.S; if(!S.weak) S.weak={};
+  function zh(){ return K.lang()==="zh"; }
+  function T(en,cn){ return zh()?cn:en; }
+  function strip(h){ return String(h).replace(/<[^>]*>/g,""); }
+  // the task bar: [English html, Chinese html]; the speaker button reads it
+  function task(pr,wait){ if(Q&&Q.gold&&!Q.over) pr=['<span class="goldtag">⭐ Golden round · double coins!</span>'+pr[0],'<span class="goldtag">⭐ 金色挑战 · 金币翻倍！</span>'+pr[1]];
+    K.task(pr,strip(pr[0]),strip(pr[1]),wait); }
+  function tell(pr){ K.say(pr); }
+  function factors(n){ var o=[]; for(var i=1;i<=n;i++) if(n%i===0) o.push(i); return o; }
+  function isPrime(n){ return n>1&&factors(n).length===2; }
+  function pairsOf(n){ var o=[]; for(var i=1;i*i<=n;i++) if(n%i===0) o.push([i,n/i]); return o; }
+  function gcd(a,b){ return b?gcd(b,a%b):a; }
+  function lcm(a,b){ return a/gcd(a,b)*b; }
+  function pick(a){ return a[K.rnd(a.length)]; }
+
+  // ---------- the castle: level p builds part p (1 wall and gate, 2 left tower, 3 right tower, 4 keep, 5 roofs and flags) ----------
+  function castleSvg(prog){
+    // prog[p] from 0 to 1: how much of part p is built (it rises from the ground up)
+    var parts=[
+      '<rect x="14" y="52" width="72" height="26" fill="#c9b79a" stroke="#6b5a45" stroke-width="2"/><path d="M42 78V64a8 8 0 0 1 16 0V78Z" fill="#6b4a2b"/><path d="M14 52h8v-5h8v5h8v-5h8v5h8v-5h8v5h8v-5h8v5h6" fill="#c9b79a" stroke="#6b5a45" stroke-width="2"/>',
+      '<rect x="6" y="30" width="18" height="48" fill="#d8c6a6" stroke="#6b5a45" stroke-width="2"/><rect x="12" y="40" width="6" height="9" rx="3" fill="#4a3b6b"/>',
+      '<rect x="76" y="30" width="18" height="48" fill="#d8c6a6" stroke="#6b5a45" stroke-width="2"/><rect x="82" y="40" width="6" height="9" rx="3" fill="#4a3b6b"/>',
+      '<rect x="36" y="22" width="28" height="30" fill="#e6d6b8" stroke="#6b5a45" stroke-width="2"/><rect x="46" y="30" width="8" height="11" rx="4" fill="#4a3b6b"/>',
+      '<path d="M4 30L15 12L26 30Z" fill="#d6453a" stroke="#8a2a22" stroke-width="2"/><path d="M74 30L85 12L96 30Z" fill="#d6453a" stroke="#8a2a22" stroke-width="2"/><path d="M34 22L50 4L66 22Z" fill="#3f6fd6" stroke="#2a4a8a" stroke-width="2"/><path d="M50 4V-6" stroke="#6b5a45" stroke-width="2"/><path d="M50 -6l10 3-10 3Z" fill="#f5b301"/>'];
+    var tops=[44,28,28,20,-8], h='<svg viewBox="0 -8 100 88" aria-hidden="true"><defs>';
+    for(var p=1;p<=5;p++){ var f=prog[p]||0; if(f>0&&f<1){ var y=78-(78-tops[p-1])*f; h+='<clipPath id="cp'+p+'"><rect x="0" y="'+y+'" width="100" height="'+(80-y+8)+'"/></clipPath>'; } }
+    h+='</defs><path d="M0 78H100" stroke="#5aa35a" stroke-width="3"/>';
+    for(p=1;p<=5;p++){ f=prog[p]||0; if(f<=0) continue; h+=f<1?'<g clip-path="url(#cp'+p+')">'+parts[p-1]+'</g>':parts[p-1]; }
+    return h+'</svg>';
+  }
+  // (the parts before the level being played count as built: in the test preview any level can be opened first)
+  // curL: the level whose rounds are being played (K.L moves on to the next level as soon as one is won)
+  var curL=0;
+  function progress(){ var L=curL||K.L, o={}; for(var p=1;p<=5;p++) o[p]=p<Math.max(S.day,L)?1:0; if(curL&&curL<=5&&curL>=S.day&&K.D) o[curL]=Math.min(1,K.D.ok/5); return o; }
+  function drawCastle(grow){ var c=$("castle"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="castle" id="castle"></div>'); c=$("castle"); } c.innerHTML=castleSvg(progress()); if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
+
+  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.wide=W/H>1.15; G.top=Math.max(80,H*.17); }
+
+  // ---------- drawing ----------
+  function draw(){
+    geom(); var h='<div class="bg" style="background:'+Q.bg+'"></div>';
+    if(Q.gold) h+='<div class="bg goldf"></div>';
+    if(Q.k==="trays") h+=drawTrays();
+    if(Q.k==="hop") h+=drawHop();
+    if(Q.k==="sort") h+=drawSort();
+    if(Q.k==="balloons") h+=drawBalloons();
+    if(Q.k==="bunnies") h+=drawBunnies();
+    $("scene").innerHTML=h;
+  }
+
+  // ---------- a round ----------
+  var KINDS={1:["trays","hop"],2:["trays","balloons","hop"],3:["sort","trays","balloons"],4:["bunnies","hop","sort"]};
+  function round(){
+    var L=K.L, tut=K.D.tut&&K.D.n===1, games=KINDS[L]||["trays","hop","sort","balloons","bunnies"];
+    // the kinds missed more often come up more often (up to four times as often)
+    var bag=[]; games.forEach(function(g){ if(g===last&&games.length>1) return; var w=1+Math.min(3,S.weak[g]||0); for(var i=0;i<w;i++) bag.push(g); });
+    var g=tut?"trays":pick(bag); if(window.__factorsOnly) g=window.__factorsOnly;
+    curL=L; last=g; Q={k:g,tries:0,gold:K.D.n===4&&!tut,easy:K.easy()};
+    drawCastle(false);
+    if(g==="trays") startTrays(L,tut);
+    else if(g==="hop") startHop(L);
+    else if(g==="sort") startSort(L);
+    else if(g==="balloons") startBalloons(L);
+    else startBunnies(L);
+    drawCastle(false);
+  }
+  function miss(){ Q.tries++; S.weak[Q.k]=(S.weak[Q.k]||0)+1; K.save(); }
+
+  // ---------- trays: equal rows of cookies ----------
+  function startTrays(L,tut){
+    var ns=L===1?[6,8,10,12]:L===2?[12,16,18,20]:L===3?[12,18,20,24,7,11,13]:[16,18,20,24];
+    if(Q.easy) ns=L===1?[6,8]:[8,10,12]; if(Q.gold) ns=[18,20,24];
+    var n=pick(ns); Q.n=n; Q.r=1; Q.found=[]; Q.want=pairsOf(n).length; Q.bg="linear-gradient(180deg,#fff3dc,#ffe0b8)";
+    geom(); draw();
+    task(["Put <b>"+n+"</b> cookies in equal rows. Find every way! ("+Q.want+")","把 <b>"+n+"</b> 块饼干排成每行一样多。找出所有排法！（"+Q.want+" 种）"]);
+    tell(["Change the rows, then save the tray.","改变行数，再点“就这样排”。"]);
+    K.btns('<button type="button" class="big" id="less" aria-label="'+T("One row less","少一行")+'">➖</button><button type="button" class="big" id="more" aria-label="'+T("One row more","多一行")+'">➕</button><button type="button" class="main" id="save">'+T("✔ Save","✔ 就这样排")+'</button>');
+    $("less").onclick=function(){ setRows(Q.r-1); }; $("more").onclick=function(){ setRows(Q.r+1); }; $("save").onclick=saveTray;
+    if(tut) K.later(function(){ hand($("more")); },700);
+  }
+  function setRows(r){ if(K.busy||r<1||r>Q.n) return; var hd=$("hand"); if(hd) hd.remove(); Q.r=r; Q.fresh=false; K.tone([480+r*30],.05); draw(); }
+  function drawTrays(){
+    var n=Q.n, r=Q.r, cols=Math.ceil(n/r), even=n%r===0, h='';
+    var top=G.top+30, albumH=G.wide?44:Math.max(44,Math.ceil(Q.want/3)*38), bot=H-albumH-10;
+    var cs=Math.min((W*.9)/cols,(bot-top-16)/r,58), tw=cs*cols+14, th=cs*r+14, tx=(W-tw)/2, ty=top+Math.max(0,(bot-top-th)/2);
+    h+='<div class="lbl" style="top:'+(G.top+2)+'px">'+(even?T("<b>"+r+"</b> "+(r===1?"row":"rows")+" of <b>"+cols+"</b>","<b>"+r+"</b> 行，每行 <b>"+cols+"</b> 块"):T("<b>"+r+"</b> rows: not equal","<b>"+r+"</b> 行：不一样多"))+'</div>';
+    h+='<div class="tray" style="left:'+tx+'px;top:'+ty+'px;width:'+tw+'px;height:'+th+'px"></div>';
+    for(var i=0;i<n;i++){ var row=Math.floor(i/cols), col=i%cols, sh=!even&&row===r-1;
+      h+='<div class="ck'+(sh?" short":"")+'" style="left:'+(tx+7+col*cs+cs*.08)+'px;top:'+(ty+7+row*cs+cs*.08)+'px;width:'+cs*.84+'px;height:'+cs*.84+'px"></div>'; }
+    h+='<div class="album" style="left:3%;right:3%;top:'+(H-albumH-4)+'px">'+Q.found.map(function(w,i){ return '<b class="'+(i===Q.found.length-1&&Q.fresh?"new":"")+'">'+w[0]+' × '+w[1]+'</b>'; }).join("");
+    for(var e=Q.found.length;e<Q.want;e++) h+='<i></i>';
+    return h+'</div>';
+  }
+  function saveTray(){
+    if(K.busy) return; var n=Q.n, r=Q.r;
+    if(n%r){ miss(); K.tone([200,150],.12,"sawtooth"); tell(["The rows are not equal. Try another number of rows.","每行不一样多，换一个行数试试。"]); return; }
+    var a=Math.min(r,n/r), b=Math.max(r,n/r);
+    if(Q.found.some(function(w){ return w[0]===a&&w[1]===b; })){ K.tone([300,250],.1,"square"); tell([r+" × "+(n/r)+" is the same pair as one you found. Try another way!",r+" × "+(n/r)+" 和找到过的是同一对因数，换一种试试！"]); return; }
+    Q.found.push([a,b]); Q.found.sort(function(x,y){ return x[0]-y[0]; }); Q.fresh=true; draw(); K.tone([660,880],.08);
+    if(Q.found.length>=Q.want){ var fs=factors(n).join(", ");
+      return good([n+" = "+Q.found.map(function(w){ return w[0]+" × "+w[1]; }).join(" = "),""],["The factors of "+n+": "+fs,n+" 的因数："+fs]); }
+    tell(["Yes! "+a+" and "+b+" are a factor pair of "+n+".","对！"+a+" 和 "+b+" 是 "+n+" 的一对因数。"]);
+  }
+
+  // ---------- hop: the frog lands on multiples ----------
+  function startHop(L){
+    var ks=L===1?[2,5,10]:L===2?[2,3,4,5]:L===4?[3,4,6]:[4,6,7,8,9]; if(Q.easy) ks=[2,5,10]; if(Q.gold) ks=[6,7,8,9];
+    var k=pick(ks), m=Math.min(8,Math.floor(50/k)); Q.kk=k; Q.m=m; Q.max=Math.min(50,k*m+K.rnd(k)); Q.at=0; Q.hit=[]; Q.bg="linear-gradient(180deg,#bfe6ff,#8fd0e6)";
+    geom(); draw();
+    task(["The frog hops <b>"+k+"</b> at a time, from 0 to the fly at <b>"+k*m+"</b>. Tap every pad it lands on!","青蛙每次跳 <b>"+k+"</b> 格，从 0 跳到 <b>"+k*m+"</b> 的虫子那里。点出它落脚的每一片荷叶！"]);
+    tell(["Where does it land first?","它第一下落在哪里？"]);
+  }
+  // numbered squares in rows of cols (the frog: rows of 10, like a hundred chart)
+  function gridGeom(M,top,cols){ cols=cols||10; var rows=Math.ceil(M/cols), ps=Math.min(W*.94/cols,(H-top-8)/rows,72), gx=(W-ps*cols)/2; G.cols=cols; G.ps=ps; G.gx=gx; G.gy=top+Math.max(0,(H-top-8-ps*rows)/2)*.4; }
+  function padXY(v){ var i=v-1; return [G.gx+(i%G.cols)*G.ps+G.ps/2, G.gy+Math.floor(i/G.cols)*G.ps+G.ps/2]; }
+  function drawHop(){
+    var top=G.top+44, h=''; gridGeom(Q.max,top);
+    h+='<div class="lbl" style="top:'+(G.top+2)+'px">0 → '+Q.hit.concat(Q.at<Q.kk*Q.m?["?"]:[]).join(" → ")+'</div>';
+    for(var v=1;v<=Q.max;v++){ var p=padXY(v); h+='<div class="pad'+(Q.hit.indexOf(v)>=0?" on":"")+'" data-v="'+v+'" style="left:'+(p[0]-G.ps*.45)+'px;top:'+(p[1]-G.ps*.45)+'px;width:'+G.ps*.9+'px;height:'+G.ps*.9+'px;--f:'+G.ps*.38+'px">'+v+'</div>'; }
+    var fp=padXY(Q.kk*Q.m); if(Q.at<Q.kk*Q.m) h+='<div class="fly" style="left:'+(fp[0]+G.ps*.22)+'px;top:'+(fp[1]-G.ps*.05)+'px;font-size:'+G.ps*.45+'px">🪰</div>';
+    var fr=Q.at?padXY(Q.at):[G.gx+G.ps*.3,G.gy-G.ps*.15]; h+='<div class="mover" id="frog" style="left:'+fr[0]+'px;top:'+fr[1]+'px;font-size:'+G.ps*.75+'px">🐸</div>';
+    return h;
+  }
+  function tapPad(v,el){
+    if(K.busy||Q.done) return; var want=Q.at+Q.kk;
+    if(v===want){ Q.at=v; Q.hit.push(v); K.tone([520+Q.hit.length*40],.06); el.classList.add("on");
+      var p=padXY(v), fr=$("frog"); if(fr){ fr.classList.remove("jump"); void fr.offsetWidth; fr.classList.add("jump"); fr.style.left=p[0]+"px"; fr.style.top=p[1]+"px"; }
+      var lb=document.querySelector("#scene .lbl"); if(lb) lb.textContent="0 → "+Q.hit.concat(Q.at<Q.kk*Q.m?["?"]:[]).join(" → ");
+      if(v===Q.kk*Q.m){ Q.done=true; K.tone([300,500,900],.07); var fl=document.querySelector(".fly"); if(fl) fl.remove();
+        return good([Q.hit.join(", "),""],["These are multiples of "+Q.kk+".","这些都是 "+Q.kk+" 的倍数。"]); }
+      return; }
+    if(Q.hit.indexOf(v)>=0) return;
+    miss(); el.classList.remove("no"); void el.offsetWidth; el.classList.add("no"); K.tone([200,150],.12,"sawtooth");
+    if(Q.tries>=3){ Q.done=true; K.busy=true; var rest=[]; for(var x=Q.at+Q.kk;x<=Q.kk*Q.m;x+=Q.kk) rest.push(x);
+      rest.forEach(function(x,i){ K.later(function(){ Q.at=x; Q.hit.push(x); draw(); K.tone([520],.05); },500*(i+1)); });
+      K.later(function(){ show([Q.hit.join(", "),""]); K.later(function(){ K.done(false); },2400); },500*(rest.length+1)); return; }
+    tell(Q.at?["The frog is on "+Q.at+". It hops "+Q.kk+" more.","青蛙在 "+Q.at+"，它再跳 "+Q.kk+" 格。"]:["The frog starts at 0 and hops "+Q.kk+".","青蛙从 0 出发，跳 "+Q.kk+" 格。"]);
+  }
+
+  // ---------- sort: prime or composite ----------
+  function startSort(L){
+    var lo=2, hi=L===3?30:L===4?40:50; if(Q.easy) hi=20; if(Q.gold){ lo=20; hi=60; }
+    var ps=[], cs=[]; for(var v=lo;v<=hi;v++) (isPrime(v)?ps:cs).push(v);
+    K.shuffle(ps); K.shuffle(cs); Q.cards=K.shuffle(ps.slice(0,2).concat(cs.slice(0,3)));
+    Q.i=0; Q.inP=[]; Q.inC=[]; Q.bg="linear-gradient(180deg,#fdf0ff,#e6dcff)";
+    geom(); draw();
+    task(["Prime or composite? Drag each number to its basket.","质数还是合数？把每个数拖进它的篮子。"]);
+    tell(["Prime: only 1 × the number. Composite: more factor pairs.","质数：只有 1 × 它本身。合数：还有别的因数对。"]);
+  }
+  function drawSort(){
+    var h='', bw=Math.min(W*.44,230), bh=Math.min(H*.34,190), by=H-bh-10; G.bk=[[W*.27-bw/2,by,bw,bh],[W*.73-bw/2,by,bw,bh]];
+    if(!G.wide) G.bk=[[W*.03,by,W*.45,bh],[W*.52,by,W*.45,bh]];
+    var labs=[["p",T("Prime","质数"),T("only 1 × the number","只有 1 × 它本身"),Q.inP],["c",T("Composite","合数"),T("more factor pairs","还有别的因数对"),Q.inC]];
+    labs.forEach(function(b,i){ var r=G.bk[i]; h+='<div class="basket '+b[0]+'" data-b="'+b[0]+'" style="left:'+r[0]+'px;top:'+r[1]+'px;width:'+r[2]+'px;height:'+r[3]+'px"><div class="in">'+b[3].map(function(v){ return '<span>'+v+'</span>'; }).join("")+'</div><b>'+b[1]+'</b><small>'+b[2]+'</small></div>'; });
+    var cw=Math.min(110,(by-G.top-20)*.8,W*.3); G.cw=cw; G.home=[W/2,G.top+(by-G.top)/2+6];
+    h+='<div class="meter" style="left:'+(W/2-Q.cards.length*15)+'px;top:'+(G.top-2)+'px">'; for(var m=0;m<Q.cards.length;m++) h+='<i class="'+(m<Q.i?"on":"")+'"></i>'; h+='</div>';
+    if(Q.i<Q.cards.length) h+='<div class="card back" id="card" style="--w:'+cw+'px;left:'+G.home[0]+'px;top:'+G.home[1]+'px">'+Q.cards[Q.i]+'</div>';
+    return h;
+  }
+  function drop(which){
+    if(K.busy||Q.i>=Q.cards.length||Q.lock) return; var v=Q.cards[Q.i], p=isPrime(v), ok=(which==="p")===p;
+    var fp=pairsOf(v).filter(function(x){ return x[0]>1; })[0];
+    if(!ok){ miss(); K.tone([200,150],.12,"sawtooth"); var c=$("card"); if(c){ c.classList.remove("no"); void c.offsetWidth; c.classList.add("no"); c.style.left=G.home[0]+"px"; c.style.top=G.home[1]+"px"; }
+      tell(p?[v+" is only 1 × "+v+". It is prime.",v+" 只能写成 1 × "+v+"，它是质数。"]:[v+" = "+fp[0]+" × "+fp[1]+". It has more factor pairs, so it is composite.",v+" = "+fp[0]+" × "+fp[1]+"，还有别的因数对，所以是合数。"]);
+      // the number goes into the right basket after the child has read why
+      Q.lock=true; K.later(function(){ Q.lock=false; place(p); },1600); return; }
+    K.tone([660,880],.07);
+    tell(p?["Yes! "+v+" is prime: only 1 × "+v+".","对！"+v+" 是质数：只有 1 × "+v+"。"]:["Yes! "+v+" = "+fp[0]+" × "+fp[1]+", so it is composite.","对！"+v+" = "+fp[0]+" × "+fp[1]+"，所以是合数。"]);
+    place(p);
+  }
+  function place(p){ var v=Q.cards[Q.i]; (p?Q.inP:Q.inC).push(v); Q.i++; draw();
+    if(Q.i>=Q.cards.length) good([T("Prime: ","质数：")+(Q.inP.join(", ")||"—")+" · "+T("Composite: ","合数：")+(Q.inC.join(", ")||"—"),""],["Every number is sorted!","全部分好啦！"]); }
+
+  // ---------- balloons: two that multiply to the number ----------
+  function startBalloons(L){
+    var ts=L===2?[12,16,18,20,24]:L===3?[18,20,24,30,36]:[24,30,36,40,48]; if(Q.easy) ts=[12,16,18]; if(Q.gold) ts=[36,40,48,60];
+    var t=pick(ts); Q.t=t; var ps=pairsOf(t).filter(function(p){ return p[0]!==p[1]; }); K.shuffle(ps);
+    Q.need=Math.min(Q.easy?2:3,ps.length); var vals=[]; ps.slice(0,Q.need+(ps.length>Q.need?1:0)).forEach(function(p){ vals.push(p[0],p[1]); });
+    var cols=G.wide?6:4, total=G.wide?12:12, tries=0; while(vals.length<total&&tries<200){ tries++; var d=2+K.rnd(Math.min(t,15)); if(t%d&&vals.indexOf(d)<0) vals.push(d); }
+    Q.bal=K.shuffle(vals).map(function(v,i){ return {v:v,c:BAL[i%BAL.length],gone:false}; }); Q.cols=cols; Q.made=0; Q.sel=-1; Q.got=[]; Q.bg="linear-gradient(180deg,#9fd8ff,#d9f1ff)";
+    geom(); draw();
+    task(["Pop two balloons that multiply to <b>"+t+"</b>. Find "+Q.need+" pairs!","点两个乘起来等于 <b>"+t+"</b> 的气球。找出 "+Q.need+" 对！"]);
+    tell(["Which two make "+t+"?","哪两个乘起来是 "+t+"？"]);
+  }
+  function drawBalloons(){
+    var h='', cols=Q.cols, rows=Math.ceil(Q.bal.length/cols), top=G.top+44, cw=Math.min(W*.94/cols,(H-top-10)/rows), gx=(W-cw*cols)/2; G.bw=cw; G.bgx=gx; G.bgy=top;
+    h+='<div class="meter" style="left:'+(W/2-Q.need*15)+'px;top:'+(G.top+4)+'px">'; for(var m=0;m<Q.need;m++) h+='<i class="'+(m<Q.made?"on":"")+'"></i>'; h+='</div>';
+    if(Q.got.length) h+='<div class="lbl" style="top:'+(G.top-30)+'px;font-size:1rem">'+Q.got.join(" · ")+'</div>';
+    Q.bal.forEach(function(b,i){ if(b.gone) return; var c=i%cols, r=Math.floor(i/cols), w=cw*.72, hh=cw*.82*.95;
+      h+='<div class="bl'+(Q.sel===i?" sel":"")+'" data-i="'+i+'" style="left:'+(gx+c*cw+(cw-w)/2)+'px;top:'+(top+r*cw*.98+4)+'px;width:'+w+'px;height:'+Math.min(hh,cw*.8)+'px;--f:'+w*.42+'px;--c:'+b.c[0]+';--d:'+b.c[1]+';animation-delay:-'+(i*.37%2.4)+'s">'+b.v+'</div>'; });
+    return h;
+  }
+  function tapBalloon(i,el){
+    if(K.busy||Q.anim) return; var b=Q.bal[i]; if(b.gone) return;
+    if(Q.sel<0){ Q.sel=i; el.classList.add("sel"); K.tone([700],.04); return; }
+    if(Q.sel===i){ Q.sel=-1; el.classList.remove("sel"); return; }
+    var a=Q.bal[Q.sel], s=Q.sel; Q.sel=-1;
+    if(a.v*b.v!==Q.t){ miss(); K.tone([200,150],.12,"sawtooth"); [document.querySelector('.bl[data-i="'+s+'"]'),el].forEach(function(x){ if(x){ x.classList.remove("sel","no"); void x.offsetWidth; x.classList.add("no"); } });
+      tell([a.v+" × "+b.v+" = "+a.v*b.v+", not "+Q.t+".",a.v+" × "+b.v+" = "+a.v*b.v+"，不是 "+Q.t+"。"]); return; }
+    var e1=document.querySelector('.bl[data-i="'+s+'"]'); [e1,el].forEach(function(x){ if(x) x.classList.add("boom"); });
+    var r=el.getBoundingClientRect(), sr=$("stage").getBoundingClientRect(), z=W/sr.width;
+    $("scene").insertAdjacentHTML("beforeend",'<div class="tag" style="left:'+((r.left-sr.left+r.width/2)*z)+'px;top:'+((r.top-sr.top+r.height/2)*z)+'px">'+Math.min(a.v,b.v)+' × '+Math.max(a.v,b.v)+' = '+Q.t+'</div>');
+    K.tone([660,880,1100],.07); Q.made++; Q.got.push(Math.min(a.v,b.v)+" × "+Math.max(a.v,b.v)); Q.got.sort(function(x,y){ return parseInt(x,10)-parseInt(y,10); }); Q.anim=true;
+    tell(["Yes! "+a.v+" × "+b.v+" = "+Q.t+".","对！"+a.v+" × "+b.v+" = "+Q.t+"。"]);
+    K.later(function(){ a.gone=true; b.gone=true; Q.anim=false; draw();
+      if(Q.made>=Q.need) good([Q.got.join(" · "),""],["They are all factor pairs of "+Q.t+".","它们都是 "+Q.t+" 的因数对。"]); },420);
+  }
+
+  // ---------- bunnies: the first square both land on ----------
+  function startBunnies(L){
+    var prs=L===4?[[2,3],[3,4],[2,5],[4,6],[3,6],[2,4]]:[[4,6],[6,8],[4,10],[3,5],[6,9],[4,5]]; if(Q.easy) prs=[[2,3],[2,5],[3,4]]; if(Q.gold) prs=[[6,8],[4,10],[6,9],[8,12]];
+    var p=pick(prs); if(Math.random()<.5) p=[p[1],p[0]]; Q.a=p[0]; Q.b=p[1]; Q.l=lcm(Q.a,Q.b);
+    Q.max=Math.min(50,Math.max(Q.l+Math.max(Q.a,Q.b),Math.min(50,Q.l*2))); Q.pa=0; Q.pb=0; Q.la=[]; Q.lb=[]; Q.bg="linear-gradient(180deg,#e9fbe0,#c8eeb0)";
+    geom(); draw();
+    task(["🐰 hops <b>"+Q.a+"</b> at a time. 🐇 hops <b>"+Q.b+"</b> at a time. Tap the first square where both land!","🐰 每次跳 <b>"+Q.a+"</b> 格，🐇 每次跳 <b>"+Q.b+"</b> 格。点出它们第一次都落脚的那一格！"]);
+    tell(["Make them hop, then tap the square.","让它们跳一跳，再点那一格。"]);
+    K.btns('<button type="button" id="hopA">🐰 +'+Q.a+'</button><button type="button" id="hopB">🐇 +'+Q.b+'</button><span></span>');
+    $("hopA").onclick=function(){ bunnyHop("a"); }; $("hopB").onclick=function(){ bunnyHop("b"); };
+  }
+  function drawBunnies(){
+    var top=G.top+30, h=''; gridGeom(Q.max,top,Q.max<=12?6:Q.max<=24?(G.wide?12:8):10);
+    for(var v=1;v<=Q.max;v++){ var p=padXY(v), ia=Q.la.indexOf(v)>=0, ib=Q.lb.indexOf(v)>=0;
+      h+='<div class="sq'+(ia&&ib?" ab":ia?" a":ib?" b":"")+(Q.win===v?" win":"")+'" data-v="'+v+'" style="left:'+(p[0]-G.ps*.45)+'px;top:'+(p[1]-G.ps*.45)+'px;width:'+G.ps*.9+'px;height:'+G.ps*.9+'px;--f:'+G.ps*.36+'px">'+v+'</div>'; }
+    var s0=[G.gx+G.ps*.25,G.gy-G.ps*.1], pa=Q.pa?padXY(Q.pa):s0, pb=Q.pb?padXY(Q.pb):[s0[0]+G.ps*.5,s0[1]];
+    // the bunnies sit on the top edge of their squares, so the numbers stay readable
+    h+='<div class="mover" id="bunA" style="left:'+(pa[0]-G.ps*.2)+'px;top:'+(pa[1]-G.ps*.3)+'px;font-size:'+G.ps*.6+'px">🐰</div>';
+    h+='<div class="mover" id="bunB" style="left:'+(pb[0]+G.ps*.2)+'px;top:'+(pb[1]-G.ps*.3)+'px;font-size:'+G.ps*.6+'px">🐇</div>';
+    return h;
+  }
+  function bunnyHop(w){
+    if(K.busy||Q.done) return; var step=w==="a"?Q.a:Q.b, at=w==="a"?Q.pa:Q.pb;
+    if(at+step>Q.max){ K.tone([300,250],.1,"square"); tell([w==="a"?"🐰 is at the end of the path.":"🐇 is at the end of the path.",w==="a"?"🐰 已经跳到头啦。":"🐇 已经跳到头啦。"]); return; }
+    at+=step; if(w==="a"){ Q.pa=at; Q.la.push(at); } else { Q.pb=at; Q.lb.push(at); }
+    K.tone([w==="a"?620:520,w==="a"?820:700],.05); draw(); var el=$(w==="a"?"bunA":"bunB"); if(el){ el.classList.add("jump"); }
+  }
+  function tapSquare(v,el){
+    if(K.busy||Q.done) return;
+    if(v===Q.l){ Q.done=true; Q.win=v; while(Q.pa<v){ Q.pa+=Q.a; Q.la.push(Q.pa); } while(Q.pb<v){ Q.pb+=Q.b; Q.lb.push(Q.pb); } draw(); K.tone([523,659,784],.08);
+      return good([v+" = "+Q.a+" × "+(v/Q.a)+" = "+Q.b+" × "+(v/Q.b),""],[v+" is a multiple of both "+Q.a+" and "+Q.b+".",v+" 既是 "+Q.a+" 的倍数，也是 "+Q.b+" 的倍数。"]); }
+    miss(); el.classList.remove("no"); void el.offsetWidth; el.classList.add("no"); K.tone([200,150],.12,"sawtooth");
+    if(Q.tries>=3){ Q.done=true; K.busy=true; Q.win=Q.l; while(Q.pa<Q.l){ Q.pa+=Q.a; Q.la.push(Q.pa); } while(Q.pb<Q.l){ Q.pb+=Q.b; Q.lb.push(Q.pb); } draw();
+      show([Q.l+" = "+Q.a+" × "+(Q.l/Q.a)+" = "+Q.b+" × "+(Q.l/Q.b),""]); K.later(function(){ K.done(false); },2600); return; }
+    var both=v%Q.a===0&&v%Q.b===0;
+    tell(both?["Both land on "+v+". Is it the first one?","两只都会落在 "+v+"。它是第一个吗？"]:v%Q.a===0?["Only 🐰 lands on "+v+".","只有 🐰 会落在 "+v+"。"]:v%Q.b===0?["Only 🐇 lands on "+v+".","只有 🐇 会落在 "+v+"。"]:["Neither bunny lands on "+v+".","两只兔子都不会落在 "+v+"。"]);
+  }
+
+  // ---------- touch: taps, and dragging the number cards ----------
+  function local(e){ var sr=$("stage").getBoundingClientRect(), z=W/sr.width; return [(e.clientX-sr.left)*z,(e.clientY-sr.top)*z]; }
+  function overBasket(x,y){ if(!G.bk) return null; for(var i=0;i<2;i++){ var r=G.bk[i]; if(x>=r[0]&&x<=r[0]+r[2]&&y>=r[1]-20&&y<=r[1]+r[3]) return i?"c":"p"; } return null; }
+  $("stage").addEventListener("pointerdown",function(e){
+    if(!Q||K.busy) return; var t=e.target, c=t.closest?t.closest("[data-v],[data-i],[data-b],.card"):null; if(!c) return;
+    if(Q.k==="hop"&&c.classList.contains("pad")) return tapPad(+c.getAttribute("data-v"),c);
+    if(Q.k==="bunnies"&&c.classList.contains("sq")) return tapSquare(+c.getAttribute("data-v"),c);
+    if(Q.k==="balloons"&&c.classList.contains("bl")) return tapBalloon(+c.getAttribute("data-i"),c);
+    if(Q.k==="sort"){
+      if(c.classList.contains("basket")) return drop(c.getAttribute("data-b"));
+      if(c.id==="card"&&!Q.lock){ e.preventDefault(); var p=local(e); drag={el:c,dx:p[0]-G.home[0],dy:p[1]-G.home[1],moved:false}; c.classList.remove("back"); c.classList.add("drag"); try{ c.setPointerCapture(e.pointerId); }catch(er){} }
+    }
+  });
+  document.addEventListener("pointermove",function(e){ if(!drag) return; var p=local(e), x=p[0]-drag.dx, y=p[1]-drag.dy; drag.moved=true; drag.el.style.left=x+"px"; drag.el.style.top=y+"px";
+    var b=overBasket(x,y); [].forEach.call(document.querySelectorAll(".basket"),function(el){ el.classList.toggle("hot",el.getAttribute("data-b")===b); }); });
+  function endDrag(e){ if(!drag) return; var d=drag; drag=null; var p=local(e), x=p[0]-d.dx, y=p[1]-d.dy, b=overBasket(x,y); d.el.classList.remove("drag"); d.el.classList.add("back");
+    [].forEach.call(document.querySelectorAll(".basket"),function(el){ el.classList.remove("hot"); });
+    if(b) drop(b); else { d.el.style.left=G.home[0]+"px"; d.el.style.top=G.home[1]+"px"; } }
+  document.addEventListener("pointerup",endDrag); document.addEventListener("pointercancel",endDrag);
+
+  // ---------- the round is over ----------
+  function show(eq){ K.hideAll(); K.task('<span class="eqbig">'+eq[0]+'</span>'+(eq[1]?'<span class="cn">'+eq[1]+'</span>':'')); }
+  function good(eq,pr){
+    Q.over=true; K.hideAll(); task(['<span class="eqbig">'+eq[0]+'</span><span class="cn">'+pr[0]+'</span>','<span class="eqbig">'+eq[0]+'</span><span class="cn">'+pr[1]+'</span>']);
+    if(!Q.tries&&S.weak[Q.k]) { S.weak[Q.k]--; }
+    var extra=Q.gold?(Q.tries?1:3):0;
+    K.done(true,Q.tries);
+    if(extra){ S.coins+=extra; K.D.coins+=extra; K.save(); K.hud(); K.later(function(){ K.float("⭐ +"+extra+" 🪙"); },500); }
+    // a brick flies to the castle and that part grows
+    var c=$("castle"); if(c){ var b=document.createElement("div"); b.className="brick"; b.textContent="🧱"; b.style.left=(W/2)+"px"; b.style.top=(H/2)+"px"; $("stage").appendChild(b);
+      K.later(function(){ b.style.left=(W-50)+"px"; b.style.top="20px"; b.style.transform="scale(.5)"; },60);
+      K.later(function(){ b.remove(); drawCastle(true); K.tone([392,523,659],.06); },900); }
+  }
+  function hand(el){ if(!el) return; var r=el.getBoundingClientRect(), sr=$("stage").getBoundingClientRect(), z=W/sr.width, h=document.createElement("div"); h.className="hand"; h.id="hand"; h.textContent="👆";
+    h.style.left=((r.left-sr.left+r.width*.35)*z)+"px"; h.style.top=((r.top-sr.top+r.height*.4)*z)+"px"; h.style.position="absolute";
+    // the + button is below the stage: the hand goes on the stage's bottom edge, pointing down at it
+    if(r.top>sr.bottom){ h.style.top=((sr.height-60)*z)+"px"; h.style.transform="rotate(180deg)"; }
+    $("stage").appendChild(h); }
+  // the castle so far, on the start and end screens
+  var mo=new MutationObserver(function(){ var o=$("over"); if(!o||o.querySelector(".endcastle")) return; var h2=o.querySelector("h2"); if(!h2) return;
+    h2.insertAdjacentHTML("afterend",'<div class="endcastle">'+castleSvg(progress())+'</div>'); });
+  mo.observe($("wrap"),{childList:true});
+  window.__factors={q:function(){ return Q; },K:K};
+  K.start(); drawCastle(false);
+})();
+</script>
+</body></html>
