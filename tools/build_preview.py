@@ -96,6 +96,13 @@ def game_files(html):
                 js += "\nwindow.GAME_VOICE.data=" + json.dumps(clips) + ";"
             return "<script>/* " + rel + " */" + script_safe(js) + "</script>"
         g = re.sub(r'<script src="((?:\.\./)?[^":]+?\.js(?:\?[^"]*)?)"></script>', inline, g)
+        # a game's sound effects (math-game/sfx/*.mp3, the farm clock's animals): put them in as data too
+        if '"sfx/"' in g:
+            sfx = {}
+            for mp3 in sorted(glob.glob(os.path.join(SITE, "math-game", "sfx", "*.mp3"))):
+                with open(mp3, "rb") as fh:
+                    sfx[os.path.basename(mp3)[:-4]] = "data:audio/mpeg;base64," + base64.b64encode(fh.read()).decode()
+            g = g.replace("<head>", "<head><script>window.GAME_SFX=" + json.dumps(sfx) + ";</script>", 1)
         # the preview is for testing: every level of every game can be picked (math-game/levels.js)
         g = g.replace("<head>", "<head><script>window.LEVEL_TEST=1;</script>", 1)
         return with_fonts(g)

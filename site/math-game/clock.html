@@ -96,6 +96,13 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
   function fmt(h,m){ return h+":"+pad(m); }
   var actx=null;
   function tone(fs,len,type){ if(!S.sound) return; try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); fs.forEach(function(f,i){ var t=actx.currentTime+i*len*.7, o=actx.createOscillator(), g=actx.createGain(); o.type=type||"triangle"; o.frequency.value=f; g.gain.setValueAtTime(.13,t); g.gain.exponentialRampToValueAtTime(.001,t+len); o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+len+.02); }); }catch(e){} }
+  // real farm sounds (made with ElevenLabs sound effects, in sfx/): one for each farm job, played when the job happens
+  var BUF={}, WANT=null;
+  function loadSfx(n){ if(BUF[n]!==undefined) return; BUF[n]=null; try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); fetch((window.GAME_SFX&&window.GAME_SFX[n])||"sfx/"+n+".mp3?v=1").then(function(r){ return r.arrayBuffer(); }).then(function(ab){ actx.decodeAudioData(ab,function(b){ BUF[n]=b; if(WANT&&WANT.n===n&&Date.now()-WANT.t<1500){ WANT=null; playBuf(b); } },function(){}); }).catch(function(){}); }catch(e){} }
+  function playBuf(b){ try{ if(actx.state==="suspended") actx.resume(); var s=actx.createBufferSource(), g=actx.createGain(); g.gain.value=.9; s.buffer=b; s.connect(g); g.connect(actx.destination); s.start(); }catch(e){} }
+  function farmSound(n){ if(!S.sound||!n) return; if(BUF[n]) return playBuf(BUF[n]); WANT={n:n,t:Date.now()}; loadSfx(n); }
+  function loadAllSfx(){ document.removeEventListener("pointerdown",loadAllSfx); JOBS.forEach(function(j){ loadSfx(j[7]); }); }
+  document.addEventListener("pointerdown",loadAllSfx);
   $("soundBtn").onclick=function(){ S.sound=!S.sound; $("soundBtn").textContent=S.sound?"🔔":"🔕"; save(); };
   $("soundBtn").textContent=S.sound?"🔔":"🔕";
   try{ if(window.self!==window.top) $("home").style.visibility="hidden"; }catch(e){}
@@ -108,6 +115,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     [8,9,"🚌","The school bus comes","校车来了","Beep beep!","嘀嘀！"],[9,10,"🐑","The sheep go to the meadow","羊去草地","Baa!","咩！"],[10,11,"🍎","Pick the apples","摘苹果","Crunch!","咔嚓！"],
     [12,12,"🥪","Lunch time","吃午饭","Yum!","好吃！"],[13,15,"🚜","The tractor plows the field","拖拉机耕地","Vroom!","突突突！"],[15,16,"🐖","The pigs splash in the mud","小猪玩泥巴","Oink!","哼哼！"],
     [16,17,"🥚","Collect the eggs","捡鸡蛋","Eggs!","鸡蛋！"],[17,18,"🍲","Dinner time","吃晚饭","Yum yum!","真好吃！"],[19,20,"🛁","Bath time","洗澡","Splash!","哗啦！"],[20,21,"🦉","The owl wakes up","猫头鹰醒了","Hoo hoo!","咕咕！"],[21,21,"🌙","Bedtime on the farm","农场睡觉了","Good night!","晚安！"]];
+  ["rooster","cow","chickens","bus","sheep","apple","lunch","tractor","pig","eggs","dinner","bath","owl","night"].forEach(function(n,i){ JOBS[i][7]=n; });
   function skyFor(h24){
     if(h24<5||h24>=21) return {bg:"linear-gradient(180deg,#0f1a3d,#2a3a78)",night:1};
     if(h24<7) return {bg:"linear-gradient(180deg,#ffb38a,#ffe0b0)",night:0};
@@ -237,7 +245,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
   function happen(good){
     busy=true; D.lastH24=Q.h24; D.lastM=Q.m; setSky(Q.h24,Q.m);
     $("dig").textContent=fmt(Q.h,Q.m)+" "+ampm(Q.h24); $("dig").style.display="block";
-    var a=$("actor"); a.className="actor"; void a.offsetWidth; a.className="actor go"; a.innerHTML=Q.job[2]+'<span class="say">'+Lg(Q.job[5],Q.job[6])+'</span>';
+    var a=$("actor"); a.className="actor"; void a.offsetWidth; a.className="actor go"; a.innerHTML=Q.job[2]+'<span class="say">'+Lg(Q.job[5],Q.job[6])+'</span>'; farmSound(Q.job[7]);
     if(good) say([Lg("Right on time!","正好准时！"),Lg("Great clock reading!","认钟高手！"),Lg("The farm is happy!","农场很开心！")][rnd(3)]);
     if(Q.tut){ S.tut=1; save(); }
     hud(); setTimeout(next,2300);
