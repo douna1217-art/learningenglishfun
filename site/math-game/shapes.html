@@ -6,7 +6,7 @@
 <meta name="description" content="Shape Sorter: find the quadrilaterals, name squares, rectangles, rhombuses and trapezoids, count right angles and solve shape riddles. Grade 3 math in English.">
 <link href="/fonts/fonts.css" rel="stylesheet">
 </head><body>
-<script src="../game-progress.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script><script src="engine.js"></script>
+<script src="lang.js?v=20261203a"></script><script src="../game-progress.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script><script src="engine.js?v=20261203a"></script>
 <script>
 (function(){
   "use strict";
@@ -61,6 +61,18 @@
     ["Some rectangles are squares.",1,"A rectangle with 4 equal sides is a square, so some rectangles are squares."],
     ["A pentagon is a quadrilateral.",0,"A pentagon has 5 sides. A quadrilateral has exactly 4."],
     ["A square has 4 equal sides and 4 right angles.",1,"Yes: that is exactly what makes a square."]];
+  var FZH=[["正方形是长方形。","长方形有 4 个直角。正方形也有 4 个直角，所以正方形是特殊的长方形。"],
+    ["每个长方形都是正方形。","正方形要 4 条边一样长。很多长方形是 2 条长边、2 条短边，所以它们不是正方形。"],
+    ["正方形是菱形。","菱形有 4 条相等的边。正方形也有 4 条相等的边，所以正方形是特殊的菱形。"],
+    ["菱形总是有 4 个直角。","菱形的 4 条边相等，可是它的角一般不是直角。只有正方形两样都有。"],
+    ["长方形有 4 个直角。","对：长方形的每个角都是直角。"],
+    ["梯形有 4 个直角。","梯形只有一组边是平行的，它不可能有 4 个直角。"],
+    ["所有四边形都有 4 条边。","“四边形”就是有 4 条边、4 个角的图形。"],
+    ["三角形是四边形。","三角形只有 3 条边，四边形要 4 条边。"],
+    ["菱形有 4 条相等的边。","对：菱形的 4 条边一样长。"],
+    ["有些长方形是正方形。","4 条边都相等的长方形就是正方形，所以有些长方形是正方形。"],
+    ["五边形是四边形。","五边形有 5 条边，四边形正好有 4 条边。"],
+    ["正方形有 4 条相等的边和 4 个直角。","对：这正是正方形的样子。"]];
   function truthQ(){ return Q("truth",{f:rnd(FACTS.length)}); }
   var RIDDLES=[["I have 4 sides. All my sides are the same length. All my corners are right angles.","square"],
     ["I have 4 sides. All my sides are the same length, but I have no right angles.","rhombus"],
@@ -69,6 +81,13 @@
     ["I have 4 sides. My opposite sides go the same way and are the same length, but I have no right angles and my sides are not all equal.","parallelogram"],
     ["I have only 3 sides and 3 corners. I am not a quadrilateral.","triangle"],
     ["I am a quadrilateral that is also a rectangle and also a rhombus.","square"]];
+  var RZH=["我有 4 条边。我的边都一样长。我的角都是直角。","我有 4 条边。我的边都一样长，可是我没有直角。","我有 4 个直角。我有两条长边和两条短边。","我有 4 条边。我只有一组边是平行的。",
+    "我有 4 条边。我的对边平行而且一样长，可是我没有直角，我的边也不都一样长。","我只有 3 条边和 3 个角。我不是四边形。","我是四边形，我既是长方形，也是菱形。"];
+  // shape names stay English inside the game (they are the answers); in Chinese they are shown in Chinese
+  var NZ={square:"正方形",rectangle:"长方形",rhombus:"菱形",parallelogram:"平行四边形",trapezoid:"梯形",quadrilateral:"四边形",triangle:"三角形",pentagon:"五边形",hexagon:"六边形",circle:"圆",shape:"图形"};
+  function nz(n){ return Lg(n,NZ[n]||n); }
+  var DEFZ={square:"4 条相等的边和 4 个直角。",rectangle:"4 个直角。对边相等：2 条长边、2 条短边。",rhombus:"4 条相等的边，但是没有直角。它像一个被推歪的正方形。",
+    parallelogram:"对边相等而且平行，但是没有直角。",trapezoid:"只有一组边是平行的（上边和下边）。",triangle:"3 条边和 3 个角。",quadrilateral:"4 条边和 4 个角。"};
   function riddleQ(){ return Q("riddle",{r:rnd(RIDDLES.length)}); }
   // ---------- hands-on play: sorting into baskets, a pegboard, tapping corners ----------
   var board=null;   // the pegboard of the question on the screen
@@ -77,10 +96,10 @@
   // which basket a shape belongs in: 0 = the left one
   function basketOf(q,id){ return q.kind==="quad" ? (SH[id].sides===4?0:1) : (SH[id].eq?0:1); }
   function sortGame(q,ui){
-    var B=q.kind==="quad"?[["Quadrilateral","四边形 · 4 sides"],["Not a quadrilateral","不是四边形"]]:[["All 4 sides equal","四条边都相等"],["Not all equal","边不都相等"]];
-    ui.task(q.kind==="quad"?"Drag each shape into the right basket. <small>把每个图形拖进正确的篮子</small>":"Are all the sides the same length? Sort the shapes! <small>四条边一样长吗？分一分</small>");
-    var h='<div class="tray">'+q.s.map(function(id,i){ return '<div class="piece" data-i="'+i+'" tabindex="0" role="button" aria-label="'+SH[id].n+'">'+shapeSvg(id,70,COLS[(i+q.c)%6])+'</div>'; }).join("")+'</div><div class="baskets">'+
-      B.map(function(b,i){ return '<div class="basket" data-b="'+i+'"><b>'+b[0]+'</b><small>'+b[1]+'</small><div class="in"></div></div>'; }).join("")+'</div>';
+    var B=q.kind==="quad"?[Lg("Quadrilateral","四边形"),Lg("Not a quadrilateral","不是四边形")]:[Lg("All 4 sides equal","四条边都相等"),Lg("Not all equal","边不都相等")];
+    ui.task(q.kind==="quad"?Lg("Drag each shape into the right basket.","把每个图形拖进正确的篮子。"):Lg("Are all the sides the same length? Sort the shapes!","四条边一样长吗？分一分！"));
+    var h='<div class="tray">'+q.s.map(function(id,i){ return '<div class="piece" data-i="'+i+'" tabindex="0" role="button" aria-label="'+nz(SH[id].n)+'">'+shapeSvg(id,70,COLS[(i+q.c)%6])+'</div>'; }).join("")+'</div><div class="baskets">'+
+      B.map(function(b,i){ return '<div class="basket" data-b="'+i+'"><b>'+b+'</b>'+(q.kind==="quad"&&!i?'<small>'+Lg('4 sides','4 条边')+'</small>':'')+'<div class="in"></div></div>'; }).join("")+'</div>';
     var f=ui.stage(h), left=q.s.length, sel=null;
     function drop(p,b){
       if(ui.locked()) return;
@@ -113,10 +132,10 @@
   function crosses(a,b,c,d){ var d1=cross(sub(b,a),sub(c,a)),d2=cross(sub(b,a),sub(d,a)),d3=cross(sub(d,c),sub(a,c)),d4=cross(sub(d,c),sub(b,c)); return d1*d2<0&&d3*d4<0; }
   // what the band makes: {ok:false, why} when it is not a proper 4-sided shape, else its right angles, equal sides and parallel sides
   function measure(P){
-    for(var i=0;i<4;i++) for(var j=i+1;j<4;j++) if(P[i][0]===P[j][0]&&P[i][1]===P[j][1]) return {ok:false,why:"Two pegs are on the same dot."};
+    for(var i=0;i<4;i++) for(var j=i+1;j<4;j++) if(P[i][0]===P[j][0]&&P[i][1]===P[j][1]) return {ok:false,why:Lg("Two pegs are on the same dot.","有两个钉子在同一个点上。")};
     var v=[0,1,2,3].map(function(i){ return sub(P[(i+1)%4],P[i]); });
-    for(i=0;i<4;i++) if(cross(v[(i+3)%4],v[i])===0) return {ok:false,why:"Three pegs are in a straight line: that makes only 3 sides."};
-    if(crosses(P[0],P[1],P[2],P[3])||crosses(P[1],P[2],P[3],P[0])) return {ok:false,why:"The band crosses itself. Move a peg so it makes one shape."};
+    for(i=0;i<4;i++) if(cross(v[(i+3)%4],v[i])===0) return {ok:false,why:Lg("Three pegs are in a straight line: that makes only 3 sides.","有三个钉子在一条直线上：这样只有 3 条边。")};
+    if(crosses(P[0],P[1],P[2],P[3])||crosses(P[1],P[2],P[3],P[0])) return {ok:false,why:Lg("The band crosses itself. Move a peg so it makes one shape.","橡皮筋交叉了。移动一个钉子，让它围成一个图形。")};
     var len=v.map(function(x){ return dot(x,x); }), rt=[0,1,2,3].filter(function(i){ return dot(v[(i+3)%4],v[i])===0; }),
       par=(cross(v[0],v[2])===0?1:0)+(cross(v[1],v[3])===0?1:0), eq=len[0]===len[1]&&len[1]===len[2]&&len[2]===len[3];
     return {ok:true,rt:rt,eq:eq,par:par,len:len};
@@ -127,8 +146,8 @@
   function fits(m,want){ var n=nameOf(m); if(want==="quadrilateral") return true; if(want==="rectangle") return m.rt.length===4; if(want==="rhombus") return m.eq; if(want==="parallelogram") return m.par===2; return n===want; }
   function buildGame(q,ui){
     var want=SH[q.s].n, c=COLS[q.c||0];
-    ui.task("Build a <b>"+want+"</b> on the pegboard! <small>在钉板上拉出一个"+({square:"正方形",rectangle:"长方形",rhombus:"菱形",trapezoid:"梯形",parallelogram:"平行四边形"}[want]||"四边形")+"</small>");
-    var f=ui.stage('<div class="geo"><svg viewBox="0 0 260 260" id="geoSvg"></svg></div><div class="geoMsg" id="geoMsg">Drag the 4 pegs. 拖动 4 个钉子</div><button type="button" class="go" id="geoGo">Check ✓ <small>检查</small></button>');
+    ui.task(Lg("Build a <b>"+want+"</b> on the pegboard!","在钉板上拉出一个<b>"+NZ[want]+"</b>！"));
+    var f=ui.stage('<div class="geo"><svg viewBox="0 0 260 260" id="geoSvg"></svg></div><div class="geoMsg" id="geoMsg">'+Lg('Drag the 4 pegs.','拖动 4 个钉子。')+'</div><button type="button" class="go" id="geoGo">'+Lg('Check ✓','检查 ✓')+'</button>');
     var svg=f.querySelector("#geoSvg"), pegs=[[1,1],[5,2],[4,5],[2,4]], drag=-1;
     board={pegs:pegs,reveal:function(){ draw(true); }};
     function xy(p){ return [PAD+p[0]*STEP,PAD+p[1]*STEP]; }
@@ -158,9 +177,9 @@
     draw(false);
   }
   function cornerGame(q,ui){
-    ui.task("Tap every <b>right angle</b> (square corner). Then press Done. <small>点出所有直角，再按完成</small>");
+    ui.task(Lg("Tap every <b>right angle</b> (square corner). Then press Done.","点出所有的<b>直角</b>（方方正正的角），再按“完成”。"));
     var s=SH[q.s], c=COLS[q.c||0], k=1.9, on={};
-    var f=ui.stage('<div class="geo"><svg viewBox="-6 -6 240 240" id="cnSvg"></svg></div><button type="button" class="go" id="cnGo">Done ✓ <small>完成</small></button>');
+    var f=ui.stage('<div class="geo"><svg viewBox="-6 -6 240 240" id="cnSvg"></svg></div><button type="button" class="go" id="cnGo">'+Lg('Done ✓','完成 ✓')+'</button>');
     var svg=f.querySelector("#cnSvg");
     function P(i){ return [s.pts[i][0]*k,s.pts[i][1]*k]; }
     board={reveal:function(){ on={}; s.rt.forEach(function(i){ on[i]=1; }); draw(); f.querySelector("#cnGo").disabled=true; }};
@@ -182,12 +201,12 @@
     o.type="sine"; o.frequency.value=fr; g.gain.setValueAtTime(.12,t); g.gain.exponentialRampToValueAtTime(.001,t+len); o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+len+.02); }catch(e){} }
 
   var LEVELS=[
-    {id:"s1",n:"Four Sides?",ic:"4️⃣",gen:quadQ},
-    {id:"s2",n:"Build That Shape",ic:"📌",gen:nameQ},
-    {id:"s3",n:"Right Angles",ic:"📐",gen:rightQ},
-    {id:"s4",n:"Equal Sides",ic:"📏",gen:esortQ},
-    {id:"s5",n:"True or False?",ic:"✅",gen:truthQ},
-    {id:"s6",n:"Shape Riddles",ic:"🕵️",gen:riddleQ}
+    {id:"s1",n:Lg("Four Sides?","四条边吗？"),ic:"4️⃣",gen:quadQ},
+    {id:"s2",n:Lg("Build That Shape","拉出图形"),ic:"📌",gen:nameQ},
+    {id:"s3",n:Lg("Right Angles","直角"),ic:"📐",gen:rightQ},
+    {id:"s4",n:Lg("Equal Sides","相等的边"),ic:"📏",gen:esortQ},
+    {id:"s5",n:Lg("True or False?","对还是错？"),ic:"✅",gen:truthQ},
+    {id:"s6",n:Lg("Shape Riddles","图形谜语"),ic:"🕵️",gen:riddleQ}
   ];
 
   // ---------- answers ----------
@@ -212,20 +231,20 @@
     if(q.kind==="name") return buildGame(q,ui);
     if(q.kind==="right") return cornerGame(q,ui);
     if(q.kind==="equal"){
-      ui.task("Are <b>all 4 sides</b> of this "+SH[q.s].n+" the same length?");
+      ui.task(Lg("Are <b>all 4 sides</b> of this "+SH[q.s].n+" the same length?","这个"+NZ[SH[q.s].n]+"的<b>4 条边</b>都一样长吗？"));
       ui.stage('<div style="margin:6px 0">'+shapeSvg(q.s,170,c)+'</div>');
-      ui.choices([{html:"Yes",val:"yes"},{html:"No",val:"no"}]);
+      ui.choices([{html:Lg("Yes","是"),val:"yes"},{html:Lg("No","不是"),val:"no"}]);
     }else if(q.kind==="truth"){
-      ui.task("True or false?");
-      ui.stage('<div style="text-align:center;font-weight:900;font-size:1.35rem;line-height:1.45;margin:16px 8px">"'+FACTS[q.f][0]+'"</div>');
-      ui.choices([{html:"True ✓",val:"true"},{html:"False ✗",val:"false"}]);
+      ui.task(Lg("True or false?","对还是错？"));
+      ui.stage('<div style="text-align:center;font-weight:900;font-size:1.35rem;line-height:1.45;margin:16px 8px">'+Lg('"'+FACTS[q.f][0]+'"',"“"+FZH[q.f][0]+"”")+'</div>');
+      ui.choices([{html:Lg("True ✓","对 ✓"),val:"true"},{html:Lg("False ✗","错 ✗"),val:"false"}]);
     }else{
-      ui.task("Shape riddle: <b>What am I?</b>");
-      ui.stage('<div style="text-align:center;font-weight:900;font-size:1.2rem;line-height:1.5;margin:14px 8px">🕵️ "'+RIDDLES[q.r][0]+'"</div>');
+      ui.task(Lg("Shape riddle: <b>What am I?</b>","图形谜语：<b>我是谁？</b>"));
+      ui.stage('<div style="text-align:center;font-weight:900;font-size:1.2rem;line-height:1.5;margin:14px 8px">🕵️ '+Lg('"'+RIDDLES[q.r][0]+'"',"“"+RZH[q.r]+"”")+'</div>');
       var r=RIDDLES[q.r][1], also2={square:["rectangle","rhombus","parallelogram"],rectangle:["parallelogram"],rhombus:["parallelogram"]}[r]||[],
         pool=["square","rectangle","rhombus","trapezoid","parallelogram","triangle","pentagon"], opts2=[r].concat(M.shuffle(pool.filter(function(n){ return n!==r&&(also2.indexOf(n)<0||r!=="square"); })).slice(0,3));
       var idOf={square:"square",rectangle:"rectangle",rhombus:"rhombus",trapezoid:"trapezoid",parallelogram:"parallelogram",triangle:"triangle",pentagon:"pentagon"};
-      ui.choices(M.shuffle(opts2).map(function(n,i){ return {html:shapeSvg(idOf[n],54,COLS[i])+"<small>"+n+"</small>",val:n}; }));
+      ui.choices(M.shuffle(opts2).map(function(n,i){ return {html:shapeSvg(idOf[n],54,COLS[i])+"<small>"+nz(n)+"</small>",val:n}; }));
     }
   }
   function after(q,ok,val){
@@ -238,82 +257,91 @@
   }
   function wrongText(q,v){
     var g=givenOf(v);
-    if(q.kind==="quad"||q.kind==="esort") return "Oops! The "+(SH[g]?SH[g].n:"shape")+" goes in the other basket.";
-    if(q.kind==="name") return "That is a "+g+", not a "+SH[q.s].n+".";
-    if(q.kind==="right") return "Not quite: check every corner.";
-    return "Oops! The right answer is green.";
+    if(q.kind==="quad"||q.kind==="esort") return Lg("Oops! The "+(SH[g]?SH[g].n:"shape")+" goes in the other basket.","哎呀！"+nz(SH[g]?SH[g].n:"shape")+"要放到另一个篮子里。");
+    if(q.kind==="name") return Lg("That is a "+g+", not a "+SH[q.s].n+".","这是"+nz(g)+"，不是"+nz(SH[q.s].n)+"。");
+    if(q.kind==="right") return Lg("Not quite: check every corner.","不太对：每个角都检查一下。");
+    return Lg("Oops! The right answer is green.","哎呀！绿色的是正确答案。");
   }
   function givenOf(v){ return v&&v.indexOf("x:")===0?v.slice(2):""; }
   function explain(q){
     var r=right(q);
-    if(q.kind==="quad") return "Quadrilaterals have 4 sides: "+q.s.filter(function(id){ return SH[id].sides===4; }).map(function(id){ return SH[id].n; }).join(", ")+".";
-    if(q.kind==="esort") return "All 4 sides equal: "+(q.s.filter(function(id){ return SH[id].eq; }).map(function(id){ return SH[id].n; }).join(", ")||"none")+".";
-    if(q.kind==="name") return "A "+SH[q.s].n+" has "+DEF[SH[q.s].n];
-    if(q.kind==="right"){ var n=SH[q.s].rt.length; return "This "+SH[q.s].n+" has "+n+" right "+(n===1?"angle":"angles")+"."; }
-    if(q.kind==="equal") return r==="yes"?"Yes: all 4 sides are equal.":"No: not all the sides are equal.";
-    if(q.kind==="truth") return (FACTS[q.f][1]?"True. ":"False. ")+FACTS[q.f][2];
-    return "I am a "+r+"!";
+    var J=Lg(", ","、");
+    if(q.kind==="quad") return Lg("Quadrilaterals have 4 sides: ","四边形有 4 条边：")+q.s.filter(function(id){ return SH[id].sides===4; }).map(function(id){ return nz(SH[id].n); }).join(J)+Lg(".","。");
+    if(q.kind==="esort") return Lg("All 4 sides equal: ","4 条边都相等：")+(q.s.filter(function(id){ return SH[id].eq; }).map(function(id){ return nz(SH[id].n); }).join(J)||Lg("none","没有"))+Lg(".","。");
+    if(q.kind==="name") return Lg("A "+SH[q.s].n+" has "+DEF[SH[q.s].n],NZ[SH[q.s].n]+"有"+DEFZ[SH[q.s].n]);
+    if(q.kind==="right"){ var n=SH[q.s].rt.length; return Lg("This "+SH[q.s].n+" has "+n+" right "+(n===1?"angle":"angles")+".","这个"+NZ[SH[q.s].n]+"有 "+n+" 个直角。"); }
+    if(q.kind==="equal") return r==="yes"?Lg("Yes: all 4 sides are equal.","是：4 条边都相等。"):Lg("No: not all the sides are equal.","不是：边不都相等。");
+    if(q.kind==="truth") return Lg((FACTS[q.f][1]?"True. ":"False. ")+FACTS[q.f][2],(FACTS[q.f][1]?"对。":"错。")+FZH[q.f][1]);
+    return Lg("I am a "+r+"!","我是"+NZ[r]+"！");
   }
   function teach(q,given){
-    var r=right(q), steps, cn, pic="";
+    var r=right(q), steps, zs, pic="";
     var gv=givenOf(given);
     if(q.kind==="quad"){
       steps=["A <b>quadrilateral</b> has <b>4 sides</b> and <b>4 corners</b>. (\"Quad\" means four.)"];
       if(SH[gv]) steps.push("The <b>"+SH[gv].n+"</b> has "+(SH[gv].sides?SH[gv].sides+" sides":"no straight sides")+", so it goes in <b>"+(SH[gv].sides===4?"Quadrilateral":"Not a quadrilateral")+"</b>.");
       steps.push("Count the sides of every shape: 4 sides → Quadrilateral.");
-      cn="四边形：有 4 条边、4 个角。三角形、五边形、六边形和圆都不是四边形。";
+      zs=["<b>四边形</b>有 <b>4 条边</b>和 <b>4 个角</b>。"];
+      if(SH[gv]) zs.push("<b>"+NZ[SH[gv].n]+"</b>"+(SH[gv].sides?"有 "+SH[gv].sides+" 条边":"没有直的边")+"，所以要放进<b>"+(SH[gv].sides===4?"四边形":"不是四边形")+"</b>。");
+      zs.push("数一数每个图形有几条边：4 条边 → 四边形。");
     }else if(q.kind==="esort"){
       var wrongId=SH[gv];
       steps=["Look at the 4 sides of each shape. Are they all the same length?"];
       if(wrongId) steps.push("A <b>"+wrongId.n+"</b> has "+DEF[wrongId.n==="quadrilateral"?"quadrilateral":wrongId.n]+(wrongId.eq?" All 4 sides are equal.":" Its sides are not all equal."));
       steps.push("Squares and rhombuses have 4 equal sides. Rectangles, trapezoids and parallelograms usually don't.");
-      cn="正方形和菱形的 4 条边都相等；长方形、梯形和平行四边形一般不是。";
+      zs=["看每个图形的 4 条边。它们都一样长吗？"];
+      if(wrongId) zs.push("<b>"+NZ[wrongId.n]+"</b>有"+DEFZ[wrongId.n]+(wrongId.eq?"4 条边都相等。":"它的边不都相等。"));
+      zs.push("正方形和菱形的 4 条边都相等。长方形、梯形和平行四边形一般不是。");
     }else if(q.kind==="name"){
       var w=SH[q.s].n;
       pic='<div class="pic">'+shapeSvg(q.s,110,COLS[q.c||0],true)+'</div>';
       steps=["A <b>"+w+"</b> has "+DEF[w]];
       if(gv&&gv!==w&&DEF[gv]) steps.push("You built a <b>"+gv+"</b>: it has "+DEF[gv]);
       steps.push(w==="rectangle"||w==="square"?"Check every corner: each one must be a square corner (the red marks).":w==="rhombus"?"Count the dots along each side: all 4 sides must be the same length.":w==="trapezoid"?"Make the top and the bottom go the same way, but not the other two sides.":"Make the sides across from each other go the same way.");
-      cn="正方形：4 边相等、4 个直角；长方形：4 个直角；菱形：4 边相等、没有直角；梯形：只有一组对边平行。";
+      zs=["<b>"+NZ[w]+"</b>有"+DEFZ[w]];
+      if(gv&&gv!==w&&DEFZ[gv]) zs.push("你拉出的是<b>"+NZ[gv]+"</b>：它有"+DEFZ[gv]);
+      zs.push(w==="rectangle"||w==="square"?"每个角都检查一下：每个角都要是直角（红色的标记）。":w==="rhombus"?"数一数每条边上的点：4 条边要一样长。":w==="trapezoid"?"让上边和下边平行，另外两条边不平行。":"让相对的两条边平行。");
     }else if(q.kind==="right"){
       var n=SH[q.s].rt.length;
       pic='<div class="pic">'+shapeSvg(q.s,110,COLS[q.c||0],true)+'</div>';
       steps=["A <b>right angle</b> is a square corner, like the corner of a book or a piece of paper.","Check every corner of the "+SH[q.s].n+". The square corners are marked in red."+(gv!==""&&+gv!==n?" You tapped "+gv+".":""),
              n?"There "+(n===1?"is ":"are ")+"<b>"+n+"</b> right "+(n===1?"angle":"angles")+".":"None of the corners is a square corner: <b>0</b> right angles."];
-      cn="直角就是“方方正正”的角，像书本的角。可以用一张纸的角去比一比。";
+      zs=["<b>直角</b>是方方正正的角，像书本或一张纸的角。","检查"+NZ[SH[q.s].n]+"的每个角。直角用红色标出来了。"+(gv!==""&&+gv!==n?"你点了 "+gv+" 个。":""),
+          n?"一共有 <b>"+n+"</b> 个直角。":"没有一个角是直角：<b>0</b> 个直角。"];
     }else if(q.kind==="equal"){
       steps=["A <b>"+SH[q.s].n+"</b> has "+DEF[SH[q.s].n],SH[q.s].eq?"So <b>yes</b>: all 4 sides are the same length.":"So <b>no</b>: its sides are not all the same length."];
-      cn="正方形和菱形的 4 条边都相等；长方形、梯形和平行四边形不是。";
+      zs=["<b>"+NZ[SH[q.s].n]+"</b>有"+DEFZ[SH[q.s].n],SH[q.s].eq?"所以<b>是</b>：4 条边都一样长。":"所以<b>不是</b>：它的边不都一样长。"];
     }else if(q.kind==="truth"){
       var f=FACTS[q.f]; steps=["The sentence: \""+f[0]+"\"","It is <b>"+(f[1]?"true":"false")+"</b>. "+f[2]];
-      cn="正方形是特殊的长方形，也是特殊的菱形；但不是每个长方形都是正方形。";
+      zs=["这句话：“"+FZH[q.f][0]+"”","它是<b>"+(f[1]?"对的":"错的")+"</b>。"+FZH[q.f][1]];
     }else{
       var rd=RIDDLES[q.r];
       steps=["Read every clue: \""+rd[0]+"\"","A <b>"+rd[1]+"</b> has "+(DEF[rd[1]]||"")+" It matches every clue.","So I am a <b>"+rd[1]+"</b>!"];
       if(given&&given!==rd[1]&&DEF[given]) steps.splice(2,0,"A "+given+" has "+DEF[given]+" That does not match every clue.");
-      cn="一条一条读线索，找出每一条都符合的图形。";
+      zs=["读每一条线索：“"+RZH[q.r]+"”","<b>"+NZ[rd[1]]+"</b>有"+(DEFZ[rd[1]]||"")+"每一条线索都符合。","所以我是<b>"+NZ[rd[1]]+"</b>！"];
+      if(given&&given!==rd[1]&&DEFZ[given]) zs.splice(2,0,NZ[given]+"有"+DEFZ[given]+"不是每条线索都符合。");
     }
-    return {steps:steps,cn:cn,pic:pic};
+    return {steps:steps,stepsZh:zs,pic:pic};
   }
   function miss(q){
     var r=right(q);
-    if(q.kind==="quad") return "Sort: quadrilateral or not";
-    if(q.kind==="esort") return "Sort: all sides equal or not";
-    if(q.kind==="name") return "Build a "+SH[q.s].n;
-    if(q.kind==="right") return SH[q.s].n+": "+SH[q.s].rt.length+" right angles";
-    if(q.kind==="equal") return SH[q.s].n+": "+(r==="yes"?"4 equal sides":"not all equal");
-    if(q.kind==="truth") return '"'+FACTS[q.f][0]+'" '+r;
-    return r;
+    if(q.kind==="quad") return Lg("Sort: quadrilateral or not","分类：是不是四边形");
+    if(q.kind==="esort") return Lg("Sort: all sides equal or not","分类：边是不是都相等");
+    if(q.kind==="name") return Lg("Build a "+SH[q.s].n,"拉出"+NZ[SH[q.s].n]);
+    if(q.kind==="right") return Lg(SH[q.s].n+": "+SH[q.s].rt.length+" right angles",NZ[SH[q.s].n]+"："+SH[q.s].rt.length+" 个直角");
+    if(q.kind==="equal") return Lg(SH[q.s].n+": "+(r==="yes"?"4 equal sides":"not all equal"),NZ[SH[q.s].n]+"："+(r==="yes"?"4 条边相等":"边不都相等"));
+    if(q.kind==="truth") return Lg('"'+FACTS[q.f][0]+'" '+r,"“"+FZH[q.f][0]+"”"+(r==="true"?"对":"错"));
+    return nz(r);
   }
-  M.run({title:"Shape Sorter",gameId:"shapes",icon:"🔷",tagline:"Sort the shapes and solve the shape riddles!",store:"shapeSorter.v1",
-    coin:{e:"💠",n:"gems"},heart:"💙",leave:"Leave",levelWord:"puzzle",doneWord:"Puzzles done",ownedWord:"Built",
+  M.run({title:Lg("Shape Sorter","图形分类"),gameId:"shapes",icon:"🔷",tagline:Lg("Sort the shapes and solve the shape riddles!","给图形分类，猜图形谜语！"),store:"shapeSorter.v1",
+    coin:{e:"💠",n:"gems"},heart:"💙",leave:Lg("Leave","离开"),levelWord:"puzzle",levelWordZh:"道谜题",doneWord:Lg("Puzzles done","完成的谜题"),ownedWord:Lg("Built","已搭好"),
     theme:{brand:"#2f7fc8",dark:"#1f5a92",bg:"#eef5fc",line:"#d6e6f5",ink:"#1f3a5a",muted:"#5a6f88",hero:"linear-gradient(180deg,#3f8fd8,#7cc0f0)",choice:["#e4f1fb","#fff4d1","#e6f6df","#fde6ee"]},
-    levels:LEVELS,boss:{n:"Shape Champion",ic:"🏆",desc:"Every kind of shape question. Be the shape champion!"},practice:{n:"Practice Corner",ic:"🧩"},
-    shop:[{id:"kite",e:"🪁",n:"Kite",p:10},{id:"frame",e:"🖼️",n:"Picture frame",p:15},{id:"window",e:"🪟",n:"Window",p:20},{id:"door",e:"🚪",n:"Door",p:20},
-          {id:"gift",e:"🎁",n:"Gift box",p:25},{id:"house",e:"🏠",n:"House",p:35},{id:"puzzle",e:"🧩",n:"Puzzle",p:40},{id:"robot",e:"🤖",n:"Robot",p:50},
-          {id:"rocket",e:"🚀",n:"Rocket",p:60},{id:"castle",e:"🏰",n:"Castle",p:90}],
+    levels:LEVELS,boss:{n:Lg("Shape Champion","图形冠军"),ic:"🏆",desc:Lg("Every kind of shape question. Be the shape champion!","各种图形题都有。当图形冠军！")},practice:{n:Lg("Practice Corner","练习角"),ic:"🧩"},
+    shop:[{id:"kite",e:"🪁",n:Lg("Kite","风筝"),p:10},{id:"frame",e:"🖼️",n:Lg("Picture frame","相框"),p:15},{id:"window",e:"🪟",n:Lg("Window","窗户"),p:20},{id:"door",e:"🚪",n:Lg("Door","门"),p:20},
+          {id:"gift",e:"🎁",n:Lg("Gift box","礼物盒"),p:25},{id:"house",e:"🏠",n:Lg("House","房子"),p:35},{id:"puzzle",e:"🧩",n:Lg("Puzzle","拼图"),p:40},{id:"robot",e:"🤖",n:Lg("Robot","机器人"),p:50},
+          {id:"rocket",e:"🚀",n:Lg("Rocket","火箭"),p:60},{id:"castle",e:"🏰",n:Lg("Castle","城堡"),p:90}],
     shopTitle:"Shape shop: gems build things from shapes",shopCn:"用宝石搭出各种东西",emptyOwned:"🔺🟦",
-    kinds:{quad:"What is a quadrilateral",name:"Build the shape",right:"Find the right angles",equal:"Equal sides",esort:"Equal sides (sorting)",truth:"Shape families (true or false)",riddle:"Shape riddles (reading)"},
+    kinds:{quad:Lg("What is a quadrilateral","什么是四边形"),name:Lg("Build the shape","拉出图形"),right:Lg("Find the right angles","找直角"),equal:Lg("Equal sides","相等的边"),esort:Lg("Equal sides (sorting)","相等的边（分类）"),truth:Lg("Shape families (true or false)","图形家族（对还是错）"),riddle:Lg("Shape riddles (reading)","图形谜语（阅读）")},
     css:'.task small{display:block;font-size:.8rem;opacity:.7;font-weight:800;margin-top:2px}'+
       '.tray{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:84px;margin:4px 0 12px}.piece{width:78px;height:78px;border-radius:16px;background:#fff;border:3px dashed #c9dcef;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}'+
       '.piece.lift{border-style:solid;border-color:#2f7fc8;box-shadow:0 10px 18px rgba(31,58,90,.25);z-index:5;position:relative;cursor:grabbing}.piece.sel{border-style:solid;border-color:#f5b301;box-shadow:0 0 0 4px #ffe9a8}'+
