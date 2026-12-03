@@ -44,6 +44,10 @@
 .sq.a{background:#ffc9de}.sq.b{background:#bfe0ff}.sq.ab{background:linear-gradient(135deg,#ffc9de 50%,#bfe0ff 50%)}
 .sq.no{animation:kno .4s}.sq.win{box-shadow:0 0 0 4px #f5b301,0 3px 0 rgba(0,0,0,.14)}
 .mover{position:absolute;z-index:5;transform:translate(-50%,-70%);pointer-events:none;line-height:1;transition:left .35s ease-out,top .35s ease-out}
+.mover.bun{pointer-events:auto;cursor:pointer;touch-action:manipulation;text-align:center;z-index:6;border-radius:14px;padding:2px}
+.mover.bun.sel{background:rgba(255,216,74,.55);box-shadow:0 0 0 4px #ffd84a}
+.mover.bun small{display:block;font:700 .9rem Fredoka,sans-serif;color:#fff;border-radius:9px;padding:0 6px;margin:-2px auto 0;width:max-content}
+.mover.bun small.ta{background:#e0609a}.mover.bun small.tb{background:#3f8fd8}
 .mover.jump{animation:jump .35s}@keyframes jump{50%{margin-top:-18px}}
 .fly{position:absolute;z-index:4;transform:translate(-50%,-80%);pointer-events:none;line-height:1;animation:buzz .5s infinite alternate}@keyframes buzz{to{margin-left:4px;margin-top:-3px}}
 /* prime or composite */
@@ -83,8 +87,8 @@
   //   hop      the frog hops k at a time: tap every pad it lands on, up to the fly (multiples of k)
   //   sort     drag (or tap) each number to Prime (only one rectangle: 1 × n) or Composite (more than one)
   //   balloons tap two balloons that multiply to the number
-  //   bunnies  one bunny hops a at a time, one b at a time: work out and tap the first square where both land (a common multiple);
-  //            nothing is marked until the child answers, then both hop there
+  //   bunnies  one bunny hops a at a time, one b at a time: tap a bunny, then the square where it lands next (it hops there, the
+  //            square takes its colour); the first square both land on (the least common multiple) wins
   //   level 1 trays, hop · level 2 trays, balloons, hop · level 3 sort, trays, balloons · level 4 bunnies, hop, sort · level 5 everything
   // Round 4 of a level is the golden round: harder numbers, double coins. Each round won adds to this level's part of the castle;
   // five levels build the whole castle. One language at a time; the children read (the speaker button reads it aloud).
@@ -95,8 +99,8 @@
     id:"factors", store:"factorCastle.v1", title:["🏰 Factor Castle","🏰 因数城堡"], name:"Factor Castle", nameZh:"因数城堡", sub:["Factors &amp; Multiples","因数和倍数"], lang:true, read:"button",
     score:["Games","局"], goal:6, need:5, pause:2600,
     colors:{bg:"#eefaf9",line:"#c4e8e5",accent:"#2f8f89",stage:"linear-gradient(180deg,#d8f3f1,#b9e6e2)"},
-    how:['<div>🍪 Write a multiplication for the cookies. They line up the way you write it. Find every factor pair!</div><div>🐸 The frog hops the same number each time. Tap every pad it lands on.</div><div>🔢 Prime or composite? Drag each number to its basket.</div><div>🎈 Pop two balloons that multiply to the number.</div><div>🐰 Two bunnies hop. Work out the first square where both land, then tap it.</div><div>🏰 Every round you win builds the castle!</div>',
-         '<div>🍪 给饼干写一个乘法算式，饼干会按你的算式排好。找出所有的因数对！</div><div>🐸 青蛙每次跳一样远。点出它落脚的每一片荷叶。</div><div>🔢 质数还是合数？把每个数拖进它的篮子。</div><div>🎈 点两个乘起来等于这个数的气球。</div><div>🐰 两只兔子在跳格子。先算出它们第一次都落脚的那一格，再点它。</div><div>🏰 每赢一局，城堡就多建一点！</div>'],
+    how:['<div>🍪 Write a multiplication for the cookies. They line up the way you write it. Find every factor pair!</div><div>🐸 The frog hops the same number each time. Tap every pad it lands on.</div><div>🔢 Prime or composite? Drag each number to its basket.</div><div>🎈 Pop two balloons that multiply to the number.</div><div>🐰 Tap a bunny, then tap the square where it lands next. Where do both first land on the same square?</div><div>🏰 Every round you win builds the castle!</div>',
+         '<div>🍪 给饼干写一个乘法算式，饼干会按你的算式排好。找出所有的因数对！</div><div>🐸 青蛙每次跳一样远。点出它落脚的每一片荷叶。</div><div>🔢 质数还是合数？把每个数拖进它的篮子。</div><div>🎈 点两个乘起来等于这个数的气球。</div><div>🐰 先点一只兔子，再点它下一步落脚的格子。两只兔子第一次落在同一格是哪一格？</div><div>🏰 每赢一局，城堡就多建一点！</div>'],
     shop:[{id:"flag",e:"🚩",p:5,x:"4%",y:"90%"},{id:"tree",e:"🌳",p:8,x:"88%",y:"90%"},{id:"horse",e:"🐴",p:12,x:"16%",y:"90%"},{id:"crown",e:"👑",p:16,x:"76%",y:"90%"},{id:"dragon",e:"🐉",p:22,x:"30%",y:"91%"},{id:"knight",e:"🛡️",p:28,x:"62%",y:"91%"},{id:"gem",e:"💎",p:36,x:"46%",y:"91%"},{id:"unicorn",e:"🦄",p:45,x:"94%",y:"80%"}],
     shopName:["Castle shop","城堡商店"], welcome:["🏰 Welcome to Factor Castle!","🏰 欢迎来到因数城堡！"], hello:["Let's build a castle!","一起建城堡吧！"],
     round:round, resize:function(){ if(Q&&!Q.anim) draw(); }
@@ -350,23 +354,26 @@
     var p=pick(prs); if(Math.random()<.5) p=[p[1],p[0]]; Q.a=p[0]; Q.b=p[1]; Q.l=lcm(Q.a,Q.b);
     Q.max=Math.min(50,Math.max(Q.l+Math.max(Q.a,Q.b),Math.min(50,Q.l*2))); Q.pa=0; Q.pb=0; Q.la=[]; Q.lb=[]; Q.bg="linear-gradient(180deg,#e9fbe0,#c8eeb0)";
     geom(); draw();
-    task(["🐰 hops <b>"+Q.a+"</b> at a time. 🐇 hops <b>"+Q.b+"</b> at a time. Tap the first square where both land!","🐰 每次跳 <b>"+Q.a+"</b> 格，🐇 每次跳 <b>"+Q.b+"</b> 格。点出它们第一次都落脚的那一格！"]);
-    tell(["Work it out first, then tap the square.","先在脑子里算一算，再点那一格。"]);
+    task(["🐰 hops <b>"+Q.a+"</b> at a time. 🐇 hops <b>"+Q.b+"</b> at a time. Tap a bunny, then the square where it lands. Where do they first land on the same square?","🐰 每次跳 <b>"+Q.a+"</b> 格，🐇 每次跳 <b>"+Q.b+"</b> 格。点一只兔子，再点它落脚的格子。它们第一次落在同一格是哪一格？"]);
+    tell(["Tap a bunny first.","先点一只兔子。"]); Q.sel=null;
   }
   function drawBunnies(){
     var top=G.top+30, h=''; gridGeom(Q.max,top,Q.max<=12?6:Q.max<=24?(G.wide?12:8):10);
     for(var v=1;v<=Q.max;v++){ var p=padXY(v), ia=Q.la.indexOf(v)>=0, ib=Q.lb.indexOf(v)>=0;
       h+='<div class="sq'+(ia&&ib?" ab":ia?" a":ib?" b":"")+(Q.win===v?" win":"")+'" data-v="'+v+'" style="left:'+(p[0]-G.ps*.45)+'px;top:'+(p[1]-G.ps*.45)+'px;width:'+G.ps*.9+'px;height:'+G.ps*.9+'px;--f:'+G.ps*.36+'px">'+v+'</div>'; }
-    var s0=[G.gx+G.ps*.45,G.gy-G.ps*.1], pa=Q.pa?padXY(Q.pa):s0, pb=Q.pb?padXY(Q.pb):[s0[0]+G.ps*.5,s0[1]];
-    // the bunnies sit on the top edge of their squares, so the numbers stay readable
-    h+='<div class="mover" id="bunA" style="left:'+(pa[0]-G.ps*.2)+'px;top:'+(pa[1]-G.ps*.3)+'px;font-size:'+G.ps*.6+'px">🐰</div>';
-    h+='<div class="mover" id="bunB" style="left:'+(pb[0]+G.ps*.2)+'px;top:'+(pb[1]-G.ps*.3)+'px;font-size:'+G.ps*.6+'px">🐇</div>';
+    var s0=[G.gx+G.ps*.45,G.gy-G.ps*.1], pa=Q.pa?padXY(Q.pa):s0, pb=Q.pb?padXY(Q.pb):[s0[0]+G.ps*.8,s0[1]], bs=Math.max(G.ps*.6,34);
+    // the bunnies sit on the top edge of their squares, so the numbers stay readable; the one chosen glows; the tag says how far it hops
+    h+='<div class="mover bun'+(Q.sel==="a"?" sel":"")+'" id="bunA" data-bun="a" style="left:'+(pa[0]-G.ps*.2)+'px;top:'+(pa[1]-G.ps*.3)+'px;font-size:'+bs+'px">🐰<small class="ta">+'+Q.a+'</small></div>';
+    h+='<div class="mover bun'+(Q.sel==="b"?" sel":"")+'" id="bunB" data-bun="b" style="left:'+(pb[0]+G.ps*.2)+'px;top:'+(pb[1]-G.ps*.3)+'px;font-size:'+bs+'px">🐇<small class="tb">+'+Q.b+'</small></div>';
     return h;
   }
-  // the child answers first, without any marks on the path; only then the bunnies hop there one hop at a time (both colour their squares),
-  // so the child sees why the answer is right. then() runs when both have arrived.
+  // tap a bunny to choose it; then tap the square where it lands next (it hops there and the square takes its colour);
+  // the first square both have landed on wins the round: hopping in order, that is always the least common multiple
+  function tapBunny(w){ if(K.busy||Q.done) return; Q.sel=w; K.tone([w==="a"?700:600],.05); draw();
+    tell(w==="a"?["🐰 hops "+Q.a+" at a time. Tap the square where it lands next.","🐰 每次跳 "+Q.a+" 格。点它下一步落脚的格子。"]:["🐇 hops "+Q.b+" at a time. Tap the square where it lands next.","🐇 每次跳 "+Q.b+" 格。点它下一步落脚的格子。"]); }
   function hopTo(v,then){
-    var steps=[]; for(var x=Q.a;x<=v;x+=Q.a) steps.push(["a",x]); for(x=Q.b;x<=v;x+=Q.b) steps.push(["b",x]);
+    // the answer shown after many misses: both hop on from where they are to v, one hop at a time
+    var steps=[]; for(var x=Q.pa+Q.a;x<=v;x+=Q.a) steps.push(["a",x]); for(x=Q.pb+Q.b;x<=v;x+=Q.b) steps.push(["b",x]);
     steps.sort(function(m,n){ return m[1]-n[1]||(m[0]<n[0]?-1:1); });
     steps.forEach(function(st,i){ K.later(function(){ if(st[0]==="a"){ Q.pa=st[1]; Q.la.push(st[1]); } else { Q.pb=st[1]; Q.lb.push(st[1]); }
       K.tone([st[0]==="a"?620:520,st[0]==="a"?820:700],.05); draw(); var el=$(st[0]==="a"?"bunA":"bunB"); if(el) el.classList.add("jump"); },380*(i+1)); });
@@ -374,21 +381,27 @@
   }
   function tapSquare(v,el){
     if(K.busy||Q.done) return;
-    if(v===Q.l){ Q.done=true; el.classList.add("win"); K.tone([523,659,784],.08);
-      tell(["Let's watch them hop!","看它们跳过去！"]);
-      return hopTo(v,function(){ good([v+" = "+Q.a+" × "+(v/Q.a)+" = "+Q.b+" × "+(v/Q.b),""],[v+" is a multiple of both "+Q.a+" and "+Q.b+".",v+" 既是 "+Q.a+" 的倍数，也是 "+Q.b+" 的倍数。"]); }); }
+    if(!Q.sel){ K.tone([300,250],.1,"square"); tell(["Tap a bunny first.","先点一只兔子。"]); return; }
+    var w=Q.sel, at=w==="a"?Q.pa:Q.pb, step=w==="a"?Q.a:Q.b, mine=w==="a"?Q.la:Q.lb, other=w==="a"?Q.lb:Q.la;
+    if(mine.indexOf(v)>=0) return;
+    if(v===at+step){
+      if(w==="a"){ Q.pa=v; Q.la.push(v); } else { Q.pb=v; Q.lb.push(v); }
+      K.tone([w==="a"?620:520,w==="a"?820:700],.05); draw(); var b=$(w==="a"?"bunA":"bunB"); if(b) b.classList.add("jump");
+      if(other.indexOf(v)>=0){ Q.done=true; Q.win=v; draw(); K.tone([523,659,784],.08);
+        return good([v+" = "+Q.a+" × "+(v/Q.a)+" = "+Q.b+" × "+(v/Q.b),""],["Both land on "+v+"! "+v+" is a multiple of both "+Q.a+" and "+Q.b+".","两只都落在 "+v+"！"+v+" 既是 "+Q.a+" 的倍数，也是 "+Q.b+" 的倍数。"]); }
+      tell(w==="a"?["🐰 is on "+v+".","🐰 跳到了 "+v+"。"]:["🐇 is on "+v+".","🐇 跳到了 "+v+"。"]); return; }
     miss(); el.classList.remove("no"); void el.offsetWidth; el.classList.add("no"); K.tone([200,150],.12,"sawtooth");
-    if(Q.tries>=3){ Q.done=true; tell(["Watch where they land.","看看它们落在哪里。"]);
+    if(Q.tries>=5){ Q.done=true; tell(["Watch them hop.","看它们跳。"]);
       hopTo(Q.l,function(){ show([Q.l+" = "+Q.a+" × "+(Q.l/Q.a)+" = "+Q.b+" × "+(Q.l/Q.b),""]); K.later(function(){ K.done(false); },2600); }); return; }
-    var both=v%Q.a===0&&v%Q.b===0;
-    tell(both?["Both land on "+v+". Is it the first one?","两只都会落在 "+v+"。它是第一个吗？"]:v%Q.a===0?["Only 🐰 lands on "+v+".","只有 🐰 会落在 "+v+"。"]:v%Q.b===0?["Only 🐇 lands on "+v+".","只有 🐇 会落在 "+v+"。"]:["Neither bunny lands on "+v+".","两只兔子都不会落在 "+v+"。"]);
+    tell(w==="a"?["Not that one. 🐰 hops "+Q.a+" at a time. Try again.","不是这一格。🐰 每次跳 "+Q.a+" 格，再试一次。"]:["Not that one. 🐇 hops "+Q.b+" at a time. Try again.","不是这一格。🐇 每次跳 "+Q.b+" 格，再试一次。"]);
   }
 
   // ---------- touch: taps, and dragging the number cards ----------
   function local(e){ var sr=$("stage").getBoundingClientRect(), z=W/sr.width; return [(e.clientX-sr.left)*z,(e.clientY-sr.top)*z]; }
   function overBasket(x,y){ if(!G.bk) return null; for(var i=0;i<2;i++){ var r=G.bk[i]; if(x>=r[0]&&x<=r[0]+r[2]&&y>=r[1]-20&&y<=r[1]+r[3]) return i?"c":"p"; } return null; }
   $("stage").addEventListener("pointerdown",function(e){
-    if(!Q||K.busy) return; var t=e.target, c=t.closest?t.closest("[data-v],[data-i],[data-b],.card"):null; if(!c) return;
+    if(!Q||K.busy) return; var t=e.target, c=t.closest?t.closest("[data-v],[data-i],[data-b],[data-bun],.card"):null; if(!c) return;
+    if(Q.k==="bunnies"&&c.getAttribute("data-bun")) return tapBunny(c.getAttribute("data-bun"));
     if(Q.k==="hop"&&c.classList.contains("pad")) return tapPad(+c.getAttribute("data-v"),c);
     if(Q.k==="bunnies"&&c.classList.contains("sq")) return tapSquare(+c.getAttribute("data-v"),c);
     if(Q.k==="balloons"&&c.classList.contains("bl")) return tapBalloon(+c.getAttribute("data-i"),c);
