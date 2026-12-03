@@ -34,14 +34,12 @@
 .eqfr hr{width:100%;min-width:66px;border:0;border-top:4px solid #2b2a3f;margin:0}
 .eqs{min-width:66px;height:44px;padding:0 8px;border-radius:12px;background:#fff;box-shadow:0 3px 0 var(--line);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#2b2a3f}
 .eqs.on{outline:4px solid #ffd84a}.eqs.fix{background:#f3e9f0;cursor:default}
+.btns .eqok{width:64px;height:64px;border-radius:18px;border:0;background:#ffd84a;color:#5a3b00;font:700 2.2rem Fredoka,sans-serif;padding:0;box-shadow:0 4px 0 #b88a00;margin-left:6px;opacity:.55;cursor:pointer;flex:none}
+.btns .eqok.ready{opacity:1;animation:okp 1s ease-in-out infinite}@keyframes okp{50%{transform:scale(1.12);box-shadow:0 4px 0 #b88a00,0 0 0 8px rgba(255,216,74,.45)}}
 .tkeys{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
 .btns .tkeys button{font-family:Fredoka,sans-serif;font-size:1.4rem;padding:6px 0;box-shadow:0 4px 0 var(--line)}
 .btns .tkeys button.main{box-shadow:0 4px 0 #b88a00}
 @media(min-width:700px){.tkeys{grid-template-columns:repeat(13,1fr)}}
-.album{position:absolute;z-index:3;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
-.album b{background:#fff;border-radius:12px;padding:2px 10px;font:700 1.15rem Fredoka,sans-serif;color:#c0306a;box-shadow:0 3px 0 rgba(0,0,0,.12)}
-.album b.new{animation:pop .5s}@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.3)}}
-.album i{width:44px;height:46px;border-radius:12px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 3px #fff;display:block}
 /* the number line */
 .nl{position:absolute;z-index:2;height:8px;border-radius:4px;background:#3b3550}
 .tk{position:absolute;z-index:2;width:4px;margin-left:-2px;border-radius:2px;background:#3b3550}
@@ -209,7 +207,7 @@
     if(tut) K.later(function(){ hand(document.querySelector('.eqs[data-s="a"]')); },700);
   }
   function keypad(){
-    var h='<div class="eqrow">'+F(Q.a,Q.b)+'<b>=</b><span class="eqfr"><span class="eqs'+(Q.at==="a"?" on":"")+'" data-s="a">'+(Q.ea||"?")+'</span><hr><span class="eqs'+(Q.fixD?" fix":Q.at==="b"?" on":"")+'" data-s="b">'+(Q.eb||"?")+'</span></span></div><div class="tkeys">';
+    var h='<div class="eqrow">'+F(Q.a,Q.b)+'<b>=</b><span class="eqfr"><span class="eqs'+(Q.at==="a"?" on":"")+'" data-s="a">'+(Q.ea||"?")+'</span><hr><span class="eqs'+(Q.fixD?" fix":Q.at==="b"?" on":"")+'" data-s="b">'+(Q.eb||"?")+'</span></span><button type="button" class="eqok'+(Q.ea&&Q.eb?" ready":"")+'" data-k="ok" aria-label="'+T("Check","检查")+'">✓</button></div><div class="tkeys">';
     for(var i=1;i<=9;i++) h+='<button type="button" data-k="'+i+'">'+i+'</button>';
     h+='<button type="button" data-k="0">0</button><button type="button" data-k="x" aria-label="'+T("Delete","删除")+'">⌫</button>';
     if(!Q.fixD) h+='<button type="button" data-k="next" aria-label="'+T("Denominator","分母")+'">↓</button>';
@@ -226,6 +224,7 @@
       // a two-digit numerator moves on to the denominator by itself
       if(Q.at==="a"&&Q[fld].length>=2&&!Q.fixD&&!Q.eb) Q.at="b"; }
     keypad();
+    if(Q.ea&&Q.eb&&!Q.okSaid&&k!=="x"){ Q.okSaid=true; tell(["Tap ✓ to cut the chocolate.","点 ✓ 切巧克力。"]); }
   }
   // a bar of d pieces with n filled: cut into b columns of d/b rows when d is a multiple of b (filled column by column, so an equal
   // fraction lines up with the first bar); otherwise d columns
@@ -236,15 +235,16 @@
     return h+'</div>';
   }
   function drawChoc(){
-    var h='', albumH=Q.need>1?56:0, top=G.top+8, bot=H-albumH-12, lw=G.wide?120:70, bw=Math.min(W-lw-24,560), bx=(W-bw-lw)/2+lw, bh=Math.min((bot-top-24)/2,96), gap=Math.max(14,(bot-top-bh*2)/3);
-    var y1=top+gap*.6, y2=y1+bh+gap, fs='--f:'+Math.min(lw*.34,30)+'px';
-    h+=bar(bx,y1,bw,bh,Q.b,Q.a,0);
-    h+='<div class="cl" style="left:'+(bx-lw/2-6)+'px;top:'+(y1+bh/2)+'px;'+fs+'">'+F(Q.a,Q.b)+'</div>';
-    if(!Q.lay) h+='<div class="choc ask" style="left:'+bx+'px;top:'+y2+'px;width:'+bw+'px;height:'+bh+'px">?</div>';
-    else { var n=Q.lay[0], d=Q.lay[1], cols=d%Q.b===0?Q.b:0; h+=bar(bx,y2,bw,bh,d,n,cols," new");
-      h+='<div class="cl" style="left:'+(bx-lw/2-6)+'px;top:'+(y2+bh/2)+'px;'+fs+'">'+F(n,d)+'</div>'; }
-    if(Q.need>1){ h+='<div class="album" style="left:3%;right:3%;top:'+(H-albumH-6)+'px">'+Q.found.map(function(w,i){ return '<b class="'+(i===Q.found.length-1&&Q.fresh?"new":"")+'">'+F(w[0],w[1])+'</b>'; }).join("");
-      for(var e=Q.found.length;e<Q.need;e++) h+='<i></i>'; h+='</div>'; }
+    // the bar of a/b on top; under it one bar for each fraction asked for: the ones found (cut and filled the way the child wrote them,
+    // so they line up with the top bar), then the one being worked on (a "?", or the last try that was not equal)
+    var rows=1+Q.need, top=G.top+6, bot=H-10, lw=G.wide?120:70, bw=Math.min(W-lw-24,560), bx=(W-bw-lw)/2+lw;
+    var bh=Math.min(96,(bot-top)/rows*.78), gap=Math.min(26,((bot-top)-bh*rows)/(rows+1)), y=top+Math.max(gap,((bot-top)-bh*rows-gap*(rows-1))/2), fs='--f:'+Math.min(lw*.34,bh*.34,30)+'px', h='';
+    function lab(yy,html,ok){ return '<div class="cl" style="left:'+(bx-lw/2-6)+'px;top:'+(yy+bh/2)+'px;'+fs+'">'+html+(ok?'<small style="color:#2f9e5a">✓</small>':'')+'</div>'; }
+    h+=bar(bx,y,bw,bh,Q.b,Q.a,0)+lab(y,F(Q.a,Q.b));
+    for(var r=0;r<Q.need;r++){ y+=bh+gap; var w=Q.found[r];
+      if(w) h+=bar(bx,y,bw,bh,w[1],w[0],w[1]%Q.b===0?Q.b:0,r===Q.found.length-1&&Q.fresh?" new":"")+lab(y,F(w[0],w[1]),true);
+      else if(r===Q.found.length&&Q.lay) h+=bar(bx,y,bw,bh,Q.lay[1],Q.lay[0],Q.lay[1]%Q.b===0?Q.b:0," new")+lab(y,F(Q.lay[0],Q.lay[1]));
+      else h+='<div class="choc ask" style="left:'+bx+'px;top:'+y+'px;width:'+bw+'px;height:'+bh+'px;font-size:'+Math.min(36,bh*.5)+'px'+(r>Q.found.length?';opacity:.5':'')+'">?</div>'; }
     return h;
   }
   function saveChoc(){
@@ -260,8 +260,8 @@
         :[f(n,d)+" is less chocolate than "+f(a,b)+". Look at the two bars.",f(n,d)+" 比 "+f(a,b)+" 的巧克力少。看看两块巧克力。"]);
       return; }
     if(Q.found.some(function(w){ return w[1]===d; })){ K.tone([300,250],.1,"square"); tell(["You found "+f(n,d)+" already. Try another!","你已经找到 "+f(n,d)+" 了，再找别的！"]); return; }
-    Q.found.push([n,d]); Q.found.sort(function(x,y){ return x[1]-y[1]; }); Q.fresh=true; draw(); K.tone([660,880],.08);
-    if(Q.found.length>=Q.need) return good(F(a,b)+" = "+Q.found.map(function(w){ return F(w[0],w[1]); }).join(" = "),
+    Q.found.push([n,d]); Q.lay=null; Q.fresh=true; draw(); K.tone([660,880],.08);
+    if(Q.found.length>=Q.need) return good(F(a,b)+" = "+Q.found.slice().sort(function(x,y){ return x[1]-y[1]; }).map(function(w){ return F(w[0],w[1]); }).join(" = "),
       Q.fixD?["Tenths and hundredths: "+f(a,b)+" = "+f(n,d)+".","十分之几和百分之几："+f(a,b)+" = "+f(n,d)+"。"]:["The same amount of chocolate, cut into different pieces.","巧克力一样多，只是切法不同。"]);
     tell(["Yes! "+f(n,d)+" = "+f(a,b)+". Find one more!","对！"+f(n,d)+" = "+f(a,b)+"。再找一个！"]);
   }
