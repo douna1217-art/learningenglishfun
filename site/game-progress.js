@@ -126,6 +126,8 @@
       n.classList.remove("on");
     }, 5200);
   }
+  // a game that shows one language at a time sets window.__gameLang ("en" or "zh"); the others show both
+  function B(en, zh) { var l = root.__gameLang; return l === "zh" ? zh : l === "en" ? en : en + " " + zh; }
   var NAMES = ["", "Bronze crown", "Silver crown", "Gold crown"],
     CN = ["", "铜皇冠", "银皇冠", "金皇冠"];
 
@@ -146,11 +148,11 @@
       var wait = out.next === null ? null : out.next - day;
       if (out.crown) {
         note(
-          "<b>" + new Array(out.crown + 1).join("👑") + " " + NAMES[out.crown] + "!</b>" + (r.name ? r.name : "") +
-            "<small>" + (out.crown < 3 ? "Play it perfectly again " + (wait <= 1 ? "tomorrow" : "in " + wait + " days") + " for the next crown · " + (wait <= 1 ? "明天" : wait + " 天后") + "再全对一次，赢下一顶皇冠" : "This skill is mastered! 这个技能已经完全掌握！") + "</small>"
+          "<b>" + new Array(out.crown + 1).join("👑") + " " + (root.__gameLang === "zh" ? CN[out.crown] + "！" : root.__gameLang === "en" ? NAMES[out.crown] + "!" : NAMES[out.crown] + "!") + "</b>" + (root.__gameLang === "zh" ? r.nameZh || r.name || "" : r.name || "") +
+            "<small>" + (out.crown < 3 ? B("Play it perfectly again " + (wait <= 1 ? "tomorrow" : "in " + wait + " days") + " for the next crown", (wait <= 1 ? "明天" : wait + " 天后") + "再全对一次，赢下一顶皇冠") : B("This skill is mastered!", "这个技能已经完全掌握！")) + "</small>"
         );
       } else if (r.won && cur && cur.c && cur.c < 3 && (r.stars || 0) >= 3 && wait > 0) {
-        note("<b>Perfect! 👑</b><small>The next crown can be won " + (wait === 1 ? "tomorrow" : "in " + wait + " days") + " · 下一顶皇冠" + (wait === 1 ? "明天" : wait + " 天后") + "可以赢</small>");
+        note("<b>" + B("Perfect!", "全对！") + " 👑</b><small>" + B("The next crown can be won " + (wait === 1 ? "tomorrow" : "in " + wait + " days"), "下一顶皇冠" + (wait === 1 ? "明天" : wait + " 天后") + "可以赢") + "</small>");
       }
     }
     write(s);
@@ -226,7 +228,7 @@
     css();
     var b = doc.createElement("button");
     b.type = "button"; b.id = "gpShare"; b.className = "gpShare";
-    b.innerHTML = "📤 Share my crown <small>分享我的皇冠</small>";
+    b.innerHTML = root.__gameLang ? "📤 " + B("Share my crown", "分享我的皇冠") : "📤 Share my crown <small>分享我的皇冠</small>";
     sub.parentNode.insertBefore(b, sub.nextSibling);
     b.onclick = function () {
       b.disabled = true;
@@ -240,8 +242,8 @@
   function showCard(url, info) {
     var doc = root.document, box = doc.createElement("div");
     box.className = "gpCard";
-    box.innerHTML = '<div class="gpIn"><img alt="Crown card" src="' + url + '"><div class="gpTip">Press and hold the picture to save it, or use the buttons. <small>长按图片可以保存，也可以用下面的按钮</small></div>' +
-      '<div class="gpRow"><a class="gpB" download="crown.png" href="' + url + '">💾 Save 保存</a><button type="button" class="gpB" id="gpSend" hidden>📤 Send 发送</button><button type="button" class="gpB gpX">Close 关闭</button></div></div>';
+    box.innerHTML = '<div class="gpIn"><img alt="Crown card" src="' + url + '"><div class="gpTip">' + (root.__gameLang ? B("Press and hold the picture to save it, or use the buttons.", "长按图片可以保存，也可以用下面的按钮。") : 'Press and hold the picture to save it, or use the buttons. <small>长按图片可以保存，也可以用下面的按钮</small>') + '</div>' +
+      '<div class="gpRow"><a class="gpB" download="crown.png" href="' + url + '">💾 ' + B("Save", "保存") + '</a><button type="button" class="gpB" id="gpSend" hidden>📤 ' + B("Send", "发送") + '</button><button type="button" class="gpB gpX">' + B("Close", "关闭") + '</button></div></div>';
     doc.body.appendChild(box);
     function close() { if (box.parentNode) box.parentNode.removeChild(box); }
     box.querySelector(".gpX").onclick = close;

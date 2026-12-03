@@ -27,11 +27,11 @@
     if (test) max = Math.max(max, TOP[game] || 6);
     if (max <= 1) return "";
     var lg = root.__gameLang, lab = lg === "zh" ? "选关" : lg === "en" ? "Choose a level" : "Choose a level 选关";
-    var h = '<div class="lvlab">' + lab + (test ? ' · 🧪 test: all levels open 测试版：每关都能选' : '') + '</div><div class="lvpick" id="lvpick">';
+    var h = '<div class="lvlab">' + lab + (test ? ' · 🧪 ' + (lg === "zh" ? "测试版：每关都能选" : lg === "en" ? "test: all levels open" : "test: all levels open 测试版：每关都能选") : '') + '</div><div class="lvpick" id="lvpick">';
     for (var n = 1; n <= max; n++) {
       var c = crowns(game, n), cr = "";
       for (var i = 0; i < c; i++) cr += "👑";
-      h += '<button type="button" data-l="' + n + '"' + (n === cur ? ' class="on"' : "") + ">" + n + "<small>" + (cr || (n === opened ? "new" : "")) + "</small></button>";
+      h += '<button type="button" data-l="' + n + '"' + (n === cur ? ' class="on"' : "") + ">" + n + "<small>" + (cr || (n === opened ? (lg === "zh" ? "新" : "new") : "")) + "</small></button>";
     }
     return h + "</div>";
   }

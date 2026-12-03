@@ -230,7 +230,7 @@
     function startLevel() { drawDecor(); K.D = { n: 0, ok: 0, miss: 0, coins: 0, streak: 0, bad: false, first: true, tut: !S.tut && K.L === 1 }; if (root.GameProgress) root.GameProgress.start(cfg.id, "day" + K.L); closeOver(); next(); }
     function endLevel() {
       var D = K.D, won = D.ok >= NEED, lv = K.L;
-      if (root.GameProgress) root.GameProgress.report({ game: cfg.id, level: "day" + lv, name: cfg.name + " Level " + lv, won: won, stars: won ? (D.miss ? 2 : 3) : 0, correct: D.ok, total: cfg.scoreText ? D.ok + D.miss : GOAL, best: D.ok });
+      if (root.GameProgress) root.GameProgress.report({ game: cfg.id, level: "day" + lv, name: cfg.name + " Level " + lv, nameZh: (cfg.nameZh || cfg.name) + " 第 " + lv + " 关", won: won, stars: won ? (D.miss ? 2 : 3) : 0, correct: D.ok, total: cfg.scoreText ? D.ok + D.miss : GOAL, best: D.ok });
       if (won) { if (K.L === S.day) S.day++; K.L++; K.save(); }
       K.tone(won ? [523, 659, 784, 1047] : [392, 330, 262], .2);
       var head = cfg.lang ? (LANG === "zh" ? (won ? "🎉 第 " + lv + " 关完成啦！" : "第 " + lv + " 关") : (won ? "🎉 Level " + lv + " done!" : "Level " + lv)) : (won ? "🎉 Level " + lv + " done!" : "Level " + lv);

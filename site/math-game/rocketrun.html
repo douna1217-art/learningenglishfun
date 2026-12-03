@@ -32,12 +32,12 @@
 .prz{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;max-width:330px}.pz{background:#fff;color:var(--ink);border:0;border-radius:14px;padding:6px;font:inherit;font-weight:900;font-size:.8rem;cursor:pointer}.pz span{display:block;width:60px;height:40px;margin:0 auto}.pz span svg{width:100%;height:100%}.pz:disabled{opacity:.45}.pz.own{background:#e3f6e8}
 </style>
 </head><body>
-<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261127a"></script>
+<script src="lang.js?v=20261203a"></script><script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261127a"></script>
 <div class="wrap">
-  <div class="top"><a class="tbtn" href="../index.html" id="home">← Home</a><b style="font-family:Fredoka,sans-serif;font-size:1.15rem">🚀 Rocket Run</b><span><button class="tbtn" type="button" id="helpBtn">?</button> <button class="tbtn" type="button" id="soundBtn">🔔</button></span></div>
-  <div class="hud"><div><small>Distance 距离</small><b id="dist">0</b></div><div><small>Stars 星星</small><b id="starN">0</b></div><div><small>Best 最远</small><b id="best">0</b></div></div>
+  <div class="top"><a class="tbtn" href="../index.html" id="home"><span class="en">← Home</span><span class="zh">← 首页</span></a><b style="font-family:Fredoka,sans-serif;font-size:1.15rem">🚀 <span class="en">Rocket Run</span><span class="zh">火箭冲冲冲</span></b><span><script>document.write(GL.btn())</script> <button class="tbtn" type="button" id="helpBtn" aria-label="How to play">?</button> <button class="tbtn" type="button" id="soundBtn">🔔</button></span></div>
+  <div class="hud"><div><small><span class="en">Distance</span><span class="zh">距离</span></small><b id="dist">0</b></div><div><small><span class="en">Stars</span><span class="zh">星星</span></small><b id="starN">0</b></div><div><small><span class="en">Best</span><span class="zh">最远</span></small><b id="best">0</b></div></div>
   <div class="fuel"><i id="fuel"></i></div>
-  <div class="q" id="q"><span class="zone" id="zone">Make Ten</span><span id="qt">Ready?</span><small id="qs">Steer into the rock with the answer! 撞向写着答案的陨石</small></div>
+  <div class="q" id="q"><span class="zone" id="zone"><span class="en">Make Ten</span><span class="zh">凑十法</span></span><span id="qt"><span class="en">Ready?</span><span class="zh">准备好了吗？</span></span><small id="qs"><span class="en">Steer into the rock with the answer!</span><span class="zh">撞向写着答案的陨石！</span></small></div>
   <div class="sky" id="sky"><div class="stars"></div><div class="lane" style="left:33.3%"></div><div class="lane" style="left:66.6%"></div><div class="ship" id="ship"><span class="r" id="skinE">🚀</span><span class="flame">🔥</span></div></div>
   <div class="ctrl"><button type="button" data-l="0" aria-label="Left lane">◀</button><button type="button" data-l="1" aria-label="Middle lane">●</button><button type="button" data-l="2" aria-label="Right lane">▶</button></div>
 </div>
@@ -69,22 +69,22 @@
   var ZONES=[["Make Ten","凑十法"],["Tens & Ones","加减十和一"],["Doubles & Halves","加倍和减半"],["Big Tens","整十加减"],["Hundreds","整百加减"],["Within 1000","1000 以内加减"]];
   function question(z){
     var a,b,ans,txt,cn;
-    if(z===0){ a=6+rnd(4); b=2+rnd(8); while(a+b<=10) b++; if(Math.random()<.5){ var t=a; a=b; b=t; } ans=a+b; txt=a+" + "+b; cn="先凑十：想 10 + ?";
-      if(Math.random()<.3){ a=1+rnd(9); ans=10-a; txt=a+" + ? = 10"; cn="几加几等于 10"; } }
-    else if(z===1){ a=12+rnd(80); var k=pick([10,-10,1,-1,10,10]); if(a+k<1) k=10; ans=a+k; txt=a+(k>0?" + ":" − ")+Math.abs(k); cn=Math.abs(k)===10?"只有十位变":"只有个位变";
-      if(Math.random()<.35){ b=11+rnd(30); a=10+rnd(99-b-10); ans=a+b; txt=a+" + "+b; cn="先加十，再加一"; } }
-    else if(z===2){ if(Math.random()<.55){ a=2+rnd(11); ans=a*2; txt="double "+a; cn=a+" + "+a; } else { a=2+rnd(10); ans=a; txt="half of "+(a*2); cn="一半：两份一样多"; } }
+    if(z===0){ a=6+rnd(4); b=2+rnd(8); while(a+b<=10) b++; if(Math.random()<.5){ var t=a; a=b; b=t; } ans=a+b; txt=a+" + "+b; cn=Lg("Make a ten first: 10 + ?","先凑十：想 10 + ?");
+      if(Math.random()<.3){ a=1+rnd(9); ans=10-a; txt=a+" + ? = 10"; cn=Lg("What goes with it to make 10?","几加几等于 10"); } }
+    else if(z===1){ a=12+rnd(80); var k=pick([10,-10,1,-1,10,10]); if(a+k<1) k=10; ans=a+k; txt=a+(k>0?" + ":" − ")+Math.abs(k); cn=Math.abs(k)===10?Lg("Only the tens digit changes","只有十位变"):Lg("Only the ones digit changes","只有个位变");
+      if(Math.random()<.35){ b=11+rnd(30); a=10+rnd(99-b-10); ans=a+b; txt=a+" + "+b; cn=Lg("Add the tens, then the ones","先加十，再加一"); } }
+    else if(z===2){ if(Math.random()<.55){ a=2+rnd(11); ans=a*2; txt=Lg("double "+a,a+" 的两倍"); cn=a+" + "+a; } else { a=2+rnd(10); ans=a; txt=Lg("half of "+(a*2),(a*2)+" 的一半"); cn=Lg("Half: two equal parts","一半：两份一样多"); } }
     else if(z===4){ // within 1000: hundreds, and adding 100 or 10 to a three-digit number
-      if(Math.random()<.5){ a=(1+rnd(7))*100; b=(1+rnd(9-a/100))*100; if(Math.random()<.4){ txt=(a+b)+" − "+b; ans=a; } else { txt=a+" + "+b; ans=a+b; } cn="几个百加几个百"; }
-      else { a=101+rnd(780); b=pick([100,10,100]); ans=a+b; txt=a+" + "+b; cn=b===100?"只有百位变":"只有十位变"; } }
+      if(Math.random()<.5){ a=(1+rnd(7))*100; b=(1+rnd(9-a/100))*100; if(Math.random()<.4){ txt=(a+b)+" − "+b; ans=a; } else { txt=a+" + "+b; ans=a+b; } cn=Lg("Hundreds and hundreds","几个百加几个百"); }
+      else { a=101+rnd(780); b=pick([100,10,100]); ans=a+b; txt=a+" + "+b; cn=b===100?Lg("Only the hundreds digit changes","只有百位变"):Lg("Only the tens digit changes","只有十位变"); } }
     else if(z===5){ // within 1000 (Unit 7): a three-digit number plus or minus 10 or 100, and hundreds and tens together
       var r5=Math.random();
-      if(r5<.45){ b=pick([10,100]); var up=Math.random()<.5; a=up?101+rnd(890-b):101+b+rnd(890-b); ans=up?a+b:a-b; txt=a+(up?" + ":" − ")+b; cn=b===100?"只有百位变":"只有十位变"; }
+      if(r5<.45){ b=pick([10,100]); var up=Math.random()<.5; a=up?101+rnd(890-b):101+b+rnd(890-b); ans=up?a+b:a-b; txt=a+(up?" + ":" − ")+b; cn=b===100?Lg("Only the hundreds digit changes","只有百位变"):Lg("Only the tens digit changes","只有十位变"); }
       else { var hh=(1+rnd(7))*100, tt=(1+rnd(8))*10; a=hh+tt;
-        if(Math.random()<.5){ b=(1+rnd(Math.max(1,9-a/100|0)))*100; if(a+b>990) b=100; ans=a+b; txt=a+" + "+b; cn="百位加百位"; }
-        else if(Math.random()<.5){ b=(1+rnd(Math.floor(a/100)))*100; if(b>=a) b=100; ans=a-b; txt=a+" − "+b; cn="百位减百位"; }
-        else { b=(1+rnd(Math.max(1,tt/10)))*10; if(b>tt) b=10; ans=a-b; txt=a+" − "+b; cn="十位减十位"; } } }
-    else { a=(1+rnd(8))*10; b=(1+rnd(9-a/10))*10; if(Math.random()<.4&&a>b){ ans=a-b; txt=a+" − "+b; } else { ans=a+b; txt=a+" + "+b; } cn="几个十加几个十"; }
+        if(Math.random()<.5){ b=(1+rnd(Math.max(1,9-a/100|0)))*100; if(a+b>990) b=100; ans=a+b; txt=a+" + "+b; cn=Lg("Add the hundreds","百位加百位"); }
+        else if(Math.random()<.5){ b=(1+rnd(Math.floor(a/100)))*100; if(b>=a) b=100; ans=a-b; txt=a+" − "+b; cn=Lg("Take away the hundreds","百位减百位"); }
+        else { b=(1+rnd(Math.max(1,tt/10)))*10; if(b>tt) b=10; ans=a-b; txt=a+" − "+b; cn=Lg("Take away the tens","十位减十位"); } } }
+    else { a=(1+rnd(8))*10; b=(1+rnd(9-a/10))*10; if(Math.random()<.4&&a>b){ ans=a-b; txt=a+" − "+b; } else { ans=a+b; txt=a+" + "+b; } cn=Lg("Tens and tens","几个十加几个十"); }
     var wrong={}, list=[ans];
     (ans>=100?[ans+100,ans-100,ans+10,ans-10,ans+1]:[ans+1,ans-1,ans+10,ans-10,ans+2,ans-2]).forEach(function(v){ if(list.length<3&&v>=0&&v!==ans&&!wrong[v]&&Math.random()<.7){ wrong[v]=1; list.push(v); } });
     while(list.length<3){ var v=ans+1+rnd(9); if(list.indexOf(v)<0) list.push(v); }
@@ -104,8 +104,8 @@
   function nextRow(){
     if(R.rows>0&&R.rows%6===0) R.zone=(R.zone+1)%ZONES.length;
     var q=question(R.zone); R.rows++;
-    $("zone").textContent=ZONES[R.zone][0]+" · "+ZONES[R.zone][1];
-    $("qt").textContent=q.txt+(q.txt.indexOf("=")<0?" = ?":""); $("qs").textContent=R.tut?"👆 Move to the rock with the answer! 移到写着答案的陨石":q.cn;
+    $("zone").textContent=Lg(ZONES[R.zone][0],ZONES[R.zone][1]);
+    $("qt").textContent=q.txt+(q.txt.indexOf("=")<0?" = ?":""); $("qs").textContent=R.tut?Lg("👆 Move to the rock with the answer!","👆 移到写着答案的陨石那条道！"):q.cn;
     [].forEach.call(document.querySelectorAll(".rock"),function(r){ r.remove(); });
     R.row={q:q,y:-10,els:q.opts.map(function(v,i){ var d=document.createElement("div"); d.className="rock"; d.textContent=v; d.style.left=laneX(i); d.style.top="-10%"; $("sky").appendChild(d); return d; })};
     if(R.tut) R.row.els[q.opts.indexOf(q.ans)].classList.add("glow");
@@ -130,7 +130,7 @@
     var f=document.createElement("span"); f.className="float"; f.style.left=laneX(R.lane); f.style.top="70%";
     if(ok){ R.fuel=Math.min(100,R.fuel+14); R.stars++; R.streak++; f.textContent="⭐ +1"; f.style.color="#ffe36e"; tone([660,880,1100],.08);
       R.speed=Math.min(46,R.speed+.85);   // the rocks start slow and speed up a little with every right answer
-      if(R.streak%5===0){ R.fuel=Math.min(100,R.fuel+10); f.textContent="🔥 "+R.streak+" in a row!"; } }
+      if(R.streak%5===0){ R.fuel=Math.min(100,R.fuel+10); f.textContent=Lg("🔥 "+R.streak+" in a row!","🔥 连对 "+R.streak+" 个！"); } }
     else{ R.fuel-=24; R.streak=0; f.textContent=row.q.txt.replace(" = ?","")+(row.q.txt.indexOf("=")<0?" = ":" → ")+row.q.ans; f.style.color="#ffb3ba"; tone([220,160],.15,"sawtooth"); var sh=$("ship"); sh.classList.remove("hit"); void sh.offsetWidth; sh.classList.add("hit"); }
     $("sky").appendChild(f); setTimeout(function(){ f.remove(); },1000);
     $("starN").textContent=R.stars;
@@ -145,20 +145,20 @@
     R.over=true; cancelAnimationFrame(raf);
     var d=Math.floor(R.dist), nb=d>S.best; if(nb) S.best=d; S.stars+=R.stars; save(); $("best").textContent=S.best;
     if(pet&&R.stars) MathPet.feed(Math.min(10,R.stars));
-    if(window.GameProgress) GameProgress.report({game:"add-subtract",level:"run",name:"Rocket Run",won:R.stars>=8,stars:R.stars>=20?3:R.stars>=14?2:R.stars>=8?1:0,correct:R.stars,total:R.rows,best:R.stars});
+    if(window.GameProgress) GameProgress.report({game:"add-subtract",level:"run",name:"Rocket Run",nameZh:"火箭冲冲冲",won:R.stars>=8,stars:R.stars>=20?3:R.stars>=14?2:R.stars>=8?1:0,correct:R.stars,total:R.rows,best:R.stars});
     tone([392,330,262],.25,"sine");
     var next=SKINS.filter(function(s){ return s[1]>S.best; })[0];
-    over('<h2>'+(nb?"🏆 New record!":"⛽ Out of fuel!")+'</h2><p>'+(nb?"新纪录！":"燃料用完了！")+'</p><div class="big">'+d+' km</div><p>⭐ '+R.stars+' stars this run · 本次 '+R.stars+' 颗星</p>'+(next?'<p>Fly '+next[1]+' km to unlock '+next[0]+'! 飞到 '+next[1]+' 解锁新飞船</p>':'')+
-      '<div><button type="button" class="go light" id="hangar">🛠️ Hangar 机库</button><button type="button" class="go" id="again">Fly again 再飞一次</button></div>');
+    over('<h2>'+(nb?Lg("🏆 New record!","🏆 新纪录！"):Lg("⛽ Out of fuel!","⛽ 燃料用完了！"))+'</h2><div class="big">'+d+' km</div><p>⭐ '+Lg(R.stars+' stars this run','本次 '+R.stars+' 颗星')+'</p>'+(next?'<p>'+Lg('Fly '+next[1]+' km to unlock '+next[0]+'!','飞到 '+next[1]+' km，解锁新飞船 '+next[0]+'！')+'</p>':'')+
+      '<div><button type="button" class="go light" id="hangar">🛠️ '+Lg('Hangar','机库')+'</button><button type="button" class="go" id="again">'+Lg('Fly again','再飞一次')+'</button></div>');
     $("again").onclick=startRun; $("hangar").onclick=hangar;
   }
   // the hangar: rocket skins (by best distance) and the pet's space prizes (bought with stars)
   var PRICE={"gp-antenna":15,"gp-visor":25,"gp-starscarf":35,"gp-planethat":50};
   function hangar(){
     var pz=(window.GamePrizes?GamePrizes.forGame("rocket"):[]).filter(function(p){ return PRICE[p.id]&&window.ITEMS&&window.ITEMS[p.id]; });
-    over('<h2>🛠️ Hangar 机库</h2><p>⭐ '+S.stars+' stars · Best '+S.best+' km</p><div class="skins">'+SKINS.map(function(s){ var got=S.best>=s[1]; return '<button type="button" class="skin'+(S.skin===s[0]?" on":"")+'" data-s="'+s[0]+'"'+(got?"":" disabled")+'>'+s[0]+'<small>'+(got?"✓":s[1]+" km")+'</small></button>'; }).join("")+'</div>'+
-      (pz.length?'<p style="margin-top:10px">🎁 Prizes for your pet 宠物奖品</p><div class="prz">'+pz.map(function(p){ var own=GamePrizes.won(p.id); return '<button type="button" class="pz'+(own?" own":"")+'" data-p="'+p.id+'"'+(!own&&S.stars<PRICE[p.id]?" disabled":"")+'><span>'+GamePrizes.thumb(p.id)+'</span>'+p.name+'<br>'+(own?(MathPet.wearing(p.id)?"✓ Wearing":"Tap to wear"):"⭐ "+PRICE[p.id])+'</button>'; }).join("")+'</div>':'')+
-      '<div><button type="button" class="go" id="again">Fly! 起飞</button></div>');
+    over('<h2>🛠️ '+Lg('Hangar','机库')+'</h2><p>⭐ '+Lg(S.stars+' stars · Best '+S.best+' km',S.stars+' 颗星 · 最远 '+S.best+' km')+'</p><div class="skins">'+SKINS.map(function(s){ var got=S.best>=s[1]; return '<button type="button" class="skin'+(S.skin===s[0]?" on":"")+'" data-s="'+s[0]+'"'+(got?"":" disabled")+'>'+s[0]+'<small>'+(got?"✓":s[1]+" km")+'</small></button>'; }).join("")+'</div>'+
+      (pz.length?'<p style="margin-top:10px">🎁 '+Lg('Prizes for your pet','宠物奖品')+'</p><div class="prz">'+pz.map(function(p){ var own=GamePrizes.won(p.id); return '<button type="button" class="pz'+(own?" own":"")+'" data-p="'+p.id+'"'+(!own&&S.stars<PRICE[p.id]?" disabled":"")+'><span>'+GamePrizes.thumb(p.id)+'</span>'+Lg(p.name,p.cn||p.name)+'<br>'+(own?(MathPet.wearing(p.id)?Lg("✓ Wearing","✓ 穿着"):Lg("Tap to wear","点一下穿上")):"⭐ "+PRICE[p.id])+'</button>'; }).join("")+'</div>':'')+
+      '<div><button type="button" class="go" id="again">'+Lg('Fly!','起飞！')+'</button></div>');
     [].forEach.call(document.querySelectorAll(".skin"),function(b){ b.onclick=function(){ S.skin=b.dataset.s; save(); setSkin(); hangar(); }; });
     [].forEach.call(document.querySelectorAll(".pz"),function(b){ b.onclick=function(){ var id=b.dataset.p;
       if(GamePrizes.won(id)){ if(MathPet.get()) MathPet.wear(id); }
@@ -170,8 +170,8 @@
   function closeOver(){ var o=$("over"); if(o) o.remove(); }
   function help(first){
     if(R&&!R.over) R.paused=true;
-    over('<h2>🚀 Rocket Run</h2><div class="how"><div>❓ Read the question at the top: 8 + 5, double 7 …</div><div>👈👉 Move your rocket into the rock with the <b>answer</b> (tap a lane, or ◀ ● ▶).</div><div>⛽ Right = fuel and a star. Wrong = less fuel. Fly as far as you can!</div><div style="color:#626a99">看上面的题，把火箭移到写着答案的陨石那条道。答对加燃料和星星，答错掉燃料，看你能飞多远！</div></div>'+
-      '<div><button type="button" class="go light" id="hangar">🛠️ Hangar 机库</button><button type="button" class="go" id="again">'+(first?"Fly! 起飞":"Back 继续")+'</button></div>');
+    over('<h2>🚀 '+Lg('Rocket Run','火箭冲冲冲')+'</h2>'+(first?GL.pick():'')+'<div class="how">'+Lg('<div>❓ Read the question at the top: 8 + 5, double 7 …</div><div>👈👉 Move your rocket into the rock with the <b>answer</b> (tap a lane, or ◀ ● ▶).</div><div>⛽ Right = fuel and a star. Wrong = less fuel. Fly as far as you can!</div>','<div>❓ 看上面的题：8 + 5，7 的两倍……</div><div>👈👉 把火箭移到写着<b>答案</b>的陨石那条道（点那条道，或者按 ◀ ● ▶）。</div><div>⛽ 答对加燃料和一颗星，答错掉燃料。看你能飞多远！</div>')+'</div>'+
+      '<div><button type="button" class="go light" id="hangar">🛠️ '+Lg('Hangar','机库')+'</button><button type="button" class="go" id="again">'+(first?Lg("Fly!","起飞！"):Lg("Back","继续"))+'</button></div>');
     $("hangar").onclick=hangar;
     $("again").onclick=function(){ if(first||!R||R.over) startRun(); else { closeOver(); R.paused=false; } };
   }

@@ -35,16 +35,16 @@
 canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
 </style>
 </head><body>
-<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261127a"></script>
+<script src="lang.js?v=20261203a"></script><script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261127a"></script>
 <div class="wrap">
-  <div class="top"><a class="tbtn" href="../index.html" id="home">← Home</a><b style="font-family:Fredoka,sans-serif;font-size:1.3rem">🔟 Ten Pop</b><span><button class="tbtn" type="button" id="helpBtn" aria-label="How to play">?</button> <button class="tbtn" type="button" id="soundBtn">🔔</button></span></div>
-  <div class="hud"><div><small>Score 分数</small><b id="score">0</b></div><div><small>Level 关</small><b id="lvl">1</b></div><div><small>Best 最高</small><b id="best">0</b></div></div>
+  <div class="top"><a class="tbtn" href="../index.html" id="home"><span class="en">← Home</span><span class="zh">← 首页</span></a><b style="font-family:Fredoka,sans-serif;font-size:1.3rem">🔟 <span class="en">Ten Pop</span><span class="zh">凑十消消乐</span></b><span><script>document.write(GL.btn())</script> <button class="tbtn" type="button" id="helpBtn" aria-label="How to play">?</button> <button class="tbtn" type="button" id="soundBtn">🔔</button></span></div>
+  <div class="hud"><div><small><span class="en">Score</span><span class="zh">分数</span></small><b id="score">0</b></div><div><small><span class="en">Level</span><span class="zh">关</span></small><b id="lvl">1</b></div><div><small><span class="en">Best</span><span class="zh">最高</span></small><b id="best">0</b></div></div>
   <div class="game">
     <div class="board" id="board"><div class="danger" id="danger"></div></div>
-    <div class="side"><div class="pet" id="pet"></div><div class="bub" id="bub">Make 10! 凑十！</div><div class="sum"><small>Your total 你选的和</small><b id="sum">0</b><small>/ 10</small></div></div>
+    <div class="side"><div class="pet" id="pet"></div><div class="bub" id="bub"><span class="en">Make 10!</span><span class="zh">凑十！</span></div><div class="sum"><small><span class="en">Your total</span><span class="zh">你选的和</span></small><b id="sum">0</b><small>/ 10</small></div></div>
   </div>
   <div class="next"><i id="nextBar"></i></div>
-  <div class="rule">Tap blocks that make <b>10</b> together (2 or more). They pop! 点几个加起来正好是 10 的数字块</div>
+  <div class="rule"><span class="en">Tap blocks that make <b>10</b> together (2 or more). They pop!</span><span class="zh">点几个加起来正好是 <b>10</b> 的数字块，它们就会消掉！</span></div>
 </div>
 <canvas id="fx"></canvas>
 <script>
@@ -106,7 +106,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     if(s===10) return pop();
     if(s>10){ // too much: the pick fizzles
       [].forEach.call(document.querySelectorAll(".blk.sel"),function(el){ el.classList.add("bad"); });
-      tone([200,150],.12,"sawtooth"); say("Oops, "+s+" is more than 10! 超过 10 啦"); combo=0;
+      tone([200,150],.12,"sawtooth"); say(Lg("Oops, "+s+" is more than 10!",s+" 超过 10 啦！")); combo=0;
       setTimeout(function(){ sel=[]; draw(); },350); return;
     }
     draw();
@@ -119,14 +119,14 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     sel.forEach(function(s){ var el=document.querySelector('.blk[data-x="'+s[0]+'"][data-y="'+s[1]+'"]'); if(el){ el.classList.add("pop"); var r=el.getBoundingClientRect(); burst(r.left+r.width/2,r.top+r.height/2); } });
     var f=document.createElement("span"); f.className="float"; f.textContent="+"+pts+(combo>1?" ×"+combo:""); f.style.left="40%"; f.style.top="40%"; $("board").appendChild(f); setTimeout(function(){ f.remove(); },1000);
     tone(n>2?[660,880,1100,1320]:[660,880,1100],.09);
-    say(n>2?n+" blocks! Super! 一次消 "+n+" 个！":combo>2?"Combo ×"+combo+"! 连击！":["Pop! 啪！","Ten! 凑成十！","Nice! 漂亮！"][rnd(3)]);
+    say(n>2?Lg(n+" blocks! Super!","一次消 "+n+" 个！太棒了！"):combo>2?Lg("Combo ×"+combo+"!","连击 ×"+combo+"！"):[Lg("Pop!","啪！"),Lg("Ten!","凑成十！"),Lg("Nice!","漂亮！")][rnd(3)]);
     var gone=sel.slice(); sel=[];
-    if(tut){ tut=false; tutDone=true; save(); hint=[]; setTimeout(function(){ say("Great! Now find more! The rows are coming! 太棒了！继续找，方块要涨上来了！"); },400); }
+    if(tut){ tut=false; tutDone=true; save(); hint=[]; setTimeout(function(){ say(Lg("Great! Now find more! The rows are coming!","太棒了！继续找，方块要涨上来了！")); },400); }
     setTimeout(function(){
       gone.sort(function(a,c){ return c[1]-a[1]; }).forEach(function(s){ cols[s[0]].splice(s[1],1); });
       $("score").textContent=score;
-      var nl=1+Math.floor(score/250); if(nl>level){ level=nl; rowEvery=Math.max(2600,8000-level*700); $("lvl").textContent=level; say("Level "+level+"! Faster! 加速！"); tone([523,659,784,1047],.12); }
-      if(cols.every(function(c){ return !c.length; })){ score+=100; say("Board clear! +100 清空！"); for(var k=0;k<3;k++) addRow(); }
+      var nl=1+Math.floor(score/250); if(nl>level){ level=nl; rowEvery=Math.max(2600,8000-level*700); $("lvl").textContent=level; say(Lg("Level "+level+"! Faster!","第 "+level+" 关！加速！")); tone([523,659,784,1047],.12); }
+      if(cols.every(function(c){ return !c.length; })){ score+=100; say(Lg("Board clear! +100","全部清空！+100")); for(var k=0;k<3;k++) addRow(); }
       draw();
     },330);
   }
@@ -148,7 +148,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     playing=true; tut=!tutDone; hint=[];
     if(tut){ // make sure a 3 and a 7 sit on the bottom row, and point at them
       cols[1][0]=3; cols[4][0]=7; hint=[[1,0],[4,0]]; }
-    draw(); say(tut?"👆 Tap the glowing 3 and 7: 3 + 7 = 10! 点发光的 3 和 7":"Make 10! 凑十！");
+    draw(); say(tut?Lg("👆 Tap the glowing 3 and 7: 3 + 7 = 10!","👆 点发光的 3 和 7：3 + 7 = 10！"):Lg("Make 10!","凑十！"));
     if(window.GameProgress) GameProgress.start("ten-pop","endless");
     cancelAnimationFrame(raf); raf=requestAnimationFrame(loop);
   }
@@ -161,14 +161,14 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     if(pet&&popped) MathPet.feed(Math.min(10,popped));
     draw();
     var o=document.createElement("div"); o.className="over";
-    o.innerHTML='<h2>'+(nb?"🏆 New best!":"The blocks reached the top!")+'</h2><p>'+(nb?"新纪录！":"方块碰到顶啦！")+'</p><div class="big">'+score+'</div><p>'+popped+' pops · level '+level+'</p><button type="button" class="go" id="again">Play again 再来一次</button>';
+    o.innerHTML='<h2>'+(nb?Lg("🏆 New best!","🏆 新纪录！"):Lg("The blocks reached the top!","方块碰到顶啦！"))+'</h2><div class="big">'+score+'</div><p>'+Lg(popped+' pops · level '+level,'消了 '+popped+' 次 · 第 '+level+' 关')+'</p><button type="button" class="go" id="again">'+Lg("Play again","再来一次")+'</button>';
     $("board").appendChild(o); $("again").onclick=start;
   }
   function intro(){
     cols=[]; for(var x=0;x<W;x++) cols.push([]);
     draw();
     var o=document.createElement("div"); o.className="over";
-    o.innerHTML='<h2>🔟 Ten Pop</h2><div class="how"><div>👆 Tap blocks that make <b>10</b>: 3 + 7, or 2 + 3 + 5!</div><div>💥 They pop. More blocks = more points.</div><div>⏫ New rows rise from the bottom. Don\'t let them reach the top!</div><div style="color:var(--muted)">点加起来正好是 10 的数字块，它们就会消掉。别让方块堆到顶！</div></div><button type="button" class="go" id="play">Play! 开始</button>'+(best?'<p>Best 最高分: '+best+'</p>':'');
+    o.innerHTML='<h2>'+Lg('🔟 Ten Pop','🔟 凑十消消乐')+'</h2>'+GL.pick()+'<div class="how">'+Lg('<div>👆 Tap blocks that make <b>10</b>: 3 + 7, or 2 + 3 + 5!</div><div>💥 They pop. More blocks = more points.</div><div>⏫ New rows rise from the bottom. Don\'t let them reach the top!</div>','<div>👆 点加起来正好是 <b>10</b> 的数字块：3 + 7，或者 2 + 3 + 5！</div><div>💥 它们就会消掉。一次消得越多，分越高。</div><div>⏫ 新的一排从下面涨上来。别让方块堆到顶！</div>')+'</div><button type="button" class="go" id="play">'+Lg('Play!','开始！')+'</button>'+(best?'<p>'+Lg('Best','最高分')+': '+best+'</p>':'');
     $("board").appendChild(o); $("play").onclick=start;
   }
   // ---------- confetti bits ----------
@@ -179,7 +179,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
   $("helpBtn").onclick=function(){
     if(playing){ paused=true; playing=false; }
     var o=document.createElement("div"); o.className="over"; o.id="helpOver";
-    o.innerHTML='<h2>❓ How to play</h2><div class="how"><div>👆 Tap blocks that make <b>10</b> together: 3 + 7, or 2 + 3 + 5.</div><div>💥 They pop! More blocks in one pop = more points. Quick pops = combo!</div><div>⏫ A new row rises from the bottom. Don\'t let the blocks reach the top!</div><div style="color:var(--muted)">点加起来正好是 10 的数字块，它们会消掉；一次消得越多分越高；别让方块堆到顶！</div></div><button type="button" class="go" id="okHelp">Got it! 明白了</button>';
+    o.innerHTML='<h2>'+Lg('❓ How to play','❓ 怎么玩')+'</h2><div class="how">'+Lg('<div>👆 Tap blocks that make <b>10</b> together: 3 + 7, or 2 + 3 + 5.</div><div>💥 They pop! More blocks in one pop = more points. Quick pops = combo!</div><div>⏫ A new row rises from the bottom. Don\'t let the blocks reach the top!</div>','<div>👆 点加起来正好是 <b>10</b> 的数字块：3 + 7，或者 2 + 3 + 5。</div><div>💥 它们会消掉！一次消得越多，分越高。连着快快地消就是连击！</div><div>⏫ 新的一排从下面涨上来。别让方块堆到顶！</div>')+'</div><button type="button" class="go" id="okHelp">'+Lg('Got it!','明白了')+'</button>';
     $("board").appendChild(o);
     $("okHelp").onclick=function(){ o.remove(); if(paused){ paused=false; playing=true; last=0; raf=requestAnimationFrame(loop); } };
   };

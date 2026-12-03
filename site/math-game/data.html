@@ -90,13 +90,13 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
 @media(min-width:900px){.wrap.fitted .top,.wrap.fitted .hud,.wrap.fitted .bottom{width:100%;max-width:820px;margin-left:auto;margin-right:auto}.wrap.fitted .keys{grid-template-columns:repeat(12,1fr)}}
 </style>
 </head><body>
-<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261220a"></script><script src="critters.js?v=20261130a"></script>
+<script src="lang.js?v=20261203a"></script><script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261220a"></script><script src="critters.js?v=20261130a"></script>
 <div class="wrap" id="wrap">
-  <div class="top"><a class="tbtn" href="../index.html" id="home">← Home</a><b style="font-family:Fredoka,sans-serif;font-size:1.25rem">🎡 Fair Day</b><span><button class="tbtn" type="button" id="helpBtn" aria-label="How to play">?</button> <button class="tbtn" type="button" id="soundBtn">🔔</button></span></div>
-  <div class="hud"><div><small>Questions 答题</small><b id="score">0/6</b></div><div><small>Level 关</small><b id="day">1</b></div><div><small>Coins 金币</small><b id="coins">0</b></div></div>
+  <div class="top"><a class="tbtn" href="../index.html" id="home"><span class="en">← Home</span><span class="zh">← 首页</span></a><b style="font-family:Fredoka,sans-serif;font-size:1.25rem">🎡 <span class="en">Fair Day</span><span class="zh">游园会</span></b><span><script>document.write(GL.btn())</script> <button class="tbtn" type="button" id="helpBtn" aria-label="How to play">?</button> <button class="tbtn" type="button" id="soundBtn">🔔</button></span></div>
+  <div class="hud"><div><small><span class="en">Questions</span><span class="zh">答题</span></small><b id="score">0/6</b></div><div><small><span class="en">Level</span><span class="zh">关</span></small><b id="day">1</b></div><div><small><span class="en">Coins</span><span class="zh">金币</span></small><b id="coins">0</b></div></div>
   <div class="stage" id="stage">
     <div class="lane" id="lane"><div class="flags"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="decor"></div>
-      <div class="helper"><div class="pet" id="pet"></div><div class="bub" id="bub">Welcome to the fair! 欢迎来游园会！</div></div>
+      <div class="helper"><div class="pet" id="pet"></div><div class="bub" id="bub"><span class="en">Welcome to the fair!</span><span class="zh">欢迎来游园会！</span></div></div>
       <div id="actor"></div>
     </div>
     <div class="graph" id="graph"></div>
@@ -105,7 +105,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     <div class="task" id="task"></div>
     <div class="ans" id="ans"><div class="show blank" id="show">?</div><div class="keys" id="keys"></div></div>
     <div class="choices" id="choices"></div>
-    <button type="button" class="check" id="check">✓ Check my graph 检查</button>
+    <button type="button" class="check" id="check">✓ <span class="en">Check my graph</span><span class="zh">检查</span></button>
   </div>
 </div>
 <canvas id="fx"></canvas>
@@ -156,7 +156,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     var hard=L>=5, r={kind:kind,qi:0,vals:[],seq:[],i:0};
     if(kind==="line"){   // worm lengths 1..6 inches, one most common length
       var lens=[1,2,3,4,5,6], c; do{ c=lens.map(function(){ return rnd(hard?4:3); }); var s=c.slice().sort(function(a,b){ return b-a; }); }while(s[0]===s[1]||s[0]<2||c.reduce(function(a,b){ return a+b; },0)<6||c.reduce(function(a,b){ return a+b; },0)>(hard?12:9));
-      r.cats=lens.map(function(n){ return [String(n),n+" in",n+" 英寸"]; }); r.target=c; r.vals=c.map(function(){ return 0; });
+      r.cats=lens.map(function(n){ return [String(n),Lg(n+" in",n+" 英寸"),n+" 英寸"]; }); r.target=c; r.vals=c.map(function(){ return 0; });
       c.forEach(function(n,i){ for(var j=0;j<n;j++) r.seq.push(i); }); shuffle(r.seq);
       r.max=Math.max(4,Math.max.apply(null,c)+1);
     } else {
@@ -175,17 +175,17 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     var g=$("graph"), w=g.clientWidth||340, h=g.clientHeight||240, html="", r=R, k=r.cats.length;
     if(r.kind==="pic"){
       var rowH=Math.min(56,(h-40)/k), size=Math.max(16,Math.min(rowH*.72,(w-90)/r.max-2));
-      html+='<div class="gtitle">'+r.theme.q+' · '+r.theme.cn+'</div>';
+      html+='<div class="gtitle">'+Lg(r.theme.q,r.theme.cn)+'</div>';
       r.cats.forEach(function(c,i){
         var pics=""; for(var j=0;j<r.vals[i];j++) pics+='<span class="pic'+(newCat===i&&j===r.vals[i]-1?" new":"")+'" style="font-size:'+size+'px">🙂</span>';
-        html+='<div class="prow" data-i="'+i+'" style="top:'+(24+i*rowH)+'px;height:'+rowH+'px"><div class="pl">'+c[0]+'<small>'+c[1]+'</small></div><div class="pics">'+pics+'</div></div>';
+        html+='<div class="prow" data-i="'+i+'" style="top:'+(24+i*rowH)+'px;height:'+rowH+'px"><div class="pl">'+c[0]+'<small>'+cname(c)+'</small></div><div class="pics">'+pics+'</div></div>';
       });
-      html+='<div class="key">Key: 🙂 = 1 vote 每个 🙂 代表 1 票</div>';
+      html+='<div class="key">'+Lg('Key: 🙂 = 1 vote','每个 🙂 代表 1 票')+'</div>';
       g.innerHTML=html; G={kind:"pic",w:w,h:h}; return;
     }
     if(r.kind==="line"){
       var left=20, right=w-20, step=(right-left)/6, base=h-34, xs=Math.min(26,(base-30)/r.max);
-      html+='<div class="gtitle">Worm lengths (inches) 虫子的长度（英寸）</div><div class="axis" style="left:'+left+'px;width:'+(right-left)+'px;top:'+base+'px;height:3px"></div>';
+      html+='<div class="gtitle">'+Lg('Worm lengths (inches)','虫子的长度（英寸）')+'</div><div class="axis" style="left:'+left+'px;width:'+(right-left)+'px;top:'+base+'px;height:3px"></div>';
       for(var i=0;i<6;i++){
         var x=left+step*(i+.5), xm="";
         for(var j=0;j<r.vals[i];j++) xm+='<span class="xm'+(newCat===i&&j===r.vals[i]-1?" new":"")+'" style="bottom:'+(34+j*xs)+'px;font-size:'+(xs*1.05)+'px">✕</span>';
@@ -195,7 +195,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     }
     // bar graph (also "make": the bars are dragged)
     var lp=34, bot=fitted()?62:52, top=28, unit=(h-bot-top)/r.max, cw=(w-lp-12)/k, bw=Math.min(70,cw*.62);
-    html+='<div class="gtitle">'+r.theme.q+' · '+r.theme.cn+'</div>';
+    html+='<div class="gtitle">'+Lg(r.theme.q,r.theme.cn)+'</div>';
     for(var v=0;v<=r.max;v++){ var y=h-bot-v*unit; html+='<div class="grid" style="left:'+lp+'px;right:8px;top:'+y+'px"></div>'+(r.max<=10||v%2===0?'<div class="ylab" style="left:'+lp+'px;top:'+y+'px">'+v+'</div>':''); }
     html+='<div class="axis" style="left:'+lp+'px;width:3px;top:'+top+'px;height:'+(h-bot-top)+'px"></div><div class="axis" style="left:'+lp+'px;right:8px;top:'+(h-bot)+'px;height:3px"></div>';
     r.cats.forEach(function(c,i){
@@ -203,7 +203,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
       if(r.kind==="make") inner='<div class="bar" id="bar'+i+'" style="height:'+(r.vals[i]*unit)+'px;background:'+COL[i]+'"><div class="grab"></div></div>';
       else for(var j=0;j<r.vals[i];j++) inner+='<div class="blk'+(newCat===i&&j===r.vals[i]-1?" new":"")+'" style="bottom:'+(j*unit+1)+'px;height:'+(unit-2)+'px;background:'+COL[i]+'"></div>';
       html+='<div class="col" data-i="'+i+'" style="left:'+(x-bw/2)+'px;width:'+bw+'px;top:'+top+'px;bottom:auto;height:'+(h-bot-top)+'px">'+inner+'</div>';
-      html+='<div class="cat" data-i="'+i+'" style="left:'+(x-cw/2)+'px;width:'+cw+'px;top:'+(h-bot+6)+'px;bottom:auto">'+c[0]+'<small>'+c[1]+'</small></div>';
+      html+='<div class="cat" data-i="'+i+'" style="left:'+(x-cw/2)+'px;width:'+cw+'px;top:'+(h-bot+6)+'px;bottom:auto">'+c[0]+'<small>'+cname(c)+'</small></div>';
     });
     g.innerHTML=html; G={kind:"bar",unit:unit,bot:bot,h:h,w:w};
     if(r.kind==="make") wireBars();
@@ -229,21 +229,21 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     var lane=$("lane"), lw=lane.clientWidth, u=Math.min(fitted()?58:44,(lw-80)/7), rh='', ww=n*u;
     for(var i=0;i<=6;i++) rh+='<i style="left:'+(16+i*u)+'px"></i><span style="left:'+(16+i*u)+'px">'+i+'</span>';
     var worm='<svg class="worm" style="left:16px;width:'+ww+'px" viewBox="0 0 '+ww+' 18" preserveAspectRatio="none"><rect x="1" y="2" width="'+(ww-2)+'" height="14" rx="7" fill="#ff9fb6" stroke="#c2306a" stroke-width="2"/><circle cx="'+(ww-7)+'" cy="7" r="2" fill="#2b2a3f"/></svg>';
-    $("actor").innerHTML='<div class="wormbox"><div class="wruler" style="width:'+(32+6*u)+'px"><b class="ul">in</b>'+rh+worm+'</div></div>';
+    $("actor").innerHTML='<div class="wormbox"><div class="wruler" style="width:'+(32+6*u)+'px"><b class="ul">'+Lg('in','英寸')+'</b>'+rh+worm+'</div></div>';
     if(D.tut&&R.i===0) tutHand(n-1);
   }
   function tutHand(i){
     var el=document.querySelector('.col[data-i="'+i+'"],.prow[data-i="'+i+'"],.lp[data-i="'+i+'"]'); if(!el) return;
     var st=$("stage").getBoundingClientRect(), r=el.getBoundingClientRect(), z=Z();
     $("stage").insertAdjacentHTML("beforeend",'<div class="hand" id="hand" style="left:'+((r.left-st.left)/z+r.width/z/2-14)+'px;top:'+((r.top-st.top)/z+(R.kind==="line"?r.height/z-60:r.height/z/2))+'px">👆</div>');
-    say(R.kind==="line"?"How long is the worm? Tap that number! 虫子多长？点那个数！":"It likes "+R.cats[i][0]+"! Tap the "+R.cats[i][0]+" column. 它喜欢 "+R.cats[i][0]+"，点那一栏！");
+    say(R.kind==="line"?Lg("How long is the worm? Tap that number!","虫子多长？点那个数！"):Lg("It likes "+R.cats[i][0]+"! Tap the "+R.cats[i][0]+" column.","它喜欢 "+R.cats[i][0]+"，点那一栏！"));
   }
   function place(i){
     var want=R.seq[R.i]; var hd=$("hand"); if(hd) hd.remove();
     if(i!==want){
       tone([200,150],.1,"sawtooth"); R.slips++;
-      if(R.kind==="line"){ say("Look where the worm's head is on the ruler! 看虫子的头对着几！"); return; }
-      var cr=$("crit"); cr.classList.remove("no"); void cr.offsetWidth; cr.classList.add("no"); say("No, I like "+R.cats[want][0]+"! 我喜欢 "+R.cats[want][0]+"！"); return;
+      if(R.kind==="line"){ say(Lg("Look where the worm's head is on the ruler!","看虫子的头对着几！")); return; }
+      var cr=$("crit"); cr.classList.remove("no"); void cr.offsetWidth; cr.classList.add("no"); say(Lg("No, I like "+R.cats[want][0]+"!","不对，我喜欢 "+R.cats[want][0]+"！")); return;
     }
     busy=true; R.vals[i]++; R.i++;
     // the vote flies from the animal to its place on the graph
@@ -253,10 +253,10 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     if(from&&to){ var a=from.getBoundingClientRect(), b=to.getBoundingClientRect(), f=document.createElement("span"); f.className="fly"; f.textContent=R.kind==="line"?"✕":R.kind==="pic"?"🙂":R.cats[i][0];
       f.style.left=((a.left-st.left)/z+4)+"px"; f.style.top=((a.top-st.top)/z)+"px"; $("stage").appendChild(f); void f.offsetWidth; f.style.left=((b.left-st.left)/z)+"px"; f.style.top=((b.top-st.top)/z)+"px"; f.style.transform="scale(.6)"; setTimeout(function(){ f.remove(); },380); }
     tone([523+i*80,784],.07);
-    if(R.kind==="line"){ $("actor").innerHTML=""; busy=false; say(["An X for "+(i+1)+" inches! "+(i+1)+" 英寸画一个 ✕","Got it! 记下了！"][rnd(2)]); return setTimeout(nextItem,350); }
+    if(R.kind==="line"){ $("actor").innerHTML=""; busy=false; say([Lg("An X for "+(i+1)+" inches!",(i+1)+" 英寸画一个 ✕！"),Lg("Got it!","记下了！")][rnd(2)]); return setTimeout(nextItem,350); }
     var cr=$("crit"), th=$("think"); if(th) th.remove();
     cr.classList.add("walk"); cr.style.left=($("lane").clientWidth+60)+"px";
-    say(["Thank you! 谢谢！","One vote for "+R.cats[i][0]+"! "+R.cats[i][0]+" 一票！","Yay! 耶！"][rnd(3)]);
+    say([Lg("Thank you!","谢谢！"),Lg("One vote for "+R.cats[i][0]+"!",R.cats[i][0]+" 一票！"),Lg("Yay!","耶！")][rnd(3)]);
     setTimeout(function(){ busy=false; nextItem(); },650);
   }
   // make a bar graph: drag a bar's top up or down; it snaps to whole numbers
@@ -275,20 +275,20 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     return s+'</svg>';
   }
   function startMake(){
-    $("actor").innerHTML='<div class="tally"><b style="grid-column:1/-1;text-align:center;font-size:.75rem;color:#6f6a86">Tally chart 计数表</b>'+R.cats.map(function(c,i){ return '<span class="e">'+c[0]+'</span><span>'+tallyHtml(R.target[i])+'</span>'; }).join("")+'</div>';
+    $("actor").innerHTML='<div class="tally"><b style="grid-column:1/-1;text-align:center;font-size:.75rem;color:#6f6a86">'+Lg('Tally chart','计数表')+'</b>'+R.cats.map(function(c,i){ return '<span class="e">'+c[0]+'</span><span>'+tallyHtml(R.target[i])+'</span>'; }).join("")+'</div>';
     $("check").style.display="block";
-    $("task").innerHTML='Make the bar graph! Drag each bar up to match the tally chart.<span class="cn">照着计数表，把每根柱子拖到正确的高度！</span>';
+    $("task").innerHTML=Lg('Make the bar graph! Drag each bar up to match the tally chart.','照着计数表，把每根柱子拖到正确的高度！');
     relayout();
-    say("A group with a line across is 5! 画斜线的一组是 5！");
+    say(Lg("A group with a line across is 5!","画斜线的一组是 5！"));
   }
   $("check").onclick=function(){
     if(busy||!R||R.kind!=="make"||R.phase!=="collect") return;
     var bad=[]; R.target.forEach(function(t,i){ if(R.vals[i]!==t) bad.push(i); });
-    if(!bad.length){ tone([660,880,1100],.08); say("Your graph matches the tally chart! 和计数表一模一样！"); $("check").style.display="none"; burstAt($("graph")); return setTimeout(startQuestions,700); }
+    if(!bad.length){ tone([660,880,1100],.08); say(Lg("Your graph matches the tally chart!","和计数表一模一样！")); $("check").style.display="none"; burstAt($("graph")); return setTimeout(startQuestions,700); }
     R.slips++; R.checks=(R.checks||0)+1; tone([200,150],.12,"sawtooth");
     bad.forEach(function(i){ var b=$("bar"+i); b.classList.remove("bad"); void b.offsetWidth; b.classList.add("bad"); });
-    if(R.checks>=2){ say("Here is how they go. 柱子应该是这样的。"); R.target.forEach(function(t,i){ R.vals[i]=t; }); drawGraph(); $("check").style.display="none"; return setTimeout(startQuestions,1500); }
-    say("Some bars don't match. Count the tally marks again! 有的柱子不对，再数一数！");
+    if(R.checks>=2){ say(Lg("Here is how they go.","柱子应该是这样的。")); R.target.forEach(function(t,i){ R.vals[i]=t; }); drawGraph(); $("check").style.display="none"; return setTimeout(startQuestions,1500); }
+    say(Lg("Some bars don't match. Count the tally marks again!","有的柱子不对，再数一数！"));
   };
   // ---------- questions about the graph ----------
   function startQuestions(){
@@ -313,28 +313,29 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     return list;
   }
   function nm(i){ return R.cats[i][0]; }
+  function cname(c){ return Lg(c[1],c[2]); }
   function ask(){
     if(R.qi>=R.qs.length) return endRound();
     Q=R.qs[R.qi]; Q.tries=0; setVal(""); glow([]);
     var h, choice=Q.t==="most"||Q.t==="least";
-    if(Q.t==="count"){ h='How many chose <b>'+nm(Q.a)+'</b>?<span class="cn">有几只选了 '+nm(Q.a)+'？</span>'; glow([Q.a]); }
-    else if(Q.t==="most") h='Which got the <b>most</b> votes?<span class="cn">哪个得票最多？</span>';
-    else if(Q.t==="least") h='Which got the <b>fewest</b> votes?<span class="cn">哪个得票最少？</span>';
-    else if(Q.t==="more"){ h='How many <b>more</b> chose '+nm(Q.a)+' than '+nm(Q.b)+'?<span class="cn">选 '+nm(Q.a)+' 的比选 '+nm(Q.b)+' 的多几只？</span>'; glow([Q.a,Q.b]); }
-    else if(Q.t==="fewer"){ h='How many <b>fewer</b> chose '+nm(Q.b)+' than '+nm(Q.a)+'?<span class="cn">选 '+nm(Q.b)+' 的比选 '+nm(Q.a)+' 的少几只？</span>'; glow([Q.a,Q.b]); }
-    else if(Q.t==="both"){ h='How many chose '+nm(Q.a)+' or '+nm(Q.b)+' <b>in all</b>?<span class="cn">选 '+nm(Q.a)+' 和 '+nm(Q.b)+' 的一共几只？</span>'; glow([Q.a,Q.b]); }
-    else if(Q.t==="all") h='How many animals voted <b>in all</b>?<span class="cn">一共有几只动物投票？</span>';
-    else if(Q.t==="equal"){ h='How many more votes would '+nm(Q.b)+' need to <b>tie</b> with '+nm(Q.a)+'?<span class="cn">'+nm(Q.b)+' 还要几票才能和 '+nm(Q.a)+' 一样多？</span>'; glow([Q.a,Q.b]); }
-    else if(Q.t==="lcount"){ h='How many worms are <b>'+(Q.a+1)+' inches</b> long?<span class="cn">长 '+(Q.a+1)+' 英寸的虫子有几条？</span>'; glow([Q.a]); }
-    else if(Q.t==="lmost") h='Which length has the <b>most</b> worms? (inches)<span class="cn">哪个长度的虫子最多？（英寸）</span>';
-    else if(Q.t==="llong") h='How long is the <b>longest</b> worm? (inches)<span class="cn">最长的虫子有几英寸？</span>';
-    else if(Q.t==="lover") h='How many worms are <b>longer than '+Q.over+' inches</b>?<span class="cn">比 '+Q.over+' 英寸长的虫子有几条？</span>';
+    if(Q.t==="count"){ h=Lg('How many chose <b>'+nm(Q.a)+'</b>?','有几只选了 <b>'+nm(Q.a)+'</b>？'); glow([Q.a]); }
+    else if(Q.t==="most") h=Lg('Which got the <b>most</b> votes?','哪个得票<b>最多</b>？');
+    else if(Q.t==="least") h=Lg('Which got the <b>fewest</b> votes?','哪个得票<b>最少</b>？');
+    else if(Q.t==="more"){ h=Lg('How many <b>more</b> chose '+nm(Q.a)+' than '+nm(Q.b)+'?','选 '+nm(Q.a)+' 的比选 '+nm(Q.b)+' 的<b>多</b>几只？'); glow([Q.a,Q.b]); }
+    else if(Q.t==="fewer"){ h=Lg('How many <b>fewer</b> chose '+nm(Q.b)+' than '+nm(Q.a)+'?','选 '+nm(Q.b)+' 的比选 '+nm(Q.a)+' 的<b>少</b>几只？'); glow([Q.a,Q.b]); }
+    else if(Q.t==="both"){ h=Lg('How many chose '+nm(Q.a)+' or '+nm(Q.b)+' <b>in all</b>?','选 '+nm(Q.a)+' 和 '+nm(Q.b)+' 的<b>一共</b>几只？'); glow([Q.a,Q.b]); }
+    else if(Q.t==="all") h=Lg('How many animals voted <b>in all</b>?','<b>一共</b>有几只动物投票？');
+    else if(Q.t==="equal"){ h=Lg('How many more votes would '+nm(Q.b)+' need to <b>tie</b> with '+nm(Q.a)+'?',nm(Q.b)+' 还要几票才能和 '+nm(Q.a)+' <b>一样多</b>？'); glow([Q.a,Q.b]); }
+    else if(Q.t==="lcount"){ h=Lg('How many worms are <b>'+(Q.a+1)+' inches</b> long?','长 <b>'+(Q.a+1)+' 英寸</b>的虫子有几条？'); glow([Q.a]); }
+    else if(Q.t==="lmost") h=Lg('Which length has the <b>most</b> worms? (inches)','哪个长度的虫子<b>最多</b>？（英寸）');
+    else if(Q.t==="llong") h=Lg('How long is the <b>longest</b> worm? (inches)','<b>最长</b>的虫子有几英寸？');
+    else if(Q.t==="lover") h=Lg('How many worms are <b>longer than '+Q.over+' inches</b>?','<b>比 '+Q.over+' 英寸长</b>的虫子有几条？');
     $("task").innerHTML=h;
     $("ans").style.display=choice?"none":"grid";
     var ch=$("choices"); ch.style.display=choice?"grid":"none"; ch.style.gridTemplateColumns="repeat("+R.cats.length+",1fr)";
-    if(choice){ ch.innerHTML=R.cats.map(function(c,i){ return '<button type="button" data-i="'+i+'">'+c[0]+'<small>'+c[1]+'</small></button>'; }).join("");
+    if(choice){ ch.innerHTML=R.cats.map(function(c,i){ return '<button type="button" data-i="'+i+'">'+c[0]+'<small>'+cname(c)+'</small></button>'; }).join("");
       [].forEach.call(ch.querySelectorAll("button"),function(b){ b.onclick=function(){ if(busy) return; answer(+b.dataset.i,b); }; }); }
-    say(["Read the graph! 看图回答！","Look at the bars! 看柱子！","You can do it! 你能行！"][rnd(3)]);
+    say([Lg("Read the graph!","看图回答！"),R.kind==="bar"||R.kind==="make"?Lg("Look at the bars!","看柱子！"):Lg("Look closely!","仔细看！"),Lg("You can do it!","你能行！")][rnd(3)]);
     relayout();
   }
   // the panel under the graph changed size (the keypad, the check button): draw the graph again for its new room
@@ -353,18 +354,18 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     if(v===Q.ans){ return right(); }
     Q.tries++; tone([200,150],.12,"sawtooth");
     if(btn){ btn.classList.add("bad"); btn.disabled=true; } else { $("show").classList.remove("shake"); void $("show").offsetWidth; $("show").classList.add("shake"); setVal(""); }
-    var hint={count:"Look at the top of the bar, then across to the number. 看柱子顶端对着几。",more:"Count up from the shorter one to the taller one. 从矮的数到高的。",fewer:"Count up from the shorter one to the taller one. 从矮的数到高的。",
-      both:"Add the two together. 把两个加起来。",all:"Add all of them. 全部加起来。",equal:"How many more to reach the same height? 还差几格一样高？",most:"Find the tallest one. 找最高的。",least:"Find the shortest one. 找最矮的。",
-      lcount:"Count the X marks above that number. 数那个数上面的 ✕。",lmost:"Find the tallest stack of X marks. 找 ✕ 最多的那一列。",llong:"Find the X farthest to the right. 找最右边的 ✕。",lover:"Count the X marks to the right of that number. 数它右边的 ✕。"}[Q.t];
-    if(R.kind==="pic") hint=hint.replace("the top of the bar, then across to the number. 看柱子顶端对着几","the pictures in the row. 数这一行的图").replace("the bar","the row");
-    if(Q.tries>=2){ D.miss++; D.bad=true; busy=true; say("It's "+(Q.t==="most"||Q.t==="least"?nm(Q.ans):Q.ans)+". 答案是 "+(Q.t==="most"||Q.t==="least"?nm(Q.ans):Q.ans)+"。"); setTimeout(function(){ busy=false; R.qi++; hud(); ask(); },1700); return; }
+    var pic=R.kind==="pic", hint={count:pic?Lg("Count the pictures in the row.","数这一行的图。"):Lg("Look at the top of the bar, then across to the number.","看柱子顶端对着几。"),more:pic?Lg("Count on from the shorter row to the longer one.","从短的一行数到长的一行。"):Lg("Count up from the shorter one to the taller one.","从矮的数到高的。"),
+      both:Lg("Add the two together.","把两个加起来。"),all:Lg("Add all of them.","全部加起来。"),equal:pic?Lg("How many more to make the rows the same?","还差几个两行一样长？"):Lg("How many more to reach the same height?","还差几格一样高？"),most:pic?Lg("Find the longest row.","找最长的一行。"):Lg("Find the tallest one.","找最高的。"),least:pic?Lg("Find the shortest row.","找最短的一行。"):Lg("Find the shortest one.","找最矮的。"),
+      lcount:Lg("Count the X marks above that number.","数那个数上面的 ✕。"),lmost:Lg("Find the tallest stack of X marks.","找 ✕ 最多的那一列。"),llong:Lg("Find the X farthest to the right.","找最右边的 ✕。"),lover:Lg("Count the X marks to the right of that number.","数它右边的 ✕。")};
+    hint.fewer=hint.more; hint=hint[Q.t];
+    if(Q.tries>=2){ D.miss++; D.bad=true; busy=true; say(Lg("It's "+(Q.t==="most"||Q.t==="least"?nm(Q.ans):Q.ans)+".","答案是 "+(Q.t==="most"||Q.t==="least"?nm(Q.ans):Q.ans)+"。")); setTimeout(function(){ busy=false; R.qi++; hud(); ask(); },1700); return; }
     say(hint);
   }
   function right(){
     busy=true; var coins=Q.tries?1:3; D.ok++; D.coins+=coins; S.coins+=coins; save();
     tone([660,880,1100],.08); burstAt($("graph"));
     var fx=document.createElement("span"); fx.className="float"; fx.textContent="+"+coins+" 🪙"; fx.style.left="45%"; fx.style.top="40%"; $("stage").appendChild(fx); setTimeout(function(){ fx.remove(); },1100);
-    say(["Right! 对啦！","Great graph reading! 读图高手！","Yes! 没错！"][rnd(3)]); if(pet) MathPet.feed(1);
+    say([Lg("Right!","对啦！"),Lg("Great graph reading!","读图高手！"),Lg("Yes!","没错！")][rnd(3)]); if(pet) MathPet.feed(1);
     hud(); setTimeout(function(){ busy=false; R.qi++; ask(); },1100);
   }
   function burstAt(el){ var r=el.getBoundingClientRect(); burst(r.left+r.width/2,r.top+r.height/3); }
@@ -375,14 +376,14 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     $("ans").style.display="none"; $("choices").style.display="none"; $("check").style.display="none";
     drawGraph();
     if(R.kind==="make") return startMake();
-    $("task").innerHTML=R.kind==="line"?'Measure the worms! Put an ✕ on the line plot for each one.<span class="cn">量一量虫子，在点线图上为每条虫子画一个 ✕！</span>':
-      'The animals vote for their <b>'+R.theme.q+'</b>. Put each vote on the '+(R.kind==="pic"?"picture graph":"bar graph")+'!<span class="cn">小动物在投票：'+R.theme.cn+'。把每一票放到'+(R.kind==="pic"?"象形图":"柱状图")+'上！</span>';
-    say(R.kind==="line"?"Here come the worms! 虫子来了！":"Here they come! 它们来啦！");
+    $("task").innerHTML=R.kind==="line"?Lg('Measure the worms! Put an ✕ on the line plot for each one.','量一量虫子，在点线图上为每条虫子画一个 ✕！'):
+      Lg('The animals vote for their <b>'+R.theme.q+'</b>. Put each vote on the '+(R.kind==="pic"?"picture graph":"bar graph")+'!','小动物在投票：<b>'+R.theme.cn+'</b>。把每一票放到'+(R.kind==="pic"?"象形图":"柱状图")+'上！');
+    say(R.kind==="line"?Lg("Here come the worms!","虫子来了！"):Lg("Here they come!","它们来啦！"));
     relayout(); nextItem();
   }
   function endRound(){
     D.round++;
-    if(D.round<2){ say("Next survey! 下一个调查！"); return setTimeout(startRound,900); }
+    if(D.round<2){ say(Lg("Next survey!","下一个调查！")); return setTimeout(startRound,900); }
     endLevel();
   }
   function startLevel(){
@@ -393,14 +394,14 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
   }
   function endLevel(){
     var won=D.ok>=5, d=L;
-    if(window.GameProgress) GameProgress.report({game:"data",level:"day"+d,name:"Fair Day Level "+d,won:won,stars:won?(D.miss?2:3):0,correct:D.ok,total:QN*2,best:D.ok});
+    if(window.GameProgress) GameProgress.report({game:"data",level:"day"+d,name:"Fair Day Level "+d,nameZh:"游园会 第 "+d+" 关",won:won,stars:won?(D.miss?2:3):0,correct:D.ok,total:QN*2,best:D.ok});
     if(won){ if(L===S.day) S.day++; L++; save(); }
     tone(won?[523,659,784,1047]:[392,330,262],.2);
-    over('<h2>'+(won?"🎉 Level "+d+" done!":"Level "+d)+'</h2><p>'+(won?"第 "+d+" 关完成啦！":"再试一次，答对 5 题就过关！")+'</p><p style="font-size:1.3rem">✅ '+D.ok+' / '+(QN*2)+' · +'+D.coins+' 🪙</p>'+shopHtml()+levelPick()+'<button type="button" class="go" id="nextDay">'+playLabel()+'</button>');
+    over('<h2>'+(won?Lg("🎉 Level "+d+" done!","🎉 第 "+d+" 关完成啦！"):Lg("Level "+d,"第 "+d+" 关"))+'</h2><p>'+(won?"":Lg("Try again! Get 5 right to pass.","再试一次，答对 5 题就过关！"))+'</p><p style="font-size:1.3rem">✅ '+D.ok+' / '+(QN*2)+' · +'+D.coins+' 🪙</p>'+shopHtml()+levelPick()+'<button type="button" class="go" id="nextDay">'+playLabel()+'</button>');
     wireShop(); wirePick(); $("nextDay").onclick=startLevel;
   }
   function shopHtml(){
-    return '<p style="margin-top:10px">🎪 Fair shop 游园会商店 · 🪙 '+S.coins+'</p><div class="shop" id="shop">'+FAIR.map(function(d){
+    return '<p style="margin-top:10px">🎪 '+Lg('Fair shop','游园会商店')+' · 🪙 '+S.coins+'</p><div class="shop" id="shop">'+FAIR.map(function(d){
       var own=S.fair[d.id]; return '<button type="button" data-id="'+d.id+'" class="'+(own?"own":"")+'"'+(!own&&S.coins<d.p?" disabled":"")+'><i>'+d.e+'</i>'+(own?"✓":d.p+" 🪙")+'</button>'; }).join("")+'</div>';
   }
   function wireShop(){
@@ -411,20 +412,20 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     }; });
   }
   function levelPick(){ return window.LevelPick?LevelPick.html("data",S.day,L):""; }
-  function playLabel(){ return S.day>1||L>1?"Level "+L+" ▶ 开始第 "+L+" 关":"Play! 开始"; }
+  function playLabel(){ return S.day>1||L>1?Lg("Level "+L+" ▶","开始第 "+L+" 关 ▶"):Lg("Play!","开始！"); }
   function wirePick(){ if(window.LevelPick) LevelPick.wire(function(n){ L=n; $("day").textContent=L; var b=$("play")||$("nextDay"); if(b) b.textContent=playLabel(); }); }
   function over(html){ closeOver(); var o=document.createElement("div"); o.className="over"; o.id="over"; o.innerHTML=html; $("wrap").appendChild(o); }
   function closeOver(){ var o=$("over"); if(o) o.remove(); }
-  var HOW='<div class="how"><div>🐞 An animal walks in thinking of its favorite. Tap that column (or row) and its vote goes on the graph!</div><div>📊 Then read the graph and answer: how many? which is the most? how many more?</div><div>📏 Some levels: build a bar graph from a tally chart, or measure worms for a line plot.</div><div style="color:var(--muted)">小动物想着最喜欢的东西走过来，点对应的那一栏，它的票就放到图上。然后看图回答问题。有的关要照计数表画柱状图，或者量虫子画点线图。</div></div>';
-  function intro(){ over('<h2>🎡 Fair Day</h2><p>Graphs &amp; Data Practice 统计图和数据</p>'+HOW+levelPick()+'<button type="button" class="go" id="play">'+playLabel()+'</button>'); wirePick(); $("play").onclick=startLevel; }
-  $("helpBtn").onclick=function(){ var o=document.createElement("div"); o.className="over"; o.innerHTML='<h2>❓ How to play</h2>'+HOW+'<button type="button" class="go">Got it! 明白了</button>'; $("wrap").appendChild(o); o.querySelector(".go").onclick=function(){ o.remove(); }; };
+  var HOW='<div class="how">'+Lg('<div>🐞 An animal walks in thinking of its favorite. Tap that column (or row) and its vote goes on the graph!</div><div>📊 Then read the graph and answer: how many? which is the most? how many more?</div><div>📏 Some levels: build a bar graph from a tally chart, or measure worms for a line plot.</div>','<div>🐞 小动物想着最喜欢的东西走过来。点那一栏（或那一行），它的票就放到图上！</div><div>📊 然后看图回答问题：有几个？哪个最多？多几个？</div><div>📏 有的关要照计数表画柱状图，或者量虫子画点线图。</div>')+'</div>';
+  function intro(){ over('<h2>🎡 '+Lg('Fair Day','游园会')+'</h2><p>'+Lg('Graphs &amp; Data Practice','统计图和数据')+'</p>'+GL.pick()+HOW+levelPick()+'<button type="button" class="go" id="play">'+playLabel()+'</button>'); wirePick(); $("play").onclick=startLevel; }
+  $("helpBtn").onclick=function(){ var o=document.createElement("div"); o.className="over"; o.innerHTML='<h2>'+Lg('❓ How to play','❓ 怎么玩')+'</h2>'+HOW+'<button type="button" class="go">'+Lg('Got it!','明白了')+'</button>'; $("wrap").appendChild(o); o.querySelector(".go").onclick=function(){ o.remove(); }; };
   var cv=$("fx"), cx=cv.getContext("2d"), parts=[], anim=0;
   function burst(x,y){ cv.width=innerWidth; cv.height=innerHeight; for(var i=0;i<16;i++) parts.push({x:x,y:y,vx:(Math.random()-.5)*7,vy:-Math.random()*6-1,l:32,c:["#f5b301","#ff7a8a","#7cc47f","#4aa3ff","#a46bff"][i%5]}); if(!anim) anim=requestAnimationFrame(fx); }
   function fx(){ cx.clearRect(0,0,cv.width,cv.height); parts=parts.filter(function(p){ p.x+=p.vx; p.y+=p.vy; p.vy+=.3; p.l--; cx.fillStyle=p.c; cx.fillRect(p.x,p.y,6,6); return p.l>0; }); anim=parts.length?requestAnimationFrame(fx):0; if(!anim) cx.clearRect(0,0,cv.width,cv.height); }
   if(window.FitScreen) FitScreen($("wrap"),{wide:[1000,680],narrow:[520,900],max:1.7});
   var rt=0; window.addEventListener("resize",function(){ clearTimeout(rt); rt=setTimeout(function(){ if(R&&!busy){ drawGraph(); glow(lit); } },150); });
   drawFair(); hud0();
-  function hud0(){ $("day").textContent=L; $("coins").textContent=S.coins; $("score").textContent="0/"+(QN*2); $("task").innerHTML="🎡 Welcome to Fair Day! 欢迎来游园会！"; }
+  function hud0(){ $("day").textContent=L; $("coins").textContent=S.coins; $("score").textContent="0/"+(QN*2); $("task").innerHTML=Lg("🎡 Welcome to Fair Day!","🎡 欢迎来游园会！"); }
   window.__fair={r:function(){ return R; },q:function(){ return Q; },d:function(){ return D; },s:function(){ return S; },start:startLevel};
   intro();
 })();

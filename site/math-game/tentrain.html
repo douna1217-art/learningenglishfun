@@ -68,7 +68,7 @@
   var ZH=["零","一","两","三","四","五","六","七","八","九","十","十一","十二","十三","十四","十五","十六","十七","十八","十九","二十"];
   function zn(n){ return n<=20?ZH[n]:String(n); }
   var K=G1Kit({
-    id:"ten-frame", store:"tenTrain.v1", title:["🚂 Ten Frame Train","🚂 十格小火车"], name:"Ten Frame Train", sub:["Adding &amp; Subtracting Within 20","20 以内加减"], lang:true, read:"button",
+    id:"ten-frame", store:"tenTrain.v1", title:["🚂 Ten Frame Train","🚂 十格小火车"], name:"Ten Frame Train", nameZh:"十格小火车", sub:["Adding &amp; Subtracting Within 20","20 以内加减"], lang:true, read:"button",
     score:["Trains","火车"], goal:6, need:5, pause:3600,
     colors:{bg:"#f4f1ff",line:"#dcd6f5",accent:"#d6453a",stage:"linear-gradient(180deg,#bfe6ff 0 42%,#a6dc8c 42% 60%,#d9c9a8 60%)"},
     how:['<div>🚃 Each car is a ten frame: 10 seats.</div><div>👆 Tap passengers to get on: the red car fills up to 10 first!</div><div>🚶 Tap passengers on the train to get off.</div><div>👨‍👩‍👧 Three groups? Board two that make 10 first.</div><div>🔁 Swap the cars, let one car get off: the same three numbers make four facts!</div><div>🔊 Can\'t read a question? Tap the speaker.</div>',
