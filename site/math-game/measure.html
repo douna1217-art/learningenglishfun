@@ -7,7 +7,7 @@
 <link href="/fonts/fonts.css" rel="stylesheet">
 </head><body>
 <script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261126a"></script><script src="../egg-prizes.js?v=20261128a"></script>
-<script src="../game-progress.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script><script src="engine.js"></script>
+<script src="lang.js?v=20261203a"></script><script src="../game-progress.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script><script src="engine.js?v=20261203a"></script>
 <script>
 (function(){
   "use strict";
@@ -15,6 +15,13 @@
   function Q(kind,d){ d.kind=kind; d.key=kind+"|"+JSON.stringify(d); return d; }
   function fromKey(k){ var i=k.indexOf("|"); var d=JSON.parse(k.slice(i+1)); d.key=k; return d; }
   var POTIONS=[["#58c858","green"],["#4aa8ff","blue"],["#b678ff","purple"],["#ff7fa8","pink"],["#ffa83c","orange"]];
+  // the Chinese names, in the same order as the lists below
+  var PZ=["绿色","蓝色","紫色","粉色","橙色"], SZ=["星星糖","月亮沙","花粉","雪盐"];
+  var LZ=["回形针","葡萄","铅笔","硬币","羽毛","蜡笔","草莓","钥匙","别针","糖果"], HZ=["小狗","自行车","西瓜","小孩","南瓜","椅子","电视","行李箱","绵羊","一桶油"];
+  var EZ=["一只猫","一个苹果","一个回形针","一本大词典","一只大狗","一辆自行车","一支铅笔","一个西瓜","一大瓶水","一桶水","满满一浴缸水","一个小鱼缸"];
+  function pn(i){ return Lg(POTIONS[i][1],PZ[i]); } function sn(i){ return Lg(SANDS[i][1],SZ[i]); }
+  function tn(x){ return Lg(thing(x)[1],(x[0]?HZ:LZ)[x[1]]); } function en(i){ return Lg(EST[i][1],EZ[i]); }
+  function uz(u){ return u==="kg"?"千克":u==="g"?"克":"升"; }
   var SANDS=[["⭐","star sugar","#ffd84a"],["🌙","moon sand","#c9c3ff"],["🌸","flower dust","#ffb3cf"],["❄️","snow salt","#d8f0ff"]];
   var LIGHT=[["📎","paper clip"],["🍇","grape"],["✏️","pencil"],["🪙","coin"],["🪶","feather"],["🖍️","crayon"],["🍓","strawberry"],["🔑","key"],["🧷","safety pin"],["🍬","candy"]];
   var HEAVY=[["🐕","dog"],["🚲","bicycle"],["🍉","watermelon"],["🧒","child"],["🎃","pumpkin"],["🪑","chair"],["📺","TV"],["🧳","suitcase"],["🐑","sheep"],["🛢️","barrel of oil"]];
@@ -36,14 +43,14 @@
     return Q("usort",{s:M.shuffle(hv.map(function(i){ return [1,i]; }).concat(lt.map(function(i){ return [0,i]; })))}); }
   function est(){ return Q("est",{i:rnd(EST.length)}); }
   var LEVELS=[
-    {id:"p1",n:"First Drops",ic:"💧",gen:pour1},   // every line has its number
-    {id:"p2",n:"Hidden Lines",ic:"🧪",gen:pour2},
-    {id:"p3",n:"Two-Part Recipes",ic:"🌈",gen:add},
-    {id:"p4",n:"Pour It Out",ic:"🫗",gen:sub},
-    {id:"p5",n:"Weigh It",ic:"⚖️",gen:scale},
-    {id:"p6",n:"Big Batches",ic:"🍯",gen:batch},
-    {id:"p7",n:"Grams or Kilograms?",ic:"🪶",gen:usort},
-    {id:"p8",n:"Good Guess",ic:"🤔",gen:est}
+    {id:"p1",n:Lg("First Drops","第一滴"),ic:"💧",gen:pour1},   // every line has its number
+    {id:"p2",n:Lg("Hidden Lines","藏起来的刻度"),ic:"🧪",gen:pour2},
+    {id:"p3",n:Lg("Two-Part Recipes","两步配方"),ic:"🌈",gen:add},
+    {id:"p4",n:Lg("Pour It Out","倒出来"),ic:"🫗",gen:sub},
+    {id:"p5",n:Lg("Weigh It","称一称"),ic:"⚖️",gen:scale},
+    {id:"p6",n:Lg("Big Batches","大份量"),ic:"🍯",gen:batch},
+    {id:"p7",n:Lg("Grams or Kilograms?","克还是千克？"),ic:"🪶",gen:usort},
+    {id:"p8",n:Lg("Good Guess","猜得准"),ic:"🤔",gen:est}
   ];
   var POURING={pour:1,add:1,sub:1,scale:1,batch:1};
 
@@ -60,7 +67,7 @@
       if(l) s+='<text x="168" y="'+(yy+6)+'" font-family="Fredoka,sans-serif" font-weight="700" font-size="17" fill="#3a2c6b">'+v+'</text>'; }
     if(gold!=null){ var gy=bot-gold/cap*H; s+='<line x1="40" y1="'+gy+'" x2="160" y2="'+gy+'" stroke="#f5b301" stroke-width="3" stroke-dasharray="7 5"/><text x="36" y="'+(gy+5)+'" text-anchor="end" font-size="15">🎯</text>'; }
     (marks||[]).forEach(function(m){ var my=bot-m[0]/cap*H; s+='<text x="'+m[2]+'" y="'+(my+5)+'" text-anchor="end" font-weight="900" font-size="13" fill="'+m[3]+'">'+m[1]+'</text>'; });
-    s+='<text x="168" y="'+(bot+20)+'" font-size="13" font-weight="800" fill="#6a5a9a">liters</text></svg>';
+    s+='<text x="168" y="'+(bot+20)+'" font-size="13" font-weight="800" fill="#6a5a9a">'+Lg('liters','升')+'</text></svg>';
     return s;
   }
   function scaleSvg(q,v,showTarget){
@@ -75,7 +82,7 @@
     if(showTarget){ var tx=x0+q.t/q.cap*W; svg+='<line x1="'+tx+'" y1="10" x2="'+tx+'" y2="76" stroke="#2f9e5b" stroke-width="3" stroke-dasharray="5 4"/>'; }
     var px=x0+Math.min(v,q.cap*1.04)/q.cap*W;
     svg+='<path d="M'+px+' 18 L'+(px-9)+' 3 L'+(px+9)+' 3 Z" fill="#e0554f"/><line x1="'+px+'" y1="16" x2="'+px+'" y2="50" stroke="#e0554f" stroke-width="3"/>';
-    svg+='<text x="180" y="92" text-anchor="middle" font-size="13" font-weight="800" fill="#6a5a9a">'+(q.u==="kg"?"kilograms (kg)":"grams (g)")+'</text></svg>';
+    svg+='<text x="180" y="92" text-anchor="middle" font-size="13" font-weight="800" fill="#6a5a9a">'+(q.u==="kg"?Lg("kilograms (kg)","千克 (kg)"):Lg("grams (g)","克 (g)"))+'</text></svg>';
     return h+svg;
   }
 
@@ -97,9 +104,9 @@
     if(b){ try{ p=b.pet(); }catch(e){} }
     else{ try{ var s0=JSON.parse(localStorage.getItem("lef_pet_v1")); if(s0&&s0.type){ if(s0.type==="lizard") s0.type="dino"; p={type:s0.type,name:s0.name,eq:s0.eq||{},hunger:s0.hunger}; } }catch(e){} }
     if(!p||!p.type||typeof window.petSvg!=="function"||!window.PETS||!window.PETS[p.type]) return null;
-    p.name=p.name||"Your pet"; p.eq=p.eq||{}; return p;
+    p.name=p.name||Lg("Your pet","你的宠物"); p.eq=p.eq||{}; return p;
   }
-  function helper(){ var p=myPet(); return p?p.name:"Sparky"; }
+  function helper(){ var p=myPet(); return p?p.name:Lg("Sparky","小火花"); }
   function petPic(p,mood,size){ try{ return window.petSvg(p.type,mood,p.eq,"icon","width:"+size+"px;height:"+size+"px;display:block"); }catch(e){ return "🐉"; } }
   function wearPrize(id){
     // the bridge updates the home page's pet; opened on its own, the saved pet is changed directly
@@ -117,8 +124,8 @@
   function wearing(id){ var p=myPet(), it=window.ITEMS&&window.ITEMS[id]; return !!(p&&it&&p.eq[it.slot]===id); }
   function heroHtml(){
     var p=myPet();
-    if(!p) return '<div style="font-size:3.2rem;line-height:1">🐉</div><div style="font-size:.9rem;font-weight:900;margin-top:4px;text-shadow:none;color:#fff">Adopt a pet on the home page and it will come to the lab!<br>在首页领养宠物，它就会来实验室帮忙！</div>';
-    return '<div style="display:flex;justify-content:center">'+petPic(p,"happy",110)+'</div><div style="font-size:.95rem;font-weight:900;color:#fff">'+p.name+' is your lab helper! Win prizes for '+p.name+' in the shop.</div>';
+    if(!p) return '<div style="font-size:3.2rem;line-height:1">🐉</div><div style="font-size:.9rem;font-weight:900;margin-top:4px;text-shadow:none;color:#fff">'+Lg('Adopt a pet on the home page and it will come to the lab!','在首页领养宠物，它就会来实验室帮忙！')+'</div>';
+    return '<div style="display:flex;justify-content:center">'+petPic(p,"happy",110)+'</div><div style="font-size:.95rem;font-weight:900;color:#fff">'+Lg(p.name+' is your lab helper! Win prizes for '+p.name+' in the shop.',p.name+' 是你的实验室小帮手！在商店里给 '+p.name+' 赢奖品吧。')+'</div>';
   }
 
 
@@ -131,6 +138,11 @@
   var BOOK="potionBook.v1", book={};
   try{ book=JSON.parse(localStorage.getItem(BOOK))||{}; }catch(e){ book={}; }
   function rgbOf(c){ if(c.charAt(0)==="#") return [parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)]; var m=c.match(/\d+/g); return [+m[0],+m[1],+m[2]]; }
+  var CZ={Lime:"青柠色",Mint:"薄荷色",Teal:"青绿色",Sky:"天蓝色",Lavender:"薰衣草色",Violet:"紫罗兰色",Rose:"玫瑰色",Coral:"珊瑚色",Peach:"蜜桃色",Gold:"金色",Leaf:"树叶绿",Ocean:"海蓝色",Grape:"葡萄紫",Bubblegum:"泡泡糖粉",Tangerine:"橘子色"};
+  var FZ={Flying:"飞行","Fire-Sneeze":"喷火喷嚏",Bubble:"泡泡",Sparkle:"闪闪",Tiny:"变小",Color:"变色",Singing:"唱歌",Giant:"变大"};
+  // a potion's name and recipe are kept in English (the book's key); in Chinese they are said in Chinese
+  function zhName(n){ var w=n.split(" "); return (CZ[w[0]]||w[0])+(FZ[w[1]]||w[1])+"药水"; }
+  function zhRecipe(r){ POTIONS.forEach(function(p,i){ r=r.split(" "+p[1]).join(" "+PZ[i]); }); SANDS.forEach(function(s,i){ r=r.split(" "+s[1]).join(" "+SZ[i]); }); return r.replace(/ L /g," 升 ").replace(/ L$/," 升").replace(/ kg /g," 千克 ").replace(/ g /g," 克 "); }
   function colorName(c){ var x=rgbOf(c), best=null, bd=1e9; NAMED.forEach(function(n){ var d=Math.pow(n[1][0]-x[0],2)+Math.pow(n[1][1]-x[1],2)+Math.pow(n[1][2]-x[2],2); if(d<bd){ bd=d; best=n[0]; } }); return best; }
   function potionOf(q){
     // the same recipe always makes the same potion, so the book can be filled
@@ -142,9 +154,9 @@
   }
   function bookHtml(){
     var ids=Object.keys(book);
-    if(!ids.length) return '<div style="color:var(--muted);font-weight:800">No potions yet. Make a perfect potion to add its card! 还没有药水，做出一瓶完美的药水就能收集它的卡片。</div>';
-    return '<div style="font-weight:900;margin-bottom:8px">'+ids.length+' potions collected 已收集 '+ids.length+' 种药水</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px">'+
-      ids.map(function(id){ var b=book[id]; return '<div style="border:2px solid var(--line);border-radius:14px;padding:8px;text-align:center"><div style="width:44px;height:44px;margin:0 auto 4px;border-radius:50% 50% 40% 40%;background:'+b.col+';display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:inset 0 -5px 0 rgba(0,0,0,.12)">'+b.e+'</div><b style="font-size:.85rem;display:block;line-height:1.2">'+b.name+'</b><small style="color:var(--muted);font-weight:800;font-size:.75rem">'+b.recipe+'</small></div>'; }).join("")+"</div>";
+    if(!ids.length) return '<div style="color:var(--muted);font-weight:800">'+Lg('No potions yet. Make a perfect potion to add its card!','还没有药水。做出一瓶完美的药水，就能收集它的卡片！')+'</div>';
+    return '<div style="font-weight:900;margin-bottom:8px">'+Lg(ids.length+' potions collected','已收集 '+ids.length+' 种药水')+'</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px">'+
+      ids.map(function(id){ var b=book[id]; return '<div style="border:2px solid var(--line);border-radius:14px;padding:8px;text-align:center"><div style="width:44px;height:44px;margin:0 auto 4px;border-radius:50% 50% 40% 40%;background:'+b.col+';display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:inset 0 -5px 0 rgba(0,0,0,.12)">'+b.e+'</div><b style="font-size:.85rem;display:block;line-height:1.2">'+Lg(b.name,zhName(b.name))+'</b><small style="color:var(--muted);font-weight:800;font-size:.75rem">'+Lg(b.recipe,zhRecipe(b.recipe))+'</small></div>'; }).join("")+"</div>";
   }
 
   // ---------- the pouring ----------
@@ -201,10 +213,10 @@
       if(Math.abs(P.v-q.a)>tol(q)){ P.done=true; P.ui.answer("phase1:"+P.v.toFixed(2)); return; }
       P.phase=2; P.v1=P.v; P.v=P.v1;
       var mid=document.getElementById("midIc"); if(mid) mid.style.background=POTIONS[q.d][0];
-      document.getElementById("serveBtn").textContent="✓ Serve";
+      document.getElementById("serveBtn").textContent=Lg("✓ Serve","✓ 端上去");
       document.getElementById("stream").style.background=POTIONS[q.d][0];
-      P.ui.hint("Now add the "+POTIONS[q.d][1]+" potion. Stop at the line for "+(q.a+q.b)+" liters!");
-      P.ui.words("Good! Now "+q.a+" + "+q.b+": stop at "+(q.a+q.b)+" liters.");
+      P.ui.hint(Lg("Now add the "+POTIONS[q.d][1]+" potion. Stop at the line for "+(q.a+q.b)+" liters!","现在加"+pn(q.d)+"药水。停在 "+(q.a+q.b)+" 升的刻度线！"));
+      P.ui.words(Lg("Good! Now "+q.a+" + "+q.b+": stop at "+(q.a+q.b)+" liters.","很好！现在 "+q.a+" + "+q.b+"：停在 "+(q.a+q.b)+" 升。"));
       draw(); return;
     }
     P.done=true;
@@ -218,11 +230,11 @@
   function dragon(ui,happy,fx){
     var r=ui.round(), dots="", got=r.correct+(happy?1:0);   // (the right answer just given is not counted yet)
     for(var i=0;i<r.total;i++) dots+=i<got?"💚":"🤍";
-    var say=happy?"":"Hic! Hic!", pet=myPet();   // the order itself is the question above: read, not said
+    var say=happy?"":Lg("Hic! Hic!","嗝！嗝！"), pet=myPet();   // the order itself is the question above: read, not said
     var pic=pet?petPic(pet,happy?"excited":"surprised",64):(happy?"🐲":"🐉");
     return '<div class="dragon"><span class="dr'+(pet?" pet":"")+(happy?" happy fx-"+(fx?fx.e[3]:""):"")+'" style="'+(happy&&fx&&fx.e[3]==="color"?"filter:drop-shadow(0 0 6px "+fx.col+") hue-rotate(140deg)":"")+'">'+pic+
       (happy&&fx?'<span class="fxe">'+fx.e[1]+'</span>':"")+'</span><span class="bubble"'+(happy?' style="visibility:hidden"':'')+'>'+say+'</span>'+
-      '<div class="cure">'+helper()+' feels better: '+dots+'</div></div>';
+      '<div class="cure">'+helper()+Lg(' feels better: ',' 好多了：')+dots+'</div></div>';
   }
 
   // ---------- one question on the screen ----------
@@ -231,17 +243,17 @@
     if(POURING[q.kind]){
       P={q:q,ui:ui,v:q.kind==="sub"?q.s:0,phase:q.kind==="add"?1:0,v1:null,done:false,holding:false};
       var col=q.kind==="scale"||q.kind==="batch"?SANDS[q.i][2]:POTIONS[q.c][0], what;
-      if(q.kind==="pour") what="Pour exactly <b>"+q.t+" "+(q.t===1?"liter":"liters")+"</b> of "+POTIONS[q.c][1]+" potion into the beaker.";
-      else if(q.kind==="add") what="Recipe: <b>"+q.a+" L</b> of "+POTIONS[q.c][1]+", then <b>"+q.b+" L</b> of "+POTIONS[q.d][1]+".";
-      else if(q.kind==="sub") what="The beaker has <b>"+q.s+" liters</b>. Pour out exactly <b>"+q.b+" "+(q.b===1?"liter":"liters")+"</b>.";
-      else if(q.kind==="scale") what="Put exactly <b>"+q.t+" "+(q.u==="g"?"grams":(q.t===1?"kilogram":"kilograms"))+"</b> of "+SANDS[q.i][1]+" on the scale.";
-      else what="One spell needs <b>"+q.p+" kg</b> of "+SANDS[q.i][1]+". Make <b>"+q.n+" spells</b>: put it all on the scale.";
+      if(q.kind==="pour") what=Lg("Pour exactly <b>"+q.t+" "+(q.t===1?"liter":"liters")+"</b> of "+POTIONS[q.c][1]+" potion into the beaker.","往烧杯里正好倒 <b>"+q.t+" 升</b>"+pn(q.c)+"药水。");
+      else if(q.kind==="add") what=Lg("Recipe: <b>"+q.a+" L</b> of "+POTIONS[q.c][1]+", then <b>"+q.b+" L</b> of "+POTIONS[q.d][1]+".","配方：先倒 <b>"+q.a+" 升</b>"+pn(q.c)+"，再倒 <b>"+q.b+" 升</b>"+pn(q.d)+"。");
+      else if(q.kind==="sub") what=Lg("The beaker has <b>"+q.s+" liters</b>. Pour out exactly <b>"+q.b+" "+(q.b===1?"liter":"liters")+"</b>.","烧杯里有 <b>"+q.s+" 升</b>。正好倒出 <b>"+q.b+" 升</b>。");
+      else if(q.kind==="scale") what=Lg("Put exactly <b>"+q.t+" "+(q.u==="g"?"grams":(q.t===1?"kilogram":"kilograms"))+"</b> of "+SANDS[q.i][1]+" on the scale.","往秤上正好放 <b>"+q.t+" "+uz(q.u)+"</b>"+sn(q.i)+"。");
+      else what=Lg("One spell needs <b>"+q.p+" kg</b> of "+SANDS[q.i][1]+". Make <b>"+q.n+" spells</b>: put it all on the scale.","一个魔法要 <b>"+q.p+" 千克</b>"+sn(q.i)+"。做 <b>"+q.n+" 个魔法</b>：全部放到秤上。");
       ui.task(what);
       ui.stage(dragon(ui,false)+'<div class="lab"><div class="bottle">'+(q.kind==="scale"||q.kind==="batch"?"🥄":"⚗️")+'</div><div class="stream" id="stream" style="background:'+col+'"></div><div class="vessel" id="vessel"></div></div>'+
-        '<div class="pourbar"><div class="rocker"><button type="button" class="rk minus" id="minusBtn" aria-label="less">−<small>'+(q.kind==="scale"||q.kind==="batch"?"take off":"pour out")+'</small></button>'+
+        '<div class="pourbar"><div class="rocker"><button type="button" class="rk minus" id="minusBtn" aria-label="'+Lg('less','少一点')+'">−<small>'+(q.kind==="scale"||q.kind==="batch"?Lg("take off","拿掉"):Lg("pour out","倒出"))+'</small></button>'+
         '<span class="mid" id="midIc" style="background:'+col+'">'+(q.kind==="scale"||q.kind==="batch"?"🥄":"🧪")+'</span>'+
-        '<button type="button" class="rk plus" id="plusBtn" aria-label="more">+<small>'+(q.kind==="scale"||q.kind==="batch"?"add":"pour in")+'</small></button></div>'+
-        '<button type="button" class="serve" id="serveBtn"'+(q.kind==="sub"?"":" disabled")+'>'+(q.kind==="add"?"✓ Next color":"✓ Serve")+'</button></div>');
+        '<button type="button" class="rk plus" id="plusBtn" aria-label="'+Lg('more','多一点')+'">+<small>'+(q.kind==="scale"||q.kind==="batch"?Lg("add","加"):Lg("pour in","倒进"))+'</small></button></div>'+
+        '<button type="button" class="serve" id="serveBtn"'+(q.kind==="sub"?"":" disabled")+'>'+(q.kind==="add"?Lg("✓ Next color","✓ 下一种颜色"):Lg("✓ Serve","✓ 端上去"))+'</button></div>');
       draw();
       ["minusBtn","plusBtn"].forEach(function(id){
         var hb=document.getElementById(id), dir=id==="plusBtn"?1:-1;
@@ -250,36 +262,36 @@
         hb.addEventListener("contextmenu",function(e){ e.preventDefault(); });
       });
       document.getElementById("serveBtn").onclick=serve;
-      ui.hint("Find the right line, hold + for more and − for less. Then Serve.");
-      if(q.kind==="add") ui.words("First stop at "+q.a+" liters.");
-      if(q.kind==="batch") ui.words(q.n+" spells × "+q.p+" kilograms = ?");
+      ui.hint(Lg("Find the right line, hold + for more and − for less. Then Serve.","找到对的刻度线，按住 + 多加，按住 − 减少。然后端上去。"));
+      if(q.kind==="add") ui.words(Lg("First stop at "+q.a+" liters.","先停在 "+q.a+" 升。"));
+      if(q.kind==="batch") ui.words(Lg(q.n+" spells × "+q.p+" kilograms = ?",q.n+" 个魔法 × "+q.p+" 千克 = ?"));
       return;
     }
     if(q.kind==="usort") return unitSort(q,ui);
     if(q.kind==="est") return estLine(q,ui);
     if(q.kind==="unit"){
       var ob=q.h?HEAVY[q.o]:LIGHT[q.o];
-      ui.task("Which unit would you use to measure the mass of a <b>"+ob[1]+"</b>?");
+      ui.task(Lg("Which unit would you use to measure the mass of a <b>"+ob[1]+"</b>?","称<b>"+Lg(ob[1],(q.h?HZ:LZ)[q.o])+"</b>有多重，用哪个单位？"));
       ui.stage('<div style="text-align:center;font-size:4.2rem;margin:12px 0">'+ob[0]+'</div>');
-      ui.choices([{html:"grams<small>g</small>",val:"g"},{html:"kilograms<small>kg</small>",val:"kg"}]);
-      ui.hint("Is it light or heavy?");
+      ui.choices([{html:Lg("grams","克")+"<small>g</small>",val:"g"},{html:Lg("kilograms","千克")+"<small>kg</small>",val:"kg"}]);
+      ui.hint(Lg("Is it light or heavy?","它是轻的还是重的？"));
       return;
     }
     var e=EST[q.i];
-    ui.task("About how "+(e[3]==="L"?"much water does <b>"+e[1]+"</b> hold":"heavy is <b>"+e[1]+"</b>")+"?");
+    ui.task(Lg("About how "+(e[3]==="L"?"much water does <b>"+e[1]+"</b> hold":"heavy is <b>"+e[1]+"</b>")+"?","<b>"+en(q.i)+"</b>"+(e[3]==="L"?"大约能装多少水":"大约有多重")+"？"));
     ui.stage('<div style="text-align:center;font-size:4.2rem;margin:12px 0">'+e[0]+'</div>');
     var opts=e[3]==="L"?[[e[2],"L"],[e[2]*10,"L"],[e[2]>=10?e[2]/10:e[2]*100,"L"],[e[2]*1000,"L"]]:[[e[2],e[3]],[e[2],e[3]==="kg"?"g":"kg"],[e[2]*10,e[3]],[e[2]*100,e[3]]];
     var seen={}, list=[];
     opts.forEach(function(o){ var k=o[0]+o[1]; if(!seen[k]){ seen[k]=1; list.push({html:o[0]+" "+o[1],val:k,cls:"text"}); } });
     ui.choices(M.shuffle(list));
-    ui.hint("Think of things you know.");
+    ui.hint(Lg("Think of things you know.","想一想你熟悉的东西。"));
   }
   // ---------- hands-on: things onto the gram or kilogram scale; a guess slid onto the size line ----------
   function thing(x){ return x[0]?HEAVY[x[1]]:LIGHT[x[1]]; }
   function unitSort(q,ui){
-    ui.task("Put each thing on the right scale! <small>把每样东西放到合适的秤上</small>");
-    var f=ui.stage('<div class="tray">'+q.s.map(function(x,i){ var t=thing(x); return '<div class="piece" data-i="'+i+'" tabindex="0" role="button"><span class="em">'+t[0]+'</span><small>'+t[1]+'</small></div>'; }).join("")+'</div>'+
-      '<div class="baskets"><div class="basket" data-b="0"><b>⚖️ grams (g)</b><small>light things 轻的东西</small><div class="in"></div></div><div class="basket" data-b="1"><b>🏋️ kilograms (kg)</b><small>heavy things 重的东西</small><div class="in"></div></div></div>');
+    ui.task(Lg("Put each thing on the right scale!","把每样东西放到合适的秤上！"));
+    var f=ui.stage('<div class="tray">'+q.s.map(function(x,i){ var t=thing(x); return '<div class="piece" data-i="'+i+'" tabindex="0" role="button"><span class="em">'+t[0]+'</span><small>'+tn(x)+'</small></div>'; }).join("")+'</div>'+
+      '<div class="baskets"><div class="basket" data-b="0"><b>⚖️ '+Lg('grams (g)','克 (g)')+'</b><small>'+Lg('light things','轻的东西')+'</small><div class="in"></div></div><div class="basket" data-b="1"><b>🏋️ '+Lg('kilograms (kg)','千克 (kg)')+'</b><small>'+Lg('heavy things','重的东西')+'</small><div class="in"></div></div></div>');
     var left=q.s.length, sel=null;
     function drop(p,b){
       if(ui.locked()) return;
@@ -303,9 +315,9 @@
   }
   function estLine(q,ui){
     var e=EST[q.i], st=estStops(e), water=e[3]==="L";
-    ui.task("About how "+(water?"much water does <b>"+e[1]+"</b> hold":"heavy is <b>"+e[1]+"</b>")+"? Slide it to your guess! <small>估一估，把它拖到你猜的数上</small>");
+    ui.task(Lg("About how "+(water?"much water does <b>"+e[1]+"</b> hold":"heavy is <b>"+e[1]+"</b>")+"? Slide it to your guess!","<b>"+en(q.i)+"</b>"+(water?"大约能装多少水":"大约有多重")+"？估一估，把它拖到你猜的数上！"));
     var f=ui.stage('<div class="tray"><div class="piece big" data-i="0" tabindex="0" role="button"><span class="em">'+e[0]+'</span></div></div>'+
-      '<div class="line"><div class="ends"><span>'+(water?"less water 少":"lighter 轻")+'</span><span>'+(water?"more water 多":"heavier 重")+' ➜</span></div><div class="stops">'+
+      '<div class="line"><div class="ends"><span>'+(water?Lg("less water","水少"):Lg("lighter","轻"))+'</span><span>'+(water?Lg("more water","水多"):Lg("heavier","重"))+' ➜</span></div><div class="stops">'+
       st.map(function(x){ return '<div class="stop" data-v="'+x[0]+x[1]+'"><div class="in"></div><b>'+x[0]+" "+x[1]+'</b></div>'; }).join("")+'</div></div>');
     var p=f.querySelector(".piece"), sel=false;
     function put(stop){ if(ui.locked()) return; p.style.transform=""; stop.querySelector(".in").appendChild(p); p.classList.add("done"); ui.answer(stop.dataset.v); }
@@ -334,6 +346,11 @@
     if(Math.abs(v-n)<=tol(q)) return "at about "+n+" "+unitWord(q,n);
     return "between "+Math.floor(v/step)*step+" and "+Math.ceil(v/step)*step+" "+unitWord(q,2);
   }
+  function amountZh(q,v){
+    var step=q.kind==="scale"&&q.u==="g"?100:1, n=Math.round(v/step)*step, u=uz(q.kind==="scale"||q.kind==="batch"?q.u:"L");
+    if(Math.abs(v-n)<=tol(q)) return "大约 "+n+" "+u;
+    return " "+Math.floor(v/step)*step+" 和 "+Math.ceil(v/step)*step+" "+u+" 之间";
+  }
   function after(q,ok,given){
     var fd=document.getElementById("field");
     if(q.kind==="usort"&&!ok) [].forEach.call(fd.querySelectorAll(".piece"),function(p){ var x=q.s[+p.dataset.i]; fd.querySelectorAll(".basket")[x[0]].querySelector(".in").appendChild(p); p.classList.remove("bad","sel"); p.classList.add("done"); p.style.transform=""; });
@@ -347,7 +364,7 @@
       blip(660,.12,"triangle",.1); setTimeout(function(){ blip(990,.16,"triangle",.1); },120);
       feedPet(4);
       if(isNew){ book[pot.id]={name:pot.name,col:pot.col,e:pot.e[1],recipe:pot.recipe}; try{ localStorage.setItem(BOOK,JSON.stringify(book)); }catch(e){}
-        var lab=document.querySelector(".lab"); if(lab) lab.insertAdjacentHTML("afterend",'<div class="newcard"><span style="background:'+pot.col+'">'+pot.e[1]+'</span><div><i>🆕 New card for your Potion Book!</i><b>'+pot.name+'</b><small>'+pot.recipe+'</small></div></div>'); }
+        var lab=document.querySelector(".lab"); if(lab) lab.insertAdjacentHTML("afterend",'<div class="newcard"><span style="background:'+pot.col+'">'+pot.e[1]+'</span><div><i>'+Lg('🆕 New card for your Potion Book!','🆕 药水图鉴有新卡片啦！')+'</i><b>'+Lg(pot.name,zhName(pot.name))+'</b><small>'+Lg(pot.recipe,zhRecipe(pot.recipe))+'</small></div></div>'); }
     }
     var box=document.getElementById("vessel"), g=goal(q);
     if(!box) return;
@@ -361,31 +378,31 @@
     var topPct=(q.kind==="scale"||q.kind==="batch")?30:Math.max(4,((240-Math.min(P.v,q.cap)/q.cap*210)/260*100)-9);
     if(ok) box.insertAdjacentHTML("beforeend",'<div class="sparkle" style="top:'+topPct.toFixed(0)+'%">✨✨✨</div>');
     else if(given==="overflow") box.insertAdjacentHTML("beforeend",'<div class="foam">🫧🫧🫧<br>🫧🫧🫧🫧</div>');
-    else if(given!=="overflow") box.insertAdjacentHTML("beforeend",'<div class="fizzle">💨 pfff…</div>');
+    else if(given!=="overflow") box.insertAdjacentHTML("beforeend",'<div class="fizzle">'+Lg('💨 pfff…','💨 噗……')+'</div>');
     ["minusBtn","plusBtn","serveBtn"].forEach(function(id){ var b=document.getElementById(id); if(b) b.disabled=true; });
   }
   function mix(a,b){ function h(x){ return [parseInt(x.substr(1,2),16),parseInt(x.substr(3,2),16),parseInt(x.substr(5,2),16)]; } var p=h(a),r=h(b); return "rgb("+Math.round((p[0]+r[0])/2)+","+Math.round((p[1]+r[1])/2)+","+Math.round((p[2]+r[2])/2)+")"; }
   function explain(q){
-    if(q.kind==="pour") return "The potion needed "+q.t+" "+unitWord(q,q.t)+".";
-    if(q.kind==="add") return q.a+" + "+q.b+" = "+(q.a+q.b)+" liters in the beaker.";
-    if(q.kind==="sub") return q.s+" − "+q.b+" = "+(q.s-q.b)+" liters left.";
-    if(q.kind==="scale") return "The scale needed to show "+q.t+" "+unitWord(q,q.t)+".";
-    if(q.kind==="batch") return q.n+" × "+q.p+" = "+q.t+" kilograms.";
-    if(q.kind==="usort") return "Heavy things in kilograms: "+(q.s.filter(function(x){ return x[0]; }).map(function(x){ return thing(x)[1]; }).join(", ")||"none")+". Light things in grams.";
-    if(q.kind==="unit") return "Use "+(q.h?"kilograms: a "+HEAVY[q.o][1]+" is heavy.":"grams: a "+LIGHT[q.o][1]+" is light.");
-    var e=EST[q.i]; return e[1].charAt(0).toUpperCase()+e[1].slice(1)+" is about "+e[2]+" "+(e[3]==="kg"?"kilograms":e[3]==="g"?"grams":"liters")+".";
+    if(q.kind==="pour") return Lg("The potion needed "+q.t+" "+unitWord(q,q.t)+".","药水要 "+q.t+" 升。");
+    if(q.kind==="add") return q.a+" + "+q.b+" = "+(q.a+q.b)+Lg(" liters in the beaker."," 升，在烧杯里。");
+    if(q.kind==="sub") return q.s+" − "+q.b+" = "+(q.s-q.b)+Lg(" liters left."," 升，还剩这么多。");
+    if(q.kind==="scale") return Lg("The scale needed to show "+q.t+" "+unitWord(q,q.t)+".","秤上要显示 "+q.t+" "+uz(q.u)+"。");
+    if(q.kind==="batch") return q.n+" × "+q.p+" = "+q.t+Lg(" kilograms."," 千克。");
+    if(q.kind==="usort"){ var hv=q.s.filter(function(x){ return x[0]; }).map(tn); return Lg("Heavy things in kilograms: "+(hv.join(", ")||"none")+". Light things in grams.","重的东西用千克："+(hv.join("、")||"没有")+"。轻的东西用克。"); }
+    if(q.kind==="unit") return Lg("Use "+(q.h?"kilograms: a "+HEAVY[q.o][1]+" is heavy.":"grams: a "+LIGHT[q.o][1]+" is light."),q.h?"用千克："+HZ[q.o]+"很重。":"用克："+LZ[q.o]+"很轻。");
+    var e=EST[q.i]; return Lg(e[1].charAt(0).toUpperCase()+e[1].slice(1)+" is about "+e[2]+" "+(e[3]==="kg"?"kilograms":e[3]==="g"?"grams":"liters")+".",EZ[q.i]+"大约是 "+e[2]+" "+uz(e[3])+"。");
   }
-  function rightText(q){ return POURING[q.kind]?"✨ Perfect potion!":pickOne(["Great job!","You got it!","Well done!"]); }
+  function rightText(q){ return POURING[q.kind]?Lg("✨ Perfect potion!","✨ 完美的药水！"):pickOne([Lg("Great job!","真棒！"),Lg("You got it!","答对了！"),Lg("Well done!","做得好！")]); }
   function wrongText(q,given){
-    if(given==="overflow") return "🫧 Too much! The potion bubbled over!";
-    if(given.indexOf("phase1")===0) return "💨 The first color was not right…";
-    if(POURING[q.kind]) return "💨 Pfff… not quite the right amount.";
-    if(q.kind==="usort"){ var gx=given.slice(2).split(","), t=thing([+gx[0],+gx[1]]); return "Oops! A "+t[1]+" is "+(+gx[0]?"heavy":"light")+": it goes on the "+(+gx[0]?"kilogram":"gram")+" scale."; }
-    if(q.kind==="est") return "Not quite: look where the green one is.";
-    return "Oops! The right answer is green.";
+    if(given==="overflow") return Lg("🫧 Too much! The potion bubbled over!","🫧 太多了！药水冒出来了！");
+    if(given.indexOf("phase1")===0) return Lg("💨 The first color was not right…","💨 第一种颜色的量不对……");
+    if(POURING[q.kind]) return Lg("💨 Pfff… not quite the right amount.","💨 噗……量还不太对。");
+    if(q.kind==="usort"){ var gx=given.slice(2).split(","), t=thing([+gx[0],+gx[1]]); return Lg("Oops! A "+t[1]+" is "+(+gx[0]?"heavy":"light")+": it goes on the "+(+gx[0]?"kilogram":"gram")+" scale.","哎呀！"+tn([+gx[0],+gx[1]])+(+gx[0]?"很重：要放到千克秤上。":"很轻：要放到克秤上。")); }
+    if(q.kind==="est") return Lg("Not quite: look where the green one is.","不太对：看看绿色的在哪里。");
+    return Lg("Oops! The right answer is green.","哎呀！绿色的是正确答案。");
   }
   function teach(q,given){
-    var steps=[], cn;
+    var steps=[], zs=[], cn;
     if(POURING[q.kind]){
       var g=goal(q), v=given.indexOf(":")>0?+given.split(":")[1]:null, isScale=q.kind==="scale"||q.kind==="batch";
       if(q.kind==="add"&&given.indexOf("phase1")===0){ g=q.a; }
@@ -394,48 +411,58 @@
       if(q.kind==="sub") steps.push("It starts at "+q.s+". Pouring out "+q.b+": "+q.s+" − "+q.b+" = <b>"+(q.s-q.b)+"</b>. So stop when the top goes down to the line for <b>"+(q.s-q.b)+"</b>.");
       if(q.kind==="batch") steps.push(q.n+" spells × "+q.p+" kg each: "+q.n+" × "+q.p+" = <b>"+q.t+" kg</b>. So stop when the pointer is at <b>"+q.t+"</b>.");
       if(q.kind==="scale") steps.push("The scale must show <b>"+q.t+" "+unitWord(q,q.t)+"</b>.");
+      if(q.kind==="pour") zs.push("配方要 <b>"+q.t+" 升</b>。");
+      if(q.kind==="add") zs.push("先倒 "+q.a+" 升，再倒 "+q.b+" 升："+q.a+" + "+q.b+" = <b>"+(q.a+q.b)+"</b>。所以药水先停在 "+q.a+" 的刻度线，再停在 <b>"+(q.a+q.b)+"</b> 的刻度线。");
+      if(q.kind==="sub") zs.push("一开始有 "+q.s+"。倒出 "+q.b+"："+q.s+" − "+q.b+" = <b>"+(q.s-q.b)+"</b>。液面降到 <b>"+(q.s-q.b)+"</b> 的刻度线就停。");
+      if(q.kind==="batch") zs.push(q.n+" 个魔法，每个 "+q.p+" 千克："+q.n+" × "+q.p+" = <b>"+q.t+" 千克</b>。指针到 <b>"+q.t+"</b> 就停。");
+      if(q.kind==="scale") zs.push("秤上要显示 <b>"+q.t+" "+uz(q.u)+"</b>。");
       if(isScale){
         var big=q.u==="g"?200:2, step=q.u==="g"?100:1, lab=Math.floor(g/big)*big;
         steps.push("The numbers go up by "+big+": each small mark is <b>"+step+"</b>. "+(g===lab?"The line for "+g+" has a number on it.":g+" is the small mark right after "+lab+"."));
+        zs.push("数每次增加 "+big+"：每一小格是 <b>"+step+"</b>。"+(g===lab?g+" 的刻度线上写着数。":g+" 是 "+lab+" 后面紧挨着的那一小格。"));
       }else{
         var labl=Math.floor(g/q.lab)*q.lab;
         steps.push(q.lab===1?"Every line has a number. Find the line for <b>"+g+"</b>.":"Only every 2 liters has a number. "+(g%2?g+" is the line <b>between</b> "+labl+" and "+(labl+2)+".":"The line for "+g+" has a number on it."));
+        zs.push(q.lab===1?"每条刻度线都有数。找到 <b>"+g+"</b> 的那条线。":"每 2 升才写一个数。"+(g%2?g+" 是 "+labl+" 和 "+(labl+2)+" <b>中间</b>的那条线。":g+" 的刻度线上写着数。"));
       }
-      if(given==="overflow") steps.push("You kept pouring until it spilled over the top. Let go of the button sooner!");
-      else if(v!=null) steps.push("You stopped "+amount(q,v)+". "+(v<g?"That is not enough: pour a little more.":"That is too much: let go a little sooner."));
+      if(given==="overflow"){ steps.push("You kept pouring until it spilled over the top. Let go of the button sooner!"); zs.push("你一直倒，倒到溢出来了。要早一点松开按钮！"); }
+      else if(v!=null){ steps.push("You stopped "+amount(q,v)+". "+(v<g?"That is not enough: pour a little more.":"That is too much: let go a little sooner.")); zs.push("你停在"+amountZh(q,v)+"。"+(v<g?"不够：再倒一点。":"太多了：早一点松手。")); }
       steps.push("Tip: when you are close, use quick taps. Too much? Hold <b>−</b>. Too little? Hold <b>+</b>. Check the line again, then Serve.");
-      cn=isScale?"读秤：先看每一小格代表多少，指针停在目标刻度上再停手。快到的时候轻轻点，一点一点加。":"看准目标刻度线；快到的时候轻轻点按钮，一点一点加，液面碰到线就停。";
-      return {steps:steps,cn:cn};
+      zs.push("小窍门：快到的时候轻轻点。多了？按住 <b>−</b>。少了？按住 <b>+</b>。再看一看刻度线，然后端上去。");
+      return {steps:steps,stepsZh:zs};
     }
     if(q.kind==="usort"){
       var gy=given.slice(2).split(","), ty=thing([+gy[0],+gy[1]]);
       return {steps:["<b>Grams (g)</b> are for light things. A paper clip is about 1 gram.","<b>Kilograms (kg)</b> are for heavy things. A big dictionary is about 1 kilogram. 1 kilogram = 1,000 grams.",
                      "A "+ty[1]+" is <b>"+(+gy[0]?"heavy":"light")+"</b>, so it goes on the <b>"+(+gy[0]?"kilogram":"gram")+"</b> scale."],
-              cn:"克（g）量轻的东西，比如回形针约 1 克；千克（kg）量重的东西，比如一本大词典约 1 千克。1 千克 = 1000 克。"};
+              stepsZh:["<b>克 (g)</b> 用来称轻的东西。一个回形针大约 1 克。","<b>千克 (kg)</b> 用来称重的东西。一本大词典大约 1 千克。1 千克 = 1000 克。",
+                       tn([+gy[0],+gy[1]])+"<b>"+(+gy[0]?"很重":"很轻")+"</b>，所以要放到<b>"+(+gy[0]?"千克":"克")+"</b>秤上。"]};
     }
     if(q.kind==="unit"){
       var ob=q.h?HEAVY[q.o]:LIGHT[q.o];
       return {steps:["<b>Grams (g)</b> are for light things. A paper clip is about 1 gram.","<b>Kilograms (kg)</b> are for heavy things. A big dictionary is about 1 kilogram. 1 kilogram = 1,000 grams.",
                      "A "+ob[1]+" is <b>"+(q.h?"heavy":"light")+"</b>, so use <b>"+(q.h?"kilograms":"grams")+"</b>."],
-              cn:"克（g）量轻的东西，比如回形针约 1 克；千克（kg）量重的东西，比如一本大词典约 1 千克。1 千克 = 1000 克。"};
+              stepsZh:["<b>克 (g)</b> 用来称轻的东西。一个回形针大约 1 克。","<b>千克 (kg)</b> 用来称重的东西。一本大词典大约 1 千克。1 千克 = 1000 克。",
+                       (q.h?HZ:LZ)[q.o]+"<b>"+(q.h?"很重":"很轻")+"</b>，所以用<b>"+(q.h?"千克":"克")+"</b>。"]};
     }
     var e=EST[q.i];
     return {steps:["Use things you know: a paper clip ≈ 1 g, an apple ≈ 200 g, a big dictionary ≈ 1 kg, a third grader ≈ 30 kg.","For water: a big water bottle ≈ 1 L, a bucket ≈ 10 L, a bathtub ≈ 200 L.",
                    e[1].charAt(0).toUpperCase()+e[1].slice(1)+" is about <b>"+e[2]+" "+(e[3]==="kg"?"kilograms":e[3]==="g"?"grams":"liters")+"</b>."],
-            cn:"估一估：用熟悉的东西作比较。回形针约 1 克，苹果约 200 克，大词典约 1 千克；大水瓶约 1 升，水桶约 10 升。"};
+            stepsZh:["用熟悉的东西比一比：回形针 ≈ 1 克，苹果 ≈ 200 克，大词典 ≈ 1 千克，三年级的小朋友 ≈ 30 千克。","水：一大瓶水 ≈ 1 升，一桶水 ≈ 10 升，一浴缸水 ≈ 200 升。",
+                     EZ[q.i]+"大约是 <b>"+e[2]+" "+uz(e[3])+"</b>。"]};
   }
   function miss(q){
-    if(q.kind==="pour") return "pour "+q.t+" L";
+    if(q.kind==="pour") return Lg("pour "+q.t+" L","倒 "+q.t+" 升");
     if(q.kind==="add") return q.a+" L + "+q.b+" L = "+(q.a+q.b)+" L";
     if(q.kind==="sub") return q.s+" L − "+q.b+" L = "+(q.s-q.b)+" L";
     if(q.kind==="scale") return q.t+" "+q.u;
     if(q.kind==="batch") return q.n+" × "+q.p+" kg = "+q.t+" kg";
-    if(q.kind==="unit") return (q.h?HEAVY[q.o][1]:LIGHT[q.o][1])+": "+right(q);
-    if(q.kind==="usort") return "grams or kilograms: "+q.s.map(function(x){ return thing(x)[1]; }).join(", ");
-    var e=EST[q.i]; return e[1]+" ≈ "+e[2]+" "+e[3];
+    if(q.kind==="unit") return Lg(q.h?HEAVY[q.o][1]:LIGHT[q.o][1],(q.h?HZ:LZ)[q.o])+": "+right(q);
+    if(q.kind==="usort") return Lg("grams or kilograms: ","克还是千克：")+q.s.map(tn).join(Lg(", ","、"));
+    var e=EST[q.i]; return en(q.i)+" ≈ "+e[2]+" "+e[3];
   }
-  M.run({title:"Potion Lab",icon:"🧪",tagline:helper()+" has the hiccups! Brew potions to help.",store:"potionLab.v2",gameId:"measure",cheer:true,hero:heroHtml,
-    coin:{e:"💎",n:"crystals"},heart:"💜",leave:"Leave the lab",levelWord:"potion",doneWord:"Potions made",ownedWord:"In your lab",fastMs:15000,
+  M.run({title:Lg("Potion Lab","魔药实验室"),icon:"🧪",tagline:Lg(helper()+" has the hiccups! Brew potions to help.",helper()+" 打嗝了！快调药水帮帮它。"),store:"potionLab.v2",gameId:"measure",cheer:true,hero:heroHtml,
+    coin:{e:"💎",n:"crystals"},heart:"💜",leave:Lg("Leave the lab","离开实验室"),levelWord:"potion",levelWordZh:"瓶药水",doneWord:Lg("Potions made","做好的药水"),ownedWord:Lg("In your lab","已在实验室里"),fastMs:15000,
     theme:{brand:"#6a4fc4",dark:"#4a3394",bg:"#f3efff",line:"#e2dafa",ink:"#2c2250",muted:"#6e6394",hero:"linear-gradient(180deg,#6a4fc4,#b38cf0)"},
     css:'@media(max-height:820px){svg.beaker{max-height:24vh!important}.lab{padding-top:18px!important}.dragon .dr.pet{width:48px!important;height:48px!important}.serve{padding:10px 8px!important}}'+'.task small{display:block;font-size:.8rem;opacity:.7;font-weight:800;margin-top:2px}'+
       '.tray{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:84px;margin:4px 0 12px}.tray:empty{min-height:0;margin:0}.piece{width:78px;height:84px;border-radius:16px;background:#fff;border:3px dashed #d9cff5;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;padding:2px}'+
@@ -472,15 +499,15 @@
       '@keyframes rise{from{transform:translateY(0);opacity:1}to{transform:translateY(-30px);opacity:0}}@keyframes glow{0%,100%{filter:none}50%{filter:drop-shadow(0 0 10px #ffd84a) brightness(1.3)}}'+
       '@keyframes tiny{0%,100%{transform:none}40%,60%{transform:scale(.45)}}@keyframes giant{0%,100%{transform:none}40%,60%{transform:scale(1.7)}}@keyframes sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}'+
       '.serve:disabled{opacity:.45}@keyframes hic{0%,80%,100%{transform:none}88%{transform:translateY(-8px) rotate(-6deg)}}',
-    levels:LEVELS,boss:{n:"Cure "+helper(),ic:"🐲",desc:"Every kind of potion. Make "+helper()+" well again!"},practice:{n:"Practice Table",ic:"📜"},
-    shop:PRIZES.map(function(p){ return {id:p.id,n:p.name,p:p.price,e:"🎁",icon:'<span style="display:block;width:64px;height:44px;margin:0 auto">'+GamePrizes.thumb(p.id)+'</span>'}; }),
+    levels:LEVELS,boss:{n:Lg("Cure "+helper(),"治好"+helper()),ic:"🐲",desc:Lg("Every kind of potion. Make "+helper()+" well again!","各种药水都有。让"+helper()+"好起来！")},practice:{n:Lg("Practice Table","练习台"),ic:"📜"},
+    shop:PRIZES.map(function(p){ return {id:p.id,n:Lg(p.name,p.cn||p.name),p:p.price,e:"🎁",icon:'<span style="display:block;width:64px;height:44px;margin:0 auto">'+GamePrizes.thumb(p.id)+'</span>'}; }),
     isOwned:function(it){ return window.GamePrizes&&GamePrizes.won(it.id); },
     onBuy:function(it){ GamePrizes.win(it.id); if(myPet()) wearPrize(it.id); },
-    useOwned:function(it){ if(!myPet()){ alert("Adopt a pet on the home page first, then it can wear this! 先在首页领养宠物，它才能穿戴。"); return; } wearPrize(it.id); },
-    ownedText:function(it){ return wearing(it.id)?"✓ Wearing":"Tap to wear"; },
-    shopTitle:"Prizes for your pet: crystals buy things to wear",shopCn:"用水晶给宠物买穿戴的奖励（首页宠物也能穿）",
-    kinds:{pour:"Pour to a line (read liters)",add:"Two-part recipes (+ on a scale)",sub:"Pour out (− on a scale)",scale:"Weigh in grams and kilograms",batch:"Big batches (× with kilograms)",unit:"Grams or kilograms?",usort:"Grams or kilograms? (sorting)",est:"Estimate mass and volume"},
-    panel:{title:"📖 Potion Book",cn:"药水图鉴：做出完美的药水来收集卡片",html:bookHtml},
+    useOwned:function(it){ if(!myPet()){ alert(Lg("Adopt a pet on the home page first, then it can wear this!","先在首页领养宠物，它才能穿戴。")); return; } wearPrize(it.id); },
+    ownedText:function(it){ return wearing(it.id)?Lg("✓ Wearing","✓ 穿着"):Lg("Tap to wear","点一下穿上"); },
+    shopTitle:"Prizes for your pet: crystals buy things to wear",shopCn:"宠物奖品：用水晶买穿戴的东西（首页的宠物也能穿）",
+    kinds:{pour:Lg("Pour to a line (read liters)","倒到刻度线（读升）"),add:Lg("Two-part recipes (+ on a scale)","两步配方（刻度上的加法）"),sub:Lg("Pour out (− on a scale)","倒出（刻度上的减法）"),scale:Lg("Weigh in grams and kilograms","用克和千克称重"),batch:Lg("Big batches (× with kilograms)","大份量（千克的乘法）"),unit:Lg("Grams or kilograms?","克还是千克？"),usort:Lg("Grams or kilograms? (sorting)","克还是千克？（分类）"),est:Lg("Estimate mass and volume","估计质量和容量")},
+    panel:{title:"📖 Potion Book",cn:"📖 药水图鉴：做出完美的药水来收集卡片",html:bookHtml},
     fromKey:fromKey,render:render,right:right,explain:explain,teach:teach,after:after,miss:miss,rightText:rightText,wrongText:wrongText});
   // for the tests: pour an exact amount without holding the button
   window.__pour={set:function(v){ if(P){ P.v=v; draw(); var s=document.getElementById("serveBtn"); if(s) s.disabled=false; } },serve:function(){ serve(); },state:function(){ return P&&{v:P.v,phase:P.phase,done:P.done}; },hold:startPour,release:stopPour};
