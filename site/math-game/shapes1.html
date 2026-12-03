@@ -327,7 +327,7 @@
     $("stage").addEventListener("pointerup",up); $("stage").addEventListener("pointercancel",up); })();
   // ---------- the clock is right: now do it! The child's pet (or a bunny) eats, takes a bath, goes to school, plays, paints, hears a story, goes to bed ----------
   function clockGood(eq){
-    K.hideAll(); K.task('<span class="eqbig">'+K.LT(eq)+'</span>'); K.say([["Great work!","做得好！"],["Yes!","对啦！"],["Super!","太棒了！"]][rnd(3)]); K.busy=true;
+    K.hideAll(); K.task('<span class="eqbig">'+K.LT(eq)+'</span>'); K.say([["Great work!","做得好！"],["Yes!","对啦！"],["Super!","太棒了！"]][rnd(3)]); K.busy=true; K.praise(Q.tries);
     K.later(function(){ petScene(function(){ K.done(true,Q.tries); }); },1300);
   }
   var SCN={"🍳":"eat","🍎":"eat","🥪":"eat","🏫":"school","⚽":"play","🎨":"art","🛁":"bath","📚":"story","🛏️":"bed"};

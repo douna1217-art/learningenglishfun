@@ -44,6 +44,7 @@
     ".btns button.main{background:#f5b301;color:#3b2a00;box-shadow:0 5px 0 #b88a00}.btns button.big{font-family:Fredoka,sans-serif;font-size:1.8rem}" +
     "@keyframes kshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}" +
     ".kfloat{position:absolute;font-family:Fredoka,sans-serif;font-weight:700;font-size:1.5rem;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);pointer-events:none;animation:kup 1.1s forwards;z-index:9}@keyframes kup{to{transform:translateY(-50px);opacity:0}}" +
+    ".kcheer{position:absolute;left:50%;top:22%;max-width:90%;text-align:center;font-family:Fredoka,sans-serif;font-weight:700;font-size:2.1rem;line-height:1.15;color:#ffd84a;-webkit-text-stroke:1px #b5651d;text-shadow:0 3px 0 rgba(0,0,0,.3);pointer-events:none;z-index:9;transform:translate(-50%,0) scale(.4);animation:kcheer 1.7s forwards}@keyframes kcheer{15%{transform:translate(-50%,0) scale(1.15);opacity:1}25%{transform:translate(-50%,0) scale(1)}75%{opacity:1}to{transform:translate(-50%,-30px) scale(1);opacity:0}}" +
     ".over{position:absolute;inset:0;background:rgba(30,40,60,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:16px;z-index:10}" +
     ".mytoys{background:rgba(255,255,255,.14);border-radius:14px;padding:6px 12px;margin:6px 0;font-weight:900}.mytoys span{font-size:1.6rem;letter-spacing:3px}.toynote{font-size:.85rem;opacity:.9}" +
     ".over h2{font-family:Fredoka,sans-serif;margin:0 0 6px;font-size:1.9rem}.over p{margin:4px 0;font-weight:800}" +
@@ -156,6 +157,24 @@
     var cv = $("fx"), cx = cv.getContext("2d"), parts = [], anim = 0;
     K.burst = function (x, y) { cv.width = root.innerWidth; cv.height = root.innerHeight; for (var i = 0; i < 18; i++) parts.push({ x: x, y: y, vx: (Math.random() - .5) * 7, vy: -Math.random() * 6 - 1, l: 34, c: ["#f5b301", "#ff7a8a", "#7cc47f", "#4aa3ff", "#a46bff"][i % 5] }); if (!anim) anim = requestAnimationFrame(fx); };
     function fx() { cx.clearRect(0, 0, cv.width, cv.height); parts = parts.filter(function (p) { p.x += p.vx; p.y += p.vy; p.vy += .3; p.l--; cx.fillStyle = p.c; cx.fillRect(p.x, p.y, 6, 6); return p.l > 0; }); anim = parts.length ? requestAnimationFrame(fx) : 0; if (!anim) cx.clearRect(0, 0, cv.width, cv.height); }
+    // praise (the Grade 1 games, cfg.read "button"; not Kindergarten): a round won, the helper cheers aloud in the game's language (with the bell on), a different cheer
+    // each time; after a few tries it praises not giving up, and every third right answer in a row gets a bigger cheer.
+    // The cheer floats up big in the middle, so the word heard is the word seen. K.praise() may be called earlier than K.done
+    // (the clock game cheers before the pet scene); it cheers once a round.
+    var CHEER = { en: ["Excellent!", "Great job!", "You're amazing!", "Awesome!", "Well done!", "Fantastic!", "Super!", "Wonderful!", "You got it!", "Way to go!"],
+      zh: ["你太棒了！", "真厉害！", "好极了！", "做得真好！", "太聪明了！", "完全正确！", "了不起！", "真不错！", "你真行！", "棒极了！"] };
+    var CHEER_TRIED = { en: ["You did it!", "You kept trying. Great job!", "You didn't give up. Well done!"], zh: ["你做到了！", "坚持就会成功，真棒！", "没有放弃，做得好！"] };
+    var CHEER_ROW = { en: ["Three in a row! Excellent!", "Wow! You're on a roll!", "Another one right! Amazing!"], zh: ["连续答对，太厉害了！", "一连答对三个，真了不起！", "又对了！你太棒了！"] };
+    var lastCheer = "", cheered = false;
+    K.praise = function (tries) {
+      if (cfg.read !== "button" || cheered || !K.D) return; cheered = true;
+      var row = tries ? 0 : K.D.streak + 1, lang = cfg.lang ? LANG : "en";
+      var pool = (tries ? CHEER_TRIED : row >= 3 && row % 3 === 0 ? CHEER_ROW : CHEER)[lang], t;
+      do { t = pool[Math.floor(Math.random() * pool.length)]; } while (t === lastCheer && pool.length > 1);
+      lastCheer = t; root.__lastCheer = t;
+      var f = d.createElement("span"); f.className = "kcheer"; f.textContent = t; $("stage").appendChild(f); setTimeout(function () { f.remove(); }, 1700);
+      if (!S.sound) return; K.hush(); var gen = sayGen; talking = true; sayOne(lang, t, gen, function () { if (gen === sayGen) talking = false; });
+    };
     K.float = function (t) { var f = d.createElement("span"); f.className = "kfloat"; f.textContent = t; f.style.left = "45%"; f.style.top = "30%"; $("stage").appendChild(f); setTimeout(function () { f.remove(); }, 1100); };
     // ---------- answers: number buttons, a two-digit pad, buttons ----------
     var onNum = null;
@@ -194,7 +213,7 @@
     K.finish = function () { if (K.D) K.D.n = GOAL; };
     K.done = function (good, tries) {
       K.busy = true; var D = K.D;
-      if (good) { var coins = tries ? 1 : 3; D.ok++; D.coins += coins; S.coins += coins; D.streak = tries ? 0 : D.streak + 1; D.bad = !!tries; K.save();
+      if (good) { K.praise(tries); var coins = tries ? 1 : 3; D.ok++; D.coins += coins; S.coins += coins; D.streak = tries ? 0 : D.streak + 1; D.bad = !!tries; K.save();
         K.tone([660, 880, 1100], .08); var r = $("stage").getBoundingClientRect(); K.burst(r.left + r.width / 2, r.top + r.height / 3); K.float("+" + coins + " 🪙"); if (pet) root.MathPet.feed(1); }
       else { D.miss++; D.bad = true; D.streak = 0; }
       if (!S.tut && K.L === 1) { S.tut = 1; K.save(); }
@@ -203,7 +222,7 @@
       K.later(function wait() { if (talking && waited < 6000) { waited += 150; K.later(wait, 150); return; } K.later(next, talking || !waited ? 0 : 400); }, cfg.pause || 2200);
     };
     function next() {
-      K.stop(); K.busy = false; K.hideAll();
+      K.stop(); K.busy = false; K.hideAll(); cheered = false;
       if (K.D.n >= GOAL) return endLevel();
       K.D.n++; hud(); cfg.round(K); K.D.first = false;
     }
