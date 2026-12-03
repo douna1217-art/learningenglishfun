@@ -138,12 +138,13 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
 .key{border:0;border-radius:16px;padding:12px 0;font-family:Fredoka,sans-serif;font-weight:700;font-size:1.7rem;background:#fff;color:var(--ink);box-shadow:0 5px 0 #c9d6ea;cursor:pointer}
 .key:active{transform:translateY(3px);box-shadow:0 2px 0 #c9d6ea}.key.del{font-size:1.3rem;background:#eef2f8}.key.cast{font-size:1.15rem;background:#f5b301;color:#3b2a00;box-shadow:0 5px 0 #b88a00}.key:disabled{opacity:.5}
 .ans.typed{color:var(--brand,#3a7bd5)}
-</style><script src="../game-progress.js?v=20261127a"></script><script src="adapt.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script>
+</style><script src="lang.js?v=20261203a"></script><script src="../game-progress.js?v=20261127a"></script><script src="adapt.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script>
 </head>
 <body>
 <div class="top" id="topRow">
-  <a class="home" id="homeLink" href="../index.html">← Home</a>
+  <a class="home" id="homeLink" href="../index.html"><span class="en">← Home</span><span class="zh">← 首页</span></a>
   <div class="wallet">
+    <script>document.write(GL.btn())</script>
     <span class="chip" id="coinChip">🪙 <span id="coinTotal">0</span></span>
     <button class="tbtn" type="button" id="soundBtn">🔔 Sound on</button>
   </div>
@@ -153,19 +154,20 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
 <!-- ===== MAP ===== -->
 <section id="map">
   <div class="hero">
-    <h1>🏝️ Times Table Monster Island</h1>
-    <p>Answer the times tables to beat the monsters and catch them all!</p>
+    <h1>🏝️ <span class="en">Times Table Monster Island</span><span class="zh">乘法怪兽岛</span></h1>
+    <p><span class="en">Answer the times tables to beat the monsters and catch them all!</span><span class="zh">答对乘法，打败怪兽，把它们都抓住！</span></p>
+    <script>document.write(GL.pick())</script>
     <div class="progress" id="progress"></div>
   </div>
   <div class="levels" id="levels"></div>
   <details class="parent">
-    <summary>📋 For parents: times table chart <small>给家长看：乘法掌握表</small></summary>
+    <summary>📋 <span class="en">For parents: times table chart</span><span class="zh">给家长看：乘法掌握表</span></summary>
     <div class="chart" id="chart"></div>
     <div class="legend">
-      <span><i style="background:#f1f4f1"></i>Not tried 还没练</span>
-      <span><i style="background:#fff1c4"></i>Tried 练过</span>
-      <span><i style="background:#cdeed6"></i>Almost 快会了</span>
-      <span><i style="background:#315f47"></i>Got it! 掌握啦</span>
+      <span><i style="background:#f1f4f1"></i><span class="en">Not tried</span><span class="zh">还没练</span></span>
+      <span><i style="background:#fff1c4"></i><span class="en">Tried</span><span class="zh">练过</span></span>
+      <span><i style="background:#cdeed6"></i><span class="en">Almost</span><span class="zh">快会了</span></span>
+      <span><i style="background:#315f47"></i><span class="en">Got it!</span><span class="zh">掌握啦</span></span>
     </div>
   </details>
 </section>
@@ -173,7 +175,7 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
 <!-- ===== BATTLE ===== -->
 <section id="battle" hidden>
   <div class="bar-top">
-    <button class="tbtn" type="button" id="quitBtn">✕ Run away</button>
+    <button class="tbtn" type="button" id="quitBtn">✕ <span class="en">Run away</span><span class="zh">逃跑</span></button>
     <span class="hearts" id="hearts"></span>
     <span class="chip">🪙 +<span id="bCoins">0</span></span>
     <button class="tbtn snd" type="button" id="soundBtn2" aria-label="Sound">🔔</button>
@@ -199,12 +201,12 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
     <div class="reward" id="rReward"></div>
     <p id="rSub"></p>
     <div id="rMissBox">
-      <p>Practice these again:</p>
+      <p><span class="en">Practice these again:</span><span class="zh">再练练这些：</span></p>
       <div class="mistakes" id="rMiss"></div>
     </div>
     <div class="row">
-      <button class="btn" type="button" id="againBtn">Play again</button>
-      <button class="btn light" type="button" id="mapBtn">Back to the map</button>
+      <button class="btn" type="button" id="againBtn"><span class="en">Play again</span><span class="zh">再玩一次</span></button>
+      <button class="btn light" type="button" id="mapBtn"><span class="en">Back to the map</span><span class="zh">回到地图</span></button>
     </div>
   </div>
 </section>
@@ -215,18 +217,18 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
 (function(){
   "use strict";
   var LEVELS=[
-    {id:"1",t:1,e:"🐛",n:"Wiggly Worm",a:["#d9f7b0","#f4ffe6","#b9e08f"]},
-    {id:"2",t:2,e:"🐸",n:"Hoppy Frog", a:["#c4f0d0","#effff3","#8fd19e"]},
-    {id:"3",t:3,e:"🦀",n:"Snappy Crab", a:["#ffe1c4","#fff6ec","#f3cf9b"]},
-    {id:"4",t:4,e:"🐙",n:"Inky Octopus",a:["#c9e4ff","#eef7ff","#7fb3e6"]},
-    {id:"5",t:5,e:"🦇",n:"Night Bat",a:["#d7cdf5","#f2eeff","#a493d6"]},
-    {id:"6",t:6,e:"🦂",n:"Sand Scorpion",a:["#ffe9a8","#fff8de","#e7c56b"]},
-    {id:"7",t:7,e:"🦈",n:"Chompy Shark",a:["#a9dcf2","#e4f6ff","#5aa9d6"]},
-    {id:"8",t:8,e:"🦖",n:"Rex the Dino",a:["#d5efb9","#f3fbe8","#9cc86a"]},
-    {id:"9",t:9,e:"🐲",n:"Blaze the Dragon",a:["#ffc9b8","#fff0ea","#f08f74"]}
+    {id:"1",t:1,e:"🐛",n:Lg("Wiggly Worm","扭扭虫"),a:["#d9f7b0","#f4ffe6","#b9e08f"]},
+    {id:"2",t:2,e:"🐸",n:Lg("Hoppy Frog","跳跳蛙"), a:["#c4f0d0","#effff3","#8fd19e"]},
+    {id:"3",t:3,e:"🦀",n:Lg("Snappy Crab","夹夹蟹"), a:["#ffe1c4","#fff6ec","#f3cf9b"]},
+    {id:"4",t:4,e:"🐙",n:Lg("Inky Octopus","墨墨章鱼"),a:["#c9e4ff","#eef7ff","#7fb3e6"]},
+    {id:"5",t:5,e:"🦇",n:Lg("Night Bat","夜蝙蝠"),a:["#d7cdf5","#f2eeff","#a493d6"]},
+    {id:"6",t:6,e:"🦂",n:Lg("Sand Scorpion","沙漠蝎子"),a:["#ffe9a8","#fff8de","#e7c56b"]},
+    {id:"7",t:7,e:"🦈",n:Lg("Chompy Shark","大嘴鲨鱼"),a:["#a9dcf2","#e4f6ff","#5aa9d6"]},
+    {id:"8",t:8,e:"🦖",n:Lg("Rex the Dino","恐龙雷克斯"),a:["#d5efb9","#f3fbe8","#9cc86a"]},
+    {id:"9",t:9,e:"🐲",n:Lg("Blaze the Dragon","火龙小焰"),a:["#ffc9b8","#fff0ea","#f08f74"]}
   ];
-  var BOSS={id:"boss",e:"👾",n:"Alien King",a:["#cbb8f5","#f1ebff","#8b6fd1"]};
-  var TRAIN={id:"train",e:"🥊",n:"Punching Bag",a:["#ffe8c2","#fff9ee","#f2cf8f"]};
+  var BOSS={id:"boss",e:"👾",n:Lg("Alien King","外星大王"),a:["#cbb8f5","#f1ebff","#8b6fd1"]};
+  var TRAIN={id:"train",e:"🥊",n:Lg("Punching Bag","沙袋"),a:["#ffe8c2","#fff9ee","#f2cf8f"]};
   var BOSS_NEED=3;
 
   // ---------- saved progress (this browser only) ----------
@@ -286,7 +288,8 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
   var ONES=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
   var TENS=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
   function inWords(n){ if(n<20) return ONES[n]; var t=TENS[Math.floor(n/10)], o=n%10; return o?t+"-"+ONES[o]:t; }
-  function sayFact(a,b,p){ return inWords(a)+" times "+inWords(b)+(p==null?"":" is "+inWords(p)); }
+  function zhNum(n){ var D="零一二三四五六七八九"; if(n<10) return D[n]; var t=Math.floor(n/10), o=n%10; return (t>1?D[t]:"")+"十"+(o?D[o]:""); }
+  function sayFact(a,b,p){ return Lg(inWords(a)+" times "+inWords(b)+(p==null?"":" is "+inWords(p)),zhNum(a)+"乘"+zhNum(b)+(p==null?"":"等于"+zhNum(p))); }
 
   var $=function(id){return document.getElementById(id);};
   function show(id){ ["map","battle","result"].forEach(function(s){ $(s).hidden=(s!==id); }); $("coinChip").hidden=(id!=="map"); $("topRow").hidden=(id==="battle"); window.scrollTo(0,0); }   // while playing, one tight bar instead of two rows
@@ -299,7 +302,7 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
   function renderMap(){
     $("coinTotal").textContent=data.coins;
     var beat=beatenCount()+(starsOf("boss")?1:0);
-    $("progress").textContent="Caught "+beat+" / 10 monsters";
+    $("progress").textContent=Lg("Caught "+beat+" / 10 monsters","抓到了 "+beat+" / 10 只怪兽");
     var box=$("levels"); box.innerHTML="";
     LEVELS.forEach(function(L){
       var s=starsOf(L.id), b=document.createElement("button");
@@ -310,14 +313,14 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
     });
     var bs=starsOf("boss"), open=beatenCount()>=BOSS_NEED, bb=document.createElement("button");
     bb.type="button"; bb.className="lv boss"+(open?"":" locked")+(bs===3?" gold":"");
-    bb.innerHTML='<span class="mon">'+(open?BOSS.e:"🔒")+'</span><span class="txt"><span class="tag">Boss Battle</span><span class="name">'+
-      (open?(bs?BOSS.n+" "+starText(bs)+crown("boss"):"All the tables from 2 to 9, mixed up. Are you brave enough?"):"Beat "+(BOSS_NEED-beatenCount())+" more "+(BOSS_NEED-beatenCount()===1?"monster":"monsters")+" to unlock")+'</span></span>';
+    bb.innerHTML='<span class="mon">'+(open?BOSS.e:"🔒")+'</span><span class="txt"><span class="tag">'+Lg('Boss Battle','大王之战')+'</span><span class="name">'+
+      (open?(bs?BOSS.n+" "+starText(bs)+crown("boss"):Lg("All the tables from 2 to 9, mixed up. Are you brave enough?","2 到 9 的乘法全部混在一起。你敢来挑战吗？")):Lg("Beat "+(BOSS_NEED-beatenCount())+" more "+(BOSS_NEED-beatenCount()===1?"monster":"monsters")+" to unlock","再打败 "+(BOSS_NEED-beatenCount())+" 只怪兽就能解锁"))+'</span></span>';
     bb.onclick=function(){ if(open) startBattle(BOSS); };
     box.appendChild(bb);
     var n=missList().length, tb=document.createElement("button");
     tb.type="button"; tb.className="lv train"; tb.disabled=!n;
-    tb.innerHTML='<span class="mon">'+TRAIN.e+'</span><span class="txt"><span class="tag">Training Camp</span><span class="name">'+
-      (n?("You missed "+n+" "+(n===1?"fact":"facts")+". Let's practice! You can't lose hearts here."):"No missed facts. Great job!")+'</span></span>';
+    tb.innerHTML='<span class="mon">'+TRAIN.e+'</span><span class="txt"><span class="tag">'+Lg('Training Camp','训练营')+'</span><span class="name">'+
+      (n?Lg("You missed "+n+" "+(n===1?"fact":"facts")+". Let's practice! You can't lose hearts here.","有 "+n+" 道题做错了。来练练吧！这里不会扣心。"):Lg("No missed facts. Great job!","没有做错的题。真棒！"))+'</span></span>';
     tb.onclick=function(){ if(n) startBattle(TRAIN); };
     box.appendChild(tb);
     renderChart();
@@ -332,7 +335,7 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
     }
   }
   $("soundBtn").onclick=$("soundBtn2").onclick=function(){ data.sound=!data.sound; save(); renderSound(); };
-  function renderSound(){ $("soundBtn").textContent=data.sound?"🔔 Sound on":"🔕 Sound off"; $("soundBtn2").textContent=data.sound?"🔔":"🔕"; }
+  function renderSound(){ $("soundBtn").textContent=data.sound?Lg("🔔 Sound on","🔔 声音开"):Lg("🔕 Sound off","🔕 声音关"); $("soundBtn2").textContent=data.sound?"🔔":"🔕"; }
 
   // ---------- battle ----------
   var B=null, raf=0, pending=0;
@@ -368,7 +371,7 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
     renderHearts(); renderHp(); show("battle"); nextQ();
   }
   function renderHearts(){
-    if(B.hearts===Infinity){ $("hearts").textContent="💪 Practice"; return; }
+    if(B.hearts===Infinity){ $("hearts").textContent=Lg("💪 Practice","💪 练习"); return; }
     var h=""; for(var i=0;i<3;i++) h+= i<B.hearts ? "❤️" : '<span class="lost">❤️</span>';
     $("hearts").innerHTML=h;
   }
@@ -387,7 +390,7 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
     // the spell pad: the child types the answer (no four answers to pick from, so it has to be known) and casts it at the monster
     var box=$("choices"); box.className="choices pad"; B.typed="";
     box.innerHTML=[1,2,3,4,5,6,7,8,9].map(function(d){ return '<button type="button" class="key" data-k="'+d+'">'+d+'</button>'; }).join("")+
-      '<button type="button" class="key del" data-k="del" aria-label="Delete">⌫</button><button type="button" class="key" data-k="0">0</button><button type="button" class="key cast" data-k="cast">⚡ Cast</button>';
+      '<button type="button" class="key del" data-k="del" aria-label="'+Lg('Delete','删除')+'">⌫</button><button type="button" class="key" data-k="0">0</button><button type="button" class="key cast" data-k="cast">⚡ '+Lg('Cast','发射')+'</button>';
     box.onclick=function(e){ var t=e.target.closest?e.target.closest(".key"):null; if(t) press(t.dataset.k); };
     showTyped(); Adapt.tag($("question"),B);
     B.t0=performance.now(); tick();
@@ -414,8 +417,8 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
   // ---------- the explanation after a wrong answer ----------
   function teachShow(t,cont){
     var el=$("teach");
-    el.innerHTML='<h3>💡 Let\'s see why <small>看看为什么</small></h3>'+(t.pic||"")+'<ol><li>'+t.steps.join("</li><li>")+'</li></ol>'+
-      (t.cn?'<div class="cn">'+t.cn+'</div>':"")+'<button type="button" class="ok" id="teachOk">Got it! Next ➜ <small>明白了</small></button>';
+    el.innerHTML='<h3>💡 '+Lg("Let's see why","看看为什么")+'</h3>'+(t.pic||"")+'<ol><li>'+Lg(t.steps,t.stepsZh||t.steps).join("</li><li>")+'</li></ol>'+
+      '<button type="button" class="ok" id="teachOk">'+Lg('Got it! Next ➜','明白了！下一题 ➜')+'</button>';
     el.hidden=false;
     $("teachOk").onclick=function(){ el.hidden=true; cont(); };
     setTimeout(function(){ try{ el.scrollIntoView({behavior:"smooth",block:"nearest"}); $("teachOk").focus({preventScroll:true}); }catch(e){} },400);
@@ -433,7 +436,12 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
       "Count by "+b+"s: "+countBy(b,p)+".",
       "So "+a+" × "+b+" = <b>"+p+"</b>, "+sayFact(a,b,p)+".",
       a!==b?"Turn it around: "+b+" × "+a+" = "+p+" too. Learn one, get two!":"A number times itself makes a square: "+a+" rows of "+a+"."
-    ],cn:a+" × "+b+" 就是 "+a+" 个 "+b+" 相加："+countBy(b,p)+"，所以等于 "+p+"。"};
+    ],stepsZh:[
+      "<b>"+a+" × "+b+"</b> 就是 <b>"+a+" 个 "+b+"</b>："+a+" 行，每行 "+b+" 个。",
+      b+" 个 "+b+" 个地数："+countBy(b,p)+"。",
+      "所以 "+a+" × "+b+" = <b>"+p+"</b>，"+sayFact(a,b,p)+"。",
+      a!==b?"反过来："+b+" × "+a+" 也等于 "+p+"。学会一道，就会两道！":"一个数乘它自己，排出来是一个正方形："+a+" 行，每行 "+a+" 个。"
+    ]};
   }
 
   function say(text,cls){ var m=$("msg"); m.className="msg "+cls; void m.offsetWidth; m.textContent=text; m.classList.add("pop"); }
@@ -460,9 +468,9 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
       var shot=document.createElement("span"); shot.className="shot"; shot.textContent=crit?"💥":"⭐"; $("arena").appendChild(shot);
       setTimeout(function(){ shot.remove(); anim(mon,"hit"); floatText(crit?"Critical! -2":"-1",crit); renderHp(); },260);
       if(crit) SFX.crit(); else SFX.hit();
-      if(extra) say("⚡ Challenge solved! +"+extra+" coins!","combo");
-      else if(B.streak>=3) say("🔥 "+B.streak+" in a row!","combo");
-      else say(crit?"⚡ Super fast! Critical hit!":["Great job!","Nice!","You got it!","Awesome!"][Math.floor(Math.random()*4)],"good");
+      if(extra) say(Lg("⚡ Challenge solved! +"+extra+" coins!","⚡ 挑战成功！+"+extra+" 金币！"),"combo");
+      else if(B.streak>=3) say(Lg("🔥 "+B.streak+" in a row!","🔥 连对 "+B.streak+" 题！"),"combo");
+      else say(crit?Lg("⚡ Super fast! Critical hit!","⚡ 超快！暴击！"):Lg(["Great job!","Nice!","You got it!","Awesome!"],["真棒！","好样的！","答对了！","太厉害了！"])[Math.floor(Math.random()*4)],"good");
       save();
       if(B.hp<=0){ later(function(){ mon.className="monster dead"; SFX.win(); later(function(){ finish(true); },750); },500); }
       else later(nextQ,850);
@@ -473,7 +481,7 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
       anim(mon,"attack"); var ar=$("arena"); ar.classList.remove("shake"); void ar.offsetWidth; ar.classList.add("shake");
       SFX.hurt();
       if(B.hearts!==Infinity&&!free){ B.hearts--; renderHearts(); }
-      say((v!=null?"Oops! "+v+" is not it. ":"Time's up! ")+a+" × "+b+" = "+p,"bad");
+      say((v!=null?Lg("Oops! "+v+" is not it. ","哎呀！不是 "+v+"。"):Lg("Time's up! ","时间到！"))+a+" × "+b+" = "+p,"bad");
       save();
       teachShow(teachMult(a,b),B.hearts<=0?function(){ finish(false); }:nextQ);
     }
@@ -491,12 +499,12 @@ button:focus-visible{outline:3px solid #3a7bd5;outline-offset:2px}
       }
     }
     data.coins+=B.coins+bonus; save();
-    if(window.GameProgress) GameProgress.report({game:GID,level:B.L.id,name:B.L.n,practice:B.L===TRAIN,won:!!won,stars:stars,correct:B.correct,total:B.total!=null?B.total-B.left:B.correct+Object.keys(B.miss).length,best:B.best});
+    if(window.GameProgress) GameProgress.report({game:GID,level:B.L.id,name:B.L.n,nameZh:B.L.n,practice:B.L===TRAIN,won:!!won,stars:stars,correct:B.correct,total:B.total!=null?B.total-B.left:B.correct+Object.keys(B.miss).length,best:B.best});
     $("rBig").textContent = won?L.e:"💫";
-    $("rTitle").textContent = won ? (L===TRAIN?"Training done!":"You caught "+L.n+"!") : "So close! Try again!";
+    $("rTitle").textContent = won ? (L===TRAIN?Lg("Training done!","训练完成！"):Lg("You caught "+L.n+"!","你抓到了"+L.n+"！")) : Lg("So close! Try again!","差一点！再试一次！");
     $("rStars").textContent = (won&&L!==TRAIN) ? starText(stars) : "";
-    $("rReward").textContent = "🪙 +"+(B.coins+bonus)+(bonus?" (bonus +"+bonus+")":"");
-    $("rSub").textContent = B.correct+" right · best streak "+B.best+(won&&L!==TRAIN&&stars<3?" · Keep all your hearts to get 3 stars":"");
+    $("rReward").textContent = "🪙 +"+(B.coins+bonus)+(bonus?Lg(" (bonus +"+bonus+")","（奖励 +"+bonus+"）"):"");
+    $("rSub").textContent = Lg(B.correct+" right · best streak "+B.best+(won&&L!==TRAIN&&stars<3?" · Keep all your hearts to get 3 stars":""),"答对 "+B.correct+" 题 · 最多连对 "+B.best+(won&&L!==TRAIN&&stars<3?" · 一颗心都不丢就能得 3 颗星":""));
     var miss=Object.keys(B.miss);
     $("rMissBox").hidden=!miss.length;
     $("rMiss").innerHTML=miss.map(function(k){ var p=k.split("x"); return "<span>"+p[0]+" × "+p[1]+" = "+(p[0]*p[1])+"</span>"; }).join("");
