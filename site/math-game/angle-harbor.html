@@ -247,7 +247,7 @@
       var pd=''; for(var i=1;i<=9;i++) pd+='<button type="button" class="pd" data-d="'+i+'">'+i+'</button>'; pd+='<button type="button" class="pd" data-d="0">0</button><button type="button" class="pd" data-d="x" aria-label="'+T("Delete","删除")+'">⌫</button><button type="button" class="main pd" data-d="ok">✓</button>';
       K.btns(pd,6); [].forEach.call(document.querySelectorAll("#btns [data-d]"),function(bt){ bt.onclick=function(){ keyF(bt.getAttribute("data-d")); }; }); return; }
     var sets={1:[[10,30,60,90],10],2:[[15,30,45,60,90],15],3:[[5,10,25,30,45,90],5]}, z=sets[Math.min(3,L)];
-    Q.pcs=z[0]; Q.tgt=rint(Math.max(3,Math.ceil(40/z[1])),Math.floor((L>=4?300:180)/z[1]))*z[1]; if(Q.gold) Q.tgt=Math.max(Q.tgt,L>=4?195:135);
+    Q.pcs=z[0]; Q.tgt=rint(Math.max(3,Math.ceil(40/z[1])),Math.floor((L>=4?300:180)/z[1]))*z[1]; if(Q.gold) Q.tgt=Math.max(Q.tgt,Math.ceil((L>=4?195:135)/z[1])*z[1]);
     Q.put=[]; geom(); draw();
     task(["Fill the fan: make "+Q.tgt+"° exactly, then close it.","填满扇子：正好拼成 "+Q.tgt+"°，再合上。"]);
     tell(Q.fi?["Next fan!","下一把扇子！"]:["Tap pieces to put them in. Tap one in the fan to take it out.","点扇片放进去，点扇子里的扇片可以拿出来。"]);
@@ -255,7 +255,7 @@
     K.btns(b,W<500?4:Math.min(7,Q.pcs.length+1)); [].forEach.call(document.querySelectorAll("#btns [data-p]"),function(x){ x.onclick=function(){ var v=x.getAttribute("data-p"); if(v==="go") closeFan(); else addP(+v); }; });
   }
   function sum(a){ var s=0; a.forEach(function(v){ s+=v; }); return s; }
-  function addP(v){ if(busyQ("fan")||Q.miss) return; if(sum(Q.put)+v>400) return tell(["The fan is full!","扇子放满了！"]); Q.put.push(v); K.tone([480+Q.put.length*20],.04,"triangle"); draw(); }
+  function addP(v){ if(busyQ("fan")||Q.miss) return; if(sum(Q.put)+v>360) return tell(["The fan is full!","扇子放满了！"]); Q.put.push(v); K.tone([480+Q.put.length*20],.04,"triangle"); draw(); }
   function takeP(i){ if(busyQ("fan")||Q.miss) return; Q.put.splice(i,1); K.tone([300],.04); draw(); }
   function fanGeo(full){ var top=G.top+34, area=H-top-12, R, cx=W/2, cy;
     if(full){ R=Math.max(80,Math.min(W*.4,area/2-14,240)); cy=top+area/2; } else { R=Math.max(100,Math.min(W*.44,area-40,320)); cy=top+R+16; }
