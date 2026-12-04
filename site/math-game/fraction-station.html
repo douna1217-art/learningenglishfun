@@ -3,7 +3,7 @@
 <title>Fraction Space Station</title>
 <meta name="theme-color" content="#3a3f8f">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<meta name="description" content="Fraction Space Station: a different game each round. Pour juice cups into the jug to fill it to exactly the fraction ordered, drop fraction blocks to make wholes (11/4 = 2 3/4), and set how many hops of a fraction the frog makes to catch the fly. Each round won builds the space station. Grade 4 adding fractions, mixed numbers and multiplying a fraction by a whole number.">
+<meta name="description" content="Fraction Space Station: a different game each round. Pour juice cups into the jug to fill it to exactly the fraction ordered, drop fraction blocks to make wholes (11/4 = 2 3/4), give the aliens slices of pizza (subtracting), set how many hops of a fraction the frog makes to catch the fly, and shoot meteors of tenths and hundredths to fill the fuel tank. Each round won builds the space station. Grade 4 adding fractions, mixed numbers and multiplying a fraction by a whole number.">
 <link href="/fonts/fonts.css" rel="stylesheet">
 <style>
 .bg{position:absolute;inset:0;z-index:0;pointer-events:none}
@@ -68,6 +68,19 @@
 .lz{position:absolute;z-index:6;cursor:pointer;touch-action:manipulation}
 .hopn{display:flex;align-items:center;justify-content:center;font:700 2rem Fredoka,sans-serif;color:#3a3f8f;background:#fff;border-radius:14px}
 .mark{position:absolute;z-index:4;transform:translate(-50%,0);background:#fff;border-radius:10px;padding:2px 7px;font:700 1rem Fredoka,sans-serif;color:#5a4fcf;pointer-events:none;animation:pop .35s;white-space:nowrap}
+/* pizza */
+.plate.no{animation:kno .45s}.plate{position:absolute;z-index:3;border-radius:50%;background:radial-gradient(circle,#fff 0 56%,#dfe2f5 58%);box-shadow:0 4px 0 rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font:700 1.3rem Fredoka,sans-serif;color:#5a4fcf;pointer-events:none}
+.pz{position:absolute;z-index:4;cursor:pointer;touch-action:manipulation}.pz svg{width:100%;height:100%;display:block;overflow:visible}
+.sl{cursor:pointer}.sl.no{animation:kno .45s}
+.have{position:absolute;z-index:3;transform:translateX(-50%);font:700 1.05rem Fredoka,sans-serif;color:#fff;white-space:nowrap;display:flex;align-items:center;gap:4px;pointer-events:none}
+/* meteor */
+.tank{position:absolute;z-index:3;display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(10,1fr);gap:2px;padding:4px;background:#e8f6ff;border-radius:10px;box-sizing:border-box;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.tank i{display:block;border-radius:2px;background:#3a3f8f}.tank i.tg{background:#6b72d6}.tank i.on{background:#ffb347}.tank i.bad{background:#ff5a5a}.tank.no{animation:kno .45s}
+.tlab{position:absolute;z-index:3;transform:translateX(-50%);font:700 1.1rem Fredoka,sans-serif;color:#fff;white-space:nowrap;display:flex;align-items:center;gap:4px;pointer-events:none}
+.gun{position:absolute;z-index:4;transform:translate(-50%,-50%) rotate(-45deg);font-size:2rem;pointer-events:none}
+.met{position:absolute;z-index:5;border-radius:46% 54% 50% 50%;background:radial-gradient(circle at 35% 30%,#b39b86,#6e5a4b 70%);box-shadow:inset -6px -8px 0 rgba(0,0,0,.25),0 0 14px rgba(255,140,60,.65);display:flex;align-items:center;justify-content:center;font:700 var(--f) Fredoka,sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.4);cursor:pointer;touch-action:manipulation}
+.laser{position:absolute;z-index:6;height:4px;margin-top:-2px;background:linear-gradient(90deg,#fff,#ff5ad1);transform-origin:0 50%;border-radius:2px;pointer-events:none;animation:lzr .35s forwards}@keyframes lzr{to{opacity:0}}
+.boomx{position:absolute;z-index:7;transform:translate(-50%,-50%);font-size:2.4rem;pointer-events:none;animation:ptag .8s forwards}
 .endbadge{width:170px;height:140px;margin:4px auto 0}.endbadge svg{width:100%;height:100%}
 .wrap .stage{height:max(380px,calc(100vh - 390px))}
 </style>
@@ -83,7 +96,9 @@
   //   blocks  bars of k/d fall onto a board d cells wide; move them so rows fill up: a full row is 1 whole and goes away.
   //           At the end n/d = wholes and a part (11/4 = 2 3/4). Too few wholes: once more, then the round is lost.
   //   frog    the frog hops a/d each time: set how many hops reach the fly (level 3 up), or tap where k hops land (level 4 up)
-  //   level 1 juice, blocks (fourths, eighths; blocks make whole numbers) · 2 + mixed numbers, thirds, sixths · 3 + frog, fifths,
+  //   pizza   give the alien slices (subtracting); a whole pizza is cut first (1 = d/d). From level 3 some say how much to leave.
+  //   meteor  shoot meteors (3/10, 25/100 ...) to fill a 10 × 10 fuel tank to the line exactly (tenths and hundredths)
+  //   levels 1-2 juice, blocks, pizza · 3 up all five. Level 1 (fourths, eighths; blocks make whole numbers) · 2 + mixed numbers, thirds, sixths · 3 + frog, fifths,
   //   tenths, twelfths · 4 frog lands · 5 everything, faster
   // Round 4 of a level is the golden round: harder, double coins. Each round won builds this level's part of the space station.
   var $=function(id){ return document.getElementById(id); };
@@ -93,8 +108,8 @@
     id:"fraction-station", store:"fractionStation.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["🚀 Fraction Space Station","🚀 分数太空站"], name:"Fraction Space Station", nameZh:"分数太空站", sub:["Adding Fractions, Mixed Numbers, Fraction × Whole","分数加减、带分数、分数乘整数"], lang:true, read:"button",
     score:["Games","局"], goal:6, need:5, pause:2600,
     colors:{bg:"#eef0ff",line:"#cfd3f5",accent:"#5a4fcf",stage:"linear-gradient(180deg,#1d2366,#3a3f8f)"},
-    how:['<div>🧃 Tap juice cups to fill the jug to exactly the fraction the alien wants. Too much spills!</div><div>🧱 Move the falling blocks so each row fills up: a full row is 1 whole.</div><div>🐸 The frog hops the same fraction each time. How many hops reach the fly?</div><div>🚀 Every round you win builds the space station!</div>',
-         '<div>🧃 点果汁杯倒进大杯，倒到外星人要的分数刚好满。倒多了会洒出来！</div><div>🧱 左右移动掉下来的方块，把一行拼满：一整行就是 1。</div><div>🐸 青蛙每次跳一样长。跳几次能吃到苍蝇？</div><div>🚀 每赢一局，太空站就多建一块！</div>'],
+    how:['<div>🧃 Tap juice cups to fill the jug to exactly the fraction the alien wants. Too much spills!</div><div>🧱 Move the falling blocks so each row fills up: a full row is 1 whole.</div><div>🍕 Put pizza slices on the plate, then give the alien exactly what it ordered. Tap a whole pizza to cut it.</div><div>🐸 The frog hops the same fraction each time. How many hops reach the fly?</div><div>☄️ Shoot meteors to fill the fuel tank exactly: 1/10 is a column, 1/100 a square.</div><div>🚀 Every round you win builds the space station!</div>',
+         '<div>🧃 点果汁杯倒进大杯，倒到外星人要的分数刚好满。倒多了会洒出来！</div><div>🧱 左右移动掉下来的方块，把一行拼满：一整行就是 1。</div><div>🍕 把披萨块放到盘子上，送给外星人刚好它要的那么多。整个的披萨点一下就切开。</div><div>🐸 青蛙每次跳一样长。跳几次能吃到苍蝇？</div><div>☄️ 打陨石，把油箱刚好加满：1/10 是一列，1/100 是一格。</div><div>🚀 每赢一局，太空站就多建一块！</div>'],
     welcome:["🚀 Welcome to the Fraction Space Station!","🚀 欢迎来到分数太空站！"], hello:["Let's build a space station!","一起建太空站吧！"],
     round:round, resize:function(){ if(Q&&!Q.anim) draw(); }
   });
@@ -114,7 +129,7 @@
   function spoken(h,lang){ return String(h)
     .replace(/<span class="mx" data-m="(\d+),(\d+),(\d+)">[\s\S]*?<\/i><\/span><\/span>/g,function(x,w,a,b){ return " "+w+(lang==="zh"?"又":" and ")+saidF(a,b,lang)+" "; })
     .replace(/<span class="fr" data-f="(\d+)\/(\d+)">[\s\S]*?<\/span>/g,function(x,a,b){ return " "+saidF(a,b,lang)+" "; })
-    .replace(/×/g,lang==="zh"?" 乘 ":" times ").replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim(); }
+    .replace(/×/g,lang==="zh"?" 乘 ":" times ").replace(/−/g,lang==="zh"?" 减 ":" minus ").replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim(); }
   function task(pr,wait){ if(Q&&Q.gold&&!Q.over) pr=['<span class="goldtag">⭐ Golden round · double coins!</span>'+pr[0],'<span class="goldtag">⭐ 金色挑战 · 金币翻倍！</span>'+pr[1]];
     K.task(pr,spoken(pr[0],"en"),spoken(pr[1],"zh"),wait); }
   function tell(pr){ K.say(pr); }
@@ -147,20 +162,22 @@
     if(Q.k==="juice") h+=drawJuice();
     if(Q.k==="blocks") h+=drawBlocks();
     if(Q.k==="frog") h+=drawFrog();
+    if(Q.k==="pizza") h+=drawPizza();
+    if(Q.k==="meteor") h+=drawMeteor();
     $("scene").innerHTML=h;
     if(Q.k==="blocks") placePiece();
   }
 
   // ---------- a round ----------
-  var KINDS={1:["juice","blocks"],2:["juice","blocks"]};
+  var KINDS={1:["juice","blocks","pizza"],2:["juice","blocks","pizza"]};
   function round(){
-    var L=K.L, tut=K.D.tut&&K.D.n===1, games=KINDS[L]||["juice","blocks","frog"];
+    var L=K.L, tut=K.D.tut&&K.D.n===1, games=KINDS[L]||["juice","blocks","pizza","frog","meteor"];
     var bag=[]; games.forEach(function(g){ if(g===last&&games.length>1) return; var w=1+Math.min(3,S.weak[g]||0); for(var i=0;i<w;i++) bag.push(g); });
     var g=tut?"juice":pick(bag); if(window.__stationOnly) g=window.__stationOnly;
     cancelAnimationFrame(raf);
     curL=L; last=g; Q={k:g,tries:0,gold:K.D.n===4&&!tut,easy:K.easy(),L:L,tut:tut};
     drawBadge(false);
-    if(g==="juice") startJuice(L,tut); else if(g==="blocks") startBlocks(L); else startFrog(L);
+    if(g==="juice") startJuice(L,tut); else if(g==="blocks") startBlocks(L); else if(g==="pizza") startPizza(L); else if(g==="meteor") startMeteor(L); else startFrog(L);
     drawBadge(false);
   }
   function miss(){ Q.tries++; S.weak[Q.k]=(S.weak[Q.k]||0)+1; K.save(); }
@@ -336,11 +353,177 @@
   function tapLand(x){ var fl=curFly(); if(Q.busyF||K.busy||Q.done) return; var tot=fl.R*fl.d, u=Math.round((x-G.lx0)/(G.lx1-G.lx0)*tot); u=Math.max(1,Math.min(tot,u));
     Q.pad=u; draw(); K.tone([520],.05); Q.busyF=true; K.later(function(){ hopGo(fl.k); },500); }
 
+  // ---------- pizza: give the alien slices (subtracting; a whole pizza has to be cut first) ----------
+  // Pizzas on the table: whole ones (not cut yet) and one with some slices. An alien orders a fraction of pizza: tap slices to
+  // put them on the plate, then give it. A whole pizza is cut when tapped (1 = d/d). From level 3 some aliens say how much to LEAVE on the
+  // table instead. Giving too much or too little: the helper says why and the slices come back. 2 aliens a round (3 golden).
+  function startPizza(L){
+    var ds=dens(L).filter(function(x){ return x<=10; }); if(Q.easy) ds=ds.filter(function(x){ return x<=6; }); if(!ds.length) ds=[4];
+    var d=pick(ds), pz=[], wh, part;
+    if(L===1){ wh=Math.random()<.5?1:0; part=wh?0:Math.ceil(d/2)+K.rnd(Math.max(1,d-Math.ceil(d/2))); if(part>=d) part=d-1; }
+    else if(L===2){ wh=1; part=1+K.rnd(d-1); }
+    else { wh=1+K.rnd(Q.easy?1:2); part=Math.random()<.3?0:1+K.rnd(d-1); }
+    if(Q.gold) wh=Math.min(3,wh+1);
+    for(var i=0;i<wh;i++) pz.push({cut:false,w:fill(d,d)});
+    if(part) pz.push({cut:true,w:fill(d,part)});
+    Q.orders=Q.gold?3:2; var tot=wh*d+part; while(tot<Q.orders*2+1&&pz.length<4){ pz.unshift({cut:false,w:fill(d,d)}); tot+=d; }
+    Q.d=d; Q.pz=pz; Q.oi=0; Q.got=[]; Q.bg="linear-gradient(180deg,#1d2366,#4a3a8f)";
+    newOrder();
+  }
+  function fill(d,n){ var a=[]; for(var i=0;i<d;i++) a.push(i<n); return a; }
+  function slicesLeft(){ var n=0; Q.pz.forEach(function(p){ p.w.forEach(function(x){ if(x) n++; }); }); return n; }
+  function newOrder(){
+    var A=slicesLeft(), d=Q.d, part=0; Q.pz.forEach(function(p){ if(p.cut){ var c=0; p.w.forEach(function(x){ if(x) c++; }); if(c<d) part+=c; } });
+    if(A<2) return good(Q.got.join(" · "),["Every alien is full!","外星人都吃饱啦！"]);
+    Q.mode=Q.L>=3&&Math.random()<.5?"leave":"give";
+    var b;
+    if(Q.mode==="give"){ var keep=Q.oi<Q.orders-1?2:1, hi=Math.max(1,Math.min(A-keep,2*d)); b=1+K.rnd(hi); if(part&&part<hi&&Math.random()<.6) b=part+1+K.rnd(Math.min(hi,part+d)-part); Q.need=b; Q.c=A-b; }
+    else { var lo=Q.oi<Q.orders-1?2:1, c=lo+K.rnd(Math.max(1,A-lo)); if(c>=A) c=A-1; Q.c=c; Q.need=A-c; }
+    Q.A0=A; Q.given=0; Q.taken=[]; Q.face=pick(["👽","👾","🤖","🐙"]); Q.yum=false; geom(); draw();
+    var whole=Q.pz.some(function(p){ return !p.cut&&p.w[0]; });
+    if(Q.mode==="give"){ task(["Give the alien "+M(Q.need,d)+" pizza.","给外星人 "+M(Q.need,d)+" 个披萨。"]); }
+    else task(["Leave exactly "+M(Q.c,d)+" pizza on the table. Give the rest to the alien!","桌上要刚好留下 "+M(Q.c,d)+" 个披萨，其余的都给外星人！"]);
+    tell(Q.oi?["Here comes another alien!","又来了一个外星人！"]:whole?["Tap slices to put them on the plate, then give it. Tap a whole pizza to cut it.","点披萨块放到盘子上，再点“送给外星人”。整个的披萨点一下就切开。"]:["Tap slices to put them on the plate, then give it.","点披萨块放到盘子上，再点“送给外星人”。"]);
+    pizzaBtns();
+  }
+  function drawPizza(){
+    var d=Q.d, top=G.top+4, area=H-top-8, n=Q.pz.length;
+    var meter='<div class="meter" style="left:'+(W/2-Q.orders*14)+'px;top:'+(G.top-6)+'px">'; for(var m=0;m<Q.orders;m++) meter+='<i class="'+(m<Q.oi?"on":"")+'"></i>'; meter+='</div>';
+    var fs=Math.min(60,area*.15), ay=top+area*.04, ax=W*(G.wide?.36:.3);
+    var h=meter+'<div class="alien" style="left:'+ax+'px;top:'+ay+'px"><span class="face'+(Q.yum?" yum":"")+'" style="font-size:'+fs+'px">'+(Q.yum?"😋":Q.face)+'</span><span class="ticket" style="--f:'+Math.min(26,fs*.42)+'px">'+(Q.mode==="give"?"🍕 "+M(Q.need,d):T("leave ","留 ")+M(Q.c,d))+'</span></div>';
+    // the alien's plate: how much has been given so far
+    var pr=Math.min(fs*1.2,W*.17); G.plate=[W*(G.wide?.6:.7),ay+pr*.6];
+    h+='<div class="plate" style="left:'+(G.plate[0]-pr/2)+'px;top:'+(ay+pr*.1)+'px;width:'+pr+'px;height:'+pr+'px"><span>'+(Q.given?F(Q.given,d):"0")+'</span></div>';
+    var py=top+area*.6, r=Math.min(W*.92/n/2*.88,area*.24,120), gap=(W-n*2*r)/(n+1);
+    Q.pz.forEach(function(p,pi){ var cx=gap+r+pi*(2*r+gap);
+      h+='<div class="pz" data-p="'+pi+'" style="left:'+(cx-r)+'px;top:'+(py-r)+'px;width:'+(2*r)+'px;height:'+(2*r)+'px">'+pizzaSvg(p,d,pi)+'</div>'; });
+    h+='<div class="have" style="left:'+(W/2)+'px;top:'+(py+r+8)+'px">'+T("On the table at first: ","桌上原来有 ")+M(Q.A0,d)+'</div>';
+    return h;
+  }
+  function pizzaSvg(p,d,pi){
+    var s='<svg viewBox="0 0 100 100">', R=46;
+    if(!p.cut){ s+='<circle cx="50" cy="50" r="'+R+'" fill="#f6c453" stroke="#c9772b" stroke-width="5"/>';
+      for(var i=0;i<d;i++){ var a=(i+.5)/d*2*Math.PI-Math.PI/2; s+='<circle cx="'+(50+Math.cos(a)*27)+'" cy="'+(50+Math.sin(a)*27)+'" r="6" fill="#d9483b"/>'; }
+      return s+'</svg>'; }
+    for(var j=0;j<d;j++){ var a0=j/d*2*Math.PI-Math.PI/2, a1=(j+1)/d*2*Math.PI-Math.PI/2, am=(a0+a1)/2,
+        path='M50 50 L'+(50+Math.cos(a0)*R).toFixed(2)+' '+(50+Math.sin(a0)*R).toFixed(2)+' A'+R+' '+R+' 0 0 1 '+(50+Math.cos(a1)*R).toFixed(2)+' '+(50+Math.sin(a1)*R).toFixed(2)+' Z';
+      if(p.w[j]) s+='<g class="sl" data-w="'+pi+','+j+'"><path d="'+path+'" fill="#f6c453" stroke="#c9772b" stroke-width="2.5"/><circle cx="'+(50+Math.cos(am)*28)+'" cy="'+(50+Math.sin(am)*28)+'" r="'+Math.min(7,60/d)+'" fill="#d9483b"/></g>';
+      else s+='<path d="'+path+'" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.3)" stroke-width="1.5"/>'; }
+    return s+'</svg>';
+  }
+  function cutPizza(pi){
+    var p=Q.pz[pi]; if(!p||p.cut||K.busy||Q.over||Q.anim) return; p.cut=true; K.tone([900,700,900],.04,"square"); draw();
+    var e=document.querySelector('.pz[data-p="'+pi+'"]'); if(e){ var sr=$("stage").getBoundingClientRect(), r=e.getBoundingClientRect(), z=W/sr.width;
+      $("scene").insertAdjacentHTML("beforeend",'<div class="tag" style="left:'+((r.left-sr.left+r.width/2)*z)+'px;top:'+((r.top-sr.top)*z)+'px">1 = '+F(Q.d,Q.d)+'</div>'); }
+    tell(["Cut! 1 whole pizza = "+f(Q.d,Q.d)+".","切好了！1 个披萨 = "+f(Q.d,Q.d)+"。"]);
+  }
+  function giveSlice(pi,j,el){
+    if(K.busy||Q.over||Q.anim) return; var p=Q.pz[pi]; if(!p||!p.w[j]) return;
+    var sr=$("stage").getBoundingClientRect(), z=W/sr.width, r=el.getBoundingClientRect(), b=document.createElement("div");
+    b.className="brick"; b.textContent="🍕"; b.style.left=((r.left-sr.left+r.width/2)*z-14)+"px"; b.style.top=((r.top-sr.top+r.height/2)*z-14)+"px"; $("stage").appendChild(b);
+    K.later(function(){ b.style.left=(G.plate[0]-14)+"px"; b.style.top=(G.plate[1]-14)+"px"; b.style.transform="scale(.7)"; },30);
+    K.later(function(){ b.remove(); },850);
+    p.w[j]=false; Q.taken.push([pi,j]); Q.given++; K.tone([520+Q.given*30],.05,"triangle"); draw();
+  }
+  function pizzaBtns(){
+    K.btns('<button type="button" data-z="back">↺ '+T("Take them back","拿回来")+'</button><button type="button" class="main" data-z="go">✓ '+T("Give it to the alien","送给外星人")+'</button>',2);
+    [].forEach.call(document.querySelectorAll("#btns [data-z]"),function(b){ b.onclick=function(){ if(Q.k!=="pizza") return; if(b.getAttribute("data-z")==="go") deliver(); else takeBack(); }; });
+  }
+  function takeBack(){ if(K.busy||Q.over||Q.anim||!Q.given) return; Q.taken.forEach(function(t){ Q.pz[t[0]].w[t[1]]=true; }); Q.taken=[]; Q.given=0; K.tone([500],.05); draw(); }
+  function deliver(){
+    if(K.busy||Q.over||Q.anim) return; var d=Q.d;
+    if(!Q.given) return tell(["Tap slices to put them on the plate first.","先点披萨块，把它们放到盘子上。"]);
+    if(Q.given!==Q.need){ miss(); K.tone([200,150],.14,"sawtooth"); Q.anim=true;
+      if(Q.mode==="give") var nd=Q.need%d?f(Q.need,d):f(Q.need,d)+" = "+(Q.need/d); tell(Q.given>Q.need?[f(Q.given,d)+" is more than "+nd+". Too much!",f(Q.given,d)+" 比 "+nd+" 多，太多啦！"]:[f(Q.given,d)+" is less than "+nd+". Not enough!",f(Q.given,d)+" 比 "+nd+" 少，不够！"]);
+      else { var left=Q.A0-Q.given; tell([f(Q.A0,d)+" − "+f(Q.given,d)+" = "+f(left,d)+" left: "+(left>Q.c?"more":"less")+" than "+f(Q.c,d)+".",f(Q.A0,d)+" − "+f(Q.given,d)+" = "+f(left,d)+"，桌上剩的比 "+f(Q.c,d)+(left>Q.c?" 多":" 少")+"。"]); }
+      var pl=document.querySelector(".plate"); if(pl){ pl.classList.remove("no"); void pl.offsetWidth; pl.classList.add("no"); }
+      K.later(function(){ Q.anim=false; takeBack(); },1500); return; }
+    Q.anim=true; Q.yum=true; Q.given=0; Q.taken=[]; draw(); K.tone([660,880,1100],.07);
+    var eq=M(Q.A0,d)+" − "+M(Q.need,d)+" = "+M(Q.c,d); Q.got.push(eq); show(eq);
+    tell(Q.mode==="give"?["Yum! "+f(Q.A0,d)+" − "+f(Q.need,d)+" = "+f(Q.c,d)+" left.","好吃！"+f(Q.A0,d)+" − "+f(Q.need,d)+" = "+f(Q.c,d)+"，还剩 "+f(Q.c,d)+"。"]:["Exactly "+f(Q.c,d)+" left on the table!","桌上刚好留下 "+f(Q.c,d)+"！"]);
+    K.later(function(){ Q.anim=false; Q.oi++; if(Q.oi>=Q.orders) return good(Q.got.join(" · "),["Every alien is full!","外星人都吃饱啦！"]); newOrder(); },2000);
+  }
+
+  // ---------- meteor: shoot meteors to fill the fuel tank (tenths and hundredths) ----------
+  // The tank is a 10 × 10 grid: 1/10 fills a column, 1/100 one square. Meteors fall with 3/10, 25/100 ... on them; tap one to
+  // shoot it and its fuel goes in. Fill the tank to the line exactly: too much and the fuel is let out again (the helper says why).
+  // Meteors that fall past just come back. 2 tanks a round (3 golden). There is always a way to fill it among the meteors coming.
+  function startMeteor(L){ Q.tanks=Q.gold?3:2; Q.ti=0; Q.got=[]; Q.bg="linear-gradient(180deg,#0f1440,#2a2f7a)"; newTank(); }
+  function mval(v){ return v[0]*(100/v[1]); }
+  function newTank(){
+    var tg; do { tg=Q.L>=4||Q.gold?11+K.rnd(88):15+K.rnd(76); } while(tg%10===0&&Math.random()<.7);
+    Q.tg=tg; Q.have=0; Q.shots=[]; Q.mt=[]; Q.anim=false; Q.flash=0;
+    var n=G.wide?5:4; geom(); for(var i=0;i<n;i++) Q.mt.push({x:i,y:-.08-i*.24,v:spawnV(i),id:i});
+    draw();
+    task(["Fill the tank to "+tgF()+". Shoot meteors!","把油箱加到 "+tgF()+"。打陨石！"]);
+    tell(Q.ti?["Next tank!","下一个油箱！"]:["Tap a meteor to shoot it. Its fuel goes in the tank.","点陨石把它打下来，燃料会进油箱。"]);
+    K.hideAll(); cancelAnimationFrame(raf); Q.ts=0; raf=requestAnimationFrame(tickM);
+  }
+  function tgF(){ return Q.tg%10===0?F(Q.tg/10,10):F(Q.tg,100); }
+  function spawnV(skip){
+    var g=Q.tg-Q.have, onScreen=Q.mt.filter(function(m){ return m.id!==skip; }), fits=onScreen.some(function(m){ return mval(m.v)<=g; }), v=null, tries=0;
+    while(!v&&tries++<30){
+      var c;
+      if(!fits||Math.random()<.55){ // a part of what is still missing
+        var t=Math.floor(g/10), opts=[];
+        if(t>0) opts.push([1+K.rnd(t),10]);
+        if(g%10) opts.push([g%10+10*K.rnd(t+1),100]);
+        if(g>=10&&g<100&&Q.have>0) opts.push([g,100]);
+        c=pick(opts.length?opts:[[g,100]]);
+      } else c=Math.random()<.5?[1+K.rnd(9),10]:[2+K.rnd(90),100];
+      if(c[0]<1) continue;
+      if(onScreen.some(function(m){ return m.v[0]===c[0]&&m.v[1]===c[1]; })) continue;
+      v=c; }
+    return v||[Math.max(1,g),100];
+  }
+  function speedM(){ return ([0,.06,.07,.08,.09,.1][Math.min(5,Q.L)]||.1)*(Q.easy?.8:1)*(Q.gold?1.15:1); }
+  function tickM(ts){ if(!Q||Q.k!=="meteor") return; var me=Q; raf=requestAnimationFrame(function(t){ if(Q===me) tickM(t); });
+    var dt=Q.ts?Math.min(.05,(ts-Q.ts)/1000):0; Q.ts=ts; if($("over")||document.hidden||K.busy||Q.over||Q.anim) return;
+    dt*=window.__stationSpeed||1; var redo=false;
+    Q.mt.forEach(function(m){ m.y+=dt*speedM(); if(m.y>1){ m.y=-.1-Math.random()*.15; m.v=spawnV(m.id); redo=true; } });
+    if(redo) draw(); else Q.mt.forEach(function(m){ var e=$("mt"+m.id); if(e){ e.style.top=(G.fy0+(G.fy1-G.fy0)*m.y-G.ms/2)+"px"; e.style.opacity=m.y<0?0:1; } }); }
+  function drawMeteor(){
+    var top=G.top+4, area=H-top-8, gs, gx, gy;
+    if(G.wide){ gs=Math.min(area-70,W*.3,300); gx=W*.07; gy=top+(area-gs)/2+6; G.fx0=gx+gs+40; G.fx1=W-20; G.fy0=top; G.fy1=H-20; G.gun=[gx+gs+14,gy+gs/2]; }
+    else { gs=Math.min(W*.5,area*.36); gx=(W-gs)/2; gy=H-gs-54; G.fx0=14; G.fx1=W-14; G.fy0=top; G.fy1=gy-30; G.gun=[W/2,gy-14]; }
+    var n=Q.mt.length, lw=(G.fx1-G.fx0)/n; G.ms=Math.min(lw*.86,96,(G.fy1-G.fy0)*.3);
+    var meter='<div class="meter" style="left:'+(W/2-Q.tanks*14)+'px;top:'+(G.top-6)+'px">'; for(var t=0;t<Q.tanks;t++) meter+='<i class="'+(t<Q.ti?"on":"")+'"></i>'; meter+='</div>';
+    var h=meter+'<div class="tank'+(Q.flash?" no":"")+'" style="left:'+gx+'px;top:'+gy+'px;width:'+gs+'px;height:'+gs+'px">';
+    for(var r=0;r<10;r++) for(var c=0;c<10;c++){ var idx=c*10+(9-r), cls=idx<Q.have?"on":idx<Q.tg?"tg":""; if(Q.flash&&idx>=Q.have&&idx<Q.flash) cls="bad"; h+='<i class="'+cls+'"></i>'; }
+    h+='</div>';
+    h+='<div class="tlab" style="left:'+(gx+gs/2)+'px;top:'+(gy+gs+4)+'px">⛽ '+F(Q.have,100)+' / '+tgF()+'</div>';
+    h+='<div class="gun" style="left:'+G.gun[0]+'px;top:'+G.gun[1]+'px">🚀</div>';
+    Q.mt.forEach(function(m){ var x=G.fx0+lw*(m.x+.5), y=G.fy0+(G.fy1-G.fy0)*m.y;
+      h+='<div class="met" id="mt'+m.id+'" data-mt="'+m.id+'" style="left:'+(x-G.ms/2)+'px;top:'+(y-G.ms/2)+'px;width:'+G.ms+'px;height:'+G.ms+'px;--f:'+(G.ms*(m.v[1]===100?.24:.28))+'px;opacity:'+(m.y<0?0:1)+'">'+F(m.v[0],m.v[1])+'</div>'; });
+    return h;
+  }
+  function shoot(id){
+    if(K.busy||Q.over||Q.anim) return; var m=null; Q.mt.forEach(function(x){ if(x.id===id) m=x; }); if(!m||m.y<0) return;
+    var e=$("mt"+id), sr=$("stage").getBoundingClientRect(), z=W/sr.width, r=e.getBoundingClientRect(), mx=(r.left-sr.left+r.width/2)*z, my=(r.top-sr.top+r.height/2)*z,
+      dx=mx-G.gun[0], dy=my-G.gun[1], len=Math.sqrt(dx*dx+dy*dy), v=m.v, val=mval(v), d=Q.tg;
+    $("scene").insertAdjacentHTML("beforeend",'<div class="laser" style="left:'+G.gun[0]+'px;top:'+G.gun[1]+'px;width:'+len+'px;transform:rotate('+Math.atan2(dy,dx)+'rad)"></div><div class="boomx" style="left:'+mx+'px;top:'+my+'px">💥</div>');
+    K.tone([1200,600],.05,"square");
+    m.y=-.15-Math.random()*.15; m.v=spawnV(m.id);
+    var said=v[1]===10?f(v[0],10)+" = "+f(val,100):f(v[0],100);
+    if(Q.have+val>Q.tg){ miss(); Q.anim=true; Q.flash=Math.min(100,Q.have+val); K.later(function(){ draw(); K.tone([200,150],.14,"sawtooth"); },150);
+      tell([said+". "+f(Q.have,100)+" + "+f(val,100)+" = "+f(Q.have+val,100)+": more than "+f(Q.tg,100)+". The fuel spills out!",said+"。"+f(Q.have,100)+" + "+f(val,100)+" = "+f(Q.have+val,100)+"，比 "+f(Q.tg,100)+" 多，燃料漏出去了！"]);
+      K.later(function(){ Q.flash=0; Q.anim=false; draw(); },1300); return; }
+    Q.have+=val; Q.shots.push(v); K.later(function(){ draw(); if(v[1]===10){ $("scene").insertAdjacentHTML("beforeend",'<div class="tag" style="left:'+G.gun[0]+'px;top:'+(G.gun[1]-30)+'px">'+F(v[0],10)+' = '+F(val,100)+'</div>'); } },150);
+    if(Q.have===Q.tg){ Q.anim=true; K.later(function(){ K.tone([660,880,1100],.07);
+      var a=Q.shots.map(function(s){ return F(s[0],s[1]); }).join(" + "), b=Q.shots.map(function(s){ return F(mval(s),100); }).join(" + "),
+        eq=Q.shots.length>3?a+" = "+F(Q.tg,100):a+(a!==b?" = "+b:"")+(Q.shots.length>1||a!==b?" = "+F(Q.tg,100):""); Q.got.push(eq); show(eq);
+      tell(["The tank is full: "+f(Q.tg,100)+"!","油箱刚好加到 "+f(Q.tg,100)+"！"]);
+      K.later(function(){ Q.ti++; if(Q.ti>=Q.tanks){ Q.anim=false; return good(Q.got[Q.got.length-1],["Every tank is full. Blast off!","油箱都加满了，出发！"]); } newTank(); },2000); },400); return; }
+    tell([said+". Now "+f(Q.have,100)+".",said+"。现在是 "+f(Q.have,100)+"。"]);
+  }
+
   // ---------- touch ----------
   function local(e){ var sr=$("stage").getBoundingClientRect(), z=W/sr.width; return [(e.clientX-sr.left)*z,(e.clientY-sr.top)*z]; }
   var sw=null;
   $("stage").addEventListener("pointerdown",function(e){
-    if(!Q||K.busy) return; var t=e.target, c=t.closest?t.closest(".cup,#lz,#board,#piece,.cell,.ghost"):null;
+    if(!Q||K.busy) return; var t=e.target, c=t.closest?t.closest("[data-w],.pz,.met,.cup,#lz,#board,#piece,.cell,.ghost"):null;
+    if(Q.k==="pizza"&&c){ if(c.hasAttribute("data-w")){ var wv=c.getAttribute("data-w").split(","); return giveSlice(+wv[0],+wv[1],t); } if(c.classList.contains("pz")) return cutPizza(+c.getAttribute("data-p")); }
+    if(Q.k==="meteor"&&c&&c.classList.contains("met")){ e.preventDefault(); return shoot(+c.getAttribute("data-mt")); }
     if(Q.k==="juice"&&c&&c.classList.contains("cup")) return pour(+c.getAttribute("data-c"),c);
     if(Q.k==="frog"&&c&&c.id==="lz") return tapLand(local(e)[0]);
     if(Q.k==="blocks"){ var p=local(e); if(G.bd&&p[0]>G.bd[0]-30&&p[0]<G.bd[0]+G.bd[2]+30&&p[1]>G.bd[1]-40){ e.preventDefault(); sw={x:p[0],y:p[1],t:Date.now()}; } }
