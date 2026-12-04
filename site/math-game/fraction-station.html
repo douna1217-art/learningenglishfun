@@ -53,6 +53,8 @@
 .wholes{position:absolute;z-index:4;display:flex;flex-direction:column;align-items:center;gap:2px;font:700 1rem Fredoka,sans-serif;color:#fff;pointer-events:none;text-align:center}
 .wholes .big{font-size:2rem;line-height:1}
 .nextp{position:absolute;z-index:4;border-radius:6px;box-shadow:0 0 0 2px #fff}
+.shelf{position:absolute;z-index:4;display:flex;gap:1px;padding:2px;background:#fff;border-radius:5px;animation:pop .4s;pointer-events:none}.shelf i{flex:1;border-radius:2px}.shelf b{position:absolute;left:-16px;top:50%;transform:translateY(-50%);font:700 .9rem Fredoka,sans-serif;color:#ffd84a}
+.resb{position:absolute;z-index:3;background:rgba(10,14,50,.85);border-radius:8px}.rlab{position:absolute;z-index:5;transform:translate(-50%,-50%);font:700 1.5rem Fredoka,sans-serif;color:#fff;background:#3a3f8f;border:3px solid #ffd84a;border-radius:12px;padding:1px 10px;pointer-events:none}
 .btns .mv{font-size:1.8rem;padding:6px 0}
 /* frog */
 .nl{position:absolute;z-index:2;height:8px;border-radius:4px;background:#e8f6ff}
@@ -226,7 +228,7 @@
     [].forEach.call(document.querySelectorAll("#btns [data-b]"),function(b){ b.onclick=function(){ var k=b.getAttribute("data-b"); if(k==="l") moveP(-1); else if(k==="r") moveP(1); else dropP(); }; });
     Q.ts=0; raf=requestAnimationFrame(tick);
   }
-  function resetBlocks(){ Q.grid=[]; for(var i=0;i<ROWS;i++) Q.grid.push([]); Q.made=0; Q.qi=0; Q.cur=null; Q.over=false; newPiece(); }
+  function resetBlocks(){ Q.rows=[]; Q.result=false; Q.grid=[]; for(var i=0;i<ROWS;i++) Q.grid.push([]); Q.made=0; Q.qi=0; Q.cur=null; Q.over=false; newPiece(); }
   function newPiece(){ if(Q.qi>=Q.pieces.length){ Q.cur=null; return endBlocks(); } var k=Q.pieces[Q.qi++]; Q.cur={k:k,x:Math.floor((Q.d-k)/2),y:ROWS-.6,c:COLS[(Q.qi*2+k)%COLS.length]}; }
   function colH(c){ for(var r=ROWS-1;r>=0;r--) if(Q.grid[r][c]) return r+1; return 0; }
   function landRow(p){ var m=0; for(var c=p.x;c<p.x+p.k;c++) m=Math.max(m,colH(c)); return m; }
@@ -242,13 +244,13 @@
   function lock(r){ var p=Q.cur; Q.fast=false; if(r>=ROWS){ Q.cur=null; return endBlocks(true); }
     for(var c=p.x;c<p.x+p.k;c++) Q.grid[r][c]=p.c; K.tone([330],.05,"triangle");
     var full=true; for(c=0;c<Q.d;c++) if(!Q.grid[r][c]) full=false;
-    if(full){ Q.made++; Q.anim=true; Q.cur=null; draw(); var b=G.bd; $("scene").insertAdjacentHTML("beforeend",'<div class="row1" style="left:'+b[0]+'px;top:'+(b[1]+b[3]-(r+1)*b[4])+'px;width:'+(b[4]*Q.d)+'px;height:'+b[4]+'px">= 1</div>');
+    if(full){ Q.made++; Q.rows.push(Q.grid[r].slice(0,Q.d)); Q.anim=true; Q.cur=null; draw(); var b=G.bd; $("scene").insertAdjacentHTML("beforeend",'<div class="row1" style="left:'+b[0]+'px;top:'+(b[1]+b[3]-(r+1)*b[4])+'px;width:'+(b[4]*Q.d)+'px;height:'+b[4]+'px">= 1</div>');
       K.tone([660,880,1100],.07);
       K.later(function(){ Q.grid.splice(r,1); Q.grid.push([]); Q.anim=false; newPiece(); draw(); },650); return; }
     newPiece(); draw(); }
   function endBlocks(top){
     var left=0; Q.grid.forEach(function(row){ for(var c=0;c<Q.d;c++) if(row[c]) left++; });
-    if(!top&&Q.made===Q.wh){ Q.over=true; draw(); return good(F(Q.n,Q.d)+" = "+M(Q.n,Q.d),Q.r?[Q.wh+" whole"+(Q.wh>1?"s":"")+" and "+f(Q.r,Q.d)+".",Q.wh+" 个整块，还有 "+f(Q.r,Q.d)+"。"]:[Q.wh+" whole"+(Q.wh>1?"s":"")+"!",Q.wh+" 个整块！"]); }
+    if(!top&&Q.made===Q.wh){ Q.over=true; Q.result=true; draw(); var pr=Q.r?[Q.wh+" whole"+(Q.wh>1?"s":"")+" and "+f(Q.r,Q.d)+".",Q.wh+" 个整块，还有 "+f(Q.r,Q.d)+"。"]:[Q.wh+" whole"+(Q.wh>1?"s":"")+"!",Q.wh+" 个整块！"]; tell(pr); return good(F(Q.n,Q.d)+" = "+M(Q.n,Q.d),pr); }
     miss(); Q.over=true; draw(); K.tone([200,150],.14,"sawtooth");
     var say=top?["The blocks reached the top!","方块堆到顶啦！"]:["Only "+Q.made+" whole"+(Q.made===1?"":"s")+": some rows have gaps. "+f(Q.n,Q.d)+" can make "+Q.wh+".","只拼成 "+Q.made+" 个整块：有的行有空格。"+f(Q.n,Q.d)+" 能拼成 "+Q.wh+" 个。"];
     if(Q.tries<2){ tell([say[0]+" Try again!",say[1]+"再来一次！"]); K.later(function(){ Q.over=false; resetBlocks(); draw(); },2200); return; }
@@ -258,11 +260,20 @@
     var top=G.top+6, area=H-top-10, side=G.wide?Math.min(130,W*.16):74, cs=Math.min((W-24-side*(G.wide?2:1))/Q.d,(area-6)/ROWS,G.wide?90:80), bw=cs*Q.d, bh=cs*ROWS, bx=G.wide?(W-bw)/2:(W-side-bw)/2, by=top+(area-bh)/2;
     G.bd=[bx,by,bw,bh,cs];
     var h='<div class="board" id="board" style="left:'+(bx-4)+'px;top:'+(by-4)+'px;width:'+(bw+8)+'px;height:'+(bh+8)+'px"></div>';
-    for(var r=0;r<ROWS;r++) for(var c=0;c<Q.d;c++){ var col=Q.grid[r][c]; if(col) h+='<div class="cell" style="left:'+(bx+c*cs+2)+'px;top:'+(by+bh-(r+1)*cs+2)+'px;width:'+(cs-4)+'px;height:'+(cs-4)+'px;background:'+col[0]+'"></div>'; }
-    // how many wholes so far, and the next block
-    var wx=G.wide?bx-side/2-10:bx+bw+side/2+4, wy=by+20;
+    for(var r=0;r<ROWS&&!Q.result;r++) for(var c=0;c<Q.d;c++){ var col=Q.grid[r][c]; if(col) h+='<div class="cell" style="left:'+(bx+c*cs+2)+'px;top:'+(by+bh-(r+1)*cs+2)+'px;width:'+(cs-4)+'px;height:'+(cs-4)+'px;background:'+col[0]+'"></div>'; }
+    // the next block, then the wholes made so far: each full row is kept as a small bar on the shelf
+    var wx=G.wide?bx-side/2-10:bx+bw+side/2+4, nx=G.wide?bx+bw+side/2+10:wx, mw=G.wide?Math.min(side-10,120):side-12, mh=G.wide?20:13;
+    var nk=Q.pieces[Q.qi]; if(nk&&!Q.result) h+='<div class="wholes" style="left:'+(nx-40)+'px;top:'+(by+(G.wide?20:0))+'px;width:80px"><span>'+T("next","下一个")+'</span><span class="nextp" style="position:static;display:block;width:'+Math.round(64*nk/Q.d)+'px;height:16px;background:#ffb347;margin:8px auto 0"></span></div>';
+    var wy=by+(G.wide?20:84);
     h+='<div class="wholes" style="left:'+(wx-40)+'px;top:'+wy+'px;width:80px"><span>'+T("wholes","整块")+'</span><span class="big">'+Q.made+'</span></div>';
-    var nk=Q.pieces[Q.qi]; if(nk) h+='<div class="wholes" style="left:'+((G.wide?bx+bw+side/2+10:wx)-40)+'px;top:'+(G.wide?by+20:by+110)+'px;width:80px"><span>'+T("next","下一个")+'</span><span class="nextp" style="position:static;display:block;width:'+Math.round(64*nk/Q.d)+'px;height:16px;background:#ffb347;margin:8px auto 0"></span></div>';
+    if(!Q.result) Q.rows.forEach(function(row,i){ h+='<div class="shelf" style="left:'+(wx-mw/2)+'px;top:'+(wy+64+i*(mh+8))+'px;width:'+mw+'px;height:'+mh+'px">'; row.forEach(function(col){ h+='<i style="background:'+(col?col[0]:"#fff")+'"></i>'; }); h+='<b>1</b></div>'; });
+    if(Q.result){ // everything together: the wholes and the part left over
+      var nr=Q.wh+(Q.r?1:0), rh=Math.min(cs,(bh-20)/nr-8), ry=by+(bh-nr*(rh+8)+8)/2, left=[]; Q.grid.forEach(function(row){ for(var c=0;c<Q.d;c++) if(row[c]) left.push(row[c]); });
+      h+='<div class="resb" style="left:'+bx+'px;top:'+by+'px;width:'+bw+'px;height:'+bh+'px"></div>';
+      var all=Q.rows.concat(Q.r?[left]:[]);
+      all.forEach(function(row,i){ var y=ry+i*(rh+8); for(var c=0;c<Q.d;c++){ var col=row[c]; h+='<div class="cell" style="left:'+(bx+c*cs+2)+'px;top:'+y+'px;width:'+(cs-4)+'px;height:'+rh+'px;background:'+(col?col[0]:"rgba(255,255,255,.12)")+(col?"":";box-shadow:none")+'"></div>'; }
+        h+='<div class="rlab" style="left:'+(bx+bw/2)+'px;top:'+(y+rh/2)+'px;font-size:'+Math.min(24,rh*.36)+'px">'+(i<Q.rows.length?"1":F(Q.r,Q.d))+'</div>'; });
+      return h; }
     h+='<div class="ghost" id="ghost"></div><div class="piece" id="piece"></div>';
     return h;
   }
