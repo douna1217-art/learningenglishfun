@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Angle Harbor</title>
+<meta name="theme-color" content="#2b8fd6">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Angle Harbor: a different game each round. Turn the lighthouse beam on the protractor to 130° to find the ship in the fog (read the ring that starts at 0 on your side), sort the fish by the angle of their open mouths (acute, right, obtuse, straight), fill the fan with 30°, 45° and 60° pieces to make exactly 150° or find the missing angle on a straight line, and steer the boat: turn right 270°, then sail 2. Each round won builds the harbor. Grade 4 angles and angle measurement. 角度港湾：量角、角的分类、角的加减和转角。">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.badge{position:absolute;right:6px;top:6px;z-index:7;width:84px;height:64px;background:rgba(255,255,255,.85);border-radius:14px;padding:3px;box-shadow:0 3px 0 rgba(0,0,0,.1);pointer-events:none}
+.badge svg{width:100%;height:100%;display:block}
+.badge.grow{animation:cgrow .7s}@keyframes cgrow{40%{transform:scale(1.25)}}
+.brick{position:absolute;z-index:9;font-size:1.6rem;pointer-events:none;transition:left .8s ease-in,top .8s ease-in,transform .8s ease-in}
+.goldf{z-index:1;border-radius:22px;box-shadow:inset 0 0 0 6px #f5b301,inset 0 0 22px 8px rgba(255,216,74,.7);animation:gpulse 1.6s infinite alternate}
+@keyframes gpulse{to{box-shadow:inset 0 0 0 6px #ffd84a,inset 0 0 30px 12px rgba(255,216,74,.9)}}
+.goldtag{display:block;font:700 .95rem Fredoka,sans-serif;color:#a06a00;margin-bottom:2px}
+.eqbig{font-family:Fredoka,sans-serif;font-size:1.55rem;color:#2f9e5b}
+@keyframes kno{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.1)}}
+.meter{position:absolute;z-index:3;display:flex;gap:6px}.meter i{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 3px #fff;display:block}.meter i.on{background:#ffd84a;box-shadow:inset 0 0 0 3px #e0a800}
+.svg{position:absolute;left:0;top:0;z-index:2;overflow:visible}
+.svg text{font-family:Fredoka,sans-serif;font-weight:700}
+.lbl{position:absolute;z-index:5;transform:translate(-50%,-50%);background:#fff;border-radius:12px;padding:2px 10px;font:700 var(--f,1.1rem) Fredoka,sans-serif;color:#1f5f8f;box-shadow:0 3px 0 rgba(0,0,0,.15);white-space:nowrap;pointer-events:none}
+.lbl.ok{background:#3f9b4b;color:#fff}.lbl.no{background:#e85d3d;color:#fff}
+.icon{position:absolute;z-index:4;transform:translate(-50%,-50%);line-height:1;pointer-events:none}
+.icon.pop{animation:pop .4s}
+.fish{position:absolute;z-index:4;pointer-events:none}
+.fish.no{animation:kno .45s}
+.net{background:#fff}
+.btns .pd{font-family:Fredoka,sans-serif;font-size:1.4rem;padding:7px 0}
+.btns .mv{font-size:1.5rem;padding:6px 0}
+.btns .cat small{display:block;font-size:.75rem;font-weight:700;color:#5b6b80}
+.cell{position:absolute;z-index:1;border-radius:4px;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+.boat{position:absolute;z-index:5;transition:left .45s ease-in-out,top .45s ease-in-out,transform .35s ease-in-out;pointer-events:none}
+.turned{position:absolute;z-index:5;transform:translateX(-50%);background:rgba(255,255,255,.9);border-radius:12px;padding:2px 12px;font:700 1.1rem Fredoka,sans-serif;color:#1f5f8f;white-space:nowrap;pointer-events:none}
+.endbadge{width:170px;height:130px;margin:4px auto 0}.endbadge svg{width:100%;height:100%}
+.wrap .stage{height:max(380px,calc(100vh - 390px))}
+</style>
+</head><body>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261209a"></script><script src="g1kit.js?v=20261203c"></script>
+<script>
+(function(){
+  "use strict";
+  // Angle Harbor (Grade 4, Unit 7: angles and angle measurement).
+  // 6 rounds a level, 5 right opens the next. A different game each round, never the same twice in a row; the kinds missed more often
+  // come up more often. No hints before an answer; after a wrong one the helper says why.
+  //   beam   the ship is in the fog at 130°: turn the lighthouse beam on the protractor (drag, or ◀ ▶) and shine. From level 3 the beam
+  //          can start on the left, so the other ring of numbers is read; to 5°.
+  //   fish   fish swim past with their mouths open; tap acute, right or obtuse (straight from level 3) before each one swims away.
+  //   fan    fill the fan's 150° with 30°, 45°, 60° ... pieces, then close it. From level 3 some ask for the missing angle:
+  //          a straight angle is 180°, one part is 65°, the other? (typed)
+  //   boat   (level 3 up) turn right 270° then sail 2: tap the turns, then Sail. 45° turns and quarter, half, three-quarter turns from level 4.
+  // Round 4 of a level is the golden round: harder, double coins. Each round won builds this level's part of the harbor.
+  var $=function(id){ return document.getElementById(id); };
+  var Q=null, W=0, H=0, G={}, last="", raf=0, curL=0;
+  var K=G1Kit({
+    id:"angle-harbor", store:"angleHarbor.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["⛵ Angle Harbor","⛵ 角度港湾"], name:"Angle Harbor", nameZh:"角度港湾", sub:["Angles & Measuring Angles","角和量角"], lang:true, read:"button",
+    score:["Games","局"], goal:6, need:5, pause:2600,
+    colors:{bg:"#eef7fd",line:"#bcdcf2",accent:"#2b8fd6",stage:"linear-gradient(180deg,#cdeafc,#e9f6ff)"},
+    how:['<div>🔦 Turn the lighthouse beam to the angle on the protractor, then shine to find the ship.</div><div>🐟 Is the fish\'s mouth an acute, right, obtuse or straight angle? Tap before it swims away.</div><div>🪭 Fill the fan with pieces to make the angle exactly, or find the missing angle.</div><div>🧭 Turn the boat as many degrees as it says, then sail to the island.</div><div>⛵ Every round you win builds the harbor!</div>',
+         '<div>🔦 在量角器上把灯塔的光转到那个角度，再照亮，找到船。</div><div>🐟 鱼的嘴是锐角、直角、钝角还是平角？在鱼游走前点。</div><div>🪭 用扇片把扇子正好填满，或者算出缺的角。</div><div>🧭 按说的度数让小船转弯，再开到小岛。</div><div>⛵ 每赢一局，港湾就多建一点！</div>'],
+    welcome:["⛵ Welcome to Angle Harbor!","⛵ 欢迎来到角度港湾！"], hello:["Let's build a harbor!","一起建港湾吧！"],
+    round:round, resize:function(){ if(Q&&!Q.anim) draw(); }
+  });
+  var S=K.S; if(!S.weak) S.weak={};
+  function zh(){ return K.lang()==="zh"; }
+  function T(en,cn){ return zh()?cn:en; }
+  function pick(a){ return a[K.rnd(a.length)]; }
+  function rint(a,b){ return a+K.rnd(b-a+1); }
+  function spoken(h){ return String(h).replace(/(\d)°/g,"$1 degrees").replace(/−/g," minus ").replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim(); }
+  function spokenZh(h){ return String(h).replace(/(\d+)°/g,"$1 度").replace(/−/g," 减 ").replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim(); }
+  function task(pr,wait){ if(Q&&Q.gold&&!Q.over) pr=['<span class="goldtag">⭐ Golden round · double coins!</span>'+pr[0],'<span class="goldtag">⭐ 金色挑战 · 金币翻倍！</span>'+pr[1]];
+    K.task(pr,spoken(pr[0]),spokenZh(pr[1]),wait); }
+  function tell(pr){ K.say(pr); }
+  function rad(d){ return d*Math.PI/180; }
+  function P(cx,cy,r,d){ return [cx+r*Math.cos(rad(d)),cy-r*Math.sin(rad(d))]; }   // a point at angle d (counterclockwise from the right)
+  function f1(n){ return Math.round(n*10)/10; }
+  function sector(cx,cy,r,a,b){ var p=P(cx,cy,r,a), q=P(cx,cy,r,b), big=(b-a)>180?1:0; if(b-a>=359.9){ return 'M'+f1(cx-r)+' '+f1(cy)+'A'+r+' '+r+' 0 1 0 '+f1(cx+r)+' '+f1(cy)+'A'+r+' '+r+' 0 1 0 '+f1(cx-r)+' '+f1(cy)+'Z'; }
+    return 'M'+f1(cx)+' '+f1(cy)+'L'+f1(p[0])+' '+f1(p[1])+'A'+r+' '+r+' 0 '+big+' 0 '+f1(q[0])+' '+f1(q[1])+'Z'; }
+  function catName(a,lg){ var i=a<90?0:a===90?1:a<180?2:3; return [["acute","right","obtuse","straight"],["锐角","直角","钝角","平角"]][lg][i]; }
+  function catOf(a){ return a<90?0:a===90?1:a<180?2:3; }
+
+  // ---------- the harbor: level p builds part p ----------
+  var HARB=["⚓","🗼","⛵","🏝️","🐬"];
+  function harbSvg(prog){
+    var s='<svg viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="60" width="100" height="10" rx="3" fill="#7cc4ef"/>';
+    var pos=[[16,58],[50,58],[84,58],[33,32],[67,32]];
+    for(var p=1;p<=5;p++){ var o=prog[p]||0; if(o<=0) continue; var fs=10+16*o; s+='<text x="'+pos[p-1][0]+'" y="'+pos[p-1][1]+'" font-size="'+fs.toFixed(1)+'" text-anchor="middle">'+HARB[p-1]+'</text>'; }
+    return s+'</svg>';
+  }
+  function progress(){ var L=curL||K.L, o={}; for(var p=1;p<=5;p++) o[p]=p<Math.max(S.day,L)?1:0; if(curL&&curL<=5&&curL>=S.day&&K.D) o[curL]=Math.min(1,K.D.ok/5); return o; }
+  function drawBadge(grow){ var c=$("harb"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="harb"></div>'); c=$("harb"); } c.innerHTML=harbSvg(progress()); if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
+
+  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.wide=W/H>1.15; G.top=Math.max(80,H*.17); }
+  function draw(){
+    geom(); var h='<div class="bg" style="background:'+Q.bg+'"></div>';
+    if(Q.gold) h+='<div class="bg goldf"></div>';
+    if(Q.k==="beam") h+=drawBeam();
+    if(Q.k==="fish") h+=drawFish();
+    if(Q.k==="fan") h+=drawFan();
+    if(Q.k==="boat") h+=drawBoat();
+    $("scene").innerHTML=h;
+    if(Q.k==="fish") placeFish();
+  }
+  function meter(n,done){ var h='<div class="meter" style="left:'+(W/2-n*14)+'px;top:'+(G.top-6)+'px">'; for(var i=0;i<n;i++) h+='<i class="'+(i<done?"on":"")+'"></i>'; return h+'</div>'; }
+
+  // ---------- a round ----------
+  var KINDS={1:["beam","fish","fan"],2:["beam","fish","fan"]};
+  function round(){
+    var L=K.L, tut=K.D.tut&&K.D.n===1, games=KINDS[L]||["beam","fish","fan","boat"];
+    var bag=[]; games.forEach(function(g){ if(g===last&&games.length>1) return; var w=1+Math.min(3,S.weak[g]||0); for(var i=0;i<w;i++) bag.push(g); });
+    var g=tut?"beam":pick(bag); if(window.__harborOnly) g=window.__harborOnly;
+    cancelAnimationFrame(raf); drag=false;
+    curL=L; last=g; Q={k:g,tries:0,gold:K.D.n===4&&!tut,easy:K.easy(),L:L,tut:tut};
+    drawBadge(false);
+    if(g==="beam") startBeam(L,tut); else if(g==="fish") startFish(L); else if(g==="fan") startFan(L); else startBoat(L);
+    drawBadge(false);
+  }
+  function miss(){ Q.tries++; S.weak[Q.k]=(S.weak[Q.k]||0)+1; K.save(); }
+  function bad(){ K.tone([200,150],.14,"sawtooth"); }
+  function yay(){ K.tone([660,880,1100],.07); }
+  function holdBtn(el,fn){ if(!el) return;
+    el.addEventListener("pointerdown",function(e){ e.preventDefault(); try{ el.setPointerCapture(e.pointerId); }catch(x){} fn(true); });
+    ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){ el.addEventListener(ev,function(){ fn(false); }); }); }
+  function busyQ(k){ return !Q||Q.k!==k||Q.anim||Q.over||K.busy; }
+  function nextOr(i,n,fin,again,ms){ K.later(function(){ Q.anim=false; if(i>=n) return fin(); again(); },ms||2000); }
+  function joinGot(){ return Q.got.map(function(x){ return x[zh()?1:0]; }).join(" · "); }
+
+  // ---------- beam: turn the lighthouse beam on the protractor ----------
+  // The protractor has two rings of numbers: one starts at 0 on the right, the other at 0 on the left. The beam starts on the 0 side
+  // (the right one at levels 1-2; either from level 3), so the ring read is the one that starts there.
+  function startBeam(L,tut){ Q.n=Q.gold?3:2; Q.bi=0; Q.got=[]; Q.bg="linear-gradient(180deg,#203a63,#3e6a9a)"; newBeam(tut); }
+  function newBeam(tut){
+    var L=Q.L, st=L<=2?10:5; Q.side=L>=3&&!tut&&Math.random()<.5?"L":"R";
+    do{ Q.t=rint(1,Math.floor(175/st))*st; }while(Q.t===90&&Math.random()<.7);
+    if(Q.gold) Q.t=Math.max(st*3,Q.t);
+    Q.th=Q.side==="R"?0:180; Q.lit=false; Q.anim=false; Q.wrongAt=null; geom(); draw();
+    var sd=Q.side==="R"?["right","右"]:["left","左"];
+    task(["The ship is at "+Q.t+"° in the fog. The beam starts at 0° on the "+sd[0]+". Turn it and shine!","船在雾里的 "+Q.t+"°。光从"+sd[1]+"边的 0° 出发。转好了就照亮！"]);
+    tell(tut?["Drag the beam, or use ◀ ▶. Then tap Shine.","拖动光束，或者点 ◀ ▶。好了点“照亮”。"]:Q.bi?["Next ship!","下一艘船！"]:["Turn the beam, then Shine.","转动光束，再点“照亮”。"]);
+    K.btns('<button type="button" class="mv" data-g="1" aria-label="'+T("Turn left","向左转")+'">◀</button><button type="button" class="main" data-g="go">🔦 '+T("Shine","照亮")+'</button><button type="button" class="mv" data-g="-1" aria-label="'+T("Turn right","向右转")+'">▶</button>',3);
+    holdBtn($("btns").querySelector('[data-g="1"]'),function(on){ turnB(on?1:0); });
+    holdBtn($("btns").querySelector('[data-g="-1"]'),function(on){ turnB(on?-1:0); });
+    $("btns").querySelector('[data-g="go"]').onclick=shine;
+    cancelAnimationFrame(raf); Q.ts=0; Q.dir=0; raf=requestAnimationFrame(tickBeam);
+  }
+  function setTh(v){ v=Math.max(0,Math.min(180,Math.round(v))); if(v!==Q.th){ Q.th=v; Q.wrongAt=null; draw(); } }
+  function turnB(d){ if(busyQ("beam")){ if(Q) Q.dir=0; return; } if(d){ Q.dir=d; Q.held=0; Q.fr=0; setTh(Q.th+d); K.tone([520],.02); } else Q.dir=0; }
+  function tickBeam(ts){ if(!Q||Q.k!=="beam") return; var me=Q; raf=requestAnimationFrame(function(t){ if(Q===me) tickBeam(t); });
+    var dt=Q.ts?Math.min(.05,(ts-Q.ts)/1000):0; Q.ts=ts; if($("over")||document.hidden||K.busy||Q.over||Q.anim||!Q.dir) return;
+    Q.held+=dt; if(Q.held<.3) return; Q.fr+=dt*Math.min(40,6+(Q.held-.3)*30)*(window.__harborSpeed||1); var s=Math.floor(Q.fr); if(s){ Q.fr-=s; setTh(Q.th+Q.dir*s); } }
+  function beamGeo(){ var top=G.top+30, cy=H-34, R=Math.max(110,Math.min(W/2-18,cy-top-10,360)); return {cx:W/2,cy:cy,R:R}; }
+  function drawBeam(){
+    var g=beamGeo(), cx=g.cx, cy=g.cy, R=g.R, h=meter(Q.n,Q.bi), fs=Math.max(10,Math.min(16,R*.07)), s='';
+    G.bm=g;
+    s+='<path d="'+sector(cx,cy,R,0,180)+'" fill="rgba(255,255,255,.88)" stroke="#2b6c9e" stroke-width="3"/>';
+    s+='<path d="'+sector(cx,cy,R*.6,0,180)+'" fill="rgba(43,143,214,.08)" stroke="#2b6c9e" stroke-width="1.5"/>';
+    for(var d=0;d<=180;d++){ var len=d%10===0?R*.11:d%5===0?R*.07:R*.035; if(R<150&&d%5&&d%10) continue; var a=P(cx,cy,R,d), b=P(cx,cy,R-len,d); s+='<line x1="'+f1(a[0])+'" y1="'+f1(a[1])+'" x2="'+f1(b[0])+'" y2="'+f1(b[1])+'" stroke="#1d3d5c" stroke-width="'+(d%10===0?2:1)+'"/>'; }
+    for(d=0;d<=180;d+=10){ var o=P(cx,cy,R*.83,d), i2=P(cx,cy,R*.7,d), up=(d===0||d===180)?fs*.75:0; o[1]-=up; i2[1]-=up;
+      s+='<text x="'+f1(o[0])+'" y="'+f1(o[1]+fs*.35)+'" font-size="'+fs+'" text-anchor="middle" fill="#1d3d5c">'+(180-d)+'</text>';
+      s+='<text x="'+f1(i2[0])+'" y="'+f1(i2[1]+fs*.35)+'" font-size="'+(fs*.92)+'" text-anchor="middle" fill="#b0452c">'+d+'</text>'; }
+    // the 0 side and the beam
+    var base=Q.side==="R"?0:180, a0=Math.min(base,Q.th), a1=Math.max(base,Q.th);
+    if(a1>a0) s+='<path d="'+sector(cx,cy,R*.28,a0,a1)+'" fill="rgba(255,216,74,.65)" stroke="#e0a800" stroke-width="2"/>';
+    var e0=P(cx,cy,R*1.06,base); s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+f1(e0[0])+'" y2="'+f1(e0[1])+'" stroke="#1d3d5c" stroke-width="4" stroke-linecap="round"/>';
+    var bA=P(cx,cy,R*1.25,Q.th-4), bB=P(cx,cy,R*1.25,Q.th+4);
+    s+='<path d="M'+cx+' '+cy+'L'+f1(bA[0])+' '+f1(bA[1])+'L'+f1(bB[0])+' '+f1(bB[1])+'Z" fill="rgba(255,236,140,.45)"/>';
+    var e1=P(cx,cy,R*1.18,Q.th); s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+f1(e1[0])+'" y2="'+f1(e1[1])+'" stroke="#ffb400" stroke-width="5" stroke-linecap="round"/>';
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="6" fill="#1d3d5c"/>';
+    h+='<svg class="svg" width="'+W+'" height="'+H+'">'+s+'</svg>';
+    h+='<span class="icon" style="left:'+cx+'px;top:'+(cy+16)+'px;font-size:30px">🗼</span>';
+    if(Q.lit){ var sp=P(cx,cy,R*1.12+16,Q.want); h+='<span class="icon pop" style="left:'+f1(Math.max(22,Math.min(W-22,sp[0])))+'px;top:'+f1(Math.max(G.top+10,sp[1]))+'px;font-size:34px">🚢</span>'; }
+    if(Q.wrongAt!=null){ var wp=P(cx,cy,R*.45,Q.wrongAt); h+='<span class="lbl no" style="left:'+f1(wp[0])+'px;top:'+f1(wp[1])+'px">'+(Q.side==="R"?Q.wrongAt:180-Q.wrongAt)+'°</span>'; }
+    if(Q.lit){ var lp=P(cx,cy,R*.45,Q.th); h+='<span class="lbl ok" style="left:'+f1(lp[0])+'px;top:'+f1(lp[1])+'px">'+Q.t+'°</span>'; }
+    return h;
+  }
+  function shine(){
+    if(busyQ("beam")) return; var rd=Q.side==="R"?Q.th:180-Q.th, other=180-rd; Q.want=Q.side==="R"?Q.t:180-Q.t;
+    if(rd===Q.t){ Q.anim=true; Q.lit=true; draw(); yay(); Q.got.push([Q.t+"°",Q.t+"°"]); tell(["Found it! The ship is at "+Q.t+"°.","找到了！船在 "+Q.t+"°。"]);
+      Q.bi++; return nextOr(Q.bi,Q.n,function(){ good(joinGot(),["Every ship is found!","船都找到啦！"]); },function(){ newBeam(false); },2000); }
+    miss(); bad(); Q.wrongAt=Q.th; draw();
+    var sd=Q.side==="R"?["right","右"]:["left","左"];
+    if(other===Q.t) tell(["The beam is at "+rd+"°, not "+Q.t+"°: you read the other ring. The beam starts at 0° on the "+sd[0]+", so read the numbers that start there.","光在 "+rd+"°，不是 "+Q.t+"°：你看的是另一圈。光从"+sd[1]+"边的 0° 出发，要看从那边 0 开始的数。"]);
+    else tell(["The beam is at "+rd+"°, not "+Q.t+"°. Count from 0° on the "+sd[0]+".","光在 "+rd+"°，不是 "+Q.t+"°。从"+sd[1]+"边的 0° 开始数。"]);
+  }
+
+  // ---------- fish: acute, right, obtuse or straight mouth ----------
+  function startFish(L){ Q.need=Q.gold?7:6; Q.ok=0; Q.bad=0; Q.bg="linear-gradient(180deg,#9fdcf7,#3d9bd1)"; Q.cats=L>=3?4:3;
+    task(["What angle is each fish's mouth? Tap before it swims away!","每条鱼的嘴是什么角？在它游走前点！"]);
+    tell(["Tap acute, right or obtuse"+(L>=3?", or straight":"")+".","点锐角、直角或钝角"+(L>=3?"，还有平角":"")+"。"]);
+    var nm=[["acute","锐角","less than 90°","小于 90°"],["right","直角","90°","90°"],["obtuse","钝角","more than 90°","大于 90°"],["straight","平角","180°","180°"]], b='';
+    for(var i=0;i<Q.cats;i++) b+='<button type="button" class="cat" data-c="'+i+'">'+T(nm[i][0],nm[i][1])+'<small>'+T(nm[i][2],nm[i][3])+'</small></button>';
+    K.btns(b,Q.cats); [].forEach.call(document.querySelectorAll("#btns [data-c]"),function(x){ x.onclick=function(){ pickCat(+x.getAttribute("data-c")); }; });
+    Q.lastCat=-1; newFish(); }
+  function newFish(){
+    var L=Q.L, c, a, gap=L===1?20:15;
+    do{ c=K.rnd(Q.cats); }while(c===Q.lastCat&&Math.random()<.6);
+    if(c===0) a=rint(2,Math.floor((90-gap)/5))*5; else if(c===1) a=90; else if(c===2) a=rint(Math.ceil((90+gap)/5),34)*5; else a=180;
+    Q.a=a; Q.c=c; Q.lastCat=c; Q.x=0; Q.anim=false; Q.res=null; Q.hue=rint(0,5); geom(); draw();
+    cancelAnimationFrame(raf); Q.ts=0; raf=requestAnimationFrame(tickFish);
+  }
+  var FC=[["#ff9f43","#e67e22"],["#ffd84a","#e0a800"],["#7ed6a5","#3f9b4b"],["#ff7aa8","#d94d7f"],["#a29bfe","#6c5ce7"],["#74c0fc","#2b8fd6"]];
+  function fishSvg(a,sz,hue){
+    var c=FC[hue], w=200, h2=130, vx=62, vy=65, L=58, s='<svg width="'+sz+'" height="'+(sz*h2/w)+'" viewBox="0 0 '+w+' '+h2+'">';
+    s+='<polygon points="168,65 200,30 200,100" fill="'+c[1]+'"/>';
+    s+='<ellipse cx="120" cy="65" rx="62" ry="44" fill="'+c[0]+'" stroke="'+c[1]+'" stroke-width="4"/>';
+    var p1=P(vx,vy,L,180-a/2), p2=P(vx,vy,L,180+a/2);
+    s+='<path d="'+sector(vx,vy,L,180-a/2,180+a/2)+'" fill="#5a1a2a"/>';
+    s+='<line x1="'+vx+'" y1="'+vy+'" x2="'+f1(p1[0])+'" y2="'+f1(p1[1])+'" stroke="'+c[1]+'" stroke-width="9" stroke-linecap="round"/>';
+    s+='<line x1="'+vx+'" y1="'+vy+'" x2="'+f1(p2[0])+'" y2="'+f1(p2[1])+'" stroke="'+c[1]+'" stroke-width="9" stroke-linecap="round"/>';
+    s+='<circle cx="122" cy="44" r="11" fill="#fff"/><circle cx="125" cy="44" r="5" fill="#222"/>';
+    return s+'</svg>';
+  }
+  function drawFish(){
+    var top=G.top+30, area=H-top-10, sz=Math.min(W*.5,area*.75,300), h=meter(Q.need,Q.ok);
+    G.fs={sz:sz,y:top+area*.5-sz*.325};
+    h+='<div class="fish" id="fish" style="top:'+G.fs.y+'px">'+fishSvg(Q.a,sz,Q.hue)+'</div>';
+    h+='<span class="icon" style="left:'+(W*.12)+'px;top:'+(H-26)+'px;font-size:26px">🪸</span><span class="icon" style="left:'+(W*.86)+'px;top:'+(H-22)+'px;font-size:22px">🐚</span>';
+    if(Q.res) h+='<span class="lbl '+(Q.res.ok?"ok":"no")+'" id="flbl" style="left:'+(W/2)+'px;top:'+(top+18)+'px;--f:1.3rem">'+Q.a+'° · '+catName(Q.a,zh()?1:0)+'</span>';
+    return h;
+  }
+  function placeFish(){ var e=$("fish"); if(!e||!G.fs) return; e.style.left=(W+10-(W+G.fs.sz+20)*Q.x)+"px"; }
+  function speedF(){ return ([0,.17,.19,.21,.23,.25][Math.min(5,Q.L)]||.25)*(Q.easy?.8:1)*(Q.gold?1.1:1)*(window.__harborSpeed||1); }
+  function tickFish(ts){ if(!Q||Q.k!=="fish") return; var me=Q; raf=requestAnimationFrame(function(t){ if(Q===me) tickFish(t); });
+    var dt=Q.ts?Math.min(.05,(ts-Q.ts)/1000):0; Q.ts=ts; if($("over")||document.hidden||K.busy||Q.over||Q.anim) return;
+    Q.x+=dt*speedF(); placeFish(); if(Q.x>=1) judgeF(-1); }
+  function pickCat(c){ if(busyQ("fish")) return; judgeF(c); }
+  function judgeF(c){
+    Q.anim=true; var ok=c===Q.c, nm=[catName(Q.a,0),catName(Q.a,1)];
+    var why=Q.a<90?[Q.a+"° is less than 90°: acute.",Q.a+"° 比 90° 小：锐角。"]:Q.a===90?["90°, a square corner: right.","90°，像方角：直角。"]:Q.a<180?[Q.a+"° is more than 90°: obtuse.",Q.a+"° 比 90° 大：钝角。"]:["180°, a straight line: straight.","180°，一条直线：平角。"];
+    Q.res={ok:ok}; draw();
+    if(ok){ Q.ok++; K.tone([660,880],.06); tell(why); return K.later(function(){ if(Q.ok>=Q.need){ Q.over=true; return good("🐟 × "+Q.ok,["Every fish is sorted!","鱼都分好啦！"]); } newFish(); },1100); }
+    miss(); Q.bad++; bad(); var e=$("fish"); if(e) e.classList.add("no");
+    tell(c<0?["It swam away! "+why[0],"游走了！"+why[1]]:why);
+    K.later(function(){ if(Q.bad>=3){ Q.over=true; return K.later(function(){ K.done(false); },1400); } newFish(); },2500);
+  }
+
+  // ---------- fan: fill the angle with pieces; or the missing angle ----------
+  var SLC=["#ff9f43","#4aa3df","#7ed6a5","#ff7aa8","#a29bfe","#ffd84a","#5fd3c6","#f78fb3"];
+  function startFan(L){ Q.n=Q.gold?3:2; Q.fi=0; Q.got=[]; Q.bg="linear-gradient(180deg,#fff1d6,#e9f6ff)"; newFan(); }
+  function newFan(){
+    var L=Q.L; Q.anim=false; Q.res=null; Q.typed=""; Q.miss=L>=3&&Math.random()<(L>=4?.45:.35);
+    if(Q.miss){ Q.whole=L>=4&&Math.random()<.35?360:Math.random()<.35?90:180; var st=Q.whole===90?5:5; Q.a=rint(2,Math.floor((Q.whole-10)/st))*st; Q.x=Q.whole-Q.a;
+      geom(); draw(); var wn={90:["A right angle is 90°","直角是 90°"],180:["A straight angle is 180°","平角是 180°"],360:["A full turn is 360°","一整圈是 360°"]}[Q.whole];
+      task([wn[0]+". One part is "+Q.a+"°. How big is the other part?",wn[1]+"。一部分是 "+Q.a+"°，另一部分是多少度？"]);
+      tell(Q.fi?["Next one!","下一个！"]:["Type the angle, then ✓.","输入度数，再点 ✓。"]);
+      var pd=''; for(var i=1;i<=9;i++) pd+='<button type="button" class="pd" data-d="'+i+'">'+i+'</button>'; pd+='<button type="button" class="pd" data-d="0">0</button><button type="button" class="pd" data-d="x" aria-label="'+T("Delete","删除")+'">⌫</button><button type="button" class="main pd" data-d="ok">✓</button>';
+      K.btns(pd,6); [].forEach.call(document.querySelectorAll("#btns [data-d]"),function(bt){ bt.onclick=function(){ keyF(bt.getAttribute("data-d")); }; }); return; }
+    var sets={1:[[10,30,60,90],10],2:[[15,30,45,60,90],15],3:[[5,10,25,30,45,90],5]}, z=sets[Math.min(3,L)];
+    Q.pcs=z[0]; Q.tgt=rint(Math.max(3,Math.ceil(40/z[1])),Math.floor((L>=4?300:180)/z[1]))*z[1]; if(Q.gold) Q.tgt=Math.max(Q.tgt,L>=4?195:135);
+    Q.put=[]; geom(); draw();
+    task(["Fill the fan: make "+Q.tgt+"° exactly, then close it.","填满扇子：正好拼成 "+Q.tgt+"°，再合上。"]);
+    tell(Q.fi?["Next fan!","下一把扇子！"]:["Tap pieces to put them in. Tap one in the fan to take it out.","点扇片放进去，点扇子里的扇片可以拿出来。"]);
+    var b=''; Q.pcs.forEach(function(v){ b+='<button type="button" class="pd" data-p="'+v+'">'+v+'°</button>'; }); b+='<button type="button" class="main" data-p="go">🪭 '+T("Close","合上")+'</button>';
+    K.btns(b,W<500?4:Math.min(7,Q.pcs.length+1)); [].forEach.call(document.querySelectorAll("#btns [data-p]"),function(x){ x.onclick=function(){ var v=x.getAttribute("data-p"); if(v==="go") closeFan(); else addP(+v); }; });
+  }
+  function sum(a){ var s=0; a.forEach(function(v){ s+=v; }); return s; }
+  function addP(v){ if(busyQ("fan")||Q.miss) return; if(sum(Q.put)+v>400) return tell(["The fan is full!","扇子放满了！"]); Q.put.push(v); K.tone([480+Q.put.length*20],.04,"triangle"); draw(); }
+  function takeP(i){ if(busyQ("fan")||Q.miss) return; Q.put.splice(i,1); K.tone([300],.04); draw(); }
+  function fanGeo(full){ var top=G.top+34, area=H-top-12, R, cx=W/2, cy;
+    if(full){ R=Math.max(80,Math.min(W*.4,area/2-14,240)); cy=top+area/2; } else { R=Math.max(100,Math.min(W*.44,area-40,320)); cy=top+R+16; }
+    return {cx:cx,cy:cy,R:R}; }
+  function drawFan(){
+    var h=meter(Q.n,Q.fi), s='';
+    if(Q.miss){ var g=fanGeo(Q.whole===360), cx=g.cx, cy=g.cy, R=g.R*.95;
+      var ends=Q.whole===360?[0,Q.a]:[0,Q.a,Q.whole];
+      s+='<path d="'+sector(cx,cy,R*.42,0,Q.a)+'" fill="'+SLC[1]+'" opacity=".8"/>';
+      s+='<path d="'+sector(cx,cy,R*.34,Q.a,Q.whole)+'" fill="'+(Q.res&&Q.res.ok?"#7ed6a5":"#ffd84a")+'" opacity=".85"/>';
+      ends.forEach(function(d){ var e=P(cx,cy,R,d); s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+f1(e[0])+'" y2="'+f1(e[1])+'" stroke="#1d3d5c" stroke-width="5" stroke-linecap="round"/>'; });
+      if(Q.whole===180){ var e2=P(cx,cy,R,180); s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+f1(e2[0])+'" y2="'+f1(e2[1])+'" stroke="#1d3d5c" stroke-width="5" stroke-linecap="round"/>'; }
+      if(Q.whole===90){ var q1=P(cx,cy,R*.16,0), q2=P(cx,cy,R*.16*1.414,45), q3=P(cx,cy,R*.16,90); s+='<path d="M'+f1(q1[0])+' '+f1(q1[1])+'L'+f1(q2[0])+' '+f1(q2[1])+'L'+f1(q3[0])+' '+f1(q3[1])+'" fill="none" stroke="#1d3d5c" stroke-width="2"/>'; }
+      s+='<circle cx="'+cx+'" cy="'+cy+'" r="6" fill="#1d3d5c"/>';
+      h+='<svg class="svg" width="'+W+'" height="'+H+'">'+s+'</svg>';
+      var la=P(cx,cy,R*.62,Q.a/2), lb=P(cx,cy,R*.62,(Q.a+Q.whole)/2);
+      h+='<span class="lbl" style="left:'+f1(la[0])+'px;top:'+f1(la[1])+'px">'+Q.a+'°</span>';
+      h+='<span class="lbl'+(Q.res?(Q.res.ok?" ok":""):"")+'" style="left:'+f1(lb[0])+'px;top:'+f1(lb[1])+'px;--f:1.3rem">'+(Q.res&&Q.res.ok?Q.x+"°":(Q.typed?Q.typed+"°":"?"))+'</span>';
+      return h; }
+    var full=Q.tgt>180||sum(Q.put)>180, g2=fanGeo(full), x0=g2.cx, y0=g2.cy, r=g2.R*.95, acc=0;
+    s+='<path d="'+sector(x0,y0,r,0,Q.tgt)+'" fill="#fff8e6" stroke="#c98b4a" stroke-width="4"/>';
+    Q.put.forEach(function(v,i){ s+='<path data-s="'+i+'" d="'+sector(x0,y0,r*.9,acc,acc+v)+'" fill="'+SLC[i%SLC.length]+'" stroke="#fff" stroke-width="2" style="cursor:pointer"/>'; acc+=v; });
+    var tp=P(x0,y0,r+18,Math.min(Q.tgt,359)/2); s+='<circle cx="'+x0+'" cy="'+y0+'" r="7" fill="#8a5a2b"/>';
+    h+='<svg class="svg" width="'+W+'" height="'+H+'">'+s+'</svg>';
+    h+='<span class="lbl" style="left:'+f1(tp[0])+'px;top:'+f1(Math.max(G.top+12,tp[1]))+'px;--f:1.3rem;color:#8a5a2b">'+Q.tgt+'°</span>';
+    acc=0; Q.put.forEach(function(v){ var p=P(x0,y0,r*.62,acc+v/2); acc+=v; if(v>=10||r>150) h+='<span class="icon" style="left:'+f1(p[0])+'px;top:'+f1(p[1])+'px;font:700 '+(v>=20?15:11)+'px Fredoka,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)">'+v+'°</span>'; });
+    if(Q.res) h+='<span class="lbl '+(Q.res.ok?"ok":"no")+'" style="left:'+x0+'px;top:'+f1(Math.min(H-22,y0+(full?r+22:24)))+'px;--f:1.2rem">'+Q.res.text+'</span>';
+    return h;
+  }
+  function closeFan(){
+    if(busyQ("fan")||Q.miss) return; if(!Q.put.length) return tell(["Put some pieces in first.","先放几片扇片。"]);
+    var s=sum(Q.put), eq=Q.put.join("° + ")+"° = "+s+"°";
+    if(s===Q.tgt){ Q.anim=true; Q.res={ok:true,text:eq}; draw(); yay(); Q.got.push([eq,eq]); tell(["It fits! "+eq+".","正好！"+eq+"。"]);
+      Q.fi++; return nextOr(Q.fi,Q.n,function(){ good(joinGot(),["Every fan is full!","扇子都填满啦！"]); },newFan,2100); }
+    miss(); bad(); Q.anim=true; Q.res={ok:false,text:eq}; draw(); var d=Math.abs(s-Q.tgt);
+    tell(s<Q.tgt?[eq+": "+d+"° short of "+Q.tgt+"°.",eq+"：比 "+Q.tgt+"° 少 "+d+"°。"]:[eq+": "+d+"° too much for "+Q.tgt+"°.",eq+"：比 "+Q.tgt+"° 多了 "+d+"°。"]);
+    K.later(function(){ Q.anim=false; Q.res=null; draw(); },1800);
+  }
+  function keyF(k){ if(busyQ("fan")||!Q.miss) return;
+    if(k==="x"){ Q.typed=Q.typed.slice(0,-1); draw(); return; }
+    if(k==="ok"){ if(Q.typed) checkMiss(); return; }
+    if(Q.typed.length>=3) return; Q.typed+=k; if(Q.typed==="0") Q.typed=""; K.tone([600],.03); draw(); }
+  function checkMiss(){ var n=+Q.typed, eq=Q.whole+"° − "+Q.a+"° = "+Q.x+"°";
+    if(n===Q.x){ Q.anim=true; Q.res={ok:true}; draw(); yay(); Q.got.push([eq,eq]); tell([eq+".",eq+"。"]); Q.fi++; return nextOr(Q.fi,Q.n,function(){ good(joinGot(),["Every angle is found!","角都找到啦！"]); },newFan,2100); }
+    miss(); bad(); Q.typed=""; draw(); tell([eq+", not "+n+"°. Check: "+Q.a+"° + "+Q.x+"° = "+Q.whole+"°.",eq+"，不是 "+n+"°。验算："+Q.a+"° + "+Q.x+"° = "+Q.whole+"°。"]); }
+
+  // ---------- boat: turn by the degrees, then sail to the island ----------
+  // Headings in degrees clockwise from up. Turning right adds, left takes away; the boat sails in the way it faces (diagonals at 45°).
+  var COLS=7, ROWS=5;
+  function startBoat(L){ Q.n=Q.gold?3:2; Q.oi=0; Q.got=[]; Q.bg="linear-gradient(180deg,#5cb8ec,#2b8fd6)"; newTrip(); }
+  function dirOf(h){ h=((h%360)+360)%360; return [Math.round(Math.sin(rad(h))),-Math.round(Math.cos(rad(h)))]; }
+  function turnWords(t,lg){ var a=Math.abs(t), side=t>0?(lg?"右":"right"):(lg?"左":"left");
+    var fr={90:["a quarter turn","1/4 圈"],180:["a half turn","半圈"],270:["three quarters of a turn","3/4 圈"],360:["a full turn","一整圈"]}[a];
+    if(Q.frac&&fr) return lg?"向"+side+"转 "+fr[1]:"turn "+side+" "+fr[0];
+    return lg?"向"+side+"转 "+a+"°":"turn "+side+" "+a+"°"; }
+  function newTrip(){
+    var L=Q.L, opts=L>=4?[90,-90,180,270,-270,360,45,-45,135,-135]:[90,-90,180,270,-270,360], t, s, x, y, h, tx, ty, g=0;
+    do{ t=pick(opts); s=rint(1,3); x=rint(0,COLS-1); y=rint(0,ROWS-1); h=pick([0,90,180,270]); var d=dirOf(h+t); tx=x+d[0]*s; ty=y+d[1]*s; }
+    while((tx<0||ty<0||tx>=COLS||ty>=ROWS)&&g++<200);
+    Q.t=t; Q.s=s; Q.sx=x; Q.sy=y; Q.h0=h; Q.tx=tx; Q.ty=ty; Q.cum=0; Q.bx=x; Q.by=y; Q.anim=false; Q.res=null; Q.frac=L>=4&&Math.abs(t)%90===0&&Math.random()<.5;
+    geom(); draw();
+    var tw=[turnWords(t,0),turnWords(t,1)];
+    task([tw[0][0].toUpperCase()+tw[0].slice(1)+", then sail "+s+(s>1?" squares":" square")+" to the island!",tw[1]+"，再前进 "+s+" 格，开到小岛！"]);
+    tell(Q.oi?["Next trip!","下一趟！"]:["Tap the turns, then Sail.","点转弯，再点“开船”。"]);
+    var b='<button type="button" class="pd" data-b="-90">↺ 90°</button>'+(L>=4?'<button type="button" class="pd" data-b="-45">↺ 45°</button><button type="button" class="pd" data-b="45">↻ 45°</button>':'')+'<button type="button" class="pd" data-b="90">↻ 90°</button><button type="button" class="main" data-b="go">⛵ '+T("Sail","开船")+'</button>';
+    K.btns(b,L>=4?5:3); [].forEach.call(document.querySelectorAll("#btns [data-b]"),function(x2){ x2.setAttribute("aria-label",x2.getAttribute("data-b")==="go"?T("Sail","开船"):T((+x2.getAttribute("data-b")<0?"Turn left ":"Turn right ")+Math.abs(+x2.getAttribute("data-b"))+"°","向"+(+x2.getAttribute("data-b")<0?"左":"右")+"转 "+Math.abs(+x2.getAttribute("data-b"))+"°"));
+      x2.onclick=function(){ var v=x2.getAttribute("data-b"); if(v==="go") sail(); else turnBoat(+v); }; });
+  }
+  function boatGeo(){ var top=G.top+44, area=H-top-12, cs=Math.min((W-24)/COLS,area/ROWS,90); return {x0:(W-cs*COLS)/2,y0:top+(area-cs*ROWS)/2,cs:cs}; }
+  function cum(lg){ var a=Math.abs(Q.cum); if(!Q.cum) return lg?"还没转":"no turn yet"; return lg?(Q.cum>0?"右":"左")+"转了 "+a+"°":"turned "+(Q.cum>0?"right ":"left ")+a+"°"; }
+  function drawBoat(){
+    var g=boatGeo(), h=meter(Q.n,Q.oi), cs=g.cs;
+    for(var r=0;r<ROWS;r++) for(var c=0;c<COLS;c++) h+='<i class="cell" style="left:'+(g.x0+c*cs+2)+'px;top:'+(g.y0+r*cs+2)+'px;width:'+(cs-4)+'px;height:'+(cs-4)+'px"></i>';
+    h+='<span class="icon" style="left:'+(g.x0+(Q.tx+.5)*cs)+'px;top:'+(g.y0+(Q.ty+.5)*cs)+'px;font-size:'+(cs*.7)+'px">🏝️</span>';
+    var bs=cs*.8; h+='<div class="boat" id="boat" style="left:'+(g.x0+(Q.bx+.5)*cs-bs/2)+'px;top:'+(g.y0+(Q.by+.5)*cs-bs/2)+'px;width:'+bs+'px;height:'+bs+'px;transform:rotate('+(Q.h0+Q.cum)+'deg)">'+
+      '<svg viewBox="0 0 100 100" width="'+bs+'" height="'+bs+'"><path d="M50 2 C72 22 78 48 74 96 L26 96 C22 48 28 22 50 2 Z" fill="#fff" stroke="#8a5a2b" stroke-width="5"/><path d="M34 86 L66 86" stroke="#c0392b" stroke-width="7" stroke-linecap="round"/><path d="M50 26 L50 74" stroke="#5a3a1e" stroke-width="5"/><path d="M50 30 C74 44 74 60 50 70 Z" fill="#e85d3d"/><circle cx="50" cy="26" r="5" fill="#5a3a1e"/></svg></div>';
+    h+='<span class="turned" style="left:'+(W/2)+'px;top:'+(G.top+12)+'px">🧭 '+cum(zh()?1:0)+'</span>';
+    G.bt=g; return h;
+  }
+  function turnBoat(d){ if(busyQ("boat")) return; Q.cum+=d; K.tone([d>0?520:440],.05,"triangle"); var e=$("boat"); if(e) e.style.transform="rotate("+(Q.h0+Q.cum)+"deg)"; var tt=document.querySelector(".turned"); if(tt) tt.textContent="🧭 "+cum(zh()?1:0); }
+  function sail(){
+    if(busyQ("boat")) return; Q.anim=true; var d=dirOf(Q.h0+Q.cum), x=Q.sx, y=Q.sy, steps=0, g=G.bt, e=$("boat"), bs=g.cs*.8;
+    var ok=((Q.cum-Q.t)%360+360)%360===0;
+    (function step(){ if(steps>=Q.s){ return arrive(ok); } var nx=x+d[0], ny=y+d[1]; if(nx<0||ny<0||nx>=COLS||ny>=ROWS){ return arrive(false,true); } x=nx; y=ny; steps++; Q.bx=x; Q.by=y;
+      if(e){ e.style.left=(g.x0+(x+.5)*g.cs-bs/2)+"px"; e.style.top=(g.y0+(y+.5)*g.cs-bs/2)+"px"; } K.tone([300+steps*60],.04,"triangle"); K.later(step,480); })();
+  }
+  function decomp(t,lg){ var a=Math.abs(t), n=Math.floor(a/90), r=a%90, parts=[]; for(var i=0;i<n;i++) parts.push("90°"); if(r) parts.push(r+"°"); return parts.length>1?parts.join(" + "):""; }
+  function arrive(ok,edge){
+    var tw=[turnWords(Q.t,0),turnWords(Q.t,1)], dc=decomp(Q.t);
+    if(ok){ yay(); var same=Q.cum!==Q.t; Q.got.push([tw[0]+" ✓",tw[1]+" ✓"]);
+      tell(same?["Land ho! You "+cum(0)+": that faces the same way as "+tw[0]+".","到啦！你"+cum(1)+"，和"+tw[1]+"朝向一样。"]:["Land ho! "+tw[0].charAt(0).toUpperCase()+tw[0].slice(1)+(dc?" = "+dc:"")+".","到啦！"+tw[1]+(dc?" = "+dc:"")+"。"]);
+      Q.oi++; return nextOr(Q.oi,Q.n,function(){ good(joinGot(),["Every trip reached the island!","每一趟都到小岛啦！"]); },newTrip,2000); }
+    miss(); bad();
+    var ex=[(edge?"Bump! ":"")+"You "+cum(0)+". "+tw[0].charAt(0).toUpperCase()+tw[0].slice(1)+(dc?" = "+dc:"")+"."+(Math.abs(Q.t)===360?" A full turn faces the same way again.":""),
+            (edge?"撞到边了！":"")+"你"+cum(1)+"。"+tw[1]+(dc?" = "+dc:"")+"。"+(Math.abs(Q.t)===360?"转一整圈，船头又朝原来的方向。":"")];
+    if(Q.frac&&Math.abs(Q.t)<360){ var deg=Math.abs(Q.t)+"°"; ex[0]=ex[0].replace(/\.$/," ("+deg+")."); ex[1]=ex[1].replace(/。$/,"（"+deg+"）。"); }
+    tell(ex);
+    K.later(function(){ Q.cum=0; Q.bx=Q.sx; Q.by=Q.sy; Q.anim=false; draw(); },2600);
+  }
+
+  // ---------- touch and keys ----------
+  function local(e){ var sr=$("stage").getBoundingClientRect(), z=W/sr.width; return [(e.clientX-sr.left)*z,(e.clientY-sr.top)*z]; }
+  var drag=false;
+  function dragBeam(e){ var g=G.bm, p=local(e); if(!g) return; var a=Math.atan2(g.cy-p[1],p[0]-g.cx)*180/Math.PI; if(a<-90) a=180; else if(a<0) a=0; setTh(a); }
+  $("stage").addEventListener("pointerdown",function(e){
+    if(!Q||K.busy) return;
+    if(Q.k==="beam"&&!busyQ("beam")){ drag=true; try{ $("stage").setPointerCapture(e.pointerId); }catch(x){} dragBeam(e); e.preventDefault(); return; }
+    if(Q.k==="fan"){ var t=e.target, s=t.closest?t.closest("[data-s]"):null; if(s) takeP(+s.getAttribute("data-s")); }
+  });
+  $("stage").addEventListener("pointermove",function(e){ if(drag&&!busyQ("beam")) dragBeam(e); });
+  ["pointerup","pointercancel"].forEach(function(ev){ $("stage").addEventListener(ev,function(){ drag=false; }); });
+  var keyDown={};
+  document.addEventListener("keydown",function(e){ if(!Q||$("over")) return;
+    if(Q.k==="beam"){ if((e.key==="ArrowLeft"||e.key==="ArrowRight")&&!keyDown[e.key]){ keyDown[e.key]=1; turnB(e.key==="ArrowLeft"?1:-1); e.preventDefault(); } if(e.key==="Enter"||e.key===" "){ shine(); e.preventDefault(); } }
+    if(Q.k==="fish"&&/^[1-4]$/.test(e.key)&&+e.key<=Q.cats) pickCat(+e.key-1);
+    if(Q.k==="fan"){ if(Q.miss){ if(/^[0-9]$/.test(e.key)) keyF(e.key); if(e.key==="Backspace"){ keyF("x"); e.preventDefault(); } if(e.key==="Enter"){ keyF("ok"); e.preventDefault(); } }
+      else if(e.key==="Enter"){ closeFan(); e.preventDefault(); } }
+    if(Q.k==="boat"){ if(e.key==="ArrowLeft"){ turnBoat(-90); e.preventDefault(); } if(e.key==="ArrowRight"){ turnBoat(90); e.preventDefault(); } if(Q.L>=4&&(e.key==="z"||e.key==="x")) turnBoat(e.key==="z"?-45:45); if(e.key==="Enter"||e.key===" "){ sail(); e.preventDefault(); } }
+  });
+  document.addEventListener("keyup",function(e){ keyDown[e.key]=0; if(Q&&Q.k==="beam"&&(e.key==="ArrowLeft"||e.key==="ArrowRight")) turnB(0); });
+
+  // ---------- the round is over ----------
+  function good(eq,pr){
+    Q.over=true; K.hideAll(); task(['<span class="eqbig">'+eq+'</span><span class="cn">'+pr[0]+'</span>','<span class="eqbig">'+eq+'</span><span class="cn">'+pr[1]+'</span>']);
+    if(!Q.tries&&S.weak[Q.k]) S.weak[Q.k]--;
+    var extra=Q.gold?(Q.tries?1:3):0;
+    K.done(true,Q.tries);
+    if(extra){ S.coins+=extra; K.D.coins+=extra; K.save(); K.hud(); K.later(function(){ K.float("⭐ +"+extra+" 🪙"); },500); }
+    var c=$("harb"); if(c){ var b=document.createElement("div"); b.className="brick"; b.textContent="🐚"; b.style.left=(W/2)+"px"; b.style.top=(H/2)+"px"; $("stage").appendChild(b);
+      K.later(function(){ b.style.left=(W-56)+"px"; b.style.top="22px"; b.style.transform="scale(.5)"; },60);
+      K.later(function(){ b.remove(); drawBadge(true); K.tone([392,523,659],.06); },900); }
+  }
+  var mo=new MutationObserver(function(){ var o=$("over"); if(!o||o.querySelector(".endbadge")) return; var h2=o.querySelector("h2"); if(!h2) return;
+    h2.insertAdjacentHTML("afterend",'<div class="endbadge" style="background:#eef7fd;border-radius:18px;padding:6px">'+harbSvg(progress())+'</div>'); });
+  mo.observe($("wrap"),{childList:true});
+  window.__harbor={q:function(){ return Q; },K:K};
+  K.start(); drawBadge(false);
+})();
+</script>
+</body></html>
