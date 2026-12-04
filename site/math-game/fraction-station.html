@@ -434,7 +434,7 @@
     if(K.busy||Q.over||Q.anim) return; var d=Q.d;
     if(!Q.given) return tell(["Tap slices to put them on the plate first.","先点披萨块，把它们放到盘子上。"]);
     if(Q.given!==Q.need){ miss(); K.tone([200,150],.14,"sawtooth"); Q.anim=true;
-      if(Q.mode==="give") var nd=Q.need%d?f(Q.need,d):f(Q.need,d)+" = "+(Q.need/d); tell(Q.given>Q.need?[f(Q.given,d)+" is more than "+nd+". Too much!",f(Q.given,d)+" 比 "+nd+" 多，太多啦！"]:[f(Q.given,d)+" is less than "+nd+". Not enough!",f(Q.given,d)+" 比 "+nd+" 少，不够！"]);
+      if(Q.mode==="give"){ var nd=Q.need%d?f(Q.need,d):f(Q.need,d)+" = "+(Q.need/d); tell(Q.given>Q.need?[f(Q.given,d)+" is more than "+nd+". Too much!",f(Q.given,d)+" 比 "+nd+" 多，太多啦！"]:[f(Q.given,d)+" is less than "+nd+". Not enough!",f(Q.given,d)+" 比 "+nd+" 少，不够！"]); }
       else { var left=Q.A0-Q.given; tell([f(Q.A0,d)+" − "+f(Q.given,d)+" = "+f(left,d)+" left: "+(left>Q.c?"more":"less")+" than "+f(Q.c,d)+".",f(Q.A0,d)+" − "+f(Q.given,d)+" = "+f(left,d)+"，桌上剩的比 "+f(Q.c,d)+(left>Q.c?" 多":" 少")+"。"]); }
       var pl=document.querySelector(".plate"); if(pl){ pl.classList.remove("no"); void pl.offsetWidth; pl.classList.add("no"); }
       K.later(function(){ Q.anim=false; takeBack(); },1500); return; }
@@ -467,7 +467,7 @@
       if(!fits||Math.random()<.55){ // a part of what is still missing
         var t=Math.floor(g/10), opts=[];
         if(t>0) opts.push([1+K.rnd(t),10]);
-        if(g%10) opts.push([g%10+10*K.rnd(t+1),100]);
+        if(g%10) opts.push([g%10+10*K.rnd(Q.have?t+1:Math.max(1,t)),100]);
         if(g>=10&&g<100&&Q.have>0) opts.push([g,100]);
         c=pick(opts.length?opts:[[g,100]]);
       } else c=Math.random()<.5?[1+K.rnd(9),10]:[2+K.rnd(90),100];
