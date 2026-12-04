@@ -3,7 +3,7 @@
 <title>Fraction Bakery</title>
 <meta name="theme-color" content="#d0477a">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<meta name="description" content="Fraction Bakery: a different game each round. Run the bunny through the fraction gate that fits the sign (bigger or smaller than one half or one whole, equal, the biggest, the smallest), walk the ant to a fraction on the number line, and pop the balloons equal to a fraction. Each round won builds the bakery. Grade 4 equivalent fractions and comparing fractions.">
+<meta name="description" content="Fraction Bakery: a different game each round. Run the bunny through the fraction gate that fits the sign (bigger or smaller than one half or one whole, equal, the biggest, the smallest), walk the ant to a fraction on the number line, pop the balloons equal to a fraction, and match equal fractions to pop the candies. Each round won builds the bakery. Grade 4 equivalent fractions and comparing fractions.">
 <link href="/fonts/fonts.css" rel="stylesheet">
 <style>
 .bg{position:absolute;inset:0;z-index:0;pointer-events:none}
@@ -101,6 +101,13 @@
 .marks{font-size:1.4rem;letter-spacing:3px}
 .expl{position:absolute;z-index:6;background:rgba(255,255,255,.92);border-radius:16px;box-shadow:0 4px 0 rgba(0,0,0,.12);pointer-events:none;animation:pop .4s}
 .expl .choc{box-shadow:none}
+.mt{position:absolute;z-index:3;border-radius:26%;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 var(--f) Fredoka,sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.3);cursor:pointer;touch-action:manipulation;
+  background:radial-gradient(circle at 26% 22%,rgba(255,255,255,.75) 0 9%,rgba(255,255,255,0) 11%),linear-gradient(160deg,var(--c),var(--d));box-shadow:inset 0 -6px 0 rgba(0,0,0,.14),0 5px 0 rgba(0,0,0,.16);animation:mdrop .45s backwards;transition:transform .12s,left .35s ease-in-out,top .35s ease-in-out}
+@keyframes mdrop{from{transform:translateY(-40px);opacity:0}}
+.mt.sel{transform:scale(1.1);box-shadow:0 0 0 5px #ffd84a,inset 0 -6px 0 rgba(0,0,0,.14),0 5px 0 rgba(0,0,0,.16);z-index:4}
+.mt.still{animation:none}.mt.no,.mt.still.no{animation:kno .45s}.mt.boom,.mt.still.boom{animation:boom .4s ease-out forwards;pointer-events:none}
+.mbar{display:grid;gap:2px;width:84%;height:34%;background:#6b3a1f;padding:3px;border-radius:6px;box-sizing:border-box}
+.mbar u{display:block;background:#f1e4d6;border-radius:2px}.mbar u.on{background:#9a5a32}
 .endbadge{width:170px;height:140px;margin:4px auto 0}.endbadge svg{width:100%;height:100%}
 </style>
 </head><body>
@@ -115,7 +122,8 @@
   //            is allowed; a wrong gate: the bunny trips, the helper says why and the bars of the fractions show it
   //   line     the number line is cut into N parts: walk the ant to a fraction written with another denominator (3/4 on a line of eighths)
   //   balloons pop every balloon equal to the fraction
-  //   level 1 dash, balloons · 2 up dash, line, balloons (the signs and denominators grow with the level)
+  //   match    tap two candies that are equal and they pop (some candies are pictures); clear the board
+  //   level 1 dash, balloons, match · 2 up dash, line, balloons, match (the signs and denominators grow with the level)
   //   (choc, order and baskets are kept in the code but are not played: they felt like worksheets)
   // Round 4 of a level is the golden round: harder fractions, double coins. Each round won builds this level's part of the bakery.
   var $=function(id){ return document.getElementById(id); };
@@ -125,8 +133,8 @@
     id:"fraction-bakery", store:"fractionBakery.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["🍰 Fraction Bakery","🍰 分数甜品店"], name:"Fraction Bakery", nameZh:"分数甜品店", sub:["Equal Fractions &amp; Comparing","等值分数和比较大小"], lang:true, read:"button",
     score:["Games","局"], goal:6, need:5, pause:2600,
     colors:{bg:"#fff3f7",line:"#f4cddc",accent:"#c0306a",stage:"linear-gradient(180deg,#ffe8f0,#ffd3e2)"},
-    how:['<div>🐰 Run the bunny through the gate that fits the sign: <b>&gt; ½</b> bigger, <b>=</b> equal, <b>biggest</b>… Swipe, tap a lane, or use ◀ ▶ (arrow keys on a computer).</div><div>🐜 Tap the number line to walk the ant to the fraction.</div><div>🎈 Pop every balloon equal to the fraction.</div><div>🍰 Every round you win builds the bakery!</div>',
-         '<div>🐰 让小兔子跑过符合牌子的门：<b>&gt; ½</b> 比它大，<b>=</b> 相等，<b>最大</b>……左右滑动、点跑道，或者点 ◀ ▶（电脑上用方向键）。</div><div>🐜 点数轴，让小蚂蚁走到这个分数。</div><div>🎈 点破所有和这个分数相等的气球。</div><div>🍰 每赢一局，甜品店就多建一点！</div>'],
+    how:['<div>🐰 Run the bunny through the gate that fits the sign: <b>&gt; ½</b> bigger, <b>=</b> equal, <b>biggest</b>… Swipe, tap a lane, or use ◀ ▶ (arrow keys on a computer).</div><div>🐜 Tap the number line to walk the ant to the fraction.</div><div>🎈 Pop every balloon equal to the fraction.</div><div>🍬 Tap two equal candies to pop them. Clear the board!</div><div>🍰 Every round you win builds the bakery!</div>',
+         '<div>🐰 让小兔子跑过符合牌子的门：<b>&gt; ½</b> 比它大，<b>=</b> 相等，<b>最大</b>……左右滑动、点跑道，或者点 ◀ ▶（电脑上用方向键）。</div><div>🐜 点数轴，让小蚂蚁走到这个分数。</div><div>🎈 点破所有和这个分数相等的气球。</div><div>🍬 点两个相等的糖果把它们消掉，消光就赢！</div><div>🍰 每赢一局，甜品店就多建一点！</div>'],
     shop:[{id:"cupcake",e:"🧁",p:5,x:"4%",y:"90%"},{id:"donut",e:"🍩",p:8,x:"88%",y:"90%"},{id:"cookie",e:"🍪",p:12,x:"16%",y:"90%"},{id:"croissant",e:"🥐",p:16,x:"76%",y:"90%"},{id:"icecream",e:"🍦",p:22,x:"30%",y:"91%"},{id:"strawberry",e:"🍓",p:28,x:"62%",y:"91%"},{id:"cake",e:"🎂",p:36,x:"46%",y:"91%"},{id:"balloon",e:"🎈",p:45,x:"94%",y:"80%"}],
     shopName:["Bakery shop","甜品店商店"], welcome:["🍰 Welcome to the Fraction Bakery!","🍰 欢迎来到分数甜品店！"], hello:["Let's build a bakery!","一起建甜品店吧！"],
     round:round, resize:function(){ if(Q&&Q.k==="dash") size(); else if(Q&&!Q.anim&&!drag) draw(); }
@@ -183,21 +191,23 @@
     if(Q.k==="choc") h+=drawChoc();
     if(Q.k==="line") h+=drawLine();
     if(Q.k==="balloons") h+=drawBalloons();
+    if(Q.k==="match") h+=drawMatch();
     if(Q.k==="order") h+=drawOrder();
     if(Q.k==="baskets") h+=drawBaskets();
     $("scene").innerHTML=h;
   }
 
   // ---------- a round ----------
-  var KINDS={1:["dash","balloons"]};
+  var KINDS={1:["dash","balloons","match"]};
   function round(){
-    var L=K.L, tut=K.D.tut&&K.D.n===1, games=KINDS[L]||["dash","line","balloons"];
+    var L=K.L, tut=K.D.tut&&K.D.n===1, games=KINDS[L]||["dash","line","balloons","match"];
     // the kinds missed more often come up more often (up to four times as often)
     var bag=[]; games.forEach(function(g){ if(g===last&&games.length>1) return; var w=1+Math.min(3,S.weak[g]||0); for(var i=0;i<w;i++) bag.push(g); });
     var g=tut?"dash":pick(bag); if(window.__bakeryOnly) g=window.__bakeryOnly;
     curL=L; last=g; Q={k:g,tries:0,gold:K.D.n===4&&!tut,easy:K.easy(),L:L};
     drawBadge(false);
     if(g==="dash") startDash(L,tut);
+    else if(g==="match"){ Q.drop=true; startMatch(L); }
     else if(g==="choc") startChoc(L,tut);
     else if(g==="line") startLine(L);
     else if(g==="balloons") startBalloons(L);
@@ -382,6 +392,62 @@
       if(Q.made>=Q.need){ Q.got.sort(function(x,y){ return x[1]-y[1]; }); good(F(Q.p,Q.q)+" = "+Q.got.map(function(x){ return F(x[0],x[1]); }).join(" = "),["They all equal "+f(Q.p,Q.q)+".","它们都等于 "+f(Q.p,Q.q)+"。"]); } },420);
   }
 
+  // ---------- match: tap two candies that are equal, and they pop (a matching game) ----------
+  // Each value is on two candies written differently (3/4 and 6/8); from level 2 one of a pair may be a picture instead (a bar cut in
+  // d pieces, n filled). Candy colours are random, so they tell nothing. A pair that is not equal shakes, and the helper says why
+  // (both written with the same denominator). Clear the board: 4 pairs at level 1 (or an easy round), 6 after.
+  var EQV=[[1,2],[1,3],[2,3],[1,4],[3,4],[1,5],[2,5],[3,5],[4,5],[1,6],[5,6]];
+  function forms(v,L){ var out=[]; for(var k=1;k<=12;k++){ var d=v[1]*k; if(ALLD.indexOf(d)>=0) out.push([v[0]*k,d]); } if(L>=4&&100%v[1]===0) out.push([v[0]*100/v[1],100]); return out; }
+  function startMatch(L){
+    var pool=EQV.filter(function(v){ return L===1?v[1]<=4:L===2?v[1]!==5:true; });
+    if(Q.gold&&pool.length>7) pool=pool.filter(function(v){ return v[1]!==2; });
+    var pairs=L===1||Q.easy?4:6, vals=K.shuffle(pool.slice()).slice(0,pairs), tiles=[];
+    vals.forEach(function(v,i){ var fs=K.shuffle(forms(v,L)); if(Q.gold) fs.sort(function(a,b){ return b[1]-a[1]; });
+      var a=fs[0], b=fs[1], pic=L>=2&&a[1]<=12&&Math.random()<.4;
+      tiles.push({n:a[0],d:a[1],pic:pic}); tiles.push({n:b[0],d:b[1],pic:false}); });
+    Q.tiles=K.shuffle(tiles).map(function(t,i){ t.c=BAL[(i*3+K.rnd(2))%BAL.length]; t.gone=false; return t; });
+    Q.sel=-1; Q.pairs=pairs; Q.made=0; Q.got=[]; Q.combo=0; Q.bg="linear-gradient(180deg,#ffe9f6,#e6dcff)";
+    geom(); draw();
+    task(["Match the equal fractions! ("+pairs+" pairs)","把相等的分数配成一对消掉！（"+pairs+" 对）"]);
+    tell(L>=2?["Tap two candies that are equal. Some are pictures!","点两个相等的糖果。有的糖果是图哦！"]:["Tap two candies that are equal.","点两个相等的糖果，消掉它们！"]);
+  }
+  function drawMatch(){
+    var n=Q.tiles.length, cols=G.wide?(n===8?4:6):3, rows=Math.ceil(n/cols), top=G.top+34, ah=H-top-12, cw=Math.min(W*.95/cols,170), ch=Math.min(ah/rows,cw*1.05),
+      sz=Math.min(cw,ch)*.86, gx=(W-cw*cols)/2, gy=top+(ah-ch*rows)/2, h='', k=0; G.mt={cols:cols,cw:cw,ch:ch,sz:sz,gx:gx,gy:gy};
+    h+='<div class="meter" style="left:'+(W/2-Q.pairs*15)+'px;top:'+(G.top+2)+'px">'; for(var m=0;m<Q.pairs;m++) h+='<i class="'+(m<Q.made?"on":"")+'"></i>'; h+='</div>';
+    Q.tiles.forEach(function(t,i){ if(t.gone) return; var c=k%cols, r=Math.floor(k/cols), body; k++;
+      if(t.pic){ body='<span class="mbar" style="grid-template-columns:repeat('+t.d+',1fr)">'; for(var pk=0;pk<t.d;pk++) body+='<u class="'+(pk<t.n?"on":"")+'"></u>'; body+='</span>'; }
+      else body=F(t.n,t.d);
+      h+='<div class="mt'+(Q.sel===i?" sel":"")+(Q.drop?"":" still")+'" data-m="'+i+'" style="left:'+(gx+c*cw+(cw-sz)/2)+'px;top:'+(gy+r*ch+(ch-sz)/2)+'px;width:'+sz+'px;height:'+sz+'px;--f:'+(sz*(t.d>=10?.28:.34))+'px;--c:'+t.c[0]+';--d:'+t.c[1]+'">'+body+'</div>'; });
+    Q.drop=false; return h;
+  }
+  function tile(i){ return document.querySelector('.mt[data-m="'+i+'"]'); }
+  function tapMatch(i){
+    if(K.busy||Q.over||Q.anim) return; var t=Q.tiles[i]; if(!t||t.gone) return;
+    if(Q.sel<0||Q.sel===i){ Q.sel=Q.sel===i?-1:i; K.tone([600],.04); return draw(); }
+    var j=Q.sel, a=Q.tiles[j]; Q.sel=-1;
+    if(a.n*t.d===t.n*a.d){
+      Q.anim=true; Q.combo++; Q.made++; var lo=a.d<=t.d?a:t, hi=lo===a?t:a; Q.got.push(F(lo.n,lo.d)+" = "+F(hi.n,hi.d));
+      var e1=tile(j), e2=tile(i); [e1,e2].forEach(function(e){ if(e){ e.classList.remove("sel"); e.classList.add("boom"); } });
+      var r1=e1.getBoundingClientRect(), r2=e2.getBoundingClientRect(), sr=$("stage").getBoundingClientRect(), z=W/sr.width;
+      $("scene").insertAdjacentHTML("beforeend",'<div class="tag" style="left:'+(((r1.left+r2.left)/2-sr.left+r1.width/2)*z)+'px;top:'+(((r1.top+r2.top)/2-sr.top+r1.height/2)*z)+'px">'+F(a.n,a.d)+' = '+F(t.n,t.d)+(Q.combo>=2?' 🔥×'+Q.combo:'')+'</div>');
+      K.tone(Q.combo>=3?[660,880,1100,1320]:[660,880,1100],.07); if(Q.combo>=3) K.burst((r1.left+r2.left)/2+r1.width/2,(r1.top+r2.top)/2);
+      tell(["Yes! "+f(a.n,a.d)+" = "+f(t.n,t.d)+".","对！"+f(a.n,a.d)+" = "+f(t.n,t.d)+"。"]);
+      // the candies left slide along to fill the gap
+      K.later(function(){ a.gone=true; t.gone=true; Q.anim=false; [e1,e2].forEach(function(e){ if(e) e.remove(); });
+        var g=G.mt, k=0; Q.tiles.forEach(function(x,ii){ if(x.gone) return; var e=tile(ii); if(e){ e.style.left=(g.gx+(k%g.cols)*g.cw+(g.cw-g.sz)/2)+"px"; e.style.top=(g.gy+Math.floor(k/g.cols)*g.ch+(g.ch-g.sz)/2)+"px"; } k++; });
+        var mt=document.querySelector(".meter"); if(mt) mt.children[Q.made-1].className="on";
+        if(Q.made>=Q.pairs) good(Q.got.join(" · "),["Every candy is matched!","糖果全部消掉啦！"]); },430);
+      return; }
+    miss(); Q.combo=0; K.tone([200,150],.12,"sawtooth"); draw();
+    [tile(i),tile(j)].forEach(function(e){ if(e){ e.classList.remove("no"); void e.offsetWidth; e.classList.add("no"); } });
+    // the same denominator when it is small (2/3 = 8/12, 3/4 = 9/12); otherwise each in its smallest pieces (8/10 = 4/5, 2/8 = 1/4)
+    var m=lcm(a.d,t.d), ga=gcd(a.n,a.d), gt=gcd(t.n,t.d), sa, st;
+    if(m<=24){ sa=a.d===m?f(a.n,a.d):f(a.n,a.d)+" = "+f(a.n*m/a.d,m); st=t.d===m?f(t.n,t.d):f(t.n,t.d)+" = "+f(t.n*m/t.d,m); }
+    else { sa=ga>1?f(a.n,a.d)+" = "+f(a.n/ga,a.d/ga):f(a.n,a.d); st=gt>1?f(t.n,t.d)+" = "+f(t.n/gt,t.d/gt):f(t.n,t.d); }
+    tell([sa+", "+st+": not equal. Try another pair.",sa+"，"+st+"：不相等，再找找。"]);
+  }
+
   // ---------- order: three fractions, smallest first ----------
   function startOrder(L){
     var ds=L===3?[2,3,4,5,6,8,10]:ALLD, set=null, guard=0, mode;
@@ -469,7 +535,8 @@
   function local(e){ var sr=$("stage").getBoundingClientRect(), z=W/sr.width; return [(e.clientX-sr.left)*z,(e.clientY-sr.top)*z]; }
   function overBasket(x,y){ if(!G.bk) return null; for(var i=0;i<3;i++){ var r=G.bk[i]; if(x>=r[0]&&x<=r[0]+r[2]&&y>=r[1]-20&&y<=r[1]+r[3]) return r[4]; } return null; }
   $("stage").addEventListener("pointerdown",function(e){
-    if(!Q||K.busy) return; var t=e.target, c=t.closest?t.closest("[data-i],[data-b],[data-c],[data-s],.card,#lz"):null; if(!c) return;
+    if(!Q||K.busy) return; var t=e.target, c=t.closest?t.closest("[data-i],[data-b],[data-c],[data-s],[data-m],.card,#lz"):null; if(!c) return;
+    if(Q.k==="match"&&c.hasAttribute("data-m")) return tapMatch(+c.getAttribute("data-m"));
     if(Q.k==="line"&&c.id==="lz") return tapLine(local(e)[0]);
     if(Q.k==="balloons"&&c.classList.contains("bl")) return tapBalloon(+c.getAttribute("data-i"),c);
     if(Q.k==="baskets"){
