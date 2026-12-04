@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Number Skyscraper</title>
+<meta name="theme-color" content="#2f6fb3">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Number Skyscraper: a different game each round. Stop the elevator at floor 0.37, drop blocks of 1, 10, 100, 1,000 and 10,000 with the crane to build 23,405, catch falling numbers in the basket of the right rounded number, and open the safe by working out a column addition or subtraction. Each round won builds a floor of the skyscraper. Grade 4 decimals, place value to a million, rounding, and adding and subtracting multi-digit numbers. 数字摩天楼：小数、位值、四舍五入、多位数加减法。">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.02;margin:0 .1em}
+.fr b{display:block;border-bottom:.09em solid currentColor;padding:0 .14em;font-weight:inherit}
+.fr i{display:block;font-style:normal;padding:0 .14em}
+.badge{position:absolute;right:6px;top:6px;z-index:7;width:66px;height:78px;background:rgba(255,255,255,.8);border-radius:14px;padding:3px;box-shadow:0 3px 0 rgba(0,0,0,.1);pointer-events:none}
+.badge svg{width:100%;height:100%;display:block}
+.badge.grow{animation:cgrow .7s}@keyframes cgrow{40%{transform:scale(1.25)}}
+.brick{position:absolute;z-index:9;font-size:1.6rem;pointer-events:none;transition:left .8s ease-in,top .8s ease-in,transform .8s ease-in}
+.goldf{z-index:1;border-radius:22px;box-shadow:inset 0 0 0 6px #f5b301,inset 0 0 22px 8px rgba(255,216,74,.7);animation:gpulse 1.6s infinite alternate}
+@keyframes gpulse{to{box-shadow:inset 0 0 0 6px #ffd84a,inset 0 0 30px 12px rgba(255,216,74,.9)}}
+.goldtag{display:block;font:700 .95rem Fredoka,sans-serif;color:#a06a00;margin-bottom:2px}
+.eqbig{font-family:Fredoka,sans-serif;font-size:1.55rem;color:#2f9e5b}
+.hand{position:absolute;font-size:2.3rem;z-index:11;pointer-events:none;animation:tap 1s ease-in-out infinite}@keyframes tap{50%{transform:translateY(10px)}}
+@keyframes kno{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.1)}}
+.tag{position:absolute;z-index:8;transform:translate(-50%,-50%);font:700 1.3rem Fredoka,sans-serif;color:#fff;background:#2f6fb3;border-radius:14px;padding:3px 12px;pointer-events:none;animation:ptag 1.5s forwards;white-space:nowrap}
+@keyframes ptag{0%{opacity:0;margin-top:10px}15%{opacity:1;margin-top:0}80%{opacity:1}100%{opacity:0;margin-top:-26px}}
+.meter{position:absolute;z-index:3;display:flex;gap:6px}.meter i{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.45);box-shadow:inset 0 0 0 3px #fff;display:block}.meter i.on{background:#ffd84a;box-shadow:inset 0 0 0 3px #e0a800}
+.ticket{position:absolute;z-index:4;background:#fff;border-radius:14px;padding:4px 12px;font:700 var(--f,1.5rem) Fredoka,sans-serif;color:#2f6fb3;box-shadow:0 4px 0 rgba(0,0,0,.15);border:3px solid #9cc6f0;white-space:nowrap;display:flex;align-items:center;gap:6px;pointer-events:none}
+.cloud{position:absolute;z-index:0;background:#fff;opacity:.75;border-radius:40px;pointer-events:none}
+/* lift */
+.shaft{position:absolute;z-index:2;background:linear-gradient(90deg,#c9d6e6,#e9f0f8 50%,#c9d6e6);border-radius:10px;box-shadow:inset 0 0 0 4px #7f95b3}
+.tick{position:absolute;z-index:3;height:3px;margin-top:-1.5px;background:#4a6488;border-radius:2px}
+.tlbl{position:absolute;z-index:3;transform:translate(-100%,-50%);font:700 1rem Fredoka,sans-serif;color:#24415f;white-space:nowrap;padding-right:6px}
+.car{position:absolute;z-index:5;border-radius:8px;background:linear-gradient(180deg,#ffd166,#f4a300);box-shadow:inset 0 0 0 3px #b06d00,0 4px 0 rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;font-size:1.6rem}
+.car::after{content:"";position:absolute;right:-14px;top:50%;margin-top:-7px;border:7px solid transparent;border-left-color:#e85d3d}
+.zoomlbl{position:absolute;z-index:4;font:700 .95rem Fredoka,sans-serif;color:#fff;background:#2f6fb3;border-radius:10px;padding:2px 8px;white-space:nowrap;pointer-events:none}
+/* crane */
+.rail{position:absolute;z-index:2;height:10px;background:#f4a300;border-radius:5px;box-shadow:0 3px 0 #b06d00}
+.hook{position:absolute;z-index:5;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.hook .cab{width:44px;height:26px;border-radius:6px;background:#f4a300;box-shadow:inset 0 0 0 3px #b06d00}
+.hook .rope{width:3px;background:#555}
+.bin{position:absolute;z-index:2;border-radius:0 0 12px 12px;background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 3px #7f95b3}
+.binl{position:absolute;z-index:3;transform:translateX(-50%);font:700 1rem Fredoka,sans-serif;color:#24415f;white-space:nowrap;text-align:center}
+.blk{position:absolute;z-index:4;border-radius:5px;display:flex;align-items:center;justify-content:center;font:700 var(--f) Fredoka,sans-serif;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.35);box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.blk.fall{transition:top .45s ease-in}
+.digits{position:absolute;z-index:4;transform:translateX(-50%);display:flex;gap:4px;align-items:flex-end;pointer-events:none}
+.digits b{display:flex;align-items:center;justify-content:center;width:var(--w);height:calc(var(--w)*1.2);background:#fff;border-radius:8px;font:700 calc(var(--w)*.8) Fredoka,sans-serif;color:#24415f;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.digits i{font:700 calc(var(--w)*.8) Fredoka,sans-serif;font-style:normal;color:#fff}
+/* catch */
+.basket{position:absolute;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;cursor:pointer;touch-action:manipulation}
+.basket .bk{width:100%;border-radius:0 0 22px 22px;background:repeating-linear-gradient(90deg,#c98b4a 0 8px,#b0763b 8px 16px);box-shadow:inset 0 6px 0 #8a5a2b;display:flex;align-items:center;justify-content:center;font:700 var(--f) Fredoka,sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+.basket.no{animation:kno .45s}.basket.yes .bk{background:repeating-linear-gradient(90deg,#4caf50 0 8px,#3f9b4f 8px 16px)}
+.fall{position:absolute;z-index:5;transform:translate(-50%,-50%);background:#fff;border-radius:16px;padding:6px 14px;font:700 var(--f) Fredoka,sans-serif;color:#24415f;box-shadow:0 4px 0 rgba(0,0,0,.2),0 0 0 4px #ffd84a;white-space:nowrap;transition:left .15s;pointer-events:none}
+.lane{position:absolute;z-index:1;border-radius:10px;background:rgba(255,255,255,.12);pointer-events:none}
+/* safe */
+.safe{position:absolute;z-index:2;border-radius:22px;background:linear-gradient(160deg,#6f7f96,#45536a);box-shadow:inset 0 0 0 6px #2f3a4c,0 6px 0 rgba(0,0,0,.25)}
+.safe.open{background:linear-gradient(160deg,#ffe08a,#f4b400)}
+.srow{position:absolute;z-index:3;display:flex;justify-content:flex-end;font:700 var(--f) Fredoka,sans-serif;color:#fff;pointer-events:none}
+.srow span{width:var(--w);text-align:center;position:relative;display:block}
+.srow s{text-decoration:line-through;text-decoration-color:#ff8a8a;text-decoration-thickness:3px;opacity:.7}
+.srow sup{position:absolute;left:50%;transform:translateX(-50%);top:-.75em;font-size:.55em;color:#ffd84a;line-height:1}
+.sline{position:absolute;z-index:3;height:4px;background:#fff;border-radius:2px}
+.dial{position:absolute;z-index:3;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fdfdfd,#c7ccd6);box-shadow:inset 0 0 0 3px #2f3a4c,0 3px 0 rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;font:700 var(--f) Fredoka,sans-serif;color:#24415f;cursor:pointer;touch-action:manipulation}
+.dial.on{box-shadow:inset 0 0 0 3px #2f3a4c,0 0 0 5px #ffd84a,0 3px 0 rgba(0,0,0,.3)}
+.dial.ok{background:radial-gradient(circle at 40% 35%,#eaffea,#a5dca8)}.dial.no{animation:kno .45s}
+.bead{position:absolute;z-index:6;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#ffd84a;box-shadow:0 0 8px #ffd84a;transition:left .6s ease-in-out,top .6s ease-in-out;pointer-events:none}
+.treasure{position:absolute;z-index:6;transform:translate(-50%,-50%);font-size:3.4rem;animation:pop .6s;pointer-events:none}
+.btns .mv{font-size:1.8rem;padding:6px 0}
+.endbadge{width:120px;height:150px;margin:4px auto 0}.endbadge svg{width:100%;height:100%}
+.wrap .stage{height:max(380px,calc(100vh - 390px))}
+</style>
+</head><body>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261206a"></script><script src="g1kit.js?v=20261203c"></script>
+<script>
+(function(){
+  "use strict";
+  // Number Skyscraper (Grade 4, Unit 4: decimals to hundredths, place value to a million, rounding, adding and subtracting).
+  // 6 rounds a level, 5 right opens the next. A different game each round, never the same twice in a row; the kinds missed more often
+  // come up more often. No hints before an answer; after a wrong one the helper says why.
+  //   lift   the elevator goes up and down the shaft: tap Stop to stop it at the floor on the ticket (0.37). Hundredths in two steps:
+  //          first stop between the right tenths, then the shaft zooms in to the hundredths and the elevator goes slowly.
+  //   crane  the crane goes back and forth over bins of 1, 10, 100 ...: drop blocks to build the number (digits, words, or expanded)
+  //   catch  numbers fall; steer each into the basket of the number it rounds to (nearest ten, hundred, thousand ...)
+  //   safe   a column addition or subtraction: turn the dials from the ones to the left to open the safe; carries and borrows shown
+  //   levels 1-2 lift, crane, safe (small numbers) · 3 up all four, bigger numbers
+  // Round 4 of a level is the golden round: harder, double coins. Each round won builds a floor of this level's part of the tower.
+  var $=function(id){ return document.getElementById(id); };
+  var Q=null, W=0, H=0, G={}, last="", raf=0, curL=0;
+  var COLS={1:["#ff7a9c","#d9407a"],10:["#ffb347","#e07b1e"],100:["#6cc6ff","#2f86c4"],1000:["#7cd67c","#3f9b4f"],10000:["#b28cff","#7a4fd0"],100000:["#4ad9c8","#1f9e8e"]};
+  var K=G1Kit({
+    id:"number-tower", store:"numberTower.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["🏙️ Number Skyscraper","🏙️ 数字摩天楼"], name:"Number Skyscraper", nameZh:"数字摩天楼", sub:["Decimals, Place Value, Rounding, Adding & Subtracting","小数、位值、四舍五入、多位数加减"], lang:true, read:"button",
+    score:["Games","局"], goal:6, need:5, pause:2600,
+    colors:{bg:"#eaf4ff",line:"#c6dcf2",accent:"#2f6fb3",stage:"linear-gradient(180deg,#8fd3ff,#d8f1ff)"},
+    how:['<div>🛗 Tap Stop to stop the elevator at the floor on the ticket.</div><div>🏗️ Drop blocks of 1, 10, 100 ... with the crane to build the number.</div><div>🧺 Steer each falling number into the basket of the number it rounds to.</div><div>🔐 Turn the dials from the ones place to open the safe.</div><div>🏙️ Every round you win builds a floor of the skyscraper!</div>',
+         '<div>🛗 点“停”，让电梯刚好停在票上的楼层。</div><div>🏗️ 用吊车放下 1、10、100……的砖块，拼出这个数。</div><div>🧺 把掉下来的数字移到它的近似数的篮子里。</div><div>🔐 从个位开始转密码盘，打开保险箱。</div><div>🏙️ 每赢一局，摩天楼就盖高一层！</div>'],
+    welcome:["🏙️ Welcome to the Number Skyscraper!","🏙️ 欢迎来到数字摩天楼！"], hello:["Let's build a skyscraper!","一起盖摩天楼吧！"],
+    round:round, resize:function(){ if(Q&&!Q.anim) draw(); }
+  });
+  var S=K.S; if(!S.weak) S.weak={};
+  function zh(){ return K.lang()==="zh"; }
+  function T(en,cn){ return zh()?cn:en; }
+  function pick(a){ return a[K.rnd(a.length)]; }
+  function rint(a,b){ return a+K.rnd(b-a+1); }
+  function N(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,","); }
+  function F(a,b){ return '<span class="fr"><b>'+a+'</b><i>'+b+'</i></span>'; }
+  function dec(h,places){ return places===1?(h/10).toFixed(1):(h/100).toFixed(2); }
+  var PLACE={1:["ones","个位"],10:["tens","十位"],100:["hundreds","百位"],1000:["thousands","千位"],10000:["ten thousands","万位"],100000:["hundred thousands","十万位"]};
+  var UNIT={1:["one","一"],10:["ten","十"],100:["hundred","百"],1000:["thousand","千"],10000:["ten thousand","万"],100000:["hundred thousand","十万"]};
+  // number words
+  var ONES=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"], TENS=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+  function en3(n){ var h=Math.floor(n/100), r=n%100, o=[]; if(h) o.push(ONES[h]+" hundred"); if(r){ if(r<20) o.push(ONES[r]); else o.push(TENS[Math.floor(r/10)]+(r%10?"-"+ONES[r%10]:"")); } return o.join(" "); }
+  function enWords(n){ if(!n) return "zero"; var t=Math.floor(n/1000), r=n%1000; return (t?en3(t)+" thousand"+(r?" ":""):"")+(r?en3(r):""); }
+  var ZD="零一二三四五六七八九";
+  function zh4(n,lead){ var d=[Math.floor(n/1000),Math.floor(n/100)%10,Math.floor(n/10)%10,n%10], u=["千","百","十",""], s="", zero=false, started=false;
+    for(var i=0;i<4;i++){ if(d[i]){ if(zero&&started) s+="零"; zero=false;
+        var ch=ZD[d[i]]; if(d[i]===2&&i<2&&!started) ch="两"; if(i===2&&d[i]===1&&!started&&lead) ch="";
+        s+=ch+u[i]; started=true; } else if(started) zero=true; }
+    return s; }
+  function zhWords(n){ if(!n) return "零"; var w=Math.floor(n/10000), r=n%10000, s="";
+    if(w){ s=zh4(w,true); if(w===2) s="两"; s+="万"; if(r){ if(r<1000) s+="零"; s+=zh4(r,false); } } else s=zh4(r,true);
+    return s; }
+  function expanded(n){ var parts=[], p=1; while(p<=n){ var dg=Math.floor(n/p)%10; if(dg) parts.unshift(N(dg*p)); p*=10; } return parts.join(" + "); }
+  function spoken(h){ return String(h).replace(/<span class="fr"><b>(\d+)<\/b><i>(\d+)<\/i><\/span>/g,function(x,a,b){ return " "+a+" "+(b==="10"?"tenth":"hundredth")+(a==="1"?"":"s")+" "; }).replace(/−/g," minus ").replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim(); }
+  function spokenZh(h){ return String(h).replace(/<span class="fr"><b>(\d+)<\/b><i>(\d+)<\/i><\/span>/g,function(x,a,b){ return " "+b+"分之"+a+" "; }).replace(/−/g," 减 ").replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim(); }
+  function task(pr,wait){ if(Q&&Q.gold&&!Q.over) pr=['<span class="goldtag">⭐ Golden round · double coins!</span>'+pr[0],'<span class="goldtag">⭐ 金色挑战 · 金币翻倍！</span>'+pr[1]];
+    K.task(pr,spoken(pr[0]),spokenZh(pr[1]),wait); }
+  function tell(pr){ K.say(pr); }
+
+  // ---------- the skyscraper: level p builds floors 4(p-1)+1 .. 4p ----------
+  function towerSvg(prog){
+    var s='<svg viewBox="0 0 60 76" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="71" width="60" height="5" rx="2" fill="#7cc36b"/>', n=0;
+    for(var p=1;p<=5;p++) for(var k=0;k<4;k++){ if((k+1)/4<=(prog[p]||0)+1e-6){ var y=71-(n+1)*3.3, w=p<=2?34:p<=4?30:26, x=30-w/2;
+        s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="3.1" fill="'+["#5b8bd6","#4a7bc8","#3e6db8","#345fa6","#2b5194"][p-1]+'"/>';
+        for(var wx=x+2.5;wx<x+w-2;wx+=4.5) s+='<rect x="'+wx+'" y="'+(y+.8)+'" width="2.2" height="1.6" fill="#ffe37a"/>'; n++; } }
+    if(n===20) s+='<path d="M30 '+(71-20*3.3-9)+'V'+(71-20*3.3)+'" stroke="#e85d3d" stroke-width="1.4"/><path d="M30 '+(71-20*3.3-9)+'l6 2-6 2z" fill="#e85d3d"/>';
+    return s+'</svg>';
+  }
+  function progress(){ var L=curL||K.L, o={}; for(var p=1;p<=5;p++) o[p]=p<Math.max(S.day,L)?1:0; if(curL&&curL<=5&&curL>=S.day&&K.D) o[curL]=Math.min(1,K.D.ok/5); return o; }
+  function drawBadge(grow){ var c=$("tower"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="tower"></div>'); c=$("tower"); } c.innerHTML=towerSvg(progress()); if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
+
+  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.wide=W/H>1.15; G.top=Math.max(80,H*.17); }
+  var CLOUDS=[[.08,.3,90],[.62,.22,120],[.4,.55,70]];
+  function draw(){
+    geom(); var h='<div class="bg" style="background:'+Q.bg+'"></div>';
+    CLOUDS.forEach(function(c){ h+='<i class="cloud" style="left:'+(c[0]*100)+'%;top:'+(c[1]*100)+'%;width:'+c[2]+'px;height:'+(c[2]*.36)+'px"></i>'; });
+    if(Q.gold) h+='<div class="bg goldf"></div>';
+    if(Q.k==="lift") h+=drawLift();
+    if(Q.k==="crane") h+=drawCrane();
+    if(Q.k==="catch") h+=drawCatch();
+    if(Q.k==="safe") h+=drawSafe();
+    $("scene").innerHTML=h;
+    if(Q.k==="lift") placeCar();
+    if(Q.k==="crane") placeHook();
+  }
+  function meter(n,done){ var h='<div class="meter" style="left:'+(W/2-n*14)+'px;top:'+(G.top-6)+'px">'; for(var i=0;i<n;i++) h+='<i class="'+(i<done?"on":"")+'"></i>'; return h+'</div>'; }
+
+  // ---------- a round ----------
+  var KINDS={1:["lift","crane","safe"],2:["lift","crane","safe"]};
+  function round(){
+    var L=K.L, tut=K.D.tut&&K.D.n===1, games=KINDS[L]||["lift","crane","catch","safe"];
+    var bag=[]; games.forEach(function(g){ if(g===last&&games.length>1) return; var w=1+Math.min(3,S.weak[g]||0); for(var i=0;i<w;i++) bag.push(g); });
+    var g=tut?"lift":pick(bag); if(window.__towerOnly) g=window.__towerOnly;
+    cancelAnimationFrame(raf);
+    curL=L; last=g; Q={k:g,tries:0,gold:K.D.n===4&&!tut,easy:K.easy(),L:L,tut:tut};
+    drawBadge(false);
+    if(g==="lift") startLift(L,tut); else if(g==="crane") startCrane(L); else if(g==="catch") startCatch(L); else startSafe(L);
+    drawBadge(false);
+  }
+  function miss(){ Q.tries++; S.weak[Q.k]=(S.weak[Q.k]||0)+1; K.save(); }
+
+  // ---------- lift: stop the elevator at the floor on the ticket ----------
+  // The shaft runs 0 to 1 (level 3 up: 0 to 2) with a mark at every tenth. The elevator goes up and down by itself; Stop snaps it
+  // to the nearest mark. Tenths (level 1): one stop. Hundredths: stop between the right tenths, then the shaft zooms in to those
+  // ten hundredths and the elevator goes slowly; stop again. From level 3 some tickets are fractions (37/100, 4/10).
+  function startLift(L,tut){
+    Q.R=L>=3?2:1; Q.n=Q.gold?3:2; Q.pi=0; Q.got=[]; Q.bg="linear-gradient(180deg,#8fd3ff,#d8f1ff)"; newPassenger(tut);
+  }
+  function newPassenger(tut){
+    var L=Q.L, places=L===1&&!Q.gold?1:2, h;
+    do { h=places===1?rint(1,Q.R*10-1):rint(1,Q.R*100-1); } while(places===2&&h%10===0&&Math.random()<.8);
+    Q.places=places; Q.tg=h; Q.frac=L>=3&&Math.random()<(L>=4?.45:.3); Q.tenthsForm=places===2&&h%10===0&&Math.random()<.5;
+    Q.phase=0; Q.v=0; Q.dir=1; Q.stopped=false; Q.face=pick(["🧑‍💼","👩‍🔧","🧑‍🍳","👨‍🚀","👩‍⚕️","🐱"]);
+    geom(); draw();
+    var tk=tkLift();
+    task(["Take the passenger to floor "+tk+". Tap Stop!","把乘客送到 "+tk+" 层。点“停”！"]);
+    tell(tut?["The elevator moves. Tap Stop when it is at the right floor.","电梯会动。到了对的楼层就点“停”。"]:places===2?["First stop between the right tenths.","先停在对的两个十分位之间。"]:["Stop at the right floor.","停在对的楼层。"]);
+    K.btns('<button type="button" class="main" data-s="stop">🛑 '+T("Stop","停")+'</button>',1);
+    $("btns").querySelector("[data-s]").onclick=stopLift;
+    cancelAnimationFrame(raf); Q.ts=0; raf=requestAnimationFrame(tickLift);
+  }
+  function tkLift(){ var h=Q.tg; if(Q.frac) return Q.places===1?F(h,10):Q.tenthsForm?F(h/10,10):F(h,100); return dec(h,Q.places); }
+  function liftRange(){ // the part of the shaft shown: whole (phase 0) or the ten hundredths of one tenth (phase 1)
+    if(Q.phase===0) return [0,Q.R*10,1]; return [Q.lo,Q.lo+10,1]; }
+  function drawLift(){
+    var top=G.top+30, bot=H-24, sh=bot-top, sw=Math.min(110,W*.24), sx=G.wide?W*.45-sw/2:W*.55-sw/2;
+    G.lift=[sx,top,sw,sh];
+    var h=meter(Q.n,Q.pi)+'<div class="shaft" style="left:'+sx+'px;top:'+top+'px;width:'+sw+'px;height:'+sh+'px"></div>';
+    var rg=liftRange(), n=rg[1]-rg[0];
+    for(var i=0;i<=n;i++){ var y=bot-sh*i/n, val=rg[0]+i, big=Q.phase===0?val%10===0:false, lab;
+      if(Q.phase===0) lab=val%10===0?String(val/10):(val/10).toFixed(1);
+      else lab=((Q.lo*10+i)/100).toFixed(2);
+      h+='<i class="tick" style="left:'+(sx-(big?16:10))+'px;top:'+y+'px;width:'+(big?16:10)+'px"></i>';
+      if(Q.phase===1||Q.R===1||i%2===0) h+='<span class="tlbl" style="left:'+(sx-(big?16:10))+'px;top:'+y+'px;font-size:'+(big?"1.15rem":"1rem")+'">'+lab+'</span>'; }
+    if(Q.phase===1) h+='<span class="zoomlbl" style="left:'+(sx+sw+24)+'px;top:'+(top)+'px">🔍 '+(Q.lo/10).toFixed(1)+' – '+((Q.lo+1)/10).toFixed(1)+'</span>';
+    var cw=sw-16, ch=Math.min(54,sh/(n)*1.6,sh*.12);
+    h+='<div class="car" id="car" style="left:'+(sx+8)+'px;width:'+cw+'px;height:'+ch+'px">'+Q.face+'</div>';
+    G.ch=ch;
+    var tx=G.wide?sx+sw+50:Math.max(8,sx-sw*1.5-30);
+    h+='<div class="ticket" style="left:'+(G.wide?tx:8)+'px;top:'+(G.wide?top+40:top+4)+'px;--f:'+(G.wide?"1.8rem":"1.4rem")+'">🎫 '+tkLift()+'</div>';
+    return h;
+  }
+  function placeCar(){ var e=$("car"), b=G.lift; if(!e||!b) return; var rg=liftRange(), u=(Q.v-rg[0])/(rg[1]-rg[0]); e.style.top=(b[1]+b[3]-b[3]*u-G.ch/2)+"px"; }
+  function speedL(){ var base=Q.phase===1?2.6:(Q.R===2?3:2.4); return base*([0,.85,.95,1,1.1,1.2][Math.min(5,Q.L)]||1.2)*(Q.easy?.8:1)*(Q.gold?1.15:1); }
+  function tickLift(ts){ if(!Q||Q.k!=="lift") return; var me=Q; raf=requestAnimationFrame(function(t){ if(Q===me) tickLift(t); });
+    var dt=Q.ts?Math.min(.05,(ts-Q.ts)/1000):0; Q.ts=ts; if($("over")||document.hidden||K.busy||Q.over||Q.stopped||Q.anim) return;
+    dt*=window.__towerSpeed||1; var rg=liftRange(); Q.v+=Q.dir*dt*speedL();
+    if(Q.v>=rg[1]){ Q.v=rg[1]; Q.dir=-1; } if(Q.v<=rg[0]){ Q.v=rg[0]; Q.dir=1; } placeCar(); }
+  function stopLift(){
+    if(!Q||Q.k!=="lift"||K.busy||Q.over||Q.stopped||Q.anim) return; var hd=$("hand"); if(hd) hd.remove();
+    Q.stopped=true; var at=Math.round(Q.v); Q.v=at; placeCar(); K.tone([300,250],.06,"square");
+    if(Q.places===1||Q.phase===1){
+      var got=Q.phase===1?Q.lo*10+(at-Q.lo):at, want=Q.tg; // in hundredths (phase 1) or tenths
+      if(Q.phase===1){ got=Q.lo*10+(at-Q.lo); }
+      var gotS=dec(got,Q.places), wantS=dec(want,Q.places);
+      if(got===want){ K.tone([660,880,1100],.07); Q.got.push(Q.frac?tkPlain()+" = "+wantS:wantS);
+        tell(["Ding! Floor "+wantS+".","叮！"+wantS+" 层到了。"]);
+        Q.anim=true; K.later(function(){ Q.anim=false; Q.pi++; if(Q.pi>=Q.n) return good(Q.got.join(" · "),["Every passenger got to their floor!","乘客都送到啦！"]); newPassenger(false); },1400); return; }
+      miss(); K.tone([200,150],.14,"sawtooth");
+      var diff=Math.abs(got-want), unit=Q.places===1?["tenth","个十分之一"]:["hundredth","个百分之一"];
+      tell(["Floor "+gotS+": that is "+diff+" "+unit[0]+(diff>1?"s":"")+" too "+(got>want?"high":"low")+" for "+wantS+". Try again!",gotS+" 层：比 "+wantS+" "+(got>want?"高":"低")+"了 "+diff+" "+unit[1]+"。再试一次！"]);
+      Q.anim=true; K.later(function(){ Q.anim=false; Q.stopped=false; if(Q.phase===1){ Q.v=Q.lo; Q.dir=1; } else { Q.v=0; Q.dir=1; } draw(); },1700); return; }
+    // hundredths, first step: is it between the right tenths?
+    var lo=Math.floor(Q.tg/10);
+    if(at===lo){ K.tone([520,660],.06);
+      tell(["Good! "+wantStr()+" is between "+(lo/10).toFixed(1)+" and "+((lo+1)/10).toFixed(1)+". Now the hundredths!","对！"+wantStr()+" 在 "+(lo/10).toFixed(1)+" 和 "+((lo+1)/10).toFixed(1)+" 之间。现在看百分位！"]);
+      Q.anim=true; K.later(function(){ Q.anim=false; Q.phase=1; Q.lo=lo; Q.v=lo; Q.dir=1; Q.stopped=false; draw(); },1300); return; }
+    miss(); K.tone([200,150],.14,"sawtooth");
+    tell(["You stopped at "+(at/10).toFixed(1)+". "+wantStr()+" is between "+(lo/10).toFixed(1)+" and "+((lo+1)/10).toFixed(1)+": stop at "+(lo/10).toFixed(1)+".","停在了 "+(at/10).toFixed(1)+"。"+wantStr()+" 在 "+(lo/10).toFixed(1)+" 和 "+((lo+1)/10).toFixed(1)+" 之间，要停在 "+(lo/10).toFixed(1)+"。"]);
+    Q.anim=true; K.later(function(){ Q.anim=false; Q.stopped=false; Q.v=0; Q.dir=1; draw(); },2200);
+  }
+  function wantStr(){ return dec(Q.tg,2); }
+  function tkPlain(){ var e=document.createElement("div"); e.innerHTML=tkLift(); var fr=e.querySelector(".fr"); return fr?fr.querySelector("b").textContent+"/"+fr.querySelector("i").textContent:e.textContent; }
+
+  // ---------- crane: drop blocks of 1, 10, 100 ... to build the number ----------
+  // The crane goes back and forth over the bins by itself; tap Drop and a block of that bin's value falls in. A block the number
+  // does not need comes back up (the helper says why). The digits above show the number built so far.
+  function startCrane(L){
+    var places=L===1?3:L===2?4:L===3?5:6; if(Q.easy) places=Math.max(3,places-1); if(Q.gold) places=Math.min(6,places+1);
+    var n, sum, g=0;
+    do { n=0; sum=0; for(var i=0;i<places;i++){ var dg=i===places-1?rint(1,places>=5?3:4):(Math.random()<.3?0:rint(0,places>=5?3:4)); n+=dg*Math.pow(10,i); sum+=dg; } } while((sum>(places>=5?11:10)||sum<4)&&g++<200);
+    Q.N=n; Q.places=places; Q.cnt={}; Q.vals=[]; for(var p=places-1;p>=0;p--) Q.vals.push(Math.pow(10,p)); Q.vals.forEach(function(v){ Q.cnt[v]=0; });
+    Q.form=L>=3&&Math.random()<.35?"words":L>=2&&Math.random()<.4?"exp":"digits";
+    Q.x=0; Q.dir=1; Q.drop=null; Q.bg="linear-gradient(180deg,#9fd8ff,#e6f6ff)";
+    geom(); draw();
+    var en=Q.form==="words"?enWords(n):Q.form==="exp"?expanded(n):N(n), cn=Q.form==="words"?zhWords(n):Q.form==="exp"?expanded(n):N(n);
+    task(["Build the number: <b>"+en+"</b>","拼出这个数：<b>"+cn+"</b>"]);
+    tell(["Tap Drop when the crane is over the right bin.","吊车到了对的格子上面，就点“放下”。"]);
+    K.btns('<button type="button" class="main" data-c="drop">⬇ '+T("Drop","放下")+'</button>',1);
+    $("btns").querySelector("[data-c]").onclick=dropBlock;
+    Q.ts=0; raf=requestAnimationFrame(tickCrane);
+  }
+  function drawCrane(){
+    var n=Q.vals.length, top=G.top+6, area=H-top-10, bw=Math.min((W-20)/n,130), bx0=(W-bw*n)/2, binTop=top+area*.42, binH=H-binTop-30;
+    G.cr={bx0:bx0,bw:bw,binTop:binTop,binH:binH,rail:top+area*.08};
+    var h='<div class="rail" style="left:'+(bx0-6)+'px;top:'+G.cr.rail+'px;width:'+(bw*n+12)+'px"></div>';
+    // the number built so far, digit boxes
+    var built=0; Q.vals.forEach(function(v){ built+=Q.cnt[v]*v; });
+    var s=String(built); while(s.length<n) s="0"+s; var dw=Math.min(36,(W*.7)/(n+2));
+    h+='<div class="digits" style="left:'+(W/2)+'px;top:'+(top+area*.16)+'px;--w:'+dw+'px">';
+    for(var i=0;i<n;i++){ h+='<b>'+s[i]+'</b>'; if((n-1-i)%3===0&&i<n-1) h+='<i>,</i>'; } h+='</div>';
+    Q.vals.forEach(function(v,i){ var x=bx0+i*bw, col=COLS[v];
+      h+='<div class="bin" style="left:'+(x+4)+'px;top:'+binTop+'px;width:'+(bw-8)+'px;height:'+binH+'px"></div>';
+      h+='<div class="binl" style="left:'+(x+bw/2)+'px;top:'+(binTop+binH+4)+'px;font-size:'+(bw<70?".8rem":"1rem")+'">'+N(v)+'</div>';
+      var bh=Math.min(28,(binH-8)/9), bwid=bw-20;
+      for(var k=0;k<Q.cnt[v];k++) h+='<div class="blk" style="left:'+(x+10)+'px;top:'+(binTop+binH-6-(k+1)*bh)+'px;width:'+bwid+'px;height:'+(bh-2)+'px;background:'+col[0]+';--f:'+Math.min(14,bh*.6)+'px">'+N(v)+'</div>'; });
+    h+='<div class="hook" id="hook" style="top:'+(G.cr.rail-4)+'px"><div class="cab"></div><div class="rope" style="height:'+(binTop-G.cr.rail-40)+'px"></div></div>';
+    return h;
+  }
+  function placeHook(){ var e=$("hook"), c=G.cr; if(!e||!c) return; e.style.left=(c.bx0+c.bw*(Q.x+.5)-22)+"px"; }
+  function speedC(){ return ([0,.9,1.05,1.2,1.35,1.5][Math.min(5,Q.L)]||1.5)*(Q.easy?.8:1)*(Q.gold?1.15:1); }
+  function tickCrane(ts){ if(!Q||Q.k!=="crane") return; var me=Q; raf=requestAnimationFrame(function(t){ if(Q===me) tickCrane(t); });
+    var dt=Q.ts?Math.min(.05,(ts-Q.ts)/1000):0; Q.ts=ts; if($("over")||document.hidden||K.busy||Q.over||Q.anim) return;
+    dt*=window.__towerSpeed||1; var mx=Q.vals.length-1; Q.x+=Q.dir*dt*speedC();
+    if(Q.x>=mx){ Q.x=mx; Q.dir=-1; } if(Q.x<=0){ Q.x=0; Q.dir=1; } placeHook(); }
+  function dropBlock(){
+    if(!Q||Q.k!=="crane"||K.busy||Q.over||Q.anim) return;
+    var i=Math.round(Q.x), v=Q.vals[i], need=Math.floor(Q.N/v)%10, c=G.cr; Q.anim=true; K.tone([500],.05,"triangle");
+    var bh=Math.min(28,(c.binH-8)/9), x=c.bx0+i*c.bw, col=COLS[v];
+    $("scene").insertAdjacentHTML("beforeend",'<div class="blk fall" id="fb" style="left:'+(x+10)+'px;top:'+(c.binTop-50)+'px;width:'+(c.bw-20)+'px;height:'+(bh-2)+'px;background:'+col[0]+';--f:'+Math.min(14,bh*.6)+'px">'+N(v)+'</div>');
+    var fb=$("fb"); void fb.offsetWidth;
+    if(Q.cnt[v]<need){ fb.style.top=(c.binTop+c.binH-6-(Q.cnt[v]+1)*bh)+"px";
+      K.later(function(){ Q.cnt[v]++; Q.anim=false; draw(); K.tone([330],.05,"triangle");
+        var built=0; Q.vals.forEach(function(w){ built+=Q.cnt[w]*w; });
+        if(built===Q.N){ Q.over=true; var parts=[]; Q.vals.forEach(function(w){ var d=Math.floor(Q.N/w)%10; if(d) parts.push(d+" × "+N(w)); });
+          good(N(Q.N)+" = "+parts.join(" + "),[enWords(Q.N)+".",zhWords(Q.N)+"。"]); } },470); return; }
+    miss(); fb.style.top=(c.binTop+c.binH*.4)+"px";
+    var pl=PLACE[v];
+    tell(["That is one more "+UNIT[v][0]+" ("+N(v)+"), but "+N(Q.N)+" has "+need+" in the "+pl[0]+" place.","这是又一个"+UNIT[v][1]+"（"+N(v)+"），可是 "+N(Q.N)+" 的"+pl[1]+"只有 "+need+"。"]);
+    K.later(function(){ K.tone([200,150],.12,"sawtooth"); fb.style.transition="top .4s ease-out"; fb.style.top=(c.rail-30)+"px"; fb.style.opacity="0"; },480);
+    K.later(function(){ Q.anim=false; draw(); },1000);
+  }
+
+  // ---------- catch: steer falling numbers into the basket of the rounded number ----------
+  // Round to the nearest ten / hundred / thousand ... (one place a round). Three baskets in order; a number falls in the middle
+  // lane; move it with ◀ ▶ (or tap a basket, or swipe, or the arrow keys). 6 to catch; 3 wrong and the round is lost.
+  function startCatch(L){
+    var opts=L<=3?[[10,3],[100,3],[100,4]]:L===4?[[100,4],[1000,4],[1000,5]]:[[1000,5],[10000,5],[10000,6],[100000,6]];
+    var o=pick(opts); if(Q.gold) o=L<=3?[100,4]:[10000,6];
+    Q.to=o[0]; Q.dig=o[1]; Q.need=Q.gold?7:6; Q.ok=0; Q.bad=0; Q.bg="linear-gradient(180deg,#8fd3ff,#e9fbe6)";
+    task(["Round to the nearest "+UNIT[Q.to][0]+"! Catch each number in its basket.","四舍五入到"+PLACE[Q.to][1]+"！把每个数接到对的篮子里。"]);
+    tell(["Move the number with ◀ ▶, or tap a basket.","用 ◀ ▶ 移动数字，也可以直接点篮子。"]);
+    K.btns('<button type="button" class="mv" data-m="l" aria-label="'+T("Left","向左")+'">◀</button><button type="button" class="mv" data-m="d" aria-label="'+T("Drop","放下")+'">⬇</button><button type="button" class="mv" data-m="r" aria-label="'+T("Right","向右")+'">▶</button>',3);
+    [].forEach.call(document.querySelectorAll("#btns [data-m]"),function(b){ b.onclick=function(){ var k=b.getAttribute("data-m"); if(k==="l") moveC(-1); else if(k==="r") moveC(1); else Q.fast=true; }; });
+    newFall();
+  }
+  function newFall(){
+    var to=Q.to, lo=Math.pow(10,Q.dig-1), hi=Math.pow(10,Q.dig)-1, n;
+    do { n=rint(lo,hi); } while(n%to===0||(n%to===to/2&&Math.random()<.6)||(to>=10000&&n<to));
+    if(Math.random()<.15) n=Math.floor(n/to)*to+to/2; // exactly halfway: rounds up
+    var down=Math.floor(n/to)*to, up=down+to, right=n-down>=to/2?up:down, other=Math.random()<.5?down-to:up+to;
+    if(other<=0) other=up+to;
+    var bs=[down,up,other].sort(function(a,b){ return a-b; });
+    Q.n=n; Q.right=right; Q.bs=bs; Q.lane=1; Q.y=0; Q.fast=false; Q.anim=false; geom(); draw();
+    cancelAnimationFrame(raf); Q.ts=0; raf=requestAnimationFrame(tickCatch);
+  }
+  function drawCatch(){
+    var top=G.top+8, bwid=Math.min((W-40)/3,220), gap=(W-bwid*3)/4, bh=Math.min(90,(H-top)*.22), by=H-bh-10;
+    G.ca={x:function(i){ return gap+i*(bwid+gap)+bwid/2; },top:top,by:by,bw:bwid};
+    var h=meter(Q.need,Q.ok);
+    for(var i=0;i<3;i++){ h+='<div class="lane" style="left:'+(gap+i*(bwid+gap))+'px;top:'+(top+20)+'px;width:'+bwid+'px;height:'+(by-top-14)+'px"></div>';
+      h+='<div class="basket" data-b="'+i+'" style="left:'+(gap+i*(bwid+gap))+'px;top:'+by+'px;width:'+bwid+'px;height:'+bh+'px"><div class="bk" style="height:'+bh+'px;--f:'+Math.min(26,bwid*.16)+'px">'+N(Q.bs[i])+'</div></div>'; }
+    h+='<div class="fall" id="fall" style="--f:'+Math.min(30,bwid*.2)+'px">'+N(Q.n)+'</div>';
+    return h;
+  }
+  function placeFall(){ var e=$("fall"), c=G.ca; if(!e||!c) return; e.style.left=c.x(Q.lane)+"px"; e.style.top=(c.top+30+(c.by-c.top-60)*Q.y)+"px"; }
+  function speedK(){ return ([0,.12,.13,.14,.16,.18][Math.min(5,Q.L)]||.18)*(Q.easy?.8:1)*(Q.gold?1.15:1)*(1+Q.ok*.04); }
+  function tickCatch(ts){ if(!Q||Q.k!=="catch") return; var me=Q; raf=requestAnimationFrame(function(t){ if(Q===me) tickCatch(t); });
+    var dt=Q.ts?Math.min(.05,(ts-Q.ts)/1000):0; Q.ts=ts; if($("over")||document.hidden||K.busy||Q.over||Q.anim) return;
+    dt*=window.__towerSpeed||1; Q.y+=dt*(Q.fast?2.2:speedK()); if(Q.y>=1){ Q.y=1; placeFall(); return landC(); } placeFall(); }
+  function moveC(m){ if(!Q||Q.k!=="catch"||Q.over||Q.anim||K.busy) return; Q.lane=Math.max(0,Math.min(2,Q.lane+m)); K.tone([600],.02); placeFall(); }
+  function landC(){
+    Q.anim=true; var b=document.querySelector('.basket[data-b="'+Q.lane+'"]'), got=Q.bs[Q.lane], to=Q.to, down=Math.floor(Q.n/to)*to;
+    if(got===Q.right){ Q.ok++; if(b) b.classList.add("yes"); K.tone([660,880],.06);
+      tell([N(Q.n)+" → "+N(Q.right)+"!",N(Q.n)+" ≈ "+N(Q.right)+"！"]);
+      K.later(function(){ if(Q.ok>=Q.need){ Q.over=true; return good(N(Q.n)+" ≈ "+N(Q.right),["Every number is in the right basket!","每个数都进了对的篮子！"]); } newFall(); },800); return; }
+    miss(); Q.bad++; if(b){ b.classList.remove("no"); void b.offsetWidth; b.classList.add("no"); } K.tone([200,150],.14,"sawtooth");
+    var dd=Q.n-down, du=down+to-Q.n, why;
+    if(dd===du) why=[N(Q.n)+" is exactly halfway between "+N(down)+" and "+N(down+to)+": round up to "+N(Q.right)+".",N(Q.n)+" 正好在 "+N(down)+" 和 "+N(down+to)+" 中间：要进上去，是 "+N(Q.right)+"。"];
+    else if(got!==down&&got!==down+to) why=[N(Q.n)+" is between "+N(down)+" and "+N(down+to)+", not near "+N(got)+".",N(Q.n)+" 在 "+N(down)+" 和 "+N(down+to)+" 之间，离 "+N(got)+" 很远。"];
+    else why=[N(Q.n)+" is "+N(dd)+" from "+N(down)+" and "+N(du)+" from "+N(down+to)+": closer to "+N(Q.right)+".",N(Q.n)+" 离 "+N(down)+" 差 "+N(dd)+"，离 "+N(down+to)+" 差 "+N(du)+"：更接近 "+N(Q.right)+"。"];
+    tell(why);
+    K.later(function(){ if(Q.bad>=3){ Q.over=true; return K.later(function(){ K.done(false); },1800); } newFall(); },2600);
+  }
+
+  // ---------- safe: a column addition or subtraction, the dials from the ones place ----------
+  // Type a digit (or tap the digit buttons) for the lit dial; right: it locks green, and a carry bead rolls to the next column
+  // (or the borrow is shown on the top number). Wrong: the dial shakes and the helper explains that column.
+  function startSafe(L){
+    var add=L===1?true:Math.random()<.5, dg=L===1?3:L===2?(Math.random()<.5?3:4):L===3?(Math.random()<.5?4:5):L===4?5:6;
+    if(Q.easy) dg=Math.max(3,dg-1); if(Q.gold) dg=Math.min(6,dg+1);
+    var lo=Math.pow(10,dg-1), hi=Math.pow(10,dg)-1, a, b, g=0;
+    do { a=rint(lo,hi); b=rint(Math.pow(10,dg-2),hi);
+      if(!add&&b>a){ var t=a; a=b; b=t; }
+      var c=add?a+b:a-b, carries=0; for(var p=1;p<Math.pow(10,dg);p*=10){ var x=Math.floor(a/p)%10, y=Math.floor(b/p)%10; if(add?x+y>=10:x<y) carries++; }
+      var zeros=!add&&L>=4&&/0/.test(String(a).slice(1)), short=!add&&String(c).length<String(a).length;
+    } while((short||c>=1000000||carries<1||carries>(L<=2?2:4)||(add&&L===1&&c>=1000&&Math.random()<.7)||(!add&&L>=4&&!zeros&&Math.random()<.5))&&g++<300);
+    Q.add=add; Q.a=a; Q.b=b; Q.c=add?a+b:a-b; Q.len=Math.max(String(Q.c).length,1); Q.cols=Math.max(String(a).length,String(Q.c).length);
+    Q.col=0; Q.ans={}; Q.carry={}; Q.top=String(a).split("").reverse().map(Number); Q.topOrig=Q.top.slice(); Q.open=false; Q.colTries=0;
+    Q.bg="linear-gradient(180deg,#b9e2ff,#eef8ff)";
+    geom(); draw();
+    task([(add?"Add":"Subtract")+" to find the code: "+N(a)+(add?" + ":" − ")+N(b),"算出密码："+N(a)+(add?" + ":" − ")+N(b)]);
+    tell(["Start with the ones place, on the right.","从最右边的个位开始。"]);
+    var pad=''; for(var i=1;i<=9;i++) pad+='<button type="button" data-d="'+i+'">'+i+'</button>'; pad+='<button type="button" data-d="0">0</button>';
+    K.btns(pad,5);
+    [].forEach.call(document.querySelectorAll("#btns [data-d]"),function(bt){ bt.onclick=function(){ setDigit(+bt.getAttribute("data-d")); }; });
+  }
+  function drawSafe(){
+    var top=G.top+4, area=H-top-10, n=Q.cols+1, cw=Math.min(64,(W*.8)/n,area/5.2), sw=cw*n+40, sh=cw*4.6, sx=(W-sw)/2, sy=top+(area-sh)/2;
+    G.sf={x0:sx+20,cw:cw,n:n,sy:sy};
+    var h='<div class="safe'+(Q.open?" open":"")+'" style="left:'+sx+'px;top:'+sy+'px;width:'+sw+'px;height:'+sh+'px"></div>';
+    if(Q.open){ h+='<div class="treasure" style="left:'+(W/2)+'px;top:'+(sy+sh/2)+'px">'+Q.prize+'</div>'; return h; }
+    var fx=function(col){ return sx+20+cw*(n-1-col); }; // column 0 = ones (rightmost)
+    var row=function(y,digits,opts){ var s='<div class="srow" style="left:'+(sx+20)+'px;top:'+y+'px;width:'+(cw*n)+'px;--f:'+(cw*.62)+'px;--w:'+cw+'px">';
+      for(var i=n-1;i>=0;i--){ var d=digits[i]; s+='<span>'+(opts&&opts(i)||(d===undefined?"":d))+'</span>'; } return s+'</div>'; };
+    var bTop=String(Q.b).split("").reverse();
+    // the top number, with borrows shown: the old digit crossed out and the new one above
+    h+=row(sy+cw*.55,Q.topOrig,function(i){ if(i>=Q.topOrig.length) return ""; var o=Q.topOrig[i], nw=Q.top[i]; return nw!==o?'<s>'+o+'</s><sup>'+nw+'</sup>':String(o); });
+    h+=row(sy+cw*1.45,bTop,function(i){ return i===n-1?(Q.add?"+":"−"):undefined; });
+    // carries: small gold 1 above a column
+    for(var c in Q.carry) h+='<div class="srow" style="left:'+(fx(+c))+'px;top:'+(sy+cw*.05)+'px;width:'+cw+'px;--f:'+(cw*.34)+'px;--w:'+cw+'px"><span style="color:#ffd84a">1</span></div>';
+    h+='<div class="sline" style="left:'+(sx+16)+'px;top:'+(sy+cw*2.45)+'px;width:'+(cw*n+8)+'px"></div>';
+    for(var i=0;i<Q.len;i++){ var on=i===Q.col, ok=Q.ans[i]!==undefined;
+      h+='<div class="dial'+(on?" on":"")+(ok?" ok":"")+'" data-dial="'+i+'" style="left:'+(fx(i)+cw*.06)+'px;top:'+(sy+cw*2.75)+'px;width:'+(cw*.88)+'px;height:'+(cw*.88)+'px;--f:'+(cw*.5)+'px">'+(ok?Q.ans[i]:on?"?":"")+'</div>'; }
+    return h;
+  }
+  function digitAt(n,i){ return Math.floor(n/Math.pow(10,i))%10; }
+  function setDigit(d){
+    if(!Q||Q.k!=="safe"||K.busy||Q.over||Q.anim||Q.open) return; var i=Q.col, want=digitAt(Q.c,i), x=Q.top[i]||0, y=digitAt(Q.b,i);
+    if(d===want){ Q.ans[i]=d; K.tone([700+i*60],.05,"triangle"); Q.colTries=0;
+      if(Q.add){ var cin=Q.carry[i]?1:0; if(x+y+cin>=10&&i+1<Q.len){ Q.carry[i+1]=1; bead(i,i+1); } }
+      else if(x<y){ // borrow from the nearest column to the left that is not 0
+        var j=i+1; while(Q.top[j]===0) j++; Q.top[j]--; for(var k=j-1;k>i;k--) Q.top[k]=9; Q.top[i]=x+10; bead(j,i); }
+      Q.col++; draw();
+      if(Q.col>=Q.len){ Q.anim=true; K.later(function(){ Q.anim=false; Q.open=true; Q.prize=pick(["💎","👑","🪙","🏆","💰","🎁"]); draw(); K.tone([523,659,784,1046],.08);
+        good(N(Q.a)+(Q.add?" + ":" − ")+N(Q.b)+" = "+N(Q.c),["The safe is open!","保险箱打开啦！"]); },700); }
+      return; }
+    miss(); Q.colTries++; K.tone([200,150],.14,"sawtooth"); var e=document.querySelector('.dial[data-dial="'+i+'"]'); if(e){ e.classList.remove("no"); void e.offsetWidth; e.classList.add("no"); }
+    var pl=PLACE[Math.pow(10,i)]||PLACE[1], why;
+    if(Q.add){ var cin2=Q.carry[i]?1:0, s=x+y+cin2;
+      why=[pl[0]+": "+x+" + "+y+(cin2?" + 1":"")+" = "+s+(s>=10?". Write "+(s%10)+", carry 1.":"."),pl[1]+"："+x+" + "+y+(cin2?" + 1":"")+" = "+s+(s>=10?"，写 "+(s%10)+"，进 1。":"。")]; }
+    else if(x<y) why=[pl[0]+": "+x+" is less than "+y+". Take 1 from the next place: "+(x+10)+" − "+y+" = "+(x+10-y)+".",pl[1]+"："+x+" 比 "+y+" 小，从前一位借 1："+(x+10)+" − "+y+" = "+(x+10-y)+"。"];
+    else why=[pl[0]+": "+x+" − "+y+" = "+(x-y)+".",pl[1]+"："+x+" − "+y+" = "+(x-y)+"。"];
+    tell(why);
+  }
+  function bead(from,to){ var c=G.sf; if(!c) return; var x0=c.x0+c.cw*(c.n-1-from)+c.cw/2, x1=c.x0+c.cw*(c.n-1-to)+c.cw/2, y=c.sy+c.cw*.25;
+    var b=document.createElement("div"); b.className="bead"; b.style.left=x0+"px"; b.style.top=(c.sy+c.cw*3.1)+"px"; $("stage").appendChild(b);
+    K.later(function(){ b.style.left=x1+"px"; b.style.top=y+"px"; },30); K.later(function(){ b.remove(); },700); }
+
+  // ---------- touch and keys ----------
+  function local(e){ var sr=$("stage").getBoundingClientRect(), z=W/sr.width; return [(e.clientX-sr.left)*z,(e.clientY-sr.top)*z]; }
+  var sw=null;
+  $("stage").addEventListener("pointerdown",function(e){
+    if(!Q||K.busy) return; var t=e.target, c=t.closest?t.closest(".basket,.dial"):null;
+    if(Q.k==="catch"){ if(c&&c.classList.contains("basket")){ Q.lane=+c.getAttribute("data-b"); placeFall(); Q.fast=true; return; } sw={x:local(e)[0],y:local(e)[1]}; return; }
+    if(Q.k==="lift"&&!$("over")) return stopLift();
+  });
+  document.addEventListener("pointerup",function(e){ if(!sw||!Q||Q.k!=="catch"){ sw=null; return; } var p=local(e), dx=p[0]-sw.x, dy=p[1]-sw.y; sw=null;
+    if(dy>50&&dy>Math.abs(dx)){ Q.fast=true; return; } if(Math.abs(dx)>30) moveC(dx>0?1:-1); });
+  document.addEventListener("keydown",function(e){ if(!Q||$("over")) return;
+    if(Q.k==="lift"&&(e.key===" "||e.key==="Enter")){ stopLift(); e.preventDefault(); }
+    if(Q.k==="crane"&&(e.key===" "||e.key==="Enter"||e.key==="ArrowDown")){ dropBlock(); e.preventDefault(); }
+    if(Q.k==="catch"){ if(e.key==="ArrowLeft"){ moveC(-1); e.preventDefault(); } else if(e.key==="ArrowRight"){ moveC(1); e.preventDefault(); } else if(e.key==="ArrowDown"||e.key===" "){ Q.fast=true; e.preventDefault(); } }
+    if(Q.k==="safe"&&/^[0-9]$/.test(e.key)){ setDigit(+e.key); e.preventDefault(); } });
+
+  // ---------- the round is over ----------
+  function good(eq,pr){
+    Q.over=true; K.hideAll(); task(['<span class="eqbig">'+eq+'</span><span class="cn">'+pr[0]+'</span>','<span class="eqbig">'+eq+'</span><span class="cn">'+pr[1]+'</span>']);
+    if(!Q.tries&&S.weak[Q.k]) S.weak[Q.k]--;
+    var extra=Q.gold?(Q.tries?1:3):0;
+    K.done(true,Q.tries);
+    if(extra){ S.coins+=extra; K.D.coins+=extra; K.save(); K.hud(); K.later(function(){ K.float("⭐ +"+extra+" 🪙"); },500); }
+    var c=$("tower"); if(c){ var b=document.createElement("div"); b.className="brick"; b.textContent="🧱"; b.style.left=(W/2)+"px"; b.style.top=(H/2)+"px"; $("stage").appendChild(b);
+      K.later(function(){ b.style.left=(W-46)+"px"; b.style.top="24px"; b.style.transform="scale(.5)"; },60);
+      K.later(function(){ b.remove(); drawBadge(true); K.tone([392,523,659],.06); },900); }
+  }
+  function hand(el){ if(!el) return; var r=el.getBoundingClientRect(), sr=$("stage").getBoundingClientRect(), z=W/sr.width, h=document.createElement("div"); h.className="hand"; h.id="hand"; h.textContent="👆";
+    h.style.left=((r.left-sr.left+r.width*.45)*z)+"px"; h.style.top=((r.top-sr.top-r.height*.9)*z)+"px"; $("stage").appendChild(h); }
+  var mo=new MutationObserver(function(){ var o=$("over"); if(!o||o.querySelector(".endbadge")) return; var h2=o.querySelector("h2"); if(!h2) return;
+    h2.insertAdjacentHTML("afterend",'<div class="endbadge" style="background:#d8f1ff;border-radius:18px;padding:6px">'+towerSvg(progress())+'</div>'); });
+  mo.observe($("wrap"),{childList:true});
+  window.__tower={q:function(){ return Q; },K:K,zh:zhWords,en:enWords};
+  K.start(); drawBadge(false);
+})();
+</script>
+</body></html>
