@@ -305,7 +305,7 @@
     var shown=Math.min(Q.left,Q.left>200?90:60), es=Math.max(16,Math.min(30,Math.sqrt(pw*ph/Math.max(1,shown))*.8));
     var eg=''; for(var i=0;i<shown;i++) eg+='<span style="font-size:'+es+'px">🥚</span>';
     h+='<div class="pile" style="left:'+px+'px;top:'+top+'px;width:'+pw+'px;height:'+(ph-36)+'px">'+eg+'</div>';
-    h+='<span class="count" style="left:'+(px+pw/2)+'px;top:'+(top+ph-16)+'px;--f:'+(side?28:24)+'px">🥚 '+N(Q.left)+'</span>';
+    h+='<span class="count" style="left:'+(px+pw/2)+'px;top:'+(top+ph-16)+'px;--f:'+(side?26:22)+'px">'+T(N(Q.left)+(Q.left===1?" egg left":" eggs left"),"还剩 "+N(Q.left)+" 个")+'</span>';
     var lg=zh()?1:0, rows='', kw=side?W*.4:W-30, c=Math.max(7,Math.min(side?20:16,(Q.b<=9?(side?18:15):(side?11:8))*(H<500?.8:1))), mini=Math.max(3,Math.min(5,c*.3)), i2;
     var bx=function(n){ return N(n)+(lg?' 盒':n>1?' boxes':' box'); };
     if(Q.truck){ var tv=''; for(i2=0;i2<Math.min(Q.truck,9);i2++) tv+='<span class="truckv"><b>🚛</b>'+bx(100)+'</span>';
@@ -419,7 +419,7 @@
     var kw=G.wide?W*.34:W*.5, kx=W-kw-10, shown=Math.min(Q.kidsLeft,48), ks=Math.max(14,Math.min(28,Math.sqrt(kw*area*.35/Math.max(1,shown))*.85)), kd='';
     for(var i=0;i<shown;i++) kd+='<span style="font-size:'+ks+'px">'+(i%3===0?"🧒":i%3===1?"👧":"👦")+'</span>';
     h+='<div class="kids" style="left:'+kx+'px;top:'+(ry-area*.42)+'px;width:'+kw+'px;height:'+(area*.42-6)+'px">'+kd+'</div>';
-    h+='<span class="count" style="left:'+(kx+kw/2)+'px;top:'+(ry-area*.42-20)+'px;--f:22px">🧒 '+N(Q.kidsLeft)+'</span>';
+    h+='<span class="count" style="left:'+(kx+kw/2)+'px;top:'+(ry-area*.42-20)+'px;--f:20px">'+T(N(Q.kidsLeft)+" waiting","还有 "+N(Q.kidsLeft)+" 人在等")+'</span>';
     if(Q.kidsLeft){ var bx=G.wide?W*.42:W*.25; h+='<span class="bus" id="bnow" style="left:'+bx+'px;top:'+(ry+bf*.3)+'px;--f:'+bf+'px">🚌</span><span class="seat" style="left:'+bx+'px;top:'+(ry-bf*.8)+'px">'+Q.s+' '+T("seats","座")+'</span>'; }
     return h;
   }
