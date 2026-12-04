@@ -275,7 +275,7 @@
   function startFrog(L){
     var ds=[2,3,4,5,6,8]; if(Q.gold) ds=[3,4,5,6]; var n=Q.gold?3:2; Q.flies=[];
     for(var g=0;Q.flies.length<n&&g<200;g++){ var d=pick(ds), a=1+K.rnd(d-1), k=2+K.rnd(Q.easy?3:5), p=a*k; if(gcd(a,d)>1&&a>1) continue;
-      var R=Math.ceil(p/d+.01); if(R>4||R*d>28||p%d===0&&Math.random()<.6) continue;
+      var R=Math.ceil((p+a)/d-.01); if(R>4||R*d>28||p%d===0&&Math.random()<.6) continue;
       Q.flies.push({a:a,d:d,k:k,mode:L>=4&&Math.random()<.5?"land":"count",mixed:Math.random()<.5,R:Math.max(2,R)}); }
     Q.fi=0; Q.bg="linear-gradient(180deg,#1d2366,#2f5a8f)"; nextFly();
   }
@@ -287,9 +287,10 @@
       tell(["Put a lily pad there: the fly waits on it.","在那里放一片荷叶，苍蝇会停在上面。"]); K.hideAll(); }
   }
   function curFly(){ return Q.flies[Math.min(Q.fi,Q.flies.length-1)]; }
+  function maxHops(){ var fl=curFly(); return Math.floor(fl.R*fl.d/fl.a); }
   function hopBtns(){ K.btns('<button type="button" class="mv" data-h="-" aria-label="'+T("Fewer","少一次")+'">−</button><span class="hopn" id="hopn">'+Q.hops+'</span><button type="button" class="mv" data-h="+" aria-label="'+T("More","多一次")+'">+</button><button type="button" class="main" data-h="go">🐸 '+T("Go!","跳！")+'</button>',4);
     [].forEach.call(document.querySelectorAll("#btns [data-h]"),function(b){ b.onclick=function(){ var k=b.getAttribute("data-h"); if(Q.busyF||K.busy||Q.over) return;
-      if(k==="go") return hopGo(Q.hops); Q.hops=Math.max(1,Math.min(12,Q.hops+(k==="+"?1:-1))); $("hopn").textContent=Q.hops; K.tone([600],.03); }; }); }
+      if(k==="go") return hopGo(Q.hops); Q.hops=Math.max(1,Math.min(maxHops(),Q.hops+(k==="+"?1:-1))); $("hopn").textContent=Q.hops; K.tone([600],.03); }; }); }
   function lineX(u){ var fl=curFly(); return G.lx0+(G.lx1-G.lx0)*u/(fl.R*fl.d); }
   function drawFrog(){
     var fl=curFly(), x0=W*.07, x1=W*.93, y=G.top+(H-G.top)*.62, tot=fl.R*fl.d, fs=Math.min(58,(H-G.top)*.15); G.lx0=x0; G.lx1=x1; G.ly=y;
@@ -340,7 +341,7 @@
     setX(Math.floor((p[0]-G.bd[0])/G.bd[4])); });
   document.addEventListener("keydown",function(e){ if(!Q||$("over")) return;
     if(Q.k==="blocks"){ if(e.key==="ArrowLeft"){ moveP(-1); e.preventDefault(); } else if(e.key==="ArrowRight"){ moveP(1); e.preventDefault(); } else if(e.key==="ArrowDown"||e.key===" "){ dropP(); e.preventDefault(); } }
-    if(Q.k==="frog"&&Q.flies&&curFly().mode==="count"&&!Q.busyF){ if(e.key==="ArrowUp"||e.key==="+"){ Q.hops=Math.min(12,Q.hops+1); var hn=$("hopn"); if(hn) hn.textContent=Q.hops; e.preventDefault(); } if(e.key==="ArrowDown"||e.key==="-"){ Q.hops=Math.max(1,Q.hops-1); var hn2=$("hopn"); if(hn2) hn2.textContent=Q.hops; e.preventDefault(); } if(e.key==="Enter"){ hopGo(Q.hops); e.preventDefault(); } } });
+    if(Q.k==="frog"&&Q.flies&&curFly().mode==="count"&&!Q.busyF){ if(e.key==="ArrowUp"||e.key==="+"){ Q.hops=Math.min(maxHops(),Q.hops+1); var hn=$("hopn"); if(hn) hn.textContent=Q.hops; e.preventDefault(); } if(e.key==="ArrowDown"||e.key==="-"){ Q.hops=Math.max(1,Q.hops-1); var hn2=$("hopn"); if(hn2) hn2.textContent=Q.hops; e.preventDefault(); } if(e.key==="Enter"){ hopGo(Q.hops); e.preventDefault(); } } });
 
   // ---------- the round is over ----------
   function show(eq){ K.hideAll(); K.task('<span class="eqbig">'+eq+'</span>'); }
