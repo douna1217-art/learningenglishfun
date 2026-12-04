@@ -19,7 +19,7 @@
     try { return root.GameProgress ? root.GameProgress.crowns(game, "day" + n) : 0; } catch (e) { return 0; }
   }
   // in the preview made for testing (tools/build_preview.py sets LEVEL_TEST) every level of every game can be picked
-  var TOP = { "obstacle-course": 5, "toy-lab": 4, "block-town": 5, "number-arcade": 5, "bunny-run": 5, "shape-ninja": 5, "hungry-monsters": 5, "critter-catch": 5, "island": 5, "shapes1": 5, "pets": 5, "cookies": 5, "rescue": 5, "beads": 5, "eggs": 5, "ten-frame": 5, "story": 5, "duck-pond": 5, "shapes2": 5, "clock": 5, "data": 5, "number-line": 5, "length": 6, "equal-groups": 5, "place-value": 5, "shop-day": 4, "factors": 5, "fraction-bakery": 5, "fraction-dash": 5 };
+  var TOP = { "obstacle-course": 5, "toy-lab": 4, "block-town": 5, "number-arcade": 5, "bunny-run": 5, "shape-ninja": 5, "hungry-monsters": 5, "critter-catch": 5, "island": 5, "shapes1": 5, "pets": 5, "cookies": 5, "rescue": 5, "beads": 5, "eggs": 5, "ten-frame": 5, "story": 5, "duck-pond": 5, "shapes2": 5, "clock": 5, "data": 5, "number-line": 5, "length": 6, "equal-groups": 5, "place-value": 5, "shop-day": 4, "factors": 5, "fraction-bakery": 5 };
   function testing() { try { return !!(root.LEVEL_TEST || (root.parent && root.parent !== root && root.parent.LEVEL_TEST)); } catch (e) { return !!root.LEVEL_TEST; } }
   function html(game, max, cur) {
     css();
