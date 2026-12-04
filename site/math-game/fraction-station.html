@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fraction Space Station</title>
+<meta name="theme-color" content="#3a3f8f">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Fraction Space Station: a different game each round. Pour juice cups into the jug to fill it to exactly the fraction ordered, drop fraction blocks to make wholes (11/4 = 2 3/4), and set how many hops of a fraction the frog makes to catch the fly. Each round won builds the space station. Grade 4 adding fractions, mixed numbers and multiplying a fraction by a whole number.">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.02;margin:0 .1em}
+.fr b{display:block;border-bottom:.09em solid currentColor;padding:0 .14em;font-weight:inherit}
+.fr i{display:block;font-style:normal;padding:0 .14em}
+.mx{display:inline-flex;align-items:center;vertical-align:middle;white-space:nowrap}.mx .mw{font-size:1.35em;margin-right:.04em}
+.task .fr{font-size:.95em}
+.badge{position:absolute;right:6px;top:6px;z-index:7;width:78px;height:66px;background:rgba(255,255,255,.8);border-radius:14px;padding:3px;box-shadow:0 3px 0 rgba(0,0,0,.1);pointer-events:none}
+.badge svg{width:100%;height:100%;display:block}
+.badge.grow{animation:cgrow .7s}@keyframes cgrow{40%{transform:scale(1.25)}}
+.brick{position:absolute;z-index:9;font-size:1.6rem;pointer-events:none;transition:left .8s ease-in,top .8s ease-in,transform .8s ease-in}
+.goldf{z-index:1;border-radius:22px;box-shadow:inset 0 0 0 6px #f5b301,inset 0 0 22px 8px rgba(255,216,74,.7);animation:gpulse 1.6s infinite alternate}
+@keyframes gpulse{to{box-shadow:inset 0 0 0 6px #ffd84a,inset 0 0 30px 12px rgba(255,216,74,.9)}}
+.goldtag{display:block;font:700 .95rem Fredoka,sans-serif;color:#a06a00;margin-bottom:2px}
+.eqbig{font-family:Fredoka,sans-serif;font-size:1.7rem;color:#2f9e5b}
+.star{position:absolute;z-index:0;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.8;pointer-events:none}
+.hand{position:absolute;font-size:2.3rem;z-index:11;pointer-events:none;animation:tap 1s ease-in-out infinite}@keyframes tap{50%{transform:translateY(10px)}}
+@keyframes kno{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.1)}}
+.tag{position:absolute;z-index:8;transform:translate(-50%,-50%);font:700 1.4rem Fredoka,sans-serif;color:#fff;background:#5a4fcf;border-radius:14px;padding:3px 12px;pointer-events:none;animation:ptag 1.4s forwards;white-space:nowrap;display:flex;align-items:center;gap:6px}
+@keyframes ptag{0%{opacity:0;margin-top:10px}15%{opacity:1;margin-top:0}80%{opacity:1}100%{opacity:0;margin-top:-26px}}
+.meter{position:absolute;z-index:3;display:flex;gap:6px}.meter i{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.35);box-shadow:inset 0 0 0 3px #fff;display:block}.meter i.on{background:#ffd84a;box-shadow:inset 0 0 0 3px #e0a800}
+.alien{position:absolute;z-index:4;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;transform:translateX(-50%)}
+.alien .face{line-height:1}.alien .face.yum{animation:cgrow .6s}
+.ticket{background:#fff;border-radius:14px;padding:3px 12px;font:700 var(--f,1.5rem) Fredoka,sans-serif;color:#5a4fcf;box-shadow:0 4px 0 rgba(0,0,0,.15);border:3px solid #b9b2ff}
+/* juice */
+.jug{position:absolute;z-index:3;background:rgba(255,255,255,.28);border:4px solid #e8f6ff;border-top:0;border-radius:0 0 26px 26px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.liq{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#ffb347,#ff8a3d);transition:height .55s ease-out,background .3s}
+.liq.over{background:linear-gradient(180deg,#ff6b6b,#d9403a)}
+.liq::before{content:"";position:absolute;left:0;right:0;top:-6px;height:12px;border-radius:50%;background:#ffd27a;opacity:.9}
+.jt{position:absolute;left:0;width:22%;height:3px;margin-top:-1px;background:rgba(255,255,255,.85);z-index:2}
+.tline{position:absolute;left:-4px;right:-4px;height:5px;margin-top:-2px;background:#ffd84a;box-shadow:0 0 8px #ffd84a;z-index:3}
+.jl{position:absolute;z-index:3;transform:translate(-100%,-50%);font:700 1.1rem Fredoka,sans-serif;color:#fff;pointer-events:none}
+.cup{position:absolute;z-index:4;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;touch-action:manipulation;transition:left .4s,top .4s,opacity .3s}
+.cup .gl{position:relative;width:100%;border:3px solid #e8f6ff;border-top:0;border-radius:0 0 12px 12px;background:rgba(255,255,255,.22);overflow:hidden}
+.cup .gl u{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#ffb347,#ff8a3d);text-decoration:none}
+.cup .lab{font:700 var(--f) Fredoka,sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.cup.used{opacity:.35;pointer-events:none}.cup.no{animation:kno .45s}
+/* blocks */
+.board{position:absolute;z-index:2;background:rgba(10,14,50,.45);border-radius:10px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.5)}
+.cell{position:absolute;z-index:3;border-radius:6px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2),inset 0 3px 0 rgba(255,255,255,.35)}
+.piece{position:absolute;z-index:4;border-radius:8px;display:flex;align-items:center;justify-content:center;font:700 var(--f) Fredoka,sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.3);box-shadow:inset 0 -4px 0 rgba(0,0,0,.2),inset 0 3px 0 rgba(255,255,255,.35),0 0 0 3px #fff;transition:left .12s}
+.ghost{position:absolute;z-index:2;border-radius:8px;background:rgba(255,255,255,.18)}
+.row1{position:absolute;z-index:5;display:flex;align-items:center;justify-content:center;font:700 1.6rem Fredoka,sans-serif;color:#fff;background:rgba(255,216,74,.85);border-radius:8px;pointer-events:none;animation:rowgo .7s forwards}
+@keyframes rowgo{0%{opacity:0;transform:scaleY(.4)}30%{opacity:1;transform:scaleY(1.1)}100%{opacity:0;transform:scaleX(1.1)}}
+.wholes{position:absolute;z-index:4;display:flex;flex-direction:column;align-items:center;gap:2px;font:700 1rem Fredoka,sans-serif;color:#fff;pointer-events:none;text-align:center}
+.wholes .big{font-size:2rem;line-height:1}
+.nextp{position:absolute;z-index:4;border-radius:6px;box-shadow:0 0 0 2px #fff}
+.btns .mv{font-size:1.8rem;padding:6px 0}
+/* frog */
+.nl{position:absolute;z-index:2;height:8px;border-radius:4px;background:#e8f6ff}
+.tk{position:absolute;z-index:2;width:3px;margin-left:-1.5px;border-radius:2px;background:#e8f6ff}.tk.u{width:6px;margin-left:-3px}
+.nn{position:absolute;z-index:2;transform:translateX(-50%);font:700 1.5rem Fredoka,sans-serif;color:#fff;pointer-events:none}
+.frog{position:absolute;z-index:5;transform:translate(-50%,-90%);line-height:1;pointer-events:none;transition:left .42s ease-in-out}
+.frog.hop{animation:fhop .42s ease-in-out}@keyframes fhop{50%{margin-top:-38px}}
+.fly{position:absolute;z-index:4;transform:translate(-50%,-100%);line-height:1;pointer-events:none;animation:buzz .5s ease-in-out infinite alternate}@keyframes buzz{to{margin-top:-6px}}
+.arcs{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:visible}
+.pad{position:absolute;z-index:3;transform:translate(-50%,-50%);line-height:1;pointer-events:none;animation:pop .35s}
+.lz{position:absolute;z-index:6;cursor:pointer;touch-action:manipulation}
+.hopn{display:flex;align-items:center;justify-content:center;font:700 2rem Fredoka,sans-serif;color:#3a3f8f;background:#fff;border-radius:14px}
+.mark{position:absolute;z-index:4;transform:translate(-50%,0);background:#fff;border-radius:10px;padding:2px 7px;font:700 1rem Fredoka,sans-serif;color:#5a4fcf;pointer-events:none;animation:pop .35s;white-space:nowrap}
+.endbadge{width:170px;height:140px;margin:4px auto 0}.endbadge svg{width:100%;height:100%}
+.wrap .stage{height:max(380px,calc(100vh - 390px))}
+</style>
+</head><body>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261205a"></script><script src="g1kit.js?v=20261203c"></script>
+<script>
+(function(){
+  "use strict";
+  // Fraction Space Station (Grade 4, Unit 3: adding and subtracting fractions, mixed numbers, a fraction times a whole number).
+  // 6 rounds a level, 5 right opens the next. A different game each round, never the same twice in a row; the kinds missed more often
+  // come up more often. No hints before an answer; after a wrong one the helper says why.
+  //   juice   an alien orders a jug of t/d: tap juice cups (c/d each) to pour them in, to the line exactly. Too much spills back out.
+  //   blocks  bars of k/d fall onto a board d cells wide; move them so rows fill up: a full row is 1 whole and goes away.
+  //           At the end n/d = wholes and a part (11/4 = 2 3/4). Too few wholes: once more, then the round is lost.
+  //   frog    the frog hops a/d each time: set how many hops reach the fly (level 3 up), or tap where k hops land (level 4 up)
+  //   level 1 juice, blocks (fourths, eighths; blocks make whole numbers) · 2 + mixed numbers, thirds, sixths · 3 + frog, fifths,
+  //   tenths, twelfths · 4 frog lands · 5 everything, faster
+  // Round 4 of a level is the golden round: harder, double coins. Each round won builds this level's part of the space station.
+  var $=function(id){ return document.getElementById(id); };
+  var Q=null, W=0, H=0, G={}, last="", raf=0;
+  var COLS=[["#ff7a9c","#d9407a"],["#ffb347","#e07b1e"],["#6cc6ff","#2f86c4"],["#7cd67c","#3f9b4f"],["#b28cff","#7a4fd0"],["#4ad9c8","#1f9e8e"]];
+  var K=G1Kit({
+    id:"fraction-station", store:"fractionStation.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["🚀 Fraction Space Station","🚀 分数太空站"], name:"Fraction Space Station", nameZh:"分数太空站", sub:["Adding Fractions, Mixed Numbers, Fraction × Whole","分数加减、带分数、分数乘整数"], lang:true, read:"button",
+    score:["Games","局"], goal:6, need:5, pause:2600,
+    colors:{bg:"#eef0ff",line:"#cfd3f5",accent:"#5a4fcf",stage:"linear-gradient(180deg,#1d2366,#3a3f8f)"},
+    how:['<div>🧃 Tap juice cups to fill the jug to exactly the fraction the alien wants. Too much spills!</div><div>🧱 Move the falling blocks so each row fills up: a full row is 1 whole.</div><div>🐸 The frog hops the same fraction each time. How many hops reach the fly?</div><div>🚀 Every round you win builds the space station!</div>',
+         '<div>🧃 点果汁杯倒进大杯，倒到外星人要的分数刚好满。倒多了会洒出来！</div><div>🧱 左右移动掉下来的方块，把一行拼满：一整行就是 1。</div><div>🐸 青蛙每次跳一样长。跳几次能吃到苍蝇？</div><div>🚀 每赢一局，太空站就多建一块！</div>'],
+    welcome:["🚀 Welcome to the Fraction Space Station!","🚀 欢迎来到分数太空站！"], hello:["Let's build a space station!","一起建太空站吧！"],
+    round:round, resize:function(){ if(Q&&!Q.anim) draw(); }
+  });
+  var S=K.S; if(!S.weak) S.weak={};
+  function zh(){ return K.lang()==="zh"; }
+  function T(en,cn){ return zh()?cn:en; }
+  function pick(a){ return a[K.rnd(a.length)]; }
+  function gcd(a,b){ return b?gcd(b,a%b):a; }
+  function F(a,b){ return '<span class="fr" data-f="'+a+'/'+b+'"><b>'+a+'</b><i>'+b+'</i></span>'; }
+  function f(a,b){ return a+"/"+b; }
+  // a mixed number: 2 3/4 (a whole number alone when there is no part)
+  function M(n,d){ var w=Math.floor(n/d), r=n%d; if(!r) return String(w); if(!w) return F(r,d);
+    return '<span class="mx" data-m="'+w+','+r+','+d+'"><b class="mw">'+w+'</b><span class="fr"><b>'+r+'</b><i>'+d+'</i></span></span>'; }
+  function m(n,d){ var w=Math.floor(n/d), r=n%d; return !r?String(w):!w?f(r,d):w+" "+f(r,d); }
+  var ORD={2:["half","halves"],3:["third","thirds"],4:["fourth","fourths"],5:["fifth","fifths"],6:["sixth","sixths"],8:["eighth","eighths"],10:["tenth","tenths"],12:["twelfth","twelfths"],100:["hundredth","hundredths"]};
+  function saidF(a,b,lang){ if(lang==="zh") return b+"分之"+a; var o=ORD[b]; return o?a+" "+o[+a===1?0:1]:a+" over "+b; }
+  function spoken(h,lang){ return String(h)
+    .replace(/<span class="mx" data-m="(\d+),(\d+),(\d+)">[\s\S]*?<\/i><\/span><\/span>/g,function(x,w,a,b){ return " "+w+(lang==="zh"?"又":" and ")+saidF(a,b,lang)+" "; })
+    .replace(/<span class="fr" data-f="(\d+)\/(\d+)">[\s\S]*?<\/span>/g,function(x,a,b){ return " "+saidF(a,b,lang)+" "; })
+    .replace(/×/g,lang==="zh"?" 乘 ":" times ").replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim(); }
+  function task(pr,wait){ if(Q&&Q.gold&&!Q.over) pr=['<span class="goldtag">⭐ Golden round · double coins!</span>'+pr[0],'<span class="goldtag">⭐ 金色挑战 · 金币翻倍！</span>'+pr[1]];
+    K.task(pr,spoken(pr[0],"en"),spoken(pr[1],"zh"),wait); }
+  function tell(pr){ K.say(pr); }
+  function dens(L){ return L===1?[4,8]:L===2?[3,4,6,8]:[3,4,5,6,8,10,12]; }
+
+  // ---------- the space station: level p builds part p ----------
+  function stationSvg(prog){
+    var parts=[
+      '<rect x="38" y="36" width="24" height="16" rx="4" fill="#dfe6f5" stroke="#5a6488" stroke-width="2"/><circle cx="50" cy="44" r="4" fill="#6cc6ff"/>',
+      '<rect x="6" y="38" width="28" height="12" fill="#3a6fd8" stroke="#1d3c8a" stroke-width="2"/><path d="M13 38v12M20 38v12M27 38v12" stroke="#9fc4ff" stroke-width="1.5"/><rect x="66" y="38" width="28" height="12" fill="#3a6fd8" stroke="#1d3c8a" stroke-width="2"/><path d="M73 38v12M80 38v12M87 38v12" stroke="#9fc4ff" stroke-width="1.5"/><path d="M34 44h4M62 44h4" stroke="#5a6488" stroke-width="2"/>',
+      '<rect x="42" y="52" width="16" height="14" rx="3" fill="#ffd27a" stroke="#a06a00" stroke-width="2"/><circle cx="50" cy="59" r="3" fill="#fff"/>',
+      '<path d="M50 36v-12" stroke="#5a6488" stroke-width="2"/><path d="M40 18a10 6 0 0 0 20 0Z" fill="#fff" stroke="#5a6488" stroke-width="2"/><circle cx="50" cy="18" r="2" fill="#e0402a"/>',
+      '<path d="M50 66v6" stroke="#5a6488" stroke-width="2"/><path d="M44 84l6-14l6 14Z" fill="#ff7a9c" stroke="#a0305a" stroke-width="1.5"/><path d="M47 84l3 5l3-5Z" fill="#ffd84a"/>'];
+    var tops=[36,38,52,12,70], bots=[52,50,66,36,90], h='<svg viewBox="0 6 100 88" aria-hidden="true"><defs>';
+    for(var p=1;p<=5;p++){ var fr=prog[p]||0; if(fr>0&&fr<1){ var y=bots[p-1]-(bots[p-1]-tops[p-1])*fr; h+='<clipPath id="sp'+p+'"><rect x="0" y="'+y+'" width="100" height="100"/></clipPath>'; } }
+    h+='</defs><circle cx="14" cy="16" r="1.5" fill="#ffd84a"/><circle cx="86" cy="22" r="1.5" fill="#ffd84a"/><circle cx="80" cy="80" r="1.2" fill="#ffd84a"/>';
+    for(p=1;p<=5;p++){ fr=prog[p]||0; if(fr<=0) continue; h+=fr<1?'<g clip-path="url(#sp'+p+')">'+parts[p-1]+'</g>':parts[p-1]; }
+    return h+'</svg>';
+  }
+  var curL=0;
+  function progress(){ var L=curL||K.L, o={}; for(var p=1;p<=5;p++) o[p]=p<Math.max(S.day,L)?1:0; if(curL&&curL<=5&&curL>=S.day&&K.D) o[curL]=Math.min(1,K.D.ok/5); return o; }
+  function drawBadge(grow){ var c=$("station"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="station"></div>'); c=$("station"); } c.innerHTML=stationSvg(progress()); if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
+
+  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.wide=W/H>1.15; G.top=Math.max(80,H*.17); }
+  var STARS=(function(){ var a=[]; for(var i=0;i<26;i++) a.push([Math.random(),Math.random(),Math.random()<.3?4:2]); return a; })();
+  function draw(){
+    geom(); var h='<div class="bg" style="background:'+Q.bg+'"></div>';
+    STARS.forEach(function(s){ h+='<i class="star" style="left:'+(s[0]*100)+'%;top:'+(s[1]*100)+'%;width:'+s[2]+'px;height:'+s[2]+'px"></i>'; });
+    if(Q.gold) h+='<div class="bg goldf"></div>';
+    if(Q.k==="juice") h+=drawJuice();
+    if(Q.k==="blocks") h+=drawBlocks();
+    if(Q.k==="frog") h+=drawFrog();
+    $("scene").innerHTML=h;
+    if(Q.k==="blocks") placePiece();
+  }
+
+  // ---------- a round ----------
+  var KINDS={1:["juice","blocks"],2:["juice","blocks"]};
+  function round(){
+    var L=K.L, tut=K.D.tut&&K.D.n===1, games=KINDS[L]||["juice","blocks","frog"];
+    var bag=[]; games.forEach(function(g){ if(g===last&&games.length>1) return; var w=1+Math.min(3,S.weak[g]||0); for(var i=0;i<w;i++) bag.push(g); });
+    var g=tut?"juice":pick(bag); if(window.__stationOnly) g=window.__stationOnly;
+    cancelAnimationFrame(raf);
+    curL=L; last=g; Q={k:g,tries:0,gold:K.D.n===4&&!tut,easy:K.easy(),L:L,tut:tut};
+    drawBadge(false);
+    if(g==="juice") startJuice(L,tut); else if(g==="blocks") startBlocks(L); else startFrog(L);
+    drawBadge(false);
+  }
+  function miss(){ Q.tries++; S.weak[Q.k]=(S.weak[Q.k]||0)+1; K.save(); }
+
+  // ---------- juice: pour cups into the jug, to the line exactly ----------
+  function startJuice(L,tut){
+    var ds=dens(L); if(Q.easy||tut) ds=ds.filter(function(x){ return x<=8; }); if(Q.gold) ds=L<=2?[6,8]:[8,10,12];
+    var d=pick(ds), t, parts=[], guard=0;
+    while(guard++<100){ t=Math.max(2,Math.ceil(d*.4))+K.rnd(d-Math.max(2,Math.ceil(d*.4))+1); var np=t>=4&&(L>=2||Q.gold)&&Math.random()<.5?3:2; if(t<np) continue;
+      // split t into np cups of at least 1
+      parts=[]; var left=t; for(var i=0;i<np-1;i++){ var c=1+K.rnd(left-(np-1-i)); c=Math.min(c,d-1); parts.push(c); left-=c; } if(left<1||left>=d) continue; parts.push(left); break; }
+    // two more cups that do not make it easy: each smaller than the jug
+    var cups=parts.slice(); while(cups.length<parts.length+2){ var x=1+K.rnd(Math.max(1,t-1)); cups.push(x); }
+    Q.d=d; Q.t=t; Q.lv=0; Q.cups=K.shuffle(cups).map(function(c){ return {c:c,used:false}; }); Q.poured=[]; Q.face=pick(["👽","👾","🤖","🐙"]);
+    Q.bg="linear-gradient(180deg,#1d2366,#3a3f8f)";
+    geom(); draw();
+    task(["Fill the jug to exactly "+F(t,d)+".","把大杯倒到刚好 "+F(t,d)+"。"]);
+    tell(tut?["Tap a cup to pour it into the jug.","点果汁杯，把它倒进大杯。"]:["Which cups make "+f(t,d)+"?","哪几杯加起来是 "+f(t,d)+"？"]);
+    K.btns('<button type="button" data-j="back">↺ '+T("Pour it all back","全部倒回去")+'</button>',1);
+    $("btns").querySelector("[data-j]").onclick=function(){ if(K.busy||Q.over||Q.anim||Q.k!=="juice"||!Q.lv) return; Q.lv=0; Q.poured=[]; Q.cups.forEach(function(c){ c.used=false; }); K.tone([500],.05); draw(); };
+    if(tut) K.later(function(){ hand(document.querySelector(".cup")); },700);
+  }
+  function drawJuice(){
+    var top=G.top+10, area=H-top-10, jh=Math.min(area*.5,300), jw=Math.min(jh*.72,W*.36,230), jx=W/2-jw/2+(G.wide?0:W*.08), jy=top+8;
+    G.jug=[jx,jy,jw,jh];
+    var h='<div class="alien" style="left:'+(jx-Math.min(80,W*.2))+'px;top:'+(jy+6)+'px"><span class="face'+(Q.yum?" yum":"")+'" style="font-size:'+Math.min(56,jh*.22)+'px">'+(Q.yum?"😋":Q.face)+'</span><span class="ticket" style="--f:'+Math.min(28,jh*.11)+'px">'+F(Q.t,Q.d)+'</span></div>';
+    h+='<div class="jug" id="jug" style="left:'+jx+'px;top:'+jy+'px;width:'+jw+'px;height:'+jh+'px">';
+    var ih=jh-4, over=Q.lv>Q.t;
+    h+='<div class="liq'+(over?" over":"")+'" id="liq" style="height:'+(Math.min(1.08,Q.lv/Q.d)*ih)+'px"></div>';
+    for(var i=1;i<Q.d;i++) h+='<i class="jt" style="top:'+(ih-ih*i/Q.d)+'px"></i>';
+    h+='<i class="tline" style="top:'+(ih-ih*Q.t/Q.d)+'px"></i></div>';
+    h+='<div class="jl" style="left:'+(jx-6)+'px;top:'+(jy+jh)+'px">0</div><div class="jl" style="left:'+(jx-6)+'px;top:'+(jy+4)+'px">1</div>';
+    var n=Q.cups.length, cy=jy+jh+Math.max(24,area*.06), ch=Math.min(area-(cy-top)-48,110), cw=Math.min(W*.9/n,96,ch*.8), gx=(W-cw*n)/2;
+    Q.cups.forEach(function(c,i){ var gh=ch*.78;
+      h+='<div class="cup'+(c.used?" used":"")+'" data-c="'+i+'" style="left:'+(gx+i*cw+cw*.12)+'px;top:'+cy+'px;width:'+(cw*.76)+'px;--f:'+Math.min(24,cw*.3)+'px"><div class="gl" style="height:'+gh+'px"><u style="height:'+(c.used?0:c.c/Q.d*100)+'%"></u></div><span class="lab">'+F(c.c,Q.d)+'</span></div>'; });
+    return h;
+  }
+  function pour(i,el){
+    if(K.busy||Q.over||Q.anim) return; var c=Q.cups[i]; if(!c||c.used) return; var hd=$("hand"); if(hd) hd.remove();
+    var before=Q.lv; c.used=true; Q.lv+=c.c; Q.poured.push(i); draw(); K.tone([440,520],.06,"triangle");
+    if(Q.lv>Q.t){ Q.anim=true; miss(); K.tone([200,150],.14,"sawtooth");
+      var sum=before?f(before,Q.d)+" + "+f(c.c,Q.d)+" = "+f(Q.lv,Q.d):f(c.c,Q.d);
+      tell([sum+": more than "+f(Q.t,Q.d)+". It spills back!",sum+"，比 "+f(Q.t,Q.d)+" 多，洒出来了！"]);
+      K.later(function(){ Q.lv=before; c.used=false; Q.poured.pop(); Q.anim=false; draw(); var e=document.querySelector('.cup[data-c="'+i+'"]'); if(e){ e.classList.add("no"); } },1100); return; }
+    if(Q.lv===Q.t){ Q.yum=true; Q.over=true; var ps=Q.poured.map(function(j){ return F(Q.cups[j].c,Q.d); });
+      K.later(function(){ draw(); good(ps.join(" + ")+" = "+F(Q.t,Q.d),["Exactly "+f(Q.t,Q.d)+"!","刚好 "+f(Q.t,Q.d)+"！"]); },600); return; }
+    // nothing left fits
+    var gap=Q.t-Q.lv; if(!Q.cups.some(function(x){ return !x.used&&x.c<=gap; })) tell(["No cup is small enough. Tap ↺ and try other cups.","没有杯子能刚好倒进去了。点 ↺ 换别的杯子试试。"]);
+  }
+
+  // ---------- blocks: bars fall onto a board d wide; full rows are wholes ----------
+  var ROWS=6;
+  function startBlocks(L){
+    var ds=L===1?[4]:L===2?[3,4,6]:[3,4,5,6,8]; if(Q.gold) ds=L<=2?[4,6]:[5,6,8];
+    var d=pick(ds), wh=L===1?1+K.rnd(2):1+K.rnd(L>=3?3:2), r=L===1?0:1+K.rnd(d-1); if(Q.easy) wh=Math.min(wh,2);
+    var n=wh*d+r, pieces=[];
+    // each whole row cut into bars (at most 3 cells long), the part at the end
+    function cutRow(cells){ var out=[]; while(cells>0){ var k=Math.min(cells,1+K.rnd(Math.min(3,d-1))); if(k===d) k=d-1; out.push(k); cells-=k; } return K.shuffle(out); }
+    for(var w=0;w<wh;w++) pieces=pieces.concat(cutRow(d)); if(r) pieces=pieces.concat(cutRow(r));
+    Q.d=d; Q.n=n; Q.wh=wh; Q.r=r; Q.pieces=pieces; Q.bg="linear-gradient(180deg,#141a4d,#2d3480)";
+    resetBlocks(); geom(); draw();
+    task(["Make wholes! "+F(n,d)+" in blocks: fill each row.","拼成整块！一共 "+F(n,d)+" 的方块：把每一行拼满。"]);
+    tell(["A full row is 1 whole. Move the block, then drop it.","拼满一行就是 1。左右移动方块，再放下。"]);
+    K.btns('<button type="button" class="mv" data-b="l" aria-label="'+T("Left","向左")+'">◀</button><button type="button" class="mv" data-b="d" aria-label="'+T("Drop","放下")+'">⬇</button><button type="button" class="mv" data-b="r" aria-label="'+T("Right","向右")+'">▶</button>',3);
+    [].forEach.call(document.querySelectorAll("#btns [data-b]"),function(b){ b.onclick=function(){ var k=b.getAttribute("data-b"); if(k==="l") moveP(-1); else if(k==="r") moveP(1); else dropP(); }; });
+    Q.ts=0; raf=requestAnimationFrame(tick);
+  }
+  function resetBlocks(){ Q.grid=[]; for(var i=0;i<ROWS;i++) Q.grid.push([]); Q.made=0; Q.qi=0; Q.cur=null; Q.over=false; newPiece(); }
+  function newPiece(){ if(Q.qi>=Q.pieces.length){ Q.cur=null; return endBlocks(); } var k=Q.pieces[Q.qi++]; Q.cur={k:k,x:Math.floor((Q.d-k)/2),y:ROWS-.6,c:COLS[(Q.qi*2+k)%COLS.length]}; }
+  function colH(c){ for(var r=ROWS-1;r>=0;r--) if(Q.grid[r][c]) return r+1; return 0; }
+  function landRow(p){ var m=0; for(var c=p.x;c<p.x+p.k;c++) m=Math.max(m,colH(c)); return m; }
+  function speedB(){ return ([0,.7,.85,1,1.15,1.3][Math.min(5,Q.L)]||1.3)*(Q.easy?.8:1)*(Q.gold?1.2:1); }
+  function tick(ts){ if(!Q||Q.k!=="blocks") return; var me=Q; raf=requestAnimationFrame(function(t){ if(Q===me) tick(t); });
+    var dt=Q.ts?Math.min(.05,(ts-Q.ts)/1000):0; Q.ts=ts; if($("over")||document.hidden||K.busy||Q.over||!Q.cur||Q.anim) return;
+    dt*=window.__stationSpeed||1; Q.cur.y-=dt*(Q.fast?14:speedB()); var lr=landRow(Q.cur); if(Q.cur.y<=lr) lock(lr); else placePiece(); }
+  function moveP(m){ if(!Q||Q.k!=="blocks"||!Q.cur||Q.over||K.busy||Q.anim) return; var nx=Math.max(0,Math.min(Q.d-Q.cur.k,Q.cur.x+m)); if(nx===Q.cur.x) return;
+    // a bar cannot slide into blocks beside it
+    for(var c=nx;c<nx+Q.cur.k;c++) if(colH(c)>Q.cur.y) return; Q.cur.x=nx; K.tone([600],.02); placePiece(); }
+  function dropP(){ if(!Q||Q.k!=="blocks"||!Q.cur||Q.over||K.busy||Q.anim) return; Q.fast=true; }
+  function setX(col){ if(!Q.cur) return; var nx=Math.max(0,Math.min(Q.d-Q.cur.k,col-Math.floor(Q.cur.k/2))); var step=nx>Q.cur.x?1:-1; while(Q.cur.x!==nx){ var x0=Q.cur.x; moveP(step); if(Q.cur.x===x0) break; } }
+  function lock(r){ var p=Q.cur; Q.fast=false; if(r>=ROWS){ Q.cur=null; return endBlocks(true); }
+    for(var c=p.x;c<p.x+p.k;c++) Q.grid[r][c]=p.c; K.tone([330],.05,"triangle");
+    var full=true; for(c=0;c<Q.d;c++) if(!Q.grid[r][c]) full=false;
+    if(full){ Q.made++; Q.anim=true; Q.cur=null; draw(); var b=G.bd; $("scene").insertAdjacentHTML("beforeend",'<div class="row1" style="left:'+b[0]+'px;top:'+(b[1]+b[3]-(r+1)*b[4])+'px;width:'+(b[4]*Q.d)+'px;height:'+b[4]+'px">= 1</div>');
+      K.tone([660,880,1100],.07);
+      K.later(function(){ Q.grid.splice(r,1); Q.grid.push([]); Q.anim=false; newPiece(); draw(); },650); return; }
+    newPiece(); draw(); }
+  function endBlocks(top){
+    var left=0; Q.grid.forEach(function(row){ for(var c=0;c<Q.d;c++) if(row[c]) left++; });
+    if(!top&&Q.made===Q.wh){ Q.over=true; draw(); return good(F(Q.n,Q.d)+" = "+M(Q.n,Q.d),Q.r?[Q.wh+" whole"+(Q.wh>1?"s":"")+" and "+f(Q.r,Q.d)+".",Q.wh+" 个整块，还有 "+f(Q.r,Q.d)+"。"]:[Q.wh+" whole"+(Q.wh>1?"s":"")+"!",Q.wh+" 个整块！"]); }
+    miss(); Q.over=true; draw(); K.tone([200,150],.14,"sawtooth");
+    var say=top?["The blocks reached the top!","方块堆到顶啦！"]:["Only "+Q.made+" whole"+(Q.made===1?"":"s")+": some rows have gaps. "+f(Q.n,Q.d)+" can make "+Q.wh+".","只拼成 "+Q.made+" 个整块：有的行有空格。"+f(Q.n,Q.d)+" 能拼成 "+Q.wh+" 个。"];
+    if(Q.tries<2){ tell([say[0]+" Try again!",say[1]+"再来一次！"]); K.later(function(){ Q.over=false; resetBlocks(); draw(); },2200); return; }
+    tell(say); K.later(function(){ show(F(Q.n,Q.d)+" = "+M(Q.n,Q.d)); K.later(function(){ K.done(false); },2400); },1200);
+  }
+  function drawBlocks(){
+    var top=G.top+6, area=H-top-10, side=G.wide?Math.min(130,W*.16):74, cs=Math.min((W-24-side*(G.wide?2:1))/Q.d,(area-6)/ROWS,G.wide?90:80), bw=cs*Q.d, bh=cs*ROWS, bx=G.wide?(W-bw)/2:(W-side-bw)/2, by=top+(area-bh)/2;
+    G.bd=[bx,by,bw,bh,cs];
+    var h='<div class="board" id="board" style="left:'+(bx-4)+'px;top:'+(by-4)+'px;width:'+(bw+8)+'px;height:'+(bh+8)+'px"></div>';
+    for(var r=0;r<ROWS;r++) for(var c=0;c<Q.d;c++){ var col=Q.grid[r][c]; if(col) h+='<div class="cell" style="left:'+(bx+c*cs+2)+'px;top:'+(by+bh-(r+1)*cs+2)+'px;width:'+(cs-4)+'px;height:'+(cs-4)+'px;background:'+col[0]+'"></div>'; }
+    // how many wholes so far, and the next block
+    var wx=G.wide?bx-side/2-10:bx+bw+side/2+4, wy=by+20;
+    h+='<div class="wholes" style="left:'+(wx-40)+'px;top:'+wy+'px;width:80px"><span>'+T("wholes","整块")+'</span><span class="big">'+Q.made+'</span></div>';
+    var nk=Q.pieces[Q.qi]; if(nk) h+='<div class="wholes" style="left:'+((G.wide?bx+bw+side/2+10:wx)-40)+'px;top:'+(G.wide?by+20:by+110)+'px;width:80px"><span>'+T("next","下一个")+'</span><span class="nextp" style="position:static;display:block;width:'+Math.round(64*nk/Q.d)+'px;height:16px;background:#ffb347;margin:8px auto 0"></span></div>';
+    h+='<div class="ghost" id="ghost"></div><div class="piece" id="piece"></div>';
+    return h;
+  }
+  function placePiece(){ var e=$("piece"), gh=$("ghost"); if(!e) return; var p=Q.cur, b=G.bd; if(!p||!b){ e.style.display="none"; if(gh) gh.style.display="none"; return; }
+    var cs=b[4], y=Math.min(p.y,ROWS-1); e.style.display="flex"; e.style.left=(b[0]+p.x*cs+2)+"px"; e.style.top=(b[1]+b[3]-(y+1)*cs+2)+"px"; e.style.width=(p.k*cs-4)+"px"; e.style.height=(cs-4)+"px";
+    e.style.background=p.c[0]; e.style.setProperty("--f",Math.min(cs*.36,26)+"px"); if(e.getAttribute("data-k")!==p.k+"/"+Q.d){ e.innerHTML=F(p.k,Q.d); e.setAttribute("data-k",p.k+"/"+Q.d); }
+    var lr=landRow(p); if(gh&&lr<ROWS){ gh.style.display="block"; gh.style.left=(b[0]+p.x*cs+2)+"px"; gh.style.top=(b[1]+b[3]-(lr+1)*cs+2)+"px"; gh.style.width=(p.k*cs-4)+"px"; gh.style.height=(cs-4)+"px"; } }
+
+  // ---------- frog: hops of a/d ----------
+  function startFrog(L){
+    var ds=[2,3,4,5,6,8]; if(Q.gold) ds=[3,4,5,6]; var n=Q.gold?3:2; Q.flies=[];
+    for(var g=0;Q.flies.length<n&&g<200;g++){ var d=pick(ds), a=1+K.rnd(d-1), k=2+K.rnd(Q.easy?3:5), p=a*k; if(gcd(a,d)>1&&a>1) continue;
+      var R=Math.ceil(p/d+.01); if(R>4||R*d>28||p%d===0&&Math.random()<.6) continue;
+      Q.flies.push({a:a,d:d,k:k,mode:L>=4&&Math.random()<.5?"land":"count",mixed:Math.random()<.5,R:Math.max(2,R)}); }
+    Q.fi=0; Q.bg="linear-gradient(180deg,#1d2366,#2f5a8f)"; nextFly();
+  }
+  function nextFly(){ var fl=curFly(); Q.pos=0; Q.hops=fl.mode==="count"?1:0; Q.arcs=0; Q.pad=-1; Q.busyF=false; Q.done=false; geom(); draw();
+    var at=fl.mixed?M(fl.a*fl.k,fl.d):F(fl.a*fl.k,fl.d);
+    if(fl.mode==="count"){ task(["The frog hops "+F(fl.a,fl.d)+" each time. How many hops to the fly at "+at+"?","青蛙每次跳 "+F(fl.a,fl.d)+"。跳几次能吃到 "+at+" 处的苍蝇？"]);
+      tell(Q.fi?["Next fly!","下一只苍蝇！"]:["Set the hops with − and +, then tap Go!","用 − 和 + 设定跳几次，再点“跳”！"]); hopBtns(); }
+    else { task(["The frog hops "+fl.k+" times, "+F(fl.a,fl.d)+" each. Tap where it lands.","青蛙跳 "+fl.k+" 次，每次 "+F(fl.a,fl.d)+"。点它会落在哪里。"]);
+      tell(["Put a lily pad there: the fly waits on it.","在那里放一片荷叶，苍蝇会停在上面。"]); K.hideAll(); }
+  }
+  function curFly(){ return Q.flies[Math.min(Q.fi,Q.flies.length-1)]; }
+  function hopBtns(){ K.btns('<button type="button" class="mv" data-h="-" aria-label="'+T("Fewer","少一次")+'">−</button><span class="hopn" id="hopn">'+Q.hops+'</span><button type="button" class="mv" data-h="+" aria-label="'+T("More","多一次")+'">+</button><button type="button" class="main" data-h="go">🐸 '+T("Go!","跳！")+'</button>',4);
+    [].forEach.call(document.querySelectorAll("#btns [data-h]"),function(b){ b.onclick=function(){ var k=b.getAttribute("data-h"); if(Q.busyF||K.busy||Q.over) return;
+      if(k==="go") return hopGo(Q.hops); Q.hops=Math.max(1,Math.min(12,Q.hops+(k==="+"?1:-1))); $("hopn").textContent=Q.hops; K.tone([600],.03); }; }); }
+  function lineX(u){ var fl=curFly(); return G.lx0+(G.lx1-G.lx0)*u/(fl.R*fl.d); }
+  function drawFrog(){
+    var fl=curFly(), x0=W*.07, x1=W*.93, y=G.top+(H-G.top)*.62, tot=fl.R*fl.d, fs=Math.min(58,(H-G.top)*.15); G.lx0=x0; G.lx1=x1; G.ly=y;
+    var h='<div class="meter" style="left:'+(W/2-Q.flies.length*14)+'px;top:'+(G.top-4)+'px">'; for(var i=0;i<Q.flies.length;i++) h+='<i class="'+(i<Q.fi?"on":"")+'"></i>'; h+='</div>';
+    h+='<div class="nl" style="left:'+(x0-10)+'px;top:'+(y-4)+'px;width:'+(x1-x0+20)+'px"></div>';
+    for(var u=0;u<=tot;u++){ var wh=u%fl.d===0, x=lineX(u); h+='<div class="tk'+(wh?" u":"")+'" style="left:'+x+'px;top:'+(y-(wh?18:11))+'px;height:'+(wh?36:22)+'px"></div>'; if(wh) h+='<div class="nn" style="left:'+x+'px;top:'+(y+22)+'px">'+(u/fl.d)+'</div>'; }
+    // the hops made so far, as arcs
+    var sv='<svg class="arcs" width="'+W+'" height="'+H+'">'; for(var j=0;j<Q.arcs;j++){ var a=lineX(j*fl.a), b=lineX((j+1)*fl.a); sv+='<path d="M'+a+' '+(y-6)+'Q'+((a+b)/2)+' '+(y-6-Math.min(70,(b-a)*.9+20))+' '+b+' '+(y-6)+'" fill="none" stroke="#7cd67c" stroke-width="3"/>'; } h+=sv+'</svg>';
+    if(fl.mode==="count"||Q.pad>=0){ var fu=fl.mode==="count"?fl.a*fl.k:Q.pad; if(!Q.ate) h+='<div class="fly" style="left:'+lineX(fu)+'px;top:'+(y-fs*1.6)+'px;font-size:'+(fs*.6)+'px">🪰</div>'; }
+    if(Q.pad>=0) h+='<div class="pad" style="left:'+lineX(Q.pad)+'px;top:'+y+'px;font-size:'+(fs*.7)+'px">🍃</div>';
+    if(Q.lbl) h+='<div class="mark" style="left:'+lineX(Q.lbl[0])+'px;top:'+(y+50)+'px">'+Q.lbl[1]+'</div>';
+    h+='<div class="frog'+(Q.hopping?" hop":"")+'" id="frog" style="left:'+lineX(Q.pos)+'px;top:'+(y-2)+'px;font-size:'+fs+'px">'+(Q.ate?"😋":"🐸")+'</div>';
+    if(fl.mode==="land"&&!Q.busyF&&!Q.done) h+='<div class="lz" id="lz" style="left:'+(x0-20)+'px;width:'+(x1-x0+40)+'px;top:'+(y-60)+'px;height:110px"></div>';
+    return h;
+  }
+  // the frog hops n times, one after another, then eats if the fly is where it lands
+  function hopGo(n){ var fl=curFly(); Q.busyF=true; Q.pos=0; Q.arcs=0; Q.lbl=null; Q.ate=false; draw(); var j=0;
+    (function one(){ if(j>=n) return K.later(landed,350); j++; Q.pos=j*fl.a; Q.arcs=j; Q.hopping=true; draw(); K.tone([500+j*40],.05,"triangle");
+      K.later(function(){ Q.hopping=false; one(); },430); })(); }
+  function landed(){ var fl=curFly(), target=fl.mode==="count"?fl.a*fl.k:Q.pad, n=Q.arcs, at=fl.a*n;
+    Q.lbl=[at,n+" × "+F(fl.a,fl.d)+" = "+F(at,fl.d)];
+    if(at===target){ Q.ate=true; draw(); K.tone([660,880,1100],.08); var eq=n+" × "+F(fl.a,fl.d)+" = "+F(at,fl.d)+(at%fl.d&&at>fl.d?" = "+M(at,fl.d):at%fl.d?"":" = "+(at/fl.d));
+      Q.got=(Q.got||[]).concat([eq]);
+      tell(["Yum! "+n+" × "+f(fl.a,fl.d)+" = "+f(at,fl.d)+".","吃到啦！"+n+" × "+f(fl.a,fl.d)+" = "+f(at,fl.d)+"。"]);
+      K.later(function(){ Q.fi++; Q.ate=false; Q.lbl=null; if(Q.fi>=Q.flies.length) return good(Q.got.join(" · "),["The frog caught every fly!","青蛙吃到了所有的苍蝇！"]); nextFly(); },1700); return; }
+    miss(); draw(); K.tone([200,150],.14,"sawtooth");
+    if(fl.mode==="count") tell([n+" hops: "+n+" × "+f(fl.a,fl.d)+" = "+f(at,fl.d)+". The fly is somewhere else.",n+" 次：" +n+" × "+f(fl.a,fl.d)+" = "+f(at,fl.d)+"。苍蝇不在这里。"]);
+    else tell([n+" × "+f(fl.a,fl.d)+" = "+f(at,fl.d)+", but the lily pad is at "+f(Q.pad,fl.d)+".",n+" × "+f(fl.a,fl.d)+" = "+f(at,fl.d)+"，可是荷叶在 "+f(Q.pad,fl.d)+"。"]);
+    if(Q.tries>=4){ Q.done=true; K.later(function(){ show(fl.k+" × "+F(fl.a,fl.d)+" = "+F(fl.a*fl.k,fl.d)); K.later(function(){ K.done(false); },2400); },1600); return; }
+    K.later(function(){ Q.pos=0; Q.arcs=0; Q.busyF=false; if(fl.mode==="land") Q.pad=-1; draw(); },1800);
+  }
+  function tapLand(x){ var fl=curFly(); if(Q.busyF||K.busy||Q.done) return; var tot=fl.R*fl.d, u=Math.round((x-G.lx0)/(G.lx1-G.lx0)*tot); u=Math.max(1,Math.min(tot,u));
+    Q.pad=u; draw(); K.tone([520],.05); Q.busyF=true; K.later(function(){ hopGo(fl.k); },500); }
+
+  // ---------- touch ----------
+  function local(e){ var sr=$("stage").getBoundingClientRect(), z=W/sr.width; return [(e.clientX-sr.left)*z,(e.clientY-sr.top)*z]; }
+  var sw=null;
+  $("stage").addEventListener("pointerdown",function(e){
+    if(!Q||K.busy) return; var t=e.target, c=t.closest?t.closest(".cup,#lz,#board,#piece,.cell,.ghost"):null;
+    if(Q.k==="juice"&&c&&c.classList.contains("cup")) return pour(+c.getAttribute("data-c"),c);
+    if(Q.k==="frog"&&c&&c.id==="lz") return tapLand(local(e)[0]);
+    if(Q.k==="blocks"){ var p=local(e); if(G.bd&&p[0]>G.bd[0]-30&&p[0]<G.bd[0]+G.bd[2]+30&&p[1]>G.bd[1]-40){ e.preventDefault(); sw={x:p[0],y:p[1],t:Date.now()}; } }
+  });
+  document.addEventListener("pointerup",function(e){ if(!sw||!Q||Q.k!=="blocks") { sw=null; return; } var p=local(e), dx=p[0]-sw.x, dy=p[1]-sw.y; sw=null;
+    if(dy>50&&dy>Math.abs(dx)) return dropP();
+    if(Math.abs(dx)>24){ var steps=Math.max(1,Math.round(Math.abs(dx)/G.bd[4])); for(var i=0;i<steps;i++) moveP(dx>0?1:-1); return; }
+    // a tap: the block moves under the finger
+    setX(Math.floor((p[0]-G.bd[0])/G.bd[4])); });
+  document.addEventListener("keydown",function(e){ if(!Q||$("over")) return;
+    if(Q.k==="blocks"){ if(e.key==="ArrowLeft"){ moveP(-1); e.preventDefault(); } else if(e.key==="ArrowRight"){ moveP(1); e.preventDefault(); } else if(e.key==="ArrowDown"||e.key===" "){ dropP(); e.preventDefault(); } }
+    if(Q.k==="frog"&&Q.flies&&curFly().mode==="count"&&!Q.busyF){ if(e.key==="ArrowUp"||e.key==="+"){ Q.hops=Math.min(12,Q.hops+1); var hn=$("hopn"); if(hn) hn.textContent=Q.hops; e.preventDefault(); } if(e.key==="ArrowDown"||e.key==="-"){ Q.hops=Math.max(1,Q.hops-1); var hn2=$("hopn"); if(hn2) hn2.textContent=Q.hops; e.preventDefault(); } if(e.key==="Enter"){ hopGo(Q.hops); e.preventDefault(); } } });
+
+  // ---------- the round is over ----------
+  function show(eq){ K.hideAll(); K.task('<span class="eqbig">'+eq+'</span>'); }
+  function good(eq,pr){
+    Q.over=true; K.hideAll(); task(['<span class="eqbig">'+eq+'</span><span class="cn">'+pr[0]+'</span>','<span class="eqbig">'+eq+'</span><span class="cn">'+pr[1]+'</span>']);
+    if(!Q.tries&&S.weak[Q.k]) S.weak[Q.k]--;
+    var extra=Q.gold?(Q.tries?1:3):0;
+    K.done(true,Q.tries);
+    if(extra){ S.coins+=extra; K.D.coins+=extra; K.save(); K.hud(); K.later(function(){ K.float("⭐ +"+extra+" 🪙"); },500); }
+    var c=$("station"); if(c){ var b=document.createElement("div"); b.className="brick"; b.textContent="🛰️"; b.style.left=(W/2)+"px"; b.style.top=(H/2)+"px"; $("stage").appendChild(b);
+      K.later(function(){ b.style.left=(W-50)+"px"; b.style.top="20px"; b.style.transform="scale(.5)"; },60);
+      K.later(function(){ b.remove(); drawBadge(true); K.tone([392,523,659],.06); },900); }
+  }
+  function hand(el){ if(!el) return; var r=el.getBoundingClientRect(), sr=$("stage").getBoundingClientRect(), z=W/sr.width, h=document.createElement("div"); h.className="hand"; h.id="hand"; h.textContent="👆";
+    h.style.left=((r.left-sr.left+r.width*.35)*z)+"px"; h.style.top=((r.top-sr.top+r.height*.4)*z)+"px"; $("stage").appendChild(h); }
+  var mo=new MutationObserver(function(){ var o=$("over"); if(!o||o.querySelector(".endbadge")) return; var h2=o.querySelector("h2"); if(!h2) return;
+    h2.insertAdjacentHTML("afterend",'<div class="endbadge" style="background:#1d2366;border-radius:18px;padding:6px">'+stationSvg(progress())+'</div>'); });
+  mo.observe($("wrap"),{childList:true});
+  window.__station={q:function(){ return Q; },K:K};
+  K.start(); drawBadge(false);
+})();
+</script>
+</body></html>
