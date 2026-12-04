@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Number Farm</title>
+<meta name="theme-color" content="#3f9b4b">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Number Farm: a different game each round. Put fences in the field to split 34 × 26 into tens and ones and grow each plot (30 × 20, 30 × 6, 4 × 20, 4 × 6), pack 157 eggs into crates and boxes of 6 to find 157 ÷ 6 = 26 R 1, throw the hay bale to about 48 × 21 on the number line, and send the school buses to see what to do with the remainder. Each round won builds the farm. Grade 4 multiplying and dividing multi-digit numbers. 数字农场：多位数乘除法。">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.badge{position:absolute;right:6px;top:6px;z-index:7;width:84px;height:64px;background:rgba(255,255,255,.85);border-radius:14px;padding:3px;box-shadow:0 3px 0 rgba(0,0,0,.1);pointer-events:none}
+.badge svg{width:100%;height:100%;display:block}
+.badge.grow{animation:cgrow .7s}@keyframes cgrow{40%{transform:scale(1.25)}}
+.brick{position:absolute;z-index:9;font-size:1.6rem;pointer-events:none;transition:left .8s ease-in,top .8s ease-in,transform .8s ease-in}
+.goldf{z-index:1;border-radius:22px;box-shadow:inset 0 0 0 6px #f5b301,inset 0 0 22px 8px rgba(255,216,74,.7);animation:gpulse 1.6s infinite alternate}
+@keyframes gpulse{to{box-shadow:inset 0 0 0 6px #ffd84a,inset 0 0 30px 12px rgba(255,216,74,.9)}}
+.goldtag{display:block;font:700 .95rem Fredoka,sans-serif;color:#a06a00;margin-bottom:2px}
+.eqbig{font-family:Fredoka,sans-serif;font-size:1.55rem;color:#2f9e5b}
+@keyframes kno{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.1)}}
+.tag{position:absolute;z-index:8;transform:translate(-50%,-50%);font:700 1.3rem Fredoka,sans-serif;color:#fff;background:#3f9b4b;border-radius:14px;padding:3px 12px;pointer-events:none;animation:ptag 1.6s forwards;white-space:nowrap}
+@keyframes ptag{0%{opacity:0;margin-top:10px}15%{opacity:1;margin-top:0}80%{opacity:1}100%{opacity:0;margin-top:-26px}}
+.meter{position:absolute;z-index:3;display:flex;gap:6px}.meter i{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 3px #fff;display:block}.meter i.on{background:#ffd84a;box-shadow:inset 0 0 0 3px #e0a800}
+.card{position:absolute;z-index:4;transform:translate(-50%,-50%);background:#fff;border-radius:16px;padding:6px 16px;font:700 var(--f,1.6rem) Fredoka,sans-serif;color:#2f6b2a;box-shadow:0 4px 0 rgba(0,0,0,.15);border:3px solid #9fd38f;white-space:nowrap;pointer-events:none}
+/* field */
+.field{position:absolute;z-index:2;border-radius:8px;background:repeating-linear-gradient(0deg,#a8703a 0 10px,#b9824f 10px 20px);box-shadow:0 0 0 5px #7a4f2a}
+.plot{position:absolute;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px #7a4f2a;font:700 var(--f) Fredoka,sans-serif;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.45);line-height:1.15;overflow:hidden;text-align:center}
+.plot.grown{background:repeating-linear-gradient(90deg,#6db85a 0 12px,#7cc36b 12px 24px)}
+.plot.grown.nw{animation:pop .35s}
+.plot.cur{box-shadow:inset 0 0 0 5px #ffd84a;background:rgba(255,216,74,.25)}
+.plot .typed{background:#fff;color:#2f6b2a;text-shadow:none;border-radius:8px;padding:0 8px;min-width:2em;margin-top:2px}
+.fence{position:absolute;z-index:5;background:#5a3a1e;border-radius:4px;pointer-events:none}
+.fence.live{background:#ffb02e;box-shadow:0 0 0 3px #fff}
+.post{position:absolute;z-index:6;transform:translate(-50%,-50%);font-size:1.7rem;line-height:1;pointer-events:none}
+.flab{position:absolute;z-index:6;background:#fff;border-radius:12px;padding:2px 10px;font:700 1.1rem Fredoka,sans-serif;color:#2f6b2a;box-shadow:0 3px 0 rgba(0,0,0,.15);white-space:nowrap;pointer-events:none}
+.dim{position:absolute;z-index:4;transform:translate(-50%,-50%);font:700 1.15rem Fredoka,sans-serif;color:#2f5a1e;white-space:nowrap;pointer-events:none}
+/* eggs */
+.pile{position:absolute;z-index:3;display:flex;flex-wrap:wrap;align-content:flex-end;justify-content:center;gap:1px;line-height:1;pointer-events:none}
+.count{position:absolute;z-index:4;transform:translate(-50%,-50%);background:#fff;border-radius:14px;padding:2px 14px;font:700 var(--f) Fredoka,sans-serif;color:#8a5a2b;box-shadow:0 3px 0 rgba(0,0,0,.15);white-space:nowrap}
+.packed{position:absolute;z-index:3;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.packed div{background:rgba(255,255,255,.85);border-radius:12px;padding:3px 10px;font:700 var(--f) Fredoka,sans-serif;color:#5a3a1e;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.1)}
+.packed div.nw{animation:pop .3s}
+/* toss */
+.nline{position:absolute;z-index:2;height:6px;border-radius:3px;background:#5a3a1e}
+.tk{position:absolute;z-index:2;width:3px;margin-left:-1px;background:#5a3a1e}
+.tn{position:absolute;z-index:2;transform:translateX(-50%);font:700 var(--f) Fredoka,sans-serif;color:#3b2a10;white-space:nowrap}
+.aim{position:absolute;z-index:4;transform:translate(-50%,-100%);font-size:1.8rem;line-height:1;pointer-events:none;color:#e8578a}
+.bale{position:absolute;z-index:6;transform:translate(-50%,-50%);font-size:2.4rem;line-height:1;pointer-events:none}
+.bale.fly1{transition:left .45s linear,top .45s ease-out}.bale.fly2{transition:left .45s linear,top .45s ease-in}
+.mark{position:absolute;z-index:5;transform:translate(-50%,0);background:#3f9b4b;color:#fff;border-radius:10px;padding:2px 8px;font:700 1rem Fredoka,sans-serif;white-space:nowrap;animation:pop .35s;pointer-events:none}
+.landm{position:absolute;z-index:5;transform:translate(-50%,0);background:#e8578a;color:#fff;border-radius:10px;padding:2px 8px;font:700 1rem Fredoka,sans-serif;white-space:nowrap;pointer-events:none}
+/* bus */
+.road{position:absolute;z-index:1;background:#6b6b6b;box-shadow:inset 0 4px 0 #555}
+.road i{position:absolute;top:50%;height:4px;width:30px;background:#fff;margin-top:-2px}
+.bus{position:absolute;z-index:4;transform:translate(-50%,-100%);font-size:var(--f);line-height:1;pointer-events:none}
+.bus.go{transition:left .7s ease-in}
+.seat{position:absolute;z-index:5;transform:translate(-50%,-50%);background:#fff;border-radius:10px;padding:0 8px;font:700 1rem Fredoka,sans-serif;color:#2f6b2a;box-shadow:0 2px 0 rgba(0,0,0,.15);white-space:nowrap;pointer-events:none}
+.gone{position:absolute;z-index:3;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;pointer-events:none}
+.gone span{display:flex;flex-direction:column;align-items:center;font:700 .95rem Fredoka,sans-serif;color:#2f5a1e;background:rgba(255,255,255,.8);border-radius:10px;padding:2px 6px}
+.gone span b{font-size:1.6rem;line-height:1}
+.gone span.part{background:#ffe08a}
+.kids{position:absolute;z-index:3;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-end;gap:0;line-height:1;pointer-events:none}
+.btns .mv{font-size:1.5rem;padding:6px 0}
+.btns .pd{font-family:Fredoka,sans-serif;font-size:1.4rem;padding:7px 0}
+.endbadge{width:170px;height:130px;margin:4px auto 0}.endbadge svg{width:100%;height:100%}
+.wrap .stage{height:max(380px,calc(100vh - 390px))}
+</style>
+</head><body>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261208a"></script><script src="g1kit.js?v=20261203c"></script>
+<script>
+(function(){
+  "use strict";
+  // Number Farm (Grade 4, Unit 6: multiplying and dividing multi-digit numbers).
+  // 6 rounds a level, 5 right opens the next. A different game each round, never the same twice in a row; the kinds missed more often
+  // come up more often. No hints before an answer; after a wrong one the helper says why.
+  //   field  put fences in the field 34 by 26 to split each side into tens and ones (34 = 30 + 4); then each plot grows when you type
+  //          its product (30 × 20 = 600 ...) and the harvest is the sum: 34 × 26 = 884. Level 1: 2-digit × 1-digit; from level 4 also
+  //          3-digit × 1-digit (234 = 200 + 30 + 4).
+  //   eggs   157 eggs, boxes of 6: pack a box (6), a crate (10 boxes = 60) or a truck (100 boxes); tap Done when not even a box is left.
+  //          157 ÷ 6 = 26 R 1. From level 5 the boxes can hold 12 to 25.
+  //   toss   hold to aim along the number line, let go to throw the hay bale to about 48 × 21 (50 × 20 = 1,000). Division from level 3.
+  //   bus    (level 3 up) 98 children, 24 seats a bus: send the buses one by one, then answer: how many buses are needed (5), how many
+  //          are full (4), how many ride in the last one (2)?
+  // Round 4 of a level is the golden round: harder, double coins. Each round won builds this level's part of the farm.
+  var $=function(id){ return document.getElementById(id); };
+  var Q=null, W=0, H=0, G={}, last="", raf=0, curL=0;
+  var K=G1Kit({
+    id:"number-farm", store:"numberFarm.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["🚜 Number Farm","🚜 数字农场"], name:"Number Farm", nameZh:"数字农场", sub:["Multiplying & Dividing Big Numbers","多位数乘法和除法"], lang:true, read:"button",
+    score:["Games","局"], goal:6, need:5, pause:2600,
+    colors:{bg:"#f1f9ec",line:"#c6e3b8",accent:"#3f9b4b",stage:"linear-gradient(180deg,#d9f0ff,#eaf7d9)"},
+    how:['<div>🌽 Put the fences in the field to split each side into tens and ones, then grow each plot: type its product.</div><div>🥚 Pack the eggs in boxes, crates and trucks. Tap Done when not even one more box can be filled.</div><div>🎯 Hold to aim, let go to throw the hay bale to about the answer.</div><div>🚌 Send the buses, then say what happens to the children left over.</div><div>🚜 Every round you win builds the farm!</div>',
+         '<div>🌽 在田里放篱笆，把每条边拆成整十和个位，再算出每块田的积，庄稼就长出来。</div><div>🥚 把鸡蛋装进盒子、箱子和卡车。连一盒都装不满了，就点“装完了”。</div><div>🎯 按住瞄准，松手把草捆投到答案的大约位置。</div><div>🚌 一辆一辆地发校车，再回答剩下的小朋友怎么办。</div><div>🚜 每赢一局，农场就多一点！</div>'],
+    welcome:["🚜 Welcome to Number Farm!","🚜 欢迎来到数字农场！"], hello:["Let's build a farm!","一起建农场吧！"],
+    round:round, resize:function(){ if(Q&&!Q.anim) draw(); }
+  });
+  var S=K.S; if(!S.weak) S.weak={};
+  function zh(){ return K.lang()==="zh"; }
+  function T(en,cn){ return zh()?cn:en; }
+  function pick(a){ return a[K.rnd(a.length)]; }
+  function rint(a,b){ return a+K.rnd(b-a+1); }
+  function N(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,","); }
+  function spoken(h){ return String(h).replace(/×/g," times ").replace(/÷/g," divided by ").replace(/≈/g," is about ").replace(/ R /g," remainder ").replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim(); }
+  function spokenZh(h){ return String(h).replace(/×/g," 乘 ").replace(/÷/g," 除以 ").replace(/≈/g," 约等于 ").replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim(); }
+  function task(pr,wait){ if(Q&&Q.gold&&!Q.over) pr=['<span class="goldtag">⭐ Golden round · double coins!</span>'+pr[0],'<span class="goldtag">⭐ 金色挑战 · 金币翻倍！</span>'+pr[1]];
+    K.task(pr,spoken(pr[0]),spokenZh(pr[1]),wait); }
+  function tell(pr){ K.say(pr); }
+  function rem(q,r){ return [N(q)+" R "+r, N(q)+" 余 "+r]; }
+
+  // ---------- the farm: level p builds part p ----------
+  var FARM=["🌽","🐄","🏠","🚜","🌻"];
+  function farmSvg(prog){
+    var s='<svg viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="62" width="100" height="8" rx="3" fill="#7cc36b"/>';
+    var pos=[[16,58],[50,58],[84,58],[33,32],[67,32]];
+    for(var p=1;p<=5;p++){ var o=prog[p]||0; if(o<=0) continue; var fs=10+16*o; s+='<text x="'+pos[p-1][0]+'" y="'+pos[p-1][1]+'" font-size="'+fs.toFixed(1)+'" text-anchor="middle">'+FARM[p-1]+'</text>'; }
+    return s+'</svg>';
+  }
+  function progress(){ var L=curL||K.L, o={}; for(var p=1;p<=5;p++) o[p]=p<Math.max(S.day,L)?1:0; if(curL&&curL<=5&&curL>=S.day&&K.D) o[curL]=Math.min(1,K.D.ok/5); return o; }
+  function drawBadge(grow){ var c=$("farm"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="farm"></div>'); c=$("farm"); } c.innerHTML=farmSvg(progress()); if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
+
+  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.wide=W/H>1.15; G.top=Math.max(80,H*.17); }
+  function draw(){
+    geom(); var h='<div class="bg" style="background:'+Q.bg+'"></div>';
+    if(Q.gold) h+='<div class="bg goldf"></div>';
+    if(Q.k==="field") h+=drawField();
+    if(Q.k==="eggs") h+=drawEggs();
+    if(Q.k==="toss") h+=drawToss();
+    if(Q.k==="bus") h+=drawBus();
+    $("scene").innerHTML=h;
+  }
+  function meter(n,done){ var h='<div class="meter" style="left:'+(W/2-n*14)+'px;top:'+(G.top-6)+'px">'; for(var i=0;i<n;i++) h+='<i class="'+(i<done?"on":"")+'"></i>'; return h+'</div>'; }
+
+  // ---------- a round ----------
+  var KINDS={1:["field","eggs","toss"],2:["field","eggs","toss"]};
+  function round(){
+    var L=K.L, tut=K.D.tut&&K.D.n===1, games=KINDS[L]||["field","eggs","toss","bus"];
+    var bag=[]; games.forEach(function(g){ if(g===last&&games.length>1) return; var w=1+Math.min(3,S.weak[g]||0); for(var i=0;i<w;i++) bag.push(g); });
+    var g=tut?"field":pick(bag); if(window.__farmOnly) g=window.__farmOnly;
+    cancelAnimationFrame(raf); drag=false;
+    curL=L; last=g; Q={k:g,tries:0,gold:K.D.n===4&&!tut,easy:K.easy(),L:L,tut:tut};
+    drawBadge(false);
+    if(g==="field") startField(L,tut); else if(g==="eggs") startEggs(L); else if(g==="toss") startToss(L); else startBus(L);
+    drawBadge(false);
+  }
+  function miss(){ Q.tries++; S.weak[Q.k]=(S.weak[Q.k]||0)+1; K.save(); }
+  function bad(){ K.tone([200,150],.14,"sawtooth"); }
+  function yay(){ K.tone([660,880,1100],.07); }
+  function holdBtn(el,fn){ if(!el) return;
+    el.addEventListener("pointerdown",function(e){ e.preventDefault(); try{ el.setPointerCapture(e.pointerId); }catch(x){} fn(true); });
+    ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){ el.addEventListener(ev,function(){ fn(false); }); }); }
+  function busyQ(k){ return !Q||Q.k!==k||Q.anim||Q.over||K.busy; }
+
+  // ---------- field: fences split each side; each plot grows when its product is typed ----------
+  function placeParts(n){ var s=String(n), out=[]; for(var i=0;i<s.length;i++){ var d=+s[i]; if(d) out.push(d*Math.pow(10,s.length-1-i)); } return out; }
+  function startField(L,tut){
+    var a, b;
+    if(L===1){ a=rint(12,49); b=rint(3,Q.easy?5:9); }
+    else if(L===2){ a=rint(12,39); b=Math.random()<.3?rint(4,9):rint(12,29); }
+    else if(L>=4&&Math.random()<.35){ a=rint(1,L>=5?9:4)*100+rint(1,9)*10+rint(1,9); b=rint(3,9); }
+    else { a=rint(13,L>=5?99:69); b=rint(12,L>=5?59:39); }
+    if(Q.gold){ a=Math.max(a,L===1?36:45); if(b>=10) b=Math.max(b,23); else b=Math.max(b,6); }
+    while(a%10===0) a++; while(b>=10&&b%10===0) b++;
+    Q.a=a; Q.b=b; Q.pa=placeParts(a); Q.pb=b>=10?placeParts(b):[b]; Q.bg="linear-gradient(180deg,#d9f0ff,#eaf7d9)";
+    Q.fences=[]; var cum=0; Q.pa.slice(0,-1).forEach(function(p){ cum+=p; Q.fences.push({side:"a",want:cum}); });
+    cum=0; if(b>=10) Q.pb.slice(0,-1).forEach(function(p){ cum+=p; Q.fences.push({side:"b",want:cum}); });
+    Q.cutA=[]; Q.cutB=[]; Q.fi=0; Q.ph="fence"; Q.plots=[]; Q.pi=0; Q.typed=""; Q.anim=false;
+    Q.pb.forEach(function(y,r){ Q.pa.forEach(function(x,c){ Q.plots.push({r:r,c:c,x:x,y:y,ok:false}); }); });
+    task(["The field is "+N(a)+" by "+b+". Put the fences in to split "+(b>=10?"each side":N(a))+" into "+(a>=100?"hundreds, tens and ones":"tens and ones")+"!","这块田是 "+N(a)+" × "+b+"。放篱笆，把"+(b>=10?"每条边":" "+N(a)+" ")+"拆成"+(a>=100?"整百、整十和个位":"整十和个位")+"！"]);
+    tell(tut?["Drag the fence, or use ◀ ▶. Then tap ✓.","拖动篱笆，或者点 ◀ ▶。放好了点 ✓。"]:["Drag the fence, then tap ✓.","拖动篱笆，放好了点 ✓。"]);
+    newFence();
+  }
+  function stepF(f){ var n=f.side==="a"?Q.a:Q.b; return n>=100?10:1; }
+  function fRange(f){ var n=f.side==="a"?Q.a:Q.b, cuts=f.side==="a"?Q.cutA:Q.cutB, st=stepF(f), lo=(cuts.length?cuts[cuts.length-1]:0)+st, hi=Math.floor((n-1)/st)*st; return [lo,hi]; }
+  function newFence(){
+    var f=Q.fences[Q.fi]; if(!f) return startPlots();
+    var r=fRange(f), st=stepF(f), v=Math.round((r[0]+r[1])/2/st)*st; if(v===f.want) v=Math.min(r[1],v+2*st)===f.want?v-2*st:Math.min(r[1],v+2*st);
+    Q.v=Math.max(r[0],Math.min(r[1],v)); geom(); draw();
+    var arrows=f.side==="a"?['◀','▶']:['▲','▼'];
+    K.btns('<button type="button" class="mv" data-f="-1">'+arrows[0]+'</button><button type="button" class="main" data-f="ok">✓ '+T("Fence here","放这里")+'</button><button type="button" class="mv" data-f="1">'+arrows[1]+'</button>',3);
+    holdBtn($("btns").querySelector('[data-f="-1"]'),function(on){ nudge(on?-1:0); });
+    holdBtn($("btns").querySelector('[data-f="1"]'),function(on){ nudge(on?1:0); });
+    $("btns").querySelector('[data-f="ok"]').onclick=setFence;
+    cancelAnimationFrame(raf); Q.ts=0; Q.dir=0; raf=requestAnimationFrame(tickField);
+  }
+  function nudge(d){ if(busyQ("field")||Q.ph!=="fence"){ if(Q) Q.dir=0; return; } if(d){ Q.dir=d; Q.held=0; moveF(Q.v+d*stepF(Q.fences[Q.fi])); } else Q.dir=0; }
+  function moveF(v){ var f=Q.fences[Q.fi], r=fRange(f), st=stepF(f); v=Math.round(v/st)*st; v=Math.max(r[0],Math.min(r[1],v)); if(v!==Q.v){ Q.v=v; K.tone([480],.02,"triangle"); draw(); } }
+  function tickField(ts){ if(!Q||Q.k!=="field") return; var me=Q; raf=requestAnimationFrame(function(t){ if(Q===me) tickField(t); });
+    var dt=Q.ts?Math.min(.05,(ts-Q.ts)/1000):0; Q.ts=ts; if($("over")||document.hidden||K.busy||Q.over||Q.anim||!Q.dir||Q.ph!=="fence") return;
+    Q.held+=dt; if(Q.held<.35) return; Q.fr=(Q.fr||0)+dt*8; if(Q.fr>=1){ Q.fr=0; moveF(Q.v+Q.dir*stepF(Q.fences[Q.fi])); } }
+  function setFence(){
+    if(busyQ("field")||Q.ph!=="fence") return; var f=Q.fences[Q.fi], n=f.side==="a"?Q.a:Q.b, parts=f.side==="a"?Q.pa:Q.pb, cuts=f.side==="a"?Q.cutA:Q.cutB;
+    if(Q.v===f.want){ cuts.push(Q.v); K.tone([520,780],.06); Q.fi++; return newFence(); }
+    miss(); bad(); var prev=cuts.length?cuts[cuts.length-1]:0, got=[]; var p0=0; cuts.forEach(function(c){ got.push(c-p0); p0=c; }); got.push(Q.v-prev); got.push(n-Q.v);
+    var eq=N(n)+" = "+parts.map(N).join(" + "), mine=got.map(N).join(" + ");
+    tell([eq+". Your fence makes "+mine+".",eq+"。你的篱笆分成了 "+mine+"。"]);
+  }
+  function startPlots(){ Q.ph="plot"; Q.pi=0; Q.typed=""; geom(); draw(); askPlot();
+    var pd=''; for(var i=1;i<=9;i++) pd+='<button type="button" class="pd" data-d="'+i+'">'+i+'</button>'; pd+='<button type="button" class="pd" data-d="0">0</button><button type="button" class="pd" data-d="x" aria-label="'+T("Delete","删除")+'">⌫</button><button type="button" class="main pd" data-d="ok">✓</button>';
+    K.btns(pd,6); [].forEach.call(document.querySelectorAll("#btns [data-d]"),function(bt){ bt.onclick=function(){ key(bt.getAttribute("data-d")); }; }); }
+  function askPlot(){
+    if(Q.ph==="sum"){ var s=Q.plots.map(function(p){ return N(p.x*p.y); }).join(" + ");
+      return task(["Harvest time! "+N(Q.a)+" × "+Q.b+" = "+s+" = ?","收获啦！"+N(Q.a)+" × "+Q.b+" = "+s+" = ?"]); }
+    var p=Q.plots[Q.pi]; task(["Grow the plot: "+N(p.x)+" × "+p.y+" = ?","种这块田："+N(p.x)+" × "+p.y+" = ?"]);
+    if(Q.pi===0) tell(["Type the product, then ✓.","输入积，再点 ✓。"]);
+  }
+  function key(k){ if(busyQ("field")||Q.ph==="fence") return;
+    if(k==="x"){ Q.typed=Q.typed.slice(0,-1); draw(); return; }
+    if(k==="ok"){ if(Q.typed) checkPlot(); return; }
+    if(Q.typed.length>=6) return; Q.typed+=k; if(Q.typed==="0") Q.typed=k; K.tone([600],.03); draw(); }
+  function zeros(n){ var z=0; while(n>=10&&n%10===0){ n/=10; z++; } return [n,z]; }
+  function whyProd(x,y){ var X=zeros(x), Y=zeros(y), z=X[1]+Y[1], p=N(x*y);
+    if(!z) return [N(x)+" × "+y+" = "+p,N(x)+" × "+y+" = "+p];
+    return [X[0]+" × "+Y[0]+" = "+X[0]*Y[0]+", then "+z+" zero"+(z>1?"s":"")+": "+N(x)+" × "+N(y)+" = "+p,X[0]+" × "+Y[0]+" = "+X[0]*Y[0]+"，再添 "+z+" 个 0："+N(x)+" × "+N(y)+" = "+p]; }
+  function checkPlot(){
+    var n=+Q.typed;
+    if(Q.ph==="sum"){ var tot=Q.a*Q.b, s=Q.plots.map(function(p){ return N(p.x*p.y); }).join(" + ");
+      if(n===tot){ Q.anim=true; yay(); Q.harvest=true; draw(); return K.later(function(){ good(N(Q.a)+" × "+Q.b+" = "+N(tot),["What a harvest!","大丰收！"]); },900); }
+      miss(); bad(); Q.typed=""; draw(); return tell([s+" = "+N(tot)+", not "+N(n)+".",s+" = "+N(tot)+"，不是 "+N(n)+"。"]); }
+    var p=Q.plots[Q.pi], want=p.x*p.y;
+    if(n===want){ p.ok=true; p.nw=true; Q.typed=""; K.tone([520,660,780],.05); Q.pi++; draw(); p.nw=false;
+      if(Q.pi>=Q.plots.length){ if(Q.plots.length===1){ return good(N(Q.a)+" × "+Q.b+" = "+N(Q.a*Q.b),["What a harvest!","大丰收！"]); } Q.ph="sum"; draw(); } return askPlot(); }
+    miss(); bad(); Q.typed=""; draw(); var w=whyProd(p.x,p.y); tell([w[0]+", not "+N(n)+".",w[1]+"，不是 "+N(n)+"。"]);
+  }
+  // where each column and row of the field is: by size while the fences go in, then wide enough to read
+  function spans(parts,len,minW){ var tot=0; parts.forEach(function(p){ tot+=p; }); var w=parts.map(function(p){ return Math.max(minW,len*p/tot); }), s=0; w.forEach(function(x){ s+=x; });
+    var over=s-len; if(over>0){ var big=w.indexOf(Math.max.apply(null,w)); w[big]-=over; } var out=[], x=0; w.forEach(function(v){ out.push([x,v]); x+=v; }); return out; }
+  function drawField(){
+    var top=G.top+66, lw=Q.b>=10?60:48, area=H-top-12-(Q.ph==='fence'?24:58);
+    var fw=Math.min(W-lw-30,640), fh=Q.b>=10?Math.min(area-6,Math.max(150,fw*.62)):Math.min(area-6,Math.max(90,fw*.3));
+    var x0=Math.max(lw+10,(W-fw+lw)/2), y0=top, h='';
+    h+='<div class="field" style="left:'+x0+'px;top:'+y0+'px;width:'+fw+'px;height:'+fh+'px"></div>';
+    if(Q.ph==="fence"){
+      h+='<span class="dim" style="left:'+(x0+fw/2)+'px;top:'+(y0-52)+'px">'+N(Q.a)+'</span><span class="dim" style="left:'+(x0-lw/2-4)+'px;top:'+(y0+fh/2)+'px">'+Q.b+'</span>';
+      var f=Q.fences[Q.fi], sx=fw/Q.a, sy=fh/Q.b;
+      Q.cutA.forEach(function(c){ h+='<div class="fence" style="left:'+(x0+c*sx-3)+'px;top:'+(y0-6)+'px;width:6px;height:'+(fh+12)+'px"></div>'; });
+      Q.cutB.forEach(function(c){ h+='<div class="fence" style="left:'+(x0-6)+'px;top:'+(y0+c*sy-3)+'px;width:'+(fw+12)+'px;height:6px"></div>'; });
+      if(f){ var cuts=f.side==="a"?Q.cutA:Q.cutB, n=f.side==="a"?Q.a:Q.b, prev=cuts.length?cuts[cuts.length-1]:0, lab=N(Q.v-prev)+" | "+N(n-Q.v);
+        if(cuts.length) lab=cuts.map(function(c,i){ return N(c-(i?cuts[i-1]:0)); }).join(" | ")+" | "+lab;
+        if(f.side==="a"){ var fx=x0+Q.v*sx; h+='<div class="fence live" style="left:'+(fx-4)+'px;top:'+(y0-8)+'px;width:8px;height:'+(fh+16)+'px"></div><span class="post" style="left:'+fx+'px;top:'+(y0+fh+14)+'px">🪵</span>';
+          h+='<span class="flab" style="left:'+Math.max(4,Math.min(W-140,fx-30))+'px;top:'+(y0-34)+'px">'+lab+'</span>'; }
+        else { var fy=y0+Q.v*sy; h+='<div class="fence live" style="left:'+(x0-8)+'px;top:'+(fy-4)+'px;width:'+(fw+16)+'px;height:8px"></div><span class="post" style="left:'+(x0+fw+14)+'px;top:'+fy+'px">🪵</span>';
+          h+='<span class="flab" style="left:'+(x0+8)+'px;top:'+(fy-34)+'px">'+lab.replace(/ \| /g," / ")+'</span>'; } }
+      G.fd={x0:x0,y0:y0,fw:fw,fh:fh}; return h;
+    }
+    var cx=spans(Q.pa,fw,Math.min(84,fw/Q.pa.length*.9)), cy=spans(Q.pb,fh,Math.min(64,fh/Q.pb.length*.9));
+    cx.forEach(function(s,c){ h+='<span class="dim" style="left:'+(x0+s[0]+s[1]/2)+'px;top:'+(y0-16)+'px">'+N(Q.pa[c])+'</span>'; });
+    cy.forEach(function(s,r){ h+='<span class="dim" style="left:'+(x0-lw/2-4)+'px;top:'+(y0+s[0]+s[1]/2)+'px">'+Q.pb[r]+'</span>'; });
+    Q.plots.forEach(function(p,i){ var X=cx[p.c], Y=cy[p.r], cur=Q.ph==="plot"&&i===Q.pi, f=Math.max(12,Math.min(22,X[1]/6.5,Y[1]/2.6));
+      var txt=N(p.x)+" × "+N(p.y)+(p.ok?"<br>"+N(p.x*p.y):cur?'<br><span class="typed">'+(Q.typed?N(+Q.typed):"?")+'</span>':"");
+      if(Q.ph==="sum"&&!Q.harvest) txt=N(p.x*p.y);
+      if(Q.harvest) txt="🌽";
+      h+='<div class="plot'+(p.ok?" grown":"")+(p.nw?" nw":"")+(cur?" cur":"")+'" style="left:'+(x0+X[0])+'px;top:'+(y0+Y[0])+'px;width:'+X[1]+'px;height:'+Y[1]+'px;--f:'+f+'px">'+txt+'</div>'; });
+    if(Q.ph==="sum") h+='<span class="card" style="left:'+(x0+fw/2)+'px;top:'+(y0+fh+32)+'px;--f:1.4rem">'+(Q.harvest?N(Q.a)+" × "+Q.b+" = "+N(Q.a*Q.b):"= "+(Q.typed?N(+Q.typed):"?"))+'</span>';
+    return h;
+  }
+
+  // ---------- eggs: pack boxes, crates of 10 boxes, trucks of 100 boxes ----------
+  function startEggs(L){ Q.n=L<=2?2:1; if(Q.gold) Q.n++; Q.ei=0; Q.got=[]; Q.bg="linear-gradient(180deg,#fff4d6,#f3f9e6)"; newEggs(); }
+  function newEggs(){
+    var L=Q.L, b, q, r;
+    if(L===1){ b=rint(3,6); q=rint(4,9); }
+    else if(L===2){ b=rint(3,9); q=rint(11,29); }
+    else if(L>=5&&Math.random()<.5){ b=rint(11,25); q=rint(12,39); }
+    else { b=rint(3,9); q=rint(L>=4?40:21,L>=4?160:99); }
+    if(Q.gold) q=Math.max(q,L===1?8:L===2?24:60);
+    r=rint(Q.ei===0&&L>1?1:0,b-1); if(L===1&&r===0) r=1;
+    Q.b=b; Q.E=b*q+r; Q.left=Q.E; Q.q=q; Q.r=r; Q.box=0; Q.crate=0; Q.truck=0; Q.anim=false; Q.nw="";
+    geom(); draw();
+    task(["Pack "+N(Q.E)+" eggs in boxes of "+b+". Tap Done when you can't fill another box!","把 "+N(Q.E)+" 个鸡蛋装进每盒 "+b+" 个的盒子。连一盒都装不满了，就点“装完了”！"]);
+    tell(Q.ei?["Next eggs!","下一批鸡蛋！"]:L===1?["Tap Box to pack "+b+" eggs.","点“装一盒”，装 "+b+" 个。"]:["A crate is 10 boxes. Big ones first saves time!","一箱是 10 盒。先装大的，更快！"]);
+    var bt='<button type="button" data-e="1">📦 '+T("Box","装一盒")+' ('+b+')</button>';
+    if(L>=2) bt+='<button type="button" data-e="10">🧺 '+T("Crate","装一箱")+' ('+T("10 boxes","10 盒")+' = '+N(b*10)+')</button>';
+    if(Q.E>=b*100) bt+='<button type="button" data-e="100">🚛 '+T("Truck","装一车")+' ('+T("100 boxes","100 盒")+' = '+N(b*100)+')</button>';
+    bt+='<button type="button" class="main" data-e="done">✅ '+T("Done","装完了")+'</button>';
+    var nb=(bt.match(/data-e/g)||[]).length; K.btns(bt,nb<=2?2:nb===3?3:2);
+    [].forEach.call(document.querySelectorAll("#btns [data-e]"),function(x){ x.onclick=function(){ var v=x.getAttribute("data-e"); if(v==="done") doneEggs(); else pack(+v); }; });
+  }
+  function boxes(){ return Q.truck*100+Q.crate*10+Q.box; }
+  function pack(k){
+    if(busyQ("eggs")) return; var need=k*Q.b, nm=k===1?["box","盒"]:k===10?["crate","箱"]:["truck","车"];
+    if(need>Q.left){ miss(); bad(); return tell([N(Q.left)+" eggs are left: a "+nm[0]+" needs "+N(need)+".","还剩 "+N(Q.left)+" 个鸡蛋，装一"+nm[1]+"要 "+N(need)+" 个。"]); }
+    Q.left-=need; if(k===1) Q.box++; else if(k===10) Q.crate++; else Q.truck++; Q.nw=k; K.tone([k===1?520:k===10?440:360,700],.05,"triangle"); draw(); Q.nw="";
+    tell([N(boxes())+" boxes · "+N(Q.left)+" eggs left",N(boxes())+" 盒 · 还剩 "+N(Q.left)+" 个"]);
+  }
+  function doneEggs(){
+    if(busyQ("eggs")) return; var bx=boxes();
+    if(Q.left>=Q.b){ miss(); bad(); return tell([N(Q.left)+" eggs are left: that fills another box of "+Q.b+".","还剩 "+N(Q.left)+" 个，还能再装一盒 "+Q.b+" 个。"]); }
+    Q.anim=true; yay(); var rr=rem(bx,Q.left), eq=[N(Q.E)+" ÷ "+Q.b+" = "+rr[0],N(Q.E)+" ÷ "+Q.b+" = "+rr[1]];
+    var how=[], hz=[]; if(Q.truck){ how.push(Q.truck*100+" boxes ("+N(Q.truck*100*Q.b)+")"); hz.push(Q.truck*100+" 盒（"+N(Q.truck*100*Q.b)+"）"); } if(Q.crate){ how.push(Q.crate*10+" boxes ("+N(Q.crate*10*Q.b)+")"); hz.push(Q.crate*10+" 盒（"+N(Q.crate*10*Q.b)+"）"); } if(Q.box){ how.push(Q.box+" box"+(Q.box>1?"es":"")+" ("+N(Q.box*Q.b)+")"); hz.push(Q.box+" 盒（"+N(Q.box*Q.b)+"）"); }
+    Q.got.push(eq); tell([eq[0]+": "+how.join(" + ")+" = "+N(bx)+" boxes, "+Q.left+" left over.",eq[1]+"："+hz.join(" + ")+" = "+N(bx)+" 盒，剩 "+Q.left+" 个。"]);
+    draw(); K.later(function(){ Q.anim=false; Q.ei++; if(Q.ei>=Q.n) return good(Q.got.map(function(x){ return x[zh()?1:0]; }).join(" · "),["Every egg is packed!","鸡蛋都装好啦！"]); newEggs(); },2600);
+  }
+  function drawEggs(){
+    var top=G.top+24, area=H-top-10, h=meter(Q.n,Q.ei), side=G.wide, pw=side?W*.5:W-30, px=side?W*.04:15, ph=side?area*.78:area*.48;
+    var shown=Math.min(Q.left,Q.left>200?90:60), es=Math.max(16,Math.min(30,Math.sqrt(pw*ph/Math.max(1,shown))*.8));
+    var eg=''; for(var i=0;i<shown;i++) eg+='<span style="font-size:'+es+'px">🥚</span>';
+    h+='<div class="pile" style="left:'+px+'px;top:'+top+'px;width:'+pw+'px;height:'+(ph-36)+'px">'+eg+'</div>';
+    h+='<span class="count" style="left:'+(px+pw/2)+'px;top:'+(top+ph-16)+'px;--f:'+(side?28:24)+'px">🥚 '+N(Q.left)+'</span>';
+    var lg=zh()?1:0, rows='';
+    if(Q.truck) rows+='<div'+(Q.nw===100?' class="nw"':'')+'>🚛 × '+Q.truck+' = '+N(Q.truck*100)+(lg?' 盒':' boxes')+'</div>';
+    if(Q.crate) rows+='<div'+(Q.nw===10?' class="nw"':'')+'>🧺 × '+Q.crate+' = '+N(Q.crate*10)+(lg?' 盒':' boxes')+'</div>';
+    if(Q.box) rows+='<div'+(Q.nw===1?' class="nw"':'')+'>📦 × '+Q.box+' = '+Q.box+(lg?' 盒':Q.box>1?' boxes':' box')+'</div>';
+    if(Q.anim){ var rr=rem(boxes(),Q.left); rows+='<div style="background:#3f9b4b;color:#fff">'+N(Q.E)+' ÷ '+Q.b+' = '+rr[lg]+'</div>'; }
+    else if(rows) rows+='<div style="background:#fff3c4">'+(lg?'共 ':'')+N(boxes())+(lg?' 盒':' boxes')+'</div>';
+    var kx=side?W*.58:15, ky=side?top+10:top+ph+8;
+    h+='<div class="packed" style="left:'+kx+'px;top:'+ky+'px;--f:'+(side?22:19)+'px">'+rows+'</div>';
+    return h;
+  }
+
+  // ---------- toss: hold to aim along the number line; let go to throw the hay bale to about the answer ----------
+  function niceMax(E){ var best=null; [2,3,4,5,6,8,10].forEach(function(m){ for(var k=0;k<=5;k++){ var mx=m*Math.pow(10,k), r=E/mx; if(r>=.3&&r<=.75&&(!best||Math.random()<.4)) best=mx; } }); return best||E*2; }
+  function startToss(L){ Q.n=Q.gold?3:2; Q.ti=0; Q.got=[]; Q.bg="linear-gradient(180deg,#d9f0ff,#f6efd2)"; newToss(); }
+  function near(t,m){ var off; do{ off=rint(-Math.floor(m*.4),Math.floor(m*.4)); }while(!off); return t+off; }
+  function newToss(){
+    var L=Q.L, r=Math.random(), kind=L<=1?"m21":L===2?"m22":r<.35?"div":r<.7||L<4?"m22":"m31";
+    var A,B,a,b,E;
+    if(kind==="m21"){ A=rint(2,9)*10; a=near(A,10); B=b=rint(3,9); E=A*b; }
+    else if(kind==="m22"){ A=rint(2,L>=4?9:6)*10; B=rint(2,L>=4?9:5)*10; a=near(A,10); b=near(B,10); E=A*B; }
+    else if(kind==="m31"){ A=rint(2,9)*100; a=near(A,100); B=b=rint(3,9); E=A*b; }
+    else { b=B=rint(3,9); var qq=rint(2,9)*(L>=4&&Math.random()<.5?100:10); A=B*qq; var off=rint(1,Math.max(2,Math.min(B*2,Math.floor(A*.06)))); a=A+(Math.random()<.5?off:-off); E=qq; }
+    Q.kind=kind; Q.A=A; Q.B=B; Q.ta=a; Q.tb=b; Q.E=E; Q.max=niceMax(E); Q.p=0; Q.pdir=1; Q.aiming=false; Q.land=null; Q.anim=false; Q.show=false;
+    Q.ex=kind==="div"?N(a)+" ÷ "+b:N(a)+" × "+N(b);
+    geom(); draw();
+    task(["About how much is "+Q.ex+"? Throw the hay bale there!",Q.ex+" 大约是多少？把草捆投到那里！"]);
+    tell(Q.ti?["Next one!","下一个！"]:["Hold to aim, let go to throw.","按住瞄准，松手投出去。"]);
+    K.btns('<button type="button" class="main" data-a="aim">🎯 '+T("Aim (hold)","瞄准（按住）")+'</button>',1);
+    holdBtn($("btns").querySelector("[data-a]"),aim);
+    cancelAnimationFrame(raf); Q.ts=0; raf=requestAnimationFrame(tickToss);
+  }
+  function aim(on){ if(busyQ("toss")){ if(Q) Q.aiming=false; return; } if(on&&!Q.aiming){ Q.aiming=true; Q.p=0; Q.pdir=1; Q.land=null; Q.show=false; draw(); } else if(!on&&Q.aiming){ Q.aiming=false; throwB(); } }
+  function speedT(){ return ([0,.3,.32,.34,.37,.4][Math.min(5,Q.L)]||.4)*(Q.easy?.85:1)*(Q.gold?1.12:1)*(window.__farmSpeed||1); }
+  function tickToss(ts){ if(!Q||Q.k!=="toss") return; var me=Q; raf=requestAnimationFrame(function(t){ if(Q===me) tickToss(t); });
+    var dt=Q.ts?Math.min(.05,(ts-Q.ts)/1000):0; Q.ts=ts; if($("over")||document.hidden||K.busy||Q.over||Q.anim||!Q.aiming) return;
+    Q.p+=Q.pdir*dt*speedT(); if(Q.p>=1){ Q.p=1; Q.pdir=-1; } if(Q.p<=0){ Q.p=0; Q.pdir=1; } var e=$("aim"); if(e) e.style.left=(G.nl.x0+G.nl.w*Q.p)+"px"; }
+  function drawToss(){
+    var top=G.top+30, area=H-top-10, ly=top+area*.58, x0=W*.06, w=W*.88, h=meter(Q.n,Q.ti), fs=W<500?13:16;
+    G.nl={x0:x0,w:w,y:ly};
+    h+='<span class="card" style="left:'+(W/2)+'px;top:'+(top+area*.16)+'px;--f:'+(W<500?1.7:2.1)+'rem">'+Q.ex+' ≈ ?</span>';
+    h+='<div class="nline" style="left:'+x0+'px;top:'+(ly-3)+'px;width:'+w+'px"></div>';
+    for(var i=0;i<=10;i++){ var x=x0+w*i/10, lab=W<500?i%2===0:true; h+='<i class="tk" style="left:'+x+'px;top:'+(ly-(i%5?9:14))+'px;height:'+(i%5?18:28)+'px"></i>'; if(lab) h+='<span class="tn" style="left:'+x+'px;top:'+(ly+16)+'px;--f:'+fs+'px">'+N(Q.max*i/10)+'</span>'; }
+    if(Q.aiming||Q.land!=null) h+='<span class="aim" id="aim" style="left:'+(x0+w*(Q.land!=null?Q.land:Q.p))+'px;top:'+(ly-14)+'px">▼</span>';
+    if(Q.show){ h+='<span class="mark" style="left:'+(x0+w*Q.E/Q.max)+'px;top:'+(ly+(W<500?40:44))+'px">≈ '+N(Q.E)+'</span>'; }
+    if(Q.land==null) h+='<span class="bale" id="bale" style="left:'+(W/2)+'px;top:'+(H-36)+'px">🌾</span>';
+    else if(Q.show) h+='<span class="bale" style="left:'+(x0+w*Q.land)+'px;top:'+(ly-22)+'px">🌾</span>';
+    return h;
+  }
+  function throwB(){
+    Q.anim=true; Q.land=Q.p; draw(); var b=document.createElement("span"); b.className="bale fly1"; b.textContent="🌾"; var sx=W/2, sy=H-36, ex=G.nl.x0+G.nl.w*Q.land, ey=G.nl.y-22;
+    b.style.left=sx+"px"; b.style.top=sy+"px"; $("scene").appendChild(b); K.tone([300,500],.05,"triangle");
+    K.later(function(){ b.style.left=((sx+ex)/2)+"px"; b.style.top=(G.top+10)+"px"; },30);
+    K.later(function(){ b.className="bale fly2"; b.style.left=ex+"px"; b.style.top=ey+"px"; },480);
+    K.later(judgeT,960);
+  }
+  function judgeT(){
+    var v=Q.land*Q.max, ok=Math.abs(v-Q.E)<=Q.max*.05, about=Math.round(v/(Q.max/20))*(Q.max/20);
+    var why=Q.kind==="div"?[N(Q.ta)+" ≈ "+N(Q.A)+", "+N(Q.A)+" ÷ "+Q.B+" = "+N(Q.E),N(Q.ta)+" ≈ "+N(Q.A)+"，"+N(Q.A)+" ÷ "+Q.B+" = "+N(Q.E)]
+      :Q.kind==="m22"?[N(Q.ta)+" ≈ "+N(Q.A)+", "+Q.tb+" ≈ "+Q.B+", "+N(Q.A)+" × "+Q.B+" = "+N(Q.E),N(Q.ta)+" ≈ "+N(Q.A)+"，"+Q.tb+" ≈ "+Q.B+"，"+N(Q.A)+" × "+Q.B+" = "+N(Q.E)]
+      :[N(Q.ta)+" ≈ "+N(Q.A)+", "+N(Q.A)+" × "+Q.B+" = "+N(Q.E),N(Q.ta)+" ≈ "+N(Q.A)+"，"+N(Q.A)+" × "+Q.B+" = "+N(Q.E)];
+    Q.show=true; draw();
+    if(ok){ yay(); Q.got.push([Q.ex+" ≈ "+N(Q.E),Q.ex+" ≈ "+N(Q.E)]); tell(["Bullseye! "+why[0]+".","正中！"+why[1]+"。"]);
+      return K.later(function(){ Q.anim=false; Q.ti++; if(Q.ti>=Q.n) return good(Q.got.map(function(x){ return x[zh()?1:0]; }).join(" · "),["Great estimating!","估得真准！"]); newToss(); },2200); }
+    miss(); bad(); tell([why[0]+". The bale landed near "+N(about)+".",why[1]+"。草捆落在 "+N(about)+" 附近。"]);
+    K.later(function(){ Q.anim=false; Q.land=null; Q.show=false; draw(); },2800);
+  }
+
+  // ---------- bus: send the buses, then what to do with the children left over ----------
+  function startBus(L){ Q.n=Q.gold?3:2; Q.bi=0; Q.got=[]; Q.types=["need","full","last"].sort(function(){ return Math.random()-.5; }); Q.bg="linear-gradient(180deg,#d9f0ff,#f3f9e6)"; newBus(); }
+  function newBus(){
+    var L=Q.L, s, q, r; do{ s=rint(L>=4?18:12,L>=4?48:30); q=rint(3,Q.gold?8:7); r=rint(1,s-1); }while(r===q||r===q+1);
+    Q.s=s; Q.q=q; Q.r=r; Q.K=s*q+r; Q.kidsLeft=Q.K; Q.sent=[]; Q.type=Q.types[Q.bi%3]; Q.anim=false; Q.asked=false;
+    geom(); draw();
+    var qs={need:["How many buses are needed to take everyone?","要几辆车才能把大家都送走？"],full:["How many buses will be full?","能坐满几辆车？"],last:["How many children ride in the last bus?","最后一辆车坐几个人？"]}[Q.type];
+    Q.qs=qs; task([N(Q.K)+" children, "+s+" seats on each bus. "+qs[0],N(Q.K)+" 个小朋友，每辆车坐 "+s+" 人。"+qs[1]]);
+    tell(Q.bi?["Next stop!","下一站！"]:["Send the buses one by one.","一辆一辆地发车。"]);
+    K.btns('<button type="button" class="main" data-b="go">🚌 '+T("Send a bus","发车")+'</button>',1);
+    $("btns").querySelector("[data-b]").onclick=sendBus;
+  }
+  function sendBus(){
+    if(busyQ("bus")||!Q.kidsLeft) return; var on=Math.min(Q.s,Q.kidsLeft); Q.anim=true; K.tone([330,440],.06,"triangle");
+    var e=$("bnow"); if(e){ e.classList.add("go"); e.style.left="-60px"; }
+    K.later(function(){ Q.kidsLeft-=on; Q.sent.push(on); Q.anim=false; draw(); if(!Q.kidsLeft) ask(); else tell([N(Q.kidsLeft)+" children are waiting.","还有 "+N(Q.kidsLeft)+" 个小朋友在等。"]); },650);
+  }
+  function ask(){
+    Q.asked=true; var opts=[Q.q,Q.q+1,Q.r].sort(function(a,b){ return a-b; });
+    task([Q.qs[0],Q.qs[1]]); tell(["Every child has a seat. Now answer!","大家都上车了，回答吧！"]);
+    K.btns(opts.map(function(v){ return '<button type="button" class="pd" data-n="'+v+'">'+v+'</button>'; }).join(""),3);
+    [].forEach.call(document.querySelectorAll("#btns [data-n]"),function(b){ b.onclick=function(){ answerBus(+b.getAttribute("data-n"),b); }; });
+  }
+  function answerBus(v,el){
+    if(busyQ("bus")) return; var rr=rem(Q.q,Q.r), eq=[N(Q.K)+" ÷ "+Q.s+" = "+rr[0],N(Q.K)+" ÷ "+Q.s+" = "+rr[1]], want=Q.type==="need"?Q.q+1:Q.type==="full"?Q.q:Q.r;
+    var why={need:[eq[0]+". The "+Q.r+" children left need a bus too: "+(Q.q+1)+" buses.",eq[1]+"。剩下的 "+Q.r+" 人也要坐车：要 "+(Q.q+1)+" 辆。"],
+      full:[eq[0]+". "+Q.q+" buses are full; the last one has only "+Q.r+".",eq[1]+"。坐满 "+Q.q+" 辆，最后一辆只有 "+Q.r+" 人。"],
+      last:[eq[0]+". The remainder rides in the last bus: "+Q.r+" children.",eq[1]+"。余数坐最后一辆："+Q.r+" 人。"]}[Q.type];
+    if(v===want){ Q.anim=true; yay(); if(el) el.classList.add("ok"); Q.got.push(eq); tell(why);
+      return K.later(function(){ Q.anim=false; Q.bi++; if(Q.bi>=Q.n) return good(Q.got.map(function(x){ return x[zh()?1:0]; }).join(" · "),["Everyone got to school!","大家都到学校啦！"]); newBus(); },2600); }
+    miss(); bad(); if(el){ el.classList.remove("bad"); void el.offsetWidth; el.classList.add("bad"); } tell(why);
+  }
+  function drawBus(){
+    var top=G.top+24, area=H-top-10, ry=H-Math.max(50,area*.16), h=meter(Q.n,Q.bi), bf=Math.min(84,Math.max(56,W*.12));
+    h+='<div class="road" style="left:0;top:'+ry+'px;width:'+W+'px;height:'+(H-ry)+'px">'; for(var x=20;x<W;x+=70) h+='<i style="left:'+x+'px"></i>'; h+='</div>';
+    var gone=''; Q.sent.forEach(function(n){ gone+='<span class="'+(n<Q.s?"part":"")+'"><b>🚌</b>'+n+'</span>'; });
+    h+='<div class="gone" style="left:10px;top:'+(top+4)+'px;width:'+(W-110)+'px">'+gone+'</div>';
+    var kw=G.wide?W*.34:W*.5, kx=W-kw-10, shown=Math.min(Q.kidsLeft,48), ks=Math.max(14,Math.min(28,Math.sqrt(kw*area*.35/Math.max(1,shown))*.85)), kd='';
+    for(var i=0;i<shown;i++) kd+='<span style="font-size:'+ks+'px">'+(i%3===0?"🧒":i%3===1?"👧":"👦")+'</span>';
+    h+='<div class="kids" style="left:'+kx+'px;top:'+(ry-area*.42)+'px;width:'+kw+'px;height:'+(area*.42-6)+'px">'+kd+'</div>';
+    h+='<span class="count" style="left:'+(kx+kw/2)+'px;top:'+(ry-area*.42-20)+'px;--f:22px">🧒 '+N(Q.kidsLeft)+'</span>';
+    if(Q.kidsLeft){ var bx=G.wide?W*.42:W*.25; h+='<span class="bus" id="bnow" style="left:'+bx+'px;top:'+(ry+bf*.3)+'px;--f:'+bf+'px">🚌</span><span class="seat" style="left:'+bx+'px;top:'+(ry-bf*.8)+'px">'+Q.s+' '+T("seats","座")+'</span>'; }
+    return h;
+  }
+
+  // ---------- touch and keys ----------
+  function local(e){ var sr=$("stage").getBoundingClientRect(), z=W/sr.width; return [(e.clientX-sr.left)*z,(e.clientY-sr.top)*z]; }
+  var drag=false;
+  function dragTo(e){ var f=Q.fences[Q.fi], d=G.fd, p=local(e); if(!f||!d) return; if(f.side==="a") moveF((p[0]-d.x0)/d.fw*Q.a); else moveF((p[1]-d.y0)/d.fh*Q.b); }
+  $("stage").addEventListener("pointerdown",function(e){ if(busyQ("field")||Q.ph!=="fence") return; drag=true; try{ $("stage").setPointerCapture(e.pointerId); }catch(x){} dragTo(e); e.preventDefault(); });
+  $("stage").addEventListener("pointermove",function(e){ if(drag&&!busyQ("field")&&Q.ph==="fence") dragTo(e); });
+  ["pointerup","pointercancel"].forEach(function(ev){ $("stage").addEventListener(ev,function(){ drag=false; }); });
+  var keyDown={};
+  document.addEventListener("keydown",function(e){ if(!Q||$("over")) return;
+    if(Q.k==="field"){
+      if(Q.ph==="fence"){ var f=Q.fences[Q.fi], back=f&&f.side==="a"?"ArrowLeft":"ArrowUp", fwd=f&&f.side==="a"?"ArrowRight":"ArrowDown";
+        if((e.key===back||e.key===fwd)&&!keyDown[e.key]){ keyDown[e.key]=1; nudge(e.key===fwd?1:-1); e.preventDefault(); }
+        if(e.key==="Enter"||e.key===" "){ setFence(); e.preventDefault(); } }
+      else { if(/^[0-9]$/.test(e.key)) key(e.key); if(e.key==="Backspace"){ key("x"); e.preventDefault(); } if(e.key==="Enter"){ key("ok"); e.preventDefault(); } } }
+    if(Q.k==="toss"&&e.key===" "){ if(!keyDown[" "]){ keyDown[" "]=1; aim(true); } e.preventDefault(); }
+    if(Q.k==="eggs"){ if(e.key==="1") pack(1); if(e.key==="2"&&Q.L>=2) pack(10); if(e.key==="3"&&Q.E>=Q.b*100) pack(100); if(e.key==="Enter"){ doneEggs(); e.preventDefault(); } }
+    if(Q.k==="bus"){ if(e.key===" "&&!Q.asked){ sendBus(); e.preventDefault(); } }
+  });
+  document.addEventListener("keyup",function(e){ keyDown[e.key]=0; if(!Q) return;
+    if(Q.k==="field"&&/^Arrow/.test(e.key)) nudge(0);
+    if(Q.k==="toss"&&e.key===" ") aim(false); });
+
+  // ---------- the round is over ----------
+  function good(eq,pr){
+    Q.over=true; K.hideAll(); task(['<span class="eqbig">'+eq+'</span><span class="cn">'+pr[0]+'</span>','<span class="eqbig">'+eq+'</span><span class="cn">'+pr[1]+'</span>']);
+    if(!Q.tries&&S.weak[Q.k]) S.weak[Q.k]--;
+    var extra=Q.gold?(Q.tries?1:3):0;
+    K.done(true,Q.tries);
+    if(extra){ S.coins+=extra; K.D.coins+=extra; K.save(); K.hud(); K.later(function(){ K.float("⭐ +"+extra+" 🪙"); },500); }
+    var c=$("farm"); if(c){ var b=document.createElement("div"); b.className="brick"; b.textContent="🌾"; b.style.left=(W/2)+"px"; b.style.top=(H/2)+"px"; $("stage").appendChild(b);
+      K.later(function(){ b.style.left=(W-56)+"px"; b.style.top="22px"; b.style.transform="scale(.5)"; },60);
+      K.later(function(){ b.remove(); drawBadge(true); K.tone([392,523,659],.06); },900); }
+  }
+  var mo=new MutationObserver(function(){ var o=$("over"); if(!o||o.querySelector(".endbadge")) return; var h2=o.querySelector("h2"); if(!h2) return;
+    h2.insertAdjacentHTML("afterend",'<div class="endbadge" style="background:#f1f9ec;border-radius:18px;padding:6px">'+farmSvg(progress())+'</div>'); });
+  mo.observe($("wrap"),{childList:true});
+  window.__farm={q:function(){ return Q; },K:K};
+  K.start(); drawBadge(false);
+})();
+</script>
+</body></html>
