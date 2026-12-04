@@ -1094,14 +1094,16 @@ var SHELF_GAMES={'Math|Grade 2':[
  {id:'fraction-station',e:'🚀',file:'math-game/fraction-station.html',name:'Fraction Operations Practice',title:'Fraction Operations Practice',sub:'Juice jugs, fraction blocks, space pizza, the hopping frog and meteors: build the space station! 分数加减、带分数、分数乘整数：分数太空站',
   art:'<div style="font-size:64px;line-height:1">🚀</div><div style="font-size:30px;letter-spacing:4px">🧃🍕🐸☄️</div>',q:'3/8 + 2/8 = 5/8',bg:'linear-gradient(180deg,#3a3f8f,#1d2366)'},
  {id:'number-tower',e:'🏙️',file:'math-game/number-tower.html',name:'Decimals & Big Numbers Practice',title:'Decimals & Big Numbers Practice',sub:'The elevator, the crane, rounding baskets and the safe: build the skyscraper! 小数、位值、四舍五入、多位数加减：数字摩天楼',
-  art:'<div style="font-size:64px;line-height:1">🏙️</div><div style="font-size:30px;letter-spacing:4px">🛗🏗️🧺🔐</div>',q:'0.37 · 23,405',bg:'linear-gradient(180deg,#5aa9e6,#2f6fb3)'}
+  art:'<div style="font-size:64px;line-height:1">🏙️</div><div style="font-size:30px;letter-spacing:4px">🛗🏗️🧺🔐</div>',q:'0.37 · 23,405',bg:'linear-gradient(180deg,#5aa9e6,#2f6fb3)'},
+ {id:'math-park',e:'🎡',file:'math-game/math-park.html',name:'Times as Many & Measurement Practice',title:'Times as Many & Measurement Practice',sub:'Balloons, the seesaw, parcel trucks and ribbons: build the park! 倍数比较、单位换算：数学游乐园',
+  art:'<div style="font-size:64px;line-height:1">🎡</div><div style="font-size:30px;letter-spacing:4px">🎈⚖️🚚✂️</div>',q:'2 m 35 cm = 235 cm',bg:'linear-gradient(180deg,#ffd9e6,#e8578a)'}
 ]};
 // the unit of the year each game practises ('R' the review); on a shelf whose games have one, they are in unit order with the review last
 var GAME_UNIT={'critter-catch':1,'hungry-monsters':2,'shape-ninja':3,'bunny-run':4,'number-arcade':5,'block-town':6,'toy-lab':7,'obstacle-course':'R',
  'duck-pond':1,'story':2,'ten-frame':3,'eggs':4,'beads':5,'rescue':6,'shapes1':7,'island':'R',
  'ten-pop':1,'data':1,'add-subtract':2,'length':3,'number-line':4,'place-value':[5,7],'shop-day':6,'clock':6,'shapes2':6,'equal-groups':8,
  'times-tables':1,'graphs':1,'pets':2,'numbers':3,'division':4,'fractions':5,'cookies':6,'measure':6,'shapes':7,
- 'factors':1,'fraction-bakery':2,'fraction-station':3,'number-tower':4};
+ 'factors':1,'fraction-bakery':2,'fraction-station':3,'number-tower':4,'math-park':5};
 // (a game over two units, such as Block City's place value then adding within 1000, is listed with both and placed at the first)
 function unitKey(x){var u=GAME_UNIT[x.id];return u==='R'?99:(u&&u.length?u[0]:(u||50));}
 function shelfGames(sj,g){var a=(SHELF_GAMES[sj+'|'+g]||[]).map(function(x,i){return [x,i];});

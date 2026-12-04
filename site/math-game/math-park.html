@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Math Park</title>
+<meta name="theme-color" content="#e8578a">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Math Park: a different game each round. Pump the big balloon to exactly 4 times the small one (a bar model grows as you pump), balance the seesaw with gram weights against 2 kg, sort parcels like 1,500 m or 75 minutes onto the right truck, and pull out the ribbon to cut exactly 2 m 35 cm. Each round won builds the park. Grade 4 multiplicative comparison and converting measurements. 数学游乐园：倍数比较和单位换算。">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.badge{position:absolute;right:6px;top:6px;z-index:7;width:84px;height:64px;background:rgba(255,255,255,.85);border-radius:14px;padding:3px;box-shadow:0 3px 0 rgba(0,0,0,.1);pointer-events:none}
+.badge svg{width:100%;height:100%;display:block}
+.badge.grow{animation:cgrow .7s}@keyframes cgrow{40%{transform:scale(1.25)}}
+.brick{position:absolute;z-index:9;font-size:1.6rem;pointer-events:none;transition:left .8s ease-in,top .8s ease-in,transform .8s ease-in}
+.goldf{z-index:1;border-radius:22px;box-shadow:inset 0 0 0 6px #f5b301,inset 0 0 22px 8px rgba(255,216,74,.7);animation:gpulse 1.6s infinite alternate}
+@keyframes gpulse{to{box-shadow:inset 0 0 0 6px #ffd84a,inset 0 0 30px 12px rgba(255,216,74,.9)}}
+.goldtag{display:block;font:700 .95rem Fredoka,sans-serif;color:#a06a00;margin-bottom:2px}
+.eqbig{font-family:Fredoka,sans-serif;font-size:1.55rem;color:#2f9e5b}
+@keyframes kno{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.1)}}
+.tag{position:absolute;z-index:8;transform:translate(-50%,-50%);font:700 1.3rem Fredoka,sans-serif;color:#fff;background:#e8578a;border-radius:14px;padding:3px 12px;pointer-events:none;animation:ptag 1.6s forwards;white-space:nowrap}
+@keyframes ptag{0%{opacity:0;margin-top:10px}15%{opacity:1;margin-top:0}80%{opacity:1}100%{opacity:0;margin-top:-26px}}
+.meter{position:absolute;z-index:3;display:flex;gap:6px}.meter i{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 3px #fff;display:block}.meter i.on{background:#ffd84a;box-shadow:inset 0 0 0 3px #e0a800}
+.ticket{position:absolute;z-index:4;background:#fff;border-radius:14px;padding:4px 12px;font:700 var(--f,1.4rem) Fredoka,sans-serif;color:#c2386c;box-shadow:0 4px 0 rgba(0,0,0,.15);border:3px solid #f6a9c4;white-space:nowrap;pointer-events:none;transform:translateX(-50%)}
+/* balloon */
+.bar{position:absolute;z-index:3;display:flex;gap:2px}
+.bar u{display:flex;align-items:center;justify-content:center;border-radius:6px;font:700 var(--f) Fredoka,sans-serif;color:#fff;text-decoration:none;text-shadow:0 1px 0 rgba(0,0,0,.3);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}.bar u.nw{animation:pop .25s}
+.bar.big u{background:#e8578a}.bar.small u{background:#4aa3df}
+.whole{position:absolute;z-index:3;border-radius:8px;background:#f6a9c4;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;font:700 1.2rem Fredoka,sans-serif;color:#fff}
+.blab{position:absolute;z-index:3;transform:translate(-100%,-50%);font:700 1rem Fredoka,sans-serif;color:#7a3653;padding-right:8px;white-space:nowrap}
+.balloon{position:absolute;z-index:4;transform:translate(-50%,-100%);line-height:1;transition:font-size .25s;pointer-events:none}
+.balloon.fly{transition:top 1.2s ease-in,opacity 1.2s;opacity:0}.balloon.burst{animation:kno .4s}
+/* seesaw */
+.plank{position:absolute;z-index:3;height:14px;border-radius:7px;background:linear-gradient(180deg,#d9a066,#a8703a);transform-origin:50% 50%;transition:transform .9s cubic-bezier(.3,1.4,.5,1)}
+.pivot{position:absolute;z-index:2;width:0;height:0;border-left:30px solid transparent;border-right:30px solid transparent;border-bottom:52px solid #7a5a3a}
+.pin{position:absolute;z-index:5;font-size:1.5rem;transform:translate(-50%,-50%);pointer-events:none}
+.load{position:absolute;bottom:14px;transform:translateX(-50%);display:flex;flex-direction:column-reverse;align-items:center;gap:2px}
+.load .thing{line-height:1}
+.wt{display:flex;align-items:center;justify-content:center;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,#9aa6b8,#6b778a);color:#fff;font:700 .85rem Fredoka,sans-serif;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25);cursor:pointer;white-space:nowrap}
+.wtag{background:#fff;border-radius:10px;padding:1px 8px;font:700 1.1rem Fredoka,sans-serif;color:#c2386c;box-shadow:0 2px 0 rgba(0,0,0,.15);white-space:nowrap;margin-bottom:2px}
+/* sort */
+.belt{position:absolute;z-index:2;border-radius:14px;background:repeating-linear-gradient(90deg,#555 0 18px,#666 18px 36px);box-shadow:inset 0 0 0 4px #333}
+.truck{position:absolute;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:16px;font:700 var(--f) Fredoka,sans-serif;color:#fff;cursor:pointer;touch-action:manipulation;box-shadow:0 5px 0 rgba(0,0,0,.2);white-space:nowrap;padding:0 8px}
+.truck.more{background:#e8578a}.truck.less{background:#4aa3df}.truck.no{animation:kno .45s}.truck.yes{box-shadow:0 0 0 5px #7cd67c,0 5px 0 rgba(0,0,0,.2)}
+.truck .em{font-size:1.6em;line-height:1}
+.pkg{position:absolute;z-index:5;transform:translate(-50%,-50%);background:linear-gradient(180deg,#e9b872,#c98b4a);border-radius:10px;padding:8px 12px;font:700 var(--f) Fredoka,sans-serif;color:#3b2410;box-shadow:inset 0 0 0 3px #8a5a2b,0 4px 0 rgba(0,0,0,.2);white-space:nowrap;pointer-events:none;transition:top .35s ease-in}
+/* ribbon */
+.ruler{position:absolute;z-index:2;background:#ffe27a;border-radius:6px;box-shadow:inset 0 0 0 3px #c9a227;overflow:hidden}
+.rt{position:absolute;bottom:0;width:2px;margin-left:-1px;background:#6b5310}
+.rn{position:absolute;transform:translateX(-50%);font:700 .95rem Fredoka,sans-serif;color:#4a3a08;white-space:nowrap}
+.ribbon{position:absolute;z-index:3;height:22px;border-radius:0 6px 6px 0;background:repeating-linear-gradient(90deg,#e8578a 0 14px,#f07fa8 14px 28px);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.reel{position:absolute;z-index:4;transform:translate(-50%,-50%);font-size:2.6rem;pointer-events:none}
+.endmark{position:absolute;z-index:4;width:4px;margin-left:-2px;background:#c2386c;border-radius:2px}
+.scis{position:absolute;z-index:5;transform:translate(-50%,-100%);font-size:2rem;pointer-events:none}
+.cutpiece{position:absolute;z-index:4;font:700 1.3rem Fredoka,sans-serif;color:#fff;background:#c2386c;border-radius:12px;padding:2px 10px;transform:translateX(-50%);animation:pop .4s;pointer-events:none;white-space:nowrap}
+.btns .mv{font-size:1.5rem;padding:6px 0}
+.endbadge{width:170px;height:130px;margin:4px auto 0}.endbadge svg{width:100%;height:100%}
+.wrap .stage{height:max(380px,calc(100vh - 390px))}
+</style>
+</head><body>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261207a"></script><script src="g1kit.js?v=20261203c"></script>
+<script>
+(function(){
+  "use strict";
+  // Math Park (Grade 4, Unit 5: multiplicative comparison, and converting measurements).
+  // 6 rounds a level, 5 right opens the next. A different game each round, never the same twice in a row; the kinds missed more often
+  // come up more often. No hints before an answer; after a wrong one the helper says why.
+  //   balloon  hold Pump: the big balloon's bar grows one copy of the small one at a time; let go at "4 times as big". From level 3 some
+  //            go the other way: the big one is 24, 4 times the small one; pump the small one up to its size.
+  //   seesaw   2 kg on one side; put gram weights on the other, then let go. Pounds and ounces from level 3.
+  //   sort     parcels ride the belt: 1,500 m, 2 km 300 m ...; send each to the truck "> 2 km" or "< 2 km". Length, time, capacity, weight.
+  //   ribbon   hold Pull to unroll the ribbon along a ruler in cm (inches from level 3); cut at 2 m 35 cm exactly
+  //   levels 1-2 balloon, seesaw, ribbon · 3 up all four, and feet, inches, pounds, ounces
+  // Round 4 of a level is the golden round: harder, double coins. Each round won builds this level's ride in the park.
+  var $=function(id){ return document.getElementById(id); };
+  var Q=null, W=0, H=0, G={}, last="", raf=0, curL=0;
+  var K=G1Kit({
+    id:"math-park", store:"mathPark.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["🎡 Math Park","🎡 数学游乐园"], name:"Math Park", nameZh:"数学游乐园", sub:["Times as Many, Measurement & Units","倍数比较、测量和单位换算"], lang:true, read:"button",
+    score:["Games","局"], goal:6, need:5, pause:2600,
+    colors:{bg:"#fff0f5",line:"#f6c6d8",accent:"#e8578a",stage:"linear-gradient(180deg,#ffd9e6,#fff6e0)"},
+    how:['<div>🎈 Hold Pump, and let go when the big balloon is the right number of times as big.</div><div>⚖️ Put weights on the seesaw, then let go: it must balance.</div><div>🚚 Send each parcel to the right truck: more or less than the card.</div><div>✂️ Pull the ribbon along the ruler and cut it at exactly the length.</div><div>🎡 Every round you win builds the park!</div>',
+         '<div>🎈 按住“打气”，大气球是小气球的几倍时就松手。</div><div>⚖️ 在跷跷板上放砝码，再点“放开”：要刚好平衡。</div><div>🚚 把每个包裹送到对的卡车：比卡片上的多还是少。</div><div>✂️ 沿着尺子拉出彩带，在刚好的长度剪下来。</div><div>🎡 每赢一局，游乐园就多建一点！</div>'],
+    welcome:["🎡 Welcome to Math Park!","🎡 欢迎来到数学游乐园！"], hello:["Let's build a park!","一起建游乐园吧！"],
+    round:round, resize:function(){ if(Q&&!Q.anim) draw(); }
+  });
+  var S=K.S; if(!S.weak) S.weak={};
+  function zh(){ return K.lang()==="zh"; }
+  function T(en,cn){ return zh()?cn:en; }
+  function pick(a){ return a[K.rnd(a.length)]; }
+  function rint(a,b){ return a+K.rnd(b-a+1); }
+  function N(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,","); }
+  // units: [en, zh]
+  var U={km:["km","千米"],m:["m","米"],cm:["cm","厘米"],kg:["kg","千克"],g:["g","克"],L:["L","升"],mL:["mL","毫升"],hr:["hr","小时"],min:["min","分"],sec:["sec","秒"],lb:["lb","磅"],oz:["oz","盎司"],ft:["ft","英尺"],"in":["in","英寸"],yd:["yd","码"]};
+  function u(k,lang){ return U[k][lang==="zh"?1:0]; }
+  function q2(n,k,lang){ return N(n)+(lang==="zh"?" ":" ")+u(k,lang); }
+  // a measure in small units, written with the big unit too when asked: 235 cm -> "2 m 35 cm"
+  function mixed(n,big,small,f,lang){ var a=Math.floor(n/f), b=n%f, s=[]; if(a) s.push(q2(a,big,lang)); if(b||!a) s.push(q2(b,small,lang)); return s.join(" "); }
+  function pr2(fn){ return [fn("en"),fn("zh")]; }
+  function spoken(h){ return String(h).replace(/×/g," times ").replace(/÷/g," divided by ").replace(/＞/g," more than ").replace(/＜/g," less than ").replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim(); }
+  function spokenZh(h){ return String(h).replace(/×/g," 乘 ").replace(/÷/g," 除以 ").replace(/＞/g," 大于 ").replace(/＜/g," 小于 ").replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim(); }
+  function task(pr,wait){ if(Q&&Q.gold&&!Q.over) pr=['<span class="goldtag">⭐ Golden round · double coins!</span>'+pr[0],'<span class="goldtag">⭐ 金色挑战 · 金币翻倍！</span>'+pr[1]];
+    K.task(pr,spoken(pr[0]),spokenZh(pr[1]),wait); }
+  function tell(pr){ K.say(pr); }
+
+  // ---------- the park: level p builds ride p ----------
+  var RIDES=["🎠","🎡","🎢","🎪","🏰"];
+  function parkSvg(prog){
+    var s='<svg viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="62" width="100" height="8" rx="3" fill="#7cc36b"/>';
+    var pos=[[16,58],[50,58],[84,58],[33,32],[67,32]];
+    for(var p=1;p<=5;p++){ var o=prog[p]||0; if(o<=0) continue; var fs=10+16*o; s+='<text x="'+pos[p-1][0]+'" y="'+pos[p-1][1]+'" font-size="'+fs.toFixed(1)+'" text-anchor="middle">'+RIDES[p-1]+'</text>'; }
+    return s+'</svg>';
+  }
+  function progress(){ var L=curL||K.L, o={}; for(var p=1;p<=5;p++) o[p]=p<Math.max(S.day,L)?1:0; if(curL&&curL<=5&&curL>=S.day&&K.D) o[curL]=Math.min(1,K.D.ok/5); return o; }
+  function drawBadge(grow){ var c=$("park"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="park"></div>'); c=$("park"); } c.innerHTML=parkSvg(progress()); if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
+
+  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.wide=W/H>1.15; G.top=Math.max(80,H*.17); }
+  function draw(){
+    geom(); var h='<div class="bg" style="background:'+Q.bg+'"></div>';
+    if(Q.gold) h+='<div class="bg goldf"></div>';
+    if(Q.k==="balloon") h+=drawBalloon();
+    if(Q.k==="seesaw") h+=drawSeesaw();
+    if(Q.k==="sort") h+=drawSort();
+    if(Q.k==="ribbon") h+=drawRibbon();
+    $("scene").innerHTML=h;
+    if(Q.k==="sort") placePkg();
+  }
+  function meter(n,done){ var h='<div class="meter" style="left:'+(W/2-n*14)+'px;top:'+(G.top-6)+'px">'; for(var i=0;i<n;i++) h+='<i class="'+(i<done?"on":"")+'"></i>'; return h+'</div>'; }
+
+  // ---------- a round ----------
+  var KINDS={1:["balloon","seesaw","ribbon"],2:["balloon","seesaw","ribbon"]};
+  function round(){
+    var L=K.L, tut=K.D.tut&&K.D.n===1, games=KINDS[L]||["balloon","seesaw","sort","ribbon"];
+    var bag=[]; games.forEach(function(g){ if(g===last&&games.length>1) return; var w=1+Math.min(3,S.weak[g]||0); for(var i=0;i<w;i++) bag.push(g); });
+    var g=tut?"balloon":pick(bag); if(window.__parkOnly) g=window.__parkOnly;
+    cancelAnimationFrame(raf); holding=0;
+    curL=L; last=g; Q={k:g,tries:0,gold:K.D.n===4&&!tut,easy:K.easy(),L:L,tut:tut};
+    drawBadge(false);
+    if(g==="balloon") startBalloon(L,tut); else if(g==="seesaw") startSeesaw(L); else if(g==="sort") startSort(L); else startRibbon(L);
+    drawBadge(false);
+  }
+  function miss(){ Q.tries++; S.weak[Q.k]=(S.weak[Q.k]||0)+1; K.save(); }
+  // a button you hold down: pointer and keyboard. fn(true) on press, fn(false) on release
+  var holding=0;
+  function holdBtn(el,fn){ if(!el) return;
+    el.addEventListener("pointerdown",function(e){ e.preventDefault(); try{ el.setPointerCapture(e.pointerId); }catch(x){} fn(true); });
+    ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){ el.addEventListener(ev,function(){ fn(false); }); }); }
+
+  // ---------- balloon: pump the big balloon to k times the small one ----------
+  // The bar model: the small balloon is one block of s; while Pump is held, the big balloon's bar grows a block of s at a time.
+  // Let go, and after a moment the balloon is checked: k blocks is right. The other way (level 3 up): the big balloon is T, k times
+  // the small one; pump the small balloon up a unit at a time, drawn to the same scale.
+  function startBalloon(L,tut){ Q.n=Q.gold?3:2; Q.bi=0; Q.got=[]; Q.bg="linear-gradient(180deg,#bfe6ff,#fff6e0)"; newBalloon(tut); }
+  function newBalloon(tut){
+    var L=Q.L; Q.rev=L>=3&&!tut&&Math.random()<(L>=4?.5:.35);
+    var kmax=L===1?5:L===2?6:8, smax=L===1?5:9;
+    Q.kk=rint(2,Q.easy?4:kmax); Q.s=rint(2,smax); if(Q.gold){ Q.kk=Math.max(Q.kk,6); Q.s=Math.max(Q.s,6); }
+    Q.T=Q.kk*Q.s; Q.cnt=0; Q.pump=false; Q.judgeAt=0; Q.anim=false; Q.flown=false;
+    geom(); draw();
+    if(!Q.rev){ task(["The small balloon is "+Q.s+". Pump the big balloon to "+Q.kk+" times as big!","小气球是 "+Q.s+"。把大气球打到小气球的 "+Q.kk+" 倍！"]);
+      tell(tut?["Hold Pump. Each push adds one small balloon's worth. Let go at the right size.","按住“打气”，每次加一个小气球那么多。到了就松手。"]:["Hold Pump, let go at the right size.","按住“打气”，到了就松手。"]); }
+    else { task(["The big balloon is "+Q.T+": "+Q.kk+" times as big as the small one. Pump the small one to its size!","大气球是 "+Q.T+"，是小气球的 "+Q.kk+" 倍。把小气球打到它该有的大小！"]);
+      tell(["Hold Pump: the small balloon grows by 1. Let go at the right size.","按住“打气”：小气球每次长 1。到了就松手。"]); }
+    K.btns('<button type="button" class="main" data-p="pump">🎈 '+T("Pump (hold)","打气（按住）")+'</button>',1);
+    holdBtn($("btns").querySelector("[data-p]"),setPump);
+    cancelAnimationFrame(raf); Q.ts=0; Q.acc=0; raf=requestAnimationFrame(tickBalloon);
+  }
+  function setPump(on){ if(!Q||Q.k!=="balloon"||Q.anim||Q.over||K.busy){ if(Q) Q.pump=false; return; } if(on&&!Q.pump){ Q.pump=true; Q.acc=1; } else if(!on&&Q.pump){ Q.pump=false; Q.judgeAt=Date.now()+900; } }
+  function rateB(){ return (Q.rev?.32:.55)/(([0,.85,.95,1,1.1,1.2][Math.min(5,Q.L)]||1.2)*(Q.gold?1.1:1))/(window.__parkSpeed||1); }
+  function tickBalloon(ts){ if(!Q||Q.k!=="balloon") return; var me=Q; raf=requestAnimationFrame(function(t){ if(Q===me) tickBalloon(t); });
+    var dt=Q.ts?Math.min(.05,(ts-Q.ts)/1000):0; Q.ts=ts; if($("over")||document.hidden||K.busy||Q.over||Q.anim) return;
+    if(Q.pump){ Q.acc+=dt/rateB(); if(Q.acc>=1){ Q.acc-=1; var mx=Q.rev?Q.T:12; if(Q.cnt<mx){ Q.cnt++; K.tone([300+Q.cnt*30],.04,"triangle"); draw(); } } }
+    else if(Q.judgeAt&&Date.now()>=Q.judgeAt){ Q.judgeAt=0; if(Q.cnt) judgeBalloon(); } }
+  function drawBalloon(){
+    var top=G.top+30, area=H-top-14, left=G.wide?W*.22:70, bw=W-left-(G.wide?W*.3:24), h='';
+    h+=meter(Q.n,Q.bi);
+    var unitW, rowH=Math.min(46,area*.13), y1=top+area*.55, y2=y1+rowH+14;
+    if(!Q.rev){ unitW=Math.min(64,bw/Math.max(Q.kk+2,8));
+      h+='<span class="blab" style="left:'+left+'px;top:'+(y1+rowH/2)+'px">'+T("small","小")+'</span><div class="bar small" style="left:'+left+'px;top:'+y1+'px;--f:'+Math.min(20,rowH*.45)+'px"><u style="width:'+(unitW-2)+'px;height:'+rowH+'px">'+Q.s+'</u></div>';
+      h+='<span class="blab" style="left:'+left+'px;top:'+(y2+rowH/2)+'px">'+T("big","大")+'</span><div class="bar big" style="left:'+left+'px;top:'+y2+'px;--f:'+Math.min(20,rowH*.45)+'px">';
+      for(var i=0;i<Q.cnt;i++) h+='<u'+(i===Q.cnt-1&&Q.pump?' class="nw"':'')+' style="width:'+(unitW-2)+'px;height:'+rowH+'px">'+Q.s+'</u>'; h+='</div>';
+      var fsS=34, fsB=Math.min(area*.5,34+Q.cnt*10);
+      h+='<div class="balloon" style="left:'+(left+unitW/2)+'px;top:'+(y1-6)+'px;font-size:'+fsS+'px">🎈</div>';
+      h+='<div class="balloon'+(Q.flown?" fly":"")+'" id="bigb" style="left:'+(G.wide?W*.78:W*.72)+'px;top:'+(Q.flown?-80:(y1-10))+'px;font-size:'+fsB+'px;filter:hue-rotate(300deg)">🎈</div>';
+    } else { var scale=Math.min(bw/Q.T,26); unitW=scale;
+      h+='<span class="blab" style="left:'+left+'px;top:'+(y1+rowH/2)+'px">'+T("big","大")+'</span><div class="whole" style="left:'+left+'px;top:'+y1+'px;width:'+(Q.T*scale)+'px;height:'+rowH+'px">'+Q.T+'</div>';
+      h+='<span class="blab" style="left:'+left+'px;top:'+(y2+rowH/2)+'px">'+T("small","小")+'</span><div class="bar small" style="left:'+left+'px;top:'+y2+'px;gap:0;--f:'+Math.min(16,rowH*.4)+'px">';
+      if(Q.cnt) h+='<u style="width:'+(Q.cnt*scale)+'px;height:'+rowH+'px;animation:none">'+(Q.flown?Q.cnt:"")+'</u>'; h+='</div>';
+      h+='<div class="balloon" style="left:'+(G.wide?W*.78:W*.72)+'px;top:'+(y1-10)+'px;font-size:'+Math.min(area*.45,110)+'px;filter:hue-rotate(300deg)">🎈</div>';
+      h+='<div class="balloon'+(Q.flown?" fly":"")+'" style="left:'+(G.wide?W*.6:W*.4)+'px;top:'+(Q.flown?-80:(y1-10))+'px;font-size:'+(24+Q.cnt*4)+'px">🎈</div>'; }
+    return h;
+  }
+  function judgeBalloon(){
+    var k=Q.kk, s=Q.s, n=Q.cnt;
+    if(!Q.rev){
+      if(n===k){ Q.anim=true; Q.flown=true; draw(); K.tone([660,880,1100],.07); var eq=k+" × "+s+" = "+(k*s); Q.got.push(eq);
+        tell([eq+": "+k+" times as big!",eq+"："+k+" 倍那么大！"]); return nextB(); }
+      miss(); K.tone([200,150],.14,"sawtooth"); burst();
+      tell(n>k?[n+" × "+s+" = "+(n*s)+": that is "+n+" times as big, more than "+k+" times. Pop!",n+" × "+s+" = "+(n*s)+"：这是 "+n+" 倍，比 "+k+" 倍多。砰！"]:[n+" × "+s+" = "+(n*s)+": only "+n+" times as big, not "+k+" times.",n+" × "+s+" = "+(n*s)+"：只有 "+n+" 倍，不是 "+k+" 倍。"]);
+    } else {
+      if(n===s){ Q.anim=true; Q.flown=true; draw(); K.tone([660,880,1100],.07); var eq2=Q.T+" ÷ "+k+" = "+s; Q.got.push(eq2);
+        tell([eq2+", because "+k+" × "+s+" = "+Q.T+".",eq2+"，因为 "+k+" × "+s+" = "+Q.T+"。"]); return nextB(); }
+      miss(); K.tone([200,150],.14,"sawtooth"); burst();
+      tell([k+" × "+n+" = "+(k*n)+", not "+Q.T+". The small balloon is too "+(n>s?"big":"small")+".",k+" × "+n+" = "+(k*n)+"，不是 "+Q.T+"。小气球太"+(n>s?"大":"小")+"了。"]);
+    }
+    Q.anim=true; K.later(function(){ Q.anim=false; Q.cnt=0; draw(); },1800);
+  }
+  function burst(){ var e=$("bigb"); if(e){ e.classList.add("burst"); } $("scene").insertAdjacentHTML("beforeend",'<div class="tag" style="left:'+(G.wide?W*.78:W*.72)+'px;top:'+(H*.45)+'px">💥</div>'); }
+  function nextB(){ K.later(function(){ Q.anim=false; Q.bi++; if(Q.bi>=Q.n) return good(Q.got.join(" · "),["Every balloon is just right!","每个气球都刚刚好！"]); newBalloon(false); },1900); }
+
+  // ---------- seesaw: weights that balance the load ----------
+  // The seesaw is pinned. Tap weights to put them on the right pan (tap one on the pan to take it off), then Let go: it tips to the
+  // heavier side or balances. Grams against kilograms (level 2: 1 kg 300 g); ounces against pounds from level 3 (1 lb = 16 oz).
+  var THINGS=["🍉","🎃","🐱","🐶","🎒","🧸","🪣","🐰"];
+  function startSeesaw(L){ Q.n=Q.gold?3:2; Q.si=0; Q.got=[]; Q.bg="linear-gradient(180deg,#ffe3ef,#fff6e0)"; newLoad(); }
+  function newLoad(){
+    var L=Q.L, sys=L>=3&&Math.random()<(L>=4?.5:.6)?"lb":"kg", big, small, f, ws, tgt;
+    if(sys==="kg"){ big="kg"; small="g"; f=1000;
+      if(L===1){ tgt=rint(1,3)*1000; ws=[500,100]; if(Math.random()<.5){ tgt=rint(2,5)*500; } }
+      else { tgt=rint(1,3)*1000+rint(1,9)*100; ws=[500,200,100]; if(L>=4&&Math.random()<.4){ tgt+=50; ws=[500,200,100,50]; } } }
+    else { big="lb"; small="oz"; f=16; tgt=rint(1,3)*16+(Math.random()<.6?rint(1,15):0); ws=[8,4,2,1]; }
+    if(Q.gold&&sys==="kg") tgt=Math.max(tgt,2300);
+    Q.sys=sys; Q.big=big; Q.small=small; Q.f=f; Q.ws=ws; Q.tgt=tgt; Q.pan=[]; Q.tilt=0; Q.pinned=true; Q.thing=pick(THINGS); Q.anim=false;
+    geom(); draw();
+    var ld=pr2(function(lg){ return mixed(tgt,big,small,f,lg); });
+    task(["Balance the seesaw: "+Q.thing+" is "+ld[0]+". Use the "+u(small,"en")+" weights.","让跷跷板平衡："+Q.thing+" 重 "+ld[1]+"。用"+u(small,"zh")+"的砝码。"]);
+    tell(Q.si?["Next one!","下一个！"]:["Tap weights to put them on. Then tap Let go.","点砝码放上去，再点“放开”。"]);
+    var b=''; ws.forEach(function(w){ b+='<button type="button" data-w="'+w+'">'+N(w)+' '+u(small,zh()?"zh":"en")+'</button>'; });
+    b+='<button type="button" class="main" data-go="1">⚖️ '+T("Let go","放开")+'</button>';
+    K.btns(b,Math.min(5,ws.length+1));
+    [].forEach.call(document.querySelectorAll("#btns [data-w]"),function(bt){ bt.onclick=function(){ addW(+bt.getAttribute("data-w")); }; });
+    $("btns").querySelector("[data-go]").onclick=letGo;
+  }
+  function drawSeesaw(){
+    var top=G.top+20, area=H-top-10, cx=W/2, py=top+area*.72, pl=Math.min(W*.86,560), h=meter(Q.n,Q.si);
+    h+='<div class="pivot" style="left:'+(cx-30)+'px;top:'+(py)+'px"></div>';
+    var ang=Q.tilt;
+    h+='<div class="plank" id="plank" style="left:'+(cx-pl/2)+'px;top:'+(py-7)+'px;width:'+pl+'px;transform:rotate('+ang+'deg)">';
+    var fs=Math.min(64,area*.2);
+    h+='<div class="load" style="left:'+(pl*.12)+'px"><span class="thing" style="font-size:'+fs+'px">'+Q.thing+'</span><span class="wtag">'+mixed(Q.tgt,Q.big,Q.small,Q.f,zh()?"zh":"en")+'</span></div>';
+    h+='<div class="load" style="left:'+(pl*.84)+'px">';
+    var ww=Math.min(74,pl*.16);
+    Q.pan.forEach(function(w,i){ var hh=Math.max(14,Math.min(30,8+Math.log(w*(Q.sys==="lb"?60:1))*2.6)); h+='<span class="wt" data-pw="'+i+'" style="width:'+ww+'px;height:'+hh+'px">'+N(w)+' '+u(Q.small,zh()?"zh":"en")+'</span>'; });
+    h+='</div></div>';
+    if(Q.pinned) h+='<div class="pin" style="left:'+(cx)+'px;top:'+(py+20)+'px">📌</div>';
+    return h;
+  }
+  function addW(w){ if(!Q||Q.k!=="seesaw"||Q.anim||Q.over||K.busy) return; if(Q.pan.length>=14) return tell(["The pan is full!","盘子放满啦！"]); Q.pan.push(w); K.tone([420],.04,"triangle"); draw(); }
+  function takeW(i){ if(!Q||Q.k!=="seesaw"||Q.anim||Q.over||K.busy) return; Q.pan.splice(i,1); K.tone([300],.04); draw(); }
+  function letGo(){
+    if(!Q||Q.k!=="seesaw"||Q.anim||Q.over||K.busy) return; if(!Q.pan.length) return tell(["Put some weights on first.","先放一些砝码。"]);
+    var sum=0; Q.pan.forEach(function(w){ sum+=w; }); Q.pinned=false; Q.anim=true;
+    var d=sum-Q.tgt; Q.tilt=d===0?0:d>0?12:-12; draw(); K.tone([250],.08,"triangle");
+    var lg=function(n,l){ return mixed(n,Q.big,Q.small,Q.f,l); }, tg=Q.tgt;
+    var conv=[lg(tg,"en")+" = "+q2(tg,Q.small,"en"),lg(tg,"zh")+" = "+q2(tg,Q.small,"zh")];
+    if(d===0){ K.tone([660,880,1100],.07); Q.got.push(conv);
+      tell(["Balanced! "+conv[0]+".","平衡了！"+conv[1]+"。"]);
+      return K.later(function(){ Q.anim=false; Q.si++; if(Q.si>=Q.n) return good(Q.got.map(function(x){ return x[zh()?1:0]; }).join(" · "),["Every seesaw balances!","每个跷跷板都平衡啦！"]); newLoad(); },1900); }
+    miss(); K.tone([200,150],.14,"sawtooth");
+    tell(d<0?[conv[0]+". The weights make "+q2(sum,Q.small,"en")+": "+q2(-d,Q.small,"en")+" too little.",conv[1]+"。砝码一共 "+q2(sum,Q.small,"zh")+"，还差 "+q2(-d,Q.small,"zh")+"。"]:[conv[0]+". The weights make "+q2(sum,Q.small,"en")+": "+q2(d,Q.small,"en")+" too much.",conv[1]+"。砝码一共 "+q2(sum,Q.small,"zh")+"，多了 "+q2(d,Q.small,"zh")+"。"]);
+    K.later(function(){ Q.tilt=0; Q.pinned=true; Q.anim=false; draw(); },2600);
+  }
+
+  // ---------- sort: parcels to the truck "more" or "less" than the card ----------
+  // The card: 2 km (or 1 hr 20 min ...). Parcels ride the belt: 1,500 m, 2 km 300 m ... Send each up to "> 2 km" or down to "< 2 km"
+  // (swipe, arrow keys, the buttons, or tap a truck). A parcel that rides off the end counts as wrong. 6 to sort; 3 wrong ends the round.
+  var CATS=[["km","m",1000],["m","cm",100],["kg","g",1000],["L","mL",1000],["hr","min",60],["min","sec",60]], CATS4=[["ft","in",12],["lb","oz",16],["yd","ft",3]];
+  function startSort(L){
+    var c=pick(L>=4?CATS.concat(CATS4):CATS); Q.big=c[0]; Q.small=c[1]; Q.f=c[2];
+    var t=rint(1,4)*Q.f; if(L>=4&&Math.random()<.5) t+=rint(1,Q.f-1)*(Q.f>=100?(Q.f>=1000?100:10):1);
+    Q.t=t; Q.need=Q.gold?7:6; Q.ok=0; Q.bad=0; Q.bg="linear-gradient(180deg,#ffe9c7,#fff6e0)";
+    var tc=pr2(function(lg){ return mixed(t,Q.big,Q.small,Q.f,lg); });
+    task(["Is each parcel more or less than "+tc[0]+"? Send it to the right truck!","每个包裹比 "+tc[1]+" 多还是少？送到对的卡车上！"]);
+    tell(["Swipe up or down, or tap a truck.","往上或往下滑，或者点卡车。"]);
+    K.btns('<button type="button" class="mv" data-t="up">⬆ ＞</button><button type="button" class="mv" data-t="down">⬇ ＜</button>',2);
+    [].forEach.call(document.querySelectorAll("#btns [data-t]"),function(b){ b.onclick=function(){ sendP(b.getAttribute("data-t")==="up"?1:-1); }; });
+    newPkg();
+  }
+  function newPkg(){
+    var t=Q.t, f=Q.f, v, g=0, step=f>=1000?(Math.random()<.5?100:50):f>=100?(Math.random()<.5?10:5):1;
+    do { var off=rint(1,Math.max(2,Math.round(f*.8/step)))*step; v=t+(Math.random()<.5?off:-off); } while((v<=0||v===t)&&g++<50);
+    Q.v=v; Q.form=Math.random()<.5?"small":"mixed"; if(v<f) Q.form="small";
+    Q.x=0; Q.sent=0; Q.anim=false; geom(); draw();
+    cancelAnimationFrame(raf); Q.ts=0; raf=requestAnimationFrame(tickSort);
+  }
+  function pkgText(lg){ return Q.form==="small"?q2(Q.v,Q.small,lg):mixed(Q.v,Q.big,Q.small,Q.f,lg); }
+  function drawSort(){
+    var top=G.top+30, area=H-top-10, by=top+area*.5, bh=Math.min(60,area*.16), tw=Math.min(W*.42,230), th=Math.min(70,area*.22), lg=zh()?"zh":"en";
+    G.so={x0:20,x1:W-20,y:by+bh/2,top:top,bot:H-10,th:th};
+    var tc=mixed(Q.t,Q.big,Q.small,Q.f,lg), h=meter(Q.need,Q.ok);
+    h+='<div class="belt" style="left:10px;top:'+by+'px;width:'+(W-20)+'px;height:'+bh+'px"></div>';
+    h+='<div class="truck more" data-tr="1" style="left:'+(W/2-tw/2)+'px;top:'+(top+6)+'px;width:'+tw+'px;height:'+th+'px;--f:'+Math.min(22,th*.32)+'px"><span class="em">🚚</span>＞ '+tc+'</div>';
+    h+='<div class="truck less" data-tr="-1" style="left:'+(W/2-tw/2)+'px;top:'+(H-th-12)+'px;width:'+tw+'px;height:'+th+'px;--f:'+Math.min(22,th*.32)+'px"><span class="em">🚚</span>＜ '+tc+'</div>';
+    h+='<div class="pkg" id="pkg" style="--f:'+Math.min(24,W*.055)+'px">📦 '+pkgText(lg)+'</div>';
+    return h;
+  }
+  function placePkg(){ var e=$("pkg"), c=G.so; if(!e||!c) return; e.style.left=(c.x0+60+(c.x1-c.x0-120)*Q.x)+"px"; if(!Q.sent) e.style.top=c.y+"px"; }
+  function speedS(){ return ([0,.14,.15,.16,.18,.2][Math.min(5,Q.L)]||.2)*(Q.easy?.8:1)*(Q.gold?1.1:1)*(1+Q.ok*.05)*(window.__parkSpeed||1); }
+  function tickSort(ts){ if(!Q||Q.k!=="sort") return; var me=Q; raf=requestAnimationFrame(function(t){ if(Q===me) tickSort(t); });
+    var dt=Q.ts?Math.min(.05,(ts-Q.ts)/1000):0; Q.ts=ts; if($("over")||document.hidden||K.busy||Q.over||Q.anim) return;
+    Q.x+=dt*speedS(); if(Q.x>=1){ Q.x=1; placePkg(); return judgeS(0); } placePkg(); }
+  function sendP(dir){ if(!Q||Q.k!=="sort"||Q.anim||Q.over||K.busy||Q.sent) return; Q.sent=dir; var e=$("pkg"), c=G.so; if(e) e.style.top=(dir>0?c.top+c.th*.6:c.bot-c.th*.6)+"px"; K.tone([500],.04); Q.anim=true; K.later(function(){ judgeS(dir); },380); }
+  function judgeS(dir){
+    Q.anim=true; var more=Q.v>Q.t, right=dir!==0&&(dir>0)===more, lg=function(l){ return pkgText(l); }, tc=pr2(function(l){ return mixed(Q.t,Q.big,Q.small,Q.f,l); });
+    var tr=document.querySelector('.truck[data-tr="'+dir+'"]');
+    if(right){ Q.ok++; if(tr) tr.classList.add("yes"); K.tone([660,880],.06); tell([lg("en")+(more?" ＞ ":" ＜ ")+tc[0],lg("zh")+(more?" ＞ ":" ＜ ")+tc[1]]);
+      return K.later(function(){ if(Q.ok>=Q.need){ Q.over=true; return good(lg(zh()?"zh":"en")+(more?" ＞ ":" ＜ ")+tc[zh()?1:0],["Every parcel is on the right truck!","包裹都上了对的卡车！"]); } newPkg(); },850); }
+    miss(); Q.bad++; if(tr){ tr.classList.remove("no"); void tr.offsetWidth; tr.classList.add("no"); } K.tone([200,150],.14,"sawtooth");
+    var a=pr2(function(l){ return q2(Q.v,Q.small,l); }), b=pr2(function(l){ return q2(Q.t,Q.small,l); });
+    var conv=[(Q.form==="mixed"?lg("en")+" = "+a[0]:a[0])+", "+tc[0]+" = "+b[0],(Q.form==="mixed"?lg("zh")+" = "+a[1]:a[1])+"，"+tc[1]+" = "+b[1]];
+    tell([(dir===0?"It rode off the belt! ":"")+conv[0]+": "+(more?"more":"less")+".",(dir===0?"包裹掉下去了！":"")+conv[1]+"："+(more?"多":"少")+"。"]);
+    K.later(function(){ if(Q.bad>=3){ Q.over=true; return K.later(function(){ K.done(false); },1600); } newPkg(); },2800);
+  }
+
+  // ---------- ribbon: pull the ribbon out along the ruler; cut at the length ----------
+  // The ruler is in the small unit (cm; inches from level 3) and moves with the end of the ribbon. Hold ▶ to pull (it speeds up),
+  // hold ◀ to wind back; a short tap moves 1. Then ✂️ Cut. The length is asked in big and small units: 2 m 35 cm.
+  function startRibbon(L){ Q.n=Q.gold?3:2; Q.ri=0; Q.got=[]; Q.bg="linear-gradient(180deg,#e9f7ff,#fff6e0)"; newRibbon(); }
+  function newRibbon(){
+    var L=Q.L, imp=L>=3&&Math.random()<(L>=4?.5:.45);
+    if(imp){ Q.big="ft"; Q.small="in"; Q.f=12; Q.tgt=rint(2,5)*12+rint(1,11); }
+    else { Q.big="m"; Q.small="cm"; Q.f=100; Q.tgt=rint(1,L===1?2:3)*100+(L===1?rint(1,9)*5:rint(1,99)); }
+    if(Q.gold&&!imp) Q.tgt=rint(2,3)*100+rint(1,99);
+    Q.len=0; Q.dir=0; Q.held=0; Q.anim=false; Q.cut=null; geom(); draw();
+    var t=pr2(function(lg){ return mixed(Q.tgt,Q.big,Q.small,Q.f,lg); });
+    task(["Cut "+t[0]+" of ribbon. The ruler is in "+u(Q.small,"en")+".","剪 "+t[1]+" 长的彩带。尺子上是"+u(Q.small,"zh")+"。"]);
+    tell(Q.ri?["Next ribbon!","下一条彩带！"]:["Hold ▶ to pull it out, ◀ to wind back. Then tap ✂️.","按住 ▶ 拉出彩带，◀ 收回去。好了就点 ✂️。"]);
+    K.btns('<button type="button" class="mv" data-r="-1" aria-label="'+T("Wind back","收回")+'">◀</button><button type="button" class="main" data-r="cut">✂️ '+T("Cut","剪")+'</button><button type="button" class="mv" data-r="1" aria-label="'+T("Pull","拉")+'">▶</button>',3);
+    holdBtn($("btns").querySelector('[data-r="1"]'),function(on){ pull(on?1:0); });
+    holdBtn($("btns").querySelector('[data-r="-1"]'),function(on){ pull(on?-1:0); });
+    $("btns").querySelector('[data-r="cut"]').onclick=cutR;
+    cancelAnimationFrame(raf); Q.ts=0; raf=requestAnimationFrame(tickRibbon);
+  }
+  function pull(d){ if(!Q||Q.k!=="ribbon"||Q.anim||Q.over||K.busy){ if(Q) Q.dir=0; return; }
+    if(d){ Q.dir=d; Q.held=0; Q.len=Math.max(0,Q.len+d); Q.fr=0; K.tone([520],.02); draw(); } else Q.dir=0; }
+  function tickRibbon(ts){ if(!Q||Q.k!=="ribbon") return; var me=Q; raf=requestAnimationFrame(function(t){ if(Q===me) tickRibbon(t); });
+    var dt=Q.ts?Math.min(.05,(ts-Q.ts)/1000):0; Q.ts=ts; if($("over")||document.hidden||K.busy||Q.over||Q.anim||!Q.dir) return;
+    Q.held+=dt; if(Q.held<.3) return; // a short tap moves 1 only
+    var v=Math.min(Q.f>=100?90:24,4+(Q.held-.3)*(Q.f>=100?60:14))*(window.__parkSpeed||1);
+    Q.fr=(Q.fr||0)+v*dt; var st=Math.floor(Q.fr); if(st){ Q.fr-=st; Q.len=Math.max(0,Math.min(Q.f*7,Q.len+Q.dir*st)); draw(); } }
+  function drawRibbon(){
+    var top=G.top+30, area=H-top-10, ry=top+area*.52, rh=Math.min(70,area*.2), endX=W*.62, ppu=Q.f>=100?Math.min(9,W/60):Math.min(30,W/16), h=meter(Q.n,Q.ri);
+    var rl=12, rr=W-12;
+    h+='<div class="ruler" style="left:'+rl+'px;top:'+ry+'px;width:'+(rr-rl)+'px;height:'+rh+'px">';
+    var lo=Math.max(0,Math.floor(Q.len-(endX-rl)/ppu)), hi=Math.ceil(Q.len+(rr-endX)/ppu);
+    for(var v=lo;v<=hi;v++){ var x=endX+(v-Q.len)*ppu-rl; if(x<0||x>rr-rl) continue; var big=Q.f>=100?v%10===0:true, mid=Q.f>=100&&v%5===0;
+      h+='<i class="rt" style="left:'+x+'px;height:'+(big?rh*.5:mid?rh*.35:rh*.22)+'px'+(Q.f<100&&v%Q.f===0?';width:4px;background:#c2386c':'')+'"></i>';
+      if(big) h+='<span class="rn" style="left:'+x+'px;top:4px">'+v+'</span>'; }
+    h+='</div>';
+    var rx0=rl, w=Math.max(0,endX-rx0-Math.max(0,(endX-rl)-Q.len*ppu));
+    var startX=Math.max(rl,endX-Q.len*ppu);
+    h+='<div class="ribbon" style="left:'+startX+'px;top:'+(ry+rh+10)+'px;width:'+(endX-startX)+'px"></div>';
+    h+='<div class="endmark" style="left:'+endX+'px;top:'+(ry+rh*.45)+'px;height:'+(rh*.55+40)+'px"></div>';
+    h+='<div class="scis" style="left:'+endX+'px;top:'+(ry-4)+'px">✂️</div>';
+    if(startX>rl+4) h+='<div class="reel" style="left:'+(startX-6)+'px;top:'+(ry+rh+21)+'px">🧵</div>';
+    if(Q.cut) h+='<div class="cutpiece" style="left:'+(W/2)+'px;top:'+(ry+rh+44)+'px">'+Q.cut+'</div>';
+    return h;
+  }
+  function cutR(){
+    if(!Q||Q.k!=="ribbon"||Q.anim||Q.over||K.busy) return; if(!Q.len) return tell(["Pull the ribbon out first.","先把彩带拉出来。"]);
+    Q.dir=0; var n=Q.len, t=Q.tgt, lgm=function(x,l){ return mixed(x,Q.big,Q.small,Q.f,l); };
+    var conv=[lgm(t,"en")+" = "+q2(t,Q.small,"en"),lgm(t,"zh")+" = "+q2(t,Q.small,"zh")];
+    K.tone([900,600],.05,"square");
+    if(n===t){ Q.anim=true; Q.cut="✂️ "+q2(n,Q.small,zh()?"zh":"en"); draw(); K.tone([660,880,1100],.07); Q.got.push(conv);
+      tell(["Snip! "+conv[0]+".","咔嚓！"+conv[1]+"。"]);
+      return K.later(function(){ Q.anim=false; Q.ri++; if(Q.ri>=Q.n) return good(Q.got.map(function(x){ return x[zh()?1:0]; }).join(" · "),["Every ribbon is just right!","每条彩带都刚刚好！"]); newRibbon(); },1900); }
+    miss(); K.tone([200,150],.14,"sawtooth"); var d=Math.abs(n-t);
+    tell([conv[0]+". At "+q2(n,Q.small,"en")+" it is "+q2(d,Q.small,"en")+" too "+(n>t?"long":"short")+".",conv[1]+"。现在是 "+q2(n,Q.small,"zh")+"，"+(n>t?"长":"短")+"了 "+q2(d,Q.small,"zh")+"。"]);
+  }
+
+  // ---------- touch and keys ----------
+  function local(e){ var sr=$("stage").getBoundingClientRect(), z=W/sr.width; return [(e.clientX-sr.left)*z,(e.clientY-sr.top)*z]; }
+  var sw=null;
+  $("stage").addEventListener("pointerdown",function(e){
+    if(!Q||K.busy) return; var t=e.target, c=t.closest?t.closest(".truck,.wt"):null;
+    if(Q.k==="seesaw"&&c&&c.hasAttribute("data-pw")) return takeW(+c.getAttribute("data-pw"));
+    if(Q.k==="sort"){ if(c&&c.classList.contains("truck")) return sendP(+c.getAttribute("data-tr")); sw={x:local(e)[0],y:local(e)[1]}; }
+  });
+  document.addEventListener("pointerup",function(e){ if(!sw||!Q||Q.k!=="sort"){ sw=null; return; } var p=local(e), dy=p[1]-sw.y; sw=null; if(Math.abs(dy)>40) sendP(dy<0?1:-1); });
+  var keyDown={};
+  document.addEventListener("keydown",function(e){ if(!Q||$("over")) return;
+    if(Q.k==="balloon"&&e.key===" "){ if(!keyDown[" "]){ keyDown[" "]=1; setPump(true); } e.preventDefault(); }
+    if(Q.k==="sort"){ if(e.key==="ArrowUp"){ sendP(1); e.preventDefault(); } if(e.key==="ArrowDown"){ sendP(-1); e.preventDefault(); } }
+    if(Q.k==="ribbon"){ if((e.key==="ArrowRight"||e.key==="ArrowLeft")&&!keyDown[e.key]){ keyDown[e.key]=1; pull(e.key==="ArrowRight"?1:-1); e.preventDefault(); } if(e.key==="Enter"||e.key===" "){ cutR(); e.preventDefault(); } }
+    if(Q.k==="seesaw"&&e.key==="Enter"){ letGo(); e.preventDefault(); } });
+  document.addEventListener("keyup",function(e){ keyDown[e.key]=0; if(!Q) return;
+    if(Q.k==="balloon"&&e.key===" ") setPump(false);
+    if(Q.k==="ribbon"&&(e.key==="ArrowRight"||e.key==="ArrowLeft")) pull(0); });
+
+  // ---------- the round is over ----------
+  function good(eq,pr){
+    Q.over=true; K.hideAll(); task(['<span class="eqbig">'+eq+'</span><span class="cn">'+pr[0]+'</span>','<span class="eqbig">'+eq+'</span><span class="cn">'+pr[1]+'</span>']);
+    if(!Q.tries&&S.weak[Q.k]) S.weak[Q.k]--;
+    var extra=Q.gold?(Q.tries?1:3):0;
+    K.done(true,Q.tries);
+    if(extra){ S.coins+=extra; K.D.coins+=extra; K.save(); K.hud(); K.later(function(){ K.float("⭐ +"+extra+" 🪙"); },500); }
+    var c=$("park"); if(c){ var b=document.createElement("div"); b.className="brick"; b.textContent="🎟️"; b.style.left=(W/2)+"px"; b.style.top=(H/2)+"px"; $("stage").appendChild(b);
+      K.later(function(){ b.style.left=(W-56)+"px"; b.style.top="22px"; b.style.transform="scale(.5)"; },60);
+      K.later(function(){ b.remove(); drawBadge(true); K.tone([392,523,659],.06); },900); }
+  }
+  var mo=new MutationObserver(function(){ var o=$("over"); if(!o||o.querySelector(".endbadge")) return; var h2=o.querySelector("h2"); if(!h2) return;
+    h2.insertAdjacentHTML("afterend",'<div class="endbadge" style="background:#fff0f5;border-radius:18px;padding:6px">'+parkSvg(progress())+'</div>'); });
+  mo.observe($("wrap"),{childList:true});
+  window.__park={q:function(){ return Q; },K:K};
+  K.start(); drawBadge(false);
+})();
+</script>
+</body></html>
