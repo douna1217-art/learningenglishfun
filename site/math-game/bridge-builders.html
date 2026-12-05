@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bridge Builders</title>
+<meta name="theme-color" content="#2f7fc8">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Bridge Builders, Grade 2 Unit 3: a different measuring game every round. Slide the ruler to measure the gap and cut a plank so the animals can cross, guess about how long a pencil is and then measure it, choose the right unit and tool, and compare ropes on a ruler to find how much longer. Every round won builds the river village.">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.badge{position:absolute;right:6px;top:6px;z-index:7;width:84px;height:64px;background:rgba(255,255,255,.88);border-radius:14px;padding:3px;box-shadow:0 3px 0 rgba(0,0,0,.1);pointer-events:none}
+.badge svg{width:100%;height:100%;display:block}
+.badge.grow{animation:cgrow .7s}@keyframes cgrow{40%{transform:scale(1.25)}}
+.brick{position:absolute;z-index:9;font-size:1.6rem;pointer-events:none;transition:left .8s ease-in,top .8s ease-in,transform .8s ease-in}
+.goldf{z-index:1;border-radius:22px;box-shadow:inset 0 0 0 6px #f5b301,inset 0 0 22px 8px rgba(255,216,74,.7);animation:gpulse 1.6s infinite alternate}
+@keyframes gpulse{to{box-shadow:inset 0 0 0 6px #ffd84a,inset 0 0 30px 12px rgba(255,216,74,.9)}}
+.goldtag{display:block;font:700 .95rem Fredoka,sans-serif;color:#a06a00;margin-bottom:2px}
+.eqbig{font-family:Fredoka,sans-serif;font-size:1.5rem;color:#2f9e5b}
+.stage .helper{max-width:52%}
+.meter{position:absolute;z-index:3;display:flex;gap:6px;transform:translateX(-50%)}.meter i{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 3px #fff;display:block}.meter i.on{background:#ffd84a;box-shadow:inset 0 0 0 3px #e0a800}
+/* river and cliffs */
+.cliff{position:absolute;bottom:0;background:linear-gradient(180deg,#6cc35a 0 12px,#a0703f 12px,#8a5a2b);z-index:2}
+.cliff.l{left:0;border-radius:0 6px 0 0}.cliff.r{right:0;border-radius:6px 0 0 0}
+.river{position:absolute;bottom:0;background:linear-gradient(180deg,#53a9e8,#2f7fc8);z-index:1}
+.post{position:absolute;width:10px;margin-left:-5px;height:28px;background:linear-gradient(90deg,#6b4423,#8a5a2b);border-radius:4px 4px 0 0;z-index:4}
+.critter{position:absolute;width:52px;line-height:0;z-index:6;transition:left 1.2s ease-in-out}
+.critter svg{width:100%;height:auto;overflow:visible}.critter b{display:block;animation:idle 1.6s ease-in-out infinite}.critter.walk b{animation:walk .3s ease-in-out infinite}
+@keyframes idle{50%{transform:translateY(-3px)}}@keyframes walk{50%{transform:translateY(-6px) rotate(5deg)}}
+.plank{position:absolute;height:14px;background:repeating-linear-gradient(90deg,#d9a05b 0 22px,#b97a3c 22px 24px);border:2px solid #8a5a2b;border-radius:4px;z-index:5;transition:top .4s cubic-bezier(.3,1.6,.6,1),transform .6s}
+.plank.fall{transition:top .8s ease-in,transform .8s ease-in}
+.plank.bump{animation:kshake .4s 2;background:#ffb3a7}
+.plab{position:absolute;left:50%;top:-22px;transform:translateX(-50%);background:#fff;border-radius:8px;padding:0 6px;font:700 .85rem Fredoka,sans-serif;white-space:nowrap;color:#5a3a10}
+/* rulers */
+.ruler{position:absolute;height:46px;background:linear-gradient(180deg,#ffe27a,#f5c84a);border:2px solid #c99a1c;border-radius:6px;z-index:7;box-shadow:0 4px 0 rgba(0,0,0,.15);touch-action:none}
+.ruler.drag{cursor:grab}.ruler.snap{animation:snap .3s}@keyframes snap{50%{transform:scaleY(1.12)}}
+.ruler.cm{background:linear-gradient(180deg,#a8e6ff,#6ccaf2);border-color:#3b9cc4}
+.ruler.broken{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,6px 70%,0 55%,7px 35%,0 18%)}
+.ruler i{position:absolute;top:0;width:2px;margin-left:-1px;background:#4a3a10;height:16px}.ruler i.h{height:8px;width:1.5px}
+.ruler span{position:absolute;top:17px;transform:translateX(-50%);font-family:Fredoka,sans-serif;font-weight:700;font-size:.85rem;color:#3a2c00;pointer-events:none}
+.ruler.cm span{font-size:.72rem;color:#073246}.ruler.cm i{background:#073246}
+.ruler i.m5{height:20px}.ruler i.m10{height:24px}
+.ruler em{position:absolute;right:6px;bottom:2px;font-style:normal;font-weight:900;font-size:.65rem;opacity:.75;pointer-events:none}
+.ruler.dual{height:76px;background:linear-gradient(180deg,#ffe27a,#f5c84a 50%,#a8e6ff 50%,#6ccaf2)}
+.ruler.dual em.t{top:2px;bottom:auto}
+.ruler i.b{top:auto;bottom:0;background:#073246;height:11px}.ruler i.b.m5{height:15px}.ruler i.b.m10{height:19px}
+.ruler span.b{top:auto;bottom:15px;font-size:.68rem;color:#073246}
+.uin,.ucm{display:inline-block;border-radius:8px;padding:0 6px;font-family:Fredoka,sans-serif}.uin{background:#ffe27a;color:#5a4300}.ucm{background:#a8e6ff;color:#073246}
+/* estimate: the object and the reference */
+.obj{position:absolute;z-index:4;line-height:0}.obj svg{display:block;overflow:visible}
+.ref{position:absolute;z-index:4;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.9);border-radius:12px;padding:4px 10px;font:700 .95rem Fredoka,sans-serif;color:#3a2c00;box-shadow:0 3px 0 rgba(0,0,0,.1);white-space:nowrap}
+.mat{position:absolute;z-index:1;border-radius:18px;background:#fdf6e3;box-shadow:inset 0 0 0 3px #e8d9b0}
+.card{position:absolute;z-index:4;transform:translate(-50%,-50%);width:max-content;max-width:calc(100% - 24px);background:#fff;border-radius:20px;padding:12px 18px;box-shadow:0 5px 0 rgba(0,0,0,.12);text-align:center;font-weight:900;font-size:1.1rem;color:#2b2a3f}
+.card .big{font-size:3.2rem;line-height:1.1;display:block}
+.story{position:absolute;z-index:4;transform:translate(-50%,-50%);background:#fff;border-radius:18px;padding:12px 16px;width:min(92%,520px);box-shadow:0 5px 0 rgba(0,0,0,.15);font-weight:900;font-size:1.05rem;line-height:1.4;color:#2b2a3f}
+.story .pic{font-size:1.8rem;text-align:center;margin-bottom:4px}
+/* ropes */
+.rope{position:absolute;z-index:5;height:12px;border-radius:6px;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.rope:before,.rope:after{content:"";position:absolute;top:-4px;width:12px;height:20px;border-radius:6px;background:inherit;filter:brightness(.8)}.rope:before{left:-4px}.rope:after{right:-4px}
+.rope.red{background:#e8504a}.rope.blue{background:#3b8fe0}.rope.glow{box-shadow:0 0 0 4px #ffd84a,0 3px 0 rgba(0,0,0,.18)}
+.rlab{position:absolute;z-index:6;transform:translate(-100%,-50%);font:700 1.05rem Fredoka,sans-serif;padding-right:10px;white-space:nowrap}
+.mark{position:absolute;z-index:4;width:2px;margin-left:-1px;background:rgba(43,42,63,.45)}
+.btns .pd{font-family:Fredoka,sans-serif;font-size:1.4rem;padding:7px 0}
+.btns .op{font-size:1.05rem;padding:10px 4px;line-height:1.2}.btns .op .e{display:block;font-size:1.7rem}
+.av{display:inline-block;min-width:1.6em;padding:0 .25em;border-radius:10px;background:#fff3c4;color:#a06a00;font-family:Fredoka,sans-serif}
+.av.no{background:#ffd6d0;color:#b0352c;animation:kshake .4s}
+.hand{position:absolute;font-size:2rem;z-index:9;pointer-events:none;animation:slide 1.6s ease-in-out infinite}@keyframes slide{50%{transform:translateX(var(--dx,0))}}
+.endbadge{width:170px;height:130px;margin:4px auto 0}.endbadge svg{width:100%;height:100%}
+.wrap .stage{height:max(380px,calc(100vh - 390px))}
+.wrap.fitted .ruler span{font-size:1.1rem}.wrap.fitted .ruler span.b{font-size:.9rem;bottom:20px}.wrap.fitted .ruler.cm span{font-size:.9rem}
+.wrap.fitted .ruler{height:56px}.wrap.fitted .ruler.dual{height:92px}.wrap.fitted .ruler i{height:20px}.wrap.fitted .ruler i.h{height:11px}.wrap.fitted .ruler i.b{height:14px}.wrap.fitted .ruler i.b.m5{height:18px}.wrap.fitted .ruler i.b.m10{height:22px}
+.wrap.fitted .critter{width:66px}
+</style>
+</head><body>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261225a"></script><script src="critters.js?v=20261130a"></script><script src="g1kit.js?v=20261203c"></script>
+<script>
+(function(){
+  "use strict";
+  // Bridge Builders (Grade 2, Unit 3: measuring length: rulers in inches and centimeters, estimating, units and tools, how much longer).
+  // 6 rounds a level, 5 won opens the next. A different game each round, never the same twice in a row; the games missed more often
+  // come up more often. No hints before an answer; after a wrong one the helper says why. 3 wrong in a round loses the round.
+  //   plank   slide the ruler to the edge of the gap, read the other edge, type it and cut a plank: too short falls, too long bumps.
+  //           level 1 inches, 2 centimeters, 3-4 a two-sided ruler (read the side asked), 5 also a broken ruler that starts at 1-4
+  //   guess   about how long is the pencil? (a paper clip is about 1 inch, a cube is 1 centimeter): pick, then measure it with the ruler.
+  //           From level 3 some rounds are "which unit / which tool" for a door, a field, an ant ...
+  //   ropes   two ropes on a ruler: how long is one, how much longer is the other. From level 3 they don't start at 0;
+  //           from level 4 some rounds are story problems (cut off, join, how much longer)
+  // Round 4 of a level is the golden round: more to do, double coins. Each round won builds this level's part of the village.
+  var $=function(id){ return document.getElementById(id); };
+  var Q=null, W=0, H=0, G={}, last="", curL=0;
+  var K=G1Kit({
+    id:"bridge-builders", store:"bridgeBuilders.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["📏 Bridge Builders","📏 造桥"], name:"Bridge Builders", nameZh:"造桥", sub:["Measuring Length","测量长度"], lang:true, read:"button",
+    score:["Games","局"], goal:6, need:5, pause:2600,
+    colors:{bg:"#eef8ff",line:"#c9e2f5",accent:"#2f7fc8",stage:"linear-gradient(180deg,#bfe6ff,#e7f6ff)"},
+    how:['<div>📏 Slide the ruler so its start is at the edge of the gap, read the other edge, then cut a plank to fit.</div><div>🎯 Guess about how long first, then measure. Pick the best unit or tool.</div><div>🪢 Read where each rope starts and ends on the ruler: how long, and how much longer?</div><div>🌉 Every round you win builds the river village!</div>',
+         '<div>📏 拖动尺子，让起点对准缺口的边，读出另一边对着几，再锯一块正好的木板。</div><div>🎯 先估一估大约多长，再量一量。选最合适的单位或工具。</div><div>🪢 看每根绳子在尺子上从几到几：有多长？长多少？</div><div>🌉 每赢一局，河边的小村就多建一点！</div>'],
+    welcome:["📏 Welcome to Bridge Builders!","📏 欢迎来造桥！"], hello:["Let's build bridges!","一起来造桥吧！"],
+    round:round, resize:function(){ if(Q&&!Q.over&&!Q.anim) draw(); }
+  });
+  var S=K.S; if(!S.weak) S.weak={};
+  function zh(){ return K.lang()==="zh"; }
+  function T(en,cn){ return zh()?cn:en; }
+  function pick(a){ return a[K.rnd(a.length)]; }
+  function rint(a,b){ return a+K.rnd(b-a+1); }
+  function clean(t){ return String(t).replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim(); }
+  function task(pr,spk){ if(Q&&Q.gold&&!Q.over) pr=['<span class="goldtag">⭐ Golden round · double coins!</span>'+pr[0],'<span class="goldtag">⭐ 金色挑战 · 金币翻倍！</span>'+pr[1]];
+    spk=spk||[pr[0].replace(/<span class="goldtag">.*?<\/span>/,""),pr[1].replace(/<span class="goldtag">.*?<\/span>/,"")]; K.task(pr,clean(spk[0]).replace(/\?/g,"?"),clean(spk[1])); }
+  function tell(pr){ K.say(pr); }
+  var UN={"in":["inches","英寸","in"],"cm":["centimeters","厘米","cm"],"ft":["feet","英尺","ft"],"yd":["yards","码","yd"],"m":["meters","米","m"]};
+  function uw(u,n){ return zh()?UN[u][1]:(n===1?{"in":"inch","cm":"centimeter","ft":"foot","yd":"yard","m":"meter"}[u]:UN[u][0]); }
+  function U2(u,n){ return [n===1?{"in":"inch","cm":"centimeter","ft":"foot","yd":"yard","m":"meter"}[u]:UN[u][0],UN[u][1]]; }
+  function ab(u){ return zh()&&u!=="cm"&&u!=="m"?UN[u][1]:UN[u][2]; }
+  function chip(u){ return '<span class="'+(u==="in"?"uin":"ucm")+'">'+uw(u)+'</span>'; }
+  function chip2(u){ var c=u==="in"?"uin":"ucm"; return ['<span class="'+c+'">'+UN[u][0]+'</span>','<span class="'+c+'">'+UN[u][1]+'</span>']; }
+
+  // ---------- the village: level p builds part p ----------
+  var VIL=["🪵","🛶","🏡","🌉","🌈"];
+  function vilSvg(prog){
+    var s='<svg viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="60" width="100" height="10" rx="3" fill="#7cc4ef"/>';
+    var pos=[[16,58],[50,58],[84,58],[33,32],[67,32]];
+    for(var p=1;p<=5;p++){ var o=prog[p]||0; if(o<=0) continue; var fs=10+16*o; s+='<text x="'+pos[p-1][0]+'" y="'+pos[p-1][1]+'" font-size="'+fs.toFixed(1)+'" text-anchor="middle">'+VIL[p-1]+'</text>'; }
+    return s+'</svg>';
+  }
+  function progress(){ var L=curL||K.L, o={}; for(var p=1;p<=5;p++) o[p]=p<Math.max(S.day,L)?1:0; if(curL&&curL<=5&&curL>=S.day&&K.D) o[curL]=Math.min(1,K.D.ok/5); return o; }
+  function drawBadge(grow){ var c=$("vilb"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="vilb"></div>'); c=$("vilb"); } c.innerHTML=vilSvg(progress()); if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
+
+  // ---------- a round ----------
+  var KINDS=["plank","guess","ropes"];
+  function round(){
+    var L=K.L, tut=K.D.tut&&K.D.n===1, games=KINDS;
+    var bag=[]; games.forEach(function(g){ if(g===last) return; var w=1+Math.min(3,S.weak[g]||0); for(var i=0;i<w;i++) bag.push(g); });
+    var g=tut?"plank":pick(bag); if(window.__bridgeOnly) g=window.__bridgeOnly;
+    curL=L; last=g; Q={k:g,tries:0,wrong:0,gold:K.D.n===4&&!tut,L:L,tut:tut,done:0};
+    drawBadge(false);
+    if(g==="plank") startPlank(); else if(g==="guess") startGuess(); else startRopes();
+    drawBadge(false);
+  }
+  function miss(){ Q.tries++; Q.wrong++; S.weak[Q.k]=(S.weak[Q.k]||0)+1; K.save(); }
+  function bad(){ K.tone([200,150],.14,"sawtooth"); }
+  function yay(){ K.tone([660,880,1100],.07); }
+  function busyQ(){ return !Q||Q.anim||Q.over||K.busy; }
+  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.side=W/H>1.15; G.top=Math.max(76,H*.16); G.IN=Math.max(24,Math.min(K.fitted()?72:60,Math.floor((W-70)/10.4))); }
+  function PX(u){ return u==="in"?G.IN:G.IN/2.54; }
+  function draw(){
+    geom(); var h='<div class="bg" style="background:'+(Q.bg||"transparent")+'"></div>';
+    if(Q.gold) h+='<div class="bg goldf"></div>';
+    h+=Q.k==="plank"?drawPlank():Q.k==="guess"?drawGuess():drawRopes();
+    $("scene").innerHTML=h; wireRuler();
+  }
+  function meter(n,done,y){ var h='<div class="meter" style="left:'+(W/2)+'px;top:'+y+'px">'; for(var i=0;i<n;i++) h+='<i class="'+(i<done?"on":"")+'"></i>'; return h+'</div>'; }
+  function lost(pr,eq){ Q.over=true; K.hideAll(); tell(pr); task(['<span class="eqbig">'+eq+'</span>','<span class="eqbig">'+eq+'</span>']); K.done(false); }
+
+  // ---------- the number pad, the choice buttons ----------
+  function pad(){ var h=""; for(var d=1;d<=9;d++) h+='<button type="button" class="pd" data-d="'+d+'">'+d+'</button>'; h+='<button type="button" class="pd" data-d="0">0</button><button type="button" class="pd" data-d="x">⌫</button><button type="button" class="pd main" data-d="ok">'+(Q.k==="plank"?"🪚":"✓")+'</button>'; K.btns(h,6); Q.val=""; }
+  function setVal(v){ Q.val=v; var e=$("av"); if(e){ e.textContent=v||"?"; e.className="av"; } }
+  function key(d){
+    if(busyQ()||!Q.typing) return;
+    if(d==="ok"){ if(Q.val!=="") Q.typing(+Q.val); return; }
+    K.tone([600],.04); if(d==="x") setVal(Q.val.slice(0,-1)); else if(Q.val.length<2) setVal(Q.val==="0"?d:Q.val+d);
+  }
+  function padBad(){ var e=$("av"); if(e){ e.classList.remove("no"); void e.offsetWidth; e.classList.add("no"); } Q.val=""; K.later(function(){ var e2=$("av"); if(e2&&Q.val===""){ e2.textContent="?"; e2.className="av"; } },500); }
+  function padOk(v){ var e=$("av"); if(e){ e.textContent=v; e.style.background="#bff0cf"; e.style.color="#1f7a3f"; } }
+  $("btns").addEventListener("click",function(e){ var b=e.target.closest?e.target.closest("button"):null; if(!b||!Q) return;
+    if(b.hasAttribute("data-d")) return key(b.getAttribute("data-d"));
+    if(b.hasAttribute("data-o")&&Q.choose&&!busyQ()) return Q.choose(+b.getAttribute("data-o"),b);
+  });
+
+  // ---------- the ruler: in, cm or both; it may start at a number other than 0 (broken) ----------
+  var RP=16;
+  function rulerHtml(show,start,x,y){
+    var IN=G.IN, n=10, h='', w=RP*2+n*IN, dual=show==="both", cm=show==="cm";
+    function inch(st){ var s=''; for(var i=0;i<=n;i++){ s+='<i style="left:'+(RP+i*IN)+'px"></i><span style="left:'+(RP+i*IN)+'px">'+(st+i)+'</span>'; if(i<n) s+='<i class="h" style="left:'+(RP+i*IN+IN/2)+'px"></i>'; } return s; }
+    function cms(st,bottom){ var s='', c=IN/2.54, m=Math.floor(n*2.54), every=c>=15?1:2, b=bottom?'b':''; for(var i=0;i<=m;i++){ var v=st+i; s+='<i class="'+(b+(v%10===0?" m10":v%5===0?" m5":"")).trim()+'" style="left:'+(RP+i*c)+'px"></i>'; if(v%every===0) s+='<span class="'+b+'" style="left:'+(RP+i*c)+'px">'+v+'</span>'; } return s; }
+    h=dual?inch(0)+cms(0,true)+'<em class="t">'+uw("in")+'</em><em>'+uw("cm")+'</em>':cm?cms(start,false)+'<em>'+uw("cm")+'</em>':inch(start)+'<em>'+uw("in")+'</em>';
+    return '<div class="ruler'+(dual?" dual":cm?" cm":"")+(start?" broken":"")+(Q.drag?" drag":"")+'" id="ruler" style="left:'+x+'px;top:'+y+'px;width:'+w+'px">'+h+'</div>';
+  }
+  // drag the ruler sideways; near the target edge it clicks into place
+  function wireRuler(){
+    var r=$("ruler"); if(!r||!Q.drag) return; var x0=0, l0=0, down=false;
+    r.onpointerdown=function(e){ if(busyQ()) return; down=true; x0=e.clientX; l0=parseFloat(r.style.left); try{ r.setPointerCapture(e.pointerId); }catch(er){} var hd=$("hand"); if(hd) hd.remove(); e.preventDefault(); };
+    r.onpointermove=function(e){ if(!down) return; var l=l0+(e.clientX-x0)/K.zoom(); l=Math.max(-r.offsetWidth+60,Math.min(W-40,l)); r.style.left=l+"px"; Q.rx=l; };
+    r.onpointerup=r.onpointercancel=function(){ if(!down) return; down=false; var l=parseFloat(r.style.left), want=Q.edge-RP;
+      if(Math.abs(l-want)<PX(Q.snapU||"cm")*.45){ r.style.left=want+"px"; Q.rx=want; r.classList.remove("snap"); void r.offsetWidth; r.classList.add("snap"); K.tone([1200],.04,"square"); }
+      if(Q.tut) tutGuide(); };
+  }
+  function handOn(dx){ var r=$("ruler"); if(!r||$("hand")) return; $("scene").insertAdjacentHTML("beforeend",'<div class="hand" id="hand" style="left:'+(Q.rx+RP+20)+'px;top:'+(Q.ry+26)+'px;--dx:'+dx+'px">👆</div>'); }
+
+  // ---------- plank: measure the gap, cut a plank ----------
+  function startPlank(){ Q.n=Q.gold?3:2; Q.bg="linear-gradient(180deg,#bfe6ff,#e7f6ff 60%)"; Q.drag=true; newGap(); }
+  function newGap(){
+    var L=Q.L, show=L===1?"in":L===2?"cm":"both", u=L===1?"in":L===2?"cm":pick(["in","cm"]), start=0;
+    if(L>=5&&Math.random()<.5){ show=pick(["in","cm"]); u=show; start=rint(1,4); }
+    var len=u==="in"?rint(Q.gold?4:2,L>=4?8:7):rint(Q.gold?8:3,L>=4?20:16);
+    if(Q.tut&&!Q.done){ show="in"; u="in"; len=4; start=0; }
+    Q.g={show:show,u:u,len:len,start:start,crit:pick(Critters.list),xr:Math.random()}; Q.snapU=show==="cm"||u==="cm"&&show!=="in"?"cm":"in"; if(show==="both") Q.snapU="cm";
+    Q.rx=null; Q.typing=plankAns; Q.anim=false; Q.crossed=false; pad(); draw();
+    var p=Q.g, st=p.start?['Oh no, a <b>broken ruler</b>: it starts at '+p.start+'! How many '+chip2(u)[0]+' is the gap?','哎呀，<b>尺子断了</b>，从 '+p.start+' 开始！缺口有多少'+chip2(u)[1]+'？']:
+      show==="both"?['How many '+chip2(u)[0]+' is the gap? Read that side of the ruler!','缺口有多少'+chip2(u)[1]+'？看尺子上对应的那一边！']:['Slide the ruler to measure the gap. How many '+chip2(u)[0]+'?','拖动尺子量一量缺口，有多少'+chip2(u)[1]+'？'];
+    task([st[0]+' <span class="av" id="av">?</span>',st[1]+' <span class="av" id="av">?</span>']);
+    tell(Q.tut&&!Q.done?["Drag the ruler so 0 is at the edge!","拖动尺子，让 0 对准河边！"]:Q.done?["Here comes another animal!","又来了一只小动物！"]:["Help the animal cross!","帮小动物过河！"]);
+    if(Q.tut&&!Q.done) K.later(tutGuide,600);
+  }
+  function plankGeo(){ var p=Q.g, gap=p.len*PX(p.u), room=W-gap-150; var XL=Math.round(80+p.xr*Math.max(0,room)); return {XL:XL,XR:XL+gap,CT:Math.round(G.top+(H-G.top)*.32)}; }
+  function drawPlank(){
+    var p=Q.g, g=plankGeo(), h='', XL=g.XL, XR=g.XR, CT=g.CT;
+    h+='<div class="cliff l" style="width:'+XL+'px;top:'+CT+'px"></div><div class="river" style="left:'+XL+'px;width:'+(XR-XL)+'px;top:'+(CT+30)+'px"></div><div class="cliff r" style="left:'+XR+'px;top:'+CT+'px"></div>';
+    h+='<div class="post" style="left:'+(XL-5)+'px;top:'+(CT-28)+'px"></div><div class="post" style="left:'+(XR+5)+'px;top:'+(CT-28)+'px"></div>';
+    h+=meter(Q.n,Q.done,G.top-34);
+    var cw=K.fitted()?66:52; h+='<div class="critter" id="crit" style="left:'+(Q.crossed?XR+14:Math.max(8,XL-cw-14))+'px;top:'+(CT-cw*.78)+'px"><b>'+Critters.svg(p.crit)+'</b></div>';
+    if(Q.pl) h+='<div class="plank" id="plank" style="left:'+(XL+1)+'px;width:'+(Q.pl*PX(p.u)-2)+'px;top:'+(CT-14)+'px"><span class="plab">'+Q.pl+' '+ab(p.u)+'</span></div>';
+    Q.edge=XL-(p.start?0:0); Q.ry=CT+40;
+    if(Q.rx==null){ var w=RP*2+10*G.IN; Q.rx=Math.max(-RP-G.IN*2,Math.min(W-w*.55,XL-RP-G.IN*(1.4+Math.random()*2.2))); }
+    h+=rulerHtml(p.show,p.start,Q.rx,Q.ry);
+    G.pg=g; return h;
+  }
+  function tutGuide(){ if(!Q||!Q.tut||Q.done||Q.over) return; var aligned=Math.abs(Q.rx-(Q.edge-RP))<1;
+    if(!aligned){ handOn(Q.edge-RP-Q.rx); tell(["Drag the ruler so 0 is at the edge!","拖动尺子，让 0 对准河边！"]); return; }
+    var hd=$("hand"); if(hd) hd.remove(); tell(["Where is the other edge? Type that number, then cut 🪚.","另一边对着几？输入这个数，再点 🪚 锯木板。"]); }
+  function plankAns(v){
+    var p=Q.g, g=G.pg; Q.typing=null; Q.anim=true; Q.pl=v; draw(); var pl=$("plank"), r=$("ruler"); if(r) r.style.opacity=".25";
+    if(v===p.len){ padOk(v); yay(); var c=$("crit"); K.later(function(){ c=$("crit"); if(c){ c.classList.add("walk"); c.style.left=(g.XR+14)+"px"; } },300);
+      tell(pick([["It fits! "+v+" "+U2(p.u,v)[0]+".","正好！"+v+" "+UN[p.u][1]+"。"],["Across we go!","过河啦！"]]));
+      return K.later(function(){ Q.crossed=true; Q.done++; Q.pl=0; if(Q.done>=Q.n){ Q.eq=v+" "+ab(p.u)+" ✓"; Q.anim=false; return good(["Every animal got across!","小动物都过河啦！"]); } Q.anim=false; newGap(); },1700); }
+    miss(); bad(); padBad();
+    if(v<p.len){ K.later(function(){ var e=$("plank"); if(e){ e.classList.add("fall"); e.style.top=(H+20)+"px"; e.style.transform="rotate(25deg)"; } },200); }
+    else if(pl) pl.classList.add("bump");
+    var end=p.start+p.len, w=p.start?["The ruler starts at "+p.start+", and the other edge is at "+end+": "+end+" − "+p.start+" = "+p.len+". Your plank was "+v+".","尺子从 "+p.start+" 开始，另一边对着 "+end+"："+end+" − "+p.start+" = "+p.len+"。你锯的是 "+v+"。"]:
+      [(v<p.len?"Too short! ":"Too long! ")+"Line up 0 with the edge, then read the "+(p.show==="both"?(p.u==="in"?"inch (yellow)":"centimeter (blue)")+" side":"number")+" at the other edge.",(v<p.len?"太短了！":"太长了！")+"让 0 对准河边，再读另一边对着的"+(p.show==="both"?(p.u==="in"?"英寸（黄色）那一边":"厘米（蓝色）那一边"):"数")+"。"];
+    tell(w);
+    if(Q.wrong>=3) return K.later(function(){ lost(w,p.len+" "+ab(p.u)); },700);
+    K.later(function(){ if(Q.over) return; Q.pl=0; Q.anim=false; draw(); var r2=$("ruler"); if(r2) r2.style.opacity=""; Q.typing=plankAns; setVal(""); },1500);
+  }
+
+  // ---------- guess: estimate, then measure; units and tools ----------
+  var OBJS=[["pencil","✏️","pencil","铅笔"],["crayon","🖍️","crayon","蜡笔"],["caterpillar","🐛","caterpillar","毛毛虫"],["ribbon","🎀","ribbon","丝带"]];
+  function objSvg(kind,w,h){
+    var s='<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">', m=h/2;
+    if(kind==="pencil") s+='<rect x="'+(h*.6)+'" y="2" width="'+(w-h*1.6)+'" height="'+(h-4)+'" fill="#ffd84a" stroke="#b88a00" stroke-width="2"/><rect x="0" y="2" width="'+(h*.6)+'" height="'+(h-4)+'" rx="3" fill="#ff9fb6" stroke="#c2306a" stroke-width="2"/><path d="M'+(w-h)+' 2 L'+w+' '+m+' L'+(w-h)+' '+(h-2)+' Z" fill="#f3d6a8" stroke="#b88a00" stroke-width="2"/><path d="M'+(w-h*.3)+' '+(m-h*.18)+' L'+w+' '+m+' L'+(w-h*.3)+' '+(m+h*.18)+' Z" fill="#2b2a3f"/>';
+    else if(kind==="crayon") s+='<rect x="0" y="3" width="'+(w-h*.9)+'" height="'+(h-6)+'" rx="4" fill="#5b8def" stroke="#2c5bb8" stroke-width="2"/><rect x="'+(w*.2)+'" y="3" width="'+(w*.4)+'" height="'+(h-6)+'" fill="#fff" opacity=".6"/><path d="M'+(w-h*.9)+' 4 L'+w+' '+m+' L'+(w-h*.9)+' '+(h-4)+' Z" fill="#5b8def" stroke="#2c5bb8" stroke-width="2"/>';
+    else if(kind==="caterpillar"){ var r=h/2-1, n=Math.max(2,Math.floor((w-2*r)/(r*1.4))); for(var i=0;i<=n;i++){ var cx=r+(w-2*r)*i/n; s+='<circle cx="'+cx+'" cy="'+m+'" r="'+r+'" fill="'+(i===n?"#7cc47f":"#a6e3a0")+'" stroke="#3f9b4b" stroke-width="2"/>'; } s+='<circle cx="'+(w-r*.7)+'" cy="'+(m-r*.3)+'" r="'+(r*.22)+'" fill="#2b2a3f"/>'; }
+    else s+='<rect x="0" y="'+(h*.25)+'" width="'+w+'" height="'+(h*.5)+'" rx="3" fill="#e8504a" stroke="#a52a24" stroke-width="2"/>';
+    return s+'</svg>';
+  }
+  var UITEMS=[["✏️","the pencil","铅笔","s"],["🐜","the ant","蚂蚁","s"],["📱","the phone","手机","s"],["🖍️","the crayon","蜡笔","s"],["🚪","the door","门","m"],["🛏️","the bed","床","m"],["🛋️","the couch","沙发","m"],["⚽","the soccer field","足球场","l"],["🏊","the swimming pool","游泳池","l"],["🏫","the long hallway","长长的走廊","l"]];
+  function startGuess(){ Q.bg="linear-gradient(180deg,#fff7e6,#ffeccc)"; Q.drag=false;
+    if(window.__bridgeMode?window.__bridgeMode==="units":Q.L>=3&&Math.random()<.45){ Q.mode="units"; Q.n=Q.gold?4:3; Q.drag=false; return newUnitQ(); }
+    Q.mode="est"; Q.n=Q.gold?2:1; newObj(); }
+  function newObj(){
+    var L=Q.L, u=L===1?"in":L===2?"cm":pick(["in","cm"]), len=u==="in"?rint(2,8):rint(4,20), o=pick(OBJS);
+    Q.o={u:u,len:len,obj:o,phase:"est"}; Q.drag=false; Q.rx=null; Q.typing=null;
+    var opts=[len], sp=u==="in"?3:6; [len-sp,len+sp,len+2*sp,len-2*sp].forEach(function(v){ if(opts.length<3&&v>=1) opts.push(v); }); opts.sort(function(a,b){ return a-b; }); Q.o.opts=opts;
+    draw();
+    K.btns(opts.map(function(v,i){ return '<button type="button" class="op" data-o="'+i+'">'+T('about '+v+' '+ab(u),'大约 '+v+' '+UN[u][1])+'</button>'; }).join(""),3);
+    Q.choose=chooseEst;
+    var nm=[o[2],o[3]];
+    task(['First guess! About how long is the '+nm[0]+'?','先估一估：'+nm[1]+'大约有多长？']);
+    tell(u==="in"?["A paper clip is about 1 inch long.","一个回形针大约 1 英寸长。"]:["A little cube is 1 centimeter long.","一个小方块是 1 厘米长。"]);
+  }
+  function guessGeo(){ var o=Q.o, w=o.len*PX(o.u), x=Math.round((W-w)/2), y=Math.round(G.top+(H-G.top)*.36); return {x:x,y:y,w:w}; }
+  function drawGuess(){
+    if(Q.mode==="units") return drawUnits();
+    var o=Q.o, g=guessGeo(), h='', oh=Math.max(18,Math.min(34,G.IN*.55));
+    h+='<div class="mat" style="left:10px;right:10px;top:'+(G.top+4)+'px;bottom:10px"></div>';
+    h+=meter(Q.n,Q.done,G.top-34);
+    var refHtml=o.u==="in"?'<svg width="'+G.IN+'" height="14" viewBox="0 0 30 14" preserveAspectRatio="none"><path d="M3 3 H26 A4 4 0 0 1 26 11 H6 A2.5 2.5 0 0 1 6 6 H23" fill="none" stroke="#7d8ea3" stroke-width="2"/></svg> ≈ 1 '+uw("in",1):'<i style="display:inline-block;width:'+PX("cm")+'px;height:'+PX("cm")+'px;background:#ff8fa3;border:1px solid #c2306a"></i> = 1 '+uw("cm",1);
+    h+='<div class="ref" style="left:18px;top:'+(G.top+14)+'px">'+refHtml+'</div>';
+    h+='<div class="obj" style="left:'+g.x+'px;top:'+(g.y-oh/2)+'px">'+objSvg(o.obj[0],g.w,oh)+'</div>';
+    if(o.phase==="measure"){ Q.edge=g.x; Q.ry=g.y+oh/2+16; if(Q.rx==null){ var w=RP*2+10*G.IN; Q.rx=Math.max(-RP-G.IN,Math.min(W-w*.6,g.x-RP-G.IN*(1.2+Math.random()*2))); } h+=rulerHtml(o.u,0,Q.rx,Q.ry); }
+    if(o.estLine) h+='<div class="ref" style="left:50%;transform:translateX(-50%);top:'+(H-56)+'px">'+o.estLine+'</div>';
+    return h;
+  }
+  function chooseEst(i,btn){
+    var o=Q.o, v=o.opts[i], nm=[o.obj[2],o.obj[3]];
+    if(v===o.len){ yay(); o.estLine=T("Your guess: about "+v+" "+ab(o.u)+" ✓","你估的：大约 "+v+" "+UN[o.u][1]+" ✓"); tell(["Good guess! Now measure it to check.","估得好！再量一量看看。"]); }
+    else { miss(); bad(); K.bad(btn); o.estLine=T("Your guess: about "+v+" "+ab(o.u),"你估的：大约 "+v+" "+UN[o.u][1]);
+      var k=o.u==="in"?["paper clips"," 个回形针"]:["cubes"," 个小方块"];
+      tell(["Not quite: about "+o.len+" "+k[0]+" fit along the "+nm[0]+", so it is about "+o.len+" "+UN[o.u][0]+". Now measure it!","不太对：沿着"+nm[1]+"大约能放 "+o.len+k[1]+"，所以大约 "+o.len+" "+UN[o.u][1]+"。现在量一量！"]);
+      if(Q.wrong>=3) return lost(["It is "+o.len+" "+UN[o.u][0]+".","它长 "+o.len+" "+UN[o.u][1]+"。"],o.len+" "+ab(o.u)); }
+    Q.anim=true; K.later(function(){ Q.anim=false; startMeasure(); },v===o.len?900:2200);
+  }
+  function startMeasure(){
+    var o=Q.o; o.phase="measure"; Q.drag=true; Q.snapU=o.u; Q.typing=measureAns; Q.choose=null; pad(); draw();
+    var c=chip2(o.u); task(['Slide the ruler to measure the '+o.obj[2]+'. How many '+c[0]+'? <span class="av" id="av">?</span>','拖动尺子量一量'+o.obj[3]+'，有多少'+c[1]+'？<span class="av" id="av">?</span>']);
+  }
+  function measureAns(v){
+    var o=Q.o; if(v===o.len){ padOk(v); yay(); Q.typing=null; Q.done++; Q.eq=o.obj[1]+" "+v+" "+ab(o.u);
+      Q.anim=true; return K.later(function(){ Q.anim=false; if(Q.done>=Q.n) return good(["Guess, then measure: great!","先估再量，真棒！"]); newObj(); },1100); }
+    miss(); bad(); padBad();
+    var w=["Line up 0 with the end of the "+o.obj[2]+", then read the number at the other end.","让 0 对准"+o.obj[3]+"的一头，再读另一头对着的数。"];
+    tell(w); if(Q.wrong>=3) return lost(["It is "+o.len+" "+UN[o.u][0]+" long.","它长 "+o.len+" "+UN[o.u][1]+"。"],o.len+" "+ab(o.u));
+  }
+  // which unit / which tool
+  function newUnitQ(){
+    var it=pick(UITEMS.filter(function(x){ return !Q.lastIt||x[0]!==Q.lastIt; })), kind=Q.L>=4&&Math.random()<.4?"tool":pick(["us","metric"]); Q.lastIt=it[0];
+    var opts, ans, sz=it[3];
+    if(kind==="us"){ opts=["in","ft","yd"]; ans=sz==="s"?0:sz==="m"?1:2; }
+    else if(kind==="metric"){ opts=["cm","m"]; ans=sz==="s"?0:1; }
+    else { opts=["ruler","yard","tape"]; ans=sz==="s"?0:sz==="m"?1:2; }
+    Q.u={it:it,kind:kind,opts:opts,ans:ans}; Q.choose=chooseUnit; draw();
+    var TL={"ruler":["📏","ruler","直尺"],"yard":["📐","yardstick","码尺"],"tape":["🧵","measuring tape","卷尺"]};
+    K.btns(opts.map(function(u,i){ var lab=kind==="tool"?'<span class="e">'+TL[u][0]+'</span>'+T(TL[u][1],TL[u][2]):'<span class="e">'+UN[u][2]+'</span>'+uw(u); return '<button type="button" class="op" data-o="'+i+'">'+lab+'</button>'; }).join(""),opts.length);
+    task(kind==="tool"?['Which tool is best to measure '+it[1]+'?','量'+it[2]+'用哪种工具最合适？']:['Which unit is best to measure the length of '+it[1]+'?','量'+it[2]+'的长度，用哪个单位最合适？']);
+    tell(Q.done?pick([["Next one!","下一个！"],["Keep going!","继续！"]]):["Think: is it small, medium or very long?","想一想：它是小的、中等的，还是很长？"]);
+  }
+  function drawUnits(){ var it=Q.u.it; var fs=Math.max(1.1,Math.min(2,H/380)); return meter(Q.n,Q.done,G.top-34)+'<div class="card" style="left:'+(W/2)+'px;top:'+(G.top+(H-G.top)*.45)+'px;font-size:'+fs+'rem;padding:'+(fs*10)+'px '+(fs*18)+'px"><span class="big" style="font-size:'+(fs*3)+'rem">'+it[0]+'</span>'+T(it[1].replace(/^the |^a /,""),it[2])+'</div>'; }
+  function chooseUnit(i,btn){
+    var q=Q.u, sz=q.it[3];
+    if(i===q.ans){ yay(); Q.done++; var o=q.opts[i]; Q.eq=q.it[0]+" → "+(q.kind==="tool"?{"ruler":"📏","yard":"📐","tape":"🧵"}[o]:ab(o));
+      tell(pick([["Yes!","对！"],["Good choice!","选得好！"]]));
+      Q.anim=true; return K.later(function(){ Q.anim=false; if(Q.done>=Q.n) return good(["You picked the right ones!","都选对啦！"]); newUnitQ(); },1000); }
+    miss(); bad(); K.bad(btn);
+    var why=q.kind==="tool"?(sz==="s"?["It is small: a ruler is enough.","它很小，用直尺就够了。"]:sz==="m"?["It is about as long as a yardstick or a few: a yardstick works best.","它大约有一两根码尺那么长，用码尺最合适。"]:["It is very long: a long measuring tape works best.","它非常长，用长卷尺最合适。"]):
+      q.kind==="us"?(sz==="s"?["It is small, shorter than a foot: use inches.","它很小，不到 1 英尺，用英寸。"]:sz==="m"?["It is a few feet long: use feet.","它有几英尺长，用英尺。"]:["It is very long: use yards.","它非常长，用码。"]):
+      (sz==="s"?["It is small: use centimeters.","它很小，用厘米。"]:["It is big: use meters.","它很大，用米。"]);
+    tell(why); if(Q.wrong>=3) return lost(why,q.it[0]+" → "+(q.kind==="tool"?{"ruler":"📏","yard":"📐","tape":"🧵"}[q.opts[q.ans]]:UN[q.opts[q.ans]][2]));
+  }
+
+  // ---------- ropes: how long, how much longer ----------
+  function startRopes(){ Q.bg="linear-gradient(180deg,#f3fbf0,#e2f4d8)"; Q.drag=false;
+    if(window.__bridgeMode?window.__bridgeMode==="story":Q.L>=4&&Math.random()<.4){ Q.mode="story"; Q.n=Q.gold?3:2; return newRopeStory(); }
+    Q.mode="ropes"; newRopes(); }
+  function newRopes(){
+    var L=Q.L, u=L===1?"in":pick(["cm","cm","in"]), max=u==="in"?10:25, a, b, sa=0, sb=0;
+    do{ a=rint(u==="in"?2:4,u==="in"?9:22); b=rint(u==="in"?1:3,u==="in"?9:22); }while(a===b||Math.abs(a-b)>(u==="in"?6:14));
+    if(L>=3){ sa=rint(0,Math.min(5,max-a)); sb=rint(1,Math.min(6,max-b)); if(sa===sb) sb=Math.min(max-b,sb+1); }
+    var r={u:u,red:[sa,sa+a],blue:[sb,sb+b],la:a,lb:b};
+    var longer=a>b?"red":"blue", shorter=a>b?"blue":"red";
+    var one=pick(["red","blue"]), qs=[];
+    if(L<=2) qs.push({t:"len",c:one,ans:one==="red"?a:b});
+    qs.push({t:"diff",c:longer,o:shorter,ans:Math.abs(a-b)});
+    if(L>=3) qs.push({t:"len",c:one,ans:one==="red"?a:b});
+    if(Q.gold) qs.push({t:"len",c:one==="red"?"blue":"red",ans:one==="red"?b:a});
+    r.qs=qs; Q.r=r; Q.n=qs.length; Q.qi=0; Q.glow=null; draw(); askRope();
+    tell(L>=3?["Look where each rope starts and ends.","看清每根绳子从几开始、到几结束。"]:["Read the ruler under each rope.","看看每根绳子下面的尺子。"]);
+  }
+  var CN={red:["red","红"],blue:["blue","蓝"]};
+  function cw(c,i){ return '<span style="color:'+(c==="red"?"#d63b35":"#2a78c8")+';font-weight:900">'+CN[c][i]+'</span>'; }
+  function askRope(){
+    var q=Q.r.qs[Q.qi], u=Q.r.u, c=chip2(u); Q.typing=ropeAns; pad(); Q.glow=q.t==="len"?[q.c]:[q.c,q.o]; draw();
+    if(q.t==="len") task(['How long is the '+cw(q.c,0)+' rope? ('+c[0]+') <span class="av" id="av">?</span>',cw(q.c,1)+'绳子有多长？（'+c[1]+'）<span class="av" id="av">?</span>'],['How long is the '+CN[q.c][0]+' rope?',CN[q.c][1]+'绳子有多长？']);
+    else task(['How much <b>longer</b> is the '+cw(q.c,0)+' rope than the '+cw(q.o,0)+' rope? ('+c[0]+') <span class="av" id="av">?</span>',cw(q.c,1)+'绳子比'+cw(q.o,1)+'绳子<b>长多少</b>？（'+c[1]+'）<span class="av" id="av">?</span>'],['How much longer is the '+CN[q.c][0]+' rope than the '+CN[q.o][0]+' rope?',CN[q.c][1]+'绳子比'+CN[q.o][1]+'绳子长多少？']);
+  }
+  function drawRopes(){
+    if(Q.mode==="story") return drawStory();
+    var r=Q.r, IN=G.IN, w=RP*2+10*IN, x=Math.round((W-w)/2), ry=Math.round(G.top+(H-G.top)*.62), h='', p=PX(r.u);
+    h+=meter(Q.n,Q.qi,G.top-34);
+    h+=rulerHtml(r.u,0,x,ry);
+    [["red",r.red,.18],["blue",r.blue,.4]].forEach(function(z){ var y=Math.round(G.top+(H-G.top)*z[2]+10), x1=x+RP+z[1][0]*p, x2=x+RP+z[1][1]*p;
+      h+='<div class="mark" style="left:'+x1+'px;top:'+y+'px;height:'+(ry-y)+'px"></div><div class="mark" style="left:'+x2+'px;top:'+y+'px;height:'+(ry-y)+'px"></div>';
+      h+='<div class="rope '+z[0]+(Q.glow&&Q.glow.indexOf(z[0])>=0?" glow":"")+'" style="left:'+x1+'px;width:'+(x2-x1)+'px;top:'+(y-6)+'px"></div>'; });
+    return h;
+  }
+  function ropeAns(v){
+    var r=Q.r, q=r.qs[Q.qi], u=r.u;
+    if(v===q.ans){ padOk(v); yay(); Q.typing=null; Q.qi++; Q.eq=q.t==="len"?CN[q.c][zh()?1:0]+" "+v+" "+ab(u):(q.c==="red"?r.la:r.lb)+" − "+(q.c==="red"?r.lb:r.la)+" = "+v;
+      Q.anim=true; return K.later(function(){ Q.anim=false; if(Q.qi>=r.qs.length) return good(["Great measuring!","量得真准！"]); askRope(); },1000); }
+    miss(); bad(); padBad();
+    function lenWhy(c){ var s=r[c]; var E=CN[c][0].charAt(0).toUpperCase()+CN[c][0].slice(1); return s[0]?[E+" goes from "+s[0]+" to "+s[1]+": "+s[1]+" − "+s[0]+" = "+(s[1]-s[0]),CN[c][1]+"绳从 "+s[0]+" 到 "+s[1]+"："+s[1]+" − "+s[0]+" = "+(s[1]-s[0])]:[E+" starts at 0 and ends at "+s[1],CN[c][1]+"绳从 0 开始，到 "+s[1]+" 结束"]; }
+    var w;
+    if(q.t==="len"){ var a=lenWhy(q.c); w=[a[0]+".",a[1]+"。"]; }
+    else { var x1=lenWhy(q.c), x2=lenWhy(q.o), A=q.c==="red"?r.la:r.lb, B=q.c==="red"?r.lb:r.la; w=["First find each length. "+x1[0]+". "+x2[0]+". Then "+A+" − "+B+" = "+q.ans+".","先找出每根有多长。"+x1[1]+"。"+x2[1]+"。再算 "+A+" − "+B+" = "+q.ans+"。"]; }
+    tell(w); if(Q.wrong>=3) return lost(w,q.ans+" "+ab(u));
+  }
+  // story problems about length
+  function newRopeStory(){
+    var f=K.rnd(3), u=pick(["cm","in","ft"]), a, b, s;
+    if(f===0){ a=rint(25,90); b=rint(8,a-10); s={pic:"✂️🧶",t:['A rope is <b>'+a+' '+UN[u][0]+'</b> long. Lily cuts off <b>'+b+' '+UN[u][0]+'</b>. How long is the rope now?','一根绳子长 <b>'+a+' '+UN[u][1]+'</b>，莉莉剪掉 <b>'+b+' '+UN[u][1]+'</b>。现在绳子有多长？'],a:a,op:"−",b:b,ans:a-b}; }
+    else if(f===1){ a=rint(12,50); b=rint(10,45); s={pic:"🎀🎀",t:['Sam has a ribbon <b>'+a+' '+UN[u][0]+'</b> long and another <b>'+b+' '+UN[u][0]+'</b> long. He ties them end to end. How long is it in all?','山姆有一条 <b>'+a+' '+UN[u][1]+'</b> 长的丝带，还有一条 <b>'+b+' '+UN[u][1]+'</b> 长的。他把两条连起来，一共多长？'],a:a,op:"+",b:b,ans:a+b}; }
+    else { a=rint(30,95); b=rint(10,a-6); s={pic:"🐍🐍",t:['A green snake is <b>'+a+' '+UN[u][0]+'</b> long. A brown snake is <b>'+b+' '+UN[u][0]+'</b> long. How much longer is the green snake?','绿蛇长 <b>'+a+' '+UN[u][1]+'</b>，棕蛇长 <b>'+b+' '+UN[u][1]+'</b>。绿蛇比棕蛇长多少？'],a:a,op:"−",b:b,ans:a-b}; }
+    s.u=u; Q.st=s; Q.typing=storyAns; Q.qi=Q.qi||0; pad(); draw();
+    task([s.t[0]+' <span class="av" id="av">?</span>',s.t[1]+' <span class="av" id="av">?</span>']);
+    tell(["Read the story.","读一读故事。"]);
+  }
+  function drawStory(){ var s=Q.st, fs=Math.max(1.3,Math.min(2.2,H/320)); return meter(Q.n,Q.qi||0,G.top-34)+'<div class="story" style="left:'+(W/2)+'px;top:'+(G.top+(H-G.top)*.45)+'px;font-size:'+fs+'rem;text-align:center"><div class="pic" style="font-size:'+(fs*1.6)+'rem">'+s.pic+'</div><span class="uin" style="margin:4px">'+s.a+' '+ab(s.u)+'</span> <span class="uin" style="margin:4px">'+s.b+' '+ab(s.u)+'</span></div>'; }
+  function storyAns(v){
+    var s=Q.st; if(v===s.ans){ padOk(v); yay(); Q.typing=null; Q.qi=(Q.qi||0)+1; Q.eq=s.a+" "+s.op+" "+s.b+" = "+s.ans+" "+ab(s.u);
+      Q.anim=true; return K.later(function(){ Q.anim=false; if(Q.qi>=Q.n) return good(["Story problems solved!","应用题都做对啦！"]); newRopeStory(); },1100); }
+    miss(); bad(); padBad();
+    var w=s.op==="+"?["Join the two lengths: "+s.a+" + "+s.b+" = "+s.ans+".","把两段长度合起来："+s.a+" + "+s.b+" = "+s.ans+"。"]:["Take away: "+s.a+" − "+s.b+" = "+s.ans+".","用减法："+s.a+" − "+s.b+" = "+s.ans+"。"];
+    tell(w); if(Q.wrong>=3) return lost(w,s.a+" "+s.op+" "+s.b+" = "+s.ans);
+  }
+
+  // ---------- keys ----------
+  document.addEventListener("keydown",function(e){ if(!Q||$("over")||K.busy) return;
+    if(Q.typing){ if(/^[0-9]$/.test(e.key)) key(e.key); if(e.key==="Backspace"){ key("x"); e.preventDefault(); } if(e.key==="Enter"){ key("ok"); e.preventDefault(); } }
+    else if(Q.choose&&/^[1-3]$/.test(e.key)){ var b=document.querySelector('#btns [data-o="'+(+e.key-1)+'"]'); if(b&&!b.disabled&&!busyQ()) Q.choose(+e.key-1,b); }
+    if(Q.drag&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){ var r=$("ruler"); if(r&&!busyQ()){ var step=PX(Q.snapU||"in")/(Q.snapU==="cm"?1:2); Q.rx+=e.key==="ArrowLeft"?-step:step; if(Math.abs(Q.rx-(Q.edge-RP))<step*.6) Q.rx=Q.edge-RP; r.style.left=Q.rx+"px"; if(Q.tut) tutGuide(); } e.preventDefault(); }
+  });
+
+  // ---------- the round is won ----------
+  function good(pr){
+    Q.over=true; K.hideAll(); var eq=Q.eq||"✓";
+    task(['<span class="eqbig">'+eq+'</span><span class="cn">'+pr[0]+'</span>','<span class="eqbig">'+eq+'</span><span class="cn">'+pr[1]+'</span>']);
+    if(!Q.tries&&S.weak[Q.k]) S.weak[Q.k]--;
+    var extra=Q.gold?(Q.tries?1:3):0;
+    K.done(true,Q.tries);
+    if(extra){ S.coins+=extra; K.D.coins+=extra; K.save(); K.hud(); K.later(function(){ K.float("⭐ +"+extra+" 🪙"); },500); }
+    var c=$("vilb"); if(c){ var b=document.createElement("div"); b.className="brick"; b.textContent="🪵"; b.style.left=(W/2)+"px"; b.style.top=(H/2)+"px"; $("stage").appendChild(b);
+      K.later(function(){ b.style.left=(W-56)+"px"; b.style.top="22px"; b.style.transform="scale(.5)"; },60);
+      K.later(function(){ b.remove(); drawBadge(true); K.tone([392,523,659],.06); },900); }
+  }
+  var mo=new MutationObserver(function(){ var o=$("over"); if(!o||o.querySelector(".endbadge")) return; var h2=o.querySelector("h2"); if(!h2) return;
+    h2.insertAdjacentHTML("afterend",'<div class="endbadge" style="background:#eef8ff;border-radius:18px;padding:6px">'+vilSvg(progress())+'</div>'); });
+  mo.observe($("wrap"),{childList:true});
+  window.__bridge={q:function(){ return Q; },K:K,g:function(){ return G; },PX:PX,RP:RP};
+  K.start(); drawBadge(false);
+})();
+</script>
+</body></html>
