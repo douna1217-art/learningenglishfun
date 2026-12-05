@@ -308,7 +308,7 @@
       why:[d+" × "+q+" = "+(d*q)+", and "+n+" − "+(d*q)+" = "+r+" left over.",d+" × "+q+" = "+(d*q)+"，"+n+" − "+(d*q)+" = "+r+"，余 "+r+"。"]};
     d=rint(4,9); q=rint(3,12); r=rint(1,d-1); n=d*q+r;
     return {sub:t,key:"bus"+n+"/"+d,kind:"pad",pr:[n+" children go on the trip. Each van holds "+d+". How many vans are needed?",n+" 个小朋友去郊游，每辆车坐 "+d+" 人。至少要几辆车？"],vis:function(){ return card("🚐 × "+A(),n+" ÷ "+d+" = "+q+T(" R "," 余 ")+r); },ans:q+1,
-      why:[n+" ÷ "+d+" = "+q+" R "+r+": "+q+" vans are full and "+r+" children still need a seat, so "+(q+1)+" vans.",n+" ÷ "+d+" = "+q+" 余 "+r+"："+q+" 辆坐满，还剩 "+r+" 人也要坐车，所以要 "+(q+1)+" 辆。"]}; };
+      why:[n+" ÷ "+d+" = "+q+" R "+r+": "+q+" vans are full and "+r+(r===1?" child still needs":" children still need")+" a seat, so "+(q+1)+" vans.",n+" ÷ "+d+" = "+q+" 余 "+r+"："+q+" 辆坐满，还剩 "+r+" 人也要坐车，所以要 "+(q+1)+" 辆。"]}; };
   // angles: drawn with the arms from a vertex, the angle marked
   function angSvg(w,hh,parts,labels,whole){
     var full=whole===360, Wd=Math.min(w,300), Ht=full?Math.min(hh,200):Math.min(hh,Wd*.62), cx=full?Wd/2:Wd/2, cy=full?Ht/2:Ht-16, R=full?Ht/2-10:Math.min(Wd/2-14,Ht-30), s='<svg width="'+Wd+'" height="'+Ht+'" viewBox="0 0 '+Wd+' '+Ht+'">', acc=0, cols=["rgba(74,148,214,.35)","rgba(255,216,74,.7)"];
