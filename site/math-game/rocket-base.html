@@ -26,7 +26,7 @@
 .ship{position:absolute;z-index:4;transform:translate(-50%,-50%);transition:left .18s ease-out;line-height:1;pointer-events:none}
 .ship i{display:block;font-style:normal;transform:rotate(-45deg)}
 .ship.hit{animation:rno .4s}
-.lanel{position:absolute;z-index:1;top:0;bottom:0;width:2px;margin-left:-1px;background:repeating-linear-gradient(180deg,rgba(255,255,255,.25) 0 10px,transparent 10px 22px)}
+.lanel{position:absolute;z-index:1;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(255,255,255,.13)}
 .sign{position:absolute;z-index:5;transform:translateX(-50%);background:#fff;border-radius:14px;padding:3px 16px;font:700 1.5rem Fredoka,sans-serif;color:#1b1f4a;white-space:nowrap;box-shadow:0 4px 0 rgba(0,0,0,.25)}
 .lbl{position:absolute;z-index:6;transform:translate(-50%,-50%);background:#fff;border-radius:12px;padding:2px 12px;font:700 1.15rem Fredoka,sans-serif;color:#1b1f4a;box-shadow:0 3px 0 rgba(0,0,0,.2);white-space:nowrap;pointer-events:none}
 .lbl.ok{background:#3f9b4b;color:#fff}.lbl.no{background:#e85d3d;color:#fff}
@@ -46,6 +46,8 @@
 .dot{position:absolute;z-index:3;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7ec3ff,#2b6fb8);cursor:pointer}
 .dot.b{background:radial-gradient(circle at 35% 35%,#a6f0b0,#3f9b4b)}
 .dot.new{animation:rnew .3s}
+.cubes{position:absolute;z-index:3;display:flex}.cubes i{display:block;flex:none;height:100%;background:#4aa3ff;box-shadow:inset 0 0 0 1px rgba(10,40,80,.55)}.cubes i.b{background:#7cd88a;box-shadow:inset 0 0 0 1px rgba(20,70,30,.55)}
+.cubes.ten{border-radius:3px;box-shadow:0 0 0 2px #fff}.cubes.one i{border-radius:2px}.cubes.new{animation:rnew .5s}.frame.tap,.cubes.tap{cursor:pointer}
 .frame.full{box-shadow:0 0 0 4px #ffd84a,0 0 18px #ffd84a}
 .tray{position:absolute;z-index:1;border-radius:16px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}
 .tnum{position:absolute;z-index:4;transform:translateX(-50%);font:700 1.4rem Fredoka,sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);white-space:nowrap}
@@ -58,6 +60,7 @@
 .load{position:absolute;z-index:4;transform:translateX(-50%);display:flex;align-items:flex-end;justify-content:center;gap:3px;transition:top .6s cubic-bezier(.3,1.6,.6,1)}
 .load .r{width:8px;border-radius:2px;background:#4aa3ff;box-shadow:0 0 0 1px #1d4f86}.load .r.q{background:#ffb347;box-shadow:0 0 0 1px #b86b00}
 .load .c{width:8px;height:8px;border-radius:2px;background:#4aa3ff;box-shadow:0 0 0 1px #1d4f86}.load .c.q{background:#ffb347;box-shadow:0 0 0 1px #b86b00}
+.load .col10{display:flex;flex-direction:column;justify-content:space-between;margin:0 3px;padding:0}.load .col10 i{border-radius:2px}
 .load .cs{display:flex;flex-wrap:wrap-reverse;width:30px;gap:2px}
 .pl{position:absolute;z-index:5;transform:translateX(-50%);background:#fff;border-radius:12px;padding:1px 10px;font:700 1.2rem Fredoka,sans-serif;color:#1b1f4a;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.2);transition:top .6s cubic-bezier(.3,1.6,.6,1)}
 .pl .q{color:#c26a00}
@@ -92,8 +95,8 @@
     id:"rocket-base", store:"rocketBase.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["🚀 Rocket Base","🚀 火箭基地"], name:"Rocket Base", nameZh:"火箭基地", sub:["Adding & Subtracting to 100","100 以内的加减法"], lang:true, read:"button",
     score:["Games","局"], goal:6, need:5, pause:2600,
     colors:{bg:"#eef0ff",line:"#cfd3f5",accent:"#5b4bd6",stage:"radial-gradient(circle at 50% 120%,#3a4fa8 0,#1b1f4a 60%,#0b0d24 100%)"},
-    how:['<div>🚀 Steer the rocket under the rock with the right answer.</div><div>🎈 Pop the balloon that is double or half the number.</div><div>🔟 Fill the ten frame: a full frame becomes a ten. To take away, open a ten when you need more ones.</div><div>⚖️ Put tens and ones on the scale to find the missing number, then weigh it.</div><div>🌙 Every round you win builds the rocket base!</div>',
-         '<div>🚀 把火箭开到写着正确答案的陨石下面。</div><div>🎈 点中是那个数 2 倍或一半的气球。</div><div>🔟 把十格框填满，满了就变成一个十。减法时一不够，就拆开一个十。</div><div>⚖️ 往秤盘上放十和一，找出缺的数，再称一称。</div><div>🌙 每赢一局，火箭基地就多建一点！</div>'],
+    how:['<div>🚀 Steer the rocket under the rock with the right answer. Know the answer? Tap the rocket lane to launch!</div><div>🎈 Pop the balloon that is double or half the number.</div><div>🔟 Fill the ten frame: a full frame becomes a ten. To take away, open a ten when you need more ones.</div><div>⚖️ Put tens and ones on the scale to find the missing number, then weigh it.</div><div>🌙 Every round you win builds the rocket base!</div>',
+         '<div>🚀 把火箭开到写着正确答案的陨石下面。算好了？点一下火箭这条道就发射，不用等！</div><div>🎈 点中是那个数 2 倍或一半的气球。</div><div>🔟 把十格框填满，满了就变成一个十。减法时一不够，就拆开一个十。</div><div>⚖️ 往秤盘上放十和一，找出缺的数，再称一称。</div><div>🌙 每赢一局，火箭基地就多建一点！</div>'],
     welcome:["🚀 Welcome to Rocket Base!","🚀 欢迎来到火箭基地！"], hello:["Let's build a rocket base!","一起建火箭基地吧！"],
     round:round, resize:function(){ if(Q&&!Q.over) draw(); }
   });
@@ -200,7 +203,7 @@
     Q.n=Q.gold?8:6; Q.got=0; Q.lane=1; Q.bg="transparent"; Q.pause=false;
     K.btns('<button type="button" class="mv" data-mv="l">◀</button><button type="button" class="mv" data-mv="r">▶</button>',2);
     newRow(); draw();
-    tell(Q.tut?["Move the rocket under the rock with the answer!","把火箭开到写着答案的陨石下面！"]:["Fly!","出发！"]);
+    tell(Q.tut?["Move the rocket under the rock with the answer, then tap its lane to launch!","把火箭开到写着答案的陨石下面，再点一下就发射！"]:["Fly! Tap the rocket's lane to launch!","出发！算好了点一下就发射！"]);
     var lt=0; (function loop(t){ if(!Q||Q.k!=="rocket"||Q.over) return; if(!lt) lt=t; var dt=Math.min(60,t-lt); lt=t;
       if(!Q.pause&&!K.busy){ var sp2=Q.speed*(window.__baseSpeed||1); if(Q.tut&&Q.y>=.62&&Q.lane!==Q.row.opts.indexOf(Q.row.ans)) sp2=0; Q.y+=dt*sp2; placeRocks(); if(Q.y>=.78) hitRow(); }
       raf=requestAnimationFrame(loop); })(0);
@@ -226,7 +229,10 @@
     return h;
   }
   function placeRocks(){ var y=rockY(); for(var i=0;i<3;i++){ var e=$("rk"+i); if(e) e.style.top=y+"px"; } }
-  function steer(d){ if(!Q||Q.k!=="rocket"||Q.over||K.busy) return; var l=Math.max(0,Math.min(2,Q.lane+d)); if(l===Q.lane) return; Q.lane=l; var s=$("ship"); if(s) s.style.left=laneX(l)+"px"; K.tone([440],.03,"sine"); }
+  // launch early: the rocket flies up into the rock above it
+  function launch(){ if(!Q||Q.k!=="rocket"||Q.over||K.busy||Q.pause||Q.res||Date.now()-(Q.moved||0)<300) return; Q.pause=true; var s=$("ship");
+    if(s){ s.style.transition="left .18s ease-out,top .32s ease-in"; s.style.top=(rockY()+Math.min(84,W*.2)*.42)+"px"; } K.tone([300,600,900],.05); K.later(hitRow,340); }
+  function steer(d){ if(!Q||Q.k!=="rocket"||Q.over||K.busy||Q.pause) return; var l=Math.max(0,Math.min(2,Q.lane+d)); if(l===Q.lane) return; Q.lane=l; Q.moved=Date.now(); var s=$("ship"); if(s) s.style.left=laneX(l)+"px"; K.tone([440],.03,"sine"); }
   function hitRow(){
     var p=Q.row, ok=p.opts[Q.lane]===p.ans; Q.pause=true; Q.res={lane:Q.lane,ok:ok};
     var e=$("rk"+Q.lane), ge=$("rk"+p.opts.indexOf(p.ans)); if(ge) ge.classList.add("good"); if(e&&!ok) e.classList.add("bad");
@@ -302,7 +308,7 @@
   }
   function newFrame(){
     var p=fprob(Q.L); p.ans=p.op==="+"?p.a+p.b:p.a-p.b; Q.p=p;
-    Q.rods=Math.floor(p.a/10); Q.ones=p.a%10; Q.newRod=-1; Q.rc=[]; Q.dc=[]; for(var i=0;i<Q.rods;i++) Q.rc.push('a'); for(var j=0;j<Q.ones;j++) Q.dc.push('a');
+    Q.rods=Math.floor(p.a/10); Q.ones=p.a%10; Q.newRod=-1; Q.rc=[]; Q.dc=[]; for(var i=0;i<Q.rods;i++) Q.rc.push(ten('a')); for(var j=0;j<Q.ones;j++) Q.dc.push('a');
     if(p.op==="+"){ Q.tR=Math.floor(p.b/10); Q.tO=p.b%10; } else { Q.kR=Math.floor(p.b/10); Q.kO=p.b%10; Q.goneR=0; Q.goneO=0; }
     Q.typing=null; Q.anim=false; K.hideAll(); draw();
     task(p.op==="+"?['<b>'+ptxt(p)+'</b>: move the '+p.b+' into the ten frame! A full frame becomes a ten.','<b>'+ptxt(p)+'</b>：把 '+p.b+' 放进十格框！框满了就变成一个十。']:
@@ -312,37 +318,46 @@
   }
   function tutHand(){ var t=document.querySelector("[data-tc]"); if(!t||Q.over) return; var st=$("stage").getBoundingClientRect(), r=t.getBoundingClientRect(), z=W/st.width;
     $("scene").insertAdjacentHTML("beforeend",'<div class="hand" id="hand" style="left:'+((r.left-st.left)*z+r.width*z/2-14)+'px;top:'+((r.top-st.top)*z+r.height*z/2)+'px">👆</div>'); }
+  function ten(c){ var t=[]; for(var i=0;i<10;i++) t.push(c); return t; }
+  // every ten keeps its full ten frame with a rod of 10 joined blocks above it; the ones frame has one loose block above each ball
   function fgeo(){
-    var sideW=Q.p.op==="+"?(G.side?.3:.34):0, lw=W*(1-sideW), top=G.top+8, avail=H-top-24;
-    var fc=Math.min(52,(lw-32)/5.4,avail*.24), rc=Math.min(20,(avail-fc*2-46)/10), rw=Math.max(12,rc*.9), gap=Math.max(5,rw*.4);
-    return {lw:lw,top:top,fc:fc,rc:rc,rw:rw,gap:gap,rodsY:top+30,frameY:top+30+rc*10+16,trayX:lw+6,trayW:W-lw-14};
+    var p=Q.p, sideW=p.op==="+"?(G.side?.3:.34):0, lw=W*(1-sideW), top=G.top+8, y0=top+30, avail=H-y0-(p.op==="−"?34:14);
+    var N=Math.floor(Math.max(p.a,p.ans)/10)+1, best=null;
+    for(var c=1;c<=N;c++){ var rows=Math.ceil(N/c), fc=Math.min(48,(lw-24)/(c*5+(c-1)*.35),avail/(rows*3.05)); if(!best||fc>best.fc) best={c:c,fc:fc}; }
+    var fc=best.fc, cols=best.c, uw=fc*5, gx=fc*.35, gridW=cols*uw+(cols-1)*gx;
+    return {lw:lw,top:top,y0:y0,fc:fc,cols:cols,uw:uw,gx:gx,uh:fc*3.05,x0:Math.max(10,(lw-gridW)/2),trayX:lw+6,trayW:W-lw-14};
   }
+  function cubes(cols,joined,x,y,fc,cls,attr){ var w=fc/2, h='<div class="cubes '+(joined?"ten":"one")+(cls||"")+'" '+(attr||"")+' style="left:'+x+'px;top:'+y+'px;height:'+(fc*.46)+'px">';
+    for(var i=0;i<cols.length;i++) h+='<i class="'+(cols[i]==="b"?"b":"")+'" style="width:'+(joined?w:w-4)+'px;margin-left:'+(joined||!i?0:4)+'px"></i>';
+    return h+'</div>'; }
   function drawFrame(){
-    var g=fgeo(), p=Q.p, h='', nR=Q.rods, x0=Math.max(16,(g.lw-Math.max(nR*(g.rw+g.gap),g.fc*5))/2);
+    var g=fgeo(), p=Q.p, h='', fc=g.fc, sub=p.op==="−", showPart=Q.ones>0||(!sub&&Q.tO>0)||Q.rods===0, n=Q.rods+(showPart?1:0);
     h+='<div class="tnum" style="left:'+(g.lw/2)+'px;top:'+(g.top-4)+'px">'+p.a+'</div>';
-    for(var i=0;i<nR;i++) h+='<div class="rod'+(Q.rc[i]==="b"?" b":"")+(p.op==="−"?" tap":"")+(i===Q.newRod?" new":"")+'" data-rod="'+i+'" style="left:'+(x0+i*(g.rw+g.gap))+'px;top:'+g.rodsY+'px;width:'+g.rw+'px;height:'+(g.rc*10)+'px"></div>';
-    var fx=x0, fy=g.frameY;
-    h+='<div class="frame'+(Q.ones>=10?" full":"")+'" id="frm" style="left:'+fx+'px;top:'+fy+'px;width:'+(g.fc*5)+'px;height:'+(g.fc*2)+'px"></div>';
-    for(var c=0;c<10;c++){ var cx=fx+(c%5)*g.fc, cy=fy+Math.floor(c/5)*g.fc; h+='<div class="cell" style="left:'+(cx+2)+'px;top:'+(cy+2)+'px;width:'+(g.fc-4)+'px;height:'+(g.fc-4)+'px"></div>';
-      if(c<Q.ones){ h+='<div class="dot'+(Q.dc[c]==="b"?" b":"")+(c===Q.ones-1&&Q.justIn?" new":"")+'" data-dot="'+c+'" style="left:'+(cx+g.fc*.14)+'px;top:'+(cy+g.fc*.14)+'px;width:'+(g.fc*.72)+'px;height:'+(g.fc*.72)+'px"></div>'; } }
-    if(p.op==="+"){
+    for(var u=0;u<n;u++){
+      var full=u<Q.rods, cl=full?Q.rc[u]:Q.dc, fx=g.x0+(u%g.cols)*(g.uw+g.gx), by=g.y0+Math.floor(u/g.cols)*g.uh, fy=by+fc*.62;
+      var at=full?'data-rod="'+u+'"':'', tp=full&&sub?" tap":"";
+      if(cl.length) h+=cubes(cl,full,fx,by,fc,(u===Q.newRod?" new":"")+tp,at);
+      h+='<div class="frame'+(!full&&Q.ones>=10?" full":"")+tp+'" '+(full?at:'id="frm"')+' style="left:'+fx+'px;top:'+fy+'px;width:'+(fc*5)+'px;height:'+(fc*2)+'px"></div>';
+      for(var c=0;c<10;c++){ var cx=fx+(c%5)*fc, cy=fy+Math.floor(c/5)*fc; h+='<div class="cell" '+at+' style="left:'+(cx+2)+'px;top:'+(cy+2)+'px;width:'+(fc-4)+'px;height:'+(fc-4)+'px"></div>';
+        if(c<cl.length){ var d=full?'data-rod="'+u+'"':'data-dot="'+c+'"'; h+='<div class="dot'+(cl[c]==="b"?" b":"")+(!full&&c===Q.ones-1&&Q.justIn?" new":"")+'" '+d+' style="left:'+(cx+fc*.14)+'px;top:'+(cy+fc*.14)+'px;width:'+(fc*.72)+'px;height:'+(fc*.72)+'px"></div>'; } } }
+    if(!sub){
       h+='<div class="tray" style="left:'+g.trayX+'px;top:'+(g.top+24)+'px;width:'+g.trayW+'px;height:'+(H-g.top-40)+'px"></div><div class="tnum" style="left:'+(g.trayX+g.trayW/2)+'px;top:'+(g.top-4)+'px">+ '+p.b+'</div>';
-      var tx=g.trayX+10, ty=g.top+36;
-      for(var r=0;r<Q.tR;r++) h+='<div class="rod b tap" data-tr="'+r+'" style="left:'+(tx+r*(g.rw+g.gap))+'px;top:'+ty+'px;width:'+g.rw+'px;height:'+(g.rc*10)+'px"></div>';
-      var oy=ty+(Q.tR||Math.floor(p.b/10)?g.rc*10+14:0), ds=Math.min(g.fc*.72,(g.trayW-20)/3-6);
+      var tx=g.trayX+10, ty=g.top+40, tf=Math.min(36,(g.trayW-20)/5), nT=Math.floor(p.b/10);
+      for(var r=0;r<Q.tR;r++) h+=cubes(ten('b'),true,tx,ty+r*(tf*.46+12),tf," tap",'data-tr="'+r+'"');
+      var oy=ty+(nT?nT*(tf*.46+12)+6:0), ds=Math.min(40,(g.trayW-20)/3-6);
       for(var o=0;o<Q.tO;o++) h+='<div class="dot b" data-tc="'+o+'" style="left:'+(tx+(o%3)*(ds+6))+'px;top:'+(oy+Math.floor(o/3)*(ds+6))+'px;width:'+ds+'px;height:'+ds+'px"></div>';
     } else {
-      var lft=(Q.kR*10+Q.kO), tg=[];
+      var tg=[];
       if(Q.goneR) tg.push(T(Q.goneR+(Q.goneR>1?" tens":" ten"),Q.goneR+" 个十")); if(Q.goneO) tg.push(T(Q.goneO+(Q.goneO>1?" ones":" one"),Q.goneO+" 个一"));
       h+='<div class="gone" style="left:'+(W/2)+'px;top:'+(H-26)+'px">'+(tg.length?T("Taken: ","拿走了：")+tg.join(" + "):"")+'</div>';
     }
-    G.fg=g; Q.justIn=false; return h;
+    G.fg=g; Q.justIn=false; Q.newRod=-1; return h;
   }
   function moveIn(kind){
     if(busyQ()||Q.k!=="frame"||Q.typing||Q.p.op!=="+") return; var hd=$("hand"); if(hd) hd.remove();
-    if(kind==="r"&&Q.tR>0){ Q.tR--; Q.rods++; Q.rc.push('b'); Q.newRod=Q.rods-1; K.tone([520],.06); draw(); return checkFrame(); }
+    if(kind==="r"&&Q.tR>0){ Q.tR--; Q.rods++; Q.rc.push(ten('b')); Q.newRod=Q.rods-1; K.tone([520],.06); draw(); return checkFrame(); }
     if(kind==="o"&&Q.tO>0){ if(Q.ones>=10) return; Q.tO--; Q.ones++; Q.dc.push('b'); Q.justIn=true; K.tone([560+Q.ones*40],.05); draw();
-      if(Q.ones===10){ Q.anim=true; tell(["A full ten frame!","十格框满啦！"]); return K.later(function(){ Q.ones=0; Q.dc=[]; Q.rods++; Q.rc.push('m'); Q.newRod=Q.rods-1; Q.anim=false; K.tone([660,880],.07); draw(); checkFrame(); },700); }
+      if(Q.ones===10){ Q.anim=true; tell(["A full ten frame!","十格框满啦！"]); return K.later(function(){ Q.ones=0; Q.rc.push(Q.dc); Q.dc=[]; Q.rods++; Q.newRod=Q.rods-1; Q.anim=false; K.tone([660,880],.07); draw(); checkFrame(); },700); }
       return checkFrame(); }
   }
   function takeAway(kind,i){
@@ -350,7 +365,7 @@
     if(kind==="o"){ if(Q.kO<=0){ tell(["You took all the ones you need.","需要拿走的一已经拿完了。"]); return; } if(Q.ones<=0){ tell(["No ones left in the frame. Tap a ten to open it.","十格框里没有一了。点一个十把它拆开。"]); return; } Q.ones--; Q.dc.pop(); Q.kO--; Q.goneO++; K.tone([500],.05); draw(); return checkFrame(); }
     if(Q.kR>0){ Q.rods--; Q.rc.pop(); Q.kR--; Q.goneR++; K.tone([420],.06); draw(); return checkFrame(); }
     if(Q.kO>0&&Q.ones<Q.kO){ if(Q.ones>0){ tell(["Take away the ones in the frame first.","先拿走框里的一。"]); return; }
-      Q.anim=true; Q.rods--; Q.rc.pop(); tell(["Open a ten: 10 ones!","拆开一个十：变成 10 个一！"]); K.tone([660,520],.07); K.later(function(){ Q.ones=10; Q.dc=[]; for(var k=0;k<10;k++) Q.dc.push('a'); Q.anim=false; draw(); },350); draw(); return; }
+      Q.anim=true; tell(["Open a ten: 10 ones!","拆开一个十：变成 10 个一！"]); K.tone([660,520],.07); K.later(function(){ Q.rods--; Q.dc=Q.rc.pop(); Q.ones=10; Q.newRod=-1; Q.anim=false; draw(); },350); return; }
     tell(["You have enough ones. Take them from the frame.","一够了，从十格框里拿。"]);
   }
   function checkFrame(){
@@ -383,6 +398,17 @@
     tell(["Make the two sides the same.","让两边一样重。"]);
   }
   function blocks(n,cls){ var t=Math.floor(n/10), o=n%10, h=''; for(var i=0;i<t;i++) h+='<i class="r'+(cls?" "+cls:"")+'" style="height:'+G.u*10+'px;width:'+Math.max(8,G.u)+'px"></i>'; if(o){ var cu=Math.max(7,G.u*.9); h+='<span class="cs" style="width:'+(3*(cu+2))+'px">'; for(var j=0;j<o;j++) h+='<i class="c'+(cls?" "+cls:"")+'" style="width:'+cu+'px;height:'+cu+'px"></i>'; h+='</span>'; } return h; }
+  // a + ? on one pan: all tens together (blue, then orange), all ones in one pile; when the ones make ten,
+  // those 10 small cubes stand in a column on the left of the pile and the ones left over stay on the right
+  function blocks2(a,b){ var h='', u=G.u, cu=Math.max(7,u*.9), i;
+    function rod(c){ return '<i class="r'+c+'" style="height:'+u*10+'px;width:'+Math.max(8,u)+'px"></i>'; }
+    function pile(cs){ var x='<span class="cs" style="width:'+(3*(cu+2))+'px">'; cs.forEach(function(c){ x+='<i class="c'+c+'" style="width:'+cu+'px;height:'+cu+'px"></i>'; }); return x+'</span>'; }
+    for(i=0;i<Math.floor(a/10);i++) h+=rod(""); for(i=0;i<Math.floor(b/10);i++) h+=rod(" q");
+    var ones=[]; for(i=0;i<a%10;i++) ones.push(""); for(i=0;i<b%10;i++) ones.push(" q");
+    if(ones.length>=10){ var t=ones.slice(0,10), side=Math.max(8,u); h+='<span class="col10" style="width:'+side+'px;height:'+u*10+'px">';
+      for(i=9;i>=0;i--) h+='<i class="c'+t[i]+'" style="width:'+side+'px;height:'+(u-1.5)+'px"></i>'; h+='</span>'; ones=ones.slice(10); }
+    if(ones.length) h+=pile(ones);
+    return h; }
   function drawScale(){
     if(Q.story) return drawStory();
     var s=Q.s, cx=W/2, bw=Math.min(W*.86,620), by=H*.62, tilt=s.tilt==null?0:s.tilt>0?1:s.tilt<0?-1:0, ang=tilt*7, dy=Math.sin(ang*Math.PI/180)*bw/2;
@@ -394,7 +420,7 @@
     var pw=bw*.34;
     h+='<div class="pan" style="left:'+lx+'px;top:'+(ly+10)+'px;width:'+pw+'px"></div><div class="pan" style="left:'+rx+'px;top:'+(ry+10)+'px;width:'+pw+'px"></div>';
     h+='<div class="load" style="left:'+lx+'px;top:'+(ly+8-G.u*10-4)+'px;height:'+(G.u*10)+'px">'+blocks(s.c)+'</div>';
-    var right=s.mode==="add"?blocks(s.a)+blocks(s.built,"q"):blocks(s.a-s.built);
+    var right=s.mode==="add"?blocks2(s.a,s.built):blocks(s.a-s.built);
     h+='<div class="load" style="left:'+rx+'px;top:'+(ry+8-G.u*10-4)+'px;height:'+(G.u*10)+'px">'+right+'</div>';
     h+='<div class="pl" style="left:'+lx+'px;top:'+(ly+34)+'px">'+s.c+'</div>';
     h+='<div class="pl" style="left:'+rx+'px;top:'+(ry+34)+'px">'+s.a+' '+(s.mode==="add"?"+":"−")+' <span class="q">?</span></div>';
@@ -450,13 +476,13 @@
   function local(e){ var sr=$("stage").getBoundingClientRect(), z=W/sr.width; return [(e.clientX-sr.left)*z,(e.clientY-sr.top)*z]; }
   $("stage").addEventListener("pointerdown",function(e){
     if(!Q||K.busy) return; var t=e.target, c=function(s){ return t.closest?t.closest(s):null; };
-    if(Q.k==="rocket"){ var p=local(e); if(p[1]<G.top) return; var l=p[0]<laneX(0)+(laneX(1)-laneX(0))/2?0:p[0]<laneX(1)+(laneX(2)-laneX(1))/2?1:2; steer(l-Q.lane); e.preventDefault(); return; }
+    if(Q.k==="rocket"){ var p=local(e); if(p[1]<G.top) return; var l=p[0]<laneX(0)+(laneX(1)-laneX(0))/2?0:p[0]<laneX(1)+(laneX(2)-laneX(1))/2?1:2; if(l===Q.lane) launch(); else steer(l-Q.lane); e.preventDefault(); return; }
     if(Q.k==="balloon"){ var b=c("[data-bl]"); if(b) popB(+b.getAttribute("data-bl")); return; }
     if(Q.k==="frame"){ if(c("[data-tr]")) return moveIn("r"); if(c("[data-tc]")) return moveIn("o");
       if(Q.p&&Q.p.op==="−"){ if(c("[data-rod]")) return takeAway("r"); if(c("[data-dot]")||c("#frm")) return takeAway("o"); } }
   });
   document.addEventListener("keydown",function(e){ if(!Q||$("over")||K.busy) return;
-    if(Q.k==="rocket"){ if(e.key==="ArrowLeft"){ steer(-1); e.preventDefault(); } if(e.key==="ArrowRight"){ steer(1); e.preventDefault(); } return; }
+    if(Q.k==="rocket"){ if(e.key===" "||e.key==="Enter"||e.key==="ArrowUp"){ launch(); e.preventDefault(); } if(e.key==="ArrowLeft"){ steer(-1); e.preventDefault(); } if(e.key==="ArrowRight"){ steer(1); e.preventDefault(); } return; }
     if(Q.typing){ if(/^[0-9]$/.test(e.key)) key(e.key); if(e.key==="Backspace"){ key("x"); e.preventDefault(); } if(e.key==="Enter"){ key("ok"); e.preventDefault(); } return; }
     if(Q.k==="scale"&&!Q.story){ var m={"ArrowUp":"+10","ArrowRight":"+1","ArrowDown":"-10","ArrowLeft":"-1","Enter":"w"}[e.key]; if(m){ scaleBtn(m); e.preventDefault(); } }
   });
