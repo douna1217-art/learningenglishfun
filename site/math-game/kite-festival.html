@@ -351,7 +351,7 @@
                 :["This "+sh[0]+" has no line of symmetry: no fold makes the two halves match.","这个"+sh[1]+"没有对称轴：怎么对折，两边都不能完全重合。"];
     if(n===k){ Q.res={ok:true,text:k+" ✓"}; draw(); yay(); Q.got.push([sh[0]+": "+k,sh[1]+"："+k]); tell(why);
       Q.ki++; return nextOr(Q.ki,Q.n,function(){ good(joinGot(),["Every shape is checked!","图形都看完啦！"]); },newKite,2600); }
-    miss(); bad(); Q.res={ok:false,text:n+" ✗ · "+k}; draw(); tell(why);
+    miss(); bad(); Q.res={ok:false,text:n+" ✗ → "+k}; draw(); tell(why);
     K.later(function(){ Q.anim=false; Q.lastSh=sh; newKite(); },3600);
   }
 
