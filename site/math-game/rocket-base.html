@@ -429,7 +429,7 @@
     else { a=rint(12,35); b=rint(10,30); c=rint(5,25); s1=a+b; s2=s1+c;
       st=['Mia saw <b>'+a+'</b> stars on Monday and <b>'+b+'</b> on Tuesday. On Wednesday she saw <b>'+c+'</b>.','米娅星期一看到 <b>'+a+'</b> 颗星星，星期二看到 <b>'+b+'</b> 颗，星期三看到 <b>'+c+'</b> 颗。'];
       Q.story={pic:"⭐",st:st,steps:[{q:["How many on Monday and Tuesday?","星期一和星期二一共看到几颗？"],a:a,op:"+",b:b,ans:s1},{q:["How many stars in all?","三天一共看到几颗？"],a:s1,op:"+",b:c,ans:s2}]}; }
-    Q.story.i=0; Q.s=null; Q.anim=false; pad(); draw(); askStep();
+    Q.story.i=0; Q.s=null; Q.anim=false; pad(); draw(); askStep(); tell(["Read the story, one step at a time.","读一读故事，一步一步算。"]);
   }
   function askStep(){ var s=Q.story, q=s.steps[s.i]; Q.typing=storyAns; setVal("");
     task([q.q[0]+' <span class="av" id="av">?</span>',q.q[1]+' <span class="av" id="av">?</span>'],[clean2(s.st[0])+" "+q.q[0],clean2(s.st[1])+q.q[1]]); }
