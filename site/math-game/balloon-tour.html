@@ -197,7 +197,7 @@
       pd+='<button type="button" class="pd" data-d="0">0</button><button type="button" class="pd" data-d="x" aria-label="'+T("Delete","删除")+'">⌫</button><button type="button" class="main pd" data-d="ok">✓</button>';
       K.btns(pd,6); bind("data-d",keyPad); }
     else if(it.kind==="multi"){ var b=''; it.opts.forEach(function(o,i){ b+='<button type="button" class="'+(typeof o==="number"?"chip":"op")+'" data-o="'+i+'">'+o+'</button>'; }); b+='<button type="button" class="main" data-o="ok">✓</button>';
-      K.btns(b,W<500?4:Math.min(7,it.opts.length+1)); bind("data-o",function(v,x){ if(v==="ok") check(null); else toggle(+v,x); }); }
+      var words=typeof it.opts[0]!=="number"; K.btns(b,W<500?(words?3:4):Math.min(7,it.opts.length+1)); bind("data-o",function(v,x){ if(v==="ok") check(null); else toggle(+v,x); }); }
     else { var cls=it.cmp?"cmp":"op", b2=''; it.opts.forEach(function(o,i){ b2+='<button type="button" class="'+cls+'" data-o="'+i+'">'+o[zh()?1:0]+'</button>'; });
       K.btns(b2,it.opts.length>4?(W<500?4:it.opts.length):it.opts.length); bind("data-o",function(v){ check(+v); }); }
   }
