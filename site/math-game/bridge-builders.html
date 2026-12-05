@@ -43,6 +43,8 @@
 .ruler.dual em.t{top:2px;bottom:auto}
 .ruler i.b{top:auto;bottom:0;background:#073246;height:11px}.ruler i.b.m5{height:15px}.ruler i.b.m10{height:19px}
 .ruler span.b{top:auto;bottom:15px;font-size:.68rem;color:#073246}
+.ruler b.ul{position:absolute;right:100%;margin-right:5px;font:700 .85rem Fredoka,sans-serif;padding:1px 7px;border-radius:8px;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.15);pointer-events:none}
+.ruler b.ul.t{top:4px;background:#ffe27a;color:#5a4300}.ruler b.ul.b{bottom:4px;background:#a8e6ff;color:#073246}.ruler b.ul.m{top:50%;bottom:auto;transform:translateY(-50%)}
 .uin,.ucm{display:inline-block;border-radius:8px;padding:0 6px;font-family:Fredoka,sans-serif}.uin{background:#ffe27a;color:#5a4300}.ucm{background:#a8e6ff;color:#073246}
 /* estimate: the object and the reference */
 .obj{position:absolute;z-index:4;line-height:0}.obj svg{display:block;overflow:visible}
@@ -173,6 +175,8 @@
     function inch(st){ var s=''; for(var i=0;i<=n;i++){ s+='<i style="left:'+(RP+i*IN)+'px"></i><span style="left:'+(RP+i*IN)+'px">'+(st+i)+'</span>'; if(i<n) s+='<i class="h" style="left:'+(RP+i*IN+IN/2)+'px"></i>'; } return s; }
     function cms(st,bottom){ var s='', c=IN/2.54, m=Math.floor(n*2.54), every=c>=15?1:2, b=bottom?'b':''; for(var i=0;i<=m;i++){ var v=st+i; s+='<i class="'+(b+(v%10===0?" m10":v%5===0?" m5":"")).trim()+'" style="left:'+(RP+i*c)+'px"></i>'; if(v%every===0) s+='<span class="'+b+'" style="left:'+(RP+i*c)+'px">'+v+'</span>'; } return s; }
     h=dual?inch(0)+cms(0,true)+'<em class="t">'+uw("in")+'</em><em>'+uw("cm")+'</em>':cm?cms(start,false)+'<em>'+uw("cm")+'</em>':inch(start)+'<em>'+uw("in")+'</em>';
+    // the unit names on the left end too, just outside the ruler (not on a broken ruler)
+    if(!start) h+=dual?'<b class="ul t">'+uw("in")+'</b><b class="ul b">'+uw("cm")+'</b>':'<b class="ul m'+(cm?" b":" t")+'">'+uw(cm?"cm":"in")+'</b>';
     return '<div class="ruler'+(dual?" dual":cm?" cm":"")+(start?" broken":"")+(Q.drag?" drag":"")+'" id="ruler" style="left:'+x+'px;top:'+y+'px;width:'+w+'px">'+h+'</div>';
   }
   // drag the ruler sideways; near the target edge it clicks into place
