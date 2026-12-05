@@ -171,7 +171,7 @@
       });
       html+='<div class="key">'+(per===2?T('Key: 🙂 = 2 votes','图例：每个 🙂 代表 2 票'):T('Key: 🙂 = 1 vote','图例：每个 🙂 代表 1 票'))+'</div>';
     } else if(Q.k==="worm"){
-      var left=14, right=w-14, step=(right-left)/6, base=h-34, xs=Math.min(26,(base-30)/Q.max);
+      var left=14, right=w-14, step=(right-left)/6, base=h-34, xs=Math.min(G.side||K.fitted()?40:28,(base-30)/Q.max);
       html+='<div class="gtitle">'+T('Worm lengths (inches)','虫子的长度（英寸）')+'</div><div class="axis" style="left:'+left+'px;width:'+(right-left)+'px;top:'+base+'px;height:3px"></div>';
       for(var i=0;i<6;i++){
         var x=left+step*(i+.5), xm="";
@@ -348,6 +348,7 @@
     glow(q.a!=null&&q.t!=="lcount"?[q.a].concat(q.b!=null?[q.b]:[]):q.t==="lcount"?[q.a]:[]);
     if(q.ch) K.btns(Q.cats.map(function(c,i){ return '<button type="button" class="op" data-o="'+i+'">'+c[0]+'<small>'+cname(c)+'</small></button>'; }).join(""),Q.cats.length);
     else { var h=""; for(var d=1;d<=9;d++) h+='<button type="button" class="pd" data-d="'+d+'">'+d+'</button>'; h+='<button type="button" class="pd" data-d="0">0</button><button type="button" class="pd" data-d="x">⌫</button><button type="button" class="pd main" data-d="ok">✓</button>'; K.btns(h,6); }
+    draw();   // the panel below changed size: the graph fits the room left at once
     if(Q.qi===0) tell(pick([["Read the graph!","看图回答！"],["Look closely!","仔细看！"],["You can do it!","你能行！"]]));
   }
   function setVal(v){ Q.val=v; var e=$("av"); if(e){ e.textContent=v||"?"; e.className="av"; } }
@@ -401,7 +402,7 @@
     Q.max=L>=5||Q.gold?12:10; Q.target=counts(4,1,Q.max-(L>=5?0:1),40); Q.vals=[0,0,0,0]; Q.phase="collect"; Q.checks=0; Q.key=1;
     draw();
     task(['Make the bar graph! Drag each bar up to match the tally chart, then Check.','照着计数表，把每根柱子拖到正确的高度，再点“检查”！']);
-    K.btns('<button type="button" class="main" data-chk="1">✓ '+T('Check','检查')+'</button>',1);
+    K.btns('<button type="button" class="main" data-chk="1">✓ '+T('Check','检查')+'</button>',1); draw();
     tell(["Count the tally marks.","数一数计数表上的记号。"]);
   }
   function setBar(i,v){ v=Math.max(0,Math.min(Q.max,v)); if(v===Q.vals[i]) return; Q.vals[i]=v; var b=$("bar"+i); if(b){ b.style.height=(v*G.unit)+"px"; b.classList.remove("bad","ok"); } K.tone([400+v*40],.03); }
