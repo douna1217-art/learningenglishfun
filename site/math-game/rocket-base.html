@@ -69,8 +69,8 @@
 .story .st{display:block;margin-top:6px;padding:4px 8px;border-radius:10px;background:#eef4ff}.story .st.done{background:#d6f5e6}
 .btns .pd{font-family:Fredoka,sans-serif;font-size:1.4rem;padding:7px 0}
 .btns .mv{font-family:Fredoka,sans-serif;font-size:1.3rem;padding:8px 0}
-.av{display:inline-block;min-width:1.6em;padding:0 .25em;border-radius:10px;background:#fff3c4;color:#a06a00;font-family:Fredoka,sans-serif}
-.av.no{background:#ffd6d0;color:#b0352c;animation:kshake .4s}
+.av{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;min-width:1.9em;height:1.55em;padding:0 .2em;margin:2px .15em;border-radius:12px;background:#fff;border:3px solid #f5b301;box-shadow:0 3px 0 rgba(0,0,0,.12);color:#a06a00;font:700 1.45em/1 Fredoka,sans-serif}.av:empty{animation:avb 1.4s ease-in-out infinite}@keyframes avb{50%{border-color:#ffe08a;background:#fffbe8}}
+.av.no{background:#ffd6d0;color:#b0352c;border-color:#e8504a;animation:kshake .4s}
 .hand{position:absolute;font-size:2rem;z-index:9;pointer-events:none;animation:tap 1s ease-in-out infinite}@keyframes tap{50%{transform:translateY(10px)}}
 .endbadge{width:170px;height:130px;margin:4px auto 0}.endbadge svg{width:100%;height:100%}
 .wrap .stage{height:max(380px,calc(100vh - 390px))}
@@ -184,14 +184,14 @@
 
   // ---------- the number pad (frame, scale stories) ----------
   function pad(){ var h=""; for(var d=1;d<=9;d++) h+='<button type="button" class="pd" data-d="'+d+'">'+d+'</button>'; h+='<button type="button" class="pd" data-d="0">0</button><button type="button" class="pd" data-d="x">⌫</button><button type="button" class="pd main" data-d="ok">✓</button>'; K.btns(h,6); Q.val=""; }
-  function setVal(v){ Q.val=v; var e=$("av"); if(e){ e.textContent=v||"?"; e.className="av"; } }
+  function setVal(v){ Q.val=v; var e=$("av"); if(e){ e.textContent=v||""; e.className="av"; } }
   function key(d){
     if(busyQ()||!Q.typing) return;
     if(d==="ok"){ if(Q.val!=="") Q.typing(+Q.val); return; }
     K.tone([600],.04); if(d==="x") setVal(Q.val.slice(0,-1)); else if(Q.val.length<3) setVal(Q.val==="0"?d:Q.val+d);
   }
-  function padBad(){ var e=$("av"); if(e){ e.classList.remove("no"); void e.offsetWidth; e.classList.add("no"); } Q.val=""; K.later(function(){ var e2=$("av"); if(e2&&Q.val===""){ e2.textContent="?"; e2.className="av"; } },500); }
-  function padOk(v){ var e=$("av"); if(e){ e.textContent=v; e.style.background="#bff0cf"; e.style.color="#1f7a3f"; } }
+  function padBad(){ var e=$("av"); if(e){ e.classList.remove("no"); void e.offsetWidth; e.classList.add("no"); } Q.val=""; K.later(function(){ var e2=$("av"); if(e2&&Q.val===""){ e2.textContent=""; e2.className="av"; } },500); }
+  function padOk(v){ var e=$("av"); if(e){ e.textContent=v; e.style.background="#bff0cf"; e.style.color="#1f7a3f"; e.style.borderColor="#2f9e5b"; } }
   $("btns").addEventListener("click",function(e){ var b=e.target.closest?e.target.closest("button"):null; if(!b||!Q) return;
     if(b.hasAttribute("data-d")) return key(b.getAttribute("data-d"));
     if(b.hasAttribute("data-mv")) return steer(b.getAttribute("data-mv")==="l"?-1:1);
@@ -370,7 +370,7 @@
   }
   function checkFrame(){
     var p=Q.p, fin=p.op==="+"?Q.tR===0&&Q.tO===0&&Q.ones<10:Q.kR===0&&Q.kO===0; if(!fin) return;
-    Q.typing=frameAns; pad(); task([ptxt(p)+' = <span class="av" id="av">?</span>',ptxt(p)+' = <span class="av" id="av">?</span>'],[sp(ptxt(p),0)+"?",sp(ptxt(p),1)+"？"]);
+    Q.typing=frameAns; pad(); task([ptxt(p)+' = <span class="av" id="av"></span>',ptxt(p)+' = <span class="av" id="av"></span>'],[sp(ptxt(p),0)+"?",sp(ptxt(p),1)+"？"]);
     tell(["How many now?","现在一共是几？"]);
   }
   function frameAns(v){
@@ -458,7 +458,7 @@
     Q.story.i=0; Q.s=null; Q.anim=false; pad(); draw(); askStep(); tell(["Read the story, one step at a time.","读一读故事，一步一步算。"]);
   }
   function askStep(){ var s=Q.story, q=s.steps[s.i]; Q.typing=storyAns; setVal("");
-    task([q.q[0]+' <span class="av" id="av">?</span>',q.q[1]+' <span class="av" id="av">?</span>'],[clean2(s.st[0])+" "+q.q[0],clean2(s.st[1])+q.q[1]]); }
+    task([q.q[0]+' <span class="av" id="av"></span>',q.q[1]+' <span class="av" id="av"></span>'],[clean2(s.st[0])+" "+q.q[0],clean2(s.st[1])+q.q[1]]); }
   function clean2(t){ return String(t).replace(/<[^>]*>/g,""); }
   function drawStory(){ var s=Q.story, h='<div class="story" style="left:'+(W/2)+'px;top:'+(G.top+(H-G.top)*.42)+'px"><div class="pic">'+s.pic+s.pic+s.pic+'</div>'+T(s.st[0],s.st[1]);
     s.steps.forEach(function(q,i){ if(i<s.i) h+='<span class="st done">'+T(q.q[0],q.q[1])+' '+q.a+' '+q.op+' '+q.b+' = '+q.ans+' ✓</span>'; else if(i===s.i) h+='<span class="st">'+T(q.q[0],q.q[1])+'</span>'; });

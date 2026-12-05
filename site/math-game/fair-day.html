@@ -73,8 +73,8 @@
 .tgoal{position:absolute;z-index:4;transform:translateX(-50%);font:700 1.15rem Fredoka,sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.3);white-space:nowrap}
 .btns .pd{font-family:Fredoka,sans-serif;font-size:1.4rem;padding:7px 0}
 .btns .op{font-size:1.9rem;padding:6px 2px;line-height:1.1}.btns .op small{display:block;font-size:.62rem;font-weight:900;color:#6f6a86}
-.av{display:inline-block;min-width:1.6em;padding:0 .25em;border-radius:10px;background:#fff3c4;color:#a06a00;font-family:Fredoka,sans-serif}
-.av.no{background:#ffd6d0;color:#b0352c;animation:kshake .4s}
+.av{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;min-width:1.9em;height:1.55em;padding:0 .2em;margin:2px .15em;border-radius:12px;background:#fff;border:3px solid #f5b301;box-shadow:0 3px 0 rgba(0,0,0,.12);color:#a06a00;font:700 1.45em/1 Fredoka,sans-serif}.av:empty{animation:avb 1.4s ease-in-out infinite}@keyframes avb{50%{border-color:#ffe08a;background:#fffbe8}}
+.av.no{background:#ffd6d0;color:#b0352c;border-color:#e8504a;animation:kshake .4s}
 .endbadge{width:170px;height:130px;margin:4px auto 0}.endbadge svg{width:100%;height:100%}
 .wrap .stage{height:max(380px,calc(100vh - 390px))}
 .wrap.fitted .prow .pl{width:84px;font-size:2rem}.wrap.fitted .prow .pl small{font-size:.75rem}.wrap.fitted .cat small{font-size:.75rem}
@@ -343,7 +343,7 @@
   }
   function ask(){
     var q=Q.qs[Q.qi]; Q.q=q; Q.val=""; q.tries=0;
-    var r=qText(q), box=q.ch?'':' <span class="av" id="av">?</span>';
+    var r=qText(q), box=q.ch?'':' <span class="av" id="av"></span>';
     task([r[0]+box,r[1]+box],[r[2],r[3]]);
     glow(q.a!=null&&q.t!=="lcount"?[q.a].concat(q.b!=null?[q.b]:[]):q.t==="lcount"?[q.a]:[]);
     if(q.ch) K.btns(Q.cats.map(function(c,i){ return '<button type="button" class="op" data-o="'+i+'">'+c[0]+'<small>'+cname(c)+'</small></button>'; }).join(""),Q.cats.length);
@@ -351,7 +351,7 @@
     draw();   // the panel below changed size: the graph fits the room left at once
     if(Q.qi===0) tell(pick([["Read the graph!","看图回答！"],["Look closely!","仔细看！"],["You can do it!","你能行！"]]));
   }
-  function setVal(v){ Q.val=v; var e=$("av"); if(e){ e.textContent=v||"?"; e.className="av"; } }
+  function setVal(v){ Q.val=v; var e=$("av"); if(e){ e.textContent=v||""; e.className="av"; } }
   function key(d){
     if(busyQ()||Q.phase!=="ask"||!Q.q||Q.q.ch) return;
     if(d==="ok"){ if(Q.val!=="") answer(+Q.val,null); return; }
@@ -365,7 +365,7 @@
   function answer(v,btn){
     var q=Q.q; if(v===q.ans) return right();
     miss(); bad(); q.tries++; Q.wrong++;
-    if(btn) K.bad(btn); else { var e=$("av"); if(e){ e.classList.remove("no"); void e.offsetWidth; e.classList.add("no"); } Q.val=""; K.later(function(){ var e2=$("av"); if(e2&&Q.val===""){ e2.textContent="?"; e2.className="av"; } },500); }
+    if(btn) K.bad(btn); else { var e=$("av"); if(e){ e.classList.remove("no"); void e.offsetWidth; e.classList.add("no"); } Q.val=""; K.later(function(){ var e2=$("av"); if(e2&&Q.val===""){ e2.textContent=""; e2.className="av"; } },500); }
     var pic=Q.k==="pic", two=Q.key===2, mk=Q.k==="make";
     var hint={count:two?["Each 🙂 is 2 votes and half a 🙂 is 1. Count by 2s!","每个 🙂 是 2 票，半个 🙂 是 1 票。两个两个地数！"]:pic?["Count the 🙂 in that row.","数这一行的 🙂。"]:["Look at the top of the bar, then across to the number.","看柱子顶端对着几。"],
       more:two?["Find each number first (each 🙂 is 2), then take away.","先算出每一行是几票（每个 🙂 是 2 票），再相减。"]:pic?["Count on from the shorter row to the longer one.","从短的一行数到长的一行。"]:["Count up from the shorter bar to the taller one.","从矮的柱子数到高的柱子。"],
@@ -390,7 +390,7 @@
     return q.ans+' ✓'; }
   function right(){
     var q=Q.q; yay(); glow([]);
-    if(!q.ch){ var e=$("av"); if(e){ e.textContent=q.ans; e.style.background="#bff0cf"; e.style.color="#1f7a3f"; } }
+    if(!q.ch){ var e=$("av"); if(e){ e.textContent=q.ans; e.style.background="#bff0cf"; e.style.color="#1f7a3f"; e.style.borderColor="#2f9e5b"; } }
     Q.qi++; Q.eq=eqOf(q);
     if(Q.qi<Q.qs.length){ Q.anim=true; tell(pick([["Right!","对啦！"],["Yes!","没错！"]])); K.hideAll(); return K.later(function(){ Q.anim=false; ask(); },1300); }
     good();

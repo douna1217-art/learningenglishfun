@@ -57,11 +57,14 @@
 .rope:before,.rope:after{content:"";position:absolute;top:-4px;width:12px;height:20px;border-radius:6px;background:inherit;filter:brightness(.8)}.rope:before{left:-4px}.rope:after{right:-4px}
 .rope.red{background:#e8504a}.rope.blue{background:#3b8fe0}.rope.glow{box-shadow:0 0 0 4px #ffd84a,0 3px 0 rgba(0,0,0,.18)}
 .rlab{position:absolute;z-index:6;transform:translate(-100%,-50%);font:700 1.05rem Fredoka,sans-serif;padding-right:10px;white-space:nowrap}
+.track{position:absolute;z-index:2;height:6px;border-radius:3px;background:rgba(120,90,40,.18)}
+.start{position:absolute;z-index:3;width:6px;margin-left:-3px;border-radius:3px;background:#2b2a3f;box-shadow:0 0 0 2px #fff}
+.startlab{position:absolute;z-index:4;transform:translateX(-50%);font:700 .9rem Fredoka,sans-serif;background:#fff;border-radius:8px;padding:0 6px;color:#2b2a3f;white-space:nowrap}
 .mark{position:absolute;z-index:4;width:2px;margin-left:-1px;background:rgba(43,42,63,.45)}
 .btns .pd{font-family:Fredoka,sans-serif;font-size:1.4rem;padding:7px 0}
 .btns .op{font-size:1.05rem;padding:10px 4px;line-height:1.2}.btns .op .e{display:block;font-size:1.7rem}
-.av{display:inline-block;min-width:1.6em;padding:0 .25em;border-radius:10px;background:#fff3c4;color:#a06a00;font-family:Fredoka,sans-serif}
-.av.no{background:#ffd6d0;color:#b0352c;animation:kshake .4s}
+.av{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;min-width:1.9em;height:1.55em;padding:0 .2em;margin:2px .15em;border-radius:12px;background:#fff;border:3px solid #f5b301;box-shadow:0 3px 0 rgba(0,0,0,.12);color:#a06a00;font:700 1.45em/1 Fredoka,sans-serif}.av:empty{animation:avb 1.4s ease-in-out infinite}@keyframes avb{50%{border-color:#ffe08a;background:#fffbe8}}
+.av.no{background:#ffd6d0;color:#b0352c;border-color:#e8504a;animation:kshake .4s}
 .hand{position:absolute;font-size:2rem;z-index:9;pointer-events:none;animation:slide 1.6s ease-in-out infinite}@keyframes slide{50%{transform:translateX(var(--dx,0))}}
 .endbadge{width:170px;height:130px;margin:4px auto 0}.endbadge svg{width:100%;height:100%}
 .wrap .stage{height:max(380px,calc(100vh - 390px))}
@@ -90,10 +93,10 @@
     id:"bridge-builders", store:"bridgeBuilders.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["📏 Bridge Builders","📏 造桥"], name:"Bridge Builders", nameZh:"造桥", sub:["Measuring Length","测量长度"], lang:true, read:"button",
     score:["Games","局"], goal:6, need:5, pause:2600,
     colors:{bg:"#eef8ff",line:"#c9e2f5",accent:"#2f7fc8",stage:"linear-gradient(180deg,#bfe6ff,#e7f6ff)"},
-    how:['<div>📏 Slide the ruler so its start is at the edge of the gap, read the other edge, then cut a plank to fit.</div><div>🎯 Guess about how long first, then measure. Pick the best unit or tool.</div><div>🪢 Read where each rope starts and ends on the ruler: how long, and how much longer?</div><div>🌉 Every round you win builds the river village!</div>',
-         '<div>📏 拖动尺子，让起点对准缺口的边，读出另一边对着几，再锯一块正好的木板。</div><div>🎯 先估一估大约多长，再量一量。选最合适的单位或工具。</div><div>🪢 看每根绳子在尺子上从几到几：有多长？长多少？</div><div>🌉 每赢一局，河边的小村就多建一点！</div>'],
+    how:['<div>📏 Slide the ruler so its start is at the edge of the gap, read the other edge, then cut a plank to fit.</div><div>🎯 Guess about how long first, then measure. Pick the best unit or tool.</div><div>🏁 Two animals race from the start line. Measure how far each ran, and how much farther one ran.</div><div>🌉 Every round you win builds the river village!</div>',
+         '<div>📏 拖动尺子，让起点对准缺口的边，读出另一边对着几，再锯一块正好的木板。</div><div>🎯 先估一估大约多长，再量一量。选最合适的单位或工具。</div><div>🏁 两只小动物从起跑线出发赛跑。量一量各跑了多远，谁多跑了多远？</div><div>🌉 每赢一局，河边的小村就多建一点！</div>'],
     welcome:["📏 Welcome to Bridge Builders!","📏 欢迎来造桥！"], hello:["Let's build bridges!","一起来造桥吧！"],
-    round:round, resize:function(){ if(Q&&!Q.over&&!Q.anim) draw(); }
+    round:round, resize:function(){ if(Q&&!Q.over&&!Q.anim&&!Q.dragging) draw(); }
   });
   var S=K.S; if(!S.weak) S.weak={};
   function zh(){ return K.lang()==="zh"; }
@@ -150,14 +153,14 @@
 
   // ---------- the number pad, the choice buttons ----------
   function pad(){ var h=""; for(var d=1;d<=9;d++) h+='<button type="button" class="pd" data-d="'+d+'">'+d+'</button>'; h+='<button type="button" class="pd" data-d="0">0</button><button type="button" class="pd" data-d="x">⌫</button><button type="button" class="pd main" data-d="ok">'+(Q.k==="plank"?"🪚":"✓")+'</button>'; K.btns(h,6); Q.val=""; }
-  function setVal(v){ Q.val=v; var e=$("av"); if(e){ e.textContent=v||"?"; e.className="av"; } }
+  function setVal(v){ Q.val=v; var e=$("av"); if(e){ e.textContent=v||""; e.className="av"; } }
   function key(d){
     if(busyQ()||!Q.typing) return;
     if(d==="ok"){ if(Q.val!=="") Q.typing(+Q.val); return; }
     K.tone([600],.04); if(d==="x") setVal(Q.val.slice(0,-1)); else if(Q.val.length<2) setVal(Q.val==="0"?d:Q.val+d);
   }
-  function padBad(){ var e=$("av"); if(e){ e.classList.remove("no"); void e.offsetWidth; e.classList.add("no"); } Q.val=""; K.later(function(){ var e2=$("av"); if(e2&&Q.val===""){ e2.textContent="?"; e2.className="av"; } },500); }
-  function padOk(v){ var e=$("av"); if(e){ e.textContent=v; e.style.background="#bff0cf"; e.style.color="#1f7a3f"; } }
+  function padBad(){ var e=$("av"); if(e){ e.classList.remove("no"); void e.offsetWidth; e.classList.add("no"); } Q.val=""; K.later(function(){ var e2=$("av"); if(e2&&Q.val===""){ e2.textContent=""; e2.className="av"; } },500); }
+  function padOk(v){ var e=$("av"); if(e){ e.textContent=v; e.style.background="#bff0cf"; e.style.color="#1f7a3f"; e.style.borderColor="#2f9e5b"; } }
   $("btns").addEventListener("click",function(e){ var b=e.target.closest?e.target.closest("button"):null; if(!b||!Q) return;
     if(b.hasAttribute("data-d")) return key(b.getAttribute("data-d"));
     if(b.hasAttribute("data-o")&&Q.choose&&!busyQ()) return Q.choose(+b.getAttribute("data-o"),b);
@@ -175,9 +178,9 @@
   // drag the ruler sideways; near the target edge it clicks into place
   function wireRuler(){
     var r=$("ruler"); if(!r||!Q.drag) return; var x0=0, l0=0, down=false;
-    r.onpointerdown=function(e){ if(busyQ()) return; down=true; x0=e.clientX; l0=parseFloat(r.style.left); try{ r.setPointerCapture(e.pointerId); }catch(er){} var hd=$("hand"); if(hd) hd.remove(); e.preventDefault(); };
+    r.onpointerdown=function(e){ if(busyQ()) return; down=true; Q.dragging=true; x0=e.clientX; l0=parseFloat(r.style.left); try{ r.setPointerCapture(e.pointerId); }catch(er){} var hd=$("hand"); if(hd) hd.remove(); e.preventDefault(); };
     r.onpointermove=function(e){ if(!down) return; var l=l0+(e.clientX-x0)/K.zoom(); l=Math.max(-r.offsetWidth+60,Math.min(W-40,l)); r.style.left=l+"px"; Q.rx=l; };
-    r.onpointerup=r.onpointercancel=function(){ if(!down) return; down=false; var l=parseFloat(r.style.left), want=Q.edge-RP;
+    r.onpointerup=r.onpointercancel=function(){ if(!down) return; down=false; Q.dragging=false; var l=parseFloat(r.style.left), want=Q.edge-RP;
       if(Math.abs(l-want)<PX(Q.snapU||"cm")*.45){ r.style.left=want+"px"; Q.rx=want; r.classList.remove("snap"); void r.offsetWidth; r.classList.add("snap"); K.tone([1200],.04,"square"); }
       if(Q.tut) tutGuide(); };
   }
@@ -194,7 +197,7 @@
     Q.rx=null; Q.typing=plankAns; Q.anim=false; Q.crossed=false; pad(); draw();
     var p=Q.g, st=p.start?['Oh no, a <b>broken ruler</b>: it starts at '+p.start+'! How many '+chip2(u)[0]+' is the gap?','哎呀，<b>尺子断了</b>，从 '+p.start+' 开始！缺口有多少'+chip2(u)[1]+'？']:
       show==="both"?['How many '+chip2(u)[0]+' is the gap? Read that side of the ruler!','缺口有多少'+chip2(u)[1]+'？看尺子上对应的那一边！']:['Slide the ruler to measure the gap. How many '+chip2(u)[0]+'?','拖动尺子量一量缺口，有多少'+chip2(u)[1]+'？'];
-    task([st[0]+' <span class="av" id="av">?</span>',st[1]+' <span class="av" id="av">?</span>']);
+    task([st[0]+' <span class="av" id="av"></span>',st[1]+' <span class="av" id="av"></span>']);
     tell(Q.tut&&!Q.done?["Drag the ruler so 0 is at the edge!","拖动尺子，让 0 对准河边！"]:Q.done?["Here comes another animal!","又来了一只小动物！"]:["Help the animal cross!","帮小动物过河！"]);
     if(Q.tut&&!Q.done) K.later(tutGuide,600);
   }
@@ -278,7 +281,7 @@
   }
   function startMeasure(){
     var o=Q.o; o.phase="measure"; Q.drag=true; Q.snapU=o.u; Q.typing=measureAns; Q.choose=null; pad(); draw();
-    var c=chip2(o.u); task(['Slide the ruler to measure the '+o.obj[2]+'. How many '+c[0]+'? <span class="av" id="av">?</span>','拖动尺子量一量'+o.obj[3]+'，有多少'+c[1]+'？<span class="av" id="av">?</span>']);
+    var c=chip2(o.u); task(['Slide the ruler to measure the '+o.obj[2]+'. How many '+c[0]+'? <span class="av" id="av"></span>','拖动尺子量一量'+o.obj[3]+'，有多少'+c[1]+'？<span class="av" id="av"></span>']);
   }
   function measureAns(v){
     var o=Q.o; if(v===o.len){ padOk(v); yay(); Q.typing=null; Q.done++; Q.eq=o.obj[1]+" "+v+" "+ab(o.u);
@@ -313,50 +316,67 @@
     tell(why); if(Q.wrong>=3) return lost(why,q.it[0]+" → "+(q.kind==="tool"?{"ruler":"📏","yard":"📐","tape":"🧵"}[q.opts[q.ans]]:UN[q.opts[q.ans]][2]));
   }
 
-  // ---------- ropes: how long, how much longer ----------
+  // ---------- race: two animals run from 0, stop, then measure how far each ran and how much farther ----------
   function startRopes(){ Q.bg="linear-gradient(180deg,#f3fbf0,#e2f4d8)"; Q.drag=false;
     if(window.__bridgeMode?window.__bridgeMode==="story":Q.L>=4&&Math.random()<.4){ Q.mode="story"; Q.n=Q.gold?3:2; return newRopeStory(); }
     Q.mode="ropes"; newRopes(); }
   function newRopes(){
-    var L=Q.L, u=L===1?"in":pick(["cm","cm","in"]), max=u==="in"?10:25, a, b, sa=0, sb=0;
-    do{ a=rint(u==="in"?2:4,u==="in"?9:22); b=rint(u==="in"?1:3,u==="in"?9:22); }while(a===b||Math.abs(a-b)>(u==="in"?6:14));
-    if(L>=3){ sa=rint(0,Math.min(5,max-a)); sb=rint(1,Math.min(6,max-b)); if(sa===sb) sb=Math.min(max-b,sb+1); }
-    var r={u:u,red:[sa,sa+a],blue:[sb,sb+b],la:a,lb:b};
-    var longer=a>b?"red":"blue", shorter=a>b?"blue":"red";
-    var one=pick(["red","blue"]), qs=[];
+    var L=Q.L, u=L===1?"in":L===2?pick(["cm","in"]):"cm", a, b, st=0;
+    do{ a=rint(u==="in"?2:4,u==="in"?9:(L>=3?22:16)); b=rint(u==="in"?2:4,u==="in"?9:(L>=3?22:16)); }while(a===b||Math.abs(a-b)>(u==="in"?6:14));
+    if(L>=5&&Math.random()<.45) st=rint(1,Math.min(3,25-Math.max(a,b)));
+    var an=K.shuffle(Critters.list.slice()).slice(0,2);
+    var r={u:u,st:st,red:[st,st+a],blue:[st,st+b],la:a,lb:b,an:{red:an[0],blue:an[1]},phase:"ready"};
+    var longer=a>b?"red":"blue", shorter=a>b?"blue":"red", one=pick(["red","blue"]), qs=[];
     if(L<=2) qs.push({t:"len",c:one,ans:one==="red"?a:b});
     qs.push({t:"diff",c:longer,o:shorter,ans:Math.abs(a-b)});
     if(L>=3) qs.push({t:"len",c:one,ans:one==="red"?a:b});
     if(Q.gold) qs.push({t:"len",c:one==="red"?"blue":"red",ans:one==="red"?b:a});
-    r.qs=qs; Q.r=r; Q.n=qs.length; Q.qi=0; Q.glow=null; draw(); askRope();
-    tell(L>=3?["Look where each rope starts and ends.","看清每根绳子从几开始、到几结束。"]:["Read the ruler under each rope.","看看每根绳子下面的尺子。"]);
+    r.qs=qs; Q.r=r; Q.n=qs.length; Q.qi=0; Q.glow=null; Q.drag=false; Q.rx=null; Q.typing=null; Q.anim=true; K.hideAll(); draw();
+    task(['🏁 Ready, set ... go!','🏁 预备 …… 跑！']); tell(["Who will run farther?","谁会跑得更远？"]);
+    K.later(function(){ if(Q.over||Q.r!==r) return; r.phase="run"; K.tone([523,659,784],.06); runNow(); },1100);
   }
-  var CN={red:["red","红"],blue:["blue","蓝"]};
-  function cw(c,i){ return '<span style="color:'+(c==="red"?"#d63b35":"#2a78c8")+';font-weight:900">'+CN[c][i]+'</span>'; }
+  // they run at the same speed, so the one that runs farther stops later
+  function runNow(){ var r=Q.r, g=raceGeo(), p=PX(r.u);
+    ["red","blue"].forEach(function(c){ var d=c==="red"?r.la:r.lb, ms=Math.round(500+d*p*4.2), cr=$("cr_"+c), tr=$("tr_"+c);
+      if(cr){ cr.classList.add("walk"); cr.style.transition="left "+ms+"ms linear"; cr.style.left=(g.x0+d*p-g.cw/2)+"px"; K.later(function(){ cr.classList.remove("walk"); },ms); }
+      if(tr){ tr.style.transition="width "+ms+"ms linear"; tr.style.width=(d*p)+"px"; } });
+    var long=Math.max(r.la,r.lb)*p*4.2+500;
+    K.later(function(){ if(Q.over||Q.r!==r) return; r.phase="measure"; Q.anim=false; Q.drag=true; Q.snapU=r.u; draw();
+      tell(r.st?["Oh no, a broken ruler! Put its first mark on the start line.","哎呀，尺子断了！把它的第一个刻度对准起跑线。"]:["They stopped! Drag the ruler so 0 is on the start line.","停下来啦！拖动尺子，让 0 对准起跑线。"]); askRope(); },long+400);
+  }
+  function aName(c,i){ var k=Q.r.an[c]; return i?Critters.cn(k):Critters.name(k); }
+  function cw(c,i){ return '<span style="color:'+(c==="red"?"#d63b35":"#2a78c8")+';font-weight:900">'+aName(c,i)+'</span>'; }
   function askRope(){
     var q=Q.r.qs[Q.qi], u=Q.r.u, c=chip2(u); Q.typing=ropeAns; pad(); Q.glow=q.t==="len"?[q.c]:[q.c,q.o]; draw();
-    if(q.t==="len") task(['How long is the '+cw(q.c,0)+' rope? ('+c[0]+') <span class="av" id="av">?</span>',cw(q.c,1)+'绳子有多长？（'+c[1]+'）<span class="av" id="av">?</span>'],['How long is the '+CN[q.c][0]+' rope?',CN[q.c][1]+'绳子有多长？']);
-    else task(['How much <b>longer</b> is the '+cw(q.c,0)+' rope than the '+cw(q.o,0)+' rope? ('+c[0]+') <span class="av" id="av">?</span>',cw(q.c,1)+'绳子比'+cw(q.o,1)+'绳子<b>长多少</b>？（'+c[1]+'）<span class="av" id="av">?</span>'],['How much longer is the '+CN[q.c][0]+' rope than the '+CN[q.o][0]+' rope?',CN[q.c][1]+'绳子比'+CN[q.o][1]+'绳子长多少？']);
+    if(q.t==="len") task(['How far did the '+cw(q.c,0)+' run? ('+c[0]+') <span class="av" id="av"></span>',cw(q.c,1)+'跑了多远？（'+c[1]+'）<span class="av" id="av"></span>'],['How far did the '+aName(q.c,0)+' run?',aName(q.c,1)+'跑了多远？']);
+    else task(['How much <b>farther</b> did the '+cw(q.c,0)+' run than the '+cw(q.o,0)+'? ('+c[0]+') <span class="av" id="av"></span>',cw(q.c,1)+'比'+cw(q.o,1)+'<b>多跑了多远</b>？（'+c[1]+'）<span class="av" id="av"></span>'],['How much farther did the '+aName(q.c,0)+' run than the '+aName(q.o,0)+'?',aName(q.c,1)+'比'+aName(q.o,1)+'多跑了多远？']);
   }
+  function raceGeo(){ var w=RP*2+10*G.IN, rx0=Math.round((W-w)/2), cw=K.fitted()?60:46, ry=Math.round(G.top+(H-G.top)*.64);
+    return {x0:rx0+RP,ry:ry,y1:Math.round(G.top+(H-G.top)*.24),y2:Math.round(G.top+(H-G.top)*.47),cw:cw}; }
   function drawRopes(){
     if(Q.mode==="story") return drawStory();
-    var r=Q.r, IN=G.IN, w=RP*2+10*IN, x=Math.round((W-w)/2), ry=Math.round(G.top+(H-G.top)*.62), h='', p=PX(r.u);
+    var r=Q.r, g=raceGeo(), h='', p=PX(r.u), run=r.phase!=="ready", meas=r.phase==="measure";
     h+=meter(Q.n,Q.qi,G.top-34);
-    h+=rulerHtml(r.u,0,x,ry);
-    [["red",r.red,.18],["blue",r.blue,.4]].forEach(function(z){ var y=Math.round(G.top+(H-G.top)*z[2]+10), x1=x+RP+z[1][0]*p, x2=x+RP+z[1][1]*p;
-      h+='<div class="mark" style="left:'+x1+'px;top:'+y+'px;height:'+(ry-y)+'px"></div><div class="mark" style="left:'+x2+'px;top:'+y+'px;height:'+(ry-y)+'px"></div>';
-      h+='<div class="rope '+z[0]+(Q.glow&&Q.glow.indexOf(z[0])>=0?" glow":"")+'" style="left:'+x1+'px;width:'+(x2-x1)+'px;top:'+(y-6)+'px"></div>'; });
+    h+='<div class="start" style="left:'+g.x0+'px;top:'+(g.y1-g.cw-8)+'px;height:'+(g.ry-g.y1+g.cw+8)+'px"></div><div class="startlab" style="left:'+g.x0+'px;top:'+(g.y1-g.cw-30)+'px">'+T("start","起跑线")+'</div>';
+    [["red",g.y1],["blue",g.y2]].forEach(function(z){ var c=z[0], y=z[1], d=c==="red"?r.la:r.lb, len=meas?d*p:0, x2=g.x0+d*p;
+      h+='<div class="track" style="left:'+(g.x0-6)+'px;width:'+(W-g.x0-4)+'px;top:'+(y-3)+'px"></div>';
+      h+='<div class="rope '+c+(Q.glow&&Q.glow.indexOf(c)>=0?" glow":"")+'" id="tr_'+c+'" style="left:'+g.x0+'px;width:'+len+'px;top:'+(y-6)+'px"></div>';
+      if(meas) h+='<div class="mark" style="left:'+x2+'px;top:'+y+'px;height:'+(g.ry-y)+'px"></div>';
+      h+='<div class="critter" id="cr_'+c+'" style="width:'+g.cw+'px;transition:none;left:'+((meas?x2:g.x0)-g.cw/2)+'px;top:'+(y-g.cw*.86)+'px"><b>'+Critters.svg(r.an[c])+'</b></div>'; });
+    if(meas){ Q.edge=g.x0; Q.ry=g.ry; if(Q.rx==null){ var w=RP*2+10*G.IN; Q.rx=Math.max(-w*.3,Math.min(W-w*.6,g.x0-RP+G.IN*(Math.random()<.5?-1:1)*(1.3+Math.random()*1.5))); }
+      h+=rulerHtml(r.u,r.st,Q.rx,g.ry); }
     return h;
   }
   function ropeAns(v){
     var r=Q.r, q=r.qs[Q.qi], u=r.u;
-    if(v===q.ans){ padOk(v); yay(); Q.typing=null; Q.qi++; Q.eq=q.t==="len"?CN[q.c][zh()?1:0]+" "+v+" "+ab(u):(q.c==="red"?r.la:r.lb)+" − "+(q.c==="red"?r.lb:r.la)+" = "+v;
+    if(v===q.ans){ padOk(v); yay(); Q.typing=null; Q.qi++; Q.eq=q.t==="len"?aName(q.c,zh()?1:0)+" "+v+" "+ab(u):(q.c==="red"?r.la:r.lb)+" − "+(q.c==="red"?r.lb:r.la)+" = "+v;
       Q.anim=true; return K.later(function(){ Q.anim=false; if(Q.qi>=r.qs.length) return good(["Great measuring!","量得真准！"]); askRope(); },1000); }
     miss(); bad(); padBad();
-    function lenWhy(c){ var s=r[c]; var E=CN[c][0].charAt(0).toUpperCase()+CN[c][0].slice(1); return s[0]?[E+" goes from "+s[0]+" to "+s[1]+": "+s[1]+" − "+s[0]+" = "+(s[1]-s[0]),CN[c][1]+"绳从 "+s[0]+" 到 "+s[1]+"："+s[1]+" − "+s[0]+" = "+(s[1]-s[0])]:[E+" starts at 0 and ends at "+s[1],CN[c][1]+"绳从 0 开始，到 "+s[1]+" 结束"]; }
+    function lenWhy(c){ var s=r[c], n=aName(c,0), E=n.charAt(0).toUpperCase()+n.slice(1);
+      return s[0]?["The "+n+" ran from "+s[0]+" to "+s[1]+": "+s[1]+" − "+s[0]+" = "+(s[1]-s[0]),aName(c,1)+"从 "+s[0]+" 跑到 "+s[1]+"："+s[1]+" − "+s[0]+" = "+(s[1]-s[0])]:["The "+n+" ran from 0 to "+s[1],aName(c,1)+"从 0 跑到 "+s[1]]; }
     var w;
     if(q.t==="len"){ var a=lenWhy(q.c); w=[a[0]+".",a[1]+"。"]; }
-    else { var x1=lenWhy(q.c), x2=lenWhy(q.o), A=q.c==="red"?r.la:r.lb, B=q.c==="red"?r.lb:r.la; w=["First find each length. "+x1[0]+". "+x2[0]+". Then "+A+" − "+B+" = "+q.ans+".","先找出每根有多长。"+x1[1]+"。"+x2[1]+"。再算 "+A+" − "+B+" = "+q.ans+"。"]; }
+    else { var x1=lenWhy(q.c), x2=lenWhy(q.o), A=q.c==="red"?r.la:r.lb, B=q.c==="red"?r.lb:r.la; w=["First find how far each ran. "+x1[0]+". "+x2[0]+". Then "+A+" − "+B+" = "+q.ans+".","先找出各跑了多远。"+x1[1]+"。"+x2[1]+"。再算 "+A+" − "+B+" = "+q.ans+"。"]; }
     tell(w); if(Q.wrong>=3) return lost(w,q.ans+" "+ab(u));
   }
   // story problems about length
@@ -366,7 +386,7 @@
     else if(f===1){ a=rint(12,50); b=rint(10,45); s={pic:"🎀🎀",t:['Sam has a ribbon <b>'+a+' '+UN[u][0]+'</b> long and another <b>'+b+' '+UN[u][0]+'</b> long. He ties them end to end. How long is it in all?','山姆有一条 <b>'+a+' '+UN[u][1]+'</b> 长的丝带，还有一条 <b>'+b+' '+UN[u][1]+'</b> 长的。他把两条连起来，一共多长？'],a:a,op:"+",b:b,ans:a+b}; }
     else { a=rint(30,95); b=rint(10,a-6); s={pic:"🐍🐍",t:['A green snake is <b>'+a+' '+UN[u][0]+'</b> long. A brown snake is <b>'+b+' '+UN[u][0]+'</b> long. How much longer is the green snake?','绿蛇长 <b>'+a+' '+UN[u][1]+'</b>，棕蛇长 <b>'+b+' '+UN[u][1]+'</b>。绿蛇比棕蛇长多少？'],a:a,op:"−",b:b,ans:a-b}; }
     s.u=u; Q.st=s; Q.typing=storyAns; Q.qi=Q.qi||0; pad(); draw();
-    task([s.t[0]+' <span class="av" id="av">?</span>',s.t[1]+' <span class="av" id="av">?</span>']);
+    task([s.t[0]+' <span class="av" id="av"></span>',s.t[1]+' <span class="av" id="av"></span>']);
     tell(["Read the story.","读一读故事。"]);
   }
   function drawStory(){ var s=Q.st, fs=Math.max(1.3,Math.min(2.2,H/320)); return meter(Q.n,Q.qi||0,G.top-34)+'<div class="story" style="left:'+(W/2)+'px;top:'+(G.top+(H-G.top)*.45)+'px;font-size:'+fs+'rem;text-align:center"><div class="pic" style="font-size:'+(fs*1.6)+'rem">'+s.pic+'</div><span class="uin" style="margin:4px">'+s.a+' '+ab(s.u)+'</span> <span class="uin" style="margin:4px">'+s.b+' '+ab(s.u)+'</span></div>'; }
