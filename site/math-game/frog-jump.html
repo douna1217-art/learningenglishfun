@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Frog Jump</title>
+<meta name="theme-color" content="#2f9e8f">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Frog Jump, Grade 2 Unit 4: a different number line game every round. Hop the frog by tens and ones to catch the fly at a sum or a difference, hop to the fly and say how far the frog jumped, read where the fly sits on a number line with only the tens marked, and race another frog by picking the right jump. Every round won builds the pond village.">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.badge{position:absolute;right:6px;top:6px;z-index:7;width:84px;height:64px;background:rgba(255,255,255,.88);border-radius:14px;padding:3px;box-shadow:0 3px 0 rgba(0,0,0,.1);pointer-events:none}
+.badge svg{width:100%;height:100%;display:block}
+.badge.grow{animation:cgrow .7s}@keyframes cgrow{40%{transform:scale(1.25)}}
+.brick{position:absolute;z-index:9;font-size:1.6rem;pointer-events:none;transition:left .8s ease-in,top .8s ease-in,transform .8s ease-in}
+.goldf{z-index:1;border-radius:22px;box-shadow:inset 0 0 0 6px #f5b301,inset 0 0 22px 8px rgba(255,216,74,.7);animation:gpulse 1.6s infinite alternate}
+@keyframes gpulse{to{box-shadow:inset 0 0 0 6px #ffd84a,inset 0 0 30px 12px rgba(255,216,74,.9)}}
+.goldtag{display:block;font:700 .95rem Fredoka,sans-serif;color:#a06a00;margin-bottom:2px}
+.eqbig{font-family:Fredoka,sans-serif;font-size:1.5rem;color:#2f9e5b}
+.stage .helper{max-width:52%}
+.meter{position:absolute;z-index:3;display:flex;gap:6px;transform:translateX(-50%)}.meter i{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 3px #fff;display:block}.meter i.on{background:#ffd84a;box-shadow:inset 0 0 0 3px #e0a800}
+/* the pond and the number line */
+.water{position:absolute;left:0;right:0;bottom:0;z-index:0;background:linear-gradient(180deg,#8fd3c7,#5fb8a8)}
+.nl{position:absolute;z-index:2;height:5px;margin-top:-2px;border-radius:3px;background:#24413a}
+.tk{position:absolute;z-index:2;width:2px;margin-left:-1px;background:#24413a}
+.tl{position:absolute;z-index:3;transform:translateX(-50%);font:700 1rem Fredoka,sans-serif;color:#17332c;white-space:nowrap}
+.tl.st{background:#fff;border-radius:8px;padding:0 5px;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.dotv{position:absolute;z-index:3;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#e8504a;box-shadow:0 0 0 3px #fff}
+.arcs{position:absolute;left:0;top:0;z-index:3;pointer-events:none;overflow:visible}
+.arcs text{font:700 13px Fredoka,sans-serif}
+.frog{position:absolute;z-index:5;line-height:0;transform:translateX(-50%);transition:left .3s ease-in-out}
+.frog svg{width:100%;height:auto;display:block;overflow:visible}
+.frog.jump svg{animation:fjump .3s ease-in-out}@keyframes fjump{50%{transform:translateY(-26px)}}
+.frog .mO{display:none}.frog.open .mO{display:inline}.frog.open .mC{display:none}
+.frog.rival svg{filter:hue-rotate(230deg) saturate(1.2)}
+.frog.shake{animation:fshake .4s}@keyframes fshake{25%{margin-left:-6px}75%{margin-left:6px}}
+.pos{position:absolute;z-index:6;transform:translateX(-50%);background:#fff;border-radius:10px;padding:0 8px;font:700 1.15rem Fredoka,sans-serif;color:#1f7a3f;box-shadow:0 3px 0 rgba(0,0,0,.15);white-space:nowrap;transition:left .3s ease-in-out}
+.fly{position:absolute;z-index:6;width:40px;line-height:0;transform:translate(-50%,-50%);transition:left .35s,top .35s,transform .35s}
+.fly svg{width:100%;height:auto}.fly .wg{animation:wing .12s infinite alternate;transform-origin:22px 12px}@keyframes wing{to{transform:scaleY(.6)}}
+.fly.eaten{transform:translate(-50%,-50%) scale(.1)}
+.flag{position:absolute;z-index:3;transform:translate(-50%,-100%);font-size:1.6rem;line-height:1}
+.lane{position:absolute;z-index:1;height:4px;margin-top:-2px;border-radius:2px;background:rgba(36,65,58,.35)}
+.btns .hp{font-family:Fredoka,sans-serif;font-size:1.35rem;padding:10px 0}
+.btns .hp.back{background:#ffe1cf}.btns .hp.go{background:#f5b301;color:#3b2a00;box-shadow:0 4px 0 #b88a00}
+.btns .pd{font-family:Fredoka,sans-serif;font-size:1.4rem;padding:7px 0}
+.btns .card{font-family:Fredoka,sans-serif;font-size:1.7rem;padding:12px 0;background:#e6f7ee;color:#1f7a3f}
+.av{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;min-width:1.9em;height:1.55em;padding:0 .2em;margin:2px .15em;border-radius:12px;background:#fff;border:3px solid #f5b301;box-shadow:0 3px 0 rgba(0,0,0,.12);color:#a06a00;font:700 1.45em/1 Fredoka,sans-serif}.av:empty{animation:avb 1.4s ease-in-out infinite}@keyframes avb{50%{border-color:#ffe08a;background:#fffbe8}}
+.av.no{background:#ffd6d0;color:#b0352c;border-color:#e8504a;animation:kshake .4s}
+.endbadge{width:170px;height:130px;margin:4px auto 0}.endbadge svg{width:100%;height:100%}
+.wrap .stage{height:max(380px,calc(100vh - 390px))}
+.wrap.fitted .tl{font-size:1.2rem}.wrap.fitted .pos{font-size:1.4rem}.wrap.fitted .fly{width:52px}
+</style>
+</head><body>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261226a"></script><script src="g1kit.js?v=20261203c"></script>
+<script>
+(function(){
+  "use strict";
+  // Frog Jump (Grade 2, Unit 4: adding and subtracting within 100 on a number line, reading a number line).
+  // 6 rounds a level, 5 won opens the next. A different game each round, never the same twice in a row; the games missed more often
+  // come up more often. No hints before an answer; after a wrong one the helper says why. 3 wrong in a round loses the round.
+  //   fly    the fly hides at 34 + 25: hop by tens and ones to it, then catch it. Fewest hops (29 as +30 −1) wins a gold coin.
+  //          Level 1 adds, from level 2 also takes away
+  //   gap    the fly sits at 72, the frog at 47: hop to the fly, then say how far the frog hopped (from level 2)
+  //   where  only the tens are marked: what number is the fly on? (from level 3; level 5 lines count by 2s or 5s)
+  //   race   race another frog to 90 or 100: pick the jump card that lands on the number asked. Level 1-2 tens only, 3-4 tens and
+  //          ones, 5 also a slip backwards. A wrong card lets the other frog get ahead
+  // Round 4 of a level is the golden round: more to do, double coins. Each round won builds this level's part of the pond village.
+  var $=function(id){ return document.getElementById(id); };
+  var Q=null, W=0, H=0, G={}, last="", curL=0;
+  var K=G1Kit({
+    id:"frog-jump", store:"frogJump.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["🐸 Frog Jump","🐸 青蛙跳"], name:"Frog Jump", nameZh:"青蛙跳", sub:["Number Lines","数轴上的加减法"], lang:true, read:"button",
+    score:["Games","局"], goal:6, need:5, pause:2600,
+    colors:{bg:"#eafaf6",line:"#c4ebe2",accent:"#2f9e8f",stage:"linear-gradient(180deg,#d9f4ff,#effbf8)"},
+    how:['<div>🪰 Hop by tens and ones to the number where the fly hides, then catch it. Fewer hops win a gold coin!</div><div>📏 Hop to the fly, then say how far the frog hopped.</div><div>🔍 Only the tens are marked: what number is the fly on?</div><div>🏁 Race the other frog: pick the jump card that lands on the number.</div><div>🦆 Every round you win builds the pond village!</div>',
+         '<div>🪰 用 +10 和 +1 跳到苍蝇藏的那个数，再抓住它。跳得越少，越能拿金币！</div><div>📏 先跳到苍蝇那里，再说说青蛙一共跳了多远。</div><div>🔍 数轴上只标了整十：苍蝇停在几？</div><div>🏁 和另一只青蛙赛跑：选对跳跃卡，正好跳到要求的数。</div><div>🦆 每赢一局，池塘小村就多建一点！</div>'],
+    welcome:["🐸 Welcome to Frog Jump!","🐸 欢迎来到青蛙跳！"], hello:["Let's hop on the number line!","一起在数轴上跳吧！"],
+    round:round, resize:function(){ if(Q&&!Q.over&&!Q.anim) draw(); }
+  });
+  var S=K.S; if(!S.weak) S.weak={};
+  function zh(){ return K.lang()==="zh"; }
+  function T(en,cn){ return zh()?cn:en; }
+  function pick(a){ return a[K.rnd(a.length)]; }
+  function rint(a,b){ return a+K.rnd(b-a+1); }
+  function clean(t){ return String(t).replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim(); }
+  function task(pr,spk){ if(Q&&Q.gold&&!Q.over) pr=['<span class="goldtag">⭐ Golden round · double coins!</span>'+pr[0],'<span class="goldtag">⭐ 金色挑战 · 金币翻倍！</span>'+pr[1]];
+    spk=spk||[pr[0].replace(/<span class="goldtag">.*?<\/span>/,""),pr[1].replace(/<span class="goldtag">.*?<\/span>/,"")]; K.task(pr,clean(spk[0]),clean(spk[1])); }
+  function tell(pr){ K.say(pr); }
+  function sp(t,i){ return i?t.replace(/−/g,"减").replace(/\+/g,"加").replace(/=/g,"等于"):t.replace(/−/g,"minus").replace(/\+/g,"plus").replace(/=/g,"equals"); }
+
+  // ---------- the frog's own sounds, made in the browser ----------
+  var actx=null;
+  function ac(){ if(!S.sound) return null; try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==="suspended") actx.resume(); return actx; }catch(e){ return null; } }
+  function sweep(type,f0,f1,len,vol,at){ var a=ac(); if(!a) return; var t=a.currentTime+(at||0), o=a.createOscillator(), g=a.createGain(); o.type=type; o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+len); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+.015); g.gain.exponentialRampToValueAtTime(.0001,t+len); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+len+.02); }
+  function boing(h){ var big=Math.abs(h)>=10; if(h>0){ sweep("sine",big?180:330,big?520:880,big?.16:.09,.22); sweep("sine",big?520:880,big?260:500,big?.14:.07,.16,big?.15:.08); } else { sweep("sine",big?520:880,big?160:300,big?.24:.13,.2); } }
+  function gulp(){ sweep("triangle",500,1700,.08,.15); sweep("sine",420,110,.18,.28,.1); }
+  function bad(){ K.tone([200,150],.14,"sawtooth"); }
+  function yay(){ K.tone([660,880,1100],.07); }
+
+  var FROG='<svg viewBox="0 0 100 84"><ellipse cx="18" cy="76" rx="16" ry="7" fill="#3f9e3d" stroke="#245f25" stroke-width="3"/><ellipse cx="82" cy="76" rx="16" ry="7" fill="#3f9e3d" stroke="#245f25" stroke-width="3"/>'+
+    '<ellipse cx="50" cy="56" rx="40" ry="25" fill="#5cc25a" stroke="#245f25" stroke-width="3"/><ellipse cx="50" cy="66" rx="24" ry="12" fill="#c9f0a8"/>'+
+    '<circle cx="29" cy="27" r="15" fill="#5cc25a" stroke="#245f25" stroke-width="3"/><circle cx="71" cy="27" r="15" fill="#5cc25a" stroke="#245f25" stroke-width="3"/>'+
+    '<circle cx="29" cy="26" r="9.5" fill="#fff"/><circle cx="71" cy="26" r="9.5" fill="#fff"/><circle cx="30" cy="27" r="5" fill="#1d2b22"/><circle cx="70" cy="27" r="5" fill="#1d2b22"/><circle cx="31.5" cy="25" r="1.6" fill="#fff"/><circle cx="71.5" cy="25" r="1.6" fill="#fff"/>'+
+    '<ellipse cx="20" cy="54" rx="6" ry="4" fill="#ff8fa3"/><ellipse cx="80" cy="54" rx="6" ry="4" fill="#ff8fa3"/>'+
+    '<path class="mC" d="M33 49Q50 61 67 49" fill="none" stroke="#245f25" stroke-width="3.2" stroke-linecap="round"/>'+
+    '<g class="mO"><ellipse cx="50" cy="51" rx="15" ry="11" fill="#7a1733" stroke="#245f25" stroke-width="3"/><ellipse cx="50" cy="56" rx="9" ry="4.5" fill="#ff5d86"/></g></svg>';
+  var FLY='<svg viewBox="0 0 44 36"><g class="wg"><ellipse cx="14" cy="9" rx="9" ry="7" fill="rgba(200,235,255,.85)" stroke="#6aa6c8" stroke-width="1.5"/><ellipse cx="30" cy="9" rx="9" ry="7" fill="rgba(200,235,255,.85)" stroke="#6aa6c8" stroke-width="1.5"/></g>'+
+    '<ellipse cx="22" cy="22" rx="11" ry="9" fill="#3b3f4a"/><path d="M14 21h16M15 26h14" stroke="#5c6270" stroke-width="2"/><circle cx="14" cy="18" r="5" fill="#d6394e"/><circle cx="30" cy="18" r="5" fill="#d6394e"/><circle cx="15" cy="17" r="1.6" fill="#fff"/><circle cx="31" cy="17" r="1.6" fill="#fff"/></svg>';
+
+  // ---------- the pond village: level p builds part p ----------
+  var VIL=["🪷","🪨","🐢","🦆","🌈"];
+  function vilSvg(prog){
+    var s='<svg viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="56" width="100" height="14" rx="4" fill="#8fd3c7"/>';
+    var pos=[[16,62],[50,62],[84,62],[33,36],[67,30]];
+    for(var p=1;p<=5;p++){ var o=prog[p]||0; if(o<=0) continue; var fs=10+16*o; s+='<text x="'+pos[p-1][0]+'" y="'+pos[p-1][1]+'" font-size="'+fs.toFixed(1)+'" text-anchor="middle">'+VIL[p-1]+'</text>'; }
+    return s+'</svg>';
+  }
+  function progress(){ var L=curL||K.L, o={}; for(var p=1;p<=5;p++) o[p]=p<Math.max(S.day,L)?1:0; if(curL&&curL<=5&&curL>=S.day&&K.D) o[curL]=Math.min(1,K.D.ok/5); return o; }
+  function drawBadge(grow){ var c=$("vilb"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="vilb"></div>'); c=$("vilb"); } c.innerHTML=vilSvg(progress()); if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
+
+  // ---------- a round ----------
+  var KINDS={1:["fly","race"],2:["fly","race","gap"]};
+  function round(){
+    var L=K.L, tut=K.D.tut&&K.D.n===1, games=KINDS[L]||["fly","gap","where","race"];
+    var bag=[]; games.forEach(function(g){ if(g===last) return; var w=1+Math.min(3,S.weak[g]||0); for(var i=0;i<w;i++) bag.push(g); });
+    var g=tut?"fly":pick(bag); if(window.__frogOnly) g=window.__frogOnly;
+    curL=L; last=g; Q={k:g,tries:0,wrong:0,gold:K.D.n===4&&!tut,L:L,tut:tut,done:0};
+    drawBadge(false);
+    if(g==="fly") startFly(); else if(g==="gap") startGap(); else if(g==="where") startWhere(); else startRace();
+    drawBadge(false);
+  }
+  function miss(){ Q.tries++; Q.wrong++; S.weak[Q.k]=(S.weak[Q.k]||0)+1; K.save(); }
+  function busyQ(){ return !Q||Q.anim||Q.over||K.busy; }
+  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.top=Math.max(76,H*.16); G.fw=Math.round(Math.max(38,Math.min(K.fitted()?74:62,W*.1))); }
+  function meter(n,done){ var h='<div class="meter" style="left:'+(W/2)+'px;top:'+(G.top-34)+'px">'; for(var i=0;i<n;i++) h+='<i class="'+(i<done?"on":"")+'"></i>'; return h+'</div>'; }
+  function draw(){
+    geom(); var h='<div class="bg" style="background:'+(Q.bg||"transparent")+'"></div>';
+    if(Q.gold) h+='<div class="bg goldf"></div>';
+    h+=Q.k==="race"?drawRace():drawLine();
+    $("scene").innerHTML=h;
+  }
+  function lost(pr,eq){ Q.over=true; K.hideAll(); tell(pr); task(['<span class="eqbig">'+eq+'</span>','<span class="eqbig">'+eq+'</span>']); K.done(false); }
+  // how to get from a to a ± b: the tens first, then the ones
+  function hopWhy(a,op,b){ var t=Math.floor(b/10)*10, o=b%10, s=op==="+"?1:-1, m=a+s*t, e=m+s*o;
+    if(!t) return [a+" "+op+" "+o+" = "+e+".",a+" "+op+" "+o+" = "+e+"。"];
+    if(!o) return [a+" "+op+" "+t+" = "+e+".",a+" "+op+" "+t+" = "+e+"。"];
+    return ["First the tens: "+a+" "+op+" "+t+" = "+m+". Then the ones: "+m+" "+op+" "+o+" = "+e+".","先跳十："+a+" "+op+" "+t+" = "+m+"。再跳一："+m+" "+op+" "+o+" = "+e+"。"]; }
+  function opt(d){ d=Math.abs(d); var t=Math.floor(d/10), o=d%10; return Math.min(t+o, o?t+1+(10-o):t); }
+
+  // ---------- the number line ----------
+  function lineY(){ return Math.round(G.top+(H-G.top)*(Q&&Q.k==='race'?.7:.6)); }
+  function X(v){ return G.M+(v-G.lo)*G.ux; }
+  function setLine(lo,hi){ G.lo=lo; G.hi=hi; G.M=Math.max(26,Math.min(48,W*.05)); G.ux=(W-2*G.M)/(hi-lo); }
+  function lineHtml(y,opts){
+    opts=opts||{}; var h='<div class="nl" style="left:'+(X(G.lo)-6)+'px;width:'+(X(G.hi)-X(G.lo)+12)+'px;top:'+y+'px"></div>', step=opts.step||1;
+    for(var v=G.lo;v<=G.hi;v+=step){ var big=v%10===0, mid=v%5===0, ht=big?22:mid?15:10;
+      if(!big&&!opts.ticksAll&&G.ux*step<3) continue;
+      h+='<div class="tk" style="left:'+X(v)+'px;top:'+(y-ht/2)+'px;height:'+ht+'px"></div>';
+      var lab=opts.labEvery?v%opts.labEvery===0:big;
+      if(lab&&!opts.labEvery&&(opts.extra||[]).some(function(e){ return e!==v&&Math.abs(X(e)-X(v))<28; })) lab=false;
+      if(lab) h+='<div class="tl" style="left:'+X(v)+'px;top:'+(y+15)+'px">'+v+'</div>'; }
+    (opts.extra||[]).forEach(function(v){ if(v%10!==0||opts.labEvery) h+='<div class="tl st" style="left:'+X(v)+'px;top:'+(y+15)+'px">'+v+'</div>'; });
+    return h;
+  }
+  function arcPath(a,b,y){ var x1=X(a), x2=X(b), dx=Math.abs(x2-x1), hgt=Math.min(70,10+dx*.35), xm=(x1+x2)/2, fwd=b>a, col=fwd?"#2f9e5b":"#e07a2f", d=b-a;
+    var s='<path d="M'+x1+' '+(y-4)+' Q'+xm+' '+(y-4-hgt*2)+' '+x2+' '+(y-4)+'" fill="none" stroke="'+col+'" stroke-width="3" stroke-linecap="round"/>';
+    if(Math.abs(d)>=10||dx>=22) s+='<text x="'+xm+'" y="'+(y-hgt-10)+'" text-anchor="middle" fill="'+col+'">'+(d>0?"+":"−")+Math.abs(d)+'</text>';
+    return s; }
+  function frogHtml(v,y,id,cls){ return '<div class="frog'+(cls||"")+'" id="'+id+'" style="left:'+X(v)+'px;top:'+(y-G.fw*.84-2)+'px;width:'+G.fw+'px">'+FROG+'</div>'; }
+  function drawLine(){
+    var y=lineY(), h='<div class="water" style="top:'+(y+48)+'px"></div>';
+    h+=meter(Q.n,Q.done);
+    if(Q.k==="where"){ var w=Q.w; setLine(w.lo,w.hi); h+=lineHtml(y,{step:w.step,labEvery:w.lab,ticksAll:true});
+      h+='<div class="dotv" style="left:'+X(w.v)+'px;top:'+y+'px"></div><div class="fly" style="left:'+X(w.v)+'px;top:'+(y-34)+'px">'+FLY+'</div>';
+      return h; }
+    var p=Q.p; setLine(p.lo,p.hi);
+    h+=lineHtml(y,{extra:[p.a]});
+    var arcs=''; for(var i=0;i<Q.path.length;i++) arcs+=arcPath(Q.path[i][0],Q.path[i][1],y);
+    h+='<svg class="arcs" id="arcs" width="'+W+'" height="'+H+'">'+arcs+'</svg>';
+    if(Q.k==="gap"||Q.caught) h+='<div class="fly" id="fly" style="left:'+X(p.fly)+'px;top:'+(y-G.fw*1.2-30)+'px">'+FLY+'</div>';
+    h+=frogHtml(Q.pos,y,"frog","");
+    h+='<div class="pos" id="pos" style="left:'+X(Q.pos)+'px;top:'+(y-G.fw*.84-34)+'px">'+Q.pos+'</div>';
+    return h;
+  }
+
+  // ---------- hopping (fly and gap) ----------
+  function hopBtns(withCatch,back){
+    var b='';
+    if(back) b+='<button type="button" class="hp back" data-h="-10">−10</button><button type="button" class="hp back" data-h="-1">−1</button>';
+    b+='<button type="button" class="hp" data-h="1">+1</button><button type="button" class="hp" data-h="10">+10</button>';
+    if(withCatch) b+='<button type="button" class="hp go" data-h="c">🐸 '+T("Catch!","抓！")+'</button>';
+    K.btns(b,(back?4:2)+(withCatch?1:0)); draw();
+  }
+  function hop(d){
+    if(busyQ()||!Q.p||Q.typing||Q.caught||Q.arrived) return;
+    var p=Q.p, to=Q.pos+d;
+    if(to<p.lo||to>p.hi){ var f=$("frog"); if(f){ f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); } K.tone([180],.08,"square"); return; }
+    var from=Q.pos; Q.pos=to; Q.hops++; Q.path.push([from,to]); boing(d); Q.anim=true;
+    var y=lineY(), f2=$("frog"), ps=$("pos"), sv=$("arcs");
+    if(f2){ f2.classList.remove("jump"); void f2.offsetWidth; f2.classList.add("jump"); f2.style.left=X(to)+"px"; }
+    if(ps){ ps.style.left=X(to)+"px"; ps.textContent=to; }
+    if(sv) sv.insertAdjacentHTML("beforeend",arcPath(from,to,y));
+    K.later(function(){ Q.anim=false; if(Q.k==="gap"&&Q.pos===Q.p.fly) arrived(); else if(Q.tut) tutTell(); },300);
+  }
+
+  // ---------- fly: catch the fly at a ± b ----------
+  function startFly(){ Q.n=Q.gold?3:2; Q.bg="transparent"; newFly(); }
+  function flyProb(L){
+    var sub=L>=2&&Math.random()<.5, a, b, ans;
+    if(!sub){ do{ a=rint(10,L>=3?65:55); b=L>=4&&Math.random()<.4?rint(1,4)*10+pick([8,9]):rint(11,L>=3?45:32); ans=a+b; }while(ans>99||b%10===0); }
+    else { do{ a=rint(35,98); b=L>=4&&Math.random()<.4?rint(1,4)*10+pick([8,9]):rint(11,L>=3?45:32); ans=a-b; }while(ans<1||b%10===0); }
+    return {a:a,op:sub?"−":"+",b:b,ans:ans};
+  }
+  function newFly(){
+    var p=Q.tut&&!Q.done?{a:20,op:"+",b:12,ans:32}:flyProb(Q.L);
+    p.fly=p.ans; p.lo=Math.max(0,Math.floor((Math.min(p.a,p.ans-(Q.L>=2?9:0))-1)/10)*10); p.hi=Math.min(100,Math.ceil((Math.max(p.a,p.ans+(Q.L>=2?9:0))+1)/10)*10);
+    Q.p=p; Q.pos=p.a; Q.path=[]; Q.hops=0; Q.caught=false; Q.flyWrong=0; Q.anim=false; Q.typing=null;
+    hopBtns(true,Q.L>=2);
+    var e=p.a+" "+p.op+" "+p.b;
+    task(['The fly is hiding at <b>'+e+'</b>. Hop there and catch it!','苍蝇藏在 <b>'+e+'</b>。跳过去抓住它！'],['The fly is hiding at '+sp(e,0)+'. Hop there and catch it!','苍蝇藏在 '+sp(e,1)+'。跳过去抓住它！']);
+    if(Q.tut&&!Q.done) tutTell(); else tell(Q.done?["Another fly!","又来一只苍蝇！"]:["Hop by tens and ones!","用十和一来跳！"]);
+  }
+  function tutTell(){ if(!Q||!Q.tut||Q.done||Q.k!=="fly") return; var left=Q.p.ans-Q.pos;
+    tell(left>=10?["Tap +10 for a big hop!","点 +10，跳一大步！"]:left>0?["Now tap +1 for small hops.","现在点 +1，跳一小步。"]:left===0?["You are there! Tap 🐸 Catch!","到了！点 🐸 抓！"]:["Too far! Tap −1 to come back.","跳过了！点 −1 跳回来。"]); }
+  function catchFly(){
+    if(busyQ()||Q.k!=="fly"||Q.caught) return; var p=Q.p;
+    if(Q.pos===p.ans){ Q.caught=true; Q.anim=true; draw(); var f=$("frog"), fl=$("fly"), y=lineY();
+      if(f) f.classList.add("open"); gulp(); yay();
+      K.later(function(){ if(fl){ fl.style.left=X(Q.pos)+"px"; fl.style.top=(y-G.fw*.5)+"px"; fl.classList.add("eaten"); } },250);
+      var few=Q.hops<=(Q.L>=2?opt(p.b):Math.floor(p.b/10)+p.b%10)&&!Q.flyWrong;
+      tell(few?["Fewest hops! ⭐ A gold coin!","跳得最少！⭐ 奖一个金币！"]:pick([["Got it!","抓到啦！"],["Yum!","真好吃！"]]));
+      if(few){ S.coins++; K.D.coins++; K.save(); K.hud(); K.later(function(){ K.float("⭐ +1 🪙"); },300); }
+      Q.done++; Q.eq=p.a+" "+p.op+" "+p.b+" = "+p.ans;
+      return K.later(function(){ Q.anim=false; if(Q.done>=Q.n) return good(["The frog is full!","青蛙吃饱啦！"]); newFly(); },1500); }
+    miss(); bad(); Q.flyWrong++; var f3=$("frog"); if(f3){ f3.classList.remove("shake"); void f3.offsetWidth; f3.classList.add("shake"); }
+    var w=hopWhy(p.a,p.op,p.b); w=["No fly at "+Q.pos+". "+w[0],Q.pos+" 这里没有苍蝇。"+w[1]];
+    tell(w); if(Q.wrong>=3) return lost(w,p.a+" "+p.op+" "+p.b+" = "+p.ans);
+  }
+
+  // ---------- gap: how far did the frog hop? ----------
+  function startGap(){ Q.n=Q.gold?3:2; Q.bg="transparent"; newGap(); }
+  function newGap(){
+    var L=Q.L, a, d; do{ a=rint(10,70); d=rint(12,L>=4?48:32); }while(a+d>99||d%10===0);
+    var p={a:a,op:"+",b:d,ans:d,fly:a+d}; p.lo=Math.max(0,Math.floor((a-1)/10)*10); p.hi=Math.min(100,Math.ceil((a+d+9)/10)*10);
+    Q.p=p; Q.pos=a; Q.path=[]; Q.hops=0; Q.arrived=false; Q.anim=false; Q.typing=null;
+    hopBtns(false,true);
+    task(['The fly is at <b>'+p.fly+'</b>. Hop to it!','苍蝇在 <b>'+p.fly+'</b>。跳过去！']);
+    tell(Q.done?["One more!","再来一个！"]:["Watch the jumps you make.","记住你跳了哪几下。"]);
+  }
+  function arrived(){ var p=Q.p; Q.arrived=true; K.tone([523,784],.07);
+    Q.typing=gapAns; pad(); draw();
+    task(['How far did the frog hop? <b>'+p.a+' + </b><span class="av" id="av"></span><b> = '+p.fly+'</b>','青蛙一共跳了多远？<b>'+p.a+' + </b><span class="av" id="av"></span><b> = '+p.fly+'</b>'],['How far did the frog hop? '+p.a+' plus what equals '+p.fly+'?','青蛙一共跳了多远？'+p.a+' 加几等于 '+p.fly+'？']);
+    tell(["You got there! Add up your jumps.","到啦！把跳的每一下加起来。"]); }
+  function gapAns(v){ var p=Q.p;
+    if(v===p.ans){ padOk(v); yay(); Q.typing=null; Q.done++; Q.eq=p.a+" + "+p.ans+" = "+p.fly; Q.anim=true;
+      return K.later(function(){ Q.anim=false; if(Q.done>=Q.n) return good(["You found how far!","算出跳了多远！"]); newGap(); },1100); }
+    miss(); bad(); padBad(); var t=Math.floor(p.ans/10)*10, o=p.ans%10;
+    var hs=Q.path.map(function(x){ return x[1]-x[0]; }), sum=hs.map(function(d,i){ return (i?(d>0?" + ":" − "):"")+Math.abs(d); }).join(""), w;
+    if(hs.length>1&&hs.length<=12) w=["Add up your hops: "+sum+" = "+p.ans+".","把你跳的加起来："+sum+" = "+p.ans+"。"];
+    else w=["From "+p.a+" to "+(p.a+t)+" is "+t+", from "+(p.a+t)+" to "+p.fly+" is "+o+": "+t+" + "+o+" = "+p.ans+".","从 "+p.a+" 到 "+(p.a+t)+" 是 "+t+"，从 "+(p.a+t)+" 到 "+p.fly+" 是 "+o+"："+t+" + "+o+" = "+p.ans+"。"];
+    tell(w); if(Q.wrong>=3) return lost(w,p.a+" + "+p.ans+" = "+p.fly);
+  }
+
+  // ---------- where: only the tens are marked ----------
+  function startWhere(){ Q.n=Q.gold?4:3; Q.bg="transparent"; newWhere(); }
+  function newWhere(){
+    var L=Q.L, w, step=L>=5?pick([1,2,5]):1;
+    if(step===1){ var lo=rint(0,7)*10, v; do{ v=lo+rint(1,19); }while(v%10===0||v===Q.lastV); w={lo:lo,hi:lo+20,step:1,lab:10,v:v}; }
+    else if(step===2){ var lo2=rint(0,7)*10, v2; do{ v2=lo2+2*rint(1,9); }while(v2%10===0||v2===Q.lastV); w={lo:lo2,hi:lo2+20,step:2,lab:10,v:v2}; }
+    else { var v5; do{ v5=5*rint(1,19); }while(v5%20===0||v5===Q.lastV); w={lo:0,hi:100,step:5,lab:20,v:v5}; }
+    Q.lastV=w.v; Q.w=w; Q.typing=whereAns; Q.anim=false; pad(); draw();
+    var by=w.step===1?"":w.step===2?T(" (it counts by 2s)","（每格是 2）"):T(" (it counts by 5s)","（每格是 5）");
+    task(['What number is the fly on?'+by+' <span class="av" id="av"></span>','苍蝇停在几？'+by+'<span class="av" id="av"></span>'],['What number is the fly on?','苍蝇停在几？']);
+    tell(Q.done?["Where now?","这次在哪？"]:["Look at the marked numbers.","看看标出来的数。"]);
+  }
+  function whereAns(v){ var w=Q.w;
+    if(v===w.v){ padOk(v); yay(); Q.typing=null; Q.done++; Q.eq="🪰 "+w.v; Q.anim=true;
+      return K.later(function(){ Q.anim=false; if(Q.done>=Q.n) return good(["Great number line reading!","数轴读得真准！"]); newWhere(); },1000); }
+    miss(); bad(); padBad();
+    var base=Math.floor(w.v/w.lab)*w.lab, up=base+w.lab, list=[], i, fromUp=up-w.v<w.v-base;
+    if(fromUp){ for(i=up-w.step;i>=w.v;i-=w.step) list.push(i); } else { for(i=base+w.step;i<=w.v;i+=w.step) list.push(i); }
+    var wy=fromUp?["Count back from "+up+": "+list.join(", ")+".","从 "+up+" 往回数："+list.join("、")+"。"]:["Count on from "+base+": "+list.join(", ")+".","从 "+base+" 往后数："+list.join("、")+"。"];
+    tell(wy); if(Q.wrong>=3) return lost(wy,"🪰 "+w.v);
+  }
+
+  // ---------- race: pick the jump card ----------
+  function startRace(){ Q.bg="transparent"; newRace(); }
+  function raceSteps(L,n){
+    var st;
+    if(L<=2) st=function(){ return 10*rint(1,3); };
+    else st=function(){ return 10*rint(0,2)+rint(1,9); };
+    var steps=[]; for(var i=0;i<n;i++) steps.push(st());
+    if(L>=5){ var j=rint(1,n-2); steps[j]=-(10*rint(0,1)+rint(2,9)); }
+    return steps;
+  }
+  function newRace(){
+    var L=Q.L, n=Q.gold?5:4, goal, steps, sum, s, tries=0;
+    do{ goal=pick([90,100]); steps=raceSteps(L,n); sum=steps.reduce(function(x,y){ return x+y; },0); s=goal-sum; tries++;
+      var ok=s>=1&&s<=45, pp=s; steps.forEach(function(d){ pp+=d; if(pp<1||pp>goal) ok=false; }); }while(!ok&&tries<200);
+    var r={goal:goal,steps:steps,start:s,pos:s,i:0,rival:Math.max(0,s-rint(2,6))}; r.rv0=r.rival; Q.r=r; Q.n=n; Q.anim=false; Q.typing=null;
+    draw(); askRace();
+    tell(["Race to "+goal+"! Pick the right jump each time.","比赛跑到 "+goal+"！每次选对跳跃卡。"]);
+  }
+  function askRace(){
+    var r=Q.r, d=r.steps[r.i], to=r.pos+d, opts=[d], cand=d>0?[d+10,d-10,d+1,d-1,d>10&&d%10?(d%10)*10+Math.floor(d/10):d+20,d+2]:[d-10,d+10,d-1,d+1];
+    K.shuffle(cand).forEach(function(c){ if(opts.length<3&&c!==0&&opts.indexOf(c)<0&&(c>0)===(d>0)) opts.push(c); });
+    while(opts.length<3){ var c2=d+(opts.length*20); if(opts.indexOf(c2)<0&&c2!==0) opts.push(c2); }
+    r.opts=K.shuffle(opts); r.to=to; Q.choose=chooseRace;
+    K.btns(r.opts.map(function(v,i){ return '<button type="button" class="card" data-o="'+i+'">'+(v>0?"+":"−")+Math.abs(v)+'</button>'; }).join(""),3);
+    draw();
+    if(d<0) task(['Oops, a slippery rock! Slide back from <b>'+r.pos+'</b> to <b>'+to+'</b>. Which card?','哎呀，石头太滑！从 <b>'+r.pos+'</b> 滑回到 <b>'+to+'</b>。选哪张卡？']);
+    else task(['Jump from <b>'+r.pos+'</b> to <b>'+to+'</b> in one jump. Which card?','从 <b>'+r.pos+'</b> 一下跳到 <b>'+to+'</b>。选哪张卡？']);
+  }
+  function raceGeo(){ var y2=lineY(), y1=Math.round(G.top+(H-G.top)*.36); return {y1:y1,y2:y2}; }
+  function drawRace(){
+    var r=Q.r, g=raceGeo(), h='<div class="water" style="top:'+(g.y2+48)+'px"></div>';
+    setLine(Math.floor(Math.min(r.start,r.rv0)/10)*10,r.goal);
+    h+=meter(Q.n,r.i);
+    h+='<div class="lane" style="left:'+X(G.lo)+'px;width:'+(X(G.hi)-X(G.lo))+'px;top:'+g.y1+'px"></div>';
+    h+='<div class="flag" style="left:'+X(r.goal)+'px;top:'+(g.y1+2)+'px">🏁</div><div class="flag" style="left:'+X(r.goal)+'px;top:'+(g.y2+2)+'px">🏁</div>';
+    h+=lineHtml(g.y2,{extra:[r.start]});
+    h+=frogHtml(r.rival,g.y1,"rival"," rival");
+    h+=frogHtml(r.pos,g.y2,"frog","");
+    h+='<div class="pos" id="pos" style="left:'+X(r.pos)+'px;top:'+(g.y2-G.fw*.84-34)+'px">'+r.pos+'</div>';
+    return h;
+  }
+  function moveFrog(id,v,y){ var f=$(id); if(!f) return; f.classList.remove("jump"); void f.offsetWidth; f.classList.add("jump"); f.style.left=X(v)+"px"; }
+  function chooseRace(i,btn){
+    if(busyQ()) return; var r=Q.r, v=r.opts[i], d=r.steps[r.i], g=raceGeo();
+    if(v===d){ yay(); boing(d); r.pos=r.to; r.i++; moveFrog("frog",r.pos,g.y2); var ps=$("pos"); if(ps){ ps.style.left=X(r.pos)+"px"; ps.textContent=r.pos; }
+      r.rival=Math.min(r.goal-4,r.rival+rint(6,10)); K.later(function(){ moveFrog("rival",r.rival,g.y1); },350);
+      Q.anim=true; Q.choose=null;
+      return K.later(function(){ Q.anim=false; if(r.i>=r.steps.length){ Q.eq=r.start+" → "+r.goal+" 🏁"; return good(["You won the race!","你赢了比赛！"]); } askRace(); },1000); }
+    miss(); bad(); K.bad(btn);
+    r.rival=Math.min(r.goal-1,r.rival+Math.ceil((r.goal-r.rv0)*.22)); moveFrog("rival",r.rival,g.y1); boing(10);
+    var t1=Math.floor(r.pos/10), t2=Math.floor(r.to/10), a=Math.abs(d), w;
+    if(d>0) w=a%10===0?["From "+r.pos+" to "+r.to+" the tens go from "+t1+" to "+t2+": that is "+(t2-t1)+" tens, +"+a+".","从 "+r.pos+" 到 "+r.to+"，十位从 "+t1+" 变成 "+t2+"，多了 "+(t2-t1)+" 个十，所以是 +"+a+"。"]:
+      ["From "+r.pos+" to "+r.to+": "+r.to+" − "+r.pos+" = "+a+", so +"+a+".","从 "+r.pos+" 到 "+r.to+"："+r.to+" − "+r.pos+" = "+a+"，所以是 +"+a+"。"];
+    else w=["Going back from "+r.pos+" to "+r.to+": "+r.pos+" − "+r.to+" = "+a+", so −"+a+".","从 "+r.pos+" 往回到 "+r.to+"："+r.pos+" − "+r.to+" = "+a+"，所以是 −"+a+"。"];
+    tell(w); if(Q.wrong>=3) return lost(w,r.pos+" → "+r.to+" : "+(d>0?"+":"−")+a);
+  }
+
+  // ---------- the number pad ----------
+  function pad(){ var h=""; for(var d=1;d<=9;d++) h+='<button type="button" class="pd" data-d="'+d+'">'+d+'</button>'; h+='<button type="button" class="pd" data-d="0">0</button><button type="button" class="pd" data-d="x">⌫</button><button type="button" class="pd main" data-d="ok">✓</button>'; K.btns(h,6); Q.val=""; }
+  function setVal(v){ Q.val=v; var e=$("av"); if(e){ e.textContent=v||""; e.className="av"; } }
+  function key(d){
+    if(busyQ()||!Q.typing) return;
+    if(d==="ok"){ if(Q.val!=="") Q.typing(+Q.val); return; }
+    K.tone([600],.04); if(d==="x") setVal(Q.val.slice(0,-1)); else if(Q.val.length<3) setVal(Q.val==="0"?d:Q.val+d);
+  }
+  function padBad(){ var e=$("av"); if(e){ e.classList.remove("no"); void e.offsetWidth; e.classList.add("no"); } Q.val=""; K.later(function(){ var e2=$("av"); if(e2&&Q.val===""){ e2.textContent=""; e2.className="av"; } },500); }
+  function padOk(v){ var e=$("av"); if(e){ e.textContent=v; e.style.background="#bff0cf"; e.style.color="#1f7a3f"; e.style.borderColor="#2f9e5b"; } }
+  $("btns").addEventListener("click",function(e){ var b=e.target.closest?e.target.closest("button"):null; if(!b||!Q) return;
+    if(b.hasAttribute("data-d")) return key(b.getAttribute("data-d"));
+    if(b.hasAttribute("data-h")){ var hv=b.getAttribute("data-h"); return hv==="c"?catchFly():hop(+hv); }
+    if(b.hasAttribute("data-o")&&Q.choose&&!busyQ()) return Q.choose(+b.getAttribute("data-o"),b);
+  });
+  document.addEventListener("keydown",function(e){ if(!Q||$("over")||K.busy) return;
+    if(Q.typing){ if(/^[0-9]$/.test(e.key)) key(e.key); if(e.key==="Backspace"){ key("x"); e.preventDefault(); } if(e.key==="Enter"){ key("ok"); e.preventDefault(); } return; }
+    if(Q.choose&&/^[1-3]$/.test(e.key)){ var b=document.querySelector('#btns [data-o="'+(+e.key-1)+'"]'); if(b) Q.choose(+e.key-1,b); return; }
+    if(Q.k==="fly"||Q.k==="gap"){ var m={"ArrowUp":10,"ArrowRight":1,"ArrowLeft":-1,"ArrowDown":-10}[e.key];
+      if(m){ if(m>0||Q.L>=2||Q.k==="gap") hop(m); e.preventDefault(); }
+      if((e.key==="Enter"||e.key===" ")&&Q.k==="fly"){ catchFly(); e.preventDefault(); } }
+  });
+
+  // ---------- the round is won ----------
+  function good(pr){
+    Q.over=true; K.hideAll(); var eq=Q.eq||"✓";
+    task(['<span class="eqbig">'+eq+'</span><span class="cn">'+pr[0]+'</span>','<span class="eqbig">'+eq+'</span><span class="cn">'+pr[1]+'</span>']);
+    if(!Q.tries&&S.weak[Q.k]) S.weak[Q.k]--;
+    var extra=Q.gold?(Q.tries?1:3):0;
+    K.done(true,Q.tries);
+    if(extra){ S.coins+=extra; K.D.coins+=extra; K.save(); K.hud(); K.later(function(){ K.float("⭐ +"+extra+" 🪙"); },500); }
+    var c=$("vilb"); if(c){ var b=document.createElement("div"); b.className="brick"; b.textContent="🪷"; b.style.left=(W/2)+"px"; b.style.top=(H/2)+"px"; $("stage").appendChild(b);
+      K.later(function(){ b.style.left=(W-56)+"px"; b.style.top="22px"; b.style.transform="scale(.5)"; },60);
+      K.later(function(){ b.remove(); drawBadge(true); K.tone([392,523,659],.06); },900); }
+  }
+  var mo=new MutationObserver(function(){ var o=$("over"); if(!o||o.querySelector(".endbadge")) return; var h2=o.querySelector("h2"); if(!h2) return;
+    h2.insertAdjacentHTML("afterend",'<div class="endbadge" style="background:#eafaf6;border-radius:18px;padding:6px">'+vilSvg(progress())+'</div>'); });
+  mo.observe($("wrap"),{childList:true});
+  window.__frog={q:function(){ return Q; },K:K,g:function(){ return G; },flyProb:flyProb,raceSteps:raceSteps,opt:opt,hopWhy:hopWhy};
+  K.start(); drawBadge(false);
+})();
+</script>
+</body></html>
