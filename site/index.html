@@ -1100,14 +1100,16 @@ var SHELF_GAMES={'Math|Grade 2':[
  {id:'number-farm',e:'🚜',file:'math-game/number-farm.html',name:'Multiply & Divide Big Numbers Practice',title:'Multiply & Divide Big Numbers Practice',sub:'Fence the field, pack the eggs, throw the hay bale and send the school buses: build the farm! 多位数乘法、除法和余数：数字农场',
   art:'<div style="font-size:64px;line-height:1">🚜</div><div style="font-size:30px;letter-spacing:4px">🌽🥚🌾🚌</div>',q:'34 × 26 = 884',bg:'linear-gradient(180deg,#eaf7d9,#3f9b4b)'},
  {id:'angle-harbor',e:'⛵',file:'math-game/angle-harbor.html',name:'Angles & Measuring Angles Practice',title:'Angles & Measuring Angles Practice',sub:'The lighthouse protractor, fish mouths, the angle fan and steering the boat: build the harbor! 量角、角的分类、角的加减和转角：角度港湾',
-  art:'<div style="font-size:64px;line-height:1">⛵</div><div style="font-size:30px;letter-spacing:4px">🔦🐟🪭🧭</div>',q:'90° + 45° = 135°',bg:'linear-gradient(180deg,#cdeafc,#2b8fd6)'}
+  art:'<div style="font-size:64px;line-height:1">⛵</div><div style="font-size:30px;letter-spacing:4px">🔦🐟🪭🧭</div>',q:'90° + 45° = 135°',bg:'linear-gradient(180deg,#cdeafc,#2b8fd6)'},
+ {id:'kite-festival',e:'🪁',file:'math-game/kite-festival.html',name:'Lines, Shapes & Symmetry Practice',title:'Lines, Shapes & Symmetry Practice',sub:'Lay parallel tracks, pitch triangle tents, paint symmetric kites and send shapes through their gates: build the kite festival! 平行与垂直、三角形、四边形和轴对称：风筝节',
+  art:'<div style="font-size:64px;line-height:1">🪁</div><div style="font-size:30px;letter-spacing:4px">🛤️⛺🔷🚪</div>',q:'⟂ 90°',bg:'linear-gradient(180deg,#d6efff,#3f9b4b)'}
 ]};
 // the unit of the year each game practises ('R' the review); on a shelf whose games have one, they are in unit order with the review last
 var GAME_UNIT={'critter-catch':1,'hungry-monsters':2,'shape-ninja':3,'bunny-run':4,'number-arcade':5,'block-town':6,'toy-lab':7,'obstacle-course':'R',
  'duck-pond':1,'story':2,'ten-frame':3,'eggs':4,'beads':5,'rescue':6,'shapes1':7,'island':'R',
  'ten-pop':1,'data':1,'add-subtract':2,'length':3,'number-line':4,'place-value':[5,7],'shop-day':6,'clock':6,'shapes2':6,'equal-groups':8,
  'times-tables':1,'graphs':1,'pets':2,'numbers':3,'division':4,'fractions':5,'cookies':6,'measure':6,'shapes':7,
- 'factors':1,'fraction-bakery':2,'fraction-station':3,'number-tower':4,'math-park':5,'number-farm':6,'angle-harbor':7};
+ 'factors':1,'fraction-bakery':2,'fraction-station':3,'number-tower':4,'math-park':5,'number-farm':6,'angle-harbor':7,'kite-festival':8};
 // (a game over two units, such as Block City's place value then adding within 1000, is listed with both and placed at the first)
 function unitKey(x){var u=GAME_UNIT[x.id];return u==='R'?99:(u&&u.length?u[0]:(u||50));}
 function shelfGames(sj,g){var a=(SHELF_GAMES[sj+'|'+g]||[]).map(function(x,i){return [x,i];});

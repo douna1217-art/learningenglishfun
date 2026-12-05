@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kite Festival</title>
+<meta name="theme-color" content="#3f9b4b">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Kite Festival: a different game each round. Turn the new railway track so it is parallel or perpendicular to the old one, drag the tent's top corner to pitch a right, acute, obtuse, isosceles or scalene triangle, paint the other half of the kite across the line of symmetry (or count the lines of symmetry), and send each quadrilateral through every gate it fits: parallelogram, rectangle, rhombus, square, trapezoid. Each round won builds the festival. Grade 4 lines, triangles, quadrilaterals and symmetry. 风筝节：平行与垂直、三角形分类、轴对称、四边形分类。">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.badge{position:absolute;right:6px;top:6px;z-index:7;width:84px;height:64px;background:rgba(255,255,255,.85);border-radius:14px;padding:3px;box-shadow:0 3px 0 rgba(0,0,0,.1);pointer-events:none}
+.badge svg{width:100%;height:100%;display:block}
+.badge.grow{animation:cgrow .7s}@keyframes cgrow{40%{transform:scale(1.25)}}
+.brick{position:absolute;z-index:9;font-size:1.6rem;pointer-events:none;transition:left .8s ease-in,top .8s ease-in,transform .8s ease-in}
+.goldf{z-index:1;border-radius:22px;box-shadow:inset 0 0 0 6px #f5b301,inset 0 0 22px 8px rgba(255,216,74,.7);animation:gpulse 1.6s infinite alternate}
+@keyframes gpulse{to{box-shadow:inset 0 0 0 6px #ffd84a,inset 0 0 30px 12px rgba(255,216,74,.9)}}
+.goldtag{display:block;font:700 .95rem Fredoka,sans-serif;color:#a06a00;margin-bottom:2px}
+.eqbig{font-family:Fredoka,sans-serif;font-size:1.45rem;color:#2f9e5b}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}70%{transform:translate(-50%,-50%) scale(1.1)}}
+.meter{position:absolute;z-index:3;display:flex;gap:6px}.meter i{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 3px #fff;display:block}.meter i.on{background:#ffd84a;box-shadow:inset 0 0 0 3px #e0a800}
+.svg{position:absolute;left:0;top:0;z-index:2;overflow:visible}
+.svg text{font-family:Fredoka,sans-serif;font-weight:700}
+.lbl{position:absolute;z-index:5;transform:translate(-50%,-50%);background:#fff;border-radius:12px;padding:2px 10px;font:700 var(--f,1.1rem) Fredoka,sans-serif;color:#1f5f8f;box-shadow:0 3px 0 rgba(0,0,0,.15);white-space:nowrap;pointer-events:none}
+.lbl.ok{background:#3f9b4b;color:#fff}.lbl.no{background:#e85d3d;color:#fff}
+.lbl.sm{padding:0 6px;border-radius:9px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.lbl.len{background:rgba(255,255,255,.75);color:#5a3a1e;box-shadow:none}
+.icon{position:absolute;z-index:4;transform:translate(-50%,-50%);line-height:1;pointer-events:none}
+.icon.pop{animation:pop .4s}
+.train{transition:left 1.1s linear,top 1.1s linear}
+.fly{animation:fly 1.6s ease-in forwards}@keyframes fly{0%{transform:translate(-50%,-50%) scale(.6)}30%{transform:translate(-50%,-50%) scale(1.2)}100%{transform:translate(-50%,-260%) scale(1) rotate(-12deg)}}
+.btns .mv{font-size:1.4rem;padding:6px 0}
+.btns .pd{font-family:Fredoka,sans-serif;font-size:1.4rem;padding:7px 0}
+.btns .gt{font-size:1rem;padding:7px 2px;line-height:1.15}
+.btns .gt small{display:block;font-size:.72rem;font-weight:700;color:#5b6b80}
+.btns button.sel{background:#ffe27a;box-shadow:0 5px 0 #d9a400}
+.btns button.gok{background:#bff0cf;box-shadow:0 5px 0 #3f9b4b}
+.btns button.gmiss{background:#fff;box-shadow:inset 0 0 0 4px #f59f00,0 5px 0 #f59f00}
+.btns button.gbad{background:#ffd6d0;box-shadow:0 5px 0 #e85d3d}
+.endbadge{width:170px;height:130px;margin:4px auto 0}.endbadge svg{width:100%;height:100%}
+.wrap .stage{height:max(380px,calc(100vh - 390px))}
+</style>
+</head><body>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261210a"></script><script src="g1kit.js?v=20261203c"></script>
+<script>
+(function(){
+  "use strict";
+  // Kite Festival (Grade 4, Unit 8: lines, triangles, quadrilaterals and symmetry).
+  // 6 rounds a level, 5 right opens the next. A different game each round, never the same twice in a row; the kinds missed more often
+  // come up more often. No hints before an answer; after a wrong one the helper says why.
+  //   track  turn the new railway track (drag, or ◀ ▶) so it is parallel or perpendicular to the old one, then lay it.
+  //          Levels 1-2: the old track is level or upright; from level 3 it is slanted; level 5 turns by 5°.
+  //   tent   drag the tent's top corner on the dot grid to pitch the triangle asked for: right, acute, obtuse (level 1),
+  //          isosceles or scalene (level 2), both at once (level 3 up). The angles and sides show while it moves.
+  //   kite   paint the other half of the kite across the line of symmetry, then fly it. From level 3 the line can lie flat;
+  //          at level 5 some ask how many lines of symmetry a shape has.
+  //   gate   (level 3 up) a quadrilateral comes to the gates: tap every gate it may go through (parallelogram, rectangle, rhombus,
+  //          square, trapezoid), then Go. A square goes through four of them. Turned shapes and plain quadrilaterals from level 4.
+  // Round 4 of a level is the golden round: harder, double coins. Each round won builds this level's part of the festival.
+  var $=function(id){ return document.getElementById(id); };
+  var Q=null, W=0, H=0, G={}, last="", raf=0, curL=0, drag=false;
+  var K=G1Kit({
+    id:"kite-festival", store:"kiteFestival.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["🪁 Kite Festival","🪁 风筝节"], name:"Kite Festival", nameZh:"风筝节", sub:["Lines, Shapes & Symmetry","线、图形和对称"], lang:true, read:"button",
+    score:["Games","局"], goal:6, need:5, pause:2600,
+    colors:{bg:"#f1f9ec",line:"#c6e6b5",accent:"#3f9b4b",stage:"linear-gradient(180deg,#d6efff,#e3f6d6)"},
+    how:['<div>🛤️ Turn the new track so it is parallel or perpendicular to the old one, then lay it.</div><div>⛺ Drag the top corner of the tent to make the triangle asked for.</div><div>🪁 Paint the other half of the kite so both sides match across the line, then fly it.</div><div>🚪 Tap every gate the shape may go through, then Go.</div><div>🎪 Every round you win builds the kite festival!</div>',
+         '<div>🛤️ 转动新铁轨，让它和旧铁轨平行或垂直，再铺好。</div><div>⛺ 拖动帐篷的顶点，搭出要的三角形。</div><div>🪁 涂出风筝的另一半，让对称轴两边完全一样，再放飞。</div><div>🚪 把图形能进的门都点出来，再点“过门”。</div><div>🎪 每赢一局，风筝节就多一样东西！</div>'],
+    welcome:["🪁 Welcome to the Kite Festival!","🪁 欢迎来到风筝节！"], hello:["Let's get the festival ready!","一起来布置风筝节吧！"],
+    round:round, resize:function(){ if(Q&&!Q.anim) draw(); }
+  });
+  var S=K.S; if(!S.weak) S.weak={};
+  function zh(){ return K.lang()==="zh"; }
+  function T(en,cn){ return zh()?cn:en; }
+  function pick(a){ return a[K.rnd(a.length)]; }
+  function rint(a,b){ return a+K.rnd(b-a+1); }
+  function spoken(h){ return String(h).replace(/(\d)°/g,"$1 degrees").replace(/<[^>]*>/g,"").replace(/[∥⟂✓✗]/g,"").replace(/\s+/g," ").trim(); }
+  function spokenZh(h){ return String(h).replace(/(\d+)°/g,"$1 度").replace(/<[^>]*>/g,"").replace(/[∥⟂✓✗]/g,"").replace(/\s+/g," ").trim(); }
+  function task(pr,wait){ if(Q&&Q.gold&&!Q.over) pr=['<span class="goldtag">⭐ Golden round · double coins!</span>'+pr[0],'<span class="goldtag">⭐ 金色挑战 · 金币翻倍！</span>'+pr[1]];
+    K.task(pr,spoken(pr[0]),spokenZh(pr[1]),wait); }
+  function tell(pr){ K.say(pr); }
+  function rad(d){ return d*Math.PI/180; }
+  function f1(n){ return Math.round(n*10)/10; }
+  function ln(x1,y1,x2,y2,c,w,more){ return '<line x1="'+f1(x1)+'" y1="'+f1(y1)+'" x2="'+f1(x2)+'" y2="'+f1(y2)+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"'+(more||"")+'/>'; }
+  function adiff(a,b){ var d=Math.abs(a-b)%180; return Math.min(d,180-d); }
+  function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+
+  // ---------- the festival: level p builds part p ----------
+  var FEST=["🎪","🚩","🪁","🎈","🌈"];
+  function festSvg(prog){
+    var s='<svg viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="60" width="100" height="10" rx="3" fill="#8fd16a"/>';
+    var pos=[[18,58],[50,58],[82,58],[33,30],[67,30]];
+    for(var p=1;p<=5;p++){ var o=prog[p]||0; if(o<=0) continue; var fs=10+16*o; s+='<text x="'+pos[p-1][0]+'" y="'+pos[p-1][1]+'" font-size="'+fs.toFixed(1)+'" text-anchor="middle">'+FEST[p-1]+'</text>'; }
+    return s+'</svg>';
+  }
+  function progress(){ var L=curL||K.L, o={}; for(var p=1;p<=5;p++) o[p]=p<Math.max(S.day,L)?1:0; if(curL&&curL<=5&&curL>=S.day&&K.D) o[curL]=Math.min(1,K.D.ok/5); return o; }
+  function drawBadge(grow){ var c=$("fest"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="fest"></div>'); c=$("fest"); } c.innerHTML=festSvg(progress()); if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
+
+  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.top=Math.max(80,H*.17); }
+  function draw(){
+    geom(); var h='<div class="bg" style="background:'+Q.bg+'"></div>';
+    if(Q.gold) h+='<div class="bg goldf"></div>';
+    if(Q.k==="track") h+=drawTrack();
+    if(Q.k==="tent") h+=drawTent();
+    if(Q.k==="kite") h+=drawKite();
+    if(Q.k==="gate") h+=drawGate();
+    $("scene").innerHTML=h;
+  }
+  function meter(n,done){ var h='<div class="meter" style="left:'+(W/2-n*14)+'px;top:'+(G.top-6)+'px">'; for(var i=0;i<n;i++) h+='<i class="'+(i<done?"on":"")+'"></i>'; return h+'</div>'; }
+
+  // ---------- a round ----------
+  var KINDS={1:["track","tent","kite"],2:["track","tent","kite"]};
+  function round(){
+    var L=K.L, tut=K.D.tut&&K.D.n===1, games=KINDS[L]||["track","tent","kite","gate"];
+    var bag=[]; games.forEach(function(g){ if(g===last&&games.length>1) return; var w=1+Math.min(3,S.weak[g]||0); for(var i=0;i<w;i++) bag.push(g); });
+    var g=tut?"track":pick(bag); if(window.__kiteOnly) g=window.__kiteOnly;
+    cancelAnimationFrame(raf); drag=false;
+    curL=L; last=g; Q={k:g,tries:0,gold:K.D.n===4&&!tut,easy:K.easy(),L:L,tut:tut};
+    drawBadge(false);
+    if(g==="track") startTrack(tut); else if(g==="tent") startTent(); else if(g==="kite") startKite(); else startGate();
+    drawBadge(false);
+  }
+  function miss(){ Q.tries++; S.weak[Q.k]=(S.weak[Q.k]||0)+1; K.save(); }
+  function bad(){ K.tone([200,150],.14,"sawtooth"); }
+  function yay(){ K.tone([660,880,1100],.07); }
+  function holdBtn(el,fn){ if(!el) return;
+    el.addEventListener("pointerdown",function(e){ e.preventDefault(); try{ el.setPointerCapture(e.pointerId); }catch(x){} fn(true); });
+    ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){ el.addEventListener(ev,function(){ fn(false); }); }); }
+  function busyQ(k){ return !Q||Q.k!==k||Q.anim||Q.over||K.busy; }
+  function nextOr(i,n,fin,again,ms){ K.later(function(){ Q.anim=false; if(i>=n) return fin(); again(); },ms||2000); }
+  function joinGot(){ return Q.got.map(function(x){ return x[zh()?1:0]; }).join(" · "); }
+  function onBtns(attr,fn){ [].forEach.call(document.querySelectorAll("#btns ["+attr+"]"),function(x){ x.onclick=function(){ fn(x.getAttribute(attr),x); }; }); }
+
+  // ---------- track: parallel or perpendicular ----------
+  // Lines are kept as angles 0-179 (counterclockwise from the right). The new track turns round its middle (the knob).
+  function startTrack(tut){ Q.n=Q.gold?4:3; Q.ti=0; Q.got=[]; Q.bg="linear-gradient(180deg,#e3f6d6,#b9e39d)"; newTrack(tut); }
+  function newTrack(tut){
+    var L=Q.L, st=L>=5?5:15; Q.st=st; Q.par=tut?true:Math.random()<.5;
+    if(L<=2) Q.a0=pick([0,90]); else { do{ Q.a0=rint(1,Math.floor(179/st))*st; }while(Q.a0%90===0||(Q.gold&&Q.a0%45===0)); }
+    Q.want=Q.par?Q.a0:(Q.a0+90)%180;
+    do{ Q.th=rint(0,Math.floor(179/st))*st; }while(adiff(Q.th,Q.a0)<30||adiff(Q.th,Q.a0+90)<30);
+    Q.anim=false; Q.res=null; geom(); draw();
+    task(Q.par?["Lay a new track parallel to the grey old one, then tap Lay it.","铺一条和灰色旧铁轨平行的新铁轨，再点“铺好”。"]:["Lay a new track perpendicular to the grey old one, then tap Lay it.","铺一条和灰色旧铁轨垂直的新铁轨，再点“铺好”。"]);
+    tell(tut?["Drag to turn the blue track, or use ◀ ▶.","拖动可以转蓝色铁轨，也可以点 ◀ ▶。"]:Q.ti?["Next track!","下一条铁轨！"]:["Turn the blue track, then Lay it.","转动蓝色铁轨，再点“铺好”。"]);
+    K.btns('<button type="button" class="mv" data-g="1" aria-label="'+T("Turn left","向左转")+'">◀</button><button type="button" class="main" data-g="go">🛤️ '+T("Lay it","铺好")+'</button><button type="button" class="mv" data-g="-1" aria-label="'+T("Turn right","向右转")+'">▶</button>',3);
+    holdBtn($("btns").querySelector('[data-g="1"]'),function(on){ turnT(on?1:0); });
+    holdBtn($("btns").querySelector('[data-g="-1"]'),function(on){ turnT(on?-1:0); });
+    $("btns").querySelector('[data-g="go"]').onclick=lay;
+    cancelAnimationFrame(raf); Q.ts=0; Q.dir=0; raf=requestAnimationFrame(tickTrack);
+  }
+  function setTh(v){ v=((Math.round(v/Q.st)*Q.st)%180+180)%180; if(v!==Q.th){ Q.th=v; Q.res=null; K.tone([520],.02); draw(); } }
+  function turnT(d){ if(busyQ("track")){ if(Q) Q.dir=0; return; } if(d){ Q.dir=d; Q.held=0; Q.fr=0; setTh(Q.th+d*Q.st); } else Q.dir=0; }
+  function tickTrack(ts){ if(!Q||Q.k!=="track") return; var me=Q; raf=requestAnimationFrame(function(t){ if(Q===me) tickTrack(t); });
+    var dt=Q.ts?Math.min(.05,(ts-Q.ts)/1000):0; Q.ts=ts; if($("over")||document.hidden||K.busy||Q.over||Q.anim||!Q.dir) return;
+    Q.held+=dt; if(Q.held<.35) return; Q.fr+=dt*Math.min(12,4+(Q.held-.35)*8)*(window.__kiteSpeed||1); var s=Math.floor(Q.fr); if(s){ Q.fr-=s; setTh(Q.th+Q.dir*s*Q.st); } }
+  function dirv(a){ return [Math.cos(rad(a)),-Math.sin(rad(a))]; }
+  function trackGeo(){ var top=G.top+30, bot=H-12, cx=W/2, cy=(top+bot)/2, m=Math.min(W,bot-top), off=m*.2, n=[Math.sin(rad(Q.a0)),Math.cos(rad(Q.a0))];
+    return {top:top,bot:bot,A:[cx-n[0]*off,cy-n[1]*off],B:[cx+n[0]*off,cy+n[1]*off],hl:m*.36}; }
+  function rail(x,y,th,hl,col,tie){ var d=dirv(th), n=[-d[1],d[0]], g=6, s='';
+    for(var t=-hl;t<=hl;t+=16){ var px=x+d[0]*t, py=y+d[1]*t; s+=ln(px-n[0]*(g+5),py-n[1]*(g+5),px+n[0]*(g+5),py+n[1]*(g+5),tie,4); }
+    [-g,g].forEach(function(o){ s+=ln(x-d[0]*hl+n[0]*o,y-d[1]*hl+n[1]*o,x+d[0]*hl+n[0]*o,y+d[1]*hl+n[1]*o,col,3.5); });
+    return s; }
+  function cross(g,a,b){ var dA=dirv(a), dB=dirv(b), den=dA[0]*dB[1]-dA[1]*dB[0]; if(Math.abs(den)<1e-6) return null;
+    var dx=g.B[0]-g.A[0], dy=g.B[1]-g.A[1], s=(dx*dB[1]-dy*dB[0])/den; return [g.A[0]+s*dA[0],g.A[1]+s*dA[1]]; }
+  function inView(p,g){ return p&&p[0]>14&&p[0]<W-14&&p[1]>g.top-10&&p[1]<H-14; }
+  function drawTrack(){
+    var g=trackGeo(), h=meter(Q.n,Q.ti), s='', big=Math.hypot(W,H), ok=Q.res&&Q.res.ok; G.tk=g;
+    s+=rail(g.A[0],g.A[1],Q.a0,big,"#7b8494","#b08458");
+    var X=Q.res&&!ok?cross(g,Q.a0,Q.th):null;
+    if(inView(X,g)) s+=ln(g.B[0],g.B[1],X[0],X[1],"#e85d3d",3,' opacity=".75"');
+    s+=rail(g.B[0],g.B[1],Q.th,g.hl,ok?"#2f9e5b":"#2b6c9e","#d39a5e");
+    if(inView(X,g)) s+='<circle cx="'+f1(X[0])+'" cy="'+f1(X[1])+'" r="11" fill="none" stroke="#e85d3d" stroke-width="4"/>';
+    if(ok&&!Q.par){ var d0=dirv(Q.a0), d1=dirv(Q.th), A=g.A, z=14; s+='<path d="M'+f1(A[0]+d0[0]*z)+' '+f1(A[1]+d0[1]*z)+'L'+f1(A[0]+d0[0]*z+d1[0]*z)+' '+f1(A[1]+d0[1]*z+d1[1]*z)+'L'+f1(A[0]+d1[0]*z)+' '+f1(A[1]+d1[1]*z)+'" fill="none" stroke="#e85d3d" stroke-width="3"/>'; }
+    s+='<circle cx="'+f1(g.B[0])+'" cy="'+f1(g.B[1])+'" r="9" fill="#fff" stroke="'+(ok?"#2f9e5b":"#2b6c9e")+'" stroke-width="4"/>';
+    h+='<svg class="svg" width="'+W+'" height="'+H+'">'+s+'</svg>';
+    if(Q.res){ var lp=inView(X,g)?[X[0],X[1]-30]:[g.B[0],g.B[1]-34]; if(ok&&!Q.par) lp=[g.A[0],g.A[1]-34];
+      h+='<span class="lbl '+(ok?"ok":"no")+'" style="left:'+f1(Math.max(60,Math.min(W-60,lp[0])))+'px;top:'+f1(Math.max(g.top,lp[1]))+'px;--f:1.2rem">'+Q.res.text+'</span>'; }
+    if(ok){ var d=dirv(Q.th), e0=[g.B[0]-d[0]*g.hl,g.B[1]-d[1]*g.hl]; h+='<span class="icon train" id="train" style="left:'+f1(e0[0])+'px;top:'+f1(e0[1])+'px;font-size:30px">🚂</span>'; }
+    return h;
+  }
+  function lay(){
+    if(busyQ("track")) return; Q.dir=0; var x=adiff(Q.th,Q.a0), ok=Q.par?x===0:x===90;
+    if(ok){ Q.anim=true; Q.res={ok:true,text:Q.par?"∥":"⟂ 90°"}; draw(); yay(); Q.got.push(Q.par?["∥ parallel","∥ 平行"]:["⟂ perpendicular","⟂ 垂直"]);
+      var e=$("train"), g=G.tk, d=dirv(Q.th); K.later(function(){ if(e){ e.style.left=f1(g.B[0]+d[0]*g.hl)+"px"; e.style.top=f1(g.B[1]+d[1]*g.hl)+"px"; } },80);
+      tell(Q.par?["Parallel! The two tracks never meet.","平行！两条铁轨永远不会相交。"]:["Perpendicular! They cross at a right angle, 90°.","垂直！它们相交成直角，90°。"]);
+      Q.ti++; return nextOr(Q.ti,Q.n,function(){ good(joinGot(),["Every track is laid!","铁轨都铺好啦！"]); },function(){ newTrack(false); },2100); }
+    miss(); bad(); Q.res={ok:false,text:x===0?"∥":x+"°"}; draw();
+    if(Q.par) tell(["These tracks would cross at "+x+"°. Parallel tracks never meet: turn it to run the same way as the old one.","这两条铁轨会相交，夹角 "+x+"°。平行线永远不相交：把它转到和旧铁轨同一个方向。"]);
+    else if(x===0) tell(["These two are parallel: they never meet. Perpendicular tracks cross at a right angle.","这两条是平行的，永远不相交。垂直要相交成直角。"]);
+    else tell(["They cross at "+x+"°, not 90°. Perpendicular means they make a right angle.","它们相交成 "+x+"°，不是 90°。垂直要相交成直角。"]);
+  }
+
+  // ---------- tent: pitch the triangle asked for ----------
+  // Two corners are pegged on the dot grid; the top corner is dragged (or moved with the arrows) from dot to dot.
+  var TC=9, TR=7;
+  var ANG={right:["right","直角"],acute:["acute","锐角"],obtuse:["obtuse","钝角"]}, SIDE={iso:["isosceles","等腰"],sca:["scalene","不等边"]};
+  function startTent(){ Q.n=Q.gold?3:2; Q.ni=0; Q.got=[]; Q.bg="linear-gradient(180deg,#d6efff,#e9f7df)"; newTent(); }
+  function reqFor(){ var L=Q.L+(Q.gold?1:0);
+    if(L<=1) return {ang:pick(["right","acute","obtuse"])};
+    if(L===2) return Math.random()<.5?{ang:pick(["right","acute","obtuse"])}:{side:pick(["iso","sca"])};
+    return {ang:pick(["right","acute","obtuse"]),side:pick(["iso","sca","iso"])}; }
+  function d2(p,q){ var x=p[0]-q[0], y=p[1]-q[1]; return x*x+y*y; }
+  function dot(v,p,q){ return (p[0]-v[0])*(q[0]-v[0])+(p[1]-v[1])*(q[1]-v[1]); }
+  function triInfo(A,B,C){
+    var cr=(B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]); if(!cr) return null;
+    var V=[A,B,C], dots=[dot(A,B,C),dot(B,C,A),dot(C,A,B)], ang=[], kind="acute";
+    for(var i=0;i<3;i++){ var v=V[i], p=V[(i+1)%3], q=V[(i+2)%3], c=dots[i]/Math.sqrt(d2(v,p)*d2(v,q)), a=Math.acos(Math.max(-1,Math.min(1,c)))*180/Math.PI, r=Math.round(a);
+      if(dots[i]===0){ r=90; kind="right"; } else if(r===90) r=dots[i]>0?89:91; if(dots[i]<0) kind="obtuse"; ang.push(r); }
+    var s=[d2(B,C),d2(C,A),d2(A,B)], iso=s[0]===s[1]||s[1]===s[2]||s[0]===s[2];
+    return {ang:ang,kind:kind,iso:iso,s2:s,dots:dots};
+  }
+  function fits(info,rq){ return !!info&&(!rq.ang||info.kind===rq.ang)&&(!rq.side||(rq.side==="iso")===info.iso); }
+  function newTent(){
+    var L=Q.L, g=0, A, B, rq, good2;
+    do{ rq=reqFor();
+      if(L<=2){ var len=rint(3,5), ay=pick([4,5]), ax=rint(1,TC-2-len); A=[ax,ay]; B=[ax+len,ay]; }
+      else { var dx=rint(2,5), dy=rint(-2,2); A=[rint(0,TC-1),rint(1,TR-1)]; B=[A[0]+dx,A[1]+dy]; if(Math.random()<.5){ B=[A[0],A[1]]; A=[B[0]-dx,B[1]-dy]; } }
+      good2=0; if(A[0]>=0&&B[0]>=0&&A[0]<TC&&B[0]<TC&&A[1]>=0&&B[1]>=0&&A[1]<TR&&B[1]<TR) for(var i=0;i<TC;i++) for(var j=0;j<TR;j++) if(fits(triInfo(A,B,[i,j]),rq)) good2++;
+    }while(good2<2&&g++<400);
+    var C, k=0; do{ C=[rint(0,TC-1),rint(0,TR-1)]; }while((fits(triInfo(A,B,C),rq)||!triInfo(A,B,C)||C[1]>Math.max(A[1],B[1])&&k<60)&&k++<300);
+    Q.A=A; Q.B=B; Q.C=C; Q.rq=rq; Q.anim=false; Q.res=null; geom(); draw();
+    var nm=reqName(rq);
+    task(["Drag the top corner to pitch "+nm[0]+", then tap Pitch.","拖动顶点，搭一个"+nm[1]+"，再点“搭好”。"]);
+    tell(Q.ni?["Next tent!","下一顶帐篷！"]:["Drag the red corner from dot to dot.","把红色顶点拖到别的点上。"]);
+    K.btns('<button type="button" class="mv" data-m="l" aria-label="'+T("Left","左")+'">◀</button><button type="button" class="mv" data-m="u" aria-label="'+T("Up","上")+'">▲</button><button type="button" class="mv" data-m="d" aria-label="'+T("Down","下")+'">▼</button><button type="button" class="mv" data-m="r" aria-label="'+T("Right","右")+'">▶</button><button type="button" class="main" data-m="go">⛺ '+T("Pitch","搭好")+'</button>',5);
+    onBtns("data-m",function(v){ if(v==="go") pitch(); else stepC(v); });
+  }
+  function reqName(rq){
+    var a=rq.ang?ANG[rq.ang]:null, sd=rq.side?SIDE[rq.side]:null;
+    if(a&&sd) return [(a[0]==="acute"||a[0]==="obtuse"?"an ":"a ")+a[0]+" "+sd[0]+" triangle",sd[1]+a[1]+"三角形"];
+    if(a) return [(a[0]==="acute"?"an ":"a ")+a[0]+" triangle",a[1]+"三角形"];
+    return [sd[0]==="isosceles"?"an isosceles triangle":"a scalene triangle",sd[1]+"三角形"];
+  }
+  function tentGeo(){ var top=G.top+30, area=H-top-14, cs=Math.min((W-40)/(TC-1),(area-24)/(TR-1),64); return {x0:(W-cs*(TC-1))/2,y0:top+(area-cs*(TR-1))/2,cs:cs}; }
+  function lenTxt(q2){ var r=Math.sqrt(q2), i=Math.round(r); return Math.abs(r-i)<1e-9?String(i):String(f1(r)); }
+  function drawTent(){
+    var g=tentGeo(), cs=g.cs, h=meter(Q.n,Q.ni), s='', sp=function(p){ return [g.x0+p[0]*cs,g.y0+p[1]*cs]; }; G.tg=g;
+    for(var i=0;i<TC;i++) for(var j=0;j<TR;j++) s+='<circle cx="'+f1(g.x0+i*cs)+'" cy="'+f1(g.y0+j*cs)+'" r="3.2" fill="rgba(29,61,92,.3)"/>';
+    var a=sp(Q.A), b=sp(Q.B), c=sp(Q.C), info=triInfo(Q.A,Q.B,Q.C), ok=Q.res&&Q.res.ok;
+    s+='<polygon points="'+f1(a[0])+','+f1(a[1])+' '+f1(b[0])+','+f1(b[1])+' '+f1(c[0])+','+f1(c[1])+'" fill="'+(ok?"#ffb86b":"rgba(255,255,255,.6)")+'" stroke="'+(ok?"#c8661c":"#8a5a2b")+'" stroke-width="4" stroke-linejoin="round"/>';
+    var V=[a,b,c], gc=[(a[0]+b[0]+c[0])/3,(a[1]+b[1]+c[1])/3];
+    if(info){
+      // equal sides get a tick mark; a right angle gets its square
+      var E=[[b,c,info.s2[0]],[c,a,info.s2[1]],[a,b,info.s2[2]]];
+      E.forEach(function(e,k){ var eq=E.some(function(f,m){ return m!==k&&f[2]===e[2]; }); if(!eq) return; var mx=(e[0][0]+e[1][0])/2, my=(e[0][1]+e[1][1])/2, dx=e[1][0]-e[0][0], dy=e[1][1]-e[0][1], L2=Math.hypot(dx,dy), nx=-dy/L2*8, ny=dx/L2*8; s+=ln(mx-nx,my-ny,mx+nx,my+ny,"#c0392b",3); });
+      for(var v=0;v<3;v++){ if(info.dots[v]!==0) continue; var P=V[v], u=V[(v+1)%3], w=V[(v+2)%3], lu=Math.hypot(u[0]-P[0],u[1]-P[1]), lw=Math.hypot(w[0]-P[0],w[1]-P[1]), z=Math.min(14,cs*.35);
+        var p1=[P[0]+(u[0]-P[0])/lu*z,P[1]+(u[1]-P[1])/lu*z], p3=[P[0]+(w[0]-P[0])/lw*z,P[1]+(w[1]-P[1])/lw*z]; s+='<path d="M'+f1(p1[0])+' '+f1(p1[1])+'L'+f1(p1[0]+p3[0]-P[0])+' '+f1(p1[1]+p3[1]-P[1])+'L'+f1(p3[0])+' '+f1(p3[1])+'" fill="none" stroke="#c0392b" stroke-width="2.5"/>'; }
+    }
+    s+='<circle cx="'+f1(a[0])+'" cy="'+f1(a[1])+'" r="8" fill="#1d3d5c"/><circle cx="'+f1(b[0])+'" cy="'+f1(b[1])+'" r="8" fill="#1d3d5c"/>';
+    s+='<circle cx="'+f1(c[0])+'" cy="'+f1(c[1])+'" r="13" fill="#e85d3d" stroke="#fff" stroke-width="3"/>';
+    h+='<svg class="svg" width="'+W+'" height="'+H+'">'+s+'</svg>';
+    if(info){ var fs=cs<46?".8rem":".95rem";
+      for(var k=0;k<3;k++){ var P2=V[k], dx2=gc[0]-P2[0], dy2=gc[1]-P2[1], dl=Math.hypot(dx2,dy2)||1, r=Math.min(cs*.78,dl*.55); h+='<span class="lbl sm" style="left:'+f1(P2[0]+dx2/dl*r)+'px;top:'+f1(P2[1]+dy2/dl*r)+'px;--f:'+fs+'">'+info.ang[k]+'°</span>'; }
+      var E2=[[b,c,info.s2[0]],[c,a,info.s2[1]],[a,b,info.s2[2]]];
+      E2.forEach(function(e){ var mx=(e[0][0]+e[1][0])/2, my=(e[0][1]+e[1][1])/2, ox=mx-gc[0], oy=my-gc[1], ol=Math.hypot(ox,oy)||1; h+='<span class="lbl sm len" style="left:'+f1(Math.max(14,Math.min(W-14,mx+ox/ol*17)))+'px;top:'+f1(my+oy/ol*17)+'px;--f:'+fs+'">'+lenTxt(e[2])+'</span>'; });
+      if(ok) h+='<span class="icon pop" style="left:'+f1(gc[0])+'px;top:'+f1(gc[1])+'px;font-size:'+Math.round(cs*.8)+'px">⛺</span>'; }
+    if(Q.res) h+='<span class="lbl '+(ok?"ok":"no")+'" style="left:'+(W/2)+'px;top:'+f1(G.top+16)+'px">'+Q.res.text+'</span>';
+    return h;
+  }
+  function setC(p){ if(busyQ("tent")) return; p=[Math.max(0,Math.min(TC-1,p[0])),Math.max(0,Math.min(TR-1,p[1]))];
+    if((p[0]===Q.A[0]&&p[1]===Q.A[1])||(p[0]===Q.B[0]&&p[1]===Q.B[1])||(p[0]===Q.C[0]&&p[1]===Q.C[1])) return; Q.C=p; Q.res=null; K.tone([500+p[1]*20],.03,"triangle"); draw(); }
+  function stepC(v){ var d={l:[-1,0],r:[1,0],u:[0,-1],d:[0,1]}[v], p=[Q.C[0]+d[0],Q.C[1]+d[1]];
+    if(!busyQ("tent")&&((p[0]===Q.A[0]&&p[1]===Q.A[1])||(p[0]===Q.B[0]&&p[1]===Q.B[1]))) p=[p[0]+d[0],p[1]+d[1]]; setC(p); }
+  function kindTxt(info,lg){ return lg?{right:"有一个直角，是直角三角形",acute:"三个角都小于 90°，是锐角三角形",obtuse:"有一个角大于 90°，是钝角三角形"}[info.kind]:{right:"one angle is a right angle: a right triangle",acute:"all three angles are less than 90°: an acute triangle",obtuse:"one angle is more than 90°: an obtuse triangle"}[info.kind]; }
+  function sideTxt(info,lg){ return info.iso?(lg?"有两条边一样长，是等腰三角形":"two sides are the same length: isosceles"):(lg?"三条边都不一样长，是不等边三角形":"no two sides are the same length: scalene"); }
+  function pitch(){
+    if(busyQ("tent")) return; var info=triInfo(Q.A,Q.B,Q.C), rq=Q.rq, nm=reqName(rq);
+    if(!info){ miss(); bad(); Q.res={ok:false,text:"—"}; draw(); return tell(["The three corners are on one straight line: that is not a triangle.","三个顶点在一条直线上，不是三角形。"]); }
+    if(fits(info,rq)){ Q.anim=true; Q.res={ok:true,text:"⛺ ✓"}; draw(); yay();
+      Q.got.push(["⛺ "+info.ang.join("° ")+"°","⛺ "+info.ang.join("° ")+"°"]);
+      tell(["Up it goes! "+cap(nm[0])+".","搭好啦！这是"+nm[1]+"。"]);
+      Q.ni++; return nextOr(Q.ni,Q.n,function(){ good(joinGot(),["Every tent is up!","帐篷都搭好啦！"]); },newTent,2100); }
+    miss(); bad(); var en=[], cn=[], angs=info.ang.join("°, ")+"°", angz=info.ang.join("°、")+"°", ls=info.s2.map(lenTxt);
+    if(rq.ang){ en.push("The angles are "+angs+": "+kindTxt(info,0)); cn.push("三个角是 "+angz+"："+kindTxt(info,1)); }
+    if(rq.side){ en.push("The sides are "+ls.join(", ")+": "+sideTxt(info,0)); cn.push("三条边是 "+ls.join("、")+"："+sideTxt(info,1)); }
+    Q.res={ok:false,text:"✗"}; draw();
+    tell([en.join(". ")+". We need "+nm[0]+".",cn.join("；")+"。要搭的是"+nm[1]+"。"]);
+  }
+
+  // ---------- kite: paint the other half across the line of symmetry ----------
+  function startKite(){ Q.n=Q.gold?3:2; Q.ki=0; Q.got=[]; Q.bg="linear-gradient(180deg,#bfe6ff,#e6f6ff)"; newKite(); }
+  var SHAPES=[ // [en, zh, points (y up), lines of symmetry (angles through the middle)]
+    ["square","正方形",[[-1,-1],[1,-1],[1,1],[-1,1]],[0,45,90,135]],
+    ["rectangle","长方形",[[-1.5,-.9],[1.5,-.9],[1.5,.9],[-1.5,.9]],[0,90]],
+    ["rhombus","菱形",[[0,-1.25],[.8,0],[0,1.25],[-.8,0]],[0,90]],
+    ["isosceles triangle","等腰三角形",[[0,1.25],[1,-.95],[-1,-.95]],[90]],
+    ["equilateral triangle","等边三角形",[[0,1.25],[-1.083,-.625],[1.083,-.625]],[90,30,150]],
+    ["regular hexagon","正六边形",[[1.15,0],[.575,.996],[-.575,.996],[-1.15,0],[-.575,-.996],[.575,-.996]],[0,30,60,90,120,150]],
+    ["regular pentagon","正五边形",[[0,1.2],[-1.141,.371],[-.705,-.971],[.705,-.971],[1.141,.371]],[90,162,54,126,18]],
+    ["parallelogram","平行四边形",[[-1.5,-.8],[.6,-.8],[1.5,.8],[-.6,.8]],[]],
+    ["trapezoid","梯形",[[-1.4,-.8],[1.4,-.8],[.7,.8],[-.7,.8]],[90]],
+    ["triangle","三角形",[[-1.3,-.9],[1.25,-.9],[.4,1.05]],[]],
+    ["kite","筝形",[[0,1.3],[.8,.35],[0,-1.3],[-.8,.35]],[90]]];
+  function newKite(){
+    var L=Q.L; Q.anim=false; Q.res=null; Q.marks=null; Q.cnt=L>=5&&Math.random()<.5;
+    if(Q.cnt){ var sh; do{ sh=pick(SHAPES); }while(sh===Q.lastSh); Q.lastSh=sh; Q.sh=sh; Q.ans=null; geom(); draw();
+      task(["How many lines of symmetry does this "+sh[0]+" have?","这个"+sh[1]+"有几条对称轴？"]);
+      tell(Q.ki?["Next shape!","下一个图形！"]:["Tap the number.","点数字。"]);
+      var b=''; for(var i=0;i<=6;i++) b+='<button type="button" class="pd" data-n="'+i+'">'+i+'</button>';
+      K.btns(b,W<500?4:7); onBtns("data-n",function(v){ countAns(+v); }); return; }
+    var hw=L<=1?3:4, R=L<=1?6:L===2?7:8; Q.flat=L>=3&&Math.random()<.5; Q.hw=hw; Q.R=R;
+    var peak=rint(1,Math.max(1,Math.floor(R/2)-1)), half={}, n=0;
+    for(var i2=0;i2<R;i2++){ var up=i2<=peak, prof=up?(i2+1)/(peak+1):1-(i2-peak)/(R-peak), len=Math.round(hw*prof+(Math.random()-.5)*1.3);
+      len=Math.max(i2===peak?2:0,Math.min(hw,len)); for(var j=0;j<len;j++){ half[i2+","+j]=1; n++; } }
+    if(L>=3){ var cut=0; for(var t=0;t<20&&cut<(Q.gold?2:1);t++){ var ki=rint(1,R-2), kj=rint(1,hw-1); if(half[ki+","+kj]){ delete half[ki+","+kj]; cut++; } }
+      for(t=0;t<20;t++){ var ai=rint(0,R-1), aj=rint(1,hw-1); if(!half[ai+","+aj]){ half[ai+","+aj]=1; break; } } }
+    Q.given={}; Q.tgt={}; Q.paint={};
+    Object.keys(half).forEach(function(key){ var p=key.split(","), i3=+p[0], j3=+p[1];
+      if(Q.flat){ Q.given[i3+","+(hw-1-j3)]=1; Q.tgt[i3+","+(hw+j3)]=1; } else { Q.given[(hw-1-j3)+","+i3]=1; Q.tgt[(hw+j3)+","+i3]=1; } });
+    Q.cols=Q.flat?R:2*hw; Q.rows=Q.flat?2*hw:R; geom(); draw();
+    task(Q.flat?["Paint the bottom half so the kite matches across the red line, then fly it.","涂出下面一半，让风筝沿红线对折后两边完全重合，再放飞。"]:["Paint the right half so the kite matches across the red line, then fly it.","涂出右边一半，让风筝沿红线对折后两边完全重合，再放飞。"]);
+    tell(Q.ki?["Next kite!","下一个风筝！"]:["Tap squares to paint them. Tap again to rub out.","点格子涂色，再点一次擦掉。"]);
+    K.btns('<button type="button" class="main" data-k="go">🪁 '+T("Fly it","放飞")+'</button>',1); onBtns("data-k",fly);
+  }
+  function kiteGeo(){ var top=G.top+30, area=H-top-12, cs=Math.min((W-30)/Q.cols,(area-10)/Q.rows,58); return {x0:(W-cs*Q.cols)/2,y0:top+(area-cs*Q.rows)/2,cs:cs}; }
+  function drawKite(){
+    var h=meter(Q.n,Q.ki), s='';
+    if(Q.cnt){ var top=G.top+30, area=H-top-12, R=Math.min(W*.3,area*.36), cx=W/2, cy=top+area/2, sh=Q.sh, pts=sh[2].map(function(p){ return f1(cx+p[0]*R)+','+f1(cy-p[1]*R); }).join(" ");
+      s+='<polygon points="'+pts+'" fill="#ffd84a" stroke="#c98b00" stroke-width="4" stroke-linejoin="round"/>';
+      if(Q.ans!=null) sh[3].forEach(function(a){ var d=dirv(a), r2=R*1.55; s+=ln(cx-d[0]*r2,cy-d[1]*r2,cx+d[0]*r2,cy+d[1]*r2,"#e85d3d",4); });
+      h+='<svg class="svg" width="'+W+'" height="'+H+'">'+s+'</svg>';
+      if(Q.res) h+='<span class="lbl '+(Q.res.ok?"ok":"no")+'" style="left:'+(W/2)+'px;top:'+f1(G.top+16)+'px">'+Q.res.text+'</span>';
+      return h; }
+    var g=kiteGeo(), cs=g.cs; G.kg=g;
+    for(var c=0;c<Q.cols;c++) for(var r=0;r<Q.rows;r++){ var key=c+","+r, on=Q.given[key]||Q.paint[key];
+      s+='<rect x="'+f1(g.x0+c*cs+1.5)+'" y="'+f1(g.y0+r*cs+1.5)+'" width="'+f1(cs-3)+'" height="'+f1(cs-3)+'" rx="4" fill="'+(on?(Q.given[key]?"#ff7aa8":"#ff8fb7"):"rgba(255,255,255,.75)")+'" stroke="'+(on?"#d94d7f":"#b7d3e6")+'" stroke-width="1.5"/>';
+      if(Q.marks&&Q.marks.miss[key]) s+='<rect x="'+f1(g.x0+c*cs+3)+'" y="'+f1(g.y0+r*cs+3)+'" width="'+f1(cs-6)+'" height="'+f1(cs-6)+'" rx="4" fill="none" stroke="#e85d3d" stroke-width="4"/>';
+      if(Q.marks&&Q.marks.extra[key]) s+='<text x="'+f1(g.x0+(c+.5)*cs)+'" y="'+f1(g.y0+(r+.5)*cs+cs*.2)+'" font-size="'+f1(cs*.6)+'" text-anchor="middle" fill="#c0392b">✗</text>'; }
+    if(Q.flat){ var ym=g.y0+Q.hw*cs; s+=ln(g.x0-10,ym,g.x0+Q.cols*cs+10,ym,"#e85d3d",4); } else { var xm=g.x0+Q.hw*cs; s+=ln(xm,g.y0-10,xm,g.y0+Q.rows*cs+10,"#e85d3d",4); }
+    h+='<svg class="svg" width="'+W+'" height="'+H+'">'+s+'</svg>';
+    if(Q.res&&Q.res.ok) h+='<span class="icon fly" style="left:'+(W/2)+'px;top:'+f1(g.y0+Q.rows*cs/2)+'px;font-size:'+Math.round(cs*2.2)+'px">🪁</span>';
+    if(Q.res) h+='<span class="lbl '+(Q.res.ok?"ok":"no")+'" style="left:'+(W/2)+'px;top:'+f1(Math.max(G.top+16,g.y0-20))+'px">'+Q.res.text+'</span>';
+    return h;
+  }
+  function cellAt(p){ var g=G.kg; if(!g) return null; var c=Math.floor((p[0]-g.x0)/g.cs), r=Math.floor((p[1]-g.y0)/g.cs); if(c<0||r<0||c>=Q.cols||r>=Q.rows) return null; return [c,r]; }
+  function paintCell(cl,mode){ var key=cl[0]+","+cl[1], mine=Q.flat?cl[1]>=Q.hw:cl[0]>=Q.hw;
+    if(!mine){ if(mode==null) tell(["This half is already drawn. Paint the other half.","这一半已经画好了，涂另一半。"]); return null; }
+    var on=mode==null?!Q.paint[key]:mode; if(!!Q.paint[key]===on) return on; if(on) Q.paint[key]=1; else delete Q.paint[key]; Q.marks=null; Q.res=null; K.tone([on?620:380],.03,"triangle"); draw(); return on; }
+  function fly(){
+    if(busyQ("kite")||Q.cnt) return; var miss2={}, extra={}, nm=0, ne=0;
+    Object.keys(Q.tgt).forEach(function(k){ if(!Q.paint[k]){ miss2[k]=1; nm++; } });
+    Object.keys(Q.paint).forEach(function(k){ if(!Q.tgt[k]){ extra[k]=1; ne++; } });
+    if(!nm&&!ne){ Q.anim=true; Q.res={ok:true,text:T("Symmetric!","对称！")}; draw(); yay(); Q.got.push(["🪁 "+Object.keys(Q.tgt).length*2,"🪁 "+Object.keys(Q.tgt).length*2]);
+      tell(["It matches across the line of symmetry. Up it flies!","沿对称轴对折，两边完全重合。飞起来啦！"]);
+      Q.ki++; return nextOr(Q.ki,Q.n,function(){ good(joinGot(),["Every kite is flying!","风筝都飞起来啦！"]); },newKite,2200); }
+    miss(); bad(); Q.marks={miss:miss2,extra:extra}; Q.res={ok:false,text:T("Not yet","还没对称")}; draw();
+    var e=[], z=[]; if(nm){ e.push(nm+(nm>1?" squares with a red frame need":" square with a red frame needs")+" paint"); z.push("红框的 "+nm+" 格要涂"); }
+    if(ne){ e.push(ne+(ne>1?" squares with ✗ should be":" square with ✗ should be")+" empty"); z.push("打 ✗ 的 "+ne+" 格不用涂"); }
+    tell(["Fold along the red line: both halves must match. "+e.join("; ")+".","沿红线对折，两边要完全重合。"+z.join("，")+"。"]);
+  }
+  function countAns(n){
+    if(busyQ("kite")||!Q.cnt) return; var sh=Q.sh, k=sh[3].length; Q.ans=n; Q.anim=true;
+    var why=k?["A "+sh[0]+" has "+k+(k>1?" lines":" line")+" of symmetry: fold along "+(k>1?"any of them":"it")+" and the two halves match.","这个"+sh[1]+"有 "+k+" 条对称轴：沿"+(k>1?"任何一条":"它")+"对折，两边都完全重合。"]
+                :["This "+sh[0]+" has no line of symmetry: no fold makes the two halves match.","这个"+sh[1]+"没有对称轴：怎么对折，两边都不能完全重合。"];
+    if(n===k){ Q.res={ok:true,text:k+" ✓"}; draw(); yay(); Q.got.push([sh[0]+": "+k,sh[1]+"："+k]); tell(why);
+      Q.ki++; return nextOr(Q.ki,Q.n,function(){ good(joinGot(),["Every shape is checked!","图形都看完啦！"]); },newKite,2600); }
+    miss(); bad(); Q.res={ok:false,text:n+" ✗ · "+k}; draw(); tell(why);
+    K.later(function(){ Q.anim=false; Q.lastSh=sh; newKite(); },3600);
+  }
+
+  // ---------- gate: every gate the quadrilateral may go through ----------
+  var GATES=[["para","parallelogram","平行四边形","2 pairs of parallel sides","两组对边平行"],["rect","rectangle","长方形","4 right angles","4 个直角"],["rhom","rhombus","菱形","4 equal sides","4 条边相等"],
+             ["sq","square","正方形","4 right angles, 4 equal sides","4 个直角，4 边相等"],["trap","trapezoid","梯形","only 1 pair of parallel sides","只有一组对边平行"]];
+  function startGate(){ Q.n=Q.gold?4:3; Q.gi=0; Q.got=[]; Q.bg="linear-gradient(180deg,#fdf1d8,#e3f6d6)"; newGate(); }
+  function quadProps(v){
+    var sides=[], par=0, right=0, i;
+    for(i=0;i<4;i++){ var a=v[i], b=v[(i+1)%4]; sides.push([b[0]-a[0],b[1]-a[1]]); }
+    function isPar(p,q){ return p[0]*q[1]-p[1]*q[0]===0; }
+    var p1=isPar(sides[0],sides[2]), p2=isPar(sides[1],sides[3]); par=(p1?1:0)+(p2?1:0);
+    var rt=[]; for(i=0;i<4;i++){ var s0=sides[(i+3)%4], s1=sides[i]; rt.push(s0[0]*s1[0]+s0[1]*s1[1]===0); if(rt[i]) right++; }
+    var L2=sides.map(function(s){ return s[0]*s[0]+s[1]*s[1]; }), eq=L2[0]===L2[1]&&L2[1]===L2[2]&&L2[2]===L2[3];
+    var m={para:par===2,trap:par===1}; m.rect=m.para&&right>0; m.rhom=m.para&&eq; m.sq=m.rect&&m.rhom;
+    return {m:m,par:par,right:right,rt:rt,L2:L2,eq:eq};
+  }
+  function makeQuad(type,L){
+    var r=L>=4, v, a, b, c, d, e;
+    if(type==="sq"){ if(r&&Math.random()<.6){ a=rint(1,3); b=rint(1,2); v=[[0,0],[a,b],[a-b,b+a],[-b,a]]; } else { a=rint(2,4); v=[[0,0],[a,0],[a,a],[0,a]]; } }
+    else if(type==="rect"){ if(r&&Math.random()<.5){ v=pick([[[0,0],[2,1],[0,5],[-2,4]],[[0,0],[1,1],[-2,4],[-3,3]],[[0,0],[3,1],[1,7],[-2,6]]]); } else { do{ a=rint(2,5); b=rint(1,4); }while(a===b); v=[[0,0],[a,0],[a,b],[0,b]]; } }
+    else if(type==="rhom"){ if(r&&Math.random()<.5) v=pick([[[0,0],[5,0],[8,4],[3,4]],[[0,0],[4,3],[4,8],[0,5]]]); else { do{ a=rint(1,3); b=rint(2,4); }while(a===b); v=[[0,-b],[a,0],[0,b],[-a,0]]; } }
+    else if(type==="para"){ do{ a=rint(2,5); c=pick([-2,-1,1,2]); d=rint(2,3); }while(a*a===c*c+d*d); v=[[0,0],[a,0],[a+c,d],[c,d]]; }
+    else if(type==="trap"){ do{ a=rint(3,6); e=rint(1,a-1); c=r?rint(0,a-e):rint(1,Math.max(1,a-e-1)); d=rint(2,3); }while(c+e>a); v=[[0,0],[a,0],[c+e,d],[c,d]]; }
+    else { var g=0; do{ v=[[0,0],[rint(3,5),rint(-1,1)],[rint(2,5),rint(2,4)],[rint(-1,1),rint(2,3)]]; g++; }while((quadProps(v).par>0||!convex(v))&&g<200); }
+    if(Math.random()<.5) v=v.map(function(p){ return [-p[0],p[1]]; }).reverse();
+    if(r&&type!=="sq"&&type!=="rect"&&type!=="rhom"&&Math.random()<.4) v=v.map(function(p){ return [p[1],-p[0]]; });
+    return v;
+  }
+  function convex(v){ var sg=0; for(var i=0;i<4;i++){ var a=v[i], b=v[(i+1)%4], c=v[(i+2)%4], cr=(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]); if(!cr) return false; var s2=cr>0?1:-1; if(sg&&s2!==sg) return false; sg=s2; } return true; }
+  function newGate(){
+    var L=Q.L, types=L>=4?["sq","rect","rhom","para","trap","none"]:["sq","rect","rhom","para","trap"], t;
+    if(Q.gold) types=types.concat(["sq","rhom","sq"]);
+    do{ t=pick(types); }while(t===Q.lastT&&Math.random()<.8); Q.lastT=t;
+    Q.v=makeQuad(t,L); Q.pr=quadProps(Q.v); Q.type=t; Q.sel={}; Q.marks=null; Q.anim=false; Q.res=null; geom(); draw();
+    task(["Tap every gate this shape may go through, then Go.","点出这个图形能进的所有门，再点“过门”。"]);
+    tell(Q.gi?["Here comes the next shape!","下一个图形来了！"]:["Some shapes fit more than one gate!","有的图形不只能进一道门哦！"]);
+    var b=''; GATES.forEach(function(g){ b+='<button type="button" class="gt" data-q="'+g[0]+'">'+T(cap(g[1]),g[2])+'<small>'+T(g[3],g[4])+'</small></button>'; });
+    b+='<button type="button" class="main" data-q="go">🚪 '+T("Go","过门")+'</button>';
+    K.btns(b,W<560?3:6); onBtns("data-q",function(v,x){ if(v==="go") goGate(); else toggleGate(v,x); });
+  }
+  function toggleGate(v,x){ if(busyQ("gate")) return; Q.sel[v]=!Q.sel[v]; if(!Q.sel[v]) delete Q.sel[v]; x.classList.toggle("sel",!!Q.sel[v]); K.tone([Q.sel[v]?600:420],.04,"triangle"); }
+  function gateGeo(){ var top=G.top+34, area=H-top-14, xs=Q.v.map(function(p){ return p[0]; }), ys=Q.v.map(function(p){ return p[1]; }),
+      x0=Math.min.apply(null,xs), x1=Math.max.apply(null,xs), y0=Math.min.apply(null,ys), y1=Math.max.apply(null,ys), cs=Math.min((W-70)/Math.max(1,x1-x0),(area-50)/Math.max(1,y1-y0),70);
+    return {ox:W/2-(x0+x1)/2*cs,oy:top+area/2-(y0+y1)/2*cs,cs:cs,x0:x0,x1:x1,y0:y0,y1:y1}; }
+  function shapeName(lg){ var t=Q.type==="none"?null:Q.type; if(!t) return lg?"普通四边形":"quadrilateral"; var g=GATES.filter(function(x){ return x[0]===t; })[0]; return lg?g[2]:g[1]; }
+  function drawGate(){
+    var g=gateGeo(), cs=g.cs, h=meter(Q.n,Q.gi), s='', P=Q.v.map(function(p){ return [g.ox+p[0]*cs,g.oy+p[1]*cs]; });
+    for(var i=Math.floor(g.x0)-1;i<=g.x1+1;i++) for(var j=Math.floor(g.y0)-1;j<=g.y1+1;j++){ var x=g.ox+i*cs, y=g.oy+j*cs; if(x>6&&x<W-6&&y>G.top+20&&y<H-6) s+='<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="2.6" fill="rgba(29,61,92,.25)"/>'; }
+    s+='<polygon points="'+P.map(function(p){ return f1(p[0])+','+f1(p[1]); }).join(" ")+'" fill="'+(Q.res&&Q.res.ok?"#7ed6a5":"#a6d8ff")+'" stroke="#1f5f8f" stroke-width="4" stroke-linejoin="round"/>';
+    // right-angle squares and equal-side ticks
+    for(i=0;i<4;i++){ if(!Q.pr.rt[i]) continue; var V=P[i], u=P[(i+1)%4], w=P[(i+3)%4], lu=Math.hypot(u[0]-V[0],u[1]-V[1]), lw=Math.hypot(w[0]-V[0],w[1]-V[1]), z=Math.min(15,cs*.4);
+      var a1=[V[0]+(u[0]-V[0])/lu*z,V[1]+(u[1]-V[1])/lu*z], a3=[V[0]+(w[0]-V[0])/lw*z,V[1]+(w[1]-V[1])/lw*z];
+      s+='<path d="M'+f1(a1[0])+' '+f1(a1[1])+'L'+f1(a1[0]+a3[0]-V[0])+' '+f1(a1[1]+a3[1]-V[1])+'L'+f1(a3[0])+' '+f1(a3[1])+'" fill="none" stroke="#c0392b" stroke-width="2.5"/>'; }
+    var groups=[], L2=Q.pr.L2; L2.forEach(function(l){ if(groups.indexOf(l)<0&&L2.filter(function(m){ return m===l; }).length>1) groups.push(l); });
+    for(i=0;i<4;i++){ var gi=groups.indexOf(L2[i]); if(gi<0) continue; var A=P[i], B=P[(i+1)%4], mx=(A[0]+B[0])/2, my=(A[1]+B[1])/2, dx=B[0]-A[0], dy=B[1]-A[1], dl=Math.hypot(dx,dy), ux=dx/dl, uy=dy/dl, nx=-uy*8, ny=ux*8;
+      for(var t=0;t<=gi;t++){ var o=(t-gi/2)*6; s+=ln(mx+ux*o-nx,my+uy*o-ny,mx+ux*o+nx,my+uy*o+ny,"#c0392b",3); } }
+    h+='<svg class="svg" width="'+W+'" height="'+H+'">'+s+'</svg>';
+    if(Q.res) h+='<span class="lbl '+(Q.res.ok?"ok":"no")+'" style="left:'+(W/2)+'px;top:'+f1(G.top+18)+'px">'+Q.res.text+'</span>';
+    return h;
+  }
+  function yesWhy(k,lg){ var p=Q.pr; return {para:["both pairs of opposite sides are parallel","两组对边都平行"],rect:["it has 4 right angles","它有 4 个直角"],rhom:["all 4 sides are the same length","4 条边一样长"],
+    sq:["it has 4 right angles and 4 equal sides","它有 4 个直角，4 条边也一样长"],trap:["only one pair of sides is parallel","只有一组对边平行"]}[k][lg]; }
+  function noWhy(k,lg){ var p=Q.pr, r;
+    if(k==="para") r=p.par===1?["only one pair of sides is parallel","只有一组对边平行"]:["its opposite sides are not parallel","它的对边不平行"];
+    else if(k==="rect") r=!p.m.para?(p.par===1?["only one pair of sides is parallel","只有一组对边平行"]:["its opposite sides are not parallel","它的对边不平行"]):["it has no right angles","它没有直角"];
+    else if(k==="rhom") r=["its 4 sides are not all the same length","4 条边不是一样长"];
+    else if(k==="sq") r=!p.m.rect?(p.m.para?["it has no right angles","它没有直角"]:["it does not have 4 right angles","它没有 4 个直角"]):["its 4 sides are not all the same length","4 条边不是一样长"];
+    else r=p.par===2?["both pairs of sides are parallel, not just one","两组对边都平行，不只一组"]:["it has no parallel sides","它没有平行的对边"];
+    return r[lg]; }
+  function goGate(){
+    if(busyQ("gate")) return; var m=Q.pr.m, missed=[], wrong=[], names=[[],[]];
+    GATES.forEach(function(g){ var k=g[0]; if(m[k]){ names[0].push(g[1]); names[1].push(g[2]); } if(m[k]&&!Q.sel[k]) missed.push(k); if(!m[k]&&Q.sel[k]) wrong.push(k); });
+    var sn=[shapeName(0),shapeName(1)];
+    [].forEach.call(document.querySelectorAll("#btns [data-q]"),function(x){ var k=x.getAttribute("data-q"); if(k==="go") return; x.classList.remove("sel"); if(m[k]) x.classList.add(Q.sel[k]?"gok":"gmiss"); else if(Q.sel[k]) x.classList.add("gbad"); });
+    if(!missed.length&&!wrong.length){ Q.anim=true; Q.res={ok:true,text:"🚪 "+(names[zh()?1:0].length?names[zh()?1:0].join(zh()?"、":", "):T("no gate","哪道门都不进"))}; draw(); yay(); Q.got.push([sn[0],sn[1]]);
+      var also=names[0].length>1?[" It is also a "+names[0].filter(function(x){ return x!==sn[0]; }).join(", a ")+".","它也是"+names[1].filter(function(x){ return x!==sn[1]; }).join("、")+"。"]:["",""];
+      tell(names[0].length?["Through! A "+sn[0]+"."+also[0],"过门啦！这是"+sn[1]+"。"+also[1]]:["Right: it has no parallel sides, so it fits no gate. It is just a quadrilateral.","对：它没有平行的对边，哪道门都进不了，只是一个普通四边形。"]);
+      Q.gi++; return nextOr(Q.gi,Q.n,function(){ good(joinGot(),["Every shape found its gates!","图形都过门啦！"]); },newGate,2300); }
+    miss(); bad(); Q.anim=true; Q.res={ok:false,text:"✗"}; draw();
+    var gn=function(k){ return GATES.filter(function(x){ return x[0]===k; })[0]; };
+    if(wrong.length){ var w=gn(wrong[0]); tell([cap(noWhy(wrong[0],0))+", so it cannot go through the "+w[1]+" gate.",noWhy(wrong[0],1)+"，不能进「"+w[2]+"」门。"]); }
+    else { var g2=gn(missed[0]); tell([cap(yesWhy(missed[0],0))+", so it may go through the "+g2[1]+" gate too!",yesWhy(missed[0],1)+"，所以也能进「"+g2[2]+"」门！"]); }
+    K.later(function(){ Q.anim=false; Q.res=null; Q.sel={}; [].forEach.call(document.querySelectorAll("#btns [data-q]"),function(x){ x.classList.remove("sel","gok","gmiss","gbad"); }); draw(); },3200);
+  }
+
+  // ---------- touch and keys ----------
+  function local(e){ var sr=$("stage").getBoundingClientRect(), z=W/sr.width; return [(e.clientX-sr.left)*z,(e.clientY-sr.top)*z]; }
+  var pmode=null;
+  function dragTrack(e){ var g=G.tk, p=local(e); if(!g) return; var dx=p[0]-g.B[0], dy=g.B[1]-p[1]; if(Math.hypot(dx,dy)<18) return; setTh(Math.atan2(dy,dx)*180/Math.PI); }
+  function dragTent(e){ var g=G.tg, p=local(e); if(!g) return; setC([Math.round((p[0]-g.x0)/g.cs),Math.round((p[1]-g.y0)/g.cs)]); }
+  $("stage").addEventListener("pointerdown",function(e){
+    if(!Q||K.busy||Q.over||Q.anim) return;
+    if(Q.k==="track"){ drag=true; try{ $("stage").setPointerCapture(e.pointerId); }catch(x){} dragTrack(e); e.preventDefault(); }
+    else if(Q.k==="tent"){ drag=true; try{ $("stage").setPointerCapture(e.pointerId); }catch(x){} dragTent(e); e.preventDefault(); }
+    else if(Q.k==="kite"&&!Q.cnt){ var cl=cellAt(local(e)); if(!cl) return; pmode=paintCell(cl,null); if(pmode!=null){ drag=true; try{ $("stage").setPointerCapture(e.pointerId); }catch(x){} } e.preventDefault(); }
+  });
+  $("stage").addEventListener("pointermove",function(e){ if(!drag||!Q||Q.anim||Q.over) return;
+    if(Q.k==="track") dragTrack(e); else if(Q.k==="tent") dragTent(e); else if(Q.k==="kite"&&pmode!=null){ var cl=cellAt(local(e)); if(cl) paintCell(cl,pmode); } });
+  ["pointerup","pointercancel"].forEach(function(ev){ $("stage").addEventListener(ev,function(){ drag=false; pmode=null; }); });
+  var keyDown={};
+  document.addEventListener("keydown",function(e){ if(!Q||$("over")) return;
+    if(Q.k==="track"){ if((e.key==="ArrowLeft"||e.key==="ArrowRight")&&!keyDown[e.key]){ keyDown[e.key]=1; turnT(e.key==="ArrowLeft"?1:-1); e.preventDefault(); } if(e.key==="Enter"||e.key===" "){ lay(); e.preventDefault(); } }
+    if(Q.k==="tent"){ var mv={ArrowLeft:"l",ArrowRight:"r",ArrowUp:"u",ArrowDown:"d"}[e.key]; if(mv){ stepC(mv); e.preventDefault(); } if(e.key==="Enter"||e.key===" "){ pitch(); e.preventDefault(); } }
+    if(Q.k==="kite"){ if(Q.cnt){ if(/^[0-6]$/.test(e.key)) countAns(+e.key); } else if(e.key==="Enter"){ fly(); e.preventDefault(); } }
+    if(Q.k==="gate"){ var gk=["para","rect","rhom","sq","trap"][+e.key-1]; if(gk){ var bt=document.querySelector('#btns [data-q="'+gk+'"]'); if(bt) toggleGate(gk,bt); } if(e.key==="Enter"){ goGate(); e.preventDefault(); } }
+  });
+  document.addEventListener("keyup",function(e){ keyDown[e.key]=0; if(Q&&Q.k==="track"&&(e.key==="ArrowLeft"||e.key==="ArrowRight")) turnT(0); });
+
+  // ---------- the round is over ----------
+  function good(eq,pr){
+    Q.over=true; K.hideAll(); task(['<span class="eqbig">'+eq+'</span><span class="cn">'+pr[0]+'</span>','<span class="eqbig">'+eq+'</span><span class="cn">'+pr[1]+'</span>']);
+    if(!Q.tries&&S.weak[Q.k]) S.weak[Q.k]--;
+    var extra=Q.gold?(Q.tries?1:3):0;
+    K.done(true,Q.tries);
+    if(extra){ S.coins+=extra; K.D.coins+=extra; K.save(); K.hud(); K.later(function(){ K.float("⭐ +"+extra+" 🪙"); },500); }
+    var c=$("fest"); if(c){ var b=document.createElement("div"); b.className="brick"; b.textContent="🪁"; b.style.left=(W/2)+"px"; b.style.top=(H/2)+"px"; $("stage").appendChild(b);
+      K.later(function(){ b.style.left=(W-56)+"px"; b.style.top="22px"; b.style.transform="scale(.5)"; },60);
+      K.later(function(){ b.remove(); drawBadge(true); K.tone([392,523,659],.06); },900); }
+  }
+  var mo=new MutationObserver(function(){ var o=$("over"); if(!o||o.querySelector(".endbadge")) return; var h2=o.querySelector("h2"); if(!h2) return;
+    h2.insertAdjacentHTML("afterend",'<div class="endbadge" style="background:#f1f9ec;border-radius:18px;padding:6px">'+festSvg(progress())+'</div>'); });
+  mo.observe($("wrap"),{childList:true});
+  window.__kite={q:function(){ return Q; },K:K,g:function(){ return G; },sol:function(){ var o=[]; for(var i=0;i<TC;i++) for(var j=0;j<TR;j++) if(fits(triInfo(Q.A,Q.B,[i,j]),Q.rq)) o.push([i,j]); return o; }};
+  K.start(); drawBadge(false);
+})();
+</script>
+</body></html>
