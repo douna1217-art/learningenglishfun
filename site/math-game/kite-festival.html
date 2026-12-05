@@ -258,8 +258,8 @@
     if((p[0]===Q.A[0]&&p[1]===Q.A[1])||(p[0]===Q.B[0]&&p[1]===Q.B[1])||(p[0]===Q.C[0]&&p[1]===Q.C[1])) return; Q.C=p; Q.res=null; K.tone([500+p[1]*20],.03,"triangle"); draw(); }
   function stepC(v){ var d={l:[-1,0],r:[1,0],u:[0,-1],d:[0,1]}[v], p=[Q.C[0]+d[0],Q.C[1]+d[1]];
     if(!busyQ("tent")&&((p[0]===Q.A[0]&&p[1]===Q.A[1])||(p[0]===Q.B[0]&&p[1]===Q.B[1]))) p=[p[0]+d[0],p[1]+d[1]]; setC(p); }
-  function kindTxt(info,lg){ return lg?{right:"有一个直角，是直角三角形",acute:"三个角都小于 90°，是锐角三角形",obtuse:"有一个角大于 90°，是钝角三角形"}[info.kind]:{right:"one angle is a right angle: a right triangle",acute:"all three angles are less than 90°: an acute triangle",obtuse:"one angle is more than 90°: an obtuse triangle"}[info.kind]; }
-  function sideTxt(info,lg){ return info.iso?(lg?"有两条边一样长，是等腰三角形":"two sides are the same length: isosceles"):(lg?"三条边都不一样长，是不等边三角形":"no two sides are the same length: scalene"); }
+  function kindTxt(info,lg){ return lg?{right:"有一个直角，是直角三角形",acute:"三个角都小于 90°，是锐角三角形",obtuse:"有一个角大于 90°，是钝角三角形"}[info.kind]:{right:"one angle is a right angle, so it is a right triangle",acute:"all three angles are less than 90°, so it is an acute triangle",obtuse:"one angle is more than 90°, so it is an obtuse triangle"}[info.kind]; }
+  function sideTxt(info,lg){ return info.iso?(lg?"有两条边一样长，是等腰三角形":"two sides are the same length, so it is isosceles"):(lg?"三条边都不一样长，是不等边三角形":"no two sides are the same length, so it is scalene"); }
   function pitch(){
     if(busyQ("tent")) return; var info=triInfo(Q.A,Q.B,Q.C), rq=Q.rq, nm=reqName(rq);
     if(!info){ miss(); bad(); Q.res={ok:false,text:"—"}; draw(); return tell(["The three corners are on one straight line: that is not a triangle.","三个顶点在一条直线上，不是三角形。"]); }
@@ -475,7 +475,7 @@
   var mo=new MutationObserver(function(){ var o=$("over"); if(!o||o.querySelector(".endbadge")) return; var h2=o.querySelector("h2"); if(!h2) return;
     h2.insertAdjacentHTML("afterend",'<div class="endbadge" style="background:#f1f9ec;border-radius:18px;padding:6px">'+festSvg(progress())+'</div>'); });
   mo.observe($("wrap"),{childList:true});
-  window.__kite={q:function(){ return Q; },K:K,g:function(){ return G; },sol:function(){ var o=[]; for(var i=0;i<TC;i++) for(var j=0;j<TR;j++) if(fits(triInfo(Q.A,Q.B,[i,j]),Q.rq)) o.push([i,j]); return o; }};
+  window.__kite={q:function(){ return Q; },K:K,g:function(){ return G; },mk:function(t,L){ var v=makeQuad(t,L); return {v:v,m:quadProps(v).m,cv:convex(v)}; },sol:function(){ var o=[]; for(var i=0;i<TC;i++) for(var j=0;j<TR;j++) if(fits(triInfo(Q.A,Q.B,[i,j]),Q.rq)) o.push([i,j]); return o; }};
   K.start(); drawBadge(false);
 })();
 </script>
