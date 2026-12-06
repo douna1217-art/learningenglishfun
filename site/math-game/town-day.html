@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Town Day</title>
+<meta name="theme-color" content="#d6457b">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Town Day, Grade 2 Unit 6: a different game every round about money, time and shapes. Pay with coins, count coins, read and set the clock, find equal shares and name shapes, and work out the change. Every round won builds the town.">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.badge{position:absolute;right:6px;top:6px;z-index:7;width:84px;height:64px;background:rgba(255,255,255,.88);border-radius:14px;padding:3px;box-shadow:0 3px 0 rgba(0,0,0,.1);pointer-events:none}
+.badge svg{width:100%;height:100%;display:block}
+.badge.grow{animation:cgrow .7s}@keyframes cgrow{40%{transform:scale(1.25)}}
+.brick{position:absolute;z-index:9;font-size:1.6rem;pointer-events:none;transition:left .8s ease-in,top .8s ease-in,transform .8s ease-in}
+.goldf{z-index:1;border-radius:22px;box-shadow:inset 0 0 0 6px #f5b301,inset 0 0 22px 8px rgba(255,216,74,.7);animation:gpulse 1.6s infinite alternate}
+@keyframes gpulse{to{box-shadow:inset 0 0 0 6px #ffd84a,inset 0 0 30px 12px rgba(255,216,74,.9)}}
+.goldtag{display:block;font:700 .95rem Fredoka,sans-serif;color:#a06a00;margin-bottom:2px}
+.eqbig{font-family:Fredoka,sans-serif;font-size:1.5rem;color:#2f9e5b}
+.stage .helper{max-width:52%}
+.meter{position:absolute;z-index:3;display:flex;gap:6px;transform:translateX(-50%)}.meter i{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 3px #fff;display:block}.meter i.on{background:#ffd84a;box-shadow:inset 0 0 0 3px #e0a800}
+.street{position:absolute;left:0;right:0;bottom:0;z-index:0;background:linear-gradient(180deg,#b9c3cf,#9aa6b4)}
+.item{position:absolute;z-index:3;transform:translateX(-50%);text-align:center;line-height:1}
+.tag{display:inline-block;margin-top:4px;background:#fff;border-radius:10px;padding:2px 10px;font:700 1.5rem Fredoka,sans-serif;color:#b0306a;box-shadow:0 3px 0 rgba(0,0,0,.15);white-space:nowrap}
+.tray{position:absolute;z-index:2;border-radius:16px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 3px rgba(176,48,106,.25)}
+.coin{position:absolute;z-index:3;line-height:0}.coin img{width:100%;height:auto;display:block;border-radius:50%;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.coin.bill img{border-radius:4px}
+.coin.new{animation:cnew .35s}@keyframes cnew{0%{transform:scale(.3)}70%{transform:scale(1.15)}}
+.cval{position:absolute;z-index:4;transform:translateX(-50%);font:700 .9rem Fredoka,sans-serif;color:#5a3550;white-space:nowrap}
+.btns .cb{padding:4px 0;display:flex;flex-direction:column;align-items:center;gap:2px;font:700 .95rem Fredoka,sans-serif}
+.btns .cb img{height:40px;width:auto;border-radius:50%}.btns .cb.bill img{border-radius:3px;height:30px;margin:5px 0}
+.btns .bb{font-family:Fredoka,sans-serif;font-size:1.2rem;padding:9px 0}
+.btns .bb.go{background:#f5b301;color:#3b2a00;box-shadow:0 4px 0 #b88a00}.btns .bb.x{background:#ffe1cf}
+.btns .card{font-family:Fredoka,sans-serif;font-size:1.6rem;padding:10px 0;background:#ffeaf3;color:#8a2453}
+.btns .card svg{width:72px;height:72px;display:block;margin:0 auto}
+.btns .pd{font-family:Fredoka,sans-serif;font-size:1.4rem;padding:7px 0}
+.clock{position:absolute;z-index:3;transform:translateX(-50%)}.clock svg{width:100%;height:100%;display:block}
+.shape{position:absolute;z-index:3;transform:translateX(-50%)}.shape svg{width:100%;height:100%;display:block;overflow:visible}
+.wallet{position:absolute;z-index:3;transform:translateX(-50%);background:#fff;border-radius:14px;padding:4px 14px;font:700 1.4rem Fredoka,sans-serif;color:#2f6d3a;box-shadow:0 3px 0 rgba(0,0,0,.12);white-space:nowrap}
+.av{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;min-width:1.9em;height:1.55em;padding:0 .2em;margin:2px .15em;border-radius:12px;background:#fff;border:3px solid #f5b301;box-shadow:0 3px 0 rgba(0,0,0,.12);color:#a06a00;font:700 1.45em/1 Fredoka,sans-serif}.av:empty{animation:avb 1.4s ease-in-out infinite}@keyframes avb{50%{border-color:#ffe08a;background:#fffbe8}}
+.av.no{background:#ffd6d0;color:#b0352c;border-color:#e8504a;animation:kshake .4s}
+.endbadge{width:170px;height:130px;margin:4px auto 0}.endbadge svg{width:100%;height:100%}
+.wrap .stage{height:max(380px,calc(100vh - 390px))}
+.wrap.fitted .tag{font-size:2rem}.wrap.fitted .cval{font-size:1.1rem}
+</style>
+</head><body>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261228a"></script><script src="g1kit.js?v=20261203c"></script>
+<script>
+(function(){
+  "use strict";
+  // Town Day (Grade 2, Unit 6: money, time, shapes and equal shares).
+  // 6 rounds a level, 5 won opens the next. A different game each round, never the same twice in a row; the games missed more often
+  // come up more often. No hints before an answer; after a wrong one the helper says why. 3 wrong in a round loses the round.
+  //   pay     the shop: pay exactly the price with coins (level 3+ quarters, level 4+ a dollar bill)
+  //   count   how much money is this? (level 3+ the coins are mixed up and have no labels)
+  //   clock   read the clock and pick the time (level 1 o'clock and half past, 2 quarter past and to, 3+ every 5 minutes; 3+ also set the clock)
+  //   shapes  which picture shows thirds? what part is coloured? what shape has 5 sides? (from level 2)
+  //   change  money stories: how much is left, how much in all (from level 4)
+  // Round 4 of a level is the golden round: one more to do, double coins. Each round won builds this level's part of the town.
+  var $=function(id){ return document.getElementById(id); };
+  var Q=null, W=0, H=0, G={}, last="", curL=0;
+  var K=G1Kit({
+    id:"town-day", store:"townDay.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["🏘️ Town Day","🏘️ 小镇一日"], name:"Town Day", nameZh:"小镇一日", sub:["Money, Time and Shapes","钱币、时间和图形"], lang:true, read:"button",
+    score:["Games","局"], goal:6, need:5, pause:2600,
+    colors:{bg:"#fff0f6",line:"#ffd0e3",accent:"#d6457b",stage:"linear-gradient(180deg,#ffe3ef,#fff8fb)"},
+    how:['<div>🪙 Pay the exact price with coins.</div><div>💰 Count the coins: how much money?</div><div>🕰️ Read the clock, or set it.</div><div>🍕 Equal shares and shapes.</div><div>🧾 Money stories: how much is left?</div><div>🎡 Every round you win builds the town!</div>',
+         '<div>🪙 用硬币正好付出价钱。</div><div>💰 数一数：一共多少钱？</div><div>🕰️ 读钟表，或者拨钟表。</div><div>🍕 平均分和图形。</div><div>🧾 钱的应用题：还剩多少？</div><div>🎡 每赢一局，小镇就多建一点！</div>'],
+    welcome:["🏘️ Welcome to Town Day!","🏘️ 欢迎来到小镇一日！"], hello:["Let's spend a day in town!","一起去小镇过一天吧！"],
+    round:round, resize:function(){ if(Q&&!Q.over&&!Q.anim) draw(); }
+  });
+  var S=K.S; if(!S.weak) S.weak={};
+  function zh(){ return K.lang()==="zh"; }
+  function T(en,cn){ return zh()?cn:en; }
+  function pick(a){ return a[K.rnd(a.length)]; }
+  function rint(a,b){ return a+K.rnd(b-a+1); }
+  function clean(t){ return String(t).replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim(); }
+  function task(pr,spk){ spk=spk||pr; if(Q&&Q.gold&&!Q.over) pr=['<span class="goldtag">⭐ Golden round · double coins!</span>'+pr[0],'<span class="goldtag">⭐ 金色挑战 · 金币翻倍！</span>'+pr[1]];
+    K.task(pr,clean(spk[0]),clean(spk[1])); }
+  function tell(pr){ K.say(pr); }
+  function bad(){ K.tone([200,150],.14,"sawtooth"); }
+  function yay(){ K.tone([660,880,1100],.07); }
+  function clink(){ K.tone([1320,1760],.04,"triangle"); }
+
+  // ---------- the town: level p builds part p ----------
+  var VIL=["🏪","🏤","🚒","🎠","🎡"];
+  function vilSvg(prog){
+    var s='<svg viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="58" width="100" height="12" rx="4" fill="#b9c3cf"/>';
+    var pos=[[14,60],[34,60],[54,60],[73,60],[90,60]];
+    for(var p=1;p<=5;p++){ var o=prog[p]||0; if(o<=0) continue; var fs=8+18*o; s+='<text x="'+pos[p-1][0]+'" y="'+pos[p-1][1]+'" font-size="'+fs.toFixed(1)+'" text-anchor="middle">'+VIL[p-1]+'</text>'; }
+    return s+'</svg>';
+  }
+  function progress(){ var L=curL||K.L, o={}; for(var p=1;p<=5;p++) o[p]=p<Math.max(S.day,L)?1:0; if(curL&&curL<=5&&curL>=S.day&&K.D) o[curL]=Math.min(1,K.D.ok/5); return o; }
+  function drawBadge(grow){ var c=$("vilb"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="vilb"></div>'); c=$("vilb"); } c.innerHTML=vilSvg(progress()); if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
+
+  // ---------- a round ----------
+  var KINDS={1:["pay","count","clock"],2:["pay","count","clock","shapes"],3:["pay","count","clock","shapes"]};
+  function round(){
+    var L=K.L, tut=K.D.tut&&K.D.n===1, games=KINDS[L]||["pay","count","clock","shapes","change"];
+    var bag=[]; games.forEach(function(g){ if(g===last) return; var w=1+Math.min(3,S.weak[g]||0); for(var i=0;i<w;i++) bag.push(g); });
+    var g=tut?"pay":pick(bag); if(window.__townOnly) g=window.__townOnly;
+    curL=L; last=g; Q={k:g,tries:0,wrong:0,gold:K.D.n===4&&!tut,L:L,tut:tut,done:0};
+    Q.n=(g==="pay"?2:3)+(Q.gold?1:0);
+    drawBadge(false);
+    ({pay:newPay,count:newCount,clock:newClock,shapes:newShapes,change:newChange})[g]();
+  }
+  function miss(){ Q.tries++; Q.wrong++; S.weak[Q.k]=(S.weak[Q.k]||0)+1; K.save(); }
+  function busyQ(){ return !Q||Q.anim||Q.over||K.busy; }
+  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.top=Math.max(76,H*.15); }
+  function meter(){ var h='<div class="meter" style="left:'+(W/2)+'px;top:'+(G.top-34)+'px">'; for(var i=0;i<Q.n;i++) h+='<i class="'+(i<Q.done?"on":"")+'"></i>'; return h+'</div>'; }
+  function draw(){ geom(); var h=''; if(Q.gold) h+='<div class="bg goldf"></div>'; h+='<div class="street" style="top:'+(H-22)+'px"></div>'+meter()+(Q.scene?Q.scene():''); $("scene").innerHTML=h; }
+  function lost(pr,eq){ Q.over=true; K.hideAll(); tell(pr); task(['<span class="eqbig">'+eq+'</span>','<span class="eqbig">'+eq+'</span>']); K.done(false); }
+
+  // ---------- asking: a number pad or answer cards ----------
+  function ask(o){ Q.o=o; Q.val=""; Q.typing=null; Q.choose=null; Q.anim=false;
+    if(o.type==="pad"){ pad(); Q.typing=function(v){ check(v===o.ans,v); }; Q.act={t:"pad",ans:o.ans}; }
+    else if(o.type==="pick"){ K.btns(o.opts.map(function(h,i){ return '<button type="button" class="card" data-o="'+i+'">'+h+'</button>'; }).join(""),o.cols||o.opts.length); Q.choose=function(i,btn){ check(i===o.ans,i,btn); }; Q.act={t:"pick",ans:o.ans}; }
+    draw(); task(o.pr,o.spk);
+  }
+  function check(ok,v,btn){ if(busyQ()) return; var o=Q.o;
+    if(ok){ if(o.type==="pad") padOk(v); yay(); Q.typing=null; Q.choose=null; Q.done++; Q.eq=o.eq; Q.anim=true; Q.act=null; draw();
+      tell(pick([["Right!","对了！"],["Great!","真棒！"],["Yes!","没错！"]]));
+      return K.later(function(){ Q.anim=false; if(Q.done>=Q.n) return good(o.win||["Great job!","真棒！"]); o.next(); },1200); }
+    miss(); bad(); if(o.type==="pad") padBad(); else if(btn) K.bad(btn);
+    var w=o.why(v); tell(w); if(Q.wrong>=3) return lost(w,o.eq);
+  }
+
+  // ---------- money ----------
+  var COIN={1:{f:"penny.png",en:"penny",cn:"1 分",d:.82},5:{f:"nickel.png",en:"nickel",cn:"5 分",d:.92},10:{f:"dime.png",en:"dime",cn:"1 角",d:.78},25:{f:"quarter.png",en:"quarter",cn:"25 分",d:1},100:{f:"dollar.jpg",en:"dollar",cn:"1 元",d:2.3,bill:true}};
+  function money(c){ return c>=100?"$"+Math.floor(c/100)+"."+("0"+c%100).slice(-2):c+"¢"; }
+  function coinsOf(L){ return L<=2?[10,5,1]:L===3?[25,10,5,1]:[100,25,10,5,1]; }
+  function greedy(amt,set){ var out=[]; set.forEach(function(v){ while(amt>=v){ out.push(v); amt-=v; } }); return out; }
+  function coinHtml(v,x,y,s,isNew){ var c=COIN[v], w=c.bill?s*2.3:s*c.d; return '<div class="coin'+(c.bill?" bill":"")+(isNew?" new":"")+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px"><img src="money/'+c.f+'" alt="'+c.en+'"></div>'; }
+  // lay coins out in rows inside a box; returns html
+  function coinRows(list,box,labels){
+    var n=list.length, s=Math.min(64,box.w/Math.min(n+1,6)), per, rows, wSum;
+    for(;s>18;s-=2){ per=Math.max(1,Math.floor(box.w/(s*1.15))); rows=Math.ceil(n/per); if(rows*(s*(labels?1.35:1.12))<=box.h) break; }
+    per=Math.max(1,Math.floor(box.w/(s*1.15))); var h='', x=box.x, y=box.y, rowH=s*(labels?1.35:1.12), rowStart=0;
+    for(var i=0;i<n;i++){ var v=list[i], cw=(COIN[v].bill?s*2.3:s*COIN[v].d)+s*.15;
+      if(x+cw>box.x+box.w&&i>rowStart){ x=box.x; y+=rowH; rowStart=i; }
+      var cs=COIN[v].bill?s:s*COIN[v].d;
+      h+=coinHtml(v,x,y+(s-cs)/2,s,Q.newC&&i===n-1);
+      if(labels) h+='<div class="cval" style="left:'+(x+(cw-s*.15)/2)+'px;top:'+(y+s+1)+'px">'+money(v)+'</div>';
+      x+=cw; }
+    return h;
+  }
+  var ITEMS=["🍭","🧃","🍪","🎈","🧸","🖍️","🍩","🪀","🍎","📒"];
+  function priceFor(L){ return L<=1?rint(11,45):L===2?rint(20,75):L===3?rint(30,99):rint(105,175); }
+  function newPay(){
+    var L=Q.L, price=Q.tut&&!Q.done?16:priceFor(L), set=coinsOf(L); while(price===Q.lastP) price=priceFor(L); Q.lastP=price;
+    Q.pay={price:price,list:[],item:pick(ITEMS),set:set}; Q.newC=false; Q.typing=null; Q.choose=null; Q.anim=false;
+    K.btns(set.map(function(v){ return '<button type="button" class="cb'+(COIN[v].bill?" bill":"")+'" data-c="'+v+'"><img src="money/'+COIN[v].f+'" alt="">'+money(v)+'</button>'; }).join("")+'<button type="button" class="bb x" data-c="x">↩︎</button><button type="button" class="bb go" data-c="ok">✓</button>',set.length+2>6?4:set.length+2);
+    Q.act={t:"build",seq:greedy(price,set).map(function(v){ return '[data-c="'+v+'"]'; }),ok:'[data-c="ok"]'};
+    Q.scene=function(){ var p=Q.pay, iy=G.top+4, s='<div class="item" style="left:'+(W/2)+'px;top:'+iy+'px"><div style="font-size:'+Math.min(64,H*.12)+'px">'+p.item+'</div><div class="tag">'+money(p.price)+'</div></div>';
+      var ty=iy+Math.min(64,H*.12)+54, box={x:20,y:ty,w:W-40,h:H-ty-36};
+      s+='<div class="tray" style="left:'+(box.x-8)+'px;top:'+(box.y-8)+'px;width:'+(box.w+16)+'px;height:'+(box.h+16)+'px"></div>';
+      return s+coinRows(p.list,{x:box.x+4,y:box.y+4,w:box.w-8,h:box.h-8},false); };
+    Q.o={type:"build"}; draw();
+    task(['Pay exactly <b>'+money(price)+'</b>, then tap ✓.','正好付 <b>'+money(price)+'</b>，再点 ✓。'],['Pay exactly '+money(price).replace("¢"," cents")+'.','正好付 '+price+' 分。']);
+    if(Q.tut&&!Q.done) tell(["A dime is 10¢, a nickel 5¢, a penny 1¢.","1 角是 10 分，5 分硬币是 5 分，1 分硬币是 1 分。"]); else tell(Q.done?["Next customer!","下一位顾客！"]:["Tap coins to pay.","点硬币来付钱。"]);
+  }
+  function payCoin(v){ if(busyQ()||Q.k!=="pay") return; var p=Q.pay;
+    if(v==="x"){ if(p.list.length){ p.list.pop(); K.tone([380],.05); Q.newC=false; draw(); } return; }
+    if(v==="ok"){ var sum=p.list.reduce(function(a,b){ return a+b; },0), eq=money(p.price)+" = "+greedy(p.price,p.set).map(money).join(" + ");
+      Q.o={type:"build",eq:eq,next:newPay,win:["Great shopping!","买东西真棒！"],why:function(){
+        var show=p.list.length?p.list.slice().sort(function(a,b){ return b-a; }).map(money).join(" + ")+" = "+money(sum):"0¢";
+        return sum<p.price?["You paid "+show+". That is "+(p.price-sum)+"¢ too little.","你付了 "+show+"，少了 "+(p.price-sum)+" 分。"]:["You paid "+show+". That is "+(sum-p.price)+"¢ too much. Tap ↩︎ to take a coin back.","你付了 "+show+"，多了 "+(sum-p.price)+" 分。点 ↩︎ 拿回硬币。"]; }};
+      return check(sum===p.price); }
+    if(p.list.length>=24) return; p.list.push(+v); clink(); Q.newC=true; draw(); Q.newC=false;
+  }
+  function newCount(){
+    var L=Q.L, set=coinsOf(L), amt=L<=1?rint(12,48):L===2?rint(20,90):L===3?rint(30,99):rint(105,190), list=greedy(amt,set);
+    // swap some coins for smaller ones so it is not always the fewest coins
+    if(L>=2&&Math.random()<.6){ var i=list.indexOf(10); if(i>=0) list.splice(i,1,5,5); }
+    if(L>=3) list=K.shuffle(list);
+    var lab=L<=2;
+    Q.scene=function(){ return coinRows(list,{x:20,y:G.top+16,w:W-40,h:H-G.top-60},lab); };
+    var sorted=list.slice().sort(function(a,b){ return b-a; }), run=0, steps=sorted.map(function(v){ run+=v; return run; });
+    ask({type:"pad",ans:amt,eq:sorted.map(money).join(" + ")+" = "+amt+"¢",next:newCount,win:["Great counting!","数钱真棒！"],
+      pr:['How much money? <span class="av" id="av"></span>¢','一共多少钱？<span class="av" id="av"></span> 分'],spk:['How many cents in all?','一共多少分？'],
+      why:function(){ return ["Start with the biggest: "+steps.join(", ")+". That is "+amt+"¢.","从最大的开始数："+steps.join("、")+"。一共 "+amt+" 分。"]; }});
+    tell(Q.done?["Another pile!","再数一堆！"]:L>=3?["Biggest coins first is easier.","先数大的会更容易。"]:["Count the coins.","数一数硬币。"]);
+  }
+  function newChange(){
+    var t=pick(["left","total","more"]), a, b, ans, it=pick(ITEMS), it2=pick(ITEMS), pr, sp;
+    if(t==="left"){ a=pick([50,75,100]); b=rint(12,a-8); ans=a-b; pr=['You have <b>'+money(a)+'</b>. You buy '+it+' for <b>'+money(b)+'</b>. How much is left? <span class="av" id="av"></span>¢','你有 <b>'+money(a)+'</b>，买 '+it+' 花了 <b>'+money(b)+'</b>。还剩多少？<span class="av" id="av"></span> 分'];
+      sp=['You have '+a+' cents. You spend '+b+' cents. How much is left?','你有 '+a+' 分，花了 '+b+' 分。还剩多少分？']; }
+    else if(t==="total"){ a=rint(15,55); b=rint(15,99-a); ans=a+b; pr=[it+' costs <b>'+money(a)+'</b> and '+it2+' costs <b>'+money(b)+'</b>. How much for both? <span class="av" id="av"></span>¢',it+' 要 <b>'+money(a)+'</b>，'+it2+' 要 <b>'+money(b)+'</b>。一共多少？<span class="av" id="av"></span> 分'];
+      sp=['One costs '+a+' cents and one costs '+b+' cents. How much for both?','一个 '+a+' 分，一个 '+b+' 分。一共多少分？']; }
+    else { a=rint(15,45); ans=rint(12,40); b=a+ans; pr=['You have <b>'+money(a)+'</b>. '+it+' costs <b>'+money(b)+'</b>. How much more do you need? <span class="av" id="av"></span>¢','你有 <b>'+money(a)+'</b>，'+it+' 要 <b>'+money(b)+'</b>。还差多少？<span class="av" id="av"></span> 分'];
+      sp=['You have '+a+' cents. It costs '+b+' cents. How much more do you need?','你有 '+a+' 分，要 '+b+' 分。还差多少分？']; }
+    var eq=t==="total"?a+"¢ + "+b+"¢ = "+ans+"¢":t==="left"?a+"¢ − "+b+"¢ = "+ans+"¢":b+"¢ − "+a+"¢ = "+ans+"¢";
+    Q.scene=function(){ return '<div class="item" style="left:'+(W/2)+'px;top:'+(G.top+(H-G.top)*.2)+'px"><div style="font-size:'+Math.min(90,H*.18)+'px">'+(t==="total"?it+it2:t==="left"?"👛"+it:it+"👛")+'</div></div>'; };
+    ask({type:"pad",ans:ans,eq:eq,next:newChange,win:["Great money thinking!","钱算得真棒！"],pr:pr,spk:sp,
+      why:function(){ return t==="total"?["Add: "+eq+".","加起来："+eq+"。"]:t==="left"?["Take away what you spend: "+eq+".","减去花掉的："+eq+"。"]:["From "+a+"¢ up to "+b+"¢: "+eq+".","从 "+a+" 分到 "+b+" 分："+eq+"。"]; }});
+    tell(Q.done?["Next story!","下一个故事！"]:["Read the story carefully.","仔细读题。"]);
+  }
+
+  // ---------- the clock ----------
+  function clockSvg(h,m,sz){
+    var s='<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="94" fill="#fff" stroke="#8a2453" stroke-width="8"/>';
+    for(var i=0;i<60;i++){ var a=i*6*Math.PI/180, r1=i%5?84:78; s+='<line x1="'+(100+Math.sin(a)*r1)+'" y1="'+(100-Math.cos(a)*r1)+'" x2="'+(100+Math.sin(a)*88)+'" y2="'+(100-Math.cos(a)*88)+'" stroke="#5a3550" stroke-width="'+(i%5?1.5:3.5)+'"/>'; }
+    for(i=1;i<=12;i++){ var b=i*30*Math.PI/180; s+='<text x="'+(100+Math.sin(b)*64)+'" y="'+(100-Math.cos(b)*64+8)+'" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="22" fill="#3b2140">'+i+'</text>'; }
+    var ha=((h%12)+m/60)*30*Math.PI/180, ma=m*6*Math.PI/180;
+    s+='<line x1="100" y1="100" x2="'+(100+Math.sin(ha)*44)+'" y2="'+(100-Math.cos(ha)*44)+'" stroke="#2b4a8a" stroke-width="9" stroke-linecap="round"/>';
+    s+='<line x1="100" y1="100" x2="'+(100+Math.sin(ma)*74)+'" y2="'+(100-Math.cos(ma)*74)+'" stroke="#e8504a" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="100" r="7" fill="#3b2140"/></svg>';
+    return s;
+  }
+  function tstr(h,m){ return h+":"+("0"+m).slice(-2); }
+  function timeFor(L){ var h=rint(1,12), m=L<=1?pick([0,30]):L===2?pick([0,15,30,45]):5*rint(0,11); return [h,m]; }
+  function timeWords(h,m){ var nh=h%12+1;
+    if(m===0) return [h+" o'clock",h+" 点整"]; if(m===30) return ["half past "+h,h+" 点半"]; if(m===15) return ["quarter past "+h,h+" 点 15 分"]; if(m===45) return ["quarter to "+nh,h+" 点 45 分"];
+    return [tstr(h,m),h+" 点 "+m+" 分"]; }
+  function newClock(){
+    Q.clk=null;
+    var L=Q.L, set=L>=3&&Math.random()<.45, tm=timeFor(L); while(Q.lastT===tm.join()) tm=timeFor(L); Q.lastT=tm.join(); var h=tm[0], m=tm[1], csz=Math.min(W*.62,H-G.top-30,300);
+    var why=function(){ var hr=m?[" The short hand is past "+h+".","短针过了 "+h+"。"]:[" The short hand points to "+h+".","短针指着 "+h+"。"];
+      return ["The long hand on "+(m?m/5:12)+" means "+m+" minutes."+hr[0]+" It is "+tstr(h,m)+".","长针指着 "+(m?m/5:12)+"，是 "+m+" 分。"+hr[1]+"所以是 "+tstr(h,m)+"。"]; };
+    if(set){ Q.clk={h:12,m:0,th:h,tm:m}; Q.typing=null; Q.choose=null; Q.anim=false;
+      K.btns('<button type="button" class="bb" data-k="h">'+T("hour","时")+' +1</button><button type="button" class="bb" data-k="m">'+T("min","分")+' +5</button><button type="button" class="bb x" data-k="r">↺</button><button type="button" class="bb go" data-k="ok">✓</button>',4);
+      var seq=[], i; for(i=0;i<m/5;i++) seq.push('[data-k="m"]'); for(i=0;i<h%12;i++) seq.push('[data-k="h"]');
+      Q.act={t:"build",seq:seq,ok:'[data-k="ok"]'};
+      Q.scene=function(){ var c=Q.clk; return '<div class="clock" style="left:'+(W/2)+'px;top:'+(G.top+8)+'px;width:'+csz+'px;height:'+csz+'px">'+clockSvg(c.h,c.m)+'</div>'; };
+      Q.o={type:"build"}; draw();
+      task(['Set the clock to <b>'+tstr(h,m)+'</b>, then tap ✓.','把钟拨到 <b>'+tstr(h,m)+'</b>，再点 ✓。'],['Set the clock to '+timeWords(h,m)[0]+'.','把钟拨到 '+timeWords(h,m)[1]+'。']);
+      return tell(Q.done?["Another time!","再拨一个！"]:["The long hand shows the minutes.","长针表示分钟。"]); }
+    var opts=[tstr(h,m)], cand=[tstr(m?Math.round(m/5)||12:h,h*5%60),tstr(h%12+1,m),tstr(h===1?12:h-1,m),tstr(h,(m+30)%60),tstr(h,(m+15)%60)];
+    K.shuffle(cand).forEach(function(c){ if(opts.length<3&&opts.indexOf(c)<0) opts.push(c); });
+    opts=K.shuffle(opts);
+    Q.scene=function(){ return '<div class="clock" style="left:'+(W/2)+'px;top:'+(G.top+8)+'px;width:'+csz+'px;height:'+csz+'px">'+clockSvg(h,m)+'</div>'; };
+    ask({type:"pick",ans:opts.indexOf(tstr(h,m)),opts:opts,eq:"🕰️ "+tstr(h,m),next:newClock,win:["You can tell time!","你会看钟啦！"],
+      pr:['What time is it?','现在几点？'],why:why});
+    tell(Q.done?["Next clock!","下一个钟！"]:["Short hand: hours. Long hand: minutes.","短针是时，长针是分。"]);
+  }
+  function clockBtn(k){ if(busyQ()||Q.k!=="clock"||!Q.clk) return; var c=Q.clk;
+    if(k==="h"){ c.h=c.h%12+1; K.tone([700],.05); return draw(); }
+    if(k==="m"){ c.m+=5; if(c.m===60){ c.m=0; c.h=c.h%12+1; } K.tone([900],.04); return draw(); }
+    if(k==="r"){ c.h=12; c.m=0; K.tone([380],.05); return draw(); }
+    if(k==="ok"){ var ok=c.h===c.th&&c.m===c.tm, th=c.th, tm=c.tm, sh=c.h, sm=c.m;
+      Q.o={type:"build",eq:"🕰️ "+tstr(th,tm),next:newClock,win:["You can tell time!","你会看钟啦！"],why:function(){
+        return ["Your clock says "+tstr(sh,sm)+". For "+tstr(th,tm)+" the long hand goes to "+(tm?tm/5:12)+" and the short hand to "+th+(tm?" (a bit past)":"")+".","你的钟是 "+tstr(sh,sm)+"。"+tstr(th,tm)+" 要把长针拨到 "+(tm?tm/5:12)+"，短针拨到 "+th+(tm?"（稍过一点）":"")+"。"]; }};
+      return check(ok); }
+  }
+
+  // ---------- shapes and equal shares ----------
+  var FR={2:["halves","a half","二等分","二分之一"],3:["thirds","a third","三等分","三分之一"],4:["fourths","a fourth","四等分","四分之一"]};
+  // a circle or a rectangle cut into n parts; equal or not; shade one part
+  function shareSvg(shape,n,equal,shade){
+    var s='<svg viewBox="0 0 100 100">', col="#ffd6e6", st='stroke="#8a2453" stroke-width="3"';
+    if(shape==="c"){ var cuts=[]; for(var i=0;i<n;i++) cuts.push(i/n); if(!equal){ cuts=n===2?[0,.32]:n===3?[0,.2,.55]:[0,.18,.5,.62]; }
+      for(i=0;i<n;i++){ var a0=cuts[i]*2*Math.PI, a1=(i+1<n?cuts[i+1]:1)*2*Math.PI, big=a1-a0>Math.PI?1:0;
+        s+='<path d="M50 50L'+(50+44*Math.sin(a0))+' '+(50-44*Math.cos(a0))+'A44 44 0 '+big+' 1 '+(50+44*Math.sin(a1))+' '+(50-44*Math.cos(a1))+'Z" fill="'+(shade&&i===0?"#e8508a":col)+'" '+st+'/>'; } }
+    else { var xs=[]; for(var j=0;j<=n;j++) xs.push(8+84*j/n); if(!equal) xs=n===2?[8,38,92]:n===3?[8,24,60,92]:[8,20,44,60,92];
+      for(j=0;j<n;j++) s+='<rect x="'+xs[j]+'" y="22" width="'+(xs[j+1]-xs[j])+'" height="56" fill="'+(shade&&j===0?"#e8508a":col)+'" '+st+'/>'; }
+    return s+'</svg>';
+  }
+  var POLY={3:["triangle","三角形"],4:["quadrilateral","四边形"],5:["pentagon","五边形"],6:["hexagon","六边形"]};
+  function polySvg(n,seed){ var s='<svg viewBox="0 0 100 100"><polygon points="', pts=[];
+    for(var i=0;i<n;i++){ var a=(i/n+seed*.1)*2*Math.PI, r=40+((i*37+seed*13)%9)-4; pts.push((50+r*Math.sin(a)).toFixed(1)+","+(52-r*Math.cos(a)).toFixed(1)); }
+    return s+pts.join(" ")+'" fill="#ffd6e6" stroke="#8a2453" stroke-width="3.5" stroke-linejoin="round"/></svg>'; }
+  function newShapes(){
+    var v=pick(Q.L>=3?["which","part","poly","poly"]:["which","part","poly"]); if(v===Q.lastV) v=v==="poly"?"which":"poly"; Q.lastV=v;
+    if(v==="which"){ var n=rint(2,4), shp=pick(["c","r"]), opts=[{n:n,e:true},{n:n,e:false},{n:n===4?3:n+1,e:true}], sh=K.shuffle(opts), ans=sh.indexOf(opts[0]);
+      Q.scene=function(){ return '<div class="item" style="left:'+(W/2)+'px;top:'+(G.top+(H-G.top)*.28)+'px"><div style="font-size:'+Math.min(80,H*.16)+'px">'+(shp==="c"?"🍕":"🍫")+'</div></div>'; };
+      return ask({type:"pick",ans:ans,opts:sh.map(function(o){ return shareSvg(shp,o.n,o.e,false); }),eq:"✂️ "+T(FR[n][0],FR[n][2]),next:newShapes,win:["Fair shares!","分得真公平！"],
+        pr:['Which one is cut into equal <b>'+FR[n][0]+'</b>?','哪一个是 <b>'+FR[n][2]+'</b>（每份一样大）？'],
+        why:function(i){ var o=sh[i]; return o.n!==n?["That one has "+o.n+" parts. "+FR[n][0]+" means "+n+" equal parts.","那个分成了 "+o.n+" 份。"+FR[n][2]+"要分成 "+n+" 份，而且一样大。"]:["That one has "+n+" parts, but they are not the same size. Shares must be equal.","那个虽然是 "+n+" 份，但大小不一样。平均分每份要一样大。"]; }}); }
+    if(v==="part"){ var n2=rint(2,4), shp2=pick(["c","r"]), csz=Math.min(W*.5,H-G.top-30,240), order=[2,3,4];
+      Q.scene=function(){ return '<div class="shape" style="left:'+(W/2)+'px;top:'+(G.top+10)+'px;width:'+csz+'px;height:'+csz+'px">'+shareSvg(shp2,n2,true,true)+'</div>'; };
+      return ask({type:"pick",ans:n2-2,opts:order.map(function(k){ return T(FR[k][1],FR[k][3]); }),eq:"🍕 "+T(FR[n2][1],FR[n2][3]),next:newShapes,win:["Fair shares!","分得真公平！"],
+        pr:['How much is coloured pink?','粉色的是多少？'],
+        why:function(){ return ["There are "+n2+" equal parts and 1 is pink: "+FR[n2][1]+".","一共 "+n2+" 等份，粉色是 1 份："+FR[n2][3]+"。"]; }}); }
+    var k=rint(3,6), seed=rint(0,9), csz2=Math.min(W*.5,H-G.top-30,240), ask2=pick(["name","sides"]);
+    Q.scene=function(){ return '<div class="shape" style="left:'+(W/2)+'px;top:'+(G.top+10)+'px;width:'+csz2+'px;height:'+csz2+'px">'+polySvg(k,seed)+'</div>'; };
+    var pw=["Count the sides: "+k+" sides and "+k+" angles make a "+POLY[k][0]+".","数一数边："+k+" 条边、"+k+" 个角，是"+POLY[k][1]+"。"];
+    if(ask2==="sides") return ask({type:"pad",ans:k,eq:POLY[k][0]+" · "+k,next:newShapes,win:["Shape expert!","图形小专家！"],
+      pr:['How many sides? <span class="av" id="av"></span>','有几条边？<span class="av" id="av"></span>'],why:function(){ return pw; }});
+    var names=[3,4,5,6]; ask({type:"pick",ans:k-3,opts:names.map(function(x){ return '<span style="font-size:1.05rem">'+T(POLY[x][0],POLY[x][1])+'</span>'; }),cols:2,eq:T(POLY[k][0],POLY[k][1]),next:newShapes,win:["Shape expert!","图形小专家！"],
+      pr:['What is this shape called?','这个图形叫什么？'],why:function(){ return pw; }});
+    tell(["Count the sides.","数一数边。"]);
+  }
+
+  // ---------- the number pad ----------
+  function pad(){ var h=""; for(var d=1;d<=9;d++) h+='<button type="button" class="pd" data-d="'+d+'">'+d+'</button>'; h+='<button type="button" class="pd" data-d="0">0</button><button type="button" class="pd" data-d="x">⌫</button><button type="button" class="pd main" data-d="ok">✓</button>'; K.btns(h,6); Q.val=""; }
+  function setVal(v){ Q.val=v; var e=$("av"); if(e){ e.textContent=v||""; e.className="av"; } }
+  function key(d){
+    if(busyQ()||!Q.typing) return;
+    if(d==="ok"){ if(Q.val!=="") Q.typing(+Q.val); return; }
+    K.tone([600],.04); if(d==="x") setVal(Q.val.slice(0,-1)); else if(Q.val.length<3) setVal(Q.val==="0"?d:Q.val+d);
+  }
+  function padBad(){ var e=$("av"); if(e){ e.classList.remove("no"); void e.offsetWidth; e.classList.add("no"); } Q.val=""; K.later(function(){ var e2=$("av"); if(e2&&Q.val===""){ e2.textContent=""; e2.className="av"; } },500); }
+  function padOk(v){ var e=$("av"); if(e){ e.textContent=v; e.style.background="#bff0cf"; e.style.color="#1f7a3f"; e.style.borderColor="#2f9e5b"; } }
+  $("btns").addEventListener("click",function(e){ var b=e.target.closest?e.target.closest("button"):null; if(!b||!Q) return;
+    if(b.hasAttribute("data-d")) return key(b.getAttribute("data-d"));
+    if(b.hasAttribute("data-c")) return payCoin(b.getAttribute("data-c"));
+    if(b.hasAttribute("data-k")) return clockBtn(b.getAttribute("data-k"));
+    if(b.hasAttribute("data-o")&&Q.choose&&!busyQ()) return Q.choose(+b.getAttribute("data-o"),b);
+  });
+  document.addEventListener("keydown",function(e){ if(!Q||$("over")||K.busy) return;
+    if(Q.typing){ if(/^[0-9]$/.test(e.key)) key(e.key); if(e.key==="Backspace"){ key("x"); e.preventDefault(); } if(e.key==="Enter"){ key("ok"); e.preventDefault(); } return; }
+    if(Q.choose&&/^[1-4]$/.test(e.key)){ var b=document.querySelector('#btns [data-o="'+(+e.key-1)+'"]'); if(b&&!b.disabled) Q.choose(+e.key-1,b); return; }
+    if(Q.k==="clock"&&Q.clk){ var m={"h":"h","m":"m","Enter":"ok"}[e.key]; if(m){ clockBtn(m); e.preventDefault(); } }
+    if(Q.k==="pay"){ var c={"Backspace":"x","Enter":"ok"}[e.key]; if(c){ payCoin(c); e.preventDefault(); } }
+  });
+
+  // ---------- the round is won ----------
+  function good(pr){
+    Q.over=true; K.hideAll(); var eq=Q.eq||"✓";
+    task(['<span class="eqbig">'+eq+'</span><span class="cn">'+pr[0]+'</span>','<span class="eqbig">'+eq+'</span><span class="cn">'+pr[1]+'</span>']);
+    if(!Q.tries&&S.weak[Q.k]) S.weak[Q.k]--;
+    var extra=Q.gold?(Q.tries?1:3):0;
+    K.done(true,Q.tries);
+    if(extra){ S.coins+=extra; K.D.coins+=extra; K.save(); K.hud(); K.later(function(){ K.float("⭐ +"+extra+" 🪙"); },500); }
+    var c=$("vilb"); if(c){ var b=document.createElement("div"); b.className="brick"; b.textContent="🎈"; b.style.left=(W/2)+"px"; b.style.top=(H/2)+"px"; $("stage").appendChild(b);
+      K.later(function(){ b.style.left=(W-56)+"px"; b.style.top="22px"; b.style.transform="scale(.5)"; },60);
+      K.later(function(){ b.remove(); drawBadge(true); K.tone([392,523,659],.06); },900); }
+  }
+  var mo=new MutationObserver(function(){ var o=$("over"); if(!o||o.querySelector(".endbadge")) return; var h2=o.querySelector("h2"); if(!h2) return;
+    h2.insertAdjacentHTML("afterend",'<div class="endbadge" style="background:#fff0f6;border-radius:18px;padding:6px">'+vilSvg(progress())+'</div>'); });
+  mo.observe($("wrap"),{childList:true});
+  window.__town={q:function(){ return Q; },K:K,g:function(){ return G; },greedy:greedy,clockSvg:clockSvg};
+  K.start(); drawBadge(false);
+})();
+</script>
+</body></html>
