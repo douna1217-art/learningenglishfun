@@ -127,7 +127,7 @@
   function money(c){ return c>=100?"$"+Math.floor(c/100)+"."+("0"+c%100).slice(-2):c+"¢"; }
   function coinsOf(L){ return L<=2?[10,5,1]:L===3?[25,10,5,1]:[100,25,10,5,1]; }
   function greedy(amt,set){ var out=[]; set.forEach(function(v){ while(amt>=v){ out.push(v); amt-=v; } }); return out; }
-  function coinHtml(v,x,y,s,isNew){ var c=COIN[v], w=c.bill?s*2.3:s*c.d; return '<div class="coin'+(c.bill?" bill":"")+(isNew?" new":"")+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px"><img src="money/'+c.f+'" alt="'+c.en+'"></div>'; }
+  function coinHtml(v,x,y,s,isNew){ var c=COIN[v], w=c.bill?s*2.3:s*c.d; return '<div class="coin'+(c.bill?" bill":"")+(isNew?" new":"")+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px"><img src="money/'+c.f+'" alt="'+T(c.en,c.cn)+'"></div>'; }
   // lay coins out in rows inside a box; returns html
   function coinRows(list,box,labels){
     var n=list.length, s=Math.min(64,box.w/Math.min(n+1,6)), per, rows, wSum;

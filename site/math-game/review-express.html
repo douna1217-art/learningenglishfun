@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Review Express</title>
+<meta name="theme-color" content="#3a6fd6">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Review Express, the Grade 2 review: ride the train through the stations of the year. At every stop a quick question from one unit: graphs and making ten, adding within 100, measuring, number lines, place value, money and time, adding within 1000, equal groups. The units missed more often come up more often.">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.badge{position:absolute;right:6px;top:6px;z-index:7;width:84px;height:64px;background:rgba(255,255,255,.88);border-radius:14px;padding:3px;box-shadow:0 3px 0 rgba(0,0,0,.1);pointer-events:none}
+.badge svg{width:100%;height:100%;display:block}
+.badge.grow{animation:cgrow .7s}@keyframes cgrow{40%{transform:scale(1.25)}}
+.brick{position:absolute;z-index:9;font-size:1.6rem;pointer-events:none;transition:left .8s ease-in,top .8s ease-in,transform .8s ease-in}
+.goldf{z-index:1;border-radius:22px;box-shadow:inset 0 0 0 6px #f5b301,inset 0 0 22px 8px rgba(255,216,74,.7);animation:gpulse 1.6s infinite alternate}
+@keyframes gpulse{to{box-shadow:inset 0 0 0 6px #ffd84a,inset 0 0 30px 12px rgba(255,216,74,.9)}}
+.goldtag{display:block;font:700 .95rem Fredoka,sans-serif;color:#a06a00;margin-bottom:2px}
+.eqbig{font-family:Fredoka,sans-serif;font-size:1.5rem;color:#2f9e5b}
+.stage .helper{max-width:52%}
+.hills{position:absolute;left:0;right:0;bottom:0;z-index:0;background:linear-gradient(180deg,#9fdc8a,#7cc46a)}
+.rail{position:absolute;z-index:2;height:6px;margin-top:-3px;border-radius:3px;background:#6b4a2b;box-shadow:0 5px 0 #b08a5c}
+.stop{position:absolute;z-index:3;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #3a6fd6;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1}
+.stop.done{background:#ffe680;box-shadow:0 0 0 3px #e0a800}.stop.now{box-shadow:0 0 0 4px #e8504a;animation:snow 1.2s infinite alternate}@keyframes snow{to{box-shadow:0 0 0 7px rgba(232,80,74,.5)}}
+.train{position:absolute;z-index:4;transform:translate(-50%,-100%) scaleX(-1);font-size:34px;line-height:1;transition:left .9s ease-in-out}
+.unitlab{position:absolute;z-index:4;transform:translateX(-50%);font:700 .95rem Fredoka,sans-serif;color:#24407a;background:rgba(255,255,255,.9);border-radius:10px;padding:1px 10px;white-space:nowrap}
+.vis{position:absolute;z-index:3;display:flex;align-items:center;justify-content:center}
+.vis svg{max-width:100%;max-height:100%;overflow:visible}
+.big{font:700 2.6rem Fredoka,sans-serif;color:#24407a;background:#fff;border-radius:18px;padding:4px 22px;box-shadow:0 4px 0 rgba(0,0,0,.12);white-space:nowrap}
+.coinrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}.coinrow img{border-radius:50%;box-shadow:0 2px 0 rgba(0,0,0,.25);display:block}.coinrow .bill{border-radius:4px}
+.coinrow figure{margin:0;text-align:center;font:700 .85rem Fredoka,sans-serif;color:#24407a}
+.arr{display:grid;gap:4px}.arr span{display:flex;align-items:center;justify-content:center;line-height:1}
+.btns .card{font-family:Fredoka,sans-serif;font-size:1.6rem;padding:12px 0;background:#e3ecff;color:#24407a}
+.btns .pd{font-family:Fredoka,sans-serif;font-size:1.4rem;padding:7px 0}
+.av{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;min-width:1.9em;height:1.55em;padding:0 .2em;margin:2px .15em;border-radius:12px;background:#fff;border:3px solid #f5b301;box-shadow:0 3px 0 rgba(0,0,0,.12);color:#a06a00;font:700 1.45em/1 Fredoka,sans-serif}.av:empty{animation:avb 1.4s ease-in-out infinite}@keyframes avb{50%{border-color:#ffe08a;background:#fffbe8}}
+.av.no{background:#ffd6d0;color:#b0352c;border-color:#e8504a;animation:kshake .4s}
+.endbadge{width:170px;height:130px;margin:4px auto 0}.endbadge svg{width:100%;height:100%}
+.wrap .stage{height:max(380px,calc(100vh - 390px))}
+.wrap.fitted .stop{width:50px;height:50px;font-size:26px}.wrap.fitted .train{font-size:46px}.wrap.fitted .unitlab{font-size:1.15rem}.wrap.fitted .big{font-size:3.4rem}
+</style>
+</head><body>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261230a"></script><script src="g1kit.js?v=20261203c"></script>
+<script>
+(function(){
+  "use strict";
+  // Review Express (Grade 2 review). Each round is a train trip: 4 stops (5 in the golden round 4). At every stop a quick question
+  // from one unit of the year. The units missed more often come up more often; never the same unit twice in a row.
+  // No hints before an answer; after a wrong one the helper says why. 3 wrong in a trip loses the round.
+  //   1 📊 graphs and making ten   2 🚀 adding and taking away within 100   3 📏 measuring   4 🐸 number lines
+  //   5 🧱 place value to 1000     6 🪙 money and time                     7 ➕ adding within 1000  8 🥕 equal groups, odd and even
+  //   level 1: units 1-4   level 2: units 1-6   level 3-5: all 8, harder numbers each level
+  var $=function(id){ return document.getElementById(id); };
+  var Q=null, W=0, H=0, G={}, curL=0, lastU=0;
+  var K=G1Kit({
+    id:"review-express", store:"reviewExpress.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["🚂 Review Express","🚂 复习小火车"], name:"Review Express", nameZh:"复习小火车", sub:["Grade 2 Review","二年级总复习"], lang:true, read:"button",
+    score:["Trips","趟"], goal:6, need:5, pause:2600,
+    colors:{bg:"#eef3ff",line:"#cfdcff",accent:"#3a6fd6",stage:"linear-gradient(180deg,#cfe6ff,#f2f8ff)"},
+    how:['<div>🚂 Ride the train! At every stop, answer a question from one unit of the year.</div><div>📊 graphs · 🚀 adding · 📏 measuring · 🐸 number lines · 🧱 place value · 🪙 money and time · ➕ big numbers · 🥕 equal groups</div><div>The stops you find hard come up more often.</div>',
+         '<div>🚂 坐上小火车！每到一站，回答一道这一年里某个单元的题。</div><div>📊 图表 · 🚀 加减法 · 📏 量长度 · 🐸 数轴 · 🧱 百位数 · 🪙 钱和时间 · ➕ 大数加减 · 🥕 相等的组</div><div>你觉得难的站会更常出现。</div>'],
+    welcome:["🚂 All aboard the Review Express!","🚂 复习小火车出发啦！"], hello:["Let's ride through Grade 2!","一起把二年级复习一遍！"],
+    round:round, resize:function(){ if(Q&&!Q.over&&!Q.anim) draw(); }
+  });
+  var S=K.S; if(!S.weak) S.weak={};
+  function zh(){ return K.lang()==="zh"; }
+  function T(en,cn){ return zh()?cn:en; }
+  function pick(a){ return a[K.rnd(a.length)]; }
+  function rint(a,b){ return a+K.rnd(b-a+1); }
+  function clean(t){ return String(t).replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim(); }
+  function sp(t,i){ return i?t.replace(/−/g,"减").replace(/\+/g,"加").replace(/=/g,"等于"):t.replace(/−/g,"minus").replace(/\+/g,"plus").replace(/=/g,"equals"); }
+  function task(pr,spk){ spk=spk||pr; if(Q&&Q.gold&&!Q.over) pr=['<span class="goldtag">⭐ Golden trip · double coins!</span>'+pr[0],'<span class="goldtag">⭐ 金色旅程 · 金币翻倍！</span>'+pr[1]];
+    K.task(pr,clean(spk[0]),clean(spk[1])); }
+  function tell(pr){ K.say(pr); }
+  function bad(){ K.tone([200,150],.14,"sawtooth"); }
+  function yay(){ K.tone([660,880,1100],.07); }
+  function toot(){ K.tone([392,330],.12,"square"); }
+  var AV='<span class="av" id="av"></span>';
+  var UNITS={1:["📊","Graphs","图表"],2:["🚀","Adding to 100","百以内加减"],3:["📏","Measuring","量长度"],4:["🐸","Number lines","数轴"],5:["🧱","Place value","百位数"],6:["🪙","Money and time","钱和时间"],7:["➕","Big numbers","千以内加减"],8:["🥕","Equal groups","相等的组"]};
+
+  // ---------- the trip badge: level p is part p ----------
+  var VIL=["🎟️","🚃","🌉","🏔️","🏆"];
+  function vilSvg(prog){
+    var s='<svg viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="58" width="100" height="12" rx="4" fill="#9fdc8a"/>';
+    var pos=[[14,60],[34,60],[54,60],[73,60],[90,60]];
+    for(var p=1;p<=5;p++){ var o=prog[p]||0; if(o<=0) continue; var fs=8+18*o; s+='<text x="'+pos[p-1][0]+'" y="'+pos[p-1][1]+'" font-size="'+fs.toFixed(1)+'" text-anchor="middle">'+VIL[p-1]+'</text>'; }
+    return s+'</svg>';
+  }
+  function progress(){ var L=curL||K.L, o={}; for(var p=1;p<=5;p++) o[p]=p<Math.max(S.day,L)?1:0; if(curL&&curL<=5&&curL>=S.day&&K.D) o[curL]=Math.min(1,K.D.ok/5); return o; }
+  function drawBadge(grow){ var c=$("vilb"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="vilb"></div>'); c=$("vilb"); } c.innerHTML=vilSvg(progress()); if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
+
+  // ---------- a trip ----------
+  function pool(L){ return L<=1?[1,2,3,4]:L===2?[1,2,3,4,5,6]:[1,2,3,4,5,6,7,8]; }
+  function nextUnit(){ var only=window.__expressOnly; if(only) return +only; var bag=[];
+    pool(Q.L).forEach(function(u){ if(u===lastU) return; var w=1+Math.min(3,S.weak["u"+u]||0); for(var i=0;i<w;i++) bag.push(u); }); return pick(bag); }
+  function round(){
+    var L=K.L; curL=L; Q={k:window.__expressOnly?String(window.__expressOnly):"trip",tries:0,wrong:0,gold:K.D.n===4,L:L,done:0};
+    Q.n=Q.gold?5:4; Q.stops=[]; drawBadge(false); toot(); stop();
+  }
+  function stop(){ var u=nextUnit(); lastU=u; Q.u=u; Q.stops[Q.done]=u; var q=GEN[u](Q.L); q.u=u; ask(q);
+    tell(Q.done?[pick(["Next stop!","Choo choo!","Here we are!"]),pick(["下一站！","呜呜——到站啦！","到啦！"])]:["First stop: "+UNITS[u][1]+"!","第一站："+UNITS[u][2]+"！"]); }
+  function busyQ(){ return !Q||Q.anim||Q.over||K.busy; }
+  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.top=Math.max(76,H*.15); G.ty=G.top+18; }
+  function draw(){ geom(); var h=''; if(Q.gold) h+='<div class="bg goldf"></div>'; h+='<div class="hills" style="top:'+(H-20)+'px"></div>';
+    var x0=Math.max(40,W*.08), x1=W-Math.max(40,W*.08), gap=(x1-x0)/Math.max(1,Q.n-1), y=G.ty+14, at=Math.min(Q.done,Q.n-1);
+    h+='<div class="rail" style="left:'+(x0-20)+'px;width:'+(x1-x0+40)+'px;top:'+y+'px"></div>';
+    for(var i=0;i<Q.n;i++){ var u=Q.stops[i]; h+='<div class="stop'+(i<Q.done?" done":i===Q.done?" now":"")+'" style="left:'+(x0+i*gap)+'px;top:'+y+'px">'+(u&&i<=Q.done?UNITS[u][0]:"")+'</div>'; }
+    h+='<div class="train" style="left:'+(x0+at*gap)+'px;top:'+(y-20)+'px">🚂</div>';
+    if(Q.q){ h+='<div class="unitlab" style="left:'+(W/2)+'px;top:'+(y+28)+'px">'+UNITS[Q.u][0]+' '+T(UNITS[Q.u][1],UNITS[Q.u][2])+'</div>';
+      var box={x:16,y:y+60,w:W-32,h:H-y-60-30}; h+='<div class="vis" style="left:'+box.x+'px;top:'+box.y+'px;width:'+box.w+'px;height:'+box.h+'px">'+(Q.q.vis?Q.q.vis(box):"")+'</div>'; }
+    $("scene").innerHTML=h; }
+  function lost(pr,eq){ Q.over=true; K.hideAll(); tell(pr); task(['<span class="eqbig">'+eq+'</span>','<span class="eqbig">'+eq+'</span>']); K.done(false); }
+
+  // ---------- asking ----------
+  function ask(q){ Q.q=q; Q.val=""; Q.typing=null; Q.choose=null; Q.anim=false;
+    if(q.type==="pad"){ pad(); Q.typing=function(v){ check(v===q.ans,v); }; Q.act={t:"pad",ans:q.ans}; }
+    else { K.btns(q.opts.map(function(h,i){ return '<button type="button" class="card" data-o="'+i+'">'+h+'</button>'; }).join(""),q.cols||q.opts.length); Q.choose=function(i,btn){ check(i===q.ans,i,btn); }; Q.act={t:"pick",ans:q.ans}; }
+    draw(); task(q.pr,q.spk);
+  }
+  function check(ok,v,btn){ if(busyQ()) return; var q=Q.q;
+    if(ok){ if(q.type==="pad") padOk(v); yay(); Q.typing=null; Q.choose=null; Q.act=null; Q.eq=q.eq; Q.anim=true;
+      if(!Q.missed&&S.weak["u"+q.u]) S.weak["u"+q.u]--; Q.missed=false;
+      tell(pick([["Right!","对了！"],["Great!","真棒！"],["Yes!","没错！"]]));
+      return K.later(function(){ Q.done++; if(Q.done>=Q.n){ Q.done=Q.n-1; draw(); Q.anim=false; return good(["Trip complete!","这一趟跑完啦！"]); } toot(); draw(); K.later(function(){ Q.anim=false; stop(); },900); },900); }
+    Q.tries++; Q.wrong++; Q.missed=true; S.weak["u"+q.u]=(S.weak["u"+q.u]||0)+1; K.save();
+    bad(); if(q.type==="pad") padBad(); else if(btn) K.bad(btn);
+    var w=q.why(v); tell(w); if(Q.wrong>=3) return lost(w,q.eq);
+  }
+
+  // ---------- the questions, one maker per unit ----------
+  function hto(n){ return [Math.floor(n/100),Math.floor(n/10)%10,n%10]; }
+  function addWhy(a,op,b,ans){ // two-digit: tens then ones
+    var t=Math.floor(b/10)*10, o=b%10, s=op==="+"?1:-1, m=a+s*t;
+    if(!t||!o) return [a+" "+op+" "+b+" = "+ans+".",a+" "+op+" "+b+" = "+ans+"。"];
+    return ["First the tens: "+a+" "+op+" "+t+" = "+m+". Then the ones: "+m+" "+op+" "+o+" = "+ans+".","先算十："+a+" "+op+" "+t+" = "+m+"。再算一："+m+" "+op+" "+o+" = "+ans+"。"]; }
+  function padQ(pr,spk,ans,why,eq,vis){ return {type:"pad",pr:pr,spk:spk,ans:ans,why:why,eq:eq,vis:vis}; }
+  function bigVis(t){ return function(){ return '<div class="big">'+t+'</div>'; }; }
+  function bigWhy(p){ var A=hto(p.a), B=hto(p.b);
+    if(p.op==="+"){ var o=A[2]+B[2], c1=o>9?1:0, t=A[1]+B[1]+c1, c2=t>9?1:0, h=A[0]+B[0]+c2, en=[], cn=[];
+      en.push("Ones: "+A[2]+" + "+B[2]+" = "+o+(c1?" (that is 1 ten and "+(o-10)+" ones)":"")); cn.push("一位："+A[2]+" + "+B[2]+" = "+o+(c1?"（满十进一，剩 "+(o-10)+"）":""));
+      en.push("tens: "+A[1]+" + "+B[1]+(c1?" + 1":"")+" = "+t+(c2?" (1 hundred and "+(t-10)+" tens)":"")); cn.push("十位："+A[1]+" + "+B[1]+(c1?" + 1":"")+" = "+t+(c2?"（满十进一，剩 "+(t-10)+"）":""));
+      en.push("hundreds: "+A[0]+" + "+B[0]+(c2?" + 1":"")+" = "+h); cn.push("百位："+A[0]+" + "+B[0]+(c2?" + 1":"")+" = "+h);
+      return [en.join(", ")+". So "+p.ans+".",cn.join("；")+"。所以是 "+p.ans+"。"]; }
+    var a2=A[2], a1=A[1], a0=A[0], e2=[], c2=[];
+    if(a2<B[2]){ a2+=10; a1--; e2.push("Ones: "+A[2]+" − "+B[2]+" won't work, so break a ten: "+a2+" − "+B[2]+" = "+(a2-B[2])); c2.push("一位："+A[2]+" 不够减 "+B[2]+"，拆一个十："+a2+" − "+B[2]+" = "+(a2-B[2])); }
+    else { e2.push("Ones: "+a2+" − "+B[2]+" = "+(a2-B[2])); c2.push("一位："+a2+" − "+B[2]+" = "+(a2-B[2])); }
+    if(a1<B[1]){ a1+=10; a0--; e2.push("tens: break a hundred: "+a1+" − "+B[1]+" = "+(a1-B[1])); c2.push("十位：拆一个百："+a1+" − "+B[1]+" = "+(a1-B[1])); }
+    else { e2.push("tens: "+a1+" − "+B[1]+" = "+(a1-B[1])); c2.push("十位："+a1+" − "+B[1]+" = "+(a1-B[1])); }
+    e2.push("hundreds: "+a0+" − "+B[0]+" = "+(a0-B[0])); c2.push("百位："+a0+" − "+B[0]+" = "+(a0-B[0]));
+    return [e2.join(", ")+". So "+p.ans+".",c2.join("；")+"。所以是 "+p.ans+"。"]; }
+  var FRUIT=[["🍎","apples","苹果"],["🍌","bananas","香蕉"],["🍇","grapes","葡萄"],["🍓","strawberries","草莓"]];
+  var GEN={
+    1:function(L){ // a bar graph, or making ten
+      if(Math.random()<.35){ var a=rint(6,9), b=rint(11-a,9), s=a+b, need=10-a;
+        return padQ(['<b>'+a+' + '+b+' =</b> '+AV,'<b>'+a+' + '+b+' =</b> '+AV],[sp(a+" + "+b,0)+"?",sp(a+" + "+b,1)+"等于几？"],s,
+          function(){ return ["Make a ten: "+a+" + "+need+" = 10, and "+(b-need)+" more is "+s+".","凑十："+a+" + "+need+" = 10，再加 "+(b-need)+" 是 "+s+"。"]; },a+" + "+b+" = "+s,bigVis(a+" + "+b)); }
+      var cats=K.shuffle(FRUIT.slice()).slice(0,3), mx=L<=2?9:12, vals=cats.map(function(){ return rint(2,mx); }), i=rint(0,2), j=(i+1+rint(0,1))%3; while(vals[j]===vals[i]) vals[j]=rint(2,mx);
+      var vis=function(){ var w=240, hh=170, bw=46, top=mx, s='<svg viewBox="0 0 '+w+' '+(hh+34)+'" width="'+w*1.3+'" height="'+(hh+34)*1.3+'">', sc=(hh-10)/top;
+        for(var g=0;g<=top;g++){ var gy=hh-g*sc; s+='<line x1="28" y1="'+gy+'" x2="'+(w-4)+'" y2="'+gy+'" stroke="#c9d6ef" stroke-width="1"/>'; if(g%(top>10?2:1)===0) s+='<text x="22" y="'+(gy+4)+'" text-anchor="end" font-family="Fredoka,sans-serif" font-size="11" fill="#24407a">'+g+'</text>'; }
+        for(var k=0;k<3;k++){ var bx=46+k*66; s+='<rect x="'+bx+'" y="'+(hh-vals[k]*sc)+'" width="'+bw+'" height="'+(vals[k]*sc)+'" fill="'+["#e8504a","#f5b301","#7a5ce0"][k]+'" rx="3"/><text x="'+(bx+bw/2)+'" y="'+(hh+24)+'" text-anchor="middle" font-size="20">'+cats[k][0]+'</text>'; }
+        return s+'<line x1="28" y1="'+hh+'" x2="'+(w-4)+'" y2="'+hh+'" stroke="#24407a" stroke-width="2"/><line x1="28" y1="0" x2="28" y2="'+hh+'" stroke="#24407a" stroke-width="2"/></svg>'; };
+      if(L<=1) return padQ(['How many '+cats[i][0]+'? '+AV,'有几个 '+cats[i][0]+'？'+AV],['How many '+cats[i][1]+'?','有几个'+cats[i][2]+'？'],vals[i],
+        function(){ return ["The "+cats[i][0]+" bar stops at "+vals[i]+".",cats[i][0]+" 的柱子到 "+vals[i]+"。"]; },cats[i][0]+" "+vals[i],vis);
+      var hi=vals[i]>vals[j]?i:j, lo=hi===i?j:i, d=vals[hi]-vals[lo];
+      return padQ(['How many more '+cats[hi][0]+' than '+cats[lo][0]+'? '+AV,cats[hi][0]+' 比 '+cats[lo][0]+' 多几个？'+AV],['How many more '+cats[hi][1]+' than '+cats[lo][1]+'?',cats[hi][2]+'比'+cats[lo][2]+'多几个？'],d,
+        function(){ return [cats[hi][0]+" "+vals[hi]+", "+cats[lo][0]+" "+vals[lo]+": "+vals[hi]+" − "+vals[lo]+" = "+d+".",cats[hi][0]+" "+vals[hi]+" 个，"+cats[lo][0]+" "+vals[lo]+" 个："+vals[hi]+" − "+vals[lo]+" = "+d+"。"]; },vals[hi]+" − "+vals[lo]+" = "+d,vis); },
+    2:function(L){ var sub=L>=2&&Math.random()<.5, a, b, ans;
+      do{ a=rint(sub?30:12,sub?95:68); b=rint(11,sub?a-5:35); ans=sub?a-b:a+b; }while(ans>99||ans<1||b%10===0||(L<=1&&!sub&&a%10+b%10>9));
+      var e=a+" "+(sub?"−":"+")+" "+b;
+      return padQ(['<b>'+e+' =</b> '+AV,'<b>'+e+' =</b> '+AV],[sp(e,0)+"?",sp(e,1)+"等于几？"],ans,function(){ return addWhy(a,sub?"−":"+",b,ans); },e+" = "+ans,bigVis(e)); },
+    3:function(L){ var cm=Math.random()<.5, max=cm?15:12, n=rint(3,cm?11:8), s=L>=3&&Math.random()<.5?rint(1,3):0, u=cm?["cm","厘米"]:["inches","英寸"];
+      var vis=function(box){ var px=Math.min((box.w-20)/(max+.6),48), w=px*(max+.6), s2='<svg viewBox="0 0 '+w+' 110" width="'+w+'" height="110">';
+        var x1=px*.3+s*px, x2=px*.3+(s+n)*px, tp=Math.min(16,px*.8); s2+='<rect x="'+x1+'" y="8" width="'+(x2-x1-tp)+'" height="26" rx="4" fill="#ffb347" stroke="#b35c00" stroke-width="2"/><polygon points="'+(x2-tp)+',8 '+x2+',21 '+(x2-tp)+',34" fill="#ffd9a8" stroke="#b35c00" stroke-width="2"/>';
+        s2+='<rect x="0" y="44" width="'+w+'" height="54" rx="6" fill="#ffe680" stroke="#b88a00" stroke-width="2"/>';
+        for(var k=0;k<=max;k++){ var kx=px*.3+k*px; s2+='<line x1="'+kx+'" y1="44" x2="'+kx+'" y2="64" stroke="#5a4200" stroke-width="2"/><text x="'+kx+'" y="84" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="'+Math.min(15,px*.5)+'" fill="#5a4200">'+k+'</text>'; }
+        return s2+'</svg>'; };
+      return padQ(['How long is the crayon? '+AV+' '+T(u[0],u[1]),'蜡笔有多长？'+AV+' '+u[1]],['How long is the crayon, in '+u[0]+'?','蜡笔有多少'+u[1]+'长？'],n,
+        function(){ return s?["It starts at "+s+" and ends at "+(s+n)+": "+(s+n)+" − "+s+" = "+n+" "+u[0]+".","从 "+s+" 开始，到 "+(s+n)+" 结束："+(s+n)+" − "+s+" = "+n+" "+u[1]+"。"]:["It starts at 0 and ends at "+n+": "+n+" "+u[0]+".","从 0 开始，到 "+n+" 结束："+n+" "+u[1]+"。"]; },n+" "+T(u[0],u[1]),vis); },
+    4:function(L){ var lo=rint(0,7)*10, v; do{ v=lo+rint(1,19); }while(v%10===0);
+      var vis=function(box){ var w=Math.min(box.w-10,620), ux=(w-30)/20, s='<svg viewBox="0 0 '+w+' 90" width="'+w+'" height="90"><line x1="10" y1="50" x2="'+(w-10)+'" y2="50" stroke="#24407a" stroke-width="4"/>';
+        for(var k=0;k<=20;k++){ var kx=15+k*ux, big=(lo+k)%10===0, mid=(lo+k)%5===0; s+='<line x1="'+kx+'" y1="'+(50-(big?12:mid?9:6))+'" x2="'+kx+'" y2="'+(50+(big?12:mid?9:6))+'" stroke="#24407a" stroke-width="2"/>'; if(big) s+='<text x="'+kx+'" y="82" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="16" fill="#24407a">'+(lo+k)+'</text>'; }
+        var vx=15+(v-lo)*ux; return s+'<circle cx="'+vx+'" cy="50" r="8" fill="#e8504a" stroke="#fff" stroke-width="3"/><text x="'+vx+'" y="30" text-anchor="middle" font-size="22">🐸</text></svg>'; };
+      var base=Math.floor(v/10)*10, up=base+10, near=up-v<v-base, list=[], i;
+      if(near){ for(i=up-1;i>=v;i--) list.push(i); } else { for(i=base+1;i<=v;i++) list.push(i); }
+      return padQ(['What number is the frog on? '+AV,'青蛙在几？'+AV],['What number is the frog on?','青蛙在几？'],v,
+        function(){ return near?["Count back from "+up+": "+list.join(", ")+".","从 "+up+" 往回数："+list.join("、")+"。"]:["Count on from "+base+": "+list.join(", ")+".","从 "+base+" 往后数："+list.join("、")+"。"]; },"🐸 "+v,vis); },
+    5:function(L){ var n=rint(1,9)*100+rint(0,9)*10+rint(0,9); while(n%100<10&&L<4) n+=rint(1,8)*10; var d=hto(n);
+      if(Math.random()<.5){ var b; do{ b=Math.random()<.5?d[0]*100+rint(0,9)*10+rint(0,9):rint(1,9)*100+rint(0,9)*10+d[2]; }while(b===n||b<100);
+        var ans=n>b?0:2, sym=n>b?"&gt;":"&lt;", e=hto(b), k=d[0]!==e[0]?0:d[1]!==e[1]?1:2, nm=[["hundreds","百位"],["tens","十位"],["ones","一位"]];
+        return {type:"pick",opts:["&gt;","=","&lt;"],ans:ans,pr:['<b>'+n+'</b> ◯ <b>'+b+'</b>','<b>'+n+'</b> ◯ <b>'+b+'</b>'],spk:['Which sign goes between '+n+' and '+b+'?',n+' 和 '+b+' 中间填哪个符号？'],eq:n+" "+sym+" "+b,
+          vis:bigVis(n+' ◯ '+b),why:function(){ return ["Compare the "+nm[k][0]+": "+d[k]+" "+(n>b?">":"<")+" "+e[k]+", so "+n+" "+(n>b?">":"<")+" "+b+".","比"+nm[k][1]+"："+d[k]+" "+(n>b?">":"<")+" "+e[k]+"，所以 "+n+" "+(n>b?">":"<")+" "+b+"。"]; }}; }
+      function pl(x,w){ return x+" "+w+(x===1?"":"s"); } var words=[pl(d[0],"hundred")+", "+pl(d[1],"ten")+", "+pl(d[2],"one"),d[0]+" 个百、"+d[1]+" 个十、"+d[2]+" 个一"];
+      return padQ(['<b>'+words[0]+'</b> = '+AV,'<b>'+words[1]+'</b> 是 '+AV],[words[0]+' is what number?',words[1]+'是几？'],n,
+        function(){ return [pl(d[0],"hundred")+" is "+d[0]*100+", "+pl(d[1],"ten")+" is "+d[1]*10+": "+d[0]*100+" + "+d[1]*10+" + "+d[2]+" = "+n+".",d[0]+" 个百是 "+d[0]*100+"，"+d[1]+" 个十是 "+d[1]*10+"："+d[0]*100+" + "+d[1]*10+" + "+d[2]+" = "+n+"。"]; },n+" = "+d[0]*100+" + "+d[1]*10+" + "+d[2],bigVis("🧱")); },
+    6:function(L){
+      if(Math.random()<.5){ var set=L<=3?[25,10,5,1]:[100,25,10,5,1], amt=L<=2?rint(15,60):L<=3?rint(30,99):rint(105,160), list=[], a=amt;
+        set.forEach(function(c){ while(a>=c){ list.push(c); a-=c; } }); var F={1:"penny.png",5:"nickel.png",10:"dime.png",25:"quarter.png",100:"dollar.jpg"}, D={1:.82,5:.92,10:.78,25:1};
+        var run=0, steps=list.map(function(c){ run+=c; return run; });
+        return padQ(['How much money? '+AV+'¢','一共多少钱？'+AV+' 分'],['How many cents?','一共多少分？'],amt,
+          function(){ return ["Biggest first: "+steps.join(", ")+". That is "+amt+"¢.","从大的数起："+steps.join("、")+"。一共 "+amt+" 分。"]; },amt+"¢",
+          function(box){ var sz=Math.min(64,box.w/(list.length+1.5)); return '<div class="coinrow">'+list.map(function(c){ return '<figure><img src="money/'+F[c]+'" alt="" class="'+(c===100?"bill":"")+'" style="width:'+(c===100?sz*2.3:sz*D[c])+'px">'+(L<=2?(c<100?c+"¢":"$1"):"")+'</figure>'; }).join("")+'</div>'; }); }
+      var h=rint(1,12), m=L<=2?pick([0,30,15,45]):5*rint(0,11), ts=function(x,y){ return x+":"+("0"+y).slice(-2); }, ans=ts(h,m), opts=[ans];
+      K.shuffle([ts(h%12+1,m),ts(h===1?12:h-1,m),ts(h,(m+30)%60),ts(m?m/5:12,(h*5)%60)]).forEach(function(c){ if(opts.length<3&&opts.indexOf(c)<0) opts.push(c); }); opts=K.shuffle(opts);
+      return {type:"pick",opts:opts,ans:opts.indexOf(ans),pr:['What time is it?','现在几点？'],eq:"🕰️ "+ans,why:function(){ return ["The long hand on "+(m?m/5:12)+" means "+m+" minutes; the short hand is "+(m?"past ":"on ")+h+". It is "+ans+".","长针指着 "+(m?m/5:12)+"，是 "+m+" 分；短针"+(m?"过了 ":"指着 ")+h+"。是 "+ans+"。"]; },
+        vis:function(box){ var sz=Math.min(box.h,box.w,240), s='<svg viewBox="0 0 200 200" width="'+sz+'" height="'+sz+'"><circle cx="100" cy="100" r="94" fill="#fff" stroke="#3a6fd6" stroke-width="8"/>';
+          for(var i=1;i<=12;i++){ var b=i*Math.PI/6; s+='<text x="'+(100+Math.sin(b)*70)+'" y="'+(100-Math.cos(b)*70+8)+'" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="22" fill="#24407a">'+i+'</text>'; }
+          for(i=0;i<60;i++){ var c=i*Math.PI/30; s+='<line x1="'+(100+Math.sin(c)*(i%5?86:80))+'" y1="'+(100-Math.cos(c)*(i%5?86:80))+'" x2="'+(100+Math.sin(c)*90)+'" y2="'+(100-Math.cos(c)*90)+'" stroke="#24407a" stroke-width="'+(i%5?1.5:3)+'"/>'; }
+          var ha=((h%12)+m/60)*Math.PI/6, ma=m*Math.PI/30;
+          return s+'<line x1="100" y1="100" x2="'+(100+Math.sin(ha)*46)+'" y2="'+(100-Math.cos(ha)*46)+'" stroke="#24407a" stroke-width="9" stroke-linecap="round"/><line x1="100" y1="100" x2="'+(100+Math.sin(ma)*76)+'" y2="'+(100-Math.cos(ma)*76)+'" stroke="#e8504a" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="100" r="7" fill="#24407a"/></svg>'; }}; },
+    7:function(L){
+      if(Math.random()<.3){ var n=rint(1,8)*100+rint(1,8)*10+rint(0,9), op=pick([[10,1],[10,-1],[100,1],[100,-1]]), r=n+op[0]*op[1];
+        var what=op[1]>0?[op[0]+" more than",op[0]+" 多"]:[op[0]+" less than",op[0]+" 少"];
+        return padQ(['What is '+what[0]+' <b>'+n+'</b>? '+AV,'比 <b>'+n+'</b> '+what[1]+'的数是几？'+AV],['What is '+what[0]+' '+n+'?','比 '+n+' '+what[1]+'的数是几？'],r,
+          function(){ return ["Only the "+(op[0]===10?"tens":"hundreds")+" change: "+n+(op[1]>0?" + ":" − ")+op[0]+" = "+r+".","只有"+(op[0]===10?"十位":"百位")+"变："+n+(op[1]>0?" + ":" − ")+op[0]+" = "+r+"。"]; },n+(op[1]>0?" + ":" − ")+op[0]+" = "+r,bigVis(n)); }
+      var sub=L>=4&&Math.random()<.5, a, b, ok;
+      do{ if(!sub){ a=rint(1,6)*100+rint(0,9)*10+rint(0,9); b=rint(1,3)*100+rint(0,9)*10+rint(0,9); ok=a+b<=999&&(L>=4||(a%10+b%10<10&&Math.floor(a/10)%10+Math.floor(b/10)%10<10)); }
+        else { a=rint(4,9)*100+rint(0,9)*10+rint(0,9); b=rint(1,3)*100+rint(0,9)*10+rint(0,9); ok=b<a&&(L>=5||(a%10>=b%10&&Math.floor(a/10)%10>=Math.floor(b/10)%10)); } }while(!ok);
+      var ans2=sub?a-b:a+b, e=a+" "+(sub?"−":"+")+" "+b, A=hto(a), B=hto(b), R=hto(ans2);
+      return padQ(['<b>'+e+' =</b> '+AV,'<b>'+e+' =</b> '+AV],[sp(e,0)+"?",sp(e,1)+"等于几？"],ans2,
+        function(){ return bigWhy({a:a,b:b,op:sub?"−":"+",ans:ans2}); },e+" = "+ans2,bigVis(e)); },
+    8:function(L){
+      if(Math.random()<.45){ var n=rint(L<=3?5:11,L<=3?20:49), ev=n%2===0;
+        return {type:"pick",opts:[T("odd","单数"),T("even","双数")],ans:ev?1:0,pr:['Is <b>'+n+'</b> odd or even?','<b>'+n+'</b> 是单数还是双数？'],spk:['Is '+n+' odd or even?',n+' 是单数还是双数？'],eq:n+" · "+(ev?T("even","双数"):T("odd","单数")),vis:bigVis(n),
+          why:function(){ return ev?["Look at the ones: "+(n%10)+" is even, so "+n+" is even.","看个位："+(n%10)+" 是双数，所以 "+n+" 是双数。"]:["Look at the ones: "+(n%10)+" is odd, so "+n+" is odd.","看个位："+(n%10)+" 是单数，所以 "+n+" 是单数。"]; }}; }
+      var r=rint(2,5), c=rint(2,5), tot=r*c, sum=[], i; for(i=0;i<r;i++) sum.push(c); var v=pick(["🥕","🌽","🍅","🍓"]);
+      return padQ(['How many '+v+' in all? '+AV,'一共有几个 '+v+'？'+AV],['How many in all?','一共有几个？'],tot,
+        function(){ return [r+" rows of "+c+": "+sum.join(" + ")+" = "+tot+".",r+" 行，每行 "+c+" 个："+sum.join(" + ")+" = "+tot+"。"]; },sum.join(" + ")+" = "+tot,
+        function(box){ var cs=Math.min(box.w/c,box.h/r,64); return '<div class="arr" style="grid-template-columns:repeat('+c+','+cs+'px)">'+new Array(tot+1).join("x").split("").map(function(){ return '<span style="height:'+cs+'px;font-size:'+(cs*.7)+'px">'+v+'</span>'; }).join("")+'</div>'; }); }
+  };
+
+  // ---------- the number pad ----------
+  function pad(){ var h=""; for(var d=1;d<=9;d++) h+='<button type="button" class="pd" data-d="'+d+'">'+d+'</button>'; h+='<button type="button" class="pd" data-d="0">0</button><button type="button" class="pd" data-d="x">⌫</button><button type="button" class="pd main" data-d="ok">✓</button>'; K.btns(h,6); Q.val=""; }
+  function setVal(v){ Q.val=v; var e=$("av"); if(e){ e.textContent=v||""; e.className="av"; } }
+  function key(d){
+    if(busyQ()||!Q.typing) return;
+    if(d==="ok"){ if(Q.val!=="") Q.typing(+Q.val); return; }
+    K.tone([600],.04); if(d==="x") setVal(Q.val.slice(0,-1)); else if(Q.val.length<4) setVal(Q.val==="0"?d:Q.val+d);
+  }
+  function padBad(){ var e=$("av"); if(e){ e.classList.remove("no"); void e.offsetWidth; e.classList.add("no"); } Q.val=""; K.later(function(){ var e2=$("av"); if(e2&&Q.val===""){ e2.textContent=""; e2.className="av"; } },500); }
+  function padOk(v){ var e=$("av"); if(e){ e.textContent=v; e.style.background="#bff0cf"; e.style.color="#1f7a3f"; e.style.borderColor="#2f9e5b"; } }
+  $("btns").addEventListener("click",function(e){ var b=e.target.closest?e.target.closest("button"):null; if(!b||!Q) return;
+    if(b.hasAttribute("data-d")) return key(b.getAttribute("data-d"));
+    if(b.hasAttribute("data-o")&&Q.choose&&!busyQ()) return Q.choose(+b.getAttribute("data-o"),b);
+  });
+  document.addEventListener("keydown",function(e){ if(!Q||$("over")||K.busy) return;
+    if(Q.typing){ if(/^[0-9]$/.test(e.key)) key(e.key); if(e.key==="Backspace"){ key("x"); e.preventDefault(); } if(e.key==="Enter"){ key("ok"); e.preventDefault(); } return; }
+    if(Q.choose&&/^[1-3]$/.test(e.key)){ var b=document.querySelector('#btns [data-o="'+(+e.key-1)+'"]'); if(b&&!b.disabled) Q.choose(+e.key-1,b); }
+  });
+
+  // ---------- the trip is done ----------
+  function good(pr){
+    Q.over=true; K.hideAll(); var eq=Q.eq||"✓";
+    task(['<span class="eqbig">'+eq+'</span><span class="cn">'+pr[0]+'</span>','<span class="eqbig">'+eq+'</span><span class="cn">'+pr[1]+'</span>']);
+    var extra=Q.gold?(Q.tries?1:3):0;
+    K.done(true,Q.tries);
+    if(extra){ S.coins+=extra; K.D.coins+=extra; K.save(); K.hud(); K.later(function(){ K.float("⭐ +"+extra+" 🪙"); },500); }
+    var c=$("vilb"); if(c){ var b=document.createElement("div"); b.className="brick"; b.textContent="🎟️"; b.style.left=(W/2)+"px"; b.style.top=(H/2)+"px"; $("stage").appendChild(b);
+      K.later(function(){ b.style.left=(W-56)+"px"; b.style.top="22px"; b.style.transform="scale(.5)"; },60);
+      K.later(function(){ b.remove(); drawBadge(true); K.tone([392,523,659],.06); },900); }
+  }
+  var mo=new MutationObserver(function(){ var o=$("over"); if(!o||o.querySelector(".endbadge")) return; var h2=o.querySelector("h2"); if(!h2) return;
+    h2.insertAdjacentHTML("afterend",'<div class="endbadge" style="background:#eef3ff;border-radius:18px;padding:6px">'+vilSvg(progress())+'</div>'); });
+  mo.observe($("wrap"),{childList:true});
+  window.__express={q:function(){ return Q; },K:K,g:function(){ return G; },GEN:GEN};
+  K.start(); drawBadge(false);
+})();
+</script>
+</body></html>
