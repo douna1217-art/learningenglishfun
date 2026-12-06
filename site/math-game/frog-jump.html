@@ -22,9 +22,9 @@
 .nl{position:absolute;z-index:2;height:5px;margin-top:-2px;border-radius:3px;background:#24413a}
 .tk{position:absolute;z-index:2;width:2px;margin-left:-1px;background:#24413a}
 .tl{position:absolute;z-index:3;transform:translateX(-50%);font:700 1rem Fredoka,sans-serif;color:#17332c;white-space:nowrap}
-.tl.st{background:#fff;border-radius:8px;padding:0 5px;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.tl.st{background:#fff;border-radius:8px;padding:0 5px;box-shadow:0 2px 0 rgba(0,0,0,.15)}.tl.sm{font-size:.85rem}.wrap.fitted .tl.sm{font-size:1.05rem}
 .dotv{position:absolute;z-index:3;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#e8504a;box-shadow:0 0 0 3px #fff}
-.arcs{position:absolute;left:0;top:0;z-index:3;pointer-events:none;overflow:visible}
+.arcs{position:absolute;left:0;top:0;z-index:3;pointer-events:none;overflow:hidden}
 .arcs text{font:700 13px Fredoka,sans-serif}
 .frog{position:absolute;z-index:5;line-height:0;transform:translateX(-50%);transition:left .3s ease-in-out}
 .frog svg{width:100%;height:auto;display:block;overflow:visible}
@@ -148,35 +148,45 @@
   function lineY(){ return Math.round(G.top+(H-G.top)*(Q&&Q.k==='race'?.7:.6)); }
   function X(v){ return G.M+(v-G.lo)*G.ux; }
   function setLine(lo,hi){ G.lo=lo; G.hi=hi; G.M=Math.max(26,Math.min(48,W*.05)); G.ux=(W-2*G.M)/(hi-lo); }
+  // every number gets a label, so a unit needs at least 14px; when the whole line does not fit, show a window that follows the frog
+  function viewLine(lo,hi,at){ var M=Math.max(26,Math.min(48,W*.05)), fit=Math.floor((W-2*M)/(K.fitted()?32:27));
+    if(hi-lo<=fit){ Q.wlo=null; return setLine(lo,hi); }
+    var w=Q.wlo; if(w===null||w===undefined) w=Q.p&&Q.p.op==="−"?at-fit+3:at-3;
+    if(at>w+fit-3) w=at-4; if(at<w+3) w=at-fit+4;
+    w=Math.max(lo,Math.min(hi-fit,w)); Q.wlo=w; setLine(w,w+fit); }
+  // levels 1-2: the simple line, every number labelled and every hop marked; level 3+: only the tens and the start
+  function simple(){ return Q&&Q.L<=2; }
+  function inView(v){ return Q.wlo===null||Q.wlo===undefined||(v>=G.lo+3&&v<=G.hi-3)||(v-G.lo<3&&G.lo===Q.p.lo)||(G.hi-v<3&&G.hi===Q.p.hi); }
   function lineHtml(y,opts){
     opts=opts||{}; var h='<div class="nl" style="left:'+(X(G.lo)-6)+'px;width:'+(X(G.hi)-X(G.lo)+12)+'px;top:'+y+'px"></div>', step=opts.step||1;
     for(var v=G.lo;v<=G.hi;v+=step){ var big=v%10===0, mid=v%5===0, ht=big?22:mid?15:10;
       if(!big&&!opts.ticksAll&&G.ux*step<3) continue;
       h+='<div class="tk" style="left:'+X(v)+'px;top:'+(y-ht/2)+'px;height:'+ht+'px"></div>';
+      if(opts.all){ h+='<div class="tl'+(G.ux<34?" sm":"")+(v===opts.start?" st":"")+'" style="left:'+X(v)+'px;top:'+(y+14)+'px">'+v+'</div>'; continue; }
       var lab=opts.labEvery?v%opts.labEvery===0:big;
       if(lab&&!opts.labEvery&&(opts.extra||[]).some(function(e){ return e!==v&&Math.abs(X(e)-X(v))<28; })) lab=false;
       if(lab) h+='<div class="tl" style="left:'+X(v)+'px;top:'+(y+15)+'px">'+v+'</div>'; }
     (opts.extra||[]).forEach(function(v){ if(v%10!==0||opts.labEvery) h+='<div class="tl st" style="left:'+X(v)+'px;top:'+(y+15)+'px">'+v+'</div>'; });
     return h;
   }
-  function arcPath(a,b,y){ var x1=X(a), x2=X(b), dx=Math.abs(x2-x1), hgt=Math.min(70,10+dx*.35), xm=(x1+x2)/2, fwd=b>a, col=fwd?"#2f9e5b":"#e07a2f", d=b-a;
+  function arcPath(a,b,y,rc){ var x1=X(a), x2=X(b), dx=Math.abs(x2-x1), hgt=Math.min(70,10+dx*.35), xm=(x1+x2)/2, fwd=b>a, col=rc||(fwd?"#2f9e5b":"#e07a2f"), d=b-a;
     var s='<path d="M'+x1+' '+(y-4)+' Q'+xm+' '+(y-4-hgt*2)+' '+x2+' '+(y-4)+'" fill="none" stroke="'+col+'" stroke-width="3" stroke-linecap="round"/>';
-    if(Math.abs(d)>=10||dx>=22) s+='<text x="'+xm+'" y="'+(y-hgt-10)+'" text-anchor="middle" fill="'+col+'">'+(d>0?"+":"−")+Math.abs(d)+'</text>';
+    if(!rc&&(simple()||Math.abs(d)>=10||dx>=22)) s+='<text x="'+xm+'" y="'+(y-hgt-8)+'" text-anchor="middle" fill="'+col+'"'+(Math.abs(d)<10?' style="font-size:12px"':'')+'>'+(d>0?"+":"−")+Math.abs(d)+'</text>';
     return s; }
   function frogHtml(v,y,id,cls){ return '<div class="frog'+(cls||"")+'" id="'+id+'" style="left:'+X(v)+'px;top:'+(y-G.fw*.84-2)+'px;width:'+G.fw+'px">'+FROG+'</div>'; }
   function drawLine(){
-    var y=lineY(), h='<div class="water" style="top:'+(y+48)+'px"></div>';
+    var y=lineY(), h='<div class="water" style="top:'+(y+58)+'px"></div>';
     h+=meter(Q.n,Q.done);
     if(Q.k==="where"){ var w=Q.w; setLine(w.lo,w.hi); h+=lineHtml(y,{step:w.step,labEvery:w.lab,ticksAll:true});
       h+='<div class="dotv" style="left:'+X(w.v)+'px;top:'+y+'px"></div><div class="fly" style="left:'+X(w.v)+'px;top:'+(y-34)+'px">'+FLY+'</div>';
       return h; }
-    var p=Q.p; setLine(p.lo,p.hi);
-    h+=lineHtml(y,{extra:[p.a]});
+    var p=Q.p;
+    if(simple()){ viewLine(p.lo,p.hi,Q.pos); h+=lineHtml(y,{all:true,start:p.a}); }
+    else { Q.wlo=null; setLine(p.lo,p.hi); h+=lineHtml(y,{extra:[p.a]}); }
     var arcs=''; for(var i=0;i<Q.path.length;i++) arcs+=arcPath(Q.path[i][0],Q.path[i][1],y);
     h+='<svg class="arcs" id="arcs" width="'+W+'" height="'+H+'">'+arcs+'</svg>';
     if(Q.k==="gap"||Q.caught) h+='<div class="fly" id="fly" style="left:'+X(p.fly)+'px;top:'+(y-G.fw*1.2-30)+'px">'+FLY+'</div>';
     h+=frogHtml(Q.pos,y,"frog","");
-    h+='<div class="pos" id="pos" style="left:'+X(Q.pos)+'px;top:'+(y-G.fw*.84-34)+'px">'+Q.pos+'</div>';
     return h;
   }
 
@@ -193,11 +203,10 @@
     var p=Q.p, to=Q.pos+d;
     if(to<p.lo||to>p.hi){ var f=$("frog"); if(f){ f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); } K.tone([180],.08,"square"); return; }
     var from=Q.pos; Q.pos=to; Q.hops++; Q.path.push([from,to]); boing(d); Q.anim=true;
-    var y=lineY(), f2=$("frog"), ps=$("pos"), sv=$("arcs");
+    var y=lineY(), f2=$("frog"), sv=$("arcs");
     if(f2){ f2.classList.remove("jump"); void f2.offsetWidth; f2.classList.add("jump"); f2.style.left=X(to)+"px"; }
-    if(ps){ ps.style.left=X(to)+"px"; ps.textContent=to; }
     if(sv) sv.insertAdjacentHTML("beforeend",arcPath(from,to,y));
-    K.later(function(){ Q.anim=false; if(Q.k==="gap"&&Q.pos===Q.p.fly) arrived(); else if(Q.tut) tutTell(); },300);
+    K.later(function(){ Q.anim=false; if(!inView(Q.pos)) draw(); if(Q.k==="gap"&&Q.pos===Q.p.fly) arrived(); else if(Q.tut) tutTell(); },300);
   }
 
   // ---------- fly: catch the fly at a ± b ----------
@@ -211,7 +220,7 @@
   function newFly(){
     var p=Q.tut&&!Q.done?{a:20,op:"+",b:12,ans:32}:flyProb(Q.L);
     p.fly=p.ans; p.lo=Math.max(0,Math.floor((Math.min(p.a,p.ans-(Q.L>=2?9:0))-1)/10)*10); p.hi=Math.min(100,Math.ceil((Math.max(p.a,p.ans+(Q.L>=2?9:0))+1)/10)*10);
-    Q.p=p; Q.pos=p.a; Q.path=[]; Q.hops=0; Q.caught=false; Q.flyWrong=0; Q.anim=false; Q.typing=null;
+    Q.p=p; Q.pos=p.a; Q.wlo=null; Q.path=[]; Q.hops=0; Q.caught=false; Q.flyWrong=0; Q.anim=false; Q.typing=null;
     hopBtns(true,Q.L>=2);
     var e=p.a+" "+p.op+" "+p.b;
     task(['The fly is hiding at <b>'+e+'</b>. Hop there and catch it!','苍蝇藏在 <b>'+e+'</b>。跳过去抓住它！'],['The fly is hiding at '+sp(e,0)+'. Hop there and catch it!','苍蝇藏在 '+sp(e,1)+'。跳过去抓住它！']);
@@ -239,7 +248,7 @@
   function newGap(){
     var L=Q.L, a, d; do{ a=rint(10,70); d=rint(12,L>=4?48:32); }while(a+d>99||d%10===0);
     var p={a:a,op:"+",b:d,ans:d,fly:a+d}; p.lo=Math.max(0,Math.floor((a-1)/10)*10); p.hi=Math.min(100,Math.ceil((a+d+9)/10)*10);
-    Q.p=p; Q.pos=a; Q.path=[]; Q.hops=0; Q.arrived=false; Q.anim=false; Q.typing=null;
+    Q.p=p; Q.pos=a; Q.wlo=null; Q.path=[]; Q.hops=0; Q.arrived=false; Q.anim=false; Q.typing=null;
     hopBtns(false,true);
     task(['The fly is at <b>'+p.fly+'</b>. Hop to it!','苍蝇在 <b>'+p.fly+'</b>。跳过去！']);
     tell(Q.done?["One more!","再来一个！"]:["Watch the jumps you make.","记住你跳了哪几下。"]);
@@ -294,7 +303,7 @@
     var L=Q.L, n=Q.gold?5:4, goal, steps, sum, s, tries=0;
     do{ goal=pick([90,100]); steps=raceSteps(L,n); sum=steps.reduce(function(x,y){ return x+y; },0); s=goal-sum; tries++;
       var ok=s>=1&&s<=45, pp=s; steps.forEach(function(d){ pp+=d; if(pp<1||pp>goal) ok=false; }); }while(!ok&&tries<200);
-    var r={goal:goal,steps:steps,start:s,pos:s,i:0,rival:Math.max(0,s-rint(2,6))}; r.rv0=r.rival; Q.r=r; Q.n=n; Q.anim=false; Q.typing=null;
+    var r={goal:goal,steps:steps,start:s,pos:s,i:0,rival:Math.max(0,s-rint(2,6))}; r.rv0=r.rival; r.path=[]; r.rpath=[]; Q.r=r; Q.n=n; Q.anim=false; Q.typing=null;
     draw(); askRace();
     tell(["Race to "+goal+"! Pick the right jump each time.","比赛跑到 "+goal+"！每次选对跳跃卡。"]);
   }
@@ -310,26 +319,28 @@
   }
   function raceGeo(){ var y2=lineY(), y1=Math.round(G.top+(H-G.top)*.36); return {y1:y1,y2:y2}; }
   function drawRace(){
-    var r=Q.r, g=raceGeo(), h='<div class="water" style="top:'+(g.y2+48)+'px"></div>';
+    var r=Q.r, g=raceGeo(), h='<div class="water" style="top:'+(g.y2+58)+'px"></div>';
     setLine(Math.floor(Math.min(r.start,r.rv0)/10)*10,r.goal);
     h+=meter(Q.n,r.i);
     h+='<div class="lane" style="left:'+X(G.lo)+'px;width:'+(X(G.hi)-X(G.lo))+'px;top:'+g.y1+'px"></div>';
     h+='<div class="flag" style="left:'+X(r.goal)+'px;top:'+(g.y1+2)+'px">🏁</div><div class="flag" style="left:'+X(r.goal)+'px;top:'+(g.y2+2)+'px">🏁</div>';
     h+=lineHtml(g.y2,{extra:[r.start]});
+    var arcs=''; r.rpath.forEach(function(a){ arcs+=arcPath(a[0],a[1],g.y1,"#e88aa8"); }); r.path.forEach(function(a){ arcs+=arcPath(a[0],a[1],g.y2); });
+    h+='<svg class="arcs" id="arcs" width="'+W+'" height="'+H+'">'+arcs+'</svg>';
     h+=frogHtml(r.rival,g.y1,"rival"," rival");
     h+=frogHtml(r.pos,g.y2,"frog","");
-    h+='<div class="pos" id="pos" style="left:'+X(r.pos)+'px;top:'+(g.y2-G.fw*.84-34)+'px">'+r.pos+'</div>';
     return h;
   }
+  function raceHop(who,from,to){ var r=Q.r, g=raceGeo(), sv=$("arcs"); if(from===to) return; (who==="rival"?r.rpath:r.path).push([from,to]); if(sv) sv.insertAdjacentHTML("beforeend",who==="rival"?arcPath(from,to,g.y1,"#e88aa8"):arcPath(from,to,g.y2)); }
   function moveFrog(id,v,y){ var f=$(id); if(!f) return; f.classList.remove("jump"); void f.offsetWidth; f.classList.add("jump"); f.style.left=X(v)+"px"; }
   function chooseRace(i,btn){
     if(busyQ()) return; var r=Q.r, v=r.opts[i], d=r.steps[r.i], g=raceGeo();
-    if(v===d){ yay(); boing(d); r.pos=r.to; r.i++; moveFrog("frog",r.pos,g.y2); var ps=$("pos"); if(ps){ ps.style.left=X(r.pos)+"px"; ps.textContent=r.pos; }
-      r.rival=Math.min(r.goal-4,r.rival+rint(6,10)); K.later(function(){ moveFrog("rival",r.rival,g.y1); },350);
+    if(v===d){ yay(); boing(d); raceHop("frog",r.pos,r.to); r.pos=r.to; r.i++; moveFrog("frog",r.pos,g.y2);
+      var rf=r.rival; r.rival=Math.min(r.goal-4,r.rival+rint(6,10)); K.later(function(){ raceHop("rival",rf,r.rival); moveFrog("rival",r.rival,g.y1); },350);
       Q.anim=true; Q.choose=null;
       return K.later(function(){ Q.anim=false; if(r.i>=r.steps.length){ Q.eq=r.start+" → "+r.goal+" 🏁"; return good(["You won the race!","你赢了比赛！"]); } askRace(); },1000); }
     miss(); bad(); K.bad(btn);
-    r.rival=Math.min(r.goal-1,r.rival+Math.ceil((r.goal-r.rv0)*.22)); moveFrog("rival",r.rival,g.y1); boing(10);
+    var rf2=r.rival; r.rival=Math.min(r.goal-1,r.rival+Math.ceil((r.goal-r.rv0)*.22)); raceHop("rival",rf2,r.rival); moveFrog("rival",r.rival,g.y1); boing(10);
     var t1=Math.floor(r.pos/10), t2=Math.floor(r.to/10), a=Math.abs(d), w;
     if(d>0) w=a%10===0?["From "+r.pos+" to "+r.to+" the tens go from "+t1+" to "+t2+": that is "+(t2-t1)+" tens, +"+a+".","从 "+r.pos+" 到 "+r.to+"，十位从 "+t1+" 变成 "+t2+"，多了 "+(t2-t1)+" 个十，所以是 +"+a+"。"]:
       ["From "+r.pos+" to "+r.to+": "+r.to+" − "+r.pos+" = "+a+", so +"+a+".","从 "+r.pos+" 到 "+r.to+"："+r.to+" − "+r.pos+" = "+a+"，所以是 +"+a+"。"];
