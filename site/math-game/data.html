@@ -33,7 +33,7 @@
 .wormbox{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:3}
 .wruler{position:relative;height:26px;background:linear-gradient(180deg,#ffe27a,#f5c84a);border:2px solid #c99a1c;border-radius:5px}
 .wruler i{position:absolute;top:0;width:2px;margin-left:-1px;height:10px;background:#4a3a10}.wruler span{position:absolute;top:10px;transform:translateX(-50%);font-family:Fredoka,sans-serif;font-weight:700;font-size:.72rem}
-.wruler b.ul{position:absolute;left:3px;top:9px;font-family:Fredoka,sans-serif;font-size:.62rem;color:#5a4300}
+.wruler b.ul{position:absolute;top:5px;font-family:Fredoka,sans-serif;font-size:.72rem;color:#5a4300;white-space:nowrap}.wruler b.ul.l{right:100%;margin-right:4px}.wruler b.ul.r{left:100%;margin-left:4px}
 .worm{position:absolute;bottom:100%;margin-bottom:2px;height:18px;animation:wig 1.2s ease-in-out infinite}@keyframes wig{50%{transform:scaleY(.85) translateY(2px)}}
 .tally{position:absolute;right:8px;bottom:6px;background:#fff;border-radius:12px;padding:3px 10px;z-index:3;box-shadow:0 3px 0 rgba(0,0,0,.1);display:grid;grid-template-columns:auto auto auto auto;gap:0 8px;align-items:center;font-weight:900;font-size:.8rem}
 .tally .e{font-size:1.2rem}
@@ -229,7 +229,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     var lane=$("lane"), lw=lane.clientWidth, u=Math.min(fitted()?58:44,(lw-80)/7), rh='', ww=n*u;
     for(var i=0;i<=6;i++) rh+='<i style="left:'+(16+i*u)+'px"></i><span style="left:'+(16+i*u)+'px">'+i+'</span>';
     var worm='<svg class="worm" style="left:16px;width:'+ww+'px" viewBox="0 0 '+ww+' 18" preserveAspectRatio="none"><rect x="1" y="2" width="'+(ww-2)+'" height="14" rx="7" fill="#ff9fb6" stroke="#c2306a" stroke-width="2"/><circle cx="'+(ww-7)+'" cy="7" r="2" fill="#2b2a3f"/></svg>';
-    $("actor").innerHTML='<div class="wormbox"><div class="wruler" style="width:'+(32+6*u)+'px"><b class="ul">'+Lg('in','英寸')+'</b>'+rh+worm+'</div></div>';
+    $("actor").innerHTML='<div class="wormbox"><div class="wruler" style="width:'+(32+6*u)+'px"><b class="ul l">'+Lg('in','英寸')+'</b><b class="ul r">'+Lg('in','英寸')+'</b>'+rh+worm+'</div></div>';
     if(D.tut&&R.i===0) tutHand(n-1);
   }
   function tutHand(i){

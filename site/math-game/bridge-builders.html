@@ -33,7 +33,10 @@
 .ruler{position:absolute;height:46px;background:linear-gradient(180deg,#ffe27a,#f5c84a);border:2px solid #c99a1c;border-radius:6px;z-index:7;box-shadow:0 4px 0 rgba(0,0,0,.15);touch-action:none}
 .ruler.drag{cursor:grab}.ruler.snap{animation:snap .3s}@keyframes snap{50%{transform:scaleY(1.12)}}
 .ruler.cm{background:linear-gradient(180deg,#a8e6ff,#6ccaf2);border-color:#3b9cc4}
-.ruler.broken{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,6px 70%,0 55%,7px 35%,0 18%)}
+/* the broken end is cut jagged; the space around the ruler stays visible for the unit names */
+.ruler.broken{clip-path:polygon(-160px -60px,calc(100% + 160px) -60px,calc(100% + 160px) calc(100% + 60px),-160px calc(100% + 60px),-160px 100%,0 100%,6px 70%,0 55%,7px 35%,0 18%,0 0,-160px 0)}
+.ruler.broken b.ul.l{right:auto;left:0;top:auto;bottom:100%;margin:0 0 5px;transform:none}
+.ruler b.ul.r{right:auto;left:100%;margin-right:0;margin-left:5px}
 .ruler i{position:absolute;top:0;width:2px;margin-left:-1px;background:#4a3a10;height:16px}.ruler i.h{height:8px;width:1.5px}
 .ruler span{position:absolute;top:17px;transform:translateX(-50%);font-family:Fredoka,sans-serif;font-weight:700;font-size:.85rem;color:#3a2c00;pointer-events:none}
 .ruler.cm span{font-size:.72rem;color:#073246}.ruler.cm i{background:#073246}
@@ -174,9 +177,9 @@
     var IN=G.IN, n=10, h='', w=RP*2+n*IN, dual=show==="both", cm=show==="cm";
     function inch(st){ var s=''; for(var i=0;i<=n;i++){ s+='<i style="left:'+(RP+i*IN)+'px"></i><span style="left:'+(RP+i*IN)+'px">'+(st+i)+'</span>'; if(i<n) s+='<i class="h" style="left:'+(RP+i*IN+IN/2)+'px"></i>'; } return s; }
     function cms(st,bottom){ var s='', c=IN/2.54, m=Math.floor(n*2.54), every=c>=15?1:2, b=bottom?'b':''; for(var i=0;i<=m;i++){ var v=st+i; s+='<i class="'+(b+(v%10===0?" m10":v%5===0?" m5":"")).trim()+'" style="left:'+(RP+i*c)+'px"></i>'; if(v%every===0) s+='<span class="'+b+'" style="left:'+(RP+i*c)+'px">'+v+'</span>'; } return s; }
-    h=dual?inch(0)+cms(0,true)+'<em class="t">'+uw("in")+'</em><em>'+uw("cm")+'</em>':cm?cms(start,false)+'<em>'+uw("cm")+'</em>':inch(start)+'<em>'+uw("in")+'</em>';
-    // the unit names on the left end too, just outside the ruler (not on a broken ruler)
-    if(!start) h+=dual?'<b class="ul t">'+uw("in")+'</b><b class="ul b">'+uw("cm")+'</b>':'<b class="ul m'+(cm?" b":" t")+'">'+uw(cm?"cm":"in")+'</b>';
+    h=dual?inch(0)+cms(0,true):cm?cms(start,false):inch(start);
+    // the unit names at both ends, just outside the ruler (on a broken ruler, above the broken end)
+    ["l","r"].forEach(function(e){ h+=dual?'<b class="ul t '+e+'">'+uw("in")+'</b><b class="ul b '+e+'">'+uw("cm")+'</b>':'<b class="ul m'+(cm?" b":" t")+' '+e+'">'+uw(cm?"cm":"in")+'</b>'; });
     return '<div class="ruler'+(dual?" dual":cm?" cm":"")+(start?" broken":"")+(Q.drag?" drag":"")+'" id="ruler" style="left:'+x+'px;top:'+y+'px;width:'+w+'px">'+h+'</div>';
   }
   // drag the ruler sideways; near the target edge it clicks into place

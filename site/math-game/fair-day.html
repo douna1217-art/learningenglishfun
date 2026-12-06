@@ -29,7 +29,7 @@
 @keyframes tpop{from{transform:translateX(-50%) scale(0)}}
 .wruler{position:absolute;height:26px;background:linear-gradient(180deg,#ffe27a,#f5c84a);border:2px solid #c99a1c;border-radius:5px;z-index:2}
 .wruler i{position:absolute;top:0;width:2px;margin-left:-1px;height:10px;background:#4a3a10}.wruler span{position:absolute;top:10px;transform:translateX(-50%);font-family:Fredoka,sans-serif;font-weight:700;font-size:.72rem}
-.wruler b.ul{position:absolute;right:3px;top:9px;font-family:Fredoka,sans-serif;font-size:.62rem;color:#5a4300}
+.wruler b.ul{position:absolute;top:5px;font-family:Fredoka,sans-serif;font-size:.72rem;color:#5a4300;white-space:nowrap}.wruler b.ul.l{right:100%;margin-right:4px}.wruler b.ul.r{left:100%;margin-left:4px}
 .worm{position:absolute;bottom:100%;margin-bottom:2px;height:18px;animation:wig 1.2s ease-in-out infinite}@keyframes wig{50%{transform:scaleY(.85) translateY(2px)}}
 .tally{position:absolute;z-index:3;transform:translateX(-50%);width:max-content;background:#fff;border-radius:12px;padding:3px 10px 4px;box-shadow:0 3px 0 rgba(0,0,0,.1);display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:0 14px;font-weight:900}
 .tally[style*="top"]{transform:translate(-50%,-50%)}
@@ -209,7 +209,7 @@
       var u=Math.min(K.fitted()?58:48,(l.w-40)/6.4), x0=Math.round((l.w-6*u)/2), rh='', ww=Q.worm*u;
       for(var i=0;i<=6;i++) rh+='<i style="left:'+(6+i*u)+'px"></i><span style="left:'+(6+i*u)+'px">'+i+'</span>';
       var worm='<svg class="worm" style="left:6px;width:'+ww+'px" viewBox="0 0 '+ww+' 18" preserveAspectRatio="none"><rect x="1" y="2" width="'+(ww-2)+'" height="14" rx="7" fill="#ff9fb6" stroke="#c2306a" stroke-width="2"/><circle cx="'+(ww-7)+'" cy="7" r="2" fill="#2b2a3f"/></svg>';
-      h='<div class="wruler" style="left:'+(x0-6)+'px;bottom:14px;width:'+(12+6*u)+'px"><b class="ul">'+T('in','英寸')+'</b>'+rh+worm+'</div>';
+      h='<div class="wruler" style="left:'+(x0-6)+'px;bottom:14px;width:'+(12+6*u)+'px"><b class="ul l">'+T('in','英寸')+'</b><b class="ul r">'+T('in','英寸')+'</b>'+rh+worm+'</div>';
     }
     if(Q.k==="make"){
       h='<div class="tally" style="left:'+(l.w/2)+'px;'+(G.side?'top:'+(l.h*.5)+'px':'bottom:6px')+'">'+(G.side?'<span class="h">'+T('Tally chart','计数表')+'</span>':'')+Q.cats.map(function(c,i){ return '<span class="tc"><span class="e">'+c[0]+'</span>'+tallySvg(Q.target[i])+'</span>'; }).join("")+'</div>';
