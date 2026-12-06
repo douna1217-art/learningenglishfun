@@ -173,7 +173,9 @@
     for(var v=G.lo;v<=G.hi;v+=step){ var big=v%10===0, mid=v%5===0, ht=big?22:mid?15:10;
       if(!big&&!opts.ticksAll&&G.ux*step<3) continue;
       h+='<div class="tk" style="left:'+X(v)+'px;top:'+(y-ht/2)+'px;height:'+ht+'px"></div>';
-      if(opts.all){ h+='<div class="tl'+(G.ux<34?" sm":"")+(v===opts.at?" on":v===opts.start?" st":"")+'" data-v="'+v+'" style="left:'+X(v)+'px;top:'+(y+14)+'px">'+v+'</div>'; continue; }
+      if(opts.all){ var need=K.fitted()?28:23, ev=G.ux>=need?1:G.ux*2>=need?2:5;
+        if(v!==opts.start&&(v%ev||Math.abs(X(v)-X(opts.start))<need*.9)) continue;
+        h+='<div class="tl'+(G.ux<34?" sm":"")+(v===opts.at?" on":v===opts.start?" st":"")+'" data-v="'+v+'" style="left:'+X(v)+'px;top:'+(y+14)+'px">'+v+'</div>'; continue; }
       var lab=opts.labEvery?v%opts.labEvery===0:big;
       if(lab&&!opts.labEvery&&(opts.extra||[]).some(function(e){ return e!==v&&Math.abs(X(e)-X(v))<28; })) lab=false;
       if(lab) h+='<div class="tl" style="left:'+X(v)+'px;top:'+(y+15)+'px">'+v+'</div>'; }
@@ -185,7 +187,7 @@
     // a hop that runs off the edge of the window keeps its label inside, sitting on the visible part of the arc
     var lx=Math.max(22,Math.min(W-22,xm)), t=dx?Math.abs(lx-x1)/dx:.5, ly=y-4-4*t*(1-t)*hgt-6;
     if(lx!==xm&&(t<=0||t>=1)) lx=null;
-    if(lx!==null&&!rc&&(simple()||Math.abs(d)>=10||dx>=22)) s+='<text x="'+lx+'" y="'+ly+'" text-anchor="middle" fill="'+col+'"'+(Math.abs(d)<10?' style="font-size:12px"':'')+'>'+(d>0?"+":"−")+Math.abs(d)+'</text>';
+    if(lx!==null&&!rc&&(simple()&&dx>=13||Math.abs(d)>=10||dx>=22)) s+='<text x="'+lx+'" y="'+ly+'" text-anchor="middle" fill="'+col+'"'+(Math.abs(d)<10?' style="font-size:12px"':'')+'>'+(d>0?"+":"−")+Math.abs(d)+'</text>';
     return s; }
   // the spot on the line under the frog, so the child can see which number the frog is on
   function hereHtml(v,y){ return '<div class="here" id="here" style="left:'+X(v)+'px;top:'+y+'px"></div>'; }
@@ -198,7 +200,7 @@
       h+='<div class="dotv" style="left:'+X(w.v)+'px;top:'+y+'px"></div><div class="fly" style="left:'+X(w.v)+'px;top:'+(y-34)+'px">'+FLY+'</div>';
       return h; }
     var p=Q.p;
-    if(simple()){ viewLine(p.lo,p.hi,Q.pos); h+=lineHtml(y,{all:true,start:p.a,at:Q.pos});
+    if(simple()){ Q.wlo=null; setLine(p.lo,p.hi); h+=lineHtml(y,{all:true,start:p.a,at:Q.pos});
       // more line off the screen: an arrow at that end; the child can tap it or drag the line to see the rest
       if(Q.wlo!==null&&G.lo>p.lo) h+='<div class="pan" data-pan="-1" style="left:4px;top:'+(y-44)+'px">◀</div>';
       if(Q.wlo!==null&&G.hi<p.hi) h+='<div class="pan" data-pan="1" style="right:4px;top:'+(y-44)+'px">▶</div>'; }
@@ -223,11 +225,13 @@
   function hop(d){
     if(busyQ()||!Q.p||Q.typing||Q.caught||Q.arrived) return;
     var p=Q.p, to=Q.pos+d;
+    // the simple line grows to take a hop past its end, so the whole hop path stays on one screen
+    var grow=false; if(simple()&&to>=0&&to<=120&&(to<p.lo||to>p.hi)){ p.lo=Math.min(p.lo,Math.max(0,to-2)); p.hi=Math.max(p.hi,to+2); grow=true; }
     if(to<p.lo||to>p.hi){ var f=$("frog"); if(f){ f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); } K.tone([180],.08,"square"); return; }
     var from=Q.pos; Q.pan=false; Q.pos=to; Q.hops++; Q.path.push([from,to]); boing(d); Q.anim=true;
     var y=lineY(), f2=$("frog"), sv=$("arcs");
     if(f2){ f2.classList.remove("jump"); void f2.offsetWidth; f2.classList.add("jump"); f2.style.left=X(to)+"px"; } markHere(to);
-    if(sv) sv.insertAdjacentHTML("beforeend",arcPath(from,to,y));
+    if(grow) draw(); else if(sv) sv.insertAdjacentHTML("beforeend",arcPath(from,to,y));
     K.later(function(){ Q.anim=false; if(!inView(Q.pos)) draw(); if(Q.k==="gap"&&Q.pos===Q.p.fly) arrived(); else if(Q.tut) tutTell(); },300);
   }
 
@@ -241,7 +245,7 @@
   }
   function newFly(){
     var p=Q.tut&&!Q.done?{a:20,op:"+",b:12,ans:32}:flyProb(Q.L);
-    p.fly=p.ans; p.lo=Math.max(0,Math.floor((Math.min(p.a,p.ans-(Q.L>=2?9:0))-1)/10)*10); p.hi=Math.min(100,Math.ceil((Math.max(p.a,p.ans+(Q.L>=2?9:0))+1)/10)*10);
+    p.fly=p.ans; if(Q.L<=2){ p.lo=Math.max(0,Math.min(p.a,p.ans)-3); p.hi=Math.max(p.a,p.ans)+3; } else { p.lo=Math.max(0,Math.floor((Math.min(p.a,p.ans-(Q.L>=2?9:0))-1)/10)*10); p.hi=Math.min(100,Math.ceil((Math.max(p.a,p.ans+(Q.L>=2?9:0))+1)/10)*10); }
     Q.p=p; Q.pos=p.a; Q.wlo=null; Q.pan=false; Q.path=[]; Q.hops=0; Q.caught=false; Q.flyWrong=0; Q.anim=false; Q.typing=null;
     hopBtns(true,Q.L>=2);
     var e=p.a+" "+p.op+" "+p.b;
@@ -269,7 +273,7 @@
   function startGap(){ Q.n=Q.gold?3:2; Q.bg="transparent"; newGap(); }
   function newGap(){
     var L=Q.L, a, d; do{ a=rint(10,70); d=rint(12,L>=4?48:32); }while(a+d>99||d%10===0);
-    var p={a:a,op:"+",b:d,ans:d,fly:a+d}; p.lo=Math.max(0,Math.floor((a-1)/10)*10); p.hi=Math.min(100,Math.ceil((a+d+9)/10)*10);
+    var p={a:a,op:"+",b:d,ans:d,fly:a+d}; if(L<=2){ p.lo=Math.max(0,a-3); p.hi=a+d+3; } else { p.lo=Math.max(0,Math.floor((a-1)/10)*10); p.hi=Math.min(100,Math.ceil((a+d+9)/10)*10); }
     Q.p=p; Q.pos=a; Q.wlo=null; Q.pan=false; Q.path=[]; Q.hops=0; Q.arrived=false; Q.anim=false; Q.typing=null;
     hopBtns(false,true);
     task(['The fly is at <b>'+p.fly+'</b>. Hop to it!','苍蝇在 <b>'+p.fly+'</b>。跳过去！']);
