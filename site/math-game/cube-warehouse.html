@@ -227,6 +227,7 @@
       key=A.join()+"|"+B.join(); tries++; }while(!fresh(key)&&tries<80);
     var va=A[0]*A[1]*A[2], vb=B[0]*B[1]*B[2], ans=va>vb?0:va===vb?1:2; Q.cmp={A:A,B:B,shown:false};
     Q.scene=function(){ var bx=area(), half=(bx.w-16)/2, ar=[{x:bx.x,y:bx.y+10,w:half,h:bx.h-40},{x:bx.x+half+16,y:bx.y+10,w:half,h:bx.h-40}], s='', tags='', mxl=Math.max(A[0],B[0]), mxw=Math.max(A[1],B[1]), mxh=Math.max(A[2],B[2]);
+      if(lab){ ar[0].x+=8; ar[0].w-=22; ar[1].w-=22; }
       [A,B].forEach(function(d,t){ var F=fit(mxl,mxw,mxh,ar[t],lab?40:46), cols=t?"#ff9ec4":"#6fc3ff";
         s+=lab?solid(F.P,0,d[0],d[1],d[2],cols)+labels(F.P,0,d[0],d[1],d[2]):cubes(full(d[0],d[1],d[2]),F.P);
         var v=d[0]*d[1]*d[2]; tags+=tag(ar[t].x+ar[t].w/2,ar[t].y+ar[t].h+4,(t?T("Right","右边"):T("Left","左边"))+(Q.cmp.shown?' · '+v:''),Q.cmp.shown?(v===Math.max(va,vb)?"ok":""):""); });
