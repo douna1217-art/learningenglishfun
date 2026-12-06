@@ -74,8 +74,8 @@
     id:"frog-jump", store:"frogJump.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["🐸 Frog Jump","🐸 青蛙跳"], name:"Frog Jump", nameZh:"青蛙跳", sub:["Number Lines","数轴上的加减法"], lang:true, read:"button",
     score:["Games","局"], goal:6, need:5, pause:2600,
     colors:{bg:"#eafaf6",line:"#c4ebe2",accent:"#2f9e8f",stage:"linear-gradient(180deg,#d9f4ff,#effbf8)"},
-    how:['<div>🪰 Hop by tens, fives and ones to the number where the fly hides, then catch it. Fewer hops win a gold coin!</div><div>📏 Hop to the fly, then say how far the frog hopped.</div><div>🔍 Only the tens are marked: what number is the fly on?</div><div>🏁 Race the other frog: pick the jump card that lands on the number.</div><div>🦆 Every round you win builds the pond village!</div>',
-         '<div>🪰 用 +10、+5 和 +1 跳到苍蝇藏的那个数，再抓住它。跳得越少，越能拿金币！</div><div>📏 先跳到苍蝇那里，再说说青蛙一共跳了多远。</div><div>🔍 数轴上只标了整十：苍蝇停在几？</div><div>🏁 和另一只青蛙赛跑：选对跳跃卡，正好跳到要求的数。</div><div>🦆 每赢一局，池塘小村就多建一点！</div>'],
+    how:['<div>🔍 Read the number line: what number is the fly on?</div><div>🪰 Hop by tens, fives and ones to the number where the fly hides, then catch it. Fewer hops win a gold coin!</div><div>📏 Hop to the fly, then say how far the frog hopped.</div><div>🏁 Race the other frog: make a ten first, hop by tens, then use 5 and 1.</div><div>🦆 Every round you win builds the pond village!</div>',
+         '<div>🔍 认识数轴：苍蝇停在几？</div><div>🪰 用 +10、+5 和 +1 跳到苍蝇藏的那个数，再抓住它。跳得越少，越能拿金币！</div><div>📏 先跳到苍蝇那里，再说说青蛙一共跳了多远。</div><div>🏁 和另一只青蛙赛跑：先凑整十，再跳十，不够十就用 5 和 1。</div><div>🦆 每赢一局，池塘小村就多建一点！</div>'],
     welcome:["🐸 Welcome to Frog Jump!","🐸 欢迎来到青蛙跳！"], hello:["Let's hop on the number line!","一起在数轴上跳吧！"],
     round:round, resize:function(){ if(Q&&!Q.over&&!Q.anim) draw(); }
   });
@@ -121,11 +121,12 @@
   function drawBadge(grow){ var c=$("vilb"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="vilb"></div>'); c=$("vilb"); } c.innerHTML=vilSvg(progress()); if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
 
   // ---------- a round ----------
-  var KINDS={1:["fly","race"],2:["fly","race","gap"]};
+  // level 1 starts by reading the number line, then hops; the race (make a ten) comes from level 3
+  var KINDS={1:["where","fly"],2:["where","fly","gap"]};
   function round(){
-    var L=K.L, tut=K.D.tut&&K.D.n===1, games=KINDS[L]||["fly","gap","where","race"];
+    var L=K.L, first=L===1&&K.D.n<=2, tut=K.D.tut&&K.D.n===3, games=KINDS[L]||["fly","gap","where","race"];
     var bag=[]; games.forEach(function(g){ if(g===last) return; var w=1+Math.min(3,S.weak[g]||0); for(var i=0;i<w;i++) bag.push(g); });
-    var g=tut?"fly":pick(bag); if(window.__frogOnly) g=window.__frogOnly;
+    var g=first?"where":tut?"fly":pick(bag); if(window.__frogOnly) g=window.__frogOnly;
     curL=L; last=g; Q={k:g,tries:0,wrong:0,gold:K.D.n===4&&!tut,L:L,tut:tut,done:0};
     drawBadge(false);
     if(g==="fly") startFly(); else if(g==="gap") startGap(); else if(g==="where") startWhere(); else startRace();
@@ -292,7 +293,9 @@
   function startWhere(){ Q.n=Q.gold?4:3; Q.bg="transparent"; newWhere(); }
   function newWhere(){
     var L=Q.L, w, step=L>=5?pick([1,2,5]):1;
-    if(step===1){ var lo=rint(0,7)*10, v; do{ v=lo+rint(1,19); }while(v%10===0||v===Q.lastV); w={lo:lo,hi:lo+20,step:1,lab:10,v:v}; }
+    // level 1: a short line with every 5 labelled and no numbers on the 5s; then only the tens
+    if(step===1&&L===1){ var lo1=rint(0,4)*10, v1; do{ v1=lo1+rint(1,19); }while(v1%5===0||v1===Q.lastV); w={lo:lo1,hi:lo1+20,step:1,lab:5,v:v1}; }
+    else if(step===1){ var lo=rint(0,7)*10, v; do{ v=lo+rint(1,19); }while(v%10===0||v===Q.lastV); w={lo:lo,hi:lo+20,step:1,lab:10,v:v}; }
     else if(step===2){ var lo2=rint(0,7)*10, v2; do{ v2=lo2+2*rint(1,9); }while(v2%10===0||v2===Q.lastV); w={lo:lo2,hi:lo2+20,step:2,lab:10,v:v2}; }
     else { var v5; do{ v5=5*rint(1,19); }while(v5%20===0||v5===Q.lastV); w={lo:0,hi:100,step:5,lab:20,v:v5}; }
     Q.lastV=w.v; Q.w=w; Q.typing=whereAns; Q.anim=false; pad(); draw();
@@ -324,20 +327,21 @@
     var L=Q.L, n=Q.gold?5:4, goal, steps, sum, s, tries=0;
     do{ goal=pick([90,100]); steps=raceSteps(L,n); sum=steps.reduce(function(x,y){ return x+y; },0); s=goal-sum; tries++;
       var ok=s>=1&&s<=45, pp=s; steps.forEach(function(d){ pp+=d; if(pp<1||pp>goal) ok=false; }); }while(!ok&&tries<200);
-    var r={goal:goal,steps:steps,start:s,pos:s,i:0,rival:Math.max(0,s-rint(2,6))}; r.rv0=r.rival; r.path=[]; r.rpath=[]; r.to=s+steps[0]; Q.r=r; Q.n=n; Q.anim=false; Q.typing=null;
+    var r={goal:goal,steps:steps,start:s,pos:s,i:0,rival:Math.max(0,s-rint(2,6))}; r.rv0=r.rival; r.path=[]; r.rpath=[]; r.to=s+steps[0]; r.legFrom=s; Q.r=r; Q.n=n; Q.anim=false; Q.typing=null;
     draw(); askRace();
-    tell(["Race to "+goal+"! Pick the right jump each time.","比赛跑到 "+goal+"！每次选对跳跃卡。"]);
+    tell(["Race to "+goal+"! Make a ten, hop by tens, then use 5 and 1.","比赛跑到 "+goal+"！先凑整十，再跳十，不够十就用 5 和 1。"]);
   }
+  // the race practises making a ten: hop cards of 1, 5 and 10. Off a ten, a hop may not go past the next ten:
+  // 25 → 42 is +5 (30), +10 (40), +1, +1. Going back works the same way.
+  function nextTen(pos,fwd){ return fwd?Math.ceil(pos/10)*10:Math.floor(pos/10)*10; }
   function askRace(){
-    // each leg ends on r.to; the child may get there with one card or several (40 → 60: +20, or +10 and +10)
-    var r=Q.r, to=r.to, d=to-r.pos, opts=[d], cand=d>0?[d+10,d-10,d+1,d-1,d>10&&d%10?(d%10)*10+Math.floor(d/10):d+20,d+2]:[d-10,d+10,d-1,d+1];
-    K.shuffle(cand).forEach(function(c){ if(opts.length<3&&c!==0&&opts.indexOf(c)<0&&(c>0)===(d>0)) opts.push(c); });
-    while(opts.length<3){ var c2=d+(opts.length*20); if(opts.indexOf(c2)<0&&c2!==0) opts.push(c2); }
-    r.opts=K.shuffle(opts); Q.choose=chooseRace;
+    var r=Q.r, to=r.to, d=to-r.pos, fwd=d>0;
+    r.opts=fwd?[1,5,10]:[-10,-5,-1]; Q.choose=chooseRace;
     K.btns(r.opts.map(function(v,i){ return '<button type="button" class="card" data-o="'+i+'">'+(v>0?"+":"−")+Math.abs(v)+'</button>'; }).join(""),3);
     draw();
-    if(d<0) task(['Oops, a slippery rock! Slide back from <b>'+r.pos+'</b> to <b>'+to+'</b>. Pick a card!','哎呀，石头太滑！从 <b>'+r.pos+'</b> 滑回到 <b>'+to+'</b>。选跳跃卡！']);
-    else task(['Jump from <b>'+r.pos+'</b> to <b>'+to+'</b>. Pick a card!','从 <b>'+r.pos+'</b> 跳到 <b>'+to+'</b>。选跳跃卡！']);
+    var first=r.pos===r.legFrom, tip=first&&r.pos%10&&Math.abs(d)>Math.abs(nextTen(r.pos,fwd)-r.pos)?(fwd?[" Make a ten first!","先凑整十！"]:[" Back to a ten first!","先退到整十！"]):["",""];
+    if(!fwd) task(['Oops, a slippery rock! Slide back from <b>'+r.pos+'</b> to <b>'+to+'</b>.'+tip[0],'哎呀，石头太滑！从 <b>'+r.pos+'</b> 滑回到 <b>'+to+'</b>。'+tip[1]]);
+    else task(['Jump from <b>'+r.pos+'</b> to <b>'+to+'</b>.'+tip[0],'从 <b>'+r.pos+'</b> 跳到 <b>'+to+'</b>。'+tip[1]]);
   }
   function raceGeo(){ var y2=lineY(), y1=Math.round(G.top+(H-G.top)*.36); return {y1:y1,y2:y2}; }
   function drawRace(){
@@ -356,20 +360,21 @@
   function raceHop(who,from,to){ var r=Q.r, g=raceGeo(), sv=$("arcs"); if(from===to||who==="rival") return; r.path.push([from,to]); if(sv) sv.insertAdjacentHTML("beforeend",arcPath(from,to,g.y2)); }
   function moveFrog(id,v,y){ var f=$(id); if(!f) return; f.classList.remove("jump"); void f.offsetWidth; f.classList.add("jump"); f.style.left=X(v)+"px"; if(id==="frog") markHere(v); }
   function chooseRace(i,btn){
-    if(busyQ()) return; var r=Q.r, v=r.opts[i], d=r.to-r.pos, g=raceGeo();
-    // any card that does not go past r.to is a good hop; the leg is done when the frog is on r.to
-    if((v>0)===(d>0)&&Math.abs(v)<=Math.abs(d)){ var from=r.pos, end=from+v===r.to; yay(); boing(v); raceHop("frog",from,from+v); r.pos=from+v; moveFrog("frog",r.pos,g.y2);
-      if(end){ r.i++; if(r.i<r.steps.length) r.to=r.pos+r.steps[r.i]; }
-      var rf=r.rival; r.rival=Math.min(r.goal-4,r.rival+(end?rint(6,10):rint(2,4))); K.later(function(){ raceHop("rival",rf,r.rival); moveFrog("rival",r.rival,g.y1); },350);
-      Q.anim=true; Q.choose=null; if(!end) tell(["Keep hopping!","继续跳！"]);
-      return K.later(function(){ Q.anim=false; if(r.i>=r.steps.length){ Q.eq=r.start+" → "+r.goal+" 🏁"; return good(["You won the race!","你赢了比赛！"]); } askRace(); },1000); }
-    miss(); bad(); K.bad(btn);
-    var rf2=r.rival; r.rival=Math.min(r.goal-1,r.rival+Math.ceil((r.goal-r.rv0)*.22)); raceHop("rival",rf2,r.rival); moveFrog("rival",r.rival,g.y1); boing(10);
-    var t1=Math.floor(r.pos/10), t2=Math.floor(r.to/10), a=Math.abs(d), w;
-    if(d>0) w=a%10===0?["From "+r.pos+" to "+r.to+" the tens go from "+t1+" to "+t2+": that is "+(t2-t1)+" tens, +"+a+".","从 "+r.pos+" 到 "+r.to+"，十位从 "+t1+" 变成 "+t2+"，多了 "+(t2-t1)+" 个十，所以是 +"+a+"。"]:
-      ["From "+r.pos+" to "+r.to+": "+r.to+" − "+r.pos+" = "+a+", so +"+a+".","从 "+r.pos+" 到 "+r.to+"："+r.to+" − "+r.pos+" = "+a+"，所以是 +"+a+"。"];
-    else w=["Going back from "+r.pos+" to "+r.to+": "+r.pos+" − "+r.to+" = "+a+", so −"+a+".","从 "+r.pos+" 往回到 "+r.to+"："+r.pos+" − "+r.to+" = "+a+"，所以是 −"+a+"。"];
-    tell(w); if(Q.wrong>=3) return lost(w,r.pos+" → "+r.to+" : "+(d>0?"+":"−")+a);
+    if(busyQ()) return; var r=Q.r, v=r.opts[i], d=r.to-r.pos, fwd=d>0, g=raceGeo(), a=Math.abs(d);
+    if(Math.abs(v)>a){ miss(); bad(); K.bad(btn);
+      var rf2=r.rival; r.rival=Math.min(r.goal-1,r.rival+Math.ceil((r.goal-r.rv0)*.22)); raceHop("rival",rf2,r.rival); moveFrog("rival",r.rival,g.y1); boing(10);
+      var w=["Too far! From "+r.pos+" to "+r.to+" is only "+a+" more"+(fwd?"":" back")+".","跳过头了！从 "+r.pos+" 到 "+r.to+" 只差 "+a+"。"];
+      tell(w); if(Q.wrong>=3) lost(w,r.legFrom+" → "+r.to); return; }
+    var nt=nextTen(r.pos,fwd);
+    if(r.pos%10&&(fwd?r.pos+v>nt:r.pos+v<nt)){   // past the next ten: make the ten first (no wrong counted, it is the way to hop)
+      bad(); var f=$("frog"); if(f){ f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); }
+      return tell(fwd?["Make a ten first: "+r.pos+" + "+(nt-r.pos)+" = "+nt+".","先凑整十："+r.pos+" + "+(nt-r.pos)+" = "+nt+"。"]:["Back to a ten first: "+r.pos+" − "+(r.pos-nt)+" = "+nt+".","先退到整十："+r.pos+" − "+(r.pos-nt)+" = "+nt+"。"]); }
+    var from=r.pos, end=from+v===r.to; yay(); boing(v); raceHop("frog",from,from+v); r.pos=from+v; moveFrog("frog",r.pos,g.y2);
+    if(end){ r.i++; if(r.i<r.steps.length){ r.to=r.pos+r.steps[r.i]; r.legFrom=r.pos; } }
+    var rf=r.rival; r.rival=Math.min(r.goal-4,r.rival+(end?rint(4,7):1)); K.later(function(){ raceHop("rival",rf,r.rival); moveFrog("rival",r.rival,g.y1); },350);
+    Q.anim=true; Q.choose=null;
+    if(!end) tell(r.pos%10===0&&from%10?["A ten! Keep hopping.","凑到整十了！继续跳。"]:["Keep hopping!","继续跳！"]);
+    K.later(function(){ Q.anim=false; if(r.i>=r.steps.length){ Q.eq=r.start+" → "+r.goal+" 🏁"; return good(["You won the race!","你赢了比赛！"]); } askRace(); },end?900:550);
   }
 
   // ---------- the number pad ----------
