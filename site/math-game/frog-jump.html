@@ -325,13 +325,13 @@
     h+='<div class="lane" style="left:'+X(G.lo)+'px;width:'+(X(G.hi)-X(G.lo))+'px;top:'+g.y1+'px"></div>';
     h+='<div class="flag" style="left:'+X(r.goal)+'px;top:'+(g.y1+2)+'px">🏁</div><div class="flag" style="left:'+X(r.goal)+'px;top:'+(g.y2+2)+'px">🏁</div>';
     h+=lineHtml(g.y2,{extra:[r.start]});
-    var arcs=''; r.rpath.forEach(function(a){ arcs+=arcPath(a[0],a[1],g.y1,"#e88aa8"); }); r.path.forEach(function(a){ arcs+=arcPath(a[0],a[1],g.y2); });
+    var arcs=''; r.path.forEach(function(a){ arcs+=arcPath(a[0],a[1],g.y2); });
     h+='<svg class="arcs" id="arcs" width="'+W+'" height="'+H+'">'+arcs+'</svg>';
     h+=frogHtml(r.rival,g.y1,"rival"," rival");
     h+=frogHtml(r.pos,g.y2,"frog","");
     return h;
   }
-  function raceHop(who,from,to){ var r=Q.r, g=raceGeo(), sv=$("arcs"); if(from===to) return; (who==="rival"?r.rpath:r.path).push([from,to]); if(sv) sv.insertAdjacentHTML("beforeend",who==="rival"?arcPath(from,to,g.y1,"#e88aa8"):arcPath(from,to,g.y2)); }
+  function raceHop(who,from,to){ var r=Q.r, g=raceGeo(), sv=$("arcs"); if(from===to||who==="rival") return; r.path.push([from,to]); if(sv) sv.insertAdjacentHTML("beforeend",arcPath(from,to,g.y2)); }
   function moveFrog(id,v,y){ var f=$(id); if(!f) return; f.classList.remove("jump"); void f.offsetWidth; f.classList.add("jump"); f.style.left=X(v)+"px"; }
   function chooseRace(i,btn){
     if(busyQ()) return; var r=Q.r, v=r.opts[i], d=r.steps[r.i], g=raceGeo();
