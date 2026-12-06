@@ -3,7 +3,7 @@
 <title>Frog Jump</title>
 <meta name="theme-color" content="#2f9e8f">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<meta name="description" content="Frog Jump, Grade 2 Unit 4: a different number line game every round. Hop the frog by tens and ones to catch the fly at a sum or a difference, hop to the fly and say how far the frog jumped, read where the fly sits on a number line with only the tens marked, and race another frog by picking the right jump. Every round won builds the pond village.">
+<meta name="description" content="Frog Jump, Grade 2 Unit 4: a different number line game every round. Hop the frog by tens and ones to catch the fly at a sum or a difference, hop to the fly and say how far the frog jumped, read where the fly sits on a number line with only the tens marked, and race the pink frog, taking turns: fewer hops win. Every round won builds the pond village.">
 <link href="/fonts/fonts.css" rel="stylesheet">
 <style>
 .bg{position:absolute;inset:0;z-index:0;pointer-events:none}
@@ -42,7 +42,9 @@
 .fly svg{width:100%;height:auto}.fly .wg{animation:wing .12s infinite alternate;transform-origin:22px 12px}@keyframes wing{to{transform:scaleY(.6)}}
 .fly.eaten{transform:translate(-50%,-50%) scale(.1)}
 .flag{position:absolute;z-index:3;transform:translate(-50%,-100%);font-size:1.6rem;line-height:1}
-.lane{position:absolute;z-index:1;height:4px;margin-top:-2px;border-radius:2px;background:rgba(36,65,58,.35)}
+.lane{position:absolute;z-index:1;height:4px;margin-top:-2px;border-radius:2px;background:rgba(214,69,143,.45)}
+.tk.pk{background:rgba(214,69,143,.6)}
+.hc{position:absolute;z-index:6;transform:translateX(-50%);white-space:nowrap;background:#fff;border-radius:16px;padding:4px 12px;font:700 1rem Fredoka,sans-serif;box-shadow:0 2px 0 rgba(0,0,0,.12)}.hc .me{color:#2f9e5b}.hc .pk{color:#d6458f}.wrap.fitted .hc{font-size:1.2rem}
 .btns .hp{font-family:Fredoka,sans-serif;font-size:1.35rem;padding:10px 0}
 .btns .hp.back{background:#ffe1cf}.btns .hp.go{background:#f5b301;color:#3b2a00;box-shadow:0 4px 0 #b88a00}
 .btns .pd{font-family:Fredoka,sans-serif;font-size:1.4rem;padding:7px 0}
@@ -65,8 +67,7 @@
   //          Level 1 adds, from level 2 also takes away
   //   gap    the fly sits at 72, the frog at 47: hop to the fly, then say how far the frog hopped (from level 2)
   //   where  only the tens are marked: what number is the fly on? (from level 3; level 5 lines count by 2s or 5s)
-  //   race   race another frog to 90 or 100: pick the jump card that lands on the number asked. Level 1-2 tens only, 3-4 tens and
-  //          ones, 5 also a slip backwards. A wrong card lets the other frog get ahead
+  //   race   take turns with the pink frog from the same number to the same ten, cards 1, 5 and 10; fewer hops wins (level 3+).
   // Round 4 of a level is the golden round: more to do, double coins. Each round won builds this level's part of the pond village.
   var $=function(id){ return document.getElementById(id); };
   var Q=null, W=0, H=0, G={}, last="", curL=0;
@@ -74,8 +75,8 @@
     id:"frog-jump", store:"frogJump.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["🐸 Frog Jump","🐸 青蛙跳"], name:"Frog Jump", nameZh:"青蛙跳", sub:["Number Lines","数轴上的加减法"], lang:true, read:"button",
     score:["Games","局"], goal:6, need:5, pause:2600,
     colors:{bg:"#eafaf6",line:"#c4ebe2",accent:"#2f9e8f",stage:"linear-gradient(180deg,#d9f4ff,#effbf8)"},
-    how:['<div>🔍 Read the number line: what number is the fly on?</div><div>🪰 Hop by tens, fives and ones to the number where the fly hides, then catch it. Fewer hops win a gold coin!</div><div>📏 Hop to the fly, then say how far the frog hopped.</div><div>🏁 Race the other frog: make a ten first, hop by tens, then use 5 and 1.</div><div>🦆 Every round you win builds the pond village!</div>',
-         '<div>🔍 认识数轴：苍蝇停在几？</div><div>🪰 用 +10、+5 和 +1 跳到苍蝇藏的那个数，再抓住它。跳得越少，越能拿金币！</div><div>📏 先跳到苍蝇那里，再说说青蛙一共跳了多远。</div><div>🏁 和另一只青蛙赛跑：先凑整十，再跳十，不够十就用 5 和 1。</div><div>🦆 每赢一局，池塘小村就多建一点！</div>'],
+    how:['<div>🔍 Read the number line: what number is the fly on?</div><div>🪰 Hop by tens, fives and ones to the number where the fly hides, then catch it. Fewer hops win a gold coin!</div><div>📏 Hop to the fly, then say how far the frog hopped.</div><div>🏁 Race the pink frog: you hop, then it hops. Make a ten, hop by tens, and the fewest hops win!</div><div>🦆 Every round you win builds the pond village!</div>',
+         '<div>🔍 认识数轴：苍蝇停在几？</div><div>🪰 用 +10、+5 和 +1 跳到苍蝇藏的那个数，再抓住它。跳得越少，越能拿金币！</div><div>📏 先跳到苍蝇那里，再说说青蛙一共跳了多远。</div><div>🏁 和粉蛙轮流跳：你跳一下，它跳一下。先凑整十再跳十，跳的次数少的赢！</div><div>🦆 每赢一局，池塘小村就多建一点！</div>'],
     welcome:["🐸 Welcome to Frog Jump!","🐸 欢迎来到青蛙跳！"], hello:["Let's hop on the number line!","一起在数轴上跳吧！"],
     round:round, resize:function(){ if(Q&&!Q.over&&!Q.anim) draw(); }
   });
@@ -187,7 +188,7 @@
     // a hop that runs off the edge of the window keeps its label inside, sitting on the visible part of the arc
     var lx=Math.max(22,Math.min(W-22,xm)), t=dx?Math.abs(lx-x1)/dx:.5, ly=y-4-4*t*(1-t)*hgt-6;
     if(lx!==xm&&(t<=0||t>=1)) lx=null;
-    if(lx!==null&&!rc&&(simple()&&dx>=13||Math.abs(d)>=10||dx>=22)) s+='<text x="'+lx+'" y="'+ly+'" text-anchor="middle" fill="'+col+'"'+(Math.abs(d)<10?' style="font-size:12px"':'')+'>'+(d>0?"+":"−")+Math.abs(d)+'</text>';
+    if(lx!==null&&(simple()&&dx>=13||Math.abs(d)>=10||dx>=22)) s+='<text x="'+lx+'" y="'+ly+'" text-anchor="middle" fill="'+col+'"'+(Math.abs(d)<10?' style="font-size:12px"':'')+'>'+(d>0?"+":"−")+Math.abs(d)+'</text>';
     return s; }
   // the spot on the line under the frog, so the child can see which number the frog is on
   function hereHtml(v,y){ return '<div class="here" id="here" style="left:'+X(v)+'px;top:'+y+'px"></div>'; }
@@ -317,68 +318,102 @@
     tell(wy); if(Q.wrong>=3) return lost(wy,"🪰 "+w.v);
   }
 
-  // ---------- race: pick the jump card ----------
+  // ---------- race: take turns with the pink frog ----------
+  // Both frogs start on the same number and race to the same ten. The child hops, then the pink frog hops, so fewer hops wins
+  // (the child goes first, so the same number of hops is a win). Cards are 1, 5 and 10; off a ten the child makes the ten first.
+  // The pink frog gets smarter: level 3 only hops 5 and 1, level 4 hops 10 but never makes a ten first, level 5 hops the best way
+  // with now and then one small slip, and also races backwards. A hop too far is a miss and the pink frog hops again.
+  // If the pink frog gets there first, the fastest way is replayed on the line, then a new race starts.
+  var PINK="#d6458f", GOLDC="#e0a800";
   function startRace(){ Q.bg="transparent"; newRace(); }
-  function raceSteps(L,n){
-    var st;
-    if(L<=2) st=function(){ return 10*rint(1,3); };
-    else st=function(){ return 10*rint(0,2)+rint(1,9); };
-    var steps=[]; for(var i=0;i<n;i++) steps.push(st());
-    if(L>=5){ var j=rint(1,n-2); steps[j]=-(10*rint(0,1)+rint(2,9)); }
-    return steps;
-  }
+  function c5(n,s){ var a=[], i; for(i=0;i<Math.floor(n/5);i++) a.push(5*s); for(i=0;i<n%5;i++) a.push(s); return a; }
+  // the best way under the race rules: make the ten, hop the tens, then 5s and 1s
+  function bestPlan(from,goal){ var s=goal>from?1:-1, D=Math.abs(goal-from), u=s>0?(10-from%10)%10:from%10; if(u>D) u=D;
+    var a=c5(u,s), rest=D-u; for(var i=0;i<Math.floor(rest/10);i++) a.push(10*s); return a.concat(c5(rest%10,s)); }
+  function rivalPlan(L,from,goal){ var s=goal>from?1:-1, D=Math.abs(goal-from), a, i;
+    if(L<=3) return c5(D,s);
+    if(L===4){ a=[]; for(i=0;i<Math.floor(D/10);i++) a.push(10*s); for(i=0;i<D%10;i++) a.push(s); return a; }
+    a=bestPlan(from,goal);
+    if(K.rnd(2)){ var tens=[]; a.forEach(function(v,k){ if(Math.abs(v)===10) tens.push(k); }); if(tens.length){ var k=pick(tens); a.splice(k,1,5*s,5*s); } }
+    return a; }
   function newRace(){
-    var L=Q.L, n=Q.gold?5:4, goal, steps, sum, s, tries=0;
-    do{ goal=pick([90,100]); steps=raceSteps(L,n); sum=steps.reduce(function(x,y){ return x+y; },0); s=goal-sum; tries++;
-      var ok=s>=1&&s<=45, pp=s; steps.forEach(function(d){ pp+=d; if(pp<1||pp>goal) ok=false; }); }while(!ok&&tries<200);
-    var r={goal:goal,steps:steps,start:s,pos:s,i:0,rival:Math.max(0,s-rint(2,6))}; r.rv0=r.rival; r.path=[]; r.rpath=[]; r.to=s+steps[0]; r.legFrom=s; Q.r=r; Q.n=n; Q.anim=false; Q.typing=null;
+    var L=Math.max(3,Q.L), back=L>=5&&K.rnd(3)===0, goal, s, d;
+    do{ d=Q.gold?rint(52,72):rint(34,58);
+      if(back){ s=rint(56,95); goal=Math.floor((s-d)/10)*10; }
+      else { goal=pick([90,100]); s=goal-d; }
+    }while(s%10===0||goal<10||s<3);
+    var r={goal:goal,start:s,pos:s,rpos:s,fwd:goal>s,n:0,m:0,path:[],rpath:[]};
+    r.plan=rivalPlan(L,s,goal); r.best=bestPlan(s,goal).length;
+    Q.r=r; Q.anim=false; Q.typing=null;
     draw(); askRace();
-    tell(["Race to "+goal+"! Make a ten, hop by tens, then use 5 and 1.","比赛跑到 "+goal+"！先凑整十，再跳十，不够十就用 5 和 1。"]);
+    tell(back?["A backwards race to "+goal+"! You hop, then the pink frog hops. Fewer hops wins.","往回比赛，回到 "+goal+"！你跳一下，粉蛙跳一下，跳的次数少的赢。"]
+             :["Race the pink frog to "+goal+"! You hop, then it hops. Fewer hops wins.","和粉蛙比赛跑到 "+goal+"！你跳一下，粉蛙跳一下，跳的次数少的赢。"]);
   }
-  // the race practises making a ten: hop cards of 1, 5 and 10. Off a ten, a hop may not go past the next ten:
-  // 25 → 42 is +5 (30), +10 (40), +1, +1. Going back works the same way.
   function nextTen(pos,fwd){ return fwd?Math.ceil(pos/10)*10:Math.floor(pos/10)*10; }
   function askRace(){
-    var r=Q.r, to=r.to, d=to-r.pos, fwd=d>0;
-    r.opts=fwd?[1,5,10]:[-10,-5,-1]; Q.choose=chooseRace;
+    var r=Q.r; r.opts=r.fwd?[1,5,10]:[-10,-5,-1]; Q.choose=chooseRace;
     K.btns(r.opts.map(function(v,i){ return '<button type="button" class="card" data-o="'+i+'">'+(v>0?"+":"−")+Math.abs(v)+'</button>'; }).join(""),3);
     draw();
-    var first=r.pos===r.legFrom, tip=first&&r.pos%10&&Math.abs(d)>Math.abs(nextTen(r.pos,fwd)-r.pos)?(fwd?[" Make a ten first!","先凑整十！"]:[" Back to a ten first!","先退到整十！"]):["",""];
-    if(!fwd) task(['Oops, a slippery rock! Slide back from <b>'+r.pos+'</b> to <b>'+to+'</b>.'+tip[0],'哎呀，石头太滑！从 <b>'+r.pos+'</b> 滑回到 <b>'+to+'</b>。'+tip[1]]);
-    else task(['Jump from <b>'+r.pos+'</b> to <b>'+to+'</b>.'+tip[0],'从 <b>'+r.pos+'</b> 跳到 <b>'+to+'</b>。'+tip[1]]);
+    task(r.fwd?['Hop from <b>'+r.pos+'</b> to <b>'+r.goal+'</b> 🏁 Pick a hop!','从 <b>'+r.pos+'</b> 跳到 <b>'+r.goal+'</b> 🏁 选一张跳卡！']
+              :['Hop back from <b>'+r.pos+'</b> to <b>'+r.goal+'</b> 🏁 Pick a hop!','从 <b>'+r.pos+'</b> 往回跳到 <b>'+r.goal+'</b> 🏁 选一张跳卡！']);
   }
   function raceGeo(){ var y2=lineY(), y1=Math.round(G.top+(H-G.top)*.36); return {y1:y1,y2:y2}; }
+  function hopCount(){ var r=Q.r; return '<div class="hc" id="hc" style="left:'+(W/2)+'px;top:'+(W<600?G.top+6:G.top-38)+'px"><b class="me">🐸 '+T("You: ","你 ")+r.n+T(r.n===1?" hop":" hops"," 跳")+'</b> · <b class="pk">'+T("Pink: ","粉蛙 ")+r.m+T(r.m===1?" hop":" hops"," 跳")+'</b></div>'; }
   function drawRace(){
     var r=Q.r, g=raceGeo(), h='<div class="water" style="top:'+(g.y2+58)+'px"></div>';
-    setLine(Math.floor(Math.min(r.start,r.rv0)/10)*10,r.goal);
-    h+=meter(Q.n,r.i);
+    setLine(Math.floor(Math.min(r.start,r.goal)/10)*10,Math.ceil(Math.max(r.start,r.goal)/10)*10);
+    h+=hopCount();
     h+='<div class="lane" style="left:'+X(G.lo)+'px;width:'+(X(G.hi)-X(G.lo))+'px;top:'+g.y1+'px"></div>';
+    for(var v=G.lo;v<=G.hi;v+=10) h+='<div class="tk pk" style="left:'+X(v)+'px;top:'+(g.y1-6)+'px;height:12px"></div>';
     h+='<div class="flag" style="left:'+X(r.goal)+'px;top:'+(g.y1+2)+'px">🏁</div><div class="flag" style="left:'+X(r.goal)+'px;top:'+(g.y2+2)+'px">🏁</div>';
     h+=lineHtml(g.y2,{extra:[r.start]});
-    var arcs=''; r.path.forEach(function(a){ arcs+=arcPath(a[0],a[1],g.y2); });
+    var arcs=''; r.path.forEach(function(a){ arcs+=arcPath(a[0],a[1],g.y2,a[2]); }); r.rpath.forEach(function(a){ arcs+=arcPath(a[0],a[1],g.y1,PINK); });
     h+='<svg class="arcs" id="arcs" width="'+W+'" height="'+H+'">'+arcs+'</svg>';
-    h+=frogHtml(r.rival,g.y1,"rival"," rival");
+    h+=frogHtml(r.rpos,g.y1,"rival"," rival");
     h+=hereHtml(r.pos,g.y2)+frogHtml(r.pos,g.y2,"frog","");
     return h;
   }
-  function raceHop(who,from,to){ var r=Q.r, g=raceGeo(), sv=$("arcs"); if(from===to||who==="rival") return; r.path.push([from,to]); if(sv) sv.insertAdjacentHTML("beforeend",arcPath(from,to,g.y2)); }
+  function addArc(a,b,y,col){ var sv=$("arcs"); if(sv) sv.insertAdjacentHTML("beforeend",arcPath(a,b,y,col)); }
   function moveFrog(id,v,y){ var f=$(id); if(!f) return; f.classList.remove("jump"); void f.offsetWidth; f.classList.add("jump"); f.style.left=X(v)+"px"; if(id==="frog") markHere(v); }
+  function setHc(){ var e=$("hc"); if(e) e.outerHTML=hopCount(); }
+  // the pink frog's turn; true when it reaches the flag
+  function rivalHop(){ var r=Q.r, g=raceGeo(), v=r.plan.shift(); if(v===undefined) return r.rpos===r.goal;
+    var from=r.rpos; r.rpos+=v; r.m++; r.rpath.push([from,r.rpos]); addArc(from,r.rpos,g.y1,PINK); moveFrog("rival",r.rpos,g.y1); sweep("sine",700,1200,.08,.12); setHc();
+    return r.rpos===r.goal; }
   function chooseRace(i,btn){
-    if(busyQ()) return; var r=Q.r, v=r.opts[i], d=r.to-r.pos, fwd=d>0, g=raceGeo(), a=Math.abs(d);
-    if(Math.abs(v)>a){ miss(); bad(); K.bad(btn);
-      var rf2=r.rival; r.rival=Math.min(r.goal-1,r.rival+Math.ceil((r.goal-r.rv0)*.22)); raceHop("rival",rf2,r.rival); moveFrog("rival",r.rival,g.y1); boing(10);
-      var w=["Too far! From "+r.pos+" to "+r.to+" is only "+a+" more"+(fwd?"":" back")+".","跳过头了！从 "+r.pos+" 到 "+r.to+" 只差 "+a+"。"];
-      tell(w); if(Q.wrong>=3) lost(w,r.legFrom+" → "+r.to); return; }
+    if(busyQ()) return; var r=Q.r, v=r.opts[i], fwd=r.fwd, g=raceGeo(), a=Math.abs(r.goal-r.pos);
+    if(Math.abs(v)>a){ miss(); bad(); K.bad(btn); Q.anim=true;
+      var w=["Too far! From "+r.pos+" to "+r.goal+" is only "+a+(fwd?" more":" back")+". The pink frog hops again.","跳过头了！从 "+r.pos+" 到 "+r.goal+" 只差 "+a+"。粉蛙趁机多跳一下。"];
+      tell(w);
+      K.later(function(){ if(rivalHop()) return raceLost(); Q.anim=false; if(Q.wrong>=3) lost(w,r.start+" → "+r.goal); },450);
+      return; }
     var nt=nextTen(r.pos,fwd);
-    if(r.pos%10&&(fwd?r.pos+v>nt:r.pos+v<nt)){   // past the next ten: make the ten first (no wrong counted, it is the way to hop)
+    if(r.pos%10&&(fwd?r.pos+v>nt:r.pos+v<nt)){   // past the next ten: make the ten first (not counted as wrong, it is the way to hop)
       bad(); var f=$("frog"); if(f){ f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); }
       return tell(fwd?["Make a ten first: "+r.pos+" + "+(nt-r.pos)+" = "+nt+".","先凑整十："+r.pos+" + "+(nt-r.pos)+" = "+nt+"。"]:["Back to a ten first: "+r.pos+" − "+(r.pos-nt)+" = "+nt+".","先退到整十："+r.pos+" − "+(r.pos-nt)+" = "+nt+"。"]); }
-    var from=r.pos, end=from+v===r.to; yay(); boing(v); raceHop("frog",from,from+v); r.pos=from+v; moveFrog("frog",r.pos,g.y2);
-    if(end){ r.i++; if(r.i<r.steps.length){ r.to=r.pos+r.steps[r.i]; r.legFrom=r.pos; } }
-    var rf=r.rival; r.rival=Math.min(r.goal-4,r.rival+(end?rint(4,7):1)); K.later(function(){ raceHop("rival",rf,r.rival); moveFrog("rival",r.rival,g.y1); },350);
+    var from=r.pos; yay(); boing(v); r.pos=from+v; r.n++; r.path.push([from,r.pos]); addArc(from,r.pos,g.y2); moveFrog("frog",r.pos,g.y2); setHc();
     Q.anim=true; Q.choose=null;
-    if(!end) tell(r.pos%10===0&&from%10?["A ten! Keep hopping.","凑到整十了！继续跳。"]:["Keep hopping!","继续跳！"]);
-    K.later(function(){ Q.anim=false; if(r.i>=r.steps.length){ Q.eq=r.start+" → "+r.goal+" 🏁"; return good(["You won the race!","你赢了比赛！"]); } askRace(); },end?900:550);
+    if(r.pos===r.goal) return K.later(raceWon,700);
+    if(r.pos%10===0&&from%10) tell(["A ten! Now the pink frog hops.","凑到整十了！该粉蛙跳了。"]); else tell(["Now the pink frog hops.","该粉蛙跳了。"]);
+    K.later(function(){ if(rivalHop()) return K.later(raceLost,500); K.later(function(){ Q.anim=false; askRace(); },350); },550);
+  }
+  function raceWon(){ var r=Q.r, best=r.n<=r.best;
+    Q.eq=r.start+" → "+r.goal+" 🏁";
+    var m=["You won in "+r.n+" hops! The pink frog made "+r.m+".","你赢了！你跳了 "+r.n+" 次，粉蛙跳了 "+r.m+" 次。"];
+    if(best){ m=[m[0]+" Fewest hops! ⭐",m[1]+"跳的次数最少！⭐"]; S.coins+=1; K.D.coins+=1; K.save(); K.later(function(){ K.hud(); K.float("⭐ +1 🪙"); },1300); }
+    tell(m); good(m); }
+  // the pink frog got there first: show the fastest way on the line, then race again
+  function pathText(a){ var s=a.length>8?a.slice(0,5).concat(["…"],a.slice(-2)):a; return s.join(" → "); }
+  function raceLost(){ var r=Q.r, g; Q.anim=true; Q.choose=null; miss(); bad(); K.hideAll();
+    var left=Math.abs(r.goal-r.pos);
+    tell(["The pink frog got there in "+r.m+" hops! After "+r.n+" hops you still had "+left+" to go. Watch the fastest way:","粉蛙跳了 "+r.m+" 次就到了！你跳了 "+r.n+" 次，还差 "+left+"。看看最快的跳法："]);
+    task(["The pink frog won this race. Watch the fastest way from <b>"+r.start+"</b> to <b>"+r.goal+"</b>.","这场粉蛙赢了。看看从 <b>"+r.start+"</b> 到 <b>"+r.goal+"</b> 最快怎么跳。"]);
+    var plan=bestPlan(r.start,r.goal), at=r.start, stops=[at];
+    K.later(function(){ r.path=[]; r.pos=r.start; draw(); g=raceGeo();
+      plan.forEach(function(v,k){ K.later(function(){ var f=at; at+=v; stops.push(at); r.path.push([f,at,GOLDC]); addArc(f,at,g.y2,GOLDC); moveFrog("frog",at,g.y2); boing(v); r.pos=at; },420*(k+1)); });
+      K.later(function(){ var w=[pathText(stops)+": only "+plan.length+" hops!",pathText(stops)+"，只要 "+plan.length+" 跳！"]; tell(w);
+        if(Q.wrong>=3) return K.later(function(){ lost(w,pathText(stops)); },1400);
+        K.later(function(){ Q.anim=false; newRace(); },2600); },420*(plan.length+1)); },1800);
   }
 
   // ---------- the number pad ----------
@@ -429,7 +464,7 @@
   var mo=new MutationObserver(function(){ var o=$("over"); if(!o||o.querySelector(".endbadge")) return; var h2=o.querySelector("h2"); if(!h2) return;
     h2.insertAdjacentHTML("afterend",'<div class="endbadge" style="background:#eafaf6;border-radius:18px;padding:6px">'+vilSvg(progress())+'</div>'); });
   mo.observe($("wrap"),{childList:true});
-  window.__frog={q:function(){ return Q; },K:K,g:function(){ return G; },flyProb:flyProb,raceSteps:raceSteps,opt:opt,hopWhy:hopWhy};
+  window.__frog={q:function(){ return Q; },K:K,g:function(){ return G; },flyProb:flyProb,bestPlan:bestPlan,rivalPlan:rivalPlan,opt:opt,hopWhy:hopWhy};
   K.start(); drawBadge(false);
 })();
 </script>

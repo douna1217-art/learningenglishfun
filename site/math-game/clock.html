@@ -22,7 +22,13 @@
 .barn{position:absolute;right:6%;bottom:14px;font-size:2.8rem;line-height:1}
 .decor{position:absolute;bottom:12px;font-size:1.6rem;line-height:1}
 .actor{position:absolute;left:44%;bottom:12px;font-size:2.6rem;line-height:1;z-index:3}
-.actor.go{animation:act 1.6s ease-in-out}@keyframes act{20%{transform:translateY(-22px) scale(1.2)}40%{transform:translateY(0)}60%{transform:translateY(-12px) rotate(-8deg)}100%{transform:translateY(0)}}
+.actor.go{animation:act 1.2s ease-in-out}@keyframes act{20%{transform:translateY(-22px) scale(1.2)}40%{transform:translateY(0)}60%{transform:translateY(-12px) rotate(-8deg)}100%{transform:translateY(0)}}
+.actor.in{animation:walkin 1.1s ease-out both}@keyframes walkin{0%{transform:translate(var(--d),0)}20%{transform:translate(calc(var(--d)*.78),-7px)}40%{transform:translate(calc(var(--d)*.55),0)}60%{transform:translate(calc(var(--d)*.33),-7px)}80%{transform:translate(calc(var(--d)*.13),0)}100%{transform:none}}
+.actor.run{animation:runoff .9s ease-in forwards}@keyframes runoff{0%{transform:none}15%{transform:translate(calc(var(--o)*-.08),-12px)}30%{transform:translate(calc(var(--o)*-.2),0)}50%{transform:translate(calc(var(--o)*-.4),-12px)}70%{transform:translate(calc(var(--o)*-.65),0)}100%{transform:translate(calc(var(--o)*-1),-10px)}}
+.actor.drive{animation:driveoff .9s ease-in forwards}@keyframes driveoff{0%{transform:none}10%{transform:translateX(6px)}100%{transform:translateX(calc(var(--o)*-1))}}
+.actor.fly{animation:flyoff 1s ease-in forwards}@keyframes flyoff{0%{transform:none}30%{transform:translate(-20px,-30px) rotate(-10deg)}100%{transform:translate(-90px,-220px) rotate(-20deg) scale(.7)}}
+.actor.pop{animation:popoff .6s ease-in forwards}@keyframes popoff{0%{transform:none;opacity:1}40%{transform:scale(1.35);opacity:1}100%{transform:scale(0);opacity:0}}
+.actor.run .say,.actor.drive .say,.actor.fly .say,.actor.pop .say{display:none}
 .actor .say{position:absolute;bottom:100%;left:50%;transform:translateX(-30%);background:#fff;border-radius:10px;padding:2px 8px;font-size:.75rem;font-weight:900;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.12)}
 .helper{position:absolute;left:8px;top:8px;display:flex;align-items:flex-start;gap:5px;z-index:4;max-width:62%}
 .pet{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;font-size:2rem}.pet.cheer{animation:bob .5s 2}@keyframes bob{50%{transform:translateY(-8px)}}
@@ -116,6 +122,9 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     [12,12,"🥪","Lunch time","吃午饭","Yum!","好吃！"],[13,15,"🚜","The tractor plows the field","拖拉机耕地","Vroom!","突突突！"],[15,16,"🐖","The pigs splash in the mud","小猪玩泥巴","Oink!","哼哼！"],
     [16,17,"🥚","Collect the eggs","捡鸡蛋","Eggs!","鸡蛋！"],[17,18,"🍲","Dinner time","吃晚饭","Yum yum!","真好吃！"],[19,20,"🛁","Bath time","洗澡","Splash!","哗啦！"],[20,21,"🦉","The owl wakes up","猫头鹰醒了","Hoo hoo!","咕咕！"],[21,21,"🌙","Bedtime on the farm","农场睡觉了","Good night!","晚安！"]];
   ["rooster","cow","chickens","bus","sheep","apple","lunch","tractor","pig","eggs","dinner","bath","owl","night"].forEach(function(n,i){ JOBS[i][7]=n; });
+  // how each one leaves once its job is done: animals run, vehicles drive, the owl flies, things pop
+  var LEAVE={rooster:"run",cow:"run",chickens:"run",sheep:"run",pig:"run",bus:"drive",tractor:"drive",owl:"fly",night:"fly"};
+  function actorDist(a){ var f=$("farm").offsetWidth; a.style.setProperty("--d",Math.round(f*.62)+"px"); a.style.setProperty("--o",Math.round(f*.44+a.offsetWidth+20)+"px"); }
   function skyFor(h24){
     if(h24<5||h24>=21) return {bg:"linear-gradient(180deg,#0f1a3d,#2a3a78)",night:1};
     if(h24<7) return {bg:"linear-gradient(180deg,#ffb38a,#ffe0b0)",night:0};
@@ -190,7 +199,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     if(D.i>=D.jobs.length) return endLevel();
     var job=D.jobs[D.i]; Q=gen(job,D.i); D.i++;
     if(!S.tut&&L===1&&D.i===1){ Q={t:"set",h:3,m:0,h24:15,job:JOBS[7],tries:0,tut:true}; }
-    $("actor").innerHTML=Q.job[2]; $("actor").className="actor";
+    var a0=$("actor"); a0.innerHTML=Q.job[2]; a0.className="actor"; actorDist(a0); void a0.offsetWidth; a0.className="actor in";
     var start=Q.t==="read"||Q.t==="ampm"?{h:Q.h,m:Q.m}:{h:12,m:0};
     if((Q.t==="set"||Q.t==="words")&&start.h===Q.h&&start.m===Q.m) start={h:6,m:0};
     CK={h:start.h,m:start.m}; showHands(); $("dig").style.display="none";
@@ -248,6 +257,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     var a=$("actor"); a.className="actor"; void a.offsetWidth; a.className="actor go"; a.innerHTML=Q.job[2]+'<span class="say">'+Lg(Q.job[5],Q.job[6])+'</span>'; farmSound(Q.job[7]);
     if(good) say([Lg("Right on time!","正好准时！"),Lg("Great clock reading!","认钟高手！"),Lg("The farm is happy!","农场很开心！")][rnd(3)]);
     if(Q.tut){ S.tut=1; save(); }
+    var job=Q.job; setTimeout(function(){ if(Q.job!==job) return; a.className="actor"; actorDist(a); void a.offsetWidth; a.className="actor "+(LEAVE[job[7]]||"pop"); },1350);
     hud(); setTimeout(next,2300);
   }
   function tutHand(){
