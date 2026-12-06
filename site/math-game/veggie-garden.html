@@ -21,6 +21,8 @@
 .bed{position:absolute;z-index:1;border-radius:14px;background:#a8794c;box-shadow:inset 0 0 0 4px #7a5330}
 .plot{position:absolute;z-index:2;border-radius:8px;background:#8a5f36;display:flex;align-items:center;justify-content:center;line-height:1}
 .plot.on{background:#946a40}
+.plot.tap{cursor:pointer;touch-action:none}.plot.tap:hover{box-shadow:inset 0 0 0 3px rgba(255,255,255,.45)}
+.veg{pointer-events:none}.band{pointer-events:none}
 /* the row or column just added lights up across the whole bed: rows go across, columns go up and down */
 .plot.glow{animation:pglow .9s ease-out}.plot.glow.r{background:#b9d3ff;box-shadow:0 0 0 3px #2563eb}.plot.glow.c{background:#bdf0cc;box-shadow:0 0 0 3px #16a34a}@keyframes pglow{0%{filter:brightness(1.3)}}
 .band{position:absolute;z-index:2;border-radius:14px;pointer-events:none}.band.r{background:rgba(219,232,255,.85);box-shadow:0 0 0 2px #2563eb}.band.c{background:rgba(220,252,231,.85);box-shadow:0 0 0 2px #16a34a}
@@ -138,28 +140,53 @@
     return s; }
 
   // ---------- plant: rows and columns ----------
+  // the planted plots: a rectangle? then how many rows and how many in each row
+  function plantShape(p){ var ks=Object.keys(p.set), r0=9,r1=-1,c0=9,c1=-1;
+    if(!ks.length) return null;
+    ks.forEach(function(k){ var a=k.split("-"), i=+a[0], j=+a[1]; r0=Math.min(r0,i); r1=Math.max(r1,i); c0=Math.min(c0,j); c1=Math.max(c1,j); });
+    var R=r1-r0+1, C=c1-c0+1; return {R:R,C:C,r0:r0,c0:c0,full:ks.length===R*C}; }
   function newPlant(){
     var L=Q.L, r, c; do{ r=Q.tut&&!Q.done?2:rint(2,L<=1?3:5); c=Q.tut&&!Q.done?3:rint(2,L<=1?4:5); }while(r===c&&!(Q.tut&&!Q.done)||(Q.lastRC===r+"x"+c));
-    Q.lastRC=r+"x"+c; var v=pick(VEG); Q.pl={r:r,c:c,R:1,C:1,veg:v,nr:false,nc:false}; Q.typing=null; Q.choose=null; Q.anim=false;
-    K.btns('<button type="button" class="bb" data-p="r">'+T("+ row","+ 一行")+'<i class="ico r"></i></button><button type="button" class="bb" data-p="c">'+T("+ column","+ 一列")+'<i class="ico c"></i></button><button type="button" class="bb x" data-p="x">↺</button><button type="button" class="bb go" data-p="ok">✓</button>',4);
-    var seq=[], i; for(i=1;i<r;i++) seq.push('[data-p="r"]'); for(i=1;i<c;i++) seq.push('[data-p="c"]');
-    Q.act={t:"build",seq:seq,ok:'[data-p="ok"]'}; Q.o={type:"build"};
-    Q.scene=function(){ var p=Q.pl; return grid(p.R,p.C,{x:20,y:G.top+10,w:W-40,h:H-G.top-50},p.veg[0],{bed:true,mr:5,mc:5,isNew:function(a,b){ return p.nr&&a===p.R-1||p.nc&&b===p.C-1; },glow:function(a,b){ return p.nr&&a===p.R-1||p.nc&&b===p.C-1; },band:p.nr?'r':p.nc?'c':''}); };
+    Q.lastRC=r+"x"+c; var v=pick(VEG); Q.pl={r:r,c:c,set:{},veg:v,last:null}; Q.typing=null; Q.choose=null; Q.anim=false;
+    K.btns('<button type="button" class="bb x" data-p="x">↺ '+T("Clear","清空")+'</button><button type="button" class="bb go" data-p="ok">✓</button>',2);
+    var seq=[], i, j; for(i=0;i<r;i++) for(j=0;j<c;j++) seq.push('[data-pl="'+i+'-'+j+'"]');
+    Q.act={t:"build",seq:seq,ok:'[data-p="ok"]',wait:20}; Q.o={type:"build"};
+    Q.scene=function(){ var p=Q.pl, box={x:20,y:G.top+10,w:W-40,h:H-G.top-50}, n=5, cs=Math.min(box.w/n,box.h/n,92), x0=box.x+(box.w-cs*n)/2, y0=box.y+(box.h-cs*n)/2, s='', sh=plantShape(p);
+      s+='<div class="bed" style="left:'+(x0-8)+'px;top:'+(y0-8)+'px;width:'+(cs*n+16)+'px;height:'+(cs*n+16)+'px"></div>';
+      for(var i=0;i<n;i++) for(var j=0;j<n;j++){ var k=i+"-"+j, on=!!p.set[k];
+        s+='<div class="plot tap'+(on?" on":"")+'" data-pl="'+k+'" style="left:'+(x0+j*cs+3)+'px;top:'+(y0+i*cs+3)+'px;width:'+(cs-6)+'px;height:'+(cs-6)+'px"></div>';
+        if(on) s+='<div class="veg'+(p.last===k?" new":"")+'" style="left:'+(x0+j*cs+cs/2)+'px;top:'+(y0+i*cs+cs/2)+'px;font-size:'+(cs*.62)+'px">'+p.veg[0]+'</div>'; }
+      // a full rectangle shows its rows as blue bands across
+      if(sh&&sh.full) for(var a=0;a<sh.R;a++) s+='<div class="band r" style="left:'+(x0+sh.c0*cs+4)+'px;top:'+(y0+(sh.r0+a)*cs+6)+'px;width:'+(cs*sh.C-8)+'px;height:'+(cs-12)+'px"></div>';
+      p.last=null; return s; };
     draw();
     var rc=rowsOf(r,c);
     task(['Plant <b>'+rc[0]+'</b> '+v[0]+', then tap ✓.','种 <b>'+rc[1]+'</b> '+v[0]+'，再点 ✓。'],['Plant '+rc[0]+' '+v[1]+'.','种 '+rc[1]+'的'+v[2]+'。']);
-    if(Q.tut&&!Q.done) tell(["Rows go across ↔, columns go up and down ↕. First make one row of "+c+" with + column, then add rows.","行是横着的 ↔，列是竖着的 ↕。先用“+ 一列”把一行种到 "+c+" 个，再加行。"]); else tell(Q.done?["Another bed!","再种一块地！"]:["Rows go across ↔, columns go up and down ↕.","行是横着的 ↔，列是竖着的 ↕。"]);
+    if(Q.tut&&!Q.done) tell(["Tap a plot to plant one, or slide your finger across. Rows go across ↔: plant one row of "+c+", then the next row.","点一块地种一棵，也可以用手指划过去。行是横着的 ↔：先种一行 "+c+" 棵，再种下一行。"]);
+    else tell(Q.done?["Another bed!","再种一块地！"]:["Tap or slide to plant. Rows go across ↔.","点一点或划一划来种。行是横着的 ↔。"]);
   }
-  function plantBtn(k){ if(busyQ()||Q.k!=="plant") return; var p=Q.pl; p.nr=p.nc=false;
-    if(k==="r"){ if(p.R>=5) return K.tone([180],.08,"square"); p.R++; p.nr=true; pop(); return draw(); }
-    if(k==="c"){ if(p.C>=5) return K.tone([180],.08,"square"); p.C++; p.nc=true; pop(); return draw(); }
-    if(k==="x"){ p.R=1; p.C=1; K.tone([380],.05); return draw(); }
-    if(k==="ok"){ var R=p.R, C=p.C, rc=rowsOf(p.r,p.c), you=rowsOf(R,C), sum=[]; for(var i=0;i<p.r;i++) sum.push(p.c);
+  function plantAt(k,on){ var p=Q.pl; if(!p||busyQ()||Q.k!=="plant") return; if(!!p.set[k]===on) return;
+    if(on){ p.set[k]=1; p.last=k; pop(); } else { delete p.set[k]; K.tone([380],.04); } draw(); }
+  function plantBtn(k){ if(busyQ()||Q.k!=="plant") return; var p=Q.pl;
+    if(k==="x"){ p.set={}; K.tone([380],.05); return draw(); }
+    if(k==="ok"){ var sh=plantShape(p), rc=rowsOf(p.r,p.c), sum=[]; for(var i=0;i<p.r;i++) sum.push(p.c);
+      var good=!!sh&&sh.full&&sh.R===p.r&&sh.C===p.c;
       Q.o={type:"build",eq:sum.join(" + ")+" = "+(p.r*p.c),next:newPlant,win:["What a garden!","菜园种得真好！"],why:function(){
-        if(R===p.c&&C===p.r&&R!==C) return ["You planted "+you[0]+". Rows go across ↔: we need "+rc[0]+".","你种的是 "+you[1]+"。行是横着的 ↔，要种 "+rc[1]+"。"];
+        if(!sh) return ["Nothing is planted yet. We need "+rc[0]+".","还没有种。要种 "+rc[1]+"。"];
+        if(!sh.full) return ["Every row needs the same number, with no gaps. We need "+rc[0]+".","每一行要一样多，中间不能空。要种 "+rc[1]+"。"];
+        var you=rowsOf(sh.R,sh.C);
+        if(sh.R===p.c&&sh.C===p.r&&sh.R!==sh.C) return ["You planted "+you[0]+". Rows go across ↔: we need "+rc[0]+".","你种的是 "+you[1]+"。行是横着的 ↔，要种 "+rc[1]+"。"];
         return ["You planted "+you[0]+". We need "+rc[0]+".","你种的是 "+you[1]+"。要种 "+rc[1]+"。"]; }};
-      return check(R===p.r&&C===p.c); }
+      return check(good); }
   }
+  // tap a plot to plant or pull up; slide across plots to plant (or pull up) many at once
+  (function(){ var mode=null;
+    function plotAt(e){ var el=document.elementFromPoint(e.clientX,e.clientY); return el&&el.closest?el.closest("[data-pl]"):null; }
+    $("stage").addEventListener("pointerdown",function(e){ if(!Q||Q.k!=="plant"||!Q.pl) return; var pl=plotAt(e); if(!pl) return; var k=pl.getAttribute("data-pl"); mode=!Q.pl.set[k]; plantAt(k,mode); e.preventDefault(); });
+    window.addEventListener("pointermove",function(e){ if(mode===null) return; var pl=plotAt(e); if(pl) plantAt(pl.getAttribute("data-pl"),mode); });
+    window.addEventListener("pointerup",function(){ mode=null; }); window.addEventListener("pointercancel",function(){ mode=null; });
+  })();
+
 
   // ---------- add: the rows of a bed ----------
   function newAdd(){
@@ -246,7 +273,7 @@
   document.addEventListener("keydown",function(e){ if(!Q||$("over")||K.busy) return;
     if(Q.typing){ if(/^[0-9]$/.test(e.key)) key(e.key); if(e.key==="Backspace"){ key("x"); e.preventDefault(); } if(e.key==="Enter"){ key("ok"); e.preventDefault(); } return; }
     if(Q.choose&&/^[1-2]$/.test(e.key)){ var b=document.querySelector('#btns [data-o="'+(+e.key-1)+'"]'); if(b&&!b.disabled) Q.choose(+e.key-1,b); return; }
-    if(Q.k==="plant"){ var m={"ArrowDown":"r","ArrowRight":"c","Backspace":"x","Enter":"ok"}[e.key]; if(m){ plantBtn(m); e.preventDefault(); } }
+    if(Q.k==="plant"){ var m={"Backspace":"x","Enter":"ok"}[e.key]; if(m){ plantBtn(m); e.preventDefault(); } }
   });
 
   // ---------- the round is won ----------
