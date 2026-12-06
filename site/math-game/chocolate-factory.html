@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chocolate Factory</title>
+<meta name="theme-color" content="#7b4a2a">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Chocolate Factory, Grade 5 Unit 2: fractions as division and multiplying fractions. Share chocolate bars, match the story to the division, drive the cart to a fraction on the number line, pick a fraction of a tray, add up boxes on the belt, shade a fraction of a fraction, find the worker who got it wrong and cut the wrapping paper. Every round won fills the factory.">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.badge{position:absolute;right:6px;z-index:7;background:rgba(255,255,255,.92);border-radius:18px;padding:0;box-shadow:0 0 0 3px #fff,0 4px 0 3px rgba(0,0,0,.1);pointer-events:none;overflow:hidden;display:flex;flex-direction:column}
+.badge svg{flex:1;min-height:0;width:100%;display:block}
+.badge b{display:block;background:#f6e6d8;font:700 .95rem/1.5 Fredoka,sans-serif;color:#6b3a1f;text-align:center;white-space:nowrap}
+.wrap.fitted .badge b{font-size:1.1rem}
+.badge.grow{animation:cgrow .7s}@keyframes cgrow{40%{transform:scale(1.25)}}
+.brick{position:absolute;z-index:9;font-size:1.8rem;pointer-events:none;transition:left .8s ease-in,top .8s ease-in,transform .8s ease-in}
+.goldf{z-index:1;border-radius:22px;box-shadow:inset 0 0 0 6px #f5b301,inset 0 0 22px 8px rgba(255,216,74,.7);animation:gpulse 1.6s infinite alternate}
+@keyframes gpulse{to{box-shadow:inset 0 0 0 6px #ffd84a,inset 0 0 30px 12px rgba(255,216,74,.9)}}
+.goldtag{display:block;font:700 .95rem Fredoka,sans-serif;color:#a06a00;margin-bottom:2px}
+.eqbig{font-family:Fredoka,sans-serif;font-size:1.4rem;color:#7b4a2a}
+.stage .helper{max-width:52%}
+.meter{position:absolute;z-index:3;display:flex;gap:6px;transform:translateX(-50%)}.meter i{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 3px #fff;display:block}.meter i.on{background:#ffd84a;box-shadow:inset 0 0 0 3px #e0a800}
+.floor{position:absolute;left:0;right:0;bottom:0;z-index:0;background:linear-gradient(180deg,#d9b99b,#b98d68)}
+.sv{position:absolute;left:0;top:0;z-index:2;overflow:visible;pointer-events:none}
+.sv text{font:700 15px Fredoka,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.wrap.fitted .sv text{font-size:18px}
+.sv .pc{transition:fill .5s}
+.tag{position:absolute;z-index:4;transform:translate(-50%,0);font:700 1.05rem Fredoka,sans-serif;color:#6b3a1f;background:#fff;border-radius:10px;padding:1px 9px;box-shadow:0 2px 0 rgba(0,0,0,.12);white-space:nowrap}
+.tag.ok{background:#d9f7e2;color:#1f7a3f}.tag.no{background:#ffe0dc;color:#b0352c}.tag.big{font-size:1.35rem;padding:3px 12px}
+.kid{position:absolute;z-index:4;transform:translate(-50%,0);text-align:center;line-height:1}
+.kid i{display:block;font-style:normal;font-size:2rem;border-radius:50%;padding:4px;background:#fff;box-shadow:0 0 0 4px var(--c,#fff)}
+.wrap.fitted .kid i{font-size:2.5rem}
+.wk{position:absolute;z-index:4;display:flex;align-items:center;gap:6px;transform:translate(-50%,0);white-space:nowrap}
+.wk i{font-style:normal;font-size:1.9rem;line-height:1}
+.wk span{background:#fff;border-radius:12px;padding:4px 10px;font:700 1.05rem Fredoka,sans-serif;color:#3b2414;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.wk.no span{background:#ffe0dc;color:#b0352c;box-shadow:0 0 0 3px #e8504a}.wk.ok span{background:#d9f7e2}
+.wrap.fitted .tag{font-size:1.25rem}.wrap.fitted .wk span{font-size:1.25rem}.wrap.fitted .wk i{font-size:2.3rem}
+.belt{position:absolute;z-index:1;height:14px;border-radius:7px;background:repeating-linear-gradient(90deg,#6b5a4e 0 18px,#8d7a6c 18px 36px);animation:belt 1s linear infinite}@keyframes belt{to{background-position:36px 0}}
+.ch{position:absolute;z-index:5;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a8714a,#6b3a1f 70%);box-shadow:0 3px 0 rgba(0,0,0,.25);cursor:pointer;transform:translate(-50%,-50%);transition:transform .15s}
+.ch.on{box-shadow:0 0 0 4px #ffd84a,0 3px 0 rgba(0,0,0,.25);transform:translate(-50%,-50%) scale(1.12)}
+.tk{position:absolute;z-index:5;width:26px;height:40px;transform:translate(-50%,-50%);cursor:pointer}
+.cart{position:absolute;z-index:6;font-size:2.1rem;transform:translate(-50%,-100%);transition:left .25s;pointer-events:none}
+.wrap.fitted .cart{font-size:2.6rem}
+.btns .bb{font-family:Fredoka,sans-serif;font-size:1.15rem;padding:9px 0}
+.btns .bb.go{background:#f5b301;color:#3b2a00;box-shadow:0 4px 0 #b88a00}.btns .bb.x{background:#ffe1cf}
+.btns .card{font-family:Fredoka,sans-serif;font-size:1.2rem;padding:10px 2px;background:#f6e6d8;color:#5a3218}
+.btns .pd{font-family:Fredoka,sans-serif;font-size:1.4rem;padding:7px 0}
+.btns .pd.sw{font-size:1rem}
+@media (max-width:600px){.btns .pd.sw{font-size:1.4rem}.btns .pd.sw span{display:none}}
+.stp{display:flex;align-items:center;justify-content:center;gap:6px;background:#fff;border-radius:14px;padding:4px;box-shadow:0 3px 0 rgba(0,0,0,.08);font:700 1rem Fredoka,sans-serif;color:#6b3a1f}
+.stp button{width:38px;height:38px;border-radius:12px;border:0;background:#f6e6d8;color:#6b3a1f;font:700 1.4rem Fredoka,sans-serif;cursor:pointer;box-shadow:0 3px 0 #dcc2aa}
+.stp b{min-width:1.4em;text-align:center;font-size:1.35rem;color:#3b2414}
+.stp i{display:flex;align-items:center;gap:6px;font-style:normal}
+@media (max-width:600px){.stp{flex-direction:column;gap:2px;min-width:0}.stp span{font-size:.85rem}.stp i{gap:3px}.stp button{width:32px;height:34px;padding:0}.stp b{min-width:1.1em}}
+/* a fraction: the numerator over the denominator; a mixed number: the whole part beside it */
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.02;margin:0 .1em}
+.fr b{display:block;border-bottom:.09em solid currentColor;padding:0 .14em;font-weight:inherit}
+.fr i{display:block;font-style:normal;padding:0 .14em}
+.mf{white-space:nowrap}
+/* the answer: a box for a whole number, two boxes for a fraction */
+.av{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;min-width:1.9em;height:1.55em;padding:0 .2em;margin:2px .15em;border-radius:12px;background:#fff;border:3px solid #f5b301;box-shadow:0 3px 0 rgba(0,0,0,.12);color:#a06a00;font:700 1.45em/1 Fredoka,sans-serif}.av:empty{animation:avb 1.4s ease-in-out infinite}@keyframes avb{50%{border-color:#ffe08a;background:#fffbe8}}
+.av.no{background:#ffd6d0;color:#b0352c;border-color:#e8504a;animation:kshake .4s}
+.fa{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;gap:3px;margin:2px .2em}
+.fa u{display:block;width:2.2em;height:3px;background:#7b4a2a;border-radius:2px}
+.fa b,.fa i{display:flex;align-items:center;justify-content:center;min-width:1.7em;height:1.3em;padding:0 .2em;border-radius:10px;background:#fff;border:3px solid #e8d3bf;color:#a06a00;font:700 1.25em/1 Fredoka,sans-serif;font-style:normal;cursor:pointer}
+.fa .on{border-color:#f5b301;animation:avb 1.4s ease-in-out infinite}
+.fa.no b,.fa.no i{background:#ffd6d0;color:#b0352c;border-color:#e8504a}.fa.no{animation:kshake .4s}
+.fa.ok b,.fa.ok i{background:#bff0cf;color:#1f7a3f;border-color:#2f9e5b;animation:none}
+.endbadge{width:170px;height:130px;margin:4px auto 0}.endbadge svg{width:100%;height:100%}
+.wrap .stage{height:max(400px,calc(100vh - 390px))}
+</style>
+</head><body>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261231a"></script><script src="g1kit.js?v=20261203c"></script>
+<script>
+(function(){
+  "use strict";
+  // Chocolate Factory (Grade 5, Unit 2: fractions as division, fraction of a number, multiplying fractions). 6 rounds a level,
+  // 5 won opens the next. No hints before an answer; after a wrong one the helper says why. 3 wrong in a round loses the round.
+  // A round is three questions (four on the golden round 4), each from a different game, easier games first. Inside a level the
+  // numbers grow: rounds 1-2 warm-up, 3-4 practice, 5-6 challenge; a game new at a level starts with small numbers.
+  //   match  which division tells the sharing story? (and back: which story gives 3/4 each?)
+  //   share  cut the bars into equal pieces, share them, then how much does each friend get?
+  //   tray   tap 2/3 of the 12 chocolates (from level 4: 2/3 of 5 bars, as a fraction)
+  //   belt   4 boxes of 2/3 kg each: how many kg in all?
+  //   line   drive the cart to 7 ÷ 3 on the number line
+  //   cut    shade 2/3 × 4/5 of a bar, then what part of the bar is it?
+  //   wrong  three workers multiply two fractions: who got it wrong?
+  //   wrap   cut the wrapping paper at the whole numbers, then add the parts (2½ × 1⅓)
+  // Every round won puts a box of chocolates in the factory.
+  var $=function(id){ return document.getElementById(id); };
+  var Q=null, W=0, H=0, G={}, last="", bag=[], bagL=0, prevEnd=null;
+  var K=G1Kit({
+    id:"chocolate-factory", store:"chocolateFactory.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["🍫 Chocolate Factory","🍫 巧克力工厂"], name:"Chocolate Factory", nameZh:"巧克力工厂", sub:["Fractions: dividing and multiplying","分数与除法、分数乘法"], lang:true, read:"button",
+    score:["Games","局"], goal:6, need:5, pause:2600,
+    colors:{bg:"#fbf3ec",line:"#ead8c8",accent:"#7b4a2a",stage:"linear-gradient(180deg,#f8e9dc,#fffaf5)"},
+    how:['<div>🍫 Sharing is dividing: 3 bars shared by 4 friends is 3 ÷ 4 = 3/4 of a bar each.</div><div>🧮 2/3 of 12 is 12 split into 3 equal parts, 2 of them.</div><div>✂️ A fraction of a fraction: shade it on a bar and count the small pieces.</div><div>📦 Every round you win fills your factory!</div>',
+         '<div>🍫 平均分就是除法：3 块巧克力分给 4 个人，每人 3 ÷ 4 = 3/4 块。</div><div>🧮 12 的 2/3：把 12 平均分成 3 份，取其中 2 份。</div><div>✂️ 分数乘分数：在巧克力上涂出来，数一数小块。</div><div>📦 每赢一局，你的工厂就多一盒巧克力！</div>'],
+    welcome:["🍫 Welcome to the Chocolate Factory!","🍫 欢迎来到巧克力工厂！"], hello:["Let's share some chocolate!","一起来分巧克力吧！"],
+    round:round, resize:function(){ if(Q&&!Q.over&&!Q.anim) draw(); }
+  });
+  var S=K.S; if(!S.weak) S.weak={}; if(!S.boxes) S.boxes=0;
+  function zh(){ return K.lang()==="zh"; }
+  function T(en,cn){ return zh()?cn:en; }
+  function pick(a){ return a[K.rnd(a.length)]; }
+  function rint(a,b){ return a+K.rnd(b-a+1); }
+  // within a level the numbers grow: rounds 1–2 take the low part of a range, 3–4 the middle, 5–6 the top
+  function rr(a,b){ var t=Q&&Q.tier||0, sp=b-a; return rint(a+Math.floor(sp*[0,.25,.5][t]),a+Math.ceil(sp*[.5,.8,1][t])); }
+  function pickT(arr){ var t=Q&&Q.tier||0, n=arr.length, lo=[0,Math.floor(n/4),Math.floor(n/2)][t], hi=[Math.ceil(n/2),Math.ceil(n*.8),n][t]; return arr[lo+K.rnd(Math.max(1,hi-lo))]; }
+  function bad(){ K.tone([200,150],.14,"sawtooth"); }
+  function yay(){ K.tone([660,880,1100],.07); }
+  function pop(){ K.tone([520,780],.05); }
+
+  // ---------- fractions ----------
+  function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ var t=a%b; a=b; b=t; } return a||1; }
+  function red(n,d){ var g=gcd(n,d); return [n/g,d/g]; }
+  function same(x,y){ return x[0]*y[1]===y[0]*x[1]; }
+  function add(x,y){ return red(x[0]*y[1]+y[0]*x[1],x[1]*y[1]); }
+  function mul(x,y){ return red(x[0]*y[0],x[1]*y[1]); }
+  function F(a,b){ return '<span class="fr" data-f="'+a+'/'+b+'"><b>'+a+'</b><i>'+b+'</i></span>'; }
+  // a fraction as a mixed number when it is more than 1 (7/3 → 2 1/3), a whole number when it is whole
+  function MF(n,d){ var r=red(n,d); n=r[0]; d=r[1]; if(d===1) return String(n); if(n<d) return F(n,d); var w=Math.floor(n/d); return '<span class="mf" data-m="'+w+' '+(n-w*d)+'/'+d+'">'+w+F(n-w*d,d)+'</span>'; }
+  var ORD={2:["half","halves"],3:["third","thirds"],4:["fourth","fourths"],5:["fifth","fifths"],6:["sixth","sixths"],7:["seventh","sevenths"],8:["eighth","eighths"],9:["ninth","ninths"],10:["tenth","tenths"],12:["twelfth","twelfths"]};
+  function saidF(a,b,lang){ a=+a; b=+b; if(lang==="zh") return b+"分之"+a; var o=ORD[b]; return o?a+" "+o[a===1?0:1]:a+" over "+b; }
+  function spoken(h,lang){ return String(h)
+      .replace(/<span class="mf" data-m="(\d+) (\d+)\/(\d+)">[\s\S]*?<\/span><\/span>/g,function(m,w,a,b){ return " "+(lang==="zh"?w+"又"+saidF(a,b,lang):w+" and "+saidF(a,b,lang))+" "; })
+      .replace(/<span class="fr" data-f="(\d+)\/(\d+)">[\s\S]*?<\/span>/g,function(m,a,b){ return " "+saidF(a,b,lang)+" "; })
+      .replace(/×/g,lang==="zh"?" 乘 ":" times ").replace(/÷/g,lang==="zh"?" 除以 ":" divided by ").replace(/=/g,lang==="zh"?" 等于 ":" equals ").replace(/\+/g,lang==="zh"?" 加 ":" plus ")
+      .replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim(); }
+  function task(pr,spk){ spk=spk||pr; if(Q&&Q.gold&&!Q.over) pr=['<span class="goldtag">⭐ Golden round · double coins!</span>'+pr[0],'<span class="goldtag">⭐ 金色挑战 · 金币翻倍！</span>'+pr[1]];
+    K.task(pr,spoken(spk[0],"en"),spoken(spk[1],"zh")); }
+  function tell(pr){ K.say(pr); }
+  var KIDS=[["🐻","Bear","小熊"],["🐰","Bunny","小兔"],["🦊","Fox","狐狸"],["🐼","Panda","熊猫"],["🐨","Koala","考拉"],["🐯","Tiger","老虎"]];
+  var KC=["#ff9ec4","#6fc3ff","#7ed67e","#ffd23f","#c9a7ff","#ffb36b"];
+  function kname(n,b){ return T(n===1?KIDS[b%6][1].toLowerCase():"friends",n===1?KIDS[b%6][2]:"个小伙伴"); }
+
+  // ---------- drawing ----------
+  function svg(inner){ return '<svg class="sv" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'+inner+'</svg>'; }
+  function area(){ return {x:14,y:G.top+6,w:G.rx-28,h:H-G.top-34}; }
+  function tag(x,y,t,cls){ return '<div class="tag'+(cls?" "+cls:"")+'" style="left:'+x+'px;top:'+y+'px">'+t+'</div>'; }
+  function rect(x,y,w,h,fill,stroke,sw,rx,cls){ return '<rect'+(cls?' class="'+cls+'"':'')+' x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+Math.max(0,w).toFixed(1)+'" height="'+Math.max(0,h).toFixed(1)+'" rx="'+(rx||0)+'" fill="'+fill+'" stroke="'+(stroke||"none")+'" stroke-width="'+(sw||0)+'"/>'; }
+  function ln(x1,y1,x2,y2,col,w){ return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+col+'" stroke-width="'+(w||2)+'" stroke-linecap="round"/>'; }
+  // a chocolate bar cut into n pieces; cols[i] colours piece i (a friend's colour once shared)
+  function bar(x,y,w,h,n,cols){ var s=rect(x+3,y+4,w,h,"rgba(0,0,0,.18)",0,0,8)+rect(x,y,w,h,"#7b4a2a","#4a2a14",2,8), pw=w/Math.max(1,n);
+    for(var i=0;i<n;i++){ var px=x+i*pw; s+=rect(px+3,y+3,pw-6,h-6,cols&&cols[i]?cols[i]:"#9a6440",cols&&cols[i]?"#4a2a14":"#6b3a1f",1.5,5,"pc"); if(i) s+=ln(px,y+2,px,y+h-2,"#3b2414",3); }
+    return s; }
+  function frText(a,b){ return a+"/"+b; }
+
+  // ---------- the factory: every round won adds a box of chocolates ----------
+  function factorySvg(){ var n=S.boxes||0, show=Math.min(n,24), s='<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">';
+    s+='<rect x="78" y="6" width="12" height="26" fill="#a0522d" stroke="#5a2e14" stroke-width="2"/><circle cx="86" cy="4" r="4" fill="#e6e0da"/><circle cx="92" cy="0" r="3" fill="#efe9e3"/>';
+    s+='<path d="M8 36 L30 22 L30 36 L52 22 L52 36 L74 22 L74 36 L112 36 L112 88 L8 88 Z" fill="#f3d9c2" stroke="#7b4a2a" stroke-width="2"/>';
+    for(var r=0;r<3;r++) s+='<rect x="12" y="'+(53+r*12)+'" width="96" height="2" fill="#7b4a2a"/>';
+    for(var k=0;k<show;k++){ var r2=2-Math.floor(k/8), c=k%8, x=14+c*11.6, y=44+r2*12; s+='<rect x="'+x+'" y="'+y+'" width="10" height="8.5" rx="1.5" fill="'+["#e8504a","#f5b301","#ff9ec4","#6fc3ff"][k%4]+'" stroke="#5a2e14" stroke-width="1"/><path d="M'+(x+5)+' '+y+'v8.5" stroke="#fff" stroke-width="1.4"/>'; }
+    if(!n) s+='<text x="60" y="70" font-size="13" text-anchor="middle" opacity=".55">🍫</text>';
+    return s+'</svg>'; }
+  function badgeSize(){ return W<700?118:K.fitted()?220:190; }
+  function drawBadge(grow){ var c=$("vilb"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="vilb"></div>'); c=$("vilb"); } geom(); var w=badgeSize(), h=Math.round(w*.82); c.style.width=w+'px'; c.style.height=h+'px';
+    if(W<700){ c.style.top='6px'; c.style.bottom=''; } else { c.style.top=''; c.style.bottom='30px'; }
+    c.innerHTML=factorySvg()+'<b>🍫 '+T("Factory","我的工厂")+' · '+(S.boxes||0)+'</b>'; if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
+
+  // ---------- which games: a shuffled bag; a round mixes different games, easier ones first ----------
+  var KINDS={1:["match","share","tray","belt"],2:["match","share","tray","belt","line"],3:["match","share","tray","belt","line","cut"],4:["tray","belt","line","cut","wrong"],5:["match","share","line","cut","wrong","wrap"]};
+  var HANDS={share:1,tray:1,line:1,cut:1,wrap:1}, GOLDK={share:1,tray:1,line:1,cut:1,wrap:1};
+  var EASE={match:0,share:1,tray:2,belt:3,line:4,cut:5,wrong:6,wrap:7};
+  function tierOf(n){ return n<=2?0:n<=4?1:2; }
+  function isNew(k,L){ var p=KINDS[L-1]; return L>1&&p&&p.indexOf(k)<0; }
+  function refill(ks){ var b=K.shuffle(ks.slice()), wk=ks.slice().sort(function(a,c){ return (S.weak[c]||0)-(S.weak[a]||0); })[0]; if((S.weak[wk]||0)>=2) b.push(wk); bag=bag.concat(b); }
+  function nextKind(L,gold,skip){ var ks=KINDS[Math.min(5,L)]||KINDS[5]; skip=skip||[];
+    if(bagL!==L){ bagL=L; bag=[]; } if(!bag.length) refill(ks);
+    var ok=function(k){ return k!==last&&skip.indexOf(k)<0; }, cand=bag.filter(ok); if(!cand.length){ refill(ks); cand=bag.filter(ok); }
+    if(gold){ var g=cand.filter(function(k){ return GOLDK[k]; }); cand=g.length?g:ks.filter(function(k){ return GOLDK[k]&&ok(k); }); }
+    else if(last){ var lh=!!HANDS[last], alt=cand.filter(function(k){ return !!HANDS[k]!==lh; }); if(alt.length) cand=alt; }
+    var k=cand[0], at=bag.indexOf(k); if(at>=0) bag.splice(at,1); last=k; return k; }
+  function round(){
+    var L=K.L, tut=K.D.tut&&K.D.n===1, gold=K.D.n===4&&!tut, n=3+(gold?1:0), seq=[];
+    if(bagL!==L){ bagL=L; bag=[]; last=null; }
+    if(tut){ seq.push("share"); last="share"; }
+    while(seq.length<n) seq.push(nextKind(L,gold&&!seq.length,seq));
+    seq.sort(function(a,b){ return EASE[a]-EASE[b]; });
+    if(!tut&&seq.length>1&&seq[0]===prevEnd){ var s0=seq[0]; seq[0]=seq[1]; seq[1]=s0; }
+    prevEnd=seq[seq.length-1];
+    if(window.__chocOnly) seq=seq.map(function(){ return window.__chocOnly; });
+    Q={k:seq[0],seq:seq,n:seq.length,tries:0,wrong:0,gold:gold,L:L,tut:tut,done:0,used:[]};
+    drawBadge(false); go();
+  }
+  // the next question of the round, in its own game
+  function go(){ var k=Q.seq[Q.done]; Q.k=k; Q.kn=Q.seq.slice(0,Q.done).filter(function(x){ return x===k; }).length; Q.scene=null; Q.act=null;
+    var D=K.D; D.seen=D.seen||{}; Q.tier=tierOf(D.n||1); if(isNew(k,Math.min(5,Q.L))&&(D.seen[k]||0)<2) Q.tier=0; D.seen[k]=(D.seen[k]||0)+1;
+    ({match:newMatch,share:newShare,tray:newTray,belt:newBelt,line:newLine,cut:newCut,wrong:newWrong,wrap:newWrap})[k](); }
+  function miss(){ Q.tries++; Q.wrong++; S.weak[Q.k]=(S.weak[Q.k]||0)+1; K.save(); }
+  function busyQ(){ return !Q||Q.anim||Q.over||K.busy; }
+  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.top=Math.max(76,H*.14); var bw=badgeSize();
+    if(W<700) G.top=Math.max(G.top,6+Math.round(bw*.82)+10); G.rx=W<700?W:W-bw-20; }
+  function meter(){ var h='<div class="meter" style="left:'+(G.rx/2)+'px;top:'+(G.top-30)+'px">'; for(var i=0;i<Q.n;i++) h+='<i class="'+(i<Q.done?"on":"")+'"></i>'; return h+'</div>'; }
+  function draw(){ geom(); var h=''; if(Q.gold) h+='<div class="bg goldf"></div>'; h+='<div class="floor" style="top:'+(H-22)+'px"></div>'+meter()+(Q.scene?Q.scene():''); $("scene").innerHTML=h; }
+  function lost(pr,eq){ Q.over=true; K.hideAll(); tell(pr); task(['<span class="eqbig">'+eq+'</span>','<span class="eqbig">'+eq+'</span>']); K.done(false); }
+  function fresh(key){ if(Q.used.indexOf(key)>=0) return false; Q.used.push(key); return true; }
+
+  // ---------- asking: a number pad, a fraction pad or answer cards ----------
+  // o.type "pad" (o.ans a whole number), "frac" (o.ans [n,d]; any equal fraction is right), "pick" (o.ans the card)
+  function ask(o){ Q.o=o; Q.val=""; Q.fr={n:"",d:"",at:"n"}; Q.typing=null; Q.choose=null; Q.anim=false;
+    if(o.type==="pad"){ pad(false); Q.typing=function(v){ check(v===o.ans,v); }; Q.act={t:"pad",ans:o.ans}; }
+    else if(o.type==="frac"){ pad(true); Q.typing=function(v){ check(same(v,o.ans),v); }; Q.act={t:"frac",n:o.ans[0],d:o.ans[1]}; }
+    else if(o.type==="pick"){ K.btns(o.opts.map(function(h,i){ return '<button type="button" class="card" data-o="'+i+'">'+h+'</button>'; }).join(""),o.cols||o.opts.length); Q.choose=function(i,btn){ check(i===o.ans,i,btn); }; Q.act={t:"pick",ans:o.ans}; }
+    draw(); task(o.pr,o.spk);
+  }
+  function AV(){ return '<span class="av" id="av"></span>'; }
+  function FA(){ return '<span class="fa" id="fa"><b id="fn" class="on"></b><u></u><i id="fd"></i></span>'; }
+  function check(ok,v,btn){ if(busyQ()) return; var o=Q.o;
+    if(ok){ if(o.type==="pad") padOk(v); if(o.type==="frac") frOk(); yay(); Q.typing=null; Q.choose=null; Q.done++; Q.eq=o.eq; Q.anim=true; Q.act=null; if(o.onRight) o.onRight(v); draw();
+      if(!o.keepTell) tell(pick([["Right!","对了！"],["Great!","真棒！"],["Yes!","没错！"]]));
+      return K.later(function(){ Q.anim=false; if(Q.done>=Q.n) return good(o.win||["Sweet!","真甜！"]); go(); },o.wait||1300); }
+    miss(); bad(); if(o.type==="pad") padBad(); else if(o.type==="frac") frBad(); else if(btn) K.bad(btn);
+    var w=o.why(v); tell(w); if(o.onWrong){ o.onWrong(v); draw(); } if(Q.wrong>=3) return lost(w,o.eq);
+  }
+  // a hands-on step that went wrong: count it, explain, let the child try again
+  function slip(w,eq){ miss(); bad(); tell(w); if(Q.wrong>=3) return lost(w,eq); }
+
+  // ---------- match: which division tells the sharing story? ----------
+  function newMatch(){
+    var L=Q.L, a, b, key, t=0;
+    do{ b=rr(2,L<=2?5:L<=3?6:8); a=L<=2?rint(1,b-1):rint(1,b+4); key=a+"/"+b; }while((a===b||a%b===0||!fresh(key))&&t++<60);
+    var back=L>=2&&K.rnd(2)===1, ans, opts, why;
+    var story=function(x,y){ return [x+" bar"+(x===1?"":"s")+" shared by "+y+" friends",x+" 块巧克力平均分给 "+y+" 个小伙伴"]; };
+    Q.mt={a:a,b:b,back:back,done:false};
+    if(!back){
+      var o0=[a+" ÷ "+b+" = "+F(a,b),"ok"], o1=[b+" ÷ "+a+" = "+MF(b,a),"flip"], o2=a>1?[a+" × "+b+" = "+(a*b),"times"]:["1 ÷ "+(b+1)+" = "+F(1,b+1),"other"];
+      opts=K.shuffle([o0,o1,o2]); ans=opts.indexOf(o0);
+      why=function(i){ var k=opts[i][1], s=story(a,b);
+        return ["Sharing "+a+" bar"+(a===1?"":"s")+" among "+b+" friends is "+a+" ÷ "+b+" = "+F(a,b)+". "+(k==="flip"?"The bars are divided by the friends, not the other way round.":k==="times"?"Sharing is dividing, not multiplying.":"There are "+b+" friends, not "+(b+1)+"."),
+                a+" 块分给 "+b+" 人，就是 "+a+" ÷ "+b+" = "+F(a,b)+"。"+(k==="flip"?"是巧克力块数除以人数，不能倒过来。":k==="times"?"平均分是除法，不是乘法。":"是 "+b+" 个人，不是 "+(b+1)+" 个。")]; };
+      ask({type:"pick",ans:ans,opts:opts.map(function(o){ return o[0]; }),eq:a+" ÷ "+b+" = "+F(a,b),win:["Story matched!","配对成功！"],
+        pr:['<b>'+story(a,b)[0]+'</b>. Which one tells how much each friend gets?','<b>'+story(a,b)[1]+'</b>。哪个算式说出每人分到多少？'],
+        onRight:function(){ Q.mt.done=true; }, why:why});
+    } else {
+      var s0=[story(a,b),"ok"], s1=[story(b,a),"flip"], s2=a>1?[story(1,b),"one"]:[story(1,b+1),"other"];
+      opts=K.shuffle([s0,s1,s2]); ans=opts.indexOf(s0);
+      why=function(i){ var k=opts[i][1];
+        return [F(a,b)+" each is "+a+" ÷ "+b+": "+a+" bar"+(a===1?"":"s")+" shared by "+b+" friends. "+(k==="flip"?b+" ÷ "+a+" would give "+MF(b,a)+" each.":k==="one"?"1 bar shared by "+b+" gives only "+F(1,b)+" each.":"1 ÷ "+(b+1)+" gives "+F(1,b+1)+" each."),
+                "每人 "+F(a,b)+" 块，就是 "+a+" ÷ "+b+"："+a+" 块分给 "+b+" 人。"+(k==="flip"?b+" ÷ "+a+" 每人是 "+MF(b,a)+" 块。":k==="one"?"1 块分给 "+b+" 人，每人只有 "+F(1,b)+" 块。":"1 ÷ "+(b+1)+" 每人是 "+F(1,b+1)+" 块。")]; };
+      ask({type:"pick",ans:ans,cols:1,opts:opts.map(function(o){ return T(o[0][0],o[0][1]); }),eq:a+" ÷ "+b+" = "+F(a,b),win:["Story matched!","配对成功！"],
+        pr:['Each friend got '+F(a,b)+' of a bar. Which sharing was it?','每个小伙伴分到 '+F(a,b)+' 块。是哪种分法？'],
+        onRight:function(){ Q.mt.done=true; }, why:why});
+    }
+    Q.scene=function(){ var m=Q.mt, bx=area(), s='', h='', n=m.back?m.b:Math.min(m.a,8), bw=Math.min(110,(bx.w-20)/Math.min(n,5)-14), bh=Math.min(46,bw*.42);
+      if(!m.back){ var per=Math.min(5,m.a), rows=Math.ceil(m.a/per);
+        for(var i=0;i<m.a;i++){ var r=Math.floor(i/per), c=i%per, x=bx.x+bx.w/2-(per*(bw+14))/2+c*(bw+14)+7, y=bx.y+bx.h*.12+r*(bh+12); s+=bar(x,y,bw,bh,1); }
+        var ky=bx.y+bx.h*.12+rows*(bh+12)+24; for(var j=0;j<m.b;j++){ var kx=bx.x+bx.w*(j+.5)/m.b; h+='<div class="kid" style="left:'+kx+'px;top:'+ky+'px;--c:'+KC[j%6]+'"><i>'+KIDS[j%6][0]+'</i></div>'; }
+        if(m.done) h+=tag(bx.x+bx.w/2,bx.y+bx.h-34,T("each: ","每人：")+F(m.a,m.b),"ok big");
+      } else { for(var k=0;k<m.b;k++){ var x2=bx.x+bx.w*(k+.5)/m.b; h+='<div class="kid" style="left:'+x2+'px;top:'+(bx.y+bx.h*.25)+'px;--c:'+KC[k%6]+'"><i>'+KIDS[k%6][0]+'</i></div>'+tag(x2,bx.y+bx.h*.25+62,F(m.a,m.b)); }
+        if(m.done) h+=tag(bx.x+bx.w/2,bx.y+bx.h-40,m.a+" ÷ "+m.b+" = "+F(m.a,m.b),"ok big"); }
+      return svg(s)+h; };
+    draw(); tell(back?["Think: what was shared, and by how many?","想一想：分的是几块，分给几个人？"]:["Sharing means dividing.","平均分就是除法。"]);
+  }
+
+  // ---------- share: cut the bars, share the pieces, then how much each friend gets ----------
+  function newShare(){
+    var L=Q.L, a, b, key, t=0, rev=L>=5&&Q.tier>=1&&K.rnd(2)===1;
+    do{ if(Q.tut&&!Q.done){ a=1; b=3; } else if(L<=1){ a=1; b=rr(2,5); } else if(L<=2){ b=rr(3,6); a=rint(2,b-1); } else { b=rr(2,5); a=rint(b+1,Math.min(8,b*2+1)); } key=a+"/"+b; }
+    while(!(Q.tut&&!Q.done)&&(a%b===0||!fresh(key))&&t++<60);
+    if(rev){ var g=gcd(a,b); if(g>1){ a/=g; b/=g; } }
+    var sh={a:a,b:b,n:1,cut:0,rev:rev}; Q.sh=sh;
+    Q.scene=function(){ var bx=area(), s='', h='', per=Math.min(4,a), rows=Math.ceil(a/per), bw=Math.min(150,(bx.w-20)/per-16), bh=Math.min(52,bw*.36,(bx.h*.5)/rows-12), x0=bx.x+bx.w/2-(per*(bw+16))/2+8;
+      if(!sh.rev){ for(var i=0;i<a;i++){ var r=Math.floor(i/per), c=i%per, cols=null;
+          if(sh.cut){ cols=[]; for(var p=0;p<sh.cut;p++) cols.push(KC[((i*sh.cut+p)%b)%6]); }
+          s+=bar(x0+c*(bw+16),bx.y+bx.h*.06+r*(bh+14),bw,bh,sh.cut||1,cols); } }
+      var ky=bx.y+(sh.rev?bx.h*.3:bx.h*.06+rows*(bh+14)+20);
+      for(var j=0;j<b;j++){ var kx=bx.x+bx.w*(j+.5)/b; h+='<div class="kid" style="left:'+kx+'px;top:'+ky+'px;--c:'+(sh.cut||sh.rev?KC[j%6]:"#fff")+'"><i>'+KIDS[j%6][0]+'</i></div>';
+        if(sh.rev) h+=tag(kx,ky+62,F(a,b)); else if(sh.cut&&sh.done) h+=tag(kx,ky+62,F(a*sh.cut/b,sh.cut),"ok"); }
+      if(sh.rev&&sh.done) h+=tag(bx.x+bx.w/2,bx.y+bx.h-40,b+" × "+F(a,b)+" = "+a,"ok big");
+      return svg(s)+h; };
+    if(rev){ ask({type:"pad",ans:a,eq:b+" × "+F(a,b)+" = "+a,win:["Chocolate expert!","分巧克力高手！"],
+        pr:['Each of the '+b+' friends got '+F(a,b)+' of a bar. How many bars were shared? '+AV(),b+' 个小伙伴每人分到 '+F(a,b)+' 块。一共分了几块巧克力？'+AV()],
+        spk:['Each of the '+b+' friends got '+F(a,b)+' of a bar. How many bars were shared?',b+' 个小伙伴每人分到 '+F(a,b)+' 块。一共分了几块巧克力？'],
+        onRight:function(){ sh.done=true; }, keepTell:false,
+        why:function(){ return [a+" ÷ "+b+" = "+F(a,b)+", so "+b+" friends with "+F(a,b)+" each had "+b+" × "+F(a,b)+" = "+a+" bars.",a+" ÷ "+b+" = "+F(a,b)+"，所以 "+b+" 人每人 "+F(a,b)+" 块，一共 "+b+" × "+F(a,b)+" = "+a+" 块。"]; }});
+      tell(["Think backwards.","倒过来想一想。"]); return; }
+    K.btns('<div class="stp"><span>'+T("cut each bar into","每块切成")+'</span><i><button type="button" data-s="n-">−</button><b id="sv-n">1</b><button type="button" data-s="n+">+</button></i></div>'+
+      '<button type="button" class="bb go" data-b="cut">🔪 '+T("Cut and share","切开并分好")+'</button>',2);
+    var seq=[]; for(var i=1;i<b;i++) seq.push('[data-s="n+"]'); Q.act={t:"build",seq:seq,ok:'[data-b="cut"]',wait:40}; Q.o={type:"build"}; Q.typing=null; Q.choose=null; Q.anim=false;
+    draw();
+    task(['Share '+a+' bar'+(a===1?"":"s")+' equally among '+b+' friends. Into how many pieces will you cut each bar?','把 '+a+' 块巧克力平均分给 '+b+' 个小伙伴。每块切成几份？']);
+    if(Q.tut&&!Q.done) tell(["Tap + to choose the pieces, then cut. Everyone must get the same!","点 + 选切成几份，再点「切开」。每人要分得一样多！"]);
+    else tell(Q.kn?["More chocolate!","又来一批巧克力！"]:["Everyone gets the same.","每人分得一样多。"]);
+  }
+  function shareStep(d){ var sh=Q.sh; if(!sh||busyQ()||Q.k!=="share"||sh.cut) return; sh.n=Math.max(1,Math.min(12,sh.n+(d==="n+"?1:-1))); var e=$("sv-n"); if(e) e.textContent=sh.n; K.tone([600],.04); }
+  function shareCut(){ var sh=Q.sh; if(!sh||busyQ()||Q.k!=="share"||sh.cut||sh.rev) return; var a=sh.a, b=sh.b, n=sh.n;
+    if((a*n)%b!==0){ return slip(["Cut into "+n+", there are "+(a*n)+" pieces: they can't be shared equally by "+b+". Try "+b+" pieces in each bar.","切成 "+n+" 份，一共 "+(a*n)+" 小块，不能平均分给 "+b+" 个人。试试每块切成 "+b+" 份。"],a+" ÷ "+b+" = "+F(a,b)); }
+    sh.cut=n; Q.anim=true; Q.act=null; pop(); draw();
+    K.later(function(){ Q.anim=false; var k=a*n/b;
+      ask({type:"frac",ans:[a,b],eq:a+" ÷ "+b+" = "+F(a,b),win:["Fair and square!","分得真公平！"],
+        pr:['How much of a bar does each friend get? '+FA(),'每个小伙伴分到几块巧克力？'+FA()],
+        spk:['How much of a bar does each friend get?','每个小伙伴分到几块巧克力？'],
+        onRight:function(){ sh.done=true; tell(a>b?[a+" ÷ "+b+" = "+F(a,b)+" = "+MF(a,b)+" bars each.",a+" ÷ "+b+" = "+F(a,b)+" = "+MF(a,b)+" 块。"]:[a+" ÷ "+b+" = "+F(a,b)+" of a bar each.",a+" ÷ "+b+" = "+F(a,b)+" 块。"]); }, keepTell:true, wait:2200,
+        why:function(){ return ["Each piece is "+F(1,n)+" of a bar, and each friend has "+k+" pieces: "+F(k,n)+(n===b?"":" = "+F(a,b))+". So "+a+" ÷ "+b+" = "+F(a,b)+".","每小块是 "+F(1,n)+" 块，每人拿到 "+k+" 小块："+F(k,n)+(n===b?"":" = "+F(a,b))+"。所以 "+a+" ÷ "+b+" = "+F(a,b)+"。"]; }});
+      tell(["Count one friend's pieces.","数一数一个人有几小块。"]); },900);
+  }
+
+  // ---------- tray: tap 2/3 of the chocolates (from level 4: 2/3 of 5 bars) ----------
+  function newTray(){
+    var L=Q.L, a, b, m, key, t=0;
+    if(L>=4){ do{ b=rr(2,6); a=rint(1,b-1); m=rr(2,6); key="b"+a+"/"+b+"x"+m; }while(((m*a)%b===0||!fresh(key))&&t++<60);
+      Q.ty={a:a,b:b,m:m,bars:true};
+      Q.scene=function(){ var bx=area(), s='', per=Math.min(3,m), rows=Math.ceil(m/per), bw=Math.min(150,(bx.w-20)/per-16), bh=Math.min(50,bw*.36,bx.h*.6/rows-14), x0=bx.x+bx.w/2-(per*(bw+16))/2+8, h='';
+        for(var i=0;i<m;i++){ var r=Math.floor(i/per), c=i%per, cols=null; if(Q.ty.done){ cols=[]; for(var p=0;p<b;p++) cols.push(p<a?"#ffd23f":null); } s+=bar(x0+c*(bw+16),bx.y+bx.h*.1+r*(bh+16),bw,bh,Q.ty.done?b:1,cols); }
+        if(Q.ty.done) h=tag(bx.x+bx.w/2,bx.y+bx.h-40,m+" × "+F(a,b)+" = "+F(m*a,b)+" = "+MF(m*a,b),"ok big");
+        return svg(s)+h; };
+      ask({type:"frac",ans:[m*a,b],eq:F(a,b)+" × "+m+" = "+F(m*a,b),win:["Sharp thinking!","想得真清楚！"],
+        pr:['How much is '+F(a,b)+' of '+m+' bars? '+FA(),m+' 块巧克力的 '+F(a,b)+' 是多少块？'+FA()],
+        spk:['How much is '+F(a,b)+' of '+m+' bars?',m+' 块巧克力的 '+F(a,b)+' 是多少块？'],
+        onRight:function(){ Q.ty.done=true; }, wait:1800,
+        why:function(){ return [F(a,b)+" of "+m+" bars is "+F(a,b)+" of each bar, "+m+" times: "+m+" × "+F(a,b)+" = "+F(m*a,b)+".","每一块取 "+F(a,b)+"，一共 "+m+" 块："+m+" × "+F(a,b)+" = "+F(m*a,b)+" 块。"]; }});
+      tell(Q.kn?["Another one!","再来一个！"]:["Take that part of every bar.","每一块都取这么多。"]); return; }
+    do{ b=L<=1?rr(2,4):rr(3,6); a=L<=1?1:rint(1,b-1); var per=L<=1?rr(2,4):L<=2?rr(2,4):rr(3,4); m=b*per; key=a+"/"+b+"x"+m; }while((m>24||!fresh(key))&&t++<60);
+    var ty={a:a,b:b,m:m,sel:{},done:false}; Q.ty=ty;
+    Q.scene=function(){ var bx=area(), cols=m<=8?m:m<=12?6:m<=18?6:8, rows=Math.ceil(m/cols), d=Math.min(54,(bx.w-30)/cols-10,(bx.h-70)/rows-10), gw=cols*(d+10), gh=rows*(d+10), x0=bx.x+bx.w/2-gw/2, y0=bx.y+(bx.h-50-gh)/2, s='', h='', c=0;
+      s+=rect(x0-12,y0-12,gw+24,gh+24,"#f3d9c2","#b98d68",3,18);
+      for(var i=0;i<m;i++){ var r=Math.floor(i/cols), cc=i%cols, on=!!ty.sel[i]; if(on) c++; h+='<div class="ch'+(on?" on":"")+'" data-i="'+i+'" style="left:'+(x0+cc*(d+10)+d/2+5)+'px;top:'+(y0+r*(d+10)+d/2+5)+'px;width:'+d+'px;height:'+d+'px"></div>'; }
+      h+=tag(bx.x+bx.w/2,y0+gh+20,T("picked: ","已选：")+c,ty.done?"ok big":"big");
+      return svg(s)+h; };
+    K.btns('<button type="button" class="bb x" data-b="clr">↺ '+T("Clear","清空")+'</button><button type="button" class="bb go" data-b="tok">✓ '+T("Done","好了")+'</button>',2);
+    Q.act={t:"tap",want:m*a/b,ok:'[data-b="tok"]'}; Q.o={type:"tap"}; Q.typing=null; Q.choose=null; Q.anim=false;
+    draw();
+    task(['Tap '+F(a,b)+' of the '+m+' chocolates.','点出 '+m+' 颗巧克力的 '+F(a,b)+'。']);
+    tell(Q.kn?["Another tray!","又一盘！"]:["Tap a chocolate to pick it; tap again to put it back.","点一颗选上，再点一下放回去。"]);
+  }
+  function trayTap(i){ var ty=Q.ty; if(!ty||ty.bars||busyQ()||Q.k!=="tray"||ty.done) return; if(ty.sel[i]) delete ty.sel[i]; else ty.sel[i]=1; K.tone([700],.03); draw(); }
+  function trayOk(clear){ var ty=Q.ty; if(!ty||ty.bars||busyQ()||Q.k!=="tray"||ty.done) return; if(clear){ ty.sel={}; draw(); return; }
+    var c=Object.keys(ty.sel).length, a=ty.a, b=ty.b, m=ty.m, g=m/b, want=g*a, eq=F(a,b)+" × "+m+" = "+want;
+    if(c===want){ ty.done=true; Q.act=null; yay(); Q.done++; Q.eq=eq; Q.anim=true; draw(); K.hideAll();
+      tell([m+" in "+b+" equal parts is "+g+" each; "+a+" part"+(a===1?"":"s")+" = "+want+".",m+" 平均分成 "+b+" 份，每份 "+g+" 颗；"+a+" 份是 "+want+" 颗。"]);
+      return K.later(function(){ Q.anim=false; if(Q.done>=Q.n) return good(["Sweet picking!","选得真准！"]); go(); },2000); }
+    slip([m+" chocolates in "+b+" equal parts: "+m+" ÷ "+b+" = "+g+" in each part. "+F(a,b)+" is "+a+" part"+(a===1?"":"s")+": "+a+" × "+g+" = "+want+". You picked "+c+".",m+" 颗平均分成 "+b+" 份："+m+" ÷ "+b+" = "+g+"，每份 "+g+" 颗。"+F(a,b)+" 是 "+a+" 份："+a+" × "+g+" = "+want+" 颗。你选了 "+c+" 颗。"],eq);
+  }
+
+  // ---------- belt: boxes of 2/3 kg on the belt: how much in all? ----------
+  function newBelt(){
+    var L=Q.L, a, b, k, key, t=0;
+    do{ b=L<=1?rr(2,5):rr(3,8); a=L<=1?1:rint(1,b-1); k=rr(2,L<=2?5:7); key=a+"/"+b+"x"+k; }while((!fresh(key)||(L>=2&&a===1&&K.rnd(2)))&&t++<60);
+    var bt={a:a,b:b,k:k,done:false}; Q.bt=bt;
+    Q.scene=function(){ var bx=area(), h='', s='', bw=Math.min(84,(bx.w-60)/k-10), y=bx.y+bx.h*.42;
+      h+='<div class="belt" style="left:'+bx.x+'px;width:'+bx.w+'px;top:'+(y+bw*.9+6)+'px"></div>';
+      for(var i=0;i<k;i++){ var x=bx.x+bx.w/2-(k*(bw+10))/2+i*(bw+10)+5; s+=rect(x,y,bw,bw*.9,["#e8504a","#f5b301","#ff9ec4","#6fc3ff","#7ed67e","#c9a7ff","#ffb36b"][i%7],"#5a2e14",2,8)+ln(x+bw/2,y,x+bw/2,y+bw*.9,"#fff",4); h+=tag(x+bw/2,y-34,F(a,b)+(zh()?" 千克":" kg")); }
+      h+=tag(bx.x+bx.w/2,bx.y+bx.h-36,bt.done?k+" × "+F(a,b)+" = "+F(k*a,b)+(k*a>b?" = "+MF(k*a,b):"")+(zh()?" 千克":" kg"):"⚖️ ?",bt.done?"ok big":"big");
+      return svg(s)+h; };
+    ask({type:"frac",ans:[k*a,b],eq:k+" × "+F(a,b)+" = "+F(k*a,b),win:["Belt boss!","传送带高手！"],
+      pr:[k+' boxes of '+F(a,b)+' kg each. How many kg in all? '+FA(),k+' 盒巧克力，每盒 '+F(a,b)+' 千克。一共几千克？'+FA()],
+      spk:[k+' boxes of '+F(a,b)+' kilograms each. How many kilograms in all?',k+' 盒巧克力，每盒 '+F(a,b)+' 千克。一共几千克？'],
+      onRight:function(){ bt.done=true; }, wait:1800,
+      why:function(){ return [k+" boxes of "+F(a,b)+" kg: "+k+" × "+F(a,b)+" = "+F(k*a,b)+" kg ("+k+" × "+a+" = "+(k*a)+" pieces of "+F(1,b)+").",k+" 盒，每盒 "+F(a,b)+" 千克："+k+" × "+F(a,b)+" = "+F(k*a,b)+" 千克（"+k+" × "+a+" = "+(k*a)+" 个 "+F(1,b)+"）。"]; }});
+    tell(Q.kn?["More boxes!","又来几盒！"]:["Same amount in every box.","每盒一样重。"]);
+  }
+
+  // ---------- line: drive the cart to 7 ÷ 3 on the number line ----------
+  function newLine(){
+    var L=Q.L, a, b, key, t=0;
+    do{ b=L<=2?rr(2,5):rr(2,L<=3?5:6); a=L<=2?rint(1,b-1):rint(b+1,Math.min(b*3+2,22)); key=a+"/"+b; }while((a%b===0||!fresh(key))&&t++<60);
+    var M=Math.max(2,Math.ceil((a+1)/b)); if(M*b>24) M=Math.ceil(a/b);
+    var li={a:a,b:b,M:M,pos:0,done:false}; Q.li=li;
+    Q.scene=function(){ var bx=area(), n=M*b, x0=bx.x+24, x1=bx.x+bx.w-24, y=bx.y+bx.h*.62, step=(x1-x0)/n, s='', h='';
+      s+=ln(x0,y,x1,y,"#5a2e14",5);
+      for(var i=0;i<=n;i++){ var x=x0+i*step, whole=i%b===0; s+=ln(x,y-(whole?18:10),x,y+(whole?18:10),"#5a2e14",whole?4:2.5);
+        if(whole) s+='<text x="'+x.toFixed(1)+'" y="'+(y+44).toFixed(1)+'" text-anchor="middle" fill="#3b2414" font-size="22">'+(i/b)+'</text>';
+        h+='<div class="tk" data-t="'+i+'" style="left:'+x+'px;top:'+y+'px"></div>'; }
+      var cx=x0+li.pos*step; h+='<div class="cart" style="left:'+cx+'px;top:'+(y-8)+'px">🛒</div>';
+      if(li.done) h+=tag(Math.max(bx.x+110,Math.min(bx.x+bx.w-110,cx)),y+56,a+" ÷ "+b+" = "+F(a,b)+(a>b?" = "+MF(a,b):""),"ok big");
+      return svg(s)+h; };
+    K.btns('<button type="button" class="bb" data-b="l">◀</button><button type="button" class="bb" data-b="r">▶</button><button type="button" class="bb go" data-b="stop">✓ '+T("Stop here","停在这里")+'</button>',3);
+    var seq=[]; for(var i=0;i<a;i++) seq.push('[data-b="r"]'); Q.act={t:"build",seq:seq,ok:'[data-b="stop"]',wait:30}; Q.o={type:"line"}; Q.typing=null; Q.choose=null; Q.anim=false;
+    draw();
+    task(['Drive the chocolate cart to <b>'+a+' ÷ '+b+'</b> on the number line.','把巧克力车开到数轴上 <b>'+a+' ÷ '+b+'</b> 的位置。']);
+    tell(Q.kn?["Another trip!","再开一次！"]:["Use ◀ ▶ or tap the line.","用 ◀ ▶ 或者直接点数轴。"]);
+  }
+  function lineMove(d,to){ var li=Q.li; if(!li||busyQ()||Q.k!=="line"||li.done) return; var n=li.M*li.b; li.pos=to!=null?to:Math.max(0,Math.min(n,li.pos+d)); K.tone([560+li.pos*12],.04); draw(); }
+  function lineStop(){ var li=Q.li; if(!li||busyQ()||Q.k!=="line"||li.done) return; var a=li.a, b=li.b, p=li.pos, eq=a+" ÷ "+b+" = "+F(a,b);
+    if(p===a){ li.done=true; Q.act=null; yay(); Q.done++; Q.eq=eq; Q.anim=true; K.hideAll(); draw(); tell([a+" ÷ "+b+" is "+a+" steps of "+F(1,b)+".",a+" ÷ "+b+" 就是 "+a+" 个 "+F(1,b)+"。"]);
+      return K.later(function(){ Q.anim=false; if(Q.done>=Q.n) return good(["Right on the spot!","停得真准！"]); go(); },1800); }
+    slip([a+" ÷ "+b+" = "+F(a,b)+": each small step is "+F(1,b)+", so go "+a+" step"+(a===1?"":"s")+" from 0. You stopped at "+(p%b===0?p/b:F(p,b))+".",a+" ÷ "+b+" = "+F(a,b)+"：每一小格是 "+F(1,b)+"，从 0 走 "+a+" 格。你停在了 "+(p%b===0?p/b:F(p,b))+"。"],eq);
+  }
+
+  // ---------- cut: shade 2/3 × 4/5 of a bar, then what part of the bar is it? ----------
+  function newCut(){
+    var L=Q.L, a, b, c, d, key, t=0;
+    do{ if(L<=3){ a=1; c=1; b=rr(2,4); d=rr(2,5); } else { b=rr(2,L<=4?5:6); d=rr(2,L<=4?5:6); a=rint(1,b-1); c=rint(1,d-1); } key=a+"/"+b+"x"+c+"/"+d; }while(!fresh(key)&&t++<60);
+    var ct={a:a,b:b,c:c,d:d,x:0,y:0,shaped:false,done:false}; Q.ct=ct;
+    Q.scene=function(){ var bx=area(), bw=Math.min(bx.w*.8,bx.h*1.5,520), bh=Math.min(bx.h*.7,bw*.62), x0=bx.x+(bx.w-bw)/2, y0=bx.y+(bx.h-bh)/2-8, cw=bw/b, rh=bh/d, s='', h='';
+      s+=rect(x0+4,y0+5,bw,bh,"rgba(0,0,0,.18)",0,0,10)+rect(x0,y0,bw,bh,"#9a6440","#4a2a14",3,10);
+      for(var i=0;i<b;i++) for(var j=0;j<d;j++){ var inX=i<ct.x, inY=j<ct.y, f=inX&&inY?"#ffd23f":inX?"#c08a63":inY?"#b07a55":"#9a6440"; s+=rect(x0+i*cw+3,y0+j*rh+3,cw-6,rh-6,f,"#6b3a1f",1.5,5,"pc"); }
+      for(var i2=1;i2<b;i2++) s+=ln(x0+i2*cw,y0+2,x0+i2*cw,y0+bh-2,"#3b2414",3);
+      for(var j2=1;j2<d;j2++) s+=ln(x0+2,y0+j2*rh,x0+bw-2,y0+j2*rh,"#3b2414",3);
+      if(ct.done) h+=tag(x0+bw/2,y0+bh+12,F(a,b)+" × "+F(c,d)+" = "+F(a*c,b*d),"ok big");
+      return svg(s)+h; };
+    K.btns('<div class="stp"><span>'+T("columns","列")+'</span><i><button type="button" data-s="x-">−</button><b id="sv-x">0</b><button type="button" data-s="x+">+</button></i></div>'+
+      '<div class="stp"><span>'+T("rows","行")+'</span><i><button type="button" data-s="y-">−</button><b id="sv-y">0</b><button type="button" data-s="y+">+</button></i></div>'+
+      '<button type="button" class="bb go" data-b="cok" style="grid-column:1/-1">✓ '+T("Shaded","涂好了")+'</button>',2);
+    var seq=[]; for(var i=0;i<a;i++) seq.push('[data-s="x+"]'); for(var j=0;j<c;j++) seq.push('[data-s="y+"]'); Q.act={t:"build",seq:seq,ok:'[data-b="cok"]',wait:40}; Q.o={type:"build"}; Q.typing=null; Q.choose=null; Q.anim=false;
+    draw();
+    task(['The bar has '+b+' columns and '+d+' rows. Shade '+F(a,b)+' × '+F(c,d)+' of it.','这块巧克力有 '+b+' 列、'+d+' 行。涂出 '+F(a,b)+' × '+F(c,d)+'。']);
+    tell(Q.kn?["Another bar!","再涂一块！"]:["Set the columns and the rows.","调好列和行。"]);
+  }
+  function cutStep(s){ var ct=Q.ct; if(!ct||busyQ()||Q.k!=="cut"||ct.shaped) return; var k=s.charAt(0), mx=k==="x"?ct.b:ct.d; ct[k]=Math.max(0,Math.min(mx,ct[k]+(s.charAt(1)==="+"?1:-1))); var e=$("sv-"+k); if(e) e.textContent=ct[k]; K.tone([600],.04); draw(); }
+  function cutOk(){ var ct=Q.ct; if(!ct||busyQ()||Q.k!=="cut"||ct.shaped) return; var a=ct.a, b=ct.b, c=ct.c, d=ct.d, eq=F(a,b)+" × "+F(c,d)+" = "+F(a*c,b*d);
+    var ok=(ct.x===a&&ct.y===c)||(b===d&&ct.x===c&&ct.y===a);
+    if(!ok) return slip([F(a,b)+": the bar is cut into "+b+" columns, shade "+a+". "+F(c,d)+": "+d+" rows, shade "+c+". You shaded "+ct.x+" column"+(ct.x===1?"":"s")+" and "+ct.y+" row"+(ct.y===1?"":"s")+".",F(a,b)+"：竖着分成 "+b+" 列，涂 "+a+" 列。"+F(c,d)+"：横着分成 "+d+" 行，涂 "+c+" 行。你涂了 "+ct.x+" 列、"+ct.y+" 行。"],eq);
+    ct.shaped=true; Q.anim=true; Q.act=null; pop(); draw();
+    K.later(function(){ Q.anim=false;
+      ask({type:"frac",ans:[a*c,b*d],eq:eq,win:["Bar master!","切块大师！"],
+        pr:['What part of the whole bar is shaded yellow? '+FA(),'黄色部分是整块巧克力的几分之几？'+FA()],
+        spk:['What part of the whole bar is shaded yellow?','黄色部分是整块巧克力的几分之几？'],
+        onRight:function(){ ct.done=true; tell(["Top times top, bottom times bottom: "+a+" × "+c+" = "+(a*c)+", "+b+" × "+d+" = "+(b*d)+".","分子乘分子，分母乘分母："+a+" × "+c+" = "+(a*c)+"，"+b+" × "+d+" = "+(b*d)+"。"]); }, keepTell:true, wait:2400,
+        why:function(){ return ["The bar has "+b+" × "+d+" = "+(b*d)+" small pieces; "+a+" × "+c+" = "+(a*c)+" are yellow. So it is "+F(a*c,b*d)+".","整块有 "+b+" × "+d+" = "+(b*d)+" 小块，黄色有 "+a+" × "+c+" = "+(a*c)+" 小块，所以是 "+F(a*c,b*d)+"。"]; }});
+      tell(["Count the small pieces.","数一数小块。"]); },700);
+  }
+
+  // ---------- wrong: three workers multiply two fractions; one used a wrong method ----------
+  function newWrong(){
+    var L=Q.L, a, b, c, d, key, t=0, whole=L>=4&&Q.tier===0&&K.rnd(2)===1;
+    do{ b=rr(2,L<=4?6:8); d=rr(2,L<=4?6:8); a=rint(1,b-1); c=whole?rint(2,6):rint(1,d-1); if(whole) d=1; key=a+"/"+b+"x"+c+"/"+d; }while(!fresh(key)&&t++<60);
+    var P=[a*c,b*d], Pr=red(P[0],P[1]), lhs=F(a,b)+" × "+(whole?c:F(c,d));
+    var rights=[F(a+" × "+c,b+(whole?"":" × "+d))+" = "+F(P[0],P[1]), Pr[1]!==P[1]?F(P[0],P[1])+" = "+MF(Pr[0],Pr[1]):F(P[0],P[1])];
+    if(whole) rights[0]=c+" × "+F(a,b)+" = "+F(a*c,b);
+    var wrongs=whole?[["den",F(a*c,b*c),["multiplied the bottom by "+c+" too","把分母也乘了 "+c]],["add",F(a+c,b),["added "+c+" to the top","把 "+c+" 加到了分子上"]]]
+      :[["add",F(a+c,b+d),["added the tops and the bottoms","把分子相加、分母相加了"]],["cross",F(a*d,b*c),["multiplied across (top by bottom)","交叉相乘了"]],["addDen",F(a*c,b+d),["added the bottoms","把分母相加了"]]];
+    wrongs=wrongs.filter(function(w){ var m=/data-f="(\d+)\/(\d+)"/.exec(w[1]); return m&&!same([+m[1],+m[2]],P); });
+    var bw=pick(wrongs), at=K.rnd(3), WK=[["🐻","Bear","小熊"],["🐰","Bunny","小兔"],["🦊","Fox","狐狸"]], lines=[], ri=0;
+    for(var i=0;i<3;i++) lines.push(i===at?lhs+" = "+bw[1]:lhs+" = "+rights[ri++]);
+    Q.wr={lines:lines,at:at,shown:false};
+    Q.scene=function(){ var bx=area(), h=''; WK.forEach(function(x,i){ var cls=Q.wr.shown&&i===at?" no":Q.wr.shown?" ok":""; h+='<div class="wk'+cls+'" style="left:'+(bx.x+bx.w/2)+'px;top:'+(bx.y+bx.h*(.08+i*.3))+'px"><i>'+x[0]+'</i><span>'+lines[i]+'</span></div>'; }); return h; };
+    var rule=whole?["A whole number times a fraction: multiply only the top. "+c+" × "+F(a,b)+" = "+F(a*c,b)+".","整数乘分数：只乘分子。"+c+" × "+F(a,b)+" = "+F(a*c,b)+"。"]:["Top times top, bottom times bottom: "+lhs+" = "+F(P[0],P[1])+".","分子乘分子，分母乘分母："+lhs+" = "+F(P[0],P[1])+"。"];
+    ask({type:"pick",ans:at,opts:WK.map(function(x){ return x[0]+" "+T(x[1],x[2]); }),eq:lhs+" = "+F(P[0],P[1]),win:["Great checking!","检查得真仔细！"],
+      pr:['Three workers worked out '+lhs+'. <b>Who got it wrong?</b>','三个小工人算了 '+lhs+'。<b>谁算错了？</b>'],
+      onRight:function(){ Q.wr.shown=true; tell([WK[at][0]+" "+WK[at][1]+" "+bw[2][0]+". "+rule[0],WK[at][0]+" "+WK[at][2]+bw[2][1]+"。"+rule[1]]); }, keepTell:true, wait:3000,
+      onWrong:function(){},
+      why:function(i){ return [WK[i][0]+" "+WK[i][1]+" is right: "+lines[i]+". Check the others.",WK[i][0]+" "+WK[i][2]+"算对了："+lines[i]+"。再看看另外两个。"]; }});
+    tell(Q.kn?["Check again!","再检查一次！"]:["Check each worker's work.","检查每个工人算的。"]);
+  }
+
+  // ---------- wrap: cut the wrapping paper at the whole numbers, then add the parts ----------
+  function newWrap(){
+    var a, p, q, h, r, s, key, t=0, tier=Q.tier;
+    do{ q=pick([2,3,4]); s=pick([2,3,4]); a=rint(tier===0?2:1,3); h=rint(1,3); r=1; p=tier===0?0:1; if(tier===2){ p=1; } else if(tier===1){ p=0; r=rint(1,s-1); } key=[a,p,q,h,r,s].join(); }while(!fresh(key)&&t++<60);
+    var Wd=[a*q+p,q], Hd=[h*s+r,s], parts=[[a*h,1],red(a*r,s)], tot;
+    if(p) parts.push(red(p*h,q),red(p*r,q*s));
+    tot=parts.reduce(function(x,y){ return add(x,y); },[0,1]);
+    var wp={a:a,p:p,q:q,h:h,r:r,s:s,cut:false,done:false,parts:parts}; Q.wp=wp;
+    Q.scene=function(){ var bx=area(), u=Math.min((bx.w-120)/(Wd[0]/Wd[1]),(bx.h-90)/(Hd[0]/Hd[1]),110), w=u*Wd[0]/Wd[1], hh=u*Hd[0]/Hd[1], x0=bx.x+(bx.w-w)/2+20, y0=bx.y+(bx.h-hh)/2-10, sv2='', o='';
+      var aw=u*a, ah=u*h, pw=w-aw, ph=hh-ah, fills=["#ff9ec4","#6fc3ff","#7ed67e","#ffd23f"];
+      if(!wp.cut) sv2+=rect(x0,y0,w,hh,"#ffd9ea","#b0356b",3,4);
+      else { sv2+=rect(x0,y0,aw,ah,fills[0],"#5a2e14",2)+rect(x0,y0+ah,aw,ph,fills[1],"#5a2e14",2); if(p) sv2+=rect(x0+aw,y0,pw,ah,fills[2],"#5a2e14",2)+rect(x0+aw,y0+ah,pw,ph,fills[3],"#5a2e14",2);
+        o+=tag(x0+aw/2,y0+ah/2-14,a+" × "+h+" = "+(a*h))+tag(x0+aw/2,y0+ah+ph/2-14,a+" × "+F(r,s)+" = "+MF(a*r,s));
+        if(p){ o+=tag(x0+aw+pw/2,y0+ah/2-14,F(p,q)+" × "+h+" = "+MF(p*h,q))+tag(x0+aw+pw/2,y0+ah+ph+8,F(p,q)+" × "+F(r,s)+" = "+F(p*r,q*s)); } }
+      o+=tag(x0+w/2,y0-36,MF(Wd[0],Wd[1])+(zh()?" 米":" m"))+'<div class="tag" style="left:'+(x0-12)+'px;top:'+(y0+hh/2-14)+'px;transform:translate(-100%,0)">'+MF(Hd[0],Hd[1])+(zh()?" 米":" m")+'</div>';
+      if(wp.done) o+=tag(bx.x+bx.w/2,bx.y+bx.h-30,MF(tot[0],tot[1])+(zh()?" 平方米":" square m"),"ok big");
+      return svg(sv2)+o; };
+    K.btns('<button type="button" class="bb go" data-b="wcut">✂️ '+T("Cut at the whole metres","在整米处切开")+'</button>',1);
+    Q.act={t:"build",seq:[],ok:'[data-b="wcut"]'}; Q.o={type:"build"}; Q.typing=null; Q.choose=null; Q.anim=false;
+    draw();
+    task(['The wrapping paper is '+MF(Wd[0],Wd[1])+' m by '+MF(Hd[0],Hd[1])+' m. Cut it into easy parts first.','包装纸长 '+MF(Wd[0],Wd[1])+' 米，宽 '+MF(Hd[0],Hd[1])+' 米。先切成好算的几块。']);
+    tell(Q.kn?["Another sheet!","再来一张！"]:["Whole parts and fraction parts.","整数部分和分数部分分开算。"]);
+  }
+  function wrapCut(){ var wp=Q.wp; if(!wp||busyQ()||Q.k!=="wrap"||wp.cut) return; wp.cut=true; pop(); draw(); Q.anim=true; Q.act=null;
+    var tot=wp.parts.reduce(function(x,y){ return add(x,y); },[0,1]), a=wp.a, h=wp.h, p=wp.p, q=wp.q, r=wp.r, s=wp.s;
+    var d1=add([a*h,1],mul([p||r,p?q:s],[r,s])), d2=add([a*h,1],add([r,s],[p,q])), d3=add(tot,[1,p?q*s:s]);
+    var opts=[tot], cand=[d1,d2,d3,add(tot,[1,1]),add(tot,[-1,p?q:s])];
+    cand.forEach(function(c){ if(opts.length<3&&c[0]>0&&!opts.some(function(o){ return same(o,c); })) opts.push(c); });
+    opts=K.shuffle(opts); var ans=0; opts.forEach(function(o,i){ if(same(o,tot)) ans=i; });
+    var sum=wp.parts.map(function(x){ return MF(x[0],x[1]); }).join(" + ");
+    K.later(function(){ Q.anim=false;
+      ask({type:"pick",ans:ans,opts:opts.map(function(o){ return MF(o[0],o[1]); }),eq:sum+" = "+MF(tot[0],tot[1]),win:["Perfect wrapping!","包得真漂亮！"],
+        pr:['How many square metres of paper is it in all?','这张包装纸一共是多少平方米？'],
+        onRight:function(){ wp.done=true; }, wait:2000,
+        why:function(){ return ["Add all the parts: "+sum+" = "+MF(tot[0],tot[1])+".","把每一块加起来："+sum+" = "+MF(tot[0],tot[1])+"。"]; }});
+      tell(["Add up the parts.","把每一块加起来。"]); },600);
+  }
+
+  // ---------- the pads ----------
+  function pad(fr){ var h=""; for(var d=1;d<=9;d++) h+='<button type="button" class="pd" data-d="'+d+'">'+d+'</button>'; h+='<button type="button" class="pd" data-d="0">0</button><button type="button" class="pd" data-d="x">⌫</button>';
+    if(fr) h+='<button type="button" class="pd sw" data-d="sw" aria-label="'+T("top or bottom","分子或分母")+'">⇅<span> '+T("top/bottom","上/下")+'</span></button>';
+    h+='<button type="button" class="pd main" data-d="ok">✓</button>'; K.btns(h,fr?7:6); Q.val=""; }
+  function setVal(v){ Q.val=v; var e=$("av"); if(e){ e.textContent=v||""; e.className="av"; } }
+  function showFr(){ var f=Q.fr, n=$("fn"), d=$("fd"), a=$("fa"); if(!n) return; if(a) a.className="fa"; n.textContent=f.n; d.textContent=f.d; n.className=f.at==="n"?"on":""; d.className=f.at==="d"?"on":""; }
+  function key(d){
+    if(busyQ()||!Q.typing) return; var o=Q.o;
+    if(o.type==="frac"){ var f=Q.fr;
+      if(d==="ok"){ if(f.n===""){ f.at="n"; showFr(); return; } if(f.d===""&&f.at==="n"){ f.at="d"; showFr(); return; } var dd=f.d===""?1:+f.d; if(dd===0){ frBad(); return; } Q.typing([+f.n,dd]); return; }
+      if(d==="sw"){ f.at=f.at==="n"?"d":"n"; K.tone([500],.03); showFr(); return; }
+      K.tone([600],.04); if(d==="x"){ if(f[f.at]==="") f.at="n"; f[f.at]=f[f.at].slice(0,-1); } else if(f[f.at].length<2) f[f.at]=f[f.at]==="0"?d:f[f.at]+d; showFr(); return; }
+    if(d==="ok"){ if(Q.val!=="") Q.typing(+Q.val); return; }
+    K.tone([600],.04); if(d==="x") setVal(Q.val.slice(0,-1)); else if(d!=="sw"&&Q.val.length<3) setVal(Q.val==="0"?d:Q.val+d);
+  }
+  function padBad(){ var e=$("av"); if(e){ e.classList.remove("no"); void e.offsetWidth; e.classList.add("no"); } Q.val=""; K.later(function(){ var e2=$("av"); if(e2&&Q.val===""){ e2.textContent=""; e2.className="av"; } },500); }
+  function padOk(v){ var e=$("av"); if(e){ e.textContent=v; e.style.background="#bff0cf"; e.style.color="#1f7a3f"; e.style.borderColor="#2f9e5b"; } }
+  function frBad(){ var a=$("fa"); if(a){ a.classList.remove("no"); void a.offsetWidth; a.classList.add("no"); } Q.fr={n:"",d:"",at:"n"}; K.later(function(){ if(Q.fr.n===""&&Q.fr.d==="") showFr(); },550); }
+  function frOk(){ var a=$("fa"); if(a){ a.classList.add("ok"); var n=$("fn"), d=$("fd"); if(n) n.className=""; if(d){ d.className=""; if(d.textContent==="") d.textContent="1"; } } }
+  $("btns").addEventListener("click",function(e){ var b=e.target.closest?e.target.closest("button"):null; if(!b||!Q) return;
+    if(b.hasAttribute("data-d")) return key(b.getAttribute("data-d"));
+    if(b.hasAttribute("data-s")){ var s=b.getAttribute("data-s"); if(Q.k==="share") return shareStep(s); if(Q.k==="cut") return cutStep(s); return; }
+    if(b.hasAttribute("data-b")){ var v=b.getAttribute("data-b"); if(v==="cut") return shareCut(); if(v==="tok") return trayOk(false); if(v==="clr") return trayOk(true);
+      if(v==="l") return lineMove(-1); if(v==="r") return lineMove(1); if(v==="stop") return lineStop(); if(v==="cok") return cutOk(); if(v==="wcut") return wrapCut(); }
+    if(b.hasAttribute("data-o")&&Q.choose&&!busyQ()) return Q.choose(+b.getAttribute("data-o"),b);
+  });
+  $("scene").addEventListener("click",function(e){ if(!Q) return; var t=e.target.closest?e.target.closest("[data-i],[data-t],#fn,#fd"):null; if(!t) return;
+    if(t.hasAttribute("data-i")) return trayTap(+t.getAttribute("data-i")); if(t.hasAttribute("data-t")) return lineMove(0,+t.getAttribute("data-t")); });
+  $("task").addEventListener("click",function(e){ if(!Q||!Q.typing||Q.o.type!=="frac") return; var t=e.target; if(t.id==="fn"||t.id==="fd"){ Q.fr.at=t.id==="fn"?"n":"d"; showFr(); } });
+  document.addEventListener("keydown",function(e){ if(!Q||$("over")||K.busy) return;
+    if(Q.typing){ if(/^[0-9]$/.test(e.key)) key(e.key); else if(e.key==="Backspace"){ key("x"); e.preventDefault(); } else if(e.key==="Enter"){ key("ok"); e.preventDefault(); }
+      else if(Q.o.type==="frac"&&(e.key==="/"||e.key==="ArrowDown"||e.key==="ArrowUp"||e.key==="Tab")){ key("sw"); e.preventDefault(); } return; }
+    if(Q.choose&&/^[1-3]$/.test(e.key)){ var b=document.querySelector('#btns [data-o="'+(+e.key-1)+'"]'); if(b&&!b.disabled) Q.choose(+e.key-1,b); return; }
+    if(Q.k==="line"){ if(e.key==="ArrowLeft"){ lineMove(-1); e.preventDefault(); } else if(e.key==="ArrowRight"){ lineMove(1); e.preventDefault(); } else if(e.key===" "||e.key==="Enter"){ lineStop(); e.preventDefault(); } return; }
+    if(e.key===" "||e.key==="Enter"){ if(Q.k==="share"){ shareCut(); e.preventDefault(); } else if(Q.k==="tray"){ trayOk(false); e.preventDefault(); } else if(Q.k==="cut"){ cutOk(); e.preventDefault(); } else if(Q.k==="wrap"){ wrapCut(); e.preventDefault(); } }
+  });
+
+  // ---------- the round is won ----------
+  function good(pr){
+    Q.over=true; K.hideAll(); var eq=Q.eq||"✓";
+    task(['<span class="eqbig">'+eq+'</span><span class="cn">'+pr[0]+'</span>','<span class="eqbig">'+eq+'</span><span class="cn">'+pr[1]+'</span>'],[pr[0],pr[1]]);
+    if(!Q.tries&&S.weak[Q.k]) S.weak[Q.k]--;
+    var extra=Q.gold?(Q.tries?1:3):0;
+    K.done(true,Q.tries);
+    if(extra){ S.coins+=extra; K.D.coins+=extra; K.save(); K.hud(); K.later(function(){ K.float("⭐ +"+extra+" 🪙"); },500); }
+    S.boxes=(S.boxes||0)+(Q.gold?2:1); K.save();
+    var c=$("vilb"); if(c){ var b=document.createElement("div"); b.className="brick"; b.textContent="🍫"; b.style.left=(W/2)+"px"; b.style.top=(H/2)+"px"; $("stage").appendChild(b);
+      var bw=badgeSize(); K.later(function(){ b.style.left=(W-6-bw/2)+"px"; b.style.top=(W<700?6+bw*.35:H-30-bw*.55)+"px"; b.style.transform="scale(.8)"; },60);
+      K.later(function(){ b.remove(); drawBadge(true); K.tone([392,523,659],.06); },900); }
+  }
+  var mo=new MutationObserver(function(){ var o=$("over"); if(!o||o.querySelector(".endbadge")) return; var h2=o.querySelector("h2"); if(!h2) return;
+    h2.insertAdjacentHTML("afterend",'<div class="endbadge" style="background:#fbf3ec;border-radius:18px;padding:6px">'+factorySvg()+'</div><p style="margin:2px 0;font-weight:700;color:#ffe08a">🍫 '+T("Factory","我的工厂")+' · '+(S.boxes||0)+'</p>'); });
+  mo.observe($("wrap"),{childList:true});
+  window.__choc={tierOf:tierOf,q:function(){ return Q; },K:K,g:function(){ return G; },nextKind:nextKind,bag:function(){ return bag; }};
+  K.start(); drawBadge(false);
+})();
+</script>
+</body></html>
