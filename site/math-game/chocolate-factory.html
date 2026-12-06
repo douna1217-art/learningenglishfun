@@ -24,6 +24,7 @@
 .sv text{font:700 15px Fredoka,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
 .wrap.fitted .sv text{font-size:18px}
 .sv .pc{transition:fill .5s}
+.pz{position:absolute;z-index:5;border-radius:5px;box-shadow:inset 0 0 0 2px #4a2a14,0 2px 0 rgba(0,0,0,.2);transition:left .8s ease-in-out,top .8s ease-in-out,width .8s,height .8s}
 .tag{position:absolute;z-index:4;transform:translate(-50%,0);font:700 1.05rem Fredoka,sans-serif;color:#6b3a1f;background:#fff;border-radius:10px;padding:1px 9px;box-shadow:0 2px 0 rgba(0,0,0,.12);white-space:nowrap}
 .tag.ok{background:#d9f7e2;color:#1f7a3f}.tag.no{background:#ffe0dc;color:#b0352c}.tag.big{font-size:1.35rem;padding:3px 12px}
 .kid{position:absolute;z-index:4;transform:translate(-50%,0);text-align:center;line-height:1}
@@ -253,20 +254,32 @@
   }
 
   // ---------- share: cut the bars, share the pieces, then how much each friend gets ----------
+  // where the bars, the friends and every piece go: piece p of the cut bars is dealt to friend p % b, in a little grid in front of them
+  function shareLayout(){ var sh=Q.sh, a=sh.a, b=sh.b, n=sh.cut||1, bx=area(), per=Math.min(4,a), rows=Math.ceil(a/per),
+      bw=Math.min(150,(bx.w-20)/per-16), bh=Math.min(46,bw*.36,(bx.h*.3)/rows-10), x0=bx.x+bx.w/2-(per*(bw+16))/2+8, y0=bx.y+bx.h*.03, bars=[], pieces=[], i;
+    for(i=0;i<a;i++) bars.push({x:x0+(i%per)*(bw+16),y:y0+Math.floor(i/per)*(bh+10),w:bw,h:bh});
+    var ky=y0+rows*(bh+10)+12, k=a*n/b, colW=bx.w/b, pw=bw/n, ph=bh, c=Math.min(k,4), rr2=Math.ceil(k/c), top=ky+64, room=bx.y+bx.h-38-top,
+      sc=Math.min(1,(colW-12)/(c*(pw+4)),room/(rr2*(ph+4)));
+    for(var p=0;p<a*n;p++){ var bi=Math.floor(p/n), q=p%n, B=bars[bi], kid=p%b, t=Math.floor(p/b), cx=bx.x+colW*(kid+.5), w=pw*sc, hh=ph*sc;
+      pieces.push({kid:kid,src:{x:B.x+q*pw+3,y:B.y+3,w:pw-6,h:bh-6},dst:{x:cx-(c*(w+4))/2+(t%c)*(w+4)+2,y:top+Math.floor(t/c)*(hh+4),w:w-2,h:hh-2}}); }
+    return {bars:bars,pieces:pieces,ky:ky,tagY:Math.min(bx.y+bx.h-34,top+rr2*(ph*sc+4)+4)}; }
+  // an empty chocolate mould: the bar's outline with its grooves
+  function mould(x,y,w,h,n){ var s=rect(x,y,w,h,"#f0dccb","#b98d68",2,8), pw=w/n; for(var i=1;i<n;i++) s+=ln(x+i*pw,y+3,x+i*pw,y+h-3,"#d4b496",2); return s; }
   function newShare(){
     var L=Q.L, a, b, key, t=0, rev=L>=5&&Q.tier>=1&&K.rnd(2)===1;
     do{ if(Q.tut&&!Q.done){ a=1; b=3; } else if(L<=1){ a=1; b=rr(2,5); } else if(L<=2){ b=rr(3,6); a=rint(2,b-1); } else { b=rr(2,5); a=rint(b+1,Math.min(8,b*2+1)); } key=a+"/"+b; }
     while(!(Q.tut&&!Q.done)&&(a%b===0||!fresh(key))&&t++<60);
     if(rev){ var g=gcd(a,b); if(g>1){ a/=g; b/=g; } }
     var sh={a:a,b:b,n:1,cut:0,rev:rev}; Q.sh=sh;
-    Q.scene=function(){ var bx=area(), s='', h='', per=Math.min(4,a), rows=Math.ceil(a/per), bw=Math.min(150,(bx.w-20)/per-16), bh=Math.min(52,bw*.36,(bx.h*.5)/rows-12), x0=bx.x+bx.w/2-(per*(bw+16))/2+8;
-      if(!sh.rev){ for(var i=0;i<a;i++){ var r=Math.floor(i/per), c=i%per, cols=null;
-          if(sh.cut){ cols=[]; for(var p=0;p<sh.cut;p++) cols.push(KC[((i*sh.cut+p)%b)%6]); }
-          s+=bar(x0+c*(bw+16),bx.y+bx.h*.06+r*(bh+14),bw,bh,sh.cut||1,cols); } }
-      var ky=bx.y+(sh.rev?bx.h*.3:bx.h*.06+rows*(bh+14)+20);
-      for(var j=0;j<b;j++){ var kx=bx.x+bx.w*(j+.5)/b; h+='<div class="kid" style="left:'+kx+'px;top:'+ky+'px;--c:'+(sh.cut||sh.rev?KC[j%6]:"#fff")+'"><i>'+KIDS[j%6][0]+'</i></div>';
-        if(sh.rev) h+=tag(kx,ky+62,F(a,b)); else if(sh.cut&&sh.done) h+=tag(kx,ky+62,F(a*sh.cut/b,sh.cut),"ok"); }
-      if(sh.rev&&sh.done) h+=tag(bx.x+bx.w/2,bx.y+bx.h-40,b+" × "+F(a,b)+" = "+a,"ok big");
+    Q.scene=function(){ var bx=area(), s='', h='', L=shareLayout(), kx, j;
+      if(sh.rev){ var ky0=bx.y+bx.h*.3; for(j=0;j<b;j++){ kx=bx.x+bx.w*(j+.5)/b; h+='<div class="kid" style="left:'+kx+'px;top:'+ky0+'px;--c:'+KC[j%6]+'"><i>'+KIDS[j%6][0]+'</i></div>'+tag(kx,ky0+62,F(a,b)); }
+        if(sh.done) h+=tag(bx.x+bx.w/2,bx.y+bx.h-40,b+" × "+F(a,b)+" = "+a,"ok big");
+        return h; }
+      // the bars; once cut, their empty moulds stay and the pieces are dealt to the friends
+      L.bars.forEach(function(r){ s+=sh.cut?mould(r.x,r.y,r.w,r.h,sh.cut):bar(r.x,r.y,r.w,r.h,1); });
+      for(j=0;j<b;j++){ kx=bx.x+bx.w*(j+.5)/b; h+='<div class="kid" style="left:'+kx+'px;top:'+L.ky+'px;--c:'+(sh.cut?KC[j%6]:"#fff")+'"><i>'+KIDS[j%6][0]+'</i></div>';
+        if(sh.done) h+=tag(kx,L.tagY,F(a*sh.cut/b,sh.cut),"ok"); }
+      if(sh.cut) L.pieces.forEach(function(q,p){ var r=sh.moved?q.dst:q.src; h+='<div class="pz" data-p="'+p+'" style="left:'+r.x.toFixed(1)+'px;top:'+r.y.toFixed(1)+'px;width:'+r.w.toFixed(1)+'px;height:'+r.h.toFixed(1)+'px;background:'+KC[q.kid%6]+'"></div>'; });
       return svg(s)+h; };
     if(rev){ ask({type:"pad",ans:a,eq:b+" × "+F(a,b)+" = "+a,win:["Chocolate expert!","分巧克力高手！"],
         pr:['Each of the '+b+' friends got '+F(a,b)+' of a bar. How many bars were shared? '+AV(),b+' 个小伙伴每人分到 '+F(a,b)+' 块。一共分了几块巧克力？'+AV()],
@@ -285,14 +298,18 @@
   function shareStep(d){ var sh=Q.sh; if(!sh||busyQ()||Q.k!=="share"||sh.cut) return; sh.n=Math.max(1,Math.min(12,sh.n+(d==="n+"?1:-1))); var e=$("sv-n"); if(e) e.textContent=sh.n; K.tone([600],.04); }
   function shareCut(){ var sh=Q.sh; if(!sh||busyQ()||Q.k!=="share"||sh.cut||sh.rev) return; var a=sh.a, b=sh.b, n=sh.n;
     if((a*n)%b!==0){ return slip(["Cut into "+n+", there are "+(a*n)+" pieces: they can't be shared equally by "+b+". Try "+b+" pieces in each bar.","切成 "+n+" 份，一共 "+(a*n)+" 小块，不能平均分给 "+b+" 个人。试试每块切成 "+b+" 份。"],a+" ÷ "+b+" = "+F(a,b)); }
-    sh.cut=n; Q.anim=true; Q.act=null; pop(); draw();
+    sh.cut=n; sh.moved=false; Q.anim=true; Q.act=null; pop(); draw();
+    var L=shareLayout(), tot=a*n, gap=Math.min(.14,1.4/tot);
+    K.later(function(){ sh.moved=true; L.pieces.forEach(function(q,p){ var e=document.querySelector('.pz[data-p="'+p+'"]'); if(!e) return; e.style.transitionDelay=(p*gap).toFixed(2)+"s";
+        e.style.left=q.dst.x.toFixed(1)+"px"; e.style.top=q.dst.y.toFixed(1)+"px"; e.style.width=q.dst.w.toFixed(1)+"px"; e.style.height=q.dst.h.toFixed(1)+"px"; });
+      K.tone([520,660],.05); },450);
     K.later(function(){ Q.anim=false; var k=a*n/b;
       ask({type:"frac",ans:[a,b],eq:a+" ÷ "+b+" = "+F(a,b),win:["Fair and square!","分得真公平！"],
         pr:['How much of a bar does each friend get? '+FA(),'每个小伙伴分到几块巧克力？'+FA()],
         spk:['How much of a bar does each friend get?','每个小伙伴分到几块巧克力？'],
         onRight:function(){ sh.done=true; tell(a>b?[a+" ÷ "+b+" = "+F(a,b)+" = "+MF(a,b)+" bars each.",a+" ÷ "+b+" = "+F(a,b)+" = "+MF(a,b)+" 块。"]:[a+" ÷ "+b+" = "+F(a,b)+" of a bar each.",a+" ÷ "+b+" = "+F(a,b)+" 块。"]); }, keepTell:true, wait:2200,
         why:function(){ return ["Each piece is "+F(1,n)+" of a bar, and each friend has "+k+" pieces: "+F(k,n)+(n===b?"":" = "+F(a,b))+". So "+a+" ÷ "+b+" = "+F(a,b)+".","每小块是 "+F(1,n)+" 块，每人拿到 "+k+" 小块："+F(k,n)+(n===b?"":" = "+F(a,b))+"。所以 "+a+" ÷ "+b+" = "+F(a,b)+"。"]; }});
-      tell(["Count one friend's pieces.","数一数一个人有几小块。"]); },900);
+      tell(["Count one friend's pieces.","数一数一个人有几小块。"]); },450+tot*gap*1000+900);
   }
 
   // ---------- tray: tap 2/3 of the chocolates (from level 4: 2/3 of 5 bars) ----------
