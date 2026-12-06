@@ -74,8 +74,8 @@
     id:"frog-jump", store:"frogJump.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["🐸 Frog Jump","🐸 青蛙跳"], name:"Frog Jump", nameZh:"青蛙跳", sub:["Number Lines","数轴上的加减法"], lang:true, read:"button",
     score:["Games","局"], goal:6, need:5, pause:2600,
     colors:{bg:"#eafaf6",line:"#c4ebe2",accent:"#2f9e8f",stage:"linear-gradient(180deg,#d9f4ff,#effbf8)"},
-    how:['<div>🪰 Hop by tens and ones to the number where the fly hides, then catch it. Fewer hops win a gold coin!</div><div>📏 Hop to the fly, then say how far the frog hopped.</div><div>🔍 Only the tens are marked: what number is the fly on?</div><div>🏁 Race the other frog: pick the jump card that lands on the number.</div><div>🦆 Every round you win builds the pond village!</div>',
-         '<div>🪰 用 +10 和 +1 跳到苍蝇藏的那个数，再抓住它。跳得越少，越能拿金币！</div><div>📏 先跳到苍蝇那里，再说说青蛙一共跳了多远。</div><div>🔍 数轴上只标了整十：苍蝇停在几？</div><div>🏁 和另一只青蛙赛跑：选对跳跃卡，正好跳到要求的数。</div><div>🦆 每赢一局，池塘小村就多建一点！</div>'],
+    how:['<div>🪰 Hop by tens, fives and ones to the number where the fly hides, then catch it. Fewer hops win a gold coin!</div><div>📏 Hop to the fly, then say how far the frog hopped.</div><div>🔍 Only the tens are marked: what number is the fly on?</div><div>🏁 Race the other frog: pick the jump card that lands on the number.</div><div>🦆 Every round you win builds the pond village!</div>',
+         '<div>🪰 用 +10、+5 和 +1 跳到苍蝇藏的那个数，再抓住它。跳得越少，越能拿金币！</div><div>📏 先跳到苍蝇那里，再说说青蛙一共跳了多远。</div><div>🔍 数轴上只标了整十：苍蝇停在几？</div><div>🏁 和另一只青蛙赛跑：选对跳跃卡，正好跳到要求的数。</div><div>🦆 每赢一局，池塘小村就多建一点！</div>'],
     welcome:["🐸 Welcome to Frog Jump!","🐸 欢迎来到青蛙跳！"], hello:["Let's hop on the number line!","一起在数轴上跳吧！"],
     round:round, resize:function(){ if(Q&&!Q.over&&!Q.anim) draw(); }
   });
@@ -147,7 +147,10 @@
     if(!t) return [a+" "+op+" "+o+" = "+e+".",a+" "+op+" "+o+" = "+e+"。"];
     if(!o) return [a+" "+op+" "+t+" = "+e+".",a+" "+op+" "+t+" = "+e+"。"];
     return ["First the tens: "+a+" "+op+" "+t+" = "+m+". Then the ones: "+m+" "+op+" "+o+" = "+e+".","先跳十："+a+" "+op+" "+t+" = "+m+"。再跳一："+m+" "+op+" "+o+" = "+e+"。"]; }
-  function opt(d){ d=Math.abs(d); var t=Math.floor(d/10), o=d%10; return Math.min(t+o, o?t+1+(10-o):t); }
+  // fewest hops of ±1, ±5, ±10 to go d (fwd: forward hops only)
+  function opt(d,fwd){ d=Math.abs(d); var t=Math.floor(d/10), o=d%10;
+    if(fwd) return t+Math.floor(o/5)+o%5;
+    var c=[0,1,2,3,2,1,2,3,4,3]; return Math.min(t+c[o], t+1+c[(10-o)%10]); }
 
   // ---------- the number line ----------
   function lineY(){ return Math.round(G.top+(H-G.top)*(Q&&Q.k==='race'?.7:.6)); }
@@ -209,10 +212,12 @@
   // ---------- hopping (fly and gap) ----------
   function hopBtns(withCatch,back){
     var b='';
-    if(back) b+='<button type="button" class="hp back" data-h="-10">−10</button><button type="button" class="hp back" data-h="-1">−1</button>';
-    b+='<button type="button" class="hp" data-h="1">+1</button><button type="button" class="hp" data-h="10">+10</button>';
-    if(withCatch) b+='<button type="button" class="hp go" data-h="c">🐸 '+T("Catch!","抓！")+'</button>';
-    K.btns(b,(back?4:2)+(withCatch?1:0)); draw();
+    // hops of 1, 5 and 10 each way; on a narrow screen the back row, the forward row, then Catch across the bottom
+    geom(); var narrow=W<600&&back;
+    if(back) b+='<button type="button" class="hp back" data-h="-10">−10</button><button type="button" class="hp back" data-h="-5">−5</button><button type="button" class="hp back" data-h="-1">−1</button>';
+    b+='<button type="button" class="hp" data-h="1">+1</button><button type="button" class="hp" data-h="5">+5</button><button type="button" class="hp" data-h="10">+10</button>';
+    if(withCatch) b+='<button type="button" class="hp go" data-h="c"'+(narrow?' style="grid-column:1/-1"':'')+'>🐸 '+T("Catch!","抓！")+'</button>';
+    K.btns(b,narrow?3:(back?6:3)+(withCatch?1:0)); draw();
   }
   function hop(d){
     if(busyQ()||!Q.p||Q.typing||Q.caught||Q.arrived) return;
@@ -240,16 +245,16 @@
     hopBtns(true,Q.L>=2);
     var e=p.a+" "+p.op+" "+p.b;
     task(['The fly is hiding at <b>'+e+'</b>. Hop there and catch it!','苍蝇藏在 <b>'+e+'</b>。跳过去抓住它！'],['The fly is hiding at '+sp(e,0)+'. Hop there and catch it!','苍蝇藏在 '+sp(e,1)+'。跳过去抓住它！']);
-    if(Q.tut&&!Q.done) tutTell(); else tell(Q.done?["Another fly!","又来一只苍蝇！"]:["Hop by tens and ones!","用十和一来跳！"]);
+    if(Q.tut&&!Q.done) tutTell(); else tell(Q.done?["Another fly!","又来一只苍蝇！"]:["Hop by tens, fives and ones!","用十、五和一来跳！"]);
   }
   function tutTell(){ if(!Q||!Q.tut||Q.done||Q.k!=="fly") return; var left=Q.p.ans-Q.pos;
-    tell(left>=10?["Tap +10 for a big hop!","点 +10，跳一大步！"]:left>0?["Now tap +1 for small hops.","现在点 +1，跳一小步。"]:left===0?["You are there! Tap 🐸 Catch!","到了！点 🐸 抓！"]:["Too far! Tap −1 to come back.","跳过了！点 −1 跳回来。"]); }
+    tell(left>=10?["Tap +10 for a big hop!","点 +10，跳一大步！"]:left>=5?["Tap +5 to hop five!","点 +5，一下跳五个！"]:left>0?["Now tap +1 for small hops.","现在点 +1，跳一小步。"]:left===0?["You are there! Tap 🐸 Catch!","到了！点 🐸 抓！"]:["Too far! Tap −1 to come back.","跳过了！点 −1 跳回来。"]); }
   function catchFly(){
     if(busyQ()||Q.k!=="fly"||Q.caught) return; var p=Q.p;
     if(Q.pos===p.ans){ Q.caught=true; Q.anim=true; draw(); var f=$("frog"), fl=$("fly"), y=lineY();
       if(f) f.classList.add("open"); gulp(); yay();
       K.later(function(){ if(fl){ fl.style.left=X(Q.pos)+"px"; fl.style.top=(y-G.fw*.5)+"px"; fl.classList.add("eaten"); } },250);
-      var few=Q.hops<=(Q.L>=2?opt(p.b):Math.floor(p.b/10)+p.b%10)&&!Q.flyWrong;
+      var few=Q.hops<=opt(p.b,Q.L<2)&&!Q.flyWrong;
       tell(few?["Fewest hops! ⭐ A gold coin!","跳得最少！⭐ 奖一个金币！"]:pick([["Got it!","抓到啦！"],["Yum!","真好吃！"]]));
       if(few){ S.coins++; K.D.coins++; K.save(); K.hud(); K.later(function(){ K.float("⭐ +1 🪙"); },300); }
       Q.done++; Q.eq=p.a+" "+p.op+" "+p.b+" = "+p.ans;
