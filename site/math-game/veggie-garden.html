@@ -7,8 +7,10 @@
 <link href="/fonts/fonts.css" rel="stylesheet">
 <style>
 .bg{position:absolute;inset:0;z-index:0;pointer-events:none}
-.badge{position:absolute;right:6px;top:6px;z-index:7;width:84px;height:64px;background:rgba(255,255,255,.88);border-radius:14px;padding:3px;box-shadow:0 3px 0 rgba(0,0,0,.1);pointer-events:none}
-.badge svg{width:100%;height:100%;display:block}
+.badge{position:absolute;right:6px;z-index:7;background:rgba(255,255,255,.92);border-radius:18px;padding:0;box-shadow:0 0 0 3px #fff,0 4px 0 3px rgba(0,0,0,.1);pointer-events:none;overflow:hidden;display:flex;flex-direction:column}
+.badge svg{flex:1;min-height:0;width:100%;display:block}
+.badge b{display:block;background:#fff4dc;font:700 .95rem/1.5 Fredoka,sans-serif;color:#7a4a12;text-align:center;white-space:nowrap}
+.wrap.fitted .badge b{font-size:1.1rem}
 .badge.grow{animation:cgrow .7s}@keyframes cgrow{40%{transform:scale(1.25)}}
 .brick{position:absolute;z-index:9;font-size:1.6rem;pointer-events:none;transition:left .8s ease-in,top .8s ease-in,transform .8s ease-in}
 .goldf{z-index:1;border-radius:22px;box-shadow:inset 0 0 0 6px #f5b301,inset 0 0 22px 8px rgba(255,216,74,.7);animation:gpulse 1.6s infinite alternate}
@@ -85,15 +87,23 @@
   function rowsOf(r,c){ return [r+" "+(r===1?"row":"rows")+" of "+c,r+" 行，每行 "+c+" 个"]; }
 
   // ---------- the garden: level p grows part p ----------
-  var VIL=["🥕","🌽","🍅","🎃","🌻"];
-  function vilSvg(prog){
-    var s='<svg viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="58" width="100" height="12" rx="4" fill="#8fd16f"/>';
-    var pos=[[14,60],[34,60],[54,60],[73,60],[90,60]];
-    for(var p=1;p<=5;p++){ var o=prog[p]||0; if(o<=0) continue; var fs=8+18*o; s+='<text x="'+pos[p-1][0]+'" y="'+pos[p-1][1]+'" font-size="'+fs.toFixed(1)+'" text-anchor="middle">'+VIL[p-1]+'</text>'; }
-    return s+'</svg>';
-  }
+  // the harvest basket: every round won puts a vegetable in it
+  function basketSvg(){ var hv=S.harvest||[], n=hv.length, show=hv.slice(-21), s='<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">';
+    s+='<path d="M22 46 Q60 6 98 46" fill="none" stroke="#a0703f" stroke-width="5" stroke-linecap="round"/>';
+    if(!n) s+='<text x="60" y="50" font-size="13" text-anchor="middle" opacity=".55">🌱</text>';
+    // the pile: rows of 6, 5, 4, 3, 2, 1 from the bottom
+    var rows=[6,5,4,3,2,1], k=0;
+    for(var r=0;r<rows.length&&k<show.length;r++) for(var j=0;j<rows[r]&&k<show.length;j++,k++){ var x=60+(j-(rows[r]-1)/2)*15.5, y=57-r*11; s+='<text x="'+x.toFixed(1)+'" y="'+y+'" font-size="20" text-anchor="middle">'+show[k]+'</text>'; }
+    s+='<path d="M10 52 H110 L100 86 Q60 92 20 86 Z" fill="#c8894a" stroke="#8a5a2b" stroke-width="2"/>';
+    for(var i=0;i<5;i++) s+='<path d="M'+(14+i*.5)+' '+(58+i*6)+' H'+(106-i*.5)+'" stroke="#a86d36" stroke-width="2"/>';
+    for(i=1;i<8;i++) s+='<path d="M'+(10+i*12.5)+' 53 L'+(13+i*11.8)+' 86" stroke="#a86d36" stroke-width="1.5"/>';
+    s+='<rect x="8" y="49" width="104" height="6" rx="3" fill="#b87a3e" stroke="#8a5a2b" stroke-width="1.5"/>';
+    return s+'</svg>'; }
+  function basketSize(){ return W<700?118:K.fitted()?230:196; }
   function progress(){ var L=curL||K.L, o={}; for(var p=1;p<=5;p++) o[p]=p<Math.max(S.day,L)?1:0; if(curL&&curL<=5&&curL>=S.day&&K.D) o[curL]=Math.min(1,K.D.ok/5); return o; }
-  function drawBadge(grow){ var c=$("vilb"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="vilb"></div>'); c=$("vilb"); } c.innerHTML=vilSvg(progress()); if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
+  function drawBadge(grow){ var c=$("vilb"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="vilb"></div>'); c=$("vilb"); } geom(); var w=basketSize(), h=Math.round(w*.82); c.style.width=w+'px'; c.style.height=h+'px';
+    if(W<700){ c.style.top='6px'; c.style.bottom=''; } else { c.style.top=''; c.style.bottom='30px'; }
+    c.innerHTML=basketSvg()+'<b>🧺 '+T("My harvest","我的收获")+' · '+(S.harvest||[]).length+'</b>'; if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
 
   // ---------- a round ----------
   var KINDS={1:["plant","oddeven"],2:["plant","oddeven","add"]};
@@ -108,7 +118,9 @@
   }
   function miss(){ Q.tries++; Q.wrong++; S.weak[Q.k]=(S.weak[Q.k]||0)+1; K.save(); }
   function busyQ(){ return !Q||Q.anim||Q.over||K.busy; }
-  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.top=Math.max(76,H*.15); }
+  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.top=Math.max(76,H*.15); var bw=W<700?118:K.fitted()?230:196;
+    // small screens: the basket sits top right, so the game starts below it; big screens: bottom right, keep the middle clear
+    if(W<700) G.top=Math.max(G.top,6+Math.round(bw*.82)+10); G.rx=W<700?W:W-bw-20; }
   function meter(){ var h='<div class="meter" style="left:'+(W/2)+'px;top:'+(G.top-34)+'px">'; for(var i=0;i<Q.n;i++) h+='<i class="'+(i<Q.done?"on":"")+'"></i>'; return h+'</div>'; }
   function draw(){ geom(); var h=''; if(Q.gold) h+='<div class="bg goldf"></div>'; h+='<div class="grass" style="top:'+(H-24)+'px"></div>'+meter()+(Q.scene?Q.scene():''); $("scene").innerHTML=h; }
   function lost(pr,eq){ Q.over=true; K.hideAll(); tell(pr); task(['<span class="eqbig">'+eq+'</span>','<span class="eqbig">'+eq+'</span>']); K.done(false); }
@@ -238,7 +250,7 @@
   function newShare(){
     var g=rint(2,5), e=rint(2,5), n=g*e, v=pick(VEG), back=Math.random()<.5; while(Q.lastN===n) { g=rint(2,5); e=rint(2,5); n=g*e; } Q.lastN=n;
     var sum=[], i; for(i=0;i<g;i++) sum.push(e); var eq=sum.join(" + ")+" = "+n;
-    Q.scene=function(){ var s='', bw=(W-24)/g, bz=Math.min(bw*.7,90), by=H-24-bz*1.05, show=back?n:0;
+    Q.scene=function(){ var s='', bw=(G.rx-24)/g, bz=Math.min(bw*.7,90), by=H-24-bz*1.05, show=back?n:0;
       for(var j=0;j<g;j++){ var bx=12+bw*(j+.5); s+='<div class="basket" style="left:'+bx+'px;top:'+by+'px;font-size:'+bz+'px">🧺</div>';
         if(!back) for(var k=0;k<e;k++) s+='<div class="veg" style="left:'+(bx+((k%3)-1)*bz*.3)+'px;top:'+(by-bz*.18-Math.floor(k/3)*bz*.32)+'px;font-size:'+(bz*.34)+'px">'+v[0]+'</div>'; }
       if(back){ var top=G.top+6, ah=by-top-10, cols=Math.min(n,10), rows=Math.ceil(n/cols), cs=Math.min((W-40)/cols,ah/rows,56), x0=(W-cols*cs)/2;
@@ -284,12 +296,13 @@
     var extra=Q.gold?(Q.tries?1:3):0;
     K.done(true,Q.tries);
     if(extra){ S.coins+=extra; K.D.coins+=extra; K.save(); K.hud(); K.later(function(){ K.float("⭐ +"+extra+" 🪙"); },500); }
-    var c=$("vilb"); if(c){ var b=document.createElement("div"); b.className="brick"; b.textContent="🌱"; b.style.left=(W/2)+"px"; b.style.top=(H/2)+"px"; $("stage").appendChild(b);
-      K.later(function(){ b.style.left=(W-56)+"px"; b.style.top="22px"; b.style.transform="scale(.5)"; },60);
+    if(!S.harvest) S.harvest=[]; var vg=Q.pl&&Q.k==="plant"?Q.pl.veg[0]:pick(VEG)[0]; S.harvest.push(vg); if(Q.gold) S.harvest.push(pick(VEG)[0]); if(S.harvest.length>200) S.harvest=S.harvest.slice(-200); K.save();
+    var c=$("vilb"); if(c){ var b=document.createElement("div"); b.className="brick"; b.textContent=vg; b.style.left=(W/2)+"px"; b.style.top=(H/2)+"px"; $("stage").appendChild(b);
+      var bw=basketSize(); K.later(function(){ b.style.left=(W-6-bw/2)+"px"; b.style.top=(W<700?6+bw*.35:H-30-bw*.55)+"px"; b.style.transform="scale(.8)"; },60);
       K.later(function(){ b.remove(); drawBadge(true); K.tone([392,523,659],.06); },900); }
   }
   var mo=new MutationObserver(function(){ var o=$("over"); if(!o||o.querySelector(".endbadge")) return; var h2=o.querySelector("h2"); if(!h2) return;
-    h2.insertAdjacentHTML("afterend",'<div class="endbadge" style="background:#effbe8;border-radius:18px;padding:6px">'+vilSvg(progress())+'</div>'); });
+    h2.insertAdjacentHTML("afterend",'<div class="endbadge" style="background:#effbe8;border-radius:18px;padding:6px">'+basketSvg()+'</div><p style="margin:2px 0;font-weight:700;color:#ffe08a">🧺 '+T("My harvest","我的收获")+' · '+(S.harvest||[]).length+'</p>'); });
   mo.observe($("wrap"),{childList:true});
   window.__garden={q:function(){ return Q; },K:K,g:function(){ return G; }};
   K.start(); drawBadge(false);
