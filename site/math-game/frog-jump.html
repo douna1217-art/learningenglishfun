@@ -28,6 +28,9 @@
 .arcs text{font:700 13px Fredoka,sans-serif}
 .frog{position:absolute;z-index:5;line-height:0;transform:translateX(-50%);transition:left .3s ease-in-out}
 .frog svg{width:100%;height:auto;display:block;overflow:visible}
+.pan{position:absolute;z-index:7;width:36px;height:36px;border-radius:50%;background:#fff;color:#2f9e5b;font:700 1.1rem Fredoka,sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(0,0,0,.15);cursor:pointer;animation:panb 1.2s infinite alternate}
+@keyframes panb{to{opacity:.55}}
+.stage.grab{cursor:grabbing}
 .here{position:absolute;z-index:4;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#ffd84a;box-shadow:0 0 0 3px #2f9e5b,0 0 10px 4px rgba(255,216,74,.8);transition:left .3s ease-in-out}
 .tl.on{color:#fff;background:#2f9e5b;border-radius:9px;padding:0 5px;box-shadow:0 2px 0 rgba(0,0,0,.18)}
 .frog.jump svg{animation:fjump .3s ease-in-out}@keyframes fjump{50%{transform:translateY(-26px)}}
@@ -154,10 +157,12 @@
   function viewLine(lo,hi,at){ var M=Math.max(26,Math.min(48,W*.05)), fit=Math.floor((W-2*M)/(K.fitted()?32:27));
     if(hi-lo<=fit){ Q.wlo=null; return setLine(lo,hi); }
     var w=Q.wlo; if(w===null||w===undefined) w=Q.p&&Q.p.op==="−"?at-fit+3:at-3;
-    if(at>w+fit-3) w=at-4; if(at<w+3) w=at-fit+4;
+    if(!Q.pan){ if(at>w+fit-3) w=at-4; if(at<w+3) w=at-fit+4; }
     w=Math.max(lo,Math.min(hi-fit,w)); Q.wlo=w; setLine(w,w+fit); }
   // levels 1-2: the simple line, every number labelled and every hop marked; level 3+: only the tens and the start
   function simple(){ return Q&&Q.L<=2; }
+  function canPan(){ return Q&&Q.p&&(Q.k==="fly"||Q.k==="gap")&&simple()&&Q.wlo!==null&&Q.wlo!==undefined; }
+  function panTo(w){ if(!canPan()) return; var fit=G.hi-G.lo; w=Math.max(Q.p.lo,Math.min(Q.p.hi-fit,w)); if(w===Q.wlo) return; Q.wlo=w; Q.pan=true; draw(); }
   function inView(v){ return Q.wlo===null||Q.wlo===undefined||(v>=G.lo+3&&v<=G.hi-3)||(v-G.lo<3&&G.lo===Q.p.lo)||(G.hi-v<3&&G.hi===Q.p.hi); }
   function lineHtml(y,opts){
     opts=opts||{}; var h='<div class="nl" style="left:'+(X(G.lo)-6)+'px;width:'+(X(G.hi)-X(G.lo)+12)+'px;top:'+y+'px"></div>', step=opts.step||1;
@@ -189,7 +194,10 @@
       h+='<div class="dotv" style="left:'+X(w.v)+'px;top:'+y+'px"></div><div class="fly" style="left:'+X(w.v)+'px;top:'+(y-34)+'px">'+FLY+'</div>';
       return h; }
     var p=Q.p;
-    if(simple()){ viewLine(p.lo,p.hi,Q.pos); h+=lineHtml(y,{all:true,start:p.a,at:Q.pos}); }
+    if(simple()){ viewLine(p.lo,p.hi,Q.pos); h+=lineHtml(y,{all:true,start:p.a,at:Q.pos});
+      // more line off the screen: an arrow at that end; the child can tap it or drag the line to see the rest
+      if(Q.wlo!==null&&G.lo>p.lo) h+='<div class="pan" data-pan="-1" style="left:4px;top:'+(y-44)+'px">◀</div>';
+      if(Q.wlo!==null&&G.hi<p.hi) h+='<div class="pan" data-pan="1" style="right:4px;top:'+(y-44)+'px">▶</div>'; }
     else { Q.wlo=null; setLine(p.lo,p.hi); h+=lineHtml(y,{extra:[p.a]}); }
     var arcs=''; for(var i=0;i<Q.path.length;i++) arcs+=arcPath(Q.path[i][0],Q.path[i][1],y);
     h+='<svg class="arcs" id="arcs" width="'+W+'" height="'+H+'">'+arcs+'</svg>';
@@ -210,7 +218,7 @@
     if(busyQ()||!Q.p||Q.typing||Q.caught||Q.arrived) return;
     var p=Q.p, to=Q.pos+d;
     if(to<p.lo||to>p.hi){ var f=$("frog"); if(f){ f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); } K.tone([180],.08,"square"); return; }
-    var from=Q.pos; Q.pos=to; Q.hops++; Q.path.push([from,to]); boing(d); Q.anim=true;
+    var from=Q.pos; Q.pan=false; Q.pos=to; Q.hops++; Q.path.push([from,to]); boing(d); Q.anim=true;
     var y=lineY(), f2=$("frog"), sv=$("arcs");
     if(f2){ f2.classList.remove("jump"); void f2.offsetWidth; f2.classList.add("jump"); f2.style.left=X(to)+"px"; } markHere(to);
     if(sv) sv.insertAdjacentHTML("beforeend",arcPath(from,to,y));
@@ -228,7 +236,7 @@
   function newFly(){
     var p=Q.tut&&!Q.done?{a:20,op:"+",b:12,ans:32}:flyProb(Q.L);
     p.fly=p.ans; p.lo=Math.max(0,Math.floor((Math.min(p.a,p.ans-(Q.L>=2?9:0))-1)/10)*10); p.hi=Math.min(100,Math.ceil((Math.max(p.a,p.ans+(Q.L>=2?9:0))+1)/10)*10);
-    Q.p=p; Q.pos=p.a; Q.wlo=null; Q.path=[]; Q.hops=0; Q.caught=false; Q.flyWrong=0; Q.anim=false; Q.typing=null;
+    Q.p=p; Q.pos=p.a; Q.wlo=null; Q.pan=false; Q.path=[]; Q.hops=0; Q.caught=false; Q.flyWrong=0; Q.anim=false; Q.typing=null;
     hopBtns(true,Q.L>=2);
     var e=p.a+" "+p.op+" "+p.b;
     task(['The fly is hiding at <b>'+e+'</b>. Hop there and catch it!','苍蝇藏在 <b>'+e+'</b>。跳过去抓住它！'],['The fly is hiding at '+sp(e,0)+'. Hop there and catch it!','苍蝇藏在 '+sp(e,1)+'。跳过去抓住它！']);
@@ -256,7 +264,7 @@
   function newGap(){
     var L=Q.L, a, d; do{ a=rint(10,70); d=rint(12,L>=4?48:32); }while(a+d>99||d%10===0);
     var p={a:a,op:"+",b:d,ans:d,fly:a+d}; p.lo=Math.max(0,Math.floor((a-1)/10)*10); p.hi=Math.min(100,Math.ceil((a+d+9)/10)*10);
-    Q.p=p; Q.pos=a; Q.wlo=null; Q.path=[]; Q.hops=0; Q.arrived=false; Q.anim=false; Q.typing=null;
+    Q.p=p; Q.pos=a; Q.wlo=null; Q.pan=false; Q.path=[]; Q.hops=0; Q.arrived=false; Q.anim=false; Q.typing=null;
     hopBtns(false,true);
     task(['The fly is at <b>'+p.fly+'</b>. Hop to it!','苍蝇在 <b>'+p.fly+'</b>。跳过去！']);
     tell(Q.done?["One more!","再来一个！"]:["Watch the jumps you make.","记住你跳了哪几下。"]);
@@ -371,6 +379,16 @@
     if(b.hasAttribute("data-h")){ var hv=b.getAttribute("data-h"); return hv==="c"?catchFly():hop(+hv); }
     if(b.hasAttribute("data-o")&&Q.choose&&!busyQ()) return Q.choose(+b.getAttribute("data-o"),b);
   });
+  // drag the number line sideways to see the parts off the screen
+  (function(){ var st=$("stage"), x0=null, w0=0, moved=false;
+    st.addEventListener("pointerdown",function(e){ if(!canPan()) return; var a=e.target.closest?e.target.closest(".pan"):null;
+      if(a){ panTo(Q.wlo+(+a.getAttribute("data-pan"))*Math.max(3,Math.floor((G.hi-G.lo)/2))); return; }
+      x0=e.clientX; w0=Q.wlo; moved=false; });
+    st.addEventListener("pointermove",function(e){ if(x0===null||!canPan()) return; var dw=Math.round((x0-e.clientX)/G.ux);
+      if(dw){ moved=true; st.classList.add("grab"); } panTo(w0+dw); });
+    function up(){ x0=null; st.classList.remove("grab"); }
+    st.addEventListener("pointerup",up); st.addEventListener("pointercancel",up); st.addEventListener("pointerleave",up);
+  })();
   document.addEventListener("keydown",function(e){ if(!Q||$("over")||K.busy) return;
     if(Q.typing){ if(/^[0-9]$/.test(e.key)) key(e.key); if(e.key==="Backspace"){ key("x"); e.preventDefault(); } if(e.key==="Enter"){ key("ok"); e.preventDefault(); } return; }
     if(Q.choose&&/^[1-3]$/.test(e.key)){ var b=document.querySelector('#btns [data-o="'+(+e.key-1)+'"]'); if(b) Q.choose(+e.key-1,b); return; }
