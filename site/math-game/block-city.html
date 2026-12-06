@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Block City</title>
+<meta name="theme-color" content="#e07a2f">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Block City, Grade 2 Units 5 and 7: a different place value game every round. Build a number with hundreds, tens and ones, read the blocks, compare two numbers, fill in the missing house number when counting by 5s, 10s and 100s, and add and take away within 1000. Every round won builds the city.">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.badge{position:absolute;right:6px;top:6px;z-index:7;width:84px;height:64px;background:rgba(255,255,255,.88);border-radius:14px;padding:3px;box-shadow:0 3px 0 rgba(0,0,0,.1);pointer-events:none}
+.badge svg{width:100%;height:100%;display:block}
+.badge.grow{animation:cgrow .7s}@keyframes cgrow{40%{transform:scale(1.25)}}
+.brick{position:absolute;z-index:9;font-size:1.6rem;pointer-events:none;transition:left .8s ease-in,top .8s ease-in,transform .8s ease-in}
+.goldf{z-index:1;border-radius:22px;box-shadow:inset 0 0 0 6px #f5b301,inset 0 0 22px 8px rgba(255,216,74,.7);animation:gpulse 1.6s infinite alternate}
+@keyframes gpulse{to{box-shadow:inset 0 0 0 6px #ffd84a,inset 0 0 30px 12px rgba(255,216,74,.9)}}
+.goldtag{display:block;font:700 .95rem Fredoka,sans-serif;color:#a06a00;margin-bottom:2px}
+.eqbig{font-family:Fredoka,sans-serif;font-size:1.5rem;color:#2f9e5b}
+.stage .helper{max-width:52%}
+.meter{position:absolute;z-index:3;display:flex;gap:6px;transform:translateX(-50%)}.meter i{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 3px #fff;display:block}.meter i.on{background:#ffd84a;box-shadow:inset 0 0 0 3px #e0a800}
+.ground{position:absolute;left:0;right:0;bottom:0;z-index:0;background:linear-gradient(180deg,#c9b48f,#a8916a)}
+/* base ten blocks */
+.bk{position:absolute;z-index:3;border-radius:2px}
+.bk.h{background-color:#ff9f43;background-image:linear-gradient(rgba(120,60,0,.45) 1px,transparent 1px),linear-gradient(90deg,rgba(120,60,0,.45) 1px,transparent 1px);box-shadow:0 0 0 2px #b35c00}
+.bk.t{background-color:#4aa3ff;background-image:linear-gradient(rgba(10,40,80,.5) 1px,transparent 1px);box-shadow:0 0 0 2px #1f5fa8}
+.bk.o{background:#7cd88a;box-shadow:0 0 0 2px #2e7a3a}
+.bk.h.p{background-color:#ffd6a3}.bk.t.p{background-color:#b5dbff}.bk.o.p{background:#c4f0cb}
+.bk.new{animation:bnew .45s}@keyframes bnew{0%{transform:scale(.3)}70%{transform:scale(1.15)}}
+.blab{position:absolute;z-index:4;transform:translateX(-50%);font:700 .95rem Fredoka,sans-serif;color:#5a3a12;background:rgba(255,255,255,.85);border-radius:8px;padding:0 6px;white-space:nowrap}
+.big{position:absolute;z-index:4;transform:translateX(-50%);font:700 2.2rem Fredoka,sans-serif;color:#7a3e00;background:#fff;border-radius:14px;padding:0 14px;box-shadow:0 4px 0 rgba(0,0,0,.12);white-space:nowrap}
+.big.sm{font-size:1.5rem}
+.house{position:absolute;z-index:3;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+.house .rf{width:0;height:0;border-left:solid transparent;border-right:solid transparent;border-bottom:solid #e8504a}
+.house .wl{background:#fff3d6;box-shadow:0 0 0 3px #a0703f;display:flex;align-items:center;justify-content:center;font:700 1.25rem Fredoka,sans-serif;color:#5a3a12}
+.btns .bb{font-family:Fredoka,sans-serif;font-size:1.25rem;padding:9px 0}
+.btns .bb.go{background:#f5b301;color:#3b2a00;box-shadow:0 4px 0 #b88a00}.btns .bb.x{background:#ffe1cf}
+.btns .card{font-family:Fredoka,sans-serif;font-size:1.9rem;padding:10px 0;background:#fff3e0;color:#7a3e00}
+.btns .pd{font-family:Fredoka,sans-serif;font-size:1.4rem;padding:7px 0}
+.av{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;min-width:1.9em;height:1.55em;padding:0 .2em;margin:2px .15em;border-radius:12px;background:#fff;border:3px solid #f5b301;box-shadow:0 3px 0 rgba(0,0,0,.12);color:#a06a00;font:700 1.45em/1 Fredoka,sans-serif}.av:empty{animation:avb 1.4s ease-in-out infinite}@keyframes avb{50%{border-color:#ffe08a;background:#fffbe8}}
+.av.no{background:#ffd6d0;color:#b0352c;border-color:#e8504a;animation:kshake .4s}
+.endbadge{width:170px;height:130px;margin:4px auto 0}.endbadge svg{width:100%;height:100%}
+.wrap .stage{height:max(380px,calc(100vh - 390px))}
+.wrap.fitted .big{font-size:2.8rem}.wrap.fitted .blab{font-size:1.15rem}
+</style>
+</head><body>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261227a"></script><script src="g1kit.js?v=20261203c"></script>
+<script>
+(function(){
+  "use strict";
+  // Block City (Grade 2, Unit 5: numbers to 1000, place value, comparing, skip counting; Unit 7: adding and taking away within 1000).
+  // 6 rounds a level, 5 won opens the next. A different game each round, never the same twice in a row; the games missed more often
+  // come up more often. No hints before an answer; after a wrong one the helper says why. 3 wrong in a round loses the round.
+  //   build    build 347 with hundreds, tens and ones (10 ones join into a ten, 10 tens into a hundred)
+  //   read     what number do the blocks show? (level 4+: also 300 + 40 + 7)
+  //   compare  347 ○ 374: pick >, = or < (from level 2)
+  //   skip     the missing house number when counting by 10s and 100s (level 3+: 5s, 10 more, 100 less; level 4+: counting back)
+  //   add      add within 1000 with blocks (level 3 no regrouping, level 4 regrouping and taking away, level 5 taking away with regrouping)
+  // Round 4 of a level is the golden round: one more to do, double coins. Each round won builds this level's part of the city.
+  var $=function(id){ return document.getElementById(id); };
+  var Q=null, W=0, H=0, G={}, last="", curL=0;
+  var K=G1Kit({
+    id:"block-city", store:"blockCity.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["🏗️ Block City","🏗️ 积木城"], name:"Block City", nameZh:"积木城", sub:["Numbers to 1000","千以内的数"], lang:true, read:"button",
+    score:["Games","局"], goal:6, need:5, pause:2600,
+    colors:{bg:"#fff4e6",line:"#ffd9b0",accent:"#e07a2f",stage:"linear-gradient(180deg,#ffe8c7,#fff8ee)"},
+    how:['<div>🧱 Build the number with hundreds, tens and ones. 10 ones join into a ten!</div><div>🔢 Read the blocks: what number is it?</div><div>⚖️ Which number is bigger? Pick &gt;, = or &lt;.</div><div>🏠 Find the missing house number.</div><div>➕ Add and take away big numbers.</div><div>🏙️ Every round you win builds the city!</div>',
+         '<div>🧱 用百、十、一搭出这个数。10 个一会合成一个十！</div><div>🔢 看积木：这是几？</div><div>⚖️ 哪个数大？选 &gt;、= 或 &lt;。</div><div>🏠 找出缺的门牌号。</div><div>➕ 大数的加法和减法。</div><div>🏙️ 每赢一局，城市就多建一点！</div>'],
+    welcome:["🏗️ Welcome to Block City!","🏗️ 欢迎来到积木城！"], hello:["Let's build with big numbers!","一起用大数来搭城市吧！"],
+    round:round, resize:function(){ if(Q&&!Q.over&&!Q.anim) draw(); }
+  });
+  var S=K.S; if(!S.weak) S.weak={};
+  function zh(){ return K.lang()==="zh"; }
+  function T(en,cn){ return zh()?cn:en; }
+  function pick(a){ return a[K.rnd(a.length)]; }
+  function rint(a,b){ return a+K.rnd(b-a+1); }
+  function clean(t){ return String(t).replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim(); }
+  function sp(t,i){ return i?t.replace(/−/g,"减").replace(/\+/g,"加").replace(/=/g,"等于").replace(/&gt;/g,"大于").replace(/&lt;/g,"小于"):t.replace(/−/g,"minus").replace(/\+/g,"plus").replace(/=/g,"equals").replace(/&gt;/g,"is greater than").replace(/&lt;/g,"is less than"); }
+  function task(pr,spk){ spk=spk||pr; if(Q&&Q.gold&&!Q.over) pr=['<span class="goldtag">⭐ Golden round · double coins!</span>'+pr[0],'<span class="goldtag">⭐ 金色挑战 · 金币翻倍！</span>'+pr[1]];
+    K.task(pr,clean(spk[0]),clean(spk[1])); }
+  function tell(pr){ K.say(pr); }
+  function bad(){ K.tone([200,150],.14,"sawtooth"); }
+  function yay(){ K.tone([660,880,1100],.07); }
+  function plop(){ K.tone([520],.05); }
+
+  // ---------- the city: level p builds part p ----------
+  var VIL=["🏠","🏫","🏥","🏢","🏰"];
+  function vilSvg(prog){
+    var s='<svg viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="58" width="100" height="12" rx="4" fill="#c9b48f"/>';
+    var pos=[[14,60],[34,60],[54,60],[73,60],[90,60]];
+    for(var p=1;p<=5;p++){ var o=prog[p]||0; if(o<=0) continue; var fs=8+18*o; s+='<text x="'+pos[p-1][0]+'" y="'+pos[p-1][1]+'" font-size="'+fs.toFixed(1)+'" text-anchor="middle">'+VIL[p-1]+'</text>'; }
+    return s+'</svg>';
+  }
+  function progress(){ var L=curL||K.L, o={}; for(var p=1;p<=5;p++) o[p]=p<Math.max(S.day,L)?1:0; if(curL&&curL<=5&&curL>=S.day&&K.D) o[curL]=Math.min(1,K.D.ok/5); return o; }
+  function drawBadge(grow){ var c=$("vilb"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="vilb"></div>'); c=$("vilb"); } c.innerHTML=vilSvg(progress()); if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
+
+  // ---------- a round ----------
+  var KINDS={1:["build","read"],2:["build","read","compare","skip"]};
+  function round(){
+    var L=K.L, tut=K.D.tut&&K.D.n===1, games=KINDS[L]||["build","read","compare","skip","add"];
+    var bag=[]; games.forEach(function(g){ if(g===last) return; var w=1+Math.min(3,S.weak[g]||0); for(var i=0;i<w;i++) bag.push(g); });
+    var g=tut?"build":pick(bag); if(window.__cityOnly) g=window.__cityOnly;
+    curL=L; last=g; Q={k:g,tries:0,wrong:0,gold:K.D.n===4&&!tut,L:L,tut:tut,done:0};
+    Q.n=(g==="build"?2:3)+(Q.gold?1:0);
+    drawBadge(false);
+    ({build:newBuild,read:newRead,compare:newCompare,skip:newSkip,add:newAdd})[g]();
+  }
+  function miss(){ Q.tries++; Q.wrong++; S.weak[Q.k]=(S.weak[Q.k]||0)+1; K.save(); }
+  function busyQ(){ return !Q||Q.anim||Q.over||K.busy; }
+  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.top=Math.max(76,H*.15); }
+  function meter(){ var h='<div class="meter" style="left:'+(W/2)+'px;top:'+(G.top-34)+'px">'; for(var i=0;i<Q.n;i++) h+='<i class="'+(i<Q.done?"on":"")+'"></i>'; return h+'</div>'; }
+  function draw(){ geom(); var h=''; if(Q.gold) h+='<div class="bg goldf"></div>'; h+='<div class="ground" style="top:'+(H-26)+'px"></div>'+meter()+(Q.scene?Q.scene():''); $("scene").innerHTML=h; }
+  function lost(pr,eq){ Q.over=true; K.hideAll(); tell(pr); task(['<span class="eqbig">'+eq+'</span>','<span class="eqbig">'+eq+'</span>']); K.done(false); }
+
+  // ---------- asking: a number pad or answer cards ----------
+  // o = {pr:[en,zh], spk, type:"pad"|"pick"|"build", ans, opts, why:function(v){return [en,zh]}, eq, next}
+  function ask(o){ Q.o=o; Q.val=""; Q.typing=null; Q.choose=null; Q.anim=false;
+    if(o.type==="pad"){ pad(); Q.typing=function(v){ check(v===o.ans,v); }; Q.act={t:"pad",ans:o.ans}; }
+    else if(o.type==="pick"){ K.btns(o.opts.map(function(h,i){ return '<button type="button" class="card" data-o="'+i+'">'+h+'</button>'; }).join(""),o.opts.length); Q.choose=function(i,btn){ check(i===o.ans,i,btn); }; Q.act={t:"pick",ans:o.ans}; }
+    draw(); task(o.pr,o.spk);
+  }
+  function check(ok,v,btn){ if(busyQ()) return; var o=Q.o;
+    if(ok){ if(o.type==="pad") padOk(v); yay(); Q.typing=null; Q.choose=null; Q.done++; Q.eq=o.eq; Q.anim=true; Q.act=null; draw();
+      tell(pick([["Right!","对了！"],["Great!","真棒！"],["Yes!","没错！"]]));
+      return K.later(function(){ Q.anim=false; if(Q.done>=Q.n) return good(o.win||["Great building!","搭得真好！"]); o.next(); },1200); }
+    miss(); bad(); if(o.type==="pad") padBad(); else if(btn) K.bad(btn);
+    var w=o.why(v); tell(w); if(Q.wrong>=3) return lost(w,o.eq);
+  }
+
+  // ---------- drawing blocks ----------
+  // fit h hundreds, t tens, o ones into a box; flats in rows of `per`, then the rods, then the ones in columns of 5
+  function blocks(h,t,o,box,cls,labels){
+    var best=null;
+    for(var per=1;per<=Math.max(1,h);per++){ var rows=Math.max(1,Math.ceil(h/per)), oc=Math.ceil(o/5);
+      var wu=(h?10.6*per:0)+1.5*t+1.4*oc+(h&&t?1:0)+(t&&o||h&&o?1:0), hu=Math.max(10.6*rows,o?7:0,t?10:0);
+      var c=Math.min(box.w/Math.max(wu,1),box.h/hu,16); if(!best||c>best.c) best={c:c,per:per,rows:rows,wu:wu,hu:hu}; }
+    var c=Math.floor(best.c*10)/10, x=box.x+(box.w-best.wu*c)/2, y=box.y+(box.h-best.hu*c)/2, s='', i, bot=y+best.hu*c;
+    cls=cls||""; var cx0=x;
+    for(i=0;i<h;i++){ var hx=x+(i%best.per)*10.6*c, hy=y+Math.floor(i/best.per)*10.6*c; s+='<div class="bk h'+cls+(Q.newB==="h"&&i===h-1?" new":"")+'" style="left:'+hx+'px;top:'+hy+'px;width:'+(10*c)+'px;height:'+(10*c)+'px;background-size:'+c+'px '+c+'px"></div>'; }
+    if(h) x+=10.6*Math.min(best.per,h)*c+c;
+    var tx=x;
+    for(i=0;i<t;i++) s+='<div class="bk t'+cls+(Q.newB==="t"&&i===t-1?" new":"")+'" style="left:'+(x+i*1.5*c)+'px;top:'+(bot-10*c)+'px;width:'+c+'px;height:'+(10*c)+'px;background-size:100% '+c+'px"></div>';
+    if(t) x+=1.5*t*c+c;
+    var ox=x;
+    for(i=0;i<o;i++) s+='<div class="bk o'+cls+(Q.newB==="o"&&i===o-1?" new":"")+'" style="left:'+(x+Math.floor(i/5)*1.4*c)+'px;top:'+(bot-(i%5+1)*1.4*c+.4*c)+'px;width:'+c+'px;height:'+c+'px"></div>';
+    if(labels){ var ly=bot+6;
+      if(h) s+='<div class="blab" style="left:'+(cx0+10.6*Math.min(best.per,h)*c/2)+'px;top:'+ly+'px">'+h+' '+T(h>1?"hundreds":"hundred","个百")+'</div>';
+      if(t) s+='<div class="blab" style="left:'+(tx+1.5*t*c/2)+'px;top:'+ly+'px">'+t+' '+T(t>1?"tens":"ten","个十")+'</div>';
+      if(o) s+='<div class="blab" style="left:'+(ox+1.4*Math.ceil(o/5)*c/2)+'px;top:'+ly+'px">'+o+' '+T(o>1?"ones":"one","个一")+'</div>'; }
+    return s;
+  }
+  function hto(n){ return [Math.floor(n/100),Math.floor(n/10)%10,n%10]; }
+  function numFor(L){ var hmax=L<=1?2:L===2?5:9, h=rint(1,hmax), t=rint(1,9), o=rint(1,9);
+    if(L>=3&&Math.random()<.3){ if(Math.random()<.5) t=0; else o=0; } return h*100+t*10+o; }
+  function expand(n){ var d=hto(n), a=[]; if(d[0]) a.push(d[0]*100); if(d[1]) a.push(d[1]*10); if(d[2]) a.push(d[2]); return a.join(" + "); }
+  function htoText(n){ var d=hto(n); function pl(n,w){ return n+" "+w+(n===1?"":"s"); } return [pl(d[0],"hundred")+", "+pl(d[1],"ten")+" and "+pl(d[2],"one"),d[0]+" 个百、"+d[1]+" 个十和 "+d[2]+" 个一"]; }
+
+  // ---------- build: make the number with blocks ----------
+  function newBuild(){
+    var n=Q.tut&&!Q.done?132:numFor(Q.L); while(n===Q.lastN) n=numFor(Q.L); Q.lastN=n; Q.b={n:n,h:0,t:0,o:0,hist:[]}; Q.newB=null; Q.anim=false; Q.typing=null; Q.choose=null;
+    K.btns('<button type="button" class="bb" data-b="100">+100</button><button type="button" class="bb" data-b="10">+10</button><button type="button" class="bb" data-b="1">+1</button><button type="button" class="bb x" data-b="x">↩︎</button><button type="button" class="bb go" data-b="ok">✓</button>',5);
+    var d=hto(n), seq=[]; for(var i=0;i<d[0];i++) seq.push('[data-b="100"]'); for(i=0;i<d[1];i++) seq.push('[data-b="10"]'); for(i=0;i<d[2];i++) seq.push('[data-b="1"]');
+    Q.act={t:"build",seq:seq}; Q.o={type:"build"};
+    Q.scene=function(){ var b=Q.b, s='<div class="big" style="left:'+(W/2)+'px;top:'+(G.top-6)+'px">'+b.n+'</div>';
+      return s+blocks(b.h,b.t,b.o,{x:16,y:G.top+56,w:W-32,h:H-G.top-56-60},"",true); };
+    draw();
+    task(['Build <b>'+n+'</b> with blocks, then tap ✓.','用积木搭出 <b>'+n+'</b>，再点 ✓。']);
+    if(Q.tut&&!Q.done) tell(["+100 adds a hundred, +10 a ten, +1 a one.","+100 放一个百，+10 放一个十，+1 放一个一。"]); else tell(Q.done?["Another number!","再搭一个！"]:["Hundreds, tens and ones!","百、十、一！"]);
+  }
+  function addB(v){ if(busyQ()||Q.k!=="build") return; var b=Q.b;
+    if(v==="x"){ var u=b.hist.pop(); if(!u) return; b.h=u[0]; b.t=u[1]; b.o=u[2]; Q.newB=null; K.tone([380],.05); return draw(); }
+    if(v==="ok"){ var d=hto(b.n);
+      if(b.h===d[0]&&b.t===d[1]&&b.o===d[2]){ Q.o={type:"build",eq:b.n+" = "+expand(b.n),next:newBuild,win:["Great building!","搭得真好！"]}; return check(true); }
+      var tt=htoText(b.n), have=b.h*100+b.t*10+b.o;
+      Q.o={type:"build",eq:b.n+" = "+expand(b.n),why:function(){ return have<b.n?["You have "+have+". "+b.n+" is "+tt[0]+".","你搭的是 "+have+"。"+b.n+" 是 "+tt[1]+"。"]:["You have "+have+", too many. "+b.n+" is "+tt[0]+".","你搭的是 "+have+"，多了。"+b.n+" 是 "+tt[1]+"。"]; }};
+      return check(false); }
+    if(b.h*100+b.t*10+b.o+(+v)>999){ K.tone([180],.08,"square"); return; }
+    b.hist.push([b.h,b.t,b.o]); plop();
+    if(v==="100"){ b.h++; Q.newB="h"; } else if(v==="10"){ b.t++; Q.newB="t"; } else { b.o++; Q.newB="o"; }
+    if(b.o===10){ b.o=0; b.t++; Q.newB="t"; tell(["10 ones join into a ten!","10 个一合成一个十！"]); K.tone([523,659,784],.06); }
+    if(b.t===10){ b.t=0; b.h++; Q.newB="h"; tell(["10 tens join into a hundred!","10 个十合成一个百！"]); K.tone([523,659,784,1046],.06); }
+    draw(); Q.newB=null;
+  }
+
+  // ---------- read: what number do the blocks show? ----------
+  function newRead(){
+    var n=numFor(Q.L); while(n===Q.lastN) n=numFor(Q.L); Q.lastN=n; var d=hto(n), ex=Q.L>=4&&Math.random()<.4;
+    Q.scene=ex?function(){ return '<div class="big" style="left:'+(W/2)+'px;top:'+(G.top+(H-G.top)*.3)+'px">'+expand(n)+'</div>'; }
+              :function(){ return blocks(d[0],d[1],d[2],{x:16,y:G.top+10,w:W-32,h:H-G.top-50}); };
+    var tt=htoText(n);
+    ask({type:"pad",ans:n,eq:n+" = "+expand(n),next:newRead,win:["Great number reading!","读得真准！"],
+      pr:ex?['What number is it? <span class="av" id="av"></span>','这个数是几？<span class="av" id="av"></span>']:['What number do the blocks show? <span class="av" id="av"></span>','积木表示几？<span class="av" id="av"></span>'],
+      spk:ex?['What number is '+sp(expand(n),0)+'?','什么数是 '+sp(expand(n),1)+'？']:['What number do the blocks show?','积木表示几？'],
+      why:function(){ return [tt[0]+": "+n+".",tt[1]+"："+n+"。"]; }});
+    tell(Q.done?["Next one!","下一个！"]:ex?["Put the parts together.","把几部分合起来。"]:["Count the hundreds, tens and ones.","数一数百、十、一。"]);
+  }
+
+  // ---------- compare: > = < ----------
+  function newCompare(){
+    var L=Q.L, a=numFor(L), b, r=Math.random();
+    if(L>=3&&r<.12) b=a; else if(r<.45) { do{ b=numFor(L); }while(Math.floor(b/100)===Math.floor(a/100)); }
+    else if(r<.8||L<3){ do{ b=Math.floor(a/100)*100+rint(0,9)*10+rint(0,9); }while(Math.floor(b/10)%10===Math.floor(a/10)%10||b<100); }
+    else { do{ b=Math.floor(a/10)*10+rint(0,9); }while(b===a); }
+    if(Math.random()<.5){ var x=a; a=b; b=x; }
+    var ans=a>b?0:a===b?1:2, sym=["&gt;","=","&lt;"][ans], da=hto(a), db=hto(b);
+    Q.scene=function(){ var hw=(W-40)/2, s='';
+      s+='<div class="big sm" style="left:'+(16+hw/2)+'px;top:'+(G.top-4)+'px">'+a+'</div><div class="big sm" style="left:'+(24+hw*1.5)+'px;top:'+(G.top-4)+'px">'+b+'</div>';
+      s+=blocks(da[0],da[1],da[2],{x:12,y:G.top+44,w:hw,h:H-G.top-80})+blocks(db[0],db[1],db[2],{x:28+hw,y:G.top+44,w:hw,h:H-G.top-80}," p");
+      return s; };
+    function why(){ var k=da[0]!==db[0]?0:da[1]!==db[1]?1:2, nm=[["hundreds","百位"],["tens","十位"],["ones","一位"]];
+      var pre=k===0?["Look at the hundreds first: ","先比百位："]:k===1?["The hundreds are the same, so look at the tens: ","百位一样，再比十位："]:["The hundreds and tens are the same, so look at the ones: ","百位和十位都一样，再比一位："];
+      if(a===b) return ["Every place is the same, so "+a+" = "+b+".","每一位都一样，所以 "+a+" = "+b+"。"];
+      var s1=hto(a)[k], s2=hto(b)[k], rel=s1>s2?">":"<";
+      return [pre[0]+s1+" "+rel+" "+s2+", so "+a+" "+rel+" "+b+".",pre[1]+s1+" "+rel+" "+s2+"，所以 "+a+" "+rel+" "+b+"。"]; }
+    ask({type:"pick",ans:ans,opts:["&gt;","=","&lt;"],eq:a+" "+sym+" "+b,next:newCompare,win:["You can compare big numbers!","大数比较难不倒你！"],
+      pr:['<b>'+a+'</b> ◯ <b>'+b+'</b> &nbsp;Which sign goes in the circle?','<b>'+a+'</b> ◯ <b>'+b+'</b> &nbsp;圆圈里填哪个符号？'],
+      spk:['Which sign goes between '+a+' and '+b+'?',a+' 和 '+b+' 中间填哪个符号？'],why:why});
+    tell(Q.done?["Next pair!","下一组！"]:["Which number is bigger?","哪个数大？"]);
+  }
+
+  // ---------- skip: the missing house number ----------
+  function newSkip(){
+    var L=Q.L, mental=L>=3&&Math.random()<.35;
+    if(mental){ var n=numFor(L), ops=[[10,1],[10,-1],[100,1],[100,-1]], op=pick(ops); while(n+op[0]*op[1]>999||n+op[0]*op[1]<1) n=numFor(L);
+      var ans=n+op[0]*op[1], d=hto(n), what=op[1]>0?[op[0]+" more than",op[0]+" 多"]:[op[0]+" less than",op[0]+" 少"], pl=op[0]===10?["tens","十位"]:["hundreds","百位"];
+      Q.scene=function(){ return blocks(d[0],d[1],d[2],{x:16,y:G.top+10,w:W-32,h:H-G.top-50}); };
+      ask({type:"pad",ans:ans,eq:n+(op[1]>0?" + ":" − ")+op[0]+" = "+ans,next:newSkip,win:["Super counting!","数得真棒！"],
+        pr:['What is '+what[0]+' <b>'+n+'</b>? <span class="av" id="av"></span>','比 <b>'+n+'</b> '+what[1]+'的数是几？<span class="av" id="av"></span>'],
+        spk:['What is '+what[0]+' '+n+'?','比 '+n+' '+what[1]+'的数是几？'],
+        why:function(){ return ["Only the "+pl[0]+" change: "+n+(op[1]>0?" + ":" − ")+op[0]+" = "+ans+".","只有"+pl[1]+"变："+n+(op[1]>0?" + ":" − ")+op[0]+" = "+ans+"。"]; }});
+      return tell(Q.done?["Next one!","下一个！"]:["Think: which place changes?","想一想：哪一位会变？"]); }
+    var step=pick(L>=3?[5,10,100,10]:[10,100]), back=L>=4&&Math.random()<.4, cnt=5, start, seq=[];
+    do{ start=step===100?rint(1,4)*100+rint(0,9)*10+rint(0,9):step===10?rint(10,90)*10+rint(0,9):rint(20,180)*5; seq=[]; for(var i=0;i<cnt;i++) seq.push(start+(back?-1:1)*step*i); }while(seq.some(function(v){ return v<0||v>999; }));
+    var hole=rint(1,cnt-1); Q.seq=seq; Q.hole=hole;
+    Q.scene=function(){ var gw=(W-24)/cnt, s='', hw=Math.min(gw*.84,96), y=G.top+(H-G.top)*.32;
+      for(var j=0;j<cnt;j++){ var cx=12+gw*(j+.5); s+='<div class="house" style="left:'+cx+'px;top:'+y+'px"><div class="rf" style="border-left-width:'+(hw/2+6)+'px;border-right-width:'+(hw/2+6)+'px;border-bottom-width:'+(hw*.45)+'px"></div><div class="wl" style="width:'+hw+'px;height:'+(hw*.8)+'px">'+(j===hole?'<span class="av" id="av">'+(Q.val||"")+'</span>':seq[j])+'</div></div>'; }
+      return s; };
+    ask({type:"pad",ans:seq[hole],eq:seq.join(", "),next:newSkip,win:["Super counting!","数得真棒！"],
+      pr:['What is the missing house number? '+(back?T("(counting back)","（往回数）"):""),'缺的门牌号是几？'+(back?"（往回数）":"")],
+      spk:['What is the missing house number?','缺的门牌号是几？'],
+      why:function(){ return [(back?"Each house is "+step+" less: ":"Each house is "+step+" more: ")+seq.join(", ")+".",(back?"每一家少 "+step+"：":"每一家多 "+step+"：")+seq.join("、")+"。"]; }});
+    tell(Q.done?["Next street!","下一条街！"]:["Look how the numbers change.","看看门牌号怎么变。"]);
+  }
+
+  // ---------- add: add and take away within 1000 ----------
+  function addProb(L){ var sub=L>=4&&Math.random()<.45, a, b, ok, n=0;
+    do{ n++; if(!sub){ a=rint(1,6)*100+rint(0,9)*10+rint(0,9); b=rint(1,3)*100+rint(0,9)*10+rint(0,9); var c1=a%10+b%10>9, c2=Math.floor(a/10)%10+Math.floor(b/10)%10+(c1?1:0)>9; ok=a+b<=999&&(L>=4||(!c1&&!c2))&&(L<4||c1||c2||n>30); }
+      else { a=rint(3,9)*100+rint(0,9)*10+rint(0,9); b=rint(1,Math.floor(a/100)-1)*100+rint(0,9)*10+rint(0,9); var br=a%10<b%10||Math.floor(a/10)%10<Math.floor(b/10)%10; ok=b<a&&(L>=5||!br); } }while(!ok);
+    return {a:a,b:b,op:sub?"−":"+",ans:sub?a-b:a+b}; }
+  function addWhy(p){ var A=hto(p.a), B=hto(p.b);
+    if(p.op==="+"){ var o=A[2]+B[2], c1=o>9?1:0, t=A[1]+B[1]+c1, c2=t>9?1:0, h=A[0]+B[0]+c2, en=[], cn=[];
+      en.push("Ones: "+A[2]+" + "+B[2]+" = "+o+(c1?" (that is 1 ten and "+(o-10)+" ones)":"")); cn.push("一位："+A[2]+" + "+B[2]+" = "+o+(c1?"（满十进一，剩 "+(o-10)+"）":""));
+      en.push("tens: "+A[1]+" + "+B[1]+(c1?" + 1":"")+" = "+t+(c2?" (1 hundred and "+(t-10)+" tens)":"")); cn.push("十位："+A[1]+" + "+B[1]+(c1?" + 1":"")+" = "+t+(c2?"（满十进一，剩 "+(t-10)+"）":""));
+      en.push("hundreds: "+A[0]+" + "+B[0]+(c2?" + 1":"")+" = "+h); cn.push("百位："+A[0]+" + "+B[0]+(c2?" + 1":"")+" = "+h);
+      return [en.join(", ")+". So "+p.ans+".",cn.join("；")+"。所以是 "+p.ans+"。"]; }
+    var a2=A[2], a1=A[1], a0=A[0], e2=[], c2=[];
+    if(a2<B[2]){ a2+=10; a1--; e2.push("Ones: "+A[2]+" − "+B[2]+" won't work, so break a ten: "+a2+" − "+B[2]+" = "+(a2-B[2])); c2.push("一位："+A[2]+" 不够减 "+B[2]+"，拆一个十："+a2+" − "+B[2]+" = "+(a2-B[2])); }
+    else { e2.push("Ones: "+a2+" − "+B[2]+" = "+(a2-B[2])); c2.push("一位："+a2+" − "+B[2]+" = "+(a2-B[2])); }
+    if(a1<B[1]){ a1+=10; a0--; e2.push("tens: break a hundred: "+a1+" − "+B[1]+" = "+(a1-B[1])); c2.push("十位：拆一个百："+a1+" − "+B[1]+" = "+(a1-B[1])); }
+    else { e2.push("tens: "+a1+" − "+B[1]+" = "+(a1-B[1])); c2.push("十位："+a1+" − "+B[1]+" = "+(a1-B[1])); }
+    e2.push("hundreds: "+a0+" − "+B[0]+" = "+(a0-B[0])); c2.push("百位："+a0+" − "+B[0]+" = "+(a0-B[0]));
+    return [e2.join(", ")+". So "+p.ans+".",c2.join("；")+"。所以是 "+p.ans+"。"]; }
+  function newAdd(){
+    var p=addProb(Q.L); while(Q.lastN===p.a) p=addProb(Q.L); Q.lastN=p.a; var A=hto(p.a), B=hto(p.b), e=p.a+" "+p.op+" "+p.b;
+    Q.scene=function(){ var s='';
+      if(p.op==="+"){ var hh=(H-G.top-36)/2; s+=blocks(A[0],A[1],A[2],{x:16,y:G.top+4,w:W-32,h:hh-10})+blocks(B[0],B[1],B[2],{x:16,y:G.top+4+hh,w:W-32,h:hh-10}," p"); }
+      else s+=blocks(A[0],A[1],A[2],{x:16,y:G.top+10,w:W-32,h:H-G.top-50});
+      return s; };
+    ask({type:"pad",ans:p.ans,eq:e+" = "+p.ans,next:newAdd,win:p.op==="+"?["Great adding!","加法真棒！"]:["Great taking away!","减法真棒！"],
+      pr:['<b>'+e+' =</b> <span class="av" id="av"></span>','<b>'+e+' =</b> <span class="av" id="av"></span>'],spk:[sp(e,0)+'?',sp(e,1)+'等于几？'],
+      why:function(){ return addWhy(p); }});
+    tell(Q.done?["Next one!","下一题！"]:["Ones, tens, then hundreds.","先算一位，再算十位，最后百位。"]);
+  }
+
+  // ---------- the number pad ----------
+  function pad(){ var h=""; for(var d=1;d<=9;d++) h+='<button type="button" class="pd" data-d="'+d+'">'+d+'</button>'; h+='<button type="button" class="pd" data-d="0">0</button><button type="button" class="pd" data-d="x">⌫</button><button type="button" class="pd main" data-d="ok">✓</button>'; K.btns(h,6); Q.val=""; }
+  function setVal(v){ Q.val=v; var e=$("av"); if(e){ e.textContent=v||""; e.className="av"; } }
+  function key(d){
+    if(busyQ()||!Q.typing) return;
+    if(d==="ok"){ if(Q.val!=="") Q.typing(+Q.val); return; }
+    K.tone([600],.04); if(d==="x") setVal(Q.val.slice(0,-1)); else if(Q.val.length<4) setVal(Q.val==="0"?d:Q.val+d);
+  }
+  function padBad(){ var e=$("av"); if(e){ e.classList.remove("no"); void e.offsetWidth; e.classList.add("no"); } Q.val=""; K.later(function(){ var e2=$("av"); if(e2&&Q.val===""){ e2.textContent=""; e2.className="av"; } },500); }
+  function padOk(v){ var e=$("av"); if(e){ e.textContent=v; e.style.background="#bff0cf"; e.style.color="#1f7a3f"; e.style.borderColor="#2f9e5b"; } }
+  $("btns").addEventListener("click",function(e){ var b=e.target.closest?e.target.closest("button"):null; if(!b||!Q) return;
+    if(b.hasAttribute("data-d")) return key(b.getAttribute("data-d"));
+    if(b.hasAttribute("data-b")) return addB(b.getAttribute("data-b"));
+    if(b.hasAttribute("data-o")&&Q.choose&&!busyQ()) return Q.choose(+b.getAttribute("data-o"),b);
+  });
+  document.addEventListener("keydown",function(e){ if(!Q||$("over")||K.busy) return;
+    if(Q.typing){ if(/^[0-9]$/.test(e.key)) key(e.key); if(e.key==="Backspace"){ key("x"); e.preventDefault(); } if(e.key==="Enter"){ key("ok"); e.preventDefault(); } return; }
+    if(Q.choose&&/^[1-3]$/.test(e.key)){ var b=document.querySelector('#btns [data-o="'+(+e.key-1)+'"]'); if(b&&!b.disabled) Q.choose(+e.key-1,b); return; }
+    if(Q.k==="build"){ var m={"h":"100","t":"10","o":"1","Backspace":"x","Enter":"ok"}[e.key]; if(m){ addB(m); e.preventDefault(); } }
+  });
+
+  // ---------- the round is won ----------
+  function good(pr){
+    Q.over=true; K.hideAll(); var eq=Q.eq||"✓";
+    task(['<span class="eqbig">'+eq+'</span><span class="cn">'+pr[0]+'</span>','<span class="eqbig">'+eq+'</span><span class="cn">'+pr[1]+'</span>']);
+    if(!Q.tries&&S.weak[Q.k]) S.weak[Q.k]--;
+    var extra=Q.gold?(Q.tries?1:3):0;
+    K.done(true,Q.tries);
+    if(extra){ S.coins+=extra; K.D.coins+=extra; K.save(); K.hud(); K.later(function(){ K.float("⭐ +"+extra+" 🪙"); },500); }
+    var c=$("vilb"); if(c){ var b=document.createElement("div"); b.className="brick"; b.textContent="🧱"; b.style.left=(W/2)+"px"; b.style.top=(H/2)+"px"; $("stage").appendChild(b);
+      K.later(function(){ b.style.left=(W-56)+"px"; b.style.top="22px"; b.style.transform="scale(.5)"; },60);
+      K.later(function(){ b.remove(); drawBadge(true); K.tone([392,523,659],.06); },900); }
+  }
+  var mo=new MutationObserver(function(){ var o=$("over"); if(!o||o.querySelector(".endbadge")) return; var h2=o.querySelector("h2"); if(!h2) return;
+    h2.insertAdjacentHTML("afterend",'<div class="endbadge" style="background:#fff4e6;border-radius:18px;padding:6px">'+vilSvg(progress())+'</div>'); });
+  mo.observe($("wrap"),{childList:true});
+  window.__city={q:function(){ return Q; },K:K,g:function(){ return G; },addProb:addProb,addWhy:addWhy,numFor:numFor};
+  K.start(); drawBadge(false);
+})();
+</script>
+</body></html>
