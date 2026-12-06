@@ -324,19 +324,20 @@
     var L=Q.L, n=Q.gold?5:4, goal, steps, sum, s, tries=0;
     do{ goal=pick([90,100]); steps=raceSteps(L,n); sum=steps.reduce(function(x,y){ return x+y; },0); s=goal-sum; tries++;
       var ok=s>=1&&s<=45, pp=s; steps.forEach(function(d){ pp+=d; if(pp<1||pp>goal) ok=false; }); }while(!ok&&tries<200);
-    var r={goal:goal,steps:steps,start:s,pos:s,i:0,rival:Math.max(0,s-rint(2,6))}; r.rv0=r.rival; r.path=[]; r.rpath=[]; Q.r=r; Q.n=n; Q.anim=false; Q.typing=null;
+    var r={goal:goal,steps:steps,start:s,pos:s,i:0,rival:Math.max(0,s-rint(2,6))}; r.rv0=r.rival; r.path=[]; r.rpath=[]; r.to=s+steps[0]; Q.r=r; Q.n=n; Q.anim=false; Q.typing=null;
     draw(); askRace();
     tell(["Race to "+goal+"! Pick the right jump each time.","比赛跑到 "+goal+"！每次选对跳跃卡。"]);
   }
   function askRace(){
-    var r=Q.r, d=r.steps[r.i], to=r.pos+d, opts=[d], cand=d>0?[d+10,d-10,d+1,d-1,d>10&&d%10?(d%10)*10+Math.floor(d/10):d+20,d+2]:[d-10,d+10,d-1,d+1];
+    // each leg ends on r.to; the child may get there with one card or several (40 → 60: +20, or +10 and +10)
+    var r=Q.r, to=r.to, d=to-r.pos, opts=[d], cand=d>0?[d+10,d-10,d+1,d-1,d>10&&d%10?(d%10)*10+Math.floor(d/10):d+20,d+2]:[d-10,d+10,d-1,d+1];
     K.shuffle(cand).forEach(function(c){ if(opts.length<3&&c!==0&&opts.indexOf(c)<0&&(c>0)===(d>0)) opts.push(c); });
     while(opts.length<3){ var c2=d+(opts.length*20); if(opts.indexOf(c2)<0&&c2!==0) opts.push(c2); }
-    r.opts=K.shuffle(opts); r.to=to; Q.choose=chooseRace;
+    r.opts=K.shuffle(opts); Q.choose=chooseRace;
     K.btns(r.opts.map(function(v,i){ return '<button type="button" class="card" data-o="'+i+'">'+(v>0?"+":"−")+Math.abs(v)+'</button>'; }).join(""),3);
     draw();
-    if(d<0) task(['Oops, a slippery rock! Slide back from <b>'+r.pos+'</b> to <b>'+to+'</b>. Which card?','哎呀，石头太滑！从 <b>'+r.pos+'</b> 滑回到 <b>'+to+'</b>。选哪张卡？']);
-    else task(['Jump from <b>'+r.pos+'</b> to <b>'+to+'</b> in one jump. Which card?','从 <b>'+r.pos+'</b> 一下跳到 <b>'+to+'</b>。选哪张卡？']);
+    if(d<0) task(['Oops, a slippery rock! Slide back from <b>'+r.pos+'</b> to <b>'+to+'</b>. Pick a card!','哎呀，石头太滑！从 <b>'+r.pos+'</b> 滑回到 <b>'+to+'</b>。选跳跃卡！']);
+    else task(['Jump from <b>'+r.pos+'</b> to <b>'+to+'</b>. Pick a card!','从 <b>'+r.pos+'</b> 跳到 <b>'+to+'</b>。选跳跃卡！']);
   }
   function raceGeo(){ var y2=lineY(), y1=Math.round(G.top+(H-G.top)*.36); return {y1:y1,y2:y2}; }
   function drawRace(){
@@ -355,10 +356,12 @@
   function raceHop(who,from,to){ var r=Q.r, g=raceGeo(), sv=$("arcs"); if(from===to||who==="rival") return; r.path.push([from,to]); if(sv) sv.insertAdjacentHTML("beforeend",arcPath(from,to,g.y2)); }
   function moveFrog(id,v,y){ var f=$(id); if(!f) return; f.classList.remove("jump"); void f.offsetWidth; f.classList.add("jump"); f.style.left=X(v)+"px"; if(id==="frog") markHere(v); }
   function chooseRace(i,btn){
-    if(busyQ()) return; var r=Q.r, v=r.opts[i], d=r.steps[r.i], g=raceGeo();
-    if(v===d){ yay(); boing(d); raceHop("frog",r.pos,r.to); r.pos=r.to; r.i++; moveFrog("frog",r.pos,g.y2);
-      var rf=r.rival; r.rival=Math.min(r.goal-4,r.rival+rint(6,10)); K.later(function(){ raceHop("rival",rf,r.rival); moveFrog("rival",r.rival,g.y1); },350);
-      Q.anim=true; Q.choose=null;
+    if(busyQ()) return; var r=Q.r, v=r.opts[i], d=r.to-r.pos, g=raceGeo();
+    // any card that does not go past r.to is a good hop; the leg is done when the frog is on r.to
+    if((v>0)===(d>0)&&Math.abs(v)<=Math.abs(d)){ var from=r.pos, end=from+v===r.to; yay(); boing(v); raceHop("frog",from,from+v); r.pos=from+v; moveFrog("frog",r.pos,g.y2);
+      if(end){ r.i++; if(r.i<r.steps.length) r.to=r.pos+r.steps[r.i]; }
+      var rf=r.rival; r.rival=Math.min(r.goal-4,r.rival+(end?rint(6,10):rint(2,4))); K.later(function(){ raceHop("rival",rf,r.rival); moveFrog("rival",r.rival,g.y1); },350);
+      Q.anim=true; Q.choose=null; if(!end) tell(["Keep hopping!","继续跳！"]);
       return K.later(function(){ Q.anim=false; if(r.i>=r.steps.length){ Q.eq=r.start+" → "+r.goal+" 🏁"; return good(["You won the race!","你赢了比赛！"]); } askRace(); },1000); }
     miss(); bad(); K.bad(btn);
     var rf2=r.rival; r.rival=Math.min(r.goal-1,r.rival+Math.ceil((r.goal-r.rv0)*.22)); raceHop("rival",rf2,r.rival); moveFrog("rival",r.rival,g.y1); boing(10);
