@@ -149,23 +149,30 @@
     c.innerHTML=houseSvg()+'<b>📦 '+T("Warehouse","我的仓库")+' · '+(S.crates||0)+'</b>'; if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
 
   // ---------- which game: a shuffled bag, hands-on and thinking games take turns ----------
-  var KINDS={1:["fill","compare","stack"],2:["fill","compare","stack","build"],3:["compare","stack","build","wrong","truck"],4:["stack","build","wrong","truck","tank","split"],5:["compare","build","wrong","truck","tank","split"]};
+  var KINDS={1:["fill","compare","stack","build"],2:["fill","compare","stack","build","truck"],3:["compare","stack","build","wrong","truck"],4:["stack","build","wrong","truck","tank","split"],5:["compare","build","wrong","truck","tank","split"]};
   var HANDS={fill:1,stack:1,build:1,truck:1}, GOLDK={stack:1,build:1,truck:1};
   function refill(ks){ var b=K.shuffle(ks.slice()), wk=ks.slice().sort(function(a,c){ return (S.weak[c]||0)-(S.weak[a]||0); })[0]; if((S.weak[wk]||0)>=2) b.push(wk); bag=bag.concat(b); }
-  function nextKind(L,gold){ var ks=KINDS[Math.min(5,L)]||KINDS[5];
+  function nextKind(L,gold,skip){ var ks=KINDS[Math.min(5,L)]||KINDS[5]; skip=skip||[];
     if(bagL!==L){ bagL=L; bag=[]; } if(!bag.length) refill(ks);
-    var cand=bag.filter(function(k){ return k!==last; }); if(!cand.length){ refill(ks); cand=bag.filter(function(k){ return k!==last; }); }
-    if(gold){ var g=cand.filter(function(k){ return GOLDK[k]; }); cand=g.length?g:ks.filter(function(k){ return GOLDK[k]&&k!==last; }); }
+    var ok=function(k){ return k!==last&&skip.indexOf(k)<0; }, cand=bag.filter(ok); if(!cand.length){ refill(ks); cand=bag.filter(ok); }
+    if(gold){ var g=cand.filter(function(k){ return GOLDK[k]; }); cand=g.length?g:ks.filter(function(k){ return GOLDK[k]&&ok(k); }); }
     else if(last){ var lh=!!HANDS[last], alt=cand.filter(function(k){ return !!HANDS[k]!==lh; }); if(alt.length) cand=alt; }
-    var k=cand[0], at=bag.indexOf(k); if(at>=0) bag.splice(at,1); return k; }
+    var k=cand[0], at=bag.indexOf(k); if(at>=0) bag.splice(at,1); last=k; return k; }
   function round(){
     var L=K.L, tut=K.D.tut&&K.D.n===1, gold=K.D.n===4&&!tut;
-    var g=tut?"fill":nextKind(L,gold); if(window.__cubeOnly) g=window.__cubeOnly;
-    curL=L; last=g; Q={k:g,tries:0,wrong:0,gold:gold,L:L,tut:tut,done:0,used:[]};
-    Q.n=(g==="build"?2:3)+(Q.gold?1:0);
-    drawBadge(false);
-    ({fill:newFill,compare:newCompare,stack:newStack,build:newBuild,wrong:newWrong,truck:newTruck,tank:newTank,split:newSplit})[g]();
+    var n=3+(gold?1:0), seq=[];
+    if(bagL!==L){ bagL=L; bag=[]; last=null; }
+    if(tut){ seq.push("fill"); last="fill"; }
+    while(seq.length<n){ var g=nextKind(L,gold&&!seq.length,seq);
+      seq.push(g); if(g==="build"&&L>=3&&seq.length<n) seq.push("build"); }
+    if(window.__cubeOnly) seq=seq.map(function(){ return window.__cubeOnly; });
+    curL=L; Q={k:seq[0],seq:seq,tries:0,wrong:0,gold:gold,L:L,tut:tut,done:0,used:[]};
+    Q.n=seq.length;
+    drawBadge(false); go();
   }
+  // the next question of the round: its own game; kn counts how many of that game came before in this round
+  function go(){ var k=Q.seq[Q.done]; Q.k=k; Q.kn=Q.seq.slice(0,Q.done).filter(function(x){ return x===k; }).length; Q.scene=null;
+    ({fill:newFill,compare:newCompare,stack:newStack,build:newBuild,wrong:newWrong,truck:newTruck,tank:newTank,split:newSplit})[k](); }
   function miss(){ Q.tries++; Q.wrong++; S.weak[Q.k]=(S.weak[Q.k]||0)+1; K.save(); }
   function busyQ(){ return !Q||Q.anim||Q.over||K.busy; }
   function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.top=Math.max(76,H*.14); var bw=W<700?118:K.fitted()?220:190;
@@ -185,7 +192,7 @@
   function check(ok,v,btn){ if(busyQ()) return; var o=Q.o;
     if(ok){ if(o.type==="pad") padOk(v); yay(); Q.typing=null; Q.choose=null; Q.done++; Q.eq=o.eq; Q.anim=true; Q.act=null; if(o.onRight) o.onRight(); draw();
       if(!o.keepTell) tell(pick([["Right!","对了！"],["Great!","真棒！"],["Yes!","没错！"]]));
-      return K.later(function(){ Q.anim=false; if(Q.done>=Q.n) return good(o.win||["Great packing!","装得真好！"]); o.next(); },o.wait||1300); }
+      return K.later(function(){ Q.anim=false; if(Q.done>=Q.n) return good(o.win||["Great packing!","装得真好！"]); go(); },o.wait||1300); }
     miss(); bad(); if(o.type==="pad") padBad(); else if(btn) K.bad(btn);
     var w=o.why(v); tell(w); if(o.onWrong){ o.onWrong(v); draw(); } if(Q.wrong>=3) return lost(w,o.eq);
   }
@@ -203,7 +210,7 @@
     draw();
     task(rows?['Fill the box with unit cubes, one row at a time.','一排一排地把小方块放进箱子，装满它。']:['Fill the box with unit cubes, one layer at a time.','一层一层地把小方块放进箱子，装满它。']);
     if(Q.tut&&!Q.done) tell(["Tap “Add a row” until the box is full. Then count the cubes!","点「放一排」，直到箱子装满。然后数一数有几个小方块！"]);
-    else tell(Q.done?["Another box!","再装一个箱子！"]:["Fill it up!","装满它！"]);
+    else tell(Q.kn?["Another box!","再装一个箱子！"]:["Fill it up!","装满它！"]);
   }
   function fillAdd(){ var f=Q.fl; if(!f||busyQ()||Q.k!=="fill"||f.n>=f.total) return; f.n++; f.fresh=true; pop(); draw();
     if(f.n<f.total) return;
@@ -238,7 +245,7 @@
       pr:['Which box holds more unit cubes?','哪个箱子装的小方块多？'],
       onRight:function(){ Q.cmp.shown=true; tell(why); }, keepTell:true, wait:2600, onWrong:function(){ Q.cmp.shown=true; },
       why:function(){ return why; }});
-    tell(Q.done?["Next pair!","下一对！"]:lab?["Use the edge lengths.","看棱长来算。"]:["Look at the layers.","看看每一层。"]);
+    tell(Q.kn?["Next pair!","下一对！"]:lab?["Use the edge lengths.","看棱长来算。"]:["Look at the layers.","看看每一层。"]);
   }
 
   // ---------- stack: tap stop when the box holds the number of cubes asked ----------
@@ -252,7 +259,7 @@
       st.fresh=false; return svg(backOf(F.P,l,w,cap)+cubes(list,F.P)+rimOf(F.P,l,w,cap)); };
     draw();
     task(['Tap <b>Stop</b> when the box holds <b>'+tgt+'</b> unit cubes!','箱子里有 <b>'+tgt+'</b> 个小方块时，点<b>「停」</b>！'],['Tap stop when the box holds '+tgt+' unit cubes!','箱子里有 '+tgt+' 个小方块时，点停！']);
-    tell(Q.done?["Here come more layers!","又来一批了！"]:["The layers are coming. Stop at the right one!","方块一层一层落下来，在对的时候停！"]);
+    tell(Q.kn?["Here come more layers!","又来一批了！"]:["The layers are coming. Stop at the right one!","方块一层一层落下来，在对的时候停！"]);
     K.later(stackGo,1400);
   }
   function stackSpeed(){ return [1500,1350,1200,1050,950][Math.min(5,Q.L)-1]; }
@@ -274,7 +281,7 @@
   var MAXD={l:8,w:6,h:6};
   function sameShape(a,b){ return a.slice().sort().join()===b.slice().sort().join(); }
   function newBuild(){
-    var L=Math.max(2,Q.L), again=L>=3&&Q.done%2===1&&Q.bd&&Q.bd.V, V=again?Q.bd.V:pick(BV[Math.min(5,L)]);
+    var L=Math.max(2,Q.L), again=L>=3&&Q.kn%2===1&&Q.seq[Q.done-1]==="build"&&Q.bd&&Q.bd.V, V=again?Q.bd.V:pick(BV[Math.min(5,L)]);
     if(!again){ var t=0; while(!fresh("v"+V)&&t++<30) V=pick(BV[Math.min(5,L)]); }
     var avoid=again?Q.bd.avoid:[];
     Q.bd={l:1,w:1,h:1,V:V,avoid:avoid,again:!!again}; Q.typing=null; Q.choose=null; Q.anim=false;
@@ -321,10 +328,14 @@
       pr:['Three workers found the volume. <b>Who got it wrong?</b>','三个小工人算了箱子的体积。<b>谁算错了？</b>'],
       onRight:function(){ Q.wr.shown=true; tell(why); }, keepTell:true, wait:3000, onWrong:function(){ Q.wr.shown=true; },
       why:function(){ return [WK[at][0]+" "+WK[at][1]+" got it wrong: "+why[0],WK[at][0]+" "+WK[at][2]+"算错了："+why[1]]; }});
-    tell(Q.done?["Another box to check!","再检查一个箱子！"]:["Check each worker's work.","检查每个工人算的。"]);
+    tell(Q.kn?["Another box to check!","再检查一个箱子！"]:["Check each worker's work.","检查每个工人算的。"]);
   }
 
   // ---------- truck: which box fills the space left exactly? ----------
+  function driveOff(){ K.later(function(){ var el=document.getElementById("truck"), t=Q.tr; if(!el||!t) return;
+      engine(); var k=Math.max(W,H)*1.3/Math.max(1,Math.hypot(t.dx,t.dy));
+      el.style.transition="transform 1.6s cubic-bezier(.5,0,.9,.6)"; void el.getBoundingClientRect(); el.style.transform="translate("+(t.dx*k).toFixed(0)+"px,"+(t.dy*k).toFixed(0)+"px)"; },700); }
+  function engine(){ if(!K.S||!K.S.sound) return; try{ var a=new Audio("sfx/truck.mp3?v=1"); a.volume=.7; var pr=a.play(); if(pr&&pr.catch) pr.catch(function(){}); }catch(e){} }
   function newTruck(){
     var L=Q.L, l, w, h, f, key; do{ l=rint(3,L<=3?5:6); w=rint(2,3); h=rint(2,L<=3?3:4); f=rint(1,h-1); key=l+"x"+w+"x"+h+"x"+f; }while(!fresh(key));
     var R=l*w*(h-f), opts=[], fits=dimsFor(R,6,4,5).filter(function(d){ return d[0]>1||d[1]>1; }), good=pick(fits.length?fits:[[l,w,h-f]]);
@@ -342,13 +353,14 @@
       var by=bx.y+bx.h*.62, bw=bx.w/3, belt='<div class="belt" style="left:'+bx.x+'px;width:'+bx.w+'px;top:'+(bx.y+bx.h-14)+'px"></div>', bs='';
       t.opts.forEach(function(o,i){ if(t.done&&i===t.ans) return; var ar={x:bx.x+bw*i+6,y:by,w:bw-12,h:bx.h*.38-24}, G2=fit(5,4,4,ar,34);
         bs+='<svg class="iso'+(t.come?" slide":"")+'" style="animation-delay:'+(i*.15)+'s" width="'+W+'" height="'+H+'">'+solid(G2.P,0,o[0],o[1],o[2],["#ffd23f","#ff9ec4","#c9a7ff"][i])+'</svg>'+tag(ar.x+ar.w/2,ar.y+ar.h-4,"ABC"[i]+" · "+o.join("×")); });
-      t.come=false; return svg(s)+(t.done?'':body)+belt+bs; };
+      var o0=P(0,0,0), o1=P(-1,0,0); t.dx=o1[0]-o0[0]; t.dy=o1[1]-o0[1];
+      t.come=false; return svg(s).replace('<svg','<svg id="truck"')+(t.done?'':body)+belt+bs; };
     Q.tr.come=true;
     ask({type:"pick",ans:ans,opts:opts.map(function(o,i){ return "ABC"[i]+" · "+o.join(" × "); }),eq:l+" × "+w+" × "+(h-f)+" = "+R,next:newTruck,win:["The truck is full. Off it goes!","货车装满了，出发！"],
       pr:['Which box fills the <b>empty space</b> in the truck exactly?','哪个箱子正好装满货车<b>剩下的空间</b>？'],
-      onRight:function(){ Q.tr.done=true; tell(["Space left: "+l+" × "+w+" × "+(h-f)+" = "+R+". Box "+"ABC"[ans]+": "+good.join(" × ")+" = "+R+".","剩下："+l+" × "+w+" × "+(h-f)+" = "+R+"。箱子 "+"ABC"[ans]+"："+good.join(" × ")+" = "+R+"。"]); }, keepTell:true, wait:2600,
+      onRight:function(){ Q.tr.done=true; driveOff(); tell(["Space left: "+l+" × "+w+" × "+(h-f)+" = "+R+". Box "+"ABC"[ans]+": "+good.join(" × ")+" = "+R+".","剩下："+l+" × "+w+" × "+(h-f)+" = "+R+"。箱子 "+"ABC"[ans]+"："+good.join(" × ")+" = "+R+"。"]); }, keepTell:true, wait:3200,
       why:function(i){ var o=opts[i], v=o[0]*o[1]*o[2]; return ["Space left: "+l+" × "+w+" × "+(h-f)+" = "+R+". Box "+"ABC"[i]+" is "+o.join(" × ")+" = "+v+(v>R?", too big.":", too small."),"剩下的空间："+l+" × "+w+" × "+(h-f)+" = "+R+"。箱子 "+"ABC"[i]+" 是 "+o.join(" × ")+" = "+v+"，"+(v>R?"太大了。":"太小了。")]; }});
-    tell(Q.done?["Another truck!","又来一辆货车！"]:["How much space is left?","还剩多少空间？"]);
+    tell(Q.kn?["Another truck!","又来一辆货车！"]:["How much space is left?","还剩多少空间？"]);
   }
 
   // ---------- tank: how high does the water reach? ----------
@@ -371,7 +383,7 @@
       spk:['Pour '+V+' cubic units of water into the tank. How high will it reach?','往鱼缸里倒 '+V+' 立方单位的水。水会有多高？'],
       onRight:function(){ Q.tk.up=true; },
       why:function(){ return ["One layer of water on the bottom is "+l+" × "+w+" = "+B+". "+V+" ÷ "+B+" = "+h+", so it is "+h+" high.","底面一层水是 "+l+" × "+w+" = "+B+"。"+V+" ÷ "+B+" = "+h+"，所以水高 "+h+"。"]; }});
-    tell(Q.done?["Next tank!","下一个鱼缸！"]:inv?["Bottom layer × height.","底面 × 高。"]:["How much water makes one layer?","一层水要多少？"]);
+    tell(Q.kn?["Next tank!","下一个鱼缸！"]:inv?["Bottom layer × height.","底面 × 高。"]:["How much water makes one layer?","一层水要多少？"]);
   }
 
   // ---------- split: an L-shaped warehouse is two boxes ----------
@@ -388,7 +400,7 @@
       return svg(s); };
     draw();
     task(['An L-shaped warehouse. Cut it into two boxes first!','一个 L 形的仓库。先把它切成两个长方体！']);
-    tell(Q.done?["Another warehouse!","又一个仓库！"]:["Two boxes are easier than one L.","两个长方体比一个 L 形好算。"]);
+    tell(Q.kn?["Another warehouse!","又一个仓库！"]:["Two boxes are easier than one L.","两个长方体比一个 L 形好算。"]);
   }
   function splitCut(){ if(!Q.sp||busyQ()||Q.k!=="split"||Q.sp.cut) return; Q.sp.cut=true; K.tone([700,500],.06); draw();
     Q.anim=true; K.later(function(){ Q.anim=false; askSplit(); },500); }
