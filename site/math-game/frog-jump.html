@@ -24,10 +24,12 @@
 .tl{position:absolute;z-index:3;transform:translateX(-50%);font:700 1rem Fredoka,sans-serif;color:#17332c;white-space:nowrap}
 .tl.st{background:#fff;border-radius:8px;padding:0 5px;box-shadow:0 2px 0 rgba(0,0,0,.15)}.tl.sm{font-size:.85rem}.wrap.fitted .tl.sm{font-size:1.05rem}
 .dotv{position:absolute;z-index:3;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#e8504a;box-shadow:0 0 0 3px #fff}
-.arcs{position:absolute;left:0;top:0;z-index:3;pointer-events:none;overflow:hidden}
+.arcs{position:absolute;left:0;top:0;z-index:6;pointer-events:none;overflow:hidden}
 .arcs text{font:700 13px Fredoka,sans-serif}
 .frog{position:absolute;z-index:5;line-height:0;transform:translateX(-50%);transition:left .3s ease-in-out}
 .frog svg{width:100%;height:auto;display:block;overflow:visible}
+.here{position:absolute;z-index:4;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#ffd84a;box-shadow:0 0 0 3px #2f9e5b,0 0 10px 4px rgba(255,216,74,.8);transition:left .3s ease-in-out}
+.tl.on{color:#fff;background:#2f9e5b;border-radius:9px;padding:0 5px;box-shadow:0 2px 0 rgba(0,0,0,.18)}
 .frog.jump svg{animation:fjump .3s ease-in-out}@keyframes fjump{50%{transform:translateY(-26px)}}
 .frog .mO{display:none}.frog.open .mO{display:inline}.frog.open .mC{display:none}
 .frog.rival svg{filter:hue-rotate(230deg) saturate(1.2)}
@@ -162,7 +164,7 @@
     for(var v=G.lo;v<=G.hi;v+=step){ var big=v%10===0, mid=v%5===0, ht=big?22:mid?15:10;
       if(!big&&!opts.ticksAll&&G.ux*step<3) continue;
       h+='<div class="tk" style="left:'+X(v)+'px;top:'+(y-ht/2)+'px;height:'+ht+'px"></div>';
-      if(opts.all){ h+='<div class="tl'+(G.ux<34?" sm":"")+(v===opts.start?" st":"")+'" style="left:'+X(v)+'px;top:'+(y+14)+'px">'+v+'</div>'; continue; }
+      if(opts.all){ h+='<div class="tl'+(G.ux<34?" sm":"")+(v===opts.at?" on":v===opts.start?" st":"")+'" data-v="'+v+'" style="left:'+X(v)+'px;top:'+(y+14)+'px">'+v+'</div>'; continue; }
       var lab=opts.labEvery?v%opts.labEvery===0:big;
       if(lab&&!opts.labEvery&&(opts.extra||[]).some(function(e){ return e!==v&&Math.abs(X(e)-X(v))<28; })) lab=false;
       if(lab) h+='<div class="tl" style="left:'+X(v)+'px;top:'+(y+15)+'px">'+v+'</div>'; }
@@ -171,8 +173,14 @@
   }
   function arcPath(a,b,y,rc){ var x1=X(a), x2=X(b), dx=Math.abs(x2-x1), hgt=Math.min(70,10+dx*.35), xm=(x1+x2)/2, fwd=b>a, col=rc||(fwd?"#2f9e5b":"#e07a2f"), d=b-a;
     var s='<path d="M'+x1+' '+(y-4)+' Q'+xm+' '+(y-4-hgt*2)+' '+x2+' '+(y-4)+'" fill="none" stroke="'+col+'" stroke-width="3" stroke-linecap="round"/>';
-    if(!rc&&(simple()||Math.abs(d)>=10||dx>=22)) s+='<text x="'+xm+'" y="'+(y-hgt-8)+'" text-anchor="middle" fill="'+col+'"'+(Math.abs(d)<10?' style="font-size:12px"':'')+'>'+(d>0?"+":"−")+Math.abs(d)+'</text>';
+    // a hop that runs off the edge of the window keeps its label inside, sitting on the visible part of the arc
+    var lx=Math.max(22,Math.min(W-22,xm)), t=dx?Math.abs(lx-x1)/dx:.5, ly=y-4-4*t*(1-t)*hgt-6;
+    if(lx!==xm&&(t<=0||t>=1)) lx=null;
+    if(lx!==null&&!rc&&(simple()||Math.abs(d)>=10||dx>=22)) s+='<text x="'+lx+'" y="'+ly+'" text-anchor="middle" fill="'+col+'"'+(Math.abs(d)<10?' style="font-size:12px"':'')+'>'+(d>0?"+":"−")+Math.abs(d)+'</text>';
     return s; }
+  // the spot on the line under the frog, so the child can see which number the frog is on
+  function hereHtml(v,y){ return '<div class="here" id="here" style="left:'+X(v)+'px;top:'+y+'px"></div>'; }
+  function markHere(v){ var e=$("here"); if(e) e.style.left=X(v)+"px"; var o=document.querySelector(".tl.on"); if(o) o.classList.remove("on"); var n=document.querySelector('.tl[data-v="'+v+'"]'); if(n) n.classList.add("on"); }
   function frogHtml(v,y,id,cls){ return '<div class="frog'+(cls||"")+'" id="'+id+'" style="left:'+X(v)+'px;top:'+(y-G.fw*.84-2)+'px;width:'+G.fw+'px">'+FROG+'</div>'; }
   function drawLine(){
     var y=lineY(), h='<div class="water" style="top:'+(y+58)+'px"></div>';
@@ -181,12 +189,12 @@
       h+='<div class="dotv" style="left:'+X(w.v)+'px;top:'+y+'px"></div><div class="fly" style="left:'+X(w.v)+'px;top:'+(y-34)+'px">'+FLY+'</div>';
       return h; }
     var p=Q.p;
-    if(simple()){ viewLine(p.lo,p.hi,Q.pos); h+=lineHtml(y,{all:true,start:p.a}); }
+    if(simple()){ viewLine(p.lo,p.hi,Q.pos); h+=lineHtml(y,{all:true,start:p.a,at:Q.pos}); }
     else { Q.wlo=null; setLine(p.lo,p.hi); h+=lineHtml(y,{extra:[p.a]}); }
     var arcs=''; for(var i=0;i<Q.path.length;i++) arcs+=arcPath(Q.path[i][0],Q.path[i][1],y);
     h+='<svg class="arcs" id="arcs" width="'+W+'" height="'+H+'">'+arcs+'</svg>';
     if(Q.k==="gap"||Q.caught) h+='<div class="fly" id="fly" style="left:'+X(p.fly)+'px;top:'+(y-G.fw*1.2-30)+'px">'+FLY+'</div>';
-    h+=frogHtml(Q.pos,y,"frog","");
+    h+=hereHtml(Q.pos,y)+frogHtml(Q.pos,y,"frog","");
     return h;
   }
 
@@ -204,7 +212,7 @@
     if(to<p.lo||to>p.hi){ var f=$("frog"); if(f){ f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); } K.tone([180],.08,"square"); return; }
     var from=Q.pos; Q.pos=to; Q.hops++; Q.path.push([from,to]); boing(d); Q.anim=true;
     var y=lineY(), f2=$("frog"), sv=$("arcs");
-    if(f2){ f2.classList.remove("jump"); void f2.offsetWidth; f2.classList.add("jump"); f2.style.left=X(to)+"px"; }
+    if(f2){ f2.classList.remove("jump"); void f2.offsetWidth; f2.classList.add("jump"); f2.style.left=X(to)+"px"; } markHere(to);
     if(sv) sv.insertAdjacentHTML("beforeend",arcPath(from,to,y));
     K.later(function(){ Q.anim=false; if(!inView(Q.pos)) draw(); if(Q.k==="gap"&&Q.pos===Q.p.fly) arrived(); else if(Q.tut) tutTell(); },300);
   }
@@ -328,11 +336,11 @@
     var arcs=''; r.path.forEach(function(a){ arcs+=arcPath(a[0],a[1],g.y2); });
     h+='<svg class="arcs" id="arcs" width="'+W+'" height="'+H+'">'+arcs+'</svg>';
     h+=frogHtml(r.rival,g.y1,"rival"," rival");
-    h+=frogHtml(r.pos,g.y2,"frog","");
+    h+=hereHtml(r.pos,g.y2)+frogHtml(r.pos,g.y2,"frog","");
     return h;
   }
   function raceHop(who,from,to){ var r=Q.r, g=raceGeo(), sv=$("arcs"); if(from===to||who==="rival") return; r.path.push([from,to]); if(sv) sv.insertAdjacentHTML("beforeend",arcPath(from,to,g.y2)); }
-  function moveFrog(id,v,y){ var f=$(id); if(!f) return; f.classList.remove("jump"); void f.offsetWidth; f.classList.add("jump"); f.style.left=X(v)+"px"; }
+  function moveFrog(id,v,y){ var f=$(id); if(!f) return; f.classList.remove("jump"); void f.offsetWidth; f.classList.add("jump"); f.style.left=X(v)+"px"; if(id==="frog") markHere(v); }
   function chooseRace(i,btn){
     if(busyQ()) return; var r=Q.r, v=r.opts[i], d=r.steps[r.i], g=raceGeo();
     if(v===d){ yay(); boing(d); raceHop("frog",r.pos,r.to); r.pos=r.to; r.i++; moveFrog("frog",r.pos,g.y2);
