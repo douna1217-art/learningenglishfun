@@ -295,7 +295,7 @@
       else h+='<div class="sign" style="left:'+sx+'px;top:'+sy+'px">'+tr[0][0]+' '+T("needs ","要 ")+D(fu.b)+' L</div>';
       if(fu.done&&fu.got!==fu.ans) h+=tag(px,py+68,fu.got>fu.ans?T("Too much!","加多了！"):T("Not enough!","不够！"),"no");
       return svg(s)+h; };
-    K.btns('<button type="button" class="bb" data-b="p1">+1</button><button type="button" class="bb" data-b="p01">+0.1</button>'+(fu.p>1?'<button type="button" class="bb" data-b="p001">+0.01</button>':'')+'<button type="button" class="bb x" data-b="pundo">↩</button><button type="button" class="bb go" data-b="pgo">⛽ '+T("Done","加好了")+'</button>',fu.p>1?5:4);
+    K.btns('<button type="button" class="bb" data-b="p1">+1</button><button type="button" class="bb" data-b="p01">+0.1</button>'+(fu.p>1?'<button type="button" class="bb" data-b="p001">+0.01</button>':'')+'<button type="button" class="bb x" data-b="pundo">↩</button><button type="button" class="bb go" data-b="pgo">⛽ '+T("Done","好了")+'</button>',fu.p>1?5:4);
     Q.act={t:"pump",ans:ans,got:0}; Q.anim=false; draw();
     if(kind==="two") task(['Fill up for both trips: '+tr[0][0]+' <b>'+D(a)+' L</b> and '+tr[1][0]+' <b>'+D(b)+' L</b>. Pump exactly that much!','两趟路都要加油：'+tr[0][0]+' <b>'+D(a)+' L</b> 和 '+tr[1][0]+' <b>'+D(b)+' L</b>。正好加这么多！']);
     else task(['The tank has <b>'+D(a)+' L</b>. The trip to '+tr[0][0]+' needs <b>'+D(b)+' L</b>. Pump just the rest!','油箱里已有 <b>'+D(a)+' L</b>，去'+tr[0][0]+'要 <b>'+D(b)+' L</b>。只加还差的部分！']);
@@ -376,7 +376,7 @@
     else K.btns(gr.opts.map(function(v,i){ return '<button type="button" class="bb card" data-o="'+i+'">'+D(v)+'</button>'; }).join(""),3); }
   function gardenCell(x,y){ var gr=Q.gr; if(!gr||busyQ()||Q.k!=="garden"||gr.ph) return; gr.c=x+1; gr.r=y+1; K.tone([500],.04); draw(); }
   function gardenPlant(){ var gr=Q.gr; if(!gr||busyQ()||Q.k!=="garden"||gr.ph) return; if(!gr.c){ K.tone([180],.08); return; }
-    if(gr.c!==gr.a||gr.r!==gr.b) return fail(["This bed is "+V(gr.c*100,1)+" wide and "+V(gr.r*100,1)+" tall. "+V(gr.a*100,1)+" is "+gr.a+" columns of 0.1; "+V(gr.b*100,1)+" is "+gr.b+" rows of 0.1.","这块是宽 "+V(gr.c*100,1)+"、高 "+V(gr.r*100,1)+"。"+V(gr.a*100,1)+" 是 "+gr.a+" 列 0.1，"+V(gr.b*100,1)+" 是 "+gr.b+" 行 0.1。"]);
+    if(gr.c!==gr.a||gr.r!==gr.b) return fail(["This bed is "+D(gr.c*100)+" wide and "+D(gr.r*100)+" tall. "+V(gr.a*100,1)+" is "+gr.a+" columns of 0.1; "+V(gr.b*100,1)+" is "+gr.b+" rows of 0.1.","这块是宽 "+D(gr.c*100)+"、高 "+D(gr.r*100)+"。"+V(gr.a*100,1)+" 是 "+gr.a+" 列 0.1，"+V(gr.b*100,1)+" 是 "+gr.b+" 行 0.1。"]);
     gr.ph=1; pop(); Q.act={t:"pick",ans:gr.ans}; gardenButtons(); draw();
     task(['How much of the big square has flowers? <b>'+V(gr.a*100,1)+' × '+V(gr.b*100,1)+' = ?</b>','花占了多少个大正方形？<b>'+V(gr.a*100,1)+' × '+V(gr.b*100,1)+' = ?</b>']);
     tell(["Planted! Now, how much is that?","种好啦！一共是多少？"]); }
