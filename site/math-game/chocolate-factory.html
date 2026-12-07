@@ -188,7 +188,7 @@
   }
   // the next question of the round, in its own game
   function go(){ var k=Q.seq[Q.done]; Q.k=k; Q.kn=Q.seq.slice(0,Q.done).filter(function(x){ return x===k; }).length; Q.scene=null; Q.act=null;
-    var D=K.D; D.seen=D.seen||{}; Q.tier=tierOf(D.n||1); if(isNew(k,Math.min(5,Q.L))&&(D.seen[k]||0)<2) Q.tier=0; D.seen[k]=(D.seen[k]||0)+1;
+    var D=K.D; D.seen=D.seen||{}; Q.tier=tierOf(D.n||1); if(isNew(k,Math.min(5,Q.L))&&(D.seen[k]||0)<2) Q.tier=0; D.seen[k]=(D.seen[k]||0)+1; if(window.__chocTier!==undefined) Q.tier=window.__chocTier;
     ({match:newMatch,share:newShare,tray:newTray,belt:newBelt,line:newLine,cut:newCut,wrong:newWrong,wrap:newWrap})[k](); }
   function miss(){ Q.tries++; Q.wrong++; S.weak[Q.k]=(S.weak[Q.k]||0)+1; K.save(); }
   function busyQ(){ return !Q||Q.anim||Q.over||K.busy; }
@@ -486,24 +486,32 @@
     if(p) parts.push(red(p*h,q),red(p*r,q*s));
     tot=parts.reduce(function(x,y){ return add(x,y); },[0,1]);
     // where the scissors are: every whole metre, and one spot a fraction in (in 1/s or 1/q steps from the top or the left)
-    var ys=[], xs=[], k; for(k=1;k<=h;k++) ys.push(k*s); ys.push(h>1?s+1:1); for(k=1;k<=a;k++) xs.push(k*q); xs.push(a>1?q+1:1);
+    var ys=[], xs=[], k; for(k=1;k<=h;k++) ys.push(k*s); ys.push(h>1?s+Math.floor(s/2):Math.floor(s/2)); for(k=1;k<=a;k++) xs.push(k*q); xs.push(a>1?q+Math.floor(q/2):Math.floor(q/2));
     var wp={a:a,p:p,q:q,h:h,r:r,s:s,cut:false,done:false,parts:parts,ys:ys.sort(function(x,y){ return x-y; }),xs:xs.sort(function(x,y){ return x-y; }),cy:false,cx:false}; Q.wp=wp;
     Q.scene=function(){ var bx=area(), u=Math.min((bx.w-120)/(Wd[0]/Wd[1]),(bx.h-90)/(Hd[0]/Hd[1]),110), w=u*Wd[0]/Wd[1], hh=u*Hd[0]/Hd[1], x0=bx.x+(bx.w-w)/2+12, y0=bx.y+(bx.h-hh)/2-14, sv2='', o='';
       var aw=u*a, ah=u*h, pw=w-aw, ph=hh-ah, fills=["#ff9ec4","#6fc3ff","#7ed67e","#ffd23f"];
+      var lefts=[], ups=[];
       if(!wp.cut){ sv2+=rect(x0,y0,w,hh,"#ffd9ea","#b0356b",3,4);
         if(wp.cy) sv2+=ln(x0,y0+ah,x0+w,y0+ah,"#5a2e14",3); if(wp.cx) sv2+=ln(x0+aw,y0,x0+aw,y0+hh,"#5a2e14",3);
         // the scissors: where the child may cut (whole metres, and a spot that is not)
-        if(!wp.cy) wp.ys.forEach(function(k){ var yy=y0+u*k/s; sv2+=ln(x0+w,yy,x0+w+10,yy,"#b0356b",3); o+='<div class="sc" data-cut="y:'+k+'" style="left:'+(x0+w+26)+'px;top:'+yy+'px">✂️</div>'; });
-        if(p&&!wp.cx) wp.xs.forEach(function(k){ var xx=x0+u*k/q; sv2+=ln(xx,y0+hh,xx,y0+hh+10,"#b0356b",3); o+='<div class="sc" data-cut="x:'+k+'" style="left:'+xx+'px;top:'+(y0+hh+26)+'px">✂️</div>'; }); }
+        // scissors that would sit too close together take turns on the two sides of the paper
+        var tight=function(ks,step){ for(var i=1;i<ks.length;i++) if((ks[i]-ks[i-1])*step<50) return true; return false; };
+        if(!wp.cy){ var ty=tight(wp.ys,u/s); wp.ys.forEach(function(k,i){ var yy=y0+u*k/s, lf=ty&&i%2; if(lf) lefts.push(yy); sv2+=lf?ln(x0-10,yy,x0,yy,"#b0356b",3):ln(x0+w,yy,x0+w+10,yy,"#b0356b",3); o+='<div class="sc" data-cut="y:'+k+'" style="left:'+(lf?x0-26:x0+w+26)+'px;top:'+yy+'px">✂️</div>'; }); }
+        if(p&&!wp.cx){ var tx=tight(wp.xs,u/q); wp.xs.forEach(function(k,i){ var xx=x0+u*k/q, up=tx&&i%2; if(up) ups.push(xx); sv2+=up?ln(xx,y0-10,xx,y0,"#b0356b",3):ln(xx,y0+hh,xx,y0+hh+10,"#b0356b",3); o+='<div class="sc" data-cut="x:'+k+'" style="left:'+xx+'px;top:'+(up?y0-26:y0+hh+26)+'px">✂️</div>'; }); } }
       else { sv2+=rect(x0,y0,aw,ah,fills[0],"#5a2e14",2)+rect(x0,y0+ah,aw,ph,fills[1],"#5a2e14",2); if(p) sv2+=rect(x0+aw,y0,pw,ah,fills[2],"#5a2e14",2)+rect(x0+aw,y0+ah,pw,ph,fills[3],"#5a2e14",2);
         o+=tag(x0+aw/2,y0+ah/2-14,a+" × "+h+" = "+(a*h))+tag(x0+aw/2,y0+ah+ph/2-14,a+" × "+F(r,s)+" = "+MF(a*r,s));
         if(p){ o+=tag(x0+aw+pw/2,y0+ah/2-14,F(p,q)+" × "+h+" = "+MF(p*h,q))+tag(x0+aw+pw/2,y0+ah+ph+8,F(p,q)+" × "+F(r,s)+" = "+F(p*r,q*s)); } }
-      o+=tag(x0+w/2,y0-36,MF(Wd[0],Wd[1])+(zh()?" 米":" m"))+'<div class="tag" style="left:'+(x0-12)+'px;top:'+(y0+hh/2-14)+'px;transform:translate(-100%,0)">'+MF(Hd[0],Hd[1])+(zh()?" 米":" m")+'</div>';
+      // the size labels slide along the edge to stay clear of any scissors on that side
+      var clear=function(mid,lo,hi,list,gap){ for(var d=0;d<=hi-lo;d+=4){ var c=[mid-d,mid+d]; for(var j=0;j<2;j++) if(c[j]>=lo&&c[j]<=hi&&list.every(function(v){ return Math.abs(v-c[j])>=gap; })) return c[j]; } return null; };
+      var lx=clear(x0+w/2,x0-10,x0+w+10,ups,66), ly=clear(y0+hh/2,y0+18,y0+hh-18,lefts,48); if(lx===null) lx=x0+w/2;
+      // no room on the left edge: the height label goes to the top-left corner, outside the paper
+      var lt=ly===null?y0-36:ly-18;
+      o+=tag(lx,y0-36,MF(Wd[0],Wd[1])+(zh()?" 米":" m"))+'<div class="tag" style="left:'+(x0-12)+'px;top:'+lt+'px;transform:translate(-100%,0)">'+MF(Hd[0],Hd[1])+(zh()?" 米":" m")+'</div>';
       if(wp.done) o+=tag(bx.x+bx.w/2,bx.y+bx.h-30,MF(tot[0],tot[1])+(zh()?" 平方米":" square m"),"ok big");
       return svg(sv2)+o; };
     K.hideAll();
     var sels=['#scene [data-cut="y:'+(h*s)+'"]']; if(p) sels.push('#scene [data-cut="x:'+(a*q)+'"]');
-    Q.act={t:"wrapc",sels:sels,bad:'#scene [data-cut="y:'+(h>1?s+1:1)+'"]'}; Q.o={type:"wrapc"}; Q.typing=null; Q.choose=null; Q.anim=false;
+    Q.act={t:"wrapc",sels:sels,bad:'#scene [data-cut="y:'+(h>1?s+Math.floor(s/2):Math.floor(s/2))+'"]'}; Q.o={type:"wrapc"}; Q.typing=null; Q.choose=null; Q.anim=false;
     draw();
     task(['The wrapping paper is '+MF(Wd[0],Wd[1])+' m by '+MF(Hd[0],Hd[1])+' m. Tap a ✂️ to cut it into easy parts.','包装纸长 '+MF(Wd[0],Wd[1])+' 米，宽 '+MF(Hd[0],Hd[1])+' 米。点 ✂️ 选在哪里切，切成好算的几块。']);
     tell(Q.kn?["Another sheet!","再来一张！"]:["Whole parts and fraction parts.","整数部分和分数部分分开算。"]);
@@ -511,7 +519,7 @@
   // a pair of scissors tapped: the right cut leaves a whole number of metres and the fraction part on its own
   function wrapPick(v){ var wp=Q.wp; if(!wp||busyQ()||Q.k!=="wrap"||wp.cut) return; var d=v.charAt(0), k=+v.slice(2), a=wp.a, h=wp.h, p=wp.p, q=wp.q, r=wp.r, s=wp.s;
     var good=d==="y"?k===h*s:k===a*q;
-    if(!good){ var at=d==="y"?(k%s===0?k/s:F(k,s)):(k%q===0?k/q:F(k,q));
+    if(!good){ var at=d==="y"?(k%s===0?k/s:MF(red(k,s)[0],red(k,s)[1])):(k%q===0?k/q:MF(red(k,q)[0],red(k,q)[1]));
       return slip(d==="y"?["Cut at "+h+" m: then one part is a whole "+h+" m and the other is just "+F(r,s)+" m. A cut at "+at+" m leaves parts that are hard to work out.","在 "+h+" 米处切：一块正好是整数 "+h+" 米，另一块正好是 "+F(r,s)+" 米。切在 "+at+" 米处，两块都不好算。"]
         :["Cut at "+a+" m: then one part is a whole "+a+" m and the other is just "+F(p,q)+" m. A cut at "+at+" m leaves parts that are hard to work out.","在 "+a+" 米处切：一块正好是整数 "+a+" 米，另一块正好是 "+F(p,q)+" 米。切在 "+at+" 米处，两块都不好算。"],MF(a*q+p,q)+" × "+MF(h*s+r,s));
     }
