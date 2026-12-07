@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Treasure Island</title>
+<meta name="theme-color" content="#1f6fa8">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Treasure Island, Grade 5 Unit 7: the coordinate plane, ordered pairs, number patterns on a graph and the hierarchy of shapes. Race the parrot: plant flags at (x, y), walk the turtle to the treasure, read where the parrot sits, plot a rule, sort shapes into nested boxes and build shapes on the grid.">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.badge{position:absolute;right:6px;z-index:7;background:rgba(255,255,255,.92);border-radius:18px;padding:0;box-shadow:0 0 0 3px #fff,0 4px 0 3px rgba(0,0,0,.1);pointer-events:none;overflow:hidden;display:flex;flex-direction:column}
+.badge svg{flex:1;min-height:0;width:100%;display:block}
+.badge b{display:block;background:#dcefff;font:700 .95rem/1.5 Fredoka,sans-serif;color:#173a5c;text-align:center;white-space:nowrap}
+.wrap.fitted .badge b{font-size:1.1rem}
+.badge.grow{animation:cgrow .7s}@keyframes cgrow{40%{transform:scale(1.25)}}
+.brick{position:absolute;z-index:9;font-size:1.8rem;pointer-events:none;transition:left .8s ease-in,top .8s ease-in,transform .8s ease-in}
+.goldf{z-index:1;border-radius:22px;box-shadow:inset 0 0 0 6px #f5b301,inset 0 0 22px 8px rgba(255,216,74,.7);animation:gpulse 1.6s infinite alternate}
+@keyframes gpulse{to{box-shadow:inset 0 0 0 6px #ffd84a,inset 0 0 30px 12px rgba(255,216,74,.9)}}
+.goldtag{display:block;font:700 .95rem Fredoka,sans-serif;color:#1f6fa8;margin-bottom:2px}
+.eqbig{font-family:Fredoka,sans-serif;font-size:1.4rem;color:#1f6fa8}
+.stage .helper{max-width:52%}
+.floor{position:absolute;left:0;right:0;bottom:0;z-index:0;background:repeating-linear-gradient(90deg,#f3d99b 0 40px,#ead08c 40px 80px);box-shadow:inset 0 3px 0 #fff}
+.sv{position:absolute;left:0;top:0;z-index:2;overflow:visible;pointer-events:none}
+.sv text{font:700 14px Fredoka,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.wrap.fitted .sv text{font-size:17px}
+.tag{position:absolute;z-index:6;transform:translate(-50%,0);font:700 1.05rem Fredoka,sans-serif;color:#173a5c;background:#fff;border-radius:10px;padding:1px 9px;box-shadow:0 2px 0 rgba(0,0,0,.12);white-space:nowrap;pointer-events:none}
+.tag.ok{background:#d9f7e2;color:#1f7a3f}.tag.no{background:#ffe0dc;color:#b0352c}.tag.big{font-size:1.35rem;padding:3px 12px}
+.wrap.fitted .tag{font-size:1.25rem}
+.btns .bb{font-family:Fredoka,sans-serif;font-size:1.15rem;padding:9px 0}
+.btns .bb.go{background:#f5b301;color:#3b2a00;box-shadow:0 4px 0 #b88a00}
+.btns .card{font-family:Fredoka,sans-serif;font-size:1.35rem;padding:10px 2px;background:#dcefff;color:#173a5c}
+.btns .bb:disabled{opacity:.45;cursor:default}
+.btns .ar{font-size:1.5rem;padding:7px 0}
+.endbadge{width:170px;height:130px;margin:4px auto 0}.endbadge svg{width:100%;height:100%}
+.wrap .stage{height:max(400px,calc(100vh - 390px))}
+.rs{position:absolute;z-index:3;width:6px;height:6px;border-radius:50%;background:#fff;transform:translate(-50%,0)}
+.rn{position:absolute;z-index:6;font-size:1.7rem;line-height:1;transform:translate(-50%,0);transition:left .6s ease-out;pointer-events:none}
+.rn.me{font-size:1.9rem}.rf{position:absolute;z-index:5;font-size:1.6rem;line-height:1;transform:translate(-50%,0);pointer-events:none}
+.ev{position:absolute;z-index:3;transform:translate(-50%,0);font:700 1.05rem Fredoka,sans-serif;color:#173a5c;background:#fff;border-radius:14px;padding:3px 12px;box-shadow:0 2px 0 rgba(0,0,0,.1);white-space:nowrap}
+/* the map: a tap anywhere on it picks the nearest crossing */
+.gtap{position:absolute;z-index:5;cursor:crosshair}
+.mk{position:absolute;z-index:6;line-height:1;transform:translate(-50%,-100%);pointer-events:none;font-size:2rem}
+.mk.flag{transform:translate(-15%,-100%)}
+.mk.pop{animation:mpop .35s ease-out}@keyframes mpop{from{transform:translate(-50%,-100%) scale(.2)}}
+.mk.flag.pop{animation:fpop .35s ease-out}@keyframes fpop{from{transform:translate(-15%,-100%) scale(.2)}}
+.wrap.fitted .mk{font-size:2.4rem}
+.turtle{position:absolute;z-index:7;line-height:1;transform:translate(-50%,-60%);pointer-events:none;font-size:2rem;transition:left .22s ease-out,top .22s ease-out}
+.turtle.bump{animation:tbump .4s}@keyframes tbump{30%{transform:translate(-40%,-60%) rotate(14deg)}60%{transform:translate(-60%,-60%) rotate(-10deg)}}
+.wrap.fitted .turtle{font-size:2.5rem}
+.rock{position:absolute;z-index:5;line-height:1;transform:translate(-50%,-50%);pointer-events:none;font-size:1.6rem}
+.dot{position:absolute;z-index:6;width:14px;height:14px;border-radius:50%;background:#e8504a;box-shadow:0 0 0 3px #fff;transform:translate(-50%,-50%);pointer-events:none}
+.dot.ok{background:#2f9e5b}.dot.pt{background:#1f6fa8}
+/* the table of a rule */
+.tb{position:absolute;z-index:5;display:grid;border-radius:12px;overflow:hidden;box-shadow:0 0 0 3px #173a5c;background:#173a5c;gap:2px}
+.tb div{background:#fff;display:flex;align-items:center;justify-content:center;font:700 1.15rem Fredoka,sans-serif;color:#173a5c;padding:0 4px;white-space:nowrap}
+.tb .h{background:#dcefff;font-size:.95rem}.tb .q{background:#fff4c2;color:#b07a00}.tb .q.on{box-shadow:inset 0 0 0 3px #f5b301}.tb .c.on{background:#d9f7e2}
+.rule{position:absolute;z-index:5;transform:translate(-50%,0);background:#fff;border-radius:12px;padding:4px 12px;font:700 1.05rem Fredoka,sans-serif;color:#173a5c;box-shadow:0 2px 0 rgba(0,0,0,.12);text-align:center}
+/* the nested boxes of shapes */
+.nz{position:absolute;border-radius:14px;cursor:pointer;box-shadow:inset 0 0 0 3px var(--c);background:var(--b)}
+.nz>b{position:absolute;left:10px;top:4px;font:700 .95rem Fredoka,sans-serif;color:var(--c);white-space:nowrap;pointer-events:none}
+.nz.ok{box-shadow:inset 0 0 0 6px #2f9e5b}.nz.no{box-shadow:inset 0 0 0 6px #e8504a;animation:nzs .4s}@keyframes nzs{30%{transform:translateX(-5px)}60%{transform:translateX(5px)}}
+.wrap.fitted .nz>b{font-size:1.1rem}
+@media (max-width:600px){.nz>b{font-size:.8rem;left:7px;top:3px}.tb div{font-size:1rem}.tb .h{font-size:.8rem}.rule{font-size:.9rem;padding:3px 8px}}
+.shp{position:absolute;z-index:5;pointer-events:none}
+.shp.fly{transition:left .6s ease-in-out,top .6s ease-in-out,transform .6s ease-in-out}
+</style>
+</head><body>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261231a"></script><script src="g1kit.js?v=20261203c"></script>
+<script>
+(function(){
+  "use strict";
+  // Treasure Island (Grade 5, Unit 7: the coordinate plane, ordered pairs, patterns from rules on a graph, and the hierarchy of
+  // shapes: quadrilaterals ⊃ parallelograms ⊃ rectangles ⊃ squares). A level is 6 events; 5 won opens the next. Each event is a
+  // race against the parrot: every right move takes the child a step on, every mistake takes the parrot a step on, and the parrot
+  // wins with 3. Easier events come first through a level. No hints before an answer; after a mistake the helper says why.
+  //   flag    plant the flag at (x, y): tap the crossing on the map                                                   (hands-on)
+  //   walk    walk the turtle to the treasure at (x, y) with ← ↑ ↓ →, round the rocks, then dig                      (hands-on)
+  //   parrot  the parrot sits on a crossing: which ordered pair is it?                                               (thinking)
+  //   rule    fill in a table from a rule, plot the pairs, see the straight line, then use the pattern              (hands-on)
+  //   shape   a shape with its marks (right angles, equal sides, parallel sides): put it in the innermost box it fits (hands-on)
+  //   build   tap 4 crossings to make the shape asked for (a rectangle that is not a square, a tilted square…)   (hands-on)
+  // Winning an event gives a medal: gold with no mistakes, silver with one, bronze with two.
+  var $=function(id){ return document.getElementById(id); };
+  var Q=null, W=0, H=0, G={}, plan=[], planL=0;
+  var K=G1Kit({
+    id:"treasure-island", store:"treasureIsland.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["🏝️ Treasure Island","🏝️ 寻宝岛"], name:"Treasure Island", nameZh:"寻宝岛", sub:["The coordinate plane, patterns on a graph, a hierarchy of shapes","坐标、图上的规律、图形分类"], lang:true, read:"button",
+    score:["Events","项目"], goal:6, need:5, pause:2600,
+    colors:{bg:"#eef6fb",line:"#d3e6f3",accent:"#1f6fa8",stage:"linear-gradient(180deg,#d6efff,#fdf4dc)"},
+    how:['<div>🦜 Every event is a race against the parrot. A right move takes you a step on; a mistake takes the parrot a step on. The parrot wins with 3.</div><div>🗺️ (3, 5): start at (0, 0), go right 3 along the x-axis, then up 5. The first number is always x.</div><div>🔷 A square is a rectangle, a rectangle is a parallelogram, a parallelogram is a quadrilateral.</div><div>🏅 Win an event for a medal: gold with no mistakes!</div>',
+         '<div>🦜 每个项目都在和鹦鹉比赛：做对一步，你往前走一步；出错一次，鹦鹉往前飞一步。鹦鹉飞 3 步就赢了。</div><div>🗺️ (3, 5)：从 (0, 0) 出发，先沿 x 轴向右走 3，再向上走 5。第一个数永远是 x。</div><div>🔷 正方形是长方形，长方形是平行四边形，平行四边形是四边形。</div><div>🏅 赢了项目得奖牌：一次没错拿金牌！</div>'],
+    welcome:["🏝️ Welcome to Treasure Island!","🏝️ 欢迎来到寻宝岛！"], hello:["Let's find the treasure!","一起去寻宝！"],
+    round:round, resize:function(){ if(Q&&!Q.over&&!Q.anim) draw(); }
+  });
+  var S=K.S; if(!S.medals) S.medals={g:0,s:0,b:0};
+  function zh(){ return K.lang()==="zh"; }
+  function T(en,cn){ return zh()?cn:en; }
+  function pick(a){ return a[K.rnd(a.length)]; }
+  function rint(a,b){ return a+K.rnd(b-a+1); }
+  function bad(){ K.tone([200,150],.14,"sawtooth"); }
+  function yay(){ K.tone([660,880,1100],.07); }
+  function pop(){ K.tone([520,780],.05); }
+  function P(x,y){ return "("+x+", "+y+")"; }
+
+  function spoken(h,lang){ return String(h).replace(/<[^>]*>/g," ").replace(/\((\d+), (\d+)\)/g,lang==="zh"?" 坐标 $1，$2 ":" the point $1, $2 ").replace(/×/g,lang==="zh"?" 乘 ":" times ").replace(/=/g,lang==="zh"?" 等于 ":" equals ").replace(/\+/g,lang==="zh"?" 加 ":" plus ").replace(/\s+/g," ").trim(); }
+  function task(pr){ var p=pr; if(Q&&Q.gold&&!Q.over) p=['<span class="goldtag">⭐ Golden event · double coins!</span>'+pr[0],'<span class="goldtag">⭐ 金色项目 · 金币翻倍！</span>'+pr[1]];
+    K.task(p,spoken(pr[0],"en"),spoken(pr[1],"zh")); }
+  function tell(pr){ K.say(pr); }
+
+  // ---------- drawing ----------
+  var DK="#173a5c", AC="#1f6fa8";
+  function svg(inner){ return '<svg class="sv" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'+inner+'</svg>'; }
+  function area(){ return {x:14,y:G.top+6,w:G.rx-28,h:H-G.top-66}; }
+  function tag(x,y,t,cls){ return '<div class="tag'+(cls?" "+cls:"")+'" style="left:'+x+'px;top:'+y+'px">'+t+'</div>'; }
+  function rect(x,y,w,h,fill,stroke,sw,rx){ return '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+Math.max(0,w).toFixed(1)+'" height="'+Math.max(0,h).toFixed(1)+'" rx="'+(rx||0)+'" fill="'+fill+'" stroke="'+(stroke||"none")+'" stroke-width="'+(sw||0)+'"/>'; }
+  function ln(x1,y1,x2,y2,col,w){ return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+col+'" stroke-width="'+(w||2)+'" stroke-linecap="round"/>'; }
+  function txt(x,y,t,size,fill,anchor){ return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="'+(anchor||"middle")+'" fill="'+(fill||DK)+'"'+(size?' style="font-size:'+size+'px"':'')+'>'+t+'</text>'; }
+  function poly(pts,fill,stroke,sw){ return '<polygon points="'+pts.map(function(p){ return p[0].toFixed(1)+","+p[1].toFixed(1); }).join(" ")+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'" stroke-linejoin="round"/>'; }
+
+  // ---------- the map: a grid from (0, 0) to (nx, ny) inside a box ----------
+  function gGeo(nx,ny,b,sq){ var lm=30, bm=30, tm=16, rm=16, cw=(b.w-lm-rm)/nx, ch=(b.h-tm-bm)/ny;
+    if(sq){ cw=ch=Math.min(cw,ch); } cw=Math.min(cw,64); ch=Math.min(ch,64);
+    var gw=cw*nx, gh=ch*ny, x0=b.x+lm+(b.w-lm-rm-gw)/2, y0=b.y+tm+(b.h-tm-bm-gh)/2+gh;
+    return {nx:nx,ny:ny,cw:cw,ch:ch,x0:x0,y0:y0,px:function(x){ return x0+x*cw; },py:function(y){ return y0-y*ch; }}; }
+  function gridSvg(g){ var s=rect(g.x0-6,g.py(g.ny)-6,g.cw*g.nx+12,g.ch*g.ny+12,"#fffaf0","#e4d3a8",2,8), i;
+    for(i=1;i<=g.nx;i++) s+=ln(g.px(i),g.y0,g.px(i),g.py(g.ny),"#d9c89c",1.5);
+    for(i=1;i<=g.ny;i++) s+=ln(g.x0,g.py(i),g.px(g.nx),g.py(i),"#d9c89c",1.5);
+    s+=ln(g.x0,g.y0,g.px(g.nx)+10,g.y0,DK,3.5)+ln(g.x0,g.y0,g.x0,g.py(g.ny)-10,DK,3.5);
+    s+='<path d="M'+(g.px(g.nx)+16)+' '+g.y0+' l-9 -5 v10z M'+g.x0+' '+(g.py(g.ny)-16)+' l-5 9 h10z" fill="'+DK+'"/>';
+    var xs=g.cw<20?2:1, ys=g.ch<20?2:1;
+    for(i=0;i<=g.nx;i+=xs) s+=txt(g.px(i),g.y0+19,String(i));
+    for(i=ys;i<=g.ny;i+=ys) s+=txt(g.x0-12,g.py(i)+5,String(i));
+    s+=txt(g.px(g.nx)+14,g.y0+20,"x",16,AC)+txt(g.x0-14,g.py(g.ny)-8,"y",16,AC);
+    return s; }
+  function gTap(g){ return '<div class="gtap" style="left:'+(g.x0-g.cw/2)+'px;top:'+(g.py(g.ny)-g.ch/2)+'px;width:'+(g.cw*(g.nx+1))+'px;height:'+(g.ch*(g.ny+1))+'px"></div>'; }
+  // the crossing nearest to a tap
+  function nearest(g,ev){ var r=$("scene").getBoundingClientRect(), cx=ev.clientX-r.left, cy=ev.clientY-r.top;
+    return [Math.max(0,Math.min(g.nx,Math.round((cx-g.x0)/g.cw))),Math.max(0,Math.min(g.ny,Math.round((g.y0-cy)/g.ch)))]; }
+
+  // ---------- the medal cabinet ----------
+  function cabSvg(){ var m=S.medals, s='<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">';
+    s+='<rect x="8" y="8" width="104" height="80" rx="8" fill="#fff8e6" stroke="#8a5a1e" stroke-width="2"/>';
+    var rows=[["g","#f5c518","#b8860b"],["s","#d9dde3","#8a929c"],["b","#e0915a","#9a5a2b"]];
+    rows.forEach(function(r,i){ var y=28+i*24, n=Math.min(m[r[0]]||0,8); s+='<rect x="12" y="'+(y+10)+'" width="96" height="2.5" fill="#8a5a1e"/>';
+      for(var k=0;k<n;k++){ var x=20+k*11.5; s+='<path d="M'+(x-3)+' '+(y-10)+' L'+x+' '+(y-3)+' L'+(x+3)+' '+(y-10)+'" stroke="#c0392b" stroke-width="2" fill="none"/><circle cx="'+x+'" cy="'+(y+1)+'" r="5" fill="'+r[1]+'" stroke="'+r[2]+'" stroke-width="1.2"/>'; }
+      if(!(m[r[0]]||0)) s+='<circle cx="20" cy="'+(y+1)+'" r="5" fill="none" stroke="'+r[2]+'" stroke-width="1.2" opacity=".4"/>'; });
+    return s+'</svg>'; }
+  function medalN(){ var m=S.medals; return (m.g||0)+(m.s||0)+(m.b||0); }
+  function badgeSize(){ return W<700?118:K.fitted()?220:190; }
+  function drawBadge(grow){ var c=$("vilb"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="vilb"></div>'); c=$("vilb"); } geom(); var w=badgeSize(), h=Math.round(w*.82); c.style.width=w+'px'; c.style.height=h+'px';
+    if(W<700){ c.style.top='6px'; c.style.bottom=''; } else { c.style.top=''; c.style.bottom='44px'; }
+    c.innerHTML=cabSvg()+'<b>🏅 '+T("My medals","我的奖牌")+' · '+medalN()+'</b>'; if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
+
+  // ---------- the events of a level: different events, easier ones first ----------
+  var KINDS={1:["flag","walk","parrot","rule","shape"],2:["flag","walk","parrot","rule","shape","build"]};
+  var HANDS={flag:1,walk:1,rule:1,shape:1,build:1};
+  var EASE={flag:0,walk:1,shape:2,parrot:3,rule:4,build:5};
+  var NAME={flag:["🚩 Plant the flag","🚩 插旗藏宝"],walk:["🐢 Treasure walk","🐢 小海龟寻宝"],parrot:["🦜 Where's the parrot?","🦜 鹦鹉报点"],rule:["🗺️ Pattern map","🗺️ 藏宝图规律"],shape:["🔷 Shape gates","🔷 图形机关门"],build:["📐 Build a shape","📐 自己造图形"]};
+  function tierOf(n){ return n<=2?0:n<=4?1:2; }
+  // easier events first, no event twice in a row, and the golden 4th one is hands-on
+  function makePlan(L){ var a; for(var t=0;t<60;t++){ a=planTry(L); if(HANDS[a[3]]&&a.every(function(k,i){ return !i||a[i-1]!==k; })) return a; } return a; }
+  function planTry(L){ var ks=(KINDS[L]||KINDS[2]).slice(), a=K.shuffle(ks).slice(0,6).sort(function(x,y){ return EASE[x]-EASE[y]; });
+    if(a.length<6){ var h=K.shuffle(ks.filter(function(k){ return HANDS[k]; })), e=h[0], at=-1;
+      for(var t=0;t<h.length&&at<0;t++){ e=h[t]; for(var i=3;i<=a.length;i++) if(a[i-1]!==e&&a[i]!==e){ at=i; break; } }
+      a.splice(at<0?a.length:at,0,e); }
+    if(!HANDS[a[3]]){ for(var j=4;j<6;j++) if(HANDS[a[j]]){ var s=a[3]; a[3]=a[j]; a[j]=s; break; } }
+    return a; }
+  function round(){
+    var L=K.L, n=K.D.n||1; if(planL!==L||n===1||!plan.length){ plan=makePlan(L); planL=L; }
+    var k=window.__tiOnly||plan[(n-1)%6], gold=n===4&&!(K.D.tut&&n===1);
+    Q={k:k,L:L,n:n,gold:gold,tier:window.__tiTier!=null?window.__tiTier:tierOf(n),got:0,need:3,wrong:0,tries:0,used:[],over:false};
+    drawBadge(false);
+    ({flag:newFlag,walk:newWalk,parrot:newParrot,rule:newRule,shape:newShape,build:newBuild})[k]();
+  }
+  function miss(){ Q.tries++; Q.wrong++; K.save(); }
+  function busyQ(){ return !Q||Q.anim||Q.over||K.busy; }
+  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.top=Math.max(76,H*.13); var bw=badgeSize();
+    if(W<700) G.top=Math.max(G.top,6+Math.round(bw*.82)+10); G.rx=W<700?W:W-bw-20; }
+  // the race along the bottom: the child (one step for each right move) and the parrot (one step for each mistake)
+  function raceBar(){ var x1=30, x2=G.rx-44, y=H-30, kx=x1+(x2-x1)*Math.min(1,Q.got/Q.need), fx=x1+(x2-x1)*Math.min(1,Q.wrong/3), h='';
+    for(var i=1;i<Q.need;i++) h+='<i class="rs" style="left:'+(x1+(x2-x1)*i/Q.need)+'px;top:'+(y+8)+'px"></i>';
+    return h+'<div class="rf" style="left:'+(x2+18)+'px;top:'+(y-30)+'px">💰</div><div class="rn" style="left:'+fx+'px;top:'+(y-24)+'px">🦜</div><div class="rn me" style="left:'+kx+'px;top:'+(y-30)+'px">🧒</div>'; }
+  function draw(){ geom(); var h=''; if(Q.gold) h+='<div class="bg goldf"></div>'; h+='<div class="floor" style="top:'+(H-30)+'px"></div>'+raceBar()+'<div class="ev" style="left:'+(W<700?(W-badgeSize()-16)/2:G.rx/2)+'px;top:'+(G.top-34)+'px">'+T(NAME[Q.k][0],NAME[Q.k][1])+'</div>'+(Q.scene?Q.scene():''); $("scene").innerHTML=h; }
+  function fresh(key){ if(Q.used.indexOf(key)>=0) return false; Q.used.push(key); return true; }
+  function lost(pr){ Q.over=true; K.hideAll(); Q.act=null; draw(); tell(pr); task(['<span class="eqbig">🦜 The parrot wins this time!</span>','<span class="eqbig">🦜 这次鹦鹉赢了！</span>']); K.done(false); }
+  // a mistake: the parrot flies a step; three and the parrot wins
+  function fail(why){ miss(); bad(); tell(why); draw(); if(Q.wrong>=3) K.later(function(){ lost(why); },900); }
+  // a right move: the child runs a step; at the finish the event is won
+  function step(next,pr,wait){ yay(); Q.got++; Q.anim=true; Q.act=null; K.hideAll(); draw(); if(pr) tell(pr);
+    K.later(function(){ Q.anim=false; if(Q.got>=Q.need) return win(); next(); },wait||1500); }
+  // three different answers, the right one first; shuffled when shown
+  function uniq3(r,traps,lo){ var out=[r]; traps.forEach(function(t){ if(out.length<3&&t>=(lo||0)&&out.indexOf(t)<0) out.push(t); }); var k=1; while(out.length<3){ if(out.indexOf(r+k)<0) out.push(r+k); k++; } return out; }
+  function cards(opts,fmtf){ var order=K.shuffle([0,1,2]); Q.cardOrder=order; K.btns(order.map(function(j,i){ return '<button type="button" class="bb card" data-o="'+i+'">'+fmtf(opts[j])+'</button>'; }).join(""),3); return order.indexOf(0); }
+  function mapBox(){ return area(); }
+  // why a tapped crossing is not (x, y)
+  function ptWhy(tx,ty,x,y){ if(tx===y&&ty===x&&x!==y) return ["You went right "+tx+" and up "+ty+": that is "+P(tx,ty)+". In "+P(x,y)+" the first number is x: go right "+x+" first, then up "+y+".","你向右走了 "+tx+"、向上走了 "+ty+"，那是 "+P(tx,ty)+"。"+P(x,y)+" 的第一个数是 x：先向右走 "+x+"，再向上走 "+y+"。"];
+    return ["You tapped "+P(tx,ty)+": right "+tx+", up "+ty+". "+P(x,y)+" is right "+x+", then up "+y+".","你点的是 "+P(tx,ty)+"：向右 "+tx+"，向上 "+ty+"。"+P(x,y)+" 要先向右走 "+x+" 格，再向上走 "+y+" 格。"]; }
+  function mapN(){ return Q.L<=1?6:Q.L<=2?8:10; }
+
+  // ---------- flag: plant the flag at (x, y) ----------
+  function newFlag(){ Q.need=4; flagNext(); }
+  function flagNext(){ var n=mapN(), x, y, t=0;
+    do{ x=rint(Q.L>=2&&K.rnd(4)===0?0:1,n); y=rint(Q.L>=2&&K.rnd(4)===0?0:1,n); }while((x===y||!fresh(x+","+y))&&t++<80);
+    var fl={x:x,y:y,n:n,tap:null,ok:false}; Q.fl=fl;
+    Q.scene=function(){ var g=gGeo(n,n,mapBox(),true), h=gTap(g); Q.gg=g;
+      if(fl.tap){ h+='<div class="mk flag pop" style="left:'+g.px(fl.tap[0])+'px;top:'+g.py(fl.tap[1])+'px">🚩</div>'+tag(g.px(fl.tap[0]),g.py(fl.tap[1])+8,P(fl.tap[0],fl.tap[1]),fl.ok?"ok":"no"); }
+      return svg(gridSvg(g))+h; };
+    Q.act={t:"pt",x:x,y:y}; Q.anim=false; K.hideAll(); draw();
+    task(['Plant the 🚩 at <b>'+P(x,y)+'</b>.','把 🚩 插在 <b>'+P(x,y)+'</b>。']);
+    tell(Q.got?["Next flag!","下一面旗！"]:["Tap the crossing on the map.","点地图上的格子交叉点。"]);
+  }
+  function flagTap(p){ var fl=Q.fl; if(!fl||busyQ()||fl.ok) return; fl.tap=p; pop();
+    if(p[0]===fl.x&&p[1]===fl.y){ fl.ok=true; return step(flagNext,["Right "+fl.x+", up "+fl.y+": "+P(fl.x,fl.y)+"!","向右 "+fl.x+"，向上 "+fl.y+"："+P(fl.x,fl.y)+"！"],1500); }
+    fail(ptWhy(p[0],p[1],fl.x,fl.y)); K.later(function(){ if(Q&&Q.fl===fl&&!Q.over&&!fl.ok){ fl.tap=null; draw(); } },1800); }
+
+  // ---------- walk: walk the turtle to the treasure, round the rocks, then dig ----------
+  function newWalk(){ Q.need=3; walkNext(); }
+  function key2(x,y){ return x+","+y; }
+  // the moves from (x, y) to the treasure, round the rocks (a breadth-first search)
+  function path(wk,x,y){ var seen={}, q=[[x,y,[]]]; seen[key2(x,y)]=1; var D=[["r",1,0],["u",0,1],["l",-1,0],["d",0,-1]];
+    while(q.length){ var c=q.shift(); if(c[0]===wk.tx&&c[1]===wk.ty) return c[2];
+      for(var i=0;i<4;i++){ var nx=c[0]+D[i][1], ny=c[1]+D[i][2], k=key2(nx,ny); if(nx<0||ny<0||nx>wk.n||ny>wk.n||seen[k]||wk.rocks[k]) continue; seen[k]=1; q.push([nx,ny,c[2].concat(D[i][0])]); } }
+    return null; }
+  function walkNext(){ var n=mapN(), L=Q.L, sx=0, sy=0, tx, ty, rocks={}, t=0, wk;
+    do{ rocks={}; if(L>=3){ sx=rint(0,n); sy=rint(0,n); } tx=rint(0,n); ty=rint(0,n);
+      if(L>=3){ var nr=rint(3,L>=4?6:4); for(var r=0;r<nr;r++){ var rx=rint(0,n), ry=rint(0,n); if((rx!==sx||ry!==sy)&&(rx!==tx||ry!==ty)) rocks[key2(rx,ry)]=1; } }
+      wk={x:sx,y:sy,tx:tx,ty:ty,n:n,rocks:rocks,dug:null,found:false,bump:false};
+    }while((Math.abs(tx-sx)<2||Math.abs(ty-sy)<2||tx===ty||!path(wk,sx,sy)||!fresh(tx+","+ty))&&t++<120);
+    Q.wk=wk;
+    Q.scene=function(){ var g=gGeo(n,n,mapBox(),true), h=''; Q.gg=g;
+      Object.keys(wk.rocks).forEach(function(k){ var p=k.split(","); h+='<div class="rock" style="left:'+g.px(+p[0])+'px;top:'+g.py(+p[1])+'px">🪨</div>'; });
+      if(wk.dug) h+='<div class="mk pop" style="left:'+g.px(wk.dug[0])+'px;top:'+(g.py(wk.dug[1])+16)+'px;font-size:1.4rem">🕳️</div>';
+      if(wk.found) h+='<div class="mk pop" style="left:'+g.px(wk.tx)+'px;top:'+(g.py(wk.ty)-14)+'px">💎</div>'+tag(g.px(wk.tx),g.py(wk.ty)+10,P(wk.tx,wk.ty),"ok");
+      h+='<div class="turtle'+(wk.bump?" bump":"")+'" id="tur" style="left:'+g.px(wk.x)+'px;top:'+g.py(wk.y)+'px">🐢</div>';
+      return svg(gridSvg(g))+h; };
+    K.btns('<button type="button" class="bb ar" data-b="l">◀</button><button type="button" class="bb ar" data-b="u">▲</button><button type="button" class="bb ar" data-b="d">▼</button><button type="button" class="bb ar" data-b="r">▶</button><button type="button" class="bb go" data-b="dig">⛏️ '+T("Dig","挖")+'</button>',5);
+    walkAct(); Q.anim=false; draw();
+    task(['The treasure is buried at <b>'+P(tx,ty)+'</b>. Walk the 🐢 there and dig!','宝藏埋在 <b>'+P(tx,ty)+'</b>。把 🐢 走过去，挖出来！']);
+    tell(Q.got?["Next treasure!","下一个宝藏！"]:L>=3?["Rocks block the way: walk round them.","🪨 挡路就绕过去。"]:["Use ◀ ▲ ▼ ▶, then dig.","用 ◀ ▲ ▼ ▶ 走，再挖。"]);
+  }
+  function walkAct(){ var wk=Q.wk, p=path(wk,wk.x,wk.y); Q.act={t:"walk",dir:p&&p.length?p[0]:"dig",x:wk.x,y:wk.y}; }
+  function walkMove(d){ var wk=Q.wk; if(!wk||busyQ()||Q.k!=="walk"||wk.found) return; var dx=d==="r"?1:d==="l"?-1:0, dy=d==="u"?1:d==="d"?-1:0, nx=wk.x+dx, ny=wk.y+dy;
+    if(nx<0||ny<0||nx>wk.n||ny>wk.n){ K.tone([180],.06); return; }
+    if(wk.rocks[key2(nx,ny)]){ K.tone([160,120],.08); wk.bump=true; draw(); wk.bump=false; tell(["🪨 A rock! Go round it.","🪨 有石头！绕过去。"]); return; }
+    wk.x=nx; wk.y=ny; wk.dug=null; K.tone([600+ny*20+nx*10],.03); walkAct();
+    var el=$("tur"), g=Q.gg; if(el&&g){ el.style.left=g.px(nx)+"px"; el.style.top=g.py(ny)+"px"; } else draw(); }
+  function walkDig(){ var wk=Q.wk; if(!wk||busyQ()||Q.k!=="walk"||wk.found) return;
+    if(wk.x===wk.tx&&wk.y===wk.ty){ wk.found=true; return step(walkNext,["💎 Found it at "+P(wk.tx,wk.ty)+"!","💎 在 "+P(wk.tx,wk.ty)+" 挖到了！"],1700); }
+    wk.dug=[wk.x,wk.y]; var dx=wk.tx-wk.x, dy=wk.ty-wk.y, en=[], cn=[];
+    if(dx) { en.push(dx>0?"right "+dx:"left "+(-dx)); cn.push(dx>0?"向右 "+dx+" 格":"向左 "+(-dx)+" 格"); }
+    if(dy) { en.push(dy>0?"up "+dy:"down "+(-dy)); cn.push(dy>0?"向上 "+dy+" 格":"向下 "+(-dy)+" 格"); }
+    fail(["Nothing here: you are at "+P(wk.x,wk.y)+". The treasure is at "+P(wk.tx,wk.ty)+": "+en.join(" and ")+" more.","这里没有：你在 "+P(wk.x,wk.y)+"。宝藏在 "+P(wk.tx,wk.ty)+"，还要"+cn.join("、")+"。"]); }
+
+  // ---------- parrot: which ordered pair is the parrot on? ----------
+  function newParrot(){ Q.need=4; parrotNext(); }
+  function parrotNext(){ var n=mapN(), x, y, t=0;
+    do{ x=rint(1,n); y=rint(Q.L>=2&&K.rnd(4)===0?0:1,n); }while((x===y||!fresh(x+","+y))&&t++<80);
+    var near=K.rnd(2)?[x+(x<n?1:-1),y]:[x,y+(y<n?1:-1)], opts=[[x,y],[y,x],near], pr={x:x,y:y,opts:opts,off:[]}; Q.pr=pr;
+    Q.scene=function(){ var g=gGeo(n,n,mapBox(),true), h=''; Q.gg=g;
+      h+='<div class="dot pt" style="left:'+g.px(x)+'px;top:'+g.py(y)+'px"></div><div class="mk" style="left:'+(g.px(x)+4)+'px;top:'+(g.py(y)-4)+'px">🦜</div>';
+      return svg(gridSvg(g))+h; };
+    var ans=cards(opts,function(o){ return P(o[0],o[1]); }); pr.ans=ans; Q.act={t:"pick",ans:ans}; Q.anim=false; draw();
+    task(['The parrot sits on a crossing. Which point is it?','鹦鹉停在一个交叉点上。它在哪个点？']);
+    tell(Q.got?["It flew off! Where now?","它飞走了！现在在哪？"]:["Count across first, then up.","先数横着的，再数竖着的。"]);
+  }
+  function parrotPick(i){ var pr=Q.pr; if(!pr||busyQ()||Q.k!=="parrot"||pr.off.indexOf(i)>=0) return; var o=pr.opts[Q.cardOrder[i]];
+    if(i===pr.ans) return step(parrotNext,["Right "+pr.x+", up "+pr.y+": "+P(pr.x,pr.y)+".","向右 "+pr.x+"，向上 "+pr.y+"："+P(pr.x,pr.y)+"。"],1500);
+    pr.off.push(i); var b=document.querySelector('#btns [data-o="'+i+'"]'); if(b) b.disabled=true;
+    fail(o[0]===pr.y&&o[1]===pr.x?["The parrot is right "+pr.x+" and up "+pr.y+", so it is "+P(pr.x,pr.y)+". "+P(o[0],o[1])+" would be right "+o[0]+", up "+o[1]+": x always comes first.","鹦鹉向右 "+pr.x+" 格、向上 "+pr.y+" 格，所以是 "+P(pr.x,pr.y)+"。"+P(o[0],o[1])+" 是向右 "+o[0]+"、向上 "+o[1]+"：x 永远写在前面。"]
+      :["Count again: from (0, 0) the parrot is right "+pr.x+" and up "+pr.y+". "+P(o[0],o[1])+" is one square away.","再数一遍：从 (0, 0) 出发，鹦鹉向右 "+pr.x+" 格、向上 "+pr.y+" 格。"+P(o[0],o[1])+" 差了一格。"]); }
+
+  // ---------- rule: fill in the table, plot the pairs, then use the pattern ----------
+  var THEMES=[[["🎒 Bags","🎒 袋数"],["🍎 Apples","🍎 苹果"],["Each bag holds {k} apples.","每袋装 {k} 个苹果。"],["How many apples in 5 bags?","5 袋有几个苹果？"]],
+              [["🛶 Boats","🛶 船"],["🏴‍☠️ Pirates","🏴‍☠️ 海盗"],["Each boat carries {k} pirates.","每条船坐 {k} 个海盗。"],["How many pirates in 5 boats?","5 条船有几个海盗？"]],
+              [["📦 Chests","📦 宝箱"],["🪙 Coins","🪙 金币"],["Each chest holds {k} coins.","每个宝箱装 {k} 枚金币。"],["How many coins in 5 chests?","5 个宝箱有几枚金币？"]]];
+  function newRule(){ Q.need=7; var L=Q.L, two=L>=3, rl;
+    if(!two){ var k=L<=1?pick([2,3]):pick([2,3,4]), th=pick(THEMES); rl={two:false,k:k,th:th,xs:[0,1,2,3],ys:[0,k,2*k,3*k]}; }
+    else { var a=pick([1,1,2]), b=a===1?pick([2,3,4]):4; rl={two:true,a:a,b:b,m:b/a,xs:[0,a,2*a,3*a],ys:[0,b,2*b,3*b]}; }
+    rl.fill=[true,true,false,false]; rl.ph=0; rl.bi=2; rl.pi=0; rl.pts=[]; rl.tap=null; Q.rl=rl;
+    Q.scene=function(){ var bx=area(), wide=bx.w>560, h='', s='', tb, gb;
+      if(wide){ tb={x:bx.x,y:bx.y,w:bx.w*.42,h:bx.h}; gb={x:bx.x+bx.w*.42,y:bx.y,w:bx.w*.58,h:bx.h}; } else { tb={x:bx.x,y:bx.y,w:bx.w,h:rl.two?128:112}; gb={x:bx.x,y:bx.y+tb.h,w:bx.w,h:bx.h-tb.h}; }
+      var g=gGeo(6,12,gb,false); Q.gg=g; s+=gridSvg(g);
+      // the rule and the table
+      var rt=rl.two?T("A: start at 0, add "+rl.a+"<br>B: start at 0, add "+rl.b,"A：从 0 开始，每次加 "+rl.a+"<br>B：从 0 开始，每次加 "+rl.b):T(rl.th[2][0],rl.th[2][1]).replace("{k}",rl.k);
+      var cw=Math.min(60,(tb.w-8)/5.4), rh=wide?40:30, tw=cw*1.4+cw*4+10, tx=tb.x+tb.w/2-tw/2, ty=wide?tb.y+Math.min(80,tb.h*.18):tb.y+(rl.two?52:34);
+      h+='<div class="rule" style="left:'+(tb.x+tb.w/2)+'px;top:'+(wide?ty-64:tb.y)+'px">'+rt+'</div>';
+      var cells='', lab=rl.two?[["A","A"],["B","B"]]:[rl.th[0],rl.th[1]];
+      [0,1].forEach(function(r){ cells+='<div class="h">'+T(lab[r][0],lab[r][1])+'</div>'; for(var i=0;i<4;i++){ var v=r===0?rl.xs[i]:rl.ys[i], known=r===0||rl.fill[i], on=rl.ph===1&&i===rl.pi;
+        cells+='<div class="'+(known?"c":"q")+(on||(!known&&i===rl.bi&&rl.ph===0)?" on":"")+'">'+(known?v:"?")+'</div>'; } });
+      h+='<div class="tb" style="left:'+tx+'px;top:'+ty+'px;grid-template-columns:'+(cw*1.4)+'px repeat(4,'+cw+'px);grid-auto-rows:'+rh+'px">'+cells+'</div>';
+      if(wide) h+=tag(tb.x+tb.w/2,ty+rh*2+18,T("Plot each pair (x, y) on the map.","把每一对数 (x, y) 点到图上。"),"");
+      // the plotted points, and the line once all four are in
+      if(rl.pts.length===4) s+=ln(g.px(0),g.py(0),g.px(Math.min(6,12*rl.xs[1]/rl.ys[1])),g.py(Math.min(12,6*rl.ys[1]/rl.xs[1])),"#2f9e5b",3);
+      rl.pts.forEach(function(p){ h+='<div class="dot ok" style="left:'+g.px(p[0])+'px;top:'+g.py(p[1])+'px"></div>'; });
+      if(rl.tap) h+='<div class="dot" style="left:'+g.px(rl.tap[0])+'px;top:'+g.py(rl.tap[1])+'px"></div>'+tag(g.px(rl.tap[0]),g.py(rl.tap[1])+10,P(rl.tap[0],rl.tap[1]),"no");
+      if(rl.ph===1) h+=gTap(g);
+      return svg(s)+h; };
+    ruleFill();
+  }
+  function ruleFill(){ var rl=Q.rl, i=rl.bi, v=rl.ys[i], prev=rl.ys[i-1], st=rl.two?rl.b:rl.k;
+    var opts=uniq3(v,[prev+1,rl.two?prev+rl.a:v+st,v-1,v+1],0); rl.opts=opts; rl.ans=cards(opts,function(o){ return String(o); }); Q.act={t:"pick",ans:rl.ans}; Q.anim=false; draw();
+    if(rl.two) task(['What number goes in the box under '+rl.xs[i]+'?','A 是 '+rl.xs[i]+' 时，B 的格子里填几？']);
+    else task(['Fill in the table: '+rl.th[0][0]+' '+rl.xs[i]+' → ?','填表：'+rl.th[0][1]+' '+rl.xs[i]+' → ？']);
+    tell(rl.bi===2&&!Q.got?["Follow the rule.","按规则填。"]:["Next box!","下一格！"]); }
+  function rulePick(i){ var rl=Q.rl; if(!rl||busyQ()||Q.k!=="rule") return; var o=rl.opts[Q.cardOrder[i]];
+    if(rl.ph===0){ if(i===rl.ans){ rl.fill[rl.bi]=true; rl.bi++; return step(rl.bi<4?ruleFill:rulePlot,null,700); }
+      var w=rl.two?["B adds "+rl.b+" each time: "+rl.ys[rl.bi-1]+" + "+rl.b+" = "+rl.ys[rl.bi]+".","B 每次加 "+rl.b+"："+rl.ys[rl.bi-1]+" + "+rl.b+" = "+rl.ys[rl.bi]+"。"]
+        :[rl.th[2][0].replace("{k}",rl.k)+" "+rl.xs[rl.bi]+" × "+rl.k+" = "+rl.ys[rl.bi]+".",rl.th[2][1].replace("{k}",rl.k).replace("。","，")+rl.xs[rl.bi]+" 份就是 "+rl.xs[rl.bi]+" × "+rl.k+" = "+rl.ys[rl.bi]+"。"];
+      return fail(w); }
+    if(rl.ph===2){ if(i===rl.ans) return step(null,rl.two?["B is always "+rl.m+" times A.","B 总是 A 的 "+rl.m+" 倍。"]:["5 × "+rl.k+" = "+5*rl.k+".","5 × "+rl.k+" = "+5*rl.k+"。"],1800);
+      var b=document.querySelector('#btns [data-o="'+i+'"]'); if(b) b.disabled=true;
+      return fail(rl.two?["Look at each pair: "+P(rl.xs[1],rl.ys[1])+", "+P(rl.xs[2],rl.ys[2])+", "+P(rl.xs[3],rl.ys[3])+". "+rl.xs[1]+" × "+rl.m+" = "+rl.ys[1]+", "+rl.xs[2]+" × "+rl.m+" = "+rl.ys[2]+": B is "+rl.m+" times A.","看每一对数："+P(rl.xs[1],rl.ys[1])+"、"+P(rl.xs[2],rl.ys[2])+"、"+P(rl.xs[3],rl.ys[3])+"。"+rl.xs[1]+" × "+rl.m+" = "+rl.ys[1]+"，"+rl.xs[2]+" × "+rl.m+" = "+rl.ys[2]+"：B 是 A 的 "+rl.m+" 倍。"]
+        :["The points make a straight line: each one more adds "+rl.k+". 5 × "+rl.k+" = "+5*rl.k+".","这些点连成一条直线：每多 1 份就多 "+rl.k+"。5 × "+rl.k+" = "+5*rl.k+"。"]); } }
+  function rulePlot(){ var rl=Q.rl; rl.ph=1; K.hideAll(); var i=rl.pi; Q.act={t:"pt",x:rl.xs[i],y:rl.ys[i]}; Q.anim=false; draw();
+    task(['Plot the pair <b>'+P(rl.xs[i],rl.ys[i])+'</b> on the map.','把这一对数 <b>'+P(rl.xs[i],rl.ys[i])+'</b> 点到图上。']);
+    if(i===0) tell(["Now put each pair on the map.","现在把每一对数点到图上。"]); }
+  function ruleTap(p){ var rl=Q.rl; if(!rl||busyQ()||rl.ph!==1) return; var x=rl.xs[rl.pi], y=rl.ys[rl.pi]; pop();
+    if(p[0]===x&&p[1]===y){ rl.tap=null; rl.pts.push(p); rl.pi++; return step(rl.pi<4?rulePlot:ruleAsk,rl.pi<4?null:["The points make a straight line!","这些点连成了一条直线！"],rl.pi<4?600:1500); }
+    rl.tap=p; fail(ptWhy(p[0],p[1],x,y)); K.later(function(){ if(Q&&Q.rl===rl&&!Q.over){ rl.tap=null; draw(); } },1800); }
+  function ruleAsk(){ var rl=Q.rl; rl.ph=2; var r=rl.two?rl.m:5*rl.k, opts=rl.two?uniq3(r,[rl.b,rl.m+1,rl.b-rl.a,2],1):uniq3(r,[6*rl.k,5+rl.k,4*rl.k,5*rl.k+1],1);
+    rl.opts=opts; rl.ans=cards(opts,function(o){ return String(o); }); Q.act={t:"pick",ans:rl.ans}; Q.anim=false; draw();
+    task(rl.two?['B is always how many times A?','B 总是 A 的几倍？']:[rl.th[3][0],rl.th[3][1]]); }
+
+  // ---------- shape: put the shape in the innermost box it fits ----------
+  // zones: 0 other shapes, 1 quadrilaterals, 2 parallelograms, 3 rectangles, 4 squares
+  var ZN=[["Other shapes","其他图形"],["Quadrilaterals","四边形"],["Parallelograms","平行四边形"],["Rectangles","长方形"],["Squares","正方形"]];
+  var ZC=["#7a7f87","#8a5a1e","#1f6fa8","#2f9e5b","#c0392b"], ZB=["#f4f4f2","#fff6e4","#e6f2fd","#e4f6e8","#fdeceb"];
+  var R3=Math.sqrt(3)/2;
+  var SH={square:{z:4,v:[[0,0],[1,0],[1,1],[0,1]],n:["square","正方形"]},rect:{z:3,v:[[0,0],[1.8,0],[1.8,1],[0,1]],n:["rectangle","长方形"]},
+    para:{z:2,v:[[0,0],[1.6,0],[2.15,1],[.55,1]],n:["parallelogram","平行四边形"]},rhombus:{z:2,v:[[0,0],[1,0],[1.5,R3],[.5,R3]],n:["parallelogram with four equal sides","四条边相等的平行四边形"]},
+    trap:{z:1,v:[[0,0],[2,0],[1.5,1],[.35,1]],n:["quadrilateral with one pair of parallel sides","只有一组对边平行的四边形"]},kite:{z:1,v:[[0,.5],[.5,0],[1.7,.5],[.5,1]],n:["quadrilateral","四边形"]},
+    tri:{z:0,v:[[0,0],[1.4,0],[.5,1.1]],n:["triangle","三角形"]},pent:{z:0,v:[0,1,2,3,4].map(function(i){ var a=-Math.PI/2+i*2*Math.PI/5; return [Math.cos(a),-Math.sin(a)]; }),n:["pentagon","五边形"]}};
+  function newShape(){ Q.need=Q.L>=3?5:4; Q.sp={done:0}; shapeNext(); }
+  function shapeNext(){ var L=Q.L, sp=Q.sp, pool=L<=1?["square","rect","para","trap"]:L<=2?["square","rect","para","rhombus","trap","kite"]:["square","rect","para","rhombus","trap","kite","tri","pent"], kd, t=0, rot;
+    if(Q.got>=4) return shapeSay();
+    do{ kd=pick(pool); rot=L<=1?0:pick([0,0,20,45,-30,70]); }while((!fresh(kd)||(Q.got===0&&kd==="square"&&L<=1&&false))&&t++<60);
+    sp.k=kd; sp.rot=rot; sp.flip=K.rnd(2); sp.zt=null; sp.ok=false; sp.say=false;
+    Q.scene=shapeScene; Q.act={t:"zone",ans:SH[kd].z}; Q.anim=false; K.hideAll(); draw();
+    task(['Put the shape in the <b>innermost</b> box it belongs in.','把这个图形放进它能进的<b>最里面</b>的那个框。']);
+    tell(Q.got?["Next shape!","下一个图形！"]:["Look at the marks: ⌐ is a right angle, | marks equal sides, › marks parallel sides.","看记号：直角符号表示直角，| 表示边一样长，› 表示边平行。"]); }
+  function zones(){ return Q.L>=3?[0,1,2,3,4]:[1,2,3,4]; }
+  function shapeScene(){ var bx=area(), wide=bx.w>560, sp=Q.sp, h='', s='', pb, zb;
+    if(wide){ pb={x:bx.x,y:bx.y,w:bx.w*.36,h:bx.h}; zb={x:bx.x+bx.w*.38,y:bx.y,w:bx.w*.62,h:bx.h}; } else { pb={x:bx.x,y:bx.y,w:bx.w,h:bx.h*.36}; zb={x:bx.x,y:bx.y+bx.h*.38,w:bx.w,h:bx.h*.62}; }
+    // the nested boxes
+    var zs=zones(), dx=Math.min(26,zb.w*.06), dt=wide?30:24, db=Math.min(14,zb.h*.04);
+    zs.forEach(function(z,i){ var x=zb.x+i*dx, y=zb.y+i*dt, w=zb.w-2*i*dx, hh=zb.h-i*(dt+db), cl=sp.zt===z?(sp.ok?" ok":" no"):"";
+      h+='<div class="nz'+cl+'" data-z="'+z+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+hh+'px;z-index:'+(3+i)+';--c:'+ZC[z]+';--b:'+ZB[z]+'"><b>'+T(ZN[z][0],ZN[z][1])+'</b></div>'; });
+    Q.zb=zb;
+    if(sp.say){ return svg(s)+h; }
+    // the shape, with its marks, in the panel
+    s+=shapeSvg(SH[sp.k].v,sp.rot,sp.flip,pb);
+    return svg(s)+h; }
+  function shapeSvg(v,rot,flip,b){ var a=rot*Math.PI/180, pts=v.map(function(p){ var x=flip?-p[0]:p[0], y=p[1]; return [x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)]; });
+    var mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9; pts.forEach(function(p){ mnx=Math.min(mnx,p[0]); mxx=Math.max(mxx,p[0]); mny=Math.min(mny,p[1]); mxy=Math.max(mxy,p[1]); });
+    var sc=Math.min((b.w-50)/(mxx-mnx),(b.h-40)/(mxy-mny),170), cx=b.x+b.w/2, cy=b.y+b.h/2;
+    var P2=pts.map(function(p){ return [cx+(p[0]-(mnx+mxx)/2)*sc,cy-(p[1]-(mny+mxy)/2)*sc]; }), n=P2.length, s=poly(P2,"#ffe9a8",DK,3.5), i;
+    var L=[], E=[]; for(i=0;i<n;i++){ var p=P2[i], q=P2[(i+1)%n]; E.push([q[0]-p[0],q[1]-p[1]]); L.push(Math.hypot(q[0]-p[0],q[1]-p[1])); }
+    // right angles
+    for(i=0;i<n;i++){ var e1=E[(i+n-1)%n], e2=E[i], dot=e1[0]*e2[0]+e1[1]*e2[1]; if(Math.abs(dot)<1e-4*L[i]*L[(i+n-1)%n]){ var c=P2[i], u=[-e1[0]/L[(i+n-1)%n]*13,-e1[1]/L[(i+n-1)%n]*13], w=[e2[0]/L[i]*13,e2[1]/L[i]*13];
+      s+='<path d="M'+(c[0]+u[0]).toFixed(1)+' '+(c[1]+u[1]).toFixed(1)+' L'+(c[0]+u[0]+w[0]).toFixed(1)+' '+(c[1]+u[1]+w[1]).toFixed(1)+' L'+(c[0]+w[0]).toFixed(1)+' '+(c[1]+w[1]).toFixed(1)+'" fill="none" stroke="'+DK+'" stroke-width="2.2"/>'; } }
+    // equal sides: one tick for the first group, two for the second
+    var grp=[], gn=0; for(i=0;i<n;i++) grp.push(-1);
+    for(i=0;i<n;i++){ if(grp[i]>=0) continue; var same=[i]; for(var j=i+1;j<n;j++) if(grp[j]<0&&Math.abs(L[i]-L[j])<1e-4*L[i]) same.push(j); if(same.length>1){ gn++; same.forEach(function(k){ grp[k]=gn; }); } }
+    for(i=0;i<n;i++) if(grp[i]>0){ var m=[(P2[i][0]+P2[(i+1)%n][0])/2,(P2[i][1]+P2[(i+1)%n][1])/2], d=[E[i][0]/L[i],E[i][1]/L[i]], nn=[-d[1]*8,d[0]*8];
+      for(var t=0;t<grp[i];t++){ var o=(t-(grp[i]-1)/2)*6; s+=ln(m[0]+d[0]*o-nn[0],m[1]+d[1]*o-nn[1],m[0]+d[0]*o+nn[0],m[1]+d[1]*o+nn[1],"#c0392b",2.6); } }
+    // parallel sides: › on the first pair, ›› on the second, all pointing the same way along the pair (four-sided shapes only)
+    if(n===4){ var pc=0; [[0,2],[1,3]].forEach(function(pr){ var a1=E[pr[0]], a2=E[pr[1]], cr=a1[0]*a2[1]-a1[1]*a2[0]; if(Math.abs(cr)>1e-4*L[pr[0]]*L[pr[1]]) return; pc++;
+      var u=[a1[0]/L[pr[0]],a1[1]/L[pr[0]]], nn=[-u[1]*6,u[0]*6];
+      pr.forEach(function(k){ var f=k===pr[0]?.3:.7, at=[P2[k][0]+E[k][0]*f,P2[k][1]+E[k][1]*f];
+        for(var t=0;t<pc;t++){ var c=[at[0]+u[0]*t*7,at[1]+u[1]*t*7];
+          s+='<path d="M'+(c[0]-u[0]*6+nn[0]).toFixed(1)+' '+(c[1]-u[1]*6+nn[1]).toFixed(1)+' L'+c[0].toFixed(1)+' '+c[1].toFixed(1)+' L'+(c[0]-u[0]*6-nn[0]).toFixed(1)+' '+(c[1]-u[1]*6-nn[1]).toFixed(1)+'" fill="none" stroke="'+AC+'" stroke-width="2.6" stroke-linecap="round"/>'; } }); }); }
+    return s; }
+  // why: what the shape has, box by box
+  var WHY=[[],["It has 4 straight sides, so it is a quadrilateral.","它有 4 条直的边，是四边形。"],["Both pairs of opposite sides are parallel, so it is a parallelogram.","两组对边都平行，是平行四边形。"],["It has 4 right angles, so it is a rectangle.","它有 4 个直角，是长方形。"],["All 4 sides are equal too, so it is a square.","4 条边还都一样长，是正方形。"]];
+  var NOT=[[],["A quadrilateral has 4 sides; this one does not.","四边形有 4 条边，这个图形不是 4 条边。"],["A parallelogram needs both pairs of opposite sides parallel; this one does not have them.","平行四边形要两组对边都平行，这个图形没有。"],["A rectangle needs 4 right angles; this one has none.","长方形要有 4 个直角，这个图形没有直角。"],["A square needs 4 right angles and 4 equal sides; this one does not have both.","正方形要 4 个直角，而且 4 条边一样长，这个图形不全有。"]];
+  function shapeTap(z){ var sp=Q.sp; if(!sp||busyQ()||Q.k!=="shape") return; if(sp.say) return; var c=SH[sp.k].z; sp.zt=z;
+    if(z===c){ sp.ok=true; var en=[], cn=[]; for(var i=1;i<=c;i++){ en.push(WHY[i][0]); cn.push(WHY[i][1]); }
+      return step(shapeNext,c?[en[en.length-1],cn[cn.length-1]]:["It is not a quadrilateral: it has "+SH[sp.k].v.length+" sides.","它不是四边形：它有 "+SH[sp.k].v.length+" 条边。"],1700); }
+    var why;
+    if(z<c){ var e2=[], c2=[]; for(var j=Math.max(z,0)+1;j<=c;j++){ e2.push(WHY[j][0]); c2.push(WHY[j][1]); }
+      why=z===0?["It is not in “other shapes”. "+e2.join(" "),"它不属于“其他图形”。"+c2.join("")]:["Yes, it is one of the "+ZN[z][0].toLowerCase()+", but it fits further in. "+e2.join(" "),"没错，它是"+ZN[z][1]+"，但还能往里放。"+c2.join("")]; }
+    else { var miss1=c+1; why=[NOT[miss1][0],NOT[miss1][1]]; if(sp.k==="rhombus"&&z>=3) why=["Its 4 sides are equal, but it has no right angles, so it is not a rectangle or a square.","它 4 条边一样长，但没有直角，所以不是长方形，也不是正方形。"]; if(sp.k==="rect"&&z===4) why=["A square needs 4 equal sides: this rectangle has long sides and short sides.","正方形要 4 条边一样长：这个长方形有长边和短边。"]; }
+    fail(why); K.later(function(){ if(Q&&Q.sp===sp&&!Q.over&&!sp.ok){ sp.zt=null; draw(); } },1500); }
+  // the last step on higher levels: is a sentence about the boxes true?
+  var SAYS=[[["All squares are rectangles.","所有正方形都是长方形。"],true,["Yes: a square has 4 right angles, so the square box is inside the rectangle box.","对：正方形有 4 个直角，所以正方形的框在长方形的框里面。"]],
+    [["All rectangles are squares.","所有长方形都是正方形。"],false,["Not true: a rectangle can have long sides and short sides. Only some rectangles are squares.","不对：长方形可以有长边和短边。只有一部分长方形是正方形。"]],
+    [["All rectangles are parallelograms.","所有长方形都是平行四边形。"],true,["Yes: a rectangle has both pairs of opposite sides parallel.","对：长方形的两组对边都平行。"]],
+    [["All parallelograms are rectangles.","所有平行四边形都是长方形。"],false,["Not true: a parallelogram does not need right angles.","不对：平行四边形不一定有直角。"]],
+    [["A square is a quadrilateral.","正方形是四边形。"],true,["Yes: it has 4 sides, and its box is inside the quadrilateral box.","对：它有 4 条边，它的框就在四边形的框里面。"]],
+    [["Every quadrilateral is a parallelogram.","每个四边形都是平行四边形。"],false,["Not true: some quadrilaterals have no parallel sides at all.","不对：有的四边形根本没有平行的边。"]]];
+  function shapeSay(){ var sp=Q.sp, it=pick(SAYS); sp.say=true; sp.it=it; sp.zt=null; Q.scene=shapeScene;
+    K.btns('<button type="button" class="bb card" data-o="0">✔ '+T("True","对")+'</button><button type="button" class="bb card" data-o="1">✘ '+T("Not true","不对")+'</button>',2);
+    Q.act={t:"pick",ans:it[1]?0:1}; Q.anim=false; draw();
+    task(['True or not? <b>'+it[0][0]+'</b>','对不对？<b>'+it[0][1]+'</b>']); tell(["Look at the boxes inside boxes.","看看框里面套着的框。"]); }
+  function sayPick(i){ var sp=Q.sp; if(!sp||!sp.say||busyQ()) return; var it=sp.it, ok=(i===0)===it[1];
+    if(ok) return step(null,it[2],2000);
+    var b=document.querySelector('#btns [data-o="'+i+'"]'); if(b) b.disabled=true; fail(it[2]); }
+
+  // ---------- build: tap 4 crossings to make the shape asked for ----------
+  var GOALS={rect:["a rectangle","一个长方形"],square:["a square","一个正方形"],rectNS:["a rectangle that is not a square","一个不是正方形的长方形"],paraNR:["a parallelogram with no right angles","一个没有直角的平行四边形"],tilt:["a square whose sides are not along the grid lines","一个斜着放的正方形（边不沿着格子线）"]};
+  function newBuild(){ Q.need=3; Q.bd={done:0}; buildNext(); }
+  function buildNext(){ var L=Q.L, pool=L<=2?["rect","square","rectNS"]:L<=3?["rectNS","square","paraNR"]:["rectNS","paraNR","square","tilt"], gk, t=0;
+    do{ gk=pick(pool); }while(!fresh(gk)&&t++<40);
+    var bd=Q.bd; bd.gk=gk; bd.pts=[]; bd.res=null; bd.ok=false;
+    Q.scene=function(){ var g=gGeo(8,8,mapBox(),true), h=gTap(g), s=gridSvg(g), n=bd.pts.length, P2=bd.pts.map(function(p){ return [g.px(p[0]),g.py(p[1])]; }); Q.gg=g;
+      if(n===4) s+=poly(P2,bd.res?(bd.ok?"rgba(47,158,91,.3)":"rgba(232,80,74,.22)"):"rgba(245,179,1,.25)",bd.res?(bd.ok?"#2f9e5b":"#e8504a"):"#b07a00",4);
+      else for(var i=1;i<n;i++) s+=ln(P2[i-1][0],P2[i-1][1],P2[i][0],P2[i][1],"#b07a00",4);
+      P2.forEach(function(p,i){ h+='<div class="dot pt" style="left:'+p[0]+'px;top:'+p[1]+'px"></div>'; });
+      return svg(s)+h; };
+    K.btns('<button type="button" class="bb" data-b="undo">↩️ '+T("Undo","撤销")+'</button>',1);
+    buildAct(); Q.anim=false; draw();
+    task(['Tap 4 corners to make <b>'+T(GOALS[gk][0],GOALS[gk][1])+'</b>.','点 4 个角，围成<b>'+GOALS[gk][1]+'</b>。']);
+    tell(Q.got?["Next shape!","下一个图形！"]:["Tap the corners in order, round the shape.","沿着图形，一个角一个角按顺序点。"]); }
+  // a sample answer and a wrong one, for the tests
+  var SAMPLE={rect:[[[1,1],[6,1],[6,4],[1,4]],[[1,1],[6,1],[7,4],[2,4]]],square:[[[2,2],[5,2],[5,5],[2,5]],[[1,1],[6,1],[6,4],[1,4]]],rectNS:[[[1,2],[7,2],[7,5],[1,5]],[[2,2],[5,2],[5,5],[2,5]]],
+    paraNR:[[[1,1],[5,1],[7,4],[3,4]],[[1,1],[5,1],[5,4],[1,4]]],tilt:[[[3,1],[6,2],[5,5],[2,4]],[[2,2],[5,2],[5,5],[2,5]]]};
+  function buildAct(){ var bd=Q.bd; Q.act={t:"build",n:bd.pts.length,ok:SAMPLE[bd.gk][0],bad:SAMPLE[bd.gk][1]}; }
+  function cross(a,b){ return a[0]*b[1]-a[1]*b[0]; }
+  function segX(p1,p2,p3,p4){ var d1=cross([p2[0]-p1[0],p2[1]-p1[1]],[p3[0]-p1[0],p3[1]-p1[1]]), d2=cross([p2[0]-p1[0],p2[1]-p1[1]],[p4[0]-p1[0],p4[1]-p1[1]]), d3=cross([p4[0]-p3[0],p4[1]-p3[1]],[p1[0]-p3[0],p1[1]-p3[1]]), d4=cross([p4[0]-p3[0],p4[1]-p3[1]],[p2[0]-p3[0],p2[1]-p3[1]]);
+    return ((d1>0&&d2<0)||(d1<0&&d2>0))&&((d3>0&&d4<0)||(d3<0&&d4>0)); }
+  // what the 4 points make
+  function classify(p){ var E=[], i; for(i=0;i<4;i++) E.push([p[(i+1)%4][0]-p[i][0],p[(i+1)%4][1]-p[i][1]]);
+    for(i=0;i<4;i++){ if(!E[i][0]&&!E[i][1]) return {bad:"same"}; if(!cross(E[i],E[(i+1)%4])) return {bad:"line"}; }
+    if(segX(p[0],p[1],p[2],p[3])||segX(p[1],p[2],p[3],p[0])) return {bad:"cross"};
+    var para=!cross(E[0],E[2])&&!cross(E[1],E[3]), right=para&&!(E[0][0]*E[1][0]+E[0][1]*E[1][1]), l=E.map(function(e){ return e[0]*e[0]+e[1]*e[1]; }), sq=right&&l[0]===l[1], axis=E.every(function(e){ return !e[0]||!e[1]; });
+    return {z:sq?4:right?3:para?2:1,axis:axis}; }
+  function buildTap(p){ var bd=Q.bd; if(!bd||busyQ()||Q.k!=="build"||bd.pts.length>=4) return; bd.pts.push(p); pop(); buildAct(); draw();
+    if(bd.pts.length===4){ Q.anim=true; K.later(function(){ Q.anim=false; buildCheck(); },350); } }
+  function buildUndo(){ var bd=Q.bd; if(!bd||busyQ()||Q.k!=="build"||!bd.pts.length||bd.res) return; bd.pts.pop(); buildAct(); draw(); }
+  function buildCheck(){ var bd=Q.bd, r=classify(bd.pts), gk=bd.gk, ok=false; bd.res=r;
+    if(!r.bad){ if(gk==="rect") ok=r.z>=3; else if(gk==="square") ok=r.z===4; else if(gk==="rectNS") ok=r.z===3; else if(gk==="paraNR") ok=r.z===2; else ok=r.z===4&&!r.axis; }
+    if(ok){ bd.ok=true; return step(buildNext,gk==="rect"&&r.z===4?["A square! A square is a rectangle too.","正方形！正方形也是长方形。"]:["You made "+GOALS[gk][0]+"!","围成了"+GOALS[gk][1]+"！"],1800); }
+    var nm=r.bad?null:ZN[r.z][1], nmE=r.bad?null:ZN[r.z][0].toLowerCase().replace(/s$/,""), why;
+    if(r.bad==="cross") why=["The sides cross! Tap the corners in order, going round the shape.","边交叉了！要沿着图形，一个角一个角按顺序点。"];
+    else if(r.bad) why=["Some points sit on one straight line, so they do not make 4 corners.","有的点在一条直线上，围不成 4 个角。"];
+    else if(gk==="rectNS"&&r.z===4) why=["That is a square. A square is a rectangle, but this time make the long sides longer than the short sides.","这是正方形。正方形也是长方形，但这次要长边和短边不一样长。"];
+    else if(gk==="square"&&r.z===3) why=["That is a rectangle, but its sides are not all equal. A square has 4 equal sides.","这是长方形，但 4 条边不一样长。正方形 4 条边都相等。"];
+    else if(gk==="paraNR"&&r.z>=3) why=["It has right angles, so it is a "+nmE+". Slide the top side over so the corners are not square.","它有直角，是"+nm+"。把上面那条边往旁边挪一挪，角就不是直角了。"];
+    else if(gk==="tilt"&&r.z===4) why=["That square's sides are along the grid lines. Tilt it: for example go right 3, up 1, then left 1, up 3…","这个正方形的边沿着格子线。把它斜过来：比如先向右 3 上 1，再向左 1 上 3……"];
+    else if(r.z===2) why=["That is a parallelogram, but its corners are not right angles.","这是平行四边形，但它的角不是直角。"];
+    else if(r.z===1) why=["Its opposite sides are not parallel, so it is just a quadrilateral.","它的对边不平行，只是一个普通的四边形。"];
+    else why=["That is a "+nmE+". We need "+GOALS[gk][0]+".","这是"+nm+"。要的是"+GOALS[gk][1]+"。"];
+    fail(why); Q.anim=true; K.later(function(){ if(Q&&Q.bd===bd&&!Q.over){ Q.anim=false; bd.pts=[]; bd.res=null; buildAct(); draw(); } },2200); }
+
+  // ---------- input ----------
+  $("btns").addEventListener("click",function(e){ var b=e.target.closest?e.target.closest("button"):null; if(!b||!Q||b.disabled) return;
+    if(b.hasAttribute("data-o")){ var o=+b.getAttribute("data-o"); if(Q.k==="parrot") return parrotPick(o); if(Q.k==="rule") return rulePick(o); if(Q.k==="shape") return sayPick(o); return; }
+    var v=b.getAttribute("data-b"); if(v==="dig") return walkDig(); if(v==="undo") return buildUndo(); if(/^[lrud]$/.test(v)) return walkMove(v); });
+  $("scene").addEventListener("click",function(e){ if(!Q||!Q.gg&&Q.k!=="shape") return; var t=e.target.closest?e.target.closest(".gtap,[data-z]"):null; if(!t) return;
+    if(t.hasAttribute("data-z")) return shapeTap(+t.getAttribute("data-z"));
+    var p=nearest(Q.gg,e); if(Q.k==="flag") return flagTap(p); if(Q.k==="rule") return ruleTap(p); if(Q.k==="build") return buildTap(p); });
+  document.addEventListener("keydown",function(e){ if(!Q||$("over")||K.busy) return;
+    if(Q.k==="walk"){ var m={ArrowLeft:"l",ArrowRight:"r",ArrowUp:"u",ArrowDown:"d"}[e.key]; if(m){ walkMove(m); e.preventDefault(); } else if(e.key==="Enter"||e.key===" "){ walkDig(); e.preventDefault(); } return; }
+    if(Q.k==="parrot"&&/^[1-3]$/.test(e.key)) return parrotPick(+e.key-1);
+    if(Q.k==="rule"&&Q.rl&&Q.rl.ph!==1&&/^[1-3]$/.test(e.key)) return rulePick(+e.key-1);
+    if(Q.k==="shape"&&Q.sp&&Q.sp.say&&/^[12]$/.test(e.key)) return sayPick(+e.key-1);
+    if(Q.k==="build"&&(e.key==="Backspace"||e.key==="z")){ buildUndo(); e.preventDefault(); }
+  });
+
+  // ---------- the event is won ----------
+  function win(){
+    Q.over=true; K.hideAll(); var med=Q.wrong===0?"g":Q.wrong===1?"s":"b", mn=med==="g"?["🥇 Gold medal!","🥇 金牌！"]:med==="s"?["🥈 Silver medal!","🥈 银牌！"]:["🥉 Bronze medal!","🥉 铜牌！"];
+    task(['<span class="eqbig">'+mn[0]+'</span><span class="cn">'+T("You beat the parrot!","你赢了鹦鹉！")+'</span>','<span class="eqbig">'+mn[1]+'</span><span class="cn">你赢了鹦鹉！</span>']);
+    var extra=Q.gold?(Q.tries?1:3):0;
+    K.done(true,Q.tries);
+    if(extra){ S.coins+=extra; K.D.coins+=extra; K.save(); K.hud(); K.later(function(){ K.float("⭐ +"+extra+" 🪙"); },500); }
+    S.medals[med]=(S.medals[med]||0)+1; K.save();
+    var c=$("vilb"); if(c){ var b=document.createElement("div"); b.className="brick"; b.textContent=med==="g"?"🥇":med==="s"?"🥈":"🥉"; b.style.left=(W/2)+"px"; b.style.top=(H/2)+"px"; $("stage").appendChild(b);
+      var bw=badgeSize(); K.later(function(){ b.style.left=(W-6-bw/2)+"px"; b.style.top=(W<700?6+bw*.35:H-44-bw*.55)+"px"; b.style.transform="scale(.8)"; },60);
+      K.later(function(){ b.remove(); drawBadge(true); K.tone([392,523,659],.06); },900); }
+  }
+  var mo=new MutationObserver(function(){ var o=$("over"); if(!o||o.querySelector(".endbadge")) return; var h2=o.querySelector("h2"); if(!h2) return;
+    h2.insertAdjacentHTML("afterend",'<div class="endbadge" style="background:#eef6fb;border-radius:18px;padding:6px">'+cabSvg()+'</div><p style="margin:2px 0;font-weight:700;color:#ffe08a">🏅 '+T("My medals","我的奖牌")+' · '+medalN()+'</p>'); });
+  mo.observe($("wrap"),{childList:true});
+  window.__ti={tierOf:tierOf,q:function(){ return Q; },K:K,g:function(){ return G; },plan:function(){ return plan; },makePlan:makePlan,classify:classify};
+  K.start(); drawBadge(false);
+})();
+</script>
+</body></html>
