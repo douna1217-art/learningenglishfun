@@ -139,7 +139,7 @@
   function tag(x,y,t,cls){ return '<div class="tag'+(cls?" "+cls:"")+'" style="left:'+x+'px;top:'+y+'px">'+t+'</div>'; }
   function rect(x,y,w,h,fill,stroke,sw,rx,cls){ return '<rect'+(cls?' class="'+cls+'"':'')+' x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+Math.max(0,w).toFixed(1)+'" height="'+Math.max(0,h).toFixed(1)+'" rx="'+(rx||0)+'" fill="'+fill+'" stroke="'+(stroke||"none")+'" stroke-width="'+(sw||0)+'"/>'; }
   function ln(x1,y1,x2,y2,col,w){ return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+col+'" stroke-width="'+(w||2)+'" stroke-linecap="round"/>'; }
-  function txt(x,y,t,size,fill,anchor){ return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="'+(anchor||"middle")+'" fill="'+(fill||"#1d3557")+'" font-size="'+(size||20)+'">'+t+'</text>'; }
+  function txt(x,y,t,size,fill,anchor){ return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="'+(anchor||"middle")+'" fill="'+(fill||"#1d3557")+'" style="font-size:'+(size||20)+'px">'+t+'</text>'; }
   var DK="#1d3557", AC="#1f5fbf";
   // a cargo crate
   function crate(x,y,s,col){ return rect(x,y,s,s,col||"#d9a35b","#7a4f1e",1.5,3)+ln(x+2,y+2,x+s-2,y+s-2,"#7a4f1e",1.2)+ln(x+s-2,y+2,x+2,y+s-2,"#7a4f1e",1.2); }
@@ -293,7 +293,7 @@
       else { d=rr(12,L>=5?48:45); q=rr(13,L>=5?59:45); r=rint(1,d-1); }
       key=d+":"+q; }while(!fresh(key)&&t++<60);
     var n=q*d+r, cr={n:n,d:d,q:q,r:r,left:n,log:[],done:false,ask:false}; Q.cr=cr;
-    Q.scene=function(){ var bx=area(), s='', h='', wide=bx.w>bx.h*1.1, px=wide?bx.x+bx.w*.2:bx.x+bx.w/2, py=bx.y+28, pw=wide?Math.min(bx.w*.3,210):Math.min(bx.w*.62,240), ph=wide?Math.min(bx.h*.5,200):Math.min(bx.h*.26,120);
+    Q.scene=function(){ var bx=area(), s='', h='', wide=bx.w>=560&&bx.w>bx.h*1.1, px=wide?bx.x+bx.w*.2:bx.x+bx.w/2, py=bx.y+28, pw=wide?Math.min(bx.w*.3,210):Math.min(bx.w*.62,240), ph=wide?Math.min(bx.h*.5,200):Math.min(bx.h*.26,120);
       // the heap of parcels left: its height shrinks as crates are packed
       var lv=cr.left/cr.n; s+=rect(px-pw/2,py,pw,ph,"#f1f5fb",DK,2,10); if(lv>0) s+=rect(px-pw/2+5,py+5+(ph-10)*(1-lv),pw-10,(ph-10)*lv,"#c99d62",0,0,8);
       h+=tag(px,py+ph+8,cr.left===0?T("0 left","没有剩下"):T(N(cr.left)+" parcels left","还剩 "+N(cr.left)+" 个包裹"),cr.left<cr.d?"ok":"");
@@ -301,10 +301,10 @@
       // the packing record: one line for each time the child packed
       var grp=[]; cr.log.forEach(function(e){ var g=grp[grp.length-1]; if(g&&g.e===e) g.n++; else grp.push({e:e,n:1}); });
       var lx=wide?bx.x+bx.w*.5:bx.x+10, ly=wide?bx.y+10:py+ph+52, lw=wide?bx.w*.48:bx.w-20, rows=grp.length, rh=Math.min(40,Math.max(24,((wide?bx.h-20:bx.y+bx.h-ly)-10)/Math.max(rows,1)));
-      var cols=wide?1:2, per=Math.ceil(rows/cols);
+      var cols=1, per=Math.max(rows,1);
       grp.forEach(function(g,i){ var c=Math.floor(i/per), rI=i%per, x=lx+lw*(c+.5)/cols, y=ly+rI*rh, cs=Math.min(rh-8,22), sx=x-lw/cols/2+8, k=g.n*g.e, ic=g.e===10?g.n:Math.min(g.n,9);
-        for(var j=0;j<ic;j++) s+=g.e===10?crate(sx+j*(cs*.45),y+4,cs,"#e9b973")+crate(sx+j*(cs*.45)+3,y+1,cs,"#e9b973"):crate(sx+j*(cs*.55),y+4,cs);
-        h+='<div class="tag" style="left:'+(sx+cs*(g.e===10?.45:.55)*ic+cs+10)+'px;top:'+(y+1)+'px;transform:none">'+T(k+(k===1?" crate":" crates"),k+" 箱")+' −'+N(k*d)+'</div>'; });
+        for(var j=0;j<ic;j++) s+=g.e===10?crate(sx+j*(cs*1.15),y+4,cs,"#e9b973")+crate(sx+j*(cs*1.15)+4,y,cs,"#e9b973"):crate(sx+j*(cs*.55),y+4,cs);
+        h+='<div class="tag" style="left:'+(sx+cs*(g.e===10?1.15:.55)*ic+cs+10)+'px;top:'+(y+1)+'px;transform:none">'+T(k+(k===1?" crate":" crates"),k+" 箱")+' −'+N(k*d)+'</div>'; });
       if(cr.done) h+=tag(px,py+ph/2-22,N(cr.n)+" ÷ "+d+" = "+q+(r?R_()+r:""),"ok big");
       return svg(s)+h; };
     K.btns('<button type="button" class="bb" data-b="c1">📦 '+T("1 crate","装 1 箱")+'</button><button type="button" class="bb" data-b="c10">📦×10 '+T("10 crates","装 10 箱")+'</button><button type="button" class="bb go" data-b="cdone">✓ '+T("Can't fill more","装不满了")+'</button>',3);
@@ -413,7 +413,7 @@
     var n=q*d+r, ds=String(n).split("").map(Number), s0=0, cur=ds[0];
     while(cur<d&&s0<ds.length-1){ s0++; cur=cur*10+ds[s0]; }
     var ld={n:n,d:d,q:q,r:r,ds:ds,pos:s0,cur:cur,v:1,qd:[],steps:[],phase:"pick",done:false}; Q.ld=ld;
-    Q.scene=function(){ var bx=area(), s='', h='', len=ds.length, nst=String(q).length, nrows=3+2*nst, rh=Math.min(46,(bx.h-70)/nrows), fs=Math.min(34,rh*.8), cw=fs*.66,
+    Q.scene=function(){ var bx=area(), s='', h='', len=ds.length, nst=String(q).length, nrows=3+2*nst, rh=Math.min(46,(bx.h-70)/nrows), fs=Math.min(34,rh*.8), cw=fs*.8,
         dw=String(d).length*cw, gx=bx.x+Math.max(dw+28,(bx.w-(len*cw))/2), y=bx.y+rh*.95, X=function(j){ return gx+(j+.5)*cw; };
       var put=function(str,end,row,col){ for(var j=0;j<str.length;j++) s+=txt(X(end-str.length+1+j),y+row*rh,str.charAt(j),fs,col||DK); };
       // the answer on top, the divisor, the bracket and the number being divided
