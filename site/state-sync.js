@@ -168,7 +168,7 @@
     return (Array.isArray(p.owned) ? p.owned.length : 0) + (Array.isArray(p.toys) ? p.toys.length : 0);
   }
   // Pet: the richer pet wins (more owned items, then more stars, then most
-  // recently touched). When both are the same kind of pet, items from both are
+  // recently touched), and it keeps the larger star count of the two. When both are the same kind of pet, items from both are
   // kept so nothing the child bought is ever lost.
   // Homes: {species: [placed decoration ids]}. Union per species, so a decoration
   // placed on one device never disappears because another device is behind.
@@ -203,6 +203,9 @@
       out.eq = Object.assign({}, other.eq || {}, richer.eq || {});
       out.home = mergeHome(other.home, richer.home);
     }
+    // Stars are never lost by syncing: whichever pet wins, it keeps the larger star count. (Before this, a device
+    // with an older pet that owned one more item replaced a pet holding 72 stars, and the other device then took it.)
+    out.stars = Math.max(+a.stars || 0, +b.stars || 0);
     return out;
   }
 

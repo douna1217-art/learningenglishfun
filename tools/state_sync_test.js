@@ -25,6 +25,11 @@ function pureTests() {
   let m = core.mergePet(pet({ stars: 3, last: 900 }), pet({ stars: 40, owned: ["hat", "bow"], last: 100 }));
   ok(m.owned.length === 2 && m.stars === 40, "richer (more items) pet wins on first link", m);
   // fewer items but more stars wins when item counts tie
+  // the pet with more items wins, but never with fewer stars (a family lost 72 stars this way)
+  m = core.mergePet(pet({ stars: 72, owned: ["hat"], last: 900 }), pet({ stars: 10, owned: ["hat", "bow"], last: 100 }));
+  ok(m.owned.length === 2 && m.stars === 72, "more items wins, but the larger star count stays", m);
+  m = core.mergePet(pet({ type: "dog", stars: 5, owned: ["a", "b", "c"] }), pet({ type: "cat", stars: 72, owned: ["a"] }));
+  ok(m.type === "dog" && m.stars === 72, "a different pet with more items still keeps the larger star count", m);
   m = core.mergePet(pet({ stars: 3 }), pet({ stars: 40 }));
   ok(m.stars === 40, "tie on items -> more stars wins", m);
   // same kind of pet: items from both devices are kept

@@ -76,6 +76,7 @@ a{text-decoration:none;color:inherit}.top{max-width:1260px;margin:auto;padding:2
 .rev-fb{margin-top:14px;background:#f4f1fb;border-radius:12px;padding:12px 14px;font-weight:700;line-height:1.5}.rev-fb.good{background:#eef9ea;color:#2f6d33}.rev-fb.bad{background:#fff0ee;color:#b23b34}
 .rev-teach{margin-top:10px;background:#eef4ff;border:1px solid #cfe0ff;border-radius:12px;padding:11px 13px;color:#243b63;font-weight:600;line-height:1.5;font-size:.92rem}
 .rev-teach .cn,.rev-card .cn,#recommendedCard .cn{display:block;margin-top:7px;color:#33507e;font-weight:600;font-size:.9rem}
+.rev-next.rev-look{background:#E8789F}.rev-skip{margin-top:10px;background:none;border:0;color:#4A5878;font-weight:800;text-decoration:underline;cursor:pointer;font-size:.9rem}.rev-opt[disabled]{opacity:.55;cursor:default}
 .rev-check,.rev-next{margin-top:14px;background:#7254b8;color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:950;cursor:pointer;font-size:1rem}.rev-next{background:#315f47}
 
 /* --- kid-friendly refresh --- */
@@ -507,6 +508,7 @@ function closeBook(){
   document.body.style.overflow = "";
   if(window.__updateReviewBadge)window.__updateReviewBadge();
   try{renderHomePet();renderBotd();}catch(e){}
+  if(window.__reopenReview)window.__reopenReview(); /* opened from Smart Review to look at a page: back to the same question */
 }
 document.getElementById("readerBack").addEventListener("click", closeBook);
 function gradeGroupsFor(books){
@@ -1366,7 +1368,16 @@ window.addEventListener('resize',layoutBookcase);layoutBookcase();
   function all(){var db=load();return Object.keys(db.items).map(function(k){return db.items[k];});}
   function due(){var t=today();return all().filter(function(it){return (it.due||t)<=t;});}
   function nextDue(){var ds=all().map(function(it){return it.due;}).filter(Boolean).sort();return ds.length?ds[0]:null;}
-  var queue=[], qi=0, sel=null;
+  var queue=[], qi=0, sel=null, missed={}, ruled={};
+  // the book file for a review card, so a wrong answer can open the book at the page the hint points to
+  function bookFile(slug){var a=window.ALL||[];for(var i=0;i<a.length;i++){var f=a[i]&&a[i].file;if(f&&f.split("/").pop()===slug+".html")return f;}return null;}
+  function hintPage(h){var m=/page (\d+)/i.exec(h||"");return m?+m[1]:0;}
+  function lookAt(it,n){var f=bookFile(it.book);if(!f||!window.__openBook)return;
+    document.getElementById("reviewOverlay").style.display="none"; window.__backToReview=true;
+    window.__openBook(f,it.bookTitle||"");
+    var fr=document.getElementById("readerFrame");
+    fr.addEventListener("load",function go(){fr.removeEventListener("load",go);try{if(fr.contentWindow.goPage)fr.contentWindow.goPage(n);}catch(e){}});}
+  window.__reopenReview=function(){if(!window.__backToReview)return;window.__backToReview=false;document.getElementById("reviewOverlay").style.display="flex";document.body.style.overflow="hidden";};
   var TAB={comprehension:"Reading",grammar:"Grammar",vocabulary:"Vocabulary"};
 
   function updateBadge(){
@@ -1376,7 +1387,7 @@ window.addEventListener('resize',layoutBookcase);layoutBookcase();
     if(sub){ if(total===0)sub.textContent="Answer the questions in a book — anything you miss shows up here to review."; else if(n>0)sub.textContent=n+" card"+(n>1?"s":"")+" ready today · 今天有 "+n+" 题待复习"; else sub.textContent="All caught up! Next review: "+(nextDue()||"—")+" · 已全部复习完"; }
   }
   function setProg(){var el=document.getElementById("revProgress");if(el)el.textContent=queue.length?("Card "+Math.min(qi+1,queue.length)+" of "+queue.length):"";}
-  function open_(){queue=due();qi=0;sel=null;document.getElementById("reviewOverlay").style.display="flex";document.body.style.overflow="hidden";render();}
+  function open_(){queue=due();qi=0;sel=null;missed={};ruled={};document.getElementById("reviewOverlay").style.display="flex";document.body.style.overflow="hidden";render();}
   function close_(){document.getElementById("reviewOverlay").style.display="none";document.body.style.overflow="";updateBadge();}
   function done(){
     var el=document.getElementById("revContent"), total=all().length, nd=nextDue();
@@ -1389,9 +1400,10 @@ window.addEventListener('resize',layoutBookcase);layoutBookcase();
     if(qi>=queue.length){done();return;}
     var it=queue[qi]; sel=null;
     var el=document.getElementById("revContent");
-    var opts=it.choices.map(function(c,i){return '<button class="rev-opt" data-i="'+i+'">'+String.fromCharCode(65+i)+". "+c+"</button>";}).join("");
+    var no=ruled[qi]||{};
+    var opts=it.choices.map(function(c,i){return '<button class="rev-opt'+(no[i]?' no':'')+'" data-i="'+i+'"'+(no[i]?' disabled':'')+'>'+String.fromCharCode(65+i)+". "+c+"</button>";}).join("");
     el.innerHTML='<div class="rev-card"><div class="rev-src">'+it.bookTitle+" · "+(TAB[it.tab]||it.tab)+'</div><h2>'+it.q+'</h2><div>'+opts+'</div><div class="rev-fb" id="revFb">Choose an answer, then check it. 选一个答案，再检查。</div><button class="rev-check" id="revCheck">Check Answer</button></div>';
-    el.querySelectorAll(".rev-opt").forEach(function(o){o.addEventListener("click",function(){sel=+o.dataset.i;el.querySelectorAll(".rev-opt").forEach(function(x){x.classList.remove("sel");});o.classList.add("sel");});});
+    el.querySelectorAll(".rev-opt").forEach(function(o){o.addEventListener("click",function(){if(o.disabled)return;sel=+o.dataset.i;el.querySelectorAll(".rev-opt").forEach(function(x){x.classList.remove("sel");});o.classList.add("sel");});});
     document.getElementById("revCheck").addEventListener("click",check);
   }
   function check(){
@@ -1399,12 +1411,20 @@ window.addEventListener('resize',layoutBookcase);layoutBookcase();
     if(sel===null){fb.textContent="Please choose an answer first. 请先选一个答案。";return;}
     document.querySelectorAll(".rev-opt").forEach(function(o,i){o.classList.remove("ok","no");if(i===sel)o.classList.add(i===it.answer?"ok":"no");});
     var db=load(), id=it.book+"::"+it.tab+"-"+it.idx, rec=db.items[id]||it;
-    if(sel===it.answer){var nb=Math.min(5,(rec.box||1)+1);rec.box=nb;rec.due=addDays(INT[nb]);rec.lastResult="correct";db.items[id]=rec;save(db);
+    document.getElementById("revCheck").style.display="none";
+    if(sel===it.answer){ if(!missed[qi]){var nb=Math.min(5,(rec.box||1)+1);rec.box=nb;rec.due=addDays(INT[nb]);rec.lastResult="correct";db.items[id]=rec;save(db);} /* right after a miss: it still comes back tomorrow */
       if(window.__trackEvent)window.__trackEvent("review_correct",{book_id:it.book,book_title:it.bookTitle||""});
       fb.className="rev-fb good";fb.innerHTML="✓ Correct! "+(it.explain||"")+(it.teach?'<div class="rev-teach">💡 <b>Let’s learn:</b><br>'+it.teach+'</div>':"")+'<br><button class="rev-next" id="revNext">Next →</button>';}
-    else{rec.box=1;rec.due=addDays(1);rec.lastResult="wrong";db.items[id]=rec;save(db);
+    else{missed[qi]=1;(ruled[qi]=ruled[qi]||{})[sel]=1;rec.box=1;rec.due=addDays(1);rec.lastResult="wrong";db.items[id]=rec;save(db);
       if(window.__trackEvent)window.__trackEvent("review_wrong",{book_id:it.book,book_title:it.bookTitle||""});
-      fb.className="rev-fb bad";fb.innerHTML="Not yet. "+(it.hint||"Try again.")+(it.teach?'<div class="rev-teach">💡 <b>Let’s learn:</b><br>'+it.teach+'</div>':"")+'<br><button class="rev-next" id="revNext">Next →</button>';}
+      var pg=hintPage(it.hint), canLook=pg&&bookFile(it.book);
+      fb.className="rev-fb bad";fb.innerHTML="Not yet. 还不对。 "+(it.hint||"")+(it.teach?'<div class="rev-teach">💡 <b>Let’s learn:</b><br>'+it.teach+'</div>':"")+'<br>'
+        +(canLook?'<button class="rev-next rev-look" id="revLook">📖 Look at page '+pg+' 看第 '+pg+' 页</button> ':'')
+        +'<button class="rev-next" id="revAgain">↺ Try again 再试一次</button><br><button class="rev-skip" id="revSkip">Skip for now 先跳过</button>';
+      if(canLook)document.getElementById("revLook").addEventListener("click",function(){lookAt(it,pg);});
+      document.getElementById("revAgain").addEventListener("click",render);
+      document.getElementById("revSkip").addEventListener("click",function(){qi++;render();});
+      return;}
     document.getElementById("revNext").addEventListener("click",function(){qi++;render();});
   }
   var sb=document.getElementById("startReview"); if(sb)sb.addEventListener("click",open_);
