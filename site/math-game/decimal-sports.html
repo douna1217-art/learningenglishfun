@@ -92,7 +92,7 @@
 .tk{width:30px;height:46px}
 .seg{position:absolute;z-index:5;height:30px;border-radius:8px;background:#d8f1e1;box-shadow:inset 0 0 0 2px #9cd3b0;cursor:pointer}.seg:hover{background:#bfe8cc}
 .zoomtag{position:absolute;z-index:4;transform:translate(-50%,0);font:700 .95rem Fredoka,sans-serif;color:#1e8a4c}
-.arrow{position:absolute;z-index:6;font-size:2rem;transform:translate(-50%,-50%) rotate(-45deg);pointer-events:none;animation:afly .35s ease-out}@keyframes afly{from{top:110%;opacity:1}}
+.archer{position:absolute;z-index:6;font-size:2.6rem;transform:translate(-50%,-50%);pointer-events:none}.arw{position:absolute;z-index:7;width:64px;height:16px;transform-origin:100% 50%;pointer-events:none;transition:left .45s cubic-bezier(.3,.6,.4,1),top .45s cubic-bezier(.3,.6,.4,1)}.arw svg{display:block;transform-origin:100% 50%}.arw.wob svg{animation:wob .6s}@keyframes wob{20%{transform:rotate(9deg)}45%{transform:rotate(-7deg)}70%{transform:rotate(4deg)}}.board{position:absolute;z-index:6;font-size:2.6rem;line-height:1;transform:translate(-50%,-50%);pointer-events:none;animation:bpop .3s ease-out}@keyframes bpop{from{transform:translate(-50%,-50%) scale(.2)}}
 .fish{position:absolute;z-index:5;display:flex;align-items:center;gap:4px;cursor:pointer;animation-name:swim;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
 @keyframes swim{to{transform:translateX(var(--sw))}}
 .fish i{font-style:normal;font-size:1.9rem;line-height:1}.fish span{background:#fff;border-radius:12px;padding:2px 9px;font:700 1.15rem Fredoka,sans-serif;color:#123322;box-shadow:0 2px 0 rgba(0,0,0,.12)}
@@ -286,20 +286,19 @@
     if(pr[2]==="zero"&&K.rnd(2)){ var tmp=sa; sa=sb; sb=tmp; }
     // three doors, one for each sign: the runner goes through the sign that makes the sentence true
     var SG=[">","=","<"], ans=a>b?0:a===b?1:2, gt={a:a,b:b,sa:sa,sb:sb,ans:ans,go:-1,ok:false}; Q.gt=gt;
-    Q.scene=function(){ var bx=area(), h='', s='', cw=Math.min(150,bx.w/3.2), ch=Math.min(84,bx.h*.22), cy=bx.y+10,
-        gw=Math.min(120,bx.w/3.6), gh=Math.min(110,bx.h*.3), gy=cy+ch+Math.min(40,bx.h*.08), mid=bx.x+bx.w/2;
-      // the number sentence: a ○ b, the gap fills with the sign once it is right
-      [[sa,.2],[sb,.8]].forEach(function(c){ var x=bx.x+bx.w*c[1]; s+=rect(x-cw/2,cy,cw,ch,"#fff7e0",DK,3,14); h+='<div class="gate" style="left:'+(x-cw/2)+'px;top:'+cy+'px;width:'+cw+'px;height:'+ch+'px;cursor:default"><span>'+c[0]+'</span></div>'; });
-      s+='<circle cx="'+mid+'" cy="'+(cy+ch/2)+'" r="'+Math.min(30,ch*.38)+'" fill="'+(gt.ok?"#d9f7e2":"#ffffff")+'" stroke="'+(gt.ok?"#2f9e5b":DK)+'" stroke-width="3"/>';
-      if(gt.ok) s+=txt(mid,cy+ch/2+11,SG[ans],30,"#1f7a3f");
-      for(var i=0;i<3;i++){ var x=bx.x+bx.w*(i+.5)/3; s+=rect(x-gw/2,gy,gw,gh,"#e7f1ff",i===gt.go?(gt.ok?"#2f9e5b":"#e8504a"):DK,i===gt.go?5:3,14);
-        h+='<div class="gate sg" data-g="'+i+'" style="left:'+(x-gw/2)+'px;top:'+gy+'px;width:'+gw+'px;height:'+gh+'px"><span>'+SG[i]+'</span></div>'; }
-      var rx=gt.go<0?mid:bx.x+bx.w*(gt.go+.5)/3, ry=gt.go<0?bx.y+bx.h-20:gy+gh+(gt.ok?-gh*.4:40);
-      h+='<div class="hero'+(gt.go>=0&&!gt.ok?" bump":"")+'" style="left:'+rx+'px;top:'+Math.min(ry,bx.y+bx.h-20)+'px;font-size:'+Math.min(56,bx.h*.16)+'px">🏃</div>';
+    Q.scene=function(){ var bx=area(), h='', s='', mid=bx.x+bx.w/2, gw=Math.min(130,bx.w*.24), gh=Math.min(90,(bx.h-90)/3.3), gp=Math.max(6,gh*.14), sy=bx.y+12,
+        cw=Math.min(170,(bx.w-gw)/2-24), ch=Math.min(90,gh*1.3), cy=sy+gh*1.5+gp-ch/2;
+      // the number sentence: a [ > = < ] b, the three sign doors stand in the gap between the two numbers
+      [[sa,-1],[sb,1]].forEach(function(c){ var x=mid+c[1]*(gw/2+14+cw/2); s+=rect(x-cw/2,cy,cw,ch,"#fff7e0",DK,3,14); h+='<div class="gate" style="left:'+(x-cw/2)+'px;top:'+cy+'px;width:'+cw+'px;height:'+ch+'px;cursor:default"><span>'+c[0]+'</span></div>'; });
+      for(var i=0;i<3;i++){ var y=sy+i*(gh+gp), on=i===gt.go, dim=gt.ok&&!on;
+        s+=rect(mid-gw/2,y,gw,gh,on&&gt.ok?"#d9f7e2":dim?"#f3f6fa":"#e7f1ff",on?(gt.ok?"#2f9e5b":"#e8504a"):dim?"#c9d3de":DK,on?5:3,14);
+        h+='<div class="gate sg" data-g="'+i+'" style="left:'+(mid-gw/2)+'px;top:'+y+'px;width:'+gw+'px;height:'+gh+'px'+(dim?';opacity:.35':'')+'"><span>'+SG[i]+'</span></div>'; }
+      var ry=bx.y+bx.h-20, rx=gt.go<0?mid:mid+(gt.ok?0:(gt.go-1)*30);
+      h+='<div class="hero'+(gt.go>=0&&!gt.ok?" bump":"")+'" style="left:'+rx+'px;top:'+(gt.ok?ry-30:ry)+'px;font-size:'+Math.min(56,bx.h*.16)+'px">'+(gt.ok?"🙌":"🏃")+'</div>';
       return svg(s)+h; };
     K.hideAll(); Q.act={t:"gate",ans:ans}; Q.anim=false; draw();
-    task(['Which sign makes it true? <b>'+sa+' ○ '+sb+'</b> Run through that door.','哪个符号对？<b>'+sa+' ○ '+sb+'</b> 跑进那扇门。']);
-    tell(Q.got?["Next gate!","下一组门！"]:["Tap a door to run!","点一扇门，冲过去！"]);
+    task(['Which sign makes it true? <b>'+sa+' ○ '+sb+'</b> Tap it.','哪个符号对？<b>'+sa+' ○ '+sb+'</b> 点一下它。']);
+    tell(Q.got?["Next one!","下一题！"]:["Tap the sign between the numbers!","点两个数中间的符号！"]);
   }
   function gateTap(i){ var gt=Q.gt; if(!gt||busyQ()||Q.k!=="gates"||gt.ok) return; gt.go=i;
     if(i===gt.ans){ gt.ok=true; return step(gatesNext,cmpWhy(gt.a,gt.b,gt.sa,gt.sb),1700); }
@@ -322,8 +321,14 @@
       // the segments between ticks zoom in, while finer steps are still to come
       if(ar.unit>Math.pow(10,3-p)) for(var j=0;j<10;j++) h+='<div class="seg" data-z="'+j+'" style="left:'+(x0+j*st+3)+'px;top:'+(y+22)+'px;width:'+(st-6)+'px"></div>';
       var dy=y+30+(ar.unit>Math.pow(10,3-p)?22:0); h+=tag(x0,dy,V(ar.lo,lp(ar.unit)))+tag(x1,dy,V(ar.lo+ar.unit*10,lp(ar.unit)));
-      if(ar.unit<100) h+='<div class="zoomtag" style="left:'+(bx.x+bx.w/2)+'px;top:'+(y-70)+'px">🔍 '+T("zoomed in","放大了")+'</div>';
-      if(ar.shot>=0){ var sx=x0+ar.shot*st; h+='<div class="arrow" style="left:'+sx+'px;top:'+(y-38)+'px">🏹</div>'+tag(sx,y-80,V(ar.lo+ar.shot*ar.unit,lp(ar.unit)+1),ar.hit?"ok":"no"); }
+      if(ar.unit<100) h+='<div class="zoomtag" style="left:'+(bx.x+bx.w/2)+'px;top:'+(dy+4)+'px">🔍 '+T("zoomed in","放大了")+'</div>';
+      // the archer, and the arrow: it flies from the bow to the mark; a hit lands in a target, a miss sticks in the line
+      var ax=bx.x+36, ay=top+(ar.wd&&bx.w<560?96:26); h+='<div class="archer" style="left:'+ax+'px;top:'+ay+'px">🏹</div>';
+      if(ar.shot>=0){ var sx=x0+ar.shot*st, fl=ar.fl, ok=fl?fl.ok:ar.hit, ty=ok?y-48:y-4, flying=fl&&fl.ph===0, tx=flying?ax+18:sx, tyy=flying?ay:ty,
+          ang=Math.atan2(ty-ay,sx-ax-18)*180/Math.PI+(!ok&&!flying?18:0);
+        if(ok&&!flying) h+='<div class="board" style="left:'+sx+'px;top:'+(y-48)+'px">🎯</div>';
+        h+='<div class="arw'+(!ok&&!flying?" wob":"")+'" data-tx="'+sx+'" data-ty="'+ty+'" style="left:'+(tx-64)+'px;top:'+(tyy-8)+'px;transform:rotate('+ang.toFixed(1)+'deg)"><svg width="64" height="16" viewBox="0 0 64 16"><path d="M2 3l8 5-8 5M6 3l8 5-8 5" fill="none" stroke="#c0392b" stroke-width="2.4" stroke-linejoin="round"/><line x1="4" y1="8" x2="54" y2="8" stroke="#6b4a2b" stroke-width="3.2" stroke-linecap="round"/><path d="M52 2l12 6-12 6z" fill="#5a6470"/></svg></div>';
+        if(!flying) h+=tag(sx+34,ok?y-104:y-72,V(ar.lo+ar.shot*ar.unit,lp(ar.unit)+1),ok?"ok":"no"); }
       return svg(s)+h; };
     archButtons(); task(ar.wd?['Shoot the arrow at <b>'+words(D(v))+'</b>.','把箭射到<b>'+words(D(v))+'</b>。']:['Shoot the arrow at <b>'+D(v)+'</b>.','把箭射到 <b>'+D(v)+'</b>。']);
     tell(Q.got?["Next target!","下一个靶子！"]:p>1?["Tap a gap to zoom in; tap a mark to shoot.","点两条刻度之间放大，点刻度射箭。"]:["Tap a mark to shoot.","点刻度射箭。"]);
@@ -334,9 +339,14 @@
     var tick=(ar.v-lo)/u, onLine=ar.v>=lo&&ar.v<=lo+10*u;
     if(onLine&&ar.v%u===0) Q.act={t:"arch",tick:tick,zoom:-1}; else if(onLine) Q.act={t:"arch",zoom:Math.floor((ar.v-lo)/u)}; else Q.act={t:"arch",out:1};
     Q.anim=false; draw(); }
-  function archZoom(j){ var ar=Q.ar; if(!ar||busyQ()||Q.k!=="archery"||ar.hit||ar.unit<=Math.pow(10,3-ar.p)) return; ar.lo=ar.lo+j*ar.unit; ar.unit/=10; ar.shot=-1; K.tone([500,800],.05); archButtons(); }
-  function archOut(){ var ar=Q.ar; if(!ar||busyQ()||Q.k!=="archery"||ar.unit>=100) return; ar.unit*=10; ar.lo=Math.floor(ar.lo/(ar.unit*10))*ar.unit*10; ar.shot=-1; K.tone([800,500],.05); archButtons(); }
-  function archShoot(i){ var ar=Q.ar; if(!ar||busyQ()||Q.k!=="archery"||ar.hit) return; var got=ar.lo+i*ar.unit; ar.shot=i; K.tone([900,300],.08);
+  function archZoom(j){ var ar=Q.ar; if(!ar||busyQ()||Q.k!=="archery"||ar.hit||ar.unit<=Math.pow(10,3-ar.p)) return; ar.lo=ar.lo+j*ar.unit; ar.unit/=10; ar.shot=-1; ar.fl=null; K.tone([500,800],.05); archButtons(); }
+  function archOut(){ var ar=Q.ar; if(!ar||busyQ()||Q.k!=="archery"||ar.unit>=100) return; ar.unit*=10; ar.lo=Math.floor(ar.lo/(ar.unit*10))*ar.unit*10; ar.shot=-1; ar.fl=null; K.tone([800,500],.05); archButtons(); }
+  function archShoot(i){ var ar=Q.ar; if(!ar||busyQ()||Q.k!=="archery"||ar.hit) return; var got=ar.lo+i*ar.unit, ok=got===ar.v; ar.shot=i; K.tone([900,300],.08);
+    // the arrow flies first (moved on the element itself, since draw() rebuilds the scene), then it lands
+    ar.fl={ok:ok,ph:0}; Q.anim=true; draw();
+    K.later(function(){ var el=document.querySelector("#scene .arw"); if(el){ el.style.left=(+el.getAttribute("data-tx")-64)+"px"; el.style.top=(+el.getAttribute("data-ty")-8)+"px"; } },40);
+    K.later(function(){ if(Q.ar!==ar||Q.over) return; ar.fl.ph=1; Q.anim=false; K.tone(ok?[1200,1500]:[220],.07); archLand(i,got); },520); }
+  function archLand(i,got){ var ar=Q.ar;
     if(got===ar.v){ ar.hit=true; return step(archNext,["Bullseye! "+D(ar.v)+".","正中靶心！"+D(ar.v)+"。"],1500); }
     var p=ar.p, low=Math.floor(ar.v/100)*100, w;
     if(p===1) w=[D(ar.v)+" is "+(ar.v%1000/100)+" small step"+(ar.v%1000===100?"":"s")+" after "+V(Math.floor(ar.v/1000)*1000,0)+"; each step is 0.1. You hit "+D(got)+".",D(ar.v)+" 是从 "+V(Math.floor(ar.v/1000)*1000,0)+" 往后数 "+(ar.v%1000/100)+" 小格，每格 0.1。你射中的是 "+D(got)+"。"];
