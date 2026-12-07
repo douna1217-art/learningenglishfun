@@ -140,7 +140,7 @@
 .btl .wfill{position:absolute;left:3px;right:3px;bottom:3px;max-height:calc(100% - 6px);background:linear-gradient(180deg,#8fd3ff,#3a9be0);border-radius:0 0 11px 11px;transition:height .9s ease-in-out}
 .wm{position:absolute;left:0;right:0;height:16px;transform:translateY(50%);z-index:2}
 .wm:after{content:"";position:absolute;left:0;width:28%;top:7px;height:2px;background:#17402a}.wm.one:after{width:100%;height:3px}
-.wm.tap{cursor:pointer}.wm.tap:hover:after,.wm.ok:after{width:100%;background:#2f9e5b;height:4px}.wm.no:after{width:100%;background:#e8504a;height:4px}
+.btl.tapb{cursor:pointer}.wm.tap{cursor:pointer}.wm.tap:hover:after,.wm.ok:after{width:100%;background:#2f9e5b;height:4px}.wm.no:after{width:100%;background:#e8504a;height:4px}
 .cat{position:absolute;z-index:5;height:26px;border-radius:13px;background:radial-gradient(circle at 13px 13px,#9be15d 9px,#5fb02c 10px,transparent 11px) 0 0/22px 26px repeat-x;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
 .cat:after{content:"🐛";position:absolute;right:-12px;top:-8px;font-size:1.5rem}
 .tag.lp{font-size:.95rem;padding:0 6px;background:transparent;box-shadow:none}
@@ -394,33 +394,35 @@
     do{ if(L<=1){ b=pick([2,3,4]); d=b*2; } else if(L<=2){ var pr=pick([[2,3],[3,4],[2,5],[4,6],[2,3]]); b=pr[0]; d=pr[1]; if(K.rnd(2)){ var z=b; b=d; d=z; } } else { b=rint(2,6); d=rint(2,6); }
       C=L>=4&&K.rnd(2)===1?2:1; a=rint(1,C*b-1); c=rint(1,d-1); key=a+"/"+b+"-"+c+"/"+d; }
     while((b===d||lcm(b,d)>12||a*d<=c*b||red(a,b)[1]!==b||red(c,d)[1]!==d||!fresh(key))&&t++<100);
-    var N=lcm(b,d), wt={a:a,b:b,c:c,d:d,C:C,n:b,ph:0,N:N,to:a*N/b-c*N/d,shot:-1}; Q.wt=wt;
+    var N=lcm(b,d), wt={a:a,b:b,c:c,d:d,C:C,n:b,N:N,to:a*N/b-c*N/d,shot:-1,lv:null}; Q.wt=wt;
     Q.scene=function(){ var bx=area(), h='', wide=bx.w>520, ch=Math.min(250,bx.h-30), cw=wide?110:86, cx=bx.x+bx.w*(wide?.38:.42), cy=bx.y+bx.h-ch-6, n=wt.n;
-      var lvl=wt.a/wt.b; if(wt.shot>=0&&wt.ok) lvl=wt.shot/wt.N;
-      h+='<div class="btl" style="left:'+(cx-cw/2)+'px;top:'+cy+'px;width:'+cw+'px;height:'+ch+'px"><b class="wfill" style="height:'+(lvl/wt.C*100)+'%"></b>';
-      for(var k=1;k<n*wt.C;k++) h+='<i class="wm'+(k%n===0?" one":"")+(wt.ph?" tap":"")+(wt.shot===k?(wt.ok?" ok":" no"):"")+'" data-w="'+k+'" style="bottom:'+(k/(n*wt.C)*100)+'%"></i>';
+      // the water: tap the bottle and it goes down to that mark
+      var lvl=wt.lv!=null?wt.lv:wt.a/wt.b;
+      h+='<div class="btl tapb" data-wb="1" style="left:'+(cx-cw/2)+'px;top:'+cy+'px;width:'+cw+'px;height:'+ch+'px"><b class="wfill" style="height:'+(lvl/wt.C*100)+'%"></b>';
+      for(var k=1;k<n*wt.C;k++) h+='<i class="wm'+(k%n===0?" one":"")+(wt.shot===k?(wt.ok?" ok":" no"):"")+'" data-w="'+k+'" style="bottom:'+(k/(n*wt.C)*100)+'%"></i>';
       h+='</div>'+tag(cx,cy-34,wt.C===2?"2 L":"1 L","");
       // how much is in it, and how much is drunk
       var tx=cx+cw/2+(wide?70:50); h+=tag(cx-cw/2-(wide?70:52),cy+ch*(1-wt.a/wt.b/wt.C)-18,T("Has ","有 ")+MF(wt.a,wt.b)+" L","");
       h+='<div class="pic" style="left:'+tx+'px;top:'+(cy+ch*.22)+'px">🥤</div>'+tag(tx,cy+ch*.22+40,T("Drink ","喝掉 ")+F(wt.c,wt.d)+" L","no");
       return h; };
-    waterButtons(); Q.act={t:"marks",n:N,cur:b}; Q.anim=false; draw();
-    taskF(['The bottle has '+MF(a,b)+' L. You drink '+F(c,d)+' L. First mark the bottle so <b>both</b> amounts are on the marks.','水壶里有 '+MF(a,b)+' 升，喝掉 '+F(c,d)+' 升。先画刻度，让<b>两个</b>数都正好在刻度上。']);
-    tell(Q.got?["Next bottle!","下一个水壶！"]:["Use − and + to change the marks.","用 − 和 + 改刻度。"]);
+    waterButtons(); Q.act={t:"water",n:N,cur:b,k:a*N/b-c*N/d}; Q.anim=false; draw();
+    taskF(['The bottle has '+MF(a,b)+' L. You drink '+F(c,d)+' L. Make marks so <b>both</b> amounts are on them, then tap the bottle where the water will be.','水壶里有 '+MF(a,b)+' 升，喝掉 '+F(c,d)+' 升。先用 − + 改刻度，让<b>两个</b>数都在刻度上，再点水壶：喝完水位在哪里？']);
+    tell(Q.got?["Next bottle!","下一个水壶！"]:["− and + change the marks. Then tap the bottle.","− 和 + 改刻度，再点水壶。"]);
   }
-  function waterButtons(){ var wt=Q.wt; if(!wt.ph) stepper(T("parts in 1 L","1 升分成"),wt.n,'<button type="button" class="bb go" data-b="wgo">📏 '+T("Mark it","画好刻度")+'</button>'); else K.hideAll(); }
-  function waterStep(dn){ var wt=Q.wt; if(!wt||busyQ()||Q.k!=="water"||wt.ph) return; wt.n=Math.max(2,Math.min(24,wt.n+dn)); if(Q.act) Q.act.cur=wt.n; var e=$("sv-n"); if(e) e.textContent=wt.n; K.tone([300+wt.n*20],.04); draw(); }
-  function waterMark(){ var wt=Q.wt; if(!wt||busyQ()||Q.k!=="water"||wt.ph) return; var n=wt.n;
-    if(n%wt.b||n%wt.d){ var off=n%wt.d?F(wt.c,wt.d):MF(wt.a,wt.b);
-      return fail(["With "+n+" parts in 1 L, "+off+" L is not on a mark. The parts must fit both "+wt.b+" and "+wt.d+".","1 升分成 "+n+" 份，"+off+" 升不在刻度上。份数要既能被 "+wt.b+" 整除，又能被 "+wt.d+" 整除。"]); }
-    wt.ph=1; wt.N=n; wt.to=wt.a*n/wt.b-wt.c*n/wt.d; pop(); Q.act={t:"level",k:wt.to}; waterButtons(); draw();
-    taskF(['Each mark is '+F(1,n)+' L. Tap the mark where the water will be after you drink '+F(wt.c,wt.d)+' L.','每格是 '+F(1,n)+' 升。喝掉 '+F(wt.c,wt.d)+' 升以后，水在哪一格？点那一格。']);
-    tell(["Each mark is "+F(1,n)+" L. Count the marks!","每格是 "+F(1,n)+" 升，数一数格子！"]); }
-  function waterTap(k){ var wt=Q.wt; if(!wt||busyQ()||Q.k!=="water"||!wt.ph) return; wt.shot=k; var n=wt.N, x=wt.a*n/wt.b, y=wt.c*n/wt.d;
+  function waterButtons(){ var wt=Q.wt; K.btns('<div class="stp"><span>'+T("parts in 1 L","1 升分成几份")+'</span><i><button type="button" data-s="n-">−</button><b id="sv-n">'+wt.n+'</b><button type="button" data-s="n+">+</button></i></div>',1); }
+  function waterStep(dn){ var wt=Q.wt; if(!wt||busyQ()||Q.k!=="water") return; wt.shot=-1; wt.n=Math.max(2,Math.min(24,wt.n+dn)); if(Q.act) Q.act.cur=wt.n; var e=$("sv-n"); if(e) e.textContent=wt.n; K.tone([300+wt.n*20],.04); draw(); }
+  // a tap on the bottle: the nearest mark
+  function waterAt(ev,el){ var wt=Q.wt, r=el.getBoundingClientRect(), m=wt.n*wt.C, k=Math.round((1-(ev.clientY-r.top)/r.height)*m); waterTap(Math.max(1,Math.min(m-1,k))); }
+  function waterTap(k){ var wt=Q.wt; if(!wt||busyQ()||Q.k!=="water") return; var n=wt.n; wt.shot=k;
+    var el=$("scene").querySelector(".wfill"); if(el) el.style.height=(k/n/wt.C*100)+"%";
+    // the marks must fit both amounts, or the answer cannot be on a mark
+    if(n%wt.b||n%wt.d){ var off=n%wt.d?F(wt.c,wt.d):MF(wt.a,wt.b); wt.ok=false; Q.anim=true;
+      return K.later(function(){ if(Q.wt!==wt||Q.over) return; Q.anim=false; wt.lv=null; fail(["With "+n+" parts in 1 L, "+off+" L is not on a mark. Change the marks so they fit both "+wt.b+" and "+wt.d+".","1 升分成 "+n+" 份，"+off+" 升不在刻度上。改一改刻度：份数要既能被 "+wt.b+" 整除，又能被 "+wt.d+" 整除。"]); wt.shot=-1; },900); }
+    wt.N=n; wt.to=wt.a*n/wt.b-wt.c*n/wt.d; var x=wt.a*n/wt.b, y=wt.c*n/wt.d;
     var why=[work(wt.a,wt.b,wt.c,wt.d,"−")+(n!==lcm(wt.b,wt.d)?" (= "+F(x-y,n)+")":"")+": "+x+" marks take away "+y+" marks leaves "+(x-y)+".",work(wt.a,wt.b,wt.c,wt.d,"−")+(n!==lcm(wt.b,wt.d)?"（= "+F(x-y,n)+"）":"")+"："+x+" 格减 "+y+" 格，还剩 "+(x-y)+" 格。"];
-    wt.ok=k===wt.to; K.tone(wt.ok?[500,420,340]:[200,150],.08);
-    if(wt.ok){ var el=$("scene").querySelector(".wfill"); if(el) el.style.height=(wt.to/n/wt.C*100)+"%"; Q.anim=true; return K.later(function(){ Q.anim=false; step(waterNext,why,2600); },900); }
-    failNext(why,waterNext,wt,"wt"); }
+    wt.ok=k===wt.to; wt.lv=k/n; K.tone(wt.ok?[500,420,340]:[200,150],.08); Q.anim=true; Q.act=null;
+    if(wt.ok) return K.later(function(){ Q.anim=false; step(waterNext,why,2600); },900);
+    K.later(function(){ if(Q.wt!==wt||Q.over) return; Q.anim=false; failNext(why,waterNext,wt,"wt"); },900); }
 
   // ---------- bugs: measure each caterpillar and put an X on the line plot, then answer a question ----------
   function newBugs(){ Q.need=5; bugsNext(); }
@@ -497,16 +499,16 @@
   $("btns").addEventListener("click",function(e){ var b=e.target.closest?e.target.closest("button"):null; if(!b||!Q||b.disabled) return;
     if(b.hasAttribute("data-o")){ var o=+b.getAttribute("data-o"); if(Q.k==="bar") return barPick(o); if(Q.k==="bugs") return bugsPick(o); return; }
     if(b.hasAttribute("data-s")){ var dn=b.getAttribute("data-s")==="n+"?1:-1; if(Q.k==="bar") return barStep(dn); if(Q.k==="water") return waterStep(dn); return; }
-    var v=b.getAttribute("data-b"); if(v==="pgo") return packGo(); if(v==="bcut") return barCut(); if(v==="wgo") return waterMark(); });
-  $("scene").addEventListener("click",function(e){ if(!Q) return; var t=e.target.closest?e.target.closest("[data-it],[data-w],[data-lp],[data-z]"):null; if(!t) return;
+    var v=b.getAttribute("data-b"); if(v==="pgo") return packGo(); if(v==="bcut") return barCut(); });
+  $("scene").addEventListener("click",function(e){ if(!Q) return; var t=e.target.closest?e.target.closest("[data-it],[data-w],[data-wb],[data-lp],[data-z]"):null; if(!t) return;
     if(t.hasAttribute("data-it")) return packTap(+t.getAttribute("data-it"));
-    if(t.hasAttribute("data-w")) return waterTap(+t.getAttribute("data-w"));
+    if(t.hasAttribute("data-w")||t.hasAttribute("data-wb")) return waterAt(e,t.closest(".btl"));
     if(t.hasAttribute("data-lp")) return bugsTap(+t.getAttribute("data-lp"));
     if(t.hasAttribute("data-z")) return trailTap(+t.getAttribute("data-z")); });
   document.addEventListener("keydown",function(e){ if(!Q||$("over")||K.busy) return;
     if(Q.k==="pack"&&e.key==="Enter"){ packGo(); e.preventDefault(); return; }
     if(Q.k==="bar"){ if(Q.br&&!Q.br.ph){ if(e.key==="ArrowUp"||e.key==="ArrowRight"||e.key==="+"){ barStep(1); e.preventDefault(); } else if(e.key==="ArrowDown"||e.key==="ArrowLeft"||e.key==="-"){ barStep(-1); e.preventDefault(); } else if(e.key==="Enter"){ barCut(); e.preventDefault(); } } else if(/^[1-3]$/.test(e.key)) barPick(+e.key-1); return; }
-    if(Q.k==="water"&&Q.wt&&!Q.wt.ph){ if(e.key==="ArrowUp"||e.key==="ArrowRight"||e.key==="+"){ waterStep(1); e.preventDefault(); } else if(e.key==="ArrowDown"||e.key==="ArrowLeft"||e.key==="-"){ waterStep(-1); e.preventDefault(); } else if(e.key==="Enter"){ waterMark(); e.preventDefault(); } return; }
+    if(Q.k==="water"&&Q.wt){ if(e.key==="ArrowUp"||e.key==="ArrowRight"||e.key==="+"){ waterStep(1); e.preventDefault(); } else if(e.key==="ArrowDown"||e.key==="ArrowLeft"||e.key==="-"){ waterStep(-1); e.preventDefault(); } return; }
     if(Q.k==="bugs"&&Q.bg&&Q.bg.i>=4&&/^[1-3]$/.test(e.key)) return bugsPick(+e.key-1);
     if(Q.k==="trail"&&/^[1-4]$/.test(e.key)) return trailTap(+e.key-1);
   });
