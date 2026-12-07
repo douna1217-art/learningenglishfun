@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Camp Adventure</title>
+<meta name="theme-color" content="#3a7d2c">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Camp Adventure, Grade 5 Unit 6: converting measurement units, adding and subtracting fractions with unlike denominators, estimating with benchmark fractions and line plots. Race the fox: pack exactly 2.5 kg, cut energy bars into same-size pieces, mark the water bottle, measure caterpillars for a line plot and guess where the hiker stops.">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.badge{position:absolute;right:6px;z-index:7;background:rgba(255,255,255,.92);border-radius:18px;padding:0;box-shadow:0 0 0 3px #fff,0 4px 0 3px rgba(0,0,0,.1);pointer-events:none;overflow:hidden;display:flex;flex-direction:column}
+.badge svg{flex:1;min-height:0;width:100%;display:block}
+.badge b{display:block;background:#e3f2d9;font:700 .95rem/1.5 Fredoka,sans-serif;color:#17402a;text-align:center;white-space:nowrap}
+.wrap.fitted .badge b{font-size:1.1rem}
+.badge.grow{animation:cgrow .7s}@keyframes cgrow{40%{transform:scale(1.25)}}
+.brick{position:absolute;z-index:9;font-size:1.8rem;pointer-events:none;transition:left .8s ease-in,top .8s ease-in,transform .8s ease-in}
+.goldf{z-index:1;border-radius:22px;box-shadow:inset 0 0 0 6px #f5b301,inset 0 0 22px 8px rgba(255,216,74,.7);animation:gpulse 1.6s infinite alternate}
+@keyframes gpulse{to{box-shadow:inset 0 0 0 6px #ffd84a,inset 0 0 30px 12px rgba(255,216,74,.9)}}
+.goldtag{display:block;font:700 .95rem Fredoka,sans-serif;color:#3a7d2c;margin-bottom:2px}
+.eqbig{font-family:Fredoka,sans-serif;font-size:1.4rem;color:#3a7d2c}
+.stage .helper{max-width:52%}
+.meter{position:absolute;z-index:3;display:flex;gap:6px;transform:translateX(-50%)}.meter i{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 3px #fff;display:block}.meter i.on{background:#ffd84a;box-shadow:inset 0 0 0 3px #e0a800}
+.floor{position:absolute;left:0;right:0;bottom:0;z-index:0;background:linear-gradient(180deg,#dff0d6,#e8a35c)}
+.sv{position:absolute;left:0;top:0;z-index:2;overflow:visible;pointer-events:none}
+.sv text{font:700 15px Fredoka,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.wrap.fitted .sv text{font-size:18px}
+.sv .pc{transition:fill .5s}
+.kid.tap{cursor:pointer}.kid.tap i{animation:kbob 1.6s ease-in-out infinite}@keyframes kbob{50%{transform:translateY(-4px)}}
+.cell{position:absolute;z-index:4;cursor:pointer;border-radius:6px}.cell:hover{box-shadow:inset 0 0 0 3px rgba(255,255,255,.6)}
+.sc{position:absolute;z-index:6;transform:translate(-50%,-50%);font-size:1.5rem;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.15);cursor:pointer}
+.pz{position:absolute;z-index:5;border-radius:5px;box-shadow:inset 0 0 0 2px #4a2a14,0 2px 0 rgba(0,0,0,.2);transition:left .8s ease-in-out,top .8s ease-in-out,width .8s,height .8s}
+.tag{position:absolute;z-index:4;transform:translate(-50%,0);font:700 1.05rem Fredoka,sans-serif;color:#17402a;background:#fff;border-radius:10px;padding:1px 9px;box-shadow:0 2px 0 rgba(0,0,0,.12);white-space:nowrap}
+.tag.ok{background:#d9f7e2;color:#1f7a3f}.tag.no{background:#ffe0dc;color:#b0352c}.tag.big{font-size:1.35rem;padding:3px 12px}.tag.wd{white-space:normal;text-align:center;width:max-content}
+.kid{position:absolute;z-index:4;transform:translate(-50%,0);text-align:center;line-height:1}
+.kid i{display:block;font-style:normal;font-size:2rem;border-radius:50%;padding:4px;background:#fff;box-shadow:0 0 0 4px var(--c,#fff)}
+.wrap.fitted .kid i{font-size:2.5rem}
+.wk{position:absolute;z-index:4;display:flex;align-items:center;gap:6px;transform:translate(-50%,0);white-space:nowrap}
+.wk i{font-style:normal;font-size:1.9rem;line-height:1}
+.wk span{background:#fff;border-radius:12px;padding:4px 10px;font:700 1.05rem Fredoka,sans-serif;color:#123322;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.wk.no span{background:#ffe0dc;color:#b0352c;box-shadow:0 0 0 3px #e8504a}.wk.ok span{background:#d9f7e2}
+.wrap.fitted .tag{font-size:1.25rem}.wrap.fitted .wk span{font-size:1.25rem}.wrap.fitted .wk i{font-size:2.3rem}
+.belt{position:absolute;z-index:1;height:14px;border-radius:7px;background:repeating-linear-gradient(90deg,#6b5a4e 0 18px,#8d7a6c 18px 36px);animation:belt 1s linear infinite}@keyframes belt{to{background-position:36px 0}}
+.ch{position:absolute;z-index:5;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a8714a,#17402a 70%);box-shadow:0 3px 0 rgba(0,0,0,.25);cursor:pointer;transform:translate(-50%,-50%);transition:transform .15s}
+.ch.on{box-shadow:0 0 0 4px #ffd84a,0 3px 0 rgba(0,0,0,.25);transform:translate(-50%,-50%) scale(1.12)}
+.tk{position:absolute;z-index:5;width:26px;height:40px;transform:translate(-50%,-50%);cursor:pointer}
+.cart{position:absolute;z-index:6;font-size:2.1rem;transform:translate(-50%,-100%);transition:left .25s;pointer-events:none}
+.wrap.fitted .cart{font-size:2.6rem}
+.btns .bb{font-family:Fredoka,sans-serif;font-size:1.15rem;padding:9px 0}
+.btns .bb.go{background:#f5b301;color:#3b2a00;box-shadow:0 4px 0 #b88a00}.btns .bb.x{background:#ecf6e6}
+.btns .card{font-family:Fredoka,sans-serif;font-size:1.2rem;padding:10px 2px;background:#e3f2d9;color:#17402a}
+.btns .pd{font-family:Fredoka,sans-serif;font-size:1.4rem;padding:7px 0}
+.btns .pd.sw{font-size:1rem}
+@media (max-width:600px){.btns .pd.sw{font-size:1.4rem}.btns .pd.sw span{display:none}}
+.stp{display:flex;align-items:center;justify-content:center;gap:6px;background:#fff;border-radius:14px;padding:4px;box-shadow:0 3px 0 rgba(0,0,0,.08);font:700 1rem Fredoka,sans-serif;color:#17402a}
+.stp button{width:38px;height:38px;border-radius:12px;border:0;background:#e3f2d9;color:#17402a;font:700 1.4rem Fredoka,sans-serif;cursor:pointer;box-shadow:0 3px 0 #b9dcab}
+.stp b{min-width:1.4em;text-align:center;font-size:1.35rem;color:#123322}
+.stp i{display:flex;align-items:center;gap:6px;font-style:normal}
+@media (max-width:600px){.stp{flex-direction:column;gap:2px;min-width:0}.stp span{font-size:.85rem}.stp i{gap:3px}.stp button{width:32px;height:34px;padding:0}.stp b{min-width:1.1em}}
+/* a fraction: the numerator over the denominator; a mixed number: the whole part beside it */
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.02;margin:0 .1em}
+.fr b{display:block;border-bottom:.09em solid currentColor;padding:0 .14em;font-weight:inherit}
+.fr i{display:block;font-style:normal;padding:0 .14em}
+.mf{white-space:nowrap}
+/* the answer: a box for a whole number, two boxes for a fraction */
+.av{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;min-width:1.9em;height:1.55em;padding:0 .2em;margin:2px .15em;border-radius:12px;background:#fff;border:3px solid #f5b301;box-shadow:0 3px 0 rgba(0,0,0,.12);color:#3a7d2c;font:700 1.45em/1 Fredoka,sans-serif}.av:empty{animation:avb 1.4s ease-in-out infinite}@keyframes avb{50%{border-color:#ffe08a;background:#fffbe8}}
+.av.no{background:#ffd6d0;color:#b0352c;border-color:#e8504a;animation:kshake .4s}
+.fa{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;gap:3px;margin:2px .2em}
+.fa u{display:block;width:2.2em;height:3px;background:#3a7d2c;border-radius:2px}
+.fa b,.fa i{display:flex;align-items:center;justify-content:center;min-width:1.7em;height:1.3em;padding:0 .2em;border-radius:10px;background:#fff;border:3px solid #c4e3b8;color:#3a7d2c;font:700 1.25em/1 Fredoka,sans-serif;font-style:normal;cursor:pointer}
+.fa .on{border-color:#f5b301;animation:avb 1.4s ease-in-out infinite}
+.fa.no b,.fa.no i{background:#ffd6d0;color:#b0352c;border-color:#e8504a}.fa.no{animation:kshake .4s}
+.fa.ok b,.fa.ok i{background:#bff0cf;color:#1f7a3f;border-color:#2f9e5b;animation:none}
+.endbadge{width:170px;height:130px;margin:4px auto 0}.endbadge svg{width:100%;height:100%}
+.wrap .stage{height:max(400px,calc(100vh - 390px))}
+.elf{position:absolute;z-index:4;line-height:1;transform-origin:50% 100%;transition:transform 1.1s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.wand{position:absolute;z-index:4;font-size:3rem;transform:translate(-50%,0) rotate(-20deg);animation:wwig 1.6s ease-in-out infinite;pointer-events:none}.wand.sm{font-size:2.2rem}@keyframes wwig{50%{transform:translate(-50%,0) rotate(-8deg)}}
+.walker{position:absolute;z-index:6;font-size:2.3rem;transform:translate(-50%,-100%);transition:left .25s;pointer-events:none;line-height:1}
+.wrap.fitted .walker{font-size:2.8rem}
+.flag{position:absolute;z-index:5;font-size:2rem;transform:translate(-20%,-100%);pointer-events:none;line-height:1}
+.pot{position:absolute;z-index:4;cursor:pointer;border-radius:30%}
+.pic{position:absolute;z-index:4;transform:translate(-50%,-50%);font-size:2.6rem;white-space:nowrap;letter-spacing:2px}
+.wrap.fitted .pic{font-size:3.2rem}
+@media (max-width:600px){.pic{font-size:2.1rem;letter-spacing:0}}
+.floor{background:repeating-linear-gradient(90deg,#8bc34a 0 40px,#7cb342 40px 80px)!important;box-shadow:inset 0 3px 0 #fff}
+.rs{position:absolute;z-index:3;width:6px;height:6px;border-radius:50%;background:#fff;transform:translate(-50%,0)}
+.rn{position:absolute;z-index:6;font-size:1.7rem;line-height:1;transform:translate(-50%,0);transition:left .6s ease-out;pointer-events:none}
+.rn.me{font-size:1.9rem}.rf{position:absolute;z-index:5;font-size:1.6rem;line-height:1;transform:translate(-50%,0);pointer-events:none}
+.ev{position:absolute;z-index:3;transform:translate(-50%,0);font:700 1.05rem Fredoka,sans-serif;color:#17402a;background:#fff;border-radius:14px;padding:3px 12px;box-shadow:0 2px 0 rgba(0,0,0,.1);white-space:nowrap}
+.hero{position:absolute;z-index:5;line-height:1;transform:translate(-50%,-100%);transition:left .9s ease-in-out,top .7s ease-in-out;pointer-events:none}
+.hero.bump{animation:hbump .5s}@keyframes hbump{30%{transform:translate(-30%,-100%) rotate(12deg)}60%{transform:translate(-60%,-100%) rotate(-8deg)}}
+.gate{position:absolute;z-index:4;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:14px}
+.gate span{font:700 1.45rem Fredoka,sans-serif;color:#17402a}.wrap.fitted .gate span{font-size:1.7rem}
+.tk{width:30px;height:46px}
+.seg{position:absolute;z-index:5;height:30px;border-radius:8px;background:#e3f2d9;box-shadow:inset 0 0 0 2px #a8d39a;cursor:pointer}.seg:hover{background:#cfe9c3}
+.zoomtag{position:absolute;z-index:4;transform:translate(-50%,0);font:700 .95rem Fredoka,sans-serif;color:#3a7d2c}
+.arrow{position:absolute;z-index:6;font-size:2rem;transform:translate(-50%,-50%) rotate(-45deg);pointer-events:none;animation:afly .35s ease-out}@keyframes afly{from{top:110%;opacity:1}}
+.fish{position:absolute;z-index:5;display:flex;align-items:center;gap:4px;cursor:pointer;animation-name:swim;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
+@keyframes swim{to{transform:translateX(var(--sw))}}
+.fish i{font-style:normal;font-size:1.9rem;line-height:1}.fish span{background:#fff;border-radius:12px;padding:2px 9px;font:700 1.15rem Fredoka,sans-serif;color:#123322;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.fish.caught{animation:none;transform:translateY(-30px) scale(1.15)}.fish.caught span{background:#d9f7e2;box-shadow:0 0 0 3px #2f9e5b}
+.fish.flee span{background:#ffe0dc;box-shadow:0 0 0 3px #e8504a}
+.runner{position:absolute;z-index:5;transform:translate(-50%,0);text-align:center;cursor:pointer;transition:left .6s,top .6s;line-height:1}
+.runner i{display:block;font-style:normal;font-size:2.2rem}.runner span{display:inline-block;margin-top:3px;background:#fff;border-radius:10px;padding:2px 8px;font:700 1.05rem Fredoka,sans-serif;color:#123322;box-shadow:0 2px 0 rgba(0,0,0,.12);white-space:nowrap}
+.runner.on{cursor:default}.runner.bump span{background:#ffe0dc;box-shadow:0 0 0 3px #e8504a}
+@media (max-width:600px){.runner i{font-size:1.8rem}.runner span{font-size:.95rem;padding:2px 6px}}
+.hole{position:absolute;z-index:5;transform:translate(-50%,0);cursor:pointer;width:84px;height:44px;display:flex;align-items:flex-start;justify-content:center}
+.hole span{background:#fff;border-radius:10px;padding:2px 8px;font:700 1.15rem Fredoka,sans-serif;color:#123322;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.ball{position:absolute;z-index:6;font-size:2.2rem;line-height:1;transform:translate(-50%,0);transition:left 1.1s cubic-bezier(.5,0,.6,1),top 1.1s ease-in;pointer-events:none}
+.btns .bb:disabled{opacity:.45;cursor:default}
+
+.scr{position:absolute;z-index:5;transform:translate(-50%,0);font:700 1.5rem "Courier New",monospace;color:#7dff9a;letter-spacing:1px;white-space:nowrap}
+.sign{position:absolute;z-index:5;transform:translate(-50%,0);background:#2f6fb5;color:#fff;font:700 1.15rem Fredoka,sans-serif;border-radius:10px;padding:4px 12px;box-shadow:0 3px 0 #1d4c80;white-space:nowrap}
+.note{position:absolute;z-index:5;transform:translate(-50%,0);background:#9fd8a8;color:#123322;font:700 1.3rem Fredoka,sans-serif;border-radius:6px;padding:8px 14px;box-shadow:inset 0 0 0 3px #4f9a5a,0 3px 0 rgba(0,0,0,.15);white-space:nowrap}
+.pile{position:absolute;z-index:5;transform:translate(-50%,0);text-align:center;cursor:pointer;line-height:1.1}
+.pile i{display:inline-flex;align-items:center;justify-content:center;min-width:48px;height:48px;padding:0 6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#e0a800);box-shadow:inset 0 0 0 3px #b88a00,0 3px 0 rgba(0,0,0,.2);font:700 .85rem Fredoka,sans-serif;font-style:normal;color:#3b2a00;white-space:nowrap}
+.pile.bill i{border-radius:8px;background:#9fd8a8;box-shadow:inset 0 0 0 3px #4f9a5a,0 3px 0 rgba(0,0,0,.2);color:#123322}
+.pile span{display:block;margin-top:4px;font:700 1.05rem Fredoka,sans-serif;color:#3b2a00}
+.gc{position:absolute;z-index:5;cursor:pointer;display:block}.gc:hover{background:rgba(245,179,1,.25)}
+.fl{position:absolute;z-index:5;transform:translate(-50%,-50%);font-style:normal;line-height:1;pointer-events:none;animation:flpop .5s ease-out backwards}@keyframes flpop{from{transform:translate(-50%,-50%) scale(0)}}
+.jug{position:absolute;z-index:4;border-radius:10px 10px 18px 18px;background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 3px #17402a;overflow:hidden}
+.jug b,.cup b{position:absolute;left:3px;right:3px;bottom:3px;background:linear-gradient(180deg,#ffb347,#f47c20);border-radius:0 0 12px 12px}
+.jug b.drain{animation:drain 1.1s ease-in-out}@keyframes drain{from{height:var(--h0)}}
+.cup{position:absolute;z-index:4;border-radius:4px 4px 14px 14px;background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 3px #17402a}
+.cup b{border-radius:0 0 10px 10px}.cup b.fill{animation:fillup .9s ease-out backwards}@keyframes fillup{from{height:0}}
+.mk{position:absolute;left:0;right:0;height:14px;transform:translateY(50%);cursor:pointer;z-index:2}
+.mk:after{content:"";position:absolute;left:0;width:30%;top:6px;height:2px;background:#17402a}.mk.five:after{width:55%;height:3px}
+.mk.on:after{width:100%;height:4px;background:#e8504a}.mk:hover:after{background:#e8504a}
+.dg{position:absolute;z-index:4;display:flex;align-items:center;justify-content:center;font-family:Fredoka,sans-serif;font-weight:700;color:#ffe08a;text-shadow:0 0 8px #ff8a00}
+.gap{position:absolute;z-index:6;width:30px;height:34px;transform:translate(-50%,0);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.gap i{display:block;width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.35);box-shadow:0 0 0 2px rgba(255,255,255,.6)}
+.gap:hover i{background:#fff}.gap.ok i{background:#7dff9a;width:16px;height:16px}.gap.no i{background:#ff6b5e;width:16px;height:16px}
+.boom{position:absolute;z-index:7;font-size:4rem;transform:translate(-50%,-50%);pointer-events:none;animation:boom 1s ease-out}@keyframes boom{from{transform:translate(-50%,150%) scale(.3);opacity:.4}60%{transform:translate(-50%,-50%) scale(1.3)}}
+.fizz{position:absolute;z-index:7;font-size:2.6rem;transform:translate(-50%,-50%);pointer-events:none;animation:fizz 1s ease-out forwards}@keyframes fizz{to{opacity:0;transform:translate(-50%,-120%)}}
+.btns .bb.card{font-size:1.35rem}
+@media (max-width:600px){.scr{font-size:1.15rem}.sign{font-size:1rem;padding:3px 8px}.note{font-size:1.1rem;padding:6px 10px}.pile i{min-width:42px;height:42px;font-size:.75rem}}
+.gear{position:absolute;z-index:5;transform:translate(-50%,0);text-align:center;cursor:pointer;line-height:1.05;transition:left .35s,top .35s}
+.gear i{display:block;font-style:normal;font-size:2.1rem}.gear span{display:inline-block;margin-top:2px;background:#fff;border-radius:10px;padding:2px 7px;font:700 .95rem Fredoka,sans-serif;color:#123322;box-shadow:0 2px 0 rgba(0,0,0,.12);white-space:nowrap}
+.gear.in i{font-size:1.6rem}.gear.in span{background:#d9f7e2;font-size:.85rem}
+.op{position:absolute;z-index:5;transform:translate(-50%,0);font:700 1.6rem Fredoka,sans-serif;color:#17402a}
+.btl{position:absolute;z-index:4;border-radius:18px 18px 14px 14px;background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 3px #17402a}
+.btl .wfill{position:absolute;left:3px;right:3px;bottom:3px;max-height:calc(100% - 6px);background:linear-gradient(180deg,#8fd3ff,#3a9be0);border-radius:0 0 11px 11px;transition:height .9s ease-in-out}
+.wm{position:absolute;left:0;right:0;height:16px;transform:translateY(50%);z-index:2}
+.wm:after{content:"";position:absolute;left:0;width:28%;top:7px;height:2px;background:#17402a}.wm.one:after{width:100%;height:3px}
+.wm.tap{cursor:pointer}.wm.tap:hover:after,.wm.ok:after{width:100%;background:#2f9e5b;height:4px}.wm.no:after{width:100%;background:#e8504a;height:4px}
+.cat{position:absolute;z-index:5;height:26px;border-radius:13px;background:radial-gradient(circle at 13px 13px,#9be15d 9px,#5fb02c 10px,transparent 11px) 0 0/22px 26px repeat-x;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
+.cat:after{content:"🐛";position:absolute;right:-12px;top:-8px;font-size:1.5rem}
+.tag.lp{font-size:.95rem;padding:0 6px;background:transparent;box-shadow:none}
+.lpt{position:absolute;z-index:5;height:52px;cursor:pointer;border-radius:8px}.lpt:hover{background:rgba(58,125,44,.15)}.lpt.no{background:rgba(232,80,74,.25)}
+.xm{position:absolute;z-index:6;transform:translate(-50%,0);font:700 1.3rem Fredoka,sans-serif;color:#c0392b;pointer-events:none}.xm.pop{animation:xpop .4s ease-out}@keyframes xpop{from{transform:translate(-50%,0) scale(0)}}
+.zone{position:absolute;z-index:3;cursor:pointer;border-radius:10px;opacity:.85}.zone:hover{opacity:1;box-shadow:inset 0 0 0 3px #3a7d2c}.zone.ok{box-shadow:inset 0 0 0 4px #2f9e5b}.zone.no{box-shadow:inset 0 0 0 4px #e8504a}
+.pic.sm{font-size:1.9rem}
+.hiker{position:absolute;z-index:6;font-size:2.2rem;line-height:1;transform:translate(-50%,0) scaleX(-1);transition:left 1.2s ease-in-out;pointer-events:none}
+</style>
+</head><body>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261231a"></script><script src="g1kit.js?v=20261203c"></script>
+<script>
+(function(){
+  "use strict";
+  // Camp Adventure (Grade 5, Unit 6: converting measurement units, adding and subtracting fractions with unlike denominators,
+  // estimating with ½ and 1, line plots with fractions). A level is 6 events; 5 won opens the next. Each event is a race against
+  // the fox: every right move takes the child a step on, every mistake takes the fox a step on, and the fox wins with 3. Easier
+  // events come first through a level. No hints before an answer; after a mistake the helper says why.
+  //   pack   put exactly 2.5 kg in the backpack (the things are in grams); also litres/millilitres, metres/centimetres   (hands-on)
+  //   bar    cut 1/2 and 1/3 of a bar into same-size pieces (choose how many), then say how much together            (hands-on)
+  //   water  mark the bottle so 3/4 L and 1/3 L are both on marks, then tap where the water is after drinking        (hands-on)
+  //   bugs   read each caterpillar on an eighth-inch ruler and put an ✕ on the line plot; then a question on the plot (hands-on)
+  //   trail  1/2 + 3/5: in which part of the trail (0–½, ½–1, 1–1½, 1½–2) does the hiker stop?                      (thinking)
+  // Winning an event gives a medal: gold with no mistakes, silver with one, bronze with two.
+  var $=function(id){ return document.getElementById(id); };
+  var Q=null, W=0, H=0, G={}, plan=[], planL=0;
+  var K=G1Kit({
+    id:"camp-adventure", store:"campAdventure.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["🏕️ Camp Adventure","🏕️ 露营大冒险"], name:"Camp Adventure", nameZh:"露营大冒险", sub:["Measurement units, adding and subtracting fractions, line plots","单位换算、异分母分数加减、线图"], lang:true, read:"button",
+    score:["Events","项目"], goal:6, need:5, pause:2600,
+    colors:{bg:"#f3f9ee",line:"#d9ecd0",accent:"#3a7d2c",stage:"linear-gradient(180deg,#dff1ff,#eef8e8)"},
+    how:['<div>🦊 Every event is a race against the fox. A right move takes you a step on; a mistake takes the fox a step on. The fox wins with 3.</div><div>📏 1 kg = 1000 g, 1 L = 1000 mL, 1 m = 100 cm.</div><div>🍫 To add or take away fractions, cut them into same-size pieces first: 1/2 + 1/3 = 3/6 + 2/6 = 5/6.</div><div>🏅 Win an event for a medal: gold with no mistakes!</div>',
+         '<div>🦊 每个项目都在和狐狸比赛：做对一步，你往前走一步；出错一次，狐狸往前跑一步。狐狸跑 3 步就赢了。</div><div>📏 1 千克 = 1000 克，1 升 = 1000 毫升，1 米 = 100 厘米。</div><div>🍫 分数加减，先切成一样大的小块：1/2 + 1/3 = 3/6 + 2/6 = 5/6。</div><div>🏅 赢了项目得奖牌：一次没错拿金牌！</div>'],
+    welcome:["🏕️ Welcome to Camp Adventure!","🏕️ 欢迎来到露营大冒险！"], hello:["Let's go camping!","去露营啦！"],
+    round:round, resize:function(){ if(Q&&!Q.over&&!Q.anim) draw(); }
+  });
+  var S=K.S; if(!S.medals) S.medals={g:0,s:0,b:0};
+  function zh(){ return K.lang()==="zh"; }
+  function T(en,cn){ return zh()?cn:en; }
+  function pick(a){ return a[K.rnd(a.length)]; }
+  function rint(a,b){ return a+K.rnd(b-a+1); }
+  function bad(){ K.tone([200,150],.14,"sawtooth"); }
+  function yay(){ K.tone([660,880,1100],.07); }
+  function pop(){ K.tone([520,780],.05); }
+
+  // ---------- decimals: a value is an integer number of thousandths ----------
+  function fmt(m,e){ var s=String(m); if(e>=0){ for(var i=0;i<e;i++) s+="0"; return s; } var k=-e; while(s.length<=k) s="0"+s; return s.slice(0,s.length-k)+"."+s.slice(s.length-k); }
+  // v thousandths shown with p decimal places (v must fit p places)
+  function V(v,p){ return fmt(Math.round(v/Math.pow(10,3-p)),-p); }
+  function places(v){ return v%1000===0?0:v%100===0?1:v%10===0?2:3; }
+  function D(v){ return V(v,places(v)); }
+  var ZD="零一二三四五六七八九";
+  function zhInt(n){ if(n===0) return "零"; var u=["","十","百","千"], s="", st=String(n), zero=false;
+    for(var i=0;i<st.length;i++){ var d=+st.charAt(i), p=st.length-1-i; if(d===0){ zero=true; continue; } if(zero&&s) s+="零"; zero=false; s+=(d===1&&p===1&&i===0?"":ZD.charAt(d))+u[p]; } return s; }
+  function zhDec(st){ var p=st.split("."); return zhInt(+p[0])+(p[1]?"点"+p[1].split("").map(function(c){ return ZD.charAt(+c); }).join(""):""); }
+  var EN1=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"], EN10=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+  function enInt(n){ if(n<20) return EN1[n]; if(n<100) return EN10[Math.floor(n/10)]+(n%10?"-"+EN1[n%10]:""); if(n<1000) return EN1[Math.floor(n/100)]+" hundred"+(n%100?" "+enInt(n%100):""); return enInt(Math.floor(n/1000))+" thousand"+(n%1000?" "+enInt(n%1000):""); }
+  function enDec(st){ var p=st.split("."), i=+p[0]; if(!p[1]) return enInt(i); var f=+p[1], nm=["tenth","hundredth","thousandth"][p[1].length-1]+(f===1?"":"s"); return (i?enInt(i)+" and ":"")+enInt(f)+" "+nm; }
+  function words(st){ return zh()?zhDec(st):enDec(st); }
+  // a decimal compared with another, explained place by place
+  function cmpWhy(a,b,ta,tb){ var pa=Math.max(places(a),places(b)), sa=V(a,pa), sb=V(b,pa), big=a>b?sa:sb, small=a>b?sb:sa;
+    if(a===b){ var xa=ta||D(a), xb=tb||D(b); return [xa+" = "+xb+": the same number; a 0 at the end does not change it.",xa+" = "+xb+"：是同一个数，末尾的 0 不改变大小。"]; }
+    var i=0; while(i<big.length&&big.charAt(i)===small.charAt(i)) i++;
+    var nm=placeName(big,i);
+    return ["Write both with "+pa+" decimal place"+(pa>1?"s":"")+": "+sa+" and "+sb+". Compare from the left: the "+nm[0]+" place decides, "+big.charAt(i)+" > "+small.charAt(i)+", so "+big+" is bigger.","都写成 "+pa+" 位小数："+sa+" 和 "+sb+"。从左往右比："+nm[1]+"上 "+big.charAt(i)+" > "+small.charAt(i)+"，所以 "+big+" 更大。"]; }
+  function placeName(st,i){ var dot=st.indexOf("."); if(dot<0) dot=st.length; var p=dot-i; if(p>0) return [["ones","tens","hundreds","thousands"][p-1],["个位","十位","百位","千位"][p-1]]; return [["tenths","hundredths","thousandths"][-p-1],["十分位","百分位","千分位"][-p-1]]; }
+
+  function spoken(h,lang){ return String(h).replace(/×/g,lang==="zh"?" 乘 ":" times ").replace(/÷/g,lang==="zh"?" 除以 ":" divided by ").replace(/=/g,lang==="zh"?" 等于 ":" equals ").replace(/</g," "+(lang==="zh"?"小于":"is less than")+" ").replace(/>/g," "+(lang==="zh"?"大于":"is more than")+" ")
+      .replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim(); }
+  function strip(h){ return String(h).replace(/<[^>]*>/g," "); }
+  function task(pr){ var p=pr; if(Q&&Q.gold&&!Q.over) p=['<span class="goldtag">⭐ Golden errand · double coins!</span>'+pr[0],'<span class="goldtag">⭐ 金色任务 · 金币翻倍！</span>'+pr[1]];
+    K.task(p,spoken(strip(pr[0]),"en"),spoken(strip(pr[1]),"zh")); }
+  function tell(pr){ K.say(pr); }
+
+  // ---------- drawing ----------
+  function svg(inner){ return '<svg class="sv" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'+inner+'</svg>'; }
+  function area(){ return {x:14,y:G.top+6,w:G.rx-28,h:H-G.top-66}; }
+  function tag(x,y,t,cls){ return '<div class="tag'+(cls?" "+cls:"")+'" style="left:'+x+'px;top:'+y+'px">'+t+'</div>'; }
+  function rect(x,y,w,h,fill,stroke,sw,rx){ return '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+Math.max(0,w).toFixed(1)+'" height="'+Math.max(0,h).toFixed(1)+'" rx="'+(rx||0)+'" fill="'+fill+'" stroke="'+(stroke||"none")+'" stroke-width="'+(sw||0)+'"/>'; }
+  function ln(x1,y1,x2,y2,col,w){ return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+col+'" stroke-width="'+(w||2)+'" stroke-linecap="round"/>'; }
+  function txt(x,y,t,size,fill){ return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="middle" fill="'+(fill||DK)+'" style="font-size:'+(size||18)+'px">'+t+'</text>'; }
+  var DK="#17402a", AC="#3a7d2c";
+  var KIDS=[["🐻","Bear","小熊"],["🐰","Bunny","小兔"],["🐼","Panda","熊猫"],["🐨","Koala","考拉"],["🐯","Tiger","老虎"],["🐸","Frog","青蛙"]];
+
+  // ---------- the medal cabinet ----------
+  function cabSvg(){ var m=S.medals, s='<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">';
+    s+='<rect x="8" y="8" width="104" height="80" rx="8" fill="#fff8e6" stroke="#8a5a1e" stroke-width="2"/>';
+    var rows=[["g","#f5c518","#b8860b"],["s","#d9dde3","#8a929c"],["b","#e0915a","#9a5a2b"]];
+    rows.forEach(function(r,i){ var y=28+i*24, n=Math.min(m[r[0]]||0,8); s+='<rect x="12" y="'+(y+10)+'" width="96" height="2.5" fill="#8a5a1e"/>';
+      for(var k=0;k<n;k++){ var x=20+k*11.5; s+='<path d="M'+(x-3)+' '+(y-10)+' L'+x+' '+(y-3)+' L'+(x+3)+' '+(y-10)+'" stroke="#c0392b" stroke-width="2" fill="none"/><circle cx="'+x+'" cy="'+(y+1)+'" r="5" fill="'+r[1]+'" stroke="'+r[2]+'" stroke-width="1.2"/>'; }
+      if(!(m[r[0]]||0)) s+='<circle cx="20" cy="'+(y+1)+'" r="5" fill="none" stroke="'+r[2]+'" stroke-width="1.2" opacity=".4"/>'; });
+    return s+'</svg>'; }
+  function medalN(){ var m=S.medals; return (m.g||0)+(m.s||0)+(m.b||0); }
+  function badgeSize(){ return W<700?118:K.fitted()?220:190; }
+  function drawBadge(grow){ var c=$("vilb"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="vilb"></div>'); c=$("vilb"); } geom(); var w=badgeSize(), h=Math.round(w*.82); c.style.width=w+'px'; c.style.height=h+'px';
+    if(W<700){ c.style.top='6px'; c.style.bottom=''; } else { c.style.top=''; c.style.bottom='44px'; }
+    c.innerHTML=cabSvg()+'<b>🏅 '+T("My medals","我的奖牌")+' · '+medalN()+'</b>'; if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
+
+  // ---------- fractions ----------
+  function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ var t=a%b; a=b; b=t; } return a||1; }
+  function lcm(a,b){ return a/gcd(a,b)*b; }
+  function red(n,d){ var g=gcd(n,d); return [n/g,d/g]; }
+  function F(a,b){ return '<span class="fr" data-f="'+a+'/'+b+'"><b>'+a+'</b><i>'+b+'</i></span>'; }
+  // a fraction as a mixed number when it is more than 1 (7/3 → 2 1/3), a whole number when it is whole
+  function MF(n,d){ var r=red(n,d); n=r[0]; d=r[1]; if(d===1) return String(n); if(n<d) return F(n,d); var w=Math.floor(n/d); return '<span class="mf" data-m="'+w+' '+(n-w*d)+'/'+d+'">'+w+F(n-w*d,d)+'</span>'; }
+  var ORD={2:["half","halves"],3:["third","thirds"],4:["fourth","fourths"],5:["fifth","fifths"],6:["sixth","sixths"],7:["seventh","sevenths"],8:["eighth","eighths"],9:["ninth","ninths"],10:["tenth","tenths"],12:["twelfth","twelfths"]};
+  function saidF(a,b,lang){ a=+a; b=+b; if(lang==="zh") return b+"分之"+a; var o=ORD[b]; return o?a+" "+o[a===1?0:1]:a+" over "+b; }
+  function spokenF(h,lang){ return String(h)
+      .replace(/<span class="mf" data-m="(\d+) (\d+)\/(\d+)">[\s\S]*?<\/span><\/span>/g,function(m,w,a,b){ return " "+(lang==="zh"?w+"又"+saidF(a,b,lang):w+" and "+saidF(a,b,lang))+" "; })
+      .replace(/<span class="fr" data-f="(\d+)\/(\d+)">[\s\S]*?<\/span>/g,function(m,a,b){ return " "+saidF(a,b,lang)+" "; })
+      .replace(/−/g,lang==="zh"?" 减 ":" minus ").replace(/\+/g,lang==="zh"?" 加 ":" plus ").replace(/=/g,lang==="zh"?" 等于 ":" equals ")
+      .replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim(); }
+  function taskF(pr){ var p=pr; if(Q&&Q.gold&&!Q.over) p=['<span class="goldtag">⭐ Golden event · double coins!</span>'+pr[0],'<span class="goldtag">⭐ 金色项目 · 金币翻倍！</span>'+pr[1]];
+    K.task(p,spokenF(pr[0],"en"),spokenF(pr[1],"zh")); }
+  // a sum or difference worked out with a common denominator: 1/2 + 1/3 = 3/6 + 2/6 = 5/6
+  function work(a,b,c,d,op){ var N=lcm(b,d), x=a*N/b, y=c*N/d, r=op==="+"?x+y:x-y, s=F(a,b)+" "+op+" "+F(c,d)+" = ";
+    if(N!==b||N!==d) s+=F(x,N)+" "+op+" "+F(y,N)+" = "; s+=F(r,N); var rr=red(r,N); if(rr[1]!==N||r>N) s+=" = "+MF(r,N); return s; }
+
+  // ---------- the events of a level: different events, easier ones first ----------
+  var KINDS=["pack","bar","water","bugs","trail"];
+  var HANDS={pack:1,bar:1,water:1,bugs:1};
+  var EASE={pack:0,bar:1,water:2,bugs:3,trail:4};
+  var NAME={pack:["🎒 Pack the bag","🎒 装背包"],bar:["🍫 Energy bars","🍫 切能量棒"],water:["💧 Water bottle","💧 水壶刻度"],bugs:["🐛 Caterpillars","🐛 量毛毛虫"],trail:["🥾 The trail","🥾 走步道"]};
+  function tierOf(n){ return n<=2?0:n<=4?1:2; }
+  function makePlan(L){ var ks=KINDS.slice(), a=K.shuffle(ks).slice(0,6).sort(function(x,y){ return EASE[x]-EASE[y]; });
+    if(a.length<6){ var h=K.shuffle(ks.filter(function(k){ return HANDS[k]; })), e=h[0], at=-1;
+      for(var t=0;t<h.length&&at<0;t++){ e=h[t]; for(var i=3;i<=a.length;i++) if(a[i-1]!==e&&a[i]!==e){ at=i; break; } }
+      a.splice(at<0?a.length:at,0,e); }
+    if(!HANDS[a[3]]){ for(var j=4;j<6;j++) if(HANDS[a[j]]){ var s=a[3]; a[3]=a[j]; a[j]=s; break; } }
+    return a; }
+  function round(){
+    var L=K.L, n=K.D.n||1; if(planL!==L||n===1||!plan.length){ plan=makePlan(L); planL=L; }
+    var k=window.__caOnly||plan[(n-1)%6], gold=n===4&&!(K.D.tut&&n===1);
+    Q={k:k,L:L,n:n,gold:gold,tier:window.__caTier!=null?window.__caTier:tierOf(n),got:0,need:3,wrong:0,tries:0,used:[],over:false};
+    drawBadge(false);
+    ({pack:newPack,bar:newBar,water:newWater,bugs:newBugs,trail:newTrail})[k]();
+  }
+  function miss(){ Q.tries++; Q.wrong++; K.save(); }
+  function busyQ(){ return !Q||Q.anim||Q.over||K.busy; }
+  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.top=Math.max(76,H*.13); var bw=badgeSize();
+    if(W<700) G.top=Math.max(G.top,6+Math.round(bw*.82)+10); G.rx=W<700?W:W-bw-20; }
+  // the race along the bottom: the child (one step for each right move) and the fox (one step for each mistake)
+  function raceBar(){ var x1=30, x2=G.rx-44, y=H-30, kx=x1+(x2-x1)*Math.min(1,Q.got/Q.need), fx=x1+(x2-x1)*Math.min(1,Q.wrong/3), h='';
+    for(var i=1;i<Q.need;i++) h+='<i class="rs" style="left:'+(x1+(x2-x1)*i/Q.need)+'px;top:'+(y+8)+'px"></i>';
+    return h+'<div class="rf" style="left:'+(x2+18)+'px;top:'+(y-30)+'px">🏁</div><div class="rn" style="left:'+fx+'px;top:'+(y-20)+'px">🦊</div><div class="rn me" style="left:'+kx+'px;top:'+(y-30)+'px">🧒</div>'; }
+  function draw(){ geom(); var h=''; if(Q.gold) h+='<div class="bg goldf"></div>'; h+='<div class="floor" style="top:'+(H-30)+'px"></div>'+raceBar()+'<div class="ev" style="left:'+(W<700?(W-badgeSize()-16)/2:G.rx/2)+'px;top:'+(G.top-34)+'px">'+T(NAME[Q.k][0],NAME[Q.k][1])+'</div>'+(Q.scene?Q.scene():''); $("scene").innerHTML=h; }
+  function fresh(key){ if(Q.used.indexOf(key)>=0) return false; Q.used.push(key); return true; }
+  function lost(pr){ Q.over=true; K.hideAll(); Q.act=null; draw(); tell(pr); taskF(['<span class="eqbig">🦊 '+"The fox wins this time!"+'</span>','<span class="eqbig">🦊 这次狐狸赢了！</span>']); K.done(false); }
+  // a mistake: the fox runs a step; three and the fox wins
+  function fail(why){ miss(); bad(); tell(why); draw(); if(Q.wrong>=3) K.later(function(){ lost(why); },900); }
+  // a mistake that ends the job: say why, then a new one a little later
+  function failNext(why,next,obj,key){ Q.act=null; K.hideAll(); fail(why); Q.anim=true; K.later(function(){ if(Q&&Q[key]===obj&&!Q.over){ Q.anim=false; next(); } },3400); }
+  // a right move: the child runs a step; at the finish the event is won
+  function step(next,pr,wait){ yay(); Q.got++; Q.anim=true; Q.act=null; K.hideAll(); draw(); if(pr) tell(pr);
+    K.later(function(){ Q.anim=false; if(Q.got>=Q.need) return win(); next(); },wait||1500); }
+  // a stepper for "how many pieces", with a go button beside it
+  function stepper(lab,v,go){ K.btns('<div class="stp"><span>'+lab+'</span><i><button type="button" data-s="n-">−</button><b id="sv-n">'+v+'</b><button type="button" data-s="n+">+</button></i></div>'+go,2); }
+  function pickBtns(opts){ K.btns(opts.map(function(o,i){ return '<button type="button" class="bb card" data-o="'+i+'">'+MF(o[0],o[1])+'</button>'; }).join(""),opts.length); }
+  // three different answers: the right one first, then the traps (any that repeat are replaced)
+  function opts3(r,traps){ var out=[r]; traps.forEach(function(t){ if(out.length<3&&t[0]>0&&t[1]>0&&!out.some(function(o){ return o[0]*t[1]===t[0]*o[1]; })) out.push(t); });
+    var k=1; while(out.length<3){ var t=[r[0]+k,r[1]]; if(!out.some(function(o){ return o[0]*t[1]===t[0]*o[1]; })) out.push(t); k++; } return out; }
+
+  // ---------- pack: put in exactly the weight (or water, or rope) asked for (converting units) ----------
+  var UNITS={kg:{big:"kg",small:"g",f:1000,step:50,gear:["🔦","🍎","🧥","📕","🥫","🧢","🍫","🧸","🧴","🥾"],en:"Pack exactly",zh:"正好装",what:["the backpack","背包"]},
+             L:{big:"L",small:"mL",f:1000,step:50,gear:["🧃","🥤","🍶","💧","🫙","🧋"],en:"Fill exactly",zh:"正好装满",what:["the water tank","水桶"]},
+             m:{big:"m",small:"cm",f:100,step:5,gear:["🪢","🪢","🪢","🪢","🪢","🪢"],en:"Tie ropes to make exactly",zh:"把绳子接成正好",what:["the tent rope","帐篷绳"]}};
+  function bigV(v,u){ var s=String(v/u.f); return s; }
+  function newPack(){ Q.need=3; packNext(); }
+  function packNext(){
+    var L=Q.L, uk=L<=2?"kg":pick(["kg","L","m"]), u=UNITS[uk], TG, parts, items, key, t=0;
+    do{ if(uk==="m") TG=(L<=3?rint(2,5)*10:rint(15,45))*u.f/10; else TG=L<=1?rint(2,3)*u.f:L<=2?(rint(1,2)+.5)*u.f:rint(12,28)*u.f/10;
+      var k=L<=1?2:rint(2,3), st=L<=1?100:uk==="m"?10:u.step, left=TG; parts=[];
+      for(var i=0;i<k-1;i++){ var room=left/st-(k-1-i)*2, p=rint(2,Math.max(2,Math.floor(room*.7)))*st; parts.push(p); left-=p; } parts.push(left);
+      var dec=[]; while(dec.length<(L<=1?2:3)){ var d=rint(2,Math.floor(TG/st*.6))*st; if(parts.indexOf(d)<0&&dec.indexOf(d)<0) dec.push(d); }
+      items=parts.concat(dec); key=uk+TG+":"+items.join(","); }while((parts.some(function(p){ return p<=0; })||new Set(parts).size<parts.length||!fresh(key))&&t++<80);
+    items=K.shuffle(items.map(function(v){ return {v:v,big:L>=4&&v%(u.f/10)===0&&v>=u.f/2&&K.rnd(2)===1}; }));
+    var gear=K.shuffle(u.gear.slice()), pk={u:u,uk:uk,T:TG,items:items,inb:[],gear:items.map(function(it,i){ return gear[i%gear.length]; })}; Q.pk=pk;
+    Q.scene=function(){ var bx=area(), h='', s='', wide=bx.w>560, n=items.length, cols=3, rows=Math.ceil(n/cols);
+      var ix=bx.x, iw=wide?bx.w*.6:bx.w, iy=bx.y+4, ih=wide?bx.h-8:bx.h*.52, cw=iw/cols, rh=Math.min(92,ih/rows);
+      // the backpack (or tank, or tent) and what is in it
+      var px=wide?bx.x+bx.w*.8:bx.x+bx.w/2, py=wide?bx.y+bx.h*.2:bx.y+ih+18, pw=wide?Math.min(230,bx.w*.36):Math.min(300,bx.w-20), ph=wide?bx.h*.7:bx.y+bx.h-py-4;
+      s+=rect(px-pw/2,py,pw,ph,"#fff7e6","#7a5230",3,22);
+      h+='<div class="pic" style="left:'+(px-pw/2+26)+'px;top:'+(py+24)+'px">'+(uk==="kg"?"🎒":uk==="L"?"🪣":"⛺")+'</div>';
+      h+=tag(px+14,py-34,T("Exactly ","正好 ")+bigV(TG,u)+" "+u.big,"big");
+      var k2=0; items.forEach(function(it,i){ var inb=pk.inb.indexOf(i)>=0, x, y;
+        if(inb){ var c2=Math.max(2,Math.floor((pw-60)/86)); x=px-pw/2+70+(k2%c2)*86; y=py+12+Math.floor(k2/c2)*58; k2++; }
+        else { var j=i; x=ix+cw*(j%cols+.5); y=iy+rh*Math.floor(j/cols)+6; }
+        h+='<div class="gear'+(inb?" in":"")+'" data-it="'+i+'" style="left:'+x+'px;top:'+y+'px"><i>'+pk.gear[i]+'</i><span>'+(it.big?bigV(it.v,u)+" "+u.big:it.v+" "+u.small)+'</span></div>'; });
+      return svg(s)+h; };
+    K.btns('<button type="button" class="bb go" data-b="pgo">'+(uk==="kg"?"🎒 "+T("Off we go!","出发！"):uk==="L"?"🪣 "+T("Done!","装好了！"):"⛺ "+T("Tie it!","接好了！"))+'</button>',1);
+    Q.act={t:"pack",ans:items.map(function(it,i){ return parts.indexOf(it.v)>=0?i:-1; }).filter(function(i){ return i>=0; })};
+    Q.anim=false; draw();
+    taskF([u.en+' <b>'+bigV(TG,u)+' '+u.big+'</b> into '+u.what[0]+'. Tap things to put them in or take them out.',u.zh+' <b>'+bigV(TG,u)+' '+u.big+'</b>'+(uk==="m"?"":"进"+u.what[1])+'。点东西放进去，再点一下拿出来。']);
+    tell(Q.got?["Next one!","下一个！"]:[uk==="kg"?"1 kg = 1000 g.":uk==="L"?"1 L = 1000 mL.":"1 m = 100 cm.",uk==="kg"?"1 千克 = 1000 克。":uk==="L"?"1 升 = 1000 毫升。":"1 米 = 100 厘米。"]);
+  }
+  function packTap(i){ var pk=Q.pk; if(!pk||busyQ()||Q.k!=="pack") return; var at=pk.inb.indexOf(i); if(at>=0) pk.inb.splice(at,1); else pk.inb.push(i); K.tone([at>=0?380:560],.05); draw(); }
+  function packGo(){ var pk=Q.pk; if(!pk||busyQ()||Q.k!=="pack") return; if(!pk.inb.length){ K.tone([180],.08); return; } var u=pk.u;
+    var vals=pk.inb.map(function(i){ return pk.items[i].v; }), sum=vals.reduce(function(a,b){ return a+b; },0), ex=(vals.length>1?vals.join(" + ")+" = ":"")+sum+" "+u.small+" = "+bigV(sum,u)+" "+u.big;
+    if(sum===pk.T) return step(packNext,[ex+". Exactly!",ex+"。正好！"],2000);
+    fail([ex+(sum>pk.T?" — too much. ":" — not enough. ")+"We need "+bigV(pk.T,u)+" "+u.big+" = "+pk.T+" "+u.small+".",ex+(sum>pk.T?"，多了。":"，不够。")+"要的是 "+bigV(pk.T,u)+" "+u.big+" = "+pk.T+" "+u.small+"。"]); }
+
+  // ---------- bar: cut both bars into same-size pieces, then put them together (adding fractions) ----------
+  function newBar(){ Q.need=3; barNext(); }
+  function fracPair(L,maxN,over){ var a,b,c,d,t=0;
+    do{ if(L<=1){ b=pick([2,3,4]); d=b*2; a=1; c=rint(1,d-1); }
+      else if(L<=2){ var pr=pick([[2,3],[2,5],[3,4],[2,3],[3,5]]); b=pr[0]; d=pr[1]; a=1; c=1; }
+      else { b=rint(2,6); d=rint(2,8); a=rint(1,b-1); c=rint(1,d-1); }
+      if(K.rnd(2)){ var x=a,y=b; a=c; b=d; c=x; d=y; }
+    }while((b===d||lcm(b,d)>maxN||(!over&&a*d+c*b>b*d)||red(a,b)[1]!==b||red(c,d)[1]!==d)&&t++<200);
+    return [a,b,c,d]; }
+  function barNext(){
+    var L=Q.L, f, t=0; do{ f=fracPair(L,L<=3?12:24,false); }while(!fresh(f.join(","))&&t++<40);
+    var a=f[0], b=f[1], c=f[2], d=f[3], N=lcm(b,d);
+    var br={a:a,b:b,c:c,d:d,n:1,ph:0,N:N}; Q.br=br;
+    var s=a*N/b+c*N/d; br.opts=K.shuffle(opts3([s,N],[[a+c,b+d],[s,b*d===N?N*2:b*d],[a+c,N]])); br.ans=br.opts.findIndex(function(o){ return o[0]===s&&o[1]===N; });
+    Q.scene=function(){ var bx=area(), h='', sv='', bw=Math.min(440,bx.w-110), x0=bx.x+bx.w/2-bw/2+30, bh=Math.min(48,(bx.h-40)/3-26), gap=bh+28, y0=bx.y+10;
+      var cut=br.n>1?br.n:0;
+      function bar(y,num,den,col,col2,num2){ var pcs=cut||den; sv+=rect(x0,y,bw,bh,"#f6ead9","#5a3a1e",3,6);
+        sv+=rect(x0,y,bw*num/den,bh,col,0,0,4); if(num2) sv+=rect(x0+bw*num/den,y,bw*num2,bh,col2,0,0,0);
+        for(var i=1;i<pcs;i++) sv+=ln(x0+bw*i/pcs,y,x0+bw*i/pcs,y+bh,"#5a3a1e",pcs>16?1.5:2.5);
+        sv+=rect(x0,y,bw,bh,"none","#5a3a1e",3,6); }
+      bar(y0,a,b,"#8b5a2b"); h+=tag(x0-40,y0+bh/2-18,F(a,b),"");
+      bar(y0+gap,c,d,"#d98a3d"); h+=tag(x0-40,y0+gap+bh/2-18,F(c,d),""); h+='<div class="op" style="left:'+(x0-40)+'px;top:'+(y0+bh+2)+'px">+</div>';
+      if(br.ph){ var p1=a*N/b, p2=c*N/d; sv+=rect(x0,y0+2*gap,bw,bh,"#f6ead9","#5a3a1e",3,6)+rect(x0,y0+2*gap,bw*p1/N,bh,"#8b5a2b",0,0,4)+rect(x0+bw*p1/N,y0+2*gap,bw*Math.min(p2,N-p1+N)/N,bh,"#d98a3d",0,0,0);
+        for(var i=1;i<N;i++) sv+=ln(x0+bw*i/N,y0+2*gap,x0+bw*i/N,y0+2*gap+bh,"#5a3a1e",N>16?1.5:2.5); sv+=rect(x0,y0+2*gap,bw,bh,"none","#5a3a1e",3,6);
+        h+='<div class="op" style="left:'+(x0-40)+'px;top:'+(y0+2*gap-4)+'px">=</div>'; }
+      return svg(sv)+h; };
+    barButtons(); Q.act={t:"cut",n:N,cur:1}; Q.anim=false; draw();
+    taskF(['Put '+F(a,b)+' and '+F(c,d)+' of a bar together! First cut <b>both</b> bars into pieces of the same size.','把 '+F(a,b)+' 根和 '+F(c,d)+' 根能量棒合起来！先把<b>两根</b>都切成一样大的小块。']);
+    tell(Q.got?["Next snack!","下一份点心！"]:["Press + to cut into more pieces. Watch where the chocolate ends!","按 + 切成更多块。看看巧克力的边在不在切线上！"]);
+  }
+  function barButtons(){ var br=Q.br; if(!br.ph) stepper(T("pieces","每根切成"),br.n,'<button type="button" class="bb go" data-b="bcut">✂️ '+T("Cut","切好了")+'</button>'); else pickBtns(br.opts); }
+  function barStep(dn){ var br=Q.br; if(!br||busyQ()||Q.k!=="bar"||br.ph) return; br.n=Math.max(1,Math.min(24,br.n+dn)); if(Q.act) Q.act.cur=br.n; var e=$("sv-n"); if(e) e.textContent=br.n; K.tone([300+br.n*20],.04); draw(); }
+  function barCut(){ var br=Q.br; if(!br||busyQ()||Q.k!=="bar"||br.ph) return; var n=br.n, a=br.a, b=br.b, c=br.c, d=br.d;
+    if(n<2||n%b||n%d){ var bad1=n%b?F(a,b):F(c,d), den=n%b?b:d;
+      return fail([(n<2?"Cut the bars first. ":"With "+n+" pieces, the edge of "+bad1+" falls in the middle of a piece. ")+"The number of pieces must work for both "+b+" and "+d+": a number both go into.",(n<2?"先切一切。":"切成 "+n+" 块，"+bad1+" 的边落在一块的中间。")+"块数要既能被 "+b+" 整除，又能被 "+d+" 整除。"]); }
+    if(n!==br.N){ br.N=n; var s=a*n/b+c*n/d; br.opts=K.shuffle(opts3([s,n],[[a+c,b+d],[a+c,n],[s,n*2]])); br.ans=br.opts.findIndex(function(o){ return o[0]===s&&o[1]===n; }); }
+    br.ph=1; pop(); Q.act={t:"pick",ans:br.ans}; barButtons(); draw();
+    taskF(['Every piece is '+F(1,n)+' now. Together they make how much?','现在每块都是 '+F(1,n)+'。合起来是多少？']);
+    tell(["Same-size pieces can be added!","一样大的小块就能相加了！"]); }
+  function barPick(i){ var br=Q.br; if(!br||busyQ()||Q.k!=="bar"||!br.ph) return; var n=br.N, x=br.a*n/br.b, y=br.c*n/br.d;
+    var why=[work(br.a,br.b,br.c,br.d,"+")+(n!==lcm(br.b,br.d)?" ("+F(x+y,n)+" with "+n+" pieces)":"")+": "+x+" pieces + "+y+" pieces of "+F(1,n)+".",work(br.a,br.b,br.c,br.d,"+")+(n!==lcm(br.b,br.d)?"（切成 "+n+" 块是 "+F(x+y,n)+"）":"")+"："+x+" 块加 "+y+" 块，每块 "+F(1,n)+"。"];
+    if(i===br.ans) return step(barNext,why,2600);
+    failNext(why,barNext,br,"br"); }
+
+  // ---------- water: mark the bottle in same-size steps, then show where the water will be (subtracting fractions) ----------
+  function newWater(){ Q.need=3; waterNext(); }
+  function waterNext(){
+    var L=Q.L, a,b,c,d,C=1,key,t=0;
+    do{ if(L<=1){ b=pick([2,3,4]); d=b*2; } else if(L<=2){ var pr=pick([[2,3],[3,4],[2,5],[4,6],[2,3]]); b=pr[0]; d=pr[1]; if(K.rnd(2)){ var z=b; b=d; d=z; } } else { b=rint(2,6); d=rint(2,6); }
+      C=L>=4&&K.rnd(2)===1?2:1; a=rint(1,C*b-1); c=rint(1,d-1); key=a+"/"+b+"-"+c+"/"+d; }
+    while((b===d||lcm(b,d)>12||a*d<=c*b||red(a,b)[1]!==b||red(c,d)[1]!==d||!fresh(key))&&t++<100);
+    var N=lcm(b,d), wt={a:a,b:b,c:c,d:d,C:C,n:b,ph:0,N:N,to:a*N/b-c*N/d,shot:-1}; Q.wt=wt;
+    Q.scene=function(){ var bx=area(), h='', wide=bx.w>520, ch=Math.min(250,bx.h-30), cw=wide?110:86, cx=bx.x+bx.w*(wide?.38:.42), cy=bx.y+bx.h-ch-6, n=wt.n;
+      var lvl=wt.a/wt.b; if(wt.shot>=0&&wt.ok) lvl=wt.shot/wt.N;
+      h+='<div class="btl" style="left:'+(cx-cw/2)+'px;top:'+cy+'px;width:'+cw+'px;height:'+ch+'px"><b class="wfill" style="height:'+(lvl/wt.C*100)+'%"></b>';
+      for(var k=1;k<n*wt.C;k++) h+='<i class="wm'+(k%n===0?" one":"")+(wt.ph?" tap":"")+(wt.shot===k?(wt.ok?" ok":" no"):"")+'" data-w="'+k+'" style="bottom:'+(k/(n*wt.C)*100)+'%"></i>';
+      h+='</div>'+tag(cx,cy-34,wt.C===2?"2 L":"1 L","");
+      // how much is in it, and how much is drunk
+      var tx=cx+cw/2+(wide?70:50); h+=tag(cx-cw/2-(wide?70:52),cy+ch*(1-wt.a/wt.b/wt.C)-18,T("Has ","有 ")+MF(wt.a,wt.b)+" L","");
+      h+='<div class="pic" style="left:'+tx+'px;top:'+(cy+ch*.22)+'px">🥤</div>'+tag(tx,cy+ch*.22+40,T("Drink ","喝掉 ")+F(wt.c,wt.d)+" L","no");
+      return h; };
+    waterButtons(); Q.act={t:"marks",n:N,cur:b}; Q.anim=false; draw();
+    taskF(['The bottle has '+MF(a,b)+' L. You drink '+F(c,d)+' L. First mark the bottle so <b>both</b> amounts are on the marks.','水壶里有 '+MF(a,b)+' 升，喝掉 '+F(c,d)+' 升。先画刻度，让<b>两个</b>数都正好在刻度上。']);
+    tell(Q.got?["Next bottle!","下一个水壶！"]:["Use − and + to change the marks.","用 − 和 + 改刻度。"]);
+  }
+  function waterButtons(){ var wt=Q.wt; if(!wt.ph) stepper(T("parts in 1 L","1 升分成"),wt.n,'<button type="button" class="bb go" data-b="wgo">📏 '+T("Mark it","画好刻度")+'</button>'); else K.hideAll(); }
+  function waterStep(dn){ var wt=Q.wt; if(!wt||busyQ()||Q.k!=="water"||wt.ph) return; wt.n=Math.max(2,Math.min(24,wt.n+dn)); if(Q.act) Q.act.cur=wt.n; var e=$("sv-n"); if(e) e.textContent=wt.n; K.tone([300+wt.n*20],.04); draw(); }
+  function waterMark(){ var wt=Q.wt; if(!wt||busyQ()||Q.k!=="water"||wt.ph) return; var n=wt.n;
+    if(n%wt.b||n%wt.d){ var off=n%wt.d?F(wt.c,wt.d):MF(wt.a,wt.b);
+      return fail(["With "+n+" parts in 1 L, "+off+" L is not on a mark. The parts must fit both "+wt.b+" and "+wt.d+".","1 升分成 "+n+" 份，"+off+" 升不在刻度上。份数要既能被 "+wt.b+" 整除，又能被 "+wt.d+" 整除。"]); }
+    wt.ph=1; wt.N=n; wt.to=wt.a*n/wt.b-wt.c*n/wt.d; pop(); Q.act={t:"level",k:wt.to}; waterButtons(); draw();
+    taskF(['Each mark is '+F(1,n)+' L. Tap the mark where the water will be after you drink '+F(wt.c,wt.d)+' L.','每格是 '+F(1,n)+' 升。喝掉 '+F(wt.c,wt.d)+' 升以后，水在哪一格？点那一格。']);
+    tell(["Each mark is "+F(1,n)+" L. Count the marks!","每格是 "+F(1,n)+" 升，数一数格子！"]); }
+  function waterTap(k){ var wt=Q.wt; if(!wt||busyQ()||Q.k!=="water"||!wt.ph) return; wt.shot=k; var n=wt.N, x=wt.a*n/wt.b, y=wt.c*n/wt.d;
+    var why=[work(wt.a,wt.b,wt.c,wt.d,"−")+(n!==lcm(wt.b,wt.d)?" (= "+F(x-y,n)+")":"")+": "+x+" marks take away "+y+" marks leaves "+(x-y)+".",work(wt.a,wt.b,wt.c,wt.d,"−")+(n!==lcm(wt.b,wt.d)?"（= "+F(x-y,n)+"）":"")+"："+x+" 格减 "+y+" 格，还剩 "+(x-y)+" 格。"];
+    wt.ok=k===wt.to; K.tone(wt.ok?[500,420,340]:[200,150],.08);
+    if(wt.ok){ var el=$("scene").querySelector(".wfill"); if(el) el.style.height=(wt.to/n/wt.C*100)+"%"; Q.anim=true; return K.later(function(){ Q.anim=false; step(waterNext,why,2600); },900); }
+    failNext(why,waterNext,wt,"wt"); }
+
+  // ---------- bugs: measure each caterpillar and put an X on the line plot, then answer a question ----------
+  function newBugs(){ Q.need=5; bugsNext(); }
+  function bugsNext(){
+    var L=Q.L, den=L<=1?4:8, lens=[], key, t=0;
+    do{ lens=[]; for(var i=0;i<4;i++) lens.push(rint(den===4?1:2,den)); key=lens.join(","); }while((new Set(lens).size<2||!fresh(key))&&t++<60);
+    var qk=pick(L<=2?["diff","diff","sum"]:["diff","sum","sum"]), mx=Math.max.apply(null,lens), mn=Math.min.apply(null,lens), s=lens.reduce(function(a,b){ return a+b; },0);
+    var r=qk==="diff"?[mx-mn,den]:[s,den], opts=K.shuffle(opts3(r,qk==="diff"?[[mx+mn,den],[mx-mn+1,den],[mx-mn,den*2]]:[[s,den*4],[s-1,den],[s+den,den]]));
+    var bg={den:den,lens:lens,i:0,plot:[],qk:qk,opts:opts,ans:opts.findIndex(function(o){ return o[0]===r[0]&&o[1]===r[1]; }),bad:-1}; Q.bg=bg;
+    Q.scene=function(){ var bx=area(), h='', sv='', rw=Math.min(520,bx.w-60), x0=bx.x+bx.w/2-rw/2, ry=bx.y+56;
+      if(bg.i<4){ // the ruler (0 to 1 inch) with the caterpillar on it
+        sv+=rect(x0-14,ry,rw+28,46,"#ffe9a8","#a87a1e",2,6);
+        for(var k=0;k<=8;k++){ var x=x0+rw*k/8, tl=k%8===0?30:k%4===0?24:k%2===0?17:10; if(den===4&&k%2) continue; sv+=ln(x,ry,x,ry+tl,"#5a3a10",k%8===0?3:2); }
+        sv+=txt(x0,ry+42,"0",14,"#5a3a10")+txt(x0+rw-8,ry+42,T("1 in","1 英寸"),14,"#5a3a10");
+        var len=bg.lens[bg.i]/den; h+='<div class="cat" style="left:'+x0+'px;top:'+(ry-30)+'px;width:'+(rw*len)+'px"></div>';
+      }
+      // the line plot
+      var pw=Math.min(rw*.8,bx.w-80), px=bx.x+bx.w/2-pw/2, py=bx.y+bx.h-34;
+      sv+=ln(px,py,px+pw,py,DK,3);
+      for(var j=0;j<=den;j++){ var xx=px+pw*j/den; sv+=ln(xx,py-6,xx,py+6,DK,2);
+        if(j===0||j===den||(den===8&&j%2===0)||den===4) h+='<div class="tag lp" style="left:'+xx+'px;top:'+(py+8)+'px">'+(j===0?"0":j===den?"1":MF(j,den))+'</div>';
+        if(bg.i<4&&j>0) h+='<i class="lpt'+(bg.bad===j?" no":"")+'" data-lp="'+j+'" style="left:'+(xx-pw/den/2)+'px;top:'+(py-46)+'px;width:'+(pw/den)+'px"></i>'; }
+      var cnt={}; bg.plot.forEach(function(v,k){ cnt[v]=(cnt[v]||0)+1; h+='<div class="xm'+(bg.pop&&k===bg.plot.length-1?" pop":"")+'" style="left:'+(px+pw*v/den)+'px;top:'+(py-30-(cnt[v]-1)*24)+'px">✕</div>'; });
+      bg.pop=false; if(bg.i<4) h+=tag(bx.x+bx.w/2,bx.y+4,"🐛 "+(bg.i+1)+" / 4","");
+      return svg(sv)+h; };
+    K.hideAll(); Q.act={t:"plot",ans:lens[0]}; Q.anim=false; draw(); bugsTask();
+    tell(Q.got?["New caterpillars!","新的毛毛虫！"]:["Read the ruler, then tap the line plot.","看尺子读长度，再点线图上的位置。"]);
+  }
+  function bugsTask(){ var bg=Q.bg; if(bg.i<4) return taskF(['How long is caterpillar '+(bg.i+1)+'? Put an ✕ on the line plot at its length.','第 '+(bg.i+1)+' 条毛毛虫有多长？在线图上它的长度那里画一个 ✕。']);
+    taskF(bg.qk==="diff"?['How much longer is the <b>longest</b> caterpillar than the <b>shortest</b>?','<b>最长</b>的毛毛虫比<b>最短</b>的长多少英寸？']:['If all 4 caterpillars line up head to tail, how long is the line?','4 条毛毛虫头尾接起来，一共多长？']); }
+  function bugsTap(j){ var bg=Q.bg; if(!bg||busyQ()||Q.k!=="bugs"||bg.i>=4) return; var v=bg.lens[bg.i], den=bg.den;
+    if(j!==v){ bg.bad=j; return fail(["The caterpillar ends at mark "+v+" of the "+den+": "+MF(v,den)+" inch. You tapped "+MF(j,den)+".","毛毛虫到第 "+v+" 小格，每格 "+F(1,den)+" 英寸：是 "+MF(v,den)+" 英寸。你点的是 "+MF(j,den)+"。"]); }
+    bg.bad=-1; bg.plot.push(v); bg.pop=true; bg.i++; K.tone([520+bg.i*80],.06);
+    step(function(){ if(bg.i<4){ Q.act={t:"plot",ans:bg.lens[bg.i]}; draw(); bugsTask(); } else { pickBtns(bg.opts); Q.act={t:"pick",ans:bg.ans}; draw(); bugsTask(); tell(["Use the ✕s on the line plot.","看线图上的 ✕。"]); } },null,700); }
+  function bugsPick(i){ var bg=Q.bg; if(!bg||busyQ()||Q.k!=="bugs"||bg.i<4) return; var den=bg.den, mx=Math.max.apply(null,bg.lens), mn=Math.min.apply(null,bg.lens), s=bg.lens.reduce(function(a,b){ return a+b; },0);
+    var why=bg.qk==="diff"?[F(mx,den)+" − "+F(mn,den)+" = "+MF(mx-mn,den)+" inch.",F(mx,den)+" − "+F(mn,den)+" = "+MF(mx-mn,den)+" 英寸。"]
+      :[bg.lens.map(function(v){ return F(v,den); }).join(" + ")+" = "+F(s,den)+(red(s,den)[1]!==den||s>den?" = "+MF(s,den):"")+" inches.",bg.lens.map(function(v){ return F(v,den); }).join(" + ")+" = "+F(s,den)+(red(s,den)[1]!==den||s>den?" = "+MF(s,den):"")+" 英寸。"];
+    if(i===bg.ans) return step(bugsNext,why,2600);
+    failNext(why,bugsAgain,bg,"bg"); }
+  // after a wrong answer: the other question about the same line plot
+  function bugsAgain(){ var bg=Q.bg, den=bg.den, mx=Math.max.apply(null,bg.lens), mn=Math.min.apply(null,bg.lens), s=bg.lens.reduce(function(a,b){ return a+b; },0);
+    bg.qk=bg.qk==="diff"?"sum":"diff"; var r=bg.qk==="diff"?[mx-mn,den]:[s,den];
+    bg.opts=K.shuffle(opts3(r,bg.qk==="diff"?[[mx+mn,den],[mx-mn+1,den],[mx-mn,den*2]]:[[s,den*4],[s-1,den],[s+den,den]])); bg.ans=bg.opts.findIndex(function(o){ return o[0]===r[0]&&o[1]===r[1]; });
+    pickBtns(bg.opts); Q.act={t:"pick",ans:bg.ans}; draw(); bugsTask(); }
+
+  // ---------- trail: which part of the trail will the hiker stop in? (estimating with ½ and 1) ----------
+  function newTrail(){ Q.need=Q.tier===0?3:4; trailNext(); }
+  function trailNext(){
+    var L=Q.L, a,b,c,d,key,t=0, s;
+    do{ var f=fracPair(L>=3?3:L,L<=2?12:30,true); a=f[0]; b=f[1]; c=f[2]; d=f[3]; if(L>=3&&K.rnd(2)){ a=rint(1,b-1); c=rint(1,d-1); } s=a/b+c/d; key=a+"/"+b+"+"+c+"/"+d; }
+    while((Math.abs(s*2-Math.round(s*2))<1e-9||s>=2||red(a,b)[1]!==b||red(c,d)[1]!==d||!fresh(key))&&t++<100);
+    var tr={a:a,b:b,c:c,d:d,s:s,ans:Math.floor(s*2),go:-1,walk:false}; Q.tr=tr;
+    Q.scene=function(){ var bx=area(), h='', sv='', x0=bx.x+40, x1=bx.x+bx.w-40, y=bx.y+bx.h*.62, sw=(x1-x0)/4;
+      var col=["#d6f0c8","#c4e6b2","#d6f0c8","#c4e6b2"];
+      for(var z=0;z<4;z++) h+='<div class="zone'+(tr.go===z?(z===tr.ans?" ok":" no"):"")+'" data-z="'+z+'" style="left:'+(x0+z*sw)+'px;top:'+(y-60)+'px;width:'+sw+'px;height:90px;background:'+col[z]+'"></div>';
+      sv+=ln(x0,y,x1,y,"#8a5a2b",6);
+      var lm=["🏕️","🌲","🔥","🌉","🏔️"], lab=["0",F(1,2),"1",'<span class="mf" data-m="1 1/2">1'+F(1,2)+'</span>',"2"];
+      for(var i=0;i<=4;i++){ var x=x0+i*sw; sv+=ln(x,y-10,x,y+10,"#5a3a10",3); h+='<div class="pic sm" style="left:'+x+'px;top:'+(y-86)+'px">'+lm[i]+'</div><div class="tag lp" style="left:'+x+'px;top:'+(y+14)+'px">'+lab[i]+'</div>'; }
+      var hx=tr.walk?x0+tr.s*2*sw:x0; h+='<div class="hiker" style="left:'+hx+'px;top:'+(y-44)+'px">🚶</div>';
+      return svg(sv)+h; };
+    K.hideAll(); Q.act={t:"zone",ans:tr.ans}; Q.anim=false; draw();
+    taskF(['The hiker walks '+F(a,b)+' mile, then '+F(c,d)+' mile more. In which part of the trail will they stop? Tap it!','小人先走 '+F(a,b)+' 英里，再走 '+F(c,d)+' 英里。会停在步道的哪一段？点那一段！']);
+    tell(Q.got?["Another walk!","再走一次！"]:["Is each part more or less than ½?","每一段比 ½ 多还是少？"]);
+  }
+  function near(a,b){ var x=a/b; if(x<1/2) return [F(a,b)+" is less than "+F(1,2),F(a,b)+" 比 "+F(1,2)+" 小"]; if(a*2===b) return [F(a,b)+" is "+F(1,2),F(a,b)+" 就是 "+F(1,2)]; return [F(a,b)+" is more than "+F(1,2),F(a,b)+" 比 "+F(1,2)+" 大"]; }
+  function trailTap(z){ var tr=Q.tr; if(!tr||busyQ()||Q.k!=="trail"||tr.walk) return; tr.go=z; tr.walk=true;
+    var p=near(tr.a,tr.b), q=near(tr.c,tr.d), zn=[["between 0 and ½","在 0 和 ½ 之间"],["between ½ and 1","在 ½ 和 1 之间"],["between 1 and 1½","在 1 和 1½ 之间"],["between 1½ and 2","在 1½ 和 2 之间"]][tr.ans];
+    var why=[p[0]+"; "+q[0]+". Exactly: "+work(tr.a,tr.b,tr.c,tr.d,"+")+", "+zn[0]+".",p[1]+"，"+q[1]+"。算一算："+work(tr.a,tr.b,tr.c,tr.d,"+")+"，"+zn[1]+"。"];
+    Q.anim=true; Q.act=null; K.tone([400,450,500],.08);
+    var el=$("scene").querySelector(".hiker"); if(el){ var bx=area(), x0=bx.x+40, sw=(bx.w-80)/4; el.style.left=(x0+tr.s*2*sw)+"px"; }
+    K.later(function(){ Q.anim=false; if(z===tr.ans) return step(trailNext,why,2800); draw(); failNext(why,trailNext,tr,"tr"); },1300); }
+
+  // ---------- input ----------
+  $("btns").addEventListener("click",function(e){ var b=e.target.closest?e.target.closest("button"):null; if(!b||!Q||b.disabled) return;
+    if(b.hasAttribute("data-o")){ var o=+b.getAttribute("data-o"); if(Q.k==="bar") return barPick(o); if(Q.k==="bugs") return bugsPick(o); return; }
+    if(b.hasAttribute("data-s")){ var dn=b.getAttribute("data-s")==="n+"?1:-1; if(Q.k==="bar") return barStep(dn); if(Q.k==="water") return waterStep(dn); return; }
+    var v=b.getAttribute("data-b"); if(v==="pgo") return packGo(); if(v==="bcut") return barCut(); if(v==="wgo") return waterMark(); });
+  $("scene").addEventListener("click",function(e){ if(!Q) return; var t=e.target.closest?e.target.closest("[data-it],[data-w],[data-lp],[data-z]"):null; if(!t) return;
+    if(t.hasAttribute("data-it")) return packTap(+t.getAttribute("data-it"));
+    if(t.hasAttribute("data-w")) return waterTap(+t.getAttribute("data-w"));
+    if(t.hasAttribute("data-lp")) return bugsTap(+t.getAttribute("data-lp"));
+    if(t.hasAttribute("data-z")) return trailTap(+t.getAttribute("data-z")); });
+  document.addEventListener("keydown",function(e){ if(!Q||$("over")||K.busy) return;
+    if(Q.k==="pack"&&e.key==="Enter"){ packGo(); e.preventDefault(); return; }
+    if(Q.k==="bar"){ if(Q.br&&!Q.br.ph){ if(e.key==="ArrowUp"||e.key==="ArrowRight"||e.key==="+"){ barStep(1); e.preventDefault(); } else if(e.key==="ArrowDown"||e.key==="ArrowLeft"||e.key==="-"){ barStep(-1); e.preventDefault(); } else if(e.key==="Enter"){ barCut(); e.preventDefault(); } } else if(/^[1-3]$/.test(e.key)) barPick(+e.key-1); return; }
+    if(Q.k==="water"&&Q.wt&&!Q.wt.ph){ if(e.key==="ArrowUp"||e.key==="ArrowRight"||e.key==="+"){ waterStep(1); e.preventDefault(); } else if(e.key==="ArrowDown"||e.key==="ArrowLeft"||e.key==="-"){ waterStep(-1); e.preventDefault(); } else if(e.key==="Enter"){ waterMark(); e.preventDefault(); } return; }
+    if(Q.k==="bugs"&&Q.bg&&Q.bg.i>=4&&/^[1-3]$/.test(e.key)) return bugsPick(+e.key-1);
+    if(Q.k==="trail"&&/^[1-4]$/.test(e.key)) return trailTap(+e.key-1);
+  });
+
+  // ---------- the event is won ----------
+  function win(){
+    Q.over=true; K.hideAll(); var med=Q.wrong===0?"g":Q.wrong===1?"s":"b", mn=med==="g"?["🥇 Gold medal!","🥇 金牌！"]:med==="s"?["🥈 Silver medal!","🥈 银牌！"]:["🥉 Bronze medal!","🥉 铜牌！"];
+    task(['<span class="eqbig">'+mn[0]+'</span><span class="cn">'+T("You beat the fox!","你赢了狐狸！")+'</span>','<span class="eqbig">'+mn[1]+'</span><span class="cn">你赢了狐狸！</span>']);
+    var extra=Q.gold?(Q.tries?1:3):0;
+    K.done(true,Q.tries);
+    if(extra){ S.coins+=extra; K.D.coins+=extra; K.save(); K.hud(); K.later(function(){ K.float("⭐ +"+extra+" 🪙"); },500); }
+    S.medals[med]=(S.medals[med]||0)+1; K.save();
+    var c=$("vilb"); if(c){ var b=document.createElement("div"); b.className="brick"; b.textContent=med==="g"?"🥇":med==="s"?"🥈":"🥉"; b.style.left=(W/2)+"px"; b.style.top=(H/2)+"px"; $("stage").appendChild(b);
+      var bw=badgeSize(); K.later(function(){ b.style.left=(W-6-bw/2)+"px"; b.style.top=(W<700?6+bw*.35:H-44-bw*.55)+"px"; b.style.transform="scale(.8)"; },60);
+      K.later(function(){ b.remove(); drawBadge(true); K.tone([392,523,659],.06); },900); }
+  }
+  var mo=new MutationObserver(function(){ var o=$("over"); if(!o||o.querySelector(".endbadge")) return; var h2=o.querySelector("h2"); if(!h2) return;
+    h2.insertAdjacentHTML("afterend",'<div class="endbadge" style="background:#f3f9ee;border-radius:18px;padding:6px">'+cabSvg()+'</div><p style="margin:2px 0;font-weight:700;color:#ffe08a">🏅 '+T("My medals","我的奖牌")+' · '+medalN()+'</p>'); });
+  mo.observe($("wrap"),{childList:true});
+  window.__ca={tierOf:tierOf,q:function(){ return Q; },K:K,g:function(){ return G; },plan:function(){ return plan; },makePlan:makePlan};
+  K.start(); drawBadge(false);
+})();
+</script>
+</body></html>
