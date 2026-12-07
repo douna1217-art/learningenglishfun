@@ -345,6 +345,8 @@
     if(!o) sh.order.slice().sort(function(i,j){ return (sh.opts[i].fill?0:1)-(sh.opts[j].fill?0:1); }).forEach(function(i){ var op=sh.opts[i], cand=[], best=null, bd=-1;
       if(op.fill) cand=[[f.X(op.at[0]),f.Y(op.at[1])]];
       else { var ln=op.lines[0]; cand.push([f.X(op.at[0]),f.Y(op.at[1])]); [.5,.3,.7,.2,.8,.4,.6,.15,.85,.1,.9,.06,.94].forEach(function(t){ cand.push([f.X(ln[0][0]+(ln[1][0]-ln[0][0])*t),f.Y(ln[0][1]+(ln[1][1]-ln[0][1])*t)]); }); }
+      var others=[]; sh.opts.forEach(function(q,j){ if(j!==i&&q.lines) q.lines.forEach(function(ln){ others.push([[f.X(ln[0][0]),f.Y(ln[0][1])],[f.X(ln[1][0]),f.Y(ln[1][1])]]); }); });
+      cand=cand.filter(function(c){ return others.every(function(sg){ return segD(c,sg[0],sg[1])>=22; }); }).concat(cand);
       cand.forEach(function(c){ var d=1e9; placed.forEach(function(q){ d=Math.min(d,Math.max(Math.abs(c[0]-q[0]),Math.abs(c[1]-q[1]))); }); if(d>=(W<700?36:42)&&!best){ best=c; } if(d>bd){ bd=d; if(!best) best=null; } });
       if(!best){ bd=-1; cand.forEach(function(c){ var d=1e9; placed.forEach(function(q){ d=Math.min(d,Math.max(Math.abs(c[0]-q[0]),Math.abs(c[1]-q[1]))); }); if(d>bd){ bd=d; best=c; } }); }
       bp[i]=best; placed.push(best); });
@@ -352,7 +354,7 @@
       if(o&&i!==sh.cut) return;
       if(op.lines) op.lines.forEach(function(ln){ h+=lineS(f,ln[0],ln[1],o?DK:col,o?3:5)+(o?"":lineS(f,ln[0],ln[1],"transparent",24,' class="hit" data-c="'+i+'"')); });
       if(op.fill&&!o) h+=polyS(f,op.fill,"#e6f8ea",{st:"#2f9e5b",sw:3});
-      if(!o) cbs+='<div class="cb'+(sh.bad[i]?" no":"")+'" data-c="'+i+'" style="left:'+f1(bp[i][0])+'px;top:'+f1(bp[i][1])+'px;background:'+(op.fill?"#2f9e5b":col)+'">'+(op.fill?"➕":["①","②","③"][n])+'</div>'; });
+      if(!o) cbs+='<div class="cb'+(sh.bad[i]?" no":"")+'" data-c="'+i+'" style="left:'+f1(bp[i][0])+'px;top:'+f1(bp[i][1])+'px;background:'+(op.fill?"#2f9e5b":col)+'">'+(op.fill?"➕":["①","②","③","④"][sh.order.filter(function(j){ return !sh.opts[j].fill; }).indexOf(i)])+'</div>'; });
     var lg='';
     if(o){ var items;
       if(o.pieces) items=o.pieces.map(function(p,i){ return [PCOL[i],pieceTxt(p)]; });
@@ -360,6 +362,7 @@
       if(sh.done) items.push(["#fff","= "+nf(sh.A)]);
       lg=legend(items,bx.x+bx.w/2,f.Y(sh.box[1])+32); }
     return svg(h)+cbs+lg; }
+  function segD(c,a,b){ var dx=b[0]-a[0], dy=b[1]-a[1], L=dx*dx+dy*dy||1, t=Math.max(0,Math.min(1,((c[0]-a[0])*dx+(c[1]-a[1])*dy)/L)), x=a[0]+dx*t-c[0], y=a[1]+dy*t-c[1]; return Math.sqrt(x*x+y*y); }
   function floorCut(i){ var sh=Q.fl; if(!sh||busyQ()||sh.cut>=0||sh.bad[i]) return; var o=sh.opts[i];
     if(!o.ok){ sh.bad[i]=1; floorAct(); return fail(o.why); }
     sh.cut=i; pop(); step(floorAsk,o.fill?["Filled up: a big rectangle with a corner to take away.","补好了：一个大长方形，再减去补上的角。"]:["Now the pieces are shapes we know!","现在每一块都是认识的形状了！"],1300); }
