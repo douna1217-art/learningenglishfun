@@ -195,7 +195,7 @@
     do{ b=L<=1?rint(4,7):L<=2?rint(4,9):rint(5,L>=5?14:11); h=L<=1?rint(2,4):L<=2?rint(3,6):rint(3,L>=5?10:8); s=L<=1?rint(1,2):rint(1,Math.min(4,b-2)); }while(!fresh("c"+b+"x"+h+"s"+s)&&t++<60);
     Q.ct={b:b,h:h,s:s,moved:false,done:false}; Q.scene=cutScene; Q.anim=false; Q.act=null; K.hideAll(); draw();
     task(["✂️ Drag the yellow triangle to the other side to make a rectangle!","✂️ 把黄色三角形拖到另一边，拼成一个长方形！"]); }
-  function cutFit(){ var ct=Q.ct; return fitU(0,0,ct.b+ct.s,ct.h,area(),{l:30,r:30,t:24,b:40}); }
+  function cutFit(){ var ct=Q.ct; return fitU(0,0,ct.b+ct.s,ct.h,area(),{l:30,r:68,t:24,b:40}); }
   function cutScene(){ var ct=Q.ct, f=cutFit(), u=f.u, b=ct.b, h=ct.h, s=ct.s, g=Q.L<=1, x0=ct.moved?b:0, h1='';
     var right=[[s,0],[b,0],[b+s,h],[s,h]];
     h1+=polyS(f,right,"#ffc2d4")+(g?gridS(f,right):"")+polyS(f,right,"none");
@@ -283,7 +283,7 @@
       function(j){ fail(j===1?["That is the whole rectangle. The triangle is half of it: ½ × "+b+" × "+h+" = "+A+".","那是整个长方形的面积。三角形是它的一半：½ × "+b+" × "+h+" = "+A+"。"]
         :["Area is not found by adding. ½ × base × height = ½ × "+b+" × "+h+" = "+A+".","面积不是把底和高加起来。½ × 底 × 高 = ½ × "+b+" × "+h+" = "+A+"。"]); }); }
   function bannerScene(){ var bn=Q.bn, b=bn.b, h=bn.h, p=bn.p, m=function(x){ return bn.mir?b-x:x; }, x0=Math.min(0,m(p)), x1=Math.max(b,m(p)), g=Q.L<=1;
-    var f=fitU(x0,0,x1,h,area(),{l:40,r:46,t:26,b:38}), s='', tri=[[m(0),0],[m(b),0],[m(p),h]], cen=[m((b+p)/3),h/3];
+    var f=fitU(x0,0,x1,h,area(),{l:68,r:68,t:26,b:38}), s='', tri=[[m(0),0],[m(b),0],[m(p),h]], cen=[m((b+p)/3),h/3];
     if(Q.L<=2&&!bn.obt){ var rc=[[0,0],[b,0],[b,h],[0,h]]; s+=polyS(f,rc,"#fff6d8",{st:"#c9a94a",sw:2.5}); }
     s+=polyS(f,tri,bn.done?"#9fe0b4":"#ff9ab5")+(g?gridS(f,tri)+polyS(f,tri,"none"):"");
     if(bn.obt) s+=lineS(f,[m(b),0],[m(p),0],"#9a8f80",3);
@@ -334,7 +334,7 @@
   function floorAct(){ var sh=Q.fl, good=-1, wrong=-1; sh.opts.forEach(function(o,i){ if(o.ok&&good<0) good=i; if(!o.ok&&!sh.bad[i]) wrong=i; }); Q.act={t:"cut",c:good,bad:wrong}; }
   function pieceArea(p){ return p.r?p.r[0]*p.r[1]:p.t[0]*p.t[1]/2; }
   function pieceTxt(p){ return p.r?p.r[0]+" × "+p.r[1]:"½ × "+p.t[0]+" × "+p.t[1]; }
-  function floorScene(){ var sh=Q.fl, bx=area(), f=fitU(sh.box[0],sh.box[1],sh.box[2],sh.box[3],bx,{l:44,r:44,t:26,b:sh.cut>=0?72:36}), h='', o=sh.cut>=0?sh.opts[sh.cut]:null, cbs='';
+  function floorScene(){ var sh=Q.fl, bx=area(), f=fitU(sh.box[0],sh.box[1],sh.box[2],sh.box[3],bx,{l:66,r:66,t:26,b:sh.cut>=0?72:36}), h='', o=sh.cut>=0?sh.opts[sh.cut]:null, cbs='';
     if(o&&o.pieces){ o.pieces.forEach(function(p,i){ h+=polyS(f,p.pts,PCOL[i],{sw:2}); }); h+=polyS(f,sh.poly,"none"); }
     else if(o&&o.fill){ h+=polyS(f,o.fill,"#d4f5dc",{st:"#2f9e5b"})+polyS(f,sh.poly,"#ffd0dc"); }
     else h+=polyS(f,sh.poly,"#f5ddb0")+(Q.L<=1?gridS(f,sh.poly)+polyS(f,sh.poly,"none"):"");
@@ -423,7 +423,7 @@
     var why=["2 × ("+l+"×"+w+" + "+l+"×"+h+" + "+w+"×"+h+") = 2 × ("+(l*w)+" + "+(l*h)+" + "+(w*h)+") = "+SA+".","2 × ("+l+"×"+w+" + "+l+"×"+h+" + "+w+"×"+h+") = 2 × ("+(l*w)+" + "+(l*h)+" + "+(w*h)+") = "+SA+"。"];
     ask(three(SA,[V,SA/2]),nf,function(){ Q.wr.done=true; step(wrapNext,why,2600); },
       function(j){ fail(j===1?["That is the volume (what fits inside). The paper covers 6 faces: "+why[0],"那是体积（里面能装多少）。包装纸要包住 6 个面："+why[1]]:["That is only 3 faces: each face has a twin on the other side. "+why[0],"那只是 3 个面：每个面在对面还有一个一样的。"+why[1]]); }); }
-  function wrapScene(){ var wr=Q.wr, l=wr.l, w=wr.w, h=wr.h, dx=w*.5, dy=w*.36, f=fitU(0,0,l+dx,h+dy,area(),{l:48,r:56,t:40,b:40,max:W<700?36:46}), s='';
+  function wrapScene(){ var wr=Q.wr, l=wr.l, w=wr.w, h=wr.h, dx=w*.5, dy=w*.36, f=fitU(0,0,l+dx,h+dy,area(),{l:64,r:68,t:40,b:40,max:W<700?36:46}), s='';
     var fr=rectP(0,0,l,h), tp=[[0,h],[l,h],[l+dx,h+dy],[dx,h+dy]], sd=[[l,0],[l+dx,dy],[l+dx,h+dy],[l,h]], rw=Math.min(l,w)*.14;
     s+=polyS(f,fr,"#ff9ab5")+polyS(f,tp,"#ffc2d4")+polyS(f,sd,"#f07a9c");
     s+=polyS(f,[[l/2-rw,0],[l/2+rw,0],[l/2+rw,h],[l/2-rw,h]],"#ffd84a",{sw:1.5})+polyS(f,[[l/2-rw,h],[l/2+rw,h],[l/2+rw+dx,h+dy],[l/2-rw+dx,h+dy]],"#ffd84a",{sw:1.5});
