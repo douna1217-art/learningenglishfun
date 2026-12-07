@@ -132,7 +132,7 @@
     return s; }
   function gTap(g){ return '<div class="gtap" style="left:'+(g.x0-g.cw/2)+'px;top:'+(g.py(g.ny)-g.ch/2)+'px;width:'+(g.cw*(g.nx+1))+'px;height:'+(g.ch*(g.ny+1))+'px"></div>'; }
   // the crossing nearest to a tap
-  function nearest(g,ev){ var r=$("scene").getBoundingClientRect(), cx=ev.clientX-r.left, cy=ev.clientY-r.top;
+  function nearest(g,ev){ var sc=$("scene"), r=sc.getBoundingClientRect(), z=(sc.offsetWidth&&r.width/sc.offsetWidth)||1, cx=(ev.clientX-r.left)/z, cy=(ev.clientY-r.top)/z;
     return [Math.max(0,Math.min(g.nx,Math.round((cx-g.x0)/g.cw))),Math.max(0,Math.min(g.ny,Math.round((g.y0-cy)/g.ch)))]; }
 
   // ---------- the medal cabinet ----------
