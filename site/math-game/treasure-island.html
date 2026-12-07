@@ -53,7 +53,7 @@
 .tb{position:absolute;z-index:5;display:grid;border-radius:12px;overflow:hidden;box-shadow:0 0 0 3px #173a5c;background:#173a5c;gap:2px}
 .tb div{background:#fff;display:flex;align-items:center;justify-content:center;font:700 1.15rem Fredoka,sans-serif;color:#173a5c;padding:0 4px;white-space:nowrap}
 .tb .h{background:#dcefff;font-size:.95rem}.tb .q{background:#fff4c2;color:#b07a00}.tb .q.on{box-shadow:inset 0 0 0 3px #f5b301}.tb .c.on{background:#d9f7e2}
-.rule{position:absolute;z-index:5;transform:translate(-50%,0);background:#fff;border-radius:12px;padding:4px 12px;font:700 1.05rem Fredoka,sans-serif;color:#173a5c;box-shadow:0 2px 0 rgba(0,0,0,.12);text-align:center}
+.rule{position:absolute;z-index:5;transform:translate(-50%,0);background:#fff;border-radius:12px;padding:4px 12px;font:700 1.05rem Fredoka,sans-serif;color:#173a5c;box-shadow:0 2px 0 rgba(0,0,0,.12);text-align:center;width:max-content;max-width:94vw}
 /* the nested boxes of shapes */
 .nz{position:absolute;border-radius:14px;cursor:pointer;box-shadow:inset 0 0 0 3px var(--c);background:var(--b)}
 .nz>b{position:absolute;left:10px;top:4px;font:700 .95rem Fredoka,sans-serif;color:var(--c);white-space:nowrap;pointer-events:none}
@@ -280,13 +280,13 @@
       var g=gGeo(6,12,gb,false); Q.gg=g; s+=gridSvg(g);
       // the rule and the table
       var rt=rl.two?T("A: start at 0, add "+rl.a+"<br>B: start at 0, add "+rl.b,"A：从 0 开始，每次加 "+rl.a+"<br>B：从 0 开始，每次加 "+rl.b):T(rl.th[2][0],rl.th[2][1]).replace("{k}",rl.k);
-      var cw=Math.min(60,(tb.w-8)/5.4), rh=wide?40:30, tw=cw*1.4+cw*4+10, tx=tb.x+tb.w/2-tw/2, ty=wide?tb.y+Math.min(80,tb.h*.18):tb.y+(rl.two?52:34);
+      var cw=Math.min(60,(tb.w-8)/6), hw=rl.two?cw*1.2:cw*2, rh=wide?40:30, tw=hw+cw*4+10, tx=tb.x+tb.w/2-tw/2, ty=wide?tb.y+Math.min(80,tb.h*.18):tb.y+(rl.two?52:34);
       h+='<div class="rule" style="left:'+(tb.x+tb.w/2)+'px;top:'+(wide?ty-64:tb.y)+'px">'+rt+'</div>';
       var cells='', lab=rl.two?[["A","A"],["B","B"]]:[rl.th[0],rl.th[1]];
       [0,1].forEach(function(r){ cells+='<div class="h">'+T(lab[r][0],lab[r][1])+'</div>'; for(var i=0;i<4;i++){ var v=r===0?rl.xs[i]:rl.ys[i], known=r===0||rl.fill[i], on=rl.ph===1&&i===rl.pi;
         cells+='<div class="'+(known?"c":"q")+(on||(!known&&i===rl.bi&&rl.ph===0)?" on":"")+'">'+(known?v:"?")+'</div>'; } });
-      h+='<div class="tb" style="left:'+tx+'px;top:'+ty+'px;grid-template-columns:'+(cw*1.4)+'px repeat(4,'+cw+'px);grid-auto-rows:'+rh+'px">'+cells+'</div>';
-      if(wide) h+=tag(tb.x+tb.w/2,ty+rh*2+18,T("Plot each pair (x, y) on the map.","把每一对数 (x, y) 点到图上。"),"");
+      h+='<div class="tb" style="left:'+tx+'px;top:'+ty+'px;grid-template-columns:'+hw+'px repeat(4,'+cw+'px);grid-auto-rows:'+rh+'px">'+cells+'</div>';
+      if(wide&&rl.ph===1) h+=tag(tb.x+tb.w/2,ty+rh*2+18,T("Plot each pair (x, y) on the map.","把每一对数 (x, y) 点到图上。"),"").replace('px">','px;white-space:normal;max-width:'+Math.round(tb.w-24)+'px;width:max-content;text-align:center">');
       // the plotted points, and the line once all four are in
       if(rl.pts.length===4) s+=ln(g.px(0),g.py(0),g.px(Math.min(6,12*rl.xs[1]/rl.ys[1])),g.py(Math.min(12,6*rl.ys[1]/rl.xs[1])),"#2f9e5b",3);
       rl.pts.forEach(function(p){ h+='<div class="dot ok" style="left:'+g.px(p[0])+'px;top:'+g.py(p[1])+'px"></div>'; });
