@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Potion Shop</title>
+<meta name="theme-color" content="#6a3fb5">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Potion Shop, Grade 5 Unit 3: multiplication as scaling and dividing with unit fractions. Guess what the magic wand does, walk the elf along the magic ruler, fill potion bottles, pour fair shares into cups, hop to the flag, pick the biggest product, choose the right number sentence and find the helper who got it wrong. Every round won adds a potion to your shop.">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.badge{position:absolute;right:6px;z-index:7;background:rgba(255,255,255,.92);border-radius:18px;padding:0;box-shadow:0 0 0 3px #fff,0 4px 0 3px rgba(0,0,0,.1);pointer-events:none;overflow:hidden;display:flex;flex-direction:column}
+.badge svg{flex:1;min-height:0;width:100%;display:block}
+.badge b{display:block;background:#ece2f8;font:700 .95rem/1.5 Fredoka,sans-serif;color:#4a2a7a;text-align:center;white-space:nowrap}
+.wrap.fitted .badge b{font-size:1.1rem}
+.badge.grow{animation:cgrow .7s}@keyframes cgrow{40%{transform:scale(1.25)}}
+.brick{position:absolute;z-index:9;font-size:1.8rem;pointer-events:none;transition:left .8s ease-in,top .8s ease-in,transform .8s ease-in}
+.goldf{z-index:1;border-radius:22px;box-shadow:inset 0 0 0 6px #f5b301,inset 0 0 22px 8px rgba(255,216,74,.7);animation:gpulse 1.6s infinite alternate}
+@keyframes gpulse{to{box-shadow:inset 0 0 0 6px #ffd84a,inset 0 0 30px 12px rgba(255,216,74,.9)}}
+.goldtag{display:block;font:700 .95rem Fredoka,sans-serif;color:#6a3fb5;margin-bottom:2px}
+.eqbig{font-family:Fredoka,sans-serif;font-size:1.4rem;color:#6a3fb5}
+.stage .helper{max-width:52%}
+.meter{position:absolute;z-index:3;display:flex;gap:6px;transform:translateX(-50%)}.meter i{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 3px #fff;display:block}.meter i.on{background:#ffd84a;box-shadow:inset 0 0 0 3px #e0a800}
+.floor{position:absolute;left:0;right:0;bottom:0;z-index:0;background:linear-gradient(180deg,#d9c8ef,#b39ddb)}
+.sv{position:absolute;left:0;top:0;z-index:2;overflow:visible;pointer-events:none}
+.sv text{font:700 15px Fredoka,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.wrap.fitted .sv text{font-size:18px}
+.sv .pc{transition:fill .5s}
+.kid.tap{cursor:pointer}.kid.tap i{animation:kbob 1.6s ease-in-out infinite}@keyframes kbob{50%{transform:translateY(-4px)}}
+.cell{position:absolute;z-index:4;cursor:pointer;border-radius:6px}.cell:hover{box-shadow:inset 0 0 0 3px rgba(255,255,255,.6)}
+.sc{position:absolute;z-index:6;transform:translate(-50%,-50%);font-size:1.5rem;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.15);cursor:pointer}
+.pz{position:absolute;z-index:5;border-radius:5px;box-shadow:inset 0 0 0 2px #4a2a14,0 2px 0 rgba(0,0,0,.2);transition:left .8s ease-in-out,top .8s ease-in-out,width .8s,height .8s}
+.tag{position:absolute;z-index:4;transform:translate(-50%,0);font:700 1.05rem Fredoka,sans-serif;color:#4a2a7a;background:#fff;border-radius:10px;padding:1px 9px;box-shadow:0 2px 0 rgba(0,0,0,.12);white-space:nowrap}
+.tag.ok{background:#d9f7e2;color:#1f7a3f}.tag.no{background:#ffe0dc;color:#b0352c}.tag.big{font-size:1.35rem;padding:3px 12px}
+.kid{position:absolute;z-index:4;transform:translate(-50%,0);text-align:center;line-height:1}
+.kid i{display:block;font-style:normal;font-size:2rem;border-radius:50%;padding:4px;background:#fff;box-shadow:0 0 0 4px var(--c,#fff)}
+.wrap.fitted .kid i{font-size:2.5rem}
+.wk{position:absolute;z-index:4;display:flex;align-items:center;gap:6px;transform:translate(-50%,0);white-space:nowrap}
+.wk i{font-style:normal;font-size:1.9rem;line-height:1}
+.wk span{background:#fff;border-radius:12px;padding:4px 10px;font:700 1.05rem Fredoka,sans-serif;color:#2f2245;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.wk.no span{background:#ffe0dc;color:#b0352c;box-shadow:0 0 0 3px #e8504a}.wk.ok span{background:#d9f7e2}
+.wrap.fitted .tag{font-size:1.25rem}.wrap.fitted .wk span{font-size:1.25rem}.wrap.fitted .wk i{font-size:2.3rem}
+.belt{position:absolute;z-index:1;height:14px;border-radius:7px;background:repeating-linear-gradient(90deg,#6b5a4e 0 18px,#8d7a6c 18px 36px);animation:belt 1s linear infinite}@keyframes belt{to{background-position:36px 0}}
+.ch{position:absolute;z-index:5;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a8714a,#4a2a7a 70%);box-shadow:0 3px 0 rgba(0,0,0,.25);cursor:pointer;transform:translate(-50%,-50%);transition:transform .15s}
+.ch.on{box-shadow:0 0 0 4px #ffd84a,0 3px 0 rgba(0,0,0,.25);transform:translate(-50%,-50%) scale(1.12)}
+.tk{position:absolute;z-index:5;width:26px;height:40px;transform:translate(-50%,-50%);cursor:pointer}
+.cart{position:absolute;z-index:6;font-size:2.1rem;transform:translate(-50%,-100%);transition:left .25s;pointer-events:none}
+.wrap.fitted .cart{font-size:2.6rem}
+.btns .bb{font-family:Fredoka,sans-serif;font-size:1.15rem;padding:9px 0}
+.btns .bb.go{background:#f5b301;color:#3b2a00;box-shadow:0 4px 0 #b88a00}.btns .bb.x{background:#f3e6ff}
+.btns .card{font-family:Fredoka,sans-serif;font-size:1.2rem;padding:10px 2px;background:#ece2f8;color:#3b2a55}
+.btns .pd{font-family:Fredoka,sans-serif;font-size:1.4rem;padding:7px 0}
+.btns .pd.sw{font-size:1rem}
+@media (max-width:600px){.btns .pd.sw{font-size:1.4rem}.btns .pd.sw span{display:none}}
+.stp{display:flex;align-items:center;justify-content:center;gap:6px;background:#fff;border-radius:14px;padding:4px;box-shadow:0 3px 0 rgba(0,0,0,.08);font:700 1rem Fredoka,sans-serif;color:#4a2a7a}
+.stp button{width:38px;height:38px;border-radius:12px;border:0;background:#ece2f8;color:#4a2a7a;font:700 1.4rem Fredoka,sans-serif;cursor:pointer;box-shadow:0 3px 0 #d4c2ee}
+.stp b{min-width:1.4em;text-align:center;font-size:1.35rem;color:#2f2245}
+.stp i{display:flex;align-items:center;gap:6px;font-style:normal}
+@media (max-width:600px){.stp{flex-direction:column;gap:2px;min-width:0}.stp span{font-size:.85rem}.stp i{gap:3px}.stp button{width:32px;height:34px;padding:0}.stp b{min-width:1.1em}}
+/* a fraction: the numerator over the denominator; a mixed number: the whole part beside it */
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.02;margin:0 .1em}
+.fr b{display:block;border-bottom:.09em solid currentColor;padding:0 .14em;font-weight:inherit}
+.fr i{display:block;font-style:normal;padding:0 .14em}
+.mf{white-space:nowrap}
+/* the answer: a box for a whole number, two boxes for a fraction */
+.av{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;min-width:1.9em;height:1.55em;padding:0 .2em;margin:2px .15em;border-radius:12px;background:#fff;border:3px solid #f5b301;box-shadow:0 3px 0 rgba(0,0,0,.12);color:#6a3fb5;font:700 1.45em/1 Fredoka,sans-serif}.av:empty{animation:avb 1.4s ease-in-out infinite}@keyframes avb{50%{border-color:#ffe08a;background:#fffbe8}}
+.av.no{background:#ffd6d0;color:#b0352c;border-color:#e8504a;animation:kshake .4s}
+.fa{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;gap:3px;margin:2px .2em}
+.fa u{display:block;width:2.2em;height:3px;background:#6a3fb5;border-radius:2px}
+.fa b,.fa i{display:flex;align-items:center;justify-content:center;min-width:1.7em;height:1.3em;padding:0 .2em;border-radius:10px;background:#fff;border:3px solid #ddd0f0;color:#6a3fb5;font:700 1.25em/1 Fredoka,sans-serif;font-style:normal;cursor:pointer}
+.fa .on{border-color:#f5b301;animation:avb 1.4s ease-in-out infinite}
+.fa.no b,.fa.no i{background:#ffd6d0;color:#b0352c;border-color:#e8504a}.fa.no{animation:kshake .4s}
+.fa.ok b,.fa.ok i{background:#bff0cf;color:#1f7a3f;border-color:#2f9e5b;animation:none}
+.endbadge{width:170px;height:130px;margin:4px auto 0}.endbadge svg{width:100%;height:100%}
+.wrap .stage{height:max(400px,calc(100vh - 390px))}
+.elf{position:absolute;z-index:4;line-height:1;transform-origin:50% 100%;transition:transform 1.1s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.wand{position:absolute;z-index:4;font-size:3rem;transform:translate(-50%,0) rotate(-20deg);animation:wwig 1.6s ease-in-out infinite;pointer-events:none}.wand.sm{font-size:2.2rem}@keyframes wwig{50%{transform:translate(-50%,0) rotate(-8deg)}}
+.walker{position:absolute;z-index:6;font-size:2.3rem;transform:translate(-50%,-100%);transition:left .25s;pointer-events:none;line-height:1}
+.wrap.fitted .walker{font-size:2.8rem}
+.flag{position:absolute;z-index:5;font-size:2rem;transform:translate(-20%,-100%);pointer-events:none;line-height:1}
+.pot{position:absolute;z-index:4;cursor:pointer;border-radius:30%}
+.pic{position:absolute;z-index:4;transform:translate(-50%,-50%);font-size:2.6rem;white-space:nowrap;letter-spacing:2px}
+.wrap.fitted .pic{font-size:3.2rem}
+@media (max-width:600px){.pic{font-size:2.1rem;letter-spacing:0}}
+</style>
+</head><body>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261231a"></script><script src="g1kit.js?v=20261203c"></script>
+<script>
+(function(){
+  "use strict";
+  // Potion Shop (Grade 5, Unit 3: multiplication as scaling, multiplying a whole number by a fraction, dividing with unit
+  // fractions). 6 rounds a level, 5 won opens the next. No hints before an answer; after a wrong one the helper says why.
+  // 3 wrong in a round loses the round. A round is three questions (four on the golden round 4), each from a different game,
+  // easier games first, hands-on and thinking games taking turns. Inside a level the numbers grow: rounds 1-2 warm-up,
+  // 3-4 practice, 5-6 challenge; a game new at a level starts with small numbers.
+  //   wand     the wand says × 4/5: will the elf get bigger, smaller or stay the same?          (thinking)
+  //   ruler    move the elf on the magic ruler to 6 × 2/3                                    (hands-on)
+  //   bottle   pour 3 L of potion into 1/4 L bottles, one by one; how many bottles?          (hands-on)
+  //   pour     split 1/2 L into equal parts, pour them into the friends' cups; how much each? (hands-on)
+  //   path     hop 1/3 m at a time to the flag at 4 m; how many hops?                        (hands-on)
+  //   biggest  5 × 3/4, 5 × 1, 5 × 7/6: which is the biggest (or smallest)?                  (thinking)
+  //   pickop   read the story, pick the number sentence                                      (thinking)
+  //   wrong    three helpers worked out a division: who got it wrong?                        (thinking)
+  // Every round won puts a potion on the shop's shelves.
+  var $=function(id){ return document.getElementById(id); };
+  var Q=null, W=0, H=0, G={}, last="", bag=[], bagL=0, prevEnd=null;
+  var K=G1Kit({
+    id:"potion-shop", store:"potionShop.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["🧪 Potion Shop","🧪 魔法药水店"], name:"Potion Shop", nameZh:"魔法药水店", sub:["Multiplying and dividing with fractions","分数乘除法"], lang:true, read:"button",
+    score:["Games","局"], goal:6, need:5, pause:2600,
+    colors:{bg:"#f6f1fc",line:"#e4d8f4",accent:"#6a3fb5",stage:"linear-gradient(180deg,#efe6fb,#fcfaff)"},
+    how:['<div>🪄 Multiplying by a number less than 1 makes things smaller; more than 1 makes them bigger; 1 keeps them the same.</div><div>🧪 3 ÷ 1/4: how many 1/4 L bottles can 3 L fill? 4 in each litre, so 12.</div><div>🥤 1/2 ÷ 3: share 1/2 L by 3 friends, 1/6 L each.</div><div>🏪 Every round you win puts a potion on your shelves!</div>',
+         '<div>🪄 乘一个小于 1 的数，结果变小；乘大于 1 的数，结果变大；乘 1，不变。</div><div>🧪 3 ÷ 1/4：3 升药水能装几瓶 1/4 升？每升装 4 瓶，一共 12 瓶。</div><div>🥤 1/2 ÷ 3：1/2 升平均分给 3 人，每人 1/6 升。</div><div>🏪 每赢一局，药水架上就多一瓶药水！</div>'],
+    welcome:["🧪 Welcome to the Potion Shop!","🧪 欢迎来到魔法药水店！"], hello:["Let's mix some potions!","一起来调药水吧！"],
+    round:round, resize:function(){ if(Q&&!Q.over&&!Q.anim) draw(); }
+  });
+  var S=K.S; if(!S.weak) S.weak={}; if(!S.potions) S.potions=0;
+  function zh(){ return K.lang()==="zh"; }
+  function T(en,cn){ return zh()?cn:en; }
+  function pick(a){ return a[K.rnd(a.length)]; }
+  function rint(a,b){ return a+K.rnd(b-a+1); }
+  // within a level the numbers grow: rounds 1–2 take the low part of a range, 3–4 the middle, 5–6 the top
+  function rr(a,b){ var t=Q&&Q.tier||0, sp=b-a; return rint(a+Math.floor(sp*[0,.25,.5][t]),a+Math.ceil(sp*[.5,.8,1][t])); }
+  function bad(){ K.tone([200,150],.14,"sawtooth"); }
+  function yay(){ K.tone([660,880,1100],.07); }
+  function pop(){ K.tone([520,780],.05); }
+  function glug(i){ K.tone([420+(i%6)*40,330+(i%6)*40],.06); }
+
+  // ---------- fractions ----------
+  function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ var t=a%b; a=b; b=t; } return a||1; }
+  function red(n,d){ var g=gcd(n,d); return [n/g,d/g]; }
+  function same(x,y){ return x[0]*y[1]===y[0]*x[1]; }
+  function F(a,b){ return '<span class="fr" data-f="'+a+'/'+b+'"><b>'+a+'</b><i>'+b+'</i></span>'; }
+  // a fraction as a mixed number when it is more than 1 (7/3 → 2 1/3), a whole number when it is whole
+  function MF(n,d){ var r=red(n,d); n=r[0]; d=r[1]; if(d===1) return String(n); if(n<d) return F(n,d); var w=Math.floor(n/d); return '<span class="mf" data-m="'+w+' '+(n-w*d)+'/'+d+'">'+w+F(n-w*d,d)+'</span>'; }
+  var ORD={2:["half","halves"],3:["third","thirds"],4:["fourth","fourths"],5:["fifth","fifths"],6:["sixth","sixths"],7:["seventh","sevenths"],8:["eighth","eighths"],9:["ninth","ninths"],10:["tenth","tenths"],12:["twelfth","twelfths"]};
+  function saidF(a,b,lang){ a=+a; b=+b; if(lang==="zh") return b+"分之"+a; var o=ORD[b]; return o?a+" "+o[a===1?0:1]:a+" over "+b; }
+  function spoken(h,lang){ return String(h)
+      .replace(/<span class="mf" data-m="(\d+) (\d+)\/(\d+)">[\s\S]*?<\/span><\/span>/g,function(m,w,a,b){ return " "+(lang==="zh"?w+"又"+saidF(a,b,lang):w+" and "+saidF(a,b,lang))+" "; })
+      .replace(/<span class="fr" data-f="(\d+)\/(\d+)">[\s\S]*?<\/span>/g,function(m,a,b){ return " "+saidF(a,b,lang)+" "; })
+      .replace(/×/g,lang==="zh"?" 乘 ":" times ").replace(/÷/g,lang==="zh"?" 除以 ":" divided by ").replace(/=/g,lang==="zh"?" 等于 ":" equals ").replace(/\+/g,lang==="zh"?" 加 ":" plus ")
+      .replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim(); }
+  function task(pr,spk){ spk=spk||pr; if(Q&&Q.gold&&!Q.over) pr=['<span class="goldtag">⭐ Golden round · double coins!</span>'+pr[0],'<span class="goldtag">⭐ 金色挑战 · 金币翻倍！</span>'+pr[1]];
+    K.task(pr,spoken(spk[0],"en"),spoken(spk[1],"zh")); }
+  function tell(pr){ K.say(pr); }
+  var KIDS=[["🐻","Bear","小熊"],["🐰","Bunny","小兔"],["🦊","Fox","狐狸"],["🐼","Panda","熊猫"],["🐨","Koala","考拉"],["🐯","Tiger","老虎"]];
+  var KC=["#ff9ec4","#6fc3ff","#7ed67e","#ffd23f","#c9a7ff","#ffb36b"];
+  var PC="#9b5de5", PD="#5b2a99"; // the potion, and its outline
+  function L_(){ return zh()?" 升":" L"; }
+  function M_(){ return zh()?" 米":" m"; }
+
+  // ---------- drawing ----------
+  function svg(inner){ return '<svg class="sv" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'+inner+'</svg>'; }
+  function area(){ return {x:14,y:G.top+6,w:G.rx-28,h:H-G.top-34}; }
+  function tag(x,y,t,cls){ return '<div class="tag'+(cls?" "+cls:"")+'" style="left:'+x+'px;top:'+y+'px">'+t+'</div>'; }
+  function rect(x,y,w,h,fill,stroke,sw,rx,cls){ return '<rect'+(cls?' class="'+cls+'"':'')+' x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+Math.max(0,w).toFixed(1)+'" height="'+Math.max(0,h).toFixed(1)+'" rx="'+(rx||0)+'" fill="'+fill+'" stroke="'+(stroke||"none")+'" stroke-width="'+(sw||0)+'"/>'; }
+  function ln(x1,y1,x2,y2,col,w){ return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+col+'" stroke-width="'+(w||2)+'" stroke-linecap="round"/>'; }
+  function txt(x,y,t,size,fill){ return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="middle" fill="'+(fill||"#3b2a55")+'" font-size="'+(size||20)+'">'+t+'</text>'; }
+  // a little potion bottle: full or empty (an empty one is a plain glass bottle, drawn solid)
+  function bottle(x,y,w,h,full,col){ var nw=w*.42, nh=h*.22, s='';
+    s+=rect(x+(w-nw)/2,y,nw,nh+3,full?"#b88a5a":"#f4eefb","#6b5a80",1.5,2);
+    s+=rect(x,y+nh,w,h-nh,full?(col||PC):"#f4eefb","#6b5a80",2,w*.28);
+    if(full) s+=rect(x+w*.18,y+nh+4,w*.16,(h-nh)*.5,"rgba(255,255,255,.45)",0,0,3);
+    return s; }
+  // a number line with small steps of 1/b from 0 to M; ticks can be tapped (data-t)
+  function numLine(x0,x1,y,M,b,tappable){ var n=M*b, step=(x1-x0)/n, s=ln(x0,y,x1,y,"#4a3566",5), h='';
+    for(var i=0;i<=n;i++){ var x=x0+i*step, whole=i%b===0; s+=ln(x,y-(whole?16:9),x,y+(whole?16:9),"#4a3566",whole?4:2.4);
+      if(whole) s+=txt(x,y+42,String(i/b),20);
+      if(tappable) h+='<div class="tk" data-t="'+i+'" style="left:'+x.toFixed(1)+'px;top:'+y+'px"></div>'; }
+    return {s:s,h:h,step:step}; }
+
+  // ---------- the shop: every round won adds a potion to the shelves ----------
+  var BC=["#9b5de5","#f15bb5","#00bbf9","#00f5d4","#fee440","#ff8c42"];
+  function shopSvg(){ var n=S.potions||0, show=Math.min(n,24), s='<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">';
+    s+='<path d="M10 30 L60 8 L110 30 Z" fill="#c9a7ff" stroke="#5b2a99" stroke-width="2"/><text x="60" y="26" font-size="11" text-anchor="middle">🧪</text>';
+    s+='<rect x="12" y="30" width="96" height="58" fill="#fbf6ff" stroke="#5b2a99" stroke-width="2"/>';
+    for(var r=0;r<3;r++) s+='<rect x="14" y="'+(48+r*14)+'" width="92" height="2.5" fill="#8a5a3a"/>';
+    for(var k=0;k<show;k++){ var r2=Math.floor(k/8), c=k%8, x=17+c*11.3, y=48+r2*14; s+='<rect x="'+(x+2.4)+'" y="'+(y-12)+'" width="3.2" height="3.4" fill="#b88a5a"/><rect x="'+x+'" y="'+(y-9)+'" width="8" height="9" rx="2.6" fill="'+BC[k%6]+'" stroke="#3b2a55" stroke-width=".9"/>'; }
+    if(!n) s+='<text x="60" y="66" font-size="13" text-anchor="middle" opacity=".55">🧪</text>';
+    return s+'</svg>'; }
+  function badgeSize(){ return W<700?118:K.fitted()?220:190; }
+  function drawBadge(grow){ var c=$("vilb"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="vilb"></div>'); c=$("vilb"); } geom(); var w=badgeSize(), h=Math.round(w*.82); c.style.width=w+'px'; c.style.height=h+'px';
+    if(W<700){ c.style.top='6px'; c.style.bottom=''; } else { c.style.top=''; c.style.bottom='30px'; }
+    c.innerHTML=shopSvg()+'<b>🧪 '+T("My shop","我的药水店")+' · '+(S.potions||0)+'</b>'; if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
+
+  // ---------- which games: a shuffled bag; a round mixes different games, easier ones first ----------
+  var KINDS={1:["wand","bottle","pour","pickop"],2:["wand","bottle","pour","pickop","ruler","path"],3:["wand","ruler","bottle","path","biggest","wrong"],4:["wand","ruler","pour","biggest","pickop","wrong"],5:["ruler","bottle","pour","path","biggest","pickop","wrong"]};
+  var HANDS={ruler:1,bottle:1,pour:1,path:1}, GOLDK={ruler:1,bottle:1,pour:1,path:1};
+  var EASE={wand:0,bottle:1,pour:2,pickop:3,ruler:4,path:5,biggest:6,wrong:7};
+  function tierOf(n){ return n<=2?0:n<=4?1:2; }
+  function isNew(k,L){ var p=KINDS[L-1]; return L>1&&p&&p.indexOf(k)<0; }
+  function refill(ks){ var b=K.shuffle(ks.slice()), wk=ks.slice().sort(function(a,c){ return (S.weak[c]||0)-(S.weak[a]||0); })[0]; if((S.weak[wk]||0)>=2) b.push(wk); bag=bag.concat(b); }
+  function nextKind(L,gold,skip){ var ks=KINDS[Math.min(5,L)]||KINDS[5]; skip=skip||[];
+    if(bagL!==L){ bagL=L; bag=[]; } if(!bag.length) refill(ks);
+    var ok=function(k){ return k!==last&&skip.indexOf(k)<0; }, cand=bag.filter(ok); if(!cand.length){ refill(ks); cand=bag.filter(ok); }
+    if(gold){ var g=cand.filter(function(k){ return GOLDK[k]; }); cand=g.length?g:ks.filter(function(k){ return GOLDK[k]&&ok(k); }); }
+    else if(last){ var lh=!!HANDS[last], alt=cand.filter(function(k){ return !!HANDS[k]!==lh; }); if(alt.length) cand=alt; }
+    var k=cand[0], at=bag.indexOf(k); if(at>=0) bag.splice(at,1); last=k; return k; }
+  function round(){
+    var L=K.L, tut=K.D.tut&&K.D.n===1, gold=K.D.n===4&&!tut, n=3+(gold?1:0), seq=[];
+    if(bagL!==L){ bagL=L; bag=[]; last=null; }
+    if(tut){ seq.push("wand"); last="wand"; }
+    while(seq.length<n) seq.push(nextKind(L,gold&&!seq.length,seq));
+    seq.sort(function(a,b){ return EASE[a]-EASE[b]; });
+    if(!tut&&seq.length>1&&seq[0]===prevEnd){ var s0=seq[0]; seq[0]=seq[1]; seq[1]=s0; }
+    prevEnd=seq[seq.length-1];
+    if(window.__potionOnly) seq=seq.map(function(){ return window.__potionOnly; });
+    Q={k:seq[0],seq:seq,n:seq.length,tries:0,wrong:0,gold:gold,L:L,tut:tut,done:0,used:[]};
+    drawBadge(false); go();
+  }
+  // the next question of the round, in its own game
+  function go(){ var k=Q.seq[Q.done]; Q.k=k; Q.kn=Q.seq.slice(0,Q.done).filter(function(x){ return x===k; }).length; Q.scene=null; Q.act=null;
+    var D=K.D; D.seen=D.seen||{}; Q.tier=tierOf(D.n||1); if(isNew(k,Math.min(5,Q.L))&&(D.seen[k]||0)<2) Q.tier=0; D.seen[k]=(D.seen[k]||0)+1; if(window.__potionTier!=null) Q.tier=window.__potionTier;
+    ({wand:newWand,ruler:newRuler,bottle:newBottle,pour:newPour,path:newPath,biggest:newBiggest,pickop:newPickop,wrong:newWrong})[k](); }
+  function miss(){ Q.tries++; Q.wrong++; S.weak[Q.k]=(S.weak[Q.k]||0)+1; K.save(); }
+  function busyQ(){ return !Q||Q.anim||Q.over||K.busy; }
+  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.top=Math.max(76,H*.14); var bw=badgeSize();
+    if(W<700) G.top=Math.max(G.top,6+Math.round(bw*.82)+10); G.rx=W<700?W:W-bw-20; }
+  function meter(){ var h='<div class="meter" style="left:'+(G.rx/2)+'px;top:'+(G.top-30)+'px">'; for(var i=0;i<Q.n;i++) h+='<i class="'+(i<Q.done?"on":"")+'"></i>'; return h+'</div>'; }
+  function draw(){ geom(); var h=''; if(Q.gold) h+='<div class="bg goldf"></div>'; h+='<div class="floor" style="top:'+(H-22)+'px"></div>'+meter()+(Q.scene?Q.scene():''); $("scene").innerHTML=h; }
+  function lost(pr,eq){ Q.over=true; K.hideAll(); tell(pr); task(['<span class="eqbig">'+eq+'</span>','<span class="eqbig">'+eq+'</span>']); K.done(false); }
+  function fresh(key){ if(Q.used.indexOf(key)>=0) return false; Q.used.push(key); return true; }
+  // a hands-on step is done right: count it and move on
+  function stepWin(eq,pr,win,wait){ yay(); Q.done++; Q.eq=eq; Q.anim=true; Q.act=null; K.hideAll(); draw(); if(pr) tell(pr);
+    K.later(function(){ Q.anim=false; if(Q.done>=Q.n) return good(win); go(); },wait||1800); }
+
+  // ---------- asking: a number pad, a fraction pad or answer cards ----------
+  // o.type "pad" (o.ans a whole number), "frac" (o.ans [n,d]; any equal fraction is right), "pick" (o.ans the card)
+  function ask(o){ Q.o=o; Q.val=""; Q.fr={n:"",d:"",at:"n"}; Q.typing=null; Q.choose=null; Q.anim=false;
+    if(o.type==="pad"){ pad(false); Q.typing=function(v){ check(v===o.ans,v); }; Q.act={t:"pad",ans:o.ans}; }
+    else if(o.type==="frac"){ pad(true); Q.typing=function(v){ check(same(v,o.ans),v); }; Q.act={t:"frac",n:o.ans[0],d:o.ans[1]}; }
+    else if(o.type==="pick"){ K.btns(o.opts.map(function(h,i){ return '<button type="button" class="card" data-o="'+i+'">'+h+'</button>'; }).join(""),o.cols||o.opts.length); Q.choose=function(i,btn){ check(i===o.ans,i,btn); }; Q.act={t:"pick",ans:o.ans}; }
+    draw(); task(o.pr,o.spk);
+  }
+  function AV(){ return '<span class="av" id="av"></span>'; }
+  function FA(){ return '<span class="fa" id="fa"><b id="fn" class="on"></b><u></u><i id="fd"></i></span>'; }
+  function check(ok,v,btn){ if(busyQ()) return; var o=Q.o;
+    if(ok){ if(o.type==="pad") padOk(v); if(o.type==="frac") frOk(); yay(); Q.typing=null; Q.choose=null; Q.done++; Q.eq=o.eq; Q.anim=true; Q.act=null; if(o.onRight) o.onRight(v); draw();
+      if(!o.keepTell) tell(pick([["Right!","对了！"],["Great!","真棒！"],["Yes!","没错！"]]));
+      return K.later(function(){ Q.anim=false; if(Q.done>=Q.n) return good(o.win||["Magic!","真神奇！"]); go(); },o.wait||1300); }
+    miss(); bad(); if(o.type==="pad") padBad(); else if(o.type==="frac") frBad(); else if(btn) K.bad(btn);
+    var w=o.why(v); tell(w); if(Q.wrong>=3) return lost(w,o.eq);
+  }
+  // a hands-on step that went wrong: count it, explain, let the child try again
+  function slip(w,eq){ miss(); bad(); tell(w); if(Q.wrong>=3) return lost(w,eq); }
+
+  // ---------- wand: × 4/5 — bigger, smaller or the same? ----------
+  function newWand(){
+    var L=Q.L, n, p, q, kind, key, t=0, kinds=["lt","gt","eq","lt","gt"];
+    var mixed=false;
+    do{ kind=Q.tut&&!Q.done&&!Q.kn?"lt":pick(kinds); n=rr(2,L<=2?8:12); mixed=false;
+      if(kind==="eq"){ q=rint(2,6); p=q; }
+      else if(kind==="lt"){ q=rr(2,L<=2?6:9); p=rint(1,q-1); }
+      else if(L>=4&&K.rnd(2)){ q=rint(2,4); p=rint(1,2)*q+rint(1,q-1); mixed=true; }
+      else { q=rr(2,L<=2?6:9); p=rint(q+1,q+(L<=2?3:q)); }
+      key=n+"x"+p+"/"+q; }while(!fresh(key)&&t++<60);
+    var fac=mixed?MF(p,q):F(p,q), ans=kind==="gt"?0:kind==="lt"?1:2, eq=n+" × "+fac+" = "+MF(n*p,q);
+    var wd={n:n,p:p,q:q,fac:fac,done:false,grown:false}; Q.wd=wd;
+    Q.scene=function(){ var bx=area(), h='', base=Math.min(84,bx.h*.32), cx=bx.x+bx.w*.58, fy=bx.y+bx.h-14, sc=wd.grown?Math.max(.35,Math.min(2,p/q)):1;
+      h+='<div class="elf" id="elf" style="left:'+cx+'px;top:'+fy+'px;font-size:'+base+'px;transform:translate(-50%,-100%) scale('+sc+')">🧚</div>';
+      h+=tag(cx,bx.y+4,n+(zh()?" 厘米高":" cm tall"));
+      h+='<div class="wand" style="left:'+(bx.x+bx.w*.2)+'px;top:'+(bx.y+bx.h*.42)+'px">🪄</div>'+tag(bx.x+bx.w*.2,bx.y+bx.h*.42+58,"× "+fac,"big");
+      if(wd.done) h+=tag(bx.x+bx.w/2,bx.y+bx.h*.18,eq+(zh()?" 厘米":" cm"),"ok big");
+      return h; };
+    var opts=[T("🔼 Bigger","🔼 变大"),T("🔽 Smaller","🔽 变小"),T("↔️ Same","↔️ 不变")];
+    var rule=kind==="lt"?[fac+" is less than 1, so "+n+" × "+fac+" is less than "+n+": smaller.",fac+" 比 1 小，所以 "+n+" × "+fac+" 比 "+n+" 小：变小。"]
+      :kind==="gt"?[fac+" is more than 1, so "+n+" × "+fac+" is more than "+n+": bigger.",fac+" 比 1 大，所以 "+n+" × "+fac+" 比 "+n+" 大：变大。"]
+      :[fac+" = 1, and "+n+" × 1 = "+n+": the same.",fac+" = 1，"+n+" × 1 = "+n+"：不变。"];
+    ask({type:"pick",ans:ans,opts:opts,eq:eq,win:["Wand wizard!","魔法棒高手！"],
+      pr:['The wand will make the '+n+' cm elf <b>× '+fac+'</b>. What will happen?','魔法棒要把 '+n+' 厘米高的小精灵 <b>× '+fac+'</b>。会怎样？'],
+      onRight:function(){ wd.done=true; tell(rule); K.later(function(){ wd.grown=true; var e=$("elf"); if(e) e.style.transform="translate(-50%,-100%) scale("+Math.max(.35,Math.min(2,p/q))+")"; K.tone(kind==="gt"?[500,700,900]:kind==="lt"?[900,700,500]:[700,700],.08); },120); }, keepTell:true, wait:2600,
+      why:function(){ return rule; }});
+    tell(Q.kn?["Another spell!","再施一次魔法！"]:["Think before the magic happens.","魔法生效前，先想一想。"]);
+  }
+
+  // ---------- biggest: n × three fractions — which is the biggest (or the smallest)? ----------
+  function newBiggest(){
+    var L=Q.L, n, fs, key, t=0, small=L>=3&&K.rnd(3)===0, two=L>=4&&K.rnd(2)===1;
+    do{ n=rr(3,L<=3?9:12); var q1=rint(2,6), q2=rint(2,6), q3=rint(2,4);
+      fs=[[rint(1,q1-1),q1],[q2,q2],[q3+rint(1,q3),q3]];
+      if(two){ var qa=rint(2,4); fs[1]=[qa+rint(1,qa-1)+qa*rint(0,1),qa]; }
+      key=n+":"+fs.map(function(f){ return f[0]+"/"+f[1]; }).join(","); }
+    while((!fresh(key)||same(fs[1],fs[2])||same(fs[0],fs[1]))&&t++<60);
+    var show=function(f){ return f[0]===f[1]?(L<=3&&K.rnd(2)?"1":F(f[0],f[1])):L>=4&&f[0]>f[1]?MF(f[0],f[1]):F(f[0],f[1]); };
+    var items=fs.map(function(f){ return {f:f,v:f[0]/f[1],s:show(f)}; }), order=K.shuffle([0,1,2]), ans=0, best=0;
+    items.forEach(function(it,i){ if(small?it.v<items[best].v:it.v>items[best].v) best=i; });
+    order.forEach(function(oi,i){ if(oi===best) ans=i; });
+    var bg={n:n,items:items,order:order,best:best,done:false}; Q.bg=bg;
+    Q.scene=function(){ var bx=area(), h='', s='';
+      if(!bg.done){ h+='<div class="elf" style="left:'+(bx.x+bx.w/2)+'px;top:'+(bx.y+bx.h*.62)+'px;font-size:'+Math.min(70,bx.h*.3)+'px;transform:translate(-50%,-100%)">🧪</div>'+tag(bx.x+bx.w/2,bx.y+bx.h*.64,n+L_(),"big");
+        order.forEach(function(oi,i){ h+='<div class="wand sm" style="left:'+(bx.x+bx.w*(i+.5)/3)+'px;top:'+(bx.y+bx.h*.05)+'px">🪄</div>'; });
+        return h; }
+      var mx=Math.max.apply(null,items.map(function(it){ return it.v; })), x0=bx.x+bx.w*.32, wmax=bx.w*.62, rh=Math.min(34,bx.h/5);
+      order.forEach(function(oi,i){ var it=items[oi], y=bx.y+bx.h*.08+i*(rh+26), w=wmax*it.v/mx;
+        s+=rect(x0,y,w,rh,oi===best?"#7ed67e":"#c9a7ff",PD,2,8);
+        h+='<div class="tag'+(oi===best?" ok":"")+'" style="left:'+(x0-8)+'px;top:'+(y+rh/2-15)+'px;transform:translate(-100%,0)">'+n+" × "+it.s+'</div>'; });
+      return svg(s)+h; };
+    var desc=function(it){ return it.v<1?[it.s+" is less than 1",it.s+" 比 1 小"]:it.v===1?[it.s+" is 1",it.s+" 等于 1"]:[it.s+" is more than 1",it.s+" 比 1 大"]; };
+    var why=function(){ var gt=items.filter(function(it){ return it.v>1; }), extra=["",""];
+      if(gt.length===2&&!small){ var a=gt[0].v>gt[1].v?gt[0]:gt[1], b=a===gt[0]?gt[1]:gt[0]; extra=[" "+MF(a.f[0],a.f[1])+" is more than "+MF(b.f[0],b.f[1])+"."," "+MF(a.f[0],a.f[1])+" 比 "+MF(b.f[0],b.f[1])+" 大。"]; }
+      var ds=items.map(desc);
+      return ["All start from "+n+". "+ds.map(function(d){ return d[0]; }).join("; ")+"."+extra[0]+" The "+(small?"smallest":"biggest")+" number to multiply by gives the "+(small?"smallest":"biggest")+" result: "+n+" × "+items[best].s+".",
+              "都是从 "+n+" 开始。"+ds.map(function(d){ return d[1]; }).join("；")+"。"+extra[1]+"乘的数越"+(small?"小":"大")+"，结果越"+(small?"小":"大")+"："+n+" × "+items[best].s+"。"]; };
+    ask({type:"pick",ans:ans,opts:order.map(function(oi){ return n+" × "+items[oi].s; }),eq:n+" × "+items[best].s+" = "+MF(n*items[best].f[0],items[best].f[1]),win:["Sharp eyes!","眼力真好！"],
+      pr:[small?'Without working it out: which one is the <b>smallest</b>?':'Without working it out: which one is the <b>biggest</b>?',small?'不用算：哪个结果<b>最小</b>？':'不用算：哪个结果<b>最大</b>？'],
+      onRight:function(){ bg.done=true; tell(why()); }, keepTell:true, wait:3200, why:why});
+    tell(Q.kn?["One more!","再来一题！"]:["Compare each number with 1.","把每个数和 1 比一比。"]);
+  }
+
+  // ---------- ruler: move the elf to 6 × 2/3 on the magic ruler ----------
+  function newRuler(){
+    var L=Q.L, n, a, b, key, t=0, M;
+    do{ b=rr(2,L<=2?4:5);
+      if(L<=2||Q.tier===0){ n=b*rint(1,L<=2?2:3); a=rint(1,b-1); }
+      else if(L>=4&&K.rnd(2)){ n=rint(2,4); a=rint(b+1,2*b-1); }
+      else { n=rint(2,6); a=rint(1,b-1); }
+      M=Math.max(n,Math.ceil(n*a/b))+1; key=n+"x"+a+"/"+b; }while((M*b>30||!fresh(key))&&t++<80);
+    var ru={n:n,a:a,b:b,M:M,pos:0,done:false}, tgt=n*a, eq=n+" × "+F(a,b)+" = "+(tgt%b?F(tgt,b)+(tgt>b?" = "+MF(tgt,b):""):tgt/b); Q.ru=ru;
+    Q.scene=function(){ var bx=area(), x0=bx.x+24, x1=bx.x+bx.w-24, y=bx.y+bx.h*.66, nl=numLine(x0,x1,y,M,b,!ru.done), s=nl.s, h=nl.h, bh=Math.min(26,bx.h*.08);
+      // the starting length n, as a solid bar above the ruler
+      s+=rect(x0,y-bh-64,n*b*nl.step,bh,"#e7dbf7",PD,2,6); h+=tag(x0+n*b*nl.step/2,y-bh-64-34,String(n));
+      var ex=x0+ru.pos*nl.step; s+=rect(x0,y-30,ru.pos*nl.step,8,PC,0,0,4);
+      h+='<div class="walker" style="left:'+ex+'px;top:'+(y-10)+'px">🧚</div>';
+      if(ru.done) h+=tag(Math.max(bx.x+120,Math.min(bx.x+bx.w-120,ex)),y+56,eq,"ok big");
+      return svg(s)+h; };
+    K.btns('<button type="button" class="bb" data-b="l">◀</button><button type="button" class="bb" data-b="r">▶</button><button type="button" class="bb go" data-b="stop">✓ '+T("Stop here","停在这里")+'</button>',3);
+    Q.act={t:"move",n:tgt,ok:'[data-b="stop"]'}; Q.o={type:"ruler"}; Q.typing=null; Q.choose=null; Q.anim=false;
+    draw();
+    task(['Make the elf walk <b>'+n+' × '+F(a,b)+'</b> on the magic ruler.','让小精灵在魔法尺上走到 <b>'+n+' × '+F(a,b)+'</b>。']);
+    tell(Q.kn?["Another walk!","再走一次！"]:["Use ◀ ▶ or tap the ruler.","用 ◀ ▶ 或者直接点尺子。"]);
+  }
+  function rulerMove(d,to){ var ru=Q.ru; if(!ru||busyQ()||Q.k!=="ruler"||ru.done) return; ru.pos=to!=null?to:Math.max(0,Math.min(ru.M*ru.b,ru.pos+d)); K.tone([560+ru.pos*10],.04); draw(); }
+  function rulerStop(){ var ru=Q.ru; if(!ru||busyQ()||Q.k!=="ruler"||ru.done) return; var n=ru.n, a=ru.a, b=ru.b, p=ru.pos, tgt=n*a, eq=n+" × "+F(a,b)+" = "+MF(tgt,b), at=p%b===0?String(p/b):MF(p,b);
+    if(p===tgt){ ru.done=true; return stepWin(eq,[n+" × "+F(a,b)+" is "+n+" × "+a+" = "+tgt+" steps of "+F(1,b)+".",n+" × "+F(a,b)+" 就是 "+n+" × "+a+" = "+tgt+" 个 "+F(1,b)+"。"],["Right on the mark!","停得真准！"]); }
+    var ex=n%b===0?[n+" ÷ "+b+" = "+(n/b)+", and "+a+" × "+(n/b)+" = "+(tgt/b)+". ",n+" ÷ "+b+" = "+(n/b)+"，"+a+" × "+(n/b)+" = "+(tgt/b)+"。"]:["",""];
+    var full=F(tgt,b)+(gcd(tgt,b)>1||tgt>b?" = "+MF(tgt,b):"");
+    slip([n+" × "+F(a,b)+" = "+full+". "+ex[0]+"Each small step is "+F(1,b)+", so walk "+n+" × "+a+" = "+tgt+" steps. You stopped at "+at+".",
+          n+" × "+F(a,b)+" = "+full+"。"+ex[1]+"每一小格是 "+F(1,b)+"，要走 "+n+" × "+a+" = "+tgt+" 格。你停在了 "+at+"。"],eq);
+  }
+
+  // ---------- bottle: pour the pot into 1/4 L bottles, one by one; how many bottles? ----------
+  function newBottle(){
+    var L=Q.L, w, u, key, t=0, rev=L>=5&&Q.tier>=1&&(window.__potionRev||K.rnd(2)===1);
+    do{ u=rr(2,L<=1?4:6); w=L<=2?rr(1,3):rr(2,L<=3?5:6); key=w+"/"+u; }while((w*u>24||w*u<2||!fresh(key))&&t++<60);
+    var N=w*u, bo={w:w,u:u,N:N,c:0,rev:rev,full:false,done:false}; Q.bo=bo;
+    Q.scene=function(){ var bx=area(), s='', h='', wide=bx.w>bx.h*1.15, cw=wide?Math.min(bx.w*.3,200):Math.min(bx.w*.5,170), ch=wide?Math.min(bx.h*.6,190):Math.min(bx.h*.32,130),
+        cx=wide?bx.x+bx.w*.2:bx.x+bx.w/2, cy=wide?bx.y+bx.h*.25:bx.y+30, rem=bo.rev?bo.c/N:1-bo.c/N;
+      // the pot, with its potion level
+      s+=rect(cx-cw/2-8,cy-10,cw+16,16,"#4a3566",0,0,8)+rect(cx-cw/2,cy,cw,ch,"#3b2d4f","#231a30",3,cw*.3);
+      if(rem>0) s+=rect(cx-cw/2+7,cy+7+(ch-14)*(1-rem),cw-14,(ch-14)*rem,PC,0,0,Math.min(cw*.25,(ch-14)*rem/2));
+      s+=ln(cx-cw*.3,cy+ch,cx-cw*.36,cy+ch+14,"#231a30",6)+ln(cx+cw*.3,cy+ch,cx+cw*.36,cy+ch+14,"#231a30",6);
+      h+='<div class="pot" data-pot="1" style="left:'+(cx-cw/2)+'px;top:'+cy+'px;width:'+cw+'px;height:'+ch+'px"></div>';
+      h+=tag(cx,cy-46,bo.rev?(bo.done?w+L_():"? "+L_()):w+L_());
+      // the bottles
+      var gx=wide?bx.x+bx.w*.4:bx.x+10, gy=wide?bx.y+34:cy+ch+56, gw=wide?bx.w*.58:bx.w-20, gh=(wide?bx.h-40:bx.y+bx.h-gy)-6, cols=Math.min(N,N<=8?N:N<=12?6:8), rows=Math.ceil(N/cols),
+        bw=Math.min(44,gw/cols-10,(gh/rows-12)*.6), bh2=bw/.6;
+      h+=tag(gx+gw/2,gy-32,T("each 🧪 = ","每瓶 🧪 = ")+F(1,u)+L_());
+      for(var i=0;i<N;i++){ var r=Math.floor(i/cols), c=i%cols, x=gx+gw/2-(cols*(bw+10))/2+c*(bw+10)+5, y=gy+8+r*(bh2+12), full=bo.rev?i>=bo.c:i<bo.c; s+=bottle(x,y,bw,bh2,full,BC[i%6]); }
+      if(bo.done) h+=tag(bx.x+bx.w/2,bx.y+bx.h-34,bo.rev?N+" × "+F(1,u)+" = "+w+L_():w+" ÷ "+F(1,u)+" = "+N,"ok big");
+      return svg(s)+h; };
+    K.btns('<button type="button" class="bb go" data-b="pour">'+(rev?"🫗 "+T("Pour one back","倒回一瓶"):"🫗 "+T("Fill a bottle","装一瓶"))+'</button>',1);
+    Q.act={t:"press",sel:'[data-b="pour"]',n:N}; Q.o={type:"bottle"}; Q.typing=null; Q.choose=null; Q.anim=false;
+    draw();
+    if(rev){ task(['Pour every bottle back into the pot.','把每一瓶都倒回锅里。']); tell(["Each bottle holds "+F(1,u)+" L.","每瓶装 "+F(1,u)+" 升。"]); }
+    else { task(['Fill '+F(1,u)+' L bottles from the '+w+' L pot until it is empty.','用 '+w+' 升药水装 '+F(1,u)+' 升的小瓶，一直装到锅空。']);
+      tell(Q.kn?["More bottles!","再装一锅！"]:["Tap the button or the pot to fill one bottle.","点按钮或者点锅，装一瓶。"]); }
+  }
+  function bottlePour(){ var bo=Q.bo; if(!bo||busyQ()||Q.k!=="bottle"||bo.full) return; bo.c++; glug(bo.c); draw();
+    if(bo.c<bo.N) return; bo.full=true; K.hideAll(); Q.act=null; Q.anim=true; var w=bo.w, u=bo.u, N=bo.N;
+    K.later(function(){ Q.anim=false;
+      if(bo.rev) ask({type:"pad",ans:w,eq:N+" × "+F(1,u)+" = "+w,win:["Potion master!","药水大师！"],
+          pr:[N+' bottles of '+F(1,u)+' L. How many litres are in the pot now? '+AV(),N+' 瓶，每瓶 '+F(1,u)+' 升。锅里现在有几升？'+AV()],
+          spk:[N+' bottles of '+F(1,u)+' liter. How many liters are in the pot now?',N+' 瓶，每瓶 '+F(1,u)+' 升。锅里现在有几升？'],
+          onRight:function(){ bo.done=true; }, wait:2000,
+          why:function(){ return [N+" × "+F(1,u)+" = "+F(N,u)+" = "+w+" L: every "+u+" bottles make 1 L.",N+" × "+F(1,u)+" = "+F(N,u)+" = "+w+" 升：每 "+u+" 瓶是 1 升。"]; }});
+      else ask({type:"pad",ans:N,eq:w+" ÷ "+F(1,u)+" = "+N,win:["Potion master!","药水大师！"],
+          pr:['How many bottles did '+w+' L fill? '+AV(),w+' 升一共装了几瓶？'+AV()],
+          spk:['How many bottles did '+w+' liters fill?',w+' 升一共装了几瓶？'],
+          onRight:function(){ bo.done=true; }, wait:2000,
+          why:function(){ return ["Each litre fills "+u+" bottles of "+F(1,u)+" L, so "+w+" L fill "+w+" × "+u+" = "+N+". "+w+" ÷ "+F(1,u)+" = "+N+".","每 1 升能装 "+u+" 瓶 "+F(1,u)+" 升，"+w+" 升就装 "+w+" × "+u+" = "+N+" 瓶。"+w+" ÷ "+F(1,u)+" = "+N+"。"]; }});
+    },700); }
+
+  // ---------- pour: split 1/2 L into equal parts, pour them into the friends' cups, then how much each? ----------
+  function newPour(){
+    var L=Q.L, u, k, key, t=0, rev=L>=5&&Q.tier>=1&&(window.__potionRev||K.rnd(2)===1);
+    do{ u=Q.tut?2:rr(2,L<=2?4:5); k=rr(2,L<=2?3:4); key=u+"/"+k; }while(!fresh(key)&&t++<60);
+    var po={u:u,k:k,n:1,cut:0,own:[],give:[],dealt:false,done:false,rev:rev}; Q.po=po;
+    Q.scene=function(){ var bx=area(), s='', h='', wide=bx.w>bx.h*1.15, jw=wide?Math.min(96,bx.w*.15):Math.min(78,bx.w*.22), jh=wide?Math.min(bx.h*.78,300):Math.min(bx.h*.28,170),
+        jx=wide?bx.x+bx.w*.1:bx.x+bx.w/2-jw/2, jy=wide?bx.y+bx.h*.12:bx.y+26, i, j;
+      // the 1 L jug, marked in u equal parts; the potion fills the bottom one
+      s+=rect(jx,jy,jw,jh,"#fbf8ff","#6b5a80",3,10);
+      var unit=jh/u, fy=jy+jh-unit, n=po.cut||1, left=po.cut?po.own.filter(function(o){ return o<0; }).length:1, lh=unit/n;
+      if(!po.rev){ if(po.cut){ if(left) s+=rect(jx+4,jy+jh-left*lh,jw-8,left*lh-3,PC,0,0,4); for(i=1;i<left;i++) s+=ln(jx+4,jy+jh-i*lh,jx+jw-4,jy+jh-i*lh,"#fff",2); }
+        else s+=rect(jx+4,fy,jw-8,unit-3,PC,0,0,4); }
+      var parts=po.done?u*k:u; for(i=1;i<parts;i++){ var yy=jy+jh*i/parts; s+=ln(jx,yy,jx+(po.done?jw:jw*.4),yy,po.done&&i%k?"#c9a7ff":"#6b5a80",po.done&&i%k?2:3); }
+      if(wide||!po.done) h+=tag(jx+jw/2,jy-34,"1"+L_());
+      if(!po.done) h+='<div class="tag" style="left:'+(jx-6)+'px;top:'+(fy+unit/2-15)+'px;transform:translate(-100%,0)">'+F(1,u)+'</div>';
+      // the friends and their cups
+      var kx0=wide?bx.x+bx.w*.3:bx.x, kw=wide?bx.w*.7:bx.w, ky=wide?bx.y+bx.h*.12:jy+jh+18, cH=wide?Math.min(bx.h*.36,150):Math.max(44,Math.min(bx.y+bx.h-(ky+70)-108,120)), cW=Math.min(70,kw/k-24);
+      for(j=0;j<k;j++){ var kx=kx0+kw*(j+.5)/k, cy=ky+70, mine=0;
+        h+='<div class="kid'+(po.cut&&!po.dealt&&!po.rev?' tap':'')+'" data-k="'+j+'" style="left:'+kx+'px;top:'+ky+'px;--c:'+KC[j%6]+'"><i>'+KIDS[j%6][0]+'</i></div>';
+        s+=rect(kx-cW/2,cy,cW,cH,"#fbf8ff","#6b5a80",3,8);
+        if(po.rev||po.dealt&&po.done){ s+=rect(kx-cW/2+4,cy+cH-cH*.3,cW-8,cH*.3-3,KC[j%6],0,0,5); }
+        else if(po.cut){ for(i=0;i<po.own.length;i++) if(po.own[i]===j) mine++; var ch2=Math.min(14,(cH-8)/Math.max(1,n)); for(i=0;i<mine;i++) s+=rect(kx-cW/2+4,cy+cH-4-(i+1)*ch2,cW-8,ch2-1.5,KC[j%6],0,0,3); }
+        if(po.rev||po.done) h+=tag(kx,cy+cH+4,F(1,u*k)+(po.done?L_():""),po.done?"ok":""); }
+      if(po.done) h+=tag(wide?kx0+kw/2:bx.x+bx.w/2,wide?ky+70+cH+58:jy-38,po.rev?k+" × "+F(1,u*k)+" = "+F(1,u)+L_():F(1,u)+" ÷ "+k+" = "+F(1,u*k)+L_(),"ok big");
+      return svg(s)+h; };
+    if(rev){ ask({type:"frac",ans:[1,u],eq:k+" × "+F(1,u*k)+" = "+F(1,u),win:["Potion master!","药水大师！"],
+        pr:['Each of the '+k+' friends got '+F(1,u*k)+' L. How much potion was shared? '+FA(),k+' 个小伙伴每人分到 '+F(1,u*k)+' 升。一共分了几升药水？'+FA()],
+        spk:['Each of the '+k+' friends got '+F(1,u*k)+' liter. How much potion was shared?',k+' 个小伙伴每人分到 '+F(1,u*k)+' 升。一共分了几升药水？'],
+        onRight:function(){ po.done=true; }, wait:2200,
+        why:function(){ return [k+" friends with "+F(1,u*k)+" L each: "+k+" × "+F(1,u*k)+" = "+F(k,u*k)+" = "+F(1,u)+" L.",k+" 人每人 "+F(1,u*k)+" 升："+k+" × "+F(1,u*k)+" = "+F(k,u*k)+" = "+F(1,u)+" 升。"]; }});
+      tell(["Think backwards.","倒过来想一想。"]); return; }
+    K.btns('<div class="stp"><span>'+T("split into","分成")+'</span><i><button type="button" data-s="n-">−</button><b id="sv-n">1</b><button type="button" data-s="n+">+</button></i></div>'+
+      '<button type="button" class="bb go" data-b="cut">🫗 '+T("Split","分好")+'</button>',2);
+    var seq=[]; for(var i=1;i<k;i++) seq.push('[data-s="n+"]'); Q.act={t:"build",seq:seq,ok:'[data-b="cut"]',wait:40}; Q.o={type:"build"}; Q.typing=null; Q.choose=null; Q.anim=false;
+    draw();
+    task(['Share '+F(1,u)+' L of potion equally among '+k+' friends. Into how many equal parts will you split it?','把 '+F(1,u)+' 升药水平均分给 '+k+' 个小伙伴。要分成几份？']);
+    tell(Q.tut&&!Q.done?["Tap + to choose, then Split. Everyone must get the same!","点 + 选分成几份，再点「分好」。每人要一样多！"]:["Everyone gets the same.","每人分得一样多。"]);
+  }
+  function pourStep(d){ var po=Q.po; if(!po||busyQ()||Q.k!=="pour"||po.cut) return; po.n=Math.max(1,Math.min(12,po.n+(d==="n+"?1:-1))); var e=$("sv-n"); if(e) e.textContent=po.n; K.tone([600],.04); }
+  function pourCut(){ var po=Q.po; if(!po||busyQ()||Q.k!=="pour"||po.cut||po.rev) return; var n=po.n, k=po.k, u=po.u;
+    if(n%k!==0) return slip(["Split into "+n+", the "+n+" parts can't be shared equally by "+k+". Try "+k+" parts.","分成 "+n+" 份，"+n+" 份不能平均分给 "+k+" 个人。试试分成 "+k+" 份。"],F(1,u)+" ÷ "+k+" = "+F(1,u*k));
+    po.cut=n; po.own=[]; po.give=[]; for(var i=0;i<n;i++) po.own.push(-1); for(var j=0;j<k;j++) po.give.push(0); pop();
+    K.btns('<button type="button" class="bb x" data-b="redeal">↺ '+T("Pour again","重新倒")+'</button>',1);
+    Q.act={t:"deal",b:k,tot:n}; Q.o={type:"deal"}; draw();
+    task(['Tap a friend to pour one part into their cup. Pour all '+n+' parts fairly!','点一只小动物，就往它的杯子里倒一份。把 '+n+' 份倒公平！']);
+    tell(["Pour it out!","倒药水啦！"]); }
+  function pourTo(j){ var po=Q.po; if(!po||!po.cut||po.dealt||busyQ()||Q.k!=="pour") return; var p=po.own.indexOf(-1); if(p<0) return;
+    po.own[p]=j; po.give[j]++; glug(j); draw(); if(po.own.indexOf(-1)>=0) return;
+    var u=po.u, k=po.k, each=po.cut/k, fair=po.give.every(function(g){ return g===each; });
+    if(fair){ po.dealt=true; Q.act=null; Q.anim=true; K.hideAll(); yay(); return K.later(function(){ Q.anim=false; pourAsk(); },900); }
+    slip(["Not fair: "+po.give.map(function(g,i){ return KIDS[i%6][0]+" "+g; }).join(", ")+". "+po.cut+" parts for "+k+" friends is "+each+" each.","不公平："+po.give.map(function(g,i){ return KIDS[i%6][0]+" "+g; }).join("，")+"。"+po.cut+" 份分给 "+k+" 个，每个应该 "+each+" 份。"],F(1,u)+" ÷ "+k+" = "+F(1,u*k));
+    if(!Q.over){ Q.anim=true; K.later(function(){ Q.anim=false; pourAgain(); },1500); } }
+  function pourAgain(){ var po=Q.po; if(!po||!po.cut||po.dealt||busyQ()) return; for(var i=0;i<po.own.length;i++) po.own[i]=-1; for(var j=0;j<po.give.length;j++) po.give[j]=0; draw(); }
+  function pourAsk(){ var po=Q.po, u=po.u, k=po.k;
+    ask({type:"frac",ans:[1,u*k],eq:F(1,u)+" ÷ "+k+" = "+F(1,u*k),win:["Fair and square!","分得真公平！"],
+      pr:['How many litres does each friend get? '+FA(),'每个小伙伴分到几升？'+FA()],
+      spk:['How many liters does each friend get?','每个小伙伴分到几升？'],
+      onRight:function(){ po.done=true; tell(["A whole litre would make "+u+" × "+k+" = "+(u*k)+" such parts: each is "+F(1,u*k)+" L.","1 升能分成 "+u+" × "+k+" = "+(u*k)+" 份这样的，每份是 "+F(1,u*k)+" 升。"]); }, keepTell:true, wait:2600,
+      why:function(){ return [F(1,u)+" L in "+k+" equal parts. The jug of 1 L would hold "+u+" × "+k+" = "+(u*k)+" such parts, so each is "+F(1,u*k)+" L. "+F(1,u)+" ÷ "+k+" = "+F(1,u*k)+".",F(1,u)+" 升平均分成 "+k+" 份。1 升的量杯能装 "+u+" × "+k+" = "+(u*k)+" 份这样的，所以每份是 "+F(1,u*k)+" 升。"+F(1,u)+" ÷ "+k+" = "+F(1,u*k)+"。"]; }});
+    tell(["Look at the jug.","看看量杯。"]); }
+
+  // ---------- path: hop 1/3 m at a time to the flag; how many hops? ----------
+  function newPath(){
+    var L=Q.L, w, r, u, key, t=0;
+    do{ u=rr(2,L<=2?4:5); w=rr(1,L<=2?3:5); r=L>=4&&Q.tier>=1&&K.rnd(2)?rint(1,u-1):0; key=w+"+"+r+"/"+u; }while(((w*u+r)>24||!fresh(key))&&t++<60);
+    var N=w*u+r, pa={w:w,r:r,u:u,N:N,pos:0,arr:false,done:false}, len=r?MF(N,u):String(w); Q.pa=pa;
+    Q.scene=function(){ var bx=area(), x0=bx.x+24, x1=bx.x+bx.w-30, y=bx.y+bx.h*.6, M=Math.ceil((N+2)/u), nl=numLine(x0,x1,y,M,u,false), s=nl.s, h='', st=nl.step;
+      for(var i=1;i<=pa.pos;i++) s+='<circle cx="'+(x0+i*st).toFixed(1)+'" cy="'+(y-24)+'" r="'+Math.min(6,st/3)+'" fill="'+PC+'"/>';
+      for(var j=0;j<pa.pos;j++) s+='<path d="M'+(x0+j*st).toFixed(1)+' '+(y-10)+' Q'+(x0+(j+.5)*st).toFixed(1)+' '+(y-10-Math.min(40,st*1.2))+' '+(x0+(j+1)*st).toFixed(1)+' '+(y-10)+'" fill="none" stroke="#c9a7ff" stroke-width="2.5"/>';
+      h+='<div class="flag" style="left:'+(x0+N*st)+'px;top:'+(y-16)+'px">🏁</div>'+tag(x0+N*st,y-110,len+M_());
+      h+='<div class="walker" style="left:'+(x0+pa.pos*st)+'px;top:'+(y-10)+'px">🧚</div>';
+      if(pa.done) h+=tag(bx.x+bx.w/2,y+56,len+" ÷ "+F(1,u)+" = "+N,"ok big");
+      return svg(s)+h; };
+    K.btns('<button type="button" class="bb x" data-b="back">↩</button><button type="button" class="bb" data-b="hop">🦘 '+T("Hop","跳")+'</button><button type="button" class="bb go" data-b="arrive">🏁 '+T("Here!","到了")+'</button>',3);
+    Q.act={t:"press",sel:'[data-b="hop"]',n:N,ok:'[data-b="arrive"]'}; Q.o={type:"path"}; Q.typing=null; Q.choose=null; Q.anim=false;
+    draw();
+    task(['Each hop is '+F(1,u)+' m. Hop to the flag at '+len+' m!','每跳一下是 '+F(1,u)+' 米。跳到 '+len+' 米的小旗那里！']);
+    tell(Q.kn?["Another path!","再走一条路！"]:["Hop, then tap 🏁 when you're there.","一下一下跳，到了就点 🏁。"]);
+  }
+  function pathHop(d){ var pa=Q.pa; if(!pa||busyQ()||Q.k!=="path"||pa.arr) return; var M=Math.ceil((pa.N+2)/pa.u)*pa.u; pa.pos=Math.max(0,Math.min(M,pa.pos+d)); K.tone([500+pa.pos*14],.05); draw(); }
+  function pathArrive(){ var pa=Q.pa; if(!pa||busyQ()||Q.k!=="path"||pa.arr) return; var u=pa.u, N=pa.N, len=pa.r?MF(N,u):String(pa.w), at=pa.pos%u===0?String(pa.pos/u):MF(pa.pos,u);
+    if(pa.pos!==N) return slip([pa.pos<N?"Not there yet: you are at "+at+" m, the flag is at "+len+" m.":"Too far: you are at "+at+" m, the flag is at "+len+" m. Use ↩ to go back.",pa.pos<N?"还没到：你在 "+at+" 米，小旗在 "+len+" 米。":"跳过头了：你在 "+at+" 米，小旗在 "+len+" 米。用 ↩ 往回退。"],len+" ÷ "+F(1,u)+" = "+N);
+    pa.arr=true; K.hideAll(); Q.act=null; pop();
+    ask({type:"pad",ans:N,eq:len+" ÷ "+F(1,u)+" = "+N,win:["Hop hero!","跳跳高手！"],
+      pr:['How many hops of '+F(1,u)+' m make '+len+' m? '+AV(),len+' 米里有几个 '+F(1,u)+' 米？跳了几下？'+AV()],
+      spk:['How many hops of '+F(1,u)+' meter make '+len+' meters?',len+' 米里有几个 '+F(1,u)+' 米？跳了几下？'],
+      onRight:function(){ pa.done=true; }, wait:2000,
+      why:function(){ return pa.r?[len+" m is "+pa.w+" whole metres and "+F(pa.r,u)+" m. Each metre is "+u+" hops: "+pa.w+" × "+u+" + "+pa.r+" = "+N+". "+len+" ÷ "+F(1,u)+" = "+N+".",len+" 米是 "+pa.w+" 米又 "+F(pa.r,u)+" 米。每 1 米跳 "+u+" 下："+pa.w+" × "+u+" + "+pa.r+" = "+N+"。"+len+" ÷ "+F(1,u)+" = "+N+"。"]
+        :["Each metre is "+u+" hops of "+F(1,u)+" m, so "+pa.w+" m is "+pa.w+" × "+u+" = "+N+" hops. "+pa.w+" ÷ "+F(1,u)+" = "+N+".","每 1 米要跳 "+u+" 下（每下 "+F(1,u)+" 米），"+pa.w+" 米就是 "+pa.w+" × "+u+" = "+N+" 下。"+pa.w+" ÷ "+F(1,u)+" = "+N+"。"]; }});
+    tell(["You made it! Now count.","到啦！数一数。"]); }
+
+  // ---------- pickop: which number sentence tells the story? ----------
+  function newPickop(){
+    var L=Q.L, u, w, kind, key, t=0, kinds=L>=4?["bottles","share","hops","part","each"]:["bottles","share","hops"], chk=L>=5&&Q.tier>=1&&(window.__potionRev||K.rnd(2)===1);
+    do{ kind=pick(kinds); u=rr(2,L<=2?4:6); w=rr(2,L<=2?4:6); key=kind+w+"/"+u; }while((w===u||!fresh(key))&&t++<60);
+    var A=w+" ÷ "+F(1,u), B=w+" × "+F(1,u), C=F(1,u)+" ÷ "+w, st, ok, res, pic;
+    if(kind==="bottles"){ st=[w+" L of potion is poured into bottles that hold "+F(1,u)+" L each. How many bottles?",w+" 升药水装进每瓶 "+F(1,u)+" 升的小瓶。能装几瓶？"]; ok=A; res=String(w*u); pic="🍯 → "+"🧪".repeat(Math.min(W<600?4:6,w*u)); }
+    else if(kind==="share"){ st=[F(1,u)+" L of potion is shared equally by "+w+" friends. How much does each get?",F(1,u)+" 升药水平均分给 "+w+" 个小伙伴。每人分到几升？"]; ok=C; res=F(1,u*w); pic="🧪 → "+KIDS.slice(0,Math.min(w,6)).map(function(x){ return x[0]; }).join(""); }
+    else if(kind==="hops"){ st=["The elf hops "+F(1,u)+" m each time. How many hops to go "+w+" m?","小精灵每次跳 "+F(1,u)+" 米。跳完 "+w+" 米要几下？"]; ok=A; res=String(w*u); pic="🧚 ⤳ 🏁"; }
+    else if(kind==="part"){ st=["The witch has "+w+" L of potion and uses "+F(1,u)+" of it. How much does she use?","女巫有 "+w+" 升药水，用掉了其中的 "+F(1,u)+"。用掉了几升？"]; ok=B; res=MF(w,u); pic="🧙 🍯"; }
+    else { st=[w+" friends each drink "+F(1,u)+" L. How much do they drink in all?",w+" 个小伙伴每人喝 "+F(1,u)+" 升。一共喝了几升？"]; ok=B; res=MF(w,u); pic=KIDS.slice(0,Math.min(w,6)).map(function(x){ return x[0]; }).join("")+" 🥤"; }
+    var why1={bottles:["How many "+F(1,u)+" L fit into "+w+" L? That is "+A+" = "+(w*u)+": each litre fills "+u+" bottles.","看 "+w+" 升里有几个 "+F(1,u)+" 升，就是 "+A+" = "+(w*u)+"：每升装 "+u+" 瓶。"],
+      share:["Sharing "+F(1,u)+" L by "+w+" makes each part smaller: "+C+" = "+F(1,u*w)+".","把 "+F(1,u)+" 升平均分给 "+w+" 人，每份更小："+C+" = "+F(1,u*w)+"。"],
+      hops:["How many "+F(1,u)+" m fit into "+w+" m? "+A+" = "+(w*u)+".","看 "+w+" 米里有几个 "+F(1,u)+" 米："+A+" = "+(w*u)+"。"],
+      part:[F(1,u)+" of "+w+" L is "+B+" = "+MF(w,u)+" L.",w+" 升的 "+F(1,u)+" 就是 "+B+" = "+MF(w,u)+" 升。"],
+      each:[w+" friends with "+F(1,u)+" L each: "+B+" = "+MF(w,u)+" L.",w+" 人每人 "+F(1,u)+" 升："+B+" = "+MF(w,u)+" 升。"]}[kind];
+    var opts, ans, eq=ok+" = "+res, why;
+    if(chk&&(kind==="bottles"||kind==="hops"||kind==="share")){
+      var N=w*u, right=kind==="share"?w+" × "+F(1,u*w)+" = "+F(1,u):N+" × "+F(1,u)+" = "+w, o2=kind==="share"?F(1,u*w)+" × "+F(1,u)+" = "+w:w+" × "+F(1,u)+" = "+N, o3=kind==="share"?w+" × "+F(1,u)+" = "+F(1,u*w):N+" × "+w+" = "+F(1,u);
+      opts=K.shuffle([right,o2,o3]); ans=opts.indexOf(right); eq=right;
+      st=[(kind==="share"?C+" = "+F(1,u*w):A+" = "+N)+". Which multiplication checks it?",(kind==="share"?C+" = "+F(1,u*w):A+" = "+N)+"。用哪个乘法可以检验？"];
+      why=function(){ return kind==="share"?[w+" friends with "+F(1,u*w)+" L each should make the "+F(1,u)+" L back: "+right+".",w+" 人每人 "+F(1,u*w)+" 升，合起来应该是原来的 "+F(1,u)+" 升："+right+"。"]
+        :[N+" bottles of "+F(1,u)+" L should make the "+w+" L back: "+right+".",N+" 个 "+F(1,u)+" 合起来应该还是 "+w+"："+right+"。"]; };
+    } else { opts=K.shuffle([A,B,C]); ans=opts.indexOf(ok); why=function(){ return why1; }; }
+    var pk={pic:pic,done:false,eq:eq}; Q.pk=pk;
+    Q.scene=function(){ var bx=area(), h='<div class="pic" style="left:'+(bx.x+bx.w/2)+'px;top:'+(bx.y+bx.h*.3)+'px">'+pk.pic+'</div>'; if(pk.done) h+=tag(bx.x+bx.w/2,bx.y+bx.h*.62,pk.eq,"ok big"); return h; };
+    ask({type:"pick",ans:ans,opts:opts,cols:chk?1:3,eq:eq,win:["Story solved!","读懂啦！"],pr:[st[0],st[1]],
+      onRight:function(){ pk.done=true; tell(why()); }, keepTell:true, wait:2800, why:why});
+    tell(Q.kn?["Read carefully!","仔细读题！"]:["Is it sharing, fitting, or a part of it?","是平均分、看能装几个，还是取其中一部分？"]);
+  }
+
+  // ---------- wrong: three helpers worked out a division: who got it wrong? ----------
+  function newWrong(){
+    var L=Q.L, u, w, key, t=0, kind;
+    do{ kind=pick(["fit","share"]); u=rr(2,L<=3?5:8); w=rr(2,L<=3?6:9); key=kind+w+"/"+u; }while((w===u||!fresh(key))&&t++<60);
+    var lhs, rights, wrongs;
+    if(kind==="fit"){ lhs=w+" ÷ "+F(1,u); rights=[w+" × "+u+" = "+(w*u),String(w*u)];
+      wrongs=[[F(w,u),["multiplied by "+F(1,u)+" instead of dividing","用乘 "+F(1,u)+" 代替了除法"]],[F(1,w*u),["turned the answer upside down","把答案倒过来了"]]]; }
+    else { lhs=F(1,u)+" ÷ "+w; rights=[F(1,u+" × "+w)+" = "+F(1,u*w),F(1,u*w)];
+      wrongs=[[F(w,u),["multiplied by "+w+" instead of dividing","用乘 "+w+" 代替了除法"]],[F(1,u+w),["added "+w+" to the bottom","把 "+w+" 加到了分母上"]]]; }
+    var bw=pick(wrongs), at=K.rnd(3), WK=[["🐻","Bear","小熊"],["🐰","Bunny","小兔"],["🦊","Fox","狐狸"]], lines=[], ri=0;
+    for(var i=0;i<3;i++) lines.push(i===at?lhs+" = "+bw[0]:lhs+" = "+rights[ri++]);
+    Q.wr={lines:lines,at:at,shown:false};
+    Q.scene=function(){ var bx=area(), h=''; WK.forEach(function(x,i){ var cls=Q.wr.shown&&i===at?" no":Q.wr.shown?" ok":""; h+='<div class="wk'+cls+'" style="left:'+(bx.x+bx.w/2)+'px;top:'+(bx.y+bx.h*(.08+i*.3))+'px"><i>'+x[0]+'</i><span>'+lines[i]+'</span></div>'; }); return h; };
+    var ansV=kind==="fit"?String(w*u):F(1,u*w), rule=kind==="fit"?["Dividing by "+F(1,u)+" asks how many "+F(1,u)+" fit into "+w+": "+u+" in each whole, so "+w+" × "+u+" = "+(w*u)+". The answer is bigger than "+w+".","除以 "+F(1,u)+" 是看 "+w+" 里有几个 "+F(1,u)+"：每个 1 里有 "+u+" 个，所以 "+w+" × "+u+" = "+(w*u)+"。结果比 "+w+" 大。"]
+      :["Sharing "+F(1,u)+" by "+w+" makes each part smaller: "+F(1,u)+" ÷ "+w+" = "+F(1,u*w)+".","把 "+F(1,u)+" 平均分成 "+w+" 份，每份更小："+F(1,u)+" ÷ "+w+" = "+F(1,u*w)+"。"];
+    ask({type:"pick",ans:at,opts:WK.map(function(x){ return x[0]+" "+T(x[1],x[2]); }),eq:lhs+" = "+ansV,win:["Great checking!","检查得真仔细！"],
+      pr:['Three helpers worked out '+lhs+'. <b>Who got it wrong?</b>','三个小帮手算了 '+lhs+'。<b>谁算错了？</b>'],
+      onRight:function(){ Q.wr.shown=true; tell([WK[at][0]+" "+WK[at][1]+" "+bw[1][0]+". "+rule[0],WK[at][0]+" "+WK[at][2]+bw[1][1]+"。"+rule[1]]); }, keepTell:true, wait:3200,
+      why:function(i){ return [WK[i][0]+" "+WK[i][1]+" is right: "+lines[i]+". Check the others.",WK[i][0]+" "+WK[i][2]+"算对了："+lines[i]+"。再看看另外两个。"]; }});
+    tell(Q.kn?["Check again!","再检查一次！"]:["Check each helper's work.","检查每个小帮手算的。"]);
+  }
+
+  // ---------- the pads ----------
+  function pad(fr){ var h=""; for(var d=1;d<=9;d++) h+='<button type="button" class="pd" data-d="'+d+'">'+d+'</button>'; h+='<button type="button" class="pd" data-d="0">0</button><button type="button" class="pd" data-d="x">⌫</button>';
+    if(fr) h+='<button type="button" class="pd sw" data-d="sw" aria-label="'+T("top or bottom","分子或分母")+'">⇅<span> '+T("top/bottom","上/下")+'</span></button>';
+    h+='<button type="button" class="pd main" data-d="ok">✓</button>'; K.btns(h,fr?7:6); Q.val=""; }
+  function setVal(v){ Q.val=v; var e=$("av"); if(e){ e.textContent=v||""; e.className="av"; } }
+  function showFr(){ var f=Q.fr, n=$("fn"), d=$("fd"), a=$("fa"); if(!n) return; if(a) a.className="fa"; n.textContent=f.n; d.textContent=f.d; n.className=f.at==="n"?"on":""; d.className=f.at==="d"?"on":""; }
+  function key(d){
+    if(busyQ()||!Q.typing) return; var o=Q.o;
+    if(o.type==="frac"){ var f=Q.fr;
+      if(d==="ok"){ if(f.n===""){ f.at="n"; showFr(); return; } if(f.d===""&&f.at==="n"){ f.at="d"; showFr(); return; } var dd=f.d===""?1:+f.d; if(dd===0){ frBad(); return; } Q.typing([+f.n,dd]); return; }
+      if(d==="sw"){ f.at=f.at==="n"?"d":"n"; K.tone([500],.03); showFr(); return; }
+      K.tone([600],.04); if(d==="x"){ if(f[f.at]==="") f.at="n"; f[f.at]=f[f.at].slice(0,-1); } else if(f[f.at].length<2) f[f.at]=f[f.at]==="0"?d:f[f.at]+d; showFr(); return; }
+    if(d==="ok"){ if(Q.val!=="") Q.typing(+Q.val); return; }
+    K.tone([600],.04); if(d==="x") setVal(Q.val.slice(0,-1)); else if(d!=="sw"&&Q.val.length<3) setVal(Q.val==="0"?d:Q.val+d);
+  }
+  function padBad(){ var e=$("av"); if(e){ e.classList.remove("no"); void e.offsetWidth; e.classList.add("no"); } Q.val=""; K.later(function(){ var e2=$("av"); if(e2&&Q.val===""){ e2.textContent=""; e2.className="av"; } },500); }
+  function padOk(v){ var e=$("av"); if(e){ e.textContent=v; e.style.background="#bff0cf"; e.style.color="#1f7a3f"; e.style.borderColor="#2f9e5b"; } }
+  function frBad(){ var a=$("fa"); if(a){ a.classList.remove("no"); void a.offsetWidth; a.classList.add("no"); } Q.fr={n:"",d:"",at:"n"}; K.later(function(){ if(Q.fr.n===""&&Q.fr.d==="") showFr(); },550); }
+  function frOk(){ var a=$("fa"); if(a){ a.classList.add("ok"); var n=$("fn"), d=$("fd"); if(n) n.className=""; if(d){ d.className=""; if(d.textContent==="") d.textContent="1"; } } }
+  $("btns").addEventListener("click",function(e){ var b=e.target.closest?e.target.closest("button"):null; if(!b||!Q) return;
+    if(b.hasAttribute("data-d")) return key(b.getAttribute("data-d"));
+    if(b.hasAttribute("data-s")){ if(Q.k==="pour") return pourStep(b.getAttribute("data-s")); return; }
+    if(b.hasAttribute("data-b")){ var v=b.getAttribute("data-b");
+      if(v==="l") return rulerMove(-1); if(v==="r") return rulerMove(1); if(v==="stop") return rulerStop();
+      if(v==="pour") return bottlePour(); if(v==="cut") return pourCut(); if(v==="redeal") return pourAgain();
+      if(v==="hop") return pathHop(1); if(v==="back") return pathHop(-1); if(v==="arrive") return pathArrive(); }
+    if(b.hasAttribute("data-o")&&Q.choose&&!busyQ()) return Q.choose(+b.getAttribute("data-o"),b);
+  });
+  $("scene").addEventListener("click",function(e){ if(!Q) return; var t=e.target.closest?e.target.closest("[data-t],[data-k],[data-pot]"):null; if(!t) return;
+    if(t.hasAttribute("data-k")) return pourTo(+t.getAttribute("data-k"));
+    if(t.hasAttribute("data-pot")) return bottlePour();
+    if(t.hasAttribute("data-t")) return rulerMove(0,+t.getAttribute("data-t")); });
+  $("task").addEventListener("click",function(e){ if(!Q||!Q.typing||Q.o.type!=="frac") return; var t=e.target; if(t.id==="fn"||t.id==="fd"){ Q.fr.at=t.id==="fn"?"n":"d"; showFr(); } });
+  document.addEventListener("keydown",function(e){ if(!Q||$("over")||K.busy) return;
+    if(Q.typing){ if(/^[0-9]$/.test(e.key)) key(e.key); else if(e.key==="Backspace"){ key("x"); e.preventDefault(); } else if(e.key==="Enter"){ key("ok"); e.preventDefault(); }
+      else if(Q.o.type==="frac"&&(e.key==="/"||e.key==="ArrowDown"||e.key==="ArrowUp"||e.key==="Tab")){ key("sw"); e.preventDefault(); } return; }
+    if(Q.choose&&/^[1-3]$/.test(e.key)){ var b=document.querySelector('#btns [data-o="'+(+e.key-1)+'"]'); if(b&&!b.disabled) Q.choose(+e.key-1,b); return; }
+    if(Q.k==="ruler"){ if(e.key==="ArrowLeft"){ rulerMove(-1); e.preventDefault(); } else if(e.key==="ArrowRight"){ rulerMove(1); e.preventDefault(); } else if(e.key===" "||e.key==="Enter"){ rulerStop(); e.preventDefault(); } return; }
+    if(Q.k==="path"){ if(e.key==="ArrowRight"||e.key===" "){ pathHop(1); e.preventDefault(); } else if(e.key==="ArrowLeft"){ pathHop(-1); e.preventDefault(); } else if(e.key==="Enter"){ pathArrive(); e.preventDefault(); } return; }
+    if(Q.k==="bottle"&&(e.key===" "||e.key==="Enter")){ bottlePour(); e.preventDefault(); return; }
+    if(Q.k==="pour"&&(e.key===" "||e.key==="Enter")){ pourCut(); e.preventDefault(); }
+  });
+
+  // ---------- the round is won ----------
+  function good(pr){
+    Q.over=true; K.hideAll(); var eq=Q.eq||"✓";
+    task(['<span class="eqbig">'+eq+'</span><span class="cn">'+pr[0]+'</span>','<span class="eqbig">'+eq+'</span><span class="cn">'+pr[1]+'</span>'],[pr[0],pr[1]]);
+    if(!Q.tries&&S.weak[Q.k]) S.weak[Q.k]--;
+    var extra=Q.gold?(Q.tries?1:3):0;
+    K.done(true,Q.tries);
+    if(extra){ S.coins+=extra; K.D.coins+=extra; K.save(); K.hud(); K.later(function(){ K.float("⭐ +"+extra+" 🪙"); },500); }
+    S.potions=(S.potions||0)+(Q.gold?2:1); K.save();
+    var c=$("vilb"); if(c){ var b=document.createElement("div"); b.className="brick"; b.textContent="🧪"; b.style.left=(W/2)+"px"; b.style.top=(H/2)+"px"; $("stage").appendChild(b);
+      var bw=badgeSize(); K.later(function(){ b.style.left=(W-6-bw/2)+"px"; b.style.top=(W<700?6+bw*.35:H-30-bw*.55)+"px"; b.style.transform="scale(.8)"; },60);
+      K.later(function(){ b.remove(); drawBadge(true); K.tone([392,523,659],.06); },900); }
+  }
+  var mo=new MutationObserver(function(){ var o=$("over"); if(!o||o.querySelector(".endbadge")) return; var h2=o.querySelector("h2"); if(!h2) return;
+    h2.insertAdjacentHTML("afterend",'<div class="endbadge" style="background:#f6f1fc;border-radius:18px;padding:6px">'+shopSvg()+'</div><p style="margin:2px 0;font-weight:700;color:#ffe08a">🧪 '+T("My shop","我的药水店")+' · '+(S.potions||0)+'</p>'); });
+  mo.observe($("wrap"),{childList:true});
+  window.__potion={tierOf:tierOf,q:function(){ return Q; },K:K,g:function(){ return G; },nextKind:nextKind,bag:function(){ return bag; }};
+  K.start(); drawBadge(false);
+})();
+</script>
+</body></html>
