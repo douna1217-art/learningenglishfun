@@ -139,6 +139,7 @@
 .op{position:absolute;z-index:5;transform:translate(-50%,0);font:700 1.6rem Fredoka,sans-serif;color:#17402a}
 .btl{position:absolute;z-index:4;border-radius:18px 18px 14px 14px;background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 3px #17402a}
 .btl .wfill{position:absolute;left:3px;right:3px;bottom:3px;max-height:calc(100% - 6px);background:linear-gradient(180deg,#8fd3ff,#3a9be0);border-radius:0 0 11px 11px;transition:height .9s ease-in-out}
+.tag.wl{text-align:center;line-height:1.15;padding:3px 10px}.tag.wl.lft{transform:translate(-100%,0)}@media (max-width:600px){.tag.wl{font-size:.92rem;padding:3px 7px}}
 .wm{position:absolute;left:0;right:0;height:16px;transform:translateY(50%);z-index:2}
 .wm:after{content:"";position:absolute;left:0;width:28%;top:7px;height:2px;background:#17402a}.wm.one:after{width:100%;height:3px}
 .btl.tapb{cursor:pointer}.wm.tap{cursor:pointer}.wm.tap:hover:after,.wm.ok:after{width:100%;background:#2f9e5b;height:4px}.wm.no:after{width:100%;background:#e8504a;height:4px}
@@ -396,22 +397,27 @@
       C=L>=4&&K.rnd(2)===1?2:1; a=rint(1,C*b-1); c=rint(1,d-1); key=a+"/"+b+"-"+c+"/"+d; }
     while((b===d||lcm(b,d)>12||a*d<=c*b||red(a,b)[1]!==b||red(c,d)[1]!==d||!fresh(key))&&t++<100);
     var N=lcm(b,d), wt={a:a,b:b,c:c,d:d,C:C,n:b,N:N,to:a*N/b-c*N/d,shot:-1,lv:null}; Q.wt=wt;
-    Q.scene=function(){ var bx=area(), h='', wide=bx.w>520, ch=Math.min(250,bx.h-30), cw=wide?110:86, cx=bx.x+bx.w*(wide?.38:.42), cy=bx.y+bx.h-ch-6, n=wt.n;
+    Q.scene=function(){ var bx=area(), h='', wide=bx.w>520, ch=Math.min(250,bx.h-30), cw=wide?110:86, cx=bx.x+bx.w*(wide?.38:.46), cy=bx.y+bx.h-ch-6, n=wt.n;
       // the water: tap the bottle and it goes down to that mark
       var lvl=wt.lv!=null?wt.lv:wt.a/wt.b;
       h+='<div class="btl tapb" data-wb="1" style="left:'+(cx-cw/2)+'px;top:'+cy+'px;width:'+cw+'px;height:'+ch+'px"><b class="wfill" style="height:'+(lvl/wt.C*100)+'%"></b>';
       for(var k=1;k<n*wt.C;k++) h+='<i class="wm'+(k%n===0?" one":"")+(wt.shot===k?(wt.ok?" ok":" no"):"")+'" data-w="'+k+'" style="bottom:'+(k/(n*wt.C)*100)+'%"></i>';
       h+='</div>'+tag(cx,cy-34,wt.C===2?"2 L":"1 L","");
       // how much is in it, and how much is drunk
-      var tx=cx+cw/2+(wide?70:50); h+=tag(cx-cw/2-(wide?70:52),cy+ch*(1-wt.a/wt.b/wt.C)-18,T("Has ","有 ")+MF(wt.a,wt.b)+" L","");
-      h+='<div class="pic" style="left:'+tx+'px;top:'+(cy+ch*.22)+'px">🥤</div>'+tag(tx,cy+ch*.22+40,T("Drink ","喝掉 ")+F(wt.c,wt.d)+" L","no");
+      var tx=cx+cw/2+(wide?70:50); h+=tag(cx-cw/2-12,cy+ch*(1-wt.a/wt.b/wt.C)-24,T("In the bottle<br>","水壶里有<br>")+MF(wt.a,wt.b)+" L","wl lft");
+      h+='<div class="pic" style="left:'+tx+'px;top:'+(cy+ch*.22)+'px">🥤</div>'+tag(tx,cy+ch*.22+40,T("You drink<br>","你喝掉<br>")+F(wt.c,wt.d)+" L","no wl");
       return h; };
     waterButtons(); Q.act={t:"water",n:N,cur:b,k:a*N/b-c*N/d}; Q.anim=false; draw();
-    taskF(['The bottle has '+MF(a,b)+' L. You drink '+F(c,d)+' L. Make marks so <b>both</b> amounts are on them, then tap the bottle where the water will be.','水壶里有 '+MF(a,b)+' 升，喝掉 '+F(c,d)+' 升。先用 − + 改刻度，让<b>两个</b>数都在刻度上，再点水壶：喝完水位在哪里？']);
-    tell(Q.got?["Next bottle!","下一个水壶！"]:["− and + change the marks. Then tap the bottle.","− 和 + 改刻度，再点水壶。"]);
+    wt.fit=null; waterTask();
+    tell(Q.got?["Next bottle!","下一个水壶！"]:["How much water is left?","还剩多少水？"]);
   }
+  // the question in two steps: first split 1 L into parts that fit both amounts, then tap the level
+  function waterTask(){ var wt=Q.wt, fit=!(wt.n%wt.b)&&!(wt.n%wt.d); if(wt.fit===fit) return; wt.fit=fit;
+    var q=['<b>How much water is left?</b><br>','<b>还剩多少水？</b><br>'];
+    if(!fit) taskF([q[0]+'Step 1: Use − and + to split 1 L into equal parts. Find a common denominator for '+wt.b+' and '+wt.d+'.',q[1]+'第 1 步：用 − + 把 1 升分成同样大的几份。找一找 '+wt.b+' 和 '+wt.d+' 的公分母。']);
+    else taskF([q[0]+'✓ Both amounts are on the marks. Step 2: Tap the bottle where the water will be after you drink.',q[1]+'✓ 两个数都在刻度上了。第 2 步：点水壶，喝完以后水位在哪里？']); }
   function waterButtons(){ var wt=Q.wt; K.btns('<div class="stp big"><span>'+T("parts in 1 L","1 升分成几份")+'</span><i><button type="button" data-s="n-">−</button><b id="sv-n">'+wt.n+'</b><button type="button" data-s="n+">+</button></i></div>',1); }
-  function waterStep(dn){ var wt=Q.wt; if(!wt||busyQ()||Q.k!=="water") return; wt.shot=-1; wt.n=Math.max(2,Math.min(24,wt.n+dn)); if(Q.act) Q.act.cur=wt.n; var e=$("sv-n"); if(e) e.textContent=wt.n; K.tone([300+wt.n*20],.04); draw(); }
+  function waterStep(dn){ var wt=Q.wt; if(!wt||busyQ()||Q.k!=="water") return; wt.shot=-1; wt.n=Math.max(2,Math.min(24,wt.n+dn)); if(Q.act) Q.act.cur=wt.n; var e=$("sv-n"); if(e) e.textContent=wt.n; K.tone([300+wt.n*20],.04); draw(); waterTask(); }
   // a tap on the bottle: the nearest mark
   function waterAt(ev,el){ var wt=Q.wt, r=el.getBoundingClientRect(), m=wt.n*wt.C, k=Math.round((1-(ev.clientY-r.top)/r.height)*m); waterTap(Math.max(1,Math.min(m-1,k))); }
   function waterTap(k){ var wt=Q.wt; if(!wt||busyQ()||Q.k!=="water") return; var n=wt.n; wt.shot=k;
