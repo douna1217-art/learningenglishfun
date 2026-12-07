@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Magic Kitchen</title>
+<meta name="theme-color" content="#c2541b">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Magic Kitchen, Grade 5 Unit 8: the order of operations with grouping symbols, and writing and reading numerical expressions. Race the mouse chef: tap the step that comes first, stir an expression step by step, read recipes as expressions, build the expression for plates of cookies, put in brackets to make a number, and compare expressions without working them out.">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.badge{position:absolute;right:6px;z-index:7;background:rgba(255,255,255,.92);border-radius:18px;padding:0;box-shadow:0 0 0 3px #fff,0 4px 0 3px rgba(0,0,0,.1);pointer-events:none;overflow:hidden;display:flex;flex-direction:column}
+.badge svg{flex:1;min-height:0;width:100%;display:block}
+.badge b{display:block;background:#ffe6cc;font:700 .95rem/1.5 Fredoka,sans-serif;color:#5a2a0c;text-align:center;white-space:nowrap}
+.wrap.fitted .badge b{font-size:1.1rem}
+.badge.grow{animation:cgrow .7s}@keyframes cgrow{40%{transform:scale(1.25)}}
+.brick{position:absolute;z-index:9;font-size:1.8rem;pointer-events:none;transition:left .8s ease-in,top .8s ease-in,transform .8s ease-in}
+.goldf{z-index:1;border-radius:22px;box-shadow:inset 0 0 0 6px #f5b301,inset 0 0 22px 8px rgba(255,216,74,.7);animation:gpulse 1.6s infinite alternate}
+@keyframes gpulse{to{box-shadow:inset 0 0 0 6px #ffd84a,inset 0 0 30px 12px rgba(255,216,74,.9)}}
+.goldtag{display:block;font:700 .95rem Fredoka,sans-serif;color:#c2541b;margin-bottom:2px}
+.eqbig{font-family:Fredoka,sans-serif;font-size:1.4rem;color:#c2541b}
+.stage .helper{max-width:52%}
+.floor{position:absolute;left:0;right:0;bottom:0;z-index:0;background:repeating-linear-gradient(90deg,#d9a877 0 40px,#cf9c69 40px 80px);box-shadow:inset 0 3px 0 #fff}
+.sv{position:absolute;left:0;top:0;z-index:2;overflow:visible;pointer-events:none}
+.sv text{font:700 14px Fredoka,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.wrap.fitted .sv text{font-size:17px}
+.tag{position:absolute;z-index:6;transform:translate(-50%,0);font:700 1.05rem Fredoka,sans-serif;color:#5a2a0c;background:#fff;border-radius:10px;padding:1px 9px;box-shadow:0 2px 0 rgba(0,0,0,.12);white-space:nowrap;pointer-events:none}
+.tag.ok{background:#d9f7e2;color:#1f7a3f}.tag.no{background:#ffe0dc;color:#b0352c}.tag.big{font-size:1.35rem;padding:3px 12px}
+.wrap.fitted .tag{font-size:1.25rem}
+.btns .bb{font-family:Fredoka,sans-serif;font-size:1.15rem;padding:9px 0}
+.btns .bb.go{background:#f5b301;color:#3b2a00;box-shadow:0 4px 0 #b88a00}
+.btns .card{font-family:Fredoka,sans-serif;font-size:1.35rem;padding:10px 2px;background:#ffe6cc;color:#5a2a0c}
+.btns .bb:disabled{opacity:.45;cursor:default}
+.btns .ar{font-size:1.5rem;padding:7px 0}
+.endbadge{width:170px;height:130px;margin:4px auto 0}.endbadge svg{width:100%;height:100%}
+.wrap .stage{height:max(400px,calc(100vh - 390px))}
+.rs{position:absolute;z-index:3;width:6px;height:6px;border-radius:50%;background:#fff;transform:translate(-50%,0)}
+.rn{position:absolute;z-index:6;font-size:1.7rem;line-height:1;transform:translate(-50%,0);transition:left .6s ease-out;pointer-events:none}
+.rn.me{font-size:1.9rem}.rf{position:absolute;z-index:5;font-size:1.6rem;line-height:1;transform:translate(-50%,0);pointer-events:none}
+.ev{position:absolute;z-index:3;transform:translate(-50%,0);font:700 1.05rem Fredoka,sans-serif;color:#5a2a0c;background:#fff;border-radius:14px;padding:3px 12px;box-shadow:0 2px 0 rgba(0,0,0,.1);white-space:nowrap}
+/* the chalkboard with the expression */
+.board{position:absolute;z-index:5;transform:translate(-50%,0);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.08em .1em;background:#2f4a3a;color:#fff;border-radius:16px;padding:.18em .35em;box-shadow:0 0 0 6px #9a6a35,0 8px 0 6px rgba(0,0,0,.12);font-family:Fredoka,sans-serif;font-weight:700;line-height:1.2;box-sizing:border-box;min-height:1.6em}
+.board .lab{position:absolute;left:-12px;top:-14px;font-size:18px;background:#f5b301;color:#3b2a00;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.tk{display:inline-flex;align-items:center;justify-content:center;padding:0 .06em;border-radius:.22em}
+.tk.o{color:#ffd27a}.tk.p.b0{color:#8fd3ff}.tk.p.b1{color:#ffb3c1}.tk.p.b2{color:#c9b6ff}
+.tk.tap{cursor:pointer;background:rgba(255,255,255,.16);box-shadow:inset 0 -.08em 0 rgba(0,0,0,.3);padding:0 .2em;margin:0 .04em}
+.tk.tap:hover{background:rgba(255,255,255,.28)}
+.tk.ok{background:#2f9e5b;color:#fff}.tk.no{background:#e8504a;color:#fff;animation:tks .4s}@keyframes tks{30%{transform:translateX(-5px)}60%{transform:translateX(5px)}}
+.tk.new{color:#9df0b8;animation:tkn .5s ease-out}@keyframes tkn{from{transform:scale(.3)}70%{transform:scale(1.25)}}
+.tk.eq{color:#9df0b8;margin-left:.25em}
+.tk .pp{font-style:normal;color:#ffe066;padding:0 .04em}
+.board.build{color:#fff}.board.ok{box-shadow:0 0 0 6px #2f9e5b,0 8px 0 6px rgba(0,0,0,.12)}.board.no{box-shadow:0 0 0 6px #e8504a,0 8px 0 6px rgba(0,0,0,.12);animation:tks .4s}
+.was{position:absolute;z-index:5;transform:translate(-50%,0);font:700 1rem Fredoka,sans-serif;color:#7a4a22;background:#fff7ec;border-radius:10px;padding:1px 10px;white-space:nowrap}
+/* the pot */
+.pot{position:absolute;z-index:4;transform:translate(-50%,0);font-size:5rem;line-height:1;pointer-events:none}
+.pot .st{position:absolute;left:50%;top:-.55em;font-size:.5em;font-style:normal;transform:translate(-50%,0);animation:strise 1.2s ease-out infinite}
+@keyframes strise{from{opacity:0;transform:translate(-50%,10px)}40%{opacity:1}to{opacity:0;transform:translate(-50%,-14px)}}
+.pot.boil{animation:pbob .6s ease-in-out infinite alternate}@keyframes pbob{to{transform:translate(-50%,-6px)}}
+.pot.smoke{animation:tks .4s}
+.wrap.fitted .pot{font-size:6rem}
+/* recipes, plates and the magic wand */
+.paper{position:absolute;z-index:5;transform:translate(-50%,0);background:#fffaf0;border-radius:14px;box-shadow:0 0 0 3px #e2c48f,0 5px 0 3px rgba(0,0,0,.08);padding:12px 20px;font:700 1.45rem Fredoka,sans-serif;color:#5a2a0c;text-align:center;width:max-content;max-width:88%}
+.plate{position:absolute;z-index:4;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #ead7bd,0 5px 0 5px rgba(0,0,0,.08);display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2px;font-size:1.6rem;line-height:1.1;padding:10px;box-sizing:border-box}
+.plate i{font-style:normal}.plate.tbl{border-radius:16px;background:#f7e6cc;box-shadow:0 0 0 4px #d8b98c}
+.goal{position:absolute;z-index:5;transform:translate(-50%,0);font:700 2rem Fredoka,sans-serif;color:#c2541b;background:#fff;border-radius:16px;padding:2px 16px;box-shadow:0 3px 0 rgba(0,0,0,.1)}
+.wand{position:absolute;z-index:4;transform:translate(-50%,0);font-size:3.4rem;line-height:1;pointer-events:none}.wand.zap{animation:pbob .3s ease-in-out infinite alternate}
+.scale{position:absolute;z-index:3;transform:translate(-50%,0);font-size:3rem;line-height:1;pointer-events:none}
+.btns .tile{font-family:Fredoka,sans-serif;font-size:1.5rem;padding:7px 0;color:#5a2a0c}.btns .tile.nb{background:#fff3d6;color:#3b1a05;box-shadow:0 4px 0 #e2c48f}.btns .tile.ob{background:#ffd9b8;color:#8a3208;box-shadow:0 4px 0 #e0a878}
+.btns .tile.nb:disabled{opacity:1;background:#e9dccb;color:#a08870;box-shadow:none}.plate i.ep{font-size:1.5em}.btns .tile.go{background:#f5b301;color:#3b2a00;box-shadow:0 4px 0 #b88a00}
+.btns .card small{font-size:1.05rem;line-height:1.25;display:block;padding:0 6px}
+@media (max-width:600px){.pot{font-size:3.6rem}.paper{font-size:1.1rem;padding:8px 12px}.plate{font-size:1.1rem;padding:6px}.goal{font-size:1.5rem}.wand{font-size:2.6rem}.scale{font-size:2.2rem}.btns .tile{font-size:1.25rem;padding:6px 0}.btns .card small{font-size:.92rem}}
+</style>
+</head><body>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261231a"></script><script src="g1kit.js?v=20261203c"></script>
+<script>
+(function(){
+  "use strict";
+  // Magic Kitchen (Grade 5, Unit 8: the order of operations with grouping symbols, and writing and reading numerical expressions).
+  // A level is 6 events; 5 won opens the next. Each event is a race against the mouse chef: every right move takes the child a
+  // step on, every mistake takes the mouse a step on, and the mouse wins with 3. Easier events come first through a level.
+  // No hints before an answer; after a mistake the helper says why.
+  //   step     which step comes first? tap that sign in the expression                                              (thinking)
+  //   stir     work the expression out: tap the steps in order, each one is stirred into its answer                 (hands-on)
+  //   recipe   a recipe in words: which expression says it? (higher levels also go from the expression to the words) (thinking)
+  //   cookie   look at the plates and build the expression from number, sign and bracket tiles                     (hands-on)
+  //   paren    put one pair of brackets in so the expression makes the number asked for                            (hands-on)
+  //   compare  which is bigger, or how many times as big, without working it out                                   (thinking)
+  // Winning an event gives a medal: gold with no mistakes, silver with one, bronze with two.
+  var $=function(id){ return document.getElementById(id); };
+  var Q=null, W=0, H=0, G={}, plan=[], planL=0;
+  var K=G1Kit({
+    id:"magic-kitchen", store:"magicKitchen.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["🍳 Magic Kitchen","🍳 魔法厨房"], name:"Magic Kitchen", nameZh:"魔法厨房", sub:["Order of operations, writing expressions","运算顺序、列算式"], lang:true, read:"button",
+    score:["Events","项目"], goal:6, need:5, pause:2600,
+    colors:{bg:"#fdf3ea",line:"#f1dcc6",accent:"#c2541b",stage:"linear-gradient(180deg,#fff1df,#fde3c8)"},
+    how:['<div>🐭 Every event is a race against the mouse chef. A right move takes you a step on; a mistake takes the mouse a step on. The mouse wins with 3.</div><div>🥣 The order: grouping symbols first, the innermost first. Then × and ÷ from left to right. Then + and − from left to right.</div><div>📜 “Add 8 and 7, then multiply by 2” is 2 × (8 + 7).</div><div>🏅 Win an event for a medal: gold with no mistakes, silver with one, bronze with two. The golden event gives extra coins.</div>',
+         '<div>🐭 每个项目都在和老鼠厨师比赛：做对一步，你往前走一步；出错一次，老鼠往前跑一步。老鼠跑 3 步就赢了。</div><div>🥣 运算顺序：先算括号里面的，从最里面的括号算起；再算 × 和 ÷，从左往右；最后算 + 和 −，从左往右。</div><div>📜 “8 加 7，再乘 2”写成 2 × (8 + 7)。</div><div>🏅 赢了项目得奖牌：一次没错是金牌，错一次银牌，错两次铜牌。金色项目金币更多。</div>'],
+    welcome:["🍳 Welcome to the Magic Kitchen!","🍳 欢迎来到魔法厨房！"], hello:["Let's cook with numbers!","一起用数字做菜吧！"],
+    round:round, resize:function(){ if(Q&&!Q.over&&!Q.anim) draw(); }
+  });
+  var S=K.S; if(!S.medals) S.medals={g:0,s:0,b:0};
+  function zh(){ return K.lang()==="zh"; }
+  function T(en,cn){ return zh()?cn:en; }
+  function pick(a){ return a[K.rnd(a.length)]; }
+  function rint(a,b){ return a+K.rnd(b-a+1); }
+  function bad(){ K.tone([200,150],.14,"sawtooth"); }
+  function yay(){ K.tone([660,880,1100],.07); }
+  function pop(){ K.tone([520,780],.05); }
+
+  function spoken(h,lang){ var z=lang==="zh"; return String(h).replace(/<[^>]*>/g," ").replace(/×/g,z?" 乘 ":" times ").replace(/÷/g,z?" 除以 ":" divided by ").replace(/−/g,z?" 减 ":" minus ").replace(/=/g,z?" 等于 ":" equals ").replace(/\+/g,z?" 加 ":" plus ")
+      .replace(/[([{]/g,z?" 括号 ":" open bracket ").replace(/[)\]}]/g,z?" ":" close bracket ").replace(/○/g," ").replace(/\s+/g," ").trim(); }
+  function task(pr){ var p=pr; if(Q&&Q.gold&&!Q.over) p=['<span class="goldtag">⭐ Golden event · double coins!</span>'+pr[0],'<span class="goldtag">⭐ 金色项目 · 金币翻倍！</span>'+pr[1]];
+    K.task(p,spoken(pr[0],"en"),spoken(pr[1],"zh")); }
+  function tell(pr){ K.say(pr); }
+
+  // ---------- expressions: a list of tokens {t:"n",v:5} {t:"o",v:"×"} {t:"(",v:"["} {t:")",v:"]"} ----------
+  var OPEN="([{", CLOSE=")]}";
+  function tok(str){ var a=[], i=0, c; while(i<str.length){ c=str[i];
+      if(c>="0"&&c<="9"){ var j=i; while(j<str.length&&str[j]>="0"&&str[j]<="9") j++; a.push({t:"n",v:+str.slice(i,j)}); i=j; continue; }
+      if("+−×÷".indexOf(c)>=0) a.push({t:"o",v:c}); else if(OPEN.indexOf(c)>=0) a.push({t:"(",v:c}); else if(CLOSE.indexOf(c)>=0) a.push({t:")",v:c}); i++; }
+    return a; }
+  function show(tk){ var s=""; tk.forEach(function(t,i){ if(t.t==="o") s+=" "+t.v+" "; else s+=t.v; }); return s; }
+  function hi(o){ return o==="×"||o==="÷"; }
+  function calc(a,o,b){ return o==="+"?a+b:o==="−"?a-b:o==="×"?a*b:a/b; }
+  function depths(tk){ var d=0; return tk.map(function(t){ if(t.t==="("){ d++; return d-1; } if(t.t===")"){ d--; return d; } return d; }); }
+  // the sign that is worked out next: inside the first deepest group, × ÷ before + −, from left to right
+  function nextOp(tk){ var dp=depths(tk), md=-1, i, first=-1;
+    for(i=0;i<tk.length;i++) if(tk[i].t==="o"&&dp[i]>md) md=dp[i];
+    for(i=0;i<tk.length;i++) if(tk[i].t==="o"&&dp[i]===md){ first=i; break; }
+    if(first<0) return -1;
+    var s=first, e=first; while(s>0&&!(tk[s-1].t==="("&&dp[s-1]===md-1)) s--; while(e<tk.length-1&&!(tk[e+1].t===")"&&dp[e+1]===md-1)) e++;
+    for(i=s;i<=e;i++) if(tk[i].t==="o"&&hi(tk[i].v)) return i;
+    for(i=s;i<=e;i++) if(tk[i].t==="o") return i;
+    return -1; }
+  // work out the sign at i; a group left with one number loses its brackets. Returns the new tokens and where the answer sits.
+  function apply(tk,i){ var a=tk[i-1].v, o=tk[i].v, b=tk[i+1].v, r=calc(a,o,b), n=tk.slice(0,i-1).concat([{t:"n",v:r}],tk.slice(i+2)), at=i-1;
+    while(at>0&&at<n.length-1&&n[at-1].t==="("&&n[at+1].t===")"){ n.splice(at+1,1); n.splice(at-1,1); at--; }
+    return {tk:n,at:at,a:a,o:o,b:b,r:r}; }
+  // the value, or NaN when a step is not a whole number from 0 to max
+  function value(tk,max){ var t=tk, k, st; for(var g=0;g<20;g++){ if(t.length===1&&t[0].t==="n") return t[0].v; k=nextOp(t); if(k<0||!t[k-1]||!t[k+1]||t[k-1].t!=="n"||t[k+1].t!=="n") return NaN;
+      st=apply(t,k); if(st.r<0||st.r!==Math.floor(st.r)||st.r>(max||200)) return NaN; t=st.tk; } return NaN; }
+  // words: only a letter standing alone is a number's place
+  function fillW(s,nums){ return s.replace(/\b([a-e])\b/g,function(m,c){ return String(nums["abcde".indexOf(c)]); }); }
+  function fill(tpl,nums){ var s=tpl; "abcde".split("").forEach(function(c,i){ s=s.split(c).join(String(nums[i])); }); return s; }
+  // a template like "(a+b)×c" filled with numbers so every step is a whole number
+  function makeExpr(tpls,lo,hi2,max){ var e, v, t=0; do{ var tp=pick(tpls), nums=[rint(lo,hi2),rint(lo,hi2),rint(lo,hi2),rint(lo,hi2),rint(2,6)]; e=tok(fill(tp,nums)); v=value(e,max); }while((isNaN(v)||!fresh(show(e)))&&t++<300); return e; }
+  // the expressions of each level
+  var TPL={1:["a+b×c","a×b+c","a×b−c","a+b×c","a−b+c","b×c−a"],
+           2:["(a+b)×c","a×(b+c)","(a−b)×c","a×(b−c)","a+b×c","(a+b)×c−d"],
+           3:["a×(b+(c−d))","(a+b)×(c−d)","(a+(b+c))×d","a+(b×(c−d))","(a+b)×(c+d)"],
+           4:["[a+b×c]÷d","a×[b−(c+d)]","[(a+b)×c]÷d","a÷b×c","(a+b)÷c×d","a×[b+(c−d)]"],
+           5:["{a+[b×(c−d)]}÷e","[a×(b+c)−d]÷e","a+b×c÷d−e","{[a+b]×c}−d×e","a×{b+[c−(d+e)]}"]};
+  function lvExpr(){ var L=Math.min(5,Q.L); return makeExpr(TPL[L],1,L<=2?9:12,L<=2?99:150); }
+  // why the sign at i comes first (and the tapped one at j does not)
+  function reason(tk,i,j){ var dp=depths(tk), md=0; dp.forEach(function(d){ if(d>md) md=d; }); var a=tk[i-1].v, o=tk[i].v, b=tk[i+1].v, r=calc(a,o,b), w=a+" "+o+" "+b+" = "+r;
+    if(dp[i]>0&&j!=null&&dp[j]>=dp[i]&&dp[j]===dp[i]) return hi(o)&&!hi(tk[j].v)?["Inside the group, × and ÷ come before + and −. First: "+w+".","括号里面也是先算 × ÷，再算 + −。先算："+w+"。"]:["Inside the group, go from left to right. First: "+w+".","括号里面从左往右算。先算："+w+"。"];
+    if(dp[i]>0) return md>1&&dp[i]===md?["Start with the innermost brackets. First: "+w+".","从最里面的括号开始算。先算："+w+"。"]:["Grouping symbols come first. First: "+w+".","先算括号里面的。先算："+w+"。"];
+    if(hi(o)&&j!=null&&!hi(tk[j].v)) return ["No brackets here, so × and ÷ come before + and −. First: "+w+".","这里没有括号，先算 × ÷，再算 + −。先算："+w+"。"];
+    return ["× and ÷ (or + and −) together: go from left to right. First: "+w+".","同一级的运算从左往右算。先算："+w+"。"]; }
+
+  // ---------- drawing ----------
+  var DK="#5a2a0c", AC="#c2541b";
+  function area(){ return {x:14,y:G.top+6,w:G.rx-28,h:H-G.top-66}; }
+  function tag(x,y,t,cls){ return '<div class="tag'+(cls?" "+cls:"")+'" style="left:'+x+'px;top:'+y+'px">'+t+'</div>'; }
+  // the chalkboard with an expression; signs (or numbers) can be tapped
+  function board(tk,o){ o=o||{}; var bx=area(), wide=bx.w>560, n=tk.length, chars=0; tk.forEach(function(t){ chars+=t.t==="n"?String(t.v).length*.62+.5:t.t==="o"?1.15:.55; });
+    var bw=o.w||Math.min(bx.w,wide?760:bx.w), fs=Math.max(20,Math.min(wide?54:40,(bw-28)/(chars*1.02))), h='';
+    tk.forEach(function(t,i){ var c=o.mark&&o.mark[i]?" "+o.mark[i]:"";
+      if(t.t==="n") h+='<span class="tk n'+(o.ntap?" tap":"")+(i===o.at?" new":"")+c+'"'+(o.ntap?' data-k="'+i+'"':'')+'>'+(o.pre&&o.pre[i]?'<em class="pp">'+o.pre[i]+'</em>':'')+t.v+(o.post&&o.post[i]?'<em class="pp">'+o.post[i]+'</em>':'')+'</span>';
+      else if(t.t==="o") h+='<span class="tk o'+(o.tap?" tap":"")+c+'"'+(o.tap?' data-k="'+i+'"':'')+'>'+t.v+'</span>';
+      else h+='<span class="tk p b'+(OPEN+CLOSE).indexOf(t.v)%3+'">'+t.v+'</span>'; });
+    if(o.eq!=null) h+='<span class="tk eq">= '+o.eq+'</span>';
+    if(o.lab) h='<b class="lab">'+o.lab+'</b>'+h;
+    return '<div class="board" style="left:'+(o.x!=null?o.x:bx.x+bx.w/2)+'px;top:'+(o.y!=null?o.y:bx.y+6)+'px;width:'+bw+'px;font-size:'+fs.toFixed(1)+'px">'+h+'</div>'; }
+  function potHtml(x,y,cls,lab){ return '<div class="pot'+(cls?" "+cls:"")+'" style="left:'+x+'px;top:'+y+'px">🍲'+(cls==="boil"?'<i class="st">♨️</i>':cls==="smoke"?'<i class="st">💨</i>':'')+'</div>'+(lab?tag(x,y+(W<700?58:74),lab,"ok big"):''); }
+
+  // ---------- the medal cabinet ----------
+  function cabSvg(){ var m=S.medals, s='<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">';
+    s+='<rect x="8" y="8" width="104" height="80" rx="8" fill="#fff8e6" stroke="#8a5a1e" stroke-width="2"/>';
+    var rows=[["g","#f5c518","#b8860b"],["s","#d9dde3","#8a929c"],["b","#e0915a","#9a5a2b"]];
+    rows.forEach(function(r,i){ var y=28+i*24, n=Math.min(m[r[0]]||0,8); s+='<rect x="12" y="'+(y+10)+'" width="96" height="2.5" fill="#8a5a1e"/>';
+      for(var k=0;k<n;k++){ var x=20+k*11.5; s+='<path d="M'+(x-3)+' '+(y-10)+' L'+x+' '+(y-3)+' L'+(x+3)+' '+(y-10)+'" stroke="#c0392b" stroke-width="2" fill="none"/><circle cx="'+x+'" cy="'+(y+1)+'" r="5" fill="'+r[1]+'" stroke="'+r[2]+'" stroke-width="1.2"/>'; }
+      if(!(m[r[0]]||0)) s+='<circle cx="20" cy="'+(y+1)+'" r="5" fill="none" stroke="'+r[2]+'" stroke-width="1.2" opacity=".4"/>'; });
+    return s+'</svg>'; }
+  function medalN(){ var m=S.medals; return (m.g||0)+(m.s||0)+(m.b||0); }
+  function badgeSize(){ return W<700?118:K.fitted()?220:190; }
+  function drawBadge(grow){ var c=$("vilb"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="vilb"></div>'); c=$("vilb"); } geom(); var w=badgeSize(), h=Math.round(w*.82); c.style.width=w+'px'; c.style.height=h+'px';
+    if(W<700){ c.style.top='6px'; c.style.bottom=''; } else { c.style.top=''; c.style.bottom='44px'; }
+    c.innerHTML=cabSvg()+'<b>🏅 '+T("My medals","我的奖牌")+' · '+medalN()+'</b>'; if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
+
+  // ---------- the events of a level: different events, easier ones first ----------
+  var KINDS={1:["step","stir","recipe","cookie","paren"],2:["step","stir","recipe","cookie","paren","compare"]};
+  var HANDS={stir:1,cookie:1,paren:1};
+  var EASE={step:0,stir:1,recipe:2,cookie:3,paren:4,compare:5};
+  var NAME={step:["👆 Which step first?","👆 先做哪一步"],stir:["🥣 Stir step by step","🥣 一步步搅拌"],recipe:["📜 Read the recipe","📜 菜谱翻译"],cookie:["🍪 Cookie plates","🍪 摆饼干盘"],paren:["✨ Bracket magic","✨ 加括号魔法"],compare:["⚖️ Which is bigger?","⚖️ 不用算比大小"]};
+  function tierOf(n){ return n<=2?0:n<=4?1:2; }
+  // easier events first, no event twice in a row, and the golden 4th one is hands-on
+  function makePlan(L){ var a; for(var t=0;t<60;t++){ a=planTry(L); if(HANDS[a[3]]&&a.every(function(k,i){ return !i||a[i-1]!==k; })) return a; } return a; }
+  function planTry(L){ var ks=(KINDS[L]||KINDS[2]).slice(), a=K.shuffle(ks).slice(0,6).sort(function(x,y){ return EASE[x]-EASE[y]; });
+    if(a.length<6){ var h=K.shuffle(ks.filter(function(k){ return HANDS[k]; })), e=h[0], at=-1;
+      for(var t=0;t<h.length&&at<0;t++){ e=h[t]; for(var i=3;i<=a.length;i++) if(a[i-1]!==e&&a[i]!==e){ at=i; break; } }
+      a.splice(at<0?a.length:at,0,e); }
+    if(!HANDS[a[3]]){ for(var j=4;j<6;j++) if(HANDS[a[j]]){ var s=a[3]; a[3]=a[j]; a[j]=s; break; } }
+    return a; }
+  function round(){
+    var L=K.L, n=K.D.n||1; if(planL!==L||n===1||!plan.length){ plan=makePlan(L); planL=L; }
+    var k=window.__mkOnly||plan[(n-1)%6], gold=n===4&&!(K.D.tut&&n===1);
+    Q={k:k,L:L,n:n,gold:gold,tier:tierOf(n),got:0,need:3,wrong:0,tries:0,used:[],over:false};
+    drawBadge(false);
+    ({step:newStep,stir:newStir,recipe:newRecipe,cookie:newCookie,paren:newParen,compare:newCompare})[k]();
+  }
+  function miss(){ Q.tries++; Q.wrong++; K.save(); }
+  function busyQ(){ return !Q||Q.anim||Q.over||K.busy; }
+  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.top=Math.max(76,H*.13); var bw=badgeSize();
+    if(W<700) G.top=Math.max(G.top,6+Math.round(bw*.82)+10); G.rx=W<700?W:W-bw-20; }
+  // the race along the bottom: the child (one step for each right move) and the mouse (one step for each mistake)
+  function raceBar(){ var x1=30, x2=G.rx-44, y=H-30, kx=x1+(x2-x1)*Math.min(1,Q.got/Q.need), fx=x1+(x2-x1)*Math.min(1,Q.wrong/3), h='';
+    for(var i=1;i<Q.need;i++) h+='<i class="rs" style="left:'+(x1+(x2-x1)*i/Q.need)+'px;top:'+(y+8)+'px"></i>';
+    return h+'<div class="rf" style="left:'+(x2+18)+'px;top:'+(y-30)+'px">🎂</div><div class="rn" style="left:'+fx+'px;top:'+(y-24)+'px">🐭</div><div class="rn me" style="left:'+kx+'px;top:'+(y-30)+'px">🧒</div>'; }
+  function draw(){ geom(); var h=''; if(Q.gold) h+='<div class="bg goldf"></div>'; h+='<div class="floor" style="top:'+(H-30)+'px"></div>'+raceBar()+'<div class="ev" style="left:'+(W<700?(W-badgeSize()-16)/2:G.rx/2)+'px;top:'+(G.top-34)+'px">'+T(NAME[Q.k][0],NAME[Q.k][1])+'</div>'+(Q.scene?Q.scene():''); $("scene").innerHTML=h; }
+  function fresh(key){ if(Q.used.indexOf(key)>=0) return false; Q.used.push(key); return true; }
+  function lost(pr){ Q.over=true; K.hideAll(); Q.act=null; draw(); tell(pr); task(['<span class="eqbig">🐭 The mouse chef wins this time!</span>','<span class="eqbig">🐭 这次老鼠厨师赢了！</span>']); K.done(false); }
+  // a mistake: the mouse runs a step; three and the mouse wins
+  function fail(why){ miss(); bad(); tell(why); draw(); if(Q.wrong>=3) K.later(function(){ lost(why); },900); }
+  // a right move: the child runs a step; at the finish the event is won
+  function step(next,pr,wait){ yay(); Q.got++; Q.anim=true; Q.act=null; K.hideAll(); draw(); if(pr) tell(pr);
+    K.later(function(){ Q.anim=false; if(Q.got>=Q.need) return win(); next(); },wait||1500); }
+  function cards(opts,fmtf,cols){ var order=K.shuffle(opts.map(function(o,i){ return i; })); Q.cardOrder=order; K.btns(order.map(function(j,i){ return '<button type="button" class="bb card" data-o="'+i+'">'+fmtf(opts[j])+'</button>'; }).join(""),cols||(opts.length>3?2:opts.length)); return order.indexOf(0); }
+
+  // ---------- step: which sign is worked out first? ----------
+  function newStep(){ Q.need=4; stepNext(); }
+  function stepNext(){ var e=lvExpr(), k=nextOp(e); Q.st={tk:e,k:k,mark:{}};
+    Q.scene=function(){ var bx=area(), st=Q.st; return board(st.tk,{tap:!st.done,mark:st.mark})+potHtml(bx.x+bx.w/2,bx.y+bx.h*.5,st.done?"boil":st.bad?"smoke":"",st.done?st.lab:""); };
+    Q.act={t:"op",i:k,ops:e.map(function(t,i){ return t.t==="o"?i:-1; }).filter(function(i){ return i>=0&&i!==k; })}; Q.anim=false; K.hideAll(); draw();
+    task(['Which step comes <b>first</b>? Tap that sign.','先算哪一步？点那个<b>运算符号</b>。']);
+    tell(Q.got?["Next pot!","下一锅！"]:["Tap the sign you work out first.","点一下最先要算的那个符号。"]); }
+  function stepTap(i){ var st=Q.st; if(!st||busyQ()||st.done) return; var tk=st.tk;
+    if(i===st.k){ st.done=true; st.mark={}; st.mark[i]="ok"; st.bad=false; var a=tk[i-1].v, o=tk[i].v, b=tk[i+1].v; st.lab=a+" "+o+" "+b+" = "+calc(a,o,b); return step(stepNext,reason(tk,i,null),1900); }
+    st.mark={}; st.mark[i]="no"; st.bad=true; pop(); fail(reason(tk,st.k,i)); K.later(function(){ if(Q&&Q.st===st&&!st.done){ st.mark={}; st.bad=false; draw(); } },1600); }
+
+  // ---------- stir: tap each step in order; it is stirred into its answer ----------
+  function newStir(){ Q.need=Q.L<=1?6:Q.L<=3?6:7; stirNext(); }
+  function stirNext(){ var e=lvExpr(); Q.sr={tk:e,orig:e,at:-1,mark:{},n:0}; stirAct(); Q.scene=stirScene; Q.anim=false; K.hideAll(); draw();
+    task(['Work it out: tap the steps <b>in order</b>.','一步步算：按<b>顺序</b>点运算符号。']);
+    tell(Q.got?["A new pot!","新的一锅！"]:["Tap the step that comes first. It gets stirred into its answer.","点最先算的那一步，它会被搅成一个数。"]); }
+  function stirAct(){ var sr=Q.sr, k=nextOp(sr.tk); Q.act=k<0?null:{t:"op",i:k,ops:sr.tk.map(function(t,i){ return t.t==="o"?i:-1; }).filter(function(i){ return i>=0&&i!==k; })}; }
+  function stirScene(){ var bx=area(), sr=Q.sr, h='', done=sr.tk.length===1, fs=W<700?.62:.7;
+    if(sr.n>0) h+='<div class="was" style="left:'+(bx.x+bx.w/2)+'px;top:'+(bx.y+2)+'px">'+show(sr.orig)+'</div>';
+    h+=board(sr.tk,{tap:!done,mark:sr.mark,at:sr.at,y:bx.y+(sr.n>0?(W<700?30:36):6)});
+    h+=potHtml(bx.x+bx.w/2,bx.y+bx.h*(W<700?.52:.5),done?"boil":sr.bad?"smoke":"stir",done?T("Ready!","做好了！"):"");
+    return h; }
+  function stirTap(i){ var sr=Q.sr; if(!sr||busyQ()||sr.tk.length===1) return; var tk=sr.tk, k=nextOp(tk);
+    if(i===k){ var r=apply(tk,i); sr.tk=r.tk; sr.at=r.at; sr.n++; sr.mark={}; sr.bad=false; var msg=[r.a+" "+r.o+" "+r.b+" = "+r.r,r.a+" "+r.o+" "+r.b+" = "+r.r];
+      if(sr.tk.length===1) msg=[show(sr.orig)+" = "+r.r+". Ready!",show(sr.orig)+" = "+r.r+"。做好了！"];
+      return step(function(){ if(sr.tk.length===1) return stirNext(); sr.at=-1; stirAct(); draw(); },msg,sr.tk.length===1?2200:900); }
+    sr.mark={}; sr.mark[i]="no"; sr.bad=true; fail(reason(tk,k,i)); K.later(function(){ if(Q&&Q.sr===sr){ sr.mark={}; sr.bad=false; draw(); } },1600); }
+
+  // ---------- recipe: words ↔ expressions ----------
+  // each: words (en, zh), the right expression, and two traps; letters are filled with numbers
+  var RECIPES=[
+    {lv:1,w:["Add a and b, then multiply by c.","a 加 b，再乘 c。"],r:"(a+b)×c",x:["a+b×c","a×b+c"]},
+    {lv:1,w:["Multiply a by b, then add c.","a 乘 b，再加 c。"],r:"a×b+c",x:["a×(b+c)","a+b×c"]},
+    {lv:1,w:["Subtract b from a, then multiply by c.","a 减去 b，再乘 c。"],r:"(a−b)×c",x:["a−b×c","b−a×c"]},
+    {lv:1,w:["c times the sum of a and b.","c 乘 a 与 b 的和。"],r:"c×(a+b)",x:["c×a+b","c+a×b"]},
+    {lv:2,w:["Multiply a by b, then subtract c.","a 乘 b，再减去 c。"],r:"a×b−c",x:["a×(b−c)","c−a×b"]},
+    {lv:2,w:["Double the sum of a and b.","把 a 与 b 的和乘 2。"],r:"2×(a+b)",x:["2×a+b","2+a×b"]},
+    {lv:3,w:["Add a and b, multiply by c, then subtract d.","a 加 b，乘 c，再减去 d。"],r:"(a+b)×c−d",x:["a+b×c−d","(a+b)×(c−d)"]},
+    {lv:3,w:["The product of a and the difference of b and c.","a 与（b 减 c 的差）的积。"],r:"a×(b−c)",x:["a×b−c","(a−b)×c"]},
+    {lv:4,w:["Add a and b, then divide by c.","a 加 b，再除以 c。"],r:"(a+b)÷c",x:["a+b÷c","c÷(a+b)"]},
+    {lv:4,w:["Triple the difference of a and b, then add c.","把 a 与 b 的差乘 3，再加 c。"],r:"3×(a−b)+c",x:["3×a−b+c","3×(a−b+c)"]},
+    {lv:5,w:["Add a to the product of b and c, then divide by d.","b 乘 c 的积加上 a，再除以 d。"],r:"[a+b×c]÷d",x:["a+b×c÷d","(a+b)×c÷d"]}];
+  function newRecipe(){ Q.need=4; recipeNext(); }
+  function recipeNext(){ var L=Q.L, pool=RECIPES.filter(function(r){ return r.lv<=L; }), rc, nums, t=0, ok, back;
+    do{ rc=pick(pool); nums=[rint(2,9),rint(2,9),rint(2,9),rint(2,9)]; if(nums[0]<=nums[1]&&/a−b/.test(rc.r)) nums[0]=nums[1]+rint(1,5);
+      if(/\(a\+b\)÷c/.test(rc.r)){ nums[2]=pick([2,3,5]); nums[1]=nums[2]*rint(1,4)-nums[0]%nums[2]; if(nums[1]<1) nums[1]+=nums[2]; }
+      if(/\[a\+b×c\]÷d/.test(rc.r)){ nums[3]=pick([2,3,5]); nums[0]=nums[3]*rint(1,5)-(nums[1]*nums[2])%nums[3]; if(nums[0]<1) nums[0]+=nums[3]; }
+      var rv=value(tok(fill(rc.r,nums)),400);
+      ok=!isNaN(rv)&&nums[0]!==nums[1]&&nums[1]!==nums[2]&&rc.x.every(function(x){ return value(tok(fill(x,nums)),9999)!==rv; })&&fresh(rc.r+nums.join(","));
+    }while(!ok&&t++<200);
+    back=L>=3&&K.rnd(2)===1; var wd=function(w){ return fillW(w,nums); }, ex=function(s){ return show(tok(fill(s,nums))); };
+    var rc2=rc, opts;
+    if(!back){ opts=[ex(rc.r),ex(rc.x[0]),ex(rc.x[1])]; Q.rc={rc:rc,nums:nums,back:false};
+      Q.scene=function(){ var bx=area(); return '<div class="paper" style="left:'+(bx.x+bx.w/2)+'px;top:'+(bx.y+bx.h*.12)+'px">📜 '+wd(T(rc2.w[0],rc2.w[1]))+'</div>'+potHtml(bx.x+bx.w/2,bx.y+bx.h*.55,Q.rc.done?"boil":Q.rc.bad?"smoke":"",""); };
+      Q.rc.ans=cards(opts,function(o){ return o; });
+      task(['Which expression says the recipe?','哪个算式说的是这张菜谱？']); }
+    else { var rv2=value(tok(fill(rc.r,nums)),400), others=pool.filter(function(r){ return r!==rc&&value(tok(fill(r.r,nums)),9999)!==rv2; }), w2=[rc.w].concat(K.shuffle(others).slice(0,2).map(function(r){ return r.w; }));
+      // the words of a different recipe must not say the same expression
+      Q.rc={rc:rc,nums:nums,back:true};
+      Q.scene=function(){ var bx=area(); return board(tok(fill(rc2.r,nums)),{y:bx.y+bx.h*.1})+potHtml(bx.x+bx.w/2,bx.y+bx.h*.55,Q.rc.done?"boil":Q.rc.bad?"smoke":"",""); };
+      Q.rc.ans=cards(w2,function(w){ return '<small>'+wd(T(w[0],w[1]))+'</small>'; },1);
+      task(['Which recipe says this expression?','哪张菜谱说的是这个算式？']); }
+    Q.act={t:"pick",ans:Q.rc.ans}; Q.anim=false; draw();
+    tell(Q.got?["Next recipe!","下一张菜谱！"]:["Read it carefully: what happens first?","仔细读：先做什么？"]); }
+  function recipePick(i){ var rc=Q.rc; if(!rc||busyQ()) return; var r=rc.rc, e=show(tok(fill(r.r,rc.nums))), wz=fillW(r.w[1],rc.nums), we=fillW(r.w[0],rc.nums);
+    if(i===rc.ans){ rc.done=true; return step(recipeNext,["“"+we+"” is "+e+".","“"+wz+"”就是 "+e+"。"],1900); }
+    var b=document.querySelector('#btns [data-o="'+i+'"]'); if(b) b.disabled=true; rc.bad=true;
+    var grp=/[([]/.test(r.r)?[" The brackets show which part is done first."," 括号表示哪一部分先算。"]:[" With no brackets, × and ÷ are done before + and −."," 没有括号时，先算 × ÷，再算 + −。"];
+    fail(["“"+we+"” is "+e+"."+grp[0],"“"+wz+"”应该写成 "+e+"。"+grp[1]]); K.later(function(){ if(Q&&Q.rc===rc){ rc.bad=false; draw(); } },1400); }
+
+  // ---------- cookie: look at the plates and build the expression ----------
+  // the stories: f gives the right expression from the numbers; pic draws the plates
+  var STORIES=[
+    {lv:1,s:["n plates. Each plate has a 🍪 and b 🍫.","n 个盘子，每盘有 a 块 🍪 和 b 块 🍫。"],r:"n×(a+b)",ask:["How many sweets in all?","一共有几块点心？"],items:function(v){ return {groups:v.n,each:[["🍪",v.a],["🍫",v.b]],extra:[]}; },why:["Each plate has a + b. There are n plates: n × (a + b).","每盘有 a + b 块，有 n 盘：n × (a + b)。"]},
+    {lv:1,s:["n bowls with a 🍓 each, and b more 🍓 on the table.","n 个碗，每碗 a 颗 🍓，桌上还有 b 颗 🍓。"],r:"n×a+b",ask:["How many strawberries in all?","一共有几颗草莓？"],items:function(v){ return {groups:v.n,each:[["🍓",v.a]],extra:[["🍓",v.b]]}; },why:["n bowls of a is n × a. Then add the b on the table: n × a + b.","n 碗、每碗 a 颗是 n × a，再加上桌上的 b 颗：n × a + b。"]},
+    {lv:2,s:["n cups with a 🍡 each. You eat b of them.","n 个杯子，每杯 a 串 🍡。你吃掉了 b 串。"],r:"n×a−b",ask:["How many are left?","还剩几串？"],items:function(v){ return {groups:v.n,each:[["🍡",v.a]],extra:[],eat:v.b}; },why:["n cups of a is n × a. Then take away the b you ate: n × a − b.","n 杯、每杯 a 串是 n × a，再减去吃掉的 b 串：n × a − b。"]},
+    {lv:3,s:["n boxes. Each has a 🍎 and b 🍐. You give away c pieces of fruit.","n 个盒子，每盒有 a 个 🍎 和 b 个 🍐。你送出去 c 个水果。"],r:"n×(a+b)−c",ask:["How many pieces of fruit are left?","还剩几个水果？"],items:function(v){ return {groups:v.n,each:[["🍎",v.a],["🍐",v.b]],extra:[],eat:v.c}; },why:["Each box has a + b, and there are n boxes: n × (a + b). Then take away c.","每盒 a + b 个，有 n 盒：n × (a + b)，再减去送出去的 c 个。"]},
+    {lv:4,s:["a 🍪 and b 🍫 are shared equally on n plates.","a 块 🍪 和 b 块 🍫 平均分到 n 个盘子里。"],r:"(a+b)÷n",ask:["How many on each plate?","每盘有几块？"],items:function(v){ return {groups:0,each:[],extra:[["🍪",v.a],["🍫",v.b]],plates:v.n}; },why:["First put them together: a + b. Then share on n plates: (a + b) ÷ n.","先合起来：a + b，再平均分到 n 个盘子：(a + b) ÷ n。"]},
+    {lv:4,s:["n plates with a 🍪 each, and m plates with b 🍫 each.","n 盘每盘 a 块 🍪，还有 m 盘每盘 b 块 🍫。"],r:"n×a+m×b",ask:["How many sweets in all?","一共有几块点心？"],items:function(v){ return {groups:v.n,each:[["🍪",v.a]],extra:[],groups2:[v.m,["🍫",v.b]]}; },why:["n × a cookies and m × b chocolates: n × a + m × b.","n × a 块饼干和 m × b 块巧克力：n × a + m × b。"]}];
+  function newCookie(){ Q.need=3; cookieNext(); }
+  function cookieNext(){ var L=Q.L, pool=STORIES.filter(function(s){ return s.lv<=L; }), st, v, t=0, ex;
+    do{ st=pick(pool); v={n:rint(2,4),a:rint(1,4),b:rint(1,3),c:0,m:rint(2,3)};
+      if(st.r==="n×(a+b)−c") v.c=rint(1,v.n*(v.a+v.b)-1); if(st.r==="n×a−b") v.b=rint(1,v.n*v.a-1);
+      if(st.r==="(a+b)÷n"){ var tot=v.n*rint(2,4); v.a=rint(1,tot-1); v.b=tot-v.a; }
+      if(st.r==="n×a+m×b"){ v.a=rint(2,4); v.b=rint(2,4); }
+      var nums=numsOf(st.r,v); ex=tok(subst(st.r,v));
+    }while((new Set(nums).size<nums.length||!fresh(st.r+JSON.stringify(v)))&&t++<200);
+    var nums2=numsOf(st.r,v);
+    Q.ck={st:st,v:v,tgt:value(ex,400),nums:nums2,used:[],line:[],lineIx:[],ans:show(ex)};
+    Q.scene=cookieScene; cookieBtns(); cookieAct(); Q.anim=false; draw();
+    task([subst(st.s[0],v)+' '+st.ask[0]+' Build the expression.',subst(st.s[1],v)+st.ask[1]+'用下面的块列出算式。']);
+    tell(Q.got?["Next plates!","下一组盘子！"]:["Tap the tiles in order to build the expression, then tap ✓.","按顺序点下面的块，拼出算式，再点 ✓。"]); }
+  function subst(s,v){ return s.replace(/\b([nabcm])\b/g,function(m,c){ return String(v[c]); }); }
+  function numsOf(r,v){ return (r.match(/[nabcm]/g)||[]).map(function(c){ return v[c]; }); }
+  function cookieBtns(){ var ck=Q.ck, h='';
+    ck.nums.forEach(function(n,i){ h+='<button type="button" class="bb tile nb" data-t="n'+i+'"'+(ck.used.indexOf(i)>=0?' disabled':'')+'>'+n+'</button>'; });
+    ["+","−","×","÷","(",")"].forEach(function(o){ if(o==="÷"&&Q.L<4) return; h+='<button type="button" class="bb tile ob" data-t="'+o+'">'+o+'</button>'; });
+    h+='<button type="button" class="bb tile" data-t="undo">↩︎</button><button type="button" class="bb tile go" data-t="go">✓</button>';
+    var n=ck.nums.length+(Q.L<4?5:6)+2; K.btns(h,Math.ceil(n/2)); }
+  // the tiles the tester taps: the right expression, one tile at a time
+  function cookieAct(){ var ck=Q.ck, ex=tok(subst(ck.st.r,ck.v)), seq=[], used=[];
+    ex.forEach(function(t){ if(t.t==="n"){ for(var i=0;i<ck.nums.length;i++) if(ck.nums[i]===t.v&&used.indexOf(i)<0){ used.push(i); seq.push("n"+i); break; } } else seq.push(t.t==="o"?t.v:t.t==="("?"(":")"); });
+    var bad=[], ub=[]; ex.forEach(function(t){ if(t.t==="n"){ for(var i=0;i<ck.nums.length;i++) if(ck.nums[i]===t.v&&ub.indexOf(i)<0){ ub.push(i); bad.push("n"+i); break; } } else if(t.t==="o") bad.push(t.v); });
+    Q.act={t:"tiles",seq:seq,bad:bad}; }
+  function cookieScene(){ var bx=area(), ck=Q.ck, it=ck.st.items(ck.v), h='', wide=bx.w>560, ph=wide?Math.min(170,bx.h*.5):Math.min(120,bx.h*.42);
+    // the plates
+    var groups=[]; for(var g=0;g<(it.groups||0);g++) groups.push(it.each);
+    if(it.groups2) for(var g2=0;g2<it.groups2[0];g2++) groups.push([it.groups2[1]]);
+    var units=groups.length+(it.extra.length?(it.plates?1.4:1):0)+(it.plates?1:0), np=groups.length+(it.extra.length?1:0)+(it.plates?1:0), pw=Math.min(wide?150:96,(bx.w-10-8*np)/Math.max(1,units)), x=bx.x+bx.w/2-(units*pw+(np-1)*8)/2, y=bx.y+4;
+    groups.forEach(function(gr){ var c=''; gr.forEach(function(e){ for(var k=0;k<e[1];k++) c+='<i>'+e[0]+'</i>'; }); h+='<div class="plate" style="left:'+x+'px;top:'+y+'px;width:'+pw+'px;height:'+ph+'px">'+c+'</div>'; x+=pw+8; });
+    if(it.extra.length){ var c2=''; it.extra.forEach(function(e){ for(var k=0;k<e[1];k++) c2+='<i>'+e[0]+'</i>'; }); h+='<div class="plate tbl" style="left:'+x+'px;top:'+y+'px;width:'+(it.plates?pw*1.4:pw)+'px;height:'+ph+'px">'+c2+'</div>'; x+=(it.plates?pw*1.4:pw)+8; }
+    if(it.plates){ var c3=''; for(var p=0;p<it.plates;p++) c3+='<i class="ep">🍽️</i>'; h+='<div class="plate tbl" style="left:'+x+'px;top:'+y+'px;width:'+pw+'px;height:'+ph+'px">'+c3+'</div>'; }
+    if(it.eat) h+=tag(bx.x+bx.w/2,y+ph+6,T("😋 eat ","😋 吃掉 ")+it.eat,"no");
+    // the expression being built
+    var line=ck.line.length?ck.line.map(function(t){ return t; }).join(" ").replace(/\( /g,"(").replace(/ \)/g,")"):"…";
+    h+='<div class="board build'+(ck.ok?" ok":ck.bad?" no":"")+'" style="left:'+(bx.x+bx.w/2)+'px;top:'+(y+ph+(it.eat?44:14))+'px;width:'+Math.min(bx.w,wide?560:bx.w)+'px;font-size:'+(wide?40:30)+'px">'+line+(ck.ok?' <span class="tk eq">= '+ck.tgt+'</span>':'')+'</div>';
+    return h; }
+  function cookieTile(t){ var ck=Q.ck; if(!ck||busyQ()||ck.ok) return;
+    if(t==="undo"){ var last=ck.line.pop(); if(last!=null&&ck.lineIx.length){ var li=ck.lineIx.pop(); if(li>=0) ck.used.splice(ck.used.indexOf(li),1); } cookieBtns(); draw(); return; }
+    if(t==="go") return cookieCheck();
+    ck.lineIx=ck.lineIx||[];
+    if(t.charAt(0)==="n"){ var i=+t.slice(1); if(ck.used.indexOf(i)>=0) return; ck.used.push(i); ck.line.push(String(ck.nums[i])); ck.lineIx.push(i); }
+    else { ck.line.push(t); ck.lineIx.push(-1); }
+    pop(); ck.bad=false; cookieBtns(); draw(); }
+  function cookieCheck(){ var ck=Q.ck, tk=tok(ck.line.join(""));
+    // a line that is not finished yet is not a mistake
+    var shape=tk.every(function(t,i){ var p=tk[i-1]; if(t.t==="n") return !p||p.t==="o"||p.t==="("; if(t.t==="o"||t.t===")") return p&&(p.t==="n"||p.t===")"); return !p||p.t==="o"||p.t==="("; }), bal=0;
+    tk.forEach(function(t){ if(t.t==="(") bal++; if(t.t===")") bal--; if(bal<0) shape=false; });
+    if(!tk.length||!shape||bal!==0||tk[tk.length-1].t==="o"||tk[tk.length-1].t==="(") return tell(["That expression is not finished yet. Use ↩︎ to change it.","这个算式还没写完整，可以用 ↩︎ 改一改。"]);
+    if(ck.used.length<ck.nums.length) return tell(["Use every number in the story.","故事里的每个数都要用上。"]);
+    var v=value(tk,999), st=ck.st;
+    if(v===ck.tgt){ ck.ok=true; K.hideAll(); return step(cookieNext,[show(tk)+" = "+v+". "+subst(st.why[0],ck.v),show(tk)+" = "+v+"。"+subst(st.why[1],ck.v)],2600); }
+    ck.bad=true;
+    fail([show(tk)+(isNaN(v)?" does not work out.":" makes "+v+", but the answer is "+ck.tgt+".")+" "+subst(st.why[0],ck.v),show(tk)+(isNaN(v)?" 算不出来。":" 算出来是 "+v+"，可正确答案是 "+ck.tgt+"。")+subst(st.why[1],ck.v)]);
+    K.later(function(){ if(Q&&Q.ck===ck&&!ck.ok){ ck.line=[]; ck.lineIx=[]; ck.used=[]; ck.bad=false; cookieBtns(); draw(); } },2400); }
+
+  // ---------- paren: one pair of brackets so the expression makes the number asked for ----------
+  var PTPL={1:["a+b×c","a×b+c","a×b−c","a−b×c"],2:["a+b×c","a×b+c","a×b−c","a+b×c−d"],3:["a+b×c−d","a×b+c×d","a×b−c+d","a+b×c+d"],4:["a+b×c−d","a×b+c×d","a×b−c+d","a+b×c÷d"],5:["a+b×c−d","a×b+c×d","a×b−c+d","a+b×c÷d"]};
+  // every way to put one pair of brackets round two or more numbers (not the whole thing)
+  function wraps(tk){ var nIx=[], out=[]; tk.forEach(function(t,i){ if(t.t==="n") nIx.push(i); });
+    for(var a=0;a<nIx.length;a++) for(var b=a+1;b<nIx.length;b++){ if(a===0&&b===nIx.length-1) continue; var e=wrapAt(tk,nIx[a],nIx[b]); out.push({a:nIx[a],b:nIx[b],tk:e,v:value(e,400)}); }
+    return out; }
+  function wrapAt(tk,a,b){ var e=tk.slice(0,a).concat([{t:"(",v:"("}],tk.slice(a,b+1),[{t:")",v:")"}],tk.slice(b+1)); return e; }
+  function newParen(){ Q.need=3; parenNext(); }
+  function parenNext(){ var L=Math.min(5,Q.L), e, base, ws, good, tgt, t=0;
+    do{ e=tok(fill(pick(PTPL[L]),[rint(2,9),rint(2,9),rint(2,9),rint(2,9),2])); base=value(e,400); ws=wraps(e).filter(function(w){ return !isNaN(w.v)&&w.v!==base&&w.v>0&&w.v<=150; });
+      good=ws.length?pick(ws):null; tgt=good?good.v:NaN;
+    }while((isNaN(base)||!good||!fresh(show(e)))&&t++<300);
+    Q.pr={tk:e,base:base,tgt:tgt,a:-1,b:-1,ws:ws};
+    var bw=wraps(e).filter(function(w){ return w.v!==tgt; })[0]||null, ok=ws.filter(function(w){ return w.v===tgt; })[0];
+    Q.act={t:"par",a:ok.a,b:ok.b,bad:bw?[bw.a,bw.b]:null};
+    Q.scene=parenScene; K.btns('<button type="button" class="bb" data-b="clear">↩︎ '+T("Take the brackets off","拿掉括号")+'</button>',1); Q.anim=false; draw();
+    task(['Put in <b>one pair of ( )</b> so it makes <b>'+tgt+'</b>. Tap the first number inside, then the last.','加<b>一对 ( )</b>，让结果等于 <b>'+tgt+'</b>。先点括号里的第一个数，再点最后一个数。']);
+    tell(Q.got?["Next spell!","下一个魔法！"]:["Without brackets it makes "+base+". Brackets change the order.","不加括号时等于 "+base+"。括号会改变运算顺序。"]); }
+  function parenScene(){ var bx=area(), pr=Q.pr, pre={}, post={}, eq=null, cls="";
+    if(pr.a>=0) pre[pr.a]="(";
+    if(pr.b>=0){ post[pr.b]=")"; eq=value(wrapAt(pr.tk,pr.a,pr.b),400); }
+    var h=board(pr.tk,{ntap:!pr.done,pre:pre,post:post,eq:eq!=null?(isNaN(eq)?"?":eq):null,y:bx.y+bx.h*.08});
+    h+='<div class="goal" style="left:'+(bx.x+bx.w/2)+'px;top:'+(bx.y+bx.h*.42)+'px">🎯 '+pr.tgt+'</div>';
+    h+='<div class="wand'+(pr.done?" zap":"")+'" style="left:'+(bx.x+bx.w/2)+'px;top:'+(bx.y+bx.h*.62)+'px">🪄'+(pr.done?'✨':'')+'</div>';
+    return h; }
+  function parenTap(i){ var pr=Q.pr; if(!pr||busyQ()||pr.done) return;
+    if(pr.a<0||pr.b>=0||i<=pr.a){ pr.a=i; pr.b=-1; pop(); draw(); return; }
+    // the last number: right after the first one is fine only if there is a sign in between
+    pr.b=i; pop(); draw(); var e=wrapAt(pr.tk,pr.a,pr.b), v=value(e,400);
+    if(pr.a===firstN(pr.tk)&&pr.b===lastN(pr.tk)){ pr.a=-1; pr.b=-1; draw(); return tell(["Brackets round the whole thing change nothing. Group a part of it.","把整个算式括起来没有变化，要括起其中一部分。"]); }
+    if(v===pr.tgt){ pr.done=true; K.hideAll(); return step(parenNext,[show(e)+" = "+v+". The brackets are worked out first!",show(e)+" = "+v+"。括号里的先算！"],2000); }
+    Q.anim=true; K.later(function(){ if(!Q||Q.pr!==pr) return; Q.anim=false;
+      if(v===pr.base) fail([show(e)+" = "+v+", the same as with no brackets: that part is worked out first anyway. Group different numbers to reach "+pr.tgt+".",show(e)+" = "+v+"，和不加括号一样：这一部分本来就先算。换几个数括起来，才能得到 "+pr.tgt+"。"]);
+      else fail([show(e)+" = "+(isNaN(v)?"?":v)+", not "+pr.tgt+". Group different numbers.",show(e)+" = "+(isNaN(v)?"?":v)+"，不是 "+pr.tgt+"。换几个数括起来试试。"]);
+      K.later(function(){ if(Q&&Q.pr===pr&&!pr.done){ pr.a=-1; pr.b=-1; draw(); } },1800); },700); }
+  function firstN(tk){ for(var i=0;i<tk.length;i++) if(tk[i].t==="n") return i; return -1; }
+  function lastN(tk){ for(var i=tk.length-1;i>=0;i--) if(tk[i].t==="n") return i; return -1; }
+
+  // ---------- compare: which is bigger, without working it out ----------
+  function newCompare(){ Q.need=4; compareNext(); }
+  function compareNext(){ var L=Q.L, kinds=L<=2?["grp","times","same"]:L<=3?["grp","times","same","mult"]:["grp","times","same","mult","dist","div"], kd, t=0, it;
+    do{ kd=pick(kinds); it=cmpMake(kd); }while(!fresh(it.key)&&t++<50);
+    Q.cp=it; Q.scene=function(){ var bx=area(), wide=bx.w>560, y=bx.y+bx.h*.1, h='';
+      if(it.one) return board(tok(it.l),{y:y});
+      if(wide){ var w=bx.w*.47; h+=board(tok(it.l),{y:y,x:bx.x+bx.w*.25,w:w,lab:"A"})+board(tok(it.r),{y:y,x:bx.x+bx.w*.75,w:w,lab:"B"})+'<div class="scale" style="left:'+(bx.x+bx.w/2)+'px;top:'+(y+110)+'px">⚖️</div>'; }
+      else { h+=board(tok(it.l),{y:y,lab:"A"})+board(tok(it.r),{y:y+bx.h*.3,lab:"B"})+'<div class="scale" style="left:'+(bx.x+bx.w/2)+'px;top:'+(y+bx.h*.58)+'px">⚖️</div>'; }
+      return h; };
+    Q.cp.ans=cards(it.opts,function(o){ return o; }); Q.act={t:"pick",ans:Q.cp.ans}; Q.anim=false; draw();
+    task(it.q);
+    tell(Q.got?["Next one!","下一题！"]:["Look at how the expressions are built. No need to work them out.","看算式是怎么组成的，不用算出结果。"]); }
+  function big(){ return rint(1,9)*100+rint(10,99); }
+  function cmpMake(kd){ var a=rint(3,9), b=rint(12,99), c=rint(2,9), B=big(), C=big(), sw=K.rnd(2)===1, L1=T("A is bigger","A 大"), R1=T("B is bigger","B 大"), E1=T("They are equal","一样大"), it;
+    var side=function(x,y,why,ans){ var l=sw?y:x, r=sw?x:y, an=ans==="eq"?E1:((ans==="l")!==sw?L1:R1); return {l:l,r:r,opts:[an].concat([L1,R1,E1].filter(function(o){ return o!==an; })),why:why,q:['Which is bigger, A or B? Do not work them out.','A 和 B 哪个大？不用算出结果。'],key:kd+l+r}; };
+    if(kd==="grp") it=side(a+"×("+b+"+"+c+")",a+"×"+b+"+"+c,[a+" × ("+b+" + "+c+") is "+a+" groups of ("+b+" + "+c+"), so "+c+" is added "+a+" times. "+a+" × "+b+" + "+c+" adds "+c+" only once.",a+" × ("+b+" + "+c+") 是 "+a+" 个 ("+b+" + "+c+")，"+c+" 加了 "+a+" 次。"+a+" × "+b+" + "+c+" 只加了一次 "+c+"。"],"l");
+    else if(kd==="same") it=side(B+"+"+C,C+"+"+B,["Adding in a different order gives the same sum.","加法交换顺序，和不变。"],"eq");
+    else if(kd==="mult"){ var m=rint(2,5), n=m+rint(1,4); it=side("("+B+"+"+C+")×"+n,"("+B+"+"+C+")×"+m,["Both use the same sum "+B+" + "+C+". "+n+" of them is more than "+m+" of them.","两边都是同一个和 "+B+" + "+C+"。"+n+" 个比 "+m+" 个多。"],"l"); }
+    else if(kd==="dist") it=side(B+"×"+a+"+"+B+"×"+c,B+"×("+a+"+"+c+")",[a+" groups of "+B+" and "+c+" more groups is "+(a+c)+" groups of "+B+": the same.",a+" 个 "+B+" 再加 "+c+" 个 "+B+"，就是 "+(a+c)+" 个 "+B+"，一样大。"],"eq");
+    else if(kd==="div"){ var hi3=Math.max(B,C), lo3=Math.min(B,C), p=pick([2,3,4]), q=p*2; it=side("("+hi3+"−"+lo3+")÷"+p,"("+hi3+"−"+lo3+")÷"+q,["The same amount shared by "+p+" gives bigger parts than shared by "+q+".","同样多的数，分成 "+p+" 份比分成 "+q+" 份，每份更大。"],"l"); }
+    else { // times: how many times as large
+      var opts=[String(a),String(B),String(C)]; it={one:true,l:a+"×("+B+"+"+C+")",opts:opts.map(function(o){ return o+T(" times"," 倍"); }),
+        q:['<b>'+a+' × ('+B+' + '+C+')</b> is how many times as large as <b>'+B+' + '+C+'</b>?','<b>'+a+' × ('+B+' + '+C+')</b> 是 <b>'+B+' + '+C+'</b> 的几倍？'],
+        why:[a+" × ("+B+" + "+C+") is "+a+" groups of the sum "+B+" + "+C+", so it is "+a+" times as large.",a+" × ("+B+" + "+C+") 是 "+a+" 个 "+B+" + "+C+" 的和，所以是它的 "+a+" 倍。"],key:kd+a+B+C}; }
+    return it; }
+  function comparePick(i){ var cp=Q.cp; if(!cp||busyQ()) return;
+    if(i===cp.ans) return step(compareNext,cp.why,2400);
+    var b=document.querySelector('#btns [data-o="'+i+'"]'); if(b) b.disabled=true; fail(cp.why); }
+
+  // ---------- input ----------
+  $("btns").addEventListener("click",function(e){ var b=e.target.closest?e.target.closest("button"):null; if(!b||!Q||b.disabled) return;
+    if(b.hasAttribute("data-o")){ var o=+b.getAttribute("data-o"); if(Q.k==="recipe") return recipePick(o); if(Q.k==="compare") return comparePick(o); return; }
+    if(b.hasAttribute("data-t")) return cookieTile(b.getAttribute("data-t"));
+    if(b.getAttribute("data-b")==="clear"&&Q.pr&&!busyQ()){ Q.pr.a=-1; Q.pr.b=-1; draw(); } });
+  $("scene").addEventListener("click",function(e){ if(!Q) return; var t=e.target.closest?e.target.closest("[data-k]"):null; if(!t) return; var i=+t.getAttribute("data-k");
+    if(Q.k==="step") return stepTap(i); if(Q.k==="stir") return stirTap(i); if(Q.k==="paren") return parenTap(i); });
+  document.addEventListener("keydown",function(e){ if(!Q||$("over")||K.busy) return;
+    if((Q.k==="recipe"||Q.k==="compare")&&/^[1-3]$/.test(e.key)) return Q.k==="recipe"?recipePick(+e.key-1):comparePick(+e.key-1);
+    if(Q.k==="cookie"){ if(e.key==="Backspace"){ cookieTile("undo"); e.preventDefault(); } else if(e.key==="Enter"){ cookieTile("go"); e.preventDefault(); } }
+  });
+
+  // ---------- the event is won ----------
+  function win(){
+    Q.over=true; K.hideAll(); var med=Q.wrong===0?"g":Q.wrong===1?"s":"b", mn=med==="g"?["🥇 Gold medal!","🥇 金牌！"]:med==="s"?["🥈 Silver medal!","🥈 银牌！"]:["🥉 Bronze medal!","🥉 铜牌！"];
+    task(['<span class="eqbig">'+mn[0]+'</span><span class="cn">'+T("You beat the mouse chef!","你赢了老鼠厨师！")+'</span>','<span class="eqbig">'+mn[1]+'</span><span class="cn">你赢了老鼠厨师！</span>']);
+    var extra=Q.gold?(Q.tries?1:3):0;
+    K.done(true,Q.tries);
+    if(extra){ S.coins+=extra; K.D.coins+=extra; K.save(); K.hud(); K.later(function(){ K.float("⭐ +"+extra+" 🪙"); },500); }
+    S.medals[med]=(S.medals[med]||0)+1; K.save();
+    var c=$("vilb"); if(c){ var b=document.createElement("div"); b.className="brick"; b.textContent=med==="g"?"🥇":med==="s"?"🥈":"🥉"; b.style.left=(W/2)+"px"; b.style.top=(H/2)+"px"; $("stage").appendChild(b);
+      var bw=badgeSize(); K.later(function(){ b.style.left=(W-6-bw/2)+"px"; b.style.top=(W<700?6+bw*.35:H-44-bw*.55)+"px"; b.style.transform="scale(.8)"; },60);
+      K.later(function(){ b.remove(); drawBadge(true); K.tone([392,523,659],.06); },900); }
+  }
+  var mo=new MutationObserver(function(){ var o=$("over"); if(!o||o.querySelector(".endbadge")) return; var h2=o.querySelector("h2"); if(!h2) return;
+    h2.insertAdjacentHTML("afterend",'<div class="endbadge" style="background:#fdf3ea;border-radius:18px;padding:6px">'+cabSvg()+'</div><p style="margin:2px 0;font-weight:700;color:#ffe08a">🏅 '+T("My medals","我的奖牌")+' · '+medalN()+'</p>'); });
+  mo.observe($("wrap"),{childList:true});
+  window.__mk={tierOf:tierOf,q:function(){ return Q; },K:K,plan:function(){ return plan; },makePlan:makePlan,tok:tok,value:value,nextOp:nextOp,show:show};
+  K.start(); drawBadge(false);
+})();
+</script>
+</body></html>
