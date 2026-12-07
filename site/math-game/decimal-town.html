@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Decimal Town</title>
+<meta name="theme-color" content="#c2570c">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Decimal Town, Grade 5 Unit 5: adding, subtracting, multiplying and dividing decimals. Race the fox on five errands: pump exactly the right fuel, give the right change, plant a 0.3 by 0.4 flower bed on the hundred grid, share juice into cups, and put the decimal point back on the firework. Win medals for your cabinet.">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.badge{position:absolute;right:6px;z-index:7;background:rgba(255,255,255,.92);border-radius:18px;padding:0;box-shadow:0 0 0 3px #fff,0 4px 0 3px rgba(0,0,0,.1);pointer-events:none;overflow:hidden;display:flex;flex-direction:column}
+.badge svg{flex:1;min-height:0;width:100%;display:block}
+.badge b{display:block;background:#ffe7cf;font:700 .95rem/1.5 Fredoka,sans-serif;color:#17402a;text-align:center;white-space:nowrap}
+.wrap.fitted .badge b{font-size:1.1rem}
+.badge.grow{animation:cgrow .7s}@keyframes cgrow{40%{transform:scale(1.25)}}
+.brick{position:absolute;z-index:9;font-size:1.8rem;pointer-events:none;transition:left .8s ease-in,top .8s ease-in,transform .8s ease-in}
+.goldf{z-index:1;border-radius:22px;box-shadow:inset 0 0 0 6px #f5b301,inset 0 0 22px 8px rgba(255,216,74,.7);animation:gpulse 1.6s infinite alternate}
+@keyframes gpulse{to{box-shadow:inset 0 0 0 6px #ffd84a,inset 0 0 30px 12px rgba(255,216,74,.9)}}
+.goldtag{display:block;font:700 .95rem Fredoka,sans-serif;color:#c2570c;margin-bottom:2px}
+.eqbig{font-family:Fredoka,sans-serif;font-size:1.4rem;color:#c2570c}
+.stage .helper{max-width:52%}
+.meter{position:absolute;z-index:3;display:flex;gap:6px;transform:translateX(-50%)}.meter i{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 3px #fff;display:block}.meter i.on{background:#ffd84a;box-shadow:inset 0 0 0 3px #e0a800}
+.floor{position:absolute;left:0;right:0;bottom:0;z-index:0;background:linear-gradient(180deg,#ffe2c4,#e8a35c)}
+.sv{position:absolute;left:0;top:0;z-index:2;overflow:visible;pointer-events:none}
+.sv text{font:700 15px Fredoka,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.wrap.fitted .sv text{font-size:18px}
+.sv .pc{transition:fill .5s}
+.kid.tap{cursor:pointer}.kid.tap i{animation:kbob 1.6s ease-in-out infinite}@keyframes kbob{50%{transform:translateY(-4px)}}
+.cell{position:absolute;z-index:4;cursor:pointer;border-radius:6px}.cell:hover{box-shadow:inset 0 0 0 3px rgba(255,255,255,.6)}
+.sc{position:absolute;z-index:6;transform:translate(-50%,-50%);font-size:1.5rem;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.15);cursor:pointer}
+.pz{position:absolute;z-index:5;border-radius:5px;box-shadow:inset 0 0 0 2px #4a2a14,0 2px 0 rgba(0,0,0,.2);transition:left .8s ease-in-out,top .8s ease-in-out,width .8s,height .8s}
+.tag{position:absolute;z-index:4;transform:translate(-50%,0);font:700 1.05rem Fredoka,sans-serif;color:#17402a;background:#fff;border-radius:10px;padding:1px 9px;box-shadow:0 2px 0 rgba(0,0,0,.12);white-space:nowrap}
+.tag.ok{background:#d9f7e2;color:#1f7a3f}.tag.no{background:#ffe0dc;color:#b0352c}.tag.big{font-size:1.35rem;padding:3px 12px}.tag.wd{white-space:normal;text-align:center;width:max-content}
+.kid{position:absolute;z-index:4;transform:translate(-50%,0);text-align:center;line-height:1}
+.kid i{display:block;font-style:normal;font-size:2rem;border-radius:50%;padding:4px;background:#fff;box-shadow:0 0 0 4px var(--c,#fff)}
+.wrap.fitted .kid i{font-size:2.5rem}
+.wk{position:absolute;z-index:4;display:flex;align-items:center;gap:6px;transform:translate(-50%,0);white-space:nowrap}
+.wk i{font-style:normal;font-size:1.9rem;line-height:1}
+.wk span{background:#fff;border-radius:12px;padding:4px 10px;font:700 1.05rem Fredoka,sans-serif;color:#123322;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.wk.no span{background:#ffe0dc;color:#b0352c;box-shadow:0 0 0 3px #e8504a}.wk.ok span{background:#d9f7e2}
+.wrap.fitted .tag{font-size:1.25rem}.wrap.fitted .wk span{font-size:1.25rem}.wrap.fitted .wk i{font-size:2.3rem}
+.belt{position:absolute;z-index:1;height:14px;border-radius:7px;background:repeating-linear-gradient(90deg,#6b5a4e 0 18px,#8d7a6c 18px 36px);animation:belt 1s linear infinite}@keyframes belt{to{background-position:36px 0}}
+.ch{position:absolute;z-index:5;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a8714a,#17402a 70%);box-shadow:0 3px 0 rgba(0,0,0,.25);cursor:pointer;transform:translate(-50%,-50%);transition:transform .15s}
+.ch.on{box-shadow:0 0 0 4px #ffd84a,0 3px 0 rgba(0,0,0,.25);transform:translate(-50%,-50%) scale(1.12)}
+.tk{position:absolute;z-index:5;width:26px;height:40px;transform:translate(-50%,-50%);cursor:pointer}
+.cart{position:absolute;z-index:6;font-size:2.1rem;transform:translate(-50%,-100%);transition:left .25s;pointer-events:none}
+.wrap.fitted .cart{font-size:2.6rem}
+.btns .bb{font-family:Fredoka,sans-serif;font-size:1.15rem;padding:9px 0}
+.btns .bb.go{background:#f5b301;color:#3b2a00;box-shadow:0 4px 0 #b88a00}.btns .bb.x{background:#fff0e0}
+.btns .card{font-family:Fredoka,sans-serif;font-size:1.2rem;padding:10px 2px;background:#ffe7cf;color:#17402a}
+.btns .pd{font-family:Fredoka,sans-serif;font-size:1.4rem;padding:7px 0}
+.btns .pd.sw{font-size:1rem}
+@media (max-width:600px){.btns .pd.sw{font-size:1.4rem}.btns .pd.sw span{display:none}}
+.stp{display:flex;align-items:center;justify-content:center;gap:6px;background:#fff;border-radius:14px;padding:4px;box-shadow:0 3px 0 rgba(0,0,0,.08);font:700 1rem Fredoka,sans-serif;color:#17402a}
+.stp button{width:38px;height:38px;border-radius:12px;border:0;background:#ffe7cf;color:#17402a;font:700 1.4rem Fredoka,sans-serif;cursor:pointer;box-shadow:0 3px 0 #efc39a}
+.stp b{min-width:1.4em;text-align:center;font-size:1.35rem;color:#123322}
+.stp i{display:flex;align-items:center;gap:6px;font-style:normal}
+@media (max-width:600px){.stp{flex-direction:column;gap:2px;min-width:0}.stp span{font-size:.85rem}.stp i{gap:3px}.stp button{width:32px;height:34px;padding:0}.stp b{min-width:1.1em}}
+/* a fraction: the numerator over the denominator; a mixed number: the whole part beside it */
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.02;margin:0 .1em}
+.fr b{display:block;border-bottom:.09em solid currentColor;padding:0 .14em;font-weight:inherit}
+.fr i{display:block;font-style:normal;padding:0 .14em}
+.mf{white-space:nowrap}
+/* the answer: a box for a whole number, two boxes for a fraction */
+.av{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;min-width:1.9em;height:1.55em;padding:0 .2em;margin:2px .15em;border-radius:12px;background:#fff;border:3px solid #f5b301;box-shadow:0 3px 0 rgba(0,0,0,.12);color:#c2570c;font:700 1.45em/1 Fredoka,sans-serif}.av:empty{animation:avb 1.4s ease-in-out infinite}@keyframes avb{50%{border-color:#ffe08a;background:#fffbe8}}
+.av.no{background:#ffd6d0;color:#b0352c;border-color:#e8504a;animation:kshake .4s}
+.fa{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;gap:3px;margin:2px .2em}
+.fa u{display:block;width:2.2em;height:3px;background:#c2570c;border-radius:2px}
+.fa b,.fa i{display:flex;align-items:center;justify-content:center;min-width:1.7em;height:1.3em;padding:0 .2em;border-radius:10px;background:#fff;border:3px solid #f8cfa6;color:#c2570c;font:700 1.25em/1 Fredoka,sans-serif;font-style:normal;cursor:pointer}
+.fa .on{border-color:#f5b301;animation:avb 1.4s ease-in-out infinite}
+.fa.no b,.fa.no i{background:#ffd6d0;color:#b0352c;border-color:#e8504a}.fa.no{animation:kshake .4s}
+.fa.ok b,.fa.ok i{background:#bff0cf;color:#1f7a3f;border-color:#2f9e5b;animation:none}
+.endbadge{width:170px;height:130px;margin:4px auto 0}.endbadge svg{width:100%;height:100%}
+.wrap .stage{height:max(400px,calc(100vh - 390px))}
+.elf{position:absolute;z-index:4;line-height:1;transform-origin:50% 100%;transition:transform 1.1s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.wand{position:absolute;z-index:4;font-size:3rem;transform:translate(-50%,0) rotate(-20deg);animation:wwig 1.6s ease-in-out infinite;pointer-events:none}.wand.sm{font-size:2.2rem}@keyframes wwig{50%{transform:translate(-50%,0) rotate(-8deg)}}
+.walker{position:absolute;z-index:6;font-size:2.3rem;transform:translate(-50%,-100%);transition:left .25s;pointer-events:none;line-height:1}
+.wrap.fitted .walker{font-size:2.8rem}
+.flag{position:absolute;z-index:5;font-size:2rem;transform:translate(-20%,-100%);pointer-events:none;line-height:1}
+.pot{position:absolute;z-index:4;cursor:pointer;border-radius:30%}
+.pic{position:absolute;z-index:4;transform:translate(-50%,-50%);font-size:2.6rem;white-space:nowrap;letter-spacing:2px}
+.wrap.fitted .pic{font-size:3.2rem}
+@media (max-width:600px){.pic{font-size:2.1rem;letter-spacing:0}}
+.floor{background:repeating-linear-gradient(90deg,#e8a35c 0 40px,#dd954c 40px 80px)!important;box-shadow:inset 0 3px 0 #fff}
+.rs{position:absolute;z-index:3;width:6px;height:6px;border-radius:50%;background:#fff;transform:translate(-50%,0)}
+.rn{position:absolute;z-index:6;font-size:1.7rem;line-height:1;transform:translate(-50%,0);transition:left .6s ease-out;pointer-events:none}
+.rn.me{font-size:1.9rem}.rf{position:absolute;z-index:5;font-size:1.6rem;line-height:1;transform:translate(-50%,0);pointer-events:none}
+.ev{position:absolute;z-index:3;transform:translate(-50%,0);font:700 1.05rem Fredoka,sans-serif;color:#17402a;background:#fff;border-radius:14px;padding:3px 12px;box-shadow:0 2px 0 rgba(0,0,0,.1);white-space:nowrap}
+.hero{position:absolute;z-index:5;line-height:1;transform:translate(-50%,-100%);transition:left .9s ease-in-out,top .7s ease-in-out;pointer-events:none}
+.hero.bump{animation:hbump .5s}@keyframes hbump{30%{transform:translate(-30%,-100%) rotate(12deg)}60%{transform:translate(-60%,-100%) rotate(-8deg)}}
+.gate{position:absolute;z-index:4;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:14px}
+.gate span{font:700 1.45rem Fredoka,sans-serif;color:#17402a}.wrap.fitted .gate span{font-size:1.7rem}
+.tk{width:30px;height:46px}
+.seg{position:absolute;z-index:5;height:30px;border-radius:8px;background:#ffe7cf;box-shadow:inset 0 0 0 2px #f2b27a;cursor:pointer}.seg:hover{background:#ffd6ad}
+.zoomtag{position:absolute;z-index:4;transform:translate(-50%,0);font:700 .95rem Fredoka,sans-serif;color:#c2570c}
+.arrow{position:absolute;z-index:6;font-size:2rem;transform:translate(-50%,-50%) rotate(-45deg);pointer-events:none;animation:afly .35s ease-out}@keyframes afly{from{top:110%;opacity:1}}
+.fish{position:absolute;z-index:5;display:flex;align-items:center;gap:4px;cursor:pointer;animation-name:swim;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
+@keyframes swim{to{transform:translateX(var(--sw))}}
+.fish i{font-style:normal;font-size:1.9rem;line-height:1}.fish span{background:#fff;border-radius:12px;padding:2px 9px;font:700 1.15rem Fredoka,sans-serif;color:#123322;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.fish.caught{animation:none;transform:translateY(-30px) scale(1.15)}.fish.caught span{background:#d9f7e2;box-shadow:0 0 0 3px #2f9e5b}
+.fish.flee span{background:#ffe0dc;box-shadow:0 0 0 3px #e8504a}
+.runner{position:absolute;z-index:5;transform:translate(-50%,0);text-align:center;cursor:pointer;transition:left .6s,top .6s;line-height:1}
+.runner i{display:block;font-style:normal;font-size:2.2rem}.runner span{display:inline-block;margin-top:3px;background:#fff;border-radius:10px;padding:2px 8px;font:700 1.05rem Fredoka,sans-serif;color:#123322;box-shadow:0 2px 0 rgba(0,0,0,.12);white-space:nowrap}
+.runner.on{cursor:default}.runner.bump span{background:#ffe0dc;box-shadow:0 0 0 3px #e8504a}
+@media (max-width:600px){.runner i{font-size:1.8rem}.runner span{font-size:.95rem;padding:2px 6px}}
+.hole{position:absolute;z-index:5;transform:translate(-50%,0);cursor:pointer;width:84px;height:44px;display:flex;align-items:flex-start;justify-content:center}
+.hole span{background:#fff;border-radius:10px;padding:2px 8px;font:700 1.15rem Fredoka,sans-serif;color:#123322;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.ball{position:absolute;z-index:6;font-size:2.2rem;line-height:1;transform:translate(-50%,0);transition:left 1.1s cubic-bezier(.5,0,.6,1),top 1.1s ease-in;pointer-events:none}
+.btns .bb:disabled{opacity:.45;cursor:default}
+
+.scr{position:absolute;z-index:5;transform:translate(-50%,0);font:700 1.5rem "Courier New",monospace;color:#7dff9a;letter-spacing:1px;white-space:nowrap}
+.sign{position:absolute;z-index:5;transform:translate(-50%,0);background:#2f6fb5;color:#fff;font:700 1.15rem Fredoka,sans-serif;border-radius:10px;padding:4px 12px;box-shadow:0 3px 0 #1d4c80;white-space:nowrap}
+.note{position:absolute;z-index:5;transform:translate(-50%,0);background:#9fd8a8;color:#123322;font:700 1.3rem Fredoka,sans-serif;border-radius:6px;padding:8px 14px;box-shadow:inset 0 0 0 3px #4f9a5a,0 3px 0 rgba(0,0,0,.15);white-space:nowrap}
+.pile{position:absolute;z-index:5;transform:translate(-50%,0);text-align:center;cursor:pointer;line-height:1.1}
+.pile i{display:inline-flex;align-items:center;justify-content:center;min-width:48px;height:48px;padding:0 6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#e0a800);box-shadow:inset 0 0 0 3px #b88a00,0 3px 0 rgba(0,0,0,.2);font:700 .85rem Fredoka,sans-serif;font-style:normal;color:#3b2a00;white-space:nowrap}
+.pile.bill i{border-radius:8px;background:#9fd8a8;box-shadow:inset 0 0 0 3px #4f9a5a,0 3px 0 rgba(0,0,0,.2);color:#123322}
+.pile span{display:block;margin-top:4px;font:700 1.05rem Fredoka,sans-serif;color:#3b2a00}
+.gc{position:absolute;z-index:5;cursor:pointer;display:block}.gc:hover{background:rgba(245,179,1,.25)}
+.fl{position:absolute;z-index:5;transform:translate(-50%,-50%);font-style:normal;line-height:1;pointer-events:none;animation:flpop .5s ease-out backwards}@keyframes flpop{from{transform:translate(-50%,-50%) scale(0)}}
+.jug{position:absolute;z-index:4;border-radius:10px 10px 18px 18px;background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 3px #17402a;overflow:hidden}
+.jug b,.cup b{position:absolute;left:3px;right:3px;bottom:3px;background:linear-gradient(180deg,#ffb347,#f47c20);border-radius:0 0 12px 12px}
+.jug b.drain{animation:drain 1.1s ease-in-out}@keyframes drain{from{height:var(--h0)}}
+.cup{position:absolute;z-index:4;border-radius:4px 4px 14px 14px;background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 3px #17402a}
+.cup b{border-radius:0 0 10px 10px}.cup b.fill{animation:fillup .9s ease-out backwards}@keyframes fillup{from{height:0}}
+.mk{position:absolute;left:0;right:0;height:14px;transform:translateY(50%);cursor:pointer;z-index:2}
+.mk:after{content:"";position:absolute;left:0;width:30%;top:6px;height:2px;background:#17402a}.mk.five:after{width:55%;height:3px}
+.mk.on:after{width:100%;height:4px;background:#e8504a}.mk:hover:after{background:#e8504a}
+.dg{position:absolute;z-index:4;display:flex;align-items:center;justify-content:center;font-family:Fredoka,sans-serif;font-weight:700;color:#ffe08a;text-shadow:0 0 8px #ff8a00}
+.gap{position:absolute;z-index:6;width:30px;height:34px;transform:translate(-50%,0);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.gap i{display:block;width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.35);box-shadow:0 0 0 2px rgba(255,255,255,.6)}
+.gap:hover i{background:#fff}.gap.ok i{background:#7dff9a;width:16px;height:16px}.gap.no i{background:#ff6b5e;width:16px;height:16px}
+.boom{position:absolute;z-index:7;font-size:4rem;transform:translate(-50%,-50%);pointer-events:none;animation:boom 1s ease-out}@keyframes boom{from{transform:translate(-50%,150%) scale(.3);opacity:.4}60%{transform:translate(-50%,-50%) scale(1.3)}}
+.fizz{position:absolute;z-index:7;font-size:2.6rem;transform:translate(-50%,-50%);pointer-events:none;animation:fizz 1s ease-out forwards}@keyframes fizz{to{opacity:0;transform:translate(-50%,-120%)}}
+.btns .bb.card{font-size:1.35rem}
+@media (max-width:600px){.scr{font-size:1.15rem}.sign{font-size:1rem;padding:3px 8px}.note{font-size:1.1rem;padding:6px 10px}.pile i{min-width:42px;height:42px;font-size:.75rem}}
+</style>
+</head><body>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261231a"></script><script src="g1kit.js?v=20261203c"></script>
+<script>
+(function(){
+  "use strict";
+  // Decimal Town (Grade 5, Unit 5 part 2: adding, subtracting, multiplying and dividing decimals). A level is 6 errands;
+  // 5 won opens the next. Each errand is a race against the fox: every right move takes the child's scooter a step on,
+  // every mistake takes the fox a step on, and the fox wins with 3. Easier errands come first through a level, and the
+  // numbers grow level by level. No hints before an answer; after a mistake the helper says why.
+  //   fuel    pump exactly what two trips need (or just the rest): +1, +0.1, +0.01             (hands-on, add / subtract)
+  //   change  give the customer the change with notes and coins                                 (hands-on, subtract)
+  //   garden  plant a 0.3 by 0.4 flower bed on the hundred grid, then say how much it is        (hands-on, multiply)
+  //   juice   share a jug equally into cups (tap the mark), or set how many cups it fills       (hands-on, divide)
+  //   dot     the firework lost its decimal point: tap where it goes in 4.6 × 3.2 = 1472        (thinking, multiply / divide)
+  // Winning an errand gives a medal: gold with no mistakes, silver with one, bronze with two.
+  var $=function(id){ return document.getElementById(id); };
+  var Q=null, W=0, H=0, G={}, plan=[], planL=0;
+  var K=G1Kit({
+    id:"decimal-town", store:"decimalTown.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["🏙️ Decimal Town","🏙️ 小数小镇"], name:"Decimal Town", nameZh:"小数小镇", sub:["Adding, subtracting, multiplying and dividing decimals","小数的加减乘除"], lang:true, read:"button",
+    score:["Errands","任务"], goal:6, need:5, pause:2600,
+    colors:{bg:"#fff6ec",line:"#fde3c8",accent:"#c2570c",stage:"linear-gradient(180deg,#e3f1ff,#fff8ef)"},
+    how:['<div>🦊 Every errand is a race against the fox. A right move takes you a step on; a mistake takes the fox a step on. The fox wins with 3.</div><div>➕ Adding or taking away decimals: line up the decimal points.</div><div>✖️ 0.3 × 0.4: 3 columns and 4 rows of the hundred grid, 12 small squares = 0.12.</div><div>🏅 Finish an errand for a medal: gold with no mistakes!</div>',
+         '<div>🦊 每个任务都在和狐狸比赛：做对一步，你往前骑一步；出错一次，狐狸往前跑一步。狐狸跑 3 步就赢了。</div><div>➕ 小数加减：小数点要对齐。</div><div>✖️ 0.3 × 0.4：百格图上 3 列 4 行，12 个小格 = 0.12。</div><div>🏅 完成任务得奖牌：一次没错拿金牌！</div>'],
+    welcome:["🏙️ Welcome to Decimal Town!","🏙️ 欢迎来到小数小镇！"], hello:["Hop on your scooter!","骑上小摩托，出发！"],
+    round:round, resize:function(){ if(Q&&!Q.over&&!Q.anim) draw(); }
+  });
+  var S=K.S; if(!S.medals) S.medals={g:0,s:0,b:0};
+  function zh(){ return K.lang()==="zh"; }
+  function T(en,cn){ return zh()?cn:en; }
+  function pick(a){ return a[K.rnd(a.length)]; }
+  function rint(a,b){ return a+K.rnd(b-a+1); }
+  function bad(){ K.tone([200,150],.14,"sawtooth"); }
+  function yay(){ K.tone([660,880,1100],.07); }
+  function pop(){ K.tone([520,780],.05); }
+
+  // ---------- decimals: a value is an integer number of thousandths ----------
+  function fmt(m,e){ var s=String(m); if(e>=0){ for(var i=0;i<e;i++) s+="0"; return s; } var k=-e; while(s.length<=k) s="0"+s; return s.slice(0,s.length-k)+"."+s.slice(s.length-k); }
+  // v thousandths shown with p decimal places (v must fit p places)
+  function V(v,p){ return fmt(Math.round(v/Math.pow(10,3-p)),-p); }
+  function places(v){ return v%1000===0?0:v%100===0?1:v%10===0?2:3; }
+  function D(v){ return V(v,places(v)); }
+  var ZD="零一二三四五六七八九";
+  function zhInt(n){ if(n===0) return "零"; var u=["","十","百","千"], s="", st=String(n), zero=false;
+    for(var i=0;i<st.length;i++){ var d=+st.charAt(i), p=st.length-1-i; if(d===0){ zero=true; continue; } if(zero&&s) s+="零"; zero=false; s+=(d===1&&p===1&&i===0?"":ZD.charAt(d))+u[p]; } return s; }
+  function zhDec(st){ var p=st.split("."); return zhInt(+p[0])+(p[1]?"点"+p[1].split("").map(function(c){ return ZD.charAt(+c); }).join(""):""); }
+  var EN1=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"], EN10=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+  function enInt(n){ if(n<20) return EN1[n]; if(n<100) return EN10[Math.floor(n/10)]+(n%10?"-"+EN1[n%10]:""); if(n<1000) return EN1[Math.floor(n/100)]+" hundred"+(n%100?" "+enInt(n%100):""); return enInt(Math.floor(n/1000))+" thousand"+(n%1000?" "+enInt(n%1000):""); }
+  function enDec(st){ var p=st.split("."), i=+p[0]; if(!p[1]) return enInt(i); var f=+p[1], nm=["tenth","hundredth","thousandth"][p[1].length-1]+(f===1?"":"s"); return (i?enInt(i)+" and ":"")+enInt(f)+" "+nm; }
+  function words(st){ return zh()?zhDec(st):enDec(st); }
+  // a decimal compared with another, explained place by place
+  function cmpWhy(a,b,ta,tb){ var pa=Math.max(places(a),places(b)), sa=V(a,pa), sb=V(b,pa), big=a>b?sa:sb, small=a>b?sb:sa;
+    if(a===b){ var xa=ta||D(a), xb=tb||D(b); return [xa+" = "+xb+": the same number; a 0 at the end does not change it.",xa+" = "+xb+"：是同一个数，末尾的 0 不改变大小。"]; }
+    var i=0; while(i<big.length&&big.charAt(i)===small.charAt(i)) i++;
+    var nm=placeName(big,i);
+    return ["Write both with "+pa+" decimal place"+(pa>1?"s":"")+": "+sa+" and "+sb+". Compare from the left: the "+nm[0]+" place decides, "+big.charAt(i)+" > "+small.charAt(i)+", so "+big+" is bigger.","都写成 "+pa+" 位小数："+sa+" 和 "+sb+"。从左往右比："+nm[1]+"上 "+big.charAt(i)+" > "+small.charAt(i)+"，所以 "+big+" 更大。"]; }
+  function placeName(st,i){ var dot=st.indexOf("."); if(dot<0) dot=st.length; var p=dot-i; if(p>0) return [["ones","tens","hundreds","thousands"][p-1],["个位","十位","百位","千位"][p-1]]; return [["tenths","hundredths","thousandths"][-p-1],["十分位","百分位","千分位"][-p-1]]; }
+
+  function spoken(h,lang){ return String(h).replace(/×/g,lang==="zh"?" 乘 ":" times ").replace(/÷/g,lang==="zh"?" 除以 ":" divided by ").replace(/=/g,lang==="zh"?" 等于 ":" equals ").replace(/</g," "+(lang==="zh"?"小于":"is less than")+" ").replace(/>/g," "+(lang==="zh"?"大于":"is more than")+" ")
+      .replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim(); }
+  function strip(h){ return String(h).replace(/<[^>]*>/g," "); }
+  function task(pr){ var p=pr; if(Q&&Q.gold&&!Q.over) p=['<span class="goldtag">⭐ Golden errand · double coins!</span>'+pr[0],'<span class="goldtag">⭐ 金色任务 · 金币翻倍！</span>'+pr[1]];
+    K.task(p,spoken(strip(pr[0]),"en"),spoken(strip(pr[1]),"zh")); }
+  function tell(pr){ K.say(pr); }
+
+  // ---------- drawing ----------
+  function svg(inner){ return '<svg class="sv" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'+inner+'</svg>'; }
+  function area(){ return {x:14,y:G.top+6,w:G.rx-28,h:H-G.top-66}; }
+  function tag(x,y,t,cls){ return '<div class="tag'+(cls?" "+cls:"")+'" style="left:'+x+'px;top:'+y+'px">'+t+'</div>'; }
+  function rect(x,y,w,h,fill,stroke,sw,rx){ return '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+Math.max(0,w).toFixed(1)+'" height="'+Math.max(0,h).toFixed(1)+'" rx="'+(rx||0)+'" fill="'+fill+'" stroke="'+(stroke||"none")+'" stroke-width="'+(sw||0)+'"/>'; }
+  function ln(x1,y1,x2,y2,col,w){ return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+col+'" stroke-width="'+(w||2)+'" stroke-linecap="round"/>'; }
+  function txt(x,y,t,size,fill){ return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="middle" fill="'+(fill||DK)+'" style="font-size:'+(size||18)+'px">'+t+'</text>'; }
+  var DK="#17402a", AC="#c2570c";
+  var KIDS=[["🐻","Bear","小熊"],["🐰","Bunny","小兔"],["🐼","Panda","熊猫"],["🐨","Koala","考拉"],["🐯","Tiger","老虎"],["🐸","Frog","青蛙"]];
+
+  // ---------- the medal cabinet ----------
+  function cabSvg(){ var m=S.medals, s='<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">';
+    s+='<rect x="8" y="8" width="104" height="80" rx="8" fill="#fff8e6" stroke="#8a5a1e" stroke-width="2"/>';
+    var rows=[["g","#f5c518","#b8860b"],["s","#d9dde3","#8a929c"],["b","#e0915a","#9a5a2b"]];
+    rows.forEach(function(r,i){ var y=28+i*24, n=Math.min(m[r[0]]||0,8); s+='<rect x="12" y="'+(y+10)+'" width="96" height="2.5" fill="#8a5a1e"/>';
+      for(var k=0;k<n;k++){ var x=20+k*11.5; s+='<path d="M'+(x-3)+' '+(y-10)+' L'+x+' '+(y-3)+' L'+(x+3)+' '+(y-10)+'" stroke="#c0392b" stroke-width="2" fill="none"/><circle cx="'+x+'" cy="'+(y+1)+'" r="5" fill="'+r[1]+'" stroke="'+r[2]+'" stroke-width="1.2"/>'; }
+      if(!(m[r[0]]||0)) s+='<circle cx="20" cy="'+(y+1)+'" r="5" fill="none" stroke="'+r[2]+'" stroke-width="1.2" opacity=".4"/>'; });
+    return s+'</svg>'; }
+  function medalN(){ var m=S.medals; return (m.g||0)+(m.s||0)+(m.b||0); }
+  function badgeSize(){ return W<700?118:K.fitted()?220:190; }
+  function drawBadge(grow){ var c=$("vilb"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="vilb"></div>'); c=$("vilb"); } geom(); var w=badgeSize(), h=Math.round(w*.82); c.style.width=w+'px'; c.style.height=h+'px';
+    if(W<700){ c.style.top='6px'; c.style.bottom=''; } else { c.style.top=''; c.style.bottom='44px'; }
+    c.innerHTML=cabSvg()+'<b>🏅 '+T("My medals","我的奖牌")+' · '+medalN()+'</b>'; if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
+
+  // ---------- the events of a level: different events, easier ones first ----------
+  var KINDS=["fuel","change","garden","juice","dot"];
+  var HANDS={fuel:1,change:1,garden:1,juice:1};
+  var EASE={fuel:0,change:1,garden:2,juice:3,dot:4};
+  var NAME={fuel:["⛽ Fuel station","⛽ 加油站"],change:["🛒 Corner shop","🛒 小卖部"],garden:["🌷 Flower garden","🌷 花园种花"],juice:["🧃 Juice bar","🧃 果汁店"],dot:["🎆 Firework point","🎆 烟花小数点"]};
+  function tierOf(n){ return n<=2?0:n<=4?1:2; }
+  function makePlan(L){ var ks=KINDS.slice(), a=K.shuffle(ks).slice(0,6).sort(function(x,y){ return EASE[x]-EASE[y]; });
+    if(a.length<6){ var h=K.shuffle(ks.filter(function(k){ return HANDS[k]; })), e=h[0], at=-1;
+      for(var t=0;t<h.length&&at<0;t++){ e=h[t]; for(var i=3;i<=a.length;i++) if(a[i-1]!==e&&a[i]!==e){ at=i; break; } }
+      a.splice(at<0?a.length:at,0,e); }
+    if(!HANDS[a[3]]){ for(var j=4;j<6;j++) if(HANDS[a[j]]){ var s=a[3]; a[3]=a[j]; a[j]=s; break; } }
+    return a; }
+  function round(){
+    var L=K.L, n=K.D.n||1; if(planL!==L||n===1||!plan.length){ plan=makePlan(L); planL=L; }
+    var k=window.__dtOnly||plan[(n-1)%6], gold=n===4&&!(K.D.tut&&n===1);
+    Q={k:k,L:L,n:n,gold:gold,tier:window.__dtTier!=null?window.__dtTier:tierOf(n),got:0,need:3,wrong:0,tries:0,used:[],over:false};
+    drawBadge(false);
+    ({fuel:newFuel,change:newChange,garden:newGarden,juice:newJuice,dot:newDot})[k]();
+  }
+  function miss(){ Q.tries++; Q.wrong++; K.save(); }
+  function busyQ(){ return !Q||Q.anim||Q.over||K.busy; }
+  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.top=Math.max(76,H*.13); var bw=badgeSize();
+    if(W<700) G.top=Math.max(G.top,6+Math.round(bw*.82)+10); G.rx=W<700?W:W-bw-20; }
+  // the race along the bottom: the child (one step for each right move) and the fox (one step for each mistake)
+  function raceBar(){ var x1=30, x2=G.rx-44, y=H-30, kx=x1+(x2-x1)*Math.min(1,Q.got/Q.need), fx=x1+(x2-x1)*Math.min(1,Q.wrong/3), h='';
+    for(var i=1;i<Q.need;i++) h+='<i class="rs" style="left:'+(x1+(x2-x1)*i/Q.need)+'px;top:'+(y+8)+'px"></i>';
+    return h+'<div class="rf" style="left:'+(x2+18)+'px;top:'+(y-30)+'px">🏁</div><div class="rn" style="left:'+fx+'px;top:'+(y-20)+'px">🦊</div><div class="rn me" style="left:'+kx+'px;top:'+(y-30)+'px">🛵</div>'; }
+  function draw(){ geom(); var h=''; if(Q.gold) h+='<div class="bg goldf"></div>'; h+='<div class="floor" style="top:'+(H-30)+'px"></div>'+raceBar()+'<div class="ev" style="left:'+(W<700?(W-badgeSize()-16)/2:G.rx/2)+'px;top:'+(G.top-34)+'px">'+T(NAME[Q.k][0],NAME[Q.k][1])+'</div>'+(Q.scene?Q.scene():''); $("scene").innerHTML=h; }
+  function fresh(key){ if(Q.used.indexOf(key)>=0) return false; Q.used.push(key); return true; }
+  function lost(pr){ Q.over=true; K.hideAll(); Q.act=null; draw(); tell(pr); task(['<span class="eqbig">🦊 '+"The fox wins this time!"+'</span>','<span class="eqbig">🦊 这次狐狸赢了！</span>']); K.done(false); }
+  // a mistake: the fox runs a step; three and the fox wins
+  function fail(why){ miss(); bad(); tell(why); draw(); if(Q.wrong>=3) K.later(function(){ lost(why); },900); }
+  // a mistake that ends the job: say why, then a new job a little later
+  function failNext(why,next,obj,key){ Q.act=null; K.hideAll(); fail(why); Q.anim=true; K.later(function(){ if(Q&&Q[key]===obj&&!Q.over){ Q.anim=false; next(); } },3200); }
+  // a right move: the child runs a step; at the finish the event is won
+  function step(next,pr,wait){ yay(); Q.got++; Q.anim=true; Q.act=null; K.hideAll(); draw(); if(pr) tell(pr);
+    K.later(function(){ Q.anim=false; if(Q.got>=Q.need) return win(); next(); },wait||1500); }
+
+  // tenths or hundredths that are not whole numbers (lo..hi counted in tenths or hundredths)
+  function tn(lo,hi){ var v; do{ v=rint(lo,hi); }while(v%10===0); return v*100; }
+  function hd(lo,hi){ var v; do{ v=rint(lo,hi); }while(v%10===0); return v*10; }
+  // a column sum or difference written with the decimal points lined up
+  function col(a,b,op,r){ var p=Math.max(places(a),places(b),places(r),1); return V(a,p)+" "+op+" "+V(b,p)+" = "+V(r,p); }
+  function money(v,p){ var s=V(v,p==null?2:p); return zh()?s+" 元":"$"+s; }
+  function moneyBoth(v){ var s=V(v,2); return ["$"+s,s+" 元"]; }
+
+  // ---------- fuel: pump exactly what the trips need (adding and subtracting decimals) ----------
+  var TRIPS=[["🏫","school","学校"],["🏞️","park","公园"],["🏖️","beach","海边"],["🏥","clinic","诊所"],["🏟️","stadium","体育馆"],["🧸","toy shop","玩具店"]];
+  function newFuel(){ Q.need=3; fuelNext(); }
+  function fuelNext(){
+    var L=Q.L, kind=L>=3&&K.rnd(2)===1?"rest":"two", a, b, ans, key, t=0;
+    do{ if(L<=1){ a=tn(11,49); b=tn(11,49); }
+      else if(L<=2){ a=hd(101,499); b=tn(11,49); if(K.rnd(2)){ var x=a; a=b; b=x; } }
+      else { a=hd(101,699); b=K.rnd(2)?tn(11,69):hd(101,699); }
+      if(kind==="rest"){ if(b<a){ var y=a; a=b; b=y; } if(b-a<500) b+=2000; ans=b-a; } else ans=a+b;
+      key=kind+a+":"+b; }while((a===b||ans>19990||!fresh(key))&&t++<80);
+    var tr=K.shuffle(TRIPS.slice()).slice(0,2), fu={a:a,b:b,kind:kind,ans:ans,got:0,log:[],p:L<=1?1:2,done:false,tr:tr}; Q.fu=fu;
+    Q.scene=function(){ var bx=area(), h='', s='', wide=bx.w>520, pw=Math.min(130,bx.w*.32), px=bx.x+pw/2+(wide?30:4), py=bx.y+10, ph=Math.min(bx.h-20,230);
+      // the pump, its hose and its screen (the amount pumped so far)
+      s+=rect(px-pw/2,py,pw,ph,"#e8504a",DK,3,16)+rect(px-pw/2+10,py+12,pw-20,48,"#10261a",DK,2,8)+rect(px-pw/2+14,py+ph-40,pw-28,26,"#fff3e0",DK,2,6);
+      h+='<div class="scr" style="left:'+px+'px;top:'+(py+18)+'px">'+V(fu.got,fu.p)+' L</div>';
+      h+='<div class="pic" style="left:'+px+'px;top:'+(py+ph*.55)+'px">⛽</div>';
+      // the scooter with its tank: the tank shows how full it is, no numbers
+      var tx=bx.x+bx.w*(wide?.66:.7), ty=py+ph-8, tw=Math.min(70,bx.w*.18), th=Math.min(150,ph*.62), cap=20000, have=fu.got+(fu.kind==="rest"?fu.a:0), fh=th*Math.min(1,have/cap);
+      s+='<path d="M'+(px+pw/2)+' '+(py+ph*.35)+' C'+(px+pw/2+60)+' '+(py+ph*.35)+' '+(tx-tw/2-50)+' '+(ty-th*.3)+' '+(tx-tw/2)+' '+(ty-th*.3)+'" fill="none" stroke="#333" stroke-width="5"/>';
+      s+=rect(tx-tw/2,ty-th,tw,th,"#ffffff",DK,3,10)+rect(tx-tw/2+3,ty-fh,tw-6,Math.max(0,fh-3),"#f5b301",0,0,7);
+      if(fu.kind==="rest") h+=tag(tx,ty-th-34,T("Has ","已有 ")+D(fu.a)+" L","");
+      h+='<div class="pic" style="left:'+(tx+tw/2+(wide?44:26))+'px;top:'+(ty-24)+'px">🛵</div>';
+      // where the trips go
+      var sx=wide?bx.x+bx.w*.42:bx.x+bx.w*.62, sy=py+4;
+      if(fu.kind==="two"){ h+='<div class="sign" style="left:'+sx+'px;top:'+sy+'px">'+tr[0][0]+' '+D(fu.a)+' L</div><div class="sign" style="left:'+sx+'px;top:'+(sy+42)+'px">'+tr[1][0]+' '+D(fu.b)+' L</div>'; }
+      else h+='<div class="sign" style="left:'+sx+'px;top:'+sy+'px">'+tr[0][0]+' '+T("needs ","要 ")+D(fu.b)+' L</div>';
+      if(fu.done&&fu.got!==fu.ans) h+=tag(px,py+68,fu.got>fu.ans?T("Too much!","加多了！"):T("Not enough!","不够！"),"no");
+      return svg(s)+h; };
+    K.btns('<button type="button" class="bb" data-b="p1">+1</button><button type="button" class="bb" data-b="p01">+0.1</button>'+(fu.p>1?'<button type="button" class="bb" data-b="p001">+0.01</button>':'')+'<button type="button" class="bb x" data-b="pundo">↩</button><button type="button" class="bb go" data-b="pgo">⛽ '+T("Done","加好了")+'</button>',fu.p>1?5:4);
+    Q.act={t:"pump",ans:ans,got:0}; Q.anim=false; draw();
+    if(kind==="two") task(['Fill up for both trips: '+tr[0][0]+' <b>'+D(a)+' L</b> and '+tr[1][0]+' <b>'+D(b)+' L</b>. Pump exactly that much!','两趟路都要加油：'+tr[0][0]+' <b>'+D(a)+' L</b> 和 '+tr[1][0]+' <b>'+D(b)+' L</b>。正好加这么多！']);
+    else task(['The tank has <b>'+D(a)+' L</b>. The trip to '+tr[0][0]+' needs <b>'+D(b)+' L</b>. Pump just the rest!','油箱里已有 <b>'+D(a)+' L</b>，去'+tr[0][0]+'要 <b>'+D(b)+' L</b>。只加还差的部分！']);
+    tell(Q.got?["Next scooter!","下一辆小摩托！"]:["Press +1, +0.1 and +0.01 to pump.","按 +1、+0.1、+0.01 来加油。"]);
+  }
+  function fuelAdd(u){ var fu=Q.fu; if(!fu||busyQ()||Q.k!=="fuel"||fu.done) return; if(fu.got+u>19990){ K.tone([180],.08); return; }
+    fu.got+=u; fu.log.push(u); if(Q.act) Q.act.got=fu.got; K.tone([u===1000?330:u===100?440:560],.05); draw(); }
+  function fuelUndo(){ var fu=Q.fu; if(!fu||busyQ()||Q.k!=="fuel"||fu.done||!fu.log.length) return; fu.got-=fu.log.pop(); if(Q.act) Q.act.got=fu.got; K.tone([260],.05); draw(); }
+  function fuelGo(){ var fu=Q.fu; if(!fu||busyQ()||Q.k!=="fuel"||fu.done) return; if(!fu.got){ K.tone([180],.08); return; } fu.done=true;
+    var c=fu.kind==="two"?col(fu.a,fu.b,"+",fu.ans):col(fu.b,fu.a,"−",fu.ans);
+    if(fu.got===fu.ans) return step(fuelNext,[c+". Just right!",c+"。正好！"],1900);
+    failNext([(fu.got>fu.ans?"Too much: ":"Not enough: ")+"you pumped "+D(fu.got)+" L. Line up the decimal points: "+c+".",(fu.got>fu.ans?"加多了：":"不够：")+"你加了 "+D(fu.got)+" L。小数点对齐来算："+c+"。"],fuelNext,fu,"fu"); }
+
+  // ---------- change: give the customer the right change (subtracting decimals) ----------
+  var GOODS=["🍎","🧃","📒","🧸","🍪","🎈","🖍️","🍌","🧢","⚽"];
+  var COINS=[5000,1000,100,10];
+  function coinName(c){ return c===5000?T("$5","5 元"):c===1000?T("$1","1 元"):c===100?T("$0.10","0.1 元"):T("$0.01","0.01 元"); }
+  function newChange(){ Q.need=3; changeNext(); }
+  function changeNext(){
+    var L=Q.L, items, price, pay, key, t=0;
+    do{ var two=L>=3&&K.rnd(2)===1;
+      if(L<=1) items=[tn(11,89)]; else if(!two) items=[hd(101,899)]; else items=[hd(101,599),K.rnd(2)?tn(11,49):hd(101,499)];
+      price=items.reduce(function(s,v){ return s+v; },0); pay=price<5000&&K.rnd(2)?5000:price<10000?10000:20000;
+      key=items.join("+")+":"+pay; }while((pay-price<500||!fresh(key))&&t++<80);
+    var gd=K.shuffle(GOODS.slice()).slice(0,items.length), ch={items:items,price:price,pay:pay,ans:pay-price,gave:{},log:[],gd:gd,done:false}; Q.ch=ch;
+    Q.scene=function(){ var bx=area(), h='', s='', wide=bx.w>520, cy=bx.y+bx.h*.42;
+      // the counter with the goods and their prices, and the money the customer paid
+      s+=rect(bx.x+6,cy,bx.w-12,16,"#b5793d",DK,2,6);
+      items.forEach(function(v,i){ var x=bx.x+bx.w*(items.length>1?(wide?.15+i*.24:.16+i*.32):.22); h+='<div class="pic" style="left:'+x+'px;top:'+(cy-34)+'px">'+gd[i]+'</div>'+tag(x,cy-118,money(v),wide?"big":""); });
+      var nx=bx.x+bx.w*(wide?.72:.74); h+='<div class="note" style="left:'+nx+'px;top:'+(cy-100)+'px">'+money(pay,0)+'</div>'+tag(nx,cy-30,T("Paid","付了"),"");
+      // the tray: the change given so far, in piles
+      var ty=cy+30, tw=Math.min(bx.w-20,440), tx=bx.x+bx.w/2-tw/2; s+=rect(tx,ty,tw,Math.min(96,bx.y+bx.h-ty-4),"#fff8ea",DK,2,14);
+      var k=0; COINS.forEach(function(c){ var n=ch.gave[c]||0; if(!n) return; var x=tx+tw*(k+.5)/4; k++;
+        h+='<div class="pile'+(c>=1000?" bill":"")+'" data-c="'+c+'" style="left:'+x+'px;top:'+(ty+10)+'px"><i>'+coinName(c)+'</i><span>× '+n+'</span></div>'; });
+      if(!k) h+=tag(bx.x+bx.w/2,ty+30,T("Change tray","找零盘"),"");
+      if(ch.done&&ch.bad) h+=tag(bx.x+bx.w/2,cy-26,T("Not the right change","找错了"),"no");
+      return svg(s)+h; };
+    K.btns(COINS.filter(function(c){ return L>=2||c>10; }).map(function(c){ return '<button type="button" class="bb" data-b="c'+c+'">'+coinName(c)+'</button>'; }).join("")+'<button type="button" class="bb x" data-b="cundo">↩</button><button type="button" class="bb go" data-b="cgo">✓ '+T("Give","找给他")+'</button>',3);
+    Q.act={t:"coins",ans:ch.ans}; Q.anim=false; draw();
+    var it=function(j){ return items.map(function(v,i){ return gd[i]+' <b>'+moneyBoth(v)[j]+'</b>'; }).join(' + '); };
+    task(['The customer buys '+it(0)+' and pays <b>$'+V(pay,0)+'</b>. Give the change!','顾客买了 '+it(1)+'，付了 <b>'+V(pay,0)+' 元</b>。找给他零钱！']);
+    tell(Q.got?["Next customer!","下一位顾客！"]:["Tap the money to put it on the tray. Tap a pile to take one back.","点钱放进找零盘。点盘里的钱可以拿回一张。"]);
+  }
+  function changeAdd(c){ var ch=Q.ch; if(!ch||busyQ()||Q.k!=="change"||ch.done) return; var sum=0; COINS.forEach(function(x){ sum+=x*(ch.gave[x]||0); }); if(sum+c>20000){ K.tone([180],.08); return; }
+    ch.gave[c]=(ch.gave[c]||0)+1; ch.log.push(c); K.tone([c>=1000?420:620],.05); draw(); }
+  function changeBack(c){ var ch=Q.ch; if(!ch||busyQ()||Q.k!=="change"||ch.done||!ch.gave[c]) return; ch.gave[c]--; var i=ch.log.lastIndexOf(c); if(i>=0) ch.log.splice(i,1); K.tone([300],.05); draw(); }
+  function changeUndo(){ var ch=Q.ch; if(!ch||!ch.log.length) return; changeBack(ch.log[ch.log.length-1]); }
+  function changeGo(){ var ch=Q.ch; if(!ch||busyQ()||Q.k!=="change"||ch.done) return; var sum=0; COINS.forEach(function(x){ sum+=x*(ch.gave[x]||0); }); if(!sum){ K.tone([180],.08); return; } ch.done=true;
+    var pre=ch.items.length>1?[col(ch.items[0],ch.items[1],"+",ch.price)+", then ",col(ch.items[0],ch.items[1],"+",ch.price)+"，再算 "]:["",""], c=col(ch.pay,ch.price,"−",ch.ans), mb=moneyBoth(ch.ans);
+    if(sum===ch.ans) return step(changeNext,[pre[0]+c+". The change is "+mb[0]+". Thank you!",pre[1]+c+"。找 "+mb[1]+"。谢谢！"],2000);
+    ch.bad=true; var gb=moneyBoth(sum);
+    failNext(["You gave "+gb[0]+". "+(pre[0]?pre[0].charAt(0).toUpperCase()+pre[0].slice(1):"")+c+": the change is "+mb[0]+".","你找了 "+gb[1]+"。"+(pre[1]?"先算 "+pre[1]:"")+c+"：应该找 "+mb[1]+"。"],changeNext,ch,"ch"); }
+
+  // ---------- garden: plant a 0.3 by 0.4 flower bed on the square (multiplying decimals) ----------
+  function newGarden(){ Q.need=3; gardenNext(); }
+  function gardenNext(){
+    var L=Q.L, big=L>=3&&K.rnd(2)===1, a, b, key, t=0;
+    do{ a=big?rint(11,19):rint(2,9); b=rint(2,9); key=a+"x"+b; }while((a%10===0||!fresh(key))&&t++<60);
+    var gr={a:a,b:b,big:big,c:0,r:0,ph:0,pick:-1,opts:null}; Q.gr=gr;
+    var right=a*b*10, o1=right*10<20000?right*10:Math.round(right/10), o2=(a+b)*100; if(o2===right||o2===o1) o2=right+100;
+    gr.opts=K.shuffle([right,o1,o2]); gr.ans=gr.opts.indexOf(right);
+    Q.scene=function(){ var bx=area(), h='', s='', U=big?2:1, top=bx.y+30, cs=Math.floor(Math.min((bx.w-60)/(10*U),(bx.h-60)/10,big?26:30)), gw=cs*10*U, x0=bx.x+bx.w/2-gw/2+14, y0=top;
+      // the grid: each big square is 1, each small square 0.01
+      for(var u=0;u<U;u++) s+=rect(x0+u*cs*10,y0,cs*10,cs*10,"#f3fbe9",DK,3,2);
+      for(var i=1;i<10*U;i++) s+=ln(x0+i*cs,y0,x0+i*cs,y0+cs*10,i%10===0?DK:"#b7d9a8",i%10===0?3:1);
+      for(var j=1;j<10;j++) s+=ln(x0,y0+j*cs,x0+gw,y0+j*cs,"#b7d9a8",1);
+      if(gr.c&&gr.r){ s+=rect(x0,y0,gr.c*cs,gr.r*cs,gr.ph?"rgba(232,80,138,.55)":"rgba(245,179,1,.45)",gr.ph?"#c2185b":"#b88a00",3,2);
+        h+=tag(x0+gr.c*cs/2,y0-30,V(gr.c*100,1),"")+'<div class="tag" style="left:'+(x0-26)+'px;top:'+(y0+gr.r*cs/2-14)+'px">'+V(gr.r*100,1)+'</div>'; }
+      if(gr.ph){ for(var y=0;y<gr.r;y++) for(var x=0;x<gr.c;x++) h+='<i class="fl" style="left:'+(x0+(x+.5)*cs)+'px;top:'+(y0+(y+.5)*cs)+'px;font-size:'+Math.max(9,cs*.7)+'px">🌷</i>'; }
+      else for(var y2=0;y2<10;y2++) for(var x2=0;x2<10*U;x2++) h+='<i class="gc" data-gc="'+x2+','+y2+'" style="left:'+(x0+x2*cs)+'px;top:'+(y0+y2*cs)+'px;width:'+cs+'px;height:'+cs+'px"></i>';
+      for(var u2=0;u2<U;u2++) s+=txt(x0+(u2+.5)*cs*10,y0+cs*10+20,T("1 square = 1","1 大格 = 1"),13,"#5b7f69");
+      return svg(s)+h; };
+    gardenButtons(); Q.act={t:"rect",a:a,b:b}; Q.anim=false; draw();
+    task(['Plant a flower bed <b>'+V(a*100,1)+'</b> wide and <b>'+V(b*100,1)+'</b> tall. Tap a square to set its corner.','种一块宽 <b>'+V(a*100,1)+'</b>、高 <b>'+V(b*100,1)+'</b> 的花坛。点一个小格定下它的角。']);
+    tell(Q.got?["Next flower bed!","下一块花坛！"]:["The big square is 1. Tap where the bed ends.","一个大正方形是 1。点花坛的右下角。"]);
+  }
+  function gardenButtons(){ var gr=Q.gr; if(!gr.ph) K.btns('<button type="button" class="bb go" data-b="plant">🌷 '+T("Plant","种花")+'</button>',1);
+    else K.btns(gr.opts.map(function(v,i){ return '<button type="button" class="bb card" data-o="'+i+'">'+D(v)+'</button>'; }).join(""),3); }
+  function gardenCell(x,y){ var gr=Q.gr; if(!gr||busyQ()||Q.k!=="garden"||gr.ph) return; gr.c=x+1; gr.r=y+1; K.tone([500],.04); draw(); }
+  function gardenPlant(){ var gr=Q.gr; if(!gr||busyQ()||Q.k!=="garden"||gr.ph) return; if(!gr.c){ K.tone([180],.08); return; }
+    if(gr.c!==gr.a||gr.r!==gr.b) return fail(["This bed is "+V(gr.c*100,1)+" wide and "+V(gr.r*100,1)+" tall. "+V(gr.a*100,1)+" is "+gr.a+" columns of 0.1; "+V(gr.b*100,1)+" is "+gr.b+" rows of 0.1.","这块是宽 "+V(gr.c*100,1)+"、高 "+V(gr.r*100,1)+"。"+V(gr.a*100,1)+" 是 "+gr.a+" 列 0.1，"+V(gr.b*100,1)+" 是 "+gr.b+" 行 0.1。"]);
+    gr.ph=1; pop(); Q.act={t:"pick",ans:gr.ans}; gardenButtons(); draw();
+    task(['How much of the big square has flowers? <b>'+V(gr.a*100,1)+' × '+V(gr.b*100,1)+' = ?</b>','花占了多少个大正方形？<b>'+V(gr.a*100,1)+' × '+V(gr.b*100,1)+' = ?</b>']);
+    tell(["Planted! Now, how much is that?","种好啦！一共是多少？"]); }
+  function gardenPick(i){ var gr=Q.gr; if(!gr||busyQ()||Q.k!=="garden"||!gr.ph) return; var n=gr.a*gr.b, e=V(gr.a*100,1)+" × "+V(gr.b*100,1)+" = "+D(n*10);
+    var why=[n+" small squares have flowers, and each small square is 0.01. So "+e+".","有 "+n+" 个小格种了花，每个小格是 0.01，所以 "+e+"。"];
+    if(i===gr.ans) return step(gardenNext,why,2200);
+    failNext(why,gardenNext,gr,"gr"); }
+
+  // ---------- juice: share a jug into cups, or count how many cups it fills (dividing decimals) ----------
+  function newJuice(){ Q.need=3; juiceNext(); }
+  function juiceNext(){
+    var L=Q.L, kind=L>=2&&K.rnd(2)===1?"cups":"share", v, n, c, key, t=0;
+    do{ if(kind==="share"){ n=rint(2,L<=1?3:5); c=rint(1,9)*100; v=n*c; }
+      else { c=pick(L<=3?[200,300,400,500]:[200,300,400,250,150,350]); n=rint(2,8); v=n*c; }
+      key=kind+v+":"+(kind==="share"?n:c); }while((v>4500||v%1000===0&&L>1||!fresh(key))&&t++<80);
+    var jg={kind:kind,v:v,n:n,c:c,lev:0,k:kind==="cups"?1:n,poured:false}; Q.jg=jg;
+    Q.scene=function(){ var bx=area(), h='', wide=bx.w>520, jx=bx.x+(wide?bx.w*.16:52), jw=wide?100:70, jh=Math.min(170,bx.h*.62), jy=bx.y+bx.h*.18;
+      // the jug (it holds up to 5 L) and what is left in it
+      var used=jg.poured?Math.min(jg.v,(jg.kind==="share"?jg.lev:jg.c)*jg.k):0, left=jg.v-used;
+      h+='<div class="jug" style="left:'+(jx-jw/2)+'px;top:'+jy+'px;width:'+jw+'px;height:'+jh+'px"><b class="'+(jg.poured?"drain":"")+'" style="height:'+(left/5000*100)+'%;--h0:'+(jg.v/5000*100)+'%"></b></div>'+tag(jx,jy-34,D(jg.poured?left:jg.v)+" L","big");
+      // the cups: in "share" each holds up to 1 L with a mark every 0.1; in "cups" each holds c
+      var k=jg.k, x0=jx+jw/2+(wide?50:22), avail=bx.x+bx.w-x0-6, cw=Math.min(58,avail/k-8), gap=(avail-cw*k)/Math.max(1,k), ch=Math.min(130,bx.h*.5), cy=jy+jh-ch, rest=jg.v;
+      for(var i=0;i<k;i++){ var x=x0+gap/2+i*(cw+gap), cap=jg.kind==="share"?1000:jg.c, want=jg.kind==="share"?jg.lev:jg.c, got=jg.poured?Math.max(0,Math.min(want,rest)):0; rest-=want;
+        h+='<div class="cup" style="left:'+x+'px;top:'+cy+'px;width:'+cw+'px;height:'+ch+'px"><b class="'+(jg.poured?"fill":"")+'" style="height:'+(got/cap*100)+'%;animation-delay:'+(i*.15)+'s"></b>';
+        if(jg.kind==="share"){ for(var m=1;m<=10;m++) h+='<i class="mk'+(m*100===jg.lev?" on":"")+(m%5===0?" five":"")+'" data-m="'+m+'" style="bottom:'+(m*10)+'%"></i>'; }
+        h+='</div>';
+        if(jg.kind==="cups") h+=tag(x+cw/2,cy+ch+4,D(jg.c)+" L","");
+      }
+      if(jg.kind==="share"&&jg.lev) h+=tag(x0+avail/2,cy-36,T("Each cup ","每杯 ")+D(jg.lev)+" L","");
+      if(jg.poured&&jg.res) h+=tag(x0+avail/2,bx.y+2,jg.res[zh()?1:0],jg.ok?"ok":"no");
+      return h; };
+    juiceButtons(); Q.act=kind==="share"?{t:"mark",m:c/100}:{t:"cups",n:n,cur:1}; Q.anim=false; draw();
+    if(kind==="share") task(['Share <b>'+D(v)+' L</b> of juice equally into <b>'+n+'</b> cups. Tap a mark to set how full, then pour!','把 <b>'+D(v)+' L</b> 果汁平均倒进 <b>'+n+'</b> 个杯子。点刻度定好每杯倒多少，再倒！']);
+    else task(['Each cup holds <b>'+D(c)+' L</b>. How many cups will <b>'+D(v)+' L</b> fill exactly? Set the cups, then pour!','每杯装 <b>'+D(c)+' L</b>。<b>'+D(v)+' L</b> 正好能倒满几杯？摆好杯子，再倒！']);
+    tell(Q.got?["Next order!","下一单！"]:kind==="share"?["A full cup is 1 L; each mark is 0.1 L.","杯子装满是 1 L，每一格是 0.1 L。"]:["Use − and + to set the cups.","用 − 和 + 摆杯子。"]);
+  }
+  function juiceButtons(){ var jg=Q.jg; K.btns((jg.kind==="cups"?'<button type="button" class="bb x" data-b="jm">− 🥤</button><button type="button" class="bb x" data-b="jp">+ 🥤</button>':'')+'<button type="button" class="bb go" data-b="pour">🫗 '+T("Pour","倒")+'</button>',jg.kind==="cups"?3:1); }
+  function juiceMark(m){ var jg=Q.jg; if(!jg||busyQ()||Q.k!=="juice"||jg.poured||jg.kind!=="share") return; jg.lev=m*100; K.tone([300+m*40],.04); draw(); }
+  function juiceCups(d){ var jg=Q.jg; if(!jg||busyQ()||Q.k!=="juice"||jg.poured||jg.kind!=="cups") return; var k=jg.k+d; if(k<1||k>10){ K.tone([180],.08); return; } jg.k=k; if(Q.act) Q.act.cur=k; K.tone([400+k*30],.04); draw(); }
+  function juicePour(){ var jg=Q.jg; if(!jg||busyQ()||Q.k!=="juice"||jg.poured) return; if(jg.kind==="share"&&!jg.lev){ K.tone([180],.08); return; }
+    var each=jg.kind==="share"?jg.lev:jg.c, tot=each*jg.k, ok=tot===jg.v; jg.poured=true; jg.ok=ok;
+    jg.res=ok?["Exactly! Nothing left.","正好倒完！"]:tot>jg.v?["The juice ran out!","果汁不够了！"]:["Juice is left over!","还剩果汁！"];
+    var why=jg.kind==="share"?[D(jg.v)+" ÷ "+jg.n+" = "+D(jg.c)+": "+(jg.v/100)+" tenths shared by "+jg.n+" is "+(jg.c/100)+" tenth"+(jg.c===100?"":"s")+" in each cup.",D(jg.v)+" ÷ "+jg.n+" = "+D(jg.c)+"："+(jg.v/100)+" 个 0.1 平均分成 "+jg.n+" 份，每杯 "+(jg.c/100)+" 个 0.1。"]
+      :(function(){ var u=jg.c%100===0?100:10, nm=u===100?["tenths","0.1"]:["hundredths","0.01"]; return [D(jg.v)+" ÷ "+D(jg.c)+" = "+jg.n+": "+(jg.v/u)+" "+nm[0]+" ÷ "+(jg.c/u)+" "+nm[0]+" = "+jg.n+".",D(jg.v)+" ÷ "+D(jg.c)+" = "+jg.n+"："+(jg.v/u)+" 个 "+nm[1]+" ÷ "+(jg.c/u)+" 个 "+nm[1]+" = "+jg.n+"。"]; })();
+    Q.anim=true; Q.act=null; K.hideAll(); K.tone([300,360,420,480],.08); draw();
+    K.later(function(){ Q.anim=false; if(ok) return step(juiceNext,why,2200); failNext(why,juiceNext,jg,"jg"); },1300); }
+
+  // ---------- firework: put the decimal point in the answer (multiplying and dividing decimals) ----------
+  function newDot(){ Q.need=Q.tier===0?4:5; dotNext(); }
+  function tz(st){ return st.indexOf(".")<0?st:st.replace(/0+$/,"").replace(/\.$/,""); }
+  function nd(p,lo,hi){ var v; do{ v=rint(lo,hi); }while(p&&v%10===0); return v; }
+  function dotNext(){
+    var L=Q.L, div=L>=3&&K.rnd(3)===0, x, px, y, py, r, pr, key, t=0;
+    do{ if(!div){ if(L<=1){ x=rint(2,9); px=0; y=nd(1,11,49); py=1; }
+        else if(L<=2){ x=nd(1,11,59); px=1; y=K.rnd(2)?nd(1,11,49):rint(2,9); py=y<10?0:1; }
+        else { x=K.rnd(2)?nd(1,101,499):nd(1,11,79); px=x>=100?2:1; y=nd(1,11,39); py=1; if(px+py>3){ py=0; y=rint(2,9); } }
+        if(K.rnd(2)){ var a1=x,a2=px; x=y; px=py; y=a1; py=a2; }
+        r=x*y; pr=px+py; }
+      else { var q=nd(1,11,99), pq=1, d=rint(2,9), pd=0; if(L>=4&&K.rnd(2)){ q=nd(1,101,499); pq=2; } if(L>=4&&pq===1&&K.rnd(2)){ pd=1; }
+        x=q*d; px=pq+pd; y=d; py=pd; r=q; pr=pq; }
+      key=(div?"d":"m")+x+":"+px+":"+y+":"+py; }while((String(r).length<=pr||!fresh(key))&&t++<80);
+    var digits=String(r), slot=digits.length-pr, xs=tz(fmt(x,-px)), ys=tz(fmt(y,-py));
+    var fw={x:xs,y:ys,px:px,py:py,div:div,digits:digits,ans:slot,pick:-1,boom:false}; Q.fw=fw;
+    Q.scene=function(){ var bx=area(), h='', s='', n=digits.length, dw=Math.min(64,(bx.w-60)/(n+.5)), x0=bx.x+bx.w/2-dw*n/2, y0=bx.y+bx.h*.5;
+      h+=tag(bx.x+bx.w/2,bx.y+6,xs+(div?" ÷ ":" × ")+ys+" = ?","big");
+      // the firework tube and the digits on it; the gaps between digits are where the point can go
+      s+=rect(x0-14,y0-12,dw*n+28,dw*1.3+24,"#2a2550",DK,3,16);
+      for(var i=0;i<n;i++) h+='<div class="dg" style="left:'+(x0+i*dw)+'px;top:'+y0+'px;width:'+dw+'px;height:'+(dw*1.3)+'px;font-size:'+(dw*.85)+'px">'+digits.charAt(i)+'</div>';
+      for(var g=0;g<=n;g++) h+='<div class="gap'+(fw.pick===g?(g===fw.ans?" ok":" no"):"")+'" data-s="'+g+'" style="left:'+(x0+g*dw)+'px;top:'+(y0+dw*1.3-6)+'px"><i></i></div>';
+      if(fw.boom) h+='<div class="boom" style="left:'+(bx.x+bx.w/2)+'px;top:'+(y0-dw*1.6)+'px">🎆</div>';
+      else if(fw.pick>=0) h+='<div class="fizz" style="left:'+(bx.x+bx.w/2)+'px;top:'+(y0-dw)+'px">💨</div>';
+      return svg(s)+h; };
+    K.hideAll(); Q.act={t:"slot",ans:slot}; Q.anim=false; draw();
+    task(['The firework says <b>'+digits+'</b> but the decimal point fell off! Tap where it goes in <b>'+xs+(div?" ÷ ":" × ")+ys+'</b>.','烟花上写着 <b>'+digits+'</b>，可是小数点掉了！<b>'+xs+(div?" ÷ ":" × ")+ys+'</b>，点一下小数点该在的位置。']);
+    tell(Q.got?["Next firework!","下一个烟花！"]:["Tap the dot where the decimal point goes.","点小数点该在的那个圆点。"]);
+  }
+  function dotTap(g){ var fw=Q.fw; if(!fw||busyQ()||Q.k!=="dot"||fw.pick>=0) return; fw.pick=g;
+    var n=fw.digits.length, right=fw.digits.slice(0,fw.ans)+"."+fw.digits.slice(fw.ans), why;
+    if(!fw.div){ var xa=+fw.x, ya=+fw.y, tp=fw.px+fw.py, x1=Math.floor(xa), x2=Math.ceil(xa), y1=Math.floor(ya), y2=Math.ceil(ya), lo=x1*y1, hi=x2*y2, est=xa>=1&&ya>=1;
+      var en=est?" Check: "+x1+" × "+y1+" = "+lo+" and "+x2+" × "+y2+" = "+hi+", so the answer is between "+lo+" and "+hi+".":"", zz=est?"估一估："+x1+" × "+y1+" = "+lo+"，"+x2+" × "+y2+" = "+hi+"，积在 "+lo+" 和 "+hi+" 之间。":"";
+      var pe=function(st,k){ return k?st+" has "+k+" decimal place"+(k===1?"":"s"):st+" is a whole number"; }, pz=function(st,k){ return k?st+" 有 "+k+" 位小数":st+" 是整数"; };
+      why=[pe(fw.x,fw.px)+" and "+pe(fw.y,fw.py)+", so the answer has "+tp+" decimal place"+(tp===1?"":"s")+": "+right+"."+en,
+           pz(fw.x,fw.px)+"，"+pz(fw.y,fw.py)+"，积就有 "+tp+" 位小数："+right+"。"+zz]; }
+    else if(!fw.py){ var w=Math.floor(+right), dv=+fw.y;
+      why=[w+" × "+dv+" = "+(w*dv)+" and "+(w+1)+" × "+dv+" = "+((w+1)*dv)+", so "+fw.x+" ÷ "+dv+" is between "+w+" and "+(w+1)+": "+right+".",w+" × "+dv+" = "+(w*dv)+"，"+(w+1)+" × "+dv+" = "+((w+1)*dv)+"，所以 "+fw.x+" ÷ "+dv+" 在 "+w+" 和 "+(w+1)+" 之间："+right+"。"]; }
+    else { var x10=tz(fmt(Math.round(+fw.x*Math.pow(10,fw.px)),-(fw.px-1))), y10=String(Math.round(+fw.y*10));
+      why=["Multiply both by 10: "+fw.x+" ÷ "+fw.y+" = "+x10+" ÷ "+y10+" = "+right+".","两个数都乘 10："+fw.x+" ÷ "+fw.y+" = "+x10+" ÷ "+y10+" = "+right+"。"]; }
+    if(g===fw.ans){ fw.boom=true; K.tone([300,500,800,1200],.07); return step(dotNext,why,2300); }
+    K.tone([200,120],.15); failNext(why,dotNext,fw,"fw"); }
+
+  // ---------- input ----------
+  $("btns").addEventListener("click",function(e){ var b=e.target.closest?e.target.closest("button"):null; if(!b||!Q||b.disabled) return;
+    if(b.hasAttribute("data-o")) return gardenPick(+b.getAttribute("data-o"));
+    var v=b.getAttribute("data-b"); if(!v) return;
+    if(v==="p1") return fuelAdd(1000); if(v==="p01") return fuelAdd(100); if(v==="p001") return fuelAdd(10); if(v==="pundo") return fuelUndo(); if(v==="pgo") return fuelGo();
+    if(v.charAt(0)==="c"&&/^c\d+$/.test(v)) return changeAdd(+v.slice(1)); if(v==="cundo") return changeUndo(); if(v==="cgo") return changeGo();
+    if(v==="plant") return gardenPlant(); if(v==="jm") return juiceCups(-1); if(v==="jp") return juiceCups(1); if(v==="pour") return juicePour(); });
+  $("scene").addEventListener("click",function(e){ if(!Q) return; var t=e.target.closest?e.target.closest("[data-c],[data-gc],[data-m],[data-s]"):null; if(!t) return;
+    if(t.hasAttribute("data-c")) return changeBack(+t.getAttribute("data-c"));
+    if(t.hasAttribute("data-gc")){ var p=t.getAttribute("data-gc").split(","); return gardenCell(+p[0],+p[1]); }
+    if(t.hasAttribute("data-m")) return juiceMark(+t.getAttribute("data-m"));
+    if(t.hasAttribute("data-s")) return dotTap(+t.getAttribute("data-s")); });
+  document.addEventListener("keydown",function(e){ if(!Q||$("over")||K.busy) return;
+    if(Q.k==="fuel"){ if(e.key==="Enter"){ fuelGo(); e.preventDefault(); } else if(e.key==="Backspace"){ fuelUndo(); e.preventDefault(); } return; }
+    if(Q.k==="change"){ if(e.key==="Enter"){ changeGo(); e.preventDefault(); } else if(e.key==="Backspace"){ changeUndo(); e.preventDefault(); } return; }
+    if(Q.k==="garden"){ if(e.key==="Enter"&&Q.gr&&!Q.gr.ph){ gardenPlant(); e.preventDefault(); } else if(/^[1-3]$/.test(e.key)) gardenPick(+e.key-1); return; }
+    if(Q.k==="juice"){ if(e.key==="Enter"){ juicePour(); e.preventDefault(); } else if(e.key==="ArrowUp"||e.key==="ArrowRight"||e.key==="+"){ juiceCups(1); e.preventDefault(); } else if(e.key==="ArrowDown"||e.key==="ArrowLeft"||e.key==="-"){ juiceCups(-1); e.preventDefault(); } return; }
+    if(Q.k==="dot"&&/^[0-9]$/.test(e.key)&&Q.fw&&+e.key<=Q.fw.digits.length) return dotTap(+e.key);
+  });
+
+  // ---------- the event is won ----------
+  function win(){
+    Q.over=true; K.hideAll(); var med=Q.wrong===0?"g":Q.wrong===1?"s":"b", mn=med==="g"?["🥇 Gold medal!","🥇 金牌！"]:med==="s"?["🥈 Silver medal!","🥈 银牌！"]:["🥉 Bronze medal!","🥉 铜牌！"];
+    task(['<span class="eqbig">'+mn[0]+'</span><span class="cn">'+T("You beat the fox!","你赢了狐狸！")+'</span>','<span class="eqbig">'+mn[1]+'</span><span class="cn">你赢了狐狸！</span>']);
+    var extra=Q.gold?(Q.tries?1:3):0;
+    K.done(true,Q.tries);
+    if(extra){ S.coins+=extra; K.D.coins+=extra; K.save(); K.hud(); K.later(function(){ K.float("⭐ +"+extra+" 🪙"); },500); }
+    S.medals[med]=(S.medals[med]||0)+1; K.save();
+    var c=$("vilb"); if(c){ var b=document.createElement("div"); b.className="brick"; b.textContent=med==="g"?"🥇":med==="s"?"🥈":"🥉"; b.style.left=(W/2)+"px"; b.style.top=(H/2)+"px"; $("stage").appendChild(b);
+      var bw=badgeSize(); K.later(function(){ b.style.left=(W-6-bw/2)+"px"; b.style.top=(W<700?6+bw*.35:H-44-bw*.55)+"px"; b.style.transform="scale(.8)"; },60);
+      K.later(function(){ b.remove(); drawBadge(true); K.tone([392,523,659],.06); },900); }
+  }
+  var mo=new MutationObserver(function(){ var o=$("over"); if(!o||o.querySelector(".endbadge")) return; var h2=o.querySelector("h2"); if(!h2) return;
+    h2.insertAdjacentHTML("afterend",'<div class="endbadge" style="background:#fff6ec;border-radius:18px;padding:6px">'+cabSvg()+'</div><p style="margin:2px 0;font-weight:700;color:#ffe08a">🏅 '+T("My medals","我的奖牌")+' · '+medalN()+'</p>'); });
+  mo.observe($("wrap"),{childList:true});
+  window.__dt={tierOf:tierOf,q:function(){ return Q; },K:K,g:function(){ return G; },plan:function(){ return plan; },makePlan:makePlan};
+  K.start(); drawBadge(false);
+})();
+</script>
+</body></html>

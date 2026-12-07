@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Decimal Sports Day</title>
+<meta name="theme-color" content="#1e8a4c">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Decimal Sports Day, Grade 5 Unit 5: place value patterns, powers of ten, reading, comparing, ordering and rounding decimals. Race the fox in six events: the shrink door, the gate run, archery on a zooming number line, decimal fishing, the podium and the rounding ball roll. Win medals for your cabinet.">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.badge{position:absolute;right:6px;z-index:7;background:rgba(255,255,255,.92);border-radius:18px;padding:0;box-shadow:0 0 0 3px #fff,0 4px 0 3px rgba(0,0,0,.1);pointer-events:none;overflow:hidden;display:flex;flex-direction:column}
+.badge svg{flex:1;min-height:0;width:100%;display:block}
+.badge b{display:block;background:#d8f1e1;font:700 .95rem/1.5 Fredoka,sans-serif;color:#17402a;text-align:center;white-space:nowrap}
+.wrap.fitted .badge b{font-size:1.1rem}
+.badge.grow{animation:cgrow .7s}@keyframes cgrow{40%{transform:scale(1.25)}}
+.brick{position:absolute;z-index:9;font-size:1.8rem;pointer-events:none;transition:left .8s ease-in,top .8s ease-in,transform .8s ease-in}
+.goldf{z-index:1;border-radius:22px;box-shadow:inset 0 0 0 6px #f5b301,inset 0 0 22px 8px rgba(255,216,74,.7);animation:gpulse 1.6s infinite alternate}
+@keyframes gpulse{to{box-shadow:inset 0 0 0 6px #ffd84a,inset 0 0 30px 12px rgba(255,216,74,.9)}}
+.goldtag{display:block;font:700 .95rem Fredoka,sans-serif;color:#1e8a4c;margin-bottom:2px}
+.eqbig{font-family:Fredoka,sans-serif;font-size:1.4rem;color:#1e8a4c}
+.stage .helper{max-width:52%}
+.meter{position:absolute;z-index:3;display:flex;gap:6px;transform:translateX(-50%)}.meter i{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 3px #fff;display:block}.meter i.on{background:#ffd84a;box-shadow:inset 0 0 0 3px #e0a800}
+.floor{position:absolute;left:0;right:0;bottom:0;z-index:0;background:linear-gradient(180deg,#c9ecd5,#e8a35c)}
+.sv{position:absolute;left:0;top:0;z-index:2;overflow:visible;pointer-events:none}
+.sv text{font:700 15px Fredoka,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.wrap.fitted .sv text{font-size:18px}
+.sv .pc{transition:fill .5s}
+.kid.tap{cursor:pointer}.kid.tap i{animation:kbob 1.6s ease-in-out infinite}@keyframes kbob{50%{transform:translateY(-4px)}}
+.cell{position:absolute;z-index:4;cursor:pointer;border-radius:6px}.cell:hover{box-shadow:inset 0 0 0 3px rgba(255,255,255,.6)}
+.sc{position:absolute;z-index:6;transform:translate(-50%,-50%);font-size:1.5rem;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.15);cursor:pointer}
+.pz{position:absolute;z-index:5;border-radius:5px;box-shadow:inset 0 0 0 2px #4a2a14,0 2px 0 rgba(0,0,0,.2);transition:left .8s ease-in-out,top .8s ease-in-out,width .8s,height .8s}
+.tag{position:absolute;z-index:4;transform:translate(-50%,0);font:700 1.05rem Fredoka,sans-serif;color:#17402a;background:#fff;border-radius:10px;padding:1px 9px;box-shadow:0 2px 0 rgba(0,0,0,.12);white-space:nowrap}
+.tag.ok{background:#d9f7e2;color:#1f7a3f}.tag.no{background:#ffe0dc;color:#b0352c}.tag.big{font-size:1.35rem;padding:3px 12px}.tag.wd{white-space:normal;text-align:center;width:max-content}
+.kid{position:absolute;z-index:4;transform:translate(-50%,0);text-align:center;line-height:1}
+.kid i{display:block;font-style:normal;font-size:2rem;border-radius:50%;padding:4px;background:#fff;box-shadow:0 0 0 4px var(--c,#fff)}
+.wrap.fitted .kid i{font-size:2.5rem}
+.wk{position:absolute;z-index:4;display:flex;align-items:center;gap:6px;transform:translate(-50%,0);white-space:nowrap}
+.wk i{font-style:normal;font-size:1.9rem;line-height:1}
+.wk span{background:#fff;border-radius:12px;padding:4px 10px;font:700 1.05rem Fredoka,sans-serif;color:#123322;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.wk.no span{background:#ffe0dc;color:#b0352c;box-shadow:0 0 0 3px #e8504a}.wk.ok span{background:#d9f7e2}
+.wrap.fitted .tag{font-size:1.25rem}.wrap.fitted .wk span{font-size:1.25rem}.wrap.fitted .wk i{font-size:2.3rem}
+.belt{position:absolute;z-index:1;height:14px;border-radius:7px;background:repeating-linear-gradient(90deg,#6b5a4e 0 18px,#8d7a6c 18px 36px);animation:belt 1s linear infinite}@keyframes belt{to{background-position:36px 0}}
+.ch{position:absolute;z-index:5;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a8714a,#17402a 70%);box-shadow:0 3px 0 rgba(0,0,0,.25);cursor:pointer;transform:translate(-50%,-50%);transition:transform .15s}
+.ch.on{box-shadow:0 0 0 4px #ffd84a,0 3px 0 rgba(0,0,0,.25);transform:translate(-50%,-50%) scale(1.12)}
+.tk{position:absolute;z-index:5;width:26px;height:40px;transform:translate(-50%,-50%);cursor:pointer}
+.cart{position:absolute;z-index:6;font-size:2.1rem;transform:translate(-50%,-100%);transition:left .25s;pointer-events:none}
+.wrap.fitted .cart{font-size:2.6rem}
+.btns .bb{font-family:Fredoka,sans-serif;font-size:1.15rem;padding:9px 0}
+.btns .bb.go{background:#f5b301;color:#3b2a00;box-shadow:0 4px 0 #b88a00}.btns .bb.x{background:#e3f6ea}
+.btns .card{font-family:Fredoka,sans-serif;font-size:1.2rem;padding:10px 2px;background:#d8f1e1;color:#17402a}
+.btns .pd{font-family:Fredoka,sans-serif;font-size:1.4rem;padding:7px 0}
+.btns .pd.sw{font-size:1rem}
+@media (max-width:600px){.btns .pd.sw{font-size:1.4rem}.btns .pd.sw span{display:none}}
+.stp{display:flex;align-items:center;justify-content:center;gap:6px;background:#fff;border-radius:14px;padding:4px;box-shadow:0 3px 0 rgba(0,0,0,.08);font:700 1rem Fredoka,sans-serif;color:#17402a}
+.stp button{width:38px;height:38px;border-radius:12px;border:0;background:#d8f1e1;color:#17402a;font:700 1.4rem Fredoka,sans-serif;cursor:pointer;box-shadow:0 3px 0 #b9e2c7}
+.stp b{min-width:1.4em;text-align:center;font-size:1.35rem;color:#123322}
+.stp i{display:flex;align-items:center;gap:6px;font-style:normal}
+@media (max-width:600px){.stp{flex-direction:column;gap:2px;min-width:0}.stp span{font-size:.85rem}.stp i{gap:3px}.stp button{width:32px;height:34px;padding:0}.stp b{min-width:1.1em}}
+/* a fraction: the numerator over the denominator; a mixed number: the whole part beside it */
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.02;margin:0 .1em}
+.fr b{display:block;border-bottom:.09em solid currentColor;padding:0 .14em;font-weight:inherit}
+.fr i{display:block;font-style:normal;padding:0 .14em}
+.mf{white-space:nowrap}
+/* the answer: a box for a whole number, two boxes for a fraction */
+.av{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;min-width:1.9em;height:1.55em;padding:0 .2em;margin:2px .15em;border-radius:12px;background:#fff;border:3px solid #f5b301;box-shadow:0 3px 0 rgba(0,0,0,.12);color:#1e8a4c;font:700 1.45em/1 Fredoka,sans-serif}.av:empty{animation:avb 1.4s ease-in-out infinite}@keyframes avb{50%{border-color:#ffe08a;background:#fffbe8}}
+.av.no{background:#ffd6d0;color:#b0352c;border-color:#e8504a;animation:kshake .4s}
+.fa{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;gap:3px;margin:2px .2em}
+.fa u{display:block;width:2.2em;height:3px;background:#1e8a4c;border-radius:2px}
+.fa b,.fa i{display:flex;align-items:center;justify-content:center;min-width:1.7em;height:1.3em;padding:0 .2em;border-radius:10px;background:#fff;border:3px solid #c6e8d2;color:#1e8a4c;font:700 1.25em/1 Fredoka,sans-serif;font-style:normal;cursor:pointer}
+.fa .on{border-color:#f5b301;animation:avb 1.4s ease-in-out infinite}
+.fa.no b,.fa.no i{background:#ffd6d0;color:#b0352c;border-color:#e8504a}.fa.no{animation:kshake .4s}
+.fa.ok b,.fa.ok i{background:#bff0cf;color:#1f7a3f;border-color:#2f9e5b;animation:none}
+.endbadge{width:170px;height:130px;margin:4px auto 0}.endbadge svg{width:100%;height:100%}
+.wrap .stage{height:max(400px,calc(100vh - 390px))}
+.elf{position:absolute;z-index:4;line-height:1;transform-origin:50% 100%;transition:transform 1.1s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.wand{position:absolute;z-index:4;font-size:3rem;transform:translate(-50%,0) rotate(-20deg);animation:wwig 1.6s ease-in-out infinite;pointer-events:none}.wand.sm{font-size:2.2rem}@keyframes wwig{50%{transform:translate(-50%,0) rotate(-8deg)}}
+.walker{position:absolute;z-index:6;font-size:2.3rem;transform:translate(-50%,-100%);transition:left .25s;pointer-events:none;line-height:1}
+.wrap.fitted .walker{font-size:2.8rem}
+.flag{position:absolute;z-index:5;font-size:2rem;transform:translate(-20%,-100%);pointer-events:none;line-height:1}
+.pot{position:absolute;z-index:4;cursor:pointer;border-radius:30%}
+.pic{position:absolute;z-index:4;transform:translate(-50%,-50%);font-size:2.6rem;white-space:nowrap;letter-spacing:2px}
+.wrap.fitted .pic{font-size:3.2rem}
+@media (max-width:600px){.pic{font-size:2.1rem;letter-spacing:0}}
+.floor{background:repeating-linear-gradient(90deg,#e8a35c 0 40px,#dd954c 40px 80px)!important;box-shadow:inset 0 3px 0 #fff}
+.rs{position:absolute;z-index:3;width:6px;height:6px;border-radius:50%;background:#fff;transform:translate(-50%,0)}
+.rn{position:absolute;z-index:6;font-size:1.7rem;line-height:1;transform:translate(-50%,0);transition:left .6s ease-out;pointer-events:none}
+.rn.me{font-size:1.9rem}.rf{position:absolute;z-index:5;font-size:1.6rem;line-height:1;transform:translate(-50%,0);pointer-events:none}
+.ev{position:absolute;z-index:3;transform:translate(-50%,0);font:700 1.05rem Fredoka,sans-serif;color:#17402a;background:#fff;border-radius:14px;padding:3px 12px;box-shadow:0 2px 0 rgba(0,0,0,.1);white-space:nowrap}
+.hero{position:absolute;z-index:5;line-height:1;transform:translate(-50%,-100%);transition:left .9s ease-in-out,top .7s ease-in-out;pointer-events:none}
+.hero.bump{animation:hbump .5s}@keyframes hbump{30%{transform:translate(-30%,-100%) rotate(12deg)}60%{transform:translate(-60%,-100%) rotate(-8deg)}}
+.gate{position:absolute;z-index:4;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:14px}
+.gate span{font:700 1.45rem Fredoka,sans-serif;color:#17402a}.wrap.fitted .gate span{font-size:1.7rem}
+.tk{width:30px;height:46px}
+.seg{position:absolute;z-index:5;height:30px;border-radius:8px;background:#d8f1e1;box-shadow:inset 0 0 0 2px #9cd3b0;cursor:pointer}.seg:hover{background:#bfe8cc}
+.zoomtag{position:absolute;z-index:4;transform:translate(-50%,0);font:700 .95rem Fredoka,sans-serif;color:#1e8a4c}
+.arrow{position:absolute;z-index:6;font-size:2rem;transform:translate(-50%,-50%) rotate(-45deg);pointer-events:none;animation:afly .35s ease-out}@keyframes afly{from{top:110%;opacity:1}}
+.fish{position:absolute;z-index:5;display:flex;align-items:center;gap:4px;cursor:pointer;animation-name:swim;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
+@keyframes swim{to{transform:translateX(var(--sw))}}
+.fish i{font-style:normal;font-size:1.9rem;line-height:1}.fish span{background:#fff;border-radius:12px;padding:2px 9px;font:700 1.15rem Fredoka,sans-serif;color:#123322;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.fish.caught{animation:none;transform:translateY(-30px) scale(1.15)}.fish.caught span{background:#d9f7e2;box-shadow:0 0 0 3px #2f9e5b}
+.fish.flee span{background:#ffe0dc;box-shadow:0 0 0 3px #e8504a}
+.runner{position:absolute;z-index:5;transform:translate(-50%,0);text-align:center;cursor:pointer;transition:left .6s,top .6s;line-height:1}
+.runner i{display:block;font-style:normal;font-size:2.2rem}.runner span{display:inline-block;margin-top:3px;background:#fff;border-radius:10px;padding:2px 8px;font:700 1.05rem Fredoka,sans-serif;color:#123322;box-shadow:0 2px 0 rgba(0,0,0,.12);white-space:nowrap}
+.runner.on{cursor:default}.runner.bump span{background:#ffe0dc;box-shadow:0 0 0 3px #e8504a}
+@media (max-width:600px){.runner i{font-size:1.8rem}.runner span{font-size:.95rem;padding:2px 6px}}
+.hole{position:absolute;z-index:5;transform:translate(-50%,0);cursor:pointer;width:84px;height:44px;display:flex;align-items:flex-start;justify-content:center}
+.hole span{background:#fff;border-radius:10px;padding:2px 8px;font:700 1.15rem Fredoka,sans-serif;color:#123322;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.ball{position:absolute;z-index:6;font-size:2.2rem;line-height:1;transform:translate(-50%,0);transition:left 1.1s cubic-bezier(.5,0,.6,1),top 1.1s ease-in;pointer-events:none}
+.btns .bb:disabled{opacity:.45;cursor:default}
+</style>
+</head><body>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261231a"></script><script src="g1kit.js?v=20261203c"></script>
+<script>
+(function(){
+  "use strict";
+  // Decimal Sports Day (Grade 5, Unit 5 part 1: place value patterns, powers of ten, reading decimals to the thousandths,
+  // comparing, ordering and rounding decimals). A level is 6 events; 5 won opens the next. Each event is a race against
+  // the fox: every right move takes the child's runner a step on, every mistake takes the fox a step on, and the fox
+  // wins with 3. Events come easier first through a level, and the numbers grow round by round. No hints before an
+  // answer; after a mistake the helper says why.
+  //   shrink   the hero must be exactly the size on the door: press ×10 or ÷10, then walk through   (hands-on)
+  //   gates    run through the door with the bigger (or smaller) number, the middle one if equal     (thinking)
+  //   archery  shoot the arrow at 2.37 on a number line that zooms in                               (hands-on)
+  //   fishing  catch only the fish that fit the rule: between 2.3 and 2.4, equal to 0.4, …          (hands-on)
+  //   podium   put the runners on the podium: fastest time (or longest jump) first                  (hands-on)
+  //   roll     rounding: which hole will the ball roll into?                                        (thinking)
+  // Winning an event gives a medal: gold with no mistakes, silver with one, bronze with two.
+  var $=function(id){ return document.getElementById(id); };
+  var Q=null, W=0, H=0, G={}, plan=[], planL=0;
+  var K=G1Kit({
+    id:"decimal-sports", store:"decimalSports.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["🏅 Decimal Sports Day","🏅 小数运动会"], name:"Decimal Sports Day", nameZh:"小数运动会", sub:["Place value, comparing and rounding decimals","小数的位值、比较和近似数"], lang:true, read:"button",
+    score:["Events","项目"], goal:6, need:5, pause:2600,
+    colors:{bg:"#effaf2",line:"#d2efdc",accent:"#1e8a4c",stage:"linear-gradient(180deg,#dff4ff,#f4fbf6)"},
+    how:['<div>🦊 Every event is a race against the fox. A right move takes you a step on; a mistake takes the fox a step on. The fox wins with 3.</div><div>🔍 ×10 moves every digit one place left; ÷10 moves them one place right.</div><div>⚖️ 0.4 = 0.40, and 0.40 is more than 0.38: compare place by place from the left.</div><div>🏅 Win an event for a medal: gold with no mistakes!</div>',
+         '<div>🦊 每个项目都在和狐狸比赛：做对一步，你往前跑一步；出错一次，狐狸往前跑一步。狐狸跑 3 步就赢了。</div><div>🔍 ×10，每个数字都往左移一位；÷10，往右移一位。</div><div>⚖️ 0.4 = 0.40，0.40 比 0.38 大：从左边的数位开始一位一位比。</div><div>🏅 赢了项目得奖牌：一次没错拿金牌！</div>'],
+    welcome:["🏅 Welcome to Decimal Sports Day!","🏅 欢迎来到小数运动会！"], hello:["Ready, steady, go!","预备，跑！"],
+    round:round, resize:function(){ if(Q&&!Q.over&&!Q.anim) draw(); }
+  });
+  var S=K.S; if(!S.medals) S.medals={g:0,s:0,b:0};
+  function zh(){ return K.lang()==="zh"; }
+  function T(en,cn){ return zh()?cn:en; }
+  function pick(a){ return a[K.rnd(a.length)]; }
+  function rint(a,b){ return a+K.rnd(b-a+1); }
+  function bad(){ K.tone([200,150],.14,"sawtooth"); }
+  function yay(){ K.tone([660,880,1100],.07); }
+  function pop(){ K.tone([520,780],.05); }
+
+  // ---------- decimals: a value is an integer number of thousandths ----------
+  function fmt(m,e){ var s=String(m); if(e>=0){ for(var i=0;i<e;i++) s+="0"; return s; } var k=-e; while(s.length<=k) s="0"+s; return s.slice(0,s.length-k)+"."+s.slice(s.length-k); }
+  // v thousandths shown with p decimal places (v must fit p places)
+  function V(v,p){ return fmt(Math.round(v/Math.pow(10,3-p)),-p); }
+  function places(v){ return v%1000===0?0:v%100===0?1:v%10===0?2:3; }
+  function D(v){ return V(v,places(v)); }
+  var ZD="零一二三四五六七八九";
+  function zhInt(n){ if(n===0) return "零"; var u=["","十","百","千"], s="", st=String(n), zero=false;
+    for(var i=0;i<st.length;i++){ var d=+st.charAt(i), p=st.length-1-i; if(d===0){ zero=true; continue; } if(zero&&s) s+="零"; zero=false; s+=(d===1&&p===1&&i===0?"":ZD.charAt(d))+u[p]; } return s; }
+  function zhDec(st){ var p=st.split("."); return zhInt(+p[0])+(p[1]?"点"+p[1].split("").map(function(c){ return ZD.charAt(+c); }).join(""):""); }
+  var EN1=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"], EN10=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+  function enInt(n){ if(n<20) return EN1[n]; if(n<100) return EN10[Math.floor(n/10)]+(n%10?"-"+EN1[n%10]:""); if(n<1000) return EN1[Math.floor(n/100)]+" hundred"+(n%100?" "+enInt(n%100):""); return enInt(Math.floor(n/1000))+" thousand"+(n%1000?" "+enInt(n%1000):""); }
+  function enDec(st){ var p=st.split("."), i=+p[0]; if(!p[1]) return enInt(i); var f=+p[1], nm=["tenth","hundredth","thousandth"][p[1].length-1]+(f===1?"":"s"); return (i?enInt(i)+" and ":"")+enInt(f)+" "+nm; }
+  function words(st){ return zh()?zhDec(st):enDec(st); }
+  // a decimal compared with another, explained place by place
+  function cmpWhy(a,b,ta,tb){ var pa=Math.max(places(a),places(b)), sa=V(a,pa), sb=V(b,pa), big=a>b?sa:sb, small=a>b?sb:sa;
+    if(a===b){ var xa=ta||D(a), xb=tb||D(b); return [xa+" = "+xb+": the same number; a 0 at the end does not change it.",xa+" = "+xb+"：是同一个数，末尾的 0 不改变大小。"]; }
+    var i=0; while(i<big.length&&big.charAt(i)===small.charAt(i)) i++;
+    var nm=placeName(big,i);
+    return ["Write both with "+pa+" decimal place"+(pa>1?"s":"")+": "+sa+" and "+sb+". Compare from the left: the "+nm[0]+" place decides, "+big.charAt(i)+" > "+small.charAt(i)+", so "+big+" is bigger.","都写成 "+pa+" 位小数："+sa+" 和 "+sb+"。从左往右比："+nm[1]+"上 "+big.charAt(i)+" > "+small.charAt(i)+"，所以 "+big+" 更大。"]; }
+  function placeName(st,i){ var dot=st.indexOf("."); if(dot<0) dot=st.length; var p=dot-i; if(p>0) return [["ones","tens","hundreds","thousands"][p-1],["个位","十位","百位","千位"][p-1]]; return [["tenths","hundredths","thousandths"][-p-1],["十分位","百分位","千分位"][-p-1]]; }
+
+  function spoken(h,lang){ return String(h).replace(/×/g,lang==="zh"?" 乘 ":" times ").replace(/÷/g,lang==="zh"?" 除以 ":" divided by ").replace(/=/g,lang==="zh"?" 等于 ":" equals ").replace(/</g," "+(lang==="zh"?"小于":"is less than")+" ").replace(/>/g," "+(lang==="zh"?"大于":"is more than")+" ")
+      .replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim(); }
+  function strip(h){ return String(h).replace(/<[^>]*>/g," "); }
+  function task(pr){ var p=pr; if(Q&&Q.gold&&!Q.over) p=['<span class="goldtag">⭐ Golden event · double coins!</span>'+pr[0],'<span class="goldtag">⭐ 金色项目 · 金币翻倍！</span>'+pr[1]];
+    K.task(p,spoken(strip(pr[0]),"en"),spoken(strip(pr[1]),"zh")); }
+  function tell(pr){ K.say(pr); }
+
+  // ---------- drawing ----------
+  function svg(inner){ return '<svg class="sv" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'+inner+'</svg>'; }
+  function area(){ return {x:14,y:G.top+6,w:G.rx-28,h:H-G.top-66}; }
+  function tag(x,y,t,cls){ return '<div class="tag'+(cls?" "+cls:"")+'" style="left:'+x+'px;top:'+y+'px">'+t+'</div>'; }
+  function rect(x,y,w,h,fill,stroke,sw,rx){ return '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+Math.max(0,w).toFixed(1)+'" height="'+Math.max(0,h).toFixed(1)+'" rx="'+(rx||0)+'" fill="'+fill+'" stroke="'+(stroke||"none")+'" stroke-width="'+(sw||0)+'"/>'; }
+  function ln(x1,y1,x2,y2,col,w){ return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+col+'" stroke-width="'+(w||2)+'" stroke-linecap="round"/>'; }
+  function txt(x,y,t,size,fill){ return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="middle" fill="'+(fill||DK)+'" style="font-size:'+(size||18)+'px">'+t+'</text>'; }
+  var DK="#17402a", AC="#1e8a4c";
+  var KIDS=[["🐻","Bear","小熊"],["🐰","Bunny","小兔"],["🐼","Panda","熊猫"],["🐨","Koala","考拉"],["🐯","Tiger","老虎"],["🐸","Frog","青蛙"]];
+
+  // ---------- the medal cabinet ----------
+  function cabSvg(){ var m=S.medals, s='<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">';
+    s+='<rect x="8" y="8" width="104" height="80" rx="8" fill="#fff8e6" stroke="#8a5a1e" stroke-width="2"/>';
+    var rows=[["g","#f5c518","#b8860b"],["s","#d9dde3","#8a929c"],["b","#e0915a","#9a5a2b"]];
+    rows.forEach(function(r,i){ var y=28+i*24, n=Math.min(m[r[0]]||0,8); s+='<rect x="12" y="'+(y+10)+'" width="96" height="2.5" fill="#8a5a1e"/>';
+      for(var k=0;k<n;k++){ var x=20+k*11.5; s+='<path d="M'+(x-3)+' '+(y-10)+' L'+x+' '+(y-3)+' L'+(x+3)+' '+(y-10)+'" stroke="#c0392b" stroke-width="2" fill="none"/><circle cx="'+x+'" cy="'+(y+1)+'" r="5" fill="'+r[1]+'" stroke="'+r[2]+'" stroke-width="1.2"/>'; }
+      if(!(m[r[0]]||0)) s+='<circle cx="20" cy="'+(y+1)+'" r="5" fill="none" stroke="'+r[2]+'" stroke-width="1.2" opacity=".4"/>'; });
+    return s+'</svg>'; }
+  function medalN(){ var m=S.medals; return (m.g||0)+(m.s||0)+(m.b||0); }
+  function badgeSize(){ return W<700?118:K.fitted()?220:190; }
+  function drawBadge(grow){ var c=$("vilb"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="vilb"></div>'); c=$("vilb"); } geom(); var w=badgeSize(), h=Math.round(w*.82); c.style.width=w+'px'; c.style.height=h+'px';
+    if(W<700){ c.style.top='6px'; c.style.bottom=''; } else { c.style.top=''; c.style.bottom='44px'; }
+    c.innerHTML=cabSvg()+'<b>🏅 '+T("My medals","我的奖牌")+' · '+medalN()+'</b>'; if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
+
+  // ---------- the events of a level: different events, easier ones first ----------
+  var KINDS={1:["shrink","gates","archery","fishing","podium"],2:["shrink","gates","archery","fishing","podium","roll"],3:["shrink","gates","archery","fishing","podium","roll"],4:["shrink","gates","archery","fishing","podium","roll"],5:["shrink","gates","archery","fishing","podium","roll"]};
+  var HANDS={shrink:1,archery:1,fishing:1,podium:1};
+  var EASE={shrink:0,gates:1,archery:2,fishing:3,podium:4,roll:5};
+  var NAME={shrink:["🔍 Shrink door","🔍 变身门"],gates:["🏃 Gate run","🏃 跑酷选门"],archery:["🏹 Archery","🏹 射箭"],fishing:["🎣 Fishing","🎣 钓鱼"],podium:["🏆 Podium","🏆 颁奖台"],roll:["⚾ Ball roll","⚾ 滚球入洞"]};
+  function tierOf(n){ return n<=2?0:n<=4?1:2; }
+  function makePlan(L){ var ks=KINDS[Math.min(5,L)].slice(), a=K.shuffle(ks).slice(0,6).sort(function(x,y){ return EASE[x]-EASE[y]; });
+    if(a.length<6){ var h=K.shuffle(ks.filter(function(k){ return HANDS[k]; })), e=h[0], at=-1;
+      for(var t=0;t<h.length&&at<0;t++){ e=h[t]; for(var i=3;i<=a.length;i++) if(a[i-1]!==e&&a[i]!==e){ at=i; break; } }
+      a.splice(at<0?a.length:at,0,e); }
+    if(!HANDS[a[3]]){ for(var j=4;j<6;j++) if(HANDS[a[j]]){ var s=a[3]; a[3]=a[j]; a[j]=s; break; } }
+    return a; }
+  function round(){
+    var L=K.L, n=K.D.n||1; if(planL!==L||n===1||!plan.length){ plan=makePlan(L); planL=L; }
+    var k=window.__dsOnly||plan[(n-1)%6], gold=n===4&&!(K.D.tut&&n===1);
+    Q={k:k,L:L,n:n,gold:gold,tier:window.__dsTier!=null?window.__dsTier:tierOf(n),got:0,need:4,wrong:0,tries:0,used:[],over:false};
+    drawBadge(false);
+    ({shrink:newShrink,gates:newGates,archery:newArchery,fishing:newFishing,podium:newPodium,roll:newRoll})[k]();
+  }
+  function miss(){ Q.tries++; Q.wrong++; K.save(); }
+  function busyQ(){ return !Q||Q.anim||Q.over||K.busy; }
+  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.top=Math.max(76,H*.13); var bw=badgeSize();
+    if(W<700) G.top=Math.max(G.top,6+Math.round(bw*.82)+10); G.rx=W<700?W:W-bw-20; }
+  // the race along the bottom: the child (one step for each right move) and the fox (one step for each mistake)
+  function raceBar(){ var x1=30, x2=G.rx-44, y=H-30, kx=x1+(x2-x1)*Math.min(1,Q.got/Q.need), fx=x1+(x2-x1)*Math.min(1,Q.wrong/3), h='';
+    for(var i=1;i<Q.need;i++) h+='<i class="rs" style="left:'+(x1+(x2-x1)*i/Q.need)+'px;top:'+(y+8)+'px"></i>';
+    return h+'<div class="rf" style="left:'+(x2+18)+'px;top:'+(y-30)+'px">🏁</div><div class="rn" style="left:'+fx+'px;top:'+(y-20)+'px">🦊</div><div class="rn me" style="left:'+kx+'px;top:'+(y-30)+'px">🧒</div>'; }
+  function draw(){ geom(); var h=''; if(Q.gold) h+='<div class="bg goldf"></div>'; h+='<div class="floor" style="top:'+(H-30)+'px"></div>'+raceBar()+'<div class="ev" style="left:'+(W<700?(W-badgeSize()-16)/2:G.rx/2)+'px;top:'+(G.top-34)+'px">'+T(NAME[Q.k][0],NAME[Q.k][1])+'</div>'+(Q.scene?Q.scene():''); $("scene").innerHTML=h; }
+  function fresh(key){ if(Q.used.indexOf(key)>=0) return false; Q.used.push(key); return true; }
+  function lost(pr){ Q.over=true; K.hideAll(); Q.act=null; draw(); tell(pr); task(['<span class="eqbig">🦊 '+"The fox wins this time!"+'</span>','<span class="eqbig">🦊 这次狐狸赢了！</span>']); K.done(false); }
+  // a mistake: the fox runs a step; three and the fox wins
+  function fail(why){ miss(); bad(); tell(why); draw(); if(Q.wrong>=3) K.later(function(){ lost(why); },900); }
+  // a right move: the child runs a step; at the finish the event is won
+  function step(next,pr,wait){ yay(); Q.got++; Q.anim=true; Q.act=null; K.hideAll(); draw(); if(pr) tell(pr);
+    K.later(function(){ Q.anim=false; if(Q.got>=Q.need) return win(); next(); },wait||1500); }
+
+  // ---------- shrink: be exactly the size on the door ----------
+  function newShrink(){ Q.need=Q.tier===0?3:4; shrinkNext(); }
+  function shrinkNext(){
+    var L=Q.L, d, m, e0, k, key, t=0;
+    do{ d=L<=1?2:rint(2,3); m=rint(Math.pow(10,d-1),Math.pow(10,d)-1); if(m%10===0) m+=rint(1,9);
+      var maxk=L<=1?1:L<=2?2:3; k=rint(1,maxk)*(K.rnd(2)?1:-1); if(Q.tier===0&&L>1) k=k>0?Math.min(k,2):Math.max(k,-2);
+      e0=-rint(1,Math.min(3,d)); if(L<=1) e0=-rint(1,2);
+      var e1=e0+k; key=m+":"+e0+":"+k; }while(((d+e1>4)||e1<-3||(d+e0>4)||!fresh(key))&&t++<80);
+    var sh={m:m,d:d,e0:e0,e:e0,tg:e0+k,k:k,pass:false,bump:false}; Q.sh=sh;
+    Q.scene=function(){ var bx=area(), h='', s='', cx=bx.x+bx.w*.3, dx=bx.x+bx.w*.78, gy=bx.y+bx.h*.52, dh=Math.min(150,bx.h*.4), dw=dh*.55;
+      // the door with its size, and the hero with theirs
+      s+=rect(dx-dw/2-8,gy-dh-8,dw+16,dh+8,"#8a5a1e",0,0,8)+rect(dx-dw/2,gy-dh,dw,dh,sh.pass?"#2b2b2b":"#c98a4b","#5a3612",3,6)+'<circle cx="'+(dx+dw*.28)+'" cy="'+(gy-dh/2)+'" r="4" fill="#f5c518"/>';
+      h+=tag(dx,gy-dh-50,fmt(sh.m,sh.tg),"big");
+      var hx=sh.pass?dx:cx; h+='<div class="hero'+(sh.bump?" bump":"")+'" style="left:'+hx+'px;top:'+gy+'px;font-size:'+Math.min(64,dh*.45)+'px">🧒</div>'+tag(hx,gy-dh*.55-44,fmt(sh.m,sh.e),"");
+      // the place-value chart: the digits of the hero's number
+      var cols=["1000","100","10","1",".","1/10","1/100","1/1000"], cw=Math.min(52,(bx.w-10)/8), x0=bx.x+bx.w/2-cw*4, y0=gy+24, ch=Math.min(46,bx.y+bx.h-y0-6);
+      for(var i=0;i<8;i++){ var lab=zh()?["千","百","十","个","·","十分","百分","千分"][i]:["Th","H","T","O","·","t","h","th"][i];
+        if(i!==4) s+=rect(x0+i*cw+1,y0,cw-2,ch,"#ffffff","#9cc9ad",1.5,6); s+=txt(x0+(i+.5)*cw,y0+ch*.32,lab,Math.min(13,cw*.3),"#5b7f69"); }
+      var st=String(sh.m); for(var j=0;j<st.length;j++){ var p=(st.length-1-j)+sh.e, ci=p>=0?3-p:4-p; if(ci>=0&&ci<8) s+=txt(x0+(ci+.5)*cw,y0+ch*.85,st.charAt(j),Math.min(24,ch*.5),AC); }
+      s+='<circle cx="'+(x0+4.5*cw)+'" cy="'+(y0+ch*.75)+'" r="4" fill="'+DK+'"/>';
+      return svg(s)+h; };
+    K.btns('<button type="button" class="bb" data-b="x10">× 10</button><button type="button" class="bb" data-b="d10">÷ 10</button><button type="button" class="bb go" data-b="walk">🚪 '+T("Walk in","走进门")+'</button>',3);
+    Q.act={t:"shrink",k:sh.tg-sh.e}; Q.anim=false; draw();
+    task(['Make the hero exactly <b>'+fmt(m,e0+k)+'</b> to fit the door, then walk in.','把小人变成正好 <b>'+fmt(m,e0+k)+'</b>，才能钻进门，然后走进去。']);
+    tell(Q.got?["Next door!","下一扇门！"]:["× 10 makes you bigger, ÷ 10 smaller.","× 10 变大，÷ 10 变小。"]);
+  }
+  function shrinkPress(up){ var sh=Q.sh; if(!sh||busyQ()||Q.k!=="shrink"||sh.pass) return; var ne=sh.e+(up?1:-1); if(sh.d+ne>4||ne<-4){ K.tone([180],.08); return; } sh.e=ne; sh.bump=false; if(Q.act) Q.act.k=sh.tg-sh.e; K.tone(up?[500,700]:[700,500],.05); draw(); }
+  function shrinkWalk(){ var sh=Q.sh; if(!sh||busyQ()||Q.k!=="shrink"||sh.pass) return; var k=sh.k, a=fmt(sh.m,sh.e0), b=fmt(sh.m,sh.tg), pw=Math.abs(k), sup=["","","²","³"][pw];
+    if(sh.e!==sh.tg){ sh.bump=true; var now=fmt(sh.m,sh.e), r=sh.tg-sh.e, rp=Math.abs(r), op=r>0?"×":"÷";
+      return fail([(r<0?"Too big! ":"Too small! ")+"You are "+now+", the door is "+b+". "+b+" = "+now+" "+op+" "+Math.pow(10,rp)+": press "+op+" 10 "+(rp===1?"once":rp+" times")+" more.",(r<0?"太大了！":"太小了！")+"你是 "+now+"，门是 "+b+"。"+b+" = "+now+" "+op+" "+Math.pow(10,rp)+"：还要按 "+rp+" 次 "+op+" 10。"]); }
+    sh.pass=true; step(shrinkNext,[(k>0?a+" × 10"+(pw>1?sup:"")+" = "+b:a+" ÷ 10"+(pw>1?sup:"")+" = "+b)+(k>0?". Every digit moved "+pw+" place"+(pw>1?"s":"")+" left.":". Every digit moved "+pw+" place"+(pw>1?"s":"")+" right."),(k>0?a+" × 10"+(pw>1?sup:"")+" = "+b+"。每个数字都往左移了 "+pw+" 位。":a+" ÷ 10"+(pw>1?sup:"")+" = "+b+"。每个数字都往右移了 "+pw+" 位。")],2000); }
+
+  // ---------- gates: run through the door with the bigger (or smaller) number ----------
+  // two decimals to compare; each kind is a common trap
+  function pairFor(L){ var a, b, kind=pick(L<=1?["tenth","whole","tenth"]:L<=2?["tenth","zero","whole","place"]:["tenth","zero","whole","place","thou"]), w=rint(0,L<=2?3:9)*1000;
+    if(kind==="tenth"){ var x=rint(2,9); a=w+x*100; b=K.rnd(2)?w+(x-1)*100+rint(1,9)*10:w+x*100+rint(1,9)*10; }      // 0.4 and 0.38, or 0.4 and 0.43
+    else if(kind==="zero"){ a=w+rint(1,9)*100; b=a; }                                                                   // 2.3 and 2.30
+    else if(kind==="whole"){ a=w+1000+rint(1,9)*10; b=w+rint(5,9)*100+rint(1,9)*10; }                                   // 1.05 and 0.95
+    else if(kind==="place"){ var y=rint(1,9); a=w+y*10; b=w+rint(1,y)*100; }                                             // 0.09 and 0.1
+    else { var z=w+rint(1,9)*100; a=z+rint(1,9); b=z+rint(1,9)*10; }                                                   // 3.405 and 3.45
+    return K.rnd(2)?[a,b,kind]:[b,a,kind]; }
+  function newGates(){ Q.need=Q.tier===0?5:6; gatesNext(); }
+  function gatesNext(){
+    var L=Q.L, pr, key, t=0, small=L>=3&&K.rnd(3)===0;
+    do{ pr=pairFor(L); key=pr[0]+":"+pr[1]; }while(!fresh(key)&&t++<60);
+    var a=pr[0], b=pr[1], pa=places(a), pb=places(b);
+    // the equal pair shows both ways of writing it
+    var sa=pr[2]==="zero"?V(a,1):D(a), sb=pr[2]==="zero"?V(b,2):D(b);
+    if(pr[2]==="zero"&&K.rnd(2)){ var tmp=sa; sa=sb; sb=tmp; }
+    var ans=a===b?1:(small?(a<b?0:2):(a>b?0:2)), gt={a:a,b:b,sa:sa,sb:sb,small:small,ans:ans,go:-1,ok:false}; Q.gt=gt;
+    Q.scene=function(){ var bx=area(), h='', s='', gw=Math.min(130,bx.w/3.4), gh=Math.min(130,bx.h*.42), gy=bx.y+16, lab=[sa,"=",sb];
+      for(var i=0;i<3;i++){ var x=bx.x+bx.w*(i+.5)/3; s+=rect(x-gw/2,gy,gw,gh,i===1?"#e7f1ff":"#fff7e0",i===gt.go?(gt.ok?"#2f9e5b":"#e8504a"):DK,i===gt.go?5:3,14);
+        h+='<div class="gate" data-g="'+i+'" style="left:'+(x-gw/2)+'px;top:'+gy+'px;width:'+gw+'px;height:'+gh+'px"><span>'+lab[i]+'</span></div>'; }
+      h+=tag(bx.x+bx.w/2,gy+gh+12,small?T("⬇ The SMALLER number wins","⬇ 小的数能过"):T("⬆ The BIGGER number wins","⬆ 大的数能过"),small?"no":"ok");
+      var rx=gt.go<0?bx.x+bx.w/2:bx.x+bx.w*(gt.go+.5)/3, ry=gt.go<0?bx.y+bx.h-20:gy+gh+(gt.ok?-gh*.4:40);
+      h+='<div class="hero'+(gt.go>=0&&!gt.ok?" bump":"")+'" style="left:'+rx+'px;top:'+ry+'px;font-size:'+Math.min(56,bx.h*.16)+'px">🏃</div>';
+      return svg(s)+h; };
+    K.hideAll(); Q.act={t:"gate",ans:ans}; Q.anim=false; draw();
+    task([small?'Run through the door with the <b>smaller</b> number. Equal? Take the middle door.':'Run through the door with the <b>bigger</b> number. Equal? Take the middle door.',small?'跑进数<b>更小</b>的门；一样大就走中间的门。':'跑进数<b>更大</b>的门；一样大就走中间的门。']);
+    if(!Q.got) tell(["Tap a door to run!","点一扇门，冲过去！"]);
+  }
+  function gateTap(i){ var gt=Q.gt; if(!gt||busyQ()||Q.k!=="gates"||gt.ok) return; gt.go=i;
+    if(i===gt.ans){ gt.ok=true; return step(gatesNext,cmpWhy(gt.a,gt.b,gt.sa,gt.sb),1700); }
+    var w=cmpWhy(gt.a,gt.b,gt.sa,gt.sb); if(gt.a!==gt.b&&i===1) w=[D(gt.a)+" and "+D(gt.b)+" are not equal. "+w[0],D(gt.a)+" 和 "+D(gt.b)+" 不相等。"+w[1]];
+    fail(w); K.later(function(){ if(Q&&Q.gt===gt&&!Q.over){ gt.go=-1; draw(); } },1200); }
+
+  // ---------- archery: hit the target on a number line that zooms in ----------
+  function newArchery(){ Q.need=3; archNext(); }
+  function archNext(){
+    var L=Q.L, p=L<=1?1:L<=3?2:(Q.tier>=1&&K.rnd(2)?3:2), a=rint(0,L<=2?9:19), v, key, t=0;
+    do{ v=a*1000+rint(1,9)*100+(p>=2?rint(1,9)*10:0)+(p>=3?rint(1,9):0); key=String(v); }while(!fresh(key)&&t++<60);
+    var wd=L>=3&&K.rnd(2)===1, ar={v:v,p:p,lo:a*1000,unit:100,shot:-1,hit:false,wd:wd}; Q.ar=ar;
+    Q.scene=function(){ var bx=area(), s='', h='', x0=bx.x+30, x1=bx.x+bx.w-30, y=bx.y+bx.h*.62, st=(x1-x0)/10, top=bx.y+8;
+      // the target, in numbers or in words
+      h+=ar.wd?'<div class="tag big wd" style="left:'+(bx.x+bx.w/2)+'px;top:'+top+'px;max-width:'+(bx.w-16)+'px">🎯 '+words(D(v))+'</div>':tag(bx.x+bx.w/2,top,'🎯 '+D(v),"big");
+      s+=ln(x0,y,x1,y,DK,5);
+      for(var i=0;i<=10;i++){ var x=x0+i*st, big=i===0||i===10||i===5; s+=ln(x,y-(big?18:11),x,y+(big?18:11),DK,big?4:2.5);
+        h+='<div class="tk" data-t="'+i+'" style="left:'+x+'px;top:'+y+'px"></div>'; }
+      // the segments between ticks zoom in, while finer steps are still to come
+      if(ar.unit>Math.pow(10,3-p)) for(var j=0;j<10;j++) h+='<div class="seg" data-z="'+j+'" style="left:'+(x0+j*st+3)+'px;top:'+(y+22)+'px;width:'+(st-6)+'px"></div>';
+      var dy=y+30+(ar.unit>Math.pow(10,3-p)?22:0); h+=tag(x0,dy,V(ar.lo,lp(ar.unit)))+tag(x1,dy,V(ar.lo+ar.unit*10,lp(ar.unit)));
+      if(ar.unit<100) h+='<div class="zoomtag" style="left:'+(bx.x+bx.w/2)+'px;top:'+(y-70)+'px">🔍 '+T("zoomed in","放大了")+'</div>';
+      if(ar.shot>=0){ var sx=x0+ar.shot*st; h+='<div class="arrow" style="left:'+sx+'px;top:'+(y-38)+'px">🏹</div>'+tag(sx,y-80,V(ar.lo+ar.shot*ar.unit,lp(ar.unit)+1),ar.hit?"ok":"no"); }
+      return svg(s)+h; };
+    archButtons(); task(ar.wd?['Shoot the arrow at <b>'+words(D(v))+'</b>.','把箭射到<b>'+words(D(v))+'</b>。']:['Shoot the arrow at <b>'+D(v)+'</b>.','把箭射到 <b>'+D(v)+'</b>。']);
+    tell(Q.got?["Next target!","下一个靶子！"]:p>1?["Tap a gap to zoom in; tap a mark to shoot.","点两条刻度之间放大，点刻度射箭。"]:["Tap a mark to shoot.","点刻度射箭。"]);
+  }
+  function lp(u){ return u===100?0:u===10?1:2; }
+  function archButtons(){ var ar=Q.ar; if(ar.unit<100) K.btns('<button type="button" class="bb" data-b="zout">🔍 '+T("Zoom out","缩小")+'</button>',1); else K.hideAll();
+    var lo=ar.lo, u=ar.unit; // where the child is and what is left to do
+    var tick=(ar.v-lo)/u, onLine=ar.v>=lo&&ar.v<=lo+10*u;
+    if(onLine&&ar.v%u===0) Q.act={t:"arch",tick:tick,zoom:-1}; else if(onLine) Q.act={t:"arch",zoom:Math.floor((ar.v-lo)/u)}; else Q.act={t:"arch",out:1};
+    Q.anim=false; draw(); }
+  function archZoom(j){ var ar=Q.ar; if(!ar||busyQ()||Q.k!=="archery"||ar.hit||ar.unit<=Math.pow(10,3-ar.p)) return; ar.lo=ar.lo+j*ar.unit; ar.unit/=10; ar.shot=-1; K.tone([500,800],.05); archButtons(); }
+  function archOut(){ var ar=Q.ar; if(!ar||busyQ()||Q.k!=="archery"||ar.unit>=100) return; ar.unit*=10; ar.lo=Math.floor(ar.lo/(ar.unit*10))*ar.unit*10; ar.shot=-1; K.tone([800,500],.05); archButtons(); }
+  function archShoot(i){ var ar=Q.ar; if(!ar||busyQ()||Q.k!=="archery"||ar.hit) return; var got=ar.lo+i*ar.unit; ar.shot=i; K.tone([900,300],.08);
+    if(got===ar.v){ ar.hit=true; return step(archNext,["Bullseye! "+D(ar.v)+".","正中靶心！"+D(ar.v)+"。"],1500); }
+    var p=ar.p, low=Math.floor(ar.v/100)*100, w;
+    if(p===1) w=[D(ar.v)+" is "+(ar.v%1000/100)+" small step"+(ar.v%1000===100?"":"s")+" after "+V(Math.floor(ar.v/1000)*1000,0)+"; each step is 0.1. You hit "+D(got)+".",D(ar.v)+" 是从 "+V(Math.floor(ar.v/1000)*1000,0)+" 往后数 "+(ar.v%1000/100)+" 小格，每格 0.1。你射中的是 "+D(got)+"。"];
+    else if(p===2) w=[D(ar.v)+" is between "+V(low,1)+" and "+V(low+100,1)+": zoom into that gap, then count "+(ar.v%100/10)+" step"+(ar.v%100===10?"":"s")+" of 0.01. You hit "+D(got)+".",D(ar.v)+" 在 "+V(low,1)+" 和 "+V(low+100,1)+" 之间：先放大这一段，再数 "+(ar.v%100/10)+" 个 0.01。你射中的是 "+D(got)+"。"];
+    else { var l2=Math.floor(ar.v/10)*10; w=[D(ar.v)+" is between "+V(l2,2)+" and "+V(l2+10,2)+": zoom in twice, then count "+(ar.v%10)+" step"+(ar.v%10===1?"":"s")+" of 0.001. You hit "+D(got)+".",D(ar.v)+" 在 "+V(l2,2)+" 和 "+V(l2+10,2)+" 之间：放大两次，再数 "+(ar.v%10)+" 个 0.001。你射中的是 "+D(got)+"。"]; }
+    draw(); fail(w); }
+
+  // ---------- fishing: catch only the fish that fit the rule ----------
+  function newFishing(){ Q.need=4; fishNext(); }
+  function fishRule(L){ var kinds=L<=1?["between","more"]:L<=2?["between","equal","more"]:["between","equal","words","more"], k=pick(kinds), r={k:k}, w=rint(0,L<=2?3:9)*1000;
+    if(k==="between"){ if(L<=1){ r.lo=rint(1,5)*100; r.hi=r.lo+300; r.p=1; } else if(L>=4&&K.rnd(2)){ r.lo=w+rint(1,8)*100+rint(1,8)*10; r.hi=r.lo+10; r.p=3; } else { r.lo=w+rint(1,8)*100; r.hi=r.lo+100; r.p=2; } }
+    else if(k==="more"){ r.p=L<=1?1:2; r.lo=L<=1?rint(3,6)*100:w+rint(2,8)*100; }
+    else if(k==="equal") r.v=w+rint(1,9)*100+(L>=4&&K.rnd(2)?rint(1,9)*10:0);
+    else r.v=rint(0,3)*1000+rint(1,9)*100+rint(0,9)*10+rint(1,9);
+    return r; }
+  function fits(r,f){ if(r.k==="between") return f.v>r.lo&&f.v<r.hi; if(r.k==="more") return f.v>r.lo; return f.v===r.v; }
+  function fishNext(){
+    var L=Q.L, r, key, t=0;
+    do{ r=fishRule(L); key=JSON.stringify(r); }while(!fresh(key)&&t++<40);
+    var fish=[], add=function(v,st){ st=st||D(v); if(v<=0||fish.some(function(f){ return f.t===st; })) return; fish.push({v:v,t:st}); };
+    if(r.k==="between"){ var u=r.p===1?100:r.p===2?10:1, ins=K.shuffle([1,2,3,4,5,6,7,8,9].slice(0,r.p===1?2:9));
+      add(r.lo+u*ins[0]); if(r.p>1) add(r.lo+u*ins[1]); add(r.lo-u*rint(1,5)); add(r.hi+u*rint(1,5)); add(r.lo); add(r.hi+u*10*rint(1,3)); }
+    else if(r.k==="more"){ var u2=r.p===1?100:10, fn=u2/10, lo=r.lo; add(lo+u2*rint(1,3)); add(lo+u2*rint(1,2)+fn*rint(1,9)); add(lo-u2+fn*rint(1,9)); add(lo-u2*rint(2,3)); add(lo,V(lo,places(lo)+1)); }
+    else if(r.k==="equal"){ var v=r.v, pv=places(v); add(v,V(v,pv+1)); add(v*10>99999?v+1000:v*10,V(v*10>99999?v+1000:v*10,pv)); if(v%10===0) add(v/10); add(v+Math.pow(10,2-pv)); }
+    else { var x=r.v; add(x); if(x<1000) add(x*10); var sw=x-x%100+(x%10)*10+Math.floor(x%100/10); if(sw!==x) add(sw); add(x+1000); }
+    if(!fish.some(function(f){ return fits(r,f); })){ var good=r.k==="between"?r.lo+(r.hi-r.lo)/2:r.k==="more"?r.lo+100:r.v; fish[0]={v:good,t:D(good)}; }
+    fish=K.shuffle(fish.slice(0,6)); var fs={r:r,fish:fish,caught:-1,flee:-1}; Q.fs=fs;
+    Q.scene=function(){ var bx=area(), h='', s='', py=bx.y+bx.h*.22, ph=bx.y+bx.h-py;
+      s+=rect(bx.x,py,bx.w,ph,"#bfe6ff",0,0,16)+rect(bx.x,py,bx.w,10,"#8fd0ff",0,0,6);
+      h+='<div class="pic" style="left:'+(bx.x+34)+'px;top:'+(py-24)+'px;font-size:2.2rem">🎣</div>';
+      var rows=fish.length, rh=(ph-20)/rows, span=Math.max(30,bx.w-190);
+      fish.forEach(function(f,i){ var y=py+12+i*rh+rh/2-17, dur=7+((i*37)%5), del=-((i*53)%7);
+        h+='<div class="fish'+(i===fs.caught?" caught":"")+(i===fs.flee?" flee":"")+'" data-f="'+i+'" style="left:'+(bx.x+26)+'px;top:'+y+'px;--sw:'+span+'px;animation-duration:'+dur+'s;animation-delay:'+del+'s"><i>🐟</i><span>'+f.t+'</span></div>'; });
+      return svg(s)+h; };
+    K.hideAll(); Q.act={t:"fish",ans:fish.map(function(f,i){ return fits(r,f)?i:-1; }).filter(function(i){ return i>=0; })}; Q.anim=false; draw();
+    task(['Catch a fish: <b>'+ruleText(r)+'</b>','钓一条鱼：<b>'+ruleText(r)+'</b>']);
+    if(!Q.got) tell(["Tap a fish to catch it. A wrong fish lets the fox run!","点鱼就能钓上来。钓错了，狐狸就往前跑！"]);
+  }
+  function ruleText(r){ if(r.k==="between") return T("between "+D(r.lo)+" and "+D(r.hi),"在 "+D(r.lo)+" 和 "+D(r.hi)+" 之间");
+    if(r.k==="more") return T("more than "+D(r.lo),"比 "+D(r.lo)+" 大"); if(r.k==="equal") return T("equal to "+D(r.v),"等于 "+D(r.v)); return words(D(r.v)); }
+  function fishTap(i){ var fs=Q.fs; if(!fs||busyQ()||Q.k!=="fishing") return; var f=fs.fish[i], r=fs.r; if(!f) return;
+    if(fits(r,f)){ fs.caught=i; var why=r.k==="between"?[D(r.lo)+" < "+f.t+" < "+D(r.hi)+".",D(r.lo)+" < "+f.t+" < "+D(r.hi)+"。"]:r.k==="more"?[f.t+" > "+D(r.lo)+".",f.t+" > "+D(r.lo)+"。"]:r.k==="equal"?[f.t+" = "+D(r.v)+": a 0 at the end does not change the number.",f.t+" = "+D(r.v)+"：末尾添 0，大小不变。"]:[words(f.t)+" = "+f.t+".",words(f.t)+" 就是 "+f.t+"。"];
+      return step(fishNext,why,1600); }
+    fs.flee=i; var w;
+    if(r.k==="words") w=[f.t+" is read "+enDec(f.t)+". We want "+enDec(D(r.v))+" = "+D(r.v)+".",f.t+" 读作"+zhDec(f.t)+"。要钓的是"+zhDec(D(r.v))+"，也就是 "+D(r.v)+"。"];
+    else if(r.k==="equal") w=cmpWhy(f.v,r.v);
+    else if(r.k==="more") w=f.v===r.lo?[f.t+" = "+D(r.lo)+": the same number, not more.",f.t+" = "+D(r.lo)+"：一样大，不是更大。"]:cmpWhy(f.v,r.lo);
+    else { var o=f.v<=r.lo?r.lo:r.hi, c=cmpWhy(f.v,o); w=f.v===r.lo||f.v===r.hi?[f.t+" is on the edge, not between.",f.t+" 正好在边上，不算在中间。"]:[f.t+" is not between "+D(r.lo)+" and "+D(r.hi)+". "+c[0],f.t+" 不在 "+D(r.lo)+" 和 "+D(r.hi)+" 之间。"+c[1]]; }
+    fail(w); K.later(function(){ if(Q&&Q.fs===fs&&!Q.over){ fs.flee=-1; draw(); } },1400); }
+
+  // ---------- podium: fastest time (or longest jump) first ----------
+  function newPodium(){ Q.need=Q.tier===0?2:3; podNext(); }
+  function podNext(){
+    var L=Q.L, n=L<=2?3:4, jump=L>=3&&K.rnd(2)===1, base, vals, key, t=0;
+    do{ base=jump?rint(2,5)*1000:rint(10,14)*1000; vals=[]; var t1=rint(2,8);
+      var opts=L<=1?[base+rint(1,9)*100,base+rint(1,9)*100,base+rint(1,9)*100,base+1000+rint(1,9)*100]
+        :[base+t1*100,base+t1*100+rint(1,9)*10,base+(t1-1)*100+rint(1,9)*10,base+(t1+1)*100,L>=4?base+t1*100+rint(1,9):base+rint(1,9)*10];
+      opts=K.shuffle(opts); opts.forEach(function(v){ if(vals.length<n&&vals.indexOf(v)<0) vals.push(v); });
+      key=vals.join(","); }while((vals.length<n||!fresh(key))&&t++<60);
+    var who=K.shuffle(KIDS.slice()).slice(0,n), order=vals.map(function(v,i){ return i; }).sort(function(a,b){ return jump?vals[b]-vals[a]:vals[a]-vals[b]; });
+    var pd={vals:vals,who:who,order:order,placed:[],jump:jump,bad:-1}; Q.pd=pd;
+    Q.scene=function(){ var bx=area(), h='', s='', wide=bx.w>520, lw=bx.w/n, ry=bx.y+(wide?24:12), ph=[70,50,36], px=[bx.x+bx.w/2,bx.x+bx.w/2-Math.min(110,bx.w*.28),bx.x+bx.w/2+Math.min(110,bx.w*.28)], pw=Math.min(96,bx.w*.26), base=bx.y+bx.h-6;
+      for(var k=0;k<3;k++){ s+=rect(px[k]-pw/2,base-ph[k],pw,ph[k],["#f5c518","#d9dde3","#e0915a"][k],DK,2,6)+txt(px[k],base-ph[k]/2+8,String(k+1),24,DK); }
+      vals.forEach(function(v,i){ var at=pd.placed.indexOf(i); var x, y;
+        if(at>=0&&at<3){ x=px[at]; y=base-ph[at]-52; } else { x=bx.x+lw*(i+.5); y=ry; }
+        h+='<div class="runner'+(at>=0?" on":"")+(pd.bad===i?" bump":"")+'" data-r="'+i+'" style="left:'+x+'px;top:'+y+'px"><i>'+who[i][0]+'</i><span>'+D(v)+(jump?T(" m"," 米"):T(" s"," 秒"))+'</span></div>'; });
+      return svg(s)+h; };
+    K.hideAll(); Q.act={t:"order",seq:order.slice()}; Q.anim=false; draw();
+    task(jump?['Long jump! Put the <b>longest</b> jump on gold, then silver, then bronze.','跳远！跳得<b>最远</b>的站金牌，然后银牌、铜牌。']:['100 m race! The <b>fastest</b> (least time) gets gold, then silver, then bronze.','百米赛跑！用时<b>最少</b>的最快，站金牌，然后银牌、铜牌。']);
+    if(!Q.got) tell(["Tap the runners in order: gold first.","按顺序点选手：先点金牌。"]);
+  }
+  function podTap(i){ var pd=Q.pd; if(!pd||busyQ()||Q.k!=="podium"||pd.placed.indexOf(i)>=0) return; var want=pd.order[pd.placed.length];
+    if(i!==want){ pd.bad=i; var a=pd.vals[i], b=pd.vals[want], c=cmpWhy(a,b), med=[["gold","金牌"],["silver","银牌"],["bronze","铜牌"]][pd.placed.length];
+      fail([(pd.jump?"For a jump, longer is better. ":"For a race, less time is faster. ")+c[0]+" So "+D(b)+" gets "+med[0]+".",(pd.jump?"跳远是越远越好。":"赛跑是用时越少越快。")+c[1]+"所以 "+D(b)+" 拿"+med[1]+"。"]);
+      return K.later(function(){ if(Q&&Q.pd===pd&&!Q.over){ pd.bad=-1; draw(); } },1200); }
+    pd.placed.push(i); pd.bad=-1; K.tone([520+pd.placed.length*120],.06); if(Q.act) Q.act.seq=pd.order.slice(pd.placed.length); draw();
+    if(pd.placed.length>=3){ var o=pd.order; step(podNext,[pd.jump?D(pd.vals[o[0]])+" > "+D(pd.vals[o[1]])+" > "+D(pd.vals[o[2]])+".":D(pd.vals[o[0]])+" < "+D(pd.vals[o[1]])+" < "+D(pd.vals[o[2]])+".",pd.jump?D(pd.vals[o[0]])+" > "+D(pd.vals[o[1]])+" > "+D(pd.vals[o[2]])+"。":D(pd.vals[o[0]])+" < "+D(pd.vals[o[1]])+" < "+D(pd.vals[o[2]])+"。"],2000); } }
+
+  // ---------- roll: rounding; which hole will the ball roll into? ----------
+  function newRoll(){ Q.need=Q.tier===0?4:5; rollNext(); }
+  function rollNext(){
+    var L=Q.L, to=L<=2?0:L<=3?1:pick([1,2,0]), v, key, t=0;
+    do{ var u=Math.pow(10,3-to), fine=to===0?pick([100,10]):to===1?pick([10,1]):1; v=rint(0,L<=2?9:19)*1000+rint(1,9)*100+rint(0,9)*10+rint(0,9); v=Math.floor(v/fine)*fine; if(K.rnd(5)===0) v=Math.floor(v/u)*u+u/2; key=v+":"+to; }
+    while((v%u===0||!fresh(key))&&t++<60);
+    var u2=Math.pow(10,3-to), lo=Math.floor(v/u2)*u2, hi=lo+u2, ans=v-lo>=u2/2?hi:lo, decoy=K.rnd(2)?lo-u2:hi+u2; if(decoy<0) decoy=hi+u2;
+    var holes=[lo,hi,decoy].sort(function(a,b){ return a-b; }), rl={v:v,to:to,holes:holes,ans:holes.indexOf(ans),go:-1,roll:false}; Q.rl=rl;
+    Q.scene=function(){ var bx=area(), h='', s='', y=bx.y+bx.h*.72, x0=bx.x+40, x1=bx.x+bx.w-40, hx=function(i){ return x0+(x1-x0)*i/2; };
+      // the ground with three holes, and a hill between each pair; the ball waits on top
+      var path='M'+(bx.x+4)+' '+y; for(var i=0;i<3;i++){ var x=hx(i); path+=' L'+(x-22)+' '+y+' Q'+x+' '+(y+44)+' '+(x+22)+' '+y; if(i<2){ var m=(x+hx(i+1))/2; path+=' Q'+m+' '+(y-90)+' '+(hx(i+1)-22)+' '+y; } } path+=' L'+(bx.x+bx.w-4)+' '+y;
+      s+='<path d="'+path+' L'+(bx.x+bx.w-4)+' '+(bx.y+bx.h)+' L'+(bx.x+4)+' '+(bx.y+bx.h)+' Z" fill="#9fdc9f" stroke="'+DK+'" stroke-width="3"/>';
+      holes.forEach(function(hv,i){ h+='<div class="hole" data-h="'+i+'" style="left:'+hx(i)+'px;top:'+(y+30)+'px"><span>'+V(hv,to)+'</span></div>'; });
+      var byp=rl.roll?y+16:y-62; rl.fx=hx(rl.ans); rl.fy=y+16;
+      h+='<div class="ball'+(rl.roll?" rolled":"")+'" style="left:'+(rl.roll?hx(rl.ans):hx(1))+'px;top:'+byp+'px">⚾</div>'+tag(rl.roll?hx(rl.ans):hx(1),byp-54,D(v),"big");
+      return svg(s)+h; };
+    K.hideAll(); Q.act={t:"hole",ans:rl.ans}; Q.anim=false; draw();
+    var tw=[["to the nearest whole number","保留整数"],["to the nearest tenth","保留一位小数"],["to the nearest hundredth","保留两位小数"]][to];
+    task(['Round <b>'+D(v)+'</b> '+tw[0]+'. Which hole will the ball roll into?','把 <b>'+D(v)+'</b> '+tw[1]+'。球会滚进哪个洞？']);
+    if(!Q.got) tell(["Tap the hole you think!","点你认为的那个洞！"]);
+  }
+  function holeTap(i){ var rl=Q.rl; if(!rl||busyQ()||Q.k!=="roll"||rl.roll) return; var to=rl.to, u=Math.pow(10,3-to), lo=Math.floor(rl.v/u)*u, hi=lo+u, half=lo+u/2;
+    var why=[D(rl.v)+" is between "+V(lo,to)+" and "+V(hi,to)+"; halfway is "+D(half)+". "+(rl.v>=half?D(rl.v)+(rl.v===half?" is exactly halfway: round up":" is past halfway")+", so "+V(hi,to)+".":D(rl.v)+" is before halfway, so "+V(lo,to)+"."),
+             D(rl.v)+" 在 "+V(lo,to)+" 和 "+V(hi,to)+" 之间，正中间是 "+D(half)+"。"+(rl.v>=half?D(rl.v)+(rl.v===half?" 正好在中间，往上进":" 过了中间")+"，所以是 "+V(hi,to)+"。":D(rl.v)+" 还没到中间，所以是 "+V(lo,to)+"。")];
+    // the ball rolls off the hill into its hole, then the answer is judged
+    var el=$("scene").querySelector(".ball"), tg=el&&el.nextElementSibling; Q.anim=true; Q.act=null; K.tone([700,500,300],.07);
+    if(el){ el.style.left=rl.fx+"px"; el.style.top=rl.fy+"px"; } if(tg) tg.style.opacity="0";
+    K.later(function(){ rl.roll=true; Q.anim=false;
+      if(i===rl.ans) return step(rollNext,why,2400);
+      draw(); fail(why); Q.anim=true; K.later(function(){ if(Q&&Q.rl===rl&&!Q.over){ Q.anim=false; rollNext(); } },2600); },1150); }
+
+  // ---------- input ----------
+  $("btns").addEventListener("click",function(e){ var b=e.target.closest?e.target.closest("button"):null; if(!b||!Q||b.disabled) return;
+    var v=b.getAttribute("data-b"); if(v==="x10") return shrinkPress(true); if(v==="d10") return shrinkPress(false); if(v==="walk") return shrinkWalk(); if(v==="zout") return archOut(); });
+  $("scene").addEventListener("click",function(e){ if(!Q) return; var t=e.target.closest?e.target.closest("[data-g],[data-t],[data-z],[data-f],[data-r],[data-h]"):null; if(!t) return;
+    if(t.hasAttribute("data-g")) return gateTap(+t.getAttribute("data-g")); if(t.hasAttribute("data-t")) return archShoot(+t.getAttribute("data-t")); if(t.hasAttribute("data-z")) return archZoom(+t.getAttribute("data-z"));
+    if(t.hasAttribute("data-f")) return fishTap(+t.getAttribute("data-f")); if(t.hasAttribute("data-r")) return podTap(+t.getAttribute("data-r")); if(t.hasAttribute("data-h")) return holeTap(+t.getAttribute("data-h")); });
+  document.addEventListener("keydown",function(e){ if(!Q||$("over")||K.busy) return;
+    if(Q.k==="shrink"){ if(e.key==="ArrowLeft"||e.key==="ArrowUp"){ shrinkPress(true); e.preventDefault(); } else if(e.key==="ArrowRight"||e.key==="ArrowDown"){ shrinkPress(false); e.preventDefault(); } else if(e.key==="Enter"||e.key===" "){ shrinkWalk(); e.preventDefault(); } return; }
+    if(Q.k==="gates"&&/^[1-3]$/.test(e.key)) return gateTap(+e.key-1);
+    if(Q.k==="roll"&&/^[1-3]$/.test(e.key)) return holeTap(+e.key-1);
+  });
+
+  // ---------- the event is won ----------
+  function win(){
+    Q.over=true; K.hideAll(); var med=Q.wrong===0?"g":Q.wrong===1?"s":"b", mn=med==="g"?["🥇 Gold medal!","🥇 金牌！"]:med==="s"?["🥈 Silver medal!","🥈 银牌！"]:["🥉 Bronze medal!","🥉 铜牌！"];
+    task(['<span class="eqbig">'+mn[0]+'</span><span class="cn">'+T("You beat the fox!","你赢了狐狸！")+'</span>','<span class="eqbig">'+mn[1]+'</span><span class="cn">你赢了狐狸！</span>']);
+    var extra=Q.gold?(Q.tries?1:3):0;
+    K.done(true,Q.tries);
+    if(extra){ S.coins+=extra; K.D.coins+=extra; K.save(); K.hud(); K.later(function(){ K.float("⭐ +"+extra+" 🪙"); },500); }
+    S.medals[med]=(S.medals[med]||0)+1; K.save();
+    var c=$("vilb"); if(c){ var b=document.createElement("div"); b.className="brick"; b.textContent=med==="g"?"🥇":med==="s"?"🥈":"🥉"; b.style.left=(W/2)+"px"; b.style.top=(H/2)+"px"; $("stage").appendChild(b);
+      var bw=badgeSize(); K.later(function(){ b.style.left=(W-6-bw/2)+"px"; b.style.top=(W<700?6+bw*.35:H-44-bw*.55)+"px"; b.style.transform="scale(.8)"; },60);
+      K.later(function(){ b.remove(); drawBadge(true); K.tone([392,523,659],.06); },900); }
+  }
+  var mo=new MutationObserver(function(){ var o=$("over"); if(!o||o.querySelector(".endbadge")) return; var h2=o.querySelector("h2"); if(!h2) return;
+    h2.insertAdjacentHTML("afterend",'<div class="endbadge" style="background:#effaf2;border-radius:18px;padding:6px">'+cabSvg()+'</div><p style="margin:2px 0;font-weight:700;color:#ffe08a">🏅 '+T("My medals","我的奖牌")+' · '+medalN()+'</p>'); });
+  mo.observe($("wrap"),{childList:true});
+  window.__ds={tierOf:tierOf,q:function(){ return Q; },K:K,g:function(){ return G; },plan:function(){ return plan; },makePlan:makePlan};
+  K.start(); drawBadge(false);
+})();
+</script>
+</body></html>

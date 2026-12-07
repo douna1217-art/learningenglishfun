@@ -417,6 +417,7 @@
   }
   function pourStep(d){ var po=Q.po; if(!po||busyQ()||Q.k!=="pour"||po.cut) return; po.n=Math.max(1,Math.min(12,po.n+(d==="n+"?1:-1))); var e=$("sv-n"); if(e) e.textContent=po.n; K.tone([600],.04); }
   function pourCut(){ var po=Q.po; if(!po||busyQ()||Q.k!=="pour"||po.cut||po.rev) return; var n=po.n, k=po.k, u=po.u;
+    if(n%k===0&&n!==k){ K.tone([300],.08); return tell(["Each friend gets just one part: split into "+k+" parts.","每个小伙伴只拿一份：要分成 "+k+" 份。"]); }
     if(n%k!==0) return slip(["Split into "+n+", the "+n+" parts can't be shared equally by "+k+". Try "+k+" parts.","分成 "+n+" 份，"+n+" 份不能平均分给 "+k+" 个人。试试分成 "+k+" 份。"],F(1,u)+" ÷ "+k+" = "+F(1,u*k));
     po.cut=n; po.own=[]; po.give=[]; for(var i=0;i<n;i++) po.own.push(-1); for(var j=0;j<k;j++) po.give.push(0); pop();
     K.btns('<button type="button" class="bb x" data-b="redeal">↺ '+T("Pour again","重新倒")+'</button>',1);
