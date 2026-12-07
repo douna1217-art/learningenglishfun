@@ -54,7 +54,8 @@
 .stp button{width:38px;height:38px;border-radius:12px;border:0;background:#e3f2d9;color:#17402a;font:700 1.4rem Fredoka,sans-serif;cursor:pointer;box-shadow:0 3px 0 #b9dcab}
 .stp b{min-width:1.4em;text-align:center;font-size:1.35rem;color:#123322}
 .stp i{display:flex;align-items:center;gap:6px;font-style:normal}
-@media (max-width:600px){.stp{flex-direction:column;gap:2px;min-width:0}.stp span{font-size:.85rem}.stp i{gap:3px}.stp button{width:32px;height:34px;padding:0}.stp b{min-width:1.1em}}
+.stp.big{flex-direction:row;gap:14px;padding:6px 14px}.stp.big span{font-size:1.05rem}.stp.big i{gap:12px}#btns .stp.big button{width:56px;height:50px;font-size:1.9rem;background:#e3f2d9;color:#17402a;box-shadow:0 4px 0 #9fcf8c;border-radius:14px}.stp.big b{font-size:1.7rem;min-width:1.6em}
+@media (max-width:600px){.stp{flex-direction:column;gap:2px;min-width:0}.stp span{font-size:.85rem}.stp i{gap:3px}.stp button{width:32px;height:34px;padding:0}.stp b{min-width:1.1em}.stp.big{flex-direction:row;gap:10px}.stp.big i{gap:10px}#btns .stp.big button{width:52px;height:46px}}
 /* a fraction: the numerator over the denominator; a mixed number: the whole part beside it */
 .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.02;margin:0 .1em}
 .fr b{display:block;border-bottom:.09em solid currentColor;padding:0 .14em;font-weight:inherit}
@@ -409,7 +410,7 @@
     taskF(['The bottle has '+MF(a,b)+' L. You drink '+F(c,d)+' L. Make marks so <b>both</b> amounts are on them, then tap the bottle where the water will be.','水壶里有 '+MF(a,b)+' 升，喝掉 '+F(c,d)+' 升。先用 − + 改刻度，让<b>两个</b>数都在刻度上，再点水壶：喝完水位在哪里？']);
     tell(Q.got?["Next bottle!","下一个水壶！"]:["− and + change the marks. Then tap the bottle.","− 和 + 改刻度，再点水壶。"]);
   }
-  function waterButtons(){ var wt=Q.wt; K.btns('<div class="stp"><span>'+T("parts in 1 L","1 升分成几份")+'</span><i><button type="button" data-s="n-">−</button><b id="sv-n">'+wt.n+'</b><button type="button" data-s="n+">+</button></i></div>',1); }
+  function waterButtons(){ var wt=Q.wt; K.btns('<div class="stp big"><span>'+T("parts in 1 L","1 升分成几份")+'</span><i><button type="button" data-s="n-">−</button><b id="sv-n">'+wt.n+'</b><button type="button" data-s="n+">+</button></i></div>',1); }
   function waterStep(dn){ var wt=Q.wt; if(!wt||busyQ()||Q.k!=="water") return; wt.shot=-1; wt.n=Math.max(2,Math.min(24,wt.n+dn)); if(Q.act) Q.act.cur=wt.n; var e=$("sv-n"); if(e) e.textContent=wt.n; K.tone([300+wt.n*20],.04); draw(); }
   // a tap on the bottle: the nearest mark
   function waterAt(ev,el){ var wt=Q.wt, r=el.getBoundingClientRect(), m=wt.n*wt.C, k=Math.round((1-(ev.clientY-r.top)/r.height)*m); waterTap(Math.max(1,Math.min(m-1,k))); }
