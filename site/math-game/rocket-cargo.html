@@ -265,7 +265,7 @@
     gridMove(0,best); }
   function gridCut(){ var gd=Q.gd; if(!gd||busyQ()||Q.k!=="grid"||(gd.cx&&gd.cy)) return; var a=gd.a, b=gd.b, eq=a+" × "+b+" = "+N(a*b);
     if(!gd.cx){ var p=gd.x;
-      if(p!==tens(a)) return slip(["Cut at "+tens(a)+": "+a+" = "+tens(a)+" + "+(a%10)+", a ten-number and a one-digit number, both easy to multiply."+(p>0&&p<a?" A cut at "+p+" gives "+p+" and "+(a-p)+".":""),"切在 "+tens(a)+"："+a+" = "+tens(a)+" + "+(a%10)+"，一个整十数和一个一位数，都好乘。"+(p>0&&p<a?"切在 "+p+"，得到 "+p+" 和 "+(a-p)+"。":"")],eq);
+      if(p!==tens(a)) return slip(["Cut at "+tens(a)+": "+a+" = "+tens(a)+" + "+(a%10)+", a multiple of ten and a one-digit number, both easy to multiply."+(p>0&&p<a?" A cut at "+p+" gives "+p+" and "+(a-p)+".":""),"切在 "+tens(a)+"："+a+" = "+tens(a)+" + "+(a%10)+"，一个整十数和一个一位数，都好乘。"+(p>0&&p<a?"切在 "+p+"，得到 "+p+" 和 "+(a-p)+"。":"")],eq);
       gd.cx=true; pop(); if(!gd.cy){ gridCutButtons(); tell(["Now cut "+b+" the same way.","再用同样的办法切 "+b+"。"]); return; } }
     else { var q=gd.y;
       if(q!==tens(b)) return slip(["Cut at "+tens(b)+": "+b+" = "+tens(b)+" + "+(b%10)+"."+(q>0&&q<b?" A cut at "+q+" gives "+q+" and "+(b-q)+".":""),"切在 "+tens(b)+"："+b+" = "+tens(b)+" + "+(b%10)+"。"+(q>0&&q<b?"切在 "+q+"，得到 "+q+" 和 "+(b-q)+"。":"")],eq);
