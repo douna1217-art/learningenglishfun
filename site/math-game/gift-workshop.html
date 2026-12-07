@@ -344,9 +344,9 @@
     // where each badge sits: on its line, as far as it can be from the badges already placed
     if(!o) sh.order.slice().sort(function(i,j){ return (sh.opts[i].fill?0:1)-(sh.opts[j].fill?0:1); }).forEach(function(i){ var op=sh.opts[i], cand=[], best=null, bd=-1;
       if(op.fill) cand=[[f.X(op.at[0]),f.Y(op.at[1])]];
-      else { var ln=op.lines[0]; cand.push([f.X(op.at[0]),f.Y(op.at[1])]); [.5,.3,.7,.2,.8,.4,.6,.15,.85].forEach(function(t){ cand.push([f.X(ln[0][0]+(ln[1][0]-ln[0][0])*t),f.Y(ln[0][1]+(ln[1][1]-ln[0][1])*t)]); }); }
-      cand.forEach(function(c){ var d=1e9; placed.forEach(function(q){ d=Math.min(d,Math.sqrt((c[0]-q[0])*(c[0]-q[0])+(c[1]-q[1])*(c[1]-q[1]))); }); if(d>=44&&!best){ best=c; } if(d>bd){ bd=d; if(!best) best=null; } });
-      if(!best){ bd=-1; cand.forEach(function(c){ var d=1e9; placed.forEach(function(q){ d=Math.min(d,Math.hypot(c[0]-q[0],c[1]-q[1])); }); if(d>bd){ bd=d; best=c; } }); }
+      else { var ln=op.lines[0]; cand.push([f.X(op.at[0]),f.Y(op.at[1])]); [.5,.3,.7,.2,.8,.4,.6,.15,.85,.1,.9,.06,.94].forEach(function(t){ cand.push([f.X(ln[0][0]+(ln[1][0]-ln[0][0])*t),f.Y(ln[0][1]+(ln[1][1]-ln[0][1])*t)]); }); }
+      cand.forEach(function(c){ var d=1e9; placed.forEach(function(q){ d=Math.min(d,Math.max(Math.abs(c[0]-q[0]),Math.abs(c[1]-q[1]))); }); if(d>=(W<700?36:42)&&!best){ best=c; } if(d>bd){ bd=d; if(!best) best=null; } });
+      if(!best){ bd=-1; cand.forEach(function(c){ var d=1e9; placed.forEach(function(q){ d=Math.min(d,Math.max(Math.abs(c[0]-q[0]),Math.abs(c[1]-q[1]))); }); if(d>bd){ bd=d; best=c; } }); }
       bp[i]=best; placed.push(best); });
     sh.order.forEach(function(i,n){ var op=sh.opts[i], col=sh.bad[i]?"#9a8f80":OC[n%3];
       if(o&&i!==sh.cut) return;
