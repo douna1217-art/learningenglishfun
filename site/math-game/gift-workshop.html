@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gift Workshop</title>
+<meta name="theme-color" content="#8268e0">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Gift Workshop, Grade 6 Unit 1: area of parallelograms, triangles and polygons, nets and surface area. Race the raccoon: cut and move a triangle to make a rectangle, find the height, work out triangle flags, split floors into shapes you know, paint the faces of a box net and wrap gifts.">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.badge{position:absolute;right:6px;z-index:7;background:rgba(255,255,255,.92);border-radius:18px;padding:0;box-shadow:0 0 0 3px #fff,0 4px 0 3px rgba(0,0,0,.1);pointer-events:none;overflow:hidden;display:flex;flex-direction:column}
+.badge svg{flex:1;min-height:0;width:100%;display:block}
+.badge b{display:block;background:#ece2ff;font:700 .95rem/1.5 Fredoka,sans-serif;color:#3b2450;text-align:center;white-space:nowrap}
+.wrap.fitted .badge b{font-size:1.1rem}
+.badge.grow{animation:cgrow .7s}@keyframes cgrow{40%{transform:scale(1.25)}}
+.brick{position:absolute;z-index:9;font-size:1.8rem;pointer-events:none;transition:left .8s ease-in,top .8s ease-in,transform .8s ease-in}
+.goldf{z-index:1;border-radius:22px;box-shadow:inset 0 0 0 6px #f5b301,inset 0 0 22px 8px rgba(255,216,74,.7);animation:gpulse 1.6s infinite alternate}
+@keyframes gpulse{to{box-shadow:inset 0 0 0 6px #ffd84a,inset 0 0 30px 12px rgba(255,216,74,.9)}}
+.goldtag{display:block;font:700 .95rem Fredoka,sans-serif;color:#8268e0;margin-bottom:2px}
+.eqbig{font-family:Fredoka,sans-serif;font-size:1.4rem;color:#8268e0}
+.stage .helper{max-width:52%}
+.floor{position:absolute;left:0;right:0;bottom:0;z-index:0;background:repeating-linear-gradient(90deg,#c7b2ea 0 40px,#bba3e3 40px 80px);box-shadow:inset 0 3px 0 #fff}
+.sv{position:absolute;left:0;top:0;z-index:2;overflow:visible;pointer-events:none}
+.sv text{font:700 14px Fredoka,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.wrap.fitted .sv text{font-size:17px}
+.tag{position:absolute;z-index:6;transform:translate(-50%,0);font:700 1.05rem Fredoka,sans-serif;color:#5a2a0c;background:#fff;border-radius:10px;padding:1px 9px;box-shadow:0 2px 0 rgba(0,0,0,.12);white-space:nowrap;pointer-events:none}
+.tag.ok{background:#d9f7e2;color:#1f7a3f}.tag.no{background:#ffe0dc;color:#b0352c}.tag.big{font-size:1.35rem;padding:3px 12px}
+.wrap.fitted .tag{font-size:1.25rem}
+.btns .bb{font-family:Fredoka,sans-serif;font-size:1.15rem;padding:9px 0}
+.btns .bb.go{background:#f5b301;color:#3b2a00;box-shadow:0 4px 0 #b88a00}
+.btns .card{font-family:Fredoka,sans-serif;font-size:1.35rem;padding:10px 2px;background:#ece2ff;color:#3b2450}
+.btns .bb:disabled{opacity:.45;cursor:default}
+.btns .ar{font-size:1.5rem;padding:7px 0}
+.endbadge{width:170px;height:130px;margin:4px auto 0}.endbadge svg{width:100%;height:100%}
+.wrap .stage{height:max(400px,calc(100vh - 390px))}
+.rs{position:absolute;z-index:3;width:6px;height:6px;border-radius:50%;background:#fff;transform:translate(-50%,0)}
+.rn{position:absolute;z-index:6;font-size:1.7rem;line-height:1;transform:translate(-50%,0);transition:left .6s ease-out;pointer-events:none}
+.rn.me{font-size:1.9rem}.rf{position:absolute;z-index:5;font-size:1.6rem;line-height:1;transform:translate(-50%,0);pointer-events:none}
+.ev{position:absolute;z-index:3;transform:translate(-50%,0);font:700 1.05rem Fredoka,sans-serif;color:#3b2450;background:#fff;border-radius:14px;padding:3px 12px;box-shadow:0 2px 0 rgba(0,0,0,.1);white-space:nowrap}
+/* shapes, labels and pieces */
+.sv text{font:700 17px Fredoka,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.sv text.big{font-size:24px}.sv text.let{font-size:22px}
+.wrap.fitted .sv text{font-size:19px}.wrap.fitted .sv text.big{font-size:27px}.wrap.fitted .sv text.let{font-size:25px}
+.sv .hit{pointer-events:stroke;cursor:pointer}
+.pc{position:absolute;z-index:8;cursor:grab;touch-action:none}
+.pc svg{display:block;overflow:visible;pointer-events:none}
+.pc.drag{z-index:30;cursor:grabbing;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+.pc.hop{animation:pchop 1.4s ease-in-out infinite}@keyframes pchop{50%{transform:translateY(-5px)}}
+.pc.slide{transition:left .6s ease-in-out,top .6s ease-in-out}
+.cb{position:absolute;z-index:8;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 1.15rem Fredoka,sans-serif;color:#fff;box-shadow:0 0 0 3px #fff,0 3px 0 3px rgba(0,0,0,.12);cursor:pointer}
+.cb.no{background:#9a8f80!important;cursor:default}
+.legend{position:absolute;z-index:6;transform:translate(-50%,0);display:flex;gap:6px 12px;flex-wrap:wrap;justify-content:center;font:700 1.05rem Fredoka,sans-serif;color:#3b2450;background:#fff;border-radius:12px;padding:3px 12px;box-shadow:0 2px 0 rgba(0,0,0,.1);white-space:nowrap;width:max-content;max-width:96%;box-sizing:border-box}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:5px;vertical-align:-1px;box-shadow:inset 0 0 0 2px #4a2a5a}
+.face{position:absolute;z-index:5;box-sizing:border-box;border:3px solid #4a2a5a;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font:700 1.3rem Fredoka,sans-serif;color:#3b2450}
+.face.sel{background:#fff3b0;box-shadow:inset 0 0 0 4px #f5b301;z-index:6}
+.face.done{cursor:default}.face.bad{animation:tks .4s}@keyframes tks{30%{transform:translateX(-5px)}60%{transform:translateX(5px)}}
+.dl{position:absolute;z-index:7;transform:translate(-50%,-50%);font:700 1rem Fredoka,sans-serif;color:#4a2a5a;background:#fff;border-radius:8px;padding:0 6px;box-shadow:0 1px 0 rgba(0,0,0,.12);white-space:nowrap;pointer-events:none}
+.btns .card b{font-size:1.6rem}
+.netl{position:absolute;z-index:6;transform:translate(-50%,-50%);font:700 1.5rem Fredoka,sans-serif;color:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+@media (max-width:600px){.sv text{font-size:15px}.sv text.big{font-size:20px}.sv text.let{font-size:19px}.face{font-size:1rem}.dl{font-size:.9rem;padding:0 4px}.legend{font-size:.92rem;padding:2px 8px}.cb{width:30px;height:30px;font-size:1rem}.netl{width:30px;height:30px;font-size:1.2rem}}
+</style>
+</head><body>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261231a"></script><script src="g1kit.js?v=20261203c"></script>
+<script>
+(function(){
+  "use strict";
+  // Gift Workshop (Grade 6, Unit 1: area of triangles and polygons, nets and surface area).
+  // A level is 6 events; 5 won opens the next. Each event is a race against the raccoon: every right move takes the child a
+  // step on, every mistake takes the raccoon a step on, and the raccoon wins with 3. Easier events come first through a level.
+  // No hints before an answer; after a mistake the helper says why.
+  //   cut     drag the triangle from one end of a parallelogram to the other to make a rectangle, then its area       (hands-on)
+  //   height  three solid lines: which one is the height for the thick base?                                         (thinking)
+  //   banner  a triangle flag is half a rectangle: ½ × base × height                                                 (thinking)
+  //   floor   tap a cut that splits a floor into rectangles and triangles (or fill it up to a rectangle), then its area (hands-on)
+  //   net     tap each face of a box's net and pick its area until all six are painted, then the whole surface area  (hands-on)
+  //   wrap    how much paper covers a box (surface area); higher levels also: which net folds into a cube?          (thinking)
+  // Levels: 1 grid paper and small numbers, 2 lengths only, 3 obtuse triangles with the height outside, 4 more shapes
+  // (houses, turned triangles), 5 bigger numbers and "fill it up to a big rectangle, then take away".
+  var $=function(id){ return document.getElementById(id); };
+  var Q=null, W=0, H=0, G={}, plan=[], planL=0;
+  var K=G1Kit({
+    id:"gift-workshop", store:"giftWorkshop.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["🎁 Gift Workshop","🎁 礼物工坊"], name:"Gift Workshop", nameZh:"礼物工坊", sub:["Area of triangles and polygons, nets and surface area","三角形和多边形的面积、展开图和表面积"], lang:true, read:"button",
+    score:["Events","项目"], goal:6, need:5, pause:2600,
+    colors:{bg:"#f6f0ff",line:"#e3d8fb",accent:"#8268e0",stage:"linear-gradient(180deg,#f8f3ff,#ece2ff)"},
+    how:['<div>🦝 Every event is a race against the raccoon. A right move takes you a step on; a mistake takes the raccoon a step on. The raccoon wins with 3.</div><div>✂️ Cut a triangle off a parallelogram and move it: a rectangle! Area = base × height.</div><div>🚩 A triangle is half of a rectangle: area = ½ × base × height. The height meets the base at a right angle.</div><div>📦 Surface area: add up all 6 faces of the box.</div><div>🏅 Win an event for a medal: gold with no mistakes, silver with one, bronze with two. The golden event gives extra coins.</div>',
+         '<div>🦝 每个项目都在和浣熊比赛：做对一步，你往前走一步；出错一次，浣熊往前跑一步。浣熊跑 3 步就赢了。</div><div>✂️ 把平行四边形剪下一个三角形移过去，就变成长方形！面积 = 底 × 高。</div><div>🚩 三角形是长方形的一半：面积 = ½ × 底 × 高。高和底成直角。</div><div>📦 表面积：把盒子 6 个面的面积加起来。</div><div>🏅 赢了项目得奖牌：一次没错是金牌，错一次银牌，错两次铜牌。金色项目金币更多。</div>'],
+    welcome:["🎁 Welcome to the Gift Workshop!","🎁 欢迎来到礼物工坊！"], hello:["Let's make gifts with shapes!","一起用图形做礼物吧！"],
+    round:round, resize:function(){ if(Q&&!Q.over&&!Q.anim&&!drg) draw(); }
+  });
+  var S=K.S; if(!S.medals) S.medals={g:0,s:0,b:0};
+  function zh(){ return K.lang()==="zh"; }
+  function T(en,cn){ return zh()?cn:en; }
+  function pick(a){ return a[K.rnd(a.length)]; }
+  function rint(a,b){ return a+K.rnd(b-a+1); }
+  function bad(){ K.tone([200,150],.14,"sawtooth"); }
+  function yay(){ K.tone([660,880,1100],.07); }
+  function pop(){ K.tone([520,780],.05); }
+  function nf(n){ return String(Math.round(n*100)/100); }
+
+  function spoken(h,lang){ var z=lang==="zh"; return String(h).replace(/<[^>]*>/g," ").replace(/cm²/g,z?"平方厘米":" square centimetres").replace(/½/g,z?" 二分之一 ":" one half ").replace(/×/g,z?" 乘 ":" times ").replace(/−/g,z?" 减 ":" minus ").replace(/=/g,z?" 等于 ":" equals ").replace(/\+/g,z?" 加 ":" plus ").replace(/\s+/g," ").trim(); }
+  function task(pr){ var p=pr; if(Q&&Q.gold&&!Q.over) p=['<span class="goldtag">⭐ Golden event · double coins!</span>'+pr[0],'<span class="goldtag">⭐ 金色项目 · 金币翻倍！</span>'+pr[1]];
+    K.task(p,spoken(pr[0],"en"),spoken(pr[1],"zh")); }
+  function tell(pr){ K.say(pr); }
+  // lengths and the question about an area: grid squares on level 1, centimetres after
+  function len(n){ return Q.L<=1?nf(n):nf(n)+" cm"; }
+  function areaQ(en,cn){ return Q.L<=1?["How many squares is "+en+"?",cn+"有多少个方格？"]:["What is the area of "+en+"? (cm²)",cn+"的面积是多少平方厘米？"]; }
+
+  // ---------- drawing: shapes in units (y up) fitted into the play area ----------
+  var DK="#4a2a5a", AC="#8268e0", GRID="#cbb8ea";
+  function area(){ return {x:14,y:G.top+6,w:G.rx-28,h:H-G.top-66}; }
+  function f1(n){ return (+n).toFixed(1); }
+  function fitU(x0,y0,x1,y1,bx,p){ p=p||{}; var l=p.l==null?40:p.l, r=p.r==null?40:p.r, t=p.t==null?28:p.t, b=p.b==null?34:p.b, wu=x1-x0, hu=y1-y0;
+    var u=Math.min((bx.w-l-r)/wu,(bx.h-t-b)/hu,p.max||(W<700?46:66)), ox=bx.x+l+(bx.w-l-r-wu*u)/2, oy=bx.y+t+(bx.h-t-b-hu*u)/2;
+    return {u:u,X:function(x){ return ox+(x-x0)*u; },Y:function(y){ return oy+(y1-y)*u; }}; }
+  function P(f,p){ return f1(f.X(p[0]))+","+f1(f.Y(p[1])); }
+  function polyS(f,pts,fill,o){ o=o||{}; return '<polygon points="'+pts.map(function(p){ return P(f,p); }).join(" ")+'" fill="'+fill+'" stroke="'+(o.st||DK)+'" stroke-width="'+(o.sw||3)+'" stroke-linejoin="round"/>'; }
+  function lineS(f,a,b,col,w,extra){ return '<line x1="'+f1(f.X(a[0]))+'" y1="'+f1(f.Y(a[1]))+'" x2="'+f1(f.X(b[0]))+'" y2="'+f1(f.Y(b[1]))+'" stroke="'+col+'" stroke-width="'+(w||3)+'" stroke-linecap="round"'+(extra||"")+'/>'; }
+  function txtS(x,y,s,o){ o=o||{}; return '<text x="'+f1(x)+'" y="'+f1(y)+'" text-anchor="'+(o.a||"middle")+'" dominant-baseline="central" fill="'+(o.c||DK)+'"'+(o.cls?' class="'+o.cls+'"':'')+'>'+s+'</text>'; }
+  var gid=0;
+  // grid lines on whole units, only inside the shape
+  function gridS(f,pts){ var id="cp"+(++gid), x0=1e9, y0=1e9, x1=-1e9, y1=-1e9, h;
+    pts.forEach(function(p){ x0=Math.min(x0,p[0]); y0=Math.min(y0,p[1]); x1=Math.max(x1,p[0]); y1=Math.max(y1,p[1]); });
+    h='<clipPath id="'+id+'"><polygon points="'+pts.map(function(p){ return P(f,p); }).join(" ")+'"/></clipPath><g clip-path="url(#'+id+')">';
+    for(var x=Math.ceil(x0);x<=x1;x++) h+=lineS(f,[x,y0],[x,y1],GRID,1.3);
+    for(var y=Math.ceil(y0);y<=y1;y++) h+=lineS(f,[x0,y],[x1,y],GRID,1.3);
+    return h+'</g>'; }
+  // a length written beside an edge, on the side away from the point c inside the shape
+  function edgeL(f,a,b,c,s,off){ var ax=f.X(a[0]), ay=f.Y(a[1]), bx=f.X(b[0]), by=f.Y(b[1]), mx=(ax+bx)/2, my=(ay+by)/2, dx=bx-ax, dy=by-ay, l=Math.sqrt(dx*dx+dy*dy)||1, nx=-dy/l, ny=dx/l;
+    if((f.X(c[0])-mx)*nx+(f.Y(c[1])-my)*ny>0){ nx=-nx; ny=-ny; } off=off||14;
+    return txtS(mx+nx*off,my+ny*(off+3),s,{a:nx>.6?"start":nx<-.6?"end":"middle"}); }
+  // a measuring line with end ticks (for a height that is not an edge of the shape)
+  function dimS(f,a,b,s,side){ var ax=f.X(a[0]), ay=f.Y(a[1]), bx=f.X(b[0]), by=f.Y(b[1]), dx=bx-ax, dy=by-ay, l=Math.sqrt(dx*dx+dy*dy)||1, nx=-dy/l*6, ny=dx/l*6, col="#7a6a8a";
+    var h='<line x1="'+f1(ax)+'" y1="'+f1(ay)+'" x2="'+f1(bx)+'" y2="'+f1(by)+'" stroke="'+col+'" stroke-width="2.5"/>';
+    h+='<line x1="'+f1(ax-nx)+'" y1="'+f1(ay-ny)+'" x2="'+f1(ax+nx)+'" y2="'+f1(ay+ny)+'" stroke="'+col+'" stroke-width="2.5"/><line x1="'+f1(bx-nx)+'" y1="'+f1(by-ny)+'" x2="'+f1(bx+nx)+'" y2="'+f1(by+ny)+'" stroke="'+col+'" stroke-width="2.5"/>';
+    return h+txtS((ax+bx)/2+(side<0?-10:10),(ay+by)/2,s,{a:side<0?"end":"start"}); }
+  // the little square that shows a right angle: at foot, along the unit vectors d (base) and n (up)
+  function rightS(f,foot,d,n,s){ var x=f.X(foot[0]), y=f.Y(foot[1]), a=[x+d[0]*s,y-d[1]*s], b=[a[0]+n[0]*s,a[1]-n[1]*s], c=[x+n[0]*s,y-n[1]*s];
+    return '<polyline points="'+f1(a[0])+','+f1(a[1])+' '+f1(b[0])+','+f1(b[1])+' '+f1(c[0])+','+f1(c[1])+'" fill="none" stroke="'+DK+'" stroke-width="2.5"/>'; }
+  function svg(h){ return '<svg class="sv" width="'+W+'" height="'+H+'"><g class="main">'+h+'</g></svg>'; }
+  function legend(items,x,y){ return '<div class="legend" style="left:'+x+'px;top:'+y+'px">'+items.map(function(it){ return '<span><i style="background:'+it[0]+'"></i>'+it[1]+'</span>'; }).join("")+'</div>'; }
+
+  // ---------- the medal cabinet ----------
+  function cabSvg(){ var m=S.medals, s='<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">';
+    s+='<rect x="8" y="8" width="104" height="80" rx="8" fill="#fbf6ff" stroke="#6b4a9a" stroke-width="2"/>';
+    var rows=[["g","#f5c518","#b8860b"],["s","#d9dde3","#8a929c"],["b","#e0915a","#9a5a2b"]];
+    rows.forEach(function(r,i){ var y=28+i*24, n=Math.min(m[r[0]]||0,8); s+='<rect x="12" y="'+(y+10)+'" width="96" height="2.5" fill="#6b4a9a"/>';
+      for(var k=0;k<n;k++){ var x=20+k*11.5; s+='<path d="M'+(x-3)+' '+(y-10)+' L'+x+' '+(y-3)+' L'+(x+3)+' '+(y-10)+'" stroke="#c0392b" stroke-width="2" fill="none"/><circle cx="'+x+'" cy="'+(y+1)+'" r="5" fill="'+r[1]+'" stroke="'+r[2]+'" stroke-width="1.2"/>'; }
+      if(!(m[r[0]]||0)) s+='<circle cx="20" cy="'+(y+1)+'" r="5" fill="#fff" stroke="'+r[2]+'" stroke-width="1.2"/>'; });
+    return s+'</svg>'; }
+  function medalN(){ var m=S.medals; return (m.g||0)+(m.s||0)+(m.b||0); }
+  function badgeSize(){ return W<700?118:K.fitted()?220:190; }
+  function drawBadge(grow){ var c=$("vilb"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="vilb"></div>'); c=$("vilb"); } geom(); var w=badgeSize(), h=Math.round(w*.82); c.style.width=w+'px'; c.style.height=h+'px';
+    if(W<700){ c.style.top='6px'; c.style.bottom=''; } else { c.style.top=''; c.style.bottom='44px'; }
+    c.innerHTML=cabSvg()+'<b>🏅 '+T("My medals","我的奖牌")+' · '+medalN()+'</b>'; if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
+
+  // ---------- the events of a level: different events, easier ones first ----------
+  var KINDS={1:["cut","height","banner","floor","net","wrap"]};
+  var HANDS={cut:1,floor:1,net:1};
+  var EASE={cut:0,height:1,banner:2,floor:3,net:4,wrap:5};
+  var NAME={cut:["✂️ Cut and move","✂️ 剪拼变长方形"],height:["📐 Find the height","📐 找高"],banner:["🚩 Triangle flags","🚩 三角旗"],floor:["🧩 Split the floor","🧩 拆拼地板"],net:["📦 Unfold the box","📦 展开盒子"],wrap:["🎁 Wrapping paper","🎁 包装纸"]};
+  function tierOf(n){ return n<=2?0:n<=4?1:2; }
+  function makePlan(L){ var a; for(var t=0;t<60;t++){ a=planTry(L); if(HANDS[a[3]]&&a.every(function(k,i){ return !i||a[i-1]!==k; })) return a; } return a; }
+  function planTry(L){ var ks=(KINDS[L]||KINDS[1]).slice(), a=K.shuffle(ks).slice(0,6).sort(function(x,y){ return EASE[x]-EASE[y]; });
+    if(!HANDS[a[3]]){ for(var j=4;j<6;j++) if(HANDS[a[j]]){ var s=a[3]; a[3]=a[j]; a[j]=s; break; } }
+    return a; }
+  function round(){
+    var L=K.L, n=K.D.n||1; if(planL!==L||n===1||!plan.length){ plan=makePlan(L); planL=L; }
+    var k=window.__gwOnly||plan[(n-1)%6], gold=n===4&&!(K.D.tut&&n===1);
+    Q={k:k,L:L,n:n,gold:gold,tier:tierOf(n),got:0,need:4,wrong:0,tries:0,used:[],over:false};
+    drawBadge(false);
+    ({cut:newCut,height:newHeight,banner:newBanner,floor:newFloor,net:newNet,wrap:newWrap})[k]();
+  }
+  function miss(){ Q.tries++; Q.wrong++; K.save(); }
+  function busyQ(){ return !Q||Q.anim||Q.over||K.busy; }
+  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.top=Math.max(76,H*.13); var bw=badgeSize();
+    if(W<700) G.top=Math.max(G.top,6+Math.round(bw*.82)+10); G.rx=W<700?W:W-bw-20; }
+  function raceBar(){ var x1=30, x2=G.rx-44, y=H-30, kx=x1+(x2-x1)*Math.min(1,Q.got/Q.need), fx=x1+(x2-x1)*Math.min(1,Q.wrong/3), h='';
+    for(var i=1;i<Q.need;i++) h+='<i class="rs" style="left:'+(x1+(x2-x1)*i/Q.need)+'px;top:'+(y+8)+'px"></i>';
+    return h+'<div class="rf" style="left:'+(x2+18)+'px;top:'+(y-30)+'px">🎁</div><div class="rn" style="left:'+fx+'px;top:'+(y-24)+'px">🦝</div><div class="rn me" style="left:'+kx+'px;top:'+(y-30)+'px">🧒</div>'; }
+  function draw(){ geom(); var h=''; if(Q.gold) h+='<div class="bg goldf"></div>'; h+='<div class="floor" style="top:'+(H-30)+'px"></div>'+raceBar()+'<div class="ev" style="left:'+(W<700?(W-badgeSize()-16)/2:G.rx/2)+'px;top:'+(G.top-34)+'px">'+T(NAME[Q.k][0],NAME[Q.k][1])+'</div>'+(Q.scene?Q.scene():''); $("scene").innerHTML=h; }
+  function fresh(key){ if(Q.used.indexOf(key)>=0) return false; Q.used.push(key); return true; }
+  function lost(pr){ Q.over=true; K.hideAll(); Q.act=null; draw(); tell(pr); task(['<span class="eqbig">🦝 The raccoon wins this time!</span>','<span class="eqbig">🦝 这次浣熊赢了！</span>']); K.done(false); }
+  function fail(why){ miss(); bad(); tell(why); draw(); if(Q.wrong>=3) K.later(function(){ lost(why); },900); }
+  function step(next,pr,wait){ yay(); Q.got++; Q.anim=true; Q.act=null; Q.pick=null; K.hideAll(); draw(); if(pr) tell(pr);
+    K.later(function(){ Q.anim=false; if(Q.got>=Q.need) return win(); next(); },wait||1500); }
+  function cards(opts,fmtf,cols){ var order=K.shuffle(opts.map(function(o,i){ return i; })); Q.cardOrder=order; K.btns(order.map(function(j,i){ return '<button type="button" class="bb card" data-o="'+i+'">'+fmtf(opts[j])+'</button>'; }).join(""),cols||(opts.length>3?2:opts.length)); return order.indexOf(0); }
+  // answer cards: opts[0] is right; onWrong gets the index in opts of the card picked
+  function ask(opts,fmtf,onRight,onWrong){ var ri=cards(opts,fmtf||nf,3); draw(); Q.act={t:"pick",ans:ri};
+    Q.pick=function(i){ if(busyQ()) return; if(i===ri) return onRight(); var b=document.querySelector('#btns [data-o="'+i+'"]'); if(b) b.disabled=true; onWrong(Q.cardOrder[i]); }; }
+  // three different numbers, the right one first
+  function three(a,traps){ var o=[a]; traps.forEach(function(x){ if(o.length<3&&x>0&&o.indexOf(x)<0) o.push(x); }); var k=2; while(o.length<3){ if(o.indexOf(a+k)<0) o.push(a+k); k+=3; } return o; }
+
+  // ---------- cut: drag the triangle across, the parallelogram becomes a rectangle ----------
+  function newCut(){ Q.need=4; cutNext(); }
+  function cutNext(){ var L=Q.L, b, h, s, t=0;
+    do{ b=L<=1?rint(4,7):L<=2?rint(4,9):rint(5,L>=5?14:11); h=L<=1?rint(2,4):L<=2?rint(3,6):rint(3,L>=5?10:8); s=L<=1?rint(1,2):rint(1,Math.min(4,b-2)); }while(!fresh("c"+b+"x"+h+"s"+s)&&t++<60);
+    Q.ct={b:b,h:h,s:s,moved:false,done:false}; Q.scene=cutScene; Q.anim=false; Q.act=null; K.hideAll(); draw();
+    task(["✂️ Drag the yellow triangle to the other side to make a rectangle!","✂️ 把黄色三角形拖到另一边，拼成一个长方形！"]); }
+  function cutFit(){ var ct=Q.ct; return fitU(0,0,ct.b+ct.s,ct.h,area(),{l:30,r:30,t:24,b:40}); }
+  function cutScene(){ var ct=Q.ct, f=cutFit(), u=f.u, b=ct.b, h=ct.h, s=ct.s, g=Q.L<=1, x0=ct.moved?b:0, h1='';
+    var right=[[s,0],[b,0],[b+s,h],[s,h]];
+    h1+=polyS(f,right,"#ffc2d4")+(g?gridS(f,right):"")+polyS(f,right,"none");
+    h1+=lineS(f,[s,0],[s,h],"#c2541b",3);
+    if(ct.moved){ h1+=edgeL(f,[s,0],[b+s,0],[s+b/2,h/2],len(b),12)+edgeL(f,[b+s,0],[b+s,h],[s,h/2],len(h),10);
+      if(ct.done) h1+=txtS(f.X(s+b/2),f.Y(h/2),nf(b*h),{cls:"big",c:"#1f7a3f"}); }
+    else h1+=edgeL(f,[0,0],[b,0],[b/2,h],len(b),12)+txtS(f.X(s)+8,f.Y(h/2),len(h),{a:"start"});
+    // the yellow triangle is a piece of its own that can be dragged
+    var pw=s*u, ph=h*u, lp=f.X(x0), tp=f.Y(h), tri=[[0,ph],[pw,ph],[pw,0]], ids="tp"+(++gid), gl='';
+    if(g){ for(var i=1;i<s;i++) gl+='<line x1="'+f1(i*u)+'" y1="0" x2="'+f1(i*u)+'" y2="'+f1(ph)+'" stroke="'+GRID+'" stroke-width="1.3"/>'; for(var j=1;j<h;j++) gl+='<line x1="0" y1="'+f1(j*u)+'" x2="'+f1(pw)+'" y2="'+f1(j*u)+'" stroke="'+GRID+'" stroke-width="1.3"/>'; }
+    var tpts=tri.map(function(p){ return f1(p[0])+","+f1(p[1]); }).join(" ");
+    var pc='<div class="pc'+(ct.moved?'':' hop')+'" data-p="1" style="left:'+f1(lp)+'px;top:'+f1(tp)+'px;width:'+f1(pw)+'px;height:'+f1(ph)+'px'+(ct.moved?';cursor:default':'')+'"><svg width="'+f1(pw)+'" height="'+f1(ph)+'"><clipPath id="'+ids+'"><polygon points="'+tpts+'"/></clipPath><polygon points="'+tpts+'" fill="#ffd84a"/><g clip-path="url(#'+ids+')">'+gl+'</g><polygon points="'+tpts+'" fill="none" stroke="'+DK+'" stroke-width="3" stroke-linejoin="round"/></svg></div>';
+    if(!ct.moved){ ct.u=u; ct.tx=f.X(b); ct.ty=tp; Q.act={t:"drag",fx:lp+pw*.7,fy:tp+ph*.7,tx:f.X(b)+pw*.7,ty:tp+ph*.7}; }
+    return svg(h1)+pc; }
+  function cutDone(){ var ct=Q.ct; if(ct.moved) return; ct.moved=true; pop(); Q.anim=false;
+    step(cutAsk,["A rectangle! Nothing was lost and nothing was added.","变成长方形了！没有少一块，也没有多一块。"],1300); }
+  function cutAsk(){ var ct=Q.ct, b=ct.b, h=ct.h, s=ct.s, A=b*h; draw();
+    task(areaQ("the parallelogram","这个平行四边形"));
+    ask(three(A,[(b+s)*h,2*(b+h),b+h]),nf,function(){ ct.done=true; step(cutNext,["Base × height: "+b+" × "+h+" = "+A+". Same as the rectangle!","底 × 高："+b+" × "+h+" = "+A+"。和长方形一样！"],2200); },
+      function(){ fail(["The rectangle is "+len(b)+" wide and "+len(h)+" high: "+b+" × "+h+" = "+A+". The parallelogram has the same area.","长方形宽 "+len(b)+"，高 "+len(h)+"："+b+" × "+h+" = "+A+"。平行四边形的面积和它一样。"]); }); }
+  var drg=null;
+  $("scene").addEventListener("pointerdown",function(e){ var el=e.target.closest?e.target.closest(".pc"):null; if(!el||!Q||Q.k!=="cut"||busyQ()||Q.ct.moved) return;
+    var sc=$("scene"), r=sc.getBoundingClientRect(), z=(sc.offsetWidth&&r.width/sc.offsetWidth)||1;
+    drg={el:el,x:e.clientX,y:e.clientY,l:parseFloat(el.style.left),t:parseFloat(el.style.top),z:z,moved:false}; try{ el.setPointerCapture(e.pointerId); }catch(er){} e.preventDefault(); });
+  $("scene").addEventListener("pointermove",function(e){ if(!drg) return; var dx=(e.clientX-drg.x)/drg.z, dy=(e.clientY-drg.y)/drg.z; if(!drg.moved&&Math.abs(dx)+Math.abs(dy)<6) return;
+    if(!drg.moved){ drg.moved=true; drg.el.classList.remove("hop"); drg.el.classList.add("drag"); }
+    drg.el.style.left=(drg.l+dx)+"px"; drg.el.style.top=(drg.t+dy)+"px"; });
+  function dragEnd(){ if(!drg) return; var d=drg, ct=Q&&Q.ct; drg=null; if(!ct||Q.k!=="cut") return;
+    if(!d.moved){ Q.anim=true; Q.act=null; d.el.classList.remove("hop"); d.el.classList.add("slide"); d.el.style.left=ct.tx+"px"; d.el.style.top=ct.ty+"px"; K.later(cutDone,650); return; }
+    var l=parseFloat(d.el.style.left), t=parseFloat(d.el.style.top);
+    if(Math.abs(l-ct.tx)<ct.u*.9&&Math.abs(t-ct.ty)<ct.u*.9){ d.el.style.left=ct.tx+"px"; d.el.style.top=ct.ty+"px"; return cutDone(); }
+    pop(); tell(["Fit its slanted side onto the slanted side at the other end.","把它的斜边对准另一头的斜边。"]); draw(); }
+  $("scene").addEventListener("pointerup",dragEnd); $("scene").addEventListener("pointercancel",function(){ if(drg){ drg=null; draw(); } });
+
+  // ---------- height: which line is the height for the thick base? ----------
+  function newHeight(){ Q.need=4; heightNext(); }
+  function triParts(L,turn){ var b, h, p, obt, t=0, q, r, xs, rs, x;
+    do{ b=rint(4,L<=1?7:9); h=rint(3,L<=1?5:7); obt=L>=3&&K.rnd(2)===0; p=obt?b+rint(1,3):rint(1,b-1); }while(!fresh("t"+b+"/"+h+"/"+p)&&t++<40);
+    function top(x){ return x<=p?h*x/p:h*(b-x)/(b-p); }
+    xs=[]; for(x=.5;x<=b-.5;x+=.5) if(Math.abs(x-p)>=1.5) xs.push(x); q=xs.length?pick(xs):(p>b/2?.5:b-.5);
+    rs=[]; for(x=.5;x<=b-.5;x+=.5) if(Math.abs(x-p)>=1.2&&Math.abs(x-q)>=1&&top(x)>=h*.35) rs.push(x); r=rs.length?pick(rs):(q<b/2?b-.6:.6);
+    var o={b:b,h:h,p:p,q:q,r:r,rt:top(r),obt:obt,mir:K.rnd(2)===1,ang:turn?pick([-30,-20,20,30,90,-90]):0};
+    return o; }
+  // the points of the triangle and its lines, mirrored and turned
+  function triPts(o){ var c=Math.cos(o.ang*Math.PI/180), s=Math.sin(o.ang*Math.PI/180), cx=o.b/2, cy=o.h/2;
+    function M(p){ var x=o.mir?o.b-p[0]:p[0], y=p[1], dx=x-cx, dy=y-cy; return [cx+dx*c-dy*s,cy+dx*s+dy*c]; }
+    var g={A:M([0,0]),B:M([o.b,0]),C:M([o.p,o.h]),foot:M([o.p,0]),q:M([o.q,0]),r0:M([o.r,0]),r1:M([o.r,o.rt]),ext:o.obt?[M([o.b,0]),M([o.p,0])]:null};
+    var d=[c*(o.mir?-1:1),s*(o.mir?-1:1)], n=[-s,c]; g.d=d; g.n=n; return g; }
+  function bbox(pts){ var x0=1e9, y0=1e9, x1=-1e9, y1=-1e9; pts.forEach(function(p){ x0=Math.min(x0,p[0]); y0=Math.min(y0,p[1]); x1=Math.max(x1,p[0]); y1=Math.max(y1,p[1]); }); return [x0,y0,x1,y1]; }
+  var LCOL={A:"#e8504a",B:"#2f9e5b",C:"#2b6fd6"};
+  function heightNext(){ var o=triParts(Q.L,Q.L>=4&&K.rnd(3)>0), g=triPts(o), roles=K.shuffle(["alt","slant","vert"]), lt={};
+    ["A","B","C"].forEach(function(l,i){ lt[roles[i]]=l; });
+    Q.ht={o:o,g:g,lt:lt,done:false}; Q.scene=heightScene; Q.anim=false; K.hideAll(); draw();
+    task(["📐 The thick line is the base. Which line is the height for this base?","📐 粗线是底。哪条线是这条底上的高？"]);
+    var opts=[lt.alt,lt.slant,lt.vert];
+    ask(opts,function(l){ return '<b style="color:'+LCOL[l]+'">'+l+'</b>'; },function(){ var ht=Q.ht; ht.done=true;
+        step(heightNext,["Yes! "+ht.lt.alt+" goes from the corner opposite the base straight to the base"+(o.obt?" (made longer)":"")+", at a right angle.","对！"+ht.lt.alt+" 从底对面的顶点直直地连到底"+(o.obt?"（的延长线）":"")+"上，和底成直角。"],2600); },
+      function(j){ var ht=Q.ht, l=opts[j]; ht.badL=l;
+        fail(j===1?["Line "+l+" is slanted: it does not meet the base at a right angle. The height is "+ht.lt.alt+".",l+" 线是斜的，和底不成直角。高是 "+ht.lt.alt+"。"]
+          :["Line "+l+" meets the base at a right angle, but it does not start at the corner opposite the base. The height is "+ht.lt.alt+".",l+" 线和底成直角，可它不是从底对面的顶点出发的。高是 "+ht.lt.alt+"。"]); }); }
+  function heightScene(){ var ht=Q.ht, g=ht.g, o=ht.o, bb=bbox([g.A,g.B,g.C,g.foot]), f=fitU(bb[0],bb[1],bb[2],bb[3],area(),{l:40,r:40,t:30,b:30}), h='';
+    var tri=[g.A,g.B,g.C];
+    h+=polyS(f,tri,"#dcebff",{sw:2.5})+(Q.L<=1&&!o.ang?gridS(f,tri)+polyS(f,tri,"none",{sw:2.5}):"");
+    if(g.ext) h+=lineS(f,g.ext[0],g.ext[1],"#9a8f80",4);
+    h+=lineS(f,g.A,g.B,DK,7);
+    var cen=[(g.A[0]+g.B[0]+g.C[0])/3,(g.A[1]+g.B[1]+g.C[1])/3];
+    h+=edgeL(f,g.A,g.B,cen,T("base","底"),14);
+    var segs={alt:[g.foot,g.C],slant:[g.q,g.C],vert:[g.r0,g.r1]};
+    Object.keys(segs).forEach(function(k){ var l=ht.lt[k], s=segs[k], col=LCOL[l], w=ht.done&&k!=="alt"?3:5;
+      h+=lineS(f,s[0],s[1],col,w);
+      var t=k==="vert"?.55:.45, px=f.X(s[0][0]+(s[1][0]-s[0][0])*t), py=f.Y(s[0][1]+(s[1][1]-s[0][1])*t), dx=f.X(s[1][0])-f.X(s[0][0]), dy=f.Y(s[1][1])-f.Y(s[0][1]), L=Math.sqrt(dx*dx+dy*dy)||1, nx=-dy/L, ny=dx/L;
+      if(nx<0||(Math.abs(nx)<.2&&ny>0)){ nx=-nx; ny=-ny; }
+      h+=txtS(px+nx*16,py+ny*16,l,{cls:"let",c:col,a:nx>.5?"start":"middle"}); });
+    if(ht.done) h+=rightS(f,g.foot,o.obt?[-g.d[0],-g.d[1]]:g.d,g.n,13);
+    return svg(h); }
+
+  // ---------- banner: a triangle is half a rectangle ----------
+  function newBanner(){ Q.need=4; bannerNext(); }
+  function bannerNext(){ var L=Q.L, b, h, p, obt, t=0;
+    do{ b=L<=1?rint(2,8):L<=2?rint(4,12):rint(4,L>=5?20:14); h=L<=1?rint(2,6):L<=2?rint(3,10):rint(3,L>=5?16:12); obt=L>=3&&K.rnd(2)===0; p=obt?b+rint(1,3):rint(1,b-1); }
+    while(((b*h)%2||b+h===b*h/2||!fresh("b"+b+"/"+h))&&t++<80);
+    var A=b*h/2; Q.bn={b:b,h:h,p:p,obt:obt,mir:K.rnd(2)===1,done:false}; Q.scene=bannerScene; Q.anim=false; K.hideAll(); draw();
+    task(areaQ("the flag","这面三角旗"));
+    ask(three(A,[b*h,b+h,2*(b+h)]),nf,function(){ Q.bn.done=true; step(bannerNext,["½ × "+b+" × "+h+" = "+A+" ✓","½ × "+b+" × "+h+" = "+A+" ✓"],2200); },
+      function(j){ fail(j===1?["That is the whole rectangle. The triangle is half of it: ½ × "+b+" × "+h+" = "+A+".","那是整个长方形的面积。三角形是它的一半：½ × "+b+" × "+h+" = "+A+"。"]
+        :["Area is not found by adding. ½ × base × height = ½ × "+b+" × "+h+" = "+A+".","面积不是把底和高加起来。½ × 底 × 高 = ½ × "+b+" × "+h+" = "+A+"。"]); }); }
+  function bannerScene(){ var bn=Q.bn, b=bn.b, h=bn.h, p=bn.p, m=function(x){ return bn.mir?b-x:x; }, x0=Math.min(0,m(p)), x1=Math.max(b,m(p)), g=Q.L<=1;
+    var f=fitU(x0,0,x1,h,area(),{l:40,r:46,t:26,b:38}), s='', tri=[[m(0),0],[m(b),0],[m(p),h]], cen=[m((b+p)/3),h/3];
+    if(Q.L<=2&&!bn.obt){ var rc=[[0,0],[b,0],[b,h],[0,h]]; s+=polyS(f,rc,"#fff6d8",{st:"#c9a94a",sw:2.5}); }
+    s+=polyS(f,tri,bn.done?"#9fe0b4":"#ff9ab5")+(g?gridS(f,tri)+polyS(f,tri,"none"):"");
+    if(bn.obt) s+=lineS(f,[m(b),0],[m(p),0],"#9a8f80",3);
+    s+=lineS(f,[m(p),0],[m(p),h],DK,2.5)+rightS(f,[m(p),0],[bn.mir?1:-1,0],[0,1],11);
+    s+=edgeL(f,[0,0],[b,0],[b/2,h],len(b),12);
+    s+=txtS(f.X(m(p))+(bn.mir?-8:8),f.Y(h*.45),len(h),{a:bn.mir?"end":"start"});
+    if(bn.done) s+=txtS(f.X(cen[0]),f.Y(cen[1]),nf(b*h/2),{cls:"big",c:"#1f7a3f"});
+    return svg(s); }
+
+  // ---------- floor: cut a floor into shapes we know, then add up (or fill up and take away) ----------
+  var PCOL=["#ffd0dc","#cfe6ff","#d4f5dc"];
+  function newFloor(){ Q.need=4; floorNext(); }
+  function rectP(x0,y0,x1,y1){ return [[x0,y0],[x1,y0],[x1,y1],[x0,y1]]; }
+  function floorShape(L){ var kinds=L<=1?["L"]:L<=3?["L","trap"]:["L","trap","house"], k=pick(kinds), sh;
+    if(k==="L"){ var Wd=rint(L<=1?4:5,L>=5?12:L>=3?10:8), Ht=rint(4,L>=5?10:L>=3?8:7), cw=rint(2,Wd-2), ch=rint(2,Ht-2), a=Wd-cw, e=Ht-ch;
+      sh={k:k,key:"L"+Wd+Ht+cw+ch,poly:[[0,0],[Wd,0],[Wd,e],[a,e],[a,Ht],[0,Ht]],A:Wd*Ht-cw*ch,traps:[Wd*Ht,Wd*Ht-cw*ch+a*e,2*(Wd+Ht)],
+        labs:[[[0,0],[Wd,0],Wd],[[0,0],[0,Ht],Ht],[[0,Ht],[a,Ht],a],[[Wd,0],[Wd,e],e]],cen:[a/2,Ht/2],box:[0,0,Wd,Ht],
+        opts:[{lines:[[[a,0],[a,e]]],ok:1,at:[a,e*.3],pieces:[{pts:rectP(0,0,a,Ht),r:[a,Ht]},{pts:rectP(a,0,Wd,e),r:[cw,e]}]},
+              {lines:[[[0,e],[a,e]]],ok:1,at:[a*.3,e],pieces:[{pts:rectP(0,0,Wd,e),r:[Wd,e]},{pts:rectP(0,e,a,Ht),r:[a,ch]}]},
+              {lines:[[[0,0],[a,e]]],ok:0,at:[a*.68,e*.68],why:["Those pieces are not rectangles or triangles. Find a cut that makes two rectangles.","切出来的不是长方形，也不是三角形。找一条能切出两个长方形的线。"]}]};
+      if(L>=5) sh.opts.push({fill:rectP(a,e,Wd,Ht),ok:1,at:[a+cw/2,e+ch/2],big:[Wd,Ht],minus:[cw,ch]});
+      if(K.rnd(2)) mirror(sh,Wd); }
+    else if(k==="trap"){ var B, h, aa, t, c, n=0;
+      do{ B=rint(6,L>=5?14:10); h=rint(3,L>=5?9:6); aa=rint(1,3); t=rint(2,Math.max(2,B-aa-1)); c=B-aa-t; }while((c<1||((B+t)*h)%2)&&n++<80);
+      sh={k:k,key:"T"+B+h+aa+t,poly:[[0,0],[B,0],[aa+t,h],[aa,h]],A:(B+t)*h/2,traps:[(B+t)*h,B*h,t*h],
+        labs:[[[0,0],[B,0],B],[[aa,h],[aa+t,h],t]],dim:[[-.7,0],[-.7,h],h,-1],cen:[B/2,h/2],box:[-.7,0,B,h],
+        opts:[{lines:[[[aa,0],[aa,h]],[[aa+t,0],[aa+t,h]]],ok:1,at:[aa,h*.5],pieces:[{pts:[[0,0],[aa,0],[aa,h]],t:[aa,h]},{pts:rectP(aa,0,aa+t,h),r:[t,h]},{pts:[[aa+t,0],[B,0],[aa+t,h]],t:[c,h]}]},
+              {lines:[[[0,0],[aa+t,h]]],ok:1,at:[(aa+t)*.75,h*.75],pieces:[{pts:[[0,0],[B,0],[aa+t,h]],t:[B,h]},{pts:[[0,0],[aa+t,h],[aa,h]],t:[t,h]}]},
+              {lines:[[[aa/2,h/2],[B-c/2,h/2]]],ok:0,at:[aa/2+(B-c/2-aa/2)*.86,h/2],why:["That makes two smaller trapezoids: still not rectangles or triangles.","这样切出来还是两个梯形，不是长方形或三角形。"]}]};
+      if(K.rnd(2)) mirror(sh,B); }
+    else { var Wh=2*rint(2,L>=5?6:4), Hr=rint(2,L>=5?7:5), r=rint(2,L>=5?6:4);
+      sh={k:k,key:"H"+Wh+Hr+r,poly:[[0,0],[Wh,0],[Wh,Hr],[Wh/2,Hr+r],[0,Hr]],A:Wh*Hr+Wh*r/2,traps:[Wh*(Hr+r),Wh*Hr+Wh*r,2*(Wh+Hr)],
+        labs:[[[0,0],[Wh,0],Wh],[[0,0],[0,Hr],Hr]],dim:[[Wh+.7,Hr],[Wh+.7,Hr+r],r,1],cen:[Wh/2,Hr/2],box:[0,0,Wh+.7,Hr+r],
+        opts:[{lines:[[[0,Hr],[Wh,Hr]]],ok:1,at:[Wh*.2,Hr],pieces:[{pts:rectP(0,0,Wh,Hr),r:[Wh,Hr]},{pts:[[0,Hr],[Wh,Hr],[Wh/2,Hr+r]],t:[Wh,r]}]},
+              {lines:[[[Wh/2,0],[Wh/2,Hr+r]]],ok:0,at:[Wh/2,(Hr+r)*.3],why:["Each half has a slanted top: not a rectangle or a triangle.","每一半的上面都是斜的，不是长方形也不是三角形。"]},
+              {lines:[[[0,0],[Wh/2,Hr+r]]],ok:0,at:[Wh*.5*.6,(Hr+r)*.6],why:["Those pieces have slanted sides and many corners: hard to find their area.","切出来的形状又有斜边又有很多角，不好算面积。"]}]}; }
+    return sh; }
+  // flip a shape left to right (all its points)
+  function mirror(sh,w){ function m(p){ return [w-p[0],p[1]]; } function ml(a){ return a.map(m); }
+    sh.poly=ml(sh.poly); sh.labs.forEach(function(l){ l[0]=m(l[0]); l[1]=m(l[1]); }); sh.cen=m(sh.cen); if(sh.dim){ sh.dim[0]=m(sh.dim[0]); sh.dim[1]=m(sh.dim[1]); sh.dim[3]=-sh.dim[3]; }
+    var b=sh.box; sh.box=[w-b[2],b[1],w-b[0],b[3]];
+    sh.opts.forEach(function(o){ if(o.lines) o.lines=o.lines.map(ml); if(o.fill) o.fill=ml(o.fill); o.at=m(o.at); if(o.pieces) o.pieces.forEach(function(p){ p.pts=ml(p.pts); }); }); }
+  function floorNext(){ var sh, t=0; do{ sh=floorShape(Q.L); }while((sh.A%1||!fresh(sh.key))&&t++<60);
+    sh.order=K.shuffle(sh.opts.map(function(o,i){ return i; })); sh.cut=-1; sh.bad={}; sh.done=false;
+    Q.fl=sh; Q.scene=floorScene; Q.anim=false; K.hideAll(); floorAct(); draw();
+    task(Q.L>=5&&sh.k==="L"?["🧩 Tap a cut that splits the floor into rectangles, or tap ➕ to fill in the missing corner.","🧩 点一条切线把地板分成长方形，或者点 ➕ 把缺的角补上。"]
+      :["🧩 Tap a cut that splits the floor into rectangles and triangles.","🧩 点一条切线，把地板分成长方形和三角形。"]); }
+  function floorAct(){ var sh=Q.fl, good=-1, wrong=-1; sh.opts.forEach(function(o,i){ if(o.ok&&good<0) good=i; if(!o.ok&&!sh.bad[i]) wrong=i; }); Q.act={t:"cut",c:good,bad:wrong}; }
+  function pieceArea(p){ return p.r?p.r[0]*p.r[1]:p.t[0]*p.t[1]/2; }
+  function pieceTxt(p){ return p.r?p.r[0]+" × "+p.r[1]:"½ × "+p.t[0]+" × "+p.t[1]; }
+  function floorScene(){ var sh=Q.fl, bx=area(), f=fitU(sh.box[0],sh.box[1],sh.box[2],sh.box[3],bx,{l:44,r:44,t:26,b:sh.cut>=0?72:36}), h='', o=sh.cut>=0?sh.opts[sh.cut]:null, cbs='';
+    if(o&&o.pieces){ o.pieces.forEach(function(p,i){ h+=polyS(f,p.pts,PCOL[i],{sw:2}); }); h+=polyS(f,sh.poly,"none"); }
+    else if(o&&o.fill){ h+=polyS(f,o.fill,"#d4f5dc",{st:"#2f9e5b"})+polyS(f,sh.poly,"#ffd0dc"); }
+    else h+=polyS(f,sh.poly,"#f5ddb0")+(Q.L<=1?gridS(f,sh.poly)+polyS(f,sh.poly,"none"):"");
+    sh.labs.forEach(function(l){ h+=edgeL(f,l[0],l[1],sh.cen,len(l[2]),12); });
+    if(sh.dim) h+=dimS(f,sh.dim[0],sh.dim[1],len(sh.dim[2]),sh.dim[3]);
+    var OC=["#c2541b","#6b3fc4","#13897a"], placed=[], bp={};
+    // where each badge sits: on its line, as far as it can be from the badges already placed
+    if(!o) sh.order.slice().sort(function(i,j){ return (sh.opts[i].fill?0:1)-(sh.opts[j].fill?0:1); }).forEach(function(i){ var op=sh.opts[i], cand=[], best=null, bd=-1;
+      if(op.fill) cand=[[f.X(op.at[0]),f.Y(op.at[1])]];
+      else { var ln=op.lines[0]; cand.push([f.X(op.at[0]),f.Y(op.at[1])]); [.5,.3,.7,.2,.8,.4,.6,.15,.85].forEach(function(t){ cand.push([f.X(ln[0][0]+(ln[1][0]-ln[0][0])*t),f.Y(ln[0][1]+(ln[1][1]-ln[0][1])*t)]); }); }
+      cand.forEach(function(c){ var d=1e9; placed.forEach(function(q){ d=Math.min(d,Math.sqrt((c[0]-q[0])*(c[0]-q[0])+(c[1]-q[1])*(c[1]-q[1]))); }); if(d>=44&&!best){ best=c; } if(d>bd){ bd=d; if(!best) best=null; } });
+      if(!best){ bd=-1; cand.forEach(function(c){ var d=1e9; placed.forEach(function(q){ d=Math.min(d,Math.hypot(c[0]-q[0],c[1]-q[1])); }); if(d>bd){ bd=d; best=c; } }); }
+      bp[i]=best; placed.push(best); });
+    sh.order.forEach(function(i,n){ var op=sh.opts[i], col=sh.bad[i]?"#9a8f80":OC[n%3];
+      if(o&&i!==sh.cut) return;
+      if(op.lines) op.lines.forEach(function(ln){ h+=lineS(f,ln[0],ln[1],o?DK:col,o?3:5)+(o?"":lineS(f,ln[0],ln[1],"transparent",24,' class="hit" data-c="'+i+'"')); });
+      if(op.fill&&!o) h+=polyS(f,op.fill,"#e6f8ea",{st:"#2f9e5b",sw:3});
+      if(!o) cbs+='<div class="cb'+(sh.bad[i]?" no":"")+'" data-c="'+i+'" style="left:'+f1(bp[i][0])+'px;top:'+f1(bp[i][1])+'px;background:'+(op.fill?"#2f9e5b":col)+'">'+(op.fill?"➕":["①","②","③"][n])+'</div>'; });
+    var lg='';
+    if(o){ var items;
+      if(o.pieces) items=o.pieces.map(function(p,i){ return [PCOL[i],pieceTxt(p)]; });
+      else items=[["#ffd0dc",o.big[0]+" × "+o.big[1]],["#d4f5dc","− "+o.minus[0]+" × "+o.minus[1]]];
+      if(sh.done) items.push(["#fff","= "+nf(sh.A)]);
+      lg=legend(items,bx.x+bx.w/2,f.Y(sh.box[1])+32); }
+    return svg(h)+cbs+lg; }
+  function floorCut(i){ var sh=Q.fl; if(!sh||busyQ()||sh.cut>=0||sh.bad[i]) return; var o=sh.opts[i];
+    if(!o.ok){ sh.bad[i]=1; floorAct(); return fail(o.why); }
+    sh.cut=i; pop(); step(floorAsk,o.fill?["Filled up: a big rectangle with a corner to take away.","补好了：一个大长方形，再减去补上的角。"]:["Now the pieces are shapes we know!","现在每一块都是认识的形状了！"],1300); }
+  function floorAsk(){ var sh=Q.fl, o=sh.opts[sh.cut], A=sh.A; draw(); task(areaQ("the whole floor","整块地板"));
+    var why=o.pieces?o.pieces.map(function(p){ return pieceTxt(p)+" = "+nf(pieceArea(p)); }).join(", ")+". "+T("Together: ","合起来：")+o.pieces.map(function(p){ return nf(pieceArea(p)); }).join(" + ")+" = "+nf(A)+"."
+      :o.big[0]+" × "+o.big[1]+" − "+o.minus[0]+" × "+o.minus[1]+" = "+(o.big[0]*o.big[1])+" − "+(o.minus[0]*o.minus[1])+" = "+nf(A)+".";
+    ask(three(A,sh.traps),nf,function(){ sh.done=true; step(floorNext,[why,why],2600); },function(){ fail([why,why]); }); }
+
+  // ---------- net: paint every face of the box's net with its area, then the whole surface area ----------
+  var FCOL=["#ffd0dc","#cfe6ff","#ffd0dc","#cfe6ff","#d4f5dc","#d4f5dc"];
+  function boxDims(L,t){ var l, w, h, n=0, hi=L<=1?5:L<=2?6:L>=5?10:8, lo=L<=1?1:2;
+    do{ l=rint(Math.max(2,lo),hi); w=rint(lo,Math.min(hi,l)); h=rint(lo,hi); if(L>=2&&K.rnd(6)===0){ w=l; h=l; } var SA=2*(l*w+l*h+w*h), V=l*w*h; }
+    while((SA===V||SA/2===V||Math.max(l,w,h)>3*Math.min(l,w,h)||!fresh(t+l+"x"+w+"x"+h))&&n++<80);
+    return [l,w,h]; }
+  function newNet(){ var d=boxDims(Q.L,"n"), l=d[0], w=d[1], h=d[2];
+    Q.need=7; Q.nt={l:l,w:w,h:h,sel:-1,done:{},n:0,faces:[{x:w,y:0,a:l,b:w,c:h},{x:w,y:w,a:l,b:h,c:w},{x:w,y:w+h,a:l,b:w,c:h},{x:w,y:2*w+h,a:l,b:h,c:w},{x:0,y:w,a:w,b:h,c:l},{x:w+l,y:w,a:w,b:h,c:l}]};
+    Q.scene=netScene; Q.anim=false; K.hideAll(); netAct(); draw();
+    task(["📦 Tap a face, then pick its area. Paint all 6 faces!","📦 点一个面，再选出它的面积。把 6 个面都涂上颜色！"]); }
+  function netAct(){ var nt=Q.nt, f=-1; for(var i=0;i<6;i++) if(!nt.done[i]){ f=i; break; } Q.act=f<0?null:{t:"face",f:f}; }
+  function netGeo(){ var nt=Q.nt, bx=area(), l=nt.l, w=nt.w, h=nt.h, NW=2*w+l, NH=2*w+2*h, mx=W<700?46:60;
+    var uv=Math.min((bx.w-70)/NW,(bx.h-50)/NH,mx), uh=Math.min((bx.w-70)/NH,(bx.h-50)/NW,mx), tr=uh>uv*1.08, u=tr?uh:uv, gw=(tr?NH:NW)*u, gh=(tr?NW:NH)*u;
+    return {u:u,tr:tr,ox:bx.x+(bx.w-gw)/2,oy:bx.y+(bx.h-gh)/2+6}; }
+  function netScene(){ var nt=Q.nt, g=netGeo(), u=g.u, h='', SIDE={t:"l",l:"t",b:"r",r:"b"};
+    nt.faces.forEach(function(fc,i){ var x=g.tr?fc.y:fc.x, y=g.tr?fc.x:fc.y, fw=g.tr?fc.b:fc.a, fh=g.tr?fc.a:fc.b, st='left:'+f1(g.ox+x*u)+'px;top:'+f1(g.oy+y*u)+'px;width:'+f1(fw*u+3)+'px;height:'+f1(fh*u+3)+'px;';
+      if(nt.done[i]) st+='background:'+FCOL[i]+';'; else if(Q.L<=1&&nt.sel!==i) st+='background-color:#fff;background-image:linear-gradient(90deg,'+GRID+' 1.3px,transparent 1.3px),linear-gradient(0deg,'+GRID+' 1.3px,transparent 1.3px);background-size:'+f1(u)+'px '+f1(u)+'px;background-position:-1px -1px;';
+      h+='<div class="face'+(nt.done[i]?" done":"")+(nt.sel===i?" sel":"")+'" data-f="'+i+'" style="'+st+'">'+(nt.done[i]?nf(fc.a*fc.b):"")+'</div>'; });
+    // the lengths on the outside edges
+    [[0,"t",nt.l],[0,"l",nt.w],[4,"l",nt.h],[4,"b",nt.w]].forEach(function(e){ var fc=nt.faces[e[0]], s=g.tr?SIDE[e[1]]:e[1], x=g.tr?fc.y:fc.x, y=g.tr?fc.x:fc.y, fw=g.tr?fc.b:fc.a, fh=g.tr?fc.a:fc.b, px, py, X0=g.ox+x*u, Y0=g.oy+y*u;
+      if(s==="t"){ px=X0+fw*u/2; py=Y0-13; } else if(s==="b"){ px=X0+fw*u/2; py=Y0+fh*u+16; } else if(s==="l"){ px=X0-22; py=Y0+fh*u/2; } else { px=X0+fw*u+24; py=Y0+fh*u/2; }
+      h+='<div class="dl" style="left:'+f1(px)+'px;top:'+f1(py)+'px">'+len(e[2])+'</div>'; });
+    return h; }
+  function netFace(i){ var nt=Q.nt; if(!nt||busyQ()||nt.n>=6||nt.done[i]) return; nt.sel=i; pop(); draw(); netAsk(); }
+  function netAsk(){ var nt=Q.nt, i=nt.sel, fc=nt.faces[i], a=fc.a, b=fc.b, c=fc.c, A=a*b;
+    task(areaQ("this face","这个面"));
+    ask(three(A,K.shuffle([a*c,b*c]).concat([a+b,2*(a+b),a*b*c])),nf,function(){ nt.done[i]=1; nt.n++; nt.sel=-1;
+        step(nt.n>=6?netTotal:netMore,["This face is "+a+" by "+b+": "+a+" × "+b+" = "+A+".","这个面是 "+a+" 乘 "+b+"："+a+" × "+b+" = "+A+"。"],1300); },
+      function(){ fail(["This face is "+len(a)+" by "+len(b)+": "+a+" × "+b+" = "+A+".","这个面长 "+len(a)+"，宽 "+len(b)+"："+a+" × "+b+" = "+A+"。"]); }); }
+  function netMore(){ netAct(); draw(); task(["📦 Tap another face and pick its area.","📦 再点一个面，选出它的面积。"]); }
+  function netTotal(){ var nt=Q.nt, l=nt.l, w=nt.w, h=nt.h, SA=2*(l*w+l*h+w*h), V=l*w*h; draw();
+    task(["📦 All 6 faces are painted! How much paper is the whole box (its surface area)?"+(Q.L<=1?"":" (cm²)"),"📦 6 个面都涂好了！整个盒子要多少纸（表面积）？"+(Q.L<=1?"":"（平方厘米）")]);
+    var why=[(l*w)+" + "+(l*w)+" + "+(l*h)+" + "+(l*h)+" + "+(w*h)+" + "+(w*h)+" = "+SA+".",(l*w)+" + "+(l*w)+" + "+(l*h)+" + "+(l*h)+" + "+(w*h)+" + "+(w*h)+" = "+SA+"。"];
+    ask(three(SA,[V,SA/2]),nf,function(){ step(newNetAgain,["Surface area: add all 6 faces. "+why[0],"表面积：6 个面加起来。"+why[1]],2600); },
+      function(j){ fail(j===1?["That is the volume ("+l+" × "+w+" × "+h+"), what fits inside. The paper is all 6 faces: "+why[0],"那是体积（"+l+" × "+w+" × "+h+"），是里面能装多少。纸要包住 6 个面："+why[1]]
+        :["That is only 3 faces. A box has 6: "+why[0],"那只是 3 个面。盒子有 6 个面："+why[1]]); }); }
+  function newNetAgain(){ newNet(); }
+
+  // ---------- wrap: the paper for a box; on higher levels also which net folds into a cube ----------
+  var NETS_OK=[[[1,0],[0,1],[1,1],[2,1],[1,2],[1,3]],[[0,0],[0,1],[1,1],[2,1],[3,1],[3,2]],[[0,0],[1,0],[1,1],[2,1],[2,2],[3,2]],[[0,0],[1,0],[2,0],[2,1],[3,1],[4,1]],[[1,0],[0,1],[1,1],[2,1],[3,1],[2,2]],[[0,0],[1,0],[1,1],[2,1],[3,1],[3,2]]];
+  var NETS_NO=[[[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1]],["Four squares in a 2 × 2 block can't fold: they meet at one corner.","2 × 2 的四个方块折不起来：它们挤在一个角上。"]],
+    [[[0,0],[1,0],[2,0],[3,0],[4,0],[5,0]],["Six in a row: four already wrap around, so the last two land on top of others.","六个排成一行：四个就绕一圈了，后两个会和别的面重叠。"]],
+    [[[0,0],[0,1],[1,1],[2,1],[3,1],[3,0]],["The two end squares stand on the same side of the row: both would be the top.","两头的方块在同一边：折起来两个都是顶面，重叠了。"]],
+    [[[0,0],[1,0],[0,1],[1,1],[2,1],[3,1]],["Four squares in a 2 × 2 block can't fold: they meet at one corner.","2 × 2 的四个方块折不起来：它们挤在一个角上。"]],
+    [[[0,0],[1,0],[2,0],[3,0],[4,0],[2,1]],["Five in a row: four wrap around, so the fifth lands on the first.","五个排成一行：四个绕一圈，第五个和第一个重叠。"]]];
+  function turnNet(c){ var tr=K.rnd(2), fx=K.rnd(2), fy=K.rnd(2), a=c.map(function(p){ var x=tr?p[1]:p[0], y=tr?p[0]:p[1]; return [fx?-x:x,fy?-y:y]; }), mx=1e9, my=1e9;
+    a.forEach(function(p){ mx=Math.min(mx,p[0]); my=Math.min(my,p[1]); }); return a.map(function(p){ return [p[0]-mx,p[1]-my]; }); }
+  function newWrap(){ Q.need=4; wrapNext(); }
+  function wrapNext(){ var cube=Q.L>=3&&Q.got%2===1; Q.anim=false; K.hideAll(); if(cube) return cubeNext();
+    var d=boxDims(Q.L,"w"), l=d[0], w=d[1], h=d[2], SA=2*(l*w+l*h+w*h), V=l*w*h;
+    Q.wr={mode:"box",l:l,w:w,h:h,done:false}; Q.scene=wrapScene; draw();
+    task(Q.L<=1?["🎁 How many squares of paper cover the whole box? (surface area)","🎁 包住整个盒子要多少个方格的纸？（表面积）"]:["🎁 How much paper covers the whole box? (surface area, cm²)","🎁 包住整个盒子要多少包装纸？（表面积，平方厘米）"]);
+    var why=["2 × ("+l+"×"+w+" + "+l+"×"+h+" + "+w+"×"+h+") = 2 × ("+(l*w)+" + "+(l*h)+" + "+(w*h)+") = "+SA+".","2 × ("+l+"×"+w+" + "+l+"×"+h+" + "+w+"×"+h+") = 2 × ("+(l*w)+" + "+(l*h)+" + "+(w*h)+") = "+SA+"。"];
+    ask(three(SA,[V,SA/2]),nf,function(){ Q.wr.done=true; step(wrapNext,why,2600); },
+      function(j){ fail(j===1?["That is the volume (what fits inside). The paper covers 6 faces: "+why[0],"那是体积（里面能装多少）。包装纸要包住 6 个面："+why[1]]:["That is only 3 faces: each face has a twin on the other side. "+why[0],"那只是 3 个面：每个面在对面还有一个一样的。"+why[1]]); }); }
+  function wrapScene(){ var wr=Q.wr, l=wr.l, w=wr.w, h=wr.h, dx=w*.5, dy=w*.36, f=fitU(0,0,l+dx,h+dy,area(),{l:48,r:56,t:40,b:40,max:W<700?36:46}), s='';
+    var fr=rectP(0,0,l,h), tp=[[0,h],[l,h],[l+dx,h+dy],[dx,h+dy]], sd=[[l,0],[l+dx,dy],[l+dx,h+dy],[l,h]], rw=Math.min(l,w)*.14;
+    s+=polyS(f,fr,"#ff9ab5")+polyS(f,tp,"#ffc2d4")+polyS(f,sd,"#f07a9c");
+    s+=polyS(f,[[l/2-rw,0],[l/2+rw,0],[l/2+rw,h],[l/2-rw,h]],"#ffd84a",{sw:1.5})+polyS(f,[[l/2-rw,h],[l/2+rw,h],[l/2+rw+dx,h+dy],[l/2-rw+dx,h+dy]],"#ffd84a",{sw:1.5});
+    s+='<text x="'+f1(f.X(l/2+dx/2))+'" y="'+f1(f.Y(h+dy/2))+'" text-anchor="middle" dominant-baseline="central" style="font-size:'+Math.round(f.u*1.3+14)+'px;stroke:none">🎀</text>';
+    s+=edgeL(f,[0,0],[l,0],[l/2,h/2],len(l),12)+edgeL(f,[0,0],[0,h],[l/2,h/2],len(h),10)+edgeL(f,[l,0],[l+dx,dy],[l/2,h/2],len(w),10);
+    if(wr.done) s+=txtS(f.X(l/2),f.Y(h/2),nf(2*(l*w+l*h+w*h)),{cls:"big",c:"#1f7a3f"});
+    return svg(s); }
+  function cubeNext(){ var good=turnNet(pick(NETS_OK)), bads=K.shuffle(NETS_NO.slice()).slice(0,2), t=0;
+    while(bads[0][1]===bads[1][1]&&t++<20) bads=K.shuffle(NETS_NO.slice()).slice(0,2);
+    var nets=[{c:good,ok:1}].concat(bads.map(function(b){ return {c:turnNet(b[0]),why:b[1]}; })), pos=K.shuffle([0,1,2]);
+    Q.wr={mode:"cube",nets:nets,pos:pos,done:false}; Q.scene=cubeScene; draw();
+    task(["🎁 Which net folds up into a cube?","🎁 哪个展开图能折成正方体？"]);
+    var L3=["A","B","C"], opts=[L3[pos[0]],L3[pos[1]],L3[pos[2]]];
+    ask(opts,function(x){ return '<b>'+x+'</b>'; },function(){ Q.wr.done=true; step(wrapNext,["Fold it up: every square finds its own side. 6 faces, no overlap!","折起来：每个方块都有自己的一面。6 个面，没有重叠！"],2400); },
+      function(j){ fail(nets[j].why); }); }
+  function cubeScene(){ var wr=Q.wr, bx=area(), h='', L3=["A","B","C"], NC=["#e8504a","#2f9e5b","#2b6fd6"];
+    function dims(c){ var w=0, hh=0; c.forEach(function(p){ w=Math.max(w,p[0]+1); hh=Math.max(hh,p[1]+1); }); return [w,hh]; }
+    var row=0, col=0; wr.nets.forEach(function(n){ var d=dims(n.c); row=Math.max(row,d[1]); col=Math.max(col,d[0]); });
+    var cw=Math.min((bx.w-20)/3/(col+.6),(bx.h-46)/(row+.4),W<700?30:44), crow=Math.min((bx.w-60)/(col+.4),(bx.h-20)/3/(row+.8),W<700?30:44), across=cw>=crow, u=across?cw:crow;
+    wr.nets.forEach(function(n,i){ var p=wr.pos[i], d=dims(n.c), sx, sy, ox, oy;
+      if(across){ sx=bx.x+bx.w*(p+.5)/3; sy=bx.y+bx.h/2+14; ox=sx-d[0]*u/2; oy=sy-d[1]*u/2; }
+      else { sx=bx.x+bx.w/2+18; sy=bx.y+bx.h*(p+.5)/3; ox=sx-d[0]*u/2; oy=sy-d[1]*u/2; }
+      n.c.forEach(function(q){ h+='<rect x="'+f1(ox+q[0]*u)+'" y="'+f1(oy+q[1]*u)+'" width="'+f1(u)+'" height="'+f1(u)+'" fill="'+(wr.done&&n.ok?"#9fe0b4":"#ffd0dc")+'" stroke="'+DK+'" stroke-width="2.5"/>'; });
+      var lx=across?sx:ox-26, ly=across?oy-22:sy;
+      n.lx=lx; n.ly=ly; n.col=NC[p];
+    });
+    var labs=wr.nets.map(function(n,i){ return '<div class="netl" style="left:'+f1(n.lx)+'px;top:'+f1(n.ly)+'px;background:'+n.col+'">'+L3[wr.pos[i]]+'</div>'; }).join("");
+    return svg(h)+labs; }
+
+  // ---------- input ----------
+  $("btns").addEventListener("click",function(e){ var b=e.target.closest?e.target.closest("button"):null; if(!b||!Q||b.disabled) return;
+    if(b.hasAttribute("data-o")&&Q.pick) return Q.pick(+b.getAttribute("data-o")); });
+  $("scene").addEventListener("click",function(e){ if(!Q) return; var t=e.target.closest?e.target.closest("[data-c],[data-f]"):null; if(!t) return;
+    if(Q.k==="floor"&&t.hasAttribute("data-c")) return floorCut(+t.getAttribute("data-c"));
+    if(Q.k==="net"&&t.hasAttribute("data-f")) return netFace(+t.getAttribute("data-f")); });
+  document.addEventListener("keydown",function(e){ if(!Q||$("over")||K.busy) return;
+    if(Q.pick&&/^[1-3]$/.test(e.key)) return Q.pick(+e.key-1); });
+
+  // ---------- the event is won ----------
+  function win(){
+    Q.over=true; K.hideAll(); var med=Q.wrong===0?"g":Q.wrong===1?"s":"b", mn=med==="g"?["🥇 Gold medal!","🥇 金牌！"]:med==="s"?["🥈 Silver medal!","🥈 银牌！"]:["🥉 Bronze medal!","🥉 铜牌！"];
+    task(['<span class="eqbig">'+mn[0]+'</span><span class="cn">'+T("You beat the raccoon!","你赢了浣熊！")+'</span>','<span class="eqbig">'+mn[1]+'</span><span class="cn">你赢了浣熊！</span>']);
+    var extra=Q.gold?(Q.tries?1:3):0;
+    K.done(true,Q.tries);
+    if(extra){ S.coins+=extra; K.D.coins+=extra; K.save(); K.hud(); K.later(function(){ K.float("⭐ +"+extra+" 🪙"); },500); }
+    S.medals[med]=(S.medals[med]||0)+1; K.save();
+    var c=$("vilb"); if(c){ var b=document.createElement("div"); b.className="brick"; b.textContent=med==="g"?"🥇":med==="s"?"🥈":"🥉"; b.style.left=(W/2)+"px"; b.style.top=(H/2)+"px"; $("stage").appendChild(b);
+      var bw=badgeSize(); K.later(function(){ b.style.left=(W-6-bw/2)+"px"; b.style.top=(W<700?6+bw*.35:H-44-bw*.55)+"px"; b.style.transform="scale(.8)"; },60);
+      K.later(function(){ b.remove(); drawBadge(true); K.tone([392,523,659],.06); },900); }
+  }
+  var mo=new MutationObserver(function(){ var o=$("over"); if(!o||o.querySelector(".endbadge")) return; var h2=o.querySelector("h2"); if(!h2) return;
+    h2.insertAdjacentHTML("afterend",'<div class="endbadge" style="background:#f6f0ff;border-radius:18px;padding:6px">'+cabSvg()+'</div><p style="margin:2px 0;font-weight:700;color:#ffe08a">🏅 '+T("My medals","我的奖牌")+' · '+medalN()+'</p>'); });
+  mo.observe($("wrap"),{childList:true});
+  window.__gw={tierOf:tierOf,q:function(){ return Q; },K:K,plan:function(){ return plan; },makePlan:makePlan,floorShape:floorShape,boxDims:boxDims};
+  K.start(); drawBadge(false);
+})();
+</script>
+</body></html>
