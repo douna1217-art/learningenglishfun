@@ -29,7 +29,7 @@
 .sc{position:absolute;z-index:6;transform:translate(-50%,-50%);font-size:1.5rem;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.15);cursor:pointer}
 .pz{position:absolute;z-index:5;border-radius:5px;box-shadow:inset 0 0 0 2px #7a4f1e,0 2px 0 rgba(0,0,0,.2);transition:left .8s ease-in-out,top .8s ease-in-out,width .8s,height .8s}
 .tag{position:absolute;z-index:4;transform:translate(-50%,0);font:700 1.05rem Fredoka,sans-serif;color:#1d3f73;background:#fff;border-radius:10px;padding:1px 9px;box-shadow:0 2px 0 rgba(0,0,0,.12);white-space:nowrap}
-.tag.ok{background:#d9f7e2;color:#1f7a3f}.tag.no{background:#ffe0dc;color:#b0352c}.tag.big{font-size:1.35rem;padding:3px 12px}
+.tag.ok{background:#d9f7e2;color:#1f7a3f}.tag.no{background:#ffe0dc;color:#b0352c}.tag.big{font-size:1.35rem;padding:3px 12px}.tag.pc{background:#fff4c2;color:#8a5a00}
 .kid{position:absolute;z-index:4;transform:translate(-50%,0);text-align:center;line-height:1}
 .kid i{display:block;font-style:normal;font-size:2rem;border-radius:50%;padding:4px;background:#fff;box-shadow:0 0 0 4px var(--c,#fff)}
 .wrap.fitted .kid i{font-size:2.5rem}
@@ -234,9 +234,9 @@
     Q.scene=function(){ var g=gd.geo(), s='', h='', x0=g.x0, y0=g.y0, Wr=g.Wr, Hr=g.Hr, fills=["#9fd0ff","#ffd27a","#a8e6b0","#ffb3c8"];
       if(!gd.cx||!gd.cy){ s+=rect(x0,y0,Wr,Hr,"#dbe9fb",DK,3,4);
         if(gd.cx){ s+=ln(g.px(at),y0,g.px(at),y0+Hr,DK,3); h+=tag(x0+(g.px(at)-x0)/2,y0-36,String(at))+tag((g.px(at)+x0+Wr)/2,y0-36,String(ao)); }
-        else { var mx=g.px(gd.x); s+=ln(mx,y0-8,mx,y0+Hr+8,"#e8504a",4); h+='<div class="sc" style="left:'+mx+'px;top:'+(y0+Hr+30)+'px;pointer-events:none">✂️</div>'+tag(x0+Wr/2,y0-36,String(a));
+        else { var mx=g.px(gd.x); s+=ticks(g,"x"); s+=ln(mx,y0-8,mx,y0+Hr+8,"#e8504a",4); if(gd.x>0&&gd.x<a){ var ty=y0+Hr/2-15; h+=tag(Math.min(Math.max(x0+22,(x0+mx)/2),mx-22),ty,String(gd.x),"pc")+tag(Math.max(Math.min(x0+Wr-22,(mx+x0+Wr)/2),mx+22),ty,String(a-gd.x),"pc"); } h+='<div class="sc" style="left:'+mx+'px;top:'+(y0+Hr+30)+'px;pointer-events:none">✂️</div>'+tag(x0+Wr/2,y0-36,String(a));
           h+='<div class="tk" data-gx="1" style="left:'+(x0+Wr/2)+'px;top:'+(y0+Hr/2)+'px;width:'+Wr+'px;height:'+Hr+'px"></div>'; }
-        if(gd.cx){ var my=g.py(gd.y); s+=ln(x0-8,my,x0+Wr+8,my,"#e8504a",4); h+='<div class="sc" style="left:'+(x0+Wr+30)+'px;top:'+my+'px;pointer-events:none">✂️</div>';
+        if(gd.cx){ var my=g.py(gd.y), cxl=x0+(g.px(at)-x0)/2; s+=ticks(g,"y"); s+=ln(x0-8,my,x0+Wr+8,my,"#e8504a",4); if(gd.y>0&&gd.y<b) h+=tag(cxl,Math.min(Math.max(y0+4,(y0+my)/2-15),my-32),String(gd.y),"pc")+tag(cxl,Math.max(Math.min(y0+Hr-32,(my+y0+Hr)/2-15),my+4),String(b-gd.y),"pc"); h+='<div class="sc" style="left:'+(x0+Wr+30)+'px;top:'+my+'px;pointer-events:none">✂️</div>';
           h+='<div class="tk" data-gy="1" style="left:'+(x0+Wr/2)+'px;top:'+(y0+Hr/2)+'px;width:'+Wr+'px;height:'+Hr+'px"></div>'; }
         h+='<div class="tag" style="left:'+(x0-12)+'px;top:'+(y0+Hr/2-16)+'px;transform:translate(-100%,0)">'+b+'</div>';
         return svg(s)+h; }
@@ -252,8 +252,11 @@
       return svg(s)+h; };
     gridCutButtons();
     task(['Cut the '+a+' × '+b+' pallet into parts that are easy to multiply.','把 '+a+' × '+b+' 的货板切成好乘的几块。']);
-    tell(Q.kn?["Another pallet!","再切一块货板！"]:["Move the ✂️ with ◀ ▶ or tap the pallet.","用 ◀ ▶ 移动 ✂️，或者直接点货板。"]);
+    tell(Q.kn?["Another pallet!","再切一块货板！"]:["Move the ✂️ with ◀ ▶ or tap the pallet. The numbers show the two parts.","用 ◀ ▶ 移动 ✂️，或者直接点货板。数字会告诉你切出的两块各是多少。"]);
   }
+  // a ruler along the side being cut: a short mark for every 1, a long one for every 10
+  function ticks(g,ax){ var gd=Q.gd, M=ax==="x"?gd.a:gd.b, o=""; for(var p=1;p<M;p++){ var L=p%10===0?16:7, c=p%10===0?"#1d3f73":"#7d97bd", w=p%10===0?3:1.5;
+      o+=ax==="x"?ln(g.px(p),g.y0,g.px(p),g.y0+L,c,w):ln(g.x0,g.py(p),g.x0+L,g.py(p),c,w); } return o; }
   function gridCutButtons(){ var gd=Q.gd, y=gd.cx;
     K.btns('<button type="button" class="bb" data-b="gl">'+(y?"▲":"◀")+'</button><button type="button" class="bb" data-b="gr">'+(y?"▼":"▶")+'</button><button type="button" class="bb go" data-b="gcut">✂️ '+T("Cut here","在这里切")+'</button>',3);
     Q.act={t:"cut",axis:y?"y":"x",n:y?tens(gd.b):tens(gd.a),at:y?gd.y:gd.x}; Q.o={type:"grid"}; Q.typing=null; Q.choose=null; Q.anim=false; draw(); }

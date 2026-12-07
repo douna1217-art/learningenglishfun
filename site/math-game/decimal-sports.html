@@ -88,7 +88,7 @@
 .hero{position:absolute;z-index:5;line-height:1;transform:translate(-50%,-100%);transition:left .9s ease-in-out,top .7s ease-in-out;pointer-events:none}
 .hero.bump{animation:hbump .5s}@keyframes hbump{30%{transform:translate(-30%,-100%) rotate(12deg)}60%{transform:translate(-60%,-100%) rotate(-8deg)}}
 .gate{position:absolute;z-index:4;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:14px}
-.gate span{font:700 1.45rem Fredoka,sans-serif;color:#17402a}.wrap.fitted .gate span{font-size:1.7rem}
+.gate span{font:700 1.45rem Fredoka,sans-serif;color:#17402a}.gate.sg span{font-size:2.6rem}.wrap.fitted .gate.sg span{font-size:3.2rem}.wrap.fitted .gate span{font-size:1.7rem}
 .tk{width:30px;height:46px}
 .seg{position:absolute;z-index:5;height:30px;border-radius:8px;background:#d8f1e1;box-shadow:inset 0 0 0 2px #9cd3b0;cursor:pointer}.seg:hover{background:#bfe8cc}
 .zoomtag{position:absolute;z-index:4;transform:translate(-50%,0);font:700 .95rem Fredoka,sans-serif;color:#1e8a4c}
@@ -118,7 +118,7 @@
   // wins with 3. Events come easier first through a level, and the numbers grow round by round. No hints before an
   // answer; after a mistake the helper says why.
   //   shrink   the hero must be exactly the size on the door: press ×10 or ÷10, then walk through   (hands-on)
-  //   gates    run through the door with the bigger (or smaller) number, the middle one if equal     (thinking)
+  //   gates    a ○ b: run through the door with the right sign, > = or <                              (thinking)
   //   archery  shoot the arrow at 2.37 on a number line that zooms in                               (hands-on)
   //   fishing  catch only the fish that fit the rule: between 2.3 and 2.4, equal to 0.4, …          (hands-on)
   //   podium   put the runners on the podium: fastest time (or longest jump) first                  (hands-on)
@@ -130,8 +130,8 @@
     id:"decimal-sports", store:"decimalSports.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["🏅 Decimal Sports Day","🏅 小数运动会"], name:"Decimal Sports Day", nameZh:"小数运动会", sub:["Place value, comparing and rounding decimals","小数的位值、比较和近似数"], lang:true, read:"button",
     score:["Events","项目"], goal:6, need:5, pause:2600,
     colors:{bg:"#effaf2",line:"#d2efdc",accent:"#1e8a4c",stage:"linear-gradient(180deg,#dff4ff,#f4fbf6)"},
-    how:['<div>🦊 Every event is a race against the fox. A right move takes you a step on; a mistake takes the fox a step on. The fox wins with 3.</div><div>🔍 ×10 moves every digit one place left; ÷10 moves them one place right.</div><div>⚖️ 0.4 = 0.40, and 0.40 is more than 0.38: compare place by place from the left.</div><div>🏅 Win an event for a medal: gold with no mistakes!</div>',
-         '<div>🦊 每个项目都在和狐狸比赛：做对一步，你往前跑一步；出错一次，狐狸往前跑一步。狐狸跑 3 步就赢了。</div><div>🔍 ×10，每个数字都往左移一位；÷10，往右移一位。</div><div>⚖️ 0.4 = 0.40，0.40 比 0.38 大：从左边的数位开始一位一位比。</div><div>🏅 赢了项目得奖牌：一次没错拿金牌！</div>'],
+    how:['<div>🦊 Every event is a race against the fox. A right move takes you a step on; a mistake takes the fox a step on. The fox wins with 3.</div><div>🔍 ×10 moves every digit one place left; ÷10 moves them one place right.</div><div>⚖️ 0.4 = 0.40, and 0.40 > 0.38: compare place by place from the left, then run through the > = or < door.</div><div>🏅 Win an event for a medal: gold with no mistakes!</div>',
+         '<div>🦊 每个项目都在和狐狸比赛：做对一步，你往前跑一步；出错一次，狐狸往前跑一步。狐狸跑 3 步就赢了。</div><div>🔍 ×10，每个数字都往左移一位；÷10，往右移一位。</div><div>⚖️ 0.4 = 0.40，0.40 > 0.38：从左边的数位开始一位一位比，再跑进 > = < 中对的那扇门。</div><div>🏅 赢了项目得奖牌：一次没错拿金牌！</div>'],
     welcome:["🏅 Welcome to Decimal Sports Day!","🏅 欢迎来到小数运动会！"], hello:["Ready, steady, go!","预备，跑！"],
     round:round, resize:function(){ if(Q&&!Q.over&&!Q.anim) draw(); }
   });
@@ -251,7 +251,9 @@
       var cols=["1000","100","10","1",".","1/10","1/100","1/1000"], cw=Math.min(52,(bx.w-10)/8), x0=bx.x+bx.w/2-cw*4, y0=gy+24, ch=Math.min(46,bx.y+bx.h-y0-6);
       for(var i=0;i<8;i++){ var lab=zh()?["千","百","十","个","·","十分","百分","千分"][i]:["Th","H","T","O","·","t","h","th"][i];
         if(i!==4) s+=rect(x0+i*cw+1,y0,cw-2,ch,"#ffffff","#9cc9ad",1.5,6); s+=txt(x0+(i+.5)*cw,y0+ch*.32,lab,Math.min(13,cw*.3),"#5b7f69"); }
-      var st=String(sh.m); for(var j=0;j<st.length;j++){ var p=(st.length-1-j)+sh.e, ci=p>=0?3-p:4-p; if(ci>=0&&ci<8) s+=txt(x0+(ci+.5)*cw,y0+ch*.85,st.charAt(j),Math.min(24,ch*.5),AC); }
+      // every place from the ones down to the last digit is written, so 0.033 shows 0 . 0 3 3
+      var st=String(sh.m), pmax=Math.max(st.length-1+sh.e,0), pmin=Math.min(sh.e,0);
+      for(var p=pmax;p>=pmin;p--){ var j=st.length-1-(p-sh.e), dg=j>=0&&j<st.length?st.charAt(j):"0", ci=p>=0?3-p:4-p; if(ci>=0&&ci<8) s+=txt(x0+(ci+.5)*cw,y0+ch*.85,dg,Math.min(24,ch*.5),AC); }
       s+='<circle cx="'+(x0+4.5*cw)+'" cy="'+(y0+ch*.75)+'" r="4" fill="'+DK+'"/>';
       return svg(s)+h; };
     K.btns('<button type="button" class="bb" data-b="x10">× 10</button><button type="button" class="bb" data-b="d10">÷ 10</button><button type="button" class="bb go" data-b="walk">🚪 '+T("Walk in","走进门")+'</button>',3);
@@ -259,13 +261,13 @@
     task(['Make the hero exactly <b>'+fmt(m,e0+k)+'</b> to fit the door, then walk in.','把小人变成正好 <b>'+fmt(m,e0+k)+'</b>，才能钻进门，然后走进去。']);
     tell(Q.got?["Next door!","下一扇门！"]:["× 10 makes you bigger, ÷ 10 smaller.","× 10 变大，÷ 10 变小。"]);
   }
-  function shrinkPress(up){ var sh=Q.sh; if(!sh||busyQ()||Q.k!=="shrink"||sh.pass) return; var ne=sh.e+(up?1:-1); if(sh.d+ne>4||ne<-4){ K.tone([180],.08); return; } sh.e=ne; sh.bump=false; if(Q.act) Q.act.k=sh.tg-sh.e; K.tone(up?[500,700]:[700,500],.05); draw(); }
+  function shrinkPress(up){ var sh=Q.sh; if(!sh||busyQ()||Q.k!=="shrink"||sh.pass) return; var ne=sh.e+(up?1:-1); if(sh.d+ne>4||ne<-3){ K.tone([180],.08); return; } sh.e=ne; sh.bump=false; if(Q.act) Q.act.k=sh.tg-sh.e; K.tone(up?[500,700]:[700,500],.05); draw(); }
   function shrinkWalk(){ var sh=Q.sh; if(!sh||busyQ()||Q.k!=="shrink"||sh.pass) return; var k=sh.k, a=fmt(sh.m,sh.e0), b=fmt(sh.m,sh.tg), pw=Math.abs(k), sup=["","","²","³"][pw];
     if(sh.e!==sh.tg){ sh.bump=true; var now=fmt(sh.m,sh.e), r=sh.tg-sh.e, rp=Math.abs(r), op=r>0?"×":"÷";
       return fail([(r<0?"Too big! ":"Too small! ")+"You are "+now+", the door is "+b+". "+b+" = "+now+" "+op+" "+Math.pow(10,rp)+": press "+op+" 10 "+(rp===1?"once":rp+" times")+" more.",(r<0?"太大了！":"太小了！")+"你是 "+now+"，门是 "+b+"。"+b+" = "+now+" "+op+" "+Math.pow(10,rp)+"：还要按 "+rp+" 次 "+op+" 10。"]); }
     sh.pass=true; step(shrinkNext,[(k>0?a+" × 10"+(pw>1?sup:"")+" = "+b:a+" ÷ 10"+(pw>1?sup:"")+" = "+b)+(k>0?". Every digit moved "+pw+" place"+(pw>1?"s":"")+" left.":". Every digit moved "+pw+" place"+(pw>1?"s":"")+" right."),(k>0?a+" × 10"+(pw>1?sup:"")+" = "+b+"。每个数字都往左移了 "+pw+" 位。":a+" ÷ 10"+(pw>1?sup:"")+" = "+b+"。每个数字都往右移了 "+pw+" 位。")],2000); }
 
-  // ---------- gates: run through the door with the bigger (or smaller) number ----------
+  // ---------- gates: a ○ b, run through the door with the right sign ----------
   // two decimals to compare; each kind is a common trap
   function pairFor(L){ var a, b, kind=pick(L<=1?["tenth","whole","tenth"]:L<=2?["tenth","zero","whole","place"]:["tenth","zero","whole","place","thou"]), w=rint(0,L<=2?3:9)*1000;
     if(kind==="tenth"){ var x=rint(2,9); a=w+x*100; b=K.rnd(2)?w+(x-1)*100+rint(1,9)*10:w+x*100+rint(1,9)*10; }      // 0.4 and 0.38, or 0.4 and 0.43
@@ -276,27 +278,33 @@
     return K.rnd(2)?[a,b,kind]:[b,a,kind]; }
   function newGates(){ Q.need=Q.tier===0?5:6; gatesNext(); }
   function gatesNext(){
-    var L=Q.L, pr, key, t=0, small=L>=3&&K.rnd(3)===0;
+    var L=Q.L, pr, key, t=0;
     do{ pr=pairFor(L); key=pr[0]+":"+pr[1]; }while(!fresh(key)&&t++<60);
-    var a=pr[0], b=pr[1], pa=places(a), pb=places(b);
+    var a=pr[0], b=pr[1];
     // the equal pair shows both ways of writing it
     var sa=pr[2]==="zero"?V(a,1):D(a), sb=pr[2]==="zero"?V(b,2):D(b);
     if(pr[2]==="zero"&&K.rnd(2)){ var tmp=sa; sa=sb; sb=tmp; }
-    var ans=a===b?1:(small?(a<b?0:2):(a>b?0:2)), gt={a:a,b:b,sa:sa,sb:sb,small:small,ans:ans,go:-1,ok:false}; Q.gt=gt;
-    Q.scene=function(){ var bx=area(), h='', s='', gw=Math.min(130,bx.w/3.4), gh=Math.min(130,bx.h*.42), gy=bx.y+16, lab=[sa,"=",sb];
-      for(var i=0;i<3;i++){ var x=bx.x+bx.w*(i+.5)/3; s+=rect(x-gw/2,gy,gw,gh,i===1?"#e7f1ff":"#fff7e0",i===gt.go?(gt.ok?"#2f9e5b":"#e8504a"):DK,i===gt.go?5:3,14);
-        h+='<div class="gate" data-g="'+i+'" style="left:'+(x-gw/2)+'px;top:'+gy+'px;width:'+gw+'px;height:'+gh+'px"><span>'+lab[i]+'</span></div>'; }
-      h+=tag(bx.x+bx.w/2,gy+gh+12,small?T("⬇ The SMALLER number wins","⬇ 小的数能过"):T("⬆ The BIGGER number wins","⬆ 大的数能过"),small?"no":"ok");
-      var rx=gt.go<0?bx.x+bx.w/2:bx.x+bx.w*(gt.go+.5)/3, ry=gt.go<0?bx.y+bx.h-20:gy+gh+(gt.ok?-gh*.4:40);
-      h+='<div class="hero'+(gt.go>=0&&!gt.ok?" bump":"")+'" style="left:'+rx+'px;top:'+ry+'px;font-size:'+Math.min(56,bx.h*.16)+'px">🏃</div>';
+    // three doors, one for each sign: the runner goes through the sign that makes the sentence true
+    var SG=[">","=","<"], ans=a>b?0:a===b?1:2, gt={a:a,b:b,sa:sa,sb:sb,ans:ans,go:-1,ok:false}; Q.gt=gt;
+    Q.scene=function(){ var bx=area(), h='', s='', cw=Math.min(150,bx.w/3.2), ch=Math.min(84,bx.h*.22), cy=bx.y+10,
+        gw=Math.min(120,bx.w/3.6), gh=Math.min(110,bx.h*.3), gy=cy+ch+Math.min(40,bx.h*.08), mid=bx.x+bx.w/2;
+      // the number sentence: a ○ b, the gap fills with the sign once it is right
+      [[sa,.2],[sb,.8]].forEach(function(c){ var x=bx.x+bx.w*c[1]; s+=rect(x-cw/2,cy,cw,ch,"#fff7e0",DK,3,14); h+='<div class="gate" style="left:'+(x-cw/2)+'px;top:'+cy+'px;width:'+cw+'px;height:'+ch+'px;cursor:default"><span>'+c[0]+'</span></div>'; });
+      s+='<circle cx="'+mid+'" cy="'+(cy+ch/2)+'" r="'+Math.min(30,ch*.38)+'" fill="'+(gt.ok?"#d9f7e2":"#ffffff")+'" stroke="'+(gt.ok?"#2f9e5b":DK)+'" stroke-width="3"/>';
+      if(gt.ok) s+=txt(mid,cy+ch/2+11,SG[ans],30,"#1f7a3f");
+      for(var i=0;i<3;i++){ var x=bx.x+bx.w*(i+.5)/3; s+=rect(x-gw/2,gy,gw,gh,"#e7f1ff",i===gt.go?(gt.ok?"#2f9e5b":"#e8504a"):DK,i===gt.go?5:3,14);
+        h+='<div class="gate sg" data-g="'+i+'" style="left:'+(x-gw/2)+'px;top:'+gy+'px;width:'+gw+'px;height:'+gh+'px"><span>'+SG[i]+'</span></div>'; }
+      var rx=gt.go<0?mid:bx.x+bx.w*(gt.go+.5)/3, ry=gt.go<0?bx.y+bx.h-20:gy+gh+(gt.ok?-gh*.4:40);
+      h+='<div class="hero'+(gt.go>=0&&!gt.ok?" bump":"")+'" style="left:'+rx+'px;top:'+Math.min(ry,bx.y+bx.h-20)+'px;font-size:'+Math.min(56,bx.h*.16)+'px">🏃</div>';
       return svg(s)+h; };
     K.hideAll(); Q.act={t:"gate",ans:ans}; Q.anim=false; draw();
-    task([small?'Run through the door with the <b>smaller</b> number. Equal? Take the middle door.':'Run through the door with the <b>bigger</b> number. Equal? Take the middle door.',small?'跑进数<b>更小</b>的门；一样大就走中间的门。':'跑进数<b>更大</b>的门；一样大就走中间的门。']);
-    if(!Q.got) tell(["Tap a door to run!","点一扇门，冲过去！"]);
+    task(['Which sign makes it true? <b>'+sa+' ○ '+sb+'</b> Run through that door.','哪个符号对？<b>'+sa+' ○ '+sb+'</b> 跑进那扇门。']);
+    tell(Q.got?["Next gate!","下一组门！"]:["Tap a door to run!","点一扇门，冲过去！"]);
   }
   function gateTap(i){ var gt=Q.gt; if(!gt||busyQ()||Q.k!=="gates"||gt.ok) return; gt.go=i;
     if(i===gt.ans){ gt.ok=true; return step(gatesNext,cmpWhy(gt.a,gt.b,gt.sa,gt.sb),1700); }
-    var w=cmpWhy(gt.a,gt.b,gt.sa,gt.sb); if(gt.a!==gt.b&&i===1) w=[D(gt.a)+" and "+D(gt.b)+" are not equal. "+w[0],D(gt.a)+" 和 "+D(gt.b)+" 不相等。"+w[1]];
+    var SG=[">","=","<"], w=cmpWhy(gt.a,gt.b,gt.sa,gt.sb), ok=gt.sa+" "+SG[gt.ans]+" "+gt.sb+".";
+    w=gt.a!==gt.b&&i===1?[D(gt.a)+" and "+D(gt.b)+" are not equal. "+w[0]+" So "+ok,D(gt.a)+" 和 "+D(gt.b)+" 不相等。"+w[1]+"所以 "+ok]:[w[0]+" So "+ok,w[1]+"所以 "+ok];
     fail(w); K.later(function(){ if(Q&&Q.gt===gt&&!Q.over){ gt.go=-1; draw(); } },1200); }
 
   // ---------- archery: hit the target on a number line that zooms in ----------

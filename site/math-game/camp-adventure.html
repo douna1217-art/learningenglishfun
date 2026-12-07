@@ -321,9 +321,11 @@
       var ix=bx.x, iw=wide?bx.w*.6:bx.w, iy=bx.y+4, ih=wide?bx.h-8:bx.h*.52, cw=iw/cols, rh=Math.min(92,ih/rows);
       // the backpack (or tank, or tent) and what is in it
       var px=wide?bx.x+bx.w*.8:bx.x+bx.w/2, py=wide?bx.y+bx.h*.2:bx.y+ih+18, pw=wide?Math.min(230,bx.w*.36):Math.min(300,bx.w-20), ph=wide?bx.h*.7:bx.y+bx.h-py-4;
+      // on a narrow screen the target sits on the box's top edge, at the right, and the rows of gear end above it (an item is about 64 px tall)
+      if(!wide&&rows>1) rh=Math.min(rh,(py-22-iy-64)/(rows-1));
       s+=rect(px-pw/2,py,pw,ph,"#fff7e6","#7a5230",3,22);
-      h+='<div class="pic" style="left:'+(px-pw/2+26)+'px;top:'+(py+24)+'px">'+(uk==="kg"?"🎒":uk==="L"?"🪣":"⛺")+'</div>';
-      h+=tag(px+14,py-34,T("Exactly ","正好 ")+bigV(TG,u)+" "+u.big,"big");
+      h+='<div class="pic" style="left:'+(px+pw/2-36)+'px;top:'+(py+ph-34)+'px">'+(uk==="kg"?"🎒":uk==="L"?"🪣":"⛺")+'</div>';
+      h+=tag(wide?px+14:px+pw/2-78,wide?py-34:py-20,T("Exactly ","正好 ")+bigV(TG,u)+" "+u.big,"big");
       var k2=0; items.forEach(function(it,i){ var inb=pk.inb.indexOf(i)>=0, x, y;
         if(inb){ var c2=Math.max(2,Math.floor((pw-60)/86)); x=px-pw/2+70+(k2%c2)*86; y=py+12+Math.floor(k2/c2)*58; k2++; }
         else { var j=i; x=ix+cw*(j%cols+.5); y=iy+rh*Math.floor(j/cols)+6; }
