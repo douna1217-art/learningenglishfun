@@ -61,6 +61,10 @@
 .wrap.fitted .nz>b{font-size:1.1rem}
 @media (max-width:600px){.nz>b{font-size:.8rem;left:7px;top:3px}.tb div{font-size:1rem}.tb .h{font-size:.8rem}.rule{font-size:.9rem;padding:3px 8px}}
 .shp{position:absolute;z-index:5;pointer-events:none}
+.pc{position:absolute;z-index:9;cursor:grab;touch-action:none;border-radius:14px;background:rgba(255,255,255,.55);box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.pc.sel{background:#fff6c8;box-shadow:inset 0 0 0 4px #f0b429}.pc.drag{z-index:30;cursor:grabbing;background:transparent;box-shadow:none;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+.pc svg{pointer-events:none}
+.nz>i.th{position:absolute;pointer-events:none;background:#fff;border-radius:8px;box-shadow:0 1px 0 rgba(0,0,0,.12)}
 .shp.fly{transition:left .6s ease-in-out,top .6s ease-in-out,transform .6s ease-in-out}
 </style>
 </head><body>
@@ -76,7 +80,7 @@
   //   walk    walk the turtle to the treasure at (x, y) with ← ↑ ↓ →, round the rocks, then dig                      (hands-on)
   //   parrot  the parrot sits on a crossing: which ordered pair is it?                                               (thinking)
   //   rule    fill in a table from a rule, plot the pairs, see the straight line, then use the pattern              (hands-on)
-  //   shape   a shape with its marks (right angles, equal sides, parallel sides): put it in the innermost box it fits (hands-on)
+  //   shape   four shapes with their marks (right angles, equal sides, parallel sides): drag each into the innermost box it fits (hands-on)
   //   build   tap 4 crossings to make the shape asked for (a rectangle that is not a square, a tilted square…)   (hands-on)
   // Winning an event gives a medal: gold with no mistakes, silver with one, bronze with two.
   var $=function(id){ return document.getElementById(id); };
@@ -328,57 +332,78 @@
     para:{z:2,v:[[0,0],[1.6,0],[2.15,1],[.55,1]],n:["parallelogram","平行四边形"]},rhombus:{z:2,v:[[0,0],[1,0],[1.5,R3],[.5,R3]],n:["parallelogram with four equal sides","四条边相等的平行四边形"]},
     trap:{z:1,v:[[0,0],[2,0],[1.5,1],[.35,1]],n:["quadrilateral with one pair of parallel sides","只有一组对边平行的四边形"]},kite:{z:1,v:[[0,.5],[.5,0],[1.7,.5],[.5,1]],n:["quadrilateral","四边形"]},
     tri:{z:0,v:[[0,0],[1.4,0],[.5,1.1]],n:["triangle","三角形"]},pent:{z:0,v:[0,1,2,3,4].map(function(i){ var a=-Math.PI/2+i*2*Math.PI/5; return [Math.cos(a),-Math.sin(a)]; }),n:["pentagon","五边形"]}};
-  function newShape(){ Q.need=Q.L>=3?5:4; Q.sp={done:0}; shapeNext(); }
-  function shapeNext(){ var L=Q.L, sp=Q.sp, pool=L<=1?["square","rect","para","trap"]:L<=2?["square","rect","para","rhombus","trap","kite"]:["square","rect","para","rhombus","trap","kite","tri","pent"], kd, t=0, rot;
-    if(Q.got>=4) return shapeSay();
-    do{ kd=pick(pool); rot=L<=1?0:pick([0,0,20,45,-30,70]); }while((!fresh(kd)||(Q.got===0&&kd==="square"&&L<=1&&false))&&t++<60);
-    sp.k=kd; sp.rot=rot; sp.flip=K.rnd(2); sp.zt=null; sp.ok=false; sp.say=false;
-    Q.scene=shapeScene; Q.act={t:"zone",ans:SH[kd].z}; Q.anim=false; K.hideAll(); draw();
-    task(['Put the shape in the <b>innermost</b> box it belongs in.','把这个图形放进它能进的<b>最里面</b>的那个框。']);
-    tell(Q.got?["Next shape!","下一个图形！"]:["Look at the marks: ⌐ is a right angle, | marks equal sides, › marks parallel sides.","看记号：直角符号表示直角，| 表示边一样长，› 表示边平行。"]); }
+  function newShape(){ Q.need=Q.L>=3?5:4; Q.sp={}; shapeRound(); }
+  // a round: four shapes in the tray; drag each one into the innermost box it belongs in
+  function shapeRound(){ var L=Q.L, sp=Q.sp, pool=L<=1?["square","rect","para","trap"]:L<=2?["square","rect","para","rhombus","trap","kite"]:["square","rect","para","rhombus","trap","kite","tri","pent"];
+    var ks=K.shuffle(pool.slice()).slice(0,4);
+    sp.items=ks.map(function(k){ return {k:k,rot:L<=1?0:pick([0,0,20,45,-30,70]),flip:K.rnd(2),z:null}; });
+    sp.sel=null; sp.zt=null; sp.ok=false; sp.say=false; Q.scene=shapeScene; K.hideAll(); shapeAct(); draw();
+    task(['Drag each shape into the <b>innermost</b> box it belongs in.','把每个图形拖进它能进的<b>最里面</b>的那个框。']);
+    tell(["Look at the marks: ⌐ is a right angle, | marks equal sides, › marks parallel sides.","看记号：直角符号表示直角，| 表示边一样长，› 表示边平行。"]); }
+  function shapeAct(){ var sp=Q.sp, i; for(i=0;i<sp.items.length;i++) if(sp.items[i].z===null){ Q.act={t:"drag",i:i,ans:SH[sp.items[i].k].z}; Q.anim=false; return; } Q.act=null; }
   function zones(){ return Q.L>=3?[0,1,2,3,4]:[1,2,3,4]; }
-  function shapeScene(){ var bx=area(), wide=bx.w>560, sp=Q.sp, h='', s='', pb, zb;
-    if(wide){ pb={x:bx.x,y:bx.y,w:bx.w*.36,h:bx.h}; zb={x:bx.x+bx.w*.38,y:bx.y,w:bx.w*.62,h:bx.h}; } else { pb={x:bx.x,y:bx.y,w:bx.w,h:bx.h*.36}; zb={x:bx.x,y:bx.y+bx.h*.38,w:bx.w,h:bx.h*.62}; }
-    // the nested boxes
-    var zs=zones(), dx=Math.min(26,zb.w*.06), dt=wide?30:24, db=Math.min(14,zb.h*.04);
+  function shapeScene(){ var bx=area(), wide=bx.w>560, sp=Q.sp, h='', pb, zb;
+    if(wide){ pb={x:bx.x,y:bx.y,w:bx.w*.36,h:bx.h}; zb={x:bx.x+bx.w*.38,y:bx.y,w:bx.w*.62,h:bx.h}; } else { var th=Math.min(bx.h*.3,bx.w/4); pb={x:bx.x,y:bx.y,w:bx.w,h:th}; zb={x:bx.x,y:bx.y+th+6,w:bx.w,h:bx.h-th-6}; }
+    // the nested boxes; the shapes already sorted sit small in the top strip of their box. The innermost box keeps room to drop in.
+    var zs=zones(), dx=Math.min(26,zb.w*.06), db=wide?Math.min(14,zb.h*.04):6, dt=Math.max(20,Math.min(wide?40:30,(zb.h-(wide?90:56))/(zs.length-1)-db)), ts=dt-6;
     zs.forEach(function(z,i){ var x=zb.x+i*dx, y=zb.y+i*dt, w=zb.w-2*i*dx, hh=zb.h-i*(dt+db), cl=sp.zt===z?(sp.ok?" ok":" no"):"";
-      h+='<div class="nz'+cl+'" data-z="'+z+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+hh+'px;z-index:'+(3+i)+';--c:'+ZC[z]+';--b:'+ZB[z]+'"><b>'+T(ZN[z][0],ZN[z][1])+'</b></div>'; });
+      h+='<div class="nz'+cl+'" data-z="'+z+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+hh+'px;z-index:'+(3+i)+';--c:'+ZC[z]+';--b:'+ZB[z]+'"><b>'+T(ZN[z][0],ZN[z][1])+'</b>';
+      var j=0; (sp.items||[]).forEach(function(it){ if(it.z!==z) return; h+='<i class="th" style="right:'+(8+j*(ts+4))+'px;top:3px;width:'+ts+'px;height:'+ts+'px">'+pieceSvg(it,ts,ts,3)+'</i>'; j++; });
+      h+='</div>'; });
     Q.zb=zb;
-    if(sp.say){ return svg(s)+h; }
-    // the shape, with its marks, in the panel
-    s+=shapeSvg(SH[sp.k].v,sp.rot,sp.flip,pb);
-    return svg(s)+h; }
-  function shapeSvg(v,rot,flip,b){ var a=rot*Math.PI/180, pts=v.map(function(p){ var x=flip?-p[0]:p[0], y=p[1]; return [x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)]; });
+    if(sp.say) return h;
+    // the tray: four shapes, two by two on a wide screen, in a row on a phone
+    var cols=wide?2:4, rows=wide?2:1, cw=pb.w/cols, chh=Math.min(pb.h/rows,wide?220:pb.h);
+    var y0=pb.y+(pb.h-chh*rows)/2; sp.pos=[];
+    sp.items.forEach(function(it,i){ var c=i%cols, r=Math.floor(i/cols), x=pb.x+c*cw+4, y=y0+r*chh+4, w=cw-8, hh=chh-8; sp.pos.push([x,y]);
+      if(it.z!==null) return;
+      h+='<div class="pc'+(sp.sel===i?" sel":"")+'" data-i="'+i+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+hh+'px">'+pieceSvg(it,w,hh,Math.min(22,w*.14))+'</div>'; });
+    return h; }
+  function pieceSvg(it,w,h,pad){ return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" style="overflow:visible">'+shapeSvg(SH[it.k].v,it.rot,it.flip,{x:0,y:0,w:w,h:h},pad)+'</svg>'; }
+  function shapeSvg(v,rot,flip,b,pad){ if(pad==null) pad=22; var a=rot*Math.PI/180, pts=v.map(function(p){ var x=flip?-p[0]:p[0], y=p[1]; return [x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)]; });
     var mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9; pts.forEach(function(p){ mnx=Math.min(mnx,p[0]); mxx=Math.max(mxx,p[0]); mny=Math.min(mny,p[1]); mxy=Math.max(mxy,p[1]); });
-    var sc=Math.min((b.w-50)/(mxx-mnx),(b.h-40)/(mxy-mny),170), cx=b.x+b.w/2, cy=b.y+b.h/2;
-    var P2=pts.map(function(p){ return [cx+(p[0]-(mnx+mxx)/2)*sc,cy-(p[1]-(mny+mxy)/2)*sc]; }), n=P2.length, s=poly(P2,"#ffe9a8",DK,3.5), i;
+    var sc=Math.min((b.w-2*pad)/(mxx-mnx),(b.h-2*pad)/(mxy-mny),170), cx=b.x+b.w/2, cy=b.y+b.h/2, mk=Math.min(1,sc/60);
+    var P2=pts.map(function(p){ return [cx+(p[0]-(mnx+mxx)/2)*sc,cy-(p[1]-(mny+mxy)/2)*sc]; }), n=P2.length, s=poly(P2,"#ffe9a8",DK,mk<.6?2:3.5), i;
     var L=[], E=[]; for(i=0;i<n;i++){ var p=P2[i], q=P2[(i+1)%n]; E.push([q[0]-p[0],q[1]-p[1]]); L.push(Math.hypot(q[0]-p[0],q[1]-p[1])); }
     // right angles
-    for(i=0;i<n;i++){ var e1=E[(i+n-1)%n], e2=E[i], dot=e1[0]*e2[0]+e1[1]*e2[1]; if(Math.abs(dot)<1e-4*L[i]*L[(i+n-1)%n]){ var c=P2[i], u=[-e1[0]/L[(i+n-1)%n]*13,-e1[1]/L[(i+n-1)%n]*13], w=[e2[0]/L[i]*13,e2[1]/L[i]*13];
+    for(i=0;i<n;i++){ var e1=E[(i+n-1)%n], e2=E[i], dot=e1[0]*e2[0]+e1[1]*e2[1]; if(Math.abs(dot)<1e-4*L[i]*L[(i+n-1)%n]){ var c=P2[i], u=[-e1[0]/L[(i+n-1)%n]*13*mk,-e1[1]/L[(i+n-1)%n]*13*mk], w=[e2[0]/L[i]*13*mk,e2[1]/L[i]*13*mk];
       s+='<path d="M'+(c[0]+u[0]).toFixed(1)+' '+(c[1]+u[1]).toFixed(1)+' L'+(c[0]+u[0]+w[0]).toFixed(1)+' '+(c[1]+u[1]+w[1]).toFixed(1)+' L'+(c[0]+w[0]).toFixed(1)+' '+(c[1]+w[1]).toFixed(1)+'" fill="none" stroke="'+DK+'" stroke-width="2.2"/>'; } }
     // equal sides: one tick for the first group, two for the second
     var grp=[], gn=0; for(i=0;i<n;i++) grp.push(-1);
     for(i=0;i<n;i++){ if(grp[i]>=0) continue; var same=[i]; for(var j=i+1;j<n;j++) if(grp[j]<0&&Math.abs(L[i]-L[j])<1e-4*L[i]) same.push(j); if(same.length>1){ gn++; same.forEach(function(k){ grp[k]=gn; }); } }
-    for(i=0;i<n;i++) if(grp[i]>0){ var m=[(P2[i][0]+P2[(i+1)%n][0])/2,(P2[i][1]+P2[(i+1)%n][1])/2], d=[E[i][0]/L[i],E[i][1]/L[i]], nn=[-d[1]*8,d[0]*8];
+    for(i=0;i<n;i++) if(grp[i]>0){ var m=[(P2[i][0]+P2[(i+1)%n][0])/2,(P2[i][1]+P2[(i+1)%n][1])/2], d=[E[i][0]/L[i],E[i][1]/L[i]], nn=[-d[1]*8*mk,d[0]*8*mk];
       for(var t=0;t<grp[i];t++){ var o=(t-(grp[i]-1)/2)*6; s+=ln(m[0]+d[0]*o-nn[0],m[1]+d[1]*o-nn[1],m[0]+d[0]*o+nn[0],m[1]+d[1]*o+nn[1],"#c0392b",2.6); } }
     // parallel sides: › on the first pair, ›› on the second, all pointing the same way along the pair (four-sided shapes only)
     if(n===4){ var pc=0; [[0,2],[1,3]].forEach(function(pr){ var a1=E[pr[0]], a2=E[pr[1]], cr=a1[0]*a2[1]-a1[1]*a2[0]; if(Math.abs(cr)>1e-4*L[pr[0]]*L[pr[1]]) return; pc++;
-      var u=[a1[0]/L[pr[0]],a1[1]/L[pr[0]]], nn=[-u[1]*6,u[0]*6];
+      var u=[a1[0]/L[pr[0]],a1[1]/L[pr[0]]], nn=[-u[1]*6*mk,u[0]*6*mk];
       pr.forEach(function(k){ var f=k===pr[0]?.3:.7, at=[P2[k][0]+E[k][0]*f,P2[k][1]+E[k][1]*f];
-        for(var t=0;t<pc;t++){ var c=[at[0]+u[0]*t*7,at[1]+u[1]*t*7];
-          s+='<path d="M'+(c[0]-u[0]*6+nn[0]).toFixed(1)+' '+(c[1]-u[1]*6+nn[1]).toFixed(1)+' L'+c[0].toFixed(1)+' '+c[1].toFixed(1)+' L'+(c[0]-u[0]*6-nn[0]).toFixed(1)+' '+(c[1]-u[1]*6-nn[1]).toFixed(1)+'" fill="none" stroke="'+AC+'" stroke-width="2.6" stroke-linecap="round"/>'; } }); }); }
+        for(var t=0;t<pc;t++){ var c=[at[0]+u[0]*t*7*mk,at[1]+u[1]*t*7*mk];
+          s+='<path d="M'+(c[0]-u[0]*6*mk+nn[0]).toFixed(1)+' '+(c[1]-u[1]*6*mk+nn[1]).toFixed(1)+' L'+c[0].toFixed(1)+' '+c[1].toFixed(1)+' L'+(c[0]-u[0]*6*mk-nn[0]).toFixed(1)+' '+(c[1]-u[1]*6*mk-nn[1]).toFixed(1)+'" fill="none" stroke="'+AC+'" stroke-width="2.6" stroke-linecap="round"/>'; } }); }); }
     return s; }
   // why: what the shape has, box by box
   var WHY=[[],["It has 4 straight sides, so it is a quadrilateral.","它有 4 条直的边，是四边形。"],["Both pairs of opposite sides are parallel, so it is a parallelogram.","两组对边都平行，是平行四边形。"],["It has 4 right angles, so it is a rectangle.","它有 4 个直角，是长方形。"],["All 4 sides are equal too, so it is a square.","4 条边还都一样长，是正方形。"]];
   var NOT=[[],["A quadrilateral has 4 sides; this one does not.","四边形有 4 条边，这个图形不是 4 条边。"],["A parallelogram needs both pairs of opposite sides parallel; this one does not have them.","平行四边形要两组对边都平行，这个图形没有。"],["A rectangle needs 4 right angles; this one has none.","长方形要有 4 个直角，这个图形没有直角。"],["A square needs 4 right angles and 4 equal sides; this one does not have both.","正方形要 4 个直角，而且 4 条边一样长，这个图形不全有。"]];
-  function shapeTap(z){ var sp=Q.sp; if(!sp||busyQ()||Q.k!=="shape") return; if(sp.say) return; var c=SH[sp.k].z; sp.zt=z;
-    if(z===c){ sp.ok=true; var en=[], cn=[]; for(var i=1;i<=c;i++){ en.push(WHY[i][0]); cn.push(WHY[i][1]); }
-      return step(shapeNext,c?[en[en.length-1],cn[cn.length-1]]:["It is not a quadrilateral: it has "+SH[sp.k].v.length+" sides.","它不是四边形：它有 "+SH[sp.k].v.length+" 条边。"],1700); }
+  function shapeDrop(i,z){ var sp=Q.sp; if(!sp||busyQ()||Q.k!=="shape"||sp.say) return; var it=sp.items[i]; if(!it||it.z!==null) return; var kd=it.k, c=SH[kd].z; sp.sel=null; sp.zt=z;
+    if(z===c){ sp.ok=true; it.z=z; var msg=c?WHY[c]:["It is not a quadrilateral: it has "+SH[kd].v.length+" sides.","它不是四边形：它有 "+SH[kd].v.length+" 条边。"];
+      return step(function(){ sp.zt=null; sp.ok=false; var left=sp.items.filter(function(x){ return x.z===null; }).length; if(!left) return Q.got>=4?shapeSay():shapeRound(); shapeAct(); draw(); },msg,1300); }
     var why;
     if(z<c){ var e2=[], c2=[]; for(var j=Math.max(z,0)+1;j<=c;j++){ e2.push(WHY[j][0]); c2.push(WHY[j][1]); }
       why=z===0?["It is not in “other shapes”. "+e2.join(" "),"它不属于“其他图形”。"+c2.join("")]:["Yes, it is one of the "+ZN[z][0].toLowerCase()+", but it fits further in. "+e2.join(" "),"没错，它是"+ZN[z][1]+"，但还能往里放。"+c2.join("")]; }
-    else { var miss1=c+1; why=[NOT[miss1][0],NOT[miss1][1]]; if(sp.k==="rhombus"&&z>=3) why=["Its 4 sides are equal, but it has no right angles, so it is not a rectangle or a square.","它 4 条边一样长，但没有直角，所以不是长方形，也不是正方形。"]; if(sp.k==="rect"&&z===4) why=["A square needs 4 equal sides: this rectangle has long sides and short sides.","正方形要 4 条边一样长：这个长方形有长边和短边。"]; }
+    else { var miss1=c+1; why=[NOT[miss1][0],NOT[miss1][1]]; if(kd==="rhombus"&&z>=3) why=["Its 4 sides are equal, but it has no right angles, so it is not a rectangle or a square.","它 4 条边一样长，但没有直角，所以不是长方形，也不是正方形。"]; if(kd==="rect"&&z===4) why=["A square needs 4 equal sides: this rectangle has long sides and short sides.","正方形要 4 条边一样长：这个长方形有长边和短边。"]; }
     fail(why); K.later(function(){ if(Q&&Q.sp===sp&&!Q.over&&!sp.ok){ sp.zt=null; draw(); } },1500); }
+  // dragging a shape: it follows the finger; let go over a box to put it there. A tap picks it, then a tap on a box puts it there.
+  var drg=null;
+  $("scene").addEventListener("pointerdown",function(e){ var el=e.target.closest?e.target.closest(".pc"):null; if(!el||!Q||Q.k!=="shape"||busyQ()) return;
+    var sc=$("scene"), r=sc.getBoundingClientRect(), z=(sc.offsetWidth&&r.width/sc.offsetWidth)||1;
+    drg={i:+el.getAttribute("data-i"),el:el,x:e.clientX,y:e.clientY,l:parseFloat(el.style.left),t:parseFloat(el.style.top),z:z,moved:false}; try{ el.setPointerCapture(e.pointerId); }catch(er){} e.preventDefault(); });
+  $("scene").addEventListener("pointermove",function(e){ if(!drg) return; var dx=(e.clientX-drg.x)/drg.z, dy=(e.clientY-drg.y)/drg.z; if(!drg.moved&&Math.abs(dx)+Math.abs(dy)<6) return;
+    if(!drg.moved){ drg.moved=true; drg.el.classList.add("drag"); }
+    drg.el.style.left=(drg.l+dx)+"px"; drg.el.style.top=(drg.t+dy)+"px"; });
+  function dragEnd(e){ if(!drg) return; var d=drg; drg=null;
+    if(!d.moved){ var sp=Q.sp; sp.sel=sp.sel===d.i?null:d.i; pop(); draw(); return; }
+    d.el.style.visibility="hidden"; var u=document.elementFromPoint(e.clientX,e.clientY), zn=u&&u.closest?u.closest("[data-z]"):null; d.el.style.visibility="";
+    if(zn) return shapeDrop(d.i,+zn.getAttribute("data-z")); draw(); }
+  $("scene").addEventListener("pointerup",dragEnd); $("scene").addEventListener("pointercancel",function(){ if(drg){ drg=null; draw(); } });
   // the last step on higher levels: is a sentence about the boxes true?
   var SAYS=[[["All squares are rectangles.","所有正方形都是长方形。"],true,["Yes: a square has 4 right angles, so the square box is inside the rectangle box.","对：正方形有 4 个直角，所以正方形的框在长方形的框里面。"]],
     [["All rectangles are squares.","所有长方形都是正方形。"],false,["Not true: a rectangle can have long sides and short sides. Only some rectangles are squares.","不对：长方形可以有长边和短边。只有一部分长方形是正方形。"]],
@@ -445,7 +470,7 @@
     if(b.hasAttribute("data-o")){ var o=+b.getAttribute("data-o"); if(Q.k==="parrot") return parrotPick(o); if(Q.k==="rule") return rulePick(o); if(Q.k==="shape") return sayPick(o); return; }
     var v=b.getAttribute("data-b"); if(v==="dig") return walkDig(); if(v==="undo") return buildUndo(); if(/^[lrud]$/.test(v)) return walkMove(v); });
   $("scene").addEventListener("click",function(e){ if(!Q||!Q.gg&&Q.k!=="shape") return; var t=e.target.closest?e.target.closest(".gtap,[data-z]"):null; if(!t) return;
-    if(t.hasAttribute("data-z")) return shapeTap(+t.getAttribute("data-z"));
+    if(t.hasAttribute("data-z")){ var sp=Q.sp; if(sp&&sp.sel!=null) return shapeDrop(sp.sel,+t.getAttribute("data-z")); if(sp&&!sp.say) tell(["Drag a shape into a box.","把一个图形拖进框里。"]); return; }
     var p=nearest(Q.gg,e); if(Q.k==="flag") return flagTap(p); if(Q.k==="rule") return ruleTap(p); if(Q.k==="build") return buildTap(p); });
   document.addEventListener("keydown",function(e){ if(!Q||$("over")||K.busy) return;
     if(Q.k==="walk"){ var m={ArrowLeft:"l",ArrowRight:"r",ArrowUp:"u",ArrowDown:"d"}[e.key]; if(m){ walkMove(m); e.preventDefault(); } else if(e.key==="Enter"||e.key===" "){ walkDig(); e.preventDefault(); } return; }
