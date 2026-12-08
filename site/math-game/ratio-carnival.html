@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ratio Carnival</title>
+<meta name="theme-color" content="#8268e0">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Ratio Carnival, Grade 6 Unit 2: ratios, equivalent ratios, ratio tables and double number lines. Race the monkey: say the ratio of fruit in the basket, make lemonade that tastes the same, enlarge a photo without squashing it, pop the balloon that fills the ratio table, drive the train along a double number line and buy tickets.">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.badge{position:absolute;right:6px;z-index:7;background:rgba(255,255,255,.92);border-radius:18px;padding:0;box-shadow:0 0 0 3px #fff,0 4px 0 3px rgba(0,0,0,.1);pointer-events:none;overflow:hidden;display:flex;flex-direction:column}
+.badge svg{flex:1;min-height:0;width:100%;display:block}
+.badge b{display:block;background:#ece2ff;font:700 .95rem/1.5 Fredoka,sans-serif;color:#3b2450;text-align:center;white-space:nowrap}
+.wrap.fitted .badge b{font-size:1.1rem}
+.badge.grow{animation:cgrow .7s}@keyframes cgrow{40%{transform:scale(1.25)}}
+.brick{position:absolute;z-index:9;font-size:1.8rem;pointer-events:none;transition:left .8s ease-in,top .8s ease-in,transform .8s ease-in}
+.goldf{z-index:1;border-radius:22px;box-shadow:inset 0 0 0 6px #f5b301,inset 0 0 22px 8px rgba(255,216,74,.7);animation:gpulse 1.6s infinite alternate}
+@keyframes gpulse{to{box-shadow:inset 0 0 0 6px #ffd84a,inset 0 0 30px 12px rgba(255,216,74,.9)}}
+.goldtag{display:block;font:700 .95rem Fredoka,sans-serif;color:#8268e0;margin-bottom:2px}
+.eqbig{font-family:Fredoka,sans-serif;font-size:1.4rem;color:#8268e0}
+.stage .helper{max-width:52%}
+.floor{position:absolute;left:0;right:0;bottom:0;z-index:0;background:repeating-linear-gradient(90deg,#c7b2ea 0 40px,#bba3e3 40px 80px);box-shadow:inset 0 3px 0 #fff}
+.sv{position:absolute;left:0;top:0;z-index:2;overflow:visible;pointer-events:none}
+.sv text{font:700 14px Fredoka,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.wrap.fitted .sv text{font-size:17px}
+.tag{position:absolute;z-index:6;transform:translate(-50%,0);font:700 1.05rem Fredoka,sans-serif;color:#5a2a0c;background:#fff;border-radius:10px;padding:1px 9px;box-shadow:0 2px 0 rgba(0,0,0,.12);white-space:nowrap;pointer-events:none}
+.tag.ok{background:#d9f7e2;color:#1f7a3f}.tag.no{background:#ffe0dc;color:#b0352c}.tag.big{font-size:1.35rem;padding:3px 12px}
+.wrap.fitted .tag{font-size:1.25rem}
+.btns .bb{font-family:Fredoka,sans-serif;font-size:1.15rem;padding:9px 0}
+.btns .bb.go{background:#f5b301;color:#3b2a00;box-shadow:0 4px 0 #b88a00}
+.btns .card{font-family:Fredoka,sans-serif;font-size:1.35rem;padding:10px 2px;background:#ece2ff;color:#3b2450}
+.btns .bb:disabled{opacity:1;cursor:default;background:#e4e0ea!important;color:#9a93a6!important;box-shadow:none}.btns .bb:disabled b{color:#9a93a6!important}
+.btns .ar{font-size:1.5rem;padding:7px 0}
+.endbadge{width:170px;height:130px;margin:4px auto 0}.endbadge svg{width:100%;height:100%}
+.wrap .stage{height:max(400px,calc(100vh - 390px))}
+.rs{position:absolute;z-index:3;width:6px;height:6px;border-radius:50%;background:#fff;transform:translate(-50%,0)}
+.rn{position:absolute;z-index:6;font-size:1.7rem;line-height:1;transform:translate(-50%,0);transition:left .6s ease-out;pointer-events:none}
+.rn.me{font-size:1.9rem}.rf{position:absolute;z-index:5;font-size:1.6rem;line-height:1;transform:translate(-50%,0);pointer-events:none}
+.ev{position:absolute;z-index:3;transform:translate(-50%,0);font:700 1.05rem Fredoka,sans-serif;color:#3b2450;background:#fff;border-radius:14px;padding:3px 12px;box-shadow:0 2px 0 rgba(0,0,0,.1);white-space:nowrap}
+/* carnival pieces */
+.sv text{font:700 17px Fredoka,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.wrap.fitted .sv text{font-size:19px}
+.bask{position:absolute;z-index:5;transform:translate(-50%,0);display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:2px 4px;background:#fff7e0;border-radius:22px;padding:10px;box-sizing:border-box;box-shadow:0 0 0 4px #d9a85a,0 5px 0 4px rgba(0,0,0,.08);line-height:1.15}
+.bask i{font-style:normal}
+.mky{position:absolute;z-index:5;transform:translate(-50%,0);font-size:3.4rem;line-height:1;pointer-events:none}
+.paper{position:absolute;z-index:5;transform:translate(-50%,0);background:#fffaf0;border-radius:14px;box-shadow:0 0 0 3px #e2c48f,0 5px 0 3px rgba(0,0,0,.08);padding:8px 18px;font:700 1.4rem Fredoka,sans-serif;color:#5a2a0c;white-space:nowrap}
+.jug{position:absolute;z-index:4;transform:translate(-50%,0);border-radius:12px 12px 26px 26px;background:#fff;box-shadow:0 0 0 5px #9bc7e6,0 6px 0 5px rgba(0,0,0,.08);overflow:hidden}
+.jug .juice{position:absolute;left:0;right:0;bottom:0;transition:height .3s,background .3s}
+.jug .cnt{position:absolute;left:0;right:0;text-align:center;font:700 1.45rem Fredoka,sans-serif;color:#3b2a00;z-index:2}
+.cust{position:absolute;z-index:5;transform:translate(-50%,0);font-size:4.2rem;line-height:1;pointer-events:none}
+.photo{position:absolute;z-index:5;background:#fff;box-shadow:0 0 0 5px #fff,0 0 0 7px #8268e0,0 6px 0 7px rgba(0,0,0,.1);display:flex;align-items:center;justify-content:center;overflow:hidden;box-sizing:border-box}
+.photo span{display:block;line-height:1}
+.sizebox{position:absolute;z-index:5;transform:translate(-50%,0);background:#fff;border-radius:14px;padding:10px 18px;font:700 1.7rem Fredoka,sans-serif;color:#3b2450;text-align:center;box-shadow:0 3px 0 rgba(0,0,0,.1);white-space:nowrap}
+.sizebox b{color:#c2541b;font-size:2.1rem}.sizebox small{display:block;font-size:.85rem;color:#7a6a8a}
+.rtab{position:absolute;z-index:5;transform:translate(-50%,0);background:#fff;border-radius:14px;padding:6px 8px;box-shadow:0 0 0 4px #8268e0,0 5px 0 4px rgba(0,0,0,.08);font:700 1.35rem Fredoka,sans-serif;color:#3b2450}
+.rtab .rr{display:flex;align-items:center}.rtab .rr+.rr{border-top:3px solid #e3d8fb}
+.rtab b{min-width:6.2em;font-size:1rem;padding:6px 6px 6px 2px;white-space:nowrap}
+.rtab span{min-width:2.4em;text-align:center;padding:6px 4px;border-left:3px solid #e3d8fb}
+.rtab span.gp{background:#ffe066;color:#8a3208;border-radius:8px}.rtab span.gp.ok{background:#9fe0b4;color:#1f5a32}
+.bal{position:absolute;z-index:6;transform:translate(-50%,0);width:66px;height:80px;cursor:pointer;animation:bob 2.2s ease-in-out infinite alternate}
+.bal span{display:flex;align-items:center;justify-content:center;width:66px;height:74px;border-radius:50% 50% 48% 48%;background:#ff6b8a;color:#fff;font:700 1.5rem Fredoka,sans-serif;box-shadow:inset -6px -8px 0 rgba(0,0,0,.12)}
+.bal:nth-child(3n) span{background:#5aa9f0}.bal:nth-child(3n+1) span{background:#f5b301;color:#3b2a00}
+.bal::after{content:"";position:absolute;left:32px;top:74px;width:2px;height:26px;background:#7a6a8a}
+@keyframes bob{to{transform:translate(-50%,-10px)}}
+.ln{position:absolute;z-index:5;transform:translate(-100%,0);font:700 1rem Fredoka,sans-serif;color:#3b2450;background:#fff;border-radius:8px;padding:1px 6px;white-space:nowrap;pointer-events:none}
+.tk{position:absolute;z-index:6;width:34px;height:44px;transform:translate(-50%,-50%);cursor:pointer}
+.pc{position:absolute;z-index:8;cursor:grab;touch-action:none;font-size:2.6rem;line-height:1;width:44px;text-align:center;transform:scaleX(-1)}
+.pc.drag{cursor:grabbing;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25));z-index:30}.pc.done{cursor:default}
+.booth{position:absolute;z-index:5;transform:translate(-50%,0);background:#fff;border-radius:0 0 18px 18px;box-shadow:0 0 0 4px #c2541b,0 6px 0 4px rgba(0,0,0,.08);padding:0 22px 14px;text-align:center}
+.booth .awn{height:26px;margin:0 -22px 10px;background:repeating-linear-gradient(90deg,#e8504a 0 26px,#fff 26px 52px);border-bottom:4px solid #c2541b}
+.booth .sign{font:700 1.7rem Fredoka,sans-serif;color:#3b2450;white-space:nowrap;padding:4px 8px}.booth .sign.q{color:#c2541b;border-top:3px solid #f1dcc6}
+.tix{position:absolute;z-index:5;transform:translate(-50%,0);font-size:1.7rem;max-width:90%;text-align:center;line-height:1.2}.tix i{font-style:normal}
+.btns .sp{font-family:Fredoka,sans-serif;font-size:1.3rem;padding:9px 0;background:#ece2ff;color:#3b2450}
+@media (max-width:600px){.sv text{font-size:15px}.mky{font-size:2.6rem}.paper{font-size:1.1rem;padding:6px 12px}.jug .cnt{font-size:1.15rem}.cust{font-size:3rem}.sizebox{font-size:1.25rem;padding:8px 10px}.sizebox b{font-size:1.6rem}.rtab{font-size:1.1rem}.rtab b{font-size:.8rem;min-width:5.6em}.rtab span{min-width:1.9em;padding:5px 2px}.bal,.bal span{width:54px}.bal span{height:62px;font-size:1.25rem}.bal::after{left:26px;top:62px}.ln{font-size:.82rem}.booth .sign{font-size:1.25rem}.pc{font-size:2.1rem}.btns .sp{font-size:1.1rem}}
+</style>
+</head><body>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261231a"></script><script src="g1kit.js?v=20261203c"></script>
+<script>
+(function(){
+  "use strict";
+  // Ratio Carnival (Grade 6, Unit 2: ratios, equivalent ratios, ratio tables and double number lines).
+  // A level is 6 events; 5 won opens the next. Each event is a race against the monkey: every right move takes the child a
+  // step on, every mistake takes the monkey a step on, and the monkey wins with 3. Easier events come first through a level.
+  // No hints before an answer; after a mistake the helper says why.
+  //   monkey  the fruit basket: which ratio is it (part : part, part : whole, an equivalent ratio)?                (thinking)
+  //   lemon   make a big jug of lemonade with the recipe's ratio; the customer tastes it                           (hands-on)
+  //   photo   enlarge (or shrink) a photo: set the other side so the pet is not squashed                           (hands-on)
+  //   shoot   a ratio table with a gap: pop the balloon with the missing number                                    (hands-on)
+  //   train   a double number line: drive the train to the right mark, then read across                            (hands-on)
+  //   ticket  the ticket window: scale up, scale down, go through 1 ticket, or two steps                           (thinking)
+  // Levels: 1 small numbers to count, 2 scaling up, 3 scaling down and simplest ratios, 4 part : whole and going through 1,
+  // 5 bigger numbers and two steps.
+  var $=function(id){ return document.getElementById(id); };
+  var Q=null, W=0, H=0, G={}, plan=[], planL=0;
+  var K=G1Kit({
+    id:"ratio-carnival", store:"ratioCarnival.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["🎪 Ratio Carnival","🎪 比例游乐园"], name:"Ratio Carnival", nameZh:"比例游乐园", sub:["Ratios, ratio tables and double number lines","比、比例表和双数轴"], lang:true, read:"button",
+    score:["Events","项目"], goal:6, need:5, pause:2600,
+    colors:{bg:"#fff4ec",line:"#f6dcc8",accent:"#e8504a",stage:"linear-gradient(180deg,#fff6ee,#ffe4d4)"},
+    how:['<div>🐵 Every event is a race against the monkey. A right move takes you a step on; a mistake takes the monkey a step on. The monkey wins with 3.</div><div>🍋 A ratio compares two amounts: 2 lemons : 3 cups of water is 2 : 3.</div><div>✖️ Equivalent ratios: multiply (or divide) both parts by the same number. 2 : 3 = 4 : 6 = 6 : 9. Adding the same number does not work!</div><div>🚂 Ratio tables and double number lines line up equivalent ratios.</div><div>🏅 Win an event for a medal: gold with no mistakes, silver with one, bronze with two. The golden event gives extra coins.</div>',
+         '<div>🐵 每个项目都在和小猴子比赛：做对一步，你往前走一步；出错一次，小猴子往前跑一步。小猴子跑 3 步就赢了。</div><div>🍋 比是两个量的比较：2 个柠檬 : 3 杯水，就是 2 : 3。</div><div>✖️ 相等的比：两边乘（或除以）同一个数。2 : 3 = 4 : 6 = 6 : 9。两边加同一个数可不行！</div><div>🚂 比例表和双数轴把相等的比排在一起。</div><div>🏅 赢了项目得奖牌：一次没错是金牌，错一次银牌，错两次铜牌。金色项目金币更多。</div>'],
+    welcome:["🎪 Welcome to the Ratio Carnival!","🎪 欢迎来到比例游乐园！"], hello:["Let's play with ratios!","一起玩比的游戏吧！"],
+    round:round, resize:function(){ if(Q&&!Q.over&&!Q.anim&&!drg) draw(); }
+  });
+  var S=K.S; if(!S.medals) S.medals={g:0,s:0,b:0};
+  function zh(){ return K.lang()==="zh"; }
+  function T(en,cn){ return zh()?cn:en; }
+  function pick(a){ return a[K.rnd(a.length)]; }
+  function rint(a,b){ return a+K.rnd(b-a+1); }
+  function bad(){ K.tone([200,150],.14,"sawtooth"); }
+  function yay(){ K.tone([660,880,1100],.07); }
+  function pop(){ K.tone([520,780],.05); }
+  function nf(n){ return String(Math.round(n*100)/100); }
+
+  function spoken(h,lang){ var z=lang==="zh"; return String(h).replace(/<[^>]*>/g," ").replace(/cm²/g,z?"平方厘米":" square centimetres").replace(/½/g,z?" 二分之一 ":" one half ").replace(/×/g,z?" 乘 ":" times ").replace(/−/g,z?" 减 ":" minus ").replace(/=/g,z?" 等于 ":" equals ").replace(/\+/g,z?" 加 ":" plus ").replace(/\s+/g," ").trim(); }
+  function task(pr){ var p=pr; if(Q&&Q.gold&&!Q.over) p=['<span class="goldtag">⭐ Golden event · double coins!</span>'+pr[0],'<span class="goldtag">⭐ 金色项目 · 金币翻倍！</span>'+pr[1]];
+    K.task(p,spoken(pr[0],"en"),spoken(pr[1],"zh")); }
+  function tell(pr){ K.say(pr); }
+  // lengths and the question about an area: grid squares on level 1, centimetres after
+  function len(n){ return Q.L<=1?nf(n):nf(n)+" cm"; }
+  function areaQ(en,cn){ return Q.L<=1?["How many squares is "+en+"?",cn+"有多少个方格？"]:["What is the area of "+en+"? (cm²)",cn+"的面积是多少平方厘米？"]; }
+
+  // ---------- drawing: shapes in units (y up) fitted into the play area ----------
+  var DK="#4a2a5a", AC="#8268e0", GRID="#cbb8ea";
+  function area(){ return {x:14,y:G.top+6,w:G.rx-28,h:H-G.top-66}; }
+  function f1(n){ return (+n).toFixed(1); }
+  function fitU(x0,y0,x1,y1,bx,p){ p=p||{}; var l=p.l==null?40:p.l, r=p.r==null?40:p.r, t=p.t==null?28:p.t, b=p.b==null?34:p.b, wu=x1-x0, hu=y1-y0;
+    var u=Math.min((bx.w-l-r)/wu,(bx.h-t-b)/hu,p.max||(W<700?46:66)), ox=bx.x+l+(bx.w-l-r-wu*u)/2, oy=bx.y+t+(bx.h-t-b-hu*u)/2;
+    return {u:u,X:function(x){ return ox+(x-x0)*u; },Y:function(y){ return oy+(y1-y)*u; }}; }
+  function P(f,p){ return f1(f.X(p[0]))+","+f1(f.Y(p[1])); }
+  function polyS(f,pts,fill,o){ o=o||{}; return '<polygon points="'+pts.map(function(p){ return P(f,p); }).join(" ")+'" fill="'+fill+'" stroke="'+(o.st||DK)+'" stroke-width="'+(o.sw||3)+'" stroke-linejoin="round"/>'; }
+  function lineS(f,a,b,col,w,extra){ return '<line x1="'+f1(f.X(a[0]))+'" y1="'+f1(f.Y(a[1]))+'" x2="'+f1(f.X(b[0]))+'" y2="'+f1(f.Y(b[1]))+'" stroke="'+col+'" stroke-width="'+(w||3)+'" stroke-linecap="round"'+(extra||"")+'/>'; }
+  function txtS(x,y,s,o){ o=o||{}; return '<text x="'+f1(x)+'" y="'+f1(y)+'" text-anchor="'+(o.a||"middle")+'" dominant-baseline="central" fill="'+(o.c||DK)+'"'+(o.cls?' class="'+o.cls+'"':'')+'>'+s+'</text>'; }
+  var gid=0;
+  // grid lines on whole units, only inside the shape
+  function gridS(f,pts){ var id="cp"+(++gid), x0=1e9, y0=1e9, x1=-1e9, y1=-1e9, h;
+    pts.forEach(function(p){ x0=Math.min(x0,p[0]); y0=Math.min(y0,p[1]); x1=Math.max(x1,p[0]); y1=Math.max(y1,p[1]); });
+    h='<clipPath id="'+id+'"><polygon points="'+pts.map(function(p){ return P(f,p); }).join(" ")+'"/></clipPath><g clip-path="url(#'+id+')">';
+    for(var x=Math.ceil(x0);x<=x1;x++) h+=lineS(f,[x,y0],[x,y1],GRID,1.3);
+    for(var y=Math.ceil(y0);y<=y1;y++) h+=lineS(f,[x0,y],[x1,y],GRID,1.3);
+    return h+'</g>'; }
+  // a length written beside an edge, on the side away from the point c inside the shape
+  function edgeL(f,a,b,c,s,off){ var ax=f.X(a[0]), ay=f.Y(a[1]), bx=f.X(b[0]), by=f.Y(b[1]), mx=(ax+bx)/2, my=(ay+by)/2, dx=bx-ax, dy=by-ay, l=Math.sqrt(dx*dx+dy*dy)||1, nx=-dy/l, ny=dx/l;
+    if((f.X(c[0])-mx)*nx+(f.Y(c[1])-my)*ny>0){ nx=-nx; ny=-ny; } off=off||14;
+    return txtS(mx+nx*off,my+ny*(off+3),s,{a:nx>.6?"start":nx<-.6?"end":"middle"}); }
+  // a measuring line with end ticks (for a height that is not an edge of the shape)
+  function dimS(f,a,b,s,side){ var ax=f.X(a[0]), ay=f.Y(a[1]), bx=f.X(b[0]), by=f.Y(b[1]), dx=bx-ax, dy=by-ay, l=Math.sqrt(dx*dx+dy*dy)||1, nx=-dy/l*6, ny=dx/l*6, col="#7a6a8a";
+    var h='<line x1="'+f1(ax)+'" y1="'+f1(ay)+'" x2="'+f1(bx)+'" y2="'+f1(by)+'" stroke="'+col+'" stroke-width="2.5"/>';
+    h+='<line x1="'+f1(ax-nx)+'" y1="'+f1(ay-ny)+'" x2="'+f1(ax+nx)+'" y2="'+f1(ay+ny)+'" stroke="'+col+'" stroke-width="2.5"/><line x1="'+f1(bx-nx)+'" y1="'+f1(by-ny)+'" x2="'+f1(bx+nx)+'" y2="'+f1(by+ny)+'" stroke="'+col+'" stroke-width="2.5"/>';
+    return h+txtS((ax+bx)/2+(side<0?-10:10),(ay+by)/2,s,{a:side<0?"end":"start"}); }
+  // the little square that shows a right angle: at foot, along the unit vectors d (base) and n (up)
+  function rightS(f,foot,d,n,s){ var x=f.X(foot[0]), y=f.Y(foot[1]), a=[x+d[0]*s,y-d[1]*s], b=[a[0]+n[0]*s,a[1]-n[1]*s], c=[x+n[0]*s,y-n[1]*s];
+    return '<polyline points="'+f1(a[0])+','+f1(a[1])+' '+f1(b[0])+','+f1(b[1])+' '+f1(c[0])+','+f1(c[1])+'" fill="none" stroke="'+DK+'" stroke-width="2.5"/>'; }
+  function svg(h){ return '<svg class="sv" width="'+W+'" height="'+H+'"><g class="main">'+h+'</g></svg>'; }
+  function tag(x,y,t,cls){ return '<div class="tag'+(cls?" "+cls:"")+'" style="left:'+f1(x)+'px;top:'+f1(y)+'px">'+t+'</div>'; }
+  function legend(items,x,y){ return '<div class="legend" style="left:'+x+'px;top:'+y+'px">'+items.map(function(it){ return '<span><i style="background:'+it[0]+'"></i>'+it[1]+'</span>'; }).join("")+'</div>'; }
+
+  // ---------- the medal cabinet ----------
+  function cabSvg(){ var m=S.medals, s='<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">';
+    s+='<rect x="8" y="8" width="104" height="80" rx="8" fill="#fbf6ff" stroke="#6b4a9a" stroke-width="2"/>';
+    var rows=[["g","#f5c518","#b8860b"],["s","#d9dde3","#8a929c"],["b","#e0915a","#9a5a2b"]];
+    rows.forEach(function(r,i){ var y=28+i*24, n=Math.min(m[r[0]]||0,8); s+='<rect x="12" y="'+(y+10)+'" width="96" height="2.5" fill="#6b4a9a"/>';
+      for(var k=0;k<n;k++){ var x=20+k*11.5; s+='<path d="M'+(x-3)+' '+(y-10)+' L'+x+' '+(y-3)+' L'+(x+3)+' '+(y-10)+'" stroke="#c0392b" stroke-width="2" fill="none"/><circle cx="'+x+'" cy="'+(y+1)+'" r="5" fill="'+r[1]+'" stroke="'+r[2]+'" stroke-width="1.2"/>'; }
+      if(!(m[r[0]]||0)) s+='<circle cx="20" cy="'+(y+1)+'" r="5" fill="#fff" stroke="'+r[2]+'" stroke-width="1.2"/>'; });
+    return s+'</svg>'; }
+  function medalN(){ var m=S.medals; return (m.g||0)+(m.s||0)+(m.b||0); }
+  function badgeSize(){ return W<700?118:K.fitted()?220:190; }
+  function drawBadge(grow){ var c=$("vilb"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="vilb"></div>'); c=$("vilb"); } geom(); var w=badgeSize(), h=Math.round(w*.82); c.style.width=w+'px'; c.style.height=h+'px';
+    if(W<700){ c.style.top='6px'; c.style.bottom=''; } else { c.style.top=''; c.style.bottom='44px'; }
+    c.innerHTML=cabSvg()+'<b>🏅 '+T("My medals","我的奖牌")+' · '+medalN()+'</b>'; if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
+
+  // ---------- the events of a level: different events, easier ones first ----------
+  var KINDS={1:["monkey","lemon","photo","shoot","train","ticket"]};
+  var HANDS={lemon:1,photo:1,shoot:1,train:1};
+  var EASE={monkey:0,lemon:1,photo:2,shoot:3,train:4,ticket:5};
+  var NAME={monkey:["🐒 Monkey fruit basket","🐒 喂猴子"],lemon:["🍋 Lemonade stand","🍋 柠檬水摊"],photo:["📸 Photo booth","📸 哈哈镜照相馆"],shoot:["🎯 Balloon pop table","🎯 射气球·比例表"],train:["🚂 Little train","🚂 小火车"],ticket:["🎟️ Ticket window","🎟️ 买票窗口"]};
+  function tierOf(n){ return n<=2?0:n<=4?1:2; }
+  function makePlan(L){ var a; for(var t=0;t<60;t++){ a=planTry(L); if(HANDS[a[3]]&&a.every(function(k,i){ return !i||a[i-1]!==k; })) return a; } return a; }
+  function planTry(L){ var ks=(KINDS[L]||KINDS[1]).slice(), a=K.shuffle(ks).slice(0,6).sort(function(x,y){ return EASE[x]-EASE[y]; });
+    if(!HANDS[a[3]]){ for(var j=4;j<6;j++) if(HANDS[a[j]]){ var s=a[3]; a[3]=a[j]; a[j]=s; break; } }
+    return a; }
+  function round(){
+    var L=K.L, n=K.D.n||1; if(planL!==L||n===1||!plan.length){ plan=makePlan(L); planL=L; }
+    var k=window.__rcvOnly||plan[(n-1)%6], gold=n===4&&!(K.D.tut&&n===1);
+    Q={k:k,L:L,n:n,gold:gold,tier:tierOf(n),got:0,need:4,wrong:0,tries:0,used:[],over:false};
+    drawBadge(false);
+    ({monkey:newMonkey,lemon:newLemon,photo:newPhoto,shoot:newShoot,train:newTrain,ticket:newTicket})[k]();
+  }
+  function miss(){ Q.tries++; Q.wrong++; K.save(); }
+  function busyQ(){ return !Q||Q.anim||Q.over||K.busy; }
+  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.top=Math.max(76,H*.13); var bw=badgeSize();
+    if(W<700) G.top=Math.max(G.top,6+Math.round(bw*.82)+10); G.rx=W<700?W:W-bw-20; }
+  function raceBar(){ var x1=30, x2=G.rx-44, y=H-30, kx=x1+(x2-x1)*Math.min(1,Q.got/Q.need), fx=x1+(x2-x1)*Math.min(1,Q.wrong/3), h='';
+    for(var i=1;i<Q.need;i++) h+='<i class="rs" style="left:'+(x1+(x2-x1)*i/Q.need)+'px;top:'+(y+8)+'px"></i>';
+    return h+'<div class="rf" style="left:'+(x2+18)+'px;top:'+(y-30)+'px">🎡</div><div class="rn" style="left:'+fx+'px;top:'+(y-24)+'px">🐵</div><div class="rn me" style="left:'+kx+'px;top:'+(y-30)+'px">🧒</div>'; }
+  function draw(){ geom(); var h=''; if(Q.gold) h+='<div class="bg goldf"></div>'; h+='<div class="floor" style="top:'+(H-30)+'px"></div>'+raceBar()+'<div class="ev" style="left:'+(W<700?(W-badgeSize()-16)/2:G.rx/2)+'px;top:'+(G.top-34)+'px">'+T(NAME[Q.k][0],NAME[Q.k][1])+'</div>'+(Q.scene?Q.scene():''); $("scene").innerHTML=h; }
+  function fresh(key){ if(Q.used.indexOf(key)>=0) return false; Q.used.push(key); return true; }
+  function lost(pr){ Q.over=true; K.hideAll(); Q.act=null; draw(); tell(pr); task(['<span class="eqbig">🐵 The monkey wins this time!</span>','<span class="eqbig">🐵 这次小猴子赢了！</span>']); K.done(false); }
+  function fail(why){ miss(); bad(); tell(why); draw(); if(Q.wrong>=3) K.later(function(){ lost(why); },900); }
+  function step(next,pr,wait){ yay(); Q.got++; Q.anim=true; Q.act=null; Q.pick=null; Q.sp=null; K.hideAll(); draw(); if(pr) tell(pr);
+    K.later(function(){ Q.anim=false; if(Q.got>=Q.need) return win(); next(); },wait||1500); }
+  function cards(opts,fmtf,cols){ var order=K.shuffle(opts.map(function(o,i){ return i; })); Q.cardOrder=order; K.btns(order.map(function(j,i){ return '<button type="button" class="bb card" data-o="'+i+'">'+fmtf(opts[j])+'</button>'; }).join(""),cols||(opts.length>3?2:opts.length)); return order.indexOf(0); }
+  // answer cards: opts[0] is right; onWrong gets the index in opts of the card picked
+  function ask(opts,fmtf,onRight,onWrong){ var ri=cards(opts,fmtf||nf,3); draw(); Q.act={t:"pick",ans:ri};
+    Q.pick=function(i){ if(busyQ()) return; if(i===ri) return onRight(); var b=document.querySelector('#btns [data-o="'+i+'"]'); if(b) b.disabled=true; onWrong(Q.cardOrder[i]); }; }
+  // three different numbers, the right one first
+  function three(a,traps){ var o=[a]; traps.forEach(function(x){ if(o.length<3&&x>0&&o.indexOf(x)<0) o.push(x); }); var k=2; while(o.length<3){ if(o.indexOf(a+k)<0) o.push(a+k); k+=3; } return o; }
+
+  // ---------- shared ----------
+  function gcd(a,b){ return b?gcd(b,a%b):a; }
+  // a simplest ratio a : b with a ≠ b
+  function rat(lo,hi){ var a, b, t=0; do{ a=rint(lo,hi); b=rint(lo,hi); }while((a===b||gcd(a,b)!==1)&&t++<80); return [a,b]; }
+  function money(n){ return T("$"+nf(n),nf(n)+" 元"); }
+  function emo(e,n,cls){ var h=''; for(var i=0;i<n;i++) h+='<i'+(cls?' class="'+cls+'"':'')+'>'+e+'</i>'; return h; }
+  // the − / + buttons and the go button; st.cur is the number being set
+  function stepper(st,go,onGo){ K.btns('<button type="button" class="bb sp" data-s="-5">−5</button><button type="button" class="bb sp" data-s="-1">−1</button><button type="button" class="bb sp" data-s="1">+1</button><button type="button" class="bb sp" data-s="5">+5</button><button type="button" class="bb go" data-s="go">'+go+'</button>',5);
+    Q.sp=function(c){ if(busyQ()) return; if(c==="go") return onGo(); var v=Math.max(st.min||0,Math.min(st.max||60,st.cur+(+c))); if(v!==st.cur){ st.cur=v; st.face=""; st.res=""; st.print=null; pop(); draw(); } }; draw(); }
+
+  // ---------- monkey: the fruit basket, say the ratio ----------
+  var FRUIT=[["🍌","bananas","香蕉"],["🍎","apples","苹果"],["🍊","oranges","橙子"],["🍇","grapes","葡萄"]];
+  function newMonkey(){ Q.need=4; monkeyNext(); }
+  function monkeyNext(){ var L=Q.L, mode=L<=1?"say":L===2?pick(["say","say","whole"]):L===3?pick(["same","say","whole"]):pick(["same","whole","same"]), a, b, r, k, t=0, fr=K.shuffle(FRUIT.slice()).slice(0,2);
+    do{ r=rat(1,L<=1?4:6); k=mode==="same"?rint(2,3):L<=1?1:rint(1,2); a=r[0]*k; b=r[1]*k; }while((a+b>16||!fresh("m"+a+"/"+b+mode))&&t++<80);
+    var A=fr[0], B=fr[1], opts, g=gcd(a,b), q, why;
+    if(mode==="say"){ q=[A[0]+" "+A[1]+" : "+B[0]+" "+B[1]+" = ?",A[0]+" "+A[2]+" : "+B[0]+" "+B[2]+" = ？"]; opts=[[a,b],[b,a],[a,a+b]];
+      why=function(j){ return j===1?["The order matters: "+A[1]+" come first. "+a+" "+A[1]+" : "+b+" "+B[1]+" = "+a+" : "+b+".","顺序很重要："+A[2]+"在前。"+a+" 个"+A[2]+" : "+b+" 个"+B[2]+" = "+a+" : "+b+"。"]
+        :["That compares "+A[1]+" with all the fruit ("+(a+b)+"). "+A[1]+" : "+B[1]+" is "+a+" : "+b+".","那是"+A[2]+"和全部水果（"+(a+b)+" 个）比。"+A[2]+" : "+B[2]+" 是 "+a+" : "+b+"。"]; }; }
+    else if(mode==="whole"){ q=[A[0]+" "+A[1]+" : all the fruit = ?",A[0]+" "+A[2]+" : 全部水果 = ？"]; opts=[[a,a+b],[a,b],[b,a+b]];
+      why=function(j){ return j===1?["That is "+A[1]+" : "+B[1]+". All the fruit is "+a+" + "+b+" = "+(a+b)+", so it is "+a+" : "+(a+b)+".",A[2]+" : "+B[2]+"才是这个。全部水果有 "+a+" + "+b+" = "+(a+b)+" 个，所以是 "+a+" : "+(a+b)+"。"]
+        :["That counts the "+B[1]+". "+A[1]+" : all = "+a+" : "+(a+b)+".","那数的是"+B[2]+"。"+A[2]+" : 全部 = "+a+" : "+(a+b)+"。"]; }; }
+    else { q=["Which ratio is the same as "+a+" : "+b+"?","哪个比和 "+a+" : "+b+" 相等？"]; opts=[[a/g,b/g],[a+1,b+1],[b/g,a/g]];
+      if(K.rnd(2)) opts[0]=[a/g*(k+1),b/g*(k+1)];
+      why=function(j){ return j===1?["Adding 1 to both does not keep the ratio. Multiply or divide both by the same number: "+a+" : "+b+" = "+opts[0][0]+" : "+opts[0][1]+".","两边都加 1，比就变了。两边要乘或除以同一个数："+a+" : "+b+" = "+opts[0][0]+" : "+opts[0][1]+"。"]
+        :["The order is switched round. "+a+" : "+b+" = "+opts[0][0]+" : "+opts[0][1]+".","前后顺序反了。"+a+" : "+b+" = "+opts[0][0]+" : "+opts[0][1]+"。"]; }; }
+    Q.mk={a:a,b:b,A:A,B:B,done:false}; Q.scene=monkeyScene; Q.anim=false; K.hideAll(); draw(); task(q);
+    ask(opts,function(o){ return o[0]+" : "+o[1]; },function(){ Q.mk.done=true; step(monkeyNext,["Yes! "+opts[0][0]+" : "+opts[0][1]+" — yum! 🐒","对了！"+opts[0][0]+" : "+opts[0][1]+"，好吃！🐒"],1800); },function(j){ fail(why(j)); }); }
+  function monkeyScene(){ var bx=area(), mk=Q.mk, wide=bx.w>560, n=Math.max(mk.a,mk.b), fs=Math.min(wide?44:34,Math.max(20,(bx.w*.42-24)/Math.min(n,4)/1.25)), h='';
+    var cw=bx.w*.44, y=bx.y+Math.min(64,bx.h*.18);
+    [[mk.a,mk.A,.27],[mk.b,mk.B,.73]].forEach(function(g){ h+='<div class="bask" style="left:'+f1(bx.x+bx.w*g[2])+'px;top:'+f1(y)+'px;width:'+f1(cw)+'px;font-size:'+f1(fs)+'px">'+emo(g[1][0],g[0])+'</div>'; });
+    h+='<div class="mky" style="left:'+f1(bx.x+bx.w/2)+'px;top:'+f1(bx.y+bx.h-(wide?86:68))+'px">'+(mk.done?"🐒😋":"🐒")+'</div>';
+    return h; }
+
+  // ---------- lemon: make a big jug with the same taste ----------
+  function newLemon(){ Q.need=3; lemonNext(); }
+  function lemonNext(){ var L=Q.L, r, k, ra, rb, fixL, fv, want, t=0;
+    do{ r=rat(1,L<=2?4:5); k=L<=1?rint(2,3):rint(2,L>=5?6:5);
+      if(L===3){ ra=r[0]*k; rb=r[1]*k; fixL=K.rnd(2)===0; fv=fixL?r[0]:r[1]; want=fixL?r[1]:r[0]; }
+      else if(L>=5){ var m=rint(2,3); ra=r[0]*m; rb=r[1]*m; fixL=K.rnd(2)===0; fv=(fixL?r[0]:r[1])*k; want=(fixL?r[1]:r[0])*k; if(k===m) want=-1; }
+      else { ra=r[0]; rb=r[1]; fixL=L<=3?true:K.rnd(2)===0; fv=(fixL?ra:rb)*k; want=(fixL?rb:ra)*k; } }
+    while((want<1||want>40||!fresh("l"+ra+"/"+rb+"/"+fv))&&t++<80);
+    var lm={ra:ra,rb:rb,fixL:fixL,fv:fv,want:want,cur:0,min:0,max:50,face:"",res:""}; Q.lm=lm; Q.scene=lemonScene; Q.anim=false; K.hideAll();
+    var trap=(fixL?rb:ra)+(fv-(fixL?ra:rb)); Q.act={t:"step",want:want,trap:trap!==want&&trap>0&&trap<=50?trap:want+1};
+    task(fixL?["🍋 The recipe is "+ra+" lemons : "+rb+" cups of water. The jug has "+fv+" lemons. How many cups of water?","🍋 配方是 "+ra+" 个柠檬 : "+rb+" 杯水。大壶里有 "+fv+" 个柠檬，要加几杯水？"]
+      :["🍋 The recipe is "+ra+" lemons : "+rb+" cups of water. The jug has "+fv+" cups of water. How many lemons?","🍋 配方是 "+ra+" 个柠檬 : "+rb+" 杯水。大壶里有 "+fv+" 杯水，要放几个柠檬？"]);
+    stepper(lm,T("🥤 Serve","🥤 端上"),lemonServe); }
+  function lemonScene(){ var bx=area(), lm=Q.lm, wide=bx.w>560, h='', lem=lm.fixL?lm.fv:lm.cur, wat=lm.fixL?lm.cur:lm.fv, cy=bx.y+6;
+    h+='<div class="paper" style="left:'+f1(bx.x+bx.w/2)+'px;top:'+f1(cy)+'px">📝 '+T("Recipe","配方")+'：🍋 '+lm.ra+' : 💧 '+lm.rb+'</div>';
+    var jy=cy+(wide?70:58), jh=Math.min(wide?170:140,bx.h-(jy-bx.y)-10), jw=jh*.8, jx=bx.x+bx.w*(wide?.4:.36);
+    var tot=lem+wat, sr=tot?Math.min(1,lem/tot*1.8):0;
+    h+='<div class="jug" style="left:'+f1(jx)+'px;top:'+f1(jy)+'px;width:'+f1(jw)+'px;height:'+f1(jh)+'px"><div class="juice" style="height:'+(tot?Math.min(100,25+tot*3):0)+'%;background:hsl(52,'+Math.round(60+40*sr)+'%,'+Math.round(88-36*sr)+'%)"></div>';
+    h+='<b class="cnt" style="top:12%">🍋 '+lem+'</b><b class="cnt" style="top:46%">💧 '+wat+'</b></div>';
+    h+='<div class="cust" style="left:'+f1(bx.x+bx.w*(wide?.74:.8))+'px;top:'+f1(jy+jh*.25)+'px">'+(lm.face||"🧒")+'</div>';
+    if(lm.res) h+=tag(bx.x+bx.w*(wide?.74:.8),jy+jh*.25+(wide?86:66),lm.res,lm.face==="😋"?"ok big":"no big");
+    return h; }
+  function lemonServe(){ var lm=Q.lm, v=lm.cur, ra=lm.ra, rb=lm.rb, k=lm.fv/(lm.fixL?ra:rb), right=v===lm.want;
+    var why=lm.fixL?[lm.fv+" lemons is "+ra+" × "+nf(k)+", so the water is "+rb+" × "+nf(k)+" = "+lm.want+" cups.",lm.fv+" 个柠檬是 "+ra+" × "+nf(k)+"，所以水是 "+rb+" × "+nf(k)+" = "+lm.want+" 杯。"]
+      :[lm.fv+" cups of water is "+rb+" × "+nf(k)+", so the lemons are "+ra+" × "+nf(k)+" = "+lm.want+".",lm.fv+" 杯水是 "+rb+" × "+nf(k)+"，所以柠檬是 "+ra+" × "+nf(k)+" = "+lm.want+" 个。"];
+    if(right){ lm.face="😋"; lm.res=T("Just right!","刚刚好！"); return step(lemonNext,why,2400); }
+    var sour=lm.fixL?v<lm.want:v>lm.want; lm.face=sour?"😝":"😐"; lm.res=sour?T("Too sour!","太酸了！"):T("Too watery!","太淡了！");
+    fail([lm.res+" "+why[0],lm.res+why[1]]); }
+
+  // ---------- photo: enlarge (or shrink) the photo, both sides by the same number ----------
+  var PETS=["🐱","🐶","🐰","🦊","🐼"];
+  function newPhoto(){ Q.need=3; photoNext(); }
+  function photoNext(){ var L=Q.L, r, k, w0, h0, giveW=true, W1, H1, t=0;
+    do{ r=rat(1,L<=1?3:4); k=L<=1?rint(2,3):rint(2,L>=4?6:5); giveW=L<=1?true:K.rnd(2)===0;
+      if(L===3){ w0=r[0]*k; h0=r[1]*k; W1=r[0]; H1=r[1]; }
+      else if(L>=5){ var m=2; w0=r[0]*m; h0=r[1]*m; k=pick([3,5,7]); W1=r[0]*k; H1=r[1]*k; }
+      else { w0=r[0]; h0=r[1]; W1=w0*k; H1=h0*k; } }
+    while((Math.max(W1,H1)>40||!fresh("p"+w0+"/"+h0+"/"+W1))&&t++<80);
+    var ph={w0:w0,h0:h0,W1:giveW?W1:H1,giveW:giveW,want:giveW?H1:W1,cur:0,min:0,max:50,print:null,pet:pick(PETS)};
+    Q.ph=ph; Q.scene=photoScene; Q.anim=false; K.hideAll();
+    var trap=giveW?h0+(W1-w0):w0+(H1-h0); Q.act={t:"step",want:ph.want,trap:trap!==ph.want&&trap>0?trap:ph.want+1};
+    var big=L===3?["shrink","缩小"]:["enlarge","放大"];
+    task(giveW?["📸 "+big[0][0].toUpperCase()+big[0].slice(1)+" the photo to "+W1+" cm wide. How tall must it be so the pet doesn't look squashed?","📸 把照片"+big[1]+"到宽 "+W1+" 厘米。高要多少，照片才不会变形？"]
+      :["📸 "+big[0][0].toUpperCase()+big[0].slice(1)+" the photo to "+H1+" cm tall. How wide must it be so the pet doesn't look squashed?","📸 把照片"+big[1]+"到高 "+H1+" 厘米。宽要多少，照片才不会变形？"]);
+    stepper(ph,"📸 "+T("Print","冲洗"),photoPrint); }
+  function photoScene(){ var bx=area(), ph=Q.ph, wide=bx.w>560, h='', nw=ph.giveW?ph.W1:ph.cur, nh=ph.giveW?ph.cur:ph.W1;
+    // the old photo on the left, the new one (or its size) on the right
+    var lx=bx.x+bx.w*(wide?.24:.25), rx=bx.x+bx.w*(wide?.66:.7), top=bx.y+30, mh=bx.h-70, mw=bx.w*(wide?.36:.42);
+    var u0=Math.min(mw*.6/ph.w0,mh*.75/ph.h0,wide?30:22), fw=ph.w0*u0, fh=ph.h0*u0;
+    h+='<div class="tag" style="left:'+f1(lx)+'px;top:'+f1(top-28)+'px">'+T("Photo","原照片")+'</div>';
+    h+=frame(lx-fw/2,top,fw,fh,ph.pet,1,1)+tag(lx,top+fh+6,ph.w0+" × "+ph.h0+" cm");
+    h+='<div class="tag" style="left:'+f1(rx)+'px;top:'+f1(top-28)+'px">'+T("New photo","新照片")+'</div>';
+    if(ph.print){ var pw=ph.print[0], phh=ph.print[1], u=Math.min(mw/Math.max(pw,1),mh*.78/Math.max(phh,1)), sx=(pw/ph.w0), sy=(phh/ph.h0), ex=Math.pow(sx/sy,2.5), g=1;
+      h+=frame(rx-pw*u/2,top,pw*u,phh*u,ph.pet,ex>=1?ex:1,ex>=1?1:1/ex)+tag(rx,top+phh*u+6,pw+" × "+phh+" cm",ph.print[2]?"ok":"no"); }
+    else h+='<div class="sizebox" style="left:'+f1(rx)+'px;top:'+f1(top+20)+'px">'+(ph.giveW?ph.W1+' × <b>'+ph.cur+'</b>':'<b>'+ph.cur+'</b> × '+ph.W1)+' cm<small>'+T("width × height","宽 × 高")+'</small></div>';
+    return h; }
+  function frame(x,y,w,hh,pet,sx,sy){ var fs=Math.min(w/sx,hh/sy)*.72;
+    return '<div class="photo" style="left:'+f1(x)+'px;top:'+f1(y)+'px;width:'+f1(w)+'px;height:'+f1(hh)+'px"><span style="font-size:'+f1(fs)+'px;transform:scale('+sx.toFixed(3)+','+sy.toFixed(3)+')">'+pet+'</span></div>'; }
+  function photoPrint(){ var ph=Q.ph; if(!ph.cur) return; var nw=ph.giveW?ph.W1:ph.cur, nh=ph.giveW?ph.cur:ph.W1, right=ph.cur===ph.want, k=ph.W1/(ph.giveW?ph.w0:ph.h0);
+    ph.print=[nw,nh,right];
+    var why=ph.giveW?[ph.W1+" ÷ "+ph.w0+" = "+nf(k)+", so the height is "+ph.h0+" × "+nf(k)+" = "+ph.want+" cm. Both sides × the same number.",ph.W1+" ÷ "+ph.w0+" = "+nf(k)+"，所以高是 "+ph.h0+" × "+nf(k)+" = "+ph.want+" 厘米。两边要乘同一个数。"]
+      :[ph.W1+" ÷ "+ph.h0+" = "+nf(k)+", so the width is "+ph.w0+" × "+nf(k)+" = "+ph.want+" cm. Both sides × the same number.",ph.W1+" ÷ "+ph.h0+" = "+nf(k)+"，所以宽是 "+ph.w0+" × "+nf(k)+" = "+ph.want+" 厘米。两边要乘同一个数。"];
+    if(right) return step(photoNext,["A perfect photo! "+why[0],"照片完美！"+why[1]],2600);
+    var tall=nh/nw>ph.h0/ph.w0; fail([(tall?"Oops, the pet is stretched tall! ":"Oops, the pet is squashed flat! ")+why[0],(tall?"哎呀，被拉长了！":"哎呀，被压扁了！")+why[1]]); }
+
+  // ---------- shoot: a ratio table with a gap, pop the balloon with the missing number ----------
+  var ROWS=[[["🎟️ tickets","🎟️ 票"],["🪙 coins","🪙 金币"]],[["🍿 bags","🍿 袋"],["🪙 coins","🪙 金币"]],[["🎠 rides","🎠 圈"],["⏱️ minutes","⏱️ 分钟"]],[["🎈 balloons","🎈 气球"],["🧒 kids","🧒 小朋友"]]];
+  function newShoot(){ Q.need=4; shootNext(); }
+  function shootNext(){ var L=Q.L, a, b, ms, gap, row, t=0;
+    do{ var r=rat(1,L<=1?4:L>=5?9:6), mm=L<=2?[1,2,3,4]:L===3?[1].concat(K.shuffle([2,3,4,5,6]).slice(0,3)).sort(function(x,y){ return y-x; }):L===4?[1].concat(K.shuffle([2,3,5,6,7]).slice(0,3)):[2].concat(K.shuffle([3,5,6,9]).slice(0,3));
+      a=r[0]; b=r[1]; ms=mm; if(L>=4&&L<5){} gap=L<=2?rint(1,3):L===3?3:rint(1,3); row=L<=2?1:K.rnd(2); }
+    while(!fresh("s"+a+"/"+b+ms.join()+gap+row)&&t++<80);
+    var cols=ms.map(function(m){ return [a*m,b*m]; }), right=cols[gap][row], other=cols[gap][1-row], prev=cols[gap===0?1:0], trap1=prev[row]+(other-prev[1-row]), trap2=cols[gap][1-row];
+    var opts=[right,trap1,trap2,right+(row?b:a),Math.max(1,right-(row?b:a))], o=[]; opts.forEach(function(x){ if(x>0&&o.indexOf(x)<0&&o.length<4) o.push(x); }); var kk=2; while(o.length<4){ if(o.indexOf(right+kk)<0) o.push(right+kk); kk++; }
+    var rw=pick(ROWS);
+    Q.sh={cols:cols,gap:gap,row:row,rw:rw,opts:o,order:K.shuffle([0,1,2,3]),pop:{},done:false};
+    Q.scene=shootScene; Q.anim=false; K.hideAll(); Q.act={t:"shoot",i:Q.sh.order.indexOf(0),bad:Q.sh.order.indexOf(1)}; draw();
+    task(["🎯 Every column has the same ratio. Pop the balloon with the missing number!","🎯 每一列的比都相等。射中写着空格里那个数的气球！"]); }
+  function shootScene(){ var bx=area(), sh=Q.sh, wide=bx.w>560, h='<div class="rtab" style="left:'+f1(bx.x+bx.w/2)+'px;top:'+f1(bx.y+4)+'px">';
+    [0,1].forEach(function(rr){ h+='<div class="rr"><b>'+T(sh.rw[rr][0],sh.rw[rr][1])+'</b>'; sh.cols.forEach(function(c,ci){ var gp=ci===sh.gap&&rr===sh.row; h+='<span'+(gp?' class="gp'+(sh.done?' ok':'')+'"':'')+'>'+(gp&&!sh.done?"?":c[rr])+'</span>'; }); h+='</div>'; });
+    h+='</div>';
+    var by=bx.y+(wide?150:130), bh=bx.h-(by-bx.y)-10;
+    sh.order.forEach(function(oi,i){ if(sh.pop[i]) return; var x=bx.x+bx.w*(i+.5)/4, y=by+bh*(i%2?.45:.12);
+      h+='<div class="bal" data-b="'+i+'" style="left:'+f1(x)+'px;top:'+f1(y)+'px;animation-delay:-'+(i*.4)+'s"><span>'+sh.opts[oi]+'</span></div>'; });
+    return h; }
+  function shootPick(i){ var sh=Q.sh; if(!sh||busyQ()||sh.pop[i]) return; var c=sh.cols, g=sh.gap, r=sh.row, base=c[g===0?1:0], k=c[g][1-r]/base[1-r];
+    var fk=k>=1?"× "+nf(k):"÷ "+nf(1/k), why=[T(sh.rw[1-r][0],sh.rw[1-r][1])+": "+base[1-r]+" → "+c[g][1-r]+" is "+fk+". So "+base[r]+" "+fk+" = "+c[g][r]+".",T(sh.rw[1-r][0],sh.rw[1-r][1])+"："+base[1-r]+" → "+c[g][1-r]+" 是 "+fk+"。所以 "+base[r]+" "+fk+" = "+c[g][r]+"。"];
+    sh.pop[i]=1; pop();
+    if(sh.order[i]===0){ sh.done=true; return step(shootNext,["🎯 "+why[0],"🎯 "+why[1]],2300); }
+    Q.act={t:"shoot",i:sh.order.indexOf(0),bad:-1}; fail(why); }
+
+  // ---------- train: a double number line; drive the train to the right stop, then read across ----------
+  function newTrain(){ Q.need=4; trainNext(); }
+  function trainNext(){ var L=Q.L, a, b, n, j, mode, t=0;
+    do{ a=L<=1?rint(2,5):L<=2?rint(2,10):rint(3,L>=5?15:12); b=L<=1?rint(1,3):rint(2,L>=5?6:4); n=W<700?6:8; j=rint(2,n); mode=L>=3&&K.rnd(2)===0?"B":"A"; }
+    while((a===b||!fresh("t"+a+"/"+b+"/"+j+mode))&&t++<80);
+    Q.tr={a:a,b:b,n:n,j:j,mode:mode,at:0,done:false,ans:false}; Q.scene=trainScene; Q.anim=false; K.hideAll(); draw();
+    task(mode==="A"?["🚂 The train goes "+b+" stops every "+a+" minutes. Drive it to where it is after "+(a*j)+" minutes!","🚂 小火车每 "+a+" 分钟走 "+b+" 站。把它开到 "+(a*j)+" 分钟时的位置！"]
+      :["🚂 The train goes "+b+" stops every "+a+" minutes. Drive it to stop "+(b*j)+"!","🚂 小火车每 "+a+" 分钟走 "+b+" 站。把它开到第 "+(b*j)+" 站！"]); }
+  function trainGeo(){ var bx=area(), wide=bx.w>560, x0=bx.x+(wide?110:64), x1=bx.x+bx.w-(wide?40:22), ty=bx.y+bx.h*.28, gy=ty+Math.min(120,bx.h*.4); return {x0:x0,x1:x1,ty:ty,gy:gy,dx:(x1-x0)/Q.tr.n}; }
+  function trainScene(){ var tr=Q.tr, g=trainGeo(), h='<svg class="sv" width="'+W+'" height="'+H+'"><g class="main">';
+    h+='<line x1="'+f1(g.x0)+'" y1="'+f1(g.ty)+'" x2="'+f1(g.x1)+'" y2="'+f1(g.ty)+'" stroke="'+DK+'" stroke-width="3"/><line x1="'+f1(g.x0)+'" y1="'+f1(g.gy)+'" x2="'+f1(g.x1)+'" y2="'+f1(g.gy)+'" stroke="#8a5a1e" stroke-width="6"/>';
+    for(var i=0;i<=tr.n;i++){ var x=g.x0+i*g.dx; h+='<line x1="'+f1(x)+'" y1="'+f1(g.ty-8)+'" x2="'+f1(x)+'" y2="'+f1(g.ty+8)+'" stroke="'+DK+'" stroke-width="3"/>'+txtS(x,g.ty-20,String(tr.a*i));
+      h+='<line x1="'+f1(x)+'" y1="'+f1(g.gy-10)+'" x2="'+f1(x)+'" y2="'+f1(g.gy+10)+'" stroke="#8a5a1e" stroke-width="3"/>';
+      var lab=i===0?"0":i===1?String(tr.b):(tr.ans&&i===tr.j?String(tr.b*i):"");
+      if(lab) h+=txtS(x,g.gy+26,lab,{c:i===tr.j&&tr.ans?"#1f7a3f":DK}); }
+    h+='</g></svg>';
+    h+='<div class="ln" style="left:'+f1(g.x0-14)+'px;top:'+f1(g.ty-11)+'px">⏱️ '+T("min","分钟")+'</div><div class="ln" style="left:'+f1(g.x0-14)+'px;top:'+f1(g.gy-11)+'px">🚉 '+T("stops","站")+'</div>';
+    for(var k=1;k<=tr.n;k++) h+='<div class="tk" data-t="'+k+'" style="left:'+f1(g.x0+k*g.dx)+'px;top:'+f1(g.gy)+'px"></div>';
+    var tx=g.x0+tr.at*g.dx; h+='<div class="pc train'+(tr.done?" done":"")+'" style="left:'+f1(tx-22)+'px;top:'+f1(g.gy-44)+'px">🚂</div>';
+    if(!tr.done){ Q.act={t:"drag",fx:tx,fy:g.gy-24,tx:g.x0+tr.j*g.dx,ty:g.gy-24,bx:g.x0+(tr.j>1?tr.j-1:tr.j+1)*g.dx}; }
+    return h; }
+  function trainDrop(k){ var tr=Q.tr; if(!tr||busyQ()||tr.done) return; tr.at=k; pop();
+    if(k===tr.j){ tr.done=true; Q.anim=true; draw(); return K.later(trainAsk,500); }
+    var why=tr.mode==="A"?[(tr.a*tr.j)+" minutes is on the top line at mark "+tr.j+". The train goes to the mark right under it.",(tr.a*tr.j)+" 分钟在上面数轴的第 "+tr.j+" 格。火车要开到它正下方。"]
+      :["Stops go up by "+tr.b+" each mark: "+(tr.b*tr.j)+" ÷ "+tr.b+" = "+tr.j+" marks.","每一格多 "+tr.b+" 站："+(tr.b*tr.j)+" ÷ "+tr.b+" = "+tr.j+" 格。"];
+    tr.at=0; fail(why); }
+  function trainAsk(){ var tr=Q.tr, j=tr.j, a=tr.a, b=tr.b; Q.anim=false; yay(); Q.got++; draw();
+    if(Q.got>=Q.need) return win();
+    var right=tr.mode==="A"?b*j:a*j, opts=three(right,tr.mode==="A"?[j,b+j,a*j]:[j,a+j,b*j]);
+    task(tr.mode==="A"?["🚂 After "+(a*j)+" minutes, how many stops has the train gone?","🚂 "+(a*j)+" 分钟后，火车走了几站？"]:["🚂 How many minutes to get to stop "+(b*j)+"?","🚂 到第 "+(b*j)+" 站要几分钟？"]);
+    ask(opts,nf,function(){ tr.ans=true; step(trainNext,[tr.mode==="A"?(a*j)+" minutes ↔ "+(b*j)+" stops: "+b+" × "+j+" = "+(b*j)+".":(b*j)+" stops ↔ "+(a*j)+" minutes: "+a+" × "+j+" = "+(a*j)+".",tr.mode==="A"?(a*j)+" 分钟对着 "+(b*j)+" 站："+b+" × "+j+" = "+(b*j)+"。":(b*j)+" 站对着 "+(a*j)+" 分钟："+a+" × "+j+" = "+(a*j)+"。"],2300); },
+      function(){ fail(tr.mode==="A"?["Read straight down: each mark adds "+b+" stops. "+j+" marks: "+b+" × "+j+" = "+(b*j)+".","直直往下读：每一格加 "+b+" 站。"+j+" 格："+b+" × "+j+" = "+(b*j)+"。"]:["Read straight up: each mark adds "+a+" minutes. "+j+" marks: "+a+" × "+j+" = "+(a*j)+".","直直往上读：每一格加 "+a+" 分钟。"+j+" 格："+a+" × "+j+" = "+(a*j)+"。"]); }); }
+
+  // ---------- ticket: the ticket window (scale up, scale down, go through 1, two steps) ----------
+  function newTicket(){ Q.need=4; ticketNext(); }
+  function ticketNext(){ var L=Q.L, a, p, c, right, u, why, t=0, kind;
+    do{ kind=L<=2?"up":L===3?pick(["up","down"]):L===4?pick(["unit","unit","down"]):pick(["two","unit"]);
+      if(kind==="up"){ a=rint(2,3); u=rint(2,L<=1?5:9); var k=rint(2,L<=1?3:5); c=a*k; p=a*u; right=c*u; why=[c+" tickets is "+a+" × "+k+", so the price is "+money(p)+" × "+k+" = "+money(right)+".",c+" 张票是 "+a+" × "+k+"，所以价钱是 "+money(p)+" × "+k+" = "+money(right)+"。"]; }
+      else if(kind==="down"){ c=rint(2,3); u=rint(2,9); var k2=rint(2,5); a=c*k2; p=a*u; right=c*u; why=[c+" tickets is "+a+" ÷ "+k2+", so the price is "+money(p)+" ÷ "+k2+" = "+money(right)+".",c+" 张票是 "+a+" ÷ "+k2+"，所以价钱是 "+money(p)+" ÷ "+k2+" = "+money(right)+"。"]; }
+      else if(kind==="unit"){ a=rint(2,5); u=rint(2,9); c=rint(2,9); p=a*u; right=c*u; why=["1 ticket: "+money(p)+" ÷ "+a+" = "+money(u)+". "+c+" tickets: "+money(u)+" × "+c+" = "+money(right)+".","1 张票："+money(p)+" ÷ "+a+" = "+money(u)+"。"+c+" 张："+money(u)+" × "+c+" = "+money(right)+"。"]; }
+      else { var s=rint(2,3), q=rint(3,9), g=rint(2,3), m=rint(2,5); if(q%s===0) q++; u=q; a=s*g; p=q*g; c=s*m; right=q*m; why=[a+" tickets for "+money(p)+" is "+s+" tickets for "+money(q)+" (÷ "+g+"). Then × "+m+": "+c+" tickets for "+money(right)+".",a+" 张票 "+money(p)+"，就是 "+s+" 张票 "+money(q)+"（÷ "+g+"）。再 × "+m+"："+c+" 张票 "+money(right)+"。"]; } }
+    while((c===a||!fresh("k"+a+"/"+p+"/"+c))&&t++<80);
+    Q.tk={a:a,p:p,c:c,right:right,done:false}; Q.scene=ticketScene; Q.anim=false; K.hideAll(); draw();
+    task(["🎟️ "+a+" tickets cost "+money(p)+". How much do "+c+" tickets cost?","🎟️ "+a+" 张票 "+money(p)+"。"+c+" 张票多少钱？"]);
+    ask(three(right,[p+(c-a),p*c,right+u]),money,function(){ Q.tk.done=true; step(ticketNext,why,2400); },function(){ fail(why); }); }
+  function ticketScene(){ var bx=area(), tk=Q.tk, wide=bx.w>560, h='', y=bx.y+8;
+    h+='<div class="booth" style="left:'+f1(bx.x+bx.w/2)+'px;top:'+f1(y)+'px"><div class="awn"></div><div class="sign">🎟️ × '+tk.a+' = '+money(tk.p)+'</div><div class="sign q">🎟️ × '+tk.c+' = '+(tk.done?money(tk.right):'?')+'</div></div>';
+    if(tk.done) h+='<div class="tix" style="left:'+f1(bx.x+bx.w/2)+'px;top:'+f1(y+(wide?190:160))+'px">'+(tk.c<=12?emo("🎟️",tk.c):"🎟️ × "+tk.c)+'</div>';
+    return h; }
+
+  // ---------- input ----------
+  var drg=null;
+  $("btns").addEventListener("click",function(e){ var b=e.target.closest?e.target.closest("button"):null; if(!b||!Q||b.disabled) return;
+    if(b.hasAttribute("data-o")&&Q.pick) return Q.pick(+b.getAttribute("data-o"));
+    if(b.hasAttribute("data-s")&&Q.sp) return Q.sp(b.getAttribute("data-s")); });
+  $("scene").addEventListener("click",function(e){ if(!Q) return; var t=e.target.closest?e.target.closest("[data-b],[data-t]"):null; if(!t) return;
+    if(Q.k==="shoot"&&t.hasAttribute("data-b")) return shootPick(+t.getAttribute("data-b"));
+    if(Q.k==="train"&&t.hasAttribute("data-t")) return trainDrop(+t.getAttribute("data-t")); });
+  $("scene").addEventListener("pointerdown",function(e){ var el=e.target.closest?e.target.closest(".pc"):null; if(!el||!Q||Q.k!=="train"||busyQ()||Q.tr.done) return;
+    var sc=$("scene"), r=sc.getBoundingClientRect(), z=(sc.offsetWidth&&r.width/sc.offsetWidth)||1;
+    drg={el:el,x:e.clientX,l:parseFloat(el.style.left),z:z,moved:false}; try{ el.setPointerCapture(e.pointerId); }catch(er){} e.preventDefault(); });
+  $("scene").addEventListener("pointermove",function(e){ if(!drg) return; var dx=(e.clientX-drg.x)/drg.z; if(!drg.moved&&Math.abs(dx)<6) return; drg.moved=true; drg.el.classList.add("drag");
+    var g=trainGeo(); drg.el.style.left=Math.max(g.x0-22,Math.min(g.x1-22,drg.l+dx))+"px"; });
+  function dragEnd(){ if(!drg) return; var d=drg; drg=null; if(!d.moved){ draw(); return; } var g=trainGeo(), k=Math.round((parseFloat(d.el.style.left)+22-g.x0)/g.dx);
+    if(k<=0){ draw(); return; } trainDrop(Math.min(Q.tr.n,k)); }
+  $("scene").addEventListener("pointerup",dragEnd); $("scene").addEventListener("pointercancel",function(){ if(drg){ drg=null; draw(); } });
+  document.addEventListener("keydown",function(e){ if(!Q||$("over")||K.busy) return;
+    if(Q.pick&&/^[1-3]$/.test(e.key)) return Q.pick(+e.key-1);
+    if(Q.sp&&(Q.k==="lemon"||Q.k==="photo")){ var m={ArrowUp:"1",ArrowRight:"1","+":"1",ArrowDown:"-1",ArrowLeft:"-1","-":"-1",Enter:"go"}[e.key]; if(m){ e.preventDefault(); Q.sp(m); } } });
+
+  // ---------- the event is won ----------
+  function win(){
+    Q.over=true; K.hideAll(); var med=Q.wrong===0?"g":Q.wrong===1?"s":"b", mn=med==="g"?["🥇 Gold medal!","🥇 金牌！"]:med==="s"?["🥈 Silver medal!","🥈 银牌！"]:["🥉 Bronze medal!","🥉 铜牌！"];
+    task(['<span class="eqbig">'+mn[0]+'</span><span class="cn">'+T("You beat the monkey!","你赢了小猴子！")+'</span>','<span class="eqbig">'+mn[1]+'</span><span class="cn">你赢了小猴子！</span>']);
+    var extra=Q.gold?(Q.tries?1:3):0;
+    K.done(true,Q.tries);
+    if(extra){ S.coins+=extra; K.D.coins+=extra; K.save(); K.hud(); K.later(function(){ K.float("⭐ +"+extra+" 🪙"); },500); }
+    S.medals[med]=(S.medals[med]||0)+1; K.save();
+    var c=$("vilb"); if(c){ var b=document.createElement("div"); b.className="brick"; b.textContent=med==="g"?"🥇":med==="s"?"🥈":"🥉"; b.style.left=(W/2)+"px"; b.style.top=(H/2)+"px"; $("stage").appendChild(b);
+      var bw=badgeSize(); K.later(function(){ b.style.left=(W-6-bw/2)+"px"; b.style.top=(W<700?6+bw*.35:H-44-bw*.55)+"px"; b.style.transform="scale(.8)"; },60);
+      K.later(function(){ b.remove(); drawBadge(true); K.tone([392,523,659],.06); },900); }
+  }
+  var mo=new MutationObserver(function(){ var o=$("over"); if(!o||o.querySelector(".endbadge")) return; var h2=o.querySelector("h2"); if(!h2) return;
+    h2.insertAdjacentHTML("afterend",'<div class="endbadge" style="background:#f6f0ff;border-radius:18px;padding:6px">'+cabSvg()+'</div><p style="margin:2px 0;font-weight:700;color:#ffe08a">🏅 '+T("My medals","我的奖牌")+' · '+medalN()+'</p>'); });
+  mo.observe($("wrap"),{childList:true});
+  window.__rcv={tierOf:tierOf,q:function(){ return Q; },K:K,plan:function(){ return plan; },makePlan:makePlan};
+  K.start(); drawBadge(false);
+})();
+</script>
+</body></html>
