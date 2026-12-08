@@ -46,6 +46,8 @@
 .ct{position:absolute;z-index:6;transform:translate(-50%,-50%);cursor:pointer}
 .src{position:absolute;z-index:8;cursor:grab;touch-action:none;display:flex;align-items:center;justify-content:center;gap:4px;background:#ffb347;border:3px solid #b86a12;border-radius:10px;box-sizing:border-box;font:700 1.15rem Fredoka,sans-serif;color:#5a2a0c;user-select:none;-webkit-user-select:none;white-space:nowrap}
 .src.drag{cursor:grabbing;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+.plab{position:absolute;z-index:6;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;font:700 1.1rem Fredoka,sans-serif;color:#5a2a0c;pointer-events:none;white-space:nowrap}
+.plab.s{font-size:.8rem}
 .fcard{position:absolute;z-index:5;transform:translate(-50%,0);background:#fff;border-radius:16px;box-shadow:0 0 0 4px #3f8a4a,0 6px 0 4px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;font:700 2.4rem Fredoka,sans-serif;color:#2f4a1e;box-sizing:border-box}
 .fcard.q{box-shadow:0 0 0 4px #f5b301,0 6px 0 4px rgba(0,0,0,.08);color:#b86a12}
 .fcard.flp{animation:flp .55s ease-out}@keyframes flp{0%{transform:translate(-50%,0) rotateY(90deg)}100%{transform:translate(-50%,0) rotateY(0)}}
@@ -271,6 +273,7 @@
     for(i=0;i<=Math.floor(fv(po.a)+1e-9);i++) h+=tx2(g.x0+i*g.u,g.by+g.bh+28,String(i));
     if(po.a[1]!==1) h+=tx2(g.x1,g.by+g.bh+28,ft(po.a));
     h+='</g></svg><div class="ln" style="left:'+f1(g.x0+2)+'px;top:'+f1(g.by-30)+'px;transform:none">🧃 '+fh(po.a)+' '+T("cups","杯")+'</div>';
+    var pw=fv(po.b)*g.u; if(pw>=22) for(i=0;i<po.cnt;i++){ var xa2=g.x0+i*pw; if(xa2+pw>g.x1+1) break; h+='<div class="plab'+(pw<44?" s":"")+'" style="left:'+f1(xa2+pw/2)+'px;top:'+f1(g.by+g.bh/2)+'px">'+fh(po.b)+'</div>'; }
     if(!po.done) h+='<div class="src" style="left:'+f1(g.sx-g.sw/2)+'px;top:'+f1(g.sy)+'px;width:'+f1(g.sw)+'px;height:'+g.bh+'px">🥤 '+fh(po.b)+'</div>';
     if(!po.done){ var nx=g.x0+Math.min(po.cnt*fv(po.b)*g.u+20,g.x1-20); Q.act={t:"add",fx:g.sx,fy:g.sy+g.bh/2,tx:nx,ty:g.by+g.bh/2}; }
     return h; }

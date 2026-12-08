@@ -50,8 +50,32 @@
 .tagc.op{background:#cdeaff;border-color:#2f78b5;color:#123a5a}
 .tagc.drag{z-index:12;cursor:grabbing;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
 .tagc.used{background:#e1e1e1;border-color:#9a9a9a;color:#8a8a8a;cursor:default;box-shadow:none}
-.jar{position:absolute;z-index:5;transform:translate(-50%,0);font-size:5rem;line-height:1;pointer-events:none}
-.jar.burp{animation:burp .6s ease-in-out}@keyframes burp{30%{transform:translate(-50%,0) scale(1.2,.85)}60%{transform:translate(-50%,0) scale(.9,1.15)}}
+.jarb{position:absolute;z-index:5;transform:translate(-50%,0);box-sizing:border-box;background:radial-gradient(ellipse at 50% 35%,#2d5670 0%,#163044 75%);border:4px solid #7fbfb5;border-top-width:3px;border-radius:14px 14px 30px 30px;display:flex;flex-wrap:wrap;align-content:center;align-items:center;justify-content:center;gap:4px;padding:10px 8px 8px;pointer-events:none}
+.jarb:before{content:"";position:absolute;left:12%;right:12%;top:-15px;height:12px;background:#c9a227;border:2px solid #8a6d10;border-radius:5px}
+.jarb .pk{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:28px;padding:0 6px;border-radius:14px;background:#2e8b57;color:#fff;font:700 1.15rem Georgia,"Times New Roman",serif;box-shadow:0 0 0 2px #ffd23f}
+.jarb .grp{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px;max-width:100%}
+.jarb .grp.st{flex-direction:column;flex-wrap:nowrap}
+.jarb .grp.box{background:#24485e;border:2px solid #6fa9bd;border-radius:10px;padding:3px 4px}
+.jarb .share{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px;border:3px solid #c2541b;border-radius:12px;padding:3px 5px;background:#2a3d4c}
+.jarb .share b{width:100%;text-align:center;font:700 .85rem Fredoka,sans-serif;color:#ffb37a}
+.ff{display:inline-block;width:30px;height:30px;flex:none}
+.ff .fy{display:block;width:100%;height:100%;animation:fhover 1.6s ease-in-out infinite}
+.ff svg{display:block;width:100%;height:100%;overflow:visible}
+.ff .tl{animation:fblink 1.3s ease-in-out infinite}
+.ff .wg{transform-origin:12px 10px;animation:fwing .18s linear infinite alternate}
+@keyframes fhover{0%,100%{transform:translate(0,0) rotate(-6deg)}25%{transform:translate(2px,-3px) rotate(4deg)}50%{transform:translate(0,-5px) rotate(8deg)}75%{transform:translate(-2px,-2px) rotate(-3deg)}}
+@keyframes fblink{0%,100%{fill:#fff08a;filter:drop-shadow(0 0 4px #ffd400) drop-shadow(0 0 7px #ffe95c)}50%{fill:#f2c200;filter:none}}
+@keyframes fwing{from{transform:scaleX(1)}to{transform:scaleX(.55)}}
+.glow .ff{width:26px;height:26px}
+.ffb{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 8px 0 6px;border-radius:13px;background:#fff3b0;border:2px solid #f08c00;font:700 1.05rem Fredoka,sans-serif;color:#7a4a00;flex:none}
+.ffb .ff{width:22px;height:22px}
+.ffb.nw,.ff.nw,.grp.nw{animation:ffin .6s ease-out both}@keyframes ffin{from{transform:translateY(-70px) scale(.4)}}
+.flyout{position:absolute;z-index:6;transform:translate(-100%,0);display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:3px;max-width:96px;pointer-events:none}
+.flyout span:last-child{font-size:1.2rem;line-height:1}
+.flyout.nw{animation:ffout .8s ease-out both}@keyframes ffout{from{transform:translate(-20%,60px)}}
+.minij{position:absolute;z-index:5;display:flex;flex-direction:column;gap:2px;font-size:1.3rem;line-height:1;pointer-events:none}
+.minij.nw,.share.nw{animation:cpop .5s ease-out both}@keyframes cpop{from{transform:scale(.3)}}
+.jarb.burp{animation:burp .6s ease-in-out}@keyframes burp{30%{transform:translate(-50%,0) scale(1.2,.85)}60%{transform:translate(-50%,0) scale(.9,1.15)}}
 .lab{position:absolute;z-index:6;transform:translate(-50%,0);background:#fff;border:3px solid #2e8b57;border-radius:10px;padding:3px 12px;font:700 1.45rem Fredoka,sans-serif;color:#1f4a2a;white-space:nowrap}
 .knob{position:absolute;z-index:6;transform:translate(-50%,0);background:#2e8b57;color:#fff;border-radius:22px;padding:4px 14px;font:700 1.3rem Fredoka,sans-serif;white-space:nowrap}
 .glow{position:absolute;z-index:7;font-size:1.6rem;line-height:1;pointer-events:none;animation:glow 1.2s ease-out forwards}@keyframes glow{to{transform:translate(var(--dx),var(--dy)) scale(1.3)}}
@@ -89,7 +113,7 @@
 .tagc.tl{cursor:pointer}
 .wt{display:block}.gift{display:block}
 .sv text.big{font-size:20px}
-@media (max-width:600px){.pcl{font-size:.9rem}.sv text{font-size:15px}.sv text.sm{font-size:12px}.sv text.dg{font-size:19px}.paper{font-size:1.1rem;padding:4px 10px}.tagc{font-size:1.1rem;padding:5px 9px}.jar{font-size:4rem}.lab{font-size:1.15rem}.knob{font-size:1.05rem}.pantext{font-size:1.2rem}.wt{width:22px;height:22px}.gift{font-size:1.6rem;line-height:22px}.rk{font-size:2.1rem}.cnt{font-size:1.02rem;padding:3px 7px}.mach{font-size:1rem}.slot{min-width:42px;height:42px;font-size:1.2rem}.eqx{font-size:1.25rem}.case{font-size:.92rem;padding:6px 10px}.btns .sp{font-size:1.05rem}.hd{width:38px;height:38px;line-height:38px}}
+@media (max-width:600px){.pcl{font-size:.9rem}.sv text{font-size:15px}.sv text.sm{font-size:12px}.sv text.dg{font-size:19px}.paper{font-size:1.1rem;padding:4px 10px}.tagc{font-size:1.1rem;padding:5px 9px}.jarb .pk{font-size:1rem;height:24px;min-width:26px}.ff{width:24px;height:24px}.ffb .ff{width:18px;height:18px}.flyout{max-width:62px}.ffb{height:22px;font-size:.9rem;padding:0 6px 0 4px}.lab{font-size:1.15rem}.knob{font-size:1.05rem}.pantext{font-size:1.2rem}.wt{width:22px;height:22px}.gift{font-size:1.6rem;line-height:22px}.rk{font-size:2.1rem}.cnt{font-size:1.02rem;padding:3px 7px}.mach{font-size:1rem}.slot{min-width:42px;height:42px;font-size:1.2rem}.eqx{font-size:1.25rem}.case{font-size:.92rem;padding:6px 10px}.btns .sp{font-size:1.05rem}.hd{width:38px;height:38px;line-height:38px}}
 </style>
 </head><body>
 <script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20270101a"></script><script src="g1kit.js?v=20270101a"></script>
@@ -248,23 +272,42 @@
     var st=ops.length===1?["🫙 The jar has "+VX+" fireflies. Then "+ph[0][0]+". Drag the right card onto the jar!","🫙 罐子里有 "+VX+" 只萤火虫，然后"+ph[0][1]+"。把对的卡片拖进罐子！"]
       :["🫙 The jar has "+VX+" fireflies. First "+ph[0][0]+", then "+ph[1][0]+". Drag two cards onto the jar, in order!","🫙 罐子里有 "+VX+" 只萤火虫。先"+ph[0][1]+"，再"+ph[1][1]+"。按顺序把两张卡片拖进罐子！"];
     Q.jr={ops:ops,v:v,tags:K.shuffle(tags),done:[],stage:0,burp:false,glow:false,story:st}; Q.scene=jarScene; Q.anim=false; K.hideAll(); task(st); draw(); }
-  function jarGeo(){ var bx=area(), wide=bx.w>560, n=Q.jr.tags.length, tw=Math.min(wide?120:84,(bx.w-10)/n-8), jh=wide?84:68;
-    return {wide:wide,ty:bx.y+28,tx:function(j){ return bx.x+bx.w/2+(j-(n-1)/2)*(tw+12); },cx:bx.x+bx.w/2,jy:bx.y+(wide?80:72),jh:jh}; }
+  function jarGeo(){ var bx=area(), wide=bx.w>560, n=Q.jr.tags.length, tw=Math.min(wide?120:84,(bx.w-10)/n-8), f=jarFill(Q.jr.done), st=f.g>1&&f.gd, cols=f.g<=1?1:st?(f.g<=2?2:3):f.g<=4?2:3, jh=Math.max(wide?132:118,Math.ceil(f.g/cols)*(st?(wide?68:60):(wide?42:34))+(f.div?40:26));
+    return {wide:wide,ty:bx.y+28,tx:function(j){ return bx.x+bx.w/2+(j-(n-1)/2)*(tw+12); },cx:bx.x+bx.w/2,jy:bx.y+(wide?84:76),jh:jh,cols:cols,jw:Math.min(wide?300:190,bx.w-110)}; }
+  // what is in the jar after the cards so far: groups of (x + dots), loose dots, fireflies that flew out, and a share
+  function jarFill(ops){ var f={g:1,gd:0,loose:0,out:0,div:0,last:""};
+    ops.forEach(function(o,k){ var n=o[1], nw=k===ops.length-1;
+      if(o[0]==="+"){ if(f.div||f.g>1) f.loose+=n; else f.gd+=n; }
+      else if(o[0]==="−") f.out+=n;
+      else if(o[0]==="×") f.g*=n; else f.div=n;
+      if(nw) f.last=o[0]==="+"?(f.div||f.g>1?"loose":"gd"):o[0]; });
+    return f; }
+  var FFSV='<svg viewBox="0 0 24 24"><path class="wg" d="M12 9 C5 3 1 8 4 11 C6 13 10 12 12 10Z M12 9 C19 3 23 8 20 11 C18 13 14 12 12 10Z" fill="#dcefff" stroke="#7fa6cc" stroke-width="1"/><ellipse class="tl" cx="12" cy="17" rx="3.6" ry="5" fill="#ffe14d" stroke="#e0a800" stroke-width="1"/><ellipse cx="12" cy="10.5" rx="2.8" ry="3.4" fill="#5a3b1f"/><circle cx="12" cy="6" r="2.3" fill="#2b2118"/><circle cx="12" cy="6.4" r=".9" fill="#e8483b"/><path d="M11 4 L8.5 1 M13 4 L15.5 1" stroke="#2b2118" stroke-width="1" fill="none"/></svg>';
+  function ff1(cls,k){ return '<span class="ff'+cls+'" style="animation-delay:'+(cls?k*.06:0)+'s"><span class="fy" style="animation-delay:-'+((k*0.37)%1.6).toFixed(2)+'s">'+FFSV+'</span></span>'; }
+  function ffs(n,nw){ var o=''; if(n>5) return '<span class="ffb'+(nw?" nw":"")+'">'+ff1("",n)+n+'</span>'; for(var i=0;i<n;i++) o+=ff1(nw?" nw":"",i); return o; }
+  function jarIn(jr,g){ var f=jarFill(jr.done), fr=jr.fresh, body='', grp='', cols=g.cols, gw=Math.floor((g.jw-24-(f.div?16:0)-(cols-1)*4)/cols)-2;
+    for(var i=0;i<f.g;i++) grp+='<div style="width:'+f1(f.g>1&&f.gd?gw:f.g>1?Math.min(gw,46):g.jw-30)+'px" class="grp'+(f.gd?" box":"")+(f.g>1&&f.gd?" st":"")+(fr&&f.last==="×"&&i?" nw":"")+'"><span class="pk"><i>x</i></span>'+ffs(f.gd,fr&&f.last==="gd")+'</div>';
+    body=f.div?'<div class="share'+(fr&&f.last==="÷"?" nw":"")+'"><b>÷ '+f.div+'</b>'+grp+'</div>':grp;
+    body+=ffs(f.loose,fr&&f.last==="loose");
+    var h='<div class="jarb'+(jr.burp?" burp":"")+'" style="left:'+f1(g.cx)+'px;top:'+f1(g.jy)+'px;width:'+f1(g.jw)+'px;height:'+f1(g.jh)+'px">'+body+'</div>';
+    if(f.out) h+='<div class="flyout'+(fr&&f.last==="−"?" nw":"")+'" style="left:'+f1(g.cx-g.jw/2-6)+'px;top:'+f1(g.jy-6)+'px">'+ffs(f.out,false)+'<span>👋</span></div>';
+    if(f.div){ var mj=''; for(var k=1;k<Math.min(f.div,6);k++) mj+='<span>🫙</span>'; h+='<div class="minij'+(fr&&f.last==="÷"?" nw":"")+'" style="left:'+f1(g.cx+g.jw/2+8)+'px;top:'+f1(g.jy)+'px">'+mj+'</div>'; }
+    jr.fresh=false; return h; }
   function jarScene(){ var jr=Q.jr, g=jarGeo(), bx=area(), h='';
     jr.tags.forEach(function(tg,j){ h+='<div class="tagc'+(tg.used?" used":"")+'" data-i="'+j+'" style="left:'+f1(g.tx(j))+'px;top:'+f1(g.ty)+'px">'+tg.s+'</div>'; });
-    h+='<div class="jar'+(jr.burp?" burp":"")+'" style="left:'+f1(g.cx)+'px;top:'+f1(g.jy)+'px">🫙</div>';
+    h+=jarIn(jr,g);
     var lab=exS(jr.done,VX); for(var k=jr.done.length;k<jr.ops.length;k++) lab+=' <b style="color:#b98a00">▢</b>';
     h+='<div class="lab" style="left:'+f1(g.cx)+'px;top:'+f1(g.jy+g.jh+10)+'px">'+lab+'</div>';
     if(jr.stage>=1) h+='<div class="knob" style="left:'+f1(g.cx)+'px;top:'+f1(g.jy+g.jh+62)+'px">🎛️ '+VX+' = '+jr.v+'</div>';
     if(jr.glow){ var val=evOps(jr.ops,jr.v), n=Math.min(12,val);
-      for(var i=0;i<n;i++){ var an=i*2.4, r=30+(i%4)*12; h+='<div class="glow" style="left:'+f1(g.cx-12)+'px;top:'+f1(g.jy+g.jh/2-12)+'px;--dx:'+f1(Math.cos(an)*r*1.6)+'px;--dy:'+f1(Math.sin(an)*r)+'px">✨</div>'; }
-      h+=tag(g.cx,g.jy+g.jh+108,"= "+val,"ok big"); }
+      for(var i=0;i<n;i++){ var an=i*2.4, r=30+(i%4)*12; h+='<div class="glow" style="left:'+f1(g.cx-12)+'px;top:'+f1(g.jy+g.jh/2-12)+'px;--dx:'+f1(Math.cos(an)*r*1.6)+'px;--dy:'+f1(Math.sin(an)*r)+'px">'+ff1("",i)+'</div>'; }
+      h+=tag(g.cx,g.jy+g.jh+104,"= "+val,"ok big"); }
     if(!Q.anim&&jr.stage===0){ var want=jr.ops[jr.done.length], wi=-1, ti=-1;
       jr.tags.forEach(function(tg,j){ if(tg.used) return; if(tg.o[0]===want[0]&&tg.o[1]===want[1]) wi=j; else if(ti<0) ti=j; });
       Q.act={t:"put",todo:[{i:wi,x:g.tx(wi),y:g.ty}],trap:ti>=0?{i:ti,x:g.tx(ti),y:g.ty}:null,sx:g.cx,sy:g.jy+g.jh/2}; }
     return h; }
   function jarPut(i){ var jr=Q.jr, tg=jr.tags[i]; if(!tg||tg.used||busyQ()||jr.stage) return; var want=jr.ops[jr.done.length];
-    if(tg.o[0]===want[0]&&tg.o[1]===want[1]){ tg.used=true; jr.done.push(tg.o); K.tone([700,1000],.06);
+    if(tg.o[0]===want[0]&&tg.o[1]===want[1]){ tg.used=true; jr.done.push(tg.o); jr.fresh=true; K.tone([700,1000],.06);
       if(jr.done.length<jr.ops.length){ draw(); return; }
       jr.stage=1; return step(jarKnob,["✨ "+exS(jr.ops,VX)+T(" — that's the jar!"," —— 就是这一罐！"),"✨ "+exS(jr.ops,VX)+" —— 就是这一罐！"],1700); }
     jr.burp=true; K.tone([160,120],.15,"sawtooth");
@@ -434,7 +477,7 @@
       h+=tx2(g.x0-14,g.y0+ck.a*cs/2,ck.a,"#1f4a2a","middle","dg");
       if(!ck.cut){ h+=tx2(g.x0+ck.tw*cs/2,g.y0+ck.a*cs+18,ck.tw,"#1f4a2a","middle","dg");
         var kx=g.x0+ck.cur*cs; h+=seg([kx,g.y0-12],[kx,g.y0+ck.a*cs+8],"#d64a4a",4); }
-      else { h+=tx2(g.x0+ck.c*cs/2,g.y0+ck.a*cs/2,ck.a+" × "+ck.c,"#fff","middle")+tx2(g.x0+ck.c*cs+gap+ck.b*cs/2,g.y0+ck.a*cs/2,ck.a+" × "+ck.b,"#fff","middle");
+      else { h+=tx2(g.x0+ck.c*cs/2,g.y0+ck.a*cs/2,ck.a+" × "+ck.c,DK,"middle")+tx2(g.x0+ck.c*cs+gap+ck.b*cs/2,g.y0+ck.a*cs/2,ck.a+" × "+ck.b,DK,"middle");
         h+=tx2(g.x0+ck.c*cs/2,g.y0+ck.a*cs+18,ck.c,"#1f4a2a","middle","dg")+tx2(g.x0+ck.c*cs+gap+ck.b*cs/2,g.y0+ck.a*cs+18,ck.b,"#1f4a2a","middle","dg"); }
       h+='</g></svg>';
       if(!ck.cut){ var hx=g.x0+ck.cur*cs; h+='<div class="hd" id="khd" style="left:'+f1(hx)+'px;top:'+f1(g.y0-26)+'px">🔪</div>';
@@ -627,7 +670,7 @@
   var mo=new MutationObserver(function(){ var o=$("over"); if(!o||o.querySelector(".endbadge")) return; var h2=o.querySelector("h2"); if(!h2) return;
     h2.insertAdjacentHTML("afterend",'<div class="endbadge" style="background:#f6f0ff;border-radius:18px;padding:6px">'+cabSvg()+'</div><p style="margin:2px 0;font-weight:700;color:#ffe08a">🏅 '+T("My medals","我的奖牌")+' · '+medalN()+'</p>'); });
   mo.observe($("wrap"),{childList:true});
-  window.__cl={tierOf:tierOf,q:function(){ return Q; },K:K,plan:function(){ return plan; },makePlan:makePlan};
+  window.__cl={draw:function(){ draw(); },tierOf:tierOf,q:function(){ return Q; },K:K,plan:function(){ return plan; },makePlan:makePlan};
   K.start(); drawBadge(false);
 })();
 </script>
