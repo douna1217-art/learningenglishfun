@@ -292,11 +292,12 @@
   function photoScene(){ var bx=area(), ph=Q.ph, wide=bx.w>560, h='', nw=ph.giveW?ph.W1:ph.cur, nh=ph.giveW?ph.cur:ph.W1;
     // the old photo on the left, the new one (or its size) on the right
     var lx=bx.x+bx.w*(wide?.24:.25), rx=bx.x+bx.w*(wide?.66:.7), top=bx.y+30, mh=bx.h-70, mw=bx.w*(wide?.36:.42);
-    var u0=Math.min(mw*.6/ph.w0,mh*.75/ph.h0,wide?30:22), fw=ph.w0*u0, fh=ph.h0*u0;
+    // one scale for both photos, so a smaller photo really looks smaller: it fits the bigger of the old photo and the asked-for size
+    var tw=ph.giveW?ph.W1:ph.want, th=ph.giveW?ph.want:ph.W1, u0=Math.min(mw/Math.max(ph.w0,tw),mh*.78/Math.max(ph.h0,th),wide?30:22), fw=ph.w0*u0, fh=ph.h0*u0;
     h+='<div class="tag" style="left:'+f1(lx)+'px;top:'+f1(top-28)+'px">'+T("Photo","原照片")+'</div>';
     h+=frame(lx-fw/2,top,fw,fh,ph.pet,1,1)+tag(lx,top+fh+6,ph.w0+" × "+ph.h0+" cm");
     h+='<div class="tag" style="left:'+f1(rx)+'px;top:'+f1(top-28)+'px">'+T("New photo","新照片")+'</div>';
-    if(ph.print){ var pw=ph.print[0], phh=ph.print[1], u=Math.min(mw/Math.max(pw,1),mh*.78/Math.max(phh,1)), sx=(pw/ph.w0), sy=(phh/ph.h0), ex=Math.max(1/3,Math.min(3,Math.pow(sx/sy,1.8))), g=1;
+    if(ph.print){ var pw=ph.print[0], phh=ph.print[1], u=Math.min(u0,mw/Math.max(pw,1),mh*.78/Math.max(phh,1)), sx=(pw/ph.w0), sy=(phh/ph.h0), ex=Math.max(1/3,Math.min(3,Math.pow(sx/sy,1.8))), g=1;
       h+=frame(rx-pw*u/2,top,pw*u,phh*u,ph.pet,ex>=1?ex:1,ex>=1?1:1/ex)+tag(rx,top+phh*u+6,pw+" × "+phh+" cm",ph.print[2]?"ok":"no"); }
     else h+='<div class="sizebox" style="left:'+f1(rx)+'px;top:'+f1(top+20)+'px">'+(ph.giveW?ph.W1+' × <b>'+ph.cur+'</b>':'<b>'+ph.cur+'</b> × '+ph.W1)+' cm<small>'+T("width × height","宽 × 高")+'</small></div>';
     return h; }
@@ -306,6 +307,9 @@
     ph.print=[nw,nh,right];
     var why=ph.giveW?[ph.W1+" ÷ "+ph.w0+" = "+nf(k)+", so the height is "+ph.h0+" × "+nf(k)+" = "+ph.want+" cm. Both sides × the same number.",ph.W1+" ÷ "+ph.w0+" = "+nf(k)+"，所以高是 "+ph.h0+" × "+nf(k)+" = "+ph.want+" 厘米。两边要乘同一个数。"]
       :[ph.W1+" ÷ "+ph.h0+" = "+nf(k)+", so the width is "+ph.w0+" × "+nf(k)+" = "+ph.want+" cm. Both sides × the same number.",ph.W1+" ÷ "+ph.h0+" = "+nf(k)+"，所以宽是 "+ph.w0+" × "+nf(k)+" = "+ph.want+" 厘米。两边要乘同一个数。"];
+    // shrinking: say it with a division, so no rounded decimal (12 × 0.33) appears
+    if(k<1){ var o=ph.giveW?ph.w0:ph.h0, d=Math.round(o/ph.W1), ot=ph.giveW?ph.h0:ph.w0;
+      why=[o+" ÷ "+ph.W1+" = "+d+", so the photo is "+d+" times smaller: the "+(ph.giveW?"height":"width")+" is "+ot+" ÷ "+d+" = "+ph.want+" cm. Both sides ÷ the same number.",o+" ÷ "+ph.W1+" = "+d+"，照片缩小到原来的 "+d+" 分之一："+(ph.giveW?"高":"宽")+"是 "+ot+" ÷ "+d+" = "+ph.want+" 厘米。两边要除以同一个数。"]; }
     if(right) return step(photoNext,["A perfect photo! "+why[0],"照片完美！"+why[1]],2600);
     var tall=nh/nw>ph.h0/ph.w0; fail([(tall?"Oops, the pet is stretched tall! ":"Oops, the pet is squashed flat! ")+why[0],(tall?"哎呀，被拉长了！":"哎呀，被压扁了！")+why[1]]); }
 
