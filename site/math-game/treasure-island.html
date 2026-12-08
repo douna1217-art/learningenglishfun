@@ -68,7 +68,7 @@
 .shp.fly{transition:left .6s ease-in-out,top .6s ease-in-out,transform .6s ease-in-out}
 </style>
 </head><body>
-<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261231a"></script><script src="g1kit.js?v=20261203c"></script>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261231a"></script><script src="g1kit.js?v=20270101a"></script>
 <script>
 (function(){
   "use strict";
@@ -105,9 +105,11 @@
   function P(x,y){ return "("+x+", "+y+")"; }
 
   function spoken(h,lang){ return String(h).replace(/<[^>]*>/g," ").replace(/\((\d+), (\d+)\)/g,lang==="zh"?" 坐标 $1，$2 ":" the point $1, $2 ").replace(/×/g,lang==="zh"?" 乘 ":" times ").replace(/=/g,lang==="zh"?" 等于 ":" equals ").replace(/\+/g,lang==="zh"?" 加 ":" plus ").replace(/\s+/g," ").trim(); }
-  function task(pr){ var p=pr; if(Q&&Q.gold&&!Q.over) p=['<span class="goldtag">⭐ Golden event · double coins!</span>'+pr[0],'<span class="goldtag">⭐ 金色项目 · 金币翻倍！</span>'+pr[1]];
+  function task(pr){ var p=pr; if(told&&!(Q&&Q.over)){ told=false; var bb=document.getElementById("bub"); if(bb) bb.innerHTML=""; } if(Q&&Q.gold&&!Q.over) p=['<span class="goldtag">⭐ Golden event · double coins!</span>'+pr[0],'<span class="goldtag">⭐ 金色项目 · 金币翻倍！</span>'+pr[1]];
     K.task(p,spoken(pr[0],"en"),spoken(pr[1],"zh")); }
-  function tell(pr){ K.say(pr); }
+  // the helper says why; the next new question clears it, so an old explanation never sits beside a new question
+  var told=false;
+  function tell(pr){ K.say(pr); told=true; }
 
   // ---------- drawing ----------
   var DK="#173a5c", AC="#1f6fa8";

@@ -134,7 +134,7 @@
 @media (max-width:600px){.scr{font-size:1.15rem}.sign{font-size:1rem;padding:3px 8px}.note{font-size:1.1rem;padding:6px 10px}.pile i{min-width:42px;height:42px;font-size:.75rem}}
 </style>
 </head><body>
-<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261231a"></script><script src="g1kit.js?v=20261203c"></script>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261231a"></script><script src="g1kit.js?v=20270101a"></script>
 <script>
 (function(){
   "use strict";
@@ -193,9 +193,11 @@
   function spoken(h,lang){ return String(h).replace(/×/g,lang==="zh"?" 乘 ":" times ").replace(/÷/g,lang==="zh"?" 除以 ":" divided by ").replace(/=/g,lang==="zh"?" 等于 ":" equals ").replace(/</g," "+(lang==="zh"?"小于":"is less than")+" ").replace(/>/g," "+(lang==="zh"?"大于":"is more than")+" ")
       .replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim(); }
   function strip(h){ return String(h).replace(/<[^>]*>/g," "); }
-  function task(pr){ var p=pr; if(Q&&Q.gold&&!Q.over) p=['<span class="goldtag">⭐ Golden errand · double coins!</span>'+pr[0],'<span class="goldtag">⭐ 金色任务 · 金币翻倍！</span>'+pr[1]];
+  function task(pr){ var p=pr; if(told&&!(Q&&Q.over)){ told=false; var bb=document.getElementById("bub"); if(bb) bb.innerHTML=""; } if(Q&&Q.gold&&!Q.over) p=['<span class="goldtag">⭐ Golden errand · double coins!</span>'+pr[0],'<span class="goldtag">⭐ 金色任务 · 金币翻倍！</span>'+pr[1]];
     K.task(p,spoken(strip(pr[0]),"en"),spoken(strip(pr[1]),"zh")); }
-  function tell(pr){ K.say(pr); }
+  // the helper says why; the next new question clears it, so an old explanation never sits beside a new question
+  var told=false;
+  function tell(pr){ K.say(pr); told=true; }
 
   // ---------- drawing ----------
   function svg(inner){ return '<svg class="sv" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'+inner+'</svg>'; }

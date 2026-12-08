@@ -26,7 +26,7 @@
     ".stage{position:relative;height:max(380px,calc(100vh - 420px));border-radius:22px;overflow:hidden;background:var(--stage);touch-action:none}" +
     ".helper{position:absolute;left:8px;top:6px;display:flex;align-items:flex-start;gap:5px;z-index:8;max-width:70%;pointer-events:none}" +
     ".pet{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;font-size:2rem}.pet.cheer{animation:kbob .5s 2}@keyframes kbob{50%{transform:translateY(-8px)}}" +
-    ".bub{background:#fff;border-radius:12px;padding:4px 8px;font-weight:900;font-size:.76rem;line-height:1.2;box-shadow:0 3px 0 rgba(0,0,0,.08)}" +
+    ".bub{background:#fff;border-radius:12px;padding:4px 8px;font-weight:900;font-size:.76rem;line-height:1.2;box-shadow:0 3px 0 rgba(0,0,0,.08)}.bub:empty{display:none}" +
     ".decor{position:absolute;font-size:1.5rem;line-height:1;pointer-events:none;z-index:1}" +
     ".task{background:#fff;border-radius:18px;padding:9px 12px;margin-top:8px;text-align:center;font-weight:900;font-size:1.1rem;box-shadow:0 3px 0 var(--line)}" +
     ".task .spk{float:left;border:0;background:#fff3c4;border-radius:50%;width:42px;height:42px;font-size:1.3rem;cursor:pointer;box-shadow:0 3px 0 #e8c75a;margin:-2px 6px 0 -4px}" +
@@ -45,7 +45,8 @@
     "@keyframes kshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}" +
     ".kfloat{position:absolute;font-family:Fredoka,sans-serif;font-weight:700;font-size:1.5rem;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);pointer-events:none;animation:kup 1.1s forwards;z-index:9}@keyframes kup{to{transform:translateY(-50px);opacity:0}}" +
     ".kcheer{position:absolute;left:50%;top:22%;max-width:90%;text-align:center;font-family:Fredoka,sans-serif;font-weight:700;font-size:2.1rem;line-height:1.15;color:#ffd84a;-webkit-text-stroke:1px #b5651d;text-shadow:0 3px 0 rgba(0,0,0,.3);pointer-events:none;z-index:9;transform:translate(-50%,0) scale(.4);animation:kcheer 1.7s forwards}@keyframes kcheer{15%{transform:translate(-50%,0) scale(1.15);opacity:1}25%{transform:translate(-50%,0) scale(1)}75%{opacity:1}to{transform:translate(-50%,-30px) scale(1);opacity:0}}" +
-    ".over{position:absolute;inset:0;background:rgba(30,40,60,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:16px;z-index:10}" +
+    ".over{position:absolute;inset:0;background:rgba(30,40,60,.86);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow-y:auto;color:#fff;text-align:center;padding:16px;z-index:10}.over>:first-child{margin-top:auto!important}.over>:last-child{margin-bottom:auto!important}" +
+    ".over.tight{padding:8px 16px}.over.tight h2{font-size:1.5rem;margin-bottom:2px}.over.tight .endbadge{width:112px!important;height:86px!important}.over.tight p{margin:2px 0}.over.tight .how{font-size:.84rem;padding:7px 12px;max-width:540px;margin-top:4px}.over.tight .how div{margin:2px 0}.over.tight .lgpick{margin:4px 0 0}.over.tight .lgpick button{padding:7px 16px}" +
     ".mytoys{background:rgba(255,255,255,.14);border-radius:14px;padding:6px 12px;margin:6px 0;font-weight:900}.mytoys span{font-size:1.6rem;letter-spacing:3px}.toynote{font-size:.85rem;opacity:.9}" +
     ".over h2{font-family:Fredoka,sans-serif;margin:0 0 6px;font-size:1.9rem}.over p{margin:4px 0;font-weight:800}" +
     ".go{border:0;border-radius:999px;padding:13px 28px;font:inherit;font-weight:900;font-size:1.15rem;background:#f5b301;color:#3b2a00;box-shadow:0 5px 0 #b88a00;cursor:pointer;margin-top:12px}" +
@@ -258,14 +259,17 @@
     function levelPick() { return root.LevelPick ? root.LevelPick.html(cfg.id, S.day, K.L) : ""; }
     function playLabel() { if (cfg.lang) return S.day > 1 || K.L > 1 ? (LANG === "zh" ? "开始第 " + K.L + " 关 ▶" : "Level " + K.L + " ▶") : T2("Play!", "开始！"); return S.day > 1 || K.L > 1 ? "Level " + K.L + " ▶ 开始第 " + K.L + " 关" : "Play! 开始"; }
     function wirePick() { if (root.LevelPick) root.LevelPick.wire(function (n) { K.L = n; $("day").textContent = n; var b = $("play") || $("nextDay"); if (b) b.textContent = playLabel(); }); }
-    function over(h) { closeOver(); var o = d.createElement("div"); o.className = "over"; o.id = "over"; o.innerHTML = h; $("wrap").appendChild(o); }
+    function over(h) { closeOver(); var o = d.createElement("div"); o.className = "over"; o.id = "over"; o.innerHTML = h; $("wrap").appendChild(o); setTimeout(function () { tight(o); }, 0); setTimeout(function () { tight(o); }, 400); if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { tight(o); }); }
+    // a short screen: the start / end card is made more compact so the play button is seen; it scrolls if it is still too tall
+    function tight(o) { if (!o || !o.parentNode) return; o.classList.remove("tight"); if (o.scrollHeight > o.clientHeight + 1) o.classList.add("tight"); }
+    root.addEventListener("resize", function () { setTimeout(function () { tight($("over")); }, 150); });
     function closeOver() { var o = $("over"); if (o) o.remove(); }
     var HOW = '<div class="how">' + (cfg.how || "") + "</div>";
     // the language choice on the start screen: two big buttons, the one in use lit
     function langPick() { if (!cfg.lang) return ""; return '<div class="lgpick"><button type="button" data-lg="en" class="' + (LANG === "en" ? "on" : "") + '">🔊 English</button><button type="button" data-lg="zh" class="' + (LANG === "zh" ? "on" : "") + '">🔊 中文</button></div>'; }
     function intro() { over("<h2>" + cfg.title + "</h2><p>" + (cfg.sub || "") + "</p>" + langPick() + HOW + toysHtml() + levelPick() + '<button type="button" class="go" id="play">' + playLabel() + "</button>"); wirePick(); $("play").onclick = startLevel;
       [].forEach.call(d.querySelectorAll(".lgpick button"), function (b) { b.onclick = function () { var l = b.getAttribute("data-lg"); if (l !== LANG) setLang(l); }; }); }
-    $("helpBtn").onclick = function () { var o = d.createElement("div"); o.className = "over"; o.innerHTML = "<h2>❓ " + T2("How to play", "怎么玩") + "</h2>" + HOW + '<button type="button" class="go">' + T2("Got it!", "明白了") + "</button>"; $("wrap").appendChild(o); o.querySelector(".go").onclick = function () { o.remove(); }; };
+    $("helpBtn").onclick = function () { var o = d.createElement("div"); o.className = "over"; o.innerHTML = "<h2>❓ " + T2("How to play", "怎么玩") + "</h2>" + HOW + '<button type="button" class="go">' + T2("Got it!", "明白了") + "</button>"; $("wrap").appendChild(o); tight(o); o.querySelector(".go").onclick = function () { o.remove(); }; };
     // ---------- fitting the screen: the room changes (the window, the panel below): the game draws again ----------
     K.start = function () {
       if (root.FitScreen) root.FitScreen($("wrap"), { wide: [1000, 680], narrow: [520, 900], max: 1.7 });

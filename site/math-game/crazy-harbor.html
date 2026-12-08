@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Crazy Harbor</title>
+<meta name="theme-color" content="#1e6fa8">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Crazy Harbor, Grade 6 Unit 5: adding, subtracting, multiplying and dividing decimals and long division. Race the seal: stack containers with the decimal points lined up, load a ship exactly full, drop the decimal point with a seagull, paint a deck, share fish by long division and dive to shift decimal points.">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.badge{position:absolute;right:6px;z-index:7;background:rgba(255,255,255,.92);border-radius:18px;padding:0;box-shadow:0 0 0 3px #fff,0 4px 0 3px rgba(0,0,0,.1);pointer-events:none;overflow:hidden;display:flex;flex-direction:column}
+.badge svg{flex:1;min-height:0;width:100%;display:block}
+.badge b{display:block;background:#ece2ff;font:700 .95rem/1.5 Fredoka,sans-serif;color:#3b2450;text-align:center;white-space:nowrap}
+.wrap.fitted .badge b{font-size:1.1rem}
+.badge.grow{animation:cgrow .7s}@keyframes cgrow{40%{transform:scale(1.25)}}
+.brick{position:absolute;z-index:9;font-size:1.8rem;pointer-events:none;transition:left .8s ease-in,top .8s ease-in,transform .8s ease-in}
+.goldf{z-index:1;border-radius:22px;box-shadow:inset 0 0 0 6px #f5b301,inset 0 0 22px 8px rgba(255,216,74,.7);animation:gpulse 1.6s infinite alternate}
+@keyframes gpulse{to{box-shadow:inset 0 0 0 6px #ffd84a,inset 0 0 30px 12px rgba(255,216,74,.9)}}
+.goldtag{display:block;font:700 .95rem Fredoka,sans-serif;color:#8268e0;margin-bottom:2px}
+.eqbig{font-family:Fredoka,sans-serif;font-size:1.4rem;color:#8268e0}
+.stage .helper{max-width:52%}
+.floor{position:absolute;left:0;right:0;bottom:0;z-index:0;background:repeating-linear-gradient(90deg,#8fc9ec 0 40px,#7fbfe6 40px 80px);box-shadow:inset 0 3px 0 #fff}
+.sv{position:absolute;left:0;top:0;z-index:2;overflow:visible;pointer-events:none}
+.sv text{font:700 14px Fredoka,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.wrap.fitted .sv text{font-size:17px}
+.tag{position:absolute;z-index:6;transform:translate(-50%,0);font:700 1.05rem Fredoka,sans-serif;color:#5a2a0c;background:#fff;border-radius:10px;padding:1px 9px;box-shadow:0 2px 0 rgba(0,0,0,.12);white-space:nowrap;pointer-events:none}
+.tag.ok{background:#d9f7e2;color:#1f7a3f}.tag.no{background:#ffe0dc;color:#b0352c}.tag.big{font-size:1.35rem;padding:3px 12px}
+.wrap.fitted .tag{font-size:1.25rem}
+.btns .bb{font-family:Fredoka,sans-serif;font-size:1.15rem;padding:9px 0}
+.btns .bb.go{background:#f5b301;color:#3b2a00;box-shadow:0 4px 0 #b88a00}
+.btns .card{font-family:Fredoka,sans-serif;font-size:1.35rem;padding:10px 2px;background:#ece2ff;color:#3b2450}
+.btns .bb:disabled{opacity:1;cursor:default;background:#e4e0ea!important;color:#9a93a6!important;box-shadow:none}.btns .bb:disabled b{color:#9a93a6!important}
+.btns .ar{font-size:1.5rem;padding:7px 0}
+.endbadge{width:170px;height:130px;margin:4px auto 0}.endbadge svg{width:100%;height:100%}
+.wrap .stage{height:max(400px,calc(100vh - 390px))}
+.rs{position:absolute;z-index:3;width:6px;height:6px;border-radius:50%;background:#fff;transform:translate(-50%,0)}
+.rn{position:absolute;z-index:6;font-size:1.7rem;line-height:1;transform:translate(-50%,0);transition:left .6s ease-out;pointer-events:none}
+.rn.me{font-size:1.9rem}.rf{position:absolute;z-index:5;font-size:1.6rem;line-height:1;transform:translate(-50%,0);pointer-events:none}
+.ev{position:absolute;z-index:3;transform:translate(-50%,0);font:700 1.05rem Fredoka,sans-serif;color:#3b2450;background:#fff;border-radius:14px;padding:3px 12px;box-shadow:0 2px 0 rgba(0,0,0,.1);white-space:nowrap}
+/* crazy harbor pieces */
+.sv text{font:700 17px Fredoka,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.wrap.fitted .sv text{font-size:19px}
+.sv text.sm{font-size:14px}.wrap.fitted .sv text.sm{font-size:16px}
+.sv text.dg{font-size:23px}.wrap.fitted .sv text.dg{font-size:25px}
+.btns .card{background:#dcefff;color:#1d3b57}
+.goldtag,.eqbig{color:#1e6fa8}
+.paper{position:absolute;z-index:5;transform:translate(-50%,0);background:#fffdf5;border-radius:14px;box-shadow:0 0 0 3px #9cc9ea,0 5px 0 3px rgba(0,0,0,.08);padding:5px 16px;font:700 1.35rem Fredoka,sans-serif;color:#1d3b57;white-space:nowrap;text-align:center}
+.paper small{display:block;font-size:.8em;color:#4a6a86}
+.blk{position:absolute;z-index:7;display:flex;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transform-origin:50% 100%}
+.blk i{font-style:normal;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border:3px solid #7a3a10;border-radius:6px;background:#e07b39;font:700 1.5rem Fredoka,sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.blk i:nth-child(3n+2){background:#3a8fd6;border-color:#1d4f7a}.blk i:nth-child(3n+3){background:#4caf50;border-color:#2c6b2f}
+.blk .pt{position:absolute;width:14px;height:14px;border-radius:50%;background:#e0322b;box-shadow:0 0 0 3px #fff;transform:translate(-50%,-50%);border:0}
+.blk.drag{cursor:grabbing;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+.blk.land{animation:dropin .35s ease-out}@keyframes dropin{from{transform:translateY(-40px)}}
+.blk.topple{animation:topple 1s ease-in forwards}@keyframes topple{25%{transform:rotate(-9deg)}100%{transform:translate(40px,80px) rotate(38deg)}}
+.crate{position:absolute;z-index:8;cursor:grab;touch-action:none;display:flex;align-items:center;justify-content:center;background:#e07b39;border:3px solid #7a3a10;border-radius:7px;box-sizing:border-box;font:700 1.1rem Fredoka,sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25);white-space:nowrap;user-select:none;-webkit-user-select:none}
+.crate.c1{background:#3a8fd6;border-color:#1d4f7a}.crate.c2{background:#4caf50;border-color:#2c6b2f}.crate.c3{background:#d64a4a;border-color:#7a1f1f}.crate.c4{background:#8e6bd6;border-color:#4a2f80}
+.crate.drag{z-index:12;cursor:grabbing;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+.ship{position:absolute;z-index:6}
+.flag{position:absolute;z-index:2;background:#fff;border:2px solid #1e6fa8;border-radius:0 8px 8px 0;padding:2px 8px;font:700 1.05rem Fredoka,sans-serif;color:#1e6fa8;white-space:nowrap}
+.ship svg{position:absolute;left:0;top:0;overflow:visible}
+.ship.sinking{animation:sinking 1.1s ease-in-out}@keyframes sinking{50%{transform:translateY(36px) rotate(-7deg)}}
+.ship.sail{animation:sail 1.5s ease-in forwards}@keyframes sail{to{transform:translateX(130vw)}}
+.sea{position:absolute;z-index:9;background:#3d8fd1;border-top:5px solid #8fd0ff;pointer-events:none}
+.dig{position:absolute;z-index:5;transform:translate(-50%,0);display:flex;align-items:center;justify-content:center;background:#fff;border-radius:10px;box-shadow:0 0 0 3px #1e6fa8;box-sizing:border-box;font:700 2rem Fredoka,sans-serif;color:#1d3b57}
+.gap{position:absolute;z-index:6;transform:translate(-50%,-50%);border-radius:50%;background:#d8ecfb;box-shadow:0 0 0 3px #1e6fa8;cursor:pointer}
+.dot{position:absolute;z-index:7;transform:translate(-50%,-50%);width:18px;height:18px;border-radius:50%;background:#e0322b;box-shadow:0 0 0 3px #fff;pointer-events:none}
+.gull{position:absolute;z-index:10;transform:translate(-50%,-50%);font-size:2.7rem;line-height:1;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.gull .dot{left:62%;top:92%}
+.gull.drag{cursor:grabbing}
+.gull.fly{animation:fly 1.2s ease-in forwards}@keyframes fly{to{transform:translate(160px,-280px) rotate(-20deg)}}
+.hd{position:absolute;z-index:8;width:42px;height:42px;border-radius:50%;background:#f5b301;box-shadow:0 0 0 4px #fff,0 4px 0 4px rgba(0,0,0,.14);transform:translate(-50%,-50%);cursor:ew-resize;touch-action:none;font:700 1.3rem/42px Fredoka,sans-serif;color:#3b2a00;text-align:center;user-select:none}
+.hd.v{cursor:ns-resize;background:#5fb4ee;color:#0d3350}
+.hd.drag{filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+.tk{position:absolute;z-index:6;transform:translate(-50%,-50%);cursor:pointer}
+.cnt{position:absolute;z-index:5;transform:translate(-50%,0);background:#fff;border-radius:12px;padding:4px 10px;box-shadow:0 3px 0 rgba(0,0,0,.1);font:700 1.25rem Fredoka,sans-serif;color:#1d3b57;white-space:nowrap}
+.inp{position:absolute;z-index:6;background:#fff3b0;box-shadow:0 0 0 3px #f5b301;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;font:700 1.4rem Fredoka,sans-serif;color:#3b2a00;padding:0 4px;box-sizing:border-box}
+.btns .kp{font-family:Fredoka,sans-serif;font-size:1.4rem;padding:9px 0;background:#dcefff;color:#1d3b57}
+.btns .sp{font-family:Fredoka,sans-serif;font-size:1.3rem;padding:9px 0;background:#dcefff;color:#1d3b57}
+.bubl{position:absolute;z-index:5;transform:translate(-50%,0);background:#fff;border-radius:24px;box-shadow:0 0 0 4px #1e6fa8,0 6px 0 4px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;font:700 2.2rem Fredoka,sans-serif;color:#1d3b57;padding:0 16px;box-sizing:border-box;white-space:nowrap}
+.bubl b{color:#e07b39}.bubl.pop{animation:bpop .45s ease-out}@keyframes bpop{40%{transform:translate(-50%,0) scale(1.15)}}
+.op{position:absolute;z-index:5;transform:translate(-50%,0);font:700 2.2rem Fredoka,sans-serif;color:#1d3b57;line-height:1}
+.diver{position:absolute;z-index:6;transform:translate(-50%,-50%);font-size:2.4rem;line-height:1;transition:top .5s ease-out;pointer-events:none}
+.dolphin{position:absolute;z-index:11;font-size:3rem;line-height:1;pointer-events:none;animation:dolph 1.4s ease-in-out forwards}
+@keyframes dolph{0%{transform:translate(0,0) rotate(-35deg)}50%{transform:translate(42vw,-130px) rotate(0)}100%{transform:translate(84vw,0) rotate(35deg)}}
+.rn.wag{animation:wag .45s infinite alternate}@keyframes wag{from{transform:translate(-50%,0) rotate(-14deg)}to{transform:translate(-50%,0) rotate(14deg)}}
+.rn.fret{animation:fret .3s infinite alternate}@keyframes fret{to{transform:translate(-50%,-7px)}}
+@media (max-width:600px){.sv text{font-size:15px}.sv text.sm{font-size:12px}.sv text.dg{font-size:20px}.paper{font-size:1.1rem;padding:4px 10px}.blk i{font-size:1.2rem}.crate{font-size:.92rem}.dig{font-size:1.6rem}.gull{font-size:2.2rem}.bubl{font-size:1.6rem;padding:0 10px}.op{font-size:1.6rem}.cnt{font-size:1.02rem;padding:3px 7px}.inp{font-size:1.15rem}.btns .kp{font-size:1.15rem}.btns .sp{font-size:1.05rem}.hd{width:38px;height:38px;line-height:38px}.diver{font-size:2rem}}
+</style>
+</head><body>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20270101a"></script><script src="g1kit.js?v=20270101a"></script>
+<script>
+(function(){
+  "use strict";
+  // Crazy Harbor (Grade 6, Unit 5: arithmetic with multi-digit decimals; the standard long division algorithm).
+  // A level is 6 events; 5 won opens the next. Each event is a race against the seal: every right move takes the child a
+  // step on, every mistake takes the seal a step on, and the seal wins with 3. Easier events come first through a level.
+  // Three right in a row: a dolphin jumps and the child gets an extra step. The golden event (the treasure ship) is one level harder.
+  // No hints before an answer; after a mistake the helper says why.
+  //   crane  move the crane so the decimal points line up, drop the containers, then add or subtract   (hands-on)
+  //   ship   drag crates onto the ship until it is exactly full; too heavy and it sinks              (hands-on)
+  //   gull   drop the decimal point into the product with the seagull                                 (hands-on)
+  //   paint  paint tenths across and down a 10 x 10 deck; the overlap is the product                   (hands-on)
+  //   seal   long division with a keypad: each digit, multiply, subtract, bring down                    (hands-on)
+  //   dive   multiply both numbers by 10 until the divisor is whole, then divide                        (thinking)
+  var $=function(id){ return document.getElementById(id); };
+  var Q=null, W=0, H=0, G={}, plan=[], planL=0;
+  var K=G1Kit({
+    id:"crazy-harbor", store:"crazyHarbor.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["⚓ Crazy Harbor","⚓ 疯狂港口"], name:"Crazy Harbor", nameZh:"疯狂港口", sub:["Decimals and long division","小数运算和长除法"], lang:true, read:"button",
+    score:["Events","项目"], goal:6, need:5, pause:2600,
+    colors:{bg:"#eaf5fc",line:"#c9e3f3",accent:"#1e6fa8",stage:"linear-gradient(180deg,#eef8ff,#cfe9f8)"},
+    how:['<div>🦭 Every event is a race against the seal. A right move takes you a step on; a mistake takes the seal a step on. The seal wins with 3. 🐬 Three right in a row and a dolphin gives you an extra step!</div><div>🏗️ To add or subtract decimals, line up the decimal points.</div><div>🐦 To multiply decimals, multiply the whole numbers, then count the decimal places.</div><div>🦭 Long division: divide, multiply, subtract, bring down.</div><div>🤿 To divide by a decimal, multiply both numbers by 10 until the divisor is whole.</div><div>🏅 Win an event for a medal: gold with no mistakes, silver with one, bronze with two. The treasure ship is a bit harder and gives an extra medal and coins.</div>',
+         '<div>🦭 每个项目都在和小海豹比赛：做对一步，你往前走一步；出错一次，小海豹往前跑一步。小海豹跑 3 步就赢了。🐬 连对 3 次，海豚会让你多走一步！</div><div>🏗️ 小数加减：小数点要对齐。</div><div>🐦 小数乘法：先按整数乘，再数小数位数。</div><div>🦭 长除法：除、乘、减、落位。</div><div>🤿 除以小数：两个数一起 × 10，直到除数变成整数。</div><div>🏅 赢了项目得奖牌：一次没错是金牌，错一次银牌，错两次铜牌。宝藏船稍难一点，多一枚奖牌，金币也更多。</div>'],
+    welcome:["⚓ Welcome to Crazy Harbor!","⚓ 欢迎来到疯狂港口！"], hello:["Ships are waiting. Let's go!","船都在等着，出发吧！"],
+    round:round, resize:function(){ if(Q&&!Q.over&&!Q.anim&&!drg) draw(); }
+  });
+  var S=K.S; if(!S.medals) S.medals={g:0,s:0,b:0};
+  function zh(){ return K.lang()==="zh"; }
+  function T(en,cn){ return zh()?cn:en; }
+  function pick(a){ return a[K.rnd(a.length)]; }
+  function rint(a,b){ return a+K.rnd(b-a+1); }
+  function bad(){ K.tone([200,150],.14,"sawtooth"); }
+  function yay(){ K.tone([660,880,1100],.07); }
+  function pop(){ K.tone([520,780],.05); }
+  function nf(n){ return String(Math.round(n*100)/100); }
+
+  function spoken(h,lang){ var z=lang==="zh"; return String(h).replace(/<[^>]*>/g," ").replace(/(\d) t\b/g,z?"$1 吨":"$1 tonnes").replace(/×/g,z?" 乘 ":" times ").replace(/÷/g,z?" 除以 ":" divided by ").replace(/−/g,z?" 减 ":" minus ").replace(/=/g,z?" 等于 ":" equals ").replace(/\+/g,z?" 加 ":" plus ").replace(/\?/g,z?" 多少":"?").replace(/\s+/g," ").trim(); }
+  function task(pr){ var p=pr; if(told&&!(Q&&Q.over)){ told=false; var bb=document.getElementById("bub"); if(bb) bb.innerHTML=""; } if(Q&&Q.gold&&!Q.over) p=['<span class="goldtag">⭐ Treasure ship · a bit harder, extra medal and double coins!</span>'+pr[0],'<span class="goldtag">⭐ 宝藏船 · 稍难一点，多一枚奖牌，金币翻倍！</span>'+pr[1]];
+    K.task(p,spoken(pr[0],"en"),spoken(pr[1],"zh")); }
+  // the helper says why; the next new question clears it, so an old explanation never sits beside a new question
+  var told=false;
+  function tell(pr){ K.say(pr); told=true; }
+
+  // ---------- drawing ----------
+  var DK="#1d3b57";
+  function area(){ return {x:14,y:G.top+6,w:G.rx-28,h:H-G.top-66}; }
+  function f1(n){ return (+n).toFixed(1); }
+  function svg(h){ return '<svg class="sv" width="'+W+'" height="'+H+'"><g class="main">'+h+'</g></svg>'; }
+  function tag(x,y,t,cls){ return '<div class="tag'+(cls?" "+cls:"")+'" style="left:'+f1(x)+'px;top:'+f1(y)+'px">'+t+'</div>'; }
+
+  // ---------- the medal cabinet ----------
+  function cabSvg(){ var m=S.medals, s='<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">';
+    s+='<rect x="8" y="8" width="104" height="80" rx="8" fill="#fbf6ff" stroke="#6b4a9a" stroke-width="2"/>';
+    var rows=[["g","#f5c518","#b8860b"],["s","#d9dde3","#8a929c"],["b","#e0915a","#9a5a2b"]];
+    rows.forEach(function(r,i){ var y=28+i*24, n=Math.min(m[r[0]]||0,8); s+='<rect x="12" y="'+(y+10)+'" width="96" height="2.5" fill="#6b4a9a"/>';
+      for(var k=0;k<n;k++){ var x=20+k*11.5; s+='<path d="M'+(x-3)+' '+(y-10)+' L'+x+' '+(y-3)+' L'+(x+3)+' '+(y-10)+'" stroke="#c0392b" stroke-width="2" fill="none"/><circle cx="'+x+'" cy="'+(y+1)+'" r="5" fill="'+r[1]+'" stroke="'+r[2]+'" stroke-width="1.2"/>'; }
+      if(!(m[r[0]]||0)) s+='<circle cx="20" cy="'+(y+1)+'" r="5" fill="#fff" stroke="'+r[2]+'" stroke-width="1.2"/>'; });
+    return s+'</svg>'; }
+  function medalN(){ var m=S.medals; return (m.g||0)+(m.s||0)+(m.b||0); }
+  function badgeSize(){ return W<700?118:K.fitted()?220:190; }
+  function drawBadge(grow){ var c=$("vilb"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="vilb"></div>'); c=$("vilb"); } geom(); var w=badgeSize(), h=Math.round(w*.82); c.style.width=w+'px'; c.style.height=h+'px';
+    if(W<700){ c.style.top='6px'; c.style.bottom=''; } else { c.style.top=''; c.style.bottom='44px'; }
+    c.innerHTML=cabSvg()+'<b>🏅 '+T("My medals","我的奖牌")+' · '+medalN()+'</b>'; if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
+
+  // ---------- the events of a level: different events, easier ones first ----------
+  var KINDS={1:["crane","ship","gull","paint","seal","dive"]};
+  var HANDS={crane:1,ship:1,gull:1,paint:1,seal:1};
+  var EASE={crane:0,ship:1,gull:2,paint:3,seal:4,dive:5};
+  var NAME={crane:["🏗️ Container crane","🏗️ 起重机叠集装箱"],ship:["⚖️ Don't sink the ship","⚖️ 装船不能沉"],gull:["🐦 Seagull's decimal point","🐦 海鸥送小数点"],paint:["🎨 Paint the deck","🎨 刷甲板"],seal:["🦭 Fish for baby seals","🦭 分鱼给海豹宝宝"],dive:["🤿 Dive and shift","🤿 潜水移小数点"]};
+  function tierOf(n){ return n<=2?0:n<=4?1:2; }
+  function makePlan(L){ var a; for(var t=0;t<60;t++){ a=planTry(L); if(HANDS[a[3]]&&a.every(function(k,i){ return !i||a[i-1]!==k; })) return a; } return a; }
+  function planTry(L){ var ks=(KINDS[L]||KINDS[1]).slice(), a=K.shuffle(ks).slice(0,6).sort(function(x,y){ return EASE[x]-EASE[y]; });
+    if(!HANDS[a[3]]){ for(var j=4;j<6;j++) if(HANDS[a[j]]){ var s=a[3]; a[3]=a[j]; a[j]=s; break; } }
+    return a; }
+  function round(){
+    var L=K.L, n=K.D.n||1; if(planL!==L||n===1||!plan.length){ plan=makePlan(L); planL=L; }
+    var k=window.__chOnly||plan[(n-1)%6], gold=n===4&&!(K.D.tut&&n===1);
+    Q={k:k,L:L,n:n,gold:gold,tier:tierOf(n),got:0,need:4,streak:0,wrong:0,tries:0,used:[],over:false};
+    drawBadge(false);
+    ({crane:newCrane,ship:newShip,gull:newGull,paint:newPaint,seal:newSeal,dive:newDive})[k]();
+  }
+  function miss(){ Q.tries++; Q.wrong++; K.save(); }
+  function busyQ(){ return !Q||Q.anim||Q.over||K.busy; }
+  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.top=Math.max(76,H*.13); var bw=badgeSize();
+    if(W<700) G.top=Math.max(G.top,6+Math.round(bw*.82)+10); G.rx=W<700?W:W-bw-20; }
+  function raceBar(){ var x1=30, x2=G.rx-44, y=H-30, kx=x1+(x2-x1)*Math.min(1,Q.got/Q.need), fx=x1+(x2-x1)*Math.min(1,Q.wrong/3), h='';
+    for(var i=1;i<Q.need;i++) h+='<i class="rs" style="left:'+(x1+(x2-x1)*i/Q.need)+'px;top:'+(y+8)+'px"></i>';
+    return h+'<div class="rf" style="left:'+(x2+18)+'px;top:'+(y-30)+'px">⚓</div><div class="rn'+(Q.wrong>=2?" wag":Q.got-Q.wrong>=2?" fret":"")+'" style="left:'+fx+'px;top:'+(y-24)+'px">🦭</div><div class="rn me" style="left:'+kx+'px;top:'+(y-30)+'px">🧒</div>'; }
+  function draw(){ geom(); var h=''; if(Q.gold) h+='<div class="bg goldf"></div>'; h+='<div class="floor" style="top:'+(H-30)+'px"></div>'+raceBar()+'<div class="ev" style="left:'+(W<700?(W-badgeSize()-16)/2:G.rx/2)+'px;top:'+(G.top-34)+'px">'+T(NAME[Q.k][0],NAME[Q.k][1])+'</div>'+(Q.scene?Q.scene():''); $("scene").innerHTML=h; }
+  function fresh(key){ if(Q.used.indexOf(key)>=0) return false; Q.used.push(key); return true; }
+  function lost(pr){ Q.over=true; K.hideAll(); Q.act=null; draw(); tell(pr); task(['<span class="eqbig">🦭 The seal wins this time!</span>','<span class="eqbig">🦭 这次小海豹赢了！</span>']); K.done(false); }
+  function fail(why){ Q.streak=0; miss(); bad(); tell(why); draw(); if(Q.wrong>=3) K.later(function(){ lost(why); },900); }
+  function step(next,pr,wait){ yay(); Q.got++; Q.anim=true; Q.act=null; Q.pick=null; Q.sp=null; K.hideAll(); Q.streak++; var dol=Q.k!=="seal"&&Q.streak%3===0&&Q.got<Q.need; if(dol) Q.got++; draw(); if(pr) tell(pr); if(dol) dolphin();
+    K.later(function(){ Q.anim=false; if(Q.got>=Q.need) return win(); next(); },wait||1500); }
+  function cards(opts,fmtf,cols){ var order=K.shuffle(opts.map(function(o,i){ return i; })); Q.cardOrder=order; K.btns(order.map(function(j,i){ return '<button type="button" class="bb card" data-o="'+i+'">'+fmtf(opts[j])+'</button>'; }).join(""),cols||(opts.length>3?2:opts.length)); return order.indexOf(0); }
+  // answer cards: opts[0] is right; onWrong gets the index in opts of the card picked
+  function ask(opts,fmtf,onRight,onWrong){ var ri=cards(opts,fmtf||nf,3); draw(); Q.act={t:"pick",ans:ri};
+    Q.pick=function(i){ if(busyQ()) return; if(i===ri) return onRight(); var b=document.querySelector('#btns [data-o="'+i+'"]'); if(b) b.disabled=true; onWrong(Q.cardOrder[i]); }; }
+  // three different numbers, the right one first
+
+  // ---------- decimals as [m,d]: the number m / 10^d, kept exact ----------
+  function P10(n){ return Math.pow(10,n); }
+  function dn(m,d){ if(d<=0) return String(m*P10(-d)); var s=String(Math.abs(m)); while(s.length<d+1) s="0"+s; return (m<0?"-":"")+s.slice(0,s.length-d)+"."+s.slice(s.length-d); }
+  function nz(x){ var m=x[0], d=x[1]; while(d>0&&m%10===0){ m/=10; d--; } return [m,d]; }
+  function ds(x){ x=nz(x); return dn(x[0],x[1]); }
+  function tk(x){ return x[0]*P10(3-x[1]); }
+  function fk(k){ return nz([k,3]); }
+  function sk(k){ return ds(fk(k)); }
+  // a number with d decimal places whose last digit is not 0, whole part from i0 to i1
+  function dec(i0,i1,d){ if(!d) return [rint(i0,i1),0]; var f=rint(0,P10(d-1)-1)*10+rint(1,9); return [rint(i0,i1)*P10(d)+f,d]; }
+  // three different answers (in thousandths), the right one first
+  function threeK(a,traps){ var o=[a]; traps.forEach(function(x){ if(o.length<3&&x>0&&o.indexOf(x)<0) o.push(x); }); var k=1; while(o.length<3){ var c=a+k*100; if(o.indexOf(c)<0) o.push(c); k++; } return o; }
+  function plc(n){ return zh()?n+" 位小数":n+" decimal place"+(n===1?"":"s"); }
+  function plE(n){ return n+" decimal place"+(n===1?"":"s"); }
+  function tx2(x,y,s,c,anc,cls){ return '<text class="'+(cls||"sm")+'" x="'+f1(x)+'" y="'+f1(y)+'" text-anchor="'+(anc||"middle")+'" dominant-baseline="central" fill="'+(c||DK)+'">'+s+'</text>'; }
+  function seg(a,b,c,w){ return '<line x1="'+f1(a[0])+'" y1="'+f1(a[1])+'" x2="'+f1(b[0])+'" y2="'+f1(b[1])+'" stroke="'+(c||DK)+'" stroke-width="'+(w||2)+'" stroke-linecap="round"/>'; }
+  function rect(x,y,w,h,fill,st,sw,rx){ return '<rect x="'+f1(x)+'" y="'+f1(y)+'" width="'+f1(Math.max(0,w))+'" height="'+f1(Math.max(0,h))+'"'+(rx?' rx="'+rx+'"':'')+' fill="'+fill+'"'+(st?' stroke="'+st+'" stroke-width="'+(sw||2)+'"':'')+'/>'; }
+  // the golden event (the treasure ship) is one level harder
+  function lv(){ return Math.min(5,Q.L+(Q.gold?1:0)); }
+  // the arrow buttons and the go button; st.cur is the number being set
+  function stepper(st,go,onGo,labs){ Q.spu=1; Q.st=st; var b=[-5,-1,1,5]; labs=labs||["⏪","◀","▶","⏩"];
+    K.btns(b.map(function(v,i){ return '<button type="button" class="bb sp" data-s="'+v+'">'+labs[i]+'</button>'; }).join("")+'<button type="button" class="bb go" data-s="go">'+go+'</button>',5);
+    Q.sp=function(c){ if(busyQ()) return; if(c==="go") return onGo(); setv(st,st.cur+(+c)); }; draw(); }
+  function setv(st,v){ v=Math.max(st.min||0,Math.min(st.max,v)); if(v!==st.cur){ st.cur=v; pop(); draw(); } }
+  function dolphin(){ var e=document.createElement("div"); e.className="dolphin"; e.textContent="🐬"; e.style.left="4%"; e.style.top=(H*.55)+"px"; $("stage").appendChild(e);
+    K.tone([523,659,784,1047],.07); K.later(function(){ e.remove(); },1450); K.later(function(){ K.float(T("🐬 Dolphin jump! +1 step","🐬 海豚跳！多走一步")); },300); }
+
+  // ---------- crane: line up the decimal points, then add or subtract ----------
+  var COLS=6, PV=["100","10","1","0.1","0.01","0.001"];
+  function newCrane(){ Q.need=3; craneNext(); }
+  function craneNext(){ var L=lv(), a, b, op, r, t=0;
+    do{ op="+";
+      if(L<=1){ a=dec(1,9,1); b=dec(1,9,1); }
+      else if(L===2){ a=dec(1,19,2); b=dec(1,9,1); if(K.rnd(2)){ var s=a; a=b; b=s; } }
+      else if(L===3){ op="−"; a=pick([dec(3,19,1),dec(3,19,2)]); b=a[1]===1?dec(1,2,2):dec(1,2,1); }
+      else if(L===4){ if(K.rnd(2)){ op="−"; a=[rint(3,15),0]; b=pick([dec(0,2,3),dec(0,2,2)]); } else { a=dec(1,19,3); b=dec(1,9,1); } }
+      else { op=pick(["+","−"]); a=dec(2,29,pick([1,2,3])); b=dec(0,9,pick([1,2,3])); if(a[1]===b[1]) b=dec(0,9,a[1]%3+1); }
+      r=op==="+"?tk(a)+tk(b):tk(a)-tk(b); }
+    while((r<=0||!fresh("cr"+ds(a)+op+ds(b)))&&t++<200);
+    var bs=String(b[0]); while(bs.length<b[1]+1) bs="0"+bs;
+    var ni=bs.length-b[1], len=bs.length, want=3-ni, opts=[], i;
+    for(i=0;i<=COLS-len;i++) if(i!==want) opts.push(i);
+    Q.cr={a:a,b:b,op:op,r:r,bs:bs,ni:ni,len:len,want:want,cur:pick(opts),min:0,max:COLS-len,fall:false,landed:false,shown:false};
+    Q.scene=craneScene; Q.anim=false; K.hideAll();
+    task(["🏗️ Move the crane so the "+ds(b)+" containers sit in the right columns under "+ds(a)+", then drop them!","🏗️ 移动起重机，让 "+ds(b)+" 的集装箱对准 "+ds(a)+" 的数位，再放下！"]);
+    stepper(Q.cr,"⬇️ "+T("Drop","放下"),craneDrop); }
+  function craneGeo(){ var bx=area(), wide=bx.w>560, cw=Math.min(wide?64:46,(bx.w-(wide?120:56))/COLS), ch=Math.min(wide?46:40,(bx.h-84)/4);
+    var gx=bx.x+(bx.w-cw*COLS)/2+(wide?16:10), ry=bx.y+6, hy=bx.y+30, gy=hy+ch+20;
+    return {cw:cw,ch:ch,gx:gx,ry:ry,hy:hy,gy:gy,ya:gy+22,yb:gy+22+ch,yr:gy+22+2*ch+8}; }
+  // the digits of x in the columns: [column, digit]
+  function cols(x){ var s=String(x[0]); while(s.length<x[1]+1) s="0"+s; var ni=s.length-x[1]; return s.split("").map(function(c,j){ return [3-ni+j,c]; }); }
+  function craneScene(){ var cr=Q.cr, g=craneGeo(), bx=area(), h='<svg class="sv" width="'+W+'" height="'+H+'"><g class="main">', i, c;
+    var maxd=Math.max(cr.a[1],cr.b[1]);
+    // the rail, the place-value chart
+    h+=rect(g.gx-10,g.ry,g.cw*COLS+20,8,"#6b7480",null,0,3);
+    for(c=0;c<COLS;c++){ h+=tx2(g.gx+(c+.5)*g.cw,g.gy+10,PV[c],c<3?"#1e6fa8":"#c2541b");
+      h+=rect(g.gx+c*g.cw,g.ya,g.cw,g.ch,c<3?"#eef6fc":"#fdf1e6","#9cb8cf",1.5)+rect(g.gx+c*g.cw,g.yb,g.cw,g.ch,c<3?"#eef6fc":"#fdf1e6","#9cb8cf",1.5); }
+    cols(cr.a).forEach(function(p){ h+=tx2(g.gx+(p[0]+.5)*g.cw,g.ya+g.ch/2,p[1],"#1d3b57","middle","dg"); });
+    if(cr.a[1]) h+='<circle cx="'+f1(g.gx+3*g.cw)+'" cy="'+f1(g.ya+g.ch*.78)+'" r="5" fill="#e0322b"/>';
+    if(cr.landed){ cols(cr.b).forEach(function(p){ h+=tx2(g.gx+(p[0]+.5)*g.cw,g.yb+g.ch/2,p[1],"#1d3b57","middle","dg"); });
+      if(cr.b[1]) h+='<circle cx="'+f1(g.gx+3*g.cw)+'" cy="'+f1(g.yb+g.ch*.78)+'" r="5" fill="#e0322b"/>';
+      // fill the empty decimal places with 0s
+      [[cr.a,g.ya],[cr.b,g.yb]].forEach(function(z){ for(var k=z[0][1];k<maxd;k++) h+=tx2(g.gx+(3+k+.5)*g.cw,z[1]+g.ch/2,"0","#e07b39","middle","dg"); });
+      if(maxd&&!cr.a[1]) h+='<circle cx="'+f1(g.gx+3*g.cw)+'" cy="'+f1(g.ya+g.ch*.78)+'" r="5" fill="#e07b39"/>';
+      if(maxd&&!cr.b[1]) h+='<circle cx="'+f1(g.gx+3*g.cw)+'" cy="'+f1(g.yb+g.ch*.78)+'" r="5" fill="#e07b39"/>'; }
+    h+=tx2(g.gx-14,g.yb+g.ch/2,cr.op,"#1d3b57","middle","dg")+seg([g.gx-24,g.yb+g.ch+4],[g.gx+g.cw*COLS,g.yb+g.ch+4],"#1d3b57",3);
+    if(cr.shown){ var rr=fk(cr.r); cols(rr).forEach(function(p){ h+=tx2(g.gx+(p[0]+.5)*g.cw,g.yr+g.ch/2,p[1],"#1f7a3f","middle","dg"); }); if(rr[1]) h+='<circle cx="'+f1(g.gx+3*g.cw)+'" cy="'+f1(g.yr+g.ch*.78)+'" r="5" fill="#1f7a3f"/>'; }
+    // the hanging containers and the cable
+    if(!cr.landed){ var bxl=g.gx+cr.cur*g.cw, mid=bxl+cr.len*g.cw/2;
+      h+=rect(mid-16,g.ry-2,32,12,"#f5b301","#8a6a00",2,3)+'<line id="cab" x1="'+f1(mid)+'" y1="'+f1(g.ry+10)+'" x2="'+f1(mid)+'" y2="'+f1(g.hy)+'" stroke="#4a4a4a" stroke-width="3"/>'; }
+    h+='</g></svg>';
+    if(!cr.landed||cr.fall){ var top=cr.landed?g.yb:g.hy; h+=blkH(cr,g,g.gx+cr.cur*g.cw,top); }
+    for(i=0;i<=cr.max;i++) if(!cr.landed) h+='<div class="tk" data-t="'+i+'" style="left:'+f1(g.gx+(i+cr.len/2)*g.cw)+'px;top:'+f1(g.ya+g.ch)+'px;width:'+f1(g.cw)+'px;height:'+f1(2*g.ch)+'px"></div>';
+    if(!Q.anim&&!cr.landed) Q.act={t:"slide",want:cr.want,trap:cr.want<cr.max?cr.want+1:cr.want-1,fx:g.gx+(cr.cur+cr.len/2)*g.cw,fy:g.hy+g.ch/2,tx:g.gx+(cr.want+cr.len/2)*g.cw,bx:g.gx+((cr.want<cr.max?cr.want+1:cr.want-1)+cr.len/2)*g.cw,ty:g.hy+g.ch/2,tap:".tk"};
+    return h; }
+  function blkH(cr,g,x,y){ var h='<div class="blk'+(cr.fall?" topple":"")+'" style="left:'+f1(x)+'px;top:'+f1(y)+'px;height:'+f1(g.ch)+'px">';
+    for(var j=0;j<cr.len;j++) h+='<i style="width:'+f1(g.cw)+'px">'+cr.bs.charAt(j)+'</i>';
+    if(cr.b[1]) h+='<b class="pt" style="left:'+f1(cr.ni*g.cw)+'px;top:'+f1(g.ch*.78)+'px"></b>';
+    return h+'</div>'; }
+  function craneDrop(){ var cr=Q.cr; if(busyQ()||cr.landed) return;
+    if(cr.cur===cr.want){ cr.landed=true; Q.anim=true; K.hideAll(); Q.act=null; K.tone([300,200],.08); draw(); var b=document.querySelector("#scene .blk"); if(b){} return K.later(craneAsk,700); }
+    cr.fall=true; K.tone([300,180,120],.12,"triangle");
+    var why=["Crash! The decimal points must line up: ones under ones, tenths under tenths. Put the point of "+ds(cr.b)+" under the point of "+ds(cr.a)+".","哗啦！小数点要对齐：个位对个位，十分位对十分位。把 "+ds(cr.b)+" 的小数点对准 "+ds(cr.a)+" 的小数点。"];
+    if(!cr.a[1]) why=[why[0]+" A whole number's point is just after its ones digit.",why[1]+"整数的小数点在个位的后面。"];
+    if(!cr.b[1]) why=[why[0]+" "+ds(cr.b)+" is a whole number: its point is just after its ones digit.",why[1]+ds(cr.b)+" 是整数，小数点在个位的后面。"];
+    fail(why); K.later(function(){ if(Q.over||Q.k!=="crane"||Q.cr!==cr) return; cr.fall=false; draw(); },1100); }
+  function craneAsk(){ var cr=Q.cr, a=cr.a, b=cr.b, maxd=Math.max(a[1],b[1]), as=ds(a), bs=ds(b); Q.anim=false; yay(); Q.got++; draw(); if(Q.got>=Q.need) return win();
+    task(["🏗️ The points are lined up. "+as+" "+cr.op+" "+bs+" = ?","🏗️ 小数点对齐了。"+as+" "+cr.op+" "+bs+" = ？"]);
+    var am=a[0]*P10(maxd-a[1]), bm=b[0]*P10(maxd-b[1]), sc=P10(3-maxd);
+    var rightAl=(cr.op==="+"?a[0]+b[0]:a[0]-b[0])*P10(3-maxd), traps=[rightAl,cr.r+100,cr.r-100,cr.r+1000,cr.r-10];
+    var pad=a[1]!==b[1]?[" ("+(a[1]<maxd?as+" = "+dn(am,maxd):bs+" = "+dn(bm,maxd))+")"," （"+(a[1]<maxd?as+" = "+dn(am,maxd):bs+" = "+dn(bm,maxd))+"）"]:["",""];
+    var why=[as+" "+cr.op+" "+bs+" = "+sk(cr.r)+pad[0]+". Line up the points, then work column by column from the right.",as+" "+cr.op+" "+bs+" = "+sk(cr.r)+pad[1]+"。小数点对齐，再从右边一位一位算。"];
+    ask(threeK(cr.r,traps),sk,function(){ cr.shown=true; step(craneNext,why,2600); },function(){ fail(why); }); void sc; }
+
+  // ---------- ship: load crates so the ship is exactly full ----------
+  function newShip(){ Q.need=3; shipNext(); }
+  function shipNext(){ var L=lv(), n=L<=2?4:5, k=L<=1?2:L<=3?pick([2,3]):3, cr, C, cnt, t=0, i;
+    do{ cr=[]; for(i=0;i<n;i++){ var d=L<=1?1:L===2?pick([1,2]):pick([1,2,2,3]); if(L>=4&&i===0) d=3; cr.push(dec(1,L<=2?5:6,d)); }
+      C=0; for(i=0;i<k;i++) C+=tk(cr[i]); cnt=0;
+      for(var mask=1;mask<(1<<n);mask++){ var s=0; for(i=0;i<n;i++) if(mask&(1<<i)) s+=tk(cr[i]); if(s===C) cnt++; }
+      var vals=cr.map(tk); }
+    while((cnt!==1||vals.some(function(v,j){ return vals.indexOf(v)!==j; })||!fresh("sh"+C))&&t++<300);
+    var list=cr.map(function(w,j){ return {w:w,good:j<k,on:0,col:j%5}; });
+    Q.sh={cr:K.shuffle(list),C:C,n:n,seq:0,sink:false,sail:false,last:null}; Q.scene=shipScene; Q.anim=false; K.hideAll();
+    task(["🚢 This ship can carry exactly "+sk(C)+" t. Drag crates onto it so it is exactly full, then set sail!","🚢 这艘船正好能装 "+sk(C)+" 吨。把货物拖上船，正好装满就开船！"]);
+    K.btns('<button type="button" class="bb go" data-s="go">🚢 '+T("Set sail","开船")+'</button>',1);
+    Q.sp=function(){ shipSail(); }; draw(); }
+  function shipLoad(){ var s=0; Q.sh.cr.forEach(function(c){ if(c.on) s+=tk(c.w); }); return s; }
+  function shipOn(){ return Q.sh.cr.filter(function(c){ return c.on; }).sort(function(x,y){ return x.on-y.on; }); }
+  function shipGeo(){ var sh=Q.sh, bx=area(), wide=bx.w>560, n=sh.cr.length, cwd=Math.min(wide?104:72,(bx.w-12-(n-1)*8)/n), ch=wide?50:42;
+    var hullH=wide?58:46, sw=Math.min(wide?460:bx.w-8,Math.max(3*(cwd+8)+70,bx.w*.6)), sx=bx.x+(bx.w-sw)/2, wy=bx.y+bx.h-16, load=shipLoad(), sink=Math.round((wide?16:12)*Math.min(load/sh.C,1));
+    var deck=wy-hullH*.86+sink, dx0=bx.x+(bx.w-(n*cwd+(n-1)*8))/2;
+    return {cwd:cwd,ch:ch,hullH:hullH,sw:sw,sx:sx,wy:wy,deck:deck,dy:bx.y+8,dx0:dx0,top:deck-ch-50,
+      dock:function(j){ return [dx0+j*(cwd+8),bx.y+8]; }, on:function(j){ return [sx+44+j*(cwd+6),deck-ch]; }}; }
+  function shipScene(){ var sh=Q.sh, g=shipGeo(), bx=area(), h='', i;
+    // the dock and its crates
+    h+='<svg class="sv" width="'+W+'" height="'+H+'"><g class="main">'+rect(g.dx0-10,g.dy+g.ch,sh.cr.length*(g.cwd+8)+12,10,"#a5763f","#6b4a20",2,3)+'</g></svg>';
+    sh.cr.forEach(function(c,j){ if(c.on) return; var p=g.dock(j); h+='<div class="crate c'+c.col+'" data-i="'+j+'" style="left:'+f1(p[0])+'px;top:'+f1(p[1])+'px;width:'+f1(g.cwd)+'px;height:'+g.ch+'px">'+ds(c.w)+' t</div>'; });
+    // the ship: hull, mast, flag, the crates on deck
+    var on=shipOn(), sw=g.sw, hh=g.hullH, cls="ship"+(sh.sink?" sinking":"")+(sh.sail?" sail":"");
+    h+='<div class="'+cls+'" style="left:'+f1(g.sx)+'px;top:'+f1(g.deck)+'px;width:'+f1(sw)+'px;height:'+hh+'px"><svg width="'+f1(sw)+'" height="'+hh+'">';
+    h+='<polygon points="0,0 '+f1(sw)+',0 '+f1(sw-28)+','+hh+' 26,'+hh+'" fill="#c0392b" stroke="#6b1c14" stroke-width="3" stroke-linejoin="round"/>'+rect(0,0,sw,8,"#f3e1c4","#6b1c14",2)+'<circle cx="'+f1(sw-48)+'" cy="'+f1(hh*.5)+'" r="7" fill="#fff" stroke="#6b1c14" stroke-width="2"/>';
+    h+=seg([22,0],[22,-g.ch-46],"#5a3a1a",4);
+    h+='</svg>';
+    on.forEach(function(c,j){ var x=44+j*(g.cwd+6); h+='<div class="crate c'+c.col+'" data-i="'+sh.cr.indexOf(c)+'" data-on="1" style="left:'+f1(x)+'px;top:'+f1(-g.ch)+'px;width:'+f1(g.cwd)+'px;height:'+g.ch+'px">'+ds(c.w)+' t</div>'; });
+    h+='<div class="flag" style="left:24px;top:'+f1(-g.ch-46)+'px">⚓ '+sk(sh.C)+' t</div>';
+    h+='</div><div class="sea" style="left:'+f1(bx.x-14)+'px;width:'+f1(bx.w+28)+'px;top:'+f1(g.wy)+'px;height:'+f1(H-30-g.wy)+'px"></div>';
+    if(!Q.anim){ var todo=[]; sh.cr.forEach(function(c,j){ if(c.good&&!c.on){ var p=g.dock(j); todo.push({i:j,x:p[0]+g.cwd/2,y:p[1]+g.ch/2}); } });
+      Q.act={t:"load",todo:todo,sx:g.sx+sw/2,sy:g.deck-g.ch/2,extra:on.filter(function(c){ return !c.good; }).length}; }
+    return h; }
+  function shipPut(i){ var sh=Q.sh, c=sh.cr[i]; if(!c||busyQ()||sh.sail) return; if(c.on){ c.on=0; pop(); draw(); return; }
+    if(shipOn().length>=3){ tell(["The deck holds 3 crates. Tap a crate on the ship to take it off.","甲板最多放 3 箱。点一下船上的箱子可以搬下来。"]); return; }
+    c.on=++sh.seq; pop(); var load=shipLoad();
+    if(load>sh.C){ sh.sink=true; K.tone([220,180,140,110],.12,"triangle");
+      var on=shipOn(), sum=on.map(function(x){ return ds(x.w); }).join(" + ")+" = "+sk(load);
+      fail(["Glug glug! "+sum+" t. That is more than "+sk(sh.C)+" t.","咕噜咕噜！"+sum+" 吨，比 "+sk(sh.C)+" 吨重了。"]);
+      K.later(function(){ if(Q.over||Q.sh!==sh) return; c.on=0; sh.sink=false; draw(); },1200); return; }
+    draw(); }
+  function shipSail(){ var sh=Q.sh; if(busyQ()||sh.sink) return; var on=shipOn(), load=shipLoad(), sum=on.map(function(x){ return ds(x.w); }).join(" + ");
+    if(load===sh.C){ sh.sail=true; K.tone([392,392,523],.18,"triangle"); var r=$("stage").getBoundingClientRect(); K.burst(r.left+r.width/2,r.top+r.height/3);
+      return step(shipNext,["🎆 "+sum+" = "+sk(sh.C)+" t. Exactly full!","🎆 "+sum+" = "+sk(sh.C)+" 吨，正好装满！"],2400); }
+    if(!on.length) return fail(["The ship is empty! Drag crates onto it.","船还是空的！把货物拖上船。"]);
+    fail([sum+" = "+sk(load)+" t. That is less than "+sk(sh.C)+" t: the ship is not full yet.",sum+" = "+sk(load)+" 吨，比 "+sk(sh.C)+" 吨少，船还没装满。"]); }
+
+  // ---------- gull: where does the decimal point go in the product? ----------
+  function newGull(){ Q.need=4; gullNext(); }
+  function gullNext(){ var L=lv(), a, b, pm, dp, sd, t=0;
+    do{ if(L<=1){ a=dec(1,9,1); b=[rint(2,9),0]; }
+      else if(L===2){ a=dec(1,9,1); b=dec(1,9,1); }
+      else if(L===3){ a=dec(1,9,2); b=pick([[rint(2,9),0],dec(1,5,1)]); }
+      else if(L===4){ a=pick([dec(1,9,2),dec(0,0,1)]); b=dec(0,3,1); }
+      else { a=pick([dec(0,0,1),dec(0,0,2),dec(1,9,2)]); b=pick([dec(0,0,1),dec(1,4,2),dec(0,0,2)]); }
+      pm=a[0]*b[0]; dp=a[1]+b[1]; sd=String(pm); while(sd.length<dp+1) sd="0"+sd; }
+    while((dp>4||sd.length>6||sd.length<2||!fresh("gl"+ds(a)+"x"+ds(b)))&&t++<200);
+    Q.gl={a:a,b:b,pm:pm,dp:dp,sd:sd,len:sd.length,p:sd.length-dp,at:-1,fly:false}; Q.scene=gullScene; Q.anim=false; K.hideAll(); draw();
+    task(["🐦 "+ds(a)+" × "+ds(b)+" = ? We know "+a[0]+" × "+b[0]+" = "+pm+". Drag the seagull to drop the decimal point in the right place!","🐦 "+ds(a)+" × "+ds(b)+" = ？已知 "+a[0]+" × "+b[0]+" = "+pm+"。把海鸥拖到正确的位置，放下小数点！"]); }
+  function gullGeo(){ var gl=Q.gl, bx=area(), wide=bx.w>560, dw=Math.min(wide?62:50,(bx.w-60)/(gl.len+.6*(gl.len))), gp=dw*.6, tw=gl.len*dw+(gl.len-1)*gp;
+    var x0=bx.x+(bx.w-tw)/2, y=bx.y+Math.max(96,bx.h*.45), dh=wide?70:58;
+    return {dw:dw,gp:gp,x0:x0,y:y,dh:dh,X:function(j){ return x0+j*(dw+gp)+dw/2; },G:function(j){ return [x0+j*(dw+gp)-gp/2,y+dh+18]; },home:[bx.x+bx.w-(wide?60:36),bx.y+(wide?36:30)]}; }
+  function gullScene(){ var gl=Q.gl, g=gullGeo(), bx=area(), h='', j;
+    h+='<div class="paper" style="left:'+f1(bx.x+bx.w/2)+'px;top:'+f1(bx.y+4)+'px">'+ds(gl.a)+' × '+ds(gl.b)+' = ?<small>'+gl.a[0]+' × '+gl.b[0]+' = '+gl.pm+'</small></div>';
+    for(j=0;j<gl.len;j++) h+='<div class="dig" style="left:'+f1(g.X(j))+'px;top:'+f1(g.y)+'px;width:'+f1(g.dw)+'px;height:'+g.dh+'px">'+gl.sd.charAt(j)+'</div>';
+    var gs=Math.min(34,g.gp+16);
+    for(j=1;j<=gl.len;j++){ var p=g.G(j); if(j===gl.len) p=[g.x0+gl.len*(g.dw+g.gp)-g.gp/2+4,p[1]];
+      if(gl.at===j) h+='<div class="dot" style="left:'+f1(p[0])+'px;top:'+f1(p[1]-18)+'px"></div>';
+      else if(!gl.fly) h+='<div class="gap" data-g="'+j+'" style="left:'+f1(p[0])+'px;top:'+f1(p[1])+'px;width:'+f1(gs)+'px;height:'+f1(gs)+'px"></div>'; }
+    var hm=g.home; h+='<div class="gull'+(gl.fly?" fly":"")+'" style="left:'+f1(hm[0])+'px;top:'+f1(hm[1])+'px">🐦'+(gl.fly?'🐟':'<span class="dot"></span>')+'</div>';
+    if(gl.fly) h+=tag(bx.x+bx.w/2,g.y+g.dh+40,ds([gl.pm,gl.dp]),"ok big");
+    if(!Q.anim&&!gl.fly){ var pts={}; for(j=1;j<=gl.len;j++){ var q=g.G(j); if(j===gl.len) q=[g.x0+gl.len*(g.dw+g.gp)-g.gp/2+4,q[1]]; pts[j]=q; }
+      Q.act={t:"gap",want:gl.p,trap:gl.p<gl.len?gl.p+1:gl.p-1,fx:hm[0],fy:hm[1],pts:pts}; }
+    return h; }
+  function gullPut(j){ var gl=Q.gl; if(!gl||busyQ()||gl.fly) return; var a=gl.a, b=gl.b, res=dn(gl.pm,gl.dp), rn=ds([gl.pm,gl.dp]);
+    var est=(a[0]>=P10(a[1])&&b[0]>=P10(b[1]))?Math.round(a[0]/P10(a[1]))*Math.round(b[0]/P10(b[1])):-1;
+    var zp=gl.sd.length>String(gl.pm).length;
+    var why=[ds(a)+" has "+plE(a[1])+" and "+ds(b)+" has "+plE(b[1])+": "+plE(gl.dp)+" in all, so "+ds(a)+" × "+ds(b)+" = "+res+(res!==rn?" = "+rn:"")+"."+(zp?" Write 0s in front to make room.":"")+(est>=0?" Check: about "+Math.round(a[0]/P10(a[1]))+" × "+Math.round(b[0]/P10(b[1]))+" = "+est+".":""),
+      ds(a)+" 有 "+a[1]+" 位小数，"+ds(b)+" 有 "+b[1]+" 位小数，一共 "+gl.dp+" 位，所以 "+ds(a)+" × "+ds(b)+" = "+res+(res!==rn?" = "+rn:"")+"。"+(zp?"位数不够，前面补 0。":"")+(est>=0?"检查：大约是 "+Math.round(a[0]/P10(a[1]))+" × "+Math.round(b[0]/P10(b[1]))+" = "+est+"。":"")];
+    if(j===gl.p){ gl.at=j; gl.fly=true; K.tone([880,1175],.08); return step(gullNext,why,2600); }
+    gl.at=j; var put=gl.sd.slice(0,j)+(j<gl.len?"."+gl.sd.slice(j):"");
+    fail(["You made it "+put+". "+why[0],"你放成了 "+put+"。"+why[1]]); K.later(function(){ if(Q.over||Q.gl!==gl||gl.fly) return; gl.at=-1; draw(); },1400); }
+
+  // ---------- paint: the area model of a decimal product on a 10 × 10 deck ----------
+  function newPaint(){ Q.need=4; paintNext(); }
+  function paintNext(){ var L=lv(), a, b, t=0;
+    do{ if(L<=2){ a=rint(2,9); b=rint(2,9); } else { a=rint(11,19); b=rint(2,9); } }
+    while((a%10===0||a===b||!fresh("pt"+a+"x"+b))&&t++<100);
+    var nd=a>10?2:1; Q.pt={a:a,b:b,nd:nd,stage:0,cols:0,rows:0,cur:1,min:1,max:10*nd}; Q.scene=paintScene; Q.anim=false; K.hideAll();
+    task(["🎨 Paint "+dn(a,1)+" of the deck going across: drag the yellow roller!","🎨 横着刷 "+dn(a,1)+" 块甲板：拖动黄色刷子！"]);
+    stepper(Q.pt,"🖌️ "+T("Done","刷好了"),paintGo); }
+  function paintGeo(){ var pt=Q.pt, bx=area(), wide=bx.w>560, nd=pt.nd, cp=Math.min(wide?24:22,(bx.w-80)/(10*nd+(nd-1)*.8),(bx.h-100)/10), gp=cp*.8, tw=10*nd*cp+(nd-1)*gp;
+    var gx=bx.x+(bx.w-tw)/2+14, gy=bx.y+74;
+    return {cp:cp,gp:gp,gx:gx,gy:gy,tw:tw,X:function(c){ return gx+c*cp+Math.floor(Math.min(c,10*nd-1)/10)*gp; }}; }
+  function paintScene(){ var pt=Q.pt, g=paintGeo(), bx=area(), h='<svg class="sv" width="'+W+'" height="'+H+'"><g class="main">', k, i, cp=g.cp;
+    var nc=pt.stage===0?pt.cur:pt.cols, nr=pt.stage===1?pt.cur:pt.rows;
+    for(k=0;k<pt.nd;k++){ var x0=g.gx+k*(10*cp+g.gp);
+      h+=rect(x0-4,g.gy-4,10*cp+8,10*cp+8,"#c99a5b","#7a5524",3,4)+rect(x0,g.gy,10*cp,10*cp,"#f6e7cc");
+      var ck=Math.max(0,Math.min(10,nc-10*k));
+      h+='<rect id="py'+k+'" x="'+f1(x0)+'" y="'+f1(g.gy)+'" width="'+f1(ck*cp)+'" height="'+f1(10*cp)+'" fill="#ffd84a"/>';
+      if(nr) h+='<rect id="pb'+k+'" x="'+f1(x0)+'" y="'+f1(g.gy)+'" width="'+f1(10*cp)+'" height="'+f1(nr*cp)+'" fill="#8fcdf5"/>';
+      if(nr&&ck) h+=rect(x0,g.gy,ck*cp,nr*cp,pt.stage>=2?"#4fbf62":"#6fcf7a");
+      for(i=1;i<10;i++) h+=seg([x0+i*cp,g.gy],[x0+i*cp,g.gy+10*cp],"#b89b6c",1)+seg([x0,g.gy+i*cp],[x0+10*cp,g.gy+i*cp],"#b89b6c",1);
+      h+=tx2(x0+5*cp,g.gy+10*cp+16,T("1 deck = 1","1 块甲板 = 1")); }
+    h+='</g></svg>';
+    h+='<div class="paper" style="left:'+f1(bx.x+bx.w/2)+'px;top:'+f1(bx.y+2)+'px">'+(pt.stage===0?'🟨 '+dn(pt.a,1):'🟨 '+dn(pt.a,1)+' × 🟦 '+dn(pt.b,1))+(pt.stage>=2?' = ?':'')+'</div>';
+    if(pt.stage<2){ var hor=pt.stage===0, hx=hor?g.X(pt.cur)+(pt.cur%10===0&&pt.cur<10*pt.nd?0:0):g.gx-22, hy=hor?g.gy-22:g.gy+pt.cur*cp;
+      if(hor) hx=pt.cur<=10?g.gx+pt.cur*cp:g.gx+10*cp+g.gp+(pt.cur-10)*cp;
+      h+='<div class="hd'+(hor?"":" v")+'" id="phd" style="left:'+f1(hx)+'px;top:'+f1(hy)+'px">'+(hor?"↔":"↕")+'</div>';
+      var n=hor?10*pt.nd:10;
+      for(i=1;i<=n;i++){ var cx=hor?(i<=10?g.gx+(i-.5)*cp:g.gx+10*cp+g.gp+(i-10.5)*cp):g.gx+g.tw/2, cy=hor?g.gy+5*cp:g.gy+(i-.5)*cp;
+        h+='<div class="tk" data-t="'+i+'" style="left:'+f1(cx)+'px;top:'+f1(cy)+'px;width:'+f1(hor?cp:g.tw)+'px;height:'+f1(hor?10*cp:cp)+'px"></div>'; }
+      var want=hor?pt.a:pt.b, trap=want<n?want+1:want-1, P=function(v){ return hor?[v<=10?g.gx+v*cp:g.gx+10*cp+g.gp+(v-10)*cp,hy]:[hx,g.gy+v*cp]; };
+      if(!Q.anim){ var f=P(pt.cur), tw=P(want), tb=P(trap); Q.act={t:"slide",want:want,trap:trap,fx:f[0],fy:f[1],tx:tw[0],ty:tw[1],bx:tb[0],by:tb[1],tap:".tk"}; } }
+    return h; }
+  function paintVal(v){ var pt=Q.pt, g=paintGeo(), cp=g.cp, k;
+    if(pt.stage===0) for(k=0;k<pt.nd;k++){ var r=$("py"+k); if(r) r.setAttribute("width",f1(Math.max(0,Math.min(10,v-10*k))*cp)); }
+    else for(k=0;k<pt.nd;k++){ var r2=$("pb"+k); if(r2) r2.setAttribute("height",f1(v*cp)); } }
+  function paintGo(){ var pt=Q.pt; if(busyQ()) return; var hor=pt.stage===0, want=hor?pt.a:pt.b;
+    if(pt.cur!==want){ var got=dn(pt.cur,1);
+      return fail(hor?["You painted "+got+" across. Each column is 0.1 of a deck, so "+dn(pt.a,1)+" is "+pt.a+" columns.","你横着刷了 "+got+"。每一列是一块甲板的 0.1，所以 "+dn(pt.a,1)+" 是 "+pt.a+" 列。"]
+        :["You painted "+got+" going down. Each row is 0.1, so "+dn(pt.b,1)+" is "+pt.b+" rows.","你竖着刷了 "+got+"。每一行是 0.1，所以 "+dn(pt.b,1)+" 是 "+pt.b+" 行。"]); }
+    pop(); if(hor){ pt.cols=pt.cur; pt.stage=1; pt.cur=1; pt.max=10; K.hideAll(); task(["🎨 Now paint "+dn(pt.b,1)+" going down with the blue roller!","🎨 再用蓝色刷子竖着往下刷 "+dn(pt.b,1)+"！"]); return stepper(pt,"🖌️ "+T("Done","刷好了"),paintGo); }
+    pt.rows=pt.cur; pt.stage=2; Q.act=null; K.hideAll(); yay(); Q.got++; draw(); if(Q.got>=Q.need) return win();
+    var as=dn(pt.a,1), bs=dn(pt.b,1), ans=pt.a*pt.b*10;
+    task(["🎨 The green part is "+as+" × "+bs+". How much is it?","🎨 绿色部分就是 "+as+" × "+bs+"，是多少？"]);
+    var why=["The green part is "+pt.a+" × "+pt.b+" = "+pt.a*pt.b+" small squares. Each small square is 0.01 of a deck, so "+as+" × "+bs+" = "+sk(ans)+".","绿色部分有 "+pt.a+" × "+pt.b+" = "+pt.a*pt.b+" 个小格，每个小格是 0.01，所以 "+as+" × "+bs+" = "+sk(ans)+"。"];
+    ask(threeK(ans,[ans*10,(pt.a+pt.b)*100,Math.round(ans/10)]),sk,function(){ step(paintNext,why,2600); },function(){ fail(why); }); }
+
+  // ---------- seal: long division, one step at a time ----------
+  function newSeal(){ sealNext(); }
+  function divSteps(D,v,dec){ var s=String(D), i=1, P=+s.charAt(0), out=[], pos;
+    while(P<v&&i<s.length){ P=P*10+(+s.charAt(i)); i++; } pos=i-1;
+    for(;;){ var qd=Math.floor(P/v), pr=qd*v, rm=P-pr; out.push({pos:pos,P:P,q:qd,pr:pr,rm:rm});
+      if(i<s.length){ P=rm*10+(+s.charAt(i)); pos=i; i++; continue; }
+      if(dec&&rm>0&&pos<s.length){ P=rm*10; pos=s.length+1; continue; }
+      break; }
+    return out; }
+  function sealNext(){ var L=lv(), v, q, D, st, t=0, dec=false;
+    do{ dec=false;
+      if(L<=1){ v=rint(2,5); q=rint(11,49); }
+      else if(L===2){ v=rint(3,9); q=rint(21,99); }
+      else if(L===3){ v=rint(11,25); q=rint(12,49); }
+      else if(L===4){ v=rint(11,25); q=rint(101,199); }
+      else { dec=true; v=pick([4,6,8,12,14,16,18]); q=rint(11,49)+.5; }
+      D=Math.round(v*q); st=divSteps(D,v,dec); }
+    while((String(D).length!==(L<=1?2:L<=3?3:L===4?4:3)||st.length>3||st.length<2||st.some(function(x){ return x.q===0; })||(dec&&st[st.length-1].pos!==String(D).length+1)||(dec&&st[st.length-1].rm!==0)||(!dec&&st[st.length-1].rm!==0)||!fresh("sl"+D+"/"+v))&&t++<400);
+    Q.sl={D:D,v:v,dec:dec,st:st,s:0,e:0,typed:"",ate:-1}; Q.need=st.length*3; Q.scene=sealScene; Q.anim=false; sealPrompt(); }
+  var ENT=["q","pr","rm"];
+  function sealPrompt(){ var sl=Q.sl, x=sl.st[sl.s], e=ENT[sl.e]; sl.typed=""; K.hideAll();
+    var ds0=String(sl.D)+(sl.dec?".0":"");
+    var head=sl.s===0&&sl.e===0?["🦭 Share "+sl.D+" fish equally among "+sl.v+" baby seals: "+ds0+" ÷ "+sl.v+". ","🦭 把 "+sl.D+" 条鱼平均分给 "+sl.v+" 只海豹宝宝："+ds0+" ÷ "+sl.v+"。"]:["",""];
+    if(e==="q") task([head[0]+"How many "+sl.v+"s are in "+x.P+"? Type that digit of the answer.",head[1]+x.P+" 里面有几个 "+sl.v+"？输入商的这一位。"]);
+    else if(e==="pr") task(["Multiply: "+x.q+" × "+sl.v+" = ?","乘：" +x.q+" × "+sl.v+" = ？"]);
+    else task(["Subtract: "+x.P+" − "+x.pr+" = ?","减："+x.P+" − "+x.pr+" = ？"]);
+    var b=""; for(var i=1;i<=9;i++) b+='<button type="button" class="bb kp" data-s="d'+i+'">'+i+'</button>';
+    b+='<button type="button" class="bb kp" data-s="d0">0</button><button type="button" class="bb kp" data-s="bk">⌫</button><button type="button" class="bb go" data-s="go">✅</button>';
+    K.btns(b,W<700?6:12);
+    Q.sp=function(c){ if(busyQ()) return; if(c==="go") return sealCheck(); if(c==="bk") sl.typed=sl.typed.slice(0,-1); else if(sl.typed.length<4) sl.typed=(sl.typed==="0"?"":sl.typed)+c.slice(1); pop(); draw(); };
+    draw(); }
+  function sealCheck(){ var sl=Q.sl, x=sl.st[sl.s], e=ENT[sl.e], want=String(x[e]); if(!sl.typed) return;
+    if(sl.typed===want){ var pr=null; sl.ate=sl.e===2?sl.s:-1;
+      sl.e++; if(sl.e>2){ sl.e=0; sl.s++; if(sl.s<sl.st.length&&sl.dec&&sl.st[sl.s].pos===String(sl.D).length+1) pr=["There are "+x.rm+" fish left. Write a decimal point and a 0, and keep sharing!","还剩 "+x.rm+" 条鱼。写上小数点，在后面添一个 0，接着分！"]; }
+      if(sl.s>=sl.st.length){ var qs=quoS(sl); pr=[sl.D+(sl.dec?".0":"")+" ÷ "+sl.v+" = "+qs+". Every baby seal gets "+qs+" fish!",sl.D+" ÷ "+sl.v+" = "+qs+"，每只海豹宝宝分到 "+qs+" 条鱼！"]; }
+      return step(sealPrompt,pr,pr?2000:650); }
+    var bad=sl.typed; sl.typed="";
+    if(e==="q") fail([sl.v+" × "+x.q+" = "+x.pr+" fits in "+x.P+", but "+sl.v+" × "+(x.q+1)+" = "+(x.pr+sl.v)+" is too much. The digit is "+x.q+".",sl.v+" × "+x.q+" = "+x.pr+"，不超过 "+x.P+"；"+sl.v+" × "+(x.q+1)+" = "+(x.pr+sl.v)+"，超过了。这一位是 "+x.q+"。"]);
+    else if(e==="pr") fail([x.q+" × "+sl.v+" = "+x.pr+", not "+bad+".",x.q+" × "+sl.v+" = "+x.pr+"，不是 "+bad+"。"]);
+    else fail([x.P+" − "+x.pr+" = "+x.rm+", not "+bad+".",x.P+" − "+x.pr+" = "+x.rm+"，不是 "+bad+"。"]); }
+  function quoS(sl){ var q=sl.D/sl.v; return String(Math.round(q*10)/10); }
+  function sealScene(){ var sl=Q.sl, bx=area(), wide=bx.w>560, s=String(sl.D), ch=s.split("").concat(sl.dec?[".","0"]:[]), vs=String(sl.v), nrow=2+2*sl.st.length;
+    var cs=Math.min(wide?38:30,(bx.w-60)/(vs.length+1+ch.length+1),(bx.h-50)/nrow), tw=(vs.length+1+ch.length)*cs, x0=bx.x+(bx.w-tw)/2+(wide?40:24), y0=bx.y+40;
+    var X=function(c){ return x0+(vs.length+1+c)*cs+cs/2; }, Y=function(r){ return y0+r*cs+cs/2; }, h='<svg class="sv" width="'+W+'" height="'+H+'"><g class="main">', i, k;
+    var R=function(str,c,r,col,last){ var o=''; for(var j=0;j<str.length;j++){ var cc=c-str.length+1+j; o+=tx2(X(cc),Y(r),str.charAt(j),last&&j===str.length-1?"#e07b39":(col||"#1d3b57"),"middle","dg"); } return o; };
+    // divisor ) dividend
+    for(i=0;i<vs.length;i++) h+=tx2(x0+i*cs+cs/2,Y(1),vs.charAt(i),"#1e6fa8","middle","dg");
+    var bxx=x0+vs.length*cs+cs*.55;
+    h+='<path d="M'+f1(bxx-4)+' '+f1(y0+cs+2)+' Q'+f1(bxx+cs*.35)+' '+f1(y0+1.5*cs)+' '+f1(bxx-4)+' '+f1(y0+2*cs+2)+'" fill="none" stroke="#1d3b57" stroke-width="3"/>'+seg([bxx-4,y0+cs+2],[X(ch.length-1)+cs/2+4,y0+cs+2],"#1d3b57",3);
+    for(i=0;i<ch.length;i++) h+=tx2(X(i),Y(1),ch[i],ch[i]==="."||(sl.dec&&i===ch.length-1)?"#e07b39":"#1d3b57","middle","dg");
+    // the quotient so far, and each step under the dividend
+    var done=function(si,ei){ return si<sl.s||(si===sl.s&&ei<sl.e); };
+    var decAt=sl.dec?s.length+1:-1;
+    for(k=0;k<sl.st.length;k++){ var x=sl.st[k];
+      if(done(k,0)) h+=tx2(X(x.pos),Y(0),String(x.q),"#1f7a3f","middle","dg");
+      if(decAt>=0&&x.pos===decAt&&done(k,0)) h+=tx2(X(s.length),Y(0),".","#1f7a3f","middle","dg");
+      if(done(k,1)){ var ps=String(x.pr); h+=R(ps,x.pos,2+2*k)+tx2(X(x.pos-ps.length+1)-cs*.75,Y(2+2*k),"−","#1d3b57","middle","dg")+seg([X(x.pos-String(x.P).length+1)-cs/2-2,y0+(3+2*k)*cs],[X(x.pos)+cs/2+2,y0+(3+2*k)*cs],"#1d3b57",2.5); }
+      if(done(k,2)){ var nx=sl.st[k+1]; if(nx) h+=R(String(nx.P),nx.pos,3+2*k,null,true); else h+=R(String(x.rm),x.pos,3+2*k,"#1f7a3f"); } }
+    h+='</g></svg>';
+    // the box being typed in
+    if(sl.s<sl.st.length){ var cx=sl.st[sl.s], e=ENT[sl.e], row=e==="q"?0:e==="pr"?2+2*sl.s:3+2*sl.s, n=Math.max(1,sl.typed.length,e==="q"?1:String(cx[e]).length>1?2:1);
+      if(e==="rm") n=Math.max(1,sl.typed.length);
+      var rx=X(cx.pos)+cs/2; h+='<div class="inp" style="left:'+f1(rx-n*cs)+'px;top:'+f1(y0+row*cs+2)+'px;width:'+f1(n*cs)+'px;height:'+f1(cs-4)+'px">'+sl.typed+'</div>';
+      if(!Q.anim){ var want=String(cx[e]); Q.act={t:"key",ans:want,bad:String((+want+1)%10===+want?+want+2:+want+1)}; } }
+    h+='<div class="cnt" style="left:'+f1(bx.x+(wide?84:62))+'px;top:'+f1(bx.y+2)+'px">🐟 '+sl.D+' ÷ 🦭 '+sl.v+'</div>';
+    if(sl.ate>=0) h+=tag(bx.x+bx.w-(wide?70:46),bx.y+4,"😋🐟","ok");
+    return h; }
+
+  // ---------- dive: multiply both numbers by 10 until the divisor is whole, then divide ----------
+  function newDive(){ Q.need=4; diveNext(); }
+  function shf(x,n){ var d=x[1]-n; return d>=0?[x[0],d,0]:[x[0]*P10(-d),0,-d]; }
+  function shS(x,n){ var r=shf(x,n), s=dn(r[0],r[1]); if(r[2]) s=s.slice(0,s.length-r[2])+"<b>"+s.slice(s.length-r[2])+"</b>"; return s; }
+  function diveNext(){ var L=lv(), a, b, q, t=0;
+    do{ if(L<=1){ b=dec(0,0,1); q=[rint(2,9),0]; }
+      else if(L===2){ b=dec(0,0,1); q=[rint(1,9)*10,0]; }
+      else if(L===3){ b=pick([dec(0,0,2),[rint(11,99),2]]); q=[rint(2,9)*pick([1,10]),0]; }
+      else if(L===4){ b=dec(1,3,1); q=dec(1,3,1); }
+      else { b=pick([dec(0,0,2),dec(0,1,2),dec(1,2,1)]); q=pick([[rint(2,9)*10,0],dec(0,0,1),dec(1,9,1)]); }
+      b=nz(b); a=nz([b[0]*q[0],b[1]+q[1]]); }
+    while((a[1]>3||b[1]===0||!fresh("dv"+ds(a)+"/"+ds(b)))&&t++<200);
+    Q.dv={a:a,b:b,q:nz(q),n:b[1],sh:0,stage:0,pop:false}; Q.scene=diveScene; Q.anim=false; K.hideAll();
+    task(["🤿 "+ds(a)+" ÷ "+ds(b)+" = ? Dive down: multiply both numbers by 10 until the divisor is a whole number!","🤿 "+ds(a)+" ÷ "+ds(b)+" = ？往下潜：两个数一起 × 10，直到除数变成整数！"]);
+    K.btns('<button type="button" class="bb sp" data-s="x">× 10</button><button type="button" class="bb go" data-s="go">✅ '+T("Divide now","可以除了")+'</button>',2);
+    Q.sp=diveBtn; draw(); }
+  function diveBtn(c){ var dv=Q.dv; if(busyQ()||dv.stage) return; var bS=shf(dv.b,dv.sh);
+    if(c==="x"){ if(bS[1]===0) return fail(["The divisor "+dn(bS[0],0)+" is already a whole number. No more × 10 needed.","除数 "+dn(bS[0],0)+" 已经是整数了，不用再 × 10。"]);
+      dv.sh++; dv.pop=true; K.tone([500,400,320],.07); draw(); dv.pop=false; return; }
+    if(bS[1]>0) return fail(["The divisor "+dn(bS[0],bS[1])+" still has a decimal point. Keep multiplying both numbers by 10.","除数 "+dn(bS[0],bS[1])+" 还有小数点，两个数都要继续 × 10。"]);
+    dv.stage=1; Q.act=null; K.hideAll(); yay(); Q.got++; draw(); if(Q.got>=Q.need) return win();
+    var aS=shf(dv.a,dv.sh), A2=dn(aS[0],aS[1]), B2=dn(bS[0],0), qk=tk(dv.q), m=P10(dv.sh);
+    task(["🧰 Now it is easy: "+A2+" ÷ "+B2+" = ?","🧰 现在好算了："+A2+" ÷ "+B2+" = ？"]);
+    var why=[ds(dv.a)+" ÷ "+ds(dv.b)+" = "+A2+" ÷ "+B2+" = "+ds(dv.q)+". Multiplying both numbers by "+m+" keeps the answer the same.",ds(dv.a)+" ÷ "+ds(dv.b)+" = "+A2+" ÷ "+B2+" = "+ds(dv.q)+"。两个数同时乘 "+m+"，商不变。"];
+    ask(threeK(qk,[qk*10,Math.round(qk/10),qk*100]),sk,function(){ dv.stage=2; step(diveNext,why,2600); },function(){ fail(why); }); }
+  function diveScene(){ var dv=Q.dv, bx=area(), wide=bx.w>560, h='', sx=bx.x+(wide?30:22), sw=wide?54:40, cx=bx.x+sw+(bx.w-sw)/2+(wide?10:6), bh=wide?74:58, bw=wide?170:Math.min(118,(bx.w-sw-70)/2), gap=wide?70:40;
+    var y=bx.y+Math.max(44,(bx.h-bh)/2-30), top=bx.y+4, bot=bx.y+bx.h-4, sg=(bot-top)/4, lay=Math.min(dv.sh,3);
+    h+='<svg class="sv" width="'+W+'" height="'+H+'"><g class="main">';
+    for(var i=0;i<4;i++){ h+=rect(sx-sw/2,top+i*sg,sw,sg,["#cfe9f8","#9fd0f0","#6fb2e2","#3f8fcf"][i]); if(i) h+=tx2(sx,top+i*sg+12,"×"+P10(i),"#0d3350"); }
+    h+='</g></svg>';
+    h+='<div class="diver" style="left:'+f1(sx)+'px;top:'+f1(top+(lay+.6)*sg)+'px">🤿</div>';
+    h+='<div class="bubl'+(dv.pop?" pop":"")+'" style="left:'+f1(cx-bw/2-gap/2)+'px;top:'+f1(y)+'px;min-width:'+f1(bw)+'px;height:'+bh+'px">'+shS(dv.a,dv.sh)+'</div>';
+    h+='<div class="op" style="left:'+f1(cx)+'px;top:'+f1(y+bh/2-18)+'px">÷</div>';
+    h+='<div class="bubl'+(dv.pop?" pop":"")+'" style="left:'+f1(cx+bw/2+gap/2)+'px;top:'+f1(y)+'px;min-width:'+f1(bw)+'px;height:'+bh+'px">'+shS(dv.b,dv.sh)+'</div>';
+    if(dv.sh) h+=tag(cx,y+bh+14,T("both × ","两个数都 × ")+P10(dv.sh),"ok");
+    if(dv.stage>=1) h+=tag(cx,y+bh+50,"🧰 "+T("Treasure!","宝箱！"),"big");
+    if(dv.stage>=2) h+=tag(cx,y-40,"= "+ds(dv.q),"ok big");
+    if(!Q.anim&&!dv.stage) Q.act={t:"dive",n:dv.n-dv.sh};
+    return h; }
+
+  // ---------- input ----------
+  var drg=null, moved=false;
+  function sceneZ(){ var sc=$("scene"), r=sc.getBoundingClientRect(); return {r:r,z:(sc.offsetWidth&&r.width/sc.offsetWidth)||1}; }
+  $("btns").addEventListener("click",function(e){ var b=e.target.closest?e.target.closest("button"):null; if(!b||!Q||b.disabled) return;
+    if(b.hasAttribute("data-o")&&Q.pick) return Q.pick(+b.getAttribute("data-o"));
+    if(b.hasAttribute("data-s")&&Q.sp) return Q.sp(b.getAttribute("data-s")); });
+  $("scene").addEventListener("click",function(e){ if(!Q||!e.target.closest||moved) return; var t=e.target.closest("[data-t],[data-i],[data-g]"); if(!t||busyQ()) return;
+    if(Q.k==="crane"&&t.hasAttribute("data-t")&&!Q.cr.landed) return setv(Q.cr,+t.getAttribute("data-t"));
+    if(Q.k==="paint"&&t.hasAttribute("data-t")&&Q.pt.stage<2) return setv(Q.pt,+t.getAttribute("data-t"));
+    if(Q.k==="ship"&&t.hasAttribute("data-i")) return shipPut(+t.getAttribute("data-i"));
+    if(Q.k==="gull"&&t.hasAttribute("data-g")) return gullPut(+t.getAttribute("data-g")); });
+  $("scene").addEventListener("pointerdown",function(e){ moved=false; if(!Q||busyQ()||!e.target.closest) return; var el, z=sceneZ().z;
+    if(Q.k==="crane"&&!Q.cr.landed&&(el=e.target.closest(".blk"))) drg={t:"blk",el:el,x:e.clientX,y:e.clientY,l:parseFloat(el.style.left),z:z,v:Q.cr.cur};
+    else if(Q.k==="paint"&&(el=e.target.closest(".hd"))) drg={t:"hd",el:el,x:e.clientX,y:e.clientY,l:parseFloat(el.style.left),tp:parseFloat(el.style.top),z:z,v:Q.pt.cur};
+    else if(Q.k==="ship"&&(el=e.target.closest(".crate"))&&!el.hasAttribute("data-on")) drg={t:"crate",el:el,x:e.clientX,y:e.clientY,l:parseFloat(el.style.left),tp:parseFloat(el.style.top),z:z,i:+el.getAttribute("data-i")};
+    else if(Q.k==="gull"&&!Q.gl.fly&&(el=e.target.closest(".gull"))) drg={t:"gull",el:el,x:e.clientX,y:e.clientY,l:parseFloat(el.style.left),tp:parseFloat(el.style.top),z:z};
+    if(drg){ drg.moved=false; try{ el.setPointerCapture(e.pointerId); }catch(er){} e.preventDefault(); } });
+  $("scene").addEventListener("pointermove",function(e){ if(!drg) return; var dx=(e.clientX-drg.x)/drg.z, dy=(e.clientY-drg.y)/drg.z;
+    if(!drg.moved&&Math.abs(dx)+Math.abs(dy)<6) return; drg.moved=true; moved=true; drg.el.classList.add("drag");
+    if(drg.t==="crate"||drg.t==="gull"){ drg.el.style.left=f1(drg.l+dx)+"px"; drg.el.style.top=f1(drg.tp+dy)+"px"; return; }
+    if(drg.t==="blk"){ var g=craneGeo(), cr=Q.cr, v=Math.max(0,Math.min(cr.max,Math.round((drg.l+dx-g.gx)/g.cw))); drg.v=v; drg.el.style.left=f1(g.gx+v*g.cw)+"px";
+      var cb=$("cab"), mx=g.gx+(v+cr.len/2)*g.cw; if(cb){ cb.setAttribute("x1",f1(mx)); cb.setAttribute("x2",f1(mx)); } return; }
+    var pg=paintGeo(), pt=Q.pt, cp=pg.cp, w;
+    if(pt.stage===0){ var px=drg.l+dx-pg.gx; w=px<=10*cp+pg.gp/2?Math.round(px/cp):10+Math.round((px-10*cp-pg.gp)/cp); w=Math.max(1,Math.min(pt.max,w)); drg.el.style.left=f1(w<=10?pg.gx+w*cp:pg.gx+10*cp+pg.gp+(w-10)*cp)+"px"; }
+    else { w=Math.max(1,Math.min(10,Math.round((drg.tp+dy-pg.gy)/cp))); drg.el.style.top=f1(pg.gy+w*cp)+"px"; }
+    drg.v=w; paintVal(w); });
+  function dragEnd(){ if(!drg) return; var d=drg; drg=null; if(!d.moved||!Q) return;
+    if(d.t==="blk"){ if(!busyQ()) setv(Q.cr,d.v); if(Q.cr.cur===d.v) draw(); return; }
+    if(d.t==="hd"){ if(!busyQ()) setv(Q.pt,d.v); return; }
+    if(d.t==="crate"){ var g=shipGeo(), cy=parseFloat(d.el.style.top)+g.ch/2; if(cy>g.top-10&&!busyQ()) return shipPut(d.i); draw(); return; }
+    if(d.t==="gull"){ var gg=gullGeo(), x=parseFloat(d.el.style.left), y=parseFloat(d.el.style.top), best=-1, bd=1e9;
+      for(var j=1;j<=Q.gl.len;j++){ var p=gg.G(j); if(j===Q.gl.len) p=[gg.x0+Q.gl.len*(gg.dw+gg.gp)-gg.gp/2+4,p[1]]; var dd=Math.abs(p[0]-x)+Math.abs(p[1]-(y+20))*.5; if(dd<bd){ bd=dd; best=j; } }
+      if(bd<70&&!busyQ()) return gullPut(best); draw(); } }
+  $("scene").addEventListener("pointerup",dragEnd); document.addEventListener("pointerup",dragEnd);
+  $("scene").addEventListener("pointercancel",function(){ if(drg){ drg=null; draw(); } });
+  document.addEventListener("keydown",function(e){ if(!Q||$("over")||K.busy) return;
+    if(Q.k==="seal"&&Q.sp&&!Q.pick){ if(/^[0-9]$/.test(e.key)){ e.preventDefault(); return Q.sp("d"+e.key); } if(e.key==="Backspace"){ e.preventDefault(); return Q.sp("bk"); } if(e.key==="Enter"){ e.preventDefault(); return Q.sp("go"); } return; }
+    if(Q.pick&&/^[1-3]$/.test(e.key)) return Q.pick(+e.key-1);
+    if(Q.sp&&(Q.k==="crane"||Q.k==="paint")){ var m={ArrowUp:1,ArrowRight:1,"+":1,ArrowDown:-1,ArrowLeft:-1,"-":-1,Enter:"go"}[e.key]; if(m!=null){ e.preventDefault(); Q.sp(String(m)); } return; }
+    if(Q.sp&&Q.k==="dive"){ if(e.key==="x"||e.key==="*"){ e.preventDefault(); return Q.sp("x"); } if(e.key==="Enter"){ e.preventDefault(); return Q.sp("go"); } return; }
+    if(Q.sp&&Q.k==="ship"&&e.key==="Enter"){ e.preventDefault(); Q.sp("go"); } });
+
+  // ---------- the event is won ----------
+  function win(){
+    Q.over=true; K.hideAll(); var med=Q.wrong===0?"g":Q.wrong===1?"s":"b", mn=med==="g"?["🥇 Gold medal!","🥇 金牌！"]:med==="s"?["🥈 Silver medal!","🥈 银牌！"]:["🥉 Bronze medal!","🥉 铜牌！"];
+    task(['<span class="eqbig">'+mn[0]+'</span><span class="cn">'+T("You beat the seal!","你赢了小海豹！")+'</span>','<span class="eqbig">'+mn[1]+'</span><span class="cn">你赢了小海豹！</span>']);
+    var extra=Q.gold?(Q.tries?1:3):0;
+    K.done(true,Q.tries);
+    if(extra){ S.coins+=extra; K.D.coins+=extra; K.save(); K.hud(); K.later(function(){ K.float("⭐ +"+extra+" 🪙"); },500); }
+    S.medals[med]=(S.medals[med]||0)+(Q.gold?2:1); K.save();
+    var c=$("vilb"); if(c){ var b=document.createElement("div"); b.className="brick"; b.textContent=med==="g"?"🥇":med==="s"?"🥈":"🥉"; b.style.left=(W/2)+"px"; b.style.top=(H/2)+"px"; $("stage").appendChild(b);
+      var bw=badgeSize(); K.later(function(){ b.style.left=(W-6-bw/2)+"px"; b.style.top=(W<700?6+bw*.35:H-44-bw*.55)+"px"; b.style.transform="scale(.8)"; },60);
+      K.later(function(){ b.remove(); drawBadge(true); K.tone([392,523,659],.06); },900); }
+  }
+  var mo=new MutationObserver(function(){ var o=$("over"); if(!o||o.querySelector(".endbadge")) return; var h2=o.querySelector("h2"); if(!h2) return;
+    h2.insertAdjacentHTML("afterend",'<div class="endbadge" style="background:#f6f0ff;border-radius:18px;padding:6px">'+cabSvg()+'</div><p style="margin:2px 0;font-weight:700;color:#ffe08a">🏅 '+T("My medals","我的奖牌")+' · '+medalN()+'</p>'); });
+  mo.observe($("wrap"),{childList:true});
+  window.__ch={tierOf:tierOf,q:function(){ return Q; },K:K,plan:function(){ return plan; },makePlan:makePlan};
+  K.start(); drawBadge(false);
+})();
+</script>
+</body></html>

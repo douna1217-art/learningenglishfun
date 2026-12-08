@@ -78,7 +78,7 @@
 @media (max-width:600px){.sv text{font-size:15px}.sv text.sm{font-size:12px}.paper{font-size:1.1rem;padding:6px 12px}.cust{font-size:3rem}.stall .sign{font-size:1.2rem}.stall h4{font-size:.95rem}.wal{font-size:1.15rem;padding:5px 10px}.panel{font-size:1.05rem;gap:0 10px;padding:5px 10px}.flag{font-size:1.8rem}.car{font-size:2.1rem}.prn .scr{font-size:1.1rem;padding:5px 10px}.tix{font-size:1.3rem}.gcnt{font-size:1.1rem;padding:3px 5px}.ln{font-size:1rem}.mkr{font-size:1.8rem}.btns .sp{font-size:1.05rem}.knob{width:42px;height:42px;line-height:42px;font-size:.9rem}}
 </style>
 </head><body>
-<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261231a"></script><script src="g1kit.js?v=20261203c"></script>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261231a"></script><script src="g1kit.js?v=20270101a"></script>
 <script>
 (function(){
   "use strict";
@@ -116,9 +116,11 @@
   function nf(n){ return String(Math.round(n*100)/100); }
 
   function spoken(h,lang){ var z=lang==="zh"; return String(h).replace(/<[^>]*>/g," ").replace(/cm²/g,z?"平方厘米":" square centimetres").replace(/½/g,z?" 二分之一 ":" one half ").replace(/×/g,z?" 乘 ":" times ").replace(/−/g,z?" 减 ":" minus ").replace(/÷/g,z?" 除以 ":" divided by ").replace(/=/g,z?" 等于 ":" equals ").replace(/\+/g,z?" 加 ":" plus ").replace(/\s+/g," ").trim(); }
-  function task(pr){ var p=pr; if(Q&&Q.gold&&!Q.over) p=['<span class="goldtag">⭐ Golden event · double coins!</span>'+pr[0],'<span class="goldtag">⭐ 金色项目 · 金币翻倍！</span>'+pr[1]];
+  function task(pr){ var p=pr; if(told&&!(Q&&Q.over)){ told=false; var bb=document.getElementById("bub"); if(bb) bb.innerHTML=""; } if(Q&&Q.gold&&!Q.over) p=['<span class="goldtag">⭐ Golden event · double coins!</span>'+pr[0],'<span class="goldtag">⭐ 金色项目 · 金币翻倍！</span>'+pr[1]];
     K.task(p,spoken(pr[0],"en"),spoken(pr[1],"zh")); }
-  function tell(pr){ K.say(pr); }
+  // the helper says why; the next new question clears it, so an old explanation never sits beside a new question
+  var told=false;
+  function tell(pr){ K.say(pr); told=true; }
 
   // ---------- drawing: shapes in units (y up) fitted into the play area ----------
   var DK="#4a2a5a";

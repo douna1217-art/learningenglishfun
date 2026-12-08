@@ -73,7 +73,7 @@
 @media (max-width:600px){.sv text{font-size:15px}.mky{font-size:2.6rem}.paper{font-size:1.1rem;padding:6px 12px}.jug .cnt{font-size:1.15rem}.cust{font-size:3rem}.sizebox{font-size:1.25rem;padding:8px 10px}.sizebox b{font-size:1.6rem}.rtab{font-size:1.1rem}.rtab b{font-size:.8rem;min-width:5.6em}.rtab span{min-width:1.9em;padding:5px 2px}.bal,.bal span{width:54px}.bal span{height:62px;font-size:1.25rem}.bal::after{left:26px;top:62px}.ln{font-size:.82rem}.booth .sign{font-size:1.25rem}.pc{font-size:2.1rem}.btns .sp{font-size:1.1rem}}
 </style>
 </head><body>
-<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261231a"></script><script src="g1kit.js?v=20261203c"></script>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261231a"></script><script src="g1kit.js?v=20270101a"></script>
 <script>
 (function(){
   "use strict";
@@ -111,9 +111,11 @@
   function nf(n){ return String(Math.round(n*100)/100); }
 
   function spoken(h,lang){ var z=lang==="zh"; return String(h).replace(/<[^>]*>/g," ").replace(/cm²/g,z?"平方厘米":" square centimetres").replace(/½/g,z?" 二分之一 ":" one half ").replace(/×/g,z?" 乘 ":" times ").replace(/−/g,z?" 减 ":" minus ").replace(/=/g,z?" 等于 ":" equals ").replace(/\+/g,z?" 加 ":" plus ").replace(/\s+/g," ").trim(); }
-  function task(pr){ var p=pr; if(Q&&Q.gold&&!Q.over) p=['<span class="goldtag">⭐ Golden event · double coins!</span>'+pr[0],'<span class="goldtag">⭐ 金色项目 · 金币翻倍！</span>'+pr[1]];
+  function task(pr){ var p=pr; if(told&&!(Q&&Q.over)){ told=false; var bb=document.getElementById("bub"); if(bb) bb.innerHTML=""; } if(Q&&Q.gold&&!Q.over) p=['<span class="goldtag">⭐ Golden event · double coins!</span>'+pr[0],'<span class="goldtag">⭐ 金色项目 · 金币翻倍！</span>'+pr[1]];
     K.task(p,spoken(pr[0],"en"),spoken(pr[1],"zh")); }
-  function tell(pr){ K.say(pr); }
+  // the helper says why; the next new question clears it, so an old explanation never sits beside a new question
+  var told=false;
+  function tell(pr){ K.say(pr); told=true; }
   // lengths and the question about an area: grid squares on level 1, centimetres after
   function len(n){ return Q.L<=1?nf(n):nf(n)+" cm"; }
   function areaQ(en,cn){ return Q.L<=1?["How many squares is "+en+"?",cn+"有多少个方格？"]:["What is the area of "+en+"? (cm²)",cn+"的面积是多少平方厘米？"]; }
