@@ -514,7 +514,7 @@
     pp.w=w; pp.l=l; pp.N=w*l; pp.res=""; pp.grid=L<=2; Q.ppst={cur:1,min:1,max:12}; Q.anim=false; K.hideAll();
     task(["🚰 Your slime has "+pp.N+" blocks and the pipe is "+w+" wide. How long will your slime be inside it? Drag the 🚩 exit there (or tap the ruler), then press Squeeze!","🚰 史莱姆有 "+pp.N+" 块，管子宽 "+w+"。它挤进去会有多长？把出口 🚩 拖过去（或者点尺子），然后按“挤！”"]);
     stepper(Q.ppst,"💨 "+T("Squeeze!","挤！"),ppGo,["⏪","◀","▶","⏩"]); }
-  function ppGeo(){ var pp=Q.pp, bx=area(), wide=bx.w>560, cs=Math.min(wide?46:27,(bx.w-30)/12.6,(bx.h-120)/7), x0=bx.x+(bx.w-12*cs)/2+cs*.3, py=bx.y+bx.h*.30+Math.max(0,(6-pp.w))*cs*.25;
+  function ppGeo(){ var pp=Q.pp, bx=area(), wide=bx.w>560, cs=Math.min(wide?46:27,(bx.w-30)/12.6,(bx.h-120)/7), x0=bx.x+(bx.w-12*cs)/2+cs*.3, py=bx.y+Math.min(bx.h*.30+Math.max(0,(6-pp.w))*cs*.25,bx.h-pp.w*cs-104);
     return {wide:wide,cs:cs,x0:x0,py:py,ph:pp.w*cs,ry:py+pp.w*cs+24}; }
   function ppScene(){ var pp=Q.pp, g=ppGeo(), cs=g.cs, h='', i, s=myS(), len=Q.ppst.cur, fill=pp.res?Math.min(len,pp.l):0;
     h+='<div class="pipe" style="left:'+f1(g.x0)+'px;top:'+f1(g.py-6)+'px;width:'+f1(len*cs)+'px;height:'+f1(g.ph+12)+'px"></div>';
