@@ -441,7 +441,7 @@
   function ssV(i){ return n3(i*Q.ss.step); }
   function ssGeo(){ var bx=area(), wide=bx.w>560, x0=bx.x+(wide?40:22), x1=bx.x+bx.w-(wide?40:22), py=bx.y+bx.h*.52;
     return {wide:wide,nl:NL(0,Q.ss.hi,x0,x1,py),py:py,fy:py+46,ay:bx.y+bx.h-6}; }
-  function ssAng(f){ var ss=Q.ss, tq=sum(ss.v.map(function(x){ return x-f; })); if(Math.abs(tq)<1e-9) return 0; return Math.max(-14,Math.min(14,tq*2.2)); }
+  function ssAng(f){ var ss=Q.ss, tq=sum(ss.v.map(function(x){ return x-f; })); if(Math.abs(tq)<1e-9) return 0; var lim=Math.min(14,Math.atan(44/Math.max(100,(G.rx||W)/2-30))*57.3); return Math.max(-lim,Math.min(lim,tq*2.2)); }
   // animals closer than one emoji width stack up instead of covering each other
   function ssStack(g){ var ss=Q.ss, xs=[], lv=[]; return ss.v.map(function(v,j){ var x=g.nl.X(v), k=0; while(xs.some(function(o,i){ return lv[i]===k&&Math.abs(o-x)<(g.wide?30:24); })) k++; xs.push(x); lv.push(k); return k; }); }
   function ssScene(){ var ss=Q.ss, g=ssGeo(), st=Q.ssst, f=ssV(st.cur), fx=g.nl.X(f), ang=ss.tilt!=null?ss.tilt:ssAng(f), h='<svg class="sv" width="'+W+'" height="'+H+'"><g class="main">', i;
@@ -470,7 +470,7 @@
       if(ss.rac) why=["With the raccoon the balance point jumps to "+fm(ss.m)+": one far-away value pulls the mean a long way.","浣熊一上来，平衡点一下子跳到了 "+fm(ss.m)+"：一个离得很远的数会把平均数拉走很多。"];
       Q.card=["⚖️ "+T("Seesaw team · mean ","跷跷板队 · 平均数 ")+fm(ss.m),""];
       return step(ssAfter,["⚖️ "+why[0],"⚖️ "+why[1]],2400); }
-    var heavy=f<ss.m; ss.tilt=heavy?14:-14; K.tone([300,220,150],.1,"triangle"); draw();
+    var heavy=f<ss.m, lim=Math.min(14,Math.atan(44/Math.max(100,(G.rx||W)/2-30))*57.3); ss.tilt=heavy?lim:-lim; K.tone([300,220,150],.1,"triangle"); draw();
     fail([(heavy?"The right side is heavier":"The left side is heavier")+", and the animals slide off! The balance point is where the distances on the left add up to the distances on the right.",(heavy?"右边更重":"左边更重")+"，动物们滑下去啦！平衡点要让左边的距离加起来等于右边的距离加起来。"]);
     Q.anim=true; K.later(function(){ if(Q.over) return; ss.tilt=null; Q.anim=false; draw(); },1100); }
   function ssAfter(){ var ss=Q.ss, L=lv(); Q.anim=false;
