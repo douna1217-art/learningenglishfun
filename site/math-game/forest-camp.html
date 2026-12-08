@@ -59,6 +59,16 @@
 .ln{position:absolute;z-index:5;font:700 1.15rem Fredoka,sans-serif;color:#2f4a1e;white-space:nowrap;pointer-events:none}
 .cnt{position:absolute;z-index:5;transform:translate(-50%,0);background:#fff;border-radius:12px;padding:4px 10px;box-shadow:0 3px 0 rgba(0,0,0,.1);font:700 1.3rem Fredoka,sans-serif;color:#b86a12;white-space:nowrap}
 .btns .sp{font-family:Fredoka,sans-serif;font-size:1.3rem;padding:9px 0;background:#e3f3d8;color:#2f4a1e}
+.parcel{position:absolute;z-index:8;transform:translate(-50%,0);display:flex;align-items:center;justify-content:center;box-sizing:border-box;background:#d9a35b;border:4px solid #8a5a22;border-radius:12px;box-shadow:inset 0 0 0 3px #f3d29a,0 5px 0 rgba(0,0,0,.15);font:700 1.6rem Fredoka,sans-serif;color:#3a2410;white-space:nowrap;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.parcel.drag{z-index:12;cursor:grabbing;filter:drop-shadow(0 8px 6px rgba(0,0,0,.25))}
+.parcel.p-in{animation:pin .45s ease-out}@keyframes pin{from{transform:translate(-50%,-26px) scale(.6)}}
+.parcel.p-go{animation:pgo .6s ease-in forwards}@keyframes pgo{to{transform:translate(calc(-50% + var(--dx)),var(--dy)) scale(.35)}}
+.parcel.p-boom{animation:boom .5s ease-in-out;background:#e8b4a0;border-color:#a0402a}@keyframes boom{25%{transform:translate(-50%,0) rotate(-8deg) scale(1.08)}50%{transform:translate(-50%,0) rotate(8deg) scale(1.12)}75%{transform:translate(-50%,0) rotate(-5deg)}}
+.basket{position:absolute;z-index:6;transform:translate(-50%,0);box-sizing:border-box;background:#fff8e8;border:3px solid #b9853f;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:4px 2px 6px;cursor:pointer;user-select:none;-webkit-user-select:none}
+.basket .bk{font-size:2.2rem;line-height:1}.basket b{font:700 1.1rem Fredoka,sans-serif;color:#2f4a1e;white-space:nowrap}
+.basket .mini{font-size:.8rem;line-height:1;min-height:.9rem;letter-spacing:-2px}
+.basket.hop{animation:hop .5s ease-out}@keyframes hop{40%{transform:translate(-50%,-14px)}}
+@media (max-width:600px){.parcel{font-size:1.3rem}.basket .bk{font-size:1.8rem}.basket b{font-size:.92rem}}
 @media (max-width:600px){.sv text{font-size:15px}.sv text.sm{font-size:12px}.paper{font-size:1.1rem;padding:5px 10px}.src{font-size:.95rem}.fcard{font-size:1.8rem}.op{font-size:1.8rem}.pin{font-size:1.6rem}.cnt{font-size:1.05rem;padding:3px 7px}.btns .sp{font-size:1.05rem}.ln{font-size:1rem}.hd{width:38px;height:38px;line-height:38px}}
 </style>
 </head><body>
@@ -73,7 +83,7 @@
   //   pie     cut the brownies into 1/k pieces by tapping the marks, then count them: a / (1/k)          (hands-on)
   //   pour    drag glasses onto the jug bar until the juice is gone, then a / b (maybe a mixed number)  (hands-on)
   //   flip    find the reciprocal, then divide by multiplying by it                                     (thinking)
-  //   size    is the quotient more than 1, less than 1 or 1? then the exact answer                      (thinking)
+  //   sort    parcels of a ÷ b ride a belt: drop each in the basket for more than 1, 1 or less than 1    (hands-on)
   //   cube    drop layers of 1/s cubes into the box, then its volume                                    (hands-on)
   //   garden  the area and the width are known: drag the edge to the right length                       (hands-on)
   // Levels: 1 whole numbers and unit fractions, 2 fractions divided by unit fractions, 3 any fractions,
@@ -131,10 +141,10 @@
     c.innerHTML=cabSvg()+'<b>🏅 '+T("My medals","我的奖牌")+' · '+medalN()+'</b>'; if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
 
   // ---------- the events of a level: different events, easier ones first ----------
-  var KINDS={1:["pie","pour","flip","size","cube","garden"]};
-  var HANDS={pie:1,pour:1,cube:1,garden:1};
-  var EASE={pie:0,pour:1,flip:2,size:3,cube:4,garden:5};
-  var NAME={pie:["🥧 Brownie cutter","🥧 切布朗尼"],pour:["🧃 Juice glasses","🧃 分果汁"],flip:["🔄 Flip the card","🔄 倒数翻牌"],size:["🎯 Guess the size","🎯 估一估"],cube:["🧱 Camp box","🧱 装营地箱子"],garden:["🗺️ Camp garden","🗺️ 规划菜园"]};
+  var KINDS={1:["pie","pour","flip","sort","cube","garden"]};
+  var HANDS={pie:1,pour:1,sort:1,cube:1,garden:1};
+  var EASE={pie:0,pour:1,flip:2,sort:3,cube:4,garden:5};
+  var NAME={pie:["🥧 Brownie cutter","🥧 切布朗尼"],pour:["🧃 Juice glasses","🧃 分果汁"],flip:["🔄 Flip the card","🔄 倒数翻牌"],sort:["📦 Parcel sorting","📦 快递分拣"],cube:["🧱 Camp box","🧱 装营地箱子"],garden:["🗺️ Camp garden","🗺️ 规划菜园"]};
   function tierOf(n){ return n<=2?0:n<=4?1:2; }
   function makePlan(L){ var a; for(var t=0;t<60;t++){ a=planTry(L); if(HANDS[a[3]]&&a.every(function(k,i){ return !i||a[i-1]!==k; })) return a; } return a; }
   function planTry(L){ var ks=(KINDS[L]||KINDS[1]).slice(), a=K.shuffle(ks).slice(0,6).sort(function(x,y){ return EASE[x]-EASE[y]; });
@@ -145,7 +155,7 @@
     var k=window.__fcOnly||plan[(n-1)%6], gold=n===4&&!(K.D.tut&&n===1);
     Q={k:k,L:L,n:n,gold:gold,tier:tierOf(n),got:0,need:4,wrong:0,tries:0,used:[],over:false};
     drawBadge(false);
-    ({pie:newPie,pour:newPour,flip:newFlip,size:newSize,cube:newCube,garden:newGarden})[k]();
+    ({pie:newPie,pour:newPour,flip:newFlip,sort:newSort,cube:newCube,garden:newGarden})[k]();
   }
   function miss(){ Q.tries++; Q.wrong++; K.save(); }
   function busyQ(){ return !Q||Q.anim||Q.over||K.busy; }
@@ -302,35 +312,51 @@
     if(fl.stage>=1) h+=tag(px[1],y+chh+14,T("flipped!","翻过来了！"),"ok");
     return h; }
 
-  // ---------- size: more than 1, less than 1, or 1? then the exact answer ----------
-  function newSize(){ Q.need=4; sizeNext(); }
-  function sizeNext(){ var L=Q.L, a, b, kind, r, t=0;
-    do{ kind=L<=2?pick(["big","small"]):pick(["big","small","big","small","same"]);
-      if(L<=1){ var n=rint(2,4), d=rint(2,5); a=kind==="big"?[n,1]:[1,d]; b=kind==="big"?[1,d]:[n,1]; }
-      else { var q=rint(2,L>=4?8:6), d2=rint(2,L>=4?8:6); a=F(rint(1,q-1),q); b=F(rint(1,d2-1),d2); if(kind==="same") b=[a[0]*2,a[1]*2]; }
-      r=fdiv(a,b); }
-    while(((kind==="big"&&fv(a)<=fv(b))||(kind==="small"&&fv(a)>=fv(b))||r[1]>12||fv(r)>12||!fresh("sz"+ft(a)+"/"+b[0]+"/"+b[1]))&&t++<200);
-    Q.sz={a:a,b:b,kind:kind,res:r,stage:0}; Q.scene=sizeScene; Q.anim=false; K.hideAll(); draw();
-    var bs=b[1]===1?String(b[0]):sf(b[0],b[1]), ex=fh(a)+" ÷ "+bs;
-    task(["🎯 Is "+ex+" more than 1, less than 1, or equal to 1?","🎯 "+ex+" 的结果比 1 大、比 1 小，还是等于 1？"]);
-    var why=kind==="big"?[fh(a)+" is bigger than "+bs+", so more than one "+bs+" fits in it: more than 1.",fh(a)+" 比 "+bs+" 大，里面能装下不止一个 "+bs+"，所以结果比 1 大。"]
-      :kind==="small"?[fh(a)+" is smaller than "+bs+", so not even one whole "+bs+" fits: less than 1.",fh(a)+" 比 "+bs+" 小，连一个完整的 "+bs+" 都装不下，所以结果比 1 小。"]
-      :[fh(a)+" and "+bs+" are the same size, so exactly one fits: the answer is 1.",fh(a)+" 和 "+bs+" 一样大，正好装下 1 个，所以结果等于 1。"];
-    var ks=kind==="big"?["gt","lt","eq"]:kind==="small"?["lt","gt","eq"]:["eq","gt","lt"], lab={gt:"> 1",lt:"< 1",eq:"= 1"};
-    ask(ks,function(k){ return lab[k]; },function(){ Q.sz.stage=1; step(sizeExact,why,2200); },function(){ fail(why); }); }
-  function sizeExact(){ var sz=Q.sz, a=sz.a, b=sz.b, bs=b[1]===1?String(b[0]):sf(b[0],b[1]); draw();
-    task(["🎯 Now the exact answer: "+fh(a)+" ÷ "+bs+" = ?","🎯 准确答案是多少？"+fh(a)+" ÷ "+bs+" = ？"]);
-    var why=[fh(a)+" ÷ "+bs+" = "+fh(a)+" × "+rcf([b[1],b[0]])+" = "+eqs(sz.res)+".",fh(a)+" ÷ "+bs+" = "+fh(a)+" × "+rcf([b[1],b[0]])+" = "+eqs(sz.res)+"。"];
-    ask(threeF(sz.res,[fdiv(b,a),fmul(a,b),F(sz.res[0]+sz.res[1],sz.res[1])]),fh,function(){ sz.stage=2; step(sizeNext,why,2400); },function(){ fail(why); }); }
-  function sizeScene(){ var sz=Q.sz, bx=area(), wide=bx.w>560, x0=bx.x+(wide?50:28), x1=bx.x+bx.w-(wide?50:28), y=bx.y+bx.h*.62, mx=3, u=(x1-x0)/mx, h='<svg class="sv" width="'+W+'" height="'+H+'"><g class="main">';
-    var bs=sz.b[1]===1?String(sz.b[0]):sf(sz.b[0],sz.b[1]);
-    if(sz.stage>=1){ var l=sz.kind==="big"?x0+u:sz.kind==="small"?x0:x0+u-4, r=sz.kind==="big"?x1:sz.kind==="small"?x0+u:x0+u+4; h+='<rect x="'+f1(l)+'" y="'+f1(y-16)+'" width="'+f1(r-l)+'" height="32" rx="8" fill="#d7f0c6"/>'; }
-    h+=seg([x0,y],[x1,y],DK,3);
-    for(var i=0;i<=mx;i++){ var x=x0+i*u; h+=seg([x,y-(i===1?16:10)],[x,y+(i===1?16:10)],i===1?"#c2541b":DK,i===1?4:3)+tx2(x,y+30,String(i),i===1?"#c2541b":DK); }
+  // ---------- sort: parcels of a ÷ b ride the belt; drop each into the basket for its size, without working it out ----------
+  function newSort(){ Q.need=5; var L=Q.L; Q.sr={cats:L>=5?["lt","eq","btw","gt2"]:L<=1?["gt","lt"]:["gt","eq","lt"],cnt:{},p:null,last:""}; Q.scene=sortScene; sortNext(); }
+  var SLAB={gt:"□ > 1",eq:"□ = 1",lt:"□ < 1",btw:"1 < □ < 2",gt2:"□ > 2"};
+  function rawh(a){ return a[1]===1?String(a[0]):(a[0]>a[1]&&Q.L>=4?Math.floor(a[0]/a[1])+(a[0]%a[1]?" "+sf(a[0]%a[1],a[1]):""):sf(a[0],a[1])); }
+  function sortCat(a,b){ var r=fv(a)/fv(b), L=Q.L; if(Math.abs(r-1)<1e-9) return "eq"; if(L>=5){ if(r<1) return "lt"; return r<2?"btw":"gt2"; } return r>1?"gt":"lt"; }
+  function sortNext(){ var sr=Q.sr, L=Q.L, cats=sr.cats, want=pick(cats.filter(function(c){ return c!==sr.last; })), a, b, t=0;
+    var fr=function(lo,hi){ var q=rint(lo,hi); return [rint(1,q-1),q]; };
+    do{ if(L<=1){ var n=rint(2,5), d=rint(2,5); if(want==="gt"){ a=[n,1]; b=[1,d]; } else { a=[1,d]; b=[n,1]; } }
+      else { var q=L>=4?rint(2,6):rint(2,L>=3?8:6);
+        a=L>=4&&K.rnd(2)?[rint(q+1,2*q+q-1),q]:fr(2,L>=3?8:6);
+        if(want==="eq"){ var k=rint(2,3), s=F(a[0],a[1]); b=[s[0]*k,s[1]*k]; if(K.rnd(2)){ var tt=a; a=b; b=tt; } }
+        else b=L>=4&&K.rnd(2)?[rint(q+1,2*q-1),q]:fr(2,L>=3?8:6); } t++; }
+    while((sortCat(a,b)!==want||(L>=2&&(a[0]%a[1]===0||b[0]%b[1]===0))||(L===3&&want!=="eq"&&Math.abs(fv(a)/fv(b)-1)>.5)||Math.abs(fv(a)/fv(b)-2)<1e-9||(want!=="eq"&&!fresh("so"+ft(a)+"/"+ft(b))))&&t<400);
+    sr.last=want; sr.p={a:a,b:b,cat:sortCat(a,b),st:0,n:(sr.p?sr.p.n+1:1)}; Q.anim=false; K.hideAll();
+    var ex=rawh(a)+" ÷ "+rawh(b);
+    if(sr.p.n===1) task(["📦 Sort the parcels! Is "+ex+" more than 1, equal to 1 or less than 1? Drag the parcel into its basket, or tap the basket. Try it without working out the answer!","📦 分拣包裹！"+ex+" 比 1 大、等于 1，还是比 1 小？把包裹拖进篮子，或者点一下篮子。试试不算出答案就分好！"]);
+    else task(["📦 "+ex+" → ?","📦 "+ex+" → ？"]);
+    draw(); }
+  function sortWhy(p){ var A=rawh(p.a), B=rawh(p.b), r=fdiv(p.a,p.b), tw=fmul([2,1],p.b), ex=" ("+A+" ÷ "+B+" = "+fh(r)+")", exz="（"+A+" ÷ "+B+" = "+fh(r)+"）";
+    if(p.cat==="gt") return [A+" is bigger than "+B+", so more than one "+B+" fits in it: more than 1."+ex,A+" 比 "+B+" 大，能装下不止一个 "+B+"，所以比 1 大。"+exz];
+    if(p.cat==="lt") return [A+" is smaller than "+B+", so not even one whole "+B+" fits: less than 1."+ex,A+" 比 "+B+" 小，连一个完整的 "+B+" 都装不下，所以比 1 小。"+exz];
+    if(p.cat==="eq") return [A+" and "+B+" are the same size, so exactly one fits: it is 1.",A+" 和 "+B+" 一样大，正好装下 1 个，所以等于 1。"];
+    if(p.cat==="btw") return [A+" is bigger than "+B+" but smaller than 2 × "+B+" = "+fh(tw)+", so it is between 1 and 2."+ex,A+" 比 "+B+" 大，但比 2 × "+B+" = "+fh(tw)+" 小，所以在 1 和 2 之间。"+exz];
+    return [A+" is bigger than 2 × "+B+" = "+fh(tw)+", so more than two "+B+" fit: more than 2."+ex,A+" 比 2 × "+B+" = "+fh(tw)+" 还大，能装下不止两个 "+B+"，所以比 2 大。"+exz]; }
+  function sortGeo(){ var sr=Q.sr, bx=area(), wide=bx.w>560, n=sr.cats.length, gap=wide?18:8, bw=Math.min(wide?170:120,(bx.w-gap*(n-1))/n), bh=wide?104:88;
+    var by=bx.y+bx.h-bh-4, x0=bx.x+(bx.w-(n*bw+(n-1)*gap))/2, py=bx.y+(wide?34:28), pw=wide?190:150, ph=wide?84:70;
+    return {wide:wide,bw:bw,bh:bh,by:by,X:function(i){ return x0+i*(bw+gap)+bw/2; },cx:bx.x+bx.w/2,py:py,pw:pw,ph:ph,belt:py+ph+4}; }
+  function sortScene(){ var sr=Q.sr, g=sortGeo(), bx=area(), p=sr.p, h='<svg class="sv" width="'+W+'" height="'+H+'"><g class="main">', i;
+    // the belt and its rollers
+    h+='<rect x="'+f1(bx.x+4)+'" y="'+f1(g.belt)+'" width="'+f1(bx.w-8)+'" height="14" rx="7" fill="#7a6a58"/>';
+    for(i=0;i<12;i++) h+='<circle cx="'+f1(bx.x+16+i*(bx.w-32)/11)+'" cy="'+f1(g.belt+7)+'" r="4" fill="#d8c8a8"/>';
     h+='</g></svg>';
-    h+='<div class="paper" style="left:'+f1(bx.x+bx.w/2)+'px;top:'+f1(bx.y+Math.max(20,bx.h*.12))+'px">'+fh(sz.a)+' ÷ '+bs+' = '+(sz.stage>=2?fh(sz.res):"?")+'</div>';
-    if(sz.stage>=2){ var v=Math.min(fv(sz.res),mx), px=x0+v*u; h+='<div class="pin" style="left:'+f1(px)+'px;top:'+f1(y-4)+'px">📍</div>'; }
+    sr.cats.forEach(function(c,j){ var n=sr.cnt[c]||0, mini=''; for(var k=0;k<Math.min(n,6);k++) mini+='📦';
+      h+='<div class="basket'+(p&&p.hit===j?" hop":"")+'" data-b="'+j+'" style="left:'+f1(g.X(j))+'px;top:'+f1(g.by)+'px;width:'+f1(g.bw)+'px;height:'+g.bh+'px"><span class="mini">'+mini+'</span><span class="bk">🧺</span><b>'+SLAB[c]+'</b></div>'; });
+    if(p){ var cls="parcel"+(p.st===0?" p-in":p.st===1?" p-go":" p-boom"), j=sr.cats.indexOf(p.st===1||p.st===3?p.to:p.cat);
+      var dx=p.st===1||p.st===3?g.X(j)-g.cx:0, dy=p.st===1||p.st===3?g.by+20-g.py:0; if(p.st===3) cls="parcel p-go";
+      h+='<div class="'+cls+'" id="parcel" style="left:'+f1(g.cx)+'px;top:'+f1(g.py)+'px;width:'+g.pw+'px;height:'+g.ph+'px;--dx:'+f1(dx)+'px;--dy:'+f1(dy)+'px">'+rawh(p.a)+' ÷ '+rawh(p.b)+'</div>';
+      if(!Q.anim&&p.st===0){ var w=sr.cats.indexOf(p.cat), tr=(w+1)%sr.cats.length; Q.act={t:"sort",want:w,trap:tr,px:g.cx,py:g.py+g.ph/2,bx:sr.cats.map(function(c,k){ return [g.X(k),g.by+g.bh/2]; })}; } }
     return h; }
+  function sortPut(j){ var sr=Q.sr, p=sr.p; if(!p||p.st!==0||busyQ()) return; var c=sr.cats[j]; if(!c) return;
+    Q.act=null;
+    if(c===p.cat){ p.st=1; p.to=c; p.hit=j; sr.cnt[c]=(sr.cnt[c]||0)+1; K.tone([660,880],.06); return step(sortNext,null,750); }
+    p.st=2; K.tone([300,180,120],.12,"triangle"); var why=sortWhy(p); fail(["Pop! "+why[0],"啪！"+why[1]]);
+    Q.anim=true; K.later(function(){ if(Q.sr!==sr||Q.over) return; p.st=3; p.to=p.cat; sr.cnt[p.cat]=(sr.cnt[p.cat]||0)+1; draw();
+      K.later(function(){ if(Q.sr!==sr||Q.over) return; Q.anim=false; sortNext(); },900); },1300); }
 
   // ---------- cube: fill the camp box with small cubes, then its volume ----------
   function newCube(){ Q.need=4; cubeNext(); }
@@ -406,7 +432,8 @@
   $("btns").addEventListener("click",function(e){ var b=e.target.closest?e.target.closest("button"):null; if(!b||!Q||b.disabled) return;
     if(b.hasAttribute("data-o")&&Q.pick) return Q.pick(+b.getAttribute("data-o"));
     if(b.hasAttribute("data-s")&&Q.sp) return Q.sp(b.getAttribute("data-s")); });
-  $("scene").addEventListener("click",function(e){ if(!Q||!e.target.closest) return; var t=e.target.closest("[data-c],[data-t],.cbox,.src"); if(!t) return;
+  $("scene").addEventListener("click",function(e){ if(!Q||!e.target.closest) return; var t=e.target.closest("[data-c],[data-t],[data-b],.cbox,.src"); if(!t) return;
+    if(Q.k==="sort"&&t.hasAttribute("data-b")) return sortPut(+t.getAttribute("data-b"));
     if(Q.k==="pie"&&t.hasAttribute("data-c")) return pieCut(+t.getAttribute("data-c"));
     if(Q.k==="garden"&&t.hasAttribute("data-t")&&!busyQ()) return setv(Q.gd,+t.getAttribute("data-t"));
     if(Q.k==="cube"&&t.classList.contains("cbox")) return cubeTap();
@@ -415,20 +442,25 @@
   $("scene").addEventListener("pointerdown",function(e){ if(!Q||busyQ()||!e.target.closest) return; var el, z=sceneZ().z;
     if(Q.k==="pour"&&(el=e.target.closest(".src"))){ srcMoved=false; drg={t:"src",el:el,x:e.clientX,y:e.clientY,l:parseFloat(el.style.left),tp:parseFloat(el.style.top),z:z,moved:false}; }
     else if(Q.k==="garden"&&(el=e.target.closest(".hd"))) drg={t:"hd",el:el,x:e.clientX,l:parseFloat(el.style.left),z:z,moved:false,v:Q.gd.cur};
+    else if(Q.k==="sort"&&Q.sr.p&&Q.sr.p.st===0&&(el=e.target.closest(".parcel"))) drg={t:"parcel",el:el,x:e.clientX,y:e.clientY,l:parseFloat(el.style.left),tp:parseFloat(el.style.top),z:z,moved:false};
     if(drg){ try{ el.setPointerCapture(e.pointerId); }catch(er){} e.preventDefault(); } });
   $("scene").addEventListener("pointermove",function(e){ if(!drg) return; var dx=(e.clientX-drg.x)/drg.z, dy=(e.clientY-(drg.y||e.clientY))/drg.z;
     if(!drg.moved&&Math.abs(dx)+Math.abs(dy)<6) return; drg.moved=true; drg.el.classList.add("drag");
+    if(drg.t==="parcel"){ drg.el.style.left=f1(drg.l+dx)+"px"; drg.el.style.top=f1(drg.tp+dy)+"px"; return; }
     if(drg.t==="src"){ srcMoved=true; drg.el.style.left=f1(drg.l+dx)+"px"; drg.el.style.top=f1(drg.tp+dy)+"px"; return; }
     var g=gardenGeo(), gd=Q.gd, v=Math.max(1,Math.min(gd.cols,Math.round((drg.l+dx-g.gx)/g.cp))); drg.v=v; drg.el.style.left=f1(g.gx+v*g.cp)+"px";
     var r=$("grect"); if(r) r.setAttribute("width",f1(v*g.cp)); var gl=$("glen"); if(gl) gl.innerHTML=fh(F(v,gd.s)); });
   function dragEnd(){ if(!drg) return; var d=drg; drg=null;
     if(d.t==="hd"){ if(d.moved&&!busyQ()) setv(Q.gd,d.v); return; }
+    if(d.t==="parcel"){ if(!d.moved) return; var sg=sortGeo(), px=parseFloat(d.el.style.left), py=parseFloat(d.el.style.top)+sg.ph/2, best=-1;
+      Q.sr.cats.forEach(function(c,k){ if(Math.abs(px-sg.X(k))<sg.bw/2+10&&py>sg.by-50) best=k; }); if(best>=0&&!busyQ()) return sortPut(best); draw(); return; }
     if(!d.moved) return; var g=pourGeo(), cy=parseFloat(d.el.style.top)+g.bh/2;
     if(Math.abs(cy-(g.by+g.bh/2))<g.bh+30) pourAdd(); else draw(); }
   $("scene").addEventListener("pointerup",dragEnd); document.addEventListener("pointerup",dragEnd);
   $("scene").addEventListener("pointercancel",function(){ if(drg){ drg=null; draw(); } });
   document.addEventListener("keydown",function(e){ if(!Q||$("over")||K.busy) return;
     if(Q.pick&&/^[1-3]$/.test(e.key)) return Q.pick(+e.key-1);
+    if(Q.k==="sort"&&/^[1-4]$/.test(e.key)){ e.preventDefault(); return sortPut(+e.key-1); }
     if(Q.sp&&Q.k==="garden"){ var m={ArrowUp:1,ArrowRight:1,"+":1,ArrowDown:-1,ArrowLeft:-1,"-":-1,Enter:"go"}[e.key]; if(m!=null){ e.preventDefault(); Q.sp(String(m)); } return; }
     if(Q.sp&&(Q.k==="pie"||Q.k==="cube")&&e.key==="Enter"){ e.preventDefault(); Q.sp("go"); } });
 
