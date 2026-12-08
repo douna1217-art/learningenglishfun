@@ -69,6 +69,7 @@
 .pg.whee{animation:whee 1.3s ease-in forwards;animation-delay:calc(var(--k) * .12s)}@keyframes whee{60%{transform:translate(-50%,-30px) rotate(-20deg)}100%{transform:translate(calc(-50% - 420px),60px) rotate(-30deg)}}
 .pg.pile{animation:pile .8s ease-in forwards}@keyframes pile{100%{transform:translate(-50%,40px) rotate(170deg)}}
 .mon{position:absolute;z-index:5;transform:translate(-50%,0);font-size:1.9rem;line-height:1;pointer-events:none}
+.mstem{position:absolute;z-index:4;width:2px;background:#9fb8c8;transform:translate(-50%,0);pointer-events:none}
 .mon.caught{animation:cage .4s ease-out}@keyframes cage{40%{transform:translate(-50%,0) scale(1.4)}}
 .mon.bye,.mon.run{animation:run 1.2s ease-in forwards}@keyframes run{30%{transform:translate(-50%,-14px)}100%{transform:translate(-50%,-14px) translateX(160px) rotate(25deg)}}
 .chest{position:absolute;z-index:6;transform:translate(-50%,-50%);font-size:2rem;line-height:1;pointer-events:none}
@@ -263,7 +264,7 @@
       var pr=s.stage?[nm(s.T0)+" "+(s.d>0?"+ ":"− ")+nm(Math.abs(s.d))+" = "+nm(want)+"℃. 😌",nm(s.T0)+" "+(s.d>0?"+ ":"− ")+nm(Math.abs(s.d))+" = "+nm(want)+"℃。😌"]:["😌 "+nm(want)+"℃. Just right!","😌 "+nm(want)+"℃，正好！"];
       return step(springNext,pr,1900); }
     s.mood=v>want?"hot":"cold"; K.tone(v>want?[700,900,500]:[300,200,150],.1,"triangle");
-    var where=want<0?[nm(-want)+" degrees below 0",nm(-want)+" 度（零下）"]:[nm(want)+" degrees above 0","零上 "+nm(want)+" 度"];
+    var where=want<0?[nm(-want)+" degrees below 0","零下 "+nm(-want)+" 度"]:[nm(want)+" degrees above 0","零上 "+nm(want)+" 度"];
     var why=s.stage?["You set "+nm(v)+"℃. "+nm(s.T0)+" "+(s.d>0?"+ ":"− ")+nm(Math.abs(s.d))+" = "+nm(want)+"℃: "+(s.d>0?"warmer means up":"colder means down")+" the thermometer.","你调到了 "+nm(v)+"℃。"+nm(s.T0)+" "+(s.d>0?"+ ":"− ")+nm(Math.abs(s.d))+" = "+nm(want)+"℃："+(s.d>0?"变暖就往上":"变冷就往下")+"。"]
       :["You set "+nm(v)+"℃. "+nm(want)+"℃ is "+where[0]+(want<0?": count down from 0.":": count up from 0."),"你调到了 "+nm(v)+"℃。"+nm(want)+"℃ 是"+where[1]+(want<0?"，从 0 往下数。":"，从 0 往上数。")];
     fail([(v>want?"Owww, too hot! ":"Brrr, too cold! ")+why[0],(v>want?"哇，太烫了！":"好冷，冻住了！")+why[1]]);
@@ -375,8 +376,10 @@
       h+=rect(cx-4,g.y-64,8,52,"#8a5a22",null,0,3); }
     h+='</g></svg>';
     h+='<div class="paper" style="left:'+f1(bx.x+bx.w/2)+'px;top:'+f1(bx.y+2)+'px">🧊 '+fe.txt+'</div>';
-    fe.ms.forEach(function(v,j){ var x=g.X(Math.round((v+fe.N)/fe.step)), ok=fenceOk(fe,v), st=fe.res==="win"?(ok?" caught":" bye"):fe.res==="run"?" run":"";
-      h+='<div class="mon'+st+'" style="left:'+f1(x)+'px;top:'+f1(g.y-60-(j%2)*30)+'px">'+(fe.res==="win"&&ok?"🔒":"👾")+'</div>'; });
+    var srt=fe.ms.slice().sort(function(p,q){ return p-q; });
+    fe.ms.forEach(function(v){ var x=g.X(Math.round((v+fe.N)/fe.step)), ok=fenceOk(fe,v), st=fe.res==="win"?(ok?" caught":" bye"):fe.res==="run"?" run":"", row=srt.indexOf(v)%2;
+      h+='<div class="mstem" style="left:'+f1(x)+'px;top:'+f1(g.y-30-row*30)+'px;height:'+f1(26+row*30)+'px"></div>';
+      h+='<div class="mon'+st+'" style="left:'+f1(x)+'px;top:'+f1(g.y-60-row*30)+'px">'+(fe.res==="win"&&ok?"🔒":"👾")+'</div>'; });
     if(fe.stage===0){ h+='<div class="hd" id="fhd" style="left:'+f1(g.X(fe.cur))+'px;top:'+f1(g.y+58)+'px">📍</div><div class="pinl" style="left:'+f1(g.X(fe.cur))+'px;top:'+f1(g.y+8)+'px"></div>';
       h+=tks(0,fe.max,function(i){ return [g.X(i),g.y]; },Math.max(10,(g.x1-g.x0)/fe.max),40);
       Q.sl={P:function(i){ return [g.X(i),g.y+58]; },tap:true,prev:function(i){ var p=document.querySelector("#scene .pinl"); if(p) p.style.left=f1(g.X(i))+"px"; }};
@@ -454,7 +457,7 @@
     task(["🌋 One volcano erupts every "+p+" seconds, the other every "+q+" seconds. They both just erupted. Pull the timeline: when do they erupt together again?","🌋 一座火山每 "+p+" 秒喷一次，另一座每 "+q+" 秒喷一次，刚刚一起喷过。拉动时间轴：下一次一起喷是第几秒？"]);
     stepper(Q.kb,"🌋 "+T("Together!","一起喷！"),kebabGo); }
   function kebabScene(){ var kb=Q.kb, bx=area(), wide=bx.w>560, h='<svg class="sv" width="'+W+'" height="'+H+'"><g class="main">', i;
-    if(kb.mode==="g"){ var k=kb.cur, top=bx.y+70, sh=Math.min(bx.h-150,wide?230:200), sw=Math.min(wide?54:30,(bx.w-40)/k), x0=bx.x+bx.w/2-(k-1)*sw/2, ly=top+sh+30;
+    if(kb.mode==="g"){ var k=kb.cur, top=bx.y+(wide?84:72), sh=Math.min(bx.h-(wide?164:152),wide?230:200), sw=Math.min(wide?54:30,(bx.w-40)/k), x0=bx.x+bx.w/2-(k-1)*sw/2, ly=top+sh+30;
       h+=rect(bx.x+10,ly,bx.w-20,30,"#e0571f",null,0,10)+rect(bx.x+10,ly,bx.w-20,8,"#ffb347",null,0,4);
       for(i=0;i<k;i++) h+=seg([x0+i*sw,top],[x0+i*sw,top+sh],"#a0703a",wide?5:4);
       h+='</g></svg>';
