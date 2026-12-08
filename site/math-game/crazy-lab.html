@@ -54,7 +54,7 @@
 .jarb:before{content:"";position:absolute;left:12%;right:12%;top:-15px;height:12px;background:#c9a227;border:2px solid #8a6d10;border-radius:5px}
 .jarb .pk{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:28px;padding:0 6px;border-radius:14px;background:#2e8b57;color:#fff;font:700 1.15rem Georgia,"Times New Roman",serif;box-shadow:0 0 0 2px #ffd23f}
 .jarb .grp{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px;max-width:100%}
-.jarb .grp.st{flex-direction:column;flex-wrap:nowrap}
+.jarb .grp.box .ff{width:24px;height:24px}.jarb .grp.st{flex-direction:column;flex-wrap:nowrap}.jarb .grp.st .ff{width:16px;height:16px}
 .jarb .grp.box{background:#24485e;border:2px solid #6fa9bd;border-radius:10px;padding:3px 4px}
 .jarb .share{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px;border:3px solid #c2541b;border-radius:12px;padding:3px 5px;background:#2a3d4c}
 .jarb .share b{width:100%;text-align:center;font:700 .85rem Fredoka,sans-serif;color:#ffb37a}
@@ -272,8 +272,8 @@
     var st=ops.length===1?["🫙 The jar has "+VX+" fireflies. Then "+ph[0][0]+". Drag the right card onto the jar!","🫙 罐子里有 "+VX+" 只萤火虫，然后"+ph[0][1]+"。把对的卡片拖进罐子！"]
       :["🫙 The jar has "+VX+" fireflies. First "+ph[0][0]+", then "+ph[1][0]+". Drag two cards onto the jar, in order!","🫙 罐子里有 "+VX+" 只萤火虫。先"+ph[0][1]+"，再"+ph[1][1]+"。按顺序把两张卡片拖进罐子！"];
     Q.jr={ops:ops,v:v,tags:K.shuffle(tags),done:[],stage:0,burp:false,glow:false,story:st}; Q.scene=jarScene; Q.anim=false; K.hideAll(); task(st); draw(); }
-  function jarGeo(){ var bx=area(), wide=bx.w>560, n=Q.jr.tags.length, tw=Math.min(wide?120:84,(bx.w-10)/n-8), f=jarFill(Q.jr.done), st=f.g>1&&f.gd, cols=f.g<=1?1:st?(f.g<=2?2:3):f.g<=4?2:3, jh=Math.max(wide?132:118,Math.ceil(f.g/cols)*(st?(wide?68:60):(wide?42:34))+(f.div?40:26));
-    return {wide:wide,ty:bx.y+28,tx:function(j){ return bx.x+bx.w/2+(j-(n-1)/2)*(tw+12); },cx:bx.x+bx.w/2,jy:bx.y+(wide?84:76),jh:jh,cols:cols,jw:Math.min(wide?300:190,bx.w-110)}; }
+  function jarGeo(){ var bx=area(), wide=bx.w>560, n=Q.jr.tags.length, tw=Math.min(wide?120:84,(bx.w-10)/n-8), f=jarFill(Q.jr.done), st=f.g>1&&f.gd, cols=f.g<=1?1:st?(f.g<=2?2:3):f.g<=4?2:3, jh=Math.max(wide?132:118,Math.ceil(f.g/cols)*(st&&!wide?60:wide?44:34)+(f.div?40:26));
+    return {wide:wide,ty:bx.y+28,tx:function(j){ return bx.x+bx.w/2+(j-(n-1)/2)*(tw+12); },cx:bx.x+bx.w/2,jy:bx.y+(wide?84:76),jh:jh,cols:cols,jw:wide?Math.min(st?520:300,bx.w-110):Math.min(190,bx.w-110),st:st&&!wide}; }
   // what is in the jar after the cards so far: groups of (x + dots), loose dots, fireflies that flew out, and a share
   function jarFill(ops){ var f={g:1,gd:0,loose:0,out:0,div:0,last:""};
     ops.forEach(function(o,k){ var n=o[1], nw=k===ops.length-1;
@@ -284,9 +284,9 @@
     return f; }
   var FFSV='<svg viewBox="0 0 24 24"><path class="wg" d="M12 9 C5 3 1 8 4 11 C6 13 10 12 12 10Z M12 9 C19 3 23 8 20 11 C18 13 14 12 12 10Z" fill="#dcefff" stroke="#7fa6cc" stroke-width="1"/><ellipse class="tl" cx="12" cy="17" rx="3.6" ry="5" fill="#ffe14d" stroke="#e0a800" stroke-width="1"/><ellipse cx="12" cy="10.5" rx="2.8" ry="3.4" fill="#5a3b1f"/><circle cx="12" cy="6" r="2.3" fill="#2b2118"/><circle cx="12" cy="6.4" r=".9" fill="#e8483b"/><path d="M11 4 L8.5 1 M13 4 L15.5 1" stroke="#2b2118" stroke-width="1" fill="none"/></svg>';
   function ff1(cls,k){ return '<span class="ff'+cls+'" style="animation-delay:'+(cls?k*.06:0)+'s"><span class="fy" style="animation-delay:-'+((k*0.37)%1.6).toFixed(2)+'s">'+FFSV+'</span></span>'; }
-  function ffs(n,nw){ var o=''; if(n>5) return '<span class="ffb'+(nw?" nw":"")+'">'+ff1("",n)+n+'</span>'; for(var i=0;i<n;i++) o+=ff1(nw?" nw":"",i); return o; }
+  function ffs(n,nw,lim){ var o=''; if(n>(lim||5)) return '<span class="ffb'+(nw?" nw":"")+'">'+ff1("",n)+n+'</span>'; for(var i=0;i<n;i++) o+=ff1(nw?" nw":"",i); return o; }
   function jarIn(jr,g){ var f=jarFill(jr.done), fr=jr.fresh, body='', grp='', cols=g.cols, gw=Math.floor((g.jw-24-(f.div?16:0)-(cols-1)*4)/cols)-2;
-    for(var i=0;i<f.g;i++) grp+='<div style="width:'+f1(f.g>1&&f.gd?gw:f.g>1?Math.min(gw,46):g.jw-30)+'px" class="grp'+(f.gd?" box":"")+(f.g>1&&f.gd?" st":"")+(fr&&f.last==="×"&&i?" nw":"")+'"><span class="pk"><i>x</i></span>'+ffs(f.gd,fr&&f.last==="gd")+'</div>';
+    for(var i=0;i<f.g;i++) grp+='<div style="width:'+f1(f.g>1&&f.gd?gw:f.g>1?Math.min(gw,46):g.jw-30)+'px" class="grp'+(f.gd?" box":"")+(g.st?" st":"")+(fr&&f.last==="×"&&i?" nw":"")+'"><span class="pk"><i>x</i></span>'+ffs(f.gd,fr&&f.last==="gd",g.st?1:g.wide&&f.g>1?3:5)+'</div>';
     body=f.div?'<div class="share'+(fr&&f.last==="÷"?" nw":"")+'"><b>÷ '+f.div+'</b>'+grp+'</div>':grp;
     body+=ffs(f.loose,fr&&f.last==="loose");
     var h='<div class="jarb'+(jr.burp?" burp":"")+'" style="left:'+f1(g.cx)+'px;top:'+f1(g.jy)+'px;width:'+f1(g.jw)+'px;height:'+f1(g.jh)+'px">'+body+'</div>';
@@ -297,11 +297,12 @@
     jr.tags.forEach(function(tg,j){ h+='<div class="tagc'+(tg.used?" used":"")+'" data-i="'+j+'" style="left:'+f1(g.tx(j))+'px;top:'+f1(g.ty)+'px">'+tg.s+'</div>'; });
     h+=jarIn(jr,g);
     var lab=exS(jr.done,VX); for(var k=jr.done.length;k<jr.ops.length;k++) lab+=' <b style="color:#b98a00">▢</b>';
-    h+='<div class="lab" style="left:'+f1(g.cx)+'px;top:'+f1(g.jy+g.jh+10)+'px">'+lab+'</div>';
-    if(jr.stage>=1) h+='<div class="knob" style="left:'+f1(g.cx)+'px;top:'+f1(g.jy+g.jh+62)+'px">🎛️ '+VX+' = '+jr.v+'</div>';
+    var side=!g.wide&&jr.stage>=1, ky=side?g.jy+g.jh+12:g.jy+g.jh+62;
+    h+='<div class="lab" style="left:'+f1(side?g.cx-70:g.cx)+'px;top:'+f1(g.jy+g.jh+10)+'px">'+lab+'</div>';
+    if(jr.stage>=1) h+='<div class="knob" style="left:'+f1(side?g.cx+80:g.cx)+'px;top:'+f1(ky)+'px">🎛️ '+VX+' = '+jr.v+'</div>';
     if(jr.glow){ var val=evOps(jr.ops,jr.v), n=Math.min(12,val);
       for(var i=0;i<n;i++){ var an=i*2.4, r=30+(i%4)*12; h+='<div class="glow" style="left:'+f1(g.cx-12)+'px;top:'+f1(g.jy+g.jh/2-12)+'px;--dx:'+f1(Math.cos(an)*r*1.6)+'px;--dy:'+f1(Math.sin(an)*r)+'px">'+ff1("",i)+'</div>'; }
-      h+=tag(g.cx,g.jy+g.jh+104,"= "+val,"ok big"); }
+      h+=tag(g.cx,g.jy+g.jh+(side?62:104),"= "+val,"ok big"); }
     if(!Q.anim&&jr.stage===0){ var want=jr.ops[jr.done.length], wi=-1, ti=-1;
       jr.tags.forEach(function(tg,j){ if(tg.used) return; if(tg.o[0]===want[0]&&tg.o[1]===want[1]) wi=j; else if(ti<0) ti=j; });
       Q.act={t:"put",todo:[{i:wi,x:g.tx(wi),y:g.ty}],trap:ti>=0?{i:ti,x:g.tx(ti),y:g.ty}:null,sx:g.cx,sy:g.jy+g.jh/2}; }

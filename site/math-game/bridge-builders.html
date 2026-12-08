@@ -67,7 +67,7 @@
 .startlab{position:absolute;z-index:4;transform:translateX(-50%);font:700 .9rem Fredoka,sans-serif;background:#fff;border-radius:8px;padding:0 6px;color:#2b2a3f;white-space:nowrap}
 .mark{position:absolute;z-index:4;width:2px;margin-left:-1px;background:rgba(43,42,63,.45)}
 .btns .pd{font-family:Fredoka,sans-serif;font-size:1.4rem;padding:7px 0}
-.btns .op{font-size:1.05rem;padding:10px 4px;line-height:1.2}.btns .op .e{display:block;font-size:1.7rem}
+.btns .op{font-size:1.05rem;padding:10px 4px;line-height:1.2}.btns .gob{background:#f5b301;color:#3b2a00;font-size:1.5rem;font-weight:800;box-shadow:0 5px 0 #b37f00;animation:gobob 1s ease-in-out infinite}@keyframes gobob{50%{transform:scale(1.05)}}.btns .op .e{display:block;font-size:1.7rem}
 .av{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;min-width:1.9em;height:1.55em;padding:0 .2em;margin:2px .15em;border-radius:12px;background:#fff;border:3px solid #f5b301;box-shadow:0 3px 0 rgba(0,0,0,.12);color:#a06a00;font:700 1.45em/1 Fredoka,sans-serif}.av:empty{animation:avb 1.4s ease-in-out infinite}@keyframes avb{50%{border-color:#ffe08a;background:#fffbe8}}
 .av.no{background:#ffd6d0;color:#b0352c;border-color:#e8504a;animation:kshake .4s}
 .hand{position:absolute;font-size:2rem;z-index:9;pointer-events:none;animation:slide 1.6s ease-in-out infinite}@keyframes slide{50%{transform:translateX(var(--dx,0))}}
@@ -167,6 +167,7 @@
   function padBad(){ var e=$("av"); if(e){ e.classList.remove("no"); void e.offsetWidth; e.classList.add("no"); } Q.val=""; K.later(function(){ var e2=$("av"); if(e2&&Q.val===""){ e2.textContent=""; e2.className="av"; } },500); }
   function padOk(v){ var e=$("av"); if(e){ e.textContent=v; e.style.background="#bff0cf"; e.style.color="#1f7a3f"; e.style.borderColor="#2f9e5b"; } }
   $("btns").addEventListener("click",function(e){ var b=e.target.closest?e.target.closest("button"):null; if(!b||!Q) return;
+    if(b.hasAttribute("data-go")) return Q.goRace&&Q.goRace();
     if(b.hasAttribute("data-d")) return key(b.getAttribute("data-d"));
     if(b.hasAttribute("data-o")&&Q.choose&&!busyQ()) return Q.choose(+b.getAttribute("data-o"),b);
   });
@@ -339,8 +340,12 @@
     if(L>=3) qs.push({t:"len",c:one,ans:one==="red"?a:b});
     if(Q.gold) qs.push({t:"len",c:one==="red"?"blue":"red",ans:one==="red"?b:a});
     r.qs=qs; Q.r=r; Q.n=qs.length; Q.qi=0; Q.glow=null; Q.drag=false; Q.rx=null; Q.typing=null; Q.anim=true; K.hideAll(); draw();
-    task(['🏁 Ready, set ... go!','🏁 预备 …… 跑！']); tell(["Who will run farther?","谁会跑得更远？"]);
-    K.later(function(){ if(Q.over||Q.r!==r) return; r.phase="run"; K.tone([523,659,784],.06); runNow(); },1100);
+    task(['🏁 Who will run farther? Press the button to start the race!','🏁 谁会跑得更远？按下按钮，比赛开始！']); tell(["On your marks!","各就各位！"]);
+    K.btns('<button type="button" class="op gob" data-go="1"><span class="e">🏁</span>'+T('Ready, set, GO!','预备，跑！')+'</button>',1);
+    Q.goRace=function(){ if(Q.over||Q.r!==r||r.phase!=="ready") return; r.phase="count"; Q.goRace=null; K.hideAll();
+      var says=[["Ready ...","预备 ……"],["Set ...","准备 ……"],["GO!","跑！"]];
+      says.forEach(function(w,i){ K.later(function(){ if(Q.over||Q.r!==r) return; tell(w); K.tone([i<2?440:880],.12); },i*450); });
+      K.later(function(){ if(Q.over||Q.r!==r) return; r.phase="run"; runNow(); },1000); };
   }
   // they run at the same speed, so the one that runs farther stops later
   function runNow(){ var r=Q.r, g=raceGeo(), p=PX(r.u);
@@ -407,6 +412,7 @@
 
   // ---------- keys ----------
   document.addEventListener("keydown",function(e){ if(!Q||$("over")||K.busy) return;
+    if(Q.goRace&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); return Q.goRace(); }
     if(Q.typing){ if(/^[0-9]$/.test(e.key)) key(e.key); if(e.key==="Backspace"){ key("x"); e.preventDefault(); } if(e.key==="Enter"){ key("ok"); e.preventDefault(); } }
     else if(Q.choose&&/^[1-3]$/.test(e.key)){ var b=document.querySelector('#btns [data-o="'+(+e.key-1)+'"]'); if(b&&!b.disabled&&!busyQ()) Q.choose(+e.key-1,b); }
     if(Q.drag&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){ var r=$("ruler"); if(r&&!busyQ()){ var step=PX(Q.snapU||"in")/(Q.snapU==="cm"?1:2); Q.rx+=e.key==="ArrowLeft"?-step:step; if(Math.abs(Q.rx-(Q.edge-RP))<step*.6) Q.rx=Q.edge-RP; r.style.left=Q.rx+"px"; if(Q.tut) tutGuide(); } e.preventDefault(); }
