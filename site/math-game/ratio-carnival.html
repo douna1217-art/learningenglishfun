@@ -260,9 +260,11 @@
     h+='<div class="cust" style="left:'+f1(bx.x+bx.w*(wide?.74:.8))+'px;top:'+f1(jy+jh*.25)+'px">'+(lm.face||"🧒")+'</div>';
     if(lm.res) h+=tag(bx.x+bx.w*(wide?.74:.8),jy+jh*.25+(wide?86:66),lm.res,lm.face==="😋"?"ok big":"no big");
     return h; }
-  function lemonServe(){ var lm=Q.lm, v=lm.cur, ra=lm.ra, rb=lm.rb, k=lm.fv/(lm.fixL?ra:rb), right=v===lm.want;
+  function lemonServe(){ var lm=Q.lm, v=lm.cur, ra=lm.ra, rb=lm.rb, k=lm.fv/(lm.fixL?ra:rb), right=v===lm.want, pre=["",""];
+    if(k%1){ var g=gcd(ra,rb); pre=[ra+" : "+rb+" = "+(ra/g)+" : "+(rb/g)+" (÷ "+g+"). ",ra+" : "+rb+" = "+(ra/g)+" : "+(rb/g)+"（÷ "+g+"）。"]; ra/=g; rb/=g; k=lm.fv/(lm.fixL?ra:rb); }
     var why=lm.fixL?[lm.fv+" lemons is "+ra+" × "+nf(k)+", so the water is "+rb+" × "+nf(k)+" = "+lm.want+" cups.",lm.fv+" 个柠檬是 "+ra+" × "+nf(k)+"，所以水是 "+rb+" × "+nf(k)+" = "+lm.want+" 杯。"]
       :[lm.fv+" cups of water is "+rb+" × "+nf(k)+", so the lemons are "+ra+" × "+nf(k)+" = "+lm.want+".",lm.fv+" 杯水是 "+rb+" × "+nf(k)+"，所以柠檬是 "+ra+" × "+nf(k)+" = "+lm.want+" 个。"];
+    why=[pre[0]+why[0],pre[1]+why[1]];
     if(right){ lm.face="😋"; lm.res=T("Just right!","刚刚好！"); return step(lemonNext,why,2400); }
     var sour=lm.fixL?v<lm.want:v>lm.want; lm.face=sour?"😝":"😐"; lm.res=sour?T("Too sour!","太酸了！"):T("Too watery!","太淡了！");
     fail([lm.res+" "+why[0],lm.res+why[1]]); }
@@ -337,7 +339,7 @@
     Q.tr={a:a,b:b,n:n,j:j,mode:mode,at:0,done:false,ans:false}; Q.scene=trainScene; Q.anim=false; K.hideAll(); draw();
     task(mode==="A"?["🚂 The train goes "+b+" stops every "+a+" minutes. Drive it to where it is after "+(a*j)+" minutes!","🚂 小火车每 "+a+" 分钟走 "+b+" 站。把它开到 "+(a*j)+" 分钟时的位置！"]
       :["🚂 The train goes "+b+" stops every "+a+" minutes. Drive it to stop "+(b*j)+"!","🚂 小火车每 "+a+" 分钟走 "+b+" 站。把它开到第 "+(b*j)+" 站！"]); }
-  function trainGeo(){ var bx=area(), wide=bx.w>560, x0=bx.x+(wide?110:64), x1=bx.x+bx.w-(wide?40:22), ty=bx.y+bx.h*.28, gy=ty+Math.min(120,bx.h*.4); return {x0:x0,x1:x1,ty:ty,gy:gy,dx:(x1-x0)/Q.tr.n}; }
+  function trainGeo(){ var bx=area(), wide=bx.w>560, x0=bx.x+(wide?136:(zh()?84:100)), x1=bx.x+bx.w-(wide?40:22), ty=bx.y+bx.h*.28, gy=ty+Math.min(120,bx.h*.4); return {x0:x0,x1:x1,ty:ty,gy:gy,dx:(x1-x0)/Q.tr.n}; }
   function trainScene(){ var tr=Q.tr, g=trainGeo(), h='<svg class="sv" width="'+W+'" height="'+H+'"><g class="main">';
     h+='<line x1="'+f1(g.x0)+'" y1="'+f1(g.ty)+'" x2="'+f1(g.x1)+'" y2="'+f1(g.ty)+'" stroke="'+DK+'" stroke-width="3"/><line x1="'+f1(g.x0)+'" y1="'+f1(g.gy)+'" x2="'+f1(g.x1)+'" y2="'+f1(g.gy)+'" stroke="#8a5a1e" stroke-width="6"/>';
     for(var i=0;i<=tr.n;i++){ var x=g.x0+i*g.dx; h+='<line x1="'+f1(x)+'" y1="'+f1(g.ty-8)+'" x2="'+f1(x)+'" y2="'+f1(g.ty+8)+'" stroke="'+DK+'" stroke-width="3"/>'+txtS(x,g.ty-20,String(tr.a*i));
@@ -345,7 +347,7 @@
       var lab=i===0?"0":i===1?String(tr.b):(tr.ans&&i===tr.j?String(tr.b*i):"");
       if(lab) h+=txtS(x,g.gy+26,lab,{c:i===tr.j&&tr.ans?"#1f7a3f":DK}); }
     h+='</g></svg>';
-    h+='<div class="ln" style="left:'+f1(g.x0-14)+'px;top:'+f1(g.ty-11)+'px">⏱️ '+T("min","分钟")+'</div><div class="ln" style="left:'+f1(g.x0-14)+'px;top:'+f1(g.gy-11)+'px">🚉 '+T("stops","站")+'</div>';
+    h+='<div class="ln" style="left:'+f1(g.x0-28)+'px;top:'+f1(g.ty-11)+'px">⏱️ '+T("min","分钟")+'</div><div class="ln" style="left:'+f1(g.x0-28)+'px;top:'+f1(g.gy-11)+'px">🚉 '+T("stops","站")+'</div>';
     for(var k=1;k<=tr.n;k++) h+='<div class="tk" data-t="'+k+'" style="left:'+f1(g.x0+k*g.dx)+'px;top:'+f1(g.gy)+'px"></div>';
     var tx=g.x0+tr.at*g.dx; h+='<div class="pc train'+(tr.done?" done":"")+'" style="left:'+f1(tx-22)+'px;top:'+f1(g.gy-44)+'px">🚂</div>';
     if(!tr.done){ Q.act={t:"drag",fx:tx,fy:g.gy-24,tx:g.x0+tr.j*g.dx,ty:g.gy-24,bx:g.x0+(tr.j>1?tr.j-1:tr.j+1)*g.dx}; }
