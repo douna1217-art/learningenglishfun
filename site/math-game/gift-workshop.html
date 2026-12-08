@@ -28,7 +28,7 @@
 .btns .bb{font-family:Fredoka,sans-serif;font-size:1.15rem;padding:9px 0}
 .btns .bb.go{background:#f5b301;color:#3b2a00;box-shadow:0 4px 0 #b88a00}
 .btns .card{font-family:Fredoka,sans-serif;font-size:1.35rem;padding:10px 2px;background:#ece2ff;color:#3b2450}
-.btns .bb:disabled{opacity:.45;cursor:default}
+.btns .bb:disabled{opacity:1;cursor:default;background:#e4e0ea!important;color:#9a93a6!important;box-shadow:none}.btns .bb:disabled b{color:#9a93a6!important}
 .btns .ar{font-size:1.5rem;padding:7px 0}
 .endbadge{width:170px;height:130px;margin:4px auto 0}.endbadge svg{width:100%;height:100%}
 .wrap .stage{height:max(400px,calc(100vh - 390px))}
@@ -38,8 +38,8 @@
 .ev{position:absolute;z-index:3;transform:translate(-50%,0);font:700 1.05rem Fredoka,sans-serif;color:#3b2450;background:#fff;border-radius:14px;padding:3px 12px;box-shadow:0 2px 0 rgba(0,0,0,.1);white-space:nowrap}
 /* shapes, labels and pieces */
 .sv text{font:700 17px Fredoka,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
-.sv text.big{font-size:24px}.sv text.let{font-size:22px}
-.wrap.fitted .sv text{font-size:19px}.wrap.fitted .sv text.big{font-size:27px}.wrap.fitted .sv text.let{font-size:25px}
+.sv text.big{font-size:24px}.sv text.let{font-size:19px;stroke:none}
+.wrap.fitted .sv text{font-size:19px}.wrap.fitted .sv text.big{font-size:27px}.wrap.fitted .sv text.let{font-size:20px}
 .sv .hit{pointer-events:stroke;cursor:pointer}
 .pc{position:absolute;z-index:8;cursor:grab;touch-action:none}
 .pc svg{display:block;overflow:visible;pointer-events:none}
@@ -56,7 +56,7 @@
 .dl{position:absolute;z-index:7;transform:translate(-50%,-50%);font:700 1rem Fredoka,sans-serif;color:#4a2a5a;background:#fff;border-radius:8px;padding:0 6px;box-shadow:0 1px 0 rgba(0,0,0,.12);white-space:nowrap;pointer-events:none}
 .btns .card b{font-size:1.6rem}
 .netl{position:absolute;z-index:6;transform:translate(-50%,-50%);font:700 1.5rem Fredoka,sans-serif;color:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(0,0,0,.15)}
-@media (max-width:600px){.sv text{font-size:15px}.sv text.big{font-size:20px}.sv text.let{font-size:19px}.face{font-size:1rem}.dl{font-size:.9rem;padding:0 4px}.legend{font-size:.92rem;padding:2px 8px}.cb{width:30px;height:30px;font-size:1rem}.netl{width:30px;height:30px;font-size:1.2rem}}
+@media (max-width:600px){.sv text{font-size:15px}.sv text.big{font-size:20px}.sv text.let{font-size:15px}.face{font-size:1rem}.dl{font-size:.9rem;padding:0 4px}.legend{font-size:.92rem;padding:2px 8px}.cb{width:30px;height:30px;font-size:1rem}.netl{width:30px;height:30px;font-size:1.2rem}}
 </style>
 </head><body>
 <script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261231a"></script><script src="g1kit.js?v=20261203c"></script>
@@ -235,7 +235,7 @@
   function triParts(L,turn){ var b, h, p, obt, t=0, q, r, xs, rs, x;
     do{ b=rint(4,L<=1?7:9); h=rint(3,L<=1?5:7); obt=L>=3&&K.rnd(2)===0; p=obt?b+rint(1,3):rint(1,b-1); }while(!fresh("t"+b+"/"+h+"/"+p)&&t++<40);
     function top(x){ return x<=p?h*x/p:h*(b-x)/(b-p); }
-    xs=[]; for(x=.5;x<=b-.5;x+=.5) if(Math.abs(x-p)>=1.5) xs.push(x); q=xs.length?pick(xs):(p>b/2?.5:b-.5);
+    xs=[]; for(x=1;x<=b-1;x+=.5) if(Math.abs(x-p)>=1.5&&(!obt||x>=Math.min(2,b-1.5))) xs.push(x); q=xs.length?pick(xs):(p>b/2?.5:b-.5);
     rs=[]; for(x=.5;x<=b-.5;x+=.5) if(Math.abs(x-p)>=1.2&&Math.abs(x-q)>=1&&top(x)>=h*.35) rs.push(x); r=rs.length?pick(rs):(q<b/2?b-.6:.6);
     var o={b:b,h:h,p:p,q:q,r:r,rt:top(r),obt:obt,mir:K.rnd(2)===1,ang:turn?pick([-30,-20,20,30,90,-90]):0};
     return o; }
@@ -264,11 +264,16 @@
     var cen=[(g.A[0]+g.B[0]+g.C[0])/3,(g.A[1]+g.B[1]+g.C[1])/3];
     h+=edgeL(f,g.A,g.B,cen,T("base","底"),14);
     var segs={alt:[g.foot,g.C],slant:[g.q,g.C],vert:[g.r0,g.r1]};
-    Object.keys(segs).forEach(function(k){ var l=ht.lt[k], s=segs[k], col=LCOL[l], w=ht.done&&k!=="alt"?3:5;
-      h+=lineS(f,s[0],s[1],col,w);
-      var t=k==="vert"?.55:.45, px=f.X(s[0][0]+(s[1][0]-s[0][0])*t), py=f.Y(s[0][1]+(s[1][1]-s[0][1])*t), dx=f.X(s[1][0])-f.X(s[0][0]), dy=f.Y(s[1][1])-f.Y(s[0][1]), L=Math.sqrt(dx*dx+dy*dy)||1, nx=-dy/L, ny=dx/L;
-      if(nx<0||(Math.abs(nx)<.2&&ny>0)){ nx=-nx; ny=-ny; }
-      h+=txtS(px+nx*16,py+ny*16,l,{cls:"let",c:col,a:nx>.5?"start":"middle"}); });
+    var bestFb=null, px={}, R=W<700?13:16, placed=[];
+    Object.keys(segs).forEach(function(k){ var s=segs[k], w=ht.done&&k!=="alt"?3:5; px[k]=[[f.X(s[0][0]),f.Y(s[0][1])],[f.X(s[1][0]),f.Y(s[1][1])]]; h+=lineS(f,s[0],s[1],LCOL[ht.lt[k]],w); });
+    // each letter sits in a circle right on its own line, as far as it can be from the other lines
+    Object.keys(segs).forEach(function(k){ var a=px[k][0], b=px[k][1], best=null, bd=-1, l=ht.lt[k];
+      [.5,.42,.58,.34,.66,.27,.73,.2,.8].forEach(function(t){ var c=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t], d=1e9;
+        Object.keys(px).forEach(function(j){ if(j!==k) d=Math.min(d,segD(c,px[j][0],px[j][1])); });
+        placed.forEach(function(q){ d=Math.min(d,Math.sqrt((c[0]-q[0])*(c[0]-q[0])+(c[1]-q[1])*(c[1]-q[1]))-R); });
+        if(d>=R+8&&!best) best=c; if(d>bd){ bd=d; bestFb=c; } });
+      if(!best) best=bestFb; placed.push(best);
+      h+='<circle cx="'+f1(best[0])+'" cy="'+f1(best[1])+'" r="'+R+'" fill="'+LCOL[l]+'" stroke="#fff" stroke-width="3"/>'+txtS(best[0],best[1]+1,l,{cls:"let",c:"#fff"}); });
     if(ht.done) h+=rightS(f,g.foot,o.obt?[-g.d[0],-g.d[1]]:g.d,g.n,13);
     return svg(h); }
 
