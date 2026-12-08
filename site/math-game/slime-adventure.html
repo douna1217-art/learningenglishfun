@@ -154,6 +154,8 @@
 .rn.wag{animation:wag .45s infinite alternate}@keyframes wag{from{transform:translate(-50%,0) rotate(-14deg)}to{transform:translate(-50%,0) rotate(14deg)}}
 .rn.fret{animation:fret .5s infinite}@keyframes fret{50%{transform:translate(-50%,0) rotate(80deg) translateX(6px)}}
 @media (max-width:600px){.sv text{font-size:14px}.sv text.sm{font-size:12px}.sv text.ani{font-size:20px}.btns .sp{font-size:1.05rem}.hd{width:38px;height:38px;line-height:38px}.opt{font-size:1.6rem}.slm .fc{font-size:1.2rem}.slm.big .fc{font-size:1.8rem}.obj{font-size:3.2rem}.pt{min-width:84px;padding:6px 10px}.pt span{font-size:2.1rem}.pt b{font-size:.9rem}.robot{font-size:2.4rem}.bface{font-size:1.2rem}.tag.dimt{font-size:.85rem}.photo b{font-size:.85rem}}
+.ghost{position:absolute;z-index:30;transform:translate(-50%,-50%);font-size:2rem;line-height:1;pointer-events:none}
+.quake #scene{animation:quake .4s linear}@keyframes quake{25%{transform:translate(-6px,2px)}50%{transform:translate(5px,-3px)}75%{transform:translate(-3px,3px)}}
 </style>
 </head><body>
 <script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20270101a"></script><script src="g1kit.js?v=20270101a"></script>
@@ -304,11 +306,11 @@
     task(["🟩 Make your slime! Tap a color, a face and a hat, then press Go!","🟩 做一只你的史莱姆！点颜色、表情和帽子，然后按“出发！”"]);
     K.btns('<button type="button" class="bb go" data-s="go">✅ '+T("Go!","出发！")+'</button>',1);
     Q.sp=function(){ if(busyQ()) return; S.slime={c:Q.cl.c,f:Q.cl.f,h:Q.cl.h}; K.save(); K.tone([392,523,659,784],.07); burst(); var a=Q.cl.after; Q.cl=null; K.hideAll(); a(); }; draw(); }
-  function makerScene(){ var c=Q.cl, bx=area(), wide=bx.w>560, h='', y0=bx.y+(wide?24:14), rowH=wide?74:58, cx=bx.x+bx.w/2, bs=wide?84:66;
+  function makerScene(){ var c=Q.cl, bx=area(), wide=bx.w>560, h='', y0=bx.y+(wide?30:24), cx=bx.x+bx.w/2, bs=Math.min(wide?84:66,bx.h*.24), rowH=Math.min(wide?74:58,(bx.h-(y0-bx.y)-bs-(wide?26:18)-6)/3);
     h+='<div class="slm big jig" style="left:'+f1(cx-bs/2)+'px;top:'+f1(y0)+'px;width:'+bs+'px;height:'+bs+'px;background-color:'+SLC[c.c][0]+';--dk:'+SLC[c.c][1]+';background-size:'+f1(bs/3)+'px '+f1(bs/3)+'px"><i class="fc">'+FACES[c.f]+'</i><i class="ht">'+HATS[c.h]+'</i></div>';
     [["c",SLC],["f",FACES],["h",HATS]].forEach(function(r,j){ var y=y0+bs+(wide?26:18)+j*rowH, sw=Math.min(wide?84:66,(bx.w-20)/4);
       r[1].forEach(function(v,i){ var x=cx+(i-1.5)*sw, on=c[r[0]]===i;
-        h+='<div class="opt'+(on?" on":"")+'" data-o2="'+r[0]+i+'" style="left:'+f1(x)+'px;top:'+f1(y)+'px;width:'+f1(sw-8)+'px;height:'+(rowH-10)+'px">'+(r[0]==="c"?'<i class="dot" style="background:'+v[0]+'"></i>':v)+'</div>'; }); });
+        h+='<div class="opt'+(on?" on":"")+'" data-o2="'+r[0]+i+'" style="left:'+f1(x)+'px;top:'+f1(y)+'px;width:'+f1(sw-8)+'px;height:'+f1(rowH-10)+'px">'+(r[0]==="c"?'<i class="dot" style="background:'+v[0]+'"></i>':v)+'</div>'; }); });
     if(!Q.anim) Q.act={t:"maker"};
     return h; }
   function makerPick(s){ var c=Q.cl; if(!c) return; c[s.charAt(0)]=+s.charAt(1); pop(); draw(); }
@@ -397,7 +399,7 @@
     if(xr.label) return xrAsk();
     K.btns('<button type="button" class="bb go" data-s="go">💡 '+T("Got it!","我知道了！")+'</button>',1);
     Q.sp=function(){ if(busyQ()||xr.st) return; xrAsk(); }; draw(); }
-  function xrGeo(){ var xr=Q.xr, bx=area(), wide=bx.w>560, cs=Math.min(wide?44:32,(bx.w-80)/xr.c,(bx.h-(wide?90:80))/xr.r), x0=bx.x+bx.w/2-xr.c*cs/2+14, y0=bx.y+(wide?56:50)+Math.max(0,(bx.h-(wide?90:80)-xr.r*cs)/2);
+  function xrGeo(){ var xr=Q.xr, bx=area(), wide=bx.w>560, cs=Math.min(wide?44:32,(bx.w-(xr.label?130:80))/xr.c,(bx.h-(wide?90:80))/xr.r), x0=bx.x+bx.w/2-xr.c*cs/2+(xr.label?36:14), y0=bx.y+(wide?56:50)+Math.max(0,(bx.h-(wide?90:80)-xr.r*cs)/2);
     return {cs:cs,x0:x0,y0:y0,P:function(i,j){ return [x0+(j+.5)*cs,y0+(i+.5)*cs]; }}; }
   function xrScene(){ var xr=Q.xr, g=xrGeo(), h='', i, j, s=myS(), pad=10;
     h+=slimeDiv(g.x0-pad,g.y0-pad,xr.c*g.cs+2*pad,xr.r*g.cs+2*pad,xr.label?0:g.cs,"belly"+(xr.roll?" roll":"")+(xr.st===2?" spit":""));
@@ -659,8 +661,8 @@
   document.addEventListener("keydown",function(e){ if(!Q||$("over")||K.busy) return;
     if(Q.pick&&/^[1-3]$/.test(e.key)) return Q.pick(+e.key-1);
     if(Q.su) return;
-    if(Q.k==="potion"&&Q.pt.st===0&&/^[12]$/.test(e.key)) return ptTap(+e.key-1);
-    if(Q.k==="boss"&&Q.bs.st===0&&(e.key===" "||e.key==="Enter")){ e.preventDefault(); return bsTap(); }
+    if(!Q.cl&&Q.k==="potion"&&Q.pt&&Q.pt.st===0&&/^[12]$/.test(e.key)) return ptTap(+e.key-1);
+    if(!Q.cl&&Q.k==="boss"&&Q.bs&&Q.bs.st===0&&(e.key===" "||e.key==="Enter")){ e.preventDefault(); return bsTap(); }
     if(!Q.sp) return;
     if(Q.k!=="pipe"||Q.cl){ if(e.key==="Enter"){ e.preventDefault(); Q.sp("go"); } return; }
     var s={ArrowUp:1,ArrowRight:1,"+":1,ArrowDown:-1,ArrowLeft:-1,"-":-1,Enter:"go"}[e.key]; if(s!=null){ e.preventDefault(); Q.sp(String(s)); } });

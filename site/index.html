@@ -1071,6 +1071,8 @@ var SHELF_GAMES={'Math|Grade 2':[
  'Math|Grade 3':[
  {id:'circus-parade',e:'🎪',file:'math-game/circus-parade.html',name:'Circus Parade',title:'Circus Parade',sub:'Make your clown and race the cheeky monkey: feed the penguin band, fire cannon bars, pack cookie boxes, plant flower arrays, bounce on trampolines and spin the balloon wall. 马戏团大游行：乘法入门和统计图',
   art:'<div style="font-size:64px;line-height:1">🎪</div><div style="font-size:30px;letter-spacing:4px">🤡🐧🍪🎈</div>',q:'3 × 5 = 5 × 3',bg:'linear-gradient(180deg,#fff0f4,#fde8c8)'},
+ {id:'slime-adventure',e:'🟩',file:'math-game/slime-adventure.html',name:'Slime Adventure',title:'Slime Adventure',sub:'Make your slime and race the robot vacuum: fill jelly molds, x-ray its tummy, reshape it to squeeze through doors, drink unit potions, squeeze through pipes and cut it in two. 史莱姆大冒险：面积、平方单位、行 × 列',
+  art:'<div style="font-size:64px;line-height:1">🟩</div><div style="font-size:30px;letter-spacing:4px">🍮🔦🚪🤖</div>',q:'4 × 6 = 24',bg:'linear-gradient(180deg,#eefaf1,#e3f4e6)'},
  {id:'times-tables',e:'🏝️',file:'math-game/index.html',name:'Times Tables Practice',title:'Times Tables Practice',sub:'Catch monsters with the times tables! 乘法练习',
   art:'<div style="font-size:64px;line-height:1">🏝️</div><div style="font-size:30px;letter-spacing:4px">🐸🦀🦈🦖</div>',q:'3 × 4 = ?',bg:'radial-gradient(circle at 20% 125%,#7cc47f 0 32%,transparent 33%),radial-gradient(circle at 85% 135%,#5fae6a 0 36%,transparent 37%),linear-gradient(180deg,#3f8fd8,#7cc0f0)'},
  {id:'division',e:'☕',file:'math-game/division.html',name:'Division Practice',title:'Division Practice',sub:'Share the treats and run your café! 除法练习',
@@ -1146,7 +1148,9 @@ var SHELF_GAMES={'Math|Grade 2':[
  {id:'ice-fire-island',e:'🌋',file:'math-game/ice-fire-island.html',name:'Ice and Fire Island',title:'Ice and Fire Island',sub:'Race the penguin across an island of ice and fire: set a hot spring below zero, mirror a dragon across 0, line penguins up for a slide, fence in snow monsters, dig for treasure on the grid and grill volcano kebabs. 冰火岛大冒险：负数、不等式和坐标',
   art:'<div style="font-size:64px;line-height:1">🌋</div><div style="font-size:30px;letter-spacing:4px">🧊🐧🗺️</div>',q:'−3 < 2',bg:'linear-gradient(180deg,#e6f4fb,#fbd2b8)'},
  {id:'animal-games',e:'🏟️',file:'math-game/animal-games.html',name:'Crazy Animal Games',title:'Crazy Animal Games',sub:'Race the raccoon at the animal games: sort the reporter\'s questions, launch frogs onto a dot plot, share ice cream fairly, balance the seesaw, line up giraffes for a photo and build a box-plot roller coaster. 疯狂动物运动会：统计问题、点图、平均数、中位数和箱线图',
-  art:'<div style="font-size:64px;line-height:1">🏟️</div><div style="font-size:30px;letter-spacing:4px">🐸🍦🦒🎢</div>',q:'mean = 5',bg:'linear-gradient(180deg,#e3f3ff,#e4f3d6)'}
+  art:'<div style="font-size:64px;line-height:1">🏟️</div><div style="font-size:30px;letter-spacing:4px">🐸🍦🦒🎢</div>',q:'mean = 5',bg:'linear-gradient(180deg,#e3f3ff,#e4f3d6)'},
+ {id:'alien-trip',e:'👽',file:'math-game/alien-trip.html',name:'Alien Earth Trip',title:'Alien Earth Trip',sub:'Make your alien and race the Tin Guide robot: estimate a pizza tower, power the stage with hamsters, count votes, run a bumper-car runoff, cut a fair cake and load the spaceship. 外星人地球一日游：估算、比率、百分比、投票和体积',
+  art:'<div style="font-size:64px;line-height:1">👽</div><div style="font-size:30px;letter-spacing:4px">🍕🐹🗳️🛸</div>',q:'6/20 = 30%',bg:'linear-gradient(180deg,#efe9fb,#e9e3f8)'}
 ]};
 // the unit of the year each game practises ('R' the review); on a shelf whose games have one, they are in unit order with the review last
 var GAME_UNIT={'critter-catch':1,'hungry-monsters':2,'shape-ninja':3,'bunny-run':4,'number-arcade':5,'block-town':6,'toy-lab':7,'obstacle-course':'R',
@@ -1155,7 +1159,7 @@ var GAME_UNIT={'critter-catch':1,'hungry-monsters':2,'shape-ninja':3,'bunny-run'
  'times-tables':1,'graphs':1,'pets':2,'numbers':3,'division':4,'fractions':5,'cookies':6,'measure':6,'shapes':7,
  'factors':1,'fraction-bakery':2,'fraction-station':3,'number-tower':4,'math-park':5,'number-farm':6,'angle-harbor':7,'kite-festival':8,'balloon-tour':'R',
  'cube-warehouse':1,'chocolate-factory':2,'potion-shop':3,'rocket-cargo':4,'decimal-sports':5,'decimal-town':5,'camp-adventure':6,'treasure-island':7,'magic-kitchen':8,
- 'gift-workshop':1,'ratio-carnival':2,'night-market':3,'forest-camp':4,'crazy-harbor':5,'crazy-lab':6,'ice-fire-island':7,'animal-games':8,'circus-parade':1};
+ 'gift-workshop':1,'ratio-carnival':2,'night-market':3,'forest-camp':4,'crazy-harbor':5,'crazy-lab':6,'ice-fire-island':7,'animal-games':8,'alien-trip':9,'circus-parade':1,'slime-adventure':2};
 // (a game over two units, such as Block City's place value then adding within 1000, is listed with both and placed at the first)
 function unitKey(x){var u=GAME_UNIT[x.id];return u==='R'?99:(u&&u.length?u[0]:(u||50));}
 function shelfGames(sj,g){var a=(SHELF_GAMES[sj+'|'+g]||[]).map(function(x,i){return [x,i];});
