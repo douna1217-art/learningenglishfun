@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Circus Parade</title>
+<meta name="theme-color" content="#c2185b">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Circus Parade, Grade 3 Unit 1: picture graphs, bar graphs, equal groups, arrays, skip counting and turning arrays around. Race the cheeky monkey: feed the penguin band, fire cannon bars, pack cookie boxes, plant flower arrays, bounce on trampolines and spin the balloon wall.">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.badge{position:absolute;right:6px;z-index:7;background:rgba(255,255,255,.92);border-radius:18px;padding:0;box-shadow:0 0 0 3px #fff,0 4px 0 3px rgba(0,0,0,.1);pointer-events:none;overflow:hidden;display:flex;flex-direction:column}
+.badge svg{flex:1;min-height:0;width:100%;display:block}
+.badge b{display:block;background:#ece2ff;font:700 .95rem/1.5 Fredoka,sans-serif;color:#3b2450;text-align:center;white-space:nowrap}
+.wrap.fitted .badge b{font-size:1.1rem}
+.badge.grow{animation:cgrow .7s}@keyframes cgrow{40%{transform:scale(1.25)}}
+.brick{position:absolute;z-index:9;font-size:1.8rem;pointer-events:none;transition:left .8s ease-in,top .8s ease-in,transform .8s ease-in}
+.goldf{z-index:1;border-radius:22px;box-shadow:inset 0 0 0 6px #f5b301,inset 0 0 22px 8px rgba(255,216,74,.7);animation:gpulse 1.6s infinite alternate}
+@keyframes gpulse{to{box-shadow:inset 0 0 0 6px #ffd84a,inset 0 0 30px 12px rgba(255,216,74,.9)}}
+.goldtag{display:block;font:700 .95rem Fredoka,sans-serif;color:#8268e0;margin-bottom:2px}
+.eqbig{font-family:Fredoka,sans-serif;font-size:1.4rem;color:#8268e0}
+.stage .helper{max-width:52%}
+.floor{position:absolute;left:0;right:0;bottom:0;z-index:0;background:repeating-linear-gradient(90deg,#ffd6e0 0 40px,#fff1c1 40px 80px);box-shadow:inset 0 3px 0 #fff}
+.sv{position:absolute;left:0;top:0;z-index:2;overflow:visible;pointer-events:none}
+.sv text{font:700 14px Fredoka,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.wrap.fitted .sv text{font-size:17px}
+.tag{position:absolute;z-index:6;transform:translate(-50%,0);font:700 1.05rem Fredoka,sans-serif;color:#5a2a0c;background:#fff;border-radius:10px;padding:1px 9px;box-shadow:0 2px 0 rgba(0,0,0,.12);white-space:nowrap;pointer-events:none}
+.tag.ok{background:#d9f7e2;color:#1f7a3f}.tag.no{background:#ffe0dc;color:#b0352c}.tag.big{font-size:1.35rem;padding:3px 12px}
+.wrap.fitted .tag{font-size:1.25rem}
+.btns .bb{font-family:Fredoka,sans-serif;font-size:1.15rem;padding:9px 0}
+.btns .bb.go{background:#f5b301;color:#3b2a00;box-shadow:0 4px 0 #b88a00}
+.btns .card{font-family:Fredoka,sans-serif;font-size:1.35rem;padding:10px 2px;background:#ece2ff;color:#3b2450}
+.btns .bb:disabled{opacity:1;cursor:default;background:#e4e0ea!important;color:#9a93a6!important;box-shadow:none}.btns .bb:disabled b{color:#9a93a6!important}
+.btns .ar{font-size:1.5rem;padding:7px 0}
+.endbadge{width:170px;height:130px;margin:4px auto 0}.endbadge svg{width:100%;height:100%}
+.wrap .stage{height:max(400px,calc(100vh - 390px))}
+.rs{position:absolute;z-index:3;width:6px;height:6px;border-radius:50%;background:#fff;transform:translate(-50%,0)}
+.rn{position:absolute;z-index:6;font-size:1.7rem;line-height:1;transform:translate(-50%,0);transition:left .6s ease-out;pointer-events:none}
+.rn.me{font-size:1.9rem}.rf{position:absolute;z-index:5;font-size:1.6rem;line-height:1;transform:translate(-50%,0);pointer-events:none}
+.ev{position:absolute;z-index:3;transform:translate(-50%,0);font:700 1.05rem Fredoka,sans-serif;color:#3b2450;background:#fff;border-radius:14px;padding:3px 12px;box-shadow:0 2px 0 rgba(0,0,0,.1);white-space:nowrap}
+/* circus parade pieces */
+.sv text{font:700 17px Fredoka,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.wrap.fitted .sv text{font-size:19px}
+.sv text.sm{font-size:14px}.wrap.fitted .sv text.sm{font-size:16px}
+.sv text.ani{font-size:24px;stroke:none}
+.btns .card{background:#ffe9ec;color:#7a1830}
+.goldtag,.eqbig{color:#c2185b}
+.hd{position:absolute;z-index:8;width:42px;height:42px;border-radius:50%;background:#f5b301;box-shadow:0 0 0 4px #fff,0 4px 0 4px rgba(0,0,0,.14);transform:translate(-50%,-50%);cursor:ew-resize;touch-action:none;font:700 1.3rem/42px Fredoka,sans-serif;color:#3b2a00;text-align:center;user-select:none;-webkit-user-select:none}
+.hd.v{cursor:ns-resize}.hd.ban{background:#fff3b0}
+.hd.drag{filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+.tk{position:absolute;z-index:6;transform:translate(-50%,-50%);cursor:pointer}
+.btns .sp{font-family:Fredoka,sans-serif;font-size:1.3rem;padding:9px 0;background:#ffe9ec;color:#7a1830}
+.fx{position:absolute;z-index:14;transform:translate(-50%,-50%);font-size:2rem;line-height:1;pointer-events:none;animation:fxup 1.4s ease-out forwards}@keyframes fxup{60%{transform:translate(-50%,-80%) rotate(20deg) scale(1.4)}100%{transform:translate(-50%,-160%) scale(.6)}}
+.ele{position:absolute;z-index:11;font-size:2.8rem;line-height:1;pointer-events:none;animation:ele 1.4s ease-out forwards}
+@keyframes ele{0%{transform:translate(0,0)}40%{transform:translate(20vw,0) rotate(-8deg)}100%{transform:translate(60vw,-40px)}}
+/* my clown */
+.clw{position:relative;display:inline-block}
+.clw .hat{position:absolute;left:50%;top:-.62em;transform:translateX(-50%);font-size:.7em;font-style:normal}
+.clw .nose{position:absolute;left:50%;top:48%;width:.26em;height:.26em;border-radius:50%;transform:translate(-50%,-50%)}
+.clw .bat{position:absolute;right:-.6em;top:-.1em;font-size:.6em;font-style:normal}
+.rn.me .clw{font-size:1.9rem}
+.bigclown{position:absolute;z-index:5;transform:translate(-50%,0);font-size:4.4rem;line-height:1;pointer-events:none;animation:bob 1.2s ease-in-out infinite}
+.bigclown .hat{position:absolute;left:50%;top:-.55em;transform:translateX(-50%);font-size:.7em;font-style:normal}
+.bigclown .nose{position:absolute;left:50%;top:50%;width:.24em;height:.24em;border-radius:50%;transform:translate(-50%,-50%)}
+.bigclown .pp{position:absolute;right:-.8em;top:.2em;font-size:.5em;font-style:normal}
+.opt{position:absolute;z-index:6;transform:translate(-50%,0);background:#fff;border-radius:14px;box-shadow:0 0 0 3px #f8bbd0,0 4px 0 3px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;font-size:2rem;cursor:pointer}
+.opt.on{box-shadow:0 0 0 4px #e91e63,0 4px 0 4px rgba(0,0,0,.12);background:#fff0f5;transform:translate(-50%,-4px)}
+.opt .dot{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+/* surprises */
+.dark{position:absolute;inset:0;z-index:7;background:#120a2a;transition:opacity .4s;pointer-events:none}
+.ffg{position:absolute;z-index:9;transform:translate(-50%,-50%);text-align:center;font-size:1.1rem;line-height:1.1;cursor:pointer;padding:8px;animation:blink 1s ease-in-out infinite}
+.ffg b{display:block;font:700 1.2rem Fredoka,sans-serif;color:#ffe066}
+.ffg.lit{animation:none;filter:drop-shadow(0 0 10px #ffe066)}
+@keyframes blink{50%{opacity:.55}}
+.lion{position:absolute;z-index:8;left:8%;top:30%;font-size:3rem;animation:sneeze .4s linear 3}@keyframes sneeze{50%{transform:scale(1.2) rotate(-10deg)}}
+.blown{position:absolute;z-index:9;transform:translate(-50%,-50%);font-size:2.4rem;line-height:1;cursor:pointer;animation:spin2 2s linear infinite}
+.blown.back{animation:none}.blown b{display:block;font:700 1rem Fredoka,sans-serif;color:#c2185b;text-align:center}
+@keyframes spin2{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.aud{position:absolute;z-index:8;transform:translate(-50%,0);font-size:2rem;line-height:1;cursor:pointer}
+.aud b{position:absolute;right:-8px;top:-10px;font:700 .9rem Fredoka,sans-serif;background:#fff;border-radius:8px;padding:0 4px;color:#c2185b}
+.aud.got{animation:jump .5s ease-out 2}@keyframes jump{50%{transform:translate(-50%,-24px)}}
+/* penguin band */
+.key{position:absolute;z-index:6;transform:translate(-50%,0);background:#fff;border-radius:12px;padding:3px 12px;font:700 1.05rem Fredoka,sans-serif;color:#1a3d6b;box-shadow:0 0 0 2px #90caf9;white-space:nowrap}
+.hf{display:inline-block;width:.55em;overflow:hidden;vertical-align:bottom}
+.prow{position:absolute;z-index:3;background:#e3f2fd;border-radius:12px;box-shadow:0 0 0 2px #bbdefb}
+.prow.act{background:#fff8e1;box-shadow:0 0 0 3px #ffb300}
+.prow .ins{position:absolute;left:6px;top:50%;transform:translateY(-50%);font-size:1.6rem}
+.fish{position:absolute;z-index:5;transform:translate(-50%,-50%);line-height:1;cursor:pointer;animation:fin .3s ease-out}
+.fish.hf{width:.55em;overflow:hidden;text-align:left;transform:translate(-80%,-50%)}
+.fish.lit{animation:hop .35s ease-out}.fish b{position:absolute;left:50%;top:-14px;transform:translateX(-50%);font:700 .8rem Fredoka,sans-serif;color:#1a3d6b;background:#fff;border-radius:6px;padding:0 3px}
+.fish.fall{animation:dom .8s ease-in forwards}@keyframes dom{100%{transform:translate(-50%,-10%) rotate(85deg)}}
+@keyframes fin{from{transform:translate(-50%,-50%) scale(.3)}}
+@keyframes hop{50%{transform:translate(-50%,-90%)}}
+.bucket{position:absolute;z-index:6;transform:translate(-50%,0);font-size:2.6rem;line-height:1;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.bucket i{position:absolute;left:50%;top:-6px;transform:translateX(-50%);font-size:1.4rem;font-style:normal}
+.ghost{position:absolute;z-index:14;transform:translate(-50%,-50%);font-size:2rem;line-height:1;pointer-events:none}
+/* cannon bars */
+.can{position:absolute;z-index:6;transform:translate(-50%,-100%);font-size:1.6rem;line-height:1;pointer-events:none}
+.can.boom{animation:boom .4s ease-out}@keyframes boom{40%{transform:translate(-50%,-100%) scale(1.6)}}
+.flyer{position:absolute;z-index:10;transform:translate(-50%,-50%);font-size:2rem;line-height:1;pointer-events:none;animation:fly2 .8s ease-in forwards}
+@keyframes fly2{50%{transform:translate(calc(-50% + var(--dx) / 2),-220%) rotate(-200deg)}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(-360deg);opacity:0}}
+.land{position:absolute;z-index:9;transform:translate(-50%,-50%);font-size:2rem;line-height:1;pointer-events:none;opacity:0;animation:landin .3s ease-out .75s forwards}@keyframes landin{to{opacity:1}}
+.quake{animation:quake .5s linear}@keyframes quake{20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(3px,0)}}
+/* cookie boxes */
+.belt{position:absolute;z-index:6;transform:translate(-50%,0);background:repeating-linear-gradient(90deg,#9e9e9e 0 10px,#bdbdbd 10px 20px);border-radius:12px;padding:4px 14px;font-size:1.3rem;line-height:1.2;max-width:92%;text-align:center;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;font-weight:700;color:#fff}
+.box{position:absolute;z-index:5;transform:translate(-50%,0);background:#ffe0b2;border-radius:10px 10px 14px 14px;box-shadow:inset 0 0 0 3px #e0a060,0 4px 0 rgba(0,0,0,.1);padding:6px 4px 18px;display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:1px;line-height:1.05;cursor:pointer}
+.box .ck{cursor:pointer;animation:fin .25s ease-out}
+.box .who{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);font-size:1.2rem;font-style:normal;white-space:nowrap}
+.box.shut{background:#ffccbc}.box .bow{font-size:2.2rem;margin:auto;animation:fin .4s ease-out}
+.box.dbx{cursor:default}
+.dog{position:absolute;z-index:10;transform:translate(-50%,0);font-size:2.4rem;line-height:1;cursor:pointer;animation:dogrun 1.6s ease-in-out infinite}@keyframes dogrun{25%{transform:translate(calc(-50% + 70px),-8px) scaleX(-1)}50%{transform:translate(-50%,0)}75%{transform:translate(calc(-50% - 70px),-8px)}}
+/* garden */
+.soil{position:absolute;z-index:2;border-radius:8px;background-color:#a1887f;background-image:linear-gradient(#8d6e63 2px,transparent 2px),linear-gradient(90deg,#8d6e63 2px,transparent 2px)}
+.bed{position:absolute;z-index:3;box-shadow:inset 0 0 0 3px #ffeb3b;background:#7cb342;border-radius:6px;pointer-events:none}
+.bed.bad{background:#9e9d24}
+.cell{position:absolute;z-index:5;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;line-height:1;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.cell.grow{animation:sprout .5s ease-out backwards,sway 1.2s ease-in-out .6s infinite}
+@keyframes sprout{from{transform:translate(-50%,-10%) scale(0)}}@keyframes sway{50%{transform:translate(-50%,-50%) rotate(10deg)}}
+.cell.buzz{filter:drop-shadow(0 0 6px #ffeb3b)}
+.crow{position:absolute;z-index:8;transform:translate(-20%,-90%);font-size:2rem;line-height:1;pointer-events:none;animation:jump .5s ease-out 3}
+.crow b{font:700 .8rem Fredoka,sans-serif;background:#fff;border-radius:8px;padding:0 4px;color:#333;margin-left:2px}
+.bee{position:absolute;z-index:9;transform:translate(-50%,-50%);font-size:1.6rem;line-height:1;pointer-events:none;transition:top .3s}
+.bee b{font:700 .9rem Fredoka,sans-serif;background:#fff59d;border-radius:8px;padding:0 4px;margin-left:2px}
+/* trampoline */
+.tramp{position:absolute;z-index:3;transform:translate(-50%,0);font-size:1.6rem;pointer-events:none}
+.monk{position:absolute;z-index:8;transform:translate(-50%,-100%);font-size:2.2rem;line-height:1;cursor:pointer;transition:left .35s ease-in-out}
+.monk.hop{animation:mhop .4s ease-out}@keyframes mhop{50%{transform:translate(-50%,-260%)}}
+.monk.flip{animation:mflip .8s ease-out}@keyframes mflip{50%{transform:translate(-50%,-220%) rotate(360deg)}}
+.monk.slip{animation:mslip 1s ease-in forwards}@keyframes mslip{100%{transform:translate(calc(-50% + 50px),40%) rotate(140deg)}}
+.star{position:absolute;z-index:9;transform:translate(-50%,-50%);font-size:2.4rem;pointer-events:none;animation:fin .5s ease-out}
+/* balloons */
+.bwall{position:absolute;z-index:4;transition:transform .8s ease-in-out}
+.bwall.spin{transform:rotate(90deg)}
+.bal{position:absolute;transform:translate(-50%,-50%);border-radius:50% 50% 46% 46%;box-shadow:inset -4px -5px 0 rgba(0,0,0,.15),inset 4px 4px 0 rgba(255,255,255,.35)}
+.bal::after{content:"";position:absolute;left:50%;bottom:-6px;width:1px;height:6px;background:#777}
+.bal.cnt{filter:brightness(1.15) drop-shadow(0 0 4px #fff59d)}
+.bal.pop{animation:popb .4s ease-out forwards}@keyframes popb{60%{transform:translate(-50%,-50%) scale(1.4)}100%{transform:translate(-50%,-50%) scale(0)}}
+.bal.sm{z-index:4}
+.brow{position:absolute;z-index:6;transform:translate(-50%,-50%);border-radius:10px;cursor:pointer}
+.brow.done{box-shadow:0 0 0 2px #ffb300}
+.brow b{position:absolute;right:-34px;top:50%;transform:translateY(-50%);font:700 1rem Fredoka,sans-serif;background:#fff;border-radius:8px;padding:0 5px;color:#c2185b}
+.knob{position:absolute;z-index:7;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #e91e63,0 4px 0 4px rgba(0,0,0,.12);font-size:2rem;line-height:56px;text-align:center;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.knob.turn{animation:kturn .8s ease-in-out}@keyframes kturn{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.candy{position:absolute;z-index:8;transform:translate(-50%,0);font-size:1.8rem;letter-spacing:4px;pointer-events:none;animation:fin .5s ease-out}
+/* duel */
+.duo{position:absolute;z-index:6;transform:translate(-50%,0);font-size:2.6rem;line-height:1;pointer-events:none;animation:bob 1s ease-in-out infinite}
+.chk{position:absolute;z-index:8;transform:translate(-50%,-50%);min-width:30px;height:30px;border-radius:15px;background:#fff;box-shadow:0 0 0 2px #f48fb1;font:700 .95rem/30px Fredoka,sans-serif;text-align:center;color:#c2185b;cursor:pointer;padding:0 4px}
+.chk.on{background:#fce4ec;box-shadow:0 0 0 3px #e91e63}
+/* parade at the end */
+.parade{position:absolute;z-index:12;left:0;white-space:nowrap;font-size:2.2rem;pointer-events:none;animation:parade 3.6s linear forwards}@keyframes parade{from{transform:translateX(-100%)}to{transform:translateX(110vw)}}
+.rn.wag{animation:wag .45s infinite alternate}@keyframes wag{from{transform:translate(-50%,0) rotate(-14deg)}to{transform:translate(-50%,0) rotate(14deg)}}
+.rn.fret{animation:fret .5s infinite}@keyframes fret{50%{transform:translate(-50%,0) rotate(80deg) translateX(6px)}}
+@media (max-width:600px){.sv text{font-size:14px}.sv text.sm{font-size:12px}.sv text.ani{font-size:20px}.btns .sp{font-size:1.05rem}.hd{width:38px;height:38px;line-height:38px}.key{font-size:.9rem}.bigclown{font-size:3.4rem}.opt{font-size:1.6rem}.bucket{font-size:2.1rem}.belt{font-size:1.05rem}.dog{font-size:2rem}.monk{font-size:1.8rem}.knob{width:48px;height:48px;line-height:48px;font-size:1.7rem}.brow b{right:-30px;font-size:.85rem}.duo{font-size:2.1rem}.aud{font-size:1.7rem}.ffg{font-size:.95rem}}
+</style>
+</head><body>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20270101a"></script><script src="g1kit.js?v=20270101a"></script>
+<script>
+(function(){
+  "use strict";
+  // Circus Parade (Grade 3, Unit 1: introduction to multiplication; scaled picture and bar graphs).
+  // First the child makes a clown, which runs the races. A level is 6 events; 5 won opens the next. Each event is a race
+  // against the cheeky monkey: every right move takes the clown a step on, every mistake takes the monkey a step on, and
+  // the monkey wins with 3. Easier events come first. Three right in a row: an elephant flings the clown an extra step.
+  // Now and then a little surprise show (lights out, the lion's sneeze, a stolen number) plays between steps; it does not count.
+  // The golden event is the monkey's challenge: judge the monkey's claims and catch its mistakes, one level harder.
+  // Winning an event adds its performer to the parade album; all 6 give the golden baton. No hints before an answer.
+  //   penguin  picture graph: drag fish (each is 2, 5 or 10 penguins; half fish later) into a row, roll call   (hands-on)
+  //   cannon   bar graph: pull the cannon bar to the number on a scale of 2, 5 or 10 and fire the clown          (hands-on)
+  //   cookie   equal groups: pack cookies so every box has the same, then the multiplication                     (hands-on)
+  //   garden   arrays: drag out a flower bed of rows × columns, then how many                                     (hands-on)
+  //   tramp    skip counting: bounce the monkey, put the banana where it will land                               (hands-on)
+  //   balloon  turn the balloon wall around and count the rows: r × c = c × r                                    (hands-on)
+  var $=function(id){ return document.getElementById(id); };
+  var Q=null, W=0, H=0, G={}, plan=[], planL=0;
+  var K=G1Kit({
+    id:"circus-parade", store:"circusParade.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["🎪 Circus Parade","🎪 马戏团大游行"], name:"Circus Parade", nameZh:"马戏团大游行", sub:["Multiplication: equal groups, arrays and graphs","乘法：几组几个、阵列和统计图"], lang:true, read:"button",
+    score:["Events","项目"], goal:6, need:5, pause:2600,
+    colors:{bg:"#fff4f6",line:"#f8d7df",accent:"#c2185b",stage:"linear-gradient(180deg,#fff0f4 0%,#fffaf0 55%,#fde8c8 100%)"},
+    how:['<div>🐒 The cheeky monkey messed up the circus! Every event is a race against it. A right move takes your clown a step on; a mistake takes the monkey a step on. The monkey wins with 3. 🐘 Three right in a row and an elephant flings you an extra step!</div><div>🐟 In a picture graph, read the key: one picture can stand for 2, 5 or 10.</div><div>🍪 4 boxes of 3 is 4 × 3.</div><div>🌷 3 rows of 5 is 3 × 5.</div><div>🎈 Turn an array around: 3 × 5 = 5 × 3.</div><div>🎪 Each event you win adds a performer to your parade. Collect all 6 for the golden baton!</div><div>🏅 Gold with no mistakes, silver with one, bronze with two. The monkey’s challenge is a bit harder and gives an extra medal and coins.</div>',
+         '<div>🐒 捣蛋猴把马戏团弄乱了！每个项目都在和它比赛：做对一步，你的小丑往前走一步；出错一次，捣蛋猴往前跑一步。它跑 3 步就赢了。🐘 连对 3 次，大象会把你甩得多走一步！</div><div>🐟 象形统计图要先看图例：一个图可以代表 2、5 或 10。</div><div>🍪 4 盒，每盒 3 块，就是 4 × 3。</div><div>🌷 3 行，每行 5 朵，就是 3 × 5。</div><div>🎈 阵列转个方向：3 × 5 = 5 × 3。</div><div>🎪 每赢一个项目，游行队伍多一位表演者。集齐 6 位，得到金色指挥棒！</div><div>🏅 一次没错是金牌，错一次银牌，错两次铜牌。捣蛋猴挑战赛稍难一点，多一枚奖牌，金币也更多。</div>'],
+    welcome:["🎪 Welcome to the Circus Parade!","🎪 欢迎来到马戏团大游行！"], hello:["The cheeky monkey messed everything up. Let's fix it!","捣蛋猴把东西全弄乱了，我们去收拾！"],
+    round:round, resize:function(){ if(Q&&!Q.over&&!Q.anim&&!drg) draw(); }
+  });
+  var S=K.S; if(!S.medals) S.medals={g:0,s:0,b:0};
+  function zh(){ return K.lang()==="zh"; }
+  function T(en,cn){ return zh()?cn:en; }
+  function pick(a){ return a[K.rnd(a.length)]; }
+  function rint(a,b){ return a+K.rnd(b-a+1); }
+  function bad(){ K.tone([200,150],.14,"sawtooth"); }
+  function yay(){ K.tone([660,880,1100],.07); }
+  function pop(){ K.tone([520,780],.05); }
+  function nf(n){ return String(Math.round(n*100)/100); }
+
+  function spoken(h,lang){ var z=lang==="zh"; return String(h).replace(/<sup>(\d+)<\/sup>/g,z?" 的 $1 次方":" to the power of $1").replace(/<[^>]*>/g," ").replace(/½/g,z?"二分之一":" one half").replace(/⅓/g,z?"三分之一":" one third").replace(/¼/g,z?"四分之一":" one quarter").replace(/⅕/g,z?"五分之一":" one fifth").replace(/×/g,z?" 乘 ":" times ").replace(/÷/g,z?" 除以 ":" divided by ").replace(/−/g,z?" 减 ":" minus ").replace(/=/g,z?" 等于 ":" equals ").replace(/\+/g,z?" 加 ":" plus ").replace(/\?/g,z?" 多少":"?").replace(/\s+/g," ").trim(); }
+  function task(pr){ var p=pr; if(told&&!(Q&&Q.over)){ told=false; var bb=document.getElementById("bub"); if(bb) bb.innerHTML=""; } if(Q&&Q.gold&&!Q.over) p=['<span class="goldtag">⭐ The monkey’s challenge · a bit harder, extra medal and double coins!</span>'+pr[0],'<span class="goldtag">⭐ 捣蛋猴挑战赛 · 稍难一点，多一枚奖牌，金币翻倍！</span>'+pr[1]];
+    K.task(p,spoken(pr[0],"en"),spoken(pr[1],"zh")); }
+  // the helper says why; the next new question clears it, so an old explanation never sits beside a new question
+  var told=false;
+  function tell(pr){ K.say(pr); told=true; }
+
+  // ---------- drawing ----------
+  var DK="#143d55";
+  function area(){ return {x:14,y:G.top+6,w:G.rx-28,h:H-G.top-66}; }
+  function f1(n){ return (+n).toFixed(1); }
+  function svg(h){ return '<svg class="sv" width="'+W+'" height="'+H+'"><g class="main">'+h+'</g></svg>'; }
+  function tag(x,y,t,cls){ return '<div class="tag'+(cls?" "+cls:"")+'" style="left:'+f1(x)+'px;top:'+f1(y)+'px">'+t+'</div>'; }
+
+  // ---------- the medal cabinet ----------
+  function cabSvg(){ var m=S.medals, s='<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">';
+    s+='<rect x="8" y="8" width="104" height="80" rx="8" fill="#fbf6ff" stroke="#6b4a9a" stroke-width="2"/>';
+    var rows=[["g","#f5c518","#b8860b"],["s","#d9dde3","#8a929c"],["b","#e0915a","#9a5a2b"]];
+    rows.forEach(function(r,i){ var y=28+i*24, n=Math.min(m[r[0]]||0,8); s+='<rect x="12" y="'+(y+10)+'" width="96" height="2.5" fill="#6b4a9a"/>';
+      for(var k=0;k<n;k++){ var x=20+k*11.5; s+='<path d="M'+(x-3)+' '+(y-10)+' L'+x+' '+(y-3)+' L'+(x+3)+' '+(y-10)+'" stroke="#c0392b" stroke-width="2" fill="none"/><circle cx="'+x+'" cy="'+(y+1)+'" r="5" fill="'+r[1]+'" stroke="'+r[2]+'" stroke-width="1.2"/>'; }
+      if(!(m[r[0]]||0)) s+='<circle cx="20" cy="'+(y+1)+'" r="5" fill="#fff" stroke="'+r[2]+'" stroke-width="1.2"/>'; });
+    return s+'</svg>'; }
+  function medalN(){ var m=S.medals; return (m.g||0)+(m.s||0)+(m.b||0); }
+  function badgeSize(){ return W<700?118:K.fitted()?220:190; }
+  function drawBadge(grow){ var c=$("vilb"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="vilb"></div>'); c=$("vilb"); } geom(); var w=badgeSize(), h=Math.round(w*.82); c.style.width=w+'px'; c.style.height=h+'px';
+    if(W<700){ c.style.top='6px'; c.style.bottom=''; } else { c.style.top=''; c.style.bottom='44px'; }
+    c.innerHTML=cabSvg()+'<b>🏅 '+T("My medals","我的奖牌")+' · '+medalN()+'</b>'; if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
+
+  // ---------- the events of a level: different events, easier ones first ----------
+  var KINDS={1:["penguin","cannon","cookie","garden","tramp","balloon"]};
+  var HANDS={penguin:1,cannon:1,cookie:1,garden:1,tramp:1,balloon:1};
+  var EASE={cookie:0,penguin:1,garden:2,tramp:3,cannon:4,balloon:5};
+  var NAME={penguin:["🐧 Penguin band","🐧 企鹅乐队点名"],cannon:["🎯 Cannon bars","🎯 大炮拉柱子"],cookie:["🍪 Cookie boxes","🍪 饼干盒大作战"],garden:["🌷 Magic garden","🌷 魔法花田"],tramp:["🐒 Trampoline","🐒 小丑猴蹦床"],balloon:["🎈 Balloon spin","🎈 气球转转转"],duel:["⭐ The monkey’s challenge","⭐ 捣蛋猴挑战赛"]};
+  var STAR={penguin:"🐧",cannon:"🤡",cookie:"🐶",garden:"🐝",tramp:"🦘",balloon:"🐘"};
+  function tierOf(n){ return n<=2?0:n<=4?1:2; }
+  function makePlan(L){ var a; for(var t=0;t<60;t++){ a=planTry(L); if(HANDS[a[3]]&&a.every(function(k,i){ return !i||a[i-1]!==k; })) return a; } return a; }
+  function planTry(L){ var ks=(KINDS[L]||KINDS[1]).slice(), a=K.shuffle(ks).slice(0,6).sort(function(x,y){ return EASE[x]-EASE[y]; });
+    if(!HANDS[a[3]]){ for(var j=4;j<6;j++) if(HANDS[a[j]]){ var s=a[3]; a[3]=a[j]; a[j]=s; break; } }
+    return a; }
+  function round(){
+    var L=K.L, n=K.D.n||1; if(planL!==L||n===1||!plan.length){ plan=makePlan(L); planL=L; }
+    var gold=n===4&&!(K.D.tut&&n===1), k=window.__cpOnly||(gold?"duel":plan[(n-1)%6]);
+    Q={k:k,L:L,n:n,gold:gold,tier:tierOf(n),got:0,need:4,streak:0,sur:0,wrong:0,tries:0,used:[],over:false};
+    drawBadge(false);
+    var go=function(){ ({penguin:newPenguin,cannon:newCannon,cookie:newCookie,garden:newGarden,tramp:newTramp,balloon:newBalloon,duel:newDuel})[k](); };
+    if(!S.clown) return newClown(go); go();
+  }
+  function miss(){ Q.tries++; Q.wrong++; K.save(); }
+  function busyQ(){ return !Q||Q.anim||Q.over||K.busy; }
+  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.top=Math.max(76,H*.13); var bw=badgeSize();
+    if(W<700) G.top=Math.max(G.top,6+Math.round(bw*.82)+10); G.rx=W<700?W:W-bw-20; }
+  function raceBar(){ var x1=30, x2=G.rx-44, y=H-30, kx=x1+(x2-x1)*Math.min(1,Q.got/Q.need), fx=x1+(x2-x1)*Math.min(1,Q.wrong/3), h='';
+    for(var i=1;i<Q.need;i++) h+='<i class="rs" style="left:'+(x1+(x2-x1)*i/Q.need)+'px;top:'+(y+8)+'px"></i>';
+    return h+'<div class="rf" style="left:'+(x2+18)+'px;top:'+(y-30)+'px">🎪</div><div class="rn'+(Q.wrong>=2?" wag":Q.got-Q.wrong>=2?" fret":"")+'" style="left:'+fx+'px;top:'+(y-24)+'px">🐒</div><div class="rn me" style="left:'+kx+'px;top:'+(y-30)+'px">'+clownHtml()+'</div>'; }
+  function draw(){ geom(); var h=''; if(Q.gold) h+='<div class="bg goldf"></div>'; h+='<div class="floor" style="top:'+(H-30)+'px"></div>'+raceBar()+'<div class="ev" style="left:'+(W<700?(W-badgeSize()-16)/2:G.rx/2)+'px;top:'+(G.top-34)+'px">'+(Q.cl?T("🎭 My clown","🎭 我的小丑"):T(NAME[Q.k][0],NAME[Q.k][1]))+'</div>'+(Q.scene?Q.scene():''); $("scene").innerHTML=h; }
+  function fresh(key){ if(Q.used.indexOf(key)>=0) return false; Q.used.push(key); return true; }
+  function lost(pr){ Q.over=true; K.hideAll(); Q.act=null; draw(); tell(pr); task(['<span class="eqbig">🐒 The cheeky monkey wins this time!</span>','<span class="eqbig">🐒 这次捣蛋猴赢了！</span>']); K.done(false); }
+  function fail(why){ Q.streak=0; miss(); bad(); tell(why); draw(); if(Q.wrong>=3) K.later(function(){ lost(why); },900); }
+  function step(next,pr,wait){ yay(); Q.got++; Q.anim=true; Q.act=null; Q.pick=null; Q.sp=null; K.hideAll(); Q.streak++; var dol=Q.streak%3===0&&Q.got<Q.need; if(dol) Q.got++; draw(); if(pr) tell(pr); if(dol) elephant(); propFx();
+    K.later(function(){ Q.anim=false; if(Q.got>=Q.need) return win(); if(!Q.sur&&!Q.gold&&Q.got>=1&&(window.__cpSur||K.rnd(10)<3)){ Q.sur=1; return surprise(next); } next(); },wait||1500); }
+  function cards(opts,fmtf,cols){ var order=K.shuffle(opts.map(function(o,i){ return i; })); Q.cardOrder=order; K.btns(order.map(function(j,i){ return '<button type="button" class="bb card" data-o="'+i+'">'+fmtf(opts[j])+'</button>'; }).join(""),cols||(opts.length>3?2:opts.length)); return order.indexOf(0); }
+  // answer cards: opts[0] is right; onWrong gets the index in opts of the card picked
+  function ask(opts,fmtf,onRight,onWrong){ var ri=cards(opts,fmtf||nf,3); draw(); Q.act={t:"pick",ans:ri};
+    Q.pick=function(i){ if(busyQ()) return; if(i===ri) return onRight(); var b=document.querySelector('#btns [data-o="'+i+'"]'); if(b) b.disabled=true; onWrong(Q.cardOrder[i]); }; }
+  // three different numbers, the right one first
+
+  // ---------- shared helpers ----------
+  var VX='<i class="vx">x</i>';
+  function P10(n){ return Math.pow(10,n); }
+  function n3(v){ return Math.round(v*1000)/1000; }
+  function fm(v){ v=n3(v); return v<0?"−"+String(-v):String(v); }
+  // three different answers, the right one first (numbers are rounded; strings are kept as they are)
+  function three(a,traps){ var o=[a], num=typeof a==="number"; if(num) o[0]=n3(a);
+    traps.forEach(function(x){ if(o.length>=3) return; if(num){ if(typeof x!=="number"||!isFinite(x)||x<=0) return; x=n3(x); } if(o.indexOf(x)<0) o.push(x); });
+    var k=1; while(o.length<3){ var c=num?n3(o[0]+k):o[0]+" "+k; if(o.indexOf(c)<0) o.push(c); k++; } return o; }
+  function idS(s){ return s; }
+  function tx2(x,y,s,c,anc,cls){ return '<text class="'+(cls||"sm")+'" x="'+f1(x)+'" y="'+f1(y)+'" text-anchor="'+(anc||"middle")+'" dominant-baseline="central" fill="'+(c||DK)+'">'+s+'</text>'; }
+  function seg(a,b,c,w){ return '<line x1="'+f1(a[0])+'" y1="'+f1(a[1])+'" x2="'+f1(b[0])+'" y2="'+f1(b[1])+'" stroke="'+(c||DK)+'" stroke-width="'+(w||2)+'" stroke-linecap="round"/>'; }
+  function rect(x,y,w,h,fill,st,sw,rx){ return '<rect x="'+f1(x)+'" y="'+f1(y)+'" width="'+f1(Math.max(0,w))+'" height="'+f1(Math.max(0,h))+'"'+(rx?' rx="'+rx+'"':'')+' fill="'+fill+'"'+(st?' stroke="'+st+'" stroke-width="'+(sw||2)+'"':'')+'/>'; }
+  // the golden event (the secret recipe) is one level harder
+  function lv(){ return Math.min(5,Q.L+(Q.gold?1:0)); }
+  // the arrow buttons and the go button; st.cur is the number being set
+  function stepper(st,go,onGo,labs){ Q.spu=1; Q.st=st; var b=[-5,-1,1,5]; labs=labs||["⏪","◀","▶","⏩"];
+    K.btns(b.map(function(v,i){ return '<button type="button" class="bb sp" data-s="'+v+'">'+labs[i]+'</button>'; }).join("")+'<button type="button" class="bb go" data-s="go">'+go+'</button>',5);
+    Q.sp=function(c){ if(busyQ()) return; if(c==="go") return onGo(); setv(st,st.cur+(+c)); }; draw(); }
+  function setv(st,v){ v=Math.max(st.min||0,Math.min(st.max,v)); if(v!==st.cur){ st.cur=v; pop(); draw(); } }
+  function burst(){ var r=$("stage").getBoundingClientRect(); K.burst(r.left+r.width/2,r.top+r.height/3); }
+
+  function elephant(){ var e=document.createElement("div"); e.className="ele"; e.textContent="🐘💨"; e.style.left="2%"; e.style.top=(H-90)+"px"; $("stage").appendChild(e);
+    K.tone([196,262,330,392],.08); K.later(function(){ e.remove(); },1450); K.later(function(){ K.float(T("🐘 Elephant fling! +1 step","🐘 大象把你甩出去！多走一步")); },300); }
+  function strs3(right,traps){ var o=[right]; traps.forEach(function(x){ if(o.length<3&&o.indexOf(x)<0) o.push(x); }); var k=1; while(o.length<3){ var c=right+" "+k; if(o.indexOf(c)<0) o.push(c); k++; } return o; }
+  function slAct(want){ var st=Q.st, P=Q.sl.P, trap=want<st.max?want+1:want-1, f=P(st.cur), w=P(want), b=P(trap);
+    Q.act={t:"slide",want:want,trap:trap,fx:f[0],fy:f[1],tx:w[0],ty:w[1],bx:b[0],by:b[1],tap:Q.sl.tap?".tk":null}; }
+  function tks(n0,n1,P,w,h){ var o=''; for(var i=n0;i<=n1;i++){ var p=P(i); o+='<div class="tk" data-t="'+i+'" style="left:'+f1(p[0])+'px;top:'+f1(p[1])+'px;width:'+f1(w)+'px;height:'+f1(h)+'px"></div>'; } return o; }
+  function fx(x,y,s,cls){ var e=document.createElement("div"); e.className="fx "+(cls||""); e.innerHTML=s; e.style.left=f1(x)+"px"; e.style.top=f1(y)+"px"; $("stage").appendChild(e); K.later(function(){ e.remove(); },1500); }
+  function mulS(a,b){ return a+" × "+b; }
+
+  // ---------- my clown: chosen once, then it runs the races ----------
+  var HATS=["🎩","👒","🧢","🎓"], NOSE=["#e53935","#43a047","#1e88e5","#fdd835"], PROPS=["📯","🎉","🛞","🪀"];
+  function clownHtml(){ var c=S.clown||{h:0,n:0,p:0}; return '<span class="clw"><i class="hat">'+HATS[c.h]+'</i>🤡<i class="nose" style="background:'+NOSE[c.n]+'"></i>'+(S.baton?'<i class="bat">🪄</i>':'')+'</span>'; }
+  function propFx(){ var c=S.clown||{p:0}, me=document.querySelector("#scene .rn.me"); if(!me) return; var r=me.getBoundingClientRect(), s=$("stage").getBoundingClientRect(), z=s.width/$("stage").offsetWidth||1; fx((r.left-s.left)/z+10,(r.top-s.top)/z-30,PROPS[c.p],"prop"); }
+  function newClown(after){ Q.cl={h:K.rnd(4),n:K.rnd(4),p:K.rnd(4),after:after}; Q.scene=clownScene; Q.anim=false; K.hideAll();
+    task(["🎭 Make your clown! Tap a hat, a nose and a trick, then press Ready.","🎭 做一个你的小丑！点一顶帽子、一个鼻子和一个道具，然后按“出发！”"]);
+    K.btns('<button type="button" class="bb go" data-s="go">✅ '+T("Ready!","出发！")+'</button>',1);
+    Q.sp=function(){ if(busyQ()) return; S.clown={h:Q.cl.h,n:Q.cl.n,p:Q.cl.p}; K.save(); K.tone([523,659,784,1047],.07); burst(); var a=Q.cl.after; Q.cl=null; K.hideAll(); a(); }; draw(); }
+  function clownScene(){ var c=Q.cl, bx=area(), wide=bx.w>560, h='', y0=bx.y+(wide?16:8), rowH=wide?78:62, cx=bx.x+bx.w/2;
+    h+='<div class="bigclown" style="left:'+f1(cx)+'px;top:'+f1(y0)+'px"><i class="hat">'+HATS[c.h]+'</i>🤡<i class="nose" style="background:'+NOSE[c.n]+'"></i><i class="pp">'+PROPS[c.p]+'</i></div>';
+    [["h",HATS],["n",NOSE],["p",PROPS]].forEach(function(r,j){ var y=y0+(wide?130:104)+j*rowH, sw=Math.min(wide?84:66,(bx.w-20)/4);
+      r[1].forEach(function(v,i){ var x=cx+(i-1.5)*sw, on=c[r[0]]===i;
+        h+='<div class="opt'+(on?" on":"")+'" data-o2="'+r[0]+i+'" style="left:'+f1(x)+'px;top:'+f1(y)+'px;width:'+f1(sw-8)+'px;height:'+(rowH-10)+'px">'+(r[0]==="n"?'<i class="dot" style="background:'+v+'"></i>':v)+'</div>'; }); });
+    if(!Q.anim) Q.act={t:"clown"};
+    return h; }
+  function clownPick(s){ var c=Q.cl; if(!c) return; c[s.charAt(0)]=+s.charAt(1); pop(); draw(); }
+
+  // ---------- surprises: once in a while, a little show that does not count ----------
+  function surprise(next){ var sc=Q.scene, kind=pick(["dark","sneeze","steal"]), bx=area(); Q.su={kind:kind,next:next,sc:sc,n:0,pos:[]};
+    var i; for(i=0;i<4;i++) Q.su.pos.push([bx.x+bx.w*(.15+.7*K.rnd(100)/100),bx.y+bx.h*(.2+.55*K.rnd(100)/100)]);
+    Q.scene=surScene; K.hideAll();
+    if(kind==="dark"){ K.tone([300,200],.15,"sine"); task(["💡 Oops, the lights went out! Tap the firefly groups to light the tent: 5 in each group.","💡 哎呀，灯灭了！点萤火虫，每群 5 只，把帐篷点亮。"]); }
+    if(kind==="sneeze"){ K.tone([200,600,100],.12,"sawtooth"); task(["🦁 Aaa-CHOO! The lion's sneeze blew things everywhere. Tap them to put them back: one, two, three!","🦁 啊——嚏！狮子一个喷嚏把东西吹得到处都是。点它们放回去：一、二、三！"]); }
+    if(kind==="steal"){ Q.su.num=rint(2,9); task(["🐒 The cheeky monkey stole a number and hid in the crowd! Find it and tap it.","🐒 捣蛋猴偷了一个数字，躲进了观众里！找到它，点一下。"]); }
+    draw(); }
+  function surScene(){ var su=Q.su, bx=area(), h='', i, n=su.kind==="dark"?4:su.kind==="sneeze"?3:1;
+    if(su.kind==="dark"){ h+='<div class="dark" style="opacity:'+(1-su.n/4)+'"></div>';
+      su.pos.forEach(function(p,j){ var done=j<su.n; h+='<div class="ffg'+(done?" lit":"")+'" data-u="'+j+'" style="left:'+f1(p[0])+'px;top:'+f1(p[1])+'px">✨✨✨<br>✨✨'+(done?'<b>'+(5*(j+1))+'</b>':'')+'</div>'; }); }
+    if(su.kind==="sneeze"){ var it=["🎩","🎈","🥁"]; h+='<div class="lion">🦁💨</div>';
+      for(i=0;i<3;i++){ var p=i<su.n?[bx.x+bx.w*(.3+.2*i),bx.y+bx.h-50]:su.pos[i]; h+='<div class="blown'+(i<su.n?" back":"")+'" data-u="'+i+'" style="left:'+f1(p[0])+'px;top:'+f1(p[1])+'px">'+it[i]+(i<su.n?'<b>'+["1","2","3"][i]+'</b>':'')+'</div>'; } }
+    if(su.kind==="steal"){ var fc=["👦","👧","🧑","👵","🐼","🐒","🧒","👴"], at=su.at!=null?su.at:(su.at=K.rnd(8)), sw=Math.min(54,(bx.w-20)/8);
+      for(i=0;i<8;i++){ var x=bx.x+bx.w/2+(i-3.5)*sw, mk=i===at; h+='<div class="aud'+(mk&&su.n?" got":"")+'" data-u="'+(mk?0:9)+'" style="left:'+f1(x)+'px;top:'+f1(bx.y+bx.h*.45+(i%2)*26)+'px">'+(mk?"🐒":fc[i===5?0:i])+(mk?'<b>'+su.num+'</b>':'')+'</div>'; } }
+    if(!Q.anim&&su.n<n){ var nx=su.kind==="steal"?0:su.n; Q.act={t:"taps",sels:['#scene [data-u="'+nx+'"]'],trap:null}; }
+    return h; }
+  function surTap(j){ var su=Q.su; if(!su||Q.anim) return; var n=su.kind==="dark"?4:su.kind==="sneeze"?3:1;
+    if(su.kind==="steal"&&j!==0){ K.tone([300],.06); return tell(["Not that one! Look for the cheeky monkey.","不是这个！找找捣蛋猴。"]); }
+    if(su.kind!=="steal"&&j!==su.n) return;
+    su.n++; K.tone([600+su.n*120],.07); if(su.kind==="dark") tell([String(5*su.n)+"!",String(5*su.n)+"！"]); if(su.kind==="sneeze") tell([["One!","Two!","Three!"][su.n-1],["一！","二！","三！"][su.n-1]]);
+    if(su.kind==="steal") tell(["Got it! The monkey gives back the "+su.num+".","抓到啦！捣蛋猴乖乖还回了 "+su.num+"。"]);
+    draw(); if(su.n<n) return;
+    Q.anim=true; burst(); K.tone([523,659,784],.07);
+    K.later(function(){ if(Q.over) return; var s2=Q.su; Q.su=null; Q.scene=s2.sc; Q.anim=false; s2.next(); },900); }
+
+  // ---------- penguin band: a picture graph; each fish stands for k penguins ----------
+  var BAND=[["🎺","Trumpets","小号队"],["🥁","Drums","鼓队"],["🎷","Saxophones","萨克斯队"]];
+  function newPenguin(){ var L=lv(), k=L<=2?2:L<=4?pick([5,10]):pick([2,5,10]), half=L>=3, vals=[], t=0;
+    do{ vals=[0,1,2].map(function(){ var u=rint(2,7)*2+(half&&K.rnd(3)===0?1:0); return u*k/2; }); } while((vals[0]===vals[1]||vals[1]===vals[2]||vals[0]===vals[2]||!fresh("pg"+k+vals.join(",")))&&t++<80);
+    Q.need=4; Q.pg={k:k,half:half,vals:vals,fill:[-1,-1,-1],row:-1,qn:0}; Q.scene=pgScene; pgNext(); }
+  function pgUnits(v){ return v*2/Q.pg.k; }   // in half fish
+  function pgNext(){ var pg=Q.pg, open=[0,1,2].filter(function(i){ return pg.fill[i]<0; }), r;
+    if(pg.row<0){ pg.fill=pg.vals.map(function(v,i){ return i; }).map(function(i){ return pgUnits(pg.vals[i]); }); r=K.rnd(3); }
+    else { r=pick([0,1,2].filter(function(i){ return i!==pg.row; })); }
+    pg.row=r; pg.fill[r]=0; pg.res=""; pg.lit=-1; Q.anim=false; K.hideAll();
+    var b=BAND[r];
+    task(["🐧 The "+b[1]+" have "+pg.vals[r]+" penguins. Drag fish into the "+b[0]+" row (tap a fish in the row to take it back), then press Roll call!","🐧 "+b[2]+"有 "+pg.vals[r]+" 只企鹅。把鱼拖进 "+b[0]+" 那一行（点行里的鱼可以拿回来），然后按“点名！”"]);
+    K.btns('<button type="button" class="bb sp" data-s="clr">↩️ '+T("Start over","重来")+'</button><button type="button" class="bb go" data-s="go">📣 '+T("Roll call!","点名！")+'</button>',2);
+    Q.sp=function(c){ if(busyQ()||pg.res) return; if(c==="clr"){ pg.fill[pg.row]=0; pop(); return draw(); } pgGo(); }; draw(); }
+  function pgGeo(){ var bx=area(), wide=bx.w>560, rh=Math.min(wide?62:50,(bx.h-(wide?150:140))/3), lx=bx.x+(wide?60:40), fw=Math.min(wide?52:36,(bx.x+bx.w-lx-10)/9), y0=bx.y+(wide?50:44);
+    return {wide:wide,rh:rh,lx:lx,fw:fw,y0:y0,Y:function(i){ return y0+i*rh; },X:function(j){ return lx+fw*(j+.5); },by:y0+3*rh+(wide?18:12),cx:bx.x+bx.w/2}; }
+  function pgScene(){ var pg=Q.pg, g=pgGeo(), h='', i, j;
+    h+='<div class="key" style="left:'+f1(g.cx)+'px;top:'+f1(area().y+4)+'px">'+T("Key","图例")+': 🐟 = '+pg.k+' 🐧'+(pg.half?' · <span class="hf">🐟</span> = '+(pg.k/2)+' 🐧':'')+'</div>';
+    for(i=0;i<3;i++){ var y=g.Y(i), u=pg.fill[i], act=i===pg.row;
+      h+='<div class="prow'+(act?" act":"")+'" data-r="'+i+'" style="left:'+f1(g.lx-(g.wide?54:36))+'px;top:'+f1(y)+'px;width:'+f1(g.fw*9+(g.wide?58:40))+'px;height:'+f1(g.rh-6)+'px"><span class="ins">'+BAND[i][0]+'</span></div>';
+      for(j=0;j<Math.ceil(u/2);j++){ var hf=u%2&&j===Math.ceil(u/2)-1, lit=act&&pg.lit>=j;
+        h+='<div class="fish'+(hf?" hf":"")+(lit?" lit":"")+(act&&pg.res==="over"&&j>=pgUnits(pg.vals[i])/2?" fall":"")+'" '+(act&&!pg.res?'data-f="'+j+'" ':'')+'style="left:'+f1(g.X(j))+'px;top:'+f1(y+(g.rh-6)/2)+'px;font-size:'+f1(Math.min(g.fw,g.rh)*.72)+'px">'+(lit?'🐧':'🐟')+(lit?'<b>'+Math.min(pg.vals[i]+pg.k,(j+1)*pg.k-(hf?pg.k/2:0))+'</b>':'')+'</div>'; } }
+    if(pg.row>=0&&!pg.res){ h+='<div class="bucket" data-bk="1" style="left:'+f1(g.cx-(pg.half?60:0))+'px;top:'+f1(g.by)+'px">🪣<i>🐟</i></div>';
+      if(pg.half) h+='<div class="bucket" data-bk="h" style="left:'+f1(g.cx+60)+'px;top:'+f1(g.by)+'px">🪣<i class="hf">🐟</i></div>'; }
+    if(!Q.anim&&pg.row>=0&&!pg.res&&pg.qn===0){ var w=pgUnits(pg.vals[pg.row]), cur=pg.fill[pg.row];
+      if(cur===w) Q.act={t:"fill",go:1}; else if(cur>w) Q.act={t:"fill",clr:1};
+      else Q.act={t:"fill",bk:(w-cur)%2&&(w-cur)<2?"h":"1",P:[g.cx-(pg.half?60:0),g.by+20],H:[g.cx+60,g.by+20],T:[g.X(Math.floor(cur/2)),g.Y(pg.row)+g.rh/2],extra:'#scene .bucket[data-bk="1"]'}; }
+    return h; }
+  function pgAdd(kind){ var pg=Q.pg; if(busyQ()||pg.res||pg.row<0) return; var u=pg.fill[pg.row];
+    if(u%2){ K.tone([300],.06); return tell(["A half fish has to be the last one in a row.","半条鱼只能放在一行的最后。"]); }
+    if(u>=18) return tell(["The row is full!","这一行满啦！"]);
+    pg.fill[pg.row]+=kind==="h"?1:2; K.tone([700,900],.04); draw(); }
+  function pgTake(){ var pg=Q.pg; if(busyQ()||pg.res) return; var u=pg.fill[pg.row]; if(u<=0) return; pg.fill[pg.row]-=u%2?1:2; pop(); draw(); }
+  function pgGo(){ var pg=Q.pg, r=pg.row, w=pgUnits(pg.vals[r]), u=pg.fill[r], n=Math.ceil(u/2), j=0; Q.anim=true; K.hideAll(); pg.lit=-1;
+    var why=["Each 🐟 is "+pg.k+" penguins"+(pg.half?" and a half fish is "+(pg.k/2):"")+": "+pg.vals[r]+" penguins need "+(w%2?Math.floor(w/2)+" fish and a half":(w/2)+" fish")+".","每条 🐟 代表 "+pg.k+" 只企鹅"+(pg.half?"，半条代表 "+(pg.k/2)+" 只":"")+"："+pg.vals[r]+" 只企鹅要 "+(w%2?Math.floor(w/2)+" 条半鱼":(w/2)+" 条鱼")+"。"];
+    (function marchOne(){ if(Q.over) return; if(j>=n){ return K.later(function(){ pgDone(u,w,why); },400); } pg.lit=j; K.tone([440+j*60],.07); draw(); j++; K.later(marchOne,380); })(); }
+  function pgDone(u,w,why){ var pg=Q.pg; Q.anim=false;
+    if(u===w){ pg.res="ok"; K.tone([523,659,784,1047],.07); burst(); tell(["🫡 All "+pg.vals[pg.row]+" penguins salute!","🫡 "+pg.vals[pg.row]+" 只企鹅全体敬礼！"]); return step(pgAsk,null,1500); }
+    pg.res=u>w?"over":"short"; draw();
+    if(u>w){ K.tone([400,300,200,100],.09,"triangle"); fail(["Domino crash! Too many penguins squeezed in. "+why[0],"多米诺大倒塌！企鹅太多挤不下了。"+why[1]]); }
+    else { K.tone([300,250],.1); fail(["Some penguins are missing from the roll call! "+why[0],"点名少了几只企鹅！"+why[1]]); }
+    if(!Q.over){ Q.anim=true; K.later(function(){ if(Q.over) return; pg.res=""; pg.lit=-1; pg.fill[pg.row]=0; Q.anim=false; pgNext2(); },1600); } }
+  function pgNext2(){ var pg=Q.pg; K.btns('<button type="button" class="bb sp" data-s="clr">↩️ '+T("Start over","重来")+'</button><button type="button" class="bb go" data-s="go">📣 '+T("Roll call!","点名！")+'</button>',2);
+    Q.sp=function(c){ if(busyQ()||pg.res) return; if(c==="clr"){ pg.fill[pg.row]=0; pop(); return draw(); } pgGo(); }; draw(); }
+  function pgAsk(){ var pg=Q.pg, L=lv(), v=pg.vals, a=K.rnd(3), b=(a+1+K.rnd(2))%3, hi=v[a]>v[b]?a:b, lo=hi===a?b:a; pg.qn=1; pg.res="ok"; pg.lit=-1; Q.anim=false; draw();
+    if(L>=5&&K.rnd(2)){ var c=3-a-b, tot=v[a]+v[b];
+      task(["🐧 How many penguins are in the "+BAND[a][1]+" and the "+BAND[b][1]+" together?","🐧 "+BAND[a][2]+"和"+BAND[b][2]+"一共有几只企鹅？"]);
+      var w2=["Read both rows with the key: "+v[a]+" + "+v[b]+" = "+tot+".","用图例读两行："+v[a]+" + "+v[b]+" = "+tot+"。"];
+      return ask(three(tot,[tot+pg.k,Math.abs(v[a]-v[b]),tot-pg.k]),nf,function(){ step(pgAfter,["🎺 "+w2[0],"🎺 "+w2[1]],2200); },function(){ fail(w2); }); }
+    var d=v[hi]-v[lo];
+    task(["🐧 How many more penguins are in the "+BAND[hi][1]+" than in the "+BAND[lo][1]+"?","🐧 "+BAND[hi][2]+"比"+BAND[lo][2]+"多几只企鹅？"]);
+    var why=["Read each row with the key: "+v[hi]+" − "+v[lo]+" = "+d+".","用图例读出每一行："+v[hi]+" − "+v[lo]+" = "+d+"。"];
+    ask(three(d,[v[hi]+v[lo],pgUnits(v[hi])/2-pgUnits(v[lo])/2,d+pg.k]),nf,function(){ step(pgAfter,["🎺 "+why[0],"🎺 "+why[1]],2200); },function(){ fail(why); }); }
+  function pgAfter(){ var pg=Q.pg; pg.qn=0; pg.res=""; pgNext(); }
+
+  // ---------- cannon bars: a bar graph; pull the bar to the number and fire the clown ----------
+  var ACTS=[["🦁","Lions","狮子"],["🐯","Tigers","老虎"],["🐻","Bears","熊"],["🦭","Seals","海豹"]];
+  function newCannon(){ var L=lv(), sc=L<=2?2:L<=4?5:10, sub=L>=5?2:1, nb=L<=1?3:4, vals=[], t=0;
+    do{ vals=[]; for(var i=0;i<nb;i++) vals.push(rint(1,8*sub)*sc/sub); } while((new Set(vals)).size<nb&&t++<80);
+    Q.need=4; Q.cn={sc:sc,sub:sub,vals:vals,set:vals.map(function(){ return 1; }),bar:-1,res:"",qn:0}; Q.scene=cnScene; cnNext(); }
+  function cnNext(){ var cn=Q.cn, nb=cn.vals.length, b; do{ b=K.rnd(nb); } while(b===cn.bar&&nb>1);
+    cn.bar=b; cn.set[b]=0; cn.res=""; Q.cnst={cur:0,min:0,max:8*cn.sub}; Q.anim=false; K.hideAll();
+    task(["🎯 "+ACTS[b][1]+" got "+cn.vals[b]+" votes. Pull their cannon bar up to "+cn.vals[b]+", then Fire!","🎯 "+ACTS[b][2]+"得了 "+cn.vals[b]+" 票。把它的大炮柱子拉到 "+cn.vals[b]+"，然后按“发射！”"]);
+    stepper(Q.cnst,"💥 "+T("Fire!","发射！"),cnGo,["⏬","🔽","🔼","⏫"]); }
+  function cnGeo(){ var bx=area(), wide=bx.w>560, x0=bx.x+(wide?60:42), x1=bx.x+bx.w-(wide?20:10), base=bx.y+bx.h-(wide?40:34), top=bx.y+(wide?40:34), nb=Q.cn.vals.length, bw=(x1-x0)/nb;
+    return {wide:wide,x0:x0,x1:x1,base:base,top:top,bw:bw,X:function(i){ return x0+bw*(i+.5); },Y:function(v){ return base-(v/(8*Q.cn.sc))*(base-top); }}; }
+  function cnScene(){ var cn=Q.cn, g=cnGeo(), h='<svg class="sv" width="'+W+'" height="'+H+'"><g class="main">', i;
+    for(i=0;i<=8;i++){ var y=g.Y(i*cn.sc); h+=seg([g.x0,y],[g.x1,y],"#e8d9c0",1.5)+tx2(g.x0-8,y,String(i*cn.sc),DK,"end"); }
+    h+=seg([g.x0,g.base],[g.x1,g.base],DK,2.5)+seg([g.x0,g.base],[g.x0,g.top-10],DK,2.5);
+    var cols=["#f6a623","#ef6c57","#8d6e63","#4fa3d9"];
+    cn.vals.forEach(function(v,j){ var val=j===cn.bar?Q.cnst.cur*cn.sc/cn.sub:cn.set[j]?v:0, x=g.X(j), w=Math.min(g.bw*.55,g.wide?70:44);
+      if(val>0) h+=rect(x-w/2,g.Y(val),w,g.base-g.Y(val),cols[j],"#5a3a00",2,4);
+      h+=tx2(x,g.base+18,ACTS[j][0],DK,"middle","ani"); });
+    h+='</g></svg>';
+    var b=cn.bar, xb=g.X(b), vb=Q.cnst.cur*cn.sc/cn.sub, yb=g.Y(vb);
+    h+='<div class="can'+(cn.res?" boom":"")+'" style="left:'+f1(xb)+'px;top:'+f1(yb-6)+'px">💣</div>';
+    if(cn.res){ var land=cn.res==="ok"?["🪣💦",g.base-40]:cn.res==="hi"?["🎪🤡",g.top-8]:["🍿🤡",g.base-30]; h+='<div class="flyer '+cn.res+'" style="left:'+f1(xb)+'px;top:'+f1(yb-20)+'px;--dx:'+f1(cn.res==="ok"?60:cn.res==="hi"?30:-40)+'px;--dy:'+f1(land[1]-yb)+'px">🤡</div><div class="land" style="left:'+f1(xb+(cn.res==="ok"?60:cn.res==="hi"?30:-40))+'px;top:'+f1(land[1])+'px">'+land[0]+'</div>'; }
+    if(!cn.res&&cn.qn===0){ h+='<div class="hd v" id="cnhd" style="left:'+f1(xb+Math.min(g.bw*.42,g.wide?56:36))+'px;top:'+f1(yb)+'px">↕</div>';
+      Q.sl={P:function(i){ return [xb+Math.min(g.bw*.42,g.wide?56:36),g.Y(i*cn.sc/cn.sub)]; },tap:true,prev:null};
+      h+=tks(0,8*cn.sub,function(i){ return [xb,g.Y(i*cn.sc/cn.sub)]; },g.bw*.9,Math.max(8,(g.base-g.top)/(8*cn.sub)));
+      if(!Q.anim) slAct(Math.round(cn.vals[b]*cn.sub/cn.sc)); }
+    return h; }
+  function cnGo(){ var cn=Q.cn, v=Q.cnst.cur*cn.sc/cn.sub, w=cn.vals[cn.bar]; if(busyQ()) return;
+    cn.res=v===w?"ok":v>w?"hi":"lo"; K.hideAll(); K.tone([120,80],.15,"sawtooth"); draw(); $("stage").classList.add("quake"); K.later(function(){ $("stage").classList.remove("quake"); },500);
+    var why=["Each line is "+cn.sc+(cn.sub>1?" and halfway is "+(cn.sc/2):"")+". "+w+" is "+(w/cn.sc)+" lines up.","每条线是 "+cn.sc+(cn.sub>1?"，两条线正中间是 "+(cn.sc/2):"")+"。"+w+" 在第 "+(w/cn.sc)+" 条线。"];
+    if(cn.res==="ok"){ cn.set[cn.bar]=1; K.later(function(){ K.tone([523,659,784],.08); tell(["Splash! A perfect landing in the bucket! Waaah!","扑通！正好落进水桶，观众“哇——”！"]); },700); return step(cnAfter,null,2000); }
+    Q.anim=true; K.later(function(){ if(Q.over) return; fail(cn.res==="hi"?["Too high! The clown is stuck on the tent roof. "+why[0],"拉太高了！小丑挂在帐篷顶上下不来。"+why[1]]:["Too low! The clown plopped into the popcorn. "+why[0],"拉太低了！小丑“噗”地掉进了爆米花堆。"+why[1]]);
+      K.later(function(){ if(Q.over) return; cn.res=""; Q.anim=false; stepper(Q.cnst,"💥 "+T("Fire!","发射！"),cnGo,["⏬","🔽","🔼","⏫"]); },1400); },800); }
+  function cnAfter(){ var cn=Q.cn; cn.res=""; Q.anim=false; if(cn.qn===1){ cn.qn=0; return cnNext(); } cn.qn=1; draw();
+    var v=cn.vals, n=v.length, a=K.rnd(n), b; do{ b=K.rnd(n); } while(b===a); var hi=v[a]>v[b]?a:b, lo=hi===a?b:a, d=v[hi]-v[lo];
+    task(["🎯 How many more votes did the "+ACTS[hi][1]+" get than the "+ACTS[lo][1]+"?","🎯 "+ACTS[hi][2]+"比"+ACTS[lo][2]+"多得几票？"]);
+    var why=[ACTS[hi][0]+" "+v[hi]+" − "+ACTS[lo][0]+" "+v[lo]+" = "+d+" votes.",ACTS[hi][0]+" "+v[hi]+" − "+ACTS[lo][0]+" "+v[lo]+" = "+d+" 票。"];
+    ask(three(d,[v[hi]+v[lo],d/cn.sc,d+cn.sc]),nf,function(){ step(cnAfter,["📏 "+why[0],"📏 "+why[1]],2200); },function(){ fail(why); }); }
+
+  // ---------- cookie boxes: equal groups ----------
+  function newCookie(){ Q.need=4; Q.ck={}; Q.scene=ckScene; ckNext(); }
+  function ckNext(){ var ck=Q.ck, L=lv(), g, s, t=0;
+    do{ g=L<=2?rint(2,3):L<=4?rint(2,5):rint(3,6); s=L<=2?rint(2,5):L<=4?rint(2,6):rint(3,7); } while(!fresh("ck"+g+"x"+s)&&t++<60);
+    ck.g=g; ck.s=s; ck.box=[]; for(var i=0;i<g;i++) ck.box.push(0); ck.pile=g*s; ck.res=""; ck.dog=-1; ck.stage=0; Q.anim=false; K.hideAll();
+    task(["🍪 Pack all "+(g*s)+" cookies into the "+g+" boxes so every box has the same. Tap a box (or drag the cookie pile onto it) to add one, tap a cookie to take it out. Then press Packed!","🍪 把 "+(g*s)+" 块饼干装进 "+g+" 个盒子，每盒一样多。点盒子（或者把饼干堆拖过去）放一块，点盒子里的饼干拿出来。装好按“装好了！”"]);
+    ckBtns(); }
+  function ckBtns(){ var ck=Q.ck; K.btns('<button type="button" class="bb sp" data-s="clr">↩️ '+T("Start over","重来")+'</button><button type="button" class="bb go" data-s="go">🎀 '+T("Packed!","装好了！")+'</button>',2);
+    Q.sp=function(c){ if(busyQ()||ck.stage||ck.dog>=0) return; if(c==="clr"){ ck.box=ck.box.map(function(){ return 0; }); ck.pile=ck.g*ck.s; pop(); return draw(); } ckGo(); }; draw(); }
+  function ckGeo(){ var bx=area(), wide=bx.w>560, g=Q.ck.g, cols=bx.w<420&&g>3?3:g, rows=Math.ceil(g/cols), bw=Math.min(wide?130:100,(bx.w-16)/cols), bh=Math.min(wide?120:96,(bx.h-(wide?96:86))/rows), py=bx.y+(wide?22:16);
+    return {wide:wide,bw:bw,bh:bh,py:py,cx:bx.x+bx.w/2,B:function(i){ var r=Math.floor(i/cols), c=i%cols, inRow=Math.min(cols,g-r*cols); return [bx.x+bx.w/2+(c-(inRow-1)/2)*bw,py+(wide?70:62)+r*bh]; }}; }
+  function ckScene(){ var ck=Q.ck, g=ckGeo(), h='', i, j;
+    h+='<div class="belt" style="left:'+f1(g.cx)+'px;top:'+f1(g.py)+'px" id="pile">'+(ck.pile>12?'🍪 × '+ck.pile:Array(ck.pile+1).join('🍪')||'✨')+'</div>';
+    for(i=0;i<ck.g;i++){ var p=g.B(i), n=ck.box[i], fz=Math.max(12,Math.min(22,g.bw/5.2)), c='';
+      for(j=0;j<n;j++) c+='<span class="ck" data-k="'+i+'">🍪</span>';
+      var cry=ck.res==="bad"&&n<Math.max.apply(null,ck.box), shut=ck.stage>=1;
+      h+='<div class="box'+(shut?" shut":"")+'" data-x="'+i+'" style="left:'+f1(p[0])+'px;top:'+f1(p[1])+'px;width:'+f1(g.bw-8)+'px;height:'+f1(g.bh-10)+'px;font-size:'+f1(fz)+'px">'+(shut?'<span class="bow">🎀</span>':c)+'<i class="who">'+(cry?"🐻😭":"🐻")+'</i></div>'; }
+    if(ck.dog>=0) h+='<div class="dog" data-dg="1" style="left:'+f1(g.cx+40)+'px;top:'+f1(g.py+10)+'px">🐶🍪</div>';
+    if(!Q.anim&&!ck.stage){ if(ck.dog>=0) Q.act={t:"taps",sels:['#scene .dog'],trap:null};
+      else { var mn=Math.min.apply(null,ck.box), mx=Math.max.apply(null,ck.box), ti=ck.box.indexOf(mn);
+        if(ck.pile===0&&mn===mx) Q.act={t:"boxes",go:1};
+        else if(mx>ck.s) Q.act={t:"boxes",clr:1};
+        else { var bp=g.B(ti); Q.act={t:"boxes",sel:'#scene .box[data-x="'+ti+'"]',P:[g.cx,g.py+14],T:[bp[0],bp[1]+20],trap:'#scene .box[data-x="'+((ti+1)%ck.g)+'"]'}; } } }
+    return h; }
+  function ckAdd(i){ var ck=Q.ck; if(busyQ()||ck.stage||ck.dog>=0) return; if(ck.pile<=0){ K.tone([300],.06); return tell(["No cookies left on the belt!","传送带上没有饼干啦！"]); } ck.pile--; ck.box[i]++; K.tone([700+ck.box[i]*30],.04); draw(); }
+  function ckTake(i){ var ck=Q.ck; if(busyQ()||ck.stage||ck.dog>=0||ck.box[i]<=0) return; ck.box[i]--; ck.pile++; pop(); draw(); }
+  function ckGo(){ var ck=Q.ck, mx=Math.max.apply(null,ck.box), mn=Math.min.apply(null,ck.box);
+    if(ck.pile>0) return tell(["There are still cookies on the belt! Pack them all.","传送带上还有饼干！全部装进去。"]);
+    if(mx!==mn){ ck.res="bad"; var b=ck.box.indexOf(mx); ck.box[b]--; ck.pile++; ck.dog=b; K.tone([500,700,500,900],.07,"square"); draw();
+      return fail(["Woof! The puppy grabbed a cookie from the fullest box and ran! "+ck.g+" boxes with "+ck.s+" each make "+(ck.g*ck.s)+". Tap the puppy to get the cookie back.","汪！小狗从最满的盒子里叼走一块饼干跑了！"+ck.g+" 盒，每盒 "+ck.s+" 块，一共 "+(ck.g*ck.s)+" 块。点一下小狗，把饼干要回来。"]); }
+    ck.stage=1; ck.res=""; K.tone([523,659,784,1047],.07); burst(); K.hideAll();
+    step(ckAsk,["🎀 "+T("Snap! Every box gets a bow.","啪！每个盒子都扎上了蝴蝶结。"),"🎀 啪！每个盒子都扎上了蝴蝶结。"],1500); }
+  function ckDog(){ var ck=Q.ck; if(ck.dog<0||Q.anim) return; ck.dog=-1; ck.res=""; K.tone([800,1000],.05); tell(["Good puppy! It drops the cookie back on the belt.","乖狗狗！它把饼干放回了传送带。"]); draw(); }
+  function ckAsk(){ var ck=Q.ck, g=ck.g, s=ck.s; ck.stage=2; Q.anim=false; draw();
+    task(["🍪 "+g+" boxes with "+s+" cookies in each. Which multiplication matches?","🍪 "+g+" 盒，每盒 "+s+" 块。哪个乘法算式对？"]);
+    var why=[g+" groups of "+s+" is "+g+" × "+s+" = "+(g*s)+".",g+" 个 "+s+" 就是 "+g+" × "+s+" = "+(g*s)+"。"];
+    ask(strs3(mulS(g,s),[g+" + "+s,mulS(g,s+1),mulS(g+1,s)]),idS,function(){ step(ckNext,["✨ "+why[0],"✨ "+why[1]],2200); },function(){ fail(why); }); }
+
+  // ---------- magic garden: drag out an array of flowers ----------
+  function newGarden(){ Q.need=4; Q.gd={}; Q.scene=gdScene; gdNext(); }
+  function gdNext(){ var gd=Q.gd, L=lv(), r, c, t=0, bx=area(), C=bx.w>560?9:7;
+    do{ r=rint(2,L<=2?4:6); c=rint(2,Math.min(C,L<=2?5:9)); } while((r===c&&K.rnd(2))||!fresh("gd"+r+"x"+c)&&t++<60);
+    gd.r=r; gd.c=c; gd.R=6; gd.C=C; gd.sr=0; gd.sc=0; gd.res=""; gd.stage=0; Q.anim=false; K.hideAll();
+    if(L>=5) task(["🌷 Plant "+(r*c)+" flowers in "+r+" equal rows. Drag from the 🌱 corner (or tap a square) to mark the flower bed, then press Plant!","🌷 种 "+(r*c)+" 朵花，排成一样多的 "+r+" 行。从 🌱 角开始拖（或者点一个格子）画出花田，然后按“种花！”"]);
+    else task(["🌷 Plant "+r+" rows with "+c+" flowers in each row. Drag from the 🌱 corner (or tap a square) to mark the flower bed, then press Plant!","🌷 种 "+r+" 行，每行 "+c+" 朵花。从 🌱 角开始拖（或者点一个格子）画出花田，然后按“种花！”"]);
+    K.btns('<button type="button" class="bb go" data-s="go">🌱 '+T("Plant!","种花！")+'</button>',1);
+    Q.sp=function(){ if(busyQ()||gd.stage) return; gdGo(); }; draw(); }
+  function gdGeo(){ var gd=Q.gd, bx=area(), wide=bx.w>560, cs=Math.min(wide?54:44,(bx.w-20)/gd.C,(bx.h-36)/gd.R), x0=bx.x+bx.w/2-gd.C*cs/2, y0=bx.y+6;
+    return {wide:wide,cs:cs,x0:x0,y0:y0,P:function(i,j){ return [x0+(j+.5)*cs,y0+(i+.5)*cs]; },cell:function(x,y){ return [Math.floor((y-y0)/cs),Math.floor((x-x0)/cs)]; }}; }
+  function gdScene(){ var gd=Q.gd, g=gdGeo(), h='', i, j, rr=gd.sr, cc=gd.sc, fz=g.cs*.62;
+    h+='<div class="soil" style="left:'+f1(g.x0)+'px;top:'+f1(g.y0)+'px;width:'+f1(gd.C*g.cs)+'px;height:'+f1(gd.R*g.cs)+'px;background-size:'+f1(g.cs)+'px '+f1(g.cs)+'px"></div>';
+    if(rr&&cc) h+='<div class="bed'+(gd.res?" "+gd.res:"")+'" style="left:'+f1(g.x0)+'px;top:'+f1(g.y0)+'px;width:'+f1(cc*g.cs)+'px;height:'+f1(rr*g.cs)+'px"></div>';
+    for(i=0;i<gd.R;i++) for(j=0;j<gd.C;j++){ var p=g.P(i,j), on=i<rr&&j<cc, fl=gd.stage>=1&&on?'🌷':gd.res==="bad"&&on?'🌵':(!i&&!j?'🌱':'');
+      h+='<div class="cell'+(fl==='🌷'?" grow":"")+(gd.bee===i&&on?" buzz":"")+'" data-g="'+i+','+j+'" style="left:'+f1(p[0])+'px;top:'+f1(p[1])+'px;width:'+f1(g.cs-2)+'px;height:'+f1(g.cs-2)+'px;font-size:'+f1(fz)+'px;animation-delay:'+(i*.12)+'s">'+fl+'</div>'; }
+    if(gd.res==="bad") h+='<div class="crow" style="left:'+f1(g.x0+cc*g.cs)+'px;top:'+f1(g.y0)+'px">🐦‍⬛<b>'+T("Caw caw!","嘎嘎！")+'</b></div>';
+    if(gd.bee!=null&&gd.bee>=0){ var bp=g.P(gd.bee,cc-1); h+='<div class="bee" style="left:'+f1(bp[0]+g.cs*.6)+'px;top:'+f1(bp[1]-g.cs*.4)+'px">🐝<b>'+((gd.bee+1)*gd.c)+'</b></div>'; }
+    if(!Q.anim&&!gd.stage&&!gd.res){ var tp=g.P(gd.r-1,gd.c-1), tw=g.P(gd.r<gd.R?gd.r:gd.r-2,gd.c-1); Q.act={t:"grid",sel:'#scene .cell[data-g="'+(gd.r-1)+','+(gd.c-1)+'"]',trap:'#scene .cell[data-g="'+(gd.r<gd.R?gd.r:gd.r-2)+','+(gd.c-1)+'"]',P:g.P(0,0),T:tp,want:[gd.r,gd.c],cur:[gd.sr,gd.sc],tw:tw}; }
+    return h; }
+  function gdSet(i,j){ var gd=Q.gd; if(busyQ()||gd.stage||gd.res) return; i=Math.max(0,Math.min(gd.R-1,i)); j=Math.max(0,Math.min(gd.C-1,j)); if(gd.sr===i+1&&gd.sc===j+1) return; gd.sr=i+1; gd.sc=j+1; pop(); draw(); }
+  function gdGo(){ var gd=Q.gd; if(!gd.sr) return tell(["Mark the flower bed first: drag from the 🌱 corner.","先画出花田：从 🌱 角开始拖。"]);
+    if(gd.sr===gd.r&&gd.sc===gd.c){ gd.stage=1; K.tone([523,587,659,784],.07); K.hideAll(); return step(gdAsk,["🌷 "+T("Pop pop pop! The flowers sprout and dance.","噗噗噗！花一排排冒出来，跳起舞来。"),"🌷 噗噗噗！花一排排冒出来，跳起舞来。"],1600); }
+    gd.res="bad"; K.tone([300,200,150],.1,"triangle"); draw();
+    fail(["Achoo! Sneezing cacti! You made "+gd.sr+" rows of "+gd.sc+". The bed needs "+gd.r+" rows with "+gd.c+" in each row.","阿嚏！长出了打喷嚏的仙人掌！你种了 "+gd.sr+" 行，每行 "+gd.sc+" 个。要的是 "+gd.r+" 行，每行 "+gd.c+" 朵。"]);
+    if(!Q.over){ Q.anim=true; K.later(function(){ if(Q.over) return; gd.res=""; gd.sr=0; gd.sc=0; Q.anim=false; draw(); },1600); } }
+  function gdAsk(){ var gd=Q.gd, r=gd.r, c=gd.c, n=r*c; gd.stage=2; Q.anim=false; draw();
+    task(["🌷 How many flowers are in the garden?","🌷 花田里一共有几朵花？"]);
+    var seq=[]; for(var i=1;i<=r;i++) seq.push(i*c);
+    var why=[r+" rows of "+c+": "+seq.join(", ")+". "+r+" × "+c+" = "+n+".",r+" 行，每行 "+c+"："+seq.join("、")+"。"+r+" × "+c+" = "+n+"。"];
+    ask(three(n,[r+c,n-c,n+r]),nf,function(){ gdBee(0,why); },function(){ fail(why); }); }
+  function gdBee(i,why){ var gd=Q.gd; Q.anim=true; Q.act=null; K.hideAll(); gd.bee=i; K.tone([800+i*80],.06); draw();
+    if(i<gd.r-1) return K.later(function(){ if(!Q.over) gdBee(i+1,why); },420);
+    K.later(function(){ gd.bee=null; Q.anim=false; step(gdNext,["🐝 "+why[0],"🐝 "+why[1]],2200); },500); }
+
+  // ---------- trampoline monkey: skip counting; put the banana where it will land ----------
+  function newTramp(){ Q.need=4; Q.tp={}; Q.scene=tpScene; tpNext(); }
+  function tpNext(){ var tp=Q.tp, L=lv(), k=L<=2?pick([2,5,10]):pick([2,3,4,5,10]), more=L<=2?1:rint(1,L>=5?3:2), J=rint(2,3), t=0;
+    while(!fresh("tp"+k+"/"+J+"/"+more)&&t++<30){ J=rint(2,4); more=L<=2?1:rint(1,3); }
+    var hi=k*Math.max(10,J+more+2); if(hi>100) hi=100; var unit=k===10?5:1;
+    tp.k=k; tp.J=J; tp.more=more; tp.hi=hi; tp.unit=unit; tp.at=0; tp.n=0; tp.stage=0; tp.res=""; tp.combo=tp.combo||0;
+    Q.tpst={cur:0,min:0,max:hi/unit}; Q.anim=false; K.hideAll();
+    task(["🐒 The monkey bounces "+k+" at a time. Tap it "+J+" times to watch it bounce!","🐒 小丑猴每次跳 "+k+" 格。点它 "+J+" 下，看它蹦！"]); draw(); }
+  function tpGeo(){ var bx=area(), wide=bx.w>560, x0=bx.x+(wide?30:18), x1=bx.x+bx.w-(wide?30:18), y=bx.y+bx.h*.62; return {wide:wide,x0:x0,x1:x1,y:y,X:function(v){ return x0+v/Q.tp.hi*(x1-x0); }}; }
+  function tpScene(){ var tp=Q.tp, g=tpGeo(), h='<svg class="sv" width="'+W+'" height="'+H+'"><g class="main">', v, lab=tp.hi>50?20:10;
+    h+=seg([g.x0-6,g.y],[g.x1+6,g.y],DK,3);
+    for(v=0;v<=tp.hi;v+=tp.unit){ var big=v%lab===0, x=g.X(v); h+=seg([x,g.y-(big?9:5)],[x,g.y+(big?9:5)],DK,big?2:1.2); if(big) h+=tx2(x,g.y+22,String(v),DK); }
+    for(v=tp.k;v<=tp.at;v+=tp.k){ var xa=g.X(v-tp.k), xb=g.X(v); h+='<path d="M'+f1(xa)+' '+f1(g.y-6)+' Q'+f1((xa+xb)/2)+' '+f1(g.y-60)+' '+f1(xb)+' '+f1(g.y-6)+'" fill="none" stroke="#f08a24" stroke-width="2.5" stroke-dasharray="0"/>'+tx2(xb,g.y-34,String(v),"#c2541b"); }
+    h+='</g></svg>';
+    h+='<div class="tramp" style="left:'+f1(g.X(0))+'px;top:'+f1(g.y+30)+'px">🎪</div>';
+    var mx=g.X(tp.at), cls=tp.res==="slip"?" slip":tp.res==="flip"?" flip":tp.hop?" hop":"";
+    h+='<div class="monk'+cls+'" id="monk" data-mk="1" style="left:'+f1(mx)+'px;top:'+f1(g.y-10)+'px">🐒</div>';
+    if(tp.res==="star") h+='<div class="star" style="left:'+f1(mx)+'px;top:'+f1(g.y-120)+'px">⭐</div>';
+    if(tp.stage===1){ var bv=Q.tpst.cur*tp.unit; h+='<div class="hd ban" id="bhd" style="left:'+f1(g.X(bv))+'px;top:'+f1(g.y+56)+'px">🍌</div>';
+      Q.sl={P:function(i){ return [g.X(i*tp.unit),g.y+56]; },tap:true,prev:null};
+      h+=tks(0,Q.tpst.max,function(i){ return [g.X(i*tp.unit),g.y+40]; },Math.max(6,(g.x1-g.x0)/Q.tpst.max),56);
+      if(!Q.anim) slAct((tp.at+tp.k*tp.more)/tp.unit); }
+    else if(tp.stage===0&&!Q.anim) Q.act={t:"taps",sels:["#monk"],trap:null};
+    return h; }
+  function tpHop(){ var tp=Q.tp; if(busyQ()||tp.stage!==0) return; tp.at+=tp.k; tp.n++; tp.hop=true; K.tone([400,800],.05); draw(); tell([tp.at+"!",tp.at+"！"]);
+    Q.anim=true; K.later(function(){ tp.hop=false; Q.anim=false; if(tp.n>=tp.J){ tp.stage=1; Q.tpst.cur=0;
+      var m=tp.more; task(m===1?["🍌 Where will the monkey land on its next bounce? Drag the banana there (or tap the line), then press Bounce!","🍌 小丑猴下一跳会落在哪里？把香蕉拖过去（或者点数轴），然后按“跳！”"]:["🍌 Where will the monkey land after "+m+" more bounces? Drag the banana there, then press Bounce!","🍌 再跳 "+m+" 下，小丑猴会落在哪里？把香蕉拖过去，然后按“跳！”"]);
+      stepper(Q.tpst,"🤸 "+T("Bounce!","跳！"),tpGo); } else draw(); },420); }
+  function tpGo(){ var tp=Q.tp, b=Q.tpst.cur*tp.unit, w=tp.at+tp.k*tp.more; if(busyQ()) return; K.hideAll(); Q.anim=true; Q.act=null;
+    var seq=[]; for(var i=1;i<=tp.more;i++) seq.push(tp.at+i*tp.k);
+    var why=["From "+tp.at+", count on by "+tp.k+": "+seq.join(", ")+". It lands on "+w+".","从 "+tp.at+" 开始，每次加 "+tp.k+"："+seq.join("、")+"。它落在 "+w+"。"];
+    var j=0; (function hop(){ if(Q.over) return; if(j>=tp.more){ return K.later(function(){ tpLand(b,w,why); },300); } tp.at+=tp.k; tp.hop=true; K.tone([400,800],.05); draw(); j++; K.later(function(){ tp.hop=false; hop(); },420); })(); }
+  function tpLand(b,w,why){ var tp=Q.tp; Q.anim=false;
+    if(b===w){ tp.combo++; tp.res=tp.combo>=2?"star":"flip"; K.tone([523,659,784,1047],.07); draw(); return step(tpAsk,[tp.combo>=2?"⭐ "+T("Caught the banana and bounced up to grab a star!","接住香蕉，一下蹦到天上摘了颗星星！"):"🍌 "+T("Caught it! Somersault!","接住了！翻个跟头！"),tp.combo>=2?"⭐ 接住香蕉，一下蹦到天上摘了颗星星！":"🍌 接住了！翻个跟头！"],1700); }
+    tp.combo=0; tp.res="slip"; K.tone([600,300,150],.1,"triangle"); draw(); fail(["Whoops, a banana peel! The monkey slid into the water bucket. "+why[0],"哎呀，踩到香蕉皮，小丑猴滑进了水桶！"+why[1]]);
+    if(!Q.over){ Q.anim=true; K.later(function(){ if(Q.over) return; tp.res=""; Q.anim=false; tpAsk(); },1600); } }
+  function tpAsk(){ var tp=Q.tp, k=tp.k, n=rint(3,Math.min(10,Math.floor(tp.hi/k))), T0=n*k; tp.res=""; tp.stage=2; Q.anim=false; draw();
+    task(["🐒 Bouncing "+k+" at a time from 0, how many bounces to reach "+T0+"?","🐒 从 0 开始，每次跳 "+k+"，要跳几下才能到 "+T0+"？"]);
+    var seq=[]; for(var i=1;i<=n;i++) seq.push(i*k);
+    var why=["Count by "+k+"s: "+seq.join(", ")+". That is "+n+" bounces: "+n+" × "+k+" = "+T0+".","每次数 "+k+"："+seq.join("、")+"。一共 "+n+" 下："+n+" × "+k+" = "+T0+"。"];
+    ask(three(n,[T0-k,n+1,k]),nf,function(){ step(tpNext,["🐒 "+why[0],"🐒 "+why[1]],2400); },function(){ fail(why); }); }
+
+  // ---------- balloon wall: turn it around; r × c = c × r ----------
+  function newBalloon(){ Q.need=3; Q.bl={round:0}; Q.scene=blScene; blNext(); }
+  function blNext(){ var bl=Q.bl, L=lv(), r, c, t=0;
+    do{ r=rint(2,L<=2?3:5); c=rint(r+1,L<=2?5:L<=4?7:9); } while(!fresh("bl"+r+"x"+c)&&t++<50);
+    bl.r=r; bl.c=c; bl.rot=0; bl.spin=false; bl.rows=[]; bl.stage=0; bl.round++; bl.pop=false; Q.anim=false; K.hideAll();
+    task(["🎈 The balloon wall has "+r+" rows of "+c+" balloons. Turn the 🔄 handle to spin the wall around!","🎈 气球墙有 "+r+" 行，每行 "+c+" 个气球。转动 🔄 手柄，把气球墙转个方向！"]); draw(); }
+  function blGeo(){ var bl=Q.bl, bx=area(), wide=bx.w>560, R=bl.rot?bl.c:bl.r, C=bl.rot?bl.r:bl.c, cs=Math.min(wide?46:38,(bx.w-90)/C,(bx.h-30)/R), x0=bx.x+bx.w/2-C*cs/2-20, y0=bx.y+(bx.h-R*cs)/2;
+    return {wide:wide,R:R,C:C,cs:cs,x0:x0,y0:y0,P:function(i,j){ return [x0+(j+.5)*cs,y0+(i+.5)*cs]; },kx:x0+C*cs+(wide?44:34),ky:y0+R*cs/2}; }
+  function blScene(){ var bl=Q.bl, g=blGeo(), h='', i, j, col=["#ef5350","#ffca28","#42a5f5","#66bb6a","#ab47bc"];
+    h+='<div class="bwall'+(bl.spin?" spin":"")+'" style="left:'+f1(g.x0)+'px;top:'+f1(g.y0)+'px;width:'+f1(g.C*g.cs)+'px;height:'+f1(g.R*g.cs)+'px">';
+    for(i=0;i<g.R;i++) for(j=0;j<g.C;j++){ var popd=bl.pop||bl.rows.indexOf(i)>=0&&bl.stage===1&&false; h+='<i class="bal'+(bl.pop?" pop":"")+(bl.rows.indexOf(i)>=0?" cnt":"")+'" style="left:'+f1((j+.5)*g.cs)+'px;top:'+f1((i+.5)*g.cs)+'px;width:'+f1(g.cs*.78)+'px;height:'+f1(g.cs*.9)+'px;background:'+col[(i+j)%5]+'"></i>'; }
+    h+='</div>';
+    if(bl.stage===1) for(i=0;i<g.R;i++){ var p=g.P(i,g.C-1), done=bl.rows.indexOf(i)>=0; h+='<div class="brow'+(done?" done":"")+'" data-w="'+i+'" style="left:'+f1(g.x0+g.C*g.cs/2)+'px;top:'+f1(p[1])+'px;width:'+f1(g.C*g.cs+8)+'px;height:'+f1(g.cs)+'px">'+(done?'<b>'+((bl.rows.indexOf(i)+1)*g.C)+'</b>':'')+'</div>'; }
+    if(bl.stage===0) h+='<div class="knob'+(bl.spin?" turn":"")+'" id="knob" data-kn="1" style="left:'+f1(g.kx)+'px;top:'+f1(g.ky)+'px">🔄</div>';
+    if(bl.pop) h+='<div class="candy" style="left:'+f1(g.x0+g.C*g.cs/2)+'px;top:'+f1(g.y0+g.R*g.cs)+'px">🍬🍭🍬🍫🍬</div>';
+    if(!Q.anim){ if(bl.stage===0) Q.act={t:"taps",sels:["#knob"],trap:null};
+      else if(bl.stage===1){ var todo=[]; for(i=0;i<g.R;i++) if(bl.rows.indexOf(i)<0) todo.push('#scene .brow[data-w="'+i+'"]'); Q.act={t:"taps",sels:todo.slice(0,1),trap:null}; } }
+    return h; }
+  function blTurn(){ var bl=Q.bl; if(busyQ()||bl.stage!==0) return; bl.spin=true; Q.anim=true; K.tone([300,400,500,600],.06); draw();
+    K.later(function(){ if(Q.over) return; bl.spin=false; bl.rot=1; bl.stage=1; Q.anim=false;
+      task(["🎈 Now it is "+bl.c+" rows of "+bl.r+". Tap each row to count the balloons!","🎈 现在变成了 "+bl.c+" 行，每行 "+bl.r+" 个。点每一行，数一数气球！"]); draw(); },900); }
+  function blRow(i){ var bl=Q.bl; if(busyQ()||bl.stage!==1||bl.rows.indexOf(i)>=0) return; bl.rows.push(i); K.tone([500+bl.rows.length*60],.05); tell([String(bl.rows.length*bl.r),String(bl.rows.length*bl.r)]); draw();
+    if(bl.rows.length<bl.c) return; bl.stage=2; draw(); blSame(); }
+  function blSame(){ var bl=Q.bl, r=bl.r, c=bl.c, n=r*c;
+    task(["🎈 Before: "+r+" rows of "+c+" = "+n+". After turning: "+c+" rows of "+r+". Did the number of balloons change?","🎈 转之前："+r+" 行，每行 "+c+"，一共 "+n+" 个。转之后："+c+" 行，每行 "+r+"。气球数变了吗？"]);
+    var why=["Turning the wall does not add or take away balloons: "+r+" × "+c+" = "+c+" × "+r+" = "+n+".","转一转，气球一个没多也一个没少："+r+" × "+c+" = "+c+" × "+r+" = "+n+"。"];
+    ask(strs3(T("Same number","一样多"),[T("More","变多了"),T("Fewer","变少了")]),idS,function(){ bl.pop=true; K.tone([900,700,500,300],.05); burst(); step(blTug,["🍬 "+why[0]+" Pop pop pop!","🍬 "+why[1]+"砰砰砰！"],2200); },function(){ fail(["Pfffft! A balloon zoomed around and bonked the monkey. "+why[0],"噗噜噜！一个气球漏气满场乱飞，撞到了小丑猴。"+why[1]]); }); }
+  function blTug(){ var bl=Q.bl, L=lv(), a=rint(2,6), b=rint(a+1,9); bl.pop=false; Q.anim=false;
+    if(bl.round>=2||L>=4&&K.rnd(2)){ var m=rint(2,9), n=rint(2,9);
+      task(["🎈 "+m+" × "+n+" = "+n+" × ?","🎈 "+m+" × "+n+" = "+n+" × ？"]);
+      var w=["Swap the two numbers: "+m+" × "+n+" = "+n+" × "+m+".","两个数交换位置，积不变："+m+" × "+n+" = "+n+" × "+m+"。"];
+      return ask(three(m,[n,m*n,m+1]),nf,function(){ step(blNext,["🎈 "+w[0],"🎈 "+w[1]],2200); },function(){ fail(w); }); }
+    task(["🐘🪢🦛 Tug of war! The elephants pull with "+a+" × "+b+" balloons, the hippos with "+b+" × "+a+". Who wins?","🐘🪢🦛 拔河比赛！大象队拉着 "+a+" × "+b+" 个气球，河马队拉着 "+b+" × "+a+" 个。谁会赢？"]);
+    var why=[a+" × "+b+" = "+b+" × "+a+" = "+(a*b)+": both teams have the same, so it is a tie. Both land on their bottoms!",a+" × "+b+" = "+b+" × "+a+" = "+(a*b)+"：两队一样多，是平手。两队都摔了个屁股墩！"];
+    ask(strs3(T("A tie","平手"),[T("The elephants","大象队"),T("The hippos","河马队")]),idS,function(){ step(blNext,["🪢 "+why[0],"🪢 "+why[1]],2400); },function(){ fail(why); }); }
+
+  // ---------- golden event: the monkey's challenge; catch the monkey's mistakes ----------
+  function newDuel(){ Q.need=4; Q.du={n:0,lie:-1}; Q.scene=duScene; duNext(); }
+  function duNext(){ var du=Q.du, L=lv(), kind=["groups","array","graph","jumps"][du.n%4], lie=K.rnd(5)<3, a, b, tru, say, txt;
+    if(kind==="groups"){ a=rint(2,5); b=rint(2,L>=5?8:6); tru=a*b; }
+    if(kind==="array"){ a=rint(2,5); b=rint(3,L>=5?9:7); tru=a*b; }
+    if(kind==="graph"){ a=rint(2,6); b=pick([2,5,10]); tru=a*b; }
+    if(kind==="jumps"){ a=rint(3,6); b=pick([2,3,4,5,10]); tru=a*b; }
+    say=lie?pick([tru+b,tru-b,a+b].filter(function(x){ return x>0&&x!==tru; })):tru;
+    du.kind=kind; du.a=a; du.b=b; du.tru=tru; du.say=say; du.lie=lie?1:0; du.tap=[]; du.st=0; du.n++; Q.anim=false; K.hideAll();
+    var S2={groups:["🐒 \"I packed "+a+" boxes with "+b+" cookies each. That's "+say+" cookies!\"","🐒 “我装了 "+a+" 盒，每盒 "+b+" 块饼干。一共 "+say+" 块！”"],
+      array:["🐒 \"My balloon wall: "+a+" rows of "+b+". That's "+say+" balloons!\"","🐒 “我的气球墙："+a+" 行，每行 "+b+" 个。一共 "+say+" 个！”"],
+      graph:["🐒 \"Each 🐟 is "+b+" penguins. This row has "+say+" penguins!\"","🐒 “每条 🐟 代表 "+b+" 只企鹅。这一行有 "+say+" 只！”"],
+      jumps:["🐒 \""+a+" bounces of "+b+" from 0: I land on "+say+"!\"","🐒 “从 0 开始，跳 "+a+" 下，每下 "+b+"：我落在 "+say+"！”"]}[kind];
+    task([S2[0]+" Tap things to check, then judge!",S2[1]+"可以点一点来检查，再判断！"]);
+    K.btns('<button type="button" class="bb sp" data-s="ok">👍 '+T("Right","对了")+'</button><button type="button" class="bb go" data-s="no">🚨 '+T("Caught you!","抓到你了！")+'</button>',2);
+    Q.sp=function(c){ if(busyQ()||du.st) return; duJudge(c==="no"); }; draw(); }
+  function duScene(){ var du=Q.du, bx=area(), wide=bx.w>560, h='', i, j, cx=bx.x+bx.w/2;
+    h+='<div class="duo" style="left:'+f1(bx.x+bx.w-(wide?50:30))+'px;top:'+f1(bx.y+4)+'px">🐒'+(du.st===2?'🏳️':'')+'</div>';
+    var items=[];
+    if(du.kind==="groups"){ var bw=Math.min(wide?110:76,(bx.w-60)/du.a); for(i=0;i<du.a;i++){ var x=cx+(i-(du.a-1)/2)*bw; h+='<div class="box dbx" style="left:'+f1(x)+'px;top:'+f1(bx.y+bx.h*.3)+'px;width:'+f1(bw-8)+'px;height:'+f1(Math.min(110,bx.h*.45))+'px;font-size:'+f1(Math.min(20,bw/4.6))+'px">'+Array(du.b+1).join('🍪')+'</div>'; items.push([x,bx.y+bx.h*.3+Math.min(110,bx.h*.45)+14]); } }
+    if(du.kind==="array"){ var cs=Math.min(wide?40:30,(bx.w-60)/du.b,(bx.h-80)/du.a), x0=cx-du.b*cs/2, y0=bx.y+50; for(i=0;i<du.a;i++){ for(j=0;j<du.b;j++) h+='<i class="bal sm" style="left:'+f1(x0+(j+.5)*cs)+'px;top:'+f1(y0+(i+.5)*cs)+'px;width:'+f1(cs*.78)+'px;height:'+f1(cs*.9)+'px;background:'+["#ef5350","#ffca28","#42a5f5","#66bb6a"][(i+j)%4]+'"></i>'; items.push([x0+du.b*cs+18,y0+(i+.5)*cs]); } }
+    if(du.kind==="graph"){ var fw=Math.min(wide?48:36,(bx.w-80)/du.a); h+='<div class="key" style="left:'+f1(cx)+'px;top:'+f1(bx.y+6)+'px">🐟 = '+du.b+' 🐧</div>'; for(i=0;i<du.a;i++){ var x2=cx+(i-(du.a-1)/2)*fw; h+='<div class="fish" style="left:'+f1(x2)+'px;top:'+f1(bx.y+bx.h*.45)+'px;font-size:'+f1(fw*.72)+'px">🐟</div>'; items.push([x2,bx.y+bx.h*.45+fw*.7]); } }
+    if(du.kind==="jumps"){ var hi=du.a*du.b+du.b*2, x0j=bx.x+24, x1j=bx.x+bx.w-24, yj=bx.y+bx.h*.6, X=function(v){ return x0j+v/hi*(x1j-x0j); };
+      h+='<svg class="sv" width="'+W+'" height="'+H+'"><g class="main">'+seg([x0j,yj],[x1j,yj],DK,3); for(i=0;i<=hi;i+=du.b) h+=seg([X(i),yj-6],[X(i),yj+6],DK,1.5); h+=tx2(X(0),yj+20,"0",DK)+'</g></svg>';
+      for(i=1;i<=du.a;i++) items.push([X(i*du.b),yj-30]);
+      h+='<div class="monk" style="left:'+f1(X(du.st?du.tru:0))+'px;top:'+f1(yj-10)+'px">🐒</div>'; }
+    items.forEach(function(p,k){ var on=du.tap.indexOf(k)>=0; h+='<div class="chk'+(on?" on":"")+'" data-ck="'+k+'" style="left:'+f1(p[0])+'px;top:'+f1(p[1])+'px">'+(on?(du.tap.indexOf(k)+1)*du.b:'👆')+'</div>'; });
+    du.items=items.length;
+    if(!Q.anim&&!du.st) Q.act={t:"judge",lie:du.lie,count:du.tap.length<1?'#scene .chk[data-ck="0"]':null};
+    return h; }
+  function duTap(k){ var du=Q.du; if(busyQ()||du.st||du.tap.indexOf(k)>=0) return; du.tap.push(k); K.tone([500+du.tap.length*60],.05); draw(); }
+  function duJudge(caught){ var du=Q.du, w=[{groups:du.a+" boxes of "+du.b,array:du.a+" rows of "+du.b,graph:du.a+" fish of "+du.b,jumps:du.a+" bounces of "+du.b}[du.kind]+" = "+du.a+" × "+du.b+" = "+du.tru+".",{groups:du.a+" 盒，每盒 "+du.b,array:du.a+" 行，每行 "+du.b,graph:du.a+" 条鱼，每条 "+du.b,jumps:du.a+" 下，每下 "+du.b}[du.kind]+"："+du.a+" × "+du.b+" = "+du.tru+"。"];
+    if(caught!==!!du.lie){ return fail(du.lie?["The monkey tricked you! "+w[0]+" It said "+du.say+".","被捣蛋猴骗了！"+w[1]+"它说的是 "+du.say+"。"]:["The monkey was right this time! "+w[0],"这次捣蛋猴说对了！"+w[1]]); }
+    du.st=1; K.hideAll();
+    if(!du.lie){ K.tone([523,659],.07); return step(duAfter,["👍 "+T("Right! ","对了！")+w[0],"👍 对了！"+w[1]],2000); }
+    K.tone([880,660,880,660],.06,"square"); tell(["🚨 Caught you, cheeky monkey!","🚨 抓到你了，捣蛋猴！"]);
+    task(["🚨 So what is the right number?","🚨 那正确的数是多少？"]);
+    ask(three(du.tru,[du.say,du.a+du.b,du.tru+du.b]),nf,function(){ step(duAfter,["🎯 "+w[0],"🎯 "+w[1]],2200); },function(){ fail(w); }); }
+  function duAfter(){ Q.anim=false; duNext(); }
+
+  // ---------- input ----------
+  var drg=null, moved=false;
+  function sceneZ(){ var sc=$("scene"), r=sc.getBoundingClientRect(); return {r:r,z:(sc.offsetWidth&&r.width/sc.offsetWidth)||1}; }
+  function scP(e){ var s=sceneZ(); return [(e.clientX-s.r.left)/s.z,(e.clientY-s.r.top)/s.z]; }
+  $("btns").addEventListener("click",function(e){ var b=e.target.closest?e.target.closest("button"):null; if(!b||!Q||b.disabled) return;
+    if(b.hasAttribute("data-o")&&Q.pick) return Q.pick(+b.getAttribute("data-o"));
+    if(b.hasAttribute("data-s")&&Q.sp) return Q.sp(b.getAttribute("data-s")); });
+  function curSt(){ return Q.k==="cannon"?Q.cnst:Q.k==="tramp"?Q.tpst:null; }
+  $("scene").addEventListener("click",function(e){ if(!Q||!e.target.closest||moved) return;
+    var t=e.target.closest("[data-t],[data-u],[data-o2],[data-bk],[data-f],[data-x],[data-k],[data-dg],[data-g],[data-mk],[data-kn],[data-w],[data-ck]"); if(!t) return;
+    if(t.hasAttribute("data-u")) return surTap(+t.getAttribute("data-u"));
+    if(t.hasAttribute("data-o2")) return clownPick(t.getAttribute("data-o2"));
+    if(busyQ()) return;
+    if(t.hasAttribute("data-bk")) return pgAdd(t.getAttribute("data-bk"));
+    if(t.hasAttribute("data-f")) return pgTake();
+    if(t.hasAttribute("data-dg")) return ckDog();
+    if(t.hasAttribute("data-k")) return ckTake(+t.getAttribute("data-k"));
+    if(t.hasAttribute("data-x")) return ckAdd(+t.getAttribute("data-x"));
+    if(t.hasAttribute("data-g")){ var c=t.getAttribute("data-g").split(","); return gdSet(+c[0],+c[1]); }
+    if(t.hasAttribute("data-mk")) return tpHop();
+    if(t.hasAttribute("data-kn")) return blTurn();
+    if(t.hasAttribute("data-w")) return blRow(+t.getAttribute("data-w"));
+    if(t.hasAttribute("data-ck")) return duTap(+t.getAttribute("data-ck"));
+    if(t.hasAttribute("data-t")){ var st=curSt(); if(st&&Q.act&&Q.act.t==="slide") return setv(st,+t.getAttribute("data-t")); } });
+  $("scene").addEventListener("pointerdown",function(e){ moved=false; if(!Q||busyQ()||!e.target.closest||Q.su) return; var el;
+    if((el=e.target.closest(".hd"))&&Q.sl&&Q.act&&Q.act.t==="slide") drg={t:"hd",el:el,v:curSt().cur};
+    else if(Q.k==="penguin"&&(el=e.target.closest(".bucket"))) drg={t:"ghost",kind:el.getAttribute("data-bk"),p0:scP(e),txt:el.getAttribute("data-bk")==="h"?'<span class="hf">🐟</span>':'🐟'};
+    else if(Q.k==="cookie"&&(el=e.target.closest("#pile"))&&Q.ck.pile>0) drg={t:"ghost",p0:scP(e),txt:'🍪'};
+    else if(Q.k==="garden"&&(el=e.target.closest(".cell"))&&!Q.gd.stage) drg={t:"bed",p0:scP(e)};
+    else if(Q.k==="balloon"&&(el=e.target.closest("#knob"))) drg={t:"knob",p0:scP(e)};
+    if(drg){ drg.moved=false; try{ (drg.el||el).setPointerCapture(e.pointerId); }catch(er){} e.preventDefault(); } });
+  $("scene").addEventListener("pointermove",function(e){ if(!drg) return; var p=scP(e);
+    if(!drg.moved){ if(drg.p0&&Math.abs(p[0]-drg.p0[0])+Math.abs(p[1]-drg.p0[1])<6) return; drg.moved=true; moved=true; if(drg.el) drg.el.classList.add("drag"); }
+    drg.p=p;
+    if(drg.t==="hd"){ var st=curSt(), best=st.cur, bd=1e9; for(var i=st.min;i<=st.max;i++){ var q=Q.sl.P(i), d=Math.abs(q[0]-p[0])+Math.abs(q[1]-p[1]); if(d<bd){ bd=d; best=i; } }
+      var q2=Q.sl.P(best); drg.el.style.left=f1(q2[0])+"px"; drg.el.style.top=f1(q2[1])+"px"; drg.v=best; return; }
+    if(drg.t==="ghost"){ if(!drg.gh){ drg.gh=document.createElement("div"); drg.gh.className="ghost"; drg.gh.innerHTML=drg.txt; $("scene").appendChild(drg.gh); } drg.gh.style.left=f1(p[0])+"px"; drg.gh.style.top=f1(p[1])+"px"; return; }
+    if(drg.t==="bed"){ var g=gdGeo(), c=g.cell(p[0],p[1]); if(c[0]>=0&&c[1]>=0) gdSet(c[0],c[1]); return; }
+    if(drg.t==="knob"){ var kn=$("knob"); if(kn) kn.style.transform="translate(-50%,-50%) rotate("+f1((p[1]-drg.p0[1])*3)+"deg)"; } });
+  function dragEnd(){ if(!drg) return; var d=drg; drg=null; if(d.gh) d.gh.remove(); if(!d.moved||!Q) return;
+    if(d.t==="hd"){ if(!busyQ()) setv(curSt(),d.v); draw(); return; }
+    if(busyQ()){ draw(); return; }
+    if(d.t==="knob"){ if(Math.abs(d.p[1]-d.p0[1])+Math.abs(d.p[0]-d.p0[0])>20) return blTurn(); draw(); return; }
+    if(d.t==="ghost"&&d.p){ if(Q.k==="penguin"){ var g=pgGeo(), r=Q.pg.row, y=g.Y(r); if(d.p[1]>y-10&&d.p[1]<y+g.rh+4) return pgAdd(d.kind); draw(); return; }
+      if(Q.k==="cookie"){ var cg=ckGeo(), best=-1, bd=1e9; for(var i=0;i<Q.ck.g;i++){ var b=cg.B(i), dd=Math.abs(b[0]-d.p[0])+Math.abs(b[1]+cg.bh/2-d.p[1]); if(dd<bd){ bd=dd; best=i; } } if(bd<cg.bw) return ckAdd(best); draw(); return; } }
+    draw(); }
+  $("scene").addEventListener("pointerup",dragEnd); document.addEventListener("pointerup",dragEnd);
+  $("scene").addEventListener("pointercancel",function(){ if(drg){ if(drg.gh) drg.gh.remove(); drg=null; draw(); } });
+  document.addEventListener("keydown",function(e){ if(!Q||$("over")||K.busy) return;
+    if(Q.pick&&/^[1-3]$/.test(e.key)) return Q.pick(+e.key-1);
+    if(Q.su) return;
+    if(Q.k==="tramp"&&Q.tp.stage===0&&(e.key===" "||e.key==="Enter")){ e.preventDefault(); return tpHop(); }
+    if(Q.k==="balloon"&&Q.bl.stage===0&&(e.key===" "||e.key==="Enter")){ e.preventDefault(); return blTurn(); }
+    if(!Q.sp) return;
+    if(Q.k==="duel"){ if(e.key==="y") return Q.sp("ok"); if(e.key==="n") return Q.sp("no"); return; }
+    if(Q.k!=="cannon"&&Q.k!=="tramp"||Q.cl){ if(e.key==="Enter"){ e.preventDefault(); Q.sp("go"); } return; }
+    var s={ArrowUp:1,ArrowRight:1,"+":1,ArrowDown:-1,ArrowLeft:-1,"-":-1,Enter:"go"}[e.key]; if(s!=null){ e.preventDefault(); Q.sp(String(s)); } });
+
+  // ---------- the event is won ----------
+  function win(){
+    Q.over=true; K.hideAll(); var med=Q.wrong===0?"g":Q.wrong===1?"s":"b", mn=med==="g"?["🥇 Gold medal!","🥇 金牌！"]:med==="s"?["🥈 Silver medal!","🥈 银牌！"]:["🥉 Bronze medal!","🥉 铜牌！"];
+    task(['<span class="eqbig">'+mn[0]+'</span><span class="cn">'+T("You beat the cheeky monkey!","你赢了捣蛋猴！")+'</span>','<span class="eqbig">'+mn[1]+'</span><span class="cn">你赢了捣蛋猴！</span>']);
+    var extra=Q.gold?(Q.tries?1:3):0;
+    K.done(true,Q.tries);
+    if(extra){ S.coins+=extra; K.D.coins+=extra; K.save(); K.hud(); K.later(function(){ K.float("⭐ +"+extra+" 🪙"); },500); }
+    S.medals[med]=(S.medals[med]||0)+(Q.gold?2:1); K.save();
+    S.album=S.album||{}; var nw=STAR[Q.k]&&!S.album[Q.k]; if(STAR[Q.k]) S.album[Q.k]=1; K.save(); var na=albumN();
+    if(nw) K.later(function(){ K.float(T("🎪 New performer: ","🎪 新表演者：")+STAR[Q.k]); },1300);
+    if(nw&&na===6&&!S.baton){ S.baton=1; K.save(); K.later(function(){ K.float(T("🪄 All 6 performers: the golden baton is yours!","🪄 集齐 6 位表演者：金色指挥棒归你啦！")); K.tone([523,659,784,1047,1319],.09); },2600); }
+    K.later(function(){ var pd=document.createElement("div"); pd.className="parade"; pd.style.top=(H-96)+"px"; pd.innerHTML=Object.keys(S.album).map(function(k){ return STAR[k]; }).join(" ")+(Q.k==="duel"?" 🐒🎆":"")+" "+clownHtml()+(S.baton?"🪄":""); $("stage").appendChild(pd); K.later(function(){ pd.remove(); },3700); },400);
+    var c=$("vilb"); if(c){ var b=document.createElement("div"); b.className="brick"; b.textContent=med==="g"?"🥇":med==="s"?"🥈":"🥉"; b.style.left=(W/2)+"px"; b.style.top=(H/2)+"px"; $("stage").appendChild(b);
+      var bw=badgeSize(); K.later(function(){ b.style.left=(W-6-bw/2)+"px"; b.style.top=(W<700?6+bw*.35:H-44-bw*.55)+"px"; b.style.transform="scale(.8)"; },60);
+      K.later(function(){ b.remove(); drawBadge(true); K.tone([392,523,659],.06); },900); }
+  }
+  function albumN(){ return S.album?Object.keys(S.album).filter(function(k){ return STAR[k]; }).length:0; }
+  var mo=new MutationObserver(function(){ var o=$("over"); if(!o||o.querySelector(".endbadge")) return; var h2=o.querySelector("h2"); if(!h2) return;
+    h2.insertAdjacentHTML("afterend",'<div class="endbadge" style="background:#f6f0ff;border-radius:18px;padding:6px">'+cabSvg()+'</div><p style="margin:2px 0;font-weight:700;color:#ffe08a">🏅 '+T("My medals","我的奖牌")+' · '+medalN()+'</p><p style="margin:2px 0;font-weight:700;color:#ffe08a">🃏 '+T("Parade","游行队伍")+' · '+(S.album?Object.keys(S.album).filter(function(k){ return STAR[k]; }).map(function(k){ return STAR[k]; }).join(""):"")+' '+albumN()+' / 6'+(S.baton?' · 🪄':'')+'</p>'); });
+  mo.observe($("wrap"),{childList:true});
+  window.__cp={tierOf:tierOf,q:function(){ return Q; },K:K,plan:function(){ return plan; },makePlan:makePlan,draw:function(){ draw(); },S:function(){ return S; },geo:{pg:pgGeo,cn:cnGeo,ck:ckGeo,gd:gdGeo,tp:tpGeo,bl:blGeo}};
+  K.start(); drawBadge(false);
+})();
+</script>
+</body></html>

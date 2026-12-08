@@ -484,11 +484,13 @@
       var why=["The median ("+fm(md2)+") hardly moved, but the raccoon dragged the mean to "+fm(ss.m)+". With an outlier, the median tells the usual value better.","中位数（"+fm(md2)+"）几乎没动，浣熊却把平均数拉到了 "+fm(ss.m)+"。有异常值时，中位数更能代表大多数。"];
       return ask(strs3(T("the median","中位数"),[T("the mean","平均数"),T("the raccoon","浣熊")]),idS,function(){ ss.kick=true; K.tone([200,400,800],.06); step(function(){ ssNext(); },["👋 "+why[0]+" Bye, raccoon!","👋 "+why[1]+"浣熊，拜拜！"],2600); },function(){ fail(why); }); }
     ssNext(); }
+  // the raccoon sits far out, where the new balance point is still a whole or half number
+  function ssRac(){ var v=Q.ss.v, t=sum(v), n=v.length+1, ok=[]; for(var r=14;r<=20;r++) if(((t+r)*2)%n===0) ok.push(r); return ok.length?pick(ok):20; }
   function ssMeasure(j){ var ss=Q.ss; if(busyQ()||ss.stage!==2||ss.meas.indexOf(j)>=0) return; ss.meas.push(j); K.tone([800,1000],.04); draw(); }
   function ssMad(){ var ss=Q.ss, d=ss.v.map(function(x){ return n3(Math.abs(x-ss.m)); }), s=n3(sum(d)), a=n3(s/d.length); ss.stage=3; K.hideAll();
     task(["📏 The distances are "+d.map(fm).join(", ")+". What is the mean absolute deviation (MAD): the mean of these distances?","📏 距离分别是 "+d.map(fm).join("、")+"。平均绝对偏差（MAD）是多少？也就是这些距离的平均数。"]);
     var why=["Add the distances: "+d.map(fm).join(" + ")+" = "+fm(s)+", then ÷ "+d.length+" = "+fm(a)+". On average the animals sit "+fm(a)+" from the balance point.","把距离加起来："+d.map(fm).join(" + ")+" = "+fm(s)+"，再 ÷ "+d.length+" = "+fm(a)+"。动物们平均离平衡点 "+fm(a)+"。"];
-    ask(three(a,[s,ss.m,n3(a+1),Math.max.apply(null,d)]),function(x){ return fm(x); },function(){ step(function(){ var L=lv(); if(L>=4) return ssNext(rint(17,20)); ssNext(); },["📏 "+why[0],"📏 "+why[1]],2600); },function(){ fail(why); }); }
+    ask(three(a,[s,ss.m,n3(a+1),Math.max.apply(null,d)]),function(x){ return fm(x); },function(){ step(function(){ var L=lv(); if(L>=4) return ssNext(ssRac()); ssNext(); },["📏 "+why[0],"📏 "+why[1]],2600); },function(){ fail(why); }); }
 
   // ---------- giraffe: line the baby giraffes up by height for a photo; the one in the middle is the median ----------
   function newGiraffe(){ Q.need=3; Q.gf={round:0}; Q.scene=gfScene; gfNext(); }
@@ -580,7 +582,8 @@
     var key=co.order[co.k];
     if(key&&!co.ride){ var cur=Q.cost.cur/2;
       h+='<div class="hd" id="chd" style="left:'+f1(X(cur))+'px;top:'+f1(g.hy)+'px">📍</div><div class="post" style="left:'+f1(X(cur))+'px;top:'+f1(g.by-6)+'px;height:'+f1(g.hy-g.by-12)+'px"></div>';
-      h+=tag(X(cur),g.hy+26,T(POST[key][0],POST[key][1])+" "+fm(cur));
+      var ab={min:["min","最小值"],q1:["Q1","Q1"],med:["median","中位数"],q3:["Q3","Q3"],max:["max","最大值"]}[key], ta=area();
+      h+=tag(Math.max(ta.x+48,Math.min(ta.x+ta.w-48,X(cur))),g.hy+26,T(ab[0],ab[1])+" "+fm(cur));
       Q.sl={P:function(i){ return [X(i/2),g.hy]; },tap:true,prev:null};
       h+=tks(0,Q.cost.max,function(i){ return [X(i/2),g.hy]; },Math.max(8,(g.nl.x1-g.nl.x0)/Q.cost.max),36);
       if(!Q.anim) slAct(Math.round(coVal(key)*2)); }
