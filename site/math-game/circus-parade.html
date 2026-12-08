@@ -66,16 +66,16 @@
 .opt .dot{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
 @keyframes bob{50%{transform:translate(-50%,6px)}}
 /* surprises */
-.dark{position:absolute;inset:0;z-index:7;background:#120a2a;transition:opacity .4s;pointer-events:none}
-.ffg{position:absolute;z-index:9;transform:translate(-50%,-50%);text-align:center;font-size:1.1rem;line-height:1.1;cursor:pointer;padding:8px;animation:blink 1s ease-in-out infinite}
+.dark{position:absolute;inset:0;z-index:19;background:#120a2a;transition:opacity .4s;pointer-events:none}
+.ffg{position:absolute;z-index:20;transform:translate(-50%,-50%);text-align:center;font-size:1.1rem;line-height:1.1;cursor:pointer;padding:8px;animation:blink 1s ease-in-out infinite}
 .ffg b{display:block;font:700 1.2rem Fredoka,sans-serif;color:#ffe066}
 .ffg.lit{animation:none;filter:drop-shadow(0 0 10px #ffe066)}
 @keyframes blink{50%{opacity:.55}}
-.lion{position:absolute;z-index:8;left:8%;top:30%;font-size:3rem;animation:sneeze .4s linear 3}@keyframes sneeze{50%{transform:scale(1.2) rotate(-10deg)}}
-.blown{position:absolute;z-index:9;transform:translate(-50%,-50%);font-size:2.4rem;line-height:1;cursor:pointer;animation:spin2 2s linear infinite}
+.lion{position:absolute;z-index:19;left:8%;top:30%;font-size:3rem;animation:sneeze .4s linear 3}@keyframes sneeze{50%{transform:scale(1.2) rotate(-10deg)}}
+.blown{position:absolute;z-index:20;transform:translate(-50%,-50%);font-size:2.4rem;line-height:1;cursor:pointer;animation:spin2 2s linear infinite}
 .blown.back{animation:none}.blown b{display:block;font:700 1rem Fredoka,sans-serif;color:#c2185b;text-align:center}
 @keyframes spin2{to{transform:translate(-50%,-50%) rotate(360deg)}}
-.aud{position:absolute;z-index:8;transform:translate(-50%,0);font-size:2rem;line-height:1;cursor:pointer}
+.aud{position:absolute;z-index:20;transform:translate(-50%,0);font-size:2rem;line-height:1;cursor:pointer}
 .aud b{position:absolute;right:-8px;top:-10px;font:700 .9rem Fredoka,sans-serif;background:#fff;border-radius:8px;padding:0 4px;color:#c2185b}
 .aud.got{animation:jump .5s ease-out 2}@keyframes jump{50%{transform:translate(-50%,-24px)}}
 /* penguin band */
@@ -307,7 +307,7 @@
 
   // ---------- surprises: once in a while, a little show that does not count ----------
   function surprise(next){ var sc=Q.scene, kind=pick(["dark","sneeze","steal"]), bx=area(); Q.su={kind:kind,next:next,sc:sc,n:0,pos:[]};
-    var i; for(i=0;i<4;i++) Q.su.pos.push([bx.x+bx.w*(.15+.7*K.rnd(100)/100),bx.y+bx.h*(.2+.55*K.rnd(100)/100)]);
+    var i, cell=[[.22,.28],[.72,.3],[.3,.68],[.78,.7]].sort(function(){ return K.rnd(3)-1; }); for(i=0;i<4;i++) Q.su.pos.push([bx.x+bx.w*(cell[i][0]+(K.rnd(9)-4)/100),bx.y+bx.h*(cell[i][1]+(K.rnd(9)-4)/100)]);
     Q.scene=surScene; K.hideAll();
     if(kind==="dark"){ K.tone([300,200],.15,"sine"); task(["💡 Oops, the lights went out! Tap the firefly groups to light the tent: 5 in each group.","💡 哎呀，灯灭了！点萤火虫，每群 5 只，把帐篷点亮。"]); }
     if(kind==="sneeze"){ K.tone([200,600,100],.12,"sawtooth"); task(["🦁 Aaa-CHOO! The lion's sneeze blew things everywhere. Tap them to put them back: one, two, three!","🦁 啊——嚏！狮子一个喷嚏把东西吹得到处都是。点它们放回去：一、二、三！"]); }
