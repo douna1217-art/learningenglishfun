@@ -667,10 +667,10 @@
   document.addEventListener("keydown",function(e){ if(!Q||$("over")||K.busy) return;
     if(Q.pick&&/^[1-3]$/.test(e.key)) return Q.pick(+e.key-1);
     if(Q.su) return;
-    if(Q.k==="tramp"&&Q.tp.stage===0&&(e.key===" "||e.key==="Enter")){ e.preventDefault(); return tpHop(); }
-    if(Q.k==="balloon"&&Q.bl.stage===0&&(e.key===" "||e.key==="Enter")){ e.preventDefault(); return blTurn(); }
+    if(!Q.cl&&Q.k==="tramp"&&Q.tp&&Q.tp.stage===0&&(e.key===" "||e.key==="Enter")){ e.preventDefault(); return tpHop(); }
+    if(!Q.cl&&Q.k==="balloon"&&Q.bl&&Q.bl.stage===0&&(e.key===" "||e.key==="Enter")){ e.preventDefault(); return blTurn(); }
     if(!Q.sp) return;
-    if(Q.k==="duel"){ if(e.key==="y") return Q.sp("ok"); if(e.key==="n") return Q.sp("no"); return; }
+    if(Q.k==="duel"&&!Q.cl){ if(e.key==="y") return Q.sp("ok"); if(e.key==="n") return Q.sp("no"); return; }
     if(Q.k!=="cannon"&&Q.k!=="tramp"||Q.cl){ if(e.key==="Enter"){ e.preventDefault(); Q.sp("go"); } return; }
     var s={ArrowUp:1,ArrowRight:1,"+":1,ArrowDown:-1,ArrowLeft:-1,"-":-1,Enter:"go"}[e.key]; if(s!=null){ e.preventDefault(); Q.sp(String(s)); } });
 
