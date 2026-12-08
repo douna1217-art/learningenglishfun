@@ -69,6 +69,7 @@
 .tix{position:absolute;z-index:5;transform:translate(-50%,0);font-size:1.7rem;max-width:90%;text-align:center;line-height:1.2}.tix i{font-style:normal}
 .gd{position:absolute;z-index:5;display:grid;gap:2px;background:#8a6a4a;padding:3px;border-radius:8px;touch-action:none;user-select:none;-webkit-user-select:none}
 .gc{display:block;background:#fff;border-radius:3px;cursor:pointer}.gc.on{background:#e0603a}.gd.ok .gc.on{background:#3fb56a}
+.grow{position:absolute;z-index:6;display:flex;align-items:center;justify-content:center;box-sizing:border-box;background:#ffd27a;border:2px solid #b86a12;border-radius:7px;font:700 .85rem Fredoka,sans-serif;color:#5a2a0c;cursor:pointer;user-select:none;-webkit-user-select:none}.grow.on{background:#e0603a;border-color:#8a2f14;color:#fff}
 .gcnt{position:absolute;z-index:5;transform:translate(-50%,0);background:#fff;border-radius:12px;padding:4px 8px;box-shadow:0 3px 0 rgba(0,0,0,.1);font:700 1.4rem Fredoka,sans-serif;color:#c2541b;text-align:center;line-height:1.2}
 .ln{position:absolute;z-index:5;transform:translate(-100%,0);font:700 1.2rem Fredoka,sans-serif;line-height:1;pointer-events:none}
 .tk{position:absolute;z-index:6;width:30px;transform:translate(-50%,-50%);cursor:pointer}
@@ -327,14 +328,19 @@
     Q.sp=function(c){ if(busyQ()||gd.stage!=="paint") return; if(c==="clear"){ gd.on=gd.on.map(function(){ return 0; }); gd.n=0; pop(); draw(); return; } gridDone(); };
     Q.act={t:"paint",want:p,bad:p+10}; draw(); }
   function gridGeo(){ var bx=area(), wide=bx.w>560, cs=Math.floor(Math.min(wide?34:30,(bx.h-12)/10.2-2,(bx.w*(wide?.6:.78))/10.2-2)), gw=cs*10+18+6;
-    return {cs:cs,gw:gw,x:bx.x+(wide?bx.w*.42:bx.w*.56)-gw/2,y:bx.y+4}; }
+    return {cs:cs,gw:gw,x:wide?bx.x+bx.w*.42-gw/2:Math.max(bx.x+bx.w*.56-gw/2,bx.x+bx.w-gw-2),y:bx.y+4}; }
   function gridScene(){ var bx=area(), gd=Q.gd, g=gridGeo(), wide=bx.w>560, h='<div class="gd'+(gd.ok?" ok":"")+'" style="left:'+f1(g.x)+'px;top:'+f1(g.y)+'px;grid-template-columns:repeat(10,'+g.cs+'px);grid-auto-rows:'+g.cs+'px">';
     for(var i=0;i<100;i++) h+='<i class="gc'+(gd.on[i]?" on":"")+'" data-c="'+i+'"></i>';
     h+='</div>';
+    // a "10" button at the start of each row paints (or clears) the whole row at once
+    if(gd.stage==="paint") for(var r=0;r<10;r++){ var full=rowFull(r); h+='<i class="grow'+(full?" on":"")+'" data-r="'+r+'" style="left:'+f1(g.x-32)+'px;top:'+f1(g.y+3+r*(g.cs+2))+'px;width:28px;height:'+g.cs+'px">10</i>'; }
     var cx=wide?g.x+g.gw+60:(bx.x+g.x)/2;
     h+='<div class="gcnt" style="left:'+f1(cx)+'px;top:'+f1(g.y+g.gw/2-30)+'px">🖌️<br><span id="gcn">'+gd.n+'</span></div>';
     return h; }
-  function paintAt(el){ var gd=Q.gd, i=+el.getAttribute("data-c"); if(!drg||gd.on[i]===drg.mode) return; gd.on[i]=drg.mode; gd.n+=drg.mode?1:-1; if(drg.mode) el.classList.add("on"); else el.classList.remove("on"); var c=$("gcn"); if(c) c.textContent=gd.n; }
+  function rowFull(r){ for(var c=0;c<10;c++) if(!Q.gd.on[r*10+c]) return false; return true; }
+  function rowTap(r){ var gd=Q.gd; if(busyQ()||gd.stage!=="paint") return; var m=rowFull(r)?0:1; for(var c=0;c<10;c++){ var i=r*10+c; if(gd.on[i]!==m){ gd.on[i]=m; gd.n+=m?1:-1; } } pop(); draw(); }
+  function paintAt(el){ var gd=Q.gd, i=+el.getAttribute("data-c"); if(!drg||gd.on[i]===drg.mode) return; gd.on[i]=drg.mode; gd.n+=drg.mode?1:-1; if(drg.mode) el.classList.add("on"); else el.classList.remove("on"); var c=$("gcn"); if(c) c.textContent=gd.n;
+    var r=Math.floor(i/10), rb=document.querySelector('#scene .grow[data-r="'+r+'"]'); if(rb){ if(rowFull(r)) rb.classList.add("on"); else rb.classList.remove("on"); } }
   function gridDone(){ var gd=Q.gd; if(!gd.n) return;
     if(gd.n===gd.p){ gd.ok=true; gd.stage="ask"; return step(gridAsk,[gd.p+" squares out of 100 = "+gd.p+"%. ✔️","100 格里涂了 "+gd.p+" 格 = "+gd.p+"%。✔️"],1800); }
     fail(["You painted "+gd.n+" squares. "+gd.p+"% means "+gd.p+" out of 100, so paint "+gd.p+" squares.","你涂了 "+gd.n+" 格。"+gd.p+"% 就是 100 格里的 "+gd.p+" 格。"]); }
@@ -403,7 +409,8 @@
   $("btns").addEventListener("click",function(e){ var b=e.target.closest?e.target.closest("button"):null; if(!b||!Q||b.disabled) return;
     if(b.hasAttribute("data-o")&&Q.pick) return Q.pick(+b.getAttribute("data-o"));
     if(b.hasAttribute("data-s")&&Q.sp) return Q.sp(b.getAttribute("data-s")); });
-  $("scene").addEventListener("click",function(e){ if(!Q) return; var t=e.target.closest?e.target.closest("[data-st],[data-t],.slt"):null; if(!t) return;
+  $("scene").addEventListener("click",function(e){ if(!Q) return; var t=e.target.closest?e.target.closest("[data-st],[data-t],[data-r],.slt"):null; if(!t) return;
+    if(Q.k==="grid"&&t.hasAttribute("data-r")) return rowTap(+t.getAttribute("data-r"));
     if(Q.k==="deal"&&t.hasAttribute("data-st")) return dealTap(+t.getAttribute("data-st"));
     if(Q.k==="sale"&&t.hasAttribute("data-t")) return saleDrop(+t.getAttribute("data-t"));
     if(Q.k==="kart"&&t.classList.contains("slt")&&!busyQ()) setv(Q.kt,kartVal(sceneXY(e).x)); });
