@@ -103,7 +103,8 @@
 /* cookie boxes */
 .belt{position:absolute;z-index:6;transform:translate(-50%,0);background:repeating-linear-gradient(90deg,#9e9e9e 0 10px,#bdbdbd 10px 20px);border-radius:12px;padding:4px 14px;font-size:1.3rem;line-height:1.2;max-width:92%;text-align:center;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;font-weight:700;color:#fff}
 .box{position:absolute;z-index:5;transform:translate(-50%,0);background:#ffe0b2;border-radius:10px 10px 14px 14px;box-shadow:inset 0 0 0 3px #e0a060,0 4px 0 rgba(0,0,0,.1);padding:6px 4px 18px;display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:1px;line-height:1.05;cursor:pointer}
-.box .ck{cursor:pointer;animation:fin .25s ease-out}
+.box .ck{pointer-events:none;animation:fin .25s ease-out}
+.box .minus{position:absolute;right:-8px;top:-10px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #e0a060;font:700 1.1rem/26px Fredoka,sans-serif;font-style:normal;text-align:center;color:#a0522d;cursor:pointer}
 .box .who{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);font-size:1.2rem;font-style:normal;white-space:nowrap}
 .box.shut{background:#ffccbc}.box .bow{font-size:2.2rem;margin:auto;animation:fin .4s ease-out}
 .box.dbx{cursor:default}
@@ -429,7 +430,7 @@
   function ckNext(){ var ck=Q.ck, L=lv(), g, s, t=0;
     do{ g=L<=2?rint(2,3):L<=4?rint(2,5):rint(3,6); s=L<=2?rint(2,5):L<=4?rint(2,6):rint(3,7); } while(!fresh("ck"+g+"x"+s)&&t++<60);
     ck.g=g; ck.s=s; ck.box=[]; for(var i=0;i<g;i++) ck.box.push(0); ck.pile=g*s; ck.res=""; ck.dog=-1; ck.stage=0; Q.anim=false; K.hideAll();
-    task(["🍪 Pack all "+(g*s)+" cookies into the "+g+" boxes so every box has the same. Tap a box (or drag the cookie pile onto it) to add one, tap a cookie to take it out. Then press Packed!","🍪 把 "+(g*s)+" 块饼干装进 "+g+" 个盒子，每盒一样多。点盒子（或者把饼干堆拖过去）放一块，点盒子里的饼干拿出来。装好按“装好了！”"]);
+    task(["🍪 Pack all "+(g*s)+" cookies into the "+g+" boxes so every box has the same. Tap a box (or drag the cookie pile onto it) to add one, tap its − to take one out. Then press Packed!","🍪 把 "+(g*s)+" 块饼干装进 "+g+" 个盒子，每盒一样多。点盒子（或者把饼干堆拖过去）放一块，点盒子上的 − 拿出来一块。装好按“装好了！”"]);
     ckBtns(); }
   function ckBtns(){ var ck=Q.ck; K.btns('<button type="button" class="bb sp" data-s="clr">↩️ '+T("Start over","重来")+'</button><button type="button" class="bb go" data-s="go">🎀 '+T("Packed!","装好了！")+'</button>',2);
     Q.sp=function(c){ if(busyQ()||ck.stage||ck.dog>=0) return; if(c==="clr"){ ck.box=ck.box.map(function(){ return 0; }); ck.pile=ck.g*ck.s; pop(); return draw(); } ckGo(); }; draw(); }
@@ -438,9 +439,9 @@
   function ckScene(){ var ck=Q.ck, g=ckGeo(), h='', i, j;
     h+='<div class="belt" style="left:'+f1(g.cx)+'px;top:'+f1(g.py)+'px" id="pile">'+(ck.pile>12?'🍪 × '+ck.pile:Array(ck.pile+1).join('🍪')||'✨')+'</div>';
     for(i=0;i<ck.g;i++){ var p=g.B(i), n=ck.box[i], fz=Math.max(12,Math.min(22,g.bw/5.2)), c='';
-      for(j=0;j<n;j++) c+='<span class="ck" data-k="'+i+'">🍪</span>';
+      for(j=0;j<n;j++) c+='<span class="ck">🍪</span>';
       var cry=ck.res==="bad"&&n<Math.max.apply(null,ck.box), shut=ck.stage>=1;
-      h+='<div class="box'+(shut?" shut":"")+'" data-x="'+i+'" style="left:'+f1(p[0])+'px;top:'+f1(p[1])+'px;width:'+f1(g.bw-8)+'px;height:'+f1(g.bh-10)+'px;font-size:'+f1(fz)+'px">'+(shut?'<span class="bow">🎀</span>':c)+'<i class="who">'+(cry?"🐻😭":"🐻")+'</i></div>'; }
+      h+='<div class="box'+(shut?" shut":"")+'" data-x="'+i+'" style="left:'+f1(p[0])+'px;top:'+f1(p[1])+'px;width:'+f1(g.bw-8)+'px;height:'+f1(g.bh-10)+'px;font-size:'+f1(fz)+'px">'+(shut?'<span class="bow">🎀</span>':c)+(!shut&&n?'<i class="minus" data-k="'+i+'">−</i>':'')+'<i class="who">'+(cry?"🐻😭":"🐻")+'</i></div>'; }
     if(ck.dog>=0) h+='<div class="dog" data-dg="1" style="left:'+f1(g.cx+40)+'px;top:'+f1(g.py+10)+'px">🐶🍪</div>';
     if(!Q.anim&&!ck.stage){ if(ck.dog>=0) Q.act={t:"taps",sels:['#scene .dog'],trap:null};
       else { var mn=Math.min.apply(null,ck.box), mx=Math.max.apply(null,ck.box), ti=ck.box.indexOf(mn);
