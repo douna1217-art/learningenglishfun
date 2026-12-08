@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ice and Fire Island</title>
+<meta name="theme-color" content="#1b6f8a">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Ice and Fire Island, Grade 6 Unit 7: negative numbers, opposites, absolute value, inequalities, the coordinate plane, greatest common factor and least common multiple. Race the penguin: set a hot spring, mirror a dragon, line penguins up for a slide, fence in snow monsters, dig for treasure and grill kebabs over a volcano.">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.badge{position:absolute;right:6px;z-index:7;background:rgba(255,255,255,.92);border-radius:18px;padding:0;box-shadow:0 0 0 3px #fff,0 4px 0 3px rgba(0,0,0,.1);pointer-events:none;overflow:hidden;display:flex;flex-direction:column}
+.badge svg{flex:1;min-height:0;width:100%;display:block}
+.badge b{display:block;background:#ece2ff;font:700 .95rem/1.5 Fredoka,sans-serif;color:#3b2450;text-align:center;white-space:nowrap}
+.wrap.fitted .badge b{font-size:1.1rem}
+.badge.grow{animation:cgrow .7s}@keyframes cgrow{40%{transform:scale(1.25)}}
+.brick{position:absolute;z-index:9;font-size:1.8rem;pointer-events:none;transition:left .8s ease-in,top .8s ease-in,transform .8s ease-in}
+.goldf{z-index:1;border-radius:22px;box-shadow:inset 0 0 0 6px #f5b301,inset 0 0 22px 8px rgba(255,216,74,.7);animation:gpulse 1.6s infinite alternate}
+@keyframes gpulse{to{box-shadow:inset 0 0 0 6px #ffd84a,inset 0 0 30px 12px rgba(255,216,74,.9)}}
+.goldtag{display:block;font:700 .95rem Fredoka,sans-serif;color:#8268e0;margin-bottom:2px}
+.eqbig{font-family:Fredoka,sans-serif;font-size:1.4rem;color:#8268e0}
+.stage .helper{max-width:52%}
+.floor{position:absolute;left:0;right:0;bottom:0;z-index:0;background:repeating-linear-gradient(90deg,#bfe0f0 0 40px,#f6cdb5 40px 80px);box-shadow:inset 0 3px 0 #fff}
+.sv{position:absolute;left:0;top:0;z-index:2;overflow:visible;pointer-events:none}
+.sv text{font:700 14px Fredoka,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.wrap.fitted .sv text{font-size:17px}
+.tag{position:absolute;z-index:6;transform:translate(-50%,0);font:700 1.05rem Fredoka,sans-serif;color:#5a2a0c;background:#fff;border-radius:10px;padding:1px 9px;box-shadow:0 2px 0 rgba(0,0,0,.12);white-space:nowrap;pointer-events:none}
+.tag.ok{background:#d9f7e2;color:#1f7a3f}.tag.no{background:#ffe0dc;color:#b0352c}.tag.big{font-size:1.35rem;padding:3px 12px}
+.wrap.fitted .tag{font-size:1.25rem}
+.btns .bb{font-family:Fredoka,sans-serif;font-size:1.15rem;padding:9px 0}
+.btns .bb.go{background:#f5b301;color:#3b2a00;box-shadow:0 4px 0 #b88a00}
+.btns .card{font-family:Fredoka,sans-serif;font-size:1.35rem;padding:10px 2px;background:#ece2ff;color:#3b2450}
+.btns .bb:disabled{opacity:1;cursor:default;background:#e4e0ea!important;color:#9a93a6!important;box-shadow:none}.btns .bb:disabled b{color:#9a93a6!important}
+.btns .ar{font-size:1.5rem;padding:7px 0}
+.endbadge{width:170px;height:130px;margin:4px auto 0}.endbadge svg{width:100%;height:100%}
+.wrap .stage{height:max(400px,calc(100vh - 390px))}
+.rs{position:absolute;z-index:3;width:6px;height:6px;border-radius:50%;background:#fff;transform:translate(-50%,0)}
+.rn{position:absolute;z-index:6;font-size:1.7rem;line-height:1;transform:translate(-50%,0);transition:left .6s ease-out;pointer-events:none}
+.rn.me{font-size:1.9rem}.rf{position:absolute;z-index:5;font-size:1.6rem;line-height:1;transform:translate(-50%,0);pointer-events:none}
+.ev{position:absolute;z-index:3;transform:translate(-50%,0);font:700 1.05rem Fredoka,sans-serif;color:#3b2450;background:#fff;border-radius:14px;padding:3px 12px;box-shadow:0 2px 0 rgba(0,0,0,.1);white-space:nowrap}
+/* ice and fire island pieces */
+.sv text{font:700 17px Fredoka,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.wrap.fitted .sv text{font-size:19px}
+.sv text.sm{font-size:14px}.wrap.fitted .sv text.sm{font-size:16px}
+.sv text.vxs{font-family:Georgia,"Times New Roman",serif;font-style:italic}
+.btns .card{background:#e2f1fa;color:#143d55}
+.goldtag,.eqbig{color:#c2541b}
+.vx{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:700}
+.paper{position:absolute;z-index:5;transform:translate(-50%,0);background:#fffdf5;border-radius:14px;box-shadow:0 0 0 3px #9fcbe6,0 5px 0 3px rgba(0,0,0,.08);padding:5px 16px;font:700 1.35rem Fredoka,sans-serif;color:#143d55;white-space:nowrap;text-align:center}
+.paper small{display:block;font-size:.8em;color:#c2541b}
+.hd{position:absolute;z-index:8;width:42px;height:42px;border-radius:50%;background:#f5b301;box-shadow:0 0 0 4px #fff,0 4px 0 4px rgba(0,0,0,.14);transform:translate(-50%,-50%);cursor:ew-resize;touch-action:none;font:700 1.3rem/42px Fredoka,sans-serif;color:#3b2a00;text-align:center;user-select:none;-webkit-user-select:none}
+.hd.v{cursor:ns-resize}
+.hd.drag{filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+.tk{position:absolute;z-index:6;transform:translate(-50%,-50%);cursor:pointer}
+.cnt{position:absolute;z-index:5;transform:translate(-50%,0);background:#fff;border-radius:12px;padding:4px 10px;box-shadow:0 3px 0 rgba(0,0,0,.1);font:700 1.2rem Fredoka,sans-serif;color:#143d55;white-space:nowrap}
+.btns .sp{font-family:Fredoka,sans-serif;font-size:1.3rem;padding:9px 0;background:#e2f1fa;color:#143d55}
+.tub{position:absolute;z-index:5;transform:translate(-50%,0);font-size:4.2rem;line-height:1;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.tub .pgn{font-size:3rem;line-height:1;margin-bottom:-14px;z-index:2}
+.pgn.hot{animation:jump .5s ease-out 2}@keyframes jump{50%{transform:translateY(-34px) rotate(-12deg)}}
+.pgn.cold{filter:hue-rotate(160deg) saturate(.6);animation:shiver .12s linear 6}@keyframes shiver{50%{transform:translateX(3px)}}
+.pgn.ok{animation:bob 1s ease-in-out infinite}@keyframes bob{50%{transform:translateY(5px)}}
+.mirr{position:absolute;z-index:4;transform:translate(-50%,0);font-size:3rem;line-height:1;pointer-events:none}
+.drg{position:absolute;z-index:5;transform:translate(-50%,-50%);font-size:2.6rem;line-height:1;pointer-events:none}
+.drg.ice{animation:pinin .5s ease-out}@keyframes pinin{from{transform:translate(-50%,-50%) scale(.3)}}
+.pinl{position:absolute;z-index:4;width:4px;height:46px;background:#2b6fa8;border-radius:2px;transform:translate(-50%,0);pointer-events:none}
+.pinl.bump{animation:shiver .1s linear 6}
+.pg{position:absolute;z-index:7;transform:translate(-50%,0);display:flex;flex-direction:column;align-items:center;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.pg span{font-size:2.3rem;line-height:1}
+.pg b{background:#fff;border:3px solid #2b6fa8;border-radius:10px;padding:1px 7px;font:700 1.05rem Fredoka,sans-serif;color:#143d55;white-space:nowrap;margin-top:-4px}
+.pg.drag{z-index:12;cursor:grabbing;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+.pg.whee{animation:whee 1.3s ease-in forwards;animation-delay:calc(var(--k) * .12s)}@keyframes whee{60%{transform:translate(-50%,-30px) rotate(-20deg)}100%{transform:translate(calc(-50% - 420px),60px) rotate(-30deg)}}
+.pg.pile{animation:pile .8s ease-in forwards}@keyframes pile{100%{transform:translate(-50%,40px) rotate(170deg)}}
+.mon{position:absolute;z-index:5;transform:translate(-50%,0);font-size:1.9rem;line-height:1;pointer-events:none}
+.mon.caught{animation:cage .4s ease-out}@keyframes cage{40%{transform:translate(-50%,0) scale(1.4)}}
+.mon.bye,.mon.run{animation:run 1.2s ease-in forwards}@keyframes run{30%{transform:translate(-50%,-14px)}100%{transform:translate(-50%,-14px) translateX(160px) rotate(25deg)}}
+.chest{position:absolute;z-index:6;transform:translate(-50%,-50%);font-size:2rem;line-height:1;pointer-events:none}
+.chest.pop{animation:cpop .6s ease-out}@keyframes cpop{0%{transform:translate(-50%,10%) scale(.2)}60%{transform:translate(-50%,-90%) scale(1.4)}}
+.junk{position:absolute;z-index:9;transform:translate(-50%,-50%);font-size:2rem;line-height:1;pointer-events:none;animation:cpop .5s ease-out}
+.exp{position:absolute;z-index:8;transform:translate(-50%,-65%);font-size:1.9rem;line-height:1;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.exp.drag{cursor:grabbing}
+.stick{position:absolute;z-index:6;transform:translate(-50%,0);display:flex;flex-direction:column;align-items:center;line-height:1.05;pointer-events:none}
+.lava{position:absolute;z-index:7;transform:translate(-50%,-100%);font-size:1.4rem;line-height:1;white-space:nowrap;pointer-events:none}
+.lava.fizz{animation:fizz 1s ease-in forwards}@keyframes fizz{100%{transform:translate(-50%,-20%) scale(.6)}}
+.volc{position:absolute;z-index:5;font:700 1.2rem Fredoka,sans-serif;color:#8a2f10;white-space:nowrap;pointer-events:none}
+.whale{position:absolute;z-index:11;font-size:2.8rem;line-height:1;pointer-events:none;animation:whale 1.4s ease-out forwards}
+@keyframes whale{0%{transform:translate(0,0)}50%{transform:translate(30vw,-60px)}100%{transform:translate(70vw,0)}}
+.quake{animation:quake .5s linear}@keyframes quake{20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(3px,0)}}
+.rn.wag{animation:wag .45s infinite alternate}@keyframes wag{from{transform:translate(-50%,0) rotate(-14deg)}to{transform:translate(-50%,0) rotate(14deg)}}
+.rn.fret{animation:fret .5s infinite}@keyframes fret{50%{transform:translate(-50%,0) rotate(80deg) translateX(6px)}}
+@media (max-width:600px){.sv text{font-size:14px}.sv text.sm{font-size:12px}.paper{font-size:1.1rem;padding:4px 10px}.tub{font-size:3.4rem}.tub .pgn{font-size:2.4rem}.mirr{font-size:2.4rem}.drg{font-size:2.1rem}.pg span{font-size:1.9rem}.pg b{font-size:.9rem;padding:1px 5px}.mon{font-size:1.5rem}.chest,.junk{font-size:1.6rem}.exp{font-size:1.6rem}.cnt{font-size:1rem;padding:3px 7px}.btns .sp{font-size:1.05rem}.hd{width:38px;height:38px;line-height:38px}.volc{font-size:1rem}}
+</style>
+</head><body>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20270101a"></script><script src="g1kit.js?v=20270101a"></script>
+<script>
+(function(){
+  "use strict";
+  // Ice and Fire Island (Grade 6, Unit 7: rational numbers; inequalities; the coordinate plane; common factors and multiples).
+  // A level is 6 events; 5 won opens the next. Each event is a race against the penguin: every right move takes the child a
+  // step on, every mistake takes the penguin a step on, and the penguin wins with 3. Easier events come first through a level.
+  // Three right in a row: a whale blasts the child an extra step. The golden event (the volcano treasure) is one level harder.
+  // No hints before an answer; after a mistake the helper says why.
+  //   spring  drag the thermometer to the penguin's temperature, then warmer or colder                     (hands-on)
+  //   mirror  0 is a mirror: drag the ice dragon to the opposite number, then the distance from 0            (hands-on)
+  //   queue   put penguins with numbers in order, smallest first, and send them down the slide            (hands-on)
+  //   fence   plant the post, choose an open or filled dot and a direction for an inequality               (hands-on)
+  //   dig     move the explorer to a point on the coordinate plane and dig; then the distance between two  (hands-on)
+  //   kebab   share food equally on the most skewers (GCF); pull a timeline to when volcanoes erupt (LCM)  (hands-on)
+  var $=function(id){ return document.getElementById(id); };
+  var Q=null, W=0, H=0, G={}, plan=[], planL=0;
+  var K=G1Kit({
+    id:"ice-fire-island", store:"iceFireIsland.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["🌋 Ice and Fire Island","🌋 冰火岛大冒险"], name:"Ice and Fire Island", nameZh:"冰火岛大冒险", sub:["Negative numbers, inequalities and the coordinate plane","负数、不等式和坐标"], lang:true, read:"button",
+    score:["Events","项目"], goal:6, need:5, pause:2600,
+    colors:{bg:"#eef6fb",line:"#cfe4f1",accent:"#1b6f8a",stage:"linear-gradient(180deg,#e6f4fb 0%,#f2f8fb 55%,#fde6d6 100%)"},
+    how:['<div>🐧 Every event is a race against the penguin. A right move takes you a step on; a mistake takes the penguin a step on. The penguin wins with 3. 🐋 Three right in a row and a whale blasts you an extra step!</div><div>❄️ Below 0 is the ice side, above 0 is the fire side.</div><div>🪞 Opposites like 4 and −4 are the same distance from 0.</div><div>🛝 On the number line, further left is smaller.</div><div>🗺️ (x, y): first left or right, then up or down.</div><div>🏅 Win an event for a medal: gold with no mistakes, silver with one, bronze with two. The volcano treasure is a bit harder and gives an extra medal and coins.</div>',
+         '<div>🐧 每个项目都在和小企鹅比赛：做对一步，你往前走一步；出错一次，小企鹅往前跑一步。小企鹅跑 3 步就赢了。🐋 连对 3 次，鲸鱼会把你喷得多走一步！</div><div>❄️ 0 以下是冰的一边，0 以上是火的一边。</div><div>🪞 相反数（比如 4 和 −4）离 0 一样远。</div><div>🛝 数轴上越往左越小。</div><div>🗺️ (x, y)：先左右，再上下。</div><div>🏅 赢了项目得奖牌：一次没错是金牌，错一次银牌，错两次铜牌。火山口宝藏稍难一点，多一枚奖牌，金币也更多。</div>'],
+    welcome:["🌋 Welcome to Ice and Fire Island!","🌋 欢迎来到冰火岛！"], hello:["The penguin wants the treasure too. Go!","小企鹅也想抢宝藏，出发！"],
+    round:round, resize:function(){ if(Q&&!Q.over&&!Q.anim&&!drg) draw(); }
+  });
+  var S=K.S; if(!S.medals) S.medals={g:0,s:0,b:0};
+  function zh(){ return K.lang()==="zh"; }
+  function T(en,cn){ return zh()?cn:en; }
+  function pick(a){ return a[K.rnd(a.length)]; }
+  function rint(a,b){ return a+K.rnd(b-a+1); }
+  function bad(){ K.tone([200,150],.14,"sawtooth"); }
+  function yay(){ K.tone([660,880,1100],.07); }
+  function pop(){ K.tone([520,780],.05); }
+  function nf(n){ return String(Math.round(n*100)/100); }
+
+  function spoken(h,lang){ var z=lang==="zh"; return String(h).replace(/<sup>(\d+)<\/sup>/g,z?" 的 $1 次方":" to the power of $1").replace(/<[^>]*>/g," ").replace(/½/g,z?"二分之一":" one half").replace(/⅓/g,z?"三分之一":" one third").replace(/¼/g,z?"四分之一":" one quarter").replace(/⅕/g,z?"五分之一":" one fifth").replace(/×/g,z?" 乘 ":" times ").replace(/÷/g,z?" 除以 ":" divided by ").replace(/−/g,z?" 减 ":" minus ").replace(/=/g,z?" 等于 ":" equals ").replace(/\+/g,z?" 加 ":" plus ").replace(/\?/g,z?" 多少":"?").replace(/\s+/g," ").trim(); }
+  function task(pr){ var p=pr; if(told&&!(Q&&Q.over)){ told=false; var bb=document.getElementById("bub"); if(bb) bb.innerHTML=""; } if(Q&&Q.gold&&!Q.over) p=['<span class="goldtag">⭐ Volcano treasure · a bit harder, extra medal and double coins!</span>'+pr[0],'<span class="goldtag">⭐ 火山口宝藏 · 稍难一点，多一枚奖牌，金币翻倍！</span>'+pr[1]];
+    K.task(p,spoken(pr[0],"en"),spoken(pr[1],"zh")); }
+  // the helper says why; the next new question clears it, so an old explanation never sits beside a new question
+  var told=false;
+  function tell(pr){ K.say(pr); told=true; }
+
+  // ---------- drawing ----------
+  var DK="#143d55";
+  function area(){ return {x:14,y:G.top+6,w:G.rx-28,h:H-G.top-66}; }
+  function f1(n){ return (+n).toFixed(1); }
+  function svg(h){ return '<svg class="sv" width="'+W+'" height="'+H+'"><g class="main">'+h+'</g></svg>'; }
+  function tag(x,y,t,cls){ return '<div class="tag'+(cls?" "+cls:"")+'" style="left:'+f1(x)+'px;top:'+f1(y)+'px">'+t+'</div>'; }
+
+  // ---------- the medal cabinet ----------
+  function cabSvg(){ var m=S.medals, s='<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">';
+    s+='<rect x="8" y="8" width="104" height="80" rx="8" fill="#fbf6ff" stroke="#6b4a9a" stroke-width="2"/>';
+    var rows=[["g","#f5c518","#b8860b"],["s","#d9dde3","#8a929c"],["b","#e0915a","#9a5a2b"]];
+    rows.forEach(function(r,i){ var y=28+i*24, n=Math.min(m[r[0]]||0,8); s+='<rect x="12" y="'+(y+10)+'" width="96" height="2.5" fill="#6b4a9a"/>';
+      for(var k=0;k<n;k++){ var x=20+k*11.5; s+='<path d="M'+(x-3)+' '+(y-10)+' L'+x+' '+(y-3)+' L'+(x+3)+' '+(y-10)+'" stroke="#c0392b" stroke-width="2" fill="none"/><circle cx="'+x+'" cy="'+(y+1)+'" r="5" fill="'+r[1]+'" stroke="'+r[2]+'" stroke-width="1.2"/>'; }
+      if(!(m[r[0]]||0)) s+='<circle cx="20" cy="'+(y+1)+'" r="5" fill="#fff" stroke="'+r[2]+'" stroke-width="1.2"/>'; });
+    return s+'</svg>'; }
+  function medalN(){ var m=S.medals; return (m.g||0)+(m.s||0)+(m.b||0); }
+  function badgeSize(){ return W<700?118:K.fitted()?220:190; }
+  function drawBadge(grow){ var c=$("vilb"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="vilb"></div>'); c=$("vilb"); } geom(); var w=badgeSize(), h=Math.round(w*.82); c.style.width=w+'px'; c.style.height=h+'px';
+    if(W<700){ c.style.top='6px'; c.style.bottom=''; } else { c.style.top=''; c.style.bottom='44px'; }
+    c.innerHTML=cabSvg()+'<b>🏅 '+T("My medals","我的奖牌")+' · '+medalN()+'</b>'; if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
+
+  // ---------- the events of a level: different events, easier ones first ----------
+  var KINDS={1:["spring","mirror","queue","fence","dig","kebab"]};
+  var HANDS={spring:1,mirror:1,queue:1,fence:1,dig:1,kebab:1};
+  var EASE={spring:0,mirror:1,queue:2,fence:3,dig:4,kebab:5};
+  var NAME={spring:["♨️ Penguin hot spring","♨️ 企鹅泡温泉"],mirror:["🪞 Funhouse mirror","🪞 哈哈镜"],queue:["🛝 Penguin slide","🛝 企鹅滑梯排队"],fence:["🧊 Ice fence","🧊 冰栅栏抓小偷"],dig:["🗺️ Treasure dig","🗺️ 挖宝寻踪"],kebab:["🍡 Volcano kebabs","🍡 火山烤串大赛"]};
+  function tierOf(n){ return n<=2?0:n<=4?1:2; }
+  function makePlan(L){ var a; for(var t=0;t<60;t++){ a=planTry(L); if(HANDS[a[3]]&&a.every(function(k,i){ return !i||a[i-1]!==k; })) return a; } return a; }
+  function planTry(L){ var ks=(KINDS[L]||KINDS[1]).slice(), a=K.shuffle(ks).slice(0,6).sort(function(x,y){ return EASE[x]-EASE[y]; });
+    if(!HANDS[a[3]]){ for(var j=4;j<6;j++) if(HANDS[a[j]]){ var s=a[3]; a[3]=a[j]; a[j]=s; break; } }
+    return a; }
+  function round(){
+    var L=K.L, n=K.D.n||1; if(planL!==L||n===1||!plan.length){ plan=makePlan(L); planL=L; }
+    var k=window.__iiOnly||plan[(n-1)%6], gold=n===4&&!(K.D.tut&&n===1);
+    Q={k:k,L:L,n:n,gold:gold,tier:tierOf(n),got:0,need:4,streak:0,wrong:0,tries:0,used:[],over:false};
+    drawBadge(false);
+    ({spring:newSpring,mirror:newMirror,queue:newQueue,fence:newFence,dig:newDig,kebab:newKebab})[k]();
+  }
+  function miss(){ Q.tries++; Q.wrong++; K.save(); }
+  function busyQ(){ return !Q||Q.anim||Q.over||K.busy; }
+  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.top=Math.max(76,H*.13); var bw=badgeSize();
+    if(W<700) G.top=Math.max(G.top,6+Math.round(bw*.82)+10); G.rx=W<700?W:W-bw-20; }
+  function raceBar(){ var x1=30, x2=G.rx-44, y=H-30, kx=x1+(x2-x1)*Math.min(1,Q.got/Q.need), fx=x1+(x2-x1)*Math.min(1,Q.wrong/3), h='';
+    for(var i=1;i<Q.need;i++) h+='<i class="rs" style="left:'+(x1+(x2-x1)*i/Q.need)+'px;top:'+(y+8)+'px"></i>';
+    return h+'<div class="rf" style="left:'+(x2+18)+'px;top:'+(y-30)+'px">🌋</div><div class="rn'+(Q.wrong>=2?" wag":Q.got-Q.wrong>=2?" fret":"")+'" style="left:'+fx+'px;top:'+(y-24)+'px">🐧</div><div class="rn me" style="left:'+kx+'px;top:'+(y-30)+'px">🧒</div>'; }
+  function draw(){ geom(); var h=''; if(Q.gold) h+='<div class="bg goldf"></div>'; h+='<div class="floor" style="top:'+(H-30)+'px"></div>'+raceBar()+'<div class="ev" style="left:'+(W<700?(W-badgeSize()-16)/2:G.rx/2)+'px;top:'+(G.top-34)+'px">'+T(NAME[Q.k][0],NAME[Q.k][1])+'</div>'+(Q.scene?Q.scene():''); $("scene").innerHTML=h; }
+  function fresh(key){ if(Q.used.indexOf(key)>=0) return false; Q.used.push(key); return true; }
+  function lost(pr){ Q.over=true; K.hideAll(); Q.act=null; draw(); tell(pr); task(['<span class="eqbig">🐧 The penguin wins this time!</span>','<span class="eqbig">🐧 这次小企鹅赢了！</span>']); K.done(false); }
+  function fail(why){ Q.streak=0; miss(); bad(); tell(why); draw(); if(Q.wrong>=3) K.later(function(){ lost(why); },900); }
+  function step(next,pr,wait){ yay(); Q.got++; Q.anim=true; Q.act=null; Q.pick=null; Q.sp=null; K.hideAll(); Q.streak++; var dol=Q.streak%3===0&&Q.got<Q.need; if(dol) Q.got++; draw(); if(pr) tell(pr); if(dol) whale();
+    K.later(function(){ Q.anim=false; if(Q.got>=Q.need) return win(); next(); },wait||1500); }
+  function cards(opts,fmtf,cols){ var order=K.shuffle(opts.map(function(o,i){ return i; })); Q.cardOrder=order; K.btns(order.map(function(j,i){ return '<button type="button" class="bb card" data-o="'+i+'">'+fmtf(opts[j])+'</button>'; }).join(""),cols||(opts.length>3?2:opts.length)); return order.indexOf(0); }
+  // answer cards: opts[0] is right; onWrong gets the index in opts of the card picked
+  function ask(opts,fmtf,onRight,onWrong){ var ri=cards(opts,fmtf||nf,3); draw(); Q.act={t:"pick",ans:ri};
+    Q.pick=function(i){ if(busyQ()) return; if(i===ri) return onRight(); var b=document.querySelector('#btns [data-o="'+i+'"]'); if(b) b.disabled=true; onWrong(Q.cardOrder[i]); }; }
+  // three different numbers, the right one first
+
+  // ---------- shared helpers ----------
+  var VX='<i class="vx">x</i>';
+  function P10(n){ return Math.pow(10,n); }
+  function n3(v){ return Math.round(v*1000)/1000; }
+  function fm(v){ v=n3(v); return v<0?"−"+String(-v):String(v); }
+  // three different answers, the right one first (numbers are rounded; strings are kept as they are)
+  function three(a,traps){ var o=[a], num=typeof a==="number"; if(num) o[0]=n3(a);
+    traps.forEach(function(x){ if(o.length>=3) return; if(num){ if(typeof x!=="number"||!isFinite(x)||x<=0) return; x=n3(x); } if(o.indexOf(x)<0) o.push(x); });
+    var k=1; while(o.length<3){ var c=num?n3(o[0]+k):o[0]+" "+k; if(o.indexOf(c)<0) o.push(c); k++; } return o; }
+  function idS(s){ return s; }
+  function tx2(x,y,s,c,anc,cls){ return '<text class="'+(cls||"sm")+'" x="'+f1(x)+'" y="'+f1(y)+'" text-anchor="'+(anc||"middle")+'" dominant-baseline="central" fill="'+(c||DK)+'">'+s+'</text>'; }
+  function seg(a,b,c,w){ return '<line x1="'+f1(a[0])+'" y1="'+f1(a[1])+'" x2="'+f1(b[0])+'" y2="'+f1(b[1])+'" stroke="'+(c||DK)+'" stroke-width="'+(w||2)+'" stroke-linecap="round"/>'; }
+  function rect(x,y,w,h,fill,st,sw,rx){ return '<rect x="'+f1(x)+'" y="'+f1(y)+'" width="'+f1(Math.max(0,w))+'" height="'+f1(Math.max(0,h))+'"'+(rx?' rx="'+rx+'"':'')+' fill="'+fill+'"'+(st?' stroke="'+st+'" stroke-width="'+(sw||2)+'"':'')+'/>'; }
+  // the golden event (the secret recipe) is one level harder
+  function lv(){ return Math.min(5,Q.L+(Q.gold?1:0)); }
+  // the arrow buttons and the go button; st.cur is the number being set
+  function stepper(st,go,onGo,labs){ Q.spu=1; Q.st=st; var b=[-5,-1,1,5]; labs=labs||["⏪","◀","▶","⏩"];
+    K.btns(b.map(function(v,i){ return '<button type="button" class="bb sp" data-s="'+v+'">'+labs[i]+'</button>'; }).join("")+'<button type="button" class="bb go" data-s="go">'+go+'</button>',5);
+    Q.sp=function(c){ if(busyQ()) return; if(c==="go") return onGo(); setv(st,st.cur+(+c)); }; draw(); }
+  function setv(st,v){ v=Math.max(st.min||0,Math.min(st.max,v)); if(v!==st.cur){ st.cur=v; pop(); draw(); } }
+  function burst(){ var r=$("stage").getBoundingClientRect(); K.burst(r.left+r.width/2,r.top+r.height/3); }
+
+  function whale(){ var e=document.createElement("div"); e.className="whale"; e.textContent="🐋💦"; e.style.left="6%"; e.style.top=(H*.58)+"px"; $("stage").appendChild(e);
+    K.tone([392,523,659,784],.07); K.later(function(){ e.remove(); },1450); K.later(function(){ K.float(T("🐋 Whale blast! +1 step","🐋 鲸鱼喷水！多走一步")); },300); }
+  // numbers: halves and quarters may show as fractions
+  var FRQ={"0.5":"½","0.25":"¼","0.75":"¾"};
+  function nm(v){ v=n3(v); var neg=v<0, a=Math.abs(v), w=Math.floor(a+1e-9), f=n3(a-w); if(Q.fr&&f&&FRQ[String(f)]) return (neg?"−":"")+(w?w:"")+FRQ[String(f)]; return fm(v); }
+  function abv(v){ return "|"+nm(v)+"|"; }
+  function strs3(right,traps){ var o=[right]; traps.forEach(function(x){ if(o.length<3&&o.indexOf(x)<0) o.push(x); }); var k=1; while(o.length<3){ var c=right+"+"+k; if(o.indexOf(c)<0) o.push(c); k++; } return o; }
+  // a slider handle: Q.sl.P(i) is where index i sits; Q.sl.prev(i) can update the picture while dragging
+  function slAct(want){ var st=Q.st, P=Q.sl.P, trap=want<st.max?want+1:want-1, f=P(st.cur), w=P(want), b=P(trap);
+    Q.act={t:"slide",want:want,trap:trap,fx:f[0],fy:f[1],tx:w[0],ty:w[1],bx:b[0],by:b[1],tap:Q.sl.tap?".tk":null}; }
+  function tks(n0,n1,P,w,h){ var o=''; for(var i=n0;i<=n1;i++){ var p=P(i); o+='<div class="tk" data-t="'+i+'" style="left:'+f1(p[0])+'px;top:'+f1(p[1])+'px;width:'+f1(w)+'px;height:'+f1(h)+'px"></div>'; } return o; }
+
+  // ---------- spring: set the hot spring to the penguin's temperature ----------
+  function newSpring(){ Q.need=4; springNext(); }
+  function springNext(){ var L=lv(), t=0, tg; Q.fr=L===4||(L===5&&K.rnd(2));
+    var step=L>=3?0.5:1, lo=L>=3?-6:-10, n=Math.round(-2*lo/step);
+    do{ tg=L<=1?rint(-9,-1):L===2?rint(-9,6):n3(rint(-11,9)*.5); } while((tg===0||Math.round(tg)!==tg&&L<3||!fresh("sp"+tg))&&t++<80);
+    var cur; do{ cur=rint(0,n); } while(Math.abs(lo+cur*step-tg)<2);
+    Q.sp0={T:tg,lo:lo,step:step,stage:0,mood:"",cur:cur,min:0,max:n}; Q.scene=springScene; Q.anim=false; K.hideAll();
+    task(["🐧 \"I want my hot spring at exactly "+nm(tg)+"℃!\" Drag the red bar on the thermometer, then press Ready.","🐧 “我要泡 "+nm(tg)+"℃ 的温泉！”拖动温度计的红柱，然后按“好了”。"]);
+    stepper(Q.sp0,"♨️ "+T("Ready","好了"),springGo,["⏬","🔽","🔼","⏫"]); }
+  function spV(s,i){ return n3(s.lo+i*s.step); }
+  function springGeo(){ var bx=area(), wide=bx.w>560, top=bx.y+22, bot=bx.y+bx.h-44, tx=bx.x+bx.w*(wide?.3:.28), n=Q.sp0.max;
+    return {wide:wide,top:top,bot:bot,tx:tx,Y:function(i){ return bot-i*(bot-top)/n; },px:bx.x+bx.w*(wide?.66:.7)}; }
+  function springScene(){ var s=Q.sp0, g=springGeo(), bx=area(), h='<svg class="sv" width="'+W+'" height="'+H+'"><g class="main">', i, n=s.max, z=g.Y(Math.round(-s.lo/s.step));
+    h+=rect(g.tx-17,g.top-12,34,g.bot-g.top+24,"#fff","#7aa6c2",3,17);
+    h+=rect(g.tx-13,z,26,g.bot-z+8,"#dff1fb")+rect(g.tx-13,g.top-8,26,z-g.top+8,"#ffe9d6");
+    h+='<rect id="mbar" x="'+f1(g.tx-7)+'" y="'+f1(g.Y(s.cur))+'" width="14" height="'+f1(g.bot+14-g.Y(s.cur))+'" rx="7" fill="#e0322b"/><circle cx="'+f1(g.tx)+'" cy="'+f1(g.bot+22)+'" r="18" fill="#e0322b" stroke="#7aa6c2" stroke-width="3"/>';
+    var every=(g.bot-g.top)/n/s.step>=17?1:2;
+    for(i=0;i<=n;i++){ var v=spV(s,i), y=g.Y(i), whole=Math.abs(v-Math.round(v))<1e-9;
+      h+=seg([g.tx+17,y],[g.tx+(whole?29:24),y],v===0?"#c2541b":DK,v===0?3:1.5);
+      if(whole&&Math.round(v)%every===0) h+=tx2(g.tx+34,y,nm(v),v===0?"#c2541b":v<0?"#2b6fa8":"#b5481b","start"); }
+    h+=seg([g.tx-40,z],[g.tx+70,z],"#c2541b",2.5)+'</g></svg>';
+    var mood=s.mood==="hot"?"🥵":s.mood==="cold"?"🥶":s.mood==="ok"?"😌":"🐧";
+    h+='<div class="paper" style="left:'+f1(g.px)+'px;top:'+f1(bx.y+4)+'px">🐧 '+nm(s.T)+'℃'+(s.stage?'<small>'+(s.d>0?"☀️ +":"❄️ −")+nm(Math.abs(s.d))+'℃</small>':'')+'</div>';
+    h+='<div class="tub" style="left:'+f1(g.px)+'px;top:'+f1(bx.y+bx.h*.42)+'px"><span class="pgn'+(s.mood?" "+s.mood:"")+'">'+mood+'</span>♨️</div>';
+    if(s.mood==="hot") h+=tag(g.px,bx.y+bx.h*.42+92,T("Owww, hot!","哇，烫！"),"no");
+    if(s.mood==="cold") h+=tag(g.px,bx.y+bx.h*.42+92,"🧊 "+T("Brrr!","冻住了！"),"no");
+    if(s.mood==="ok") h+=tag(g.px,bx.y+bx.h*.42+92,"🫧 "+T("Ahh, perfect","啊～正好"),"ok");
+    h+='<div class="hd v" id="shd" style="left:'+f1(g.tx-34)+'px;top:'+f1(g.Y(s.cur))+'px">↕</div>';
+    h+=tks(0,n,function(i){ return [g.tx,g.Y(i)]; },46,Math.max(8,(g.bot-g.top)/n));
+    Q.sl={P:function(i){ return [g.tx-34,g.Y(i)]; },tap:true,prev:function(i){ var r=$("mbar"); if(r){ r.setAttribute("y",f1(g.Y(i))); r.setAttribute("height",f1(g.bot+14-g.Y(i))); } }};
+    if(!Q.anim&&s.mood!=="ok") slAct(Math.round((s.T-s.lo)/s.step));
+    return h; }
+  function springGo(){ var s=Q.sp0; if(busyQ()) return; var v=spV(s,s.cur), want=s.T;
+    if(Math.abs(v-want)<1e-9){ s.mood="ok"; K.tone([523,659,784],.1);
+      if(s.stage===0&&lv()>=2){ var d, t=0; do{ d=(K.rnd(2)?1:-1)*(lv()>=3?n3(rint(2,12)*.5):rint(2,9)); } while((Math.abs(want+d)>-s.lo-.5||want+d===0||Math.sign(want+d)===Math.sign(want)&&K.rnd(3))&&t++<60);
+        return step(function(){ s.stage=1; s.d=d; s.T0=want; s.T=n3(want+d); s.mood="";
+          task([(d>0?"☀️ The sun comes out: "+nm(d)+" degrees warmer! ":"❄️ Snow falls: "+nm(-d)+" degrees colder! ")+"Drag the bar to the new temperature.",(d>0?"☀️ 太阳出来了，升高 "+nm(d)+" 度！":"❄️ 下雪了，降低 "+nm(-d)+" 度！")+"把红柱拖到新的温度。"]);
+          stepper(s,"♨️ "+T("Ready","好了"),springGo,["⏬","🔽","🔼","⏫"]); },["😌 "+nm(want)+"℃. "+T("Just right!","正好！"),"😌 "+nm(want)+"℃，正好！"],1500); }
+      var pr=s.stage?[nm(s.T0)+" "+(s.d>0?"+ ":"− ")+nm(Math.abs(s.d))+" = "+nm(want)+"℃. 😌",nm(s.T0)+" "+(s.d>0?"+ ":"− ")+nm(Math.abs(s.d))+" = "+nm(want)+"℃。😌"]:["😌 "+nm(want)+"℃. Just right!","😌 "+nm(want)+"℃，正好！"];
+      return step(springNext,pr,1900); }
+    s.mood=v>want?"hot":"cold"; K.tone(v>want?[700,900,500]:[300,200,150],.1,"triangle");
+    var where=want<0?[nm(-want)+" degrees below 0",nm(-want)+" 度（零下）"]:[nm(want)+" degrees above 0","零上 "+nm(want)+" 度"];
+    var why=s.stage?["You set "+nm(v)+"℃. "+nm(s.T0)+" "+(s.d>0?"+ ":"− ")+nm(Math.abs(s.d))+" = "+nm(want)+"℃: "+(s.d>0?"warmer means up":"colder means down")+" the thermometer.","你调到了 "+nm(v)+"℃。"+nm(s.T0)+" "+(s.d>0?"+ ":"− ")+nm(Math.abs(s.d))+" = "+nm(want)+"℃："+(s.d>0?"变暖就往上":"变冷就往下")+"。"]
+      :["You set "+nm(v)+"℃. "+nm(want)+"℃ is "+where[0]+(want<0?": count down from 0.":": count up from 0."),"你调到了 "+nm(v)+"℃。"+nm(want)+"℃ 是"+where[1]+(want<0?"，从 0 往下数。":"，从 0 往上数。")];
+    fail([(v>want?"Owww, too hot! ":"Brrr, too cold! ")+why[0],(v>want?"哇，太烫了！":"好冷，冻住了！")+why[1]]);
+    K.later(function(){ if(Q.sp0===s&&s.mood!=="ok"){ s.mood=""; if(!Q.over) draw(); } },1300); }
+
+  // ---------- mirror: 0 is a mirror; the ice dragon stands at the opposite number ----------
+  function newMirror(){ Q.need=4; mirrorNext(); }
+  function mirrorNext(){ var L=lv(), a, t=0; Q.fr=L===4||(L===5&&K.rnd(2)); var step=L>=3?.5:1, N=L>=3?5:8;
+    do{ a=L<=2?rint(1,N)*(L===2&&K.rnd(2)?-1:1):n3(rint(1,2*N-1)*.5*(K.rnd(2)?-1:1)); } while(((L>=3&&Math.round(a)===a&&K.rnd(2))||!fresh("mr"+a))&&t++<60);
+    var n=Math.round(2*N/step);
+    Q.mr={a:a,N:N,step:step,cur:Math.round(N/step),min:0,max:n,stage:0,bump:false}; Q.scene=mirrorScene; Q.anim=false; K.hideAll();
+    task(["🪞 0 is a magic mirror. The fire dragon stands at "+nm(a)+". Drag the ice dragon to its mirror spot!","🪞 0 是一面魔镜。火龙站在 "+nm(a)+"。把冰龙拖到它在镜子里的位置！"]);
+    stepper(Q.mr,"🪞 "+T("Mirror!","照镜子！"),mirrorGo); }
+  function mrV(m,i){ return n3(-m.N+i*m.step); }
+  function lineGeo(N,step){ var bx=area(), wide=bx.w>560, x0=bx.x+(wide?40:22), x1=bx.x+bx.w-(wide?40:22), n=Math.round(2*N/step);
+    return {wide:wide,x0:x0,x1:x1,n:n,X:function(i){ return x0+i*(x1-x0)/n; },y:bx.y+bx.h*.5}; }
+  function numLine(N,step,g,col0){ var h='', i; h+=seg([g.x0-10,g.y],[g.x1+10,g.y],DK,3);
+    for(i=0;i<=g.n;i++){ var v=n3(-N+i*step), whole=Math.abs(v-Math.round(v))<1e-9, x=g.X(i);
+      h+=seg([x,g.y-(whole?9:5)],[x,g.y+(whole?9:5)],v===0?"#c2541b":DK,v===0?3:1.5);
+      if(whole&&((g.x1-g.x0)/(2*N)>=28||Math.round(v)%2===0)) h+=tx2(x,g.y+24,nm(v),v===0?"#c2541b":v<0?"#2b6fa8":"#b5481b"); }
+    return h; }
+  function mirrorScene(){ var m=Q.mr, g=lineGeo(m.N,m.step), bx=area(), h='<svg class="sv" width="'+W+'" height="'+H+'"><g class="main">';
+    h+=rect(g.x0-10,g.y-70,(g.x1-g.x0)/2+10,64,"#e3f3fb",null,0,8)+rect((g.x0+g.x1)/2,g.y-70,(g.x1-g.x0)/2+10,64,"#fde9dc",null,0,8);
+    h+=numLine(m.N,m.step,g)+'</g></svg>';
+    var c0=g.X(Math.round(m.N/m.step)), ai=Math.round((m.a+m.N)/m.step);
+    h+='<div class="mirr" style="left:'+f1(c0)+'px;top:'+f1(g.y-96)+'px">🪞</div>';
+    h+='<div class="drg" style="left:'+f1(g.X(ai))+'px;top:'+f1(g.y-58)+'px">🐉</div>';
+    if(m.stage===0){ h+='<div class="hd" id="mhd" style="left:'+f1(g.X(m.cur))+'px;top:'+f1(g.y+58)+'px">🐲</div>'; h+='<div class="pinl'+(m.bump?" bump":"")+'" style="left:'+f1(g.X(m.cur))+'px;top:'+f1(g.y+8)+'px"></div>'; }
+    else h+='<div class="drg ice" style="left:'+f1(g.X(Math.round((-m.a+m.N)/m.step)))+'px;top:'+f1(g.y-58)+'px">🐲</div>';
+    if(m.bump) h+=tag(bx.x+bx.w/2,g.y-130,"🪞 "+T("That's not you!","那不是你！"),"no");
+    if(m.stage>=2) h+=tag(bx.x+bx.w/2,g.y-130,"🙌 "+abv(m.a)+" = "+abv(-m.a)+" = "+nm(Math.abs(m.a)),"ok big");
+    if(m.stage===0){ h+=tks(0,m.max,function(i){ return [g.X(i),g.y]; },Math.max(10,(g.x1-g.x0)/m.max),40);
+      Q.sl={P:function(i){ return [g.X(i),g.y+58]; },tap:true,prev:function(i){ var p=document.querySelector("#scene .pinl"); if(p) p.style.left=f1(g.X(i))+"px"; }};
+      if(!Q.anim) slAct(Math.round((-m.a+m.N)/m.step)); }
+    return h; }
+  function mirrorGo(){ var m=Q.mr; if(busyQ()||m.stage) return; var v=mrV(m,m.cur), a=m.a;
+    if(Math.abs(v+a)<1e-9){ m.stage=1; K.tone([700,1000],.08); return step(mirrorAsk,["🪞 "+nm(a)+" and "+nm(-a)+" are opposites: same distance from 0, on opposite sides.","🪞 "+nm(a)+" 和 "+nm(-a)+" 是相反数：离 0 一样远，在 0 的两边。"],1800); }
+    m.bump=true; K.tone([200,150],.14,"sawtooth");
+    fail(["Bonk! You put the ice dragon at "+nm(v)+". The mirror spot of "+nm(a)+" is "+nm(-a)+": the same distance from 0, on the other side.","咚！冰龙站到了 "+nm(v)+"。"+nm(a)+" 在镜子里的位置是 "+nm(-a)+"：离 0 一样远，在另一边。"]);
+    K.later(function(){ if(Q.mr===m){ m.bump=false; if(!Q.over) draw(); } },1200); }
+  function mirrorAsk(){ var m=Q.mr, a=Math.abs(m.a), L=lv(); draw();
+    if(L<=3) task(["🪞 How many steps is each dragon from the mirror?","🪞 两条龙离镜子各有几步远？"]);
+    else task(["🪞 "+abv(-a)+" = ?","🪞 "+abv(-a)+" = ？"]);
+    var why=["Distance from 0 is never negative: "+abv(a)+" = "+abv(-a)+" = "+nm(a)+".","离 0 的距离不会是负数："+abv(a)+" = "+abv(-a)+" = "+nm(a)+"。"];
+    ask(strs3(nm(a),[nm(-a),nm(2*a),nm(a+1)]),idS,function(){ m.stage=2; burst(); step(mirrorNext,["🙌 "+why[0],"🙌 "+why[1]],2400); },function(){ fail(why); }); }
+
+  // ---------- queue: put the penguins in order, smallest first, then down the slide ----------
+  function newQueue(){ Q.need=3; queueNext(); }
+  function queueNext(){ var L=lv(), n=L<=1?3:L<=3?4:5, vals, t=0; Q.fr=L===4||(L===5&&K.rnd(2));
+    do{ vals=[]; var u={}, k;
+      for(k=0;k<n;k++){ var v=L<=2?rint(-9,9):L===3?n3(rint(-10,10)*.5):n3(rint(-12,12)*.25); if(L===4&&!K.rnd(3)) v=n3(rint(-6,6)*.5); vals.push({v:v,lab:nm(v)}); }
+      if(L===2){ var o=rint(1,8); vals[0]={v:-o,lab:nm(-o)}; vals[1]={v:o,lab:nm(o)}; }
+      if(L>=5){ var q=rint(1,6); vals[0]={v:q,lab:abv(-q)}; }
+      var ok=vals.every(function(x){ if(u[x.v]) return false; u[x.v]=1; return true; })&&vals.some(function(x){ return x.v<0; })&&vals.some(function(x){ return x.v>0; }); }
+    while((!ok||!fresh("qu"+vals.map(function(x){ return x.v; }).join(",")))&&t++<200);
+    var ps=K.shuffle(vals).map(function(x,j){ return {v:x.v,lab:x.lab,at:-1,i:j}; });
+    Q.qu={ps:ps,n:n,res:"",slots:[]}; for(var s=0;s<n;s++) Q.qu.slots.push(-1); Q.scene=queueScene; Q.anim=false; K.hideAll();
+    task(["🛝 Line the penguins up for the slide, smallest number first! Tap or drag them into the line, then press Slide!","🛝 让企鹅排队滑滑梯，最小的数排第一个！点一下或拖动企鹅排进队伍，再按“滑！”"]);
+    K.btns('<button type="button" class="bb sp" data-s="clr">↩️ '+T("Start over","重排")+'</button><button type="button" class="bb go" data-s="go">🛝 '+T("Slide!","滑！")+'</button>',2);
+    Q.sp=function(c){ var qu=Q.qu; if(busyQ()||qu.res) return; if(c==="clr"){ qu.ps.forEach(function(p){ p.at=-1; }); qu.slots=qu.slots.map(function(){ return -1; }); pop(); return draw(); } queueGo(); }; draw(); }
+  function queueGeo(){ var qu=Q.qu, bx=area(), wide=bx.w>560, n=qu.n, sw=Math.min(wide?96:68,(bx.w-30)/n), x0=bx.x+(bx.w-n*sw)/2+sw/2;
+    return {wide:wide,sw:sw,S:function(k){ return [x0+k*sw,bx.y+(wide?96:84)-k*(wide?10:8)]; },Wt:function(j){ return [x0+j*sw,bx.y+bx.h-(wide?96:86)]; }}; }
+  function queueScene(){ var qu=Q.qu, g=queueGeo(), bx=area(), h='<svg class="sv" width="'+W+'" height="'+H+'"><g class="main">', k;
+    var a=g.S(0), b=g.S(qu.n-1);
+    h+='<polygon points="'+f1(a[0]-g.sw/2-10)+','+f1(a[1]+52)+' '+f1(b[0]+g.sw/2+10)+','+f1(b[1]+52)+' '+f1(b[0]+g.sw/2+10)+','+f1(b[1]+64)+' '+f1(a[0]-g.sw/2-10)+','+f1(a[1]+64)+'" fill="#9fd3ee" stroke="#2b6fa8" stroke-width="3"/>';
+    for(k=0;k<qu.n;k++){ var p=g.S(k); h+=rect(p[0]-g.sw/2+6,p[1]-4,g.sw-12,54,"#f3fbff","#9fc7e0",2,10)+tx2(p[0],p[1]+64,String(k+1),"#2b6fa8"); }
+    h+=tx2(a[0]-g.sw/2,a[1]-16,T("smallest","最小"),"#2b6fa8","start")+tx2(b[0]+g.sw/2,b[1]-16,T("biggest","最大"),"#b5481b","end");
+    h+='</g></svg>';
+    qu.ps.forEach(function(p,j){ var pos=p.at>=0?g.S(p.at):g.Wt(j), cls="pg"+(qu.res==="whee"?" whee":qu.res==="pile"?" pile":"")+(p.at>=0?" on":"");
+      h+='<div class="'+cls+'" data-i="'+j+'" style="left:'+f1(pos[0])+'px;top:'+f1(pos[1])+'px;--k:'+(p.at>=0?p.at:0)+'"><span>🐧</span><b>'+p.lab+'</b></div>'; });
+    if(!Q.anim&&!qu.res){ var ord=qu.ps.map(function(p,j){ return j; }).filter(function(j){ return qu.ps[j].at<0; }).sort(function(x,y){ return qu.ps[x].v-qu.ps[y].v; });
+      var placedOk=qu.ps.every(function(p){ return p.at<0; });
+      if(placedOk){ var tr=ord.slice(); var s0=tr[0]; tr[0]=tr[1]; tr[1]=s0; Q.act={t:"order",seq:ord.map(function(j){ return '#scene .pg[data-i="'+j+'"]'; }),trap:tr.map(function(j){ return '#scene .pg[data-i="'+j+'"]'; })}; } else Q.act={t:"order",seq:[],trap:[],reset:1}; }
+    return h; }
+  function queueTap(j,slot){ var qu=Q.qu, p=qu.ps[j]; if(!p||busyQ()||qu.res) return;
+    if(slot==null&&p.at>=0){ qu.slots[p.at]=-1; p.at=-1; pop(); return draw(); }
+    var to=slot!=null?slot:qu.slots.indexOf(-1); if(to<0) return;
+    if(p.at>=0) qu.slots[p.at]=-1;
+    var o=qu.slots[to]; if(o>=0&&o!==j){ qu.ps[o].at=p.at; if(p.at>=0) qu.slots[p.at]=o; }
+    qu.slots[to]=j; p.at=to; pop(); draw(); }
+  function queueGo(){ var qu=Q.qu; if(qu.slots.indexOf(-1)>=0) return tell(["Put every penguin in the line first!","先让每只企鹅都排进队伍！"]);
+    var line=qu.slots.map(function(j){ return qu.ps[j]; }), ok=line.every(function(p,k){ return !k||line[k-1].v<p.v; });
+    var sorted=qu.ps.slice().sort(function(x,y){ return x.v-y.v; }), s=sorted.map(function(p){ return p.lab; }).join(" < ");
+    var abs=sorted.filter(function(p){ return p.lab.charAt(0)==="|"; }), absS=abs.length?[" ("+abs[0].lab+" = "+nm(abs[0].v)+")","（"+abs[0].lab+" = "+nm(abs[0].v)+"）"]:["",""];
+    if(ok){ qu.res="whee"; K.tone([784,659,523,392],.09); burst(); return step(queueNext,["🛝 Wheee! "+s+absS[0],"🛝 呜呼～ "+s+absS[1]],2300); }
+    qu.res="pile"; K.tone([300,250,200,150],.1,"triangle");
+    fail(["Honk honk, penguin pile-up! The right order is "+s+absS[0]+". The further left on the number line, the smaller: −5 is smaller than −1.","嘎嘎，企鹅撞成一堆！正确顺序是 "+s+absS[1]+"。数轴上越往左越小：−5 比 −1 小。"]);
+    K.later(function(){ if(Q.qu!==qu||Q.over) return; qu.res=""; qu.ps.forEach(function(p){ p.at=-1; }); qu.slots=qu.slots.map(function(){ return -1; }); draw(); },1500); }
+
+  // ---------- fence: an inequality on the number line ----------
+  function newFence(){ Q.need=4; fenceNext(); }
+  var OPS={gt:[">","bigger than","比 … 大"],lt:["<","smaller than","比 … 小"],ge:["≥","at least","大于或等于"],le:["≤","at most","小于或等于"]};
+  function fenceNext(){ var L=lv(), c, op, t=0; Q.fr=L===4||(L===5&&K.rnd(2)); var step=L>=3?.5:1, N=L>=3?4:6;
+    do{ op=L<=1?pick(["gt","lt"]):pick(["gt","lt","ge","le"]); c=L<=2?rint(-4,4):n3(rint(-6,6)*.5); } while(((L>=3&&c===Math.round(c)&&K.rnd(2))||!fresh("fe"+op+c))&&t++<60);
+    var rev=L>=5&&K.rnd(2), sym=OPS[op][0], rs={">":"<","<":">","≥":"≤","≤":"≥"}[sym];
+    var txt=rev?nm(c)+" "+rs+" "+VX:VX+" "+sym+" "+nm(c), n=Math.round(2*N/step);
+    var ms=[], used={}; ms.push(c); used[c]=1; var k=0; while(ms.length<5&&k++<100){ var v=n3(rint(-2*N+1,2*N-1)*step/ (step===1?1:1)); v=n3(Math.round(v/step)*step); if(Math.abs(v)<N&&!used[v]){ used[v]=1; ms.push(v); } }
+    var cur; do{ cur=rint(0,n); } while(Math.abs(-N+cur*step-c)<1);
+    Q.fe={c:c,op:op,txt:txt,N:N,step:step,ms:ms,cur:cur,min:0,max:n,stage:0,dot:"",dir:"",res:""}; Q.scene=fenceScene; Q.anim=false; K.hideAll();
+    task(["🧊 Catch the snow monsters that fit "+txt+"! First drag the fence post to "+nm(c)+", then press Plant.","🧊 抓住符合 "+txt+" 的雪怪！先把栅栏桩拖到 "+nm(c)+"，再按“插桩”。"]);
+    stepper(Q.fe,"📍 "+T("Plant","插桩"),fenceGo); }
+  function fenceOk(fe,v){ var c=fe.c; return fe.op==="gt"?v>c+1e-9:fe.op==="lt"?v<c-1e-9:fe.op==="ge"?v>c-1e-9:v<c+1e-9; }
+  function fenceScene(){ var fe=Q.fe, g=lineGeo(fe.N,fe.step), bx=area(), h='<svg class="sv" width="'+W+'" height="'+H+'"><g class="main">';
+    var ci=Math.round((fe.c+fe.N)/fe.step), cx=g.X(ci);
+    if(fe.stage>=1&&fe.dir){ var ex=fe.dir==="r"?g.x1+14:g.x0-14; h+='<line x1="'+f1(cx)+'" y1="'+f1(g.y)+'" x2="'+f1(ex)+'" y2="'+f1(g.y)+'" stroke="#5aa7de" stroke-width="12" stroke-linecap="round"/>';
+      h+='<polygon points="'+f1(ex+(fe.dir==="r"?14:-14))+','+f1(g.y)+' '+f1(ex)+','+f1(g.y-12)+' '+f1(ex)+','+f1(g.y+12)+'" fill="#2b6fa8"/>'; }
+    h+=numLine(fe.N,fe.step,g);
+    if(fe.stage>=1){ h+='<circle cx="'+f1(cx)+'" cy="'+f1(g.y)+'" r="10" fill="'+(fe.dot==="c"?"#2b6fa8":"#fff")+'" stroke="#2b6fa8" stroke-width="4"/>';
+      h+=rect(cx-4,g.y-64,8,52,"#8a5a22",null,0,3); }
+    h+='</g></svg>';
+    h+='<div class="paper" style="left:'+f1(bx.x+bx.w/2)+'px;top:'+f1(bx.y+2)+'px">🧊 '+fe.txt+'</div>';
+    fe.ms.forEach(function(v,j){ var x=g.X(Math.round((v+fe.N)/fe.step)), ok=fenceOk(fe,v), st=fe.res==="win"?(ok?" caught":" bye"):fe.res==="run"?" run":"";
+      h+='<div class="mon'+st+'" style="left:'+f1(x)+'px;top:'+f1(g.y-60-(j%2)*30)+'px">'+(fe.res==="win"&&ok?"🔒":"👾")+'</div>'; });
+    if(fe.stage===0){ h+='<div class="hd" id="fhd" style="left:'+f1(g.X(fe.cur))+'px;top:'+f1(g.y+58)+'px">📍</div><div class="pinl" style="left:'+f1(g.X(fe.cur))+'px;top:'+f1(g.y+8)+'px"></div>';
+      h+=tks(0,fe.max,function(i){ return [g.X(i),g.y]; },Math.max(10,(g.x1-g.x0)/fe.max),40);
+      Q.sl={P:function(i){ return [g.X(i),g.y+58]; },tap:true,prev:function(i){ var p=document.querySelector("#scene .pinl"); if(p) p.style.left=f1(g.X(i))+"px"; }};
+      if(!Q.anim) slAct(ci); }
+    else if(fe.stage===1&&!Q.anim&&!fe.res) Q.act={t:"fence",dot:(fe.op==="ge"||fe.op==="le")?"c":"o",dir:(fe.op==="gt"||fe.op==="ge")?"r":"l"};
+    return h; }
+  function fenceGo(){ var fe=Q.fe; if(busyQ()||fe.stage) return; var v=n3(-fe.N+fe.cur*fe.step);
+    if(Math.abs(v-fe.c)<1e-9){ fe.stage=1; K.tone([440,660],.08); return step(fenceSet,null,700); }
+    fail(["The post must go at "+nm(fe.c)+", the number in "+fe.txt+". You put it at "+nm(v)+".","栅栏桩要插在 "+nm(fe.c)+"，也就是 "+fe.txt+" 里的那个数。你插在了 "+nm(v)+"。"]); }
+  function fenceSet(){ var fe=Q.fe; draw();
+    task(["🧊 Is "+nm(fe.c)+" itself caught? Tap ⚪ (no) or ⚫ (yes). Then tap the way the fence goes, and press Catch!","🧊 "+nm(fe.c)+" 自己算不算？点 ⚪（不算）或 ⚫（算）。再点栅栏的方向，然后按“抓！”"]);
+    K.btns('<button type="button" class="bb sp" data-s="o">⚪</button><button type="button" class="bb sp" data-s="c">⚫</button><button type="button" class="bb sp" data-s="l">⬅️</button><button type="button" class="bb sp" data-s="r">➡️</button><button type="button" class="bb go" data-s="go">🔒 '+T("Catch!","抓！")+'</button>',5);
+    Q.sp=function(c){ if(busyQ()||fe.res) return; if(c==="o"||c==="c"){ fe.dot=c; pop(); return draw(); } if(c==="l"||c==="r"){ fe.dir=c; pop(); return draw(); } fenceCatch(); }; }
+  function fenceCatch(){ var fe=Q.fe; if(!fe.dot||!fe.dir) return tell(["Choose ⚪ or ⚫, and a direction, first!","先选 ⚪ 或 ⚫，再选方向！"]);
+    var dot=(fe.op==="ge"||fe.op==="le")?"c":"o", dir=(fe.op==="gt"||fe.op==="ge")?"r":"l", c=nm(fe.c);
+    var why=[(dot==="c"?c+" itself counts, so the dot is filled ⚫":c+" itself does not count, so the dot is open ⚪")+"; numbers "+(dir==="r"?"bigger":"smaller")+" than "+c+" are to the "+(dir==="r"?"right ➡️":"left ⬅️")+".",(dot==="c"?c+" 自己也算，所以是实心点 ⚫":c+" 自己不算，所以是空心点 ⚪")+"；比 "+c+(dir==="r"?" 大的数在右边 ➡️":" 小的数在左边 ⬅️")+"。"];
+    if(fe.dot===dot&&fe.dir===dir){ fe.res="win"; K.tone([523,659,784,1047],.08); burst(); return step(fenceNext,["🔒 "+T("Caught them all! ","全抓住了！")+why[zh()?1:0],"🔒 全抓住了！"+why[1]],2600); }
+    fe.res="run"; K.tone([600,500,400,300],.07,"triangle");
+    fail(["The snow monsters got away! "+why[0],"雪怪溜走了！"+why[1]]);
+    K.later(function(){ if(Q.fe!==fe||Q.over) return; fe.res=""; fe.dot=""; fe.dir=""; draw(); },1400); }
+
+  // ---------- dig: find the treasure on the coordinate plane ----------
+  function newDig(){ Q.need=lv()<=2?3:4; digNext(); }
+  function digNext(){ var L=lv(), x, y, t=0;
+    do{ x=rint(-5,5); y=rint(-5,5); } while((x===0&&y===0||(L<=1&&(x===0||y===0))||(L<=2&&x>0&&y>0)||!fresh("dg"+x+","+y))&&t++<100);
+    Q.dg={tx:x,ty:y,ex:0,ey:0,res:"",junk:"",stage:0}; Q.scene=digScene; Q.anim=false; K.hideAll();
+    task(["🗺️ The treasure is at ("+fm(x)+", "+fm(y)+")! Move the explorer there, then dig ⛏️.","🗺️ 宝藏在 ("+fm(x)+", "+fm(y)+")！把探险家移过去，再挖 ⛏️。"]);
+    K.btns('<button type="button" class="bb sp" data-s="L">⬅️</button><button type="button" class="bb sp" data-s="R">➡️</button><button type="button" class="bb sp" data-s="U">⬆️</button><button type="button" class="bb sp" data-s="D">⬇️</button><button type="button" class="bb go" data-s="go">⛏️ '+T("Dig","挖")+'</button>',5);
+    Q.sp=function(c){ var dg=Q.dg; if(busyQ()||dg.res==="win"||dg.stage) return; if(c==="go") return digGo(); var d={L:[-1,0],R:[1,0],U:[0,1],D:[0,-1]}[c]; if(!d) return; digMove(dg.ex+d[0],dg.ey+d[1]); }; draw(); }
+  function digMove(x,y){ var dg=Q.dg; x=Math.max(-5,Math.min(5,x)); y=Math.max(-5,Math.min(5,y)); if(x===dg.ex&&y===dg.ey) return; dg.ex=x; dg.ey=y; dg.junk=""; pop(); draw(); }
+  function digGeo(){ var bx=area(), wide=bx.w>560, c=Math.min(wide?34:30,(bx.h-24)/10,(bx.w-40)/10), cx=bx.x+bx.w/2, cy=bx.y+bx.h/2+4;
+    return {c:c,cx:cx,cy:cy,P:function(x,y){ return [cx+x*c,cy-y*c]; }}; }
+  function digScene(){ var dg=Q.dg, g=digGeo(), h='<svg class="sv" width="'+W+'" height="'+H+'"><g class="main">', i, c=g.c;
+    h+=rect(g.cx-5*c-8,g.cy-5*c-8,10*c+16,10*c+16,"#f7efd9","#c9a46a",3,10);
+    for(i=-5;i<=5;i++){ h+=seg(g.P(i,-5),g.P(i,5),i?"#e2d3b0":DK,i?1.2:2.5)+seg(g.P(-5,i),g.P(5,i),i?"#e2d3b0":DK,i?1.2:2.5); }
+    for(i=-4;i<=4;i+=2){ if(!i) continue; var px=g.P(i,0), py=g.P(0,i); h+=tx2(px[0],px[1]+12,fm(i),"#7a5524")+tx2(py[0]-12,py[1],fm(i),"#7a5524"); }
+    h+=tx2(g.P(5,0)[0]+2,g.P(5,0)[1]-12,"x","#7a5524","end","sm vxs")+tx2(g.P(0,5)[0]+12,g.P(0,5)[1]+4,"y","#7a5524","start","sm vxs");
+    h+='</g></svg>';
+    if(dg.stage>=1&&dg.t2){ var p2=g.P(dg.t2[0],dg.t2[1]); h+='<div class="chest" style="left:'+f1(p2[0])+'px;top:'+f1(p2[1])+'px">🧰</div>'; }
+    var e=g.P(dg.ex,dg.ey);
+    if(dg.res==="win"){ var pt=g.P(dg.tx,dg.ty); h+='<div class="chest pop" style="left:'+f1(pt[0])+'px;top:'+f1(pt[1])+'px">🧰</div>'; }
+    if(dg.junk) h+='<div class="junk" style="left:'+f1(e[0]+18)+'px;top:'+f1(e[1]-18)+'px">'+dg.junk+'</div>';
+    h+='<div class="exp" id="exp" style="left:'+f1(e[0])+'px;top:'+f1(e[1])+'px">🧑‍🚀</div>';
+    for(var xx=-5;xx<=5;xx++) for(var yy=-5;yy<=5;yy++){ var q=g.P(xx,yy); h+='<div class="tk" data-p="'+xx+','+yy+'" style="left:'+f1(q[0])+'px;top:'+f1(q[1])+'px;width:'+f1(c)+'px;height:'+f1(c)+'px"></div>'; }
+    if(!Q.anim&&dg.res!=="win"&&!dg.stage) Q.act={t:"grid",ex:dg.ex,ey:dg.ey,tx:dg.tx,ty:dg.ty,P:[e[0],e[1]],T:g.P(dg.tx,dg.ty)};
+    return h; }
+  function digGo(){ var dg=Q.dg, x=dg.tx, y=dg.ty;
+    if(dg.ex===x&&dg.ey===y){ dg.res="win"; K.tone([523,659,784,1047],.08); burst();
+      return step(lv()>=3?digAsk:digNext,["🧰 "+T("Treasure! ","挖到宝藏了！")+"("+fm(x)+", "+fm(y)+")","🧰 挖到宝藏了！("+fm(x)+", "+fm(y)+")"],1800); }
+    dg.junk=pick(["👢","🦀","💥"]); K.tone([250,200],.12,"triangle");
+    var dx=x<0?[fm(-x)+" left",fm(-x)+" 格向左"]:x>0?[fm(x)+" right",fm(x)+" 格向右"]:["no steps left or right","左右不动"], dy=y<0?[fm(-y)+" down",fm(-y)+" 格向下"]:y>0?[fm(y)+" up",fm(y)+" 格向上"]:["no steps up or down","上下不动"];
+    var junk={"👢":["An old boot! ","一只破靴子！"],"🦀":["Ouch, a crab pinched your nose! ","哎哟，螃蟹夹住了你的鼻子！"],"💥":["Pop, a fake treasure! ","砰，假宝藏！"]}[dg.junk];
+    fail([junk[0]+"You dug at ("+fm(dg.ex)+", "+fm(dg.ey)+"). ("+fm(x)+", "+fm(y)+") means start at (0, 0): first the x number, "+dx[0]+"; then the y number, "+dy[0]+".",junk[1]+"你挖的是 ("+fm(dg.ex)+", "+fm(dg.ey)+")。("+fm(x)+", "+fm(y)+") 要从 (0, 0) 出发：先看 x，"+dx[1]+"；再看 y，"+dy[1]+"。"]); }
+  function digAsk(){ var dg=Q.dg, x=dg.tx, y=dg.ty, t=0, x2=x, y2=y, same=K.rnd(2);
+    do{ if(same){ x2=rint(-5,5); y2=y; } else { y2=rint(-5,5); x2=x; } } while((x2===x&&y2===y||(lv()>=4&&(same?Math.sign(x2)===Math.sign(x):Math.sign(y2)===Math.sign(y))))&&t++<60);
+    dg.t2=[x2,y2]; dg.stage=1; draw(); var d=same?Math.abs(x-x2):Math.abs(y-y2), a=same?x:y, b=same?x2:y2;
+    task(["🧰🧰 Another treasure is at ("+fm(x2)+", "+fm(y2)+"). How far apart are the two treasures?","🧰🧰 另一个宝藏在 ("+fm(x2)+", "+fm(y2)+")。两个宝藏相距多远？"]);
+    var cross=Math.sign(a)*Math.sign(b)<0;
+    var why=cross?[fm(a)+" and "+fm(b)+" are on different sides of 0: "+Math.abs(a)+" + "+Math.abs(b)+" = "+d+" steps.",fm(a)+" 和 "+fm(b)+" 在 0 的两边："+Math.abs(a)+" + "+Math.abs(b)+" = "+d+" 格。"]
+      :["Count the steps from "+fm(a)+" to "+fm(b)+": "+d+".","从 "+fm(a)+" 数到 "+fm(b)+"："+d+" 格。"];
+    ask(three(d,[Math.abs(Math.abs(a)-Math.abs(b)),Math.abs(a)+Math.abs(b),d+1,d-1]),nf,function(){ burst(); dg.stage=2; step(digNext,["🧰 "+why[0],"🧰 "+why[1]],2400); },function(){ fail(why); }); }
+
+  // ---------- kebab: equal skewers (greatest common factor) and erupting volcanoes (least common multiple) ----------
+  function gcd(a,b){ return b?gcd(b,a%b):a; }
+  function newKebab(){ Q.need=4; kebabNext(); }
+  function kebabNext(){ var L=lv(), mode=L<=2?"g":L===3?pick(["g","l"]):L===4?"l":pick(["g","l"]), t=0, a, b, g;
+    if(Q.kb&&Q.kb.mode==="l"&&L>=3&&!K.rnd(3)) mode="g";
+    if(mode==="g"){ do{ g=rint(2,6); a=g*rint(1,L<=1?4:6); b=g*rint(2,L<=1?4:6); } while((a===b||gcd(a,b)!==g||a<4||Math.max(a,b)>(L<=1?24:36)||!fresh("kg"+a+"/"+b))&&t++<200);
+      var mx=Math.min(12,a,b); Q.kb={mode:"g",a:a,b:b,g:g,cur:1,min:1,max:mx,res:"",stage:0}; Q.scene=kebabScene; Q.anim=false; K.hideAll();
+      task(["🍡 Grill "+a+" marshmallows and "+b+" strawberries. Every skewer must get the same! At most how many skewers can you make? Set the number, then Grill.","🍡 烤 "+a+" 个棉花糖和 "+b+" 颗草莓，每串要一模一样！最多能串几串？选好串数，再按“烤！”"]);
+      return stepper(Q.kb,"🔥 "+T("Grill!","烤！"),kebabGo,["⏪","➖","➕","⏩"]); }
+    var p, q, l; do{ p=rint(2,L<=3?6:10); q=rint(2,L<=3?6:10); l=p*q/gcd(p,q); } while((p===q||p%q===0||q%p===0&&K.rnd(2)||l>40||!fresh("kl"+p+"/"+q))&&t++<200);
+    var T0=Math.min(60,Math.max(l+Math.min(p,q)*2,l*2));
+    Q.kb={mode:"l",p:p,q:q,l:l,T0:T0,cur:0,min:0,max:T0,res:"",stage:0}; Q.scene=kebabScene; Q.anim=false; K.hideAll();
+    task(["🌋 One volcano erupts every "+p+" seconds, the other every "+q+" seconds. They both just erupted. Pull the timeline: when do they erupt together again?","🌋 一座火山每 "+p+" 秒喷一次，另一座每 "+q+" 秒喷一次，刚刚一起喷过。拉动时间轴：下一次一起喷是第几秒？"]);
+    stepper(Q.kb,"🌋 "+T("Together!","一起喷！"),kebabGo); }
+  function kebabScene(){ var kb=Q.kb, bx=area(), wide=bx.w>560, h='<svg class="sv" width="'+W+'" height="'+H+'"><g class="main">', i;
+    if(kb.mode==="g"){ var k=kb.cur, top=bx.y+70, sh=Math.min(bx.h-150,wide?230:200), sw=Math.min(wide?54:30,(bx.w-40)/k), x0=bx.x+bx.w/2-(k-1)*sw/2, ly=top+sh+30;
+      h+=rect(bx.x+10,ly,bx.w-20,30,"#e0571f",null,0,10)+rect(bx.x+10,ly,bx.w-20,8,"#ffb347",null,0,4);
+      for(i=0;i<k;i++) h+=seg([x0+i*sw,top],[x0+i*sw,top+sh],"#a0703a",wide?5:4);
+      h+='</g></svg>';
+      h+='<div class="paper" style="left:'+f1(bx.x+bx.w/2)+'px;top:'+f1(bx.y+2)+'px">🍡 '+kb.a+' + 🍓 '+kb.b+'</div>';
+      h+='<div class="cnt" style="left:'+f1(bx.x+bx.w/2)+'px;top:'+f1(bx.y+42)+'px">'+k+' '+T("skewers","串")+'</div>';
+      if(kb.res){ var pa=Math.floor(kb.a/k), pb=Math.floor(kb.b/k), per=pa+pb, fz=Math.max(9,Math.min(22,sh/per-2,sw*.78));
+        for(i=0;i<k;i++){ var s=''; for(var j=0;j<per;j++) s+='<span>'+(j<pa?"🍡":"🍓")+'</span>'; h+='<div class="stick" style="left:'+f1(x0+i*sw)+'px;top:'+f1(top)+'px;font-size:'+f1(fz)+'px">'+s+'</div>'; }
+        var lo=kb.a%k+kb.b%k; if(lo){ var ls=''; for(i=0;i<Math.min(lo,8);i++) ls+=i<kb.a%k?"🍡":"🍓"; h+='<div class="lava'+(kb.res==="bad"?" fizz":"")+'" style="left:'+f1(bx.x+bx.w/2)+'px;top:'+f1(ly-6)+'px">'+ls+' 💨</div>'; } }
+      if(!Q.anim&&!kb.res){ Q.sl={P:function(v){ return [0,0]; },tap:false}; Q.act={t:"slide",want:kb.g,trap:kb.g+1<=kb.max?kb.g+1:kb.g-1,step:1}; }
+      return h; }
+    // volcano timeline
+    var x0=bx.x+(wide?40:22), x1=bx.x+bx.w-(wide?40:22), X=function(v){ return x0+v*(x1-x0)/kb.T0; }, ya=bx.y+bx.h*.36, yb=bx.y+bx.h*.6, yl=bx.y+bx.h*.8;
+    h+=seg([x0,yl],[x1,yl],DK,3);
+    for(i=0;i<=kb.T0;i++){ var big=i%5===0; h+=seg([X(i),yl-(big?8:4)],[X(i),yl+(big?8:4)],DK,big?2:1); if(i%10===0) h+=tx2(X(i),yl+22,String(i)); }
+    h+=seg([x0,ya],[x1,ya],"#f0b38a",2)+seg([x0,yb],[x1,yb],"#f0b38a",2);
+    for(i=0;i<=kb.cur;i++){ if(i%kb.p===0) h+='<circle cx="'+f1(X(i))+'" cy="'+f1(ya)+'" r="6" fill="#e0571f"/>'; if(i%kb.q===0) h+='<circle cx="'+f1(X(i))+'" cy="'+f1(yb)+'" r="6" fill="#c2541b"/>'; }
+    h+='</g></svg>';
+    h+='<div class="volc" style="left:'+f1(x0+4)+'px;top:'+f1(ya-46)+'px">🌋 '+kb.p+T("s","秒")+'</div><div class="volc" style="left:'+f1(x0+4)+'px;top:'+f1(yb-46)+'px">🌋 '+kb.q+T("s","秒")+'</div>';
+    h+='<div class="hd" id="khd" style="left:'+f1(X(kb.cur))+'px;top:'+f1(yl)+'px">⏱️</div><div class="cnt" style="left:'+f1(X(kb.cur))+'px;top:'+f1(yl-62)+'px">'+kb.cur+T(" s"," 秒")+'</div>';
+    if(kb.res==="win") h+=tag(X(kb.l),bx.y+4,"🌋🌋 "+kb.l+T(" s!"," 秒！"),"ok big");
+    Q.sl={P:function(v){ return [X(v),yl]; },tap:false,prev:null};
+    if(!Q.anim&&!kb.res) slAct(kb.l);
+    return h; }
+  function kebabGo(){ var kb=Q.kb; if(busyQ()||kb.res==="win"||kb.stage) return; var k=kb.cur;
+    if(kb.mode==="g"){ var a=kb.a, b=kb.b, g=kb.g;
+      if(k===g){ kb.res="win"; K.tone([523,659,784],.1); burst(); return step(kebabAsk,["🔥 "+a+" ÷ "+g+" = "+a/g+", "+b+" ÷ "+g+" = "+b/g+". "+T("No leftovers!","一个都不剩！"),"🔥 "+a+" ÷ "+g+" = "+a/g+"，"+b+" ÷ "+g+" = "+b/g+"。一个都不剩！"],1900); }
+      kb.res="bad"; K.tone([400,300,200],.1,"triangle");
+      var why=a%k||b%k?["Pfft! "+(a%k?a+" ÷ "+k+" leaves "+a%k+" over":b+" ÷ "+k+" leaves "+b%k+" over")+", and it rolls into the lava. The skewer number must go into both "+a+" and "+b+": the most is "+g+".","噗！"+(a%k?a+" ÷ "+k+" 剩下 "+a%k+" 个":b+" ÷ "+k+" 剩下 "+b%k+" 个")+"，掉进岩浆了。串数要同时能整除 "+a+" 和 "+b+"：最多是 "+g+" 串。"]
+        :[k+" skewers work, but you can make more! "+g+" also goes into both "+a+" and "+b+". The most is "+g+": the greatest common factor.",k+" 串也行，但还能更多！"+g+" 也能同时整除 "+a+" 和 "+b+"。最多是 "+g+" 串：最大公因数。"];
+      fail(why); K.later(function(){ if(Q.kb===kb&&kb.res==="bad"){ kb.res=""; if(!Q.over) draw(); } },1500); return; }
+    var p=kb.p, q=kb.q, l=kb.l;
+    if(k===l){ kb.res="win"; K.tone([392,523,659,784],.1); burst(); var st=$("stage"); if(st){ st.classList.remove("quake"); void st.offsetWidth; st.classList.add("quake"); }
+      return step(kebabAsk,["🌋🌋 "+T("BOOM together at ","一起喷发！第 ")+l+T(" seconds!"," 秒！"),"🌋🌋 一起喷发！第 "+l+" 秒！"],1900); }
+    var why=k&&k%p===0&&k%q===0?["They do erupt together at "+k+" seconds, but they already did earlier, at "+l+" seconds. "+l+" is the least common multiple of "+p+" and "+q+".","第 "+k+" 秒确实一起喷，但更早在第 "+l+" 秒就一起喷过了。"+l+" 是 "+p+" 和 "+q+" 的最小公倍数。"]
+      :["At "+k+" seconds "+(k%p===0?"only the "+p+"-second volcano erupts":k%q===0?"only the "+q+"-second volcano erupts":"neither volcano erupts")+". Together means a multiple of both "+p+" and "+q+": the first one is "+l+".","第 "+k+" 秒"+(k%p===0?"只有 "+p+" 秒的那座在喷":k%q===0?"只有 "+q+" 秒的那座在喷":"两座都没喷")+"。一起喷要同时是 "+p+" 和 "+q+" 的倍数：第一个是 "+l+"。"];
+    fail(["Fizz... "+why[0],"嘶……"+why[1]]); }
+  function kebabAsk(){ var kb=Q.kb; kb.stage=1; draw();
+    if(kb.mode==="g"){ var a1=kb.a/kb.g, b1=kb.b/kb.g;
+      task(["🍡 What is on each skewer?","🍡 每一串上有什么？"]);
+      var why=[kb.a+" ÷ "+kb.g+" = "+a1+" marshmallows and "+kb.b+" ÷ "+kb.g+" = "+b1+" strawberries on each.","每串有 "+kb.a+" ÷ "+kb.g+" = "+a1+" 个棉花糖和 "+kb.b+" ÷ "+kb.g+" = "+b1+" 颗草莓。"];
+      return ask(strs3(a1+" 🍡 + "+b1+" 🍓",[b1+" 🍡 + "+a1+" 🍓",kb.g+" 🍡 + "+kb.g+" 🍓",(a1+1)+" 🍡 + "+(b1+1)+" 🍓"]),idS,function(){ kb.stage=2; step(kebabNext,["🍡 "+why[0],"🍡 "+why[1]],2400); },function(){ fail(why); }); }
+    var n=kb.l/kb.p; task(["🌋 By "+kb.l+" seconds, how many times has the "+kb.p+"-second volcano erupted?","🌋 到第 "+kb.l+" 秒，"+kb.p+" 秒的那座火山一共喷了几次？"]);
+    var w2=[kb.l+" ÷ "+kb.p+" = "+n+": it erupts at "+[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20].slice(0,n).map(function(i){ return i*kb.p; }).join(", ")+".",kb.l+" ÷ "+kb.p+" = "+n+"：在第 "+[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20].slice(0,n).map(function(i){ return i*kb.p; }).join("、")+" 秒喷。"];
+    ask(three(n,[kb.l/kb.q,kb.p,n+1]),nf,function(){ kb.stage=2; step(kebabNext,["🌋 "+w2[0],"🌋 "+w2[1]],2600); },function(){ fail(w2); }); }
+
+  // ---------- input ----------
+  var drg=null, moved=false;
+  function sceneZ(){ var sc=$("scene"), r=sc.getBoundingClientRect(); return {r:r,z:(sc.offsetWidth&&r.width/sc.offsetWidth)||1}; }
+  function scP(e){ var s=sceneZ(); return [(e.clientX-s.r.left)/s.z,(e.clientY-s.r.top)/s.z]; }
+  $("btns").addEventListener("click",function(e){ var b=e.target.closest?e.target.closest("button"):null; if(!b||!Q||b.disabled) return;
+    if(b.hasAttribute("data-o")&&Q.pick) return Q.pick(+b.getAttribute("data-o"));
+    if(b.hasAttribute("data-s")&&Q.sp) return Q.sp(b.getAttribute("data-s")); });
+  $("scene").addEventListener("click",function(e){ if(!Q||!e.target.closest||moved) return; var t=e.target.closest("[data-t],[data-i],[data-p]"); if(!t||busyQ()) return;
+    if(t.hasAttribute("data-t")&&Q.st&&Q.act&&Q.act.t==="slide") return setv(Q.st,+t.getAttribute("data-t"));
+    if(Q.k==="queue"&&t.hasAttribute("data-i")) return queueTap(+t.getAttribute("data-i"));
+    if(Q.k==="dig"&&t.hasAttribute("data-p")&&Q.dg.res!=="win"&&!Q.dg.stage){ var p=t.getAttribute("data-p").split(","); return digMove(+p[0],+p[1]); } });
+  $("scene").addEventListener("pointerdown",function(e){ moved=false; if(!Q||busyQ()||!e.target.closest) return; var el;
+    if((el=e.target.closest(".hd"))&&Q.sl&&Q.act&&Q.act.t==="slide") drg={t:"hd",el:el,v:Q.st.cur};
+    else if(Q.k==="queue"&&!Q.qu.res&&(el=e.target.closest(".pg"))) drg={t:"pg",el:el,i:+el.getAttribute("data-i"),p0:scP(e),l:parseFloat(el.style.left),tp:parseFloat(el.style.top)};
+    else if(Q.k==="dig"&&Q.dg.res!=="win"&&!Q.dg.stage&&(el=e.target.closest(".exp"))) drg={t:"exp",el:el};
+    if(drg){ drg.moved=false; try{ el.setPointerCapture(e.pointerId); }catch(er){} e.preventDefault(); } });
+  $("scene").addEventListener("pointermove",function(e){ if(!drg) return; var p=scP(e);
+    if(!drg.moved){ drg.moved=true; moved=true; drg.el.classList.add("drag"); }
+    if(drg.t==="hd"){ var st=Q.st, best=st.cur, bd=1e9; for(var i=st.min;i<=st.max;i++){ var q=Q.sl.P(i), d=Math.abs(q[0]-p[0])+Math.abs(q[1]-p[1]); if(d<bd){ bd=d; best=i; } }
+      var q2=Q.sl.P(best); drg.el.style.left=f1(q2[0])+"px"; drg.el.style.top=f1(q2[1])+"px"; drg.v=best; if(Q.sl.prev) Q.sl.prev(best); return; }
+    if(drg.t==="pg"){ drg.el.style.left=f1(drg.l+p[0]-drg.p0[0])+"px"; drg.el.style.top=f1(drg.tp+p[1]-drg.p0[1])+"px"; return; }
+    drg.el.style.left=f1(p[0])+"px"; drg.el.style.top=f1(p[1])+"px"; drg.p=p; });
+  function dragEnd(){ if(!drg) return; var d=drg; drg=null; if(!d.moved||!Q){ return; }
+    if(d.t==="hd"){ if(!busyQ()) setv(Q.st,d.v); draw(); return; }
+    if(d.t==="pg"){ var g=queueGeo(), x=parseFloat(d.el.style.left), y=parseFloat(d.el.style.top), best=-1, bd=1e9;
+      for(var k=0;k<Q.qu.n;k++){ var s=g.S(k), dd=Math.abs(s[0]-x)+Math.abs(s[1]-y); if(dd<bd){ bd=dd; best=k; } }
+      if(bd<g.sw&&!busyQ()) return queueTap(d.i,best); if(Q.qu.ps[d.i].at>=0&&!busyQ()) return queueTap(d.i); draw(); return; }
+    if(d.t==="exp"&&d.p){ var gg=digGeo(); digMove(Math.round((d.p[0]-gg.cx)/gg.c),Math.round((gg.cy-d.p[1])/gg.c)); draw(); } }
+  $("scene").addEventListener("pointerup",dragEnd); document.addEventListener("pointerup",dragEnd);
+  $("scene").addEventListener("pointercancel",function(){ if(drg){ drg=null; draw(); } });
+  document.addEventListener("keydown",function(e){ if(!Q||$("over")||K.busy) return;
+    if(Q.pick&&/^[1-3]$/.test(e.key)) return Q.pick(+e.key-1);
+    if(!Q.sp) return;
+    if(Q.k==="dig"){ var m={ArrowLeft:"L",ArrowRight:"R",ArrowUp:"U",ArrowDown:"D",Enter:"go"}[e.key]; if(m){ e.preventDefault(); Q.sp(m); } return; }
+    if(Q.k==="fence"&&Q.fe.stage===1){ var f={o:"o",c:"c",ArrowLeft:"l",ArrowRight:"r",Enter:"go"}[e.key]; if(f){ e.preventDefault(); Q.sp(f); } return; }
+    if(Q.k==="queue"){ if(e.key==="Enter"){ e.preventDefault(); Q.sp("go"); } return; }
+    var s={ArrowUp:1,ArrowRight:1,"+":1,ArrowDown:-1,ArrowLeft:-1,"-":-1,Enter:"go"}[e.key]; if(s!=null){ e.preventDefault(); Q.sp(String(s)); } });
+
+  // ---------- the event is won ----------
+  function win(){
+    Q.over=true; K.hideAll(); var med=Q.wrong===0?"g":Q.wrong===1?"s":"b", mn=med==="g"?["🥇 Gold medal!","🥇 金牌！"]:med==="s"?["🥈 Silver medal!","🥈 银牌！"]:["🥉 Bronze medal!","🥉 铜牌！"];
+    task(['<span class="eqbig">'+mn[0]+'</span><span class="cn">'+T("You beat the penguin!","你赢了小企鹅！")+'</span>','<span class="eqbig">'+mn[1]+'</span><span class="cn">你赢了小企鹅！</span>']);
+    var extra=Q.gold?(Q.tries?1:3):0;
+    K.done(true,Q.tries);
+    if(extra){ S.coins+=extra; K.D.coins+=extra; K.save(); K.hud(); K.later(function(){ K.float("⭐ +"+extra+" 🪙"); },500); }
+    S.medals[med]=(S.medals[med]||0)+(Q.gold?2:1); K.save();
+    var c=$("vilb"); if(c){ var b=document.createElement("div"); b.className="brick"; b.textContent=med==="g"?"🥇":med==="s"?"🥈":"🥉"; b.style.left=(W/2)+"px"; b.style.top=(H/2)+"px"; $("stage").appendChild(b);
+      var bw=badgeSize(); K.later(function(){ b.style.left=(W-6-bw/2)+"px"; b.style.top=(W<700?6+bw*.35:H-44-bw*.55)+"px"; b.style.transform="scale(.8)"; },60);
+      K.later(function(){ b.remove(); drawBadge(true); K.tone([392,523,659],.06); },900); }
+  }
+  var mo=new MutationObserver(function(){ var o=$("over"); if(!o||o.querySelector(".endbadge")) return; var h2=o.querySelector("h2"); if(!h2) return;
+    h2.insertAdjacentHTML("afterend",'<div class="endbadge" style="background:#f6f0ff;border-radius:18px;padding:6px">'+cabSvg()+'</div><p style="margin:2px 0;font-weight:700;color:#ffe08a">🏅 '+T("My medals","我的奖牌")+' · '+medalN()+'</p>'); });
+  mo.observe($("wrap"),{childList:true});
+  window.__ii={slot:function(){ var g=queueGeo(); return Q.qu.slots.map(function(x,k){ return g.S(k); }); },tierOf:tierOf,q:function(){ return Q; },K:K,plan:function(){ return plan; },makePlan:makePlan};
+  K.start(); drawBadge(false);
+})();
+</script>
+</body></html>
