@@ -473,8 +473,7 @@
       if(done(k,2)){ var nx=sl.st[k+1]; if(nx) h+=R(String(nx.P),nx.pos,3+2*k,null,true); else h+=R(String(x.rm),x.pos,3+2*k,"#1f7a3f"); } }
     h+='</g></svg>';
     // the box being typed in
-    if(sl.s<sl.st.length){ var cx=sl.st[sl.s], e=ENT[sl.e], row=e==="q"?0:e==="pr"?2+2*sl.s:3+2*sl.s, n=Math.max(1,sl.typed.length,e==="q"?1:String(cx[e]).length>1?2:1);
-      if(e==="rm") n=Math.max(1,sl.typed.length);
+    if(sl.s<sl.st.length){ var cx=sl.st[sl.s], e=ENT[sl.e], row=e==="q"?0:e==="pr"?2+2*sl.s:3+2*sl.s, n=Math.max(1,sl.typed.length);
       var rx=X(cx.pos)+cs/2; h+='<div class="inp" style="left:'+f1(rx-n*cs)+'px;top:'+f1(y0+row*cs+2)+'px;width:'+f1(n*cs)+'px;height:'+f1(cs-4)+'px">'+sl.typed+'</div>';
       if(!Q.anim){ var want=String(cx[e]); Q.act={t:"key",ans:want,bad:String((+want+1)%10===+want?+want+2:+want+1)}; } }
     h+='<div class="cnt" style="left:'+f1(bx.x+(wide?84:62))+'px;top:'+f1(bx.y+2)+'px">🐟 '+sl.D+' ÷ 🦭 '+sl.v+'</div>';
