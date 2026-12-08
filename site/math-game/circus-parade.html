@@ -176,8 +176,8 @@
     id:"circus-parade", store:"circusParade.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["🎪 Circus Parade","🎪 马戏团大游行"], name:"Circus Parade", nameZh:"马戏团大游行", sub:["Multiplication: equal groups, arrays and graphs","乘法：几组几个、阵列和统计图"], lang:true, read:"button",
     score:["Events","项目"], goal:6, need:5, pause:2600,
     colors:{bg:"#fff4f6",line:"#f8d7df",accent:"#c2185b",stage:"linear-gradient(180deg,#fff0f4 0%,#fffaf0 55%,#fde8c8 100%)"},
-    how:['<div>🐒 The cheeky monkey messed up the circus! Every event is a race against it. A right move takes your clown a step on; a mistake takes the monkey a step on. The monkey wins with 3. 🐘 Three right in a row and an elephant flings you an extra step!</div><div>🐟 In a picture graph, read the key: one picture can stand for 2, 5 or 10.</div><div>🍪 4 boxes of 3 is 4 × 3.</div><div>🌷 3 rows of 5 is 3 × 5.</div><div>🎈 Turn an array around: 3 × 5 = 5 × 3.</div><div>🎪 Each event you win adds a performer to your parade. Collect all 6 for the golden baton!</div><div>🏅 Gold with no mistakes, silver with one, bronze with two. The monkey’s challenge is a bit harder and gives an extra medal and coins.</div>',
-         '<div>🐒 捣蛋猴把马戏团弄乱了！每个项目都在和它比赛：做对一步，你的小丑往前走一步；出错一次，捣蛋猴往前跑一步。它跑 3 步就赢了。🐘 连对 3 次，大象会把你甩得多走一步！</div><div>🐟 象形统计图要先看图例：一个图可以代表 2、5 或 10。</div><div>🍪 4 盒，每盒 3 块，就是 4 × 3。</div><div>🌷 3 行，每行 5 朵，就是 3 × 5。</div><div>🎈 阵列转个方向：3 × 5 = 5 × 3。</div><div>🎪 每赢一个项目，游行队伍多一位表演者。集齐 6 位，得到金色指挥棒！</div><div>🏅 一次没错是金牌，错一次银牌，错两次铜牌。捣蛋猴挑战赛稍难一点，多一枚奖牌，金币也更多。</div>'],
+    how:['<div>🐒 The cheeky monkey messed up the circus! Every event is a race against it. A right move takes your clown a step on; a mistake takes the monkey a step on. The monkey wins with 3. 🐘 Three right in a row and an elephant flings you an extra step!</div><div>🐧 In a picture graph, read the key: one picture can stand for 2, 5 or 10.</div><div>🍪 4 boxes of 3 is 4 × 3.</div><div>🌷 3 rows of 5 is 3 × 5.</div><div>🎈 Turn an array around: 3 × 5 = 5 × 3.</div><div>🎪 Each event you win adds a performer to your parade. Collect all 6 for the golden baton!</div><div>🏅 Gold with no mistakes, silver with one, bronze with two. The monkey’s challenge is a bit harder and gives an extra medal and coins.</div>',
+         '<div>🐒 捣蛋猴把马戏团弄乱了！每个项目都在和它比赛：做对一步，你的小丑往前走一步；出错一次，捣蛋猴往前跑一步。它跑 3 步就赢了。🐘 连对 3 次，大象会把你甩得多走一步！</div><div>🐧 象形统计图要先看图例：一个图可以代表 2、5 或 10。</div><div>🍪 4 盒，每盒 3 块，就是 4 × 3。</div><div>🌷 3 行，每行 5 朵，就是 3 × 5。</div><div>🎈 阵列转个方向：3 × 5 = 5 × 3。</div><div>🎪 每赢一个项目，游行队伍多一位表演者。集齐 6 位，得到金色指挥棒！</div><div>🏅 一次没错是金牌，错一次银牌，错两次铜牌。捣蛋猴挑战赛稍难一点，多一枚奖牌，金币也更多。</div>'],
     welcome:["🎪 Welcome to the Circus Parade!","🎪 欢迎来到马戏团大游行！"], hello:["The cheeky monkey messed everything up. Let's fix it!","捣蛋猴把东西全弄乱了，我们去收拾！"],
     round:round, resize:function(){ if(Q&&!Q.over&&!Q.anim&&!drg) draw(); }
   });
@@ -331,41 +331,41 @@
     Q.anim=true; burst(); K.tone([523,659,784],.07);
     K.later(function(){ if(Q.over) return; var s2=Q.su; Q.su=null; Q.scene=s2.sc; Q.anim=false; s2.next(); },900); }
 
-  // ---------- penguin band: a picture graph; each fish stands for k penguins ----------
+  // ---------- penguin band: a picture graph; each penguin picture stands for k penguins ----------
   var BAND=[["🎺","Trumpets","小号队"],["🥁","Drums","鼓队"],["🎷","Saxophones","萨克斯队"]];
-  function newPenguin(){ var L=lv(), k=L<=2?2:L<=4?pick([5,10]):pick([2,5,10]), half=L>=3, vals=[], t=0;
+  function newPenguin(){ var L=lv(), k=L<=2?2:L<=4?pick([5,10]):pick([2,5,10]), half=L>=3&&k!==5, vals=[], t=0;
     do{ vals=[0,1,2].map(function(){ var u=rint(2,7)*2+(half&&K.rnd(3)===0?1:0); return u*k/2; }); } while((vals[0]===vals[1]||vals[1]===vals[2]||vals[0]===vals[2]||!fresh("pg"+k+vals.join(",")))&&t++<80);
     Q.need=4; Q.pg={k:k,half:half,vals:vals,fill:[-1,-1,-1],row:-1,qn:0}; Q.scene=pgScene; pgNext(); }
-  function pgUnits(v){ return v*2/Q.pg.k; }   // in half fish
+  function pgUnits(v){ return v*2/Q.pg.k; }   // in half pictures
   function pgNext(){ var pg=Q.pg, open=[0,1,2].filter(function(i){ return pg.fill[i]<0; }), r;
     if(pg.row<0){ pg.fill=pg.vals.map(function(v,i){ return i; }).map(function(i){ return pgUnits(pg.vals[i]); }); r=K.rnd(3); }
     else { r=pick([0,1,2].filter(function(i){ return i!==pg.row; })); }
     pg.row=r; pg.fill[r]=0; pg.res=""; pg.lit=-1; Q.anim=false; K.hideAll();
     var b=BAND[r];
-    task(["🐧 The "+b[1]+" have "+pg.vals[r]+" penguins. Drag fish into the "+b[0]+" row (tap a fish in the row to take it back), then press Roll call!","🐧 "+b[2]+"有 "+pg.vals[r]+" 只企鹅。把鱼拖进 "+b[0]+" 那一行（点行里的鱼可以拿回来），然后按“点名！”"]);
+    task(["🐧 The "+b[1]+" have "+pg.vals[r]+" penguins. Drag penguin pictures into the "+b[0]+" row (tap a picture in the row to take it back), then press Roll call!","🐧 "+b[2]+"有 "+pg.vals[r]+" 只企鹅。把企鹅图拖进 "+b[0]+" 那一行（点行里的企鹅图可以拿回来），然后按“点名！”"]);
     K.btns('<button type="button" class="bb sp" data-s="clr">↩️ '+T("Start over","重来")+'</button><button type="button" class="bb go" data-s="go">📣 '+T("Roll call!","点名！")+'</button>',2);
     Q.sp=function(c){ if(busyQ()||pg.res) return; if(c==="clr"){ pg.fill[pg.row]=0; pop(); return draw(); } pgGo(); }; draw(); }
   function pgGeo(){ var bx=area(), wide=bx.w>560, rh=Math.min(wide?62:50,(bx.h-(wide?150:140))/3), lx=bx.x+(wide?60:40), fw=Math.min(wide?52:36,(bx.x+bx.w-lx-10)/9), y0=bx.y+(wide?50:44);
     return {wide:wide,rh:rh,lx:lx,fw:fw,y0:y0,Y:function(i){ return y0+i*rh; },X:function(j){ return lx+fw*(j+.5); },by:y0+3*rh+(wide?18:12),cx:bx.x+bx.w/2}; }
   function pgScene(){ var pg=Q.pg, g=pgGeo(), h='', i, j;
-    h+='<div class="key" style="left:'+f1(g.cx)+'px;top:'+f1(area().y+4)+'px">'+T("Key","图例")+': 🐟 = '+pg.k+' 🐧'+(pg.half?' · <span class="hf">🐟</span> = '+(pg.k/2)+' 🐧':'')+'</div>';
+    h+='<div class="key" style="left:'+f1(g.cx)+'px;top:'+f1(area().y+4)+'px">'+T("Key","图例")+': 🐧 = '+pg.k+' '+T("penguins","只企鹅")+(pg.half?' · <span class="hf">🐧</span> = '+(pg.k/2):'')+'</div>';
     for(i=0;i<3;i++){ var y=g.Y(i), u=pg.fill[i], act=i===pg.row;
       h+='<div class="prow'+(act?" act":"")+'" data-r="'+i+'" style="left:'+f1(g.lx-(g.wide?54:36))+'px;top:'+f1(y)+'px;width:'+f1(g.fw*9+(g.wide?58:40))+'px;height:'+f1(g.rh-6)+'px"><span class="ins">'+BAND[i][0]+'</span></div>';
       for(j=0;j<Math.ceil(u/2);j++){ var hf=u%2&&j===Math.ceil(u/2)-1, lit=act&&pg.lit>=j;
-        h+='<div class="fish'+(hf?" hf":"")+(lit?" lit":"")+(act&&pg.res==="over"&&j>=pgUnits(pg.vals[i])/2?" fall":"")+'" '+(act&&!pg.res?'data-f="'+j+'" ':'')+'style="left:'+f1(g.X(j))+'px;top:'+f1(y+(g.rh-6)/2)+'px;font-size:'+f1(Math.min(g.fw,g.rh)*.72)+'px">'+(lit?'🐧':'🐟')+(lit?'<b>'+Math.min(pg.vals[i]+pg.k,(j+1)*pg.k-(hf?pg.k/2:0))+'</b>':'')+'</div>'; } }
-    if(pg.row>=0&&!pg.res){ h+='<div class="bucket" data-bk="1" style="left:'+f1(g.cx-(pg.half?60:0))+'px;top:'+f1(g.by)+'px">🪣<i>🐟</i></div>';
-      if(pg.half) h+='<div class="bucket" data-bk="h" style="left:'+f1(g.cx+60)+'px;top:'+f1(g.by)+'px">🪣<i class="hf">🐟</i></div>'; }
+        h+='<div class="fish'+(hf?" hf":"")+(lit?" lit":"")+(act&&pg.res==="over"&&j>=pgUnits(pg.vals[i])/2?" fall":"")+'" '+(act&&!pg.res?'data-f="'+j+'" ':'')+'style="left:'+f1(g.X(j))+'px;top:'+f1(y+(g.rh-6)/2)+'px;font-size:'+f1(Math.min(g.fw,g.rh)*.72)+'px">'+'🐧'+(lit?'<b>'+Math.min(pg.vals[i]+pg.k,(j+1)*pg.k-(hf?pg.k/2:0))+'</b>':'')+'</div>'; } }
+    if(pg.row>=0&&!pg.res){ h+='<div class="bucket" data-bk="1" style="left:'+f1(g.cx-(pg.half?60:0))+'px;top:'+f1(g.by)+'px">🧊<i>🐧</i></div>';
+      if(pg.half) h+='<div class="bucket" data-bk="h" style="left:'+f1(g.cx+60)+'px;top:'+f1(g.by)+'px">🧊<i class="hf">🐧</i></div>'; }
     if(!Q.anim&&pg.row>=0&&!pg.res&&pg.qn===0){ var w=pgUnits(pg.vals[pg.row]), cur=pg.fill[pg.row];
       if(cur===w) Q.act={t:"fill",go:1}; else if(cur>w) Q.act={t:"fill",clr:1};
       else Q.act={t:"fill",bk:(w-cur)%2&&(w-cur)<2?"h":"1",P:[g.cx-(pg.half?60:0),g.by+20],H:[g.cx+60,g.by+20],T:[g.X(Math.floor(cur/2)),g.Y(pg.row)+g.rh/2],extra:'#scene .bucket[data-bk="1"]'}; }
     return h; }
   function pgAdd(kind){ var pg=Q.pg; if(busyQ()||pg.res||pg.row<0) return; var u=pg.fill[pg.row];
-    if(u%2){ K.tone([300],.06); return tell(["A half fish has to be the last one in a row.","半条鱼只能放在一行的最后。"]); }
+    if(u%2){ K.tone([300],.06); return tell(["A half penguin picture has to be the last one in a row.","半个企鹅图只能放在一行的最后。"]); }
     if(u>=18) return tell(["The row is full!","这一行满啦！"]);
     pg.fill[pg.row]+=kind==="h"?1:2; K.tone([700,900],.04); draw(); }
   function pgTake(){ var pg=Q.pg; if(busyQ()||pg.res) return; var u=pg.fill[pg.row]; if(u<=0) return; pg.fill[pg.row]-=u%2?1:2; pop(); draw(); }
   function pgGo(){ var pg=Q.pg, r=pg.row, w=pgUnits(pg.vals[r]), u=pg.fill[r], n=Math.ceil(u/2), j=0; Q.anim=true; K.hideAll(); pg.lit=-1;
-    var why=["Each 🐟 is "+pg.k+" penguins"+(pg.half?" and a half fish is "+(pg.k/2):"")+": "+pg.vals[r]+" penguins need "+(w%2?Math.floor(w/2)+" fish and a half":(w/2)+" fish")+".","每条 🐟 代表 "+pg.k+" 只企鹅"+(pg.half?"，半条代表 "+(pg.k/2)+" 只":"")+"："+pg.vals[r]+" 只企鹅要 "+(w%2?Math.floor(w/2)+" 条半鱼":(w/2)+" 条鱼")+"。"];
+    var why=["Each 🐧 picture is "+pg.k+" penguins"+(pg.half?" and a half picture is "+(pg.k/2):"")+": "+pg.vals[r]+" penguins need "+(w%2?Math.floor(w/2)+" and a half pictures":(w/2)+" pictures")+".","每个 🐧 图代表 "+pg.k+" 只企鹅"+(pg.half?"，半个代表 "+(pg.k/2)+" 只":"")+"："+pg.vals[r]+" 只企鹅要 "+(w%2?Math.floor(w/2)+" 个半企鹅图":(w/2)+" 个企鹅图")+"。"];
     (function marchOne(){ if(Q.over) return; if(j>=n){ return K.later(function(){ pgDone(u,w,why); },400); } pg.lit=j; K.tone([440+j*60],.07); draw(); j++; K.later(marchOne,380); })(); }
   function pgDone(u,w,why){ var pg=Q.pg; Q.anim=false;
     if(u===w){ pg.res="ok"; K.tone([523,659,784,1047],.07); burst(); tell(["🫡 All "+pg.vals[pg.row]+" penguins salute!","🫡 "+pg.vals[pg.row]+" 只企鹅全体敬礼！"]); return step(pgAsk,null,1500); }
@@ -587,7 +587,7 @@
     du.kind=kind; du.a=a; du.b=b; du.tru=tru; du.say=say; du.lie=lie?1:0; du.tap=[]; du.st=0; du.n++; Q.anim=false; K.hideAll();
     var S2={groups:["🐒 \"I packed "+a+" boxes with "+b+" cookies each. That's "+say+" cookies!\"","🐒 “我装了 "+a+" 盒，每盒 "+b+" 块饼干。一共 "+say+" 块！”"],
       array:["🐒 \"My balloon wall: "+a+" rows of "+b+". That's "+say+" balloons!\"","🐒 “我的气球墙："+a+" 行，每行 "+b+" 个。一共 "+say+" 个！”"],
-      graph:["🐒 \"Each 🐟 is "+b+" penguins. This row has "+say+" penguins!\"","🐒 “每条 🐟 代表 "+b+" 只企鹅。这一行有 "+say+" 只！”"],
+      graph:["🐒 \"Each 🐧 picture is "+b+" penguins. This row has "+say+" penguins!\"","🐒 “每个 🐧 图代表 "+b+" 只企鹅。这一行有 "+say+" 只！”"],
       jumps:["🐒 \""+a+" bounces of "+b+" from 0: I land on "+say+"!\"","🐒 “从 0 开始，跳 "+a+" 下，每下 "+b+"：我落在 "+say+"！”"]}[kind];
     task([S2[0]+" Tap things to check, then judge!",S2[1]+"可以点一点来检查，再判断！"]);
     K.btns('<button type="button" class="bb sp" data-s="ok">👍 '+T("Right","对了")+'</button><button type="button" class="bb go" data-s="no">🚨 '+T("Caught you!","抓到你了！")+'</button>',2);
@@ -597,7 +597,7 @@
     var items=[];
     if(du.kind==="groups"){ var bw=Math.min(wide?110:76,(bx.w-60)/du.a); for(i=0;i<du.a;i++){ var x=cx+(i-(du.a-1)/2)*bw; h+='<div class="box dbx" style="left:'+f1(x)+'px;top:'+f1(bx.y+bx.h*.3)+'px;width:'+f1(bw-8)+'px;height:'+f1(Math.min(110,bx.h*.45))+'px;font-size:'+f1(Math.min(20,bw/4.6))+'px">'+Array(du.b+1).join('🍪')+'</div>'; items.push([x,bx.y+bx.h*.3+Math.min(110,bx.h*.45)+14]); } }
     if(du.kind==="array"){ var cs=Math.min(wide?40:30,(bx.w-60)/du.b,(bx.h-80)/du.a), x0=cx-du.b*cs/2, y0=bx.y+50; for(i=0;i<du.a;i++){ for(j=0;j<du.b;j++) h+='<i class="bal sm" style="left:'+f1(x0+(j+.5)*cs)+'px;top:'+f1(y0+(i+.5)*cs)+'px;width:'+f1(cs*.78)+'px;height:'+f1(cs*.9)+'px;background:'+["#ef5350","#ffca28","#42a5f5","#66bb6a"][(i+j)%4]+'"></i>'; items.push([x0+du.b*cs+18,y0+(i+.5)*cs]); } }
-    if(du.kind==="graph"){ var fw=Math.min(wide?48:36,(bx.w-80)/du.a); h+='<div class="key" style="left:'+f1(cx)+'px;top:'+f1(bx.y+6)+'px">🐟 = '+du.b+' 🐧</div>'; for(i=0;i<du.a;i++){ var x2=cx+(i-(du.a-1)/2)*fw; h+='<div class="fish" style="left:'+f1(x2)+'px;top:'+f1(bx.y+bx.h*.45)+'px;font-size:'+f1(fw*.72)+'px">🐟</div>'; items.push([x2,bx.y+bx.h*.45+fw*.7]); } }
+    if(du.kind==="graph"){ var fw=Math.min(wide?48:36,(bx.w-80)/du.a); h+='<div class="key" style="left:'+f1(cx)+'px;top:'+f1(bx.y+6)+'px">🐧 = '+du.b+' '+T("penguins","只企鹅")+'</div>'; for(i=0;i<du.a;i++){ var x2=cx+(i-(du.a-1)/2)*fw; h+='<div class="fish" style="left:'+f1(x2)+'px;top:'+f1(bx.y+bx.h*.45)+'px;font-size:'+f1(fw*.72)+'px">🐧</div>'; items.push([x2,bx.y+bx.h*.45+fw*.7]); } }
     if(du.kind==="jumps"){ var hi=du.a*du.b+du.b*2, x0j=bx.x+24, x1j=bx.x+bx.w-24, yj=bx.y+bx.h*.6, X=function(v){ return x0j+v/hi*(x1j-x0j); };
       h+='<svg class="sv" width="'+W+'" height="'+H+'"><g class="main">'+seg([x0j,yj],[x1j,yj],DK,3); for(i=0;i<=hi;i+=du.b) h+=seg([X(i),yj-6],[X(i),yj+6],DK,1.5); h+=tx2(X(0),yj+20,"0",DK)+'</g></svg>';
       for(i=1;i<=du.a;i++) items.push([X(i*du.b),yj-30]);
@@ -607,7 +607,7 @@
     if(!Q.anim&&!du.st) Q.act={t:"judge",lie:du.lie,count:du.tap.length<1?'#scene .chk[data-ck="0"]':null};
     return h; }
   function duTap(k){ var du=Q.du; if(busyQ()||du.st||du.tap.indexOf(k)>=0) return; du.tap.push(k); K.tone([500+du.tap.length*60],.05); draw(); }
-  function duJudge(caught){ var du=Q.du, w=[{groups:du.a+" boxes of "+du.b,array:du.a+" rows of "+du.b,graph:du.a+" fish of "+du.b,jumps:du.a+" bounces of "+du.b}[du.kind]+" = "+du.a+" × "+du.b+" = "+du.tru+".",{groups:du.a+" 盒，每盒 "+du.b,array:du.a+" 行，每行 "+du.b,graph:du.a+" 条鱼，每条 "+du.b,jumps:du.a+" 下，每下 "+du.b}[du.kind]+"："+du.a+" × "+du.b+" = "+du.tru+"。"];
+  function duJudge(caught){ var du=Q.du, w=[{groups:du.a+" boxes of "+du.b,array:du.a+" rows of "+du.b,graph:du.a+" pictures of "+du.b,jumps:du.a+" bounces of "+du.b}[du.kind]+" = "+du.a+" × "+du.b+" = "+du.tru+".",{groups:du.a+" 盒，每盒 "+du.b,array:du.a+" 行，每行 "+du.b,graph:du.a+" 个企鹅图，每个 "+du.b,jumps:du.a+" 下，每下 "+du.b}[du.kind]+"："+du.a+" × "+du.b+" = "+du.tru+"。"];
     if(caught!==!!du.lie){ return fail(du.lie?["The monkey tricked you! "+w[0]+" It said "+du.say+".","被捣蛋猴骗了！"+w[1]+"它说的是 "+du.say+"。"]:["The monkey was right this time! "+w[0],"这次捣蛋猴说对了！"+w[1]]); }
     du.st=1; K.hideAll();
     if(!du.lie){ K.tone([523,659],.07); return step(duAfter,["👍 "+T("Right! ","对了！")+w[0],"👍 对了！"+w[1]],2000); }
@@ -642,7 +642,7 @@
     if(t.hasAttribute("data-t")){ var st=curSt(); if(st&&Q.act&&Q.act.t==="slide") return setv(st,+t.getAttribute("data-t")); } });
   $("scene").addEventListener("pointerdown",function(e){ moved=false; if(!Q||busyQ()||!e.target.closest||Q.su) return; var el;
     if((el=e.target.closest(".hd"))&&Q.sl&&Q.act&&Q.act.t==="slide") drg={t:"hd",el:el,v:curSt().cur};
-    else if(Q.k==="penguin"&&(el=e.target.closest(".bucket"))) drg={t:"ghost",kind:el.getAttribute("data-bk"),p0:scP(e),txt:el.getAttribute("data-bk")==="h"?'<span class="hf">🐟</span>':'🐟'};
+    else if(Q.k==="penguin"&&(el=e.target.closest(".bucket"))) drg={t:"ghost",kind:el.getAttribute("data-bk"),p0:scP(e),txt:el.getAttribute("data-bk")==="h"?'<span class="hf">🐧</span>':'🐧'};
     else if(Q.k==="cookie"&&(el=e.target.closest("#pile"))&&Q.ck.pile>0) drg={t:"ghost",p0:scP(e),txt:'🍪'};
     else if(Q.k==="garden"&&(el=e.target.closest(".cell"))&&!Q.gd.stage) drg={t:"bed",p0:scP(e)};
     else if(Q.k==="balloon"&&(el=e.target.closest("#knob"))) drg={t:"knob",p0:scP(e)};
