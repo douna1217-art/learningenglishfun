@@ -54,7 +54,7 @@
 .drum .dm{font-size:2.4rem;line-height:1}
 .drum.boom{animation:boom .5s ease-out 2}@keyframes boom{40%{transform:translate(-50%,0) scale(1.15,.85)}}
 .qcard{position:absolute;z-index:9;transform:translate(-50%,0);background:#fffdf5;border-radius:16px;box-shadow:0 0 0 3px #f0b44c,0 5px 0 3px rgba(0,0,0,.1);padding:10px 14px;font:700 1.15rem Fredoka,sans-serif;color:#3b2a00;text-align:center;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
-.qcard.in{animation:qin .5s ease-out}@keyframes qin{from{transform:translate(-50%,-30px) rotate(-6deg)}}
+.qcard.in{animation:qin .5s ease-out}@keyframes qin{from{transform:translate(-50%,0) scale(.6) rotate(-4deg)}}
 .qcard.go{animation:qgo .7s ease-in forwards}@keyframes qgo{100%{transform:translate(calc(-50% + var(--dx)),var(--dy)) scale(.2) rotate(20deg)}}
 .qcard.duck{animation:qduck 1.6s ease-in-out forwards;background:#fff1c2}@keyframes qduck{30%{transform:translate(-50%,-20px) rotate(-8deg)}60%{transform:translate(calc(-50% + 60px),-50px) rotate(10deg)}100%{transform:translate(calc(-50% + 400px),-90px) rotate(20deg)}}
 .qcard.drag{z-index:12;cursor:grabbing;animation:none;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
@@ -276,7 +276,7 @@
     else task(["🎤 Statistical question, or not?","🎤 是统计问题吗？"]);
     draw(); }
   function repGeo(){ var bx=area(), wide=bx.w>560, dw=Math.min(wide?170:140,bx.w*.4), dh=wide?108:92;
-    return {wide:wide,cx:bx.x+bx.w/2,qy:bx.y+(wide?16:10),qw:Math.min(wide?520:bx.w-20,bx.w-20),dw:dw,dh:dh,dy:bx.y+bx.h-dh-4,X:function(j){ return bx.x+bx.w/2+(j?1:-1)*(dw/2+(wide?40:10)); }}; }
+    var dy=bx.y+bx.h-dh-4; return {wide:wide,cx:bx.x+bx.w/2,qy:bx.y+Math.max(wide?16:10,(dy-bx.y-(wide?70:100))/2),qw:Math.min(wide?520:bx.w-20,bx.w-20),dw:dw,dh:dh,dy:bx.y+bx.h-dh-4,X:function(j){ return bx.x+bx.w/2+(j?1:-1)*(dw/2+(wide?40:10)); }}; }
   function repScene(){ var rp=Q.rp, g=repGeo(), h='', q=rp.q;
     [["⭕",T("Statistical","统计问题"),"yes"],["❌",T("Not statistical","不是统计问题"),"no"]].forEach(function(d,j){ var b=1-j;
       h+='<div class="drum'+(rp.hit===b&&rp.st===1?" boom":"")+'" data-b="'+b+'" style="left:'+f1(g.X(j))+'px;top:'+f1(g.dy)+'px;width:'+f1(g.dw)+'px;height:'+g.dh+'px"><span class="dm">🥁</span><b>'+d[0]+' '+d[1]+'</b></div>'; });
@@ -442,19 +442,21 @@
   function ssGeo(){ var bx=area(), wide=bx.w>560, x0=bx.x+(wide?40:22), x1=bx.x+bx.w-(wide?40:22), py=bx.y+bx.h*.52;
     return {wide:wide,nl:NL(0,Q.ss.hi,x0,x1,py),py:py,fy:py+46,ay:bx.y+bx.h-6}; }
   function ssAng(f){ var ss=Q.ss, tq=sum(ss.v.map(function(x){ return x-f; })); if(Math.abs(tq)<1e-9) return 0; return Math.max(-14,Math.min(14,tq*2.2)); }
+  // animals closer than one emoji width stack up instead of covering each other
+  function ssStack(g){ var ss=Q.ss, xs=[], lv=[]; return ss.v.map(function(v,j){ var x=g.nl.X(v), k=0; while(xs.some(function(o,i){ return lv[i]===k&&Math.abs(o-x)<(g.wide?30:24); })) k++; xs.push(x); lv.push(k); return k; }); }
   function ssScene(){ var ss=Q.ss, g=ssGeo(), st=Q.ssst, f=ssV(st.cur), fx=g.nl.X(f), ang=ss.tilt!=null?ss.tilt:ssAng(f), h='<svg class="sv" width="'+W+'" height="'+H+'"><g class="main">', i;
     h+='<polygon points="'+f1(fx)+','+f1(g.py+8)+' '+f1(fx-22)+','+f1(g.fy)+' '+f1(fx+22)+','+f1(g.fy)+'" fill="#c2541b" stroke="#7a3510" stroke-width="2" id="fulc"/>';
     h+=seg([g.nl.x0-20,g.fy],[g.nl.x1+20,g.fy],"#8d6e63",3);
     h+='<g id="plank" transform="rotate('+f1(ang)+' '+f1(fx)+' '+f1(g.py)+')">';
     h+=rect(g.nl.x0-14,g.py-4,g.nl.x1-g.nl.x0+28,10,"#d7a86e","#8a5a22",2,5);
     var every=ss.hi>10?2:1; for(i=0;i<=ss.hi;i++){ var x=g.nl.X(i); h+=seg([x,g.py+6],[x,g.py+(i%every?10:14)],DK,1.5); if(i%every===0) h+=tx2(x,g.py+26,String(i),DK); }
-    var cnt={}, ANI=["🐘","🦛","🐷","🐼","🐻","🐮"];
-    ss.v.forEach(function(v,j){ cnt[v]=(cnt[v]||0)+1; var x=g.nl.X(v), y=g.py-22-(cnt[v]-1)*30, rac=ss.rac&&j===ss.v.length-1;
+    var stk=ssStack(g), ANI=["🐘","🦛","🐷","🐼","🐻","🐮"];
+    ss.v.forEach(function(v,j){ var x=g.nl.X(v), y=g.py-22-stk[j]*30, rac=ss.rac&&j===ss.v.length-1;
       h+='<text class="ani" x="'+f1(x)+'" y="'+f1(y)+'" text-anchor="middle" dominant-baseline="central">'+(rac?"🦝":ANI[j%ANI.length])+'</text>';
       if(ss.meas.indexOf(j)>=0){ var d=n3(Math.abs(v-ss.m)), mx=g.nl.X(ss.m); h+=seg([mx,y-20],[x,y-20],"#e67e22",3)+tx2((mx+x)/2,y-32,fm(d),"#c2541b"); } });
     h+='</g></g></svg>';
     if(ss.stage===0) h+='<div class="hd" id="fhd" style="left:'+f1(fx)+'px;top:'+f1(g.fy+22)+'px">▲</div>';
-    if(ss.stage===2){ for(i=0;i<ss.v.length;i++){ var c2=0; for(var k=0;k<i;k++) if(ss.v[k]===ss.v[i]) c2++; h+='<div class="tk ssk" data-m="'+i+'" style="left:'+f1(g.nl.X(ss.v[i]))+'px;top:'+f1(g.py-22-c2*30)+'px;width:34px;height:32px"></div>'; } }
+    if(ss.stage===2){ for(i=0;i<ss.v.length;i++) h+='<div class="tk ssk" data-m="'+i+'" style="left:'+f1(g.nl.X(ss.v[i]))+'px;top:'+f1(g.py-22-stk[i]*30)+'px;width:'+(g.wide?30:24)+'px;height:30px"></div>'; }
     if(ss.tilt!=null&&ss.tilt!==0) h+=tag(fx,g.fy+30,T("Whoa! It tips!","哇！翻了！"),"no");
     if(ss.stage>=1&&ss.tilt===0) h+=tag(fx,g.fy+30,"⚖️ "+T("Balanced at ","平衡点 ")+fm(ss.m),"ok");
     if(ss.stage===0){ Q.sl={P:function(i){ return [g.nl.X(ssV(i)),g.fy+22]; },tap:true,prev:function(i){ var p=$("plank"), x=g.nl.X(ssV(i)); if(p) p.setAttribute("transform","rotate("+f1(ssAng(ssV(i)))+" "+f1(x)+" "+f1(g.py)+")"); var fu=$("fulc"); if(fu) fu.setAttribute("points",f1(x)+','+f1(g.py+8)+' '+f1(x-22)+','+f1(g.fy)+' '+f1(x+22)+','+f1(g.fy)); }};
@@ -480,7 +482,7 @@
     if(ss.rac){ var mdn=med(ss.v.slice(0,-1)), md2=med(ss.v);
       task(["🦝 Mean with the raccoon: "+fm(ss.m)+". Median with the raccoon: "+fm(md2)+". Which tells better how far a usual animal sits?","🦝 加上浣熊后，平均数是 "+fm(ss.m)+"，中位数是 "+fm(md2)+"。哪个更能说明大多数动物坐在哪里？"]);
       var why=["The median ("+fm(md2)+") hardly moved, but the raccoon dragged the mean to "+fm(ss.m)+". With an outlier, the median tells the usual value better.","中位数（"+fm(md2)+"）几乎没动，浣熊却把平均数拉到了 "+fm(ss.m)+"。有异常值时，中位数更能代表大多数。"];
-      return ask(strs3(T("the median","中位数"),[T("the mean","平均数"),T("the raccoon","浣熊")]),idS,function(){ ss.kick=true; K.tone([200,400,800],.06); step(function(){},["👋 "+why[0]+" Bye, raccoon!","👋 "+why[1]+"浣熊，拜拜！"],2600); },function(){ fail(why); }); }
+      return ask(strs3(T("the median","中位数"),[T("the mean","平均数"),T("the raccoon","浣熊")]),idS,function(){ ss.kick=true; K.tone([200,400,800],.06); step(function(){ ssNext(); },["👋 "+why[0]+" Bye, raccoon!","👋 "+why[1]+"浣熊，拜拜！"],2600); },function(){ fail(why); }); }
     ssNext(); }
   function ssMeasure(j){ var ss=Q.ss; if(busyQ()||ss.stage!==2||ss.meas.indexOf(j)>=0) return; ss.meas.push(j); K.tone([800,1000],.04); draw(); }
   function ssMad(){ var ss=Q.ss, d=ss.v.map(function(x){ return n3(Math.abs(x-ss.m)); }), s=n3(sum(d)), a=n3(s/d.length); ss.stage=3; K.hideAll();
@@ -546,7 +548,7 @@
     gf.stage=3; draw();
     task(["🍼 A baby giraffe ("+v+" cm) squeezes into the photo! Now there are "+nl.length+". What is the new median?","🍼 一只长颈鹿宝宝（"+v+" 厘米）挤进了合照！现在有 "+nl.length+" 只。新的中位数是多少？"]);
     var why=nl.length%2?["In order: "+nl.join(", ")+". The middle one is "+fm(m)+".","排好：" +nl.join("、")+"。正中间的是 "+fm(m)+"。"]:["In order: "+nl.join(", ")+". The middle two are "+nl[nl.length/2-1]+" and "+nl[nl.length/2]+", so the median is "+fm(m)+".","排好："+nl.join("、")+"。中间两个是 "+nl[nl.length/2-1]+" 和 "+nl[nl.length/2]+"，所以中位数是 "+fm(m)+"。"];
-    ask(three(m,[m0,mean(nl),nl[Math.floor(nl.length/2)+1]]),function(x){ return fm(x); },function(){ step(function(){},["🍼 "+why[0],"🍼 "+why[1]],2400); },function(){ fail(why); }); }
+    ask(three(m,[m0,mean(nl),nl[Math.floor(nl.length/2)+1]]),function(x){ return fm(x); },function(){ step(gfNext,["🍼 "+why[0],"🍼 "+why[1]],2400); },function(){ fail(why); }); }
 
   // ---------- coaster: build the box plot post by post, then ride it; the length of the box is the IQR ----------
   var POST={min:["minimum","最小值"],q1:["Q1 (lower quartile)","Q1（下四分位数）"],med:["median","中位数"],q3:["Q3 (upper quartile)","Q3（上四分位数）"],max:["maximum","最大值"]};
@@ -560,8 +562,8 @@
     Q.cost={cur:cur,min:0,max:nmax}; Q.anim=false; K.hideAll();
     task(co.k===0?["🎢 Build the roller coaster! The jumps are in order on the dot plot. Drag the post to the "+POST[key][0]+", then press Build.","🎢 搭过山车！点图上的数据已经从小到大排好。把柱子拖到"+POST[key][1]+"，然后按“插柱”。"]:["🎢 Now the "+POST[key][0]+"!","🎢 现在插"+POST[key][1]+"！"]);
     stepper(Q.cost,"📍 "+T("Build","插柱"),coGo); }
-  function coGeo(){ var bx=area(), wide=bx.w>560, x0=bx.x+(wide?40:22), x1=bx.x+bx.w-(wide?40:22), ay=bx.y+bx.h*.5;
-    return {wide:wide,nl:NL(0,Q.co.hi,x0,x1,ay),dy:ay-14,by:ay+44,bh:wide?40:32,hy:ay+(wide?118:104),dot:wide?13:10}; }
+  function coGeo(){ var bx=area(), wide=bx.w>560, x0=bx.x+(wide?40:22), x1=bx.x+bx.w-(wide?40:22), ay=bx.y+bx.h*.42;
+    return {wide:wide,nl:NL(0,Q.co.hi,x0,x1,ay),dy:ay-14,by:ay+44,bh:wide?40:32,hy:ay+(wide?104:90),dot:wide?13:10}; }
   function coScene(){ var co=Q.co, g=coGeo(), h='<svg class="sv" width="'+W+'" height="'+H+'"><g class="main">', cnt={}, i;
     h+=axis(g.nl,co.hi>12?2:1);
     co.v.forEach(function(v){ cnt[v]=(cnt[v]||0)+1; h+='<circle cx="'+f1(g.nl.X(v))+'" cy="'+f1(g.dy-(cnt[v]-1)*(g.dot+2))+'" r="'+f1(g.dot/2)+'" fill="#5b8def" stroke="#1d4f9a" stroke-width="1.5"/>'; });
@@ -593,32 +595,32 @@
     var why=coWhy(key);
     if(Math.abs(v-coVal(key))<1e-9){ co.set[key]=v; co.k++; K.tone([600,900],.06);
       var nxt=co.order[co.k], scored=key==="max"&&co.order.length===2||key==="med"||key==="q1"||key==="q3";
-      if(!nxt) return coRide(why);
+      if(!nxt) return step(function(){ coRide(why); },["🎢 "+why[0],"🎢 "+why[1]],1300);
       if(scored) return step(coPost,["🎢 "+why[0],"🎢 "+why[1]],1500);
       tell(["🎢 "+why[0],"🎢 "+why[1]]); return coPost(); }
     co.crash=true; K.tone([400,300,200,100],.1,"sawtooth"); draw();
     fail(["Crash! The coaster flew into a tree. "+why[0],"轰！过山车翻进了树里。"+why[1]]);
     Q.anim=true; K.later(function(){ if(Q.over) return; co.crash=false; Q.anim=false; draw(); },1400); }
-  function coRide(why){ var co=Q.co; co.ride=true; Q.anim=true; K.hideAll(); K.tone([392,523,659,784,1047],.08); draw(); tell(["🎢 "+why[0]+" Wheeeee!","🎢 "+why[1]+"哇啊啊啊——"]);
+  function coRide(why){ var co=Q.co; co.ride=true; Q.anim=true; K.hideAll(); K.tone([392,523,659,784,1047],.08); draw(); tell(["🎢 Wheeeee! Everybody on!","🎢 哇啊啊啊——大家坐稳啦！"]);
     K.later(function(){ if(Q.over) return; co.ride=false; Q.anim=false; draw(); coAsk(); },1800); }
   function coAsk(){ var co=Q.co, q=co.q, L=lv();
     if(co.order.length===2){ var r=q[4]-q[0];
       task(["🎢 How long is the whole ride: the range from the minimum to the maximum?","🎢 整条过山车有多长？也就是从最小值到最大值的范围（极差）。"]);
       var w=["Range = maximum − minimum = "+q[4]+" − "+q[0]+" = "+r+".","极差 = 最大值 − 最小值 = "+q[4]+" − "+q[0]+" = "+r+"。"];
       Q.card=["🎢 "+T("Coaster team · range "+r,"过山车队 · 极差 "+r),""];
-      return ask(three(r,[q[4]+q[0],q[4],r+1]),nf,function(){ step(function(){},["🎢 "+w[0],"🎢 "+w[1]],2200); },function(){ fail(w); }); }
+      return ask(three(r,[q[4]+q[0],q[4],r+1]),nf,function(){ step(newCoaster,["🎢 "+w[0],"🎢 "+w[1]],2200); },function(){ fail(w); }); }
     var iqr=n3(q[3]-q[1]);
     task(["📦 How long is the box? That is the interquartile range (IQR).","📦 箱子有多长？这就是四分位距（IQR）。"]);
     var why=["IQR = Q3 − Q1 = "+fm(q[3])+" − "+fm(q[1])+" = "+fm(iqr)+". The middle half of the data fits in the box.","IQR = Q3 − Q1 = "+fm(q[3])+" − "+fm(q[1])+" = "+fm(iqr)+"。中间一半的数据都在箱子里。"];
     Q.card=["🎢 "+T("Coaster team · IQR "+fm(iqr),"过山车队 · IQR "+fm(iqr)),""];
-    ask(three(iqr,[n3(q[4]-q[0]),q[2],n3(iqr+1)]),function(x){ return fm(x); },function(){ step(L>=5?coTwo:function(){},["📦 "+why[0],"📦 "+why[1]],2400); },function(){ fail(why); }); }
+    ask(three(iqr,[n3(q[4]-q[0]),q[2],n3(iqr+1)]),function(x){ return fm(x); },function(){ step(L>=5?coTwo:newCoaster,["📦 "+why[0],"📦 "+why[1]],2400); },function(){ fail(why); }); }
   // level 5: a second team's coaster; which team jumps more consistently (the smaller box)?
   function coTwo(){ var co=Q.co, q=co.q, iqr=q[3]-q[1], t, k=0; Q.anim=false; Q.need=Math.max(Q.need,Q.got+1);
     do{ var c=rint(5,15), w=iqr+(K.rnd(2)?1:-1)*rint(2,4); t=[Math.max(0,c-w-rint(1,3)),n3(c-w/2),c,n3(c+w/2),Math.min(20,c+w/2+rint(1,4))]; t[1]=Math.round(t[1]); t[3]=t[1]+Math.max(1,w); } while((t[3]>=t[4]||t[1]<=t[0]||t[3]-t[1]===iqr||t[3]-t[1]<1)&&k++<100);
     co.two=t; draw(); var ib=t[3]-t[1], aSm=iqr<ib;
     task(["🎢 Team B built a coaster too. Which team's jumps are more consistent (closer together in the middle)?","🎢 B 队也搭了一条过山车。哪个队的成绩更稳定（中间一半更集中）？"]);
     var why=["Team A's IQR is "+fm(iqr)+" and team B's IQR is "+fm(ib)+". The smaller box means the middle half is closer together: "+(aSm?"team A":"team B")+" is more consistent.","A 队的 IQR 是 "+fm(iqr)+"，B 队是 "+fm(ib)+"。箱子越短，中间一半越集中："+(aSm?"A 队":"B 队")+"更稳定。"];
-    ask(strs3(aSm?T("Team A","A 队"):T("Team B","B 队"),[aSm?T("Team B","B 队"):T("Team A","A 队"),T("The same","一样")]),idS,function(){ step(function(){},["🏆 "+why[0],"🏆 "+why[1]],2600); },function(){ fail(why); }); }
+    ask(strs3(aSm?T("Team A","A 队"):T("Team B","B 队"),[aSm?T("Team B","B 队"):T("Team A","A 队"),T("The same","一样")]),idS,function(){ step(newCoaster,["🏆 "+why[0],"🏆 "+why[1]],2600); },function(){ fail(why); }); }
 
   // ---------- input ----------
   var drg=null, moved=false;
