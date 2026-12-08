@@ -73,7 +73,7 @@
 @keyframes blink{50%{opacity:.55}}
 .lion{position:absolute;z-index:19;left:8%;top:30%;font-size:3rem;animation:sneeze .4s linear 3}@keyframes sneeze{50%{transform:scale(1.2) rotate(-10deg)}}
 .blown{position:absolute;z-index:20;transform:translate(-50%,-50%);font-size:2.4rem;line-height:1;cursor:pointer;animation:spin2 2s linear infinite}
-.blown.back{animation:none}.blown b{display:block;font:700 1rem Fredoka,sans-serif;color:#c2185b;text-align:center}
+.blown .bx{display:inline-block;font-size:1.3rem;line-height:1.05;background:#fff3c4;border:3px solid #c98a3e;border-radius:10px;padding:3px 4px}.shout{position:absolute;z-index:20;transform:translate(-50%,-50%);font:700 1.6rem Fredoka,sans-serif;background:#fff;border:3px solid #c2185b;border-radius:16px;padding:4px 14px;color:#c2185b;white-space:nowrap}.blown.back{animation:none}.blown b{display:block;font:700 1rem Fredoka,sans-serif;color:#c2185b;text-align:center}
 @keyframes spin2{to{transform:translate(-50%,-50%) rotate(360deg)}}
 .aud{position:absolute;z-index:20;transform:translate(-50%,0);font-size:2rem;line-height:1;cursor:pointer}
 .aud b{position:absolute;right:-8px;top:-10px;font:700 .9rem Fredoka,sans-serif;background:#fff;border-radius:8px;padding:0 4px;color:#c2185b}
@@ -309,27 +309,34 @@
   function surprise(next){ var sc=Q.scene, kind=pick(["dark","sneeze","steal"]), bx=area(); Q.su={kind:kind,next:next,sc:sc,n:0,pos:[]};
     var i, cell=[[.22,.28],[.72,.3],[.3,.68],[.78,.7]].sort(function(){ return K.rnd(3)-1; }); for(i=0;i<4;i++) Q.su.pos.push([bx.x+bx.w*(cell[i][0]+(K.rnd(9)-4)/100),bx.y+bx.h*(cell[i][1]+(K.rnd(9)-4)/100)]);
     Q.scene=surScene; K.hideAll();
-    if(kind==="dark"){ K.tone([300,200],.15,"sine"); task(["💡 Oops, the lights went out! Tap the firefly groups to light the tent: 5 in each group.","💡 哎呀，灯灭了！点萤火虫，每群 5 只，把帐篷点亮。"]); }
-    if(kind==="sneeze"){ K.tone([200,600,100],.12,"sawtooth"); task(["🦁 Aaa-CHOO! The lion's sneeze blew things everywhere. Tap them to put them back: one, two, three!","🦁 啊——嚏！狮子一个喷嚏把东西吹得到处都是。点它们放回去：一、二、三！"]); }
-    if(kind==="steal"){ Q.su.num=rint(2,9); task(["🐒 The cheeky monkey stole a number and hid in the crowd! Find it and tap it.","🐒 捣蛋猴偷了一个数字，躲进了观众里！找到它，点一下。"]); }
+    Q.su.g=rint(2,5);
+    if(kind==="dark"){ K.tone([300,200],.15,"sine"); task(["💡 Oops, the lights went out! Tap the firefly groups to light the tent: "+Q.su.g+" in each group.","💡 哎呀，灯灭了！点萤火虫，每群 "+Q.su.g+" 只，把帐篷点亮。"]); }
+    if(kind==="sneeze"){ K.tone([200,600,100],.12,"sawtooth"); task(["🦁 Aaa-CHOO! The lion's sneeze blew the balloon boxes away. Tap them to put them back: "+Q.su.g+" balloons in each box!","🦁 啊——嚏！狮子一个喷嚏把气球盒吹飞了。点它们放回去：每盒 "+Q.su.g+" 个气球！"]); }
+    if(kind==="steal"){ var a=rint(2,5), b=rint(2,5), t=a*b, d=[t], c=[t+a,t-a,t+b,t-b,a+b,t+1,t-1,t+2,t+10];
+      c=K.shuffle(c); for(i=0;i<c.length&&d.length<8;i++) if(c[i]>0&&d.indexOf(c[i])<0) d.push(c[i]);
+      while(d.length<8){ var x=rint(2,30); if(d.indexOf(x)<0) d.push(x); }
+      Q.su.a=a; Q.su.b=b; Q.su.num=t; Q.su.cards=K.shuffle(d);
+      task(["🐒 The cheeky monkey shouted \""+a+" × "+b+"!\" and hid behind the kid holding the answer. Tap that kid!","🐒 捣蛋猴喊了一声“"+a+" × "+b+"！”，躲到了举着答案的观众后面。点那个观众！"]); }
     draw(); }
   function surScene(){ var su=Q.su, bx=area(), h='', i, n=su.kind==="dark"?4:su.kind==="sneeze"?3:1;
     if(su.kind==="dark"){ h+='<div class="dark" style="opacity:'+(1-su.n/4)+'"></div>';
-      su.pos.forEach(function(p,j){ var done=j<su.n; h+='<div class="ffg'+(done?" lit":"")+'" data-u="'+j+'" style="left:'+f1(p[0])+'px;top:'+f1(p[1])+'px">✨✨✨<br>✨✨'+(done?'<b>'+(5*(j+1))+'</b>':'')+'</div>'; }); }
-    if(su.kind==="sneeze"){ var it=["🎩","🎈","🥁"]; h+='<div class="lion">🦁💨</div>';
-      for(i=0;i<3;i++){ var p=i<su.n?[bx.x+bx.w*(.3+.2*i),bx.y+bx.h-50]:su.pos[i]; h+='<div class="blown'+(i<su.n?" back":"")+'" data-u="'+i+'" style="left:'+f1(p[0])+'px;top:'+f1(p[1])+'px">'+it[i]+(i<su.n?'<b>'+["1","2","3"][i]+'</b>':'')+'</div>'; } }
-    if(su.kind==="steal"){ var fc=["👦","👧","🧑","👵","🐼","🐒","🧒","👴"], at=su.at!=null?su.at:(su.at=K.rnd(8)), sw=Math.min(54,(bx.w-20)/8);
-      for(i=0;i<8;i++){ var x=bx.x+bx.w/2+(i-3.5)*sw, mk=i===at; h+='<div class="aud'+(mk&&su.n?" got":"")+'" data-u="'+(mk?0:9)+'" style="left:'+f1(x)+'px;top:'+f1(bx.y+bx.h*.45+(i%2)*26)+'px">'+(mk?"🐒":fc[i===5?0:i])+(mk?'<b>'+su.num+'</b>':'')+'</div>'; } }
+      su.pos.forEach(function(p,j){ var done=j<su.n; var fl=new Array(su.g+1).join("✨"); h+='<div class="ffg'+(done?" lit":"")+'" data-u="'+j+'" style="left:'+f1(p[0])+'px;top:'+f1(p[1])+'px">'+(su.g>3?fl.slice(0,6)+'<br>'+fl.slice(6):fl)+(done?'<b>'+(su.g*(j+1))+'</b>':'')+'</div>'; }); }
+    if(su.kind==="sneeze"){ var bl=new Array(su.g+1).join("🎈"); h+='<div class="lion">🦁💨</div>';
+      for(i=0;i<3;i++){ var p=i<su.n?[bx.x+bx.w*(.3+.2*i),bx.y+bx.h-50]:su.pos[i]; h+='<div class="blown'+(i<su.n?" back":"")+'" data-u="'+i+'" style="left:'+f1(p[0])+'px;top:'+f1(p[1])+'px"><span class="bx">'+(su.g>3?bl.slice(0,6)+'<br>'+bl.slice(6):bl)+'</span>'+(i<su.n?'<b>'+(su.g*(i+1))+'</b>':'')+'</div>'; } }
+    if(su.kind==="steal"){ var fc=["👦","👧","🧑","👵","🐼","🐻","🧒","👴"], sw=Math.min(54,(bx.w-20)/8);
+      h+='<div class="shout" style="left:'+f1(bx.x+bx.w/2)+'px;top:'+f1(bx.y+bx.h*.2)+'px">🐒💬 '+su.a+' × '+su.b+'!</div>';
+      for(i=0;i<8;i++){ var x=bx.x+bx.w/2+(i-3.5)*sw, v=su.cards[i], mk=v===su.num; h+='<div class="aud'+(mk&&su.n?" got":"")+'" data-u="'+(mk?0:10+i)+'" style="left:'+f1(x)+'px;top:'+f1(bx.y+bx.h*.45+(i%2)*30)+'px">'+(mk&&su.n?"🐒":fc[i])+'<b>'+v+'</b></div>'; } }
     if(!Q.anim&&su.n<n){ var nx=su.kind==="steal"?0:su.n; Q.act={t:"taps",sels:['#scene [data-u="'+nx+'"]'],trap:null}; }
     return h; }
   function surTap(j){ var su=Q.su; if(!su||Q.anim) return; var n=su.kind==="dark"?4:su.kind==="sneeze"?3:1;
-    if(su.kind==="steal"&&j!==0){ K.tone([300],.06); return tell(["Not that one! Look for the cheeky monkey.","不是这个！找找捣蛋猴。"]); }
+    if(su.kind==="steal"&&j!==0){ K.tone([300],.06); var v=su.cards[j-10]; return tell(["No monkey behind "+v+". Think of "+su.a+" groups of "+su.b+".","牌子上是 "+v+"，后面没有猴子。想想 "+su.a+" 组，每组 "+su.b+"。"]); }
     if(su.kind!=="steal"&&j!==su.n) return;
-    su.n++; K.tone([600+su.n*120],.07); if(su.kind==="dark") tell([String(5*su.n)+"!",String(5*su.n)+"！"]); if(su.kind==="sneeze") tell([["One!","Two!","Three!"][su.n-1],["一！","二！","三！"][su.n-1]]);
-    if(su.kind==="steal") tell(["Got it! The monkey gives back the "+su.num+".","抓到啦！捣蛋猴乖乖还回了 "+su.num+"。"]);
+    su.n++; K.tone([600+su.n*120],.07); var tot=su.g*su.n, nn=su.kind==="dark"?4:3;
+    if(su.kind!=="steal") tell(su.n<nn?[tot+"!",tot+"！"]:[su.kind==="dark"?nn+" groups of "+su.g+": "+nn+" × "+su.g+" = "+tot+" fireflies!":nn+" boxes of "+su.g+": "+nn+" × "+su.g+" = "+tot+" balloons!",su.kind==="dark"?nn+" 群，每群 "+su.g+" 只："+nn+" × "+su.g+" = "+tot+" 只萤火虫！":nn+" 盒，每盒 "+su.g+" 个："+nn+" × "+su.g+" = "+tot+" 个气球！"]);
+    if(su.kind==="steal") tell(["Got it! "+su.a+" × "+su.b+" = "+su.num+". The monkey pops out!","抓到啦！"+su.a+" × "+su.b+" = "+su.num+"，捣蛋猴跳出来了！"]);
     draw(); if(su.n<n) return;
     Q.anim=true; burst(); K.tone([523,659,784],.07);
-    K.later(function(){ if(Q.over) return; var s2=Q.su; Q.su=null; Q.scene=s2.sc; Q.anim=false; s2.next(); },900); }
+    K.later(function(){ if(Q.over) return; var s2=Q.su; Q.su=null; Q.scene=s2.sc; Q.anim=false; s2.next(); },1600); }
 
   // ---------- penguin band: a picture graph; each penguin picture stands for k penguins ----------
   var BAND=[["🎺","Trumpets","小号队"],["🥁","Drums","鼓队"],["🎷","Saxophones","萨克斯队"]];
