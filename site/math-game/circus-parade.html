@@ -296,9 +296,9 @@
     task(["🎭 Make your clown! Tap a hat, a nose and a trick, then press Ready.","🎭 做一个你的小丑！点一顶帽子、一个鼻子和一个道具，然后按“出发！”"]);
     K.btns('<button type="button" class="bb go" data-s="go">✅ '+T("Ready!","出发！")+'</button>',1);
     Q.sp=function(){ if(busyQ()) return; S.clown={h:Q.cl.h,n:Q.cl.n,p:Q.cl.p}; K.save(); K.tone([523,659,784,1047],.07); burst(); var a=Q.cl.after; Q.cl=null; K.hideAll(); a(); }; draw(); }
-  function clownScene(){ var c=Q.cl, bx=area(), wide=bx.w>560, h='', y0=bx.y+(wide?16:8), rowH=wide?78:62, cx=bx.x+bx.w/2;
+  function clownScene(){ var c=Q.cl, bx=area(), wide=bx.w>560, h='', y0=bx.y+(wide?16:8), top=Math.min(wide?130:104,bx.h*.3), rowH=Math.min(wide?78:62,(bx.h-top-(wide?24:16))/3), cx=bx.x+bx.w/2;
     h+='<div class="bigclown" style="left:'+f1(cx)+'px;top:'+f1(y0)+'px"><i class="hat">'+HATS[c.h]+'</i>🤡<i class="nose" style="background:'+NOSE[c.n]+'"></i><i class="pp">'+PROPS[c.p]+'</i></div>';
-    [["h",HATS],["n",NOSE],["p",PROPS]].forEach(function(r,j){ var y=y0+(wide?130:104)+j*rowH, sw=Math.min(wide?84:66,(bx.w-20)/4);
+    [["h",HATS],["n",NOSE],["p",PROPS]].forEach(function(r,j){ var y=y0+top+j*rowH, sw=Math.min(wide?84:66,(bx.w-20)/4);
       r[1].forEach(function(v,i){ var x=cx+(i-1.5)*sw, on=c[r[0]]===i;
         h+='<div class="opt'+(on?" on":"")+'" data-o2="'+r[0]+i+'" style="left:'+f1(x)+'px;top:'+f1(y)+'px;width:'+f1(sw-8)+'px;height:'+(rowH-10)+'px">'+(r[0]==="n"?'<i class="dot" style="background:'+v+'"></i>':v)+'</div>'; }); });
     if(!Q.anim) Q.act={t:"clown"};
