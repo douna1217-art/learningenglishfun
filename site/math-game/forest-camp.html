@@ -376,7 +376,7 @@
     Q.gd=gd; Q.scene=gardenScene; Q.anim=false; K.hideAll();
     task(["🗺️ The garden must have an area of "+fh(gd.A)+" m². It is "+fh(w)+" m wide. Drag its edge to make the length right!","🗺️ 菜园面积要 "+fh(gd.A)+" 平方米，宽 "+fh(w)+" 米。拖动它的边，让长度正好！"]);
     stepper(gd,"✅ "+T("Plant","种"),gardenGo,["⏪","◀","▶","⏩"]); }
-  function gardenGeo(){ var gd=Q.gd, bx=area(), wide=bx.w>560, cp=Math.min(wide?46:34,(bx.w-(wide?110:70))/gd.cols,(bx.h-80)/gd.rows), gx=bx.x+(wide?70:44), gy=bx.y+34;
+  function gardenGeo(){ var gd=Q.gd, bx=area(), wide=bx.w>560, cp=Math.min(wide?46:34,(bx.w-(wide?110:70))/gd.cols,(bx.h-104)/gd.rows), gx=bx.x+(wide?70:44), gy=bx.y+(wide?60:56);
     return {cp:cp,gx:gx,gy:gy,by:gy+gd.rows*cp}; }
   function gardenScene(){ var gd=Q.gd, g=gardenGeo(), bx=area(), h='<svg class="sv" width="'+W+'" height="'+H+'"><g class="main">', i, wr=gd.w[0]*gd.s/gd.w[1];
     h+='<rect x="'+f1(g.gx)+'" y="'+f1(g.gy)+'" width="'+f1(gd.cols*g.cp)+'" height="'+f1(gd.rows*g.cp)+'" fill="#fbf3e2"/>';
@@ -385,7 +385,7 @@
     for(i=0;i<=gd.rows;i++){ var y=g.by-i*g.cp, m2=i%gd.s===0; h+=seg([g.gx,y],[g.gx+gd.cols*g.cp,y],m2?"#a58a5e":"#dcc9a6",m2?2:1); }
     h+=tx2(g.gx-8,g.by-wr*g.cp/2,ft(gd.w)+" m",DK,"end")+tx2(g.gx+gd.cols*g.cp,g.by+34,T("1 square = ","1 格 = ")+"1/"+gd.s+" m",DK,"end");
     h+='</g></svg>';
-    h+='<div class="paper" style="left:'+f1(bx.x+bx.w/2)+'px;top:'+f1(bx.y-2)+'px">🥕 '+fh(gd.A)+' m² · '+T("length","长")+' <b id="glen">'+fh(F(gd.cur,gd.s))+'</b> m</div>';
+    h+='<div class="paper" style="left:'+f1(bx.x+bx.w/2)+'px;top:'+f1(bx.y+4)+'px">🥕 '+fh(gd.A)+' m² · '+T("length","长")+' <b id="glen">'+fh(F(gd.cur,gd.s))+'</b> m</div>';
     for(i=1;i<=gd.cols;i++) h+='<div class="tk" data-t="'+i+'" style="left:'+f1(g.gx+i*g.cp-g.cp/2)+'px;top:'+f1(g.by-wr*g.cp/2)+'px;width:'+f1(g.cp)+'px;height:'+f1(wr*g.cp)+'px;transform:translate(-50%,-50%)"></div>';
     var hx=g.gx+gd.cur*g.cp, hy=g.by-wr*g.cp/2; h+='<div class="hd" style="left:'+f1(hx)+'px;top:'+f1(hy)+'px">↔</div>';
     var tr=gd.lc>1?gd.lc-1:gd.lc+1;
