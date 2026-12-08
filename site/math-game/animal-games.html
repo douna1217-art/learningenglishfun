@@ -70,7 +70,7 @@
 /* ice cream */
 .cone{position:absolute;z-index:6;transform:translate(-50%,0);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:14px}
 .cone.sel{background:#fff6c9;box-shadow:0 0 0 3px #f5b301}
-.cone .cn2{position:absolute;left:50%;bottom:0;transform:translate(-50%,0) rotate(180deg);font-size:2.3rem;line-height:1;filter:saturate(.4) sepia(.6)}
+.cone .cn2{position:absolute;left:50%;bottom:2px;width:36px;height:40px;transform:translate(-50%,0);clip-path:polygon(0 0,100% 0,50% 100%);background:repeating-linear-gradient(45deg,#e0a458 0 5px,#c98a3e 5px 7px),#e0a458}
 .scp{position:absolute;left:50%;width:34px;height:30px;margin-left:-17px;border-radius:50% 50% 44% 44%;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12),0 0 0 2px #fff;pointer-events:none;animation:spop .35s ease-out}
 .scp.s0{background:#ffb3c7}.scp.s1{background:#fff1b8}.scp.s2{background:#9b6b4a}.scp.s3{background:#b9e7b0}
 .scp.up{transform:translateY(-10px)}
@@ -100,7 +100,7 @@
 .tree i{position:absolute;left:10px;top:4px;font-size:1.3rem;font-style:normal}
 .rn.wag{animation:wag .45s infinite alternate}@keyframes wag{from{transform:translate(-50%,0) rotate(-14deg)}to{transform:translate(-50%,0) rotate(14deg)}}
 .rn.fret{animation:fret .5s infinite}@keyframes fret{50%{transform:translate(-50%,0) rotate(80deg) translateX(6px)}}
-@media (max-width:600px){.sv text{font-size:14px}.sv text.sm{font-size:12px}.sv text.ani{font-size:22px}.qcard{font-size:1rem;padding:8px 10px}.drum{font-size:.85rem}.drum .dm{font-size:1.9rem}.frog{font-size:2rem}.ball{font-size:.95rem}.scp{width:26px;height:22px;margin-left:-13px}.cone .cn2{font-size:1.8rem}.bear{font-size:1.7rem}.gir .hd2{font-size:1.6rem}.gir .nk{width:9px}.gir b{font-size:.78rem;padding:0 3px}.btns .sp{font-size:1.05rem}.hd{width:38px;height:38px;line-height:38px}}
+@media (max-width:600px){.sv text{font-size:14px}.sv text.sm{font-size:12px}.sv text.ani{font-size:22px}.qcard{font-size:1rem;padding:8px 10px}.drum{font-size:.85rem}.drum .dm{font-size:1.9rem}.frog{font-size:2rem}.ball{font-size:.95rem}.scp{width:26px;height:22px;margin-left:-13px}.cone .cn2{width:28px;height:32px}.bear{font-size:1.7rem}.gir .hd2{font-size:1.6rem}.gir .nk{width:9px}.gir b{font-size:.78rem;padding:0 3px}.btns .sp{font-size:1.05rem}.hd{width:38px;height:38px;line-height:38px}}
 </style>
 </head><body>
 <script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20270101a"></script><script src="g1kit.js?v=20270101a"></script>
@@ -396,7 +396,7 @@
   function iceScene(){ var ic=Q.ic, g=iceGeo(), h='', i, mx=Math.max.apply(null,ic.c);
     for(i=0;i<ic.n;i++){ var x=g.X(i), k=ic.c[i], sc='', face=ic.fair?"😋":k<ic.m&&k<mx?"😭":k===mx&&k>ic.m?"😏":"🙂";
       for(var j=0;j<k;j++) sc+='<span class="scp s'+((i+j)%4)+(j===k-1&&ic.sel===i?" up":"")+'" style="bottom:'+f1(36+j*g.u)+'px;height:'+f1(g.u+4)+'px"></span>';
-      h+='<div class="cone'+(ic.sel===i?" sel":"")+(ic.fair?" yum":"")+'" data-c="'+i+'" style="left:'+f1(x)+'px;top:'+f1(g.base-g.cap*g.u-44)+'px;height:'+f1(g.cap*g.u+44)+'px;width:'+f1(g.cw-6)+'px">'+sc+'<span class="cn2">🍦</span></div>';
+      h+='<div class="cone'+(ic.sel===i?" sel":"")+(ic.fair?" yum":"")+'" data-c="'+i+'" style="left:'+f1(x)+'px;top:'+f1(g.base-g.cap*g.u-44)+'px;height:'+f1(g.cap*g.u+44)+'px;width:'+f1(g.cw-6)+'px">'+sc+'<span class="cn2"></span></div>';
       h+='<div class="bear" style="left:'+f1(x)+'px;top:'+f1(g.top(i)-(g.wide?34:28))+'px">🐻<i>'+face+'</i></div>'; }
     if(ic.fair) h+=tag(area().x+area().w/2,area().y+4,"🍒 "+T("Fair!","公平！")+" "+ic.m+" "+T("each","个/只"),"ok big");
     if(!Q.anim&&!ic.fair){ var eq=ic.c.every(function(x){ return x===ic.m; }), a=ic.c.indexOf(Math.max.apply(null,ic.c)), b=ic.c.indexOf(Math.min.apply(null,ic.c));
