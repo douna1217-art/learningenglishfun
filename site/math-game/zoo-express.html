@@ -197,6 +197,38 @@
 .tfood{position:absolute;z-index:9;font-size:2rem;line-height:1;pointer-events:none;animation:tfood .5s ease-in both}
 @keyframes tfood{0%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(calc(-50% + var(--dx)*.5),calc(-50% + var(--dy)*.5 - 60px)) scale(1.1) rotate(-20deg)}99%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.5);visibility:visible}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.4);visibility:hidden}}
 .cmon.eat{animation:cmeat .25s ease-in-out 5 alternate}@keyframes cmeat{to{transform:translate(-50%,-50%) scale(1.06,.94)}}
+.mon2{position:absolute;z-index:6;width:0;height:0}
+.mon2 .mbody{position:absolute;left:calc(var(--R)*-1.65);top:calc(var(--R)*-2.5);width:calc(var(--R)*3.3);height:calc(var(--R)*4.3);overflow:visible;filter:drop-shadow(0 5px 0 rgba(0,0,0,.12))}
+.mon2 .mclk{position:absolute;left:calc(var(--R)*-1);top:calc(var(--R)*-1);line-height:0}
+.mon2 .meyes,.mon2 .arml,.mon2 .armr,.mon2 .footr,.mon2 .footl{transform-box:fill-box}
+.mon2 .meyes{transform-origin:center;animation:mblink 3.6s infinite}@keyframes mblink{0%,91%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.mon2 .mzz,.mon2 .mop{display:none}
+.mon2.open .msm,.mon2.zz .meyes{display:none}.mon2.open .mop,.mon2.zz .mzz{display:inline}
+.mon2.idle{animation:msway 2.6s ease-in-out infinite}@keyframes msway{50%{transform:translateY(-6px) rotate(2deg)}}
+.mon2.bad{animation:shiver .1s linear 8}
+.mon2 .arml{transform-origin:85% 15%}.mon2 .armr{transform-origin:15% 15%}
+.mon2.a-wake .arml{animation:armL .45s ease-in-out 4 alternate}.mon2.a-wake .armr{animation:armR .45s ease-in-out 4 alternate}
+@keyframes armL{to{transform:rotate(130deg)}}@keyframes armR{to{transform:rotate(-130deg)}}
+.mon2.a-brush .armr{animation:armB .15s linear 12 alternate}@keyframes armB{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.mon2.a-school{animation:mgo 1.9s ease-in forwards}@keyframes mgo{0%{transform:none}15%{transform:translateY(-18px)}30%{transform:none}45%{transform:translateY(-18px)}60%{transform:none}100%{transform:translateX(900px)}}
+.mon2 .bag{position:absolute;transform:translate(-50%,-50%);line-height:1}
+.mon2.a-lunch{animation:mchomp .3s ease-in-out 6 alternate}@keyframes mchomp{to{transform:scale(1.05,.95)}}
+.mon2.a-lunch .mop{animation:mopen .3s ease-in-out 6 alternate;transform-box:fill-box;transform-origin:center}@keyframes mopen{to{transform:scaleY(.3)}}
+.mon2 .footr{transform-origin:10% 50%}.mon2.a-ball .footr{animation:kick .35s ease-out 1 .15s}@keyframes kick{50%{transform:rotate(-35deg) translateX(20px)}}
+.mon2.a-bath{animation:mwig .35s ease-in-out 5 alternate}@keyframes mwig{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.mon2.a-sleep{animation:msnore 1.2s ease-in-out infinite}@keyframes msnore{50%{transform:scale(1.03,.97) translateY(4px)}}
+.tkp{position:absolute;z-index:8;transform:translate(-50%,-50%);line-height:1;pointer-events:none}
+.tkp.rise{animation:trise .8s ease-out both}@keyframes trise{from{transform:translate(-50%,10%) scale(.4)}to{transform:translate(-50%,-50%) scale(1)}}
+.tkp.ring{animation:tring .08s linear 14 alternate}@keyframes tring{from{transform:translate(-50%,-50%) rotate(-15deg)}to{transform:translate(-50%,-50%) rotate(15deg)}}
+.tkp.scrub{animation:tscrub .15s linear 12 alternate}@keyframes tscrub{from{transform:translate(-80%,-50%) rotate(-10deg)}to{transform:translate(-20%,-50%) rotate(10deg)}}
+.tkp.bub{animation:tbub 1.4s ease-out both}@keyframes tbub{0%{transform:translate(-50%,-50%) scale(.3)}100%{transform:translate(-50%,-260%) scale(1.1)}}
+.tkp.bus{animation:tbus 1.9s ease-in both}@keyframes tbus{0%{transform:translate(-50%,-50%)}100%{transform:translate(1100px,-50%)}}
+.tkp.kick{animation:tkick 1.1s ease-out .3s both}@keyframes tkick{0%{transform:translate(-50%,-50%) rotate(0)}100%{transform:translate(260px,-320px) rotate(900deg)}}
+.tkp.tub{z-index:7}.tkp.duck{z-index:9;animation:tduck .4s ease-in-out infinite alternate}@keyframes tduck{to{transform:translate(-50%,-70%) rotate(-10deg)}}
+.tkp.twk{animation:ttwk .5s ease-in-out infinite alternate}@keyframes ttwk{from{transform:translate(-50%,-50%) scale(.7)}to{transform:translate(-50%,-50%) scale(1.15)}}
+.tkp.zzz{animation:tzzz 1.4s ease-out infinite both}@keyframes tzzz{0%{transform:translate(-50%,-50%) scale(.5)}100%{transform:translate(20%,-200%) scale(1.1)}}
+.tkp.silly{z-index:9;animation:tsilly .3s ease-in-out 6 alternate}@keyframes tsilly{from{transform:translate(-50%,-50%) rotate(-15deg)}to{transform:translate(-50%,-50%) rotate(15deg) scale(1.15)}}
+.hd.hh{width:24px;height:24px}.hd.hh::after{width:8px;height:8px;margin:-4px 0 0 -4px}.hd.hm{width:30px;height:30px}
 </style>
 </head><body>
 <script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20270101a"></script><script src="g1kit.js?v=20270101a"></script>
@@ -271,7 +303,7 @@
   var KINDS={1:["clock","tunnel","seesaw","bath","giraffe","worm","panda"]};
   var HANDS={clock:1,tunnel:1,seesaw:1,bath:1,giraffe:1,worm:1,panda:0};
   var EASE={clock:0,tunnel:1,seesaw:2,bath:3,giraffe:4,worm:5,panda:6};
-  var NAME={clock:["⏰ Clock monster","⏰ 时钟怪兽"],tunnel:["🌀 Time tunnel","🌀 时光隧道"],seesaw:["🐘 Seesaw showdown","🐘 跷跷板大战"],bath:["🦛 Hippo bubble bath","🦛 河马泡泡浴"],giraffe:["🦒 Giraffe in the tunnel","🦒 长颈鹿过隧道"],worm:["🐛 Caterpillar beauty contest","🐛 毛毛虫选美大赛"],panda:["🐼 Dining car chaos","🐼 餐车大混乱"],boss:["⭐ Broken-bridge boss","⭐ 断桥 Boss"]};
+  var NAME={clock:["⏰ A day with the monster","⏰ 怪兽的一天"],tunnel:["🌀 Time tunnel","🌀 时光隧道"],seesaw:["🐘 Seesaw showdown","🐘 跷跷板大战"],bath:["🦛 Hippo bubble bath","🦛 河马泡泡浴"],giraffe:["🦒 Giraffe in the tunnel","🦒 长颈鹿过隧道"],worm:["🐛 Caterpillar beauty contest","🐛 毛毛虫选美大赛"],panda:["🐼 Dining car chaos","🐼 餐车大混乱"],boss:["⭐ Broken-bridge boss","⭐ 断桥 Boss"]};
   var STAR={clock:"🦥",tunnel:"🐌",seesaw:"🐘",bath:"🦛",giraffe:"🦒",worm:"🐛",panda:"🐼"};
   function tierOf(n){ return n<=2?0:n<=4?1:2; }
   function makePlan(L){ var a; for(var t=0;t<60;t++){ a=planTry(L); if(HANDS[a[3]]&&a.every(function(k,i){ return !i||a[i-1]!==k; })) return a; } return a; }
@@ -407,49 +439,89 @@
     draw(); Q.anim=true; burst();
     K.later(function(){ if(Q.over) return; var s2=Q.su; Q.su=null; Q.scene=s2.sc; Q.anim=false; s2.next(); },1800); }
 
-  // ---------- 1. the clock monster: read and set the time to the minute ----------
-  function newClock(){ Q.need=4; Q.tk={r:0}; Q.scene=tkScene; tkNext(); }
-  function tkTime(L){ var h=rint(1,12), m;
+  // ---------- 1. the clock monster's day: read and set the time to the minute ----------
+  var DAY=[
+    {k:"wake",hs:[6,7],n:["get up","起床"],ask:["☀️ Good morning! The monster's alarm is ringing.","☀️ 早上好！怪兽的闹钟响啦。"],ok:["🙆 Bi-i-ig stretch and a yawn! Up at ","🙆 伸个大懒腰，打个大哈欠！起床时间 "],bad:"🐓",oops:["💤 Wrong time! The monster snores on and the rooster yells COCK-A-DOODLE-DOO!","💤 时间不对！怪兽还在呼呼大睡，公鸡气得大叫：喔喔喔！"]},
+    {k:"brush",hs:[7],n:["brush its teeth","刷牙"],ask:["🪥 Time to brush those monster teeth!","🪥 该刷怪兽牙啦！"],ok:["🫧 Scrub-a-dub, sparkly teeth! Brushing at ","🫧 刷刷刷，牙齿亮晶晶！刷牙时间 "],bad:"🍔",oops:["🍔 Wrong time! The monster brushes its teeth with a hamburger.","🍔 时间不对！怪兽拿汉堡刷牙。"]},
+    {k:"school",hs:[8],n:["go to school","上学"],ask:["🎒 The school bus is coming!","🎒 校车要来啦！"],ok:["🚌 Backpack on, off to school at ","🚌 背上书包，上学去！时间 "],bad:"🩳",oops:["🩳 Wrong time! The monster runs to school in its pajama shorts.","🩳 时间不对！怪兽穿着睡裤跑去上学。"]},
+    {k:"lunch",hs:[12,1],n:["eat lunch","吃午饭"],ask:["🍔 Lunch time! The monster's tummy is rumbling.","🍔 午饭时间到，怪兽肚子咕咕叫！"],ok:["😋 CHOMP CHOMP, BURP! Lunch at ","😋 啊呜啊呜，嗝！午饭时间 "],bad:"🧦",oops:["🧦 Wrong time! The monster eats a stinky sock for lunch.","🧦 时间不对！怪兽午饭吃了一只臭袜子。"]},
+    {k:"ball",hs:[3,4],n:["play football","踢球"],ask:["⚽ After school the monster plays football!","⚽ 放学后，怪兽去踢球！"],ok:["⚽ BOOM, what a kick! Football at ","⚽ 砰！好一脚射门！踢球时间 "],bad:"🥚",oops:["🥚 Wrong time! The monster kicks an egg. SPLAT!","🥚 时间不对！怪兽一脚踢了个鸡蛋，啪叽！"]},
+    {k:"bath",hs:[6],n:["take a bath","洗澡"],ask:["🛁 The monster is all muddy. Bath time!","🛁 怪兽一身泥，该洗澡啦！"],ok:["🦆 Splish splash, bubbles everywhere! Bath at ","🦆 哗啦哗啦，满身泡泡！洗澡时间 "],bad:"🌵",oops:["🌵 Wrong time! The monster sits in a bath full of cactus. OUCH!","🌵 时间不对！怪兽坐进了满是仙人掌的浴缸，哎哟！"]},
+    {k:"sleep",hs:[8,9],n:["go to bed","睡觉"],ask:["🌙 The stars are out. Bedtime!","🌙 星星出来了，该睡觉啦！"],ok:["💤 Zzz… sweet dreams! Bed at ","💤 呼呼……做个好梦！睡觉时间 "],bad:"🥁",oops:["🥁 Wrong time! The monster tries to sleep in the middle of a drum band.","🥁 时间不对！怪兽想在鼓乐队中间睡觉。"]}];
+  function newClock(){ Q.need=4; Q.tk={r:0,i0:rint(0,6)}; Q.scene=tkScene; tkNext(); }
+  function tkTime(L,d){ var h=pick(d.hs), m;
     if(L<=1) m=rint(0,11)*5; else if(L===2) m=pick([rint(8,11)*5,rint(1,7)*5]); else if(L===3) m=rint(1,59); else m=pick([rint(45,59),rint(1,44)]); return h*60+m; }
-  function tkNext(){ var tk=Q.tk, L=lv(), t, n=0; tk.r++;
-    do{ t=tkTime(L); } while(!fresh("tk"+t)&&n++<40);
+  function tkNext(){ var tk=Q.tk, L=lv(), t, n=0, d=DAY[(tk.i0+tk.r)%7]; tk.r++; tk.d=d;
+    do{ t=tkTime(L,d); } while(!fresh("tk"+t)&&n++<40);
     tk.t=t; tk.st=0; tk.res=""; tk.set=tk.r%2===0; Q.hdMove=null; Q.anim=false; Q.sp=null; K.hideAll();
     if(tk.set){ tk.cur=L<=1?Math.floor(t/60)*60:((Math.floor(t/60)+rint(2,9))%12||12)*60;
-      task(["⏰ The clock monster wants to eat "+tm(t)+"! Drag the clock hands, then press Feed!","⏰ 时钟怪兽要吃 "+tm(t)+"！拖动钟的指针拨好时间，然后按“喂它！”"]);
+      task([d.ask[0]+" Set the clock to "+tm(t)+" so it can "+d.n[0]+": drag the hands, then press Go!",d.ask[1]+"把钟拨到 "+tm(t)+"，怪兽才能"+d.n[1]+"：拖动指针，然后按“好了”。"]);
       var fine=L>=3?[["-1","−1"],["1","+1"]]:[];
-      K.btns(fine.map(function(b){ return '<button type="button" class="bb sp" data-s="'+b[0]+'">'+b[1]+'</button>'; }).join("")+'<button type="button" class="bb go" data-s="go">🍽️ '+T("Feed!","喂它！")+'</button>',fine.length?3:1);
+      K.btns(fine.map(function(b){ return '<button type="button" class="bb sp" data-s="'+b[0]+'">'+b[1]+'</button>'; }).join("")+'<button type="button" class="bb go" data-s="go">✅ '+T("Go!","好了！")+'</button>',fine.length?3:1);
       Q.hdMove=tkMove;
-      Q.sp=function(s){ if(busyQ()||tk.st) return; if(s==="go") return tkFeed(); tk.cur=((tk.cur+(+s))%720+720)%720||720; K.tone([500+(+s>0?80:0)],.03); tk.res=""; draw(); }; draw(); return; }
-    task(["⏰ The clock monster is hungry! What time is on its tummy? "+AVT,"⏰ 时钟怪兽饿了！它肚子上是几点几分？"+AVT]); draw();
-    typeTime(t,function(){ tk.st=1; tkEat(function(){ yes(tkNext,["🔔 CHOMP CHOMP… DING-DONG, BURP! It's "+tm(t)+".","🔔 啊呜啊呜……叮咚——嗝！是 "+tm(t)+"。"]); }); },
-      function(which){ tk.res="spit"; draw(); oops(tkWhy(t,which),tkNext); }); }
+      Q.sp=function(s){ if(busyQ()||tk.st) return; if(s==="go") return tkGo(); tk.cur=((tk.cur+(+s))%720+720)%720||720; K.tone([500+(+s>0?80:0)],.03); tk.res=""; draw(); }; draw(); return; }
+    task([d.ask[0]+" What time does it "+d.n[0]+"? "+AVT,d.ask[1]+"它几点"+d.n[1]+"？"+AVT]); draw();
+    typeTime(t,function(){ tk.st=1; tkDo(); },
+      function(which){ tk.res="bad"; draw(); var w=tkWhy(t,which); oops([d.oops[0]+" "+w[0],d.oops[1]+w[1]],tkNext); }); }
   function tkWhy(t,which){ var h=Math.floor(t/60)%12||12, m=t%60, nx=h%12+1;
-    if(which==="h") return ["🔩 The monster spits out springs and gears! The short red hand has gone past "+h+(m>=30?" (it's close to "+nx+", but not there yet)":"")+", so the hour is "+h+". It's "+tm(t)+".","🔩 怪兽吐出一堆弹簧和齿轮！红色短针已经过了 "+h+(m>=30?"（快到 "+nx+" 了，但还没到）":"")+"，所以是 "+h+" 时。是 "+tm(t)+"。"];
-    return ["🔩 The monster spits out springs and gears! The long blue hand counts minutes: 5 for each number, then 1 for each small mark. It's "+tm(t)+".","🔩 怪兽吐出一堆弹簧和齿轮！蓝色长针看分钟：每个数字是 5 分，再一小格一小格数 1 分。是 "+tm(t)+"。"]; }
-  function tkFeed(){ var tk=Q.tk;
-    if(tk.cur%720===tk.t%720){ tk.st=1; Q.hdMove=null; return tkEat(function(){ yes(tkNext,["🔔 CHOMP CHOMP… DING-DONG, BURP! "+tm(tk.t)+" was delicious.","🔔 啊呜啊呜……叮咚——嗝！"+tm(tk.t)+" 真好吃。"]); }); }
-    tk.res="spit"; draw(); var sh=Math.floor(tk.cur/60)%12||12, th=Math.floor(tk.t/60)%12||12;
-    fail(sh!==th?["Yuck! That's "+tm(tk.cur)+": wrong hour. The short red hand must be just past "+th+".","呸！那是 "+tm(tk.cur)+"：几时不对。红色短针要刚过 "+th+"。"]:["Yuck! That's "+tm(tk.cur)+". Move the long blue hand to "+(tk.t%60)+" minutes.","呸！那是 "+tm(tk.cur)+"。把蓝色长针拨到 "+(tk.t%60)+" 分。"]);
-    if(!Q.over){ Q.anim=true; K.later(function(){ if(Q.over) return; tk.res=""; Q.anim=false; draw(); },1500); } }
-  function tkEat(done){ var tk=Q.tk; Q.anim=true; Q.act=null; Q.typing=null; Q.sp=null; K.hideAll(); tk.res="eat"; tk.food=pick([["🍩","🍕","🍪"],["🍔","🍟","🧁"],["🍌","🍉","🍰"]]); draw();
-    [450,700,950].forEach(function(ms){ K.later(function(){ K.tone([220,160],.05,"square"); },ms); });
-    K.later(function(){ if(Q.over) return; tk.res="burp"; K.tone([1047,1319,1568,1319],.07,"triangle"); draw(); Q.anim=false; done(); },1350); }
-  function tkGeo(){ var tk=Q.tk, bx=area(), wide=bx.w>560, R=Math.min(wide?112:92,bx.h*(tk.set?.33:.36)), cx=bx.x+bx.w/2, cy=bx.y+bx.h*(tk.set&&!wide?.56:.5); if(tk.set&&wide) cx=bx.x+bx.w*.42; return {bx:bx,wide:wide,R:R,cx:cx,cy:cy}; }
-  function tkTip(t,g,hr){ var m=((t%60)+60)%60, h=Math.floor((((t%720)+720)%720)/60), a=hr?(h+m/60)*Math.PI/6:m*Math.PI/30, r=g.R*(hr?.42:.74); return [g.cx+r*Math.sin(a),g.cy-r*Math.cos(a)]; }
+    if(which==="h") return ["The short red hand has gone past "+h+(m>=30?" (it's close to "+nx+", but not there yet)":"")+", so the hour is "+h+". It's "+tm(t)+".","红色短针已经过了 "+h+(m>=30?"（快到 "+nx+" 了，但还没到）":"")+"，所以是 "+h+" 时。是 "+tm(t)+"。"];
+    return ["The long blue hand counts minutes: 5 for each number, then 1 for each small mark. It's "+tm(t)+".","蓝色长针看分钟：每个数字是 5 分，再一小格一小格数 1 分。是 "+tm(t)+"。"]; }
+  function tkGo(){ var tk=Q.tk, d=tk.d;
+    if(tk.cur%720===tk.t%720){ tk.st=1; Q.hdMove=null; return tkDo(); }
+    tk.res="bad"; draw(); var sh=Math.floor(tk.cur/60)%12||12, th=Math.floor(tk.t/60)%12||12;
+    fail(sh!==th?[d.oops[0]+" That's "+tm(tk.cur)+": wrong hour. The short red hand must be just past "+th+".",d.oops[1]+"那是 "+tm(tk.cur)+"：几时不对。红色短针要刚过 "+th+"。"]:[d.oops[0]+" That's "+tm(tk.cur)+". Move the long blue hand to "+(tk.t%60)+" minutes.",d.oops[1]+"那是 "+tm(tk.cur)+"。把蓝色长针拨到 "+(tk.t%60)+" 分。"]);
+    if(!Q.over){ Q.anim=true; K.later(function(){ if(Q.over) return; tk.res=""; Q.anim=false; draw(); },1800); } }
+  // the right answer: the monster really does it
+  var TKS={wake:[[1200,900,1200,900,1200,900],.06,"square"],brush:[[600,760,600,760,600,760],.05,"triangle"],school:[[392,523,392,523],.14,"square"],lunch:[[220,160,220,160,220,160],.07,"square"],ball:[[160,900],.09,"triangle"],bath:[[500,700,900,700,500],.07,"sine"],sleep:[[523,440,349,294],.2,"sine"]};
+  function tkDo(){ var tk=Q.tk, d=tk.d; Q.anim=true; Q.act=null; Q.typing=null; Q.sp=null; Q.hdMove=null; K.hideAll(); tk.res="ok"; draw();
+    var sd=TKS[d.k]; K.later(function(){ K.tone(sd[0],sd[1],sd[2]); },250);
+    K.later(function(){ if(Q.over) return; Q.anim=false; yes(tkNext,[d.ok[0]+tm(tk.t)+".",d.ok[1]+tm(tk.t)+"。"],2600); },1900); }
+  function tkGeo(){ var tk=Q.tk, bx=area(), wide=bx.w>560, top=tk.set&&!wide?62:14, R=Math.min(wide?84:70,(bx.h-top-10)/4.25,bx.w*.2), cx=bx.x+bx.w*(tk.set&&wide?.4:.5), cy=bx.y+top+2.45*R;
+    return {bx:bx,wide:wide,R:R,cx:cx,cy:cy}; }
+  // a fluffy purple monster with the clock on its tummy (units: the clock radius is 100)
+  function monSVG(){ var fur='#9575cd', dk='#5e35b1';
+    return '<svg class="mbody" viewBox="-165 -250 330 430">'+
+      '<path d="M-72,-178 L-100,-240 L-38,-198 Z" fill="#ffca28" stroke="#ef6c00" stroke-width="5" stroke-linejoin="round"/><path d="M72,-178 L100,-240 L38,-198 Z" fill="#ffca28" stroke="#ef6c00" stroke-width="5" stroke-linejoin="round"/>'+
+      '<g class="arml"><ellipse cx="-148" cy="0" rx="24" ry="50" transform="rotate(28 -148 0)" fill="'+fur+'" stroke="'+dk+'" stroke-width="5"/></g>'+
+      '<g class="armr"><ellipse cx="148" cy="0" rx="24" ry="50" transform="rotate(-28 148 0)" fill="'+fur+'" stroke="'+dk+'" stroke-width="5"/></g>'+
+      '<g class="footl"><ellipse cx="-62" cy="150" rx="46" ry="24" fill="'+dk+'"/><circle cx="-90" cy="140" r="8" fill="#fff"/><circle cx="-70" cy="135" r="8" fill="#fff"/></g>'+
+      '<g class="footr"><ellipse cx="62" cy="150" rx="46" ry="24" fill="'+dk+'"/><circle cx="90" cy="140" r="8" fill="#fff"/><circle cx="70" cy="135" r="8" fill="#fff"/></g>'+
+      '<ellipse cx="0" cy="-35" rx="150" ry="178" fill="'+fur+'" stroke="'+dk+'" stroke-width="6"/>'+
+      '<circle cx="-34" cy="-205" r="20" fill="'+fur+'"/><circle cx="0" cy="-213" r="22" fill="'+fur+'"/><circle cx="34" cy="-205" r="20" fill="'+fur+'"/>'+
+      '<ellipse cx="-120" cy="-60" rx="10" ry="16" fill="#b39ddb"/><ellipse cx="118" cy="-90" rx="8" ry="13" fill="#b39ddb"/><ellipse cx="-110" cy="70" rx="9" ry="14" fill="#b39ddb"/>'+
+      '<circle cx="0" cy="0" r="108" fill="#ede7f6"/>'+
+      '<circle cx="-88" cy="-118" r="15" fill="#f48fb1"/><circle cx="88" cy="-118" r="15" fill="#f48fb1"/>'+
+      '<g class="meyes"><circle cx="-44" cy="-160" r="27" fill="#fff" stroke="#311b92" stroke-width="5"/><circle cx="44" cy="-160" r="27" fill="#fff" stroke="#311b92" stroke-width="5"/><circle cx="-38" cy="-155" r="13" fill="#212121"/><circle cx="50" cy="-155" r="13" fill="#212121"/><circle cx="-33" cy="-160" r="5" fill="#fff"/><circle cx="55" cy="-160" r="5" fill="#fff"/></g>'+
+      '<g class="mzz"><path d="M-68,-158 Q-44,-140 -20,-158" stroke="#311b92" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M20,-158 Q44,-140 68,-158" stroke="#311b92" stroke-width="6" fill="none" stroke-linecap="round"/></g>'+
+      '<g class="msm"><path d="M-30,-124 Q0,-100 30,-124" stroke="#311b92" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="-9" y="-116" width="9" height="9" rx="2" fill="#fff" stroke="#311b92" stroke-width="2"/></g>'+
+      '<g class="mop"><ellipse cx="0" cy="-118" rx="26" ry="17" fill="#b71c1c" stroke="#311b92" stroke-width="5"/><ellipse cx="0" cy="-110" rx="12" ry="6" fill="#f06292"/></g>'+
+      '</svg>'; }
+  function monster(cx,cy,R,t,mins,cls,kids){ return '<div class="mon2 '+cls+'" style="left:'+f1(cx)+'px;top:'+f1(cy)+'px;--R:'+f1(R)+'px">'+monSVG()+'<div class="mclk">'+clockSVG(R,t,mins)+'</div>'+(kids||"")+'</div>'; }
+  function em(x,y,s,txt,cls,dl){ return '<div class="tkp'+(cls?" "+cls:"")+'" style="left:'+f1(x)+'px;top:'+f1(y)+'px;font-size:'+f1(s)+'px'+(dl?';animation-delay:'+dl+'s':'')+'">'+txt+'</div>'; }
+  function tkTip(t,g,hr){ var m=((t%60)+60)%60, h=Math.floor((((t%720)+720)%720)/60), a=hr?(h+m/60)*Math.PI/6:m*Math.PI/30, r=g.R*(hr?.42:(g.r||1.16)); return [g.cx+r*Math.sin(a),g.cy-r*Math.cos(a)]; }
   function tkMove(p,w){ var tk=Q.tk, g=tkGeo(); if(tk.st||!tk.set) return; var a=Math.atan2(p[0]-g.cx,-(p[1]-g.cy)); if(a<0) a+=2*Math.PI;
     var m=((tk.cur%60)+60)%60, d;
     if(w==="h"){ var hh=Math.round(a/(Math.PI/6)-m/60), h0=Math.floor((((tk.cur%720)+720)%720)/60); d=((hh-h0)%12+12)%12; if(d>6) d-=12; if(!d) return; d*=60; }
     else { var sn=lv()>=3?1:5, mm=Math.round(a/(Math.PI/30)/sn)*sn%60; d=mm-m; if(d>30) d-=60; if(d<-30) d+=60; if(!d) return; }
     tk.cur=((tk.cur+d)%720+720)%720||720; tk.res=""; K.tone([w==="h"?380:520+m*4],.02); draw(); }
-  function tkScene(){ var tk=Q.tk, G=tkGeo(), bx=G.bx, wide=G.wide, h='', R=G.R, cx=G.cx, cy=G.cy;
-    if(tk.set){ h+='<div class="tkt" style="left:'+f1(wide?cx+R+110:cx)+'px;top:'+f1(wide?cy:bx.y+24)+'px">🎫 '+tm(tk.t)+'</div>'; }
-    h+=monDiv(cx,cy,R,tk.set?tk.cur:tk.t,lv()>=3,tk.res);
-    if(tk.res==="spit") for(var i=0;i<6;i++) h+='<div class="splat" style="left:'+f1(cx-60+i*24)+'px;top:'+f1(cy-R)+'px;animation-delay:'+(i*.07)+'s">'+["🔩","⚙️","🌀"][i%3]+'</div>';
-    if(tk.res==="burp") h+='<div class="fx2" style="left:'+f1(cx+R*.8)+'px;top:'+f1(cy-R*.9)+'px">🔔</div>';
-    if(tk.res==="eat"){ var sx=tk.set&&wide?cx+R+110:cx+R+70, sy=tk.set&&!wide?bx.y+24:cy-R*.6, my=cy+R*.5;
-      h+='<div class="tmouth" style="left:'+f1(cx)+'px;top:'+f1(my)+'px;width:'+f1(R*.7)+'px;height:'+f1(R*.42)+'px"></div>';
-      tk.food.forEach(function(f,k){ h+='<div class="tfood" style="left:'+f1(sx)+'px;top:'+f1(sy)+'px;--dx:'+f1(cx-sx)+'px;--dy:'+f1(my-sy)+'px;animation-delay:'+(k*.25)+'s">'+f+'</div>'; }); }
-    if(tk.set&&!tk.st&&!Q.anim){ var tm1=tkTip(tk.cur,G,0), th1=tkTip(tk.cur,G,1);
+  function tkScene(){ var tk=Q.tk, G=tkGeo(), bx=G.bx, wide=G.wide, h='', R=G.R, cx=G.cx, cy=G.cy, da=tk.d, ok=tk.res==="ok", bad=tk.res==="bad", i;
+    if(tk.set) h+='<div class="tkt" style="left:'+f1(wide?cx+1.65*R+100:cx)+'px;top:'+f1(wide?cy:bx.y+30)+'px">🎫 '+tm(tk.t)+'</div>';
+    var cls=ok?"a-"+da.k:bad?"bad":(tk.set?"":"idle"), kids='';
+    if(ok&&(da.k==="wake"||da.k==="lunch")) cls+=" open"; if((ok&&da.k==="sleep")||(bad&&da.k==="wake")) cls+=" zz";
+    if(ok&&da.k==="school") kids+='<div class="bag" style="left:'+f1(-1.62*R)+'px;top:'+f1(-.2*R)+'px;font-size:'+f1(R*.75)+'px">🎒</div>';
+    h+=monster(cx,cy,R,tk.set?tk.cur:tk.t,lv()>=3,cls,kids);
+    var my=cy-1.18*R;
+    if(ok){ var k=da.k;
+      if(k==="wake"){ h+=em(cx-1.95*R,cy-1.7*R,R*.8,"☀️","rise")+em(cx+1.95*R,cy-1.7*R,R*.6,"⏰","ring"); }
+      if(k==="brush"){ h+=em(cx+.32*R,my+.04*R,R*.45,"🪥","scrub"); for(i=0;i<5;i++) h+=em(cx-.5*R+i*.25*R,my-.05*R,R*.28,"🫧","bub",.3+i*.18); }
+      if(k==="school"){ h+=em(bx.x-40,cy+1.25*R,R*.9,"🚌","bus"); }
+      if(k==="lunch"){ var sx=cx+1.9*R, sy=cy-1.9*R; ["🍕","🍔","🍩"].forEach(function(f,j){ h+='<div class="tfood" style="left:'+f1(sx)+'px;top:'+f1(sy)+'px;--dx:'+f1(cx-sx)+'px;--dy:'+f1(my-sy)+'px;animation-delay:'+(j*.3)+'s;font-size:'+f1(R*.45)+'px">'+f+'</div>'; }); }
+      if(k==="ball"){ h+=em(cx+1.1*R,cy+1.45*R,R*.55,"⚽","kick"); }
+      if(k==="bath"){ h+=em(cx,cy+1.35*R,R*1.9,"🛁","tub"); h+=em(cx+1.05*R,cy+1.05*R,R*.45,"🦆","duck"); for(i=0;i<6;i++) h+=em(cx-1.3*R+i*.52*R,cy+.9*R,R*.35,"🫧","bub",i*.15); }
+      if(k==="sleep"){ h+=em(cx-1.95*R,cy-1.85*R,R*.7,"🌙","rise")+em(cx+1.8*R,cy-2*R,R*.35,"⭐","twk")+em(cx-1.5*R,cy-.6*R,R*.3,"⭐","twk",.4); for(i=0;i<3;i++) h+=em(cx+.7*R,cy-1.7*R,R*(.3+.1*i),"💤","zzz",i*.45); } }
+    if(bad) h+=em(cx+(da.k==="lunch"||da.k==="brush"?.3*R:1.55*R),da.k==="lunch"||da.k==="brush"?my+.04*R:cy-.4*R,R*(da.k==="lunch"||da.k==="brush"?.45:.6),da.bad,"silly");
+    if(tk.set&&!tk.st&&!Q.anim){ var tm1=tkTip(tk.cur,G,0), th1=tkTip(tk.cur,G,1), tm0=tkTip(tk.cur,{R:G.R,cx:G.cx,cy:G.cy,r:.74},0);
+      h+='<svg style="position:absolute;left:0;top:0;z-index:7;pointer-events:none;overflow:visible" width="'+f1(W)+'" height="'+f1(H)+'"><line x1="'+f1(tm0[0])+'" y1="'+f1(tm0[1])+'" x2="'+f1(tm1[0])+'" y2="'+f1(tm1[1])+'" stroke="#1e88e5" stroke-width="3" stroke-linecap="round"/></svg>';
       h+='<div class="hd hh" data-hd="h" style="left:'+f1(th1[0])+'px;top:'+f1(th1[1])+'px"></div><div class="hd hm" data-hd="m" style="left:'+f1(tm1[0])+'px;top:'+f1(tm1[1])+'px"></div>'; }
     if(!Q.anim&&tk.set&&!tk.st){ var d=tk.t-tk.cur; if(d>360) d-=720; if(d<-360) d+=720;
       if(!d) Q.act={t:"go"}; else { var dm=(tk.t%60)-(tk.cur%60); if(dm>30) dm-=60; if(dm<-30) dm+=60; var path=[], c=tk.cur, sn=lv()>=3?1:5, gg=0;

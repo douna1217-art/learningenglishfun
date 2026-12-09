@@ -160,6 +160,15 @@
 .band{position:absolute;z-index:25;left:50%;transform:translate(-50%,-50%);display:flex;gap:6px;background:#fff;border-radius:22px;padding:6px 12px;box-shadow:0 0 0 4px #ffb300,0 8px 18px rgba(0,0,0,.2);font-size:2rem;white-space:nowrap}
 .band span{cursor:pointer;display:inline-block;animation:bandb .5s ease-in-out infinite alternate}.band span.hop{animation:jump .4s ease-out}@keyframes bandb{to{transform:translateY(-6px)}}
 @media (max-width:600px){.bcard{font-size:1rem;padding:7px 4px}.noz{font-size:2.1rem}.band{font-size:1.4rem;gap:3px;padding:4px 8px}.twz{font-size:4.6rem}.fly3{width:70px;height:70px;line-height:70px;font-size:2.5rem}}
+
+.hd.knob{width:30px;height:30px;background:#1e88e5;font-size:0;box-shadow:0 0 0 4px #fff,0 3px 8px rgba(0,0,0,.3)}
+.hd.knob::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff}
+.jball{position:absolute;z-index:22;border-radius:50%;margin:-8px 0 0 -8px;box-shadow:inset -3px -3px 0 rgba(0,0,0,.18);animation:jug 1.2s linear infinite}
+@keyframes jug{0%{transform:translate(calc(var(--jw)*-1),0)}20%{transform:translate(calc(var(--jw)*-.6),calc(var(--jh)*-1))}40%{transform:translate(calc(var(--jw)*.6),calc(var(--jh)*-1))}60%{transform:translate(var(--jw),0)}80%{transform:translate(0,12px)}100%{transform:translate(calc(var(--jw)*-1),0)}}
+.jball.still{animation:land .25s ease-out both}
+.jball.drop{animation:jdrop .6s ease-in both}@keyframes jdrop{0%{transform:translateY(-30px)}60%{transform:translateY(40px)}80%{transform:translateY(30px)}100%{transform:translateY(40px)}}
+.jsum{position:absolute;z-index:22;transform:translate(-50%,-50%);background:#fff;border-radius:10px;padding:2px 10px;font:700 1rem Fredoka,sans-serif;color:#6a1b9a;box-shadow:0 0 0 2px #ce93d8;white-space:nowrap}
+@keyframes land{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
 </style>
 </head><body>
 <script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20270101a"></script><script src="g1kit.js?v=20270101a"></script>
@@ -416,7 +425,7 @@
     if(!k){ if(!bag.length){ bag=K.shuffle(KINDS[1].slice()); if(bag[0]===lastK) bag.push(bag.shift()); } k=bag.shift(); }
     lastK=k; Q.k=k; Q.vc=null; Q.junk=null; Q.sel=null; Q.hdMove=null; Q.drop=null; Q.sp=null; Q.pick=null; Q.typing=null; Q.anim=false; K.hideAll();
     ({pirate:piNext,cookie:ckNext,clown:clNext,slime:slNext,juice:juNext,circus:csNext,monster:moNext})[k](); }
-  function newMix(){ Q.need=4; Q.scene=mixScene; nextQ(); }
+  function newMix(){ dropBand(); Q.need=4; Q.scene=mixScene; nextQ(); }
   function mixScene(){ var h=Q.sub?Q.sub():''; if(Q.junk){ var bx=area(); h+='<div class="junk" style="left:'+f1(bx.x+bx.w/2)+'px;top:'+f1(bx.y+bx.h*.4)+'px">'+Q.junk+'</div>'; } return h+vcLayer(); }
 
   // ---------- 1. pirates in the canteen: times, then plus ----------
@@ -483,13 +492,25 @@
       ["🤡 The clown's show starts at "+tm(S0)+" and lasts "+(d===60?"1 hour":"30 minutes")+". Turn the long hand to the time it ends!","🤡 小丑的表演 "+tm(S0)+" 开始，演 "+(d===60?"1 小时":"30 分钟")+"。转动长针，拨到结束的时间！"]);
     K.btns('<button type="button" class="bb go" data-s="go">🎪 '+T("Show's over!","表演结束！")+'</button>',1);
     Q.sp=function(s){ if(busyQ()||c.st) return; if(s==="go") clGo(); }; draw(); }
-  function clGeo(){ var bx=area(), wide=bx.w>560, R=Math.min(wide?118:104,bx.h*.34,bx.w*.32); return {R:R,cx:bx.x+bx.w*(wide?.42:.5),cy:bx.y+bx.h*(wide?.5:.54),bx:bx,wide:wide}; }
-  function clTip(t,g){ var a=(t%60)*Math.PI/30; return [g.cx+g.R*.74*Math.sin(a),g.cy-g.R*.74*Math.cos(a)]; }
+  function clGeo(){ var bx=area(), wide=bx.w>560, R=Math.min(wide?118:104,bx.h*.34,bx.w*.32); return {R:wide?R:Math.min(R,bx.h*.29),cx:bx.x+bx.w*(wide?.42:.57),cy:bx.y+bx.h*(wide?.5:.6),bx:bx,wide:wide}; }
+  function clTip(t,g,r){ var a=(t%60)*Math.PI/30; r=r||1.16; return [g.cx+g.R*r*Math.sin(a),g.cy-g.R*r*Math.cos(a)]; }
   function clMove(p){ var c=Q.cl2, g=clGeo(); if(c.st) return; var a=Math.atan2(p[0]-g.cx,-(p[1]-g.cy)); if(a<0) a+=2*Math.PI; var m=Math.round(a/(Math.PI/30)/5)*5%60, dm=m-((c.cur%60)+60)%60;
     if(dm>30) dm-=60; if(dm<-30) dm+=60; if(!dm) return; c.cur+=dm; c.res=""; K.tone([500+(c.cur%60)*6],.02); draw(); }
   function clGo(){ var c=Q.cl2;
-    if(c.cur%720===c.E%720){ c.st=1; c.res="ok"; Q.sp=null; Q.hdMove=null; K.hideAll(); draw(); return right(["🎪 "+(c.b?c.b+" × "+c.e+" = "+c.d+" minutes. ":"")+tm(c.S)+" + "+c.d+" min = "+tm(c.E)+". The clown takes a bow!","🎪 "+(c.b?c.b+" × "+c.e+" = "+c.d+" 分钟。":"")+tm(c.S)+" 过 "+c.d+" 分钟是 "+tm(c.E)+"。小丑鞠了一躬！"]); }
+    if(c.cur%720===c.E%720){ c.st=1; Q.sp=null; Q.hdMove=null; K.hideAll(); return clPlay(function(){ c.res="ok"; draw(); right(["🎪 "+(c.b?c.b+" × "+c.e+" = "+c.d+" minutes. ":"")+tm(c.S)+" + "+c.d+" min = "+tm(c.E)+". The clown takes a bow!","🎪 "+(c.b?c.b+" × "+c.e+" = "+c.d+" 分钟。":"")+tm(c.S)+" 过 "+c.d+" 分钟是 "+tm(c.E)+"。小丑鞠了一躬！"]); }); }
     c.res="bonk"; draw(); oops(["The balls bonk the clown on the head! "+(c.b?c.b+" × "+c.e+" = "+c.d+" minutes, so ":"")+"from "+tm(c.S)+", "+c.d+" minutes later is "+tm(c.E)+". You set "+tm(c.cur)+".","球全砸在小丑头上！"+(c.b?c.b+" × "+c.e+" = "+c.d+" 分钟，所以":"")+"从 "+tm(c.S)+" 过 "+c.d+" 分钟是 "+tm(c.E)+"。你拨的是 "+tm(c.cur)+"。"],clNext); }
+  function clPlay(done){ var c=Q.cl2, st=c.b?c.e:(c.d===60?15:10), n=Math.round(c.d/st); Q.anim=true; Q.act=null; c.play=0; c.cur=c.S; draw();
+    function tick(){ if(Q.over) return; if(c.play>=n){ return K.later(function(){ if(Q.over) return; Q.anim=false; done(); },500); }
+      c.play++; c.cur=c.S+c.play*st; K.tone([520+c.play*40,780+c.play*40],.05,"triangle"); draw(); K.later(tick,n>6?380:520); }
+    K.later(tick,450); }
+  var JB=["#e53935","#fdd835","#1e88e5","#43a047","#fb8c00","#8e24aa","#00acc1","#ec407a","#6d4c41"];
+  function clown(c,x,y,wide){ var nb=c.b||3, done=c.b?(c.play||0):0, h='', i, bs=wide?20:16;
+    h+='<div class="smon sm still clown'+(c.res==="ok"?" chomp":"")+'" style="left:'+f1(x)+'px;top:'+f1(y)+'px">'+(c.res==="bonk"?"🤡💫":"🤡")+'</div>';
+    if(c.res!=="bonk") for(i=done;i<nb;i++) h+='<i class="jball" style="left:'+f1(x)+'px;top:'+f1(y-(wide?34:28))+'px;width:'+bs+'px;height:'+bs+'px;background:'+JB[i%9]+';--jw:'+(wide?44:36)+'px;--jh:'+(wide?60:46)+'px;animation-delay:-'+(i*1.2/nb).toFixed(2)+'s"></i>';
+    else for(i=0;i<nb;i++) h+='<i class="jball drop" style="left:'+f1(x-30+i*(60/Math.max(1,nb-1)))+'px;top:'+f1(y-40)+'px;width:'+bs+'px;height:'+bs+'px;background:'+JB[i%9]+';animation-delay:'+(i*.06)+'s"></i>';
+    if(c.b&&done){ var rw=Math.min(bs+4,(wide?200:150)/c.b); for(i=0;i<done;i++) h+='<i class="jball still" style="left:'+f1(x-rw*(c.b-1)/2+i*rw)+'px;top:'+f1(y+(wide?46:38))+'px;width:'+(bs-2)+'px;height:'+(bs-2)+'px;background:'+JB[i%9]+'"></i>';
+      h+='<div class="jsum" style="left:'+f1(Math.max(x,area().x+62))+'px;top:'+f1(y+(wide?72:60))+'px">'+done+' × '+c.e+' = '+(done*c.e)+' '+T("min","分钟")+'</div>'; }
+    return h; }
   function clockSVG(R,t){ var h=Math.floor(((t%720)+720)%720/60), m=((t%60)+60)%60, o='<svg class="clk" width="'+f1(2*R)+'" height="'+f1(2*R)+'" viewBox="'+f1(-R)+' '+f1(-R)+' '+f1(2*R)+' '+f1(2*R)+'">', i, a;
     o+='<circle r="'+f1(R-4)+'" fill="#fff" stroke="#6a1b9a" stroke-width="'+f1(Math.max(4,R*.05))+'"/>';
     for(i=0;i<60;i++){ var big=i%5===0; a=i*Math.PI/30; var r1=R*.9, r2=R*(big?.78:.84); o+='<line x1="'+f1(r1*Math.sin(a))+'" y1="'+f1(-r1*Math.cos(a))+'" x2="'+f1(r2*Math.sin(a))+'" y2="'+f1(-r2*Math.cos(a))+'" stroke="#37474f" stroke-width="'+(big?3:1.5)+'" stroke-linecap="round"/>'; }
@@ -500,9 +521,9 @@
     return o+'<circle r="'+f1(R*.06)+'" fill="#263238"/></svg>'; }
   function clScene(){ var c=Q.cl2, g=clGeo(), h='', tp=clTip(c.cur,g);
     h+='<div class="clkw'+(c.res==="bonk"?" shake":"")+'" style="left:'+f1(g.cx)+'px;top:'+f1(g.cy)+'px">'+clockSVG(g.R,c.cur)+'</div>';
-    h+='<div class="tkt sm" style="left:'+f1(g.wide?g.cx+g.R+120:g.bx.x+g.bx.w/2)+'px;top:'+f1(g.wide?g.cy-30:g.cy-g.R-26)+'px">🚂 '+T("Start","开始")+' '+tm(c.S)+'</div>';
-    h+='<div class="smon sm still'+(c.res==="ok"?" chomp":"")+'" style="left:'+f1(g.wide?g.cx+g.R+120:g.bx.x+(g.bx.w<420?34:60))+'px;top:'+f1(g.wide?g.cy+40:g.bx.y+30)+'px">'+(c.res==="bonk"?"🤡💫":"🤡")+'</div>';
-    if(!c.st) h+='<div class="hd" data-hd="1" style="left:'+f1(tp[0])+'px;top:'+f1(tp[1])+'px">✋</div>';
+    h+='<div class="tkt sm" style="left:'+f1(g.wide?g.cx+g.R+130:g.bx.x+g.bx.w/2)+'px;top:'+f1(g.wide?g.cy-g.R+10:g.cy-g.R-56)+'px">🚂 '+T("Start","开始")+' '+tm(c.S)+'</div>';
+    h+=clown(c,g.wide?g.cx+g.R+130:g.bx.x+(g.bx.w<420?56:74),g.wide?g.cy+55:g.bx.y+92,g.wide);
+    if(!c.st){ var t0=clTip(c.cur,g,.74); h+='<svg class="ov" style="z-index:6" width="'+f1(W)+'" height="'+f1(H)+'"><line x1="'+f1(t0[0])+'" y1="'+f1(t0[1])+'" x2="'+f1(tp[0])+'" y2="'+f1(tp[1])+'" stroke="#1e88e5" stroke-width="3" stroke-linecap="round"/></svg><div class="hd knob" data-hd="1" style="left:'+f1(tp[0])+'px;top:'+f1(tp[1])+'px"></div>'; }
     if(!Q.anim&&!c.st&&!Q.vc){ if(c.cur===c.E) Q.act={t:"go"}; else { var path=[], t=c.cur, sg=c.E>c.cur?5:-5, gg=0; while(t!==c.E&&gg++<80){ t+=sg; path.push(clTip(t,g)); } Q.act={t:"drag",sel:'#scene [data-hd]',path:path,trapGo:1}; } }
     return h; }
 
@@ -637,7 +658,7 @@
     if(k==="two"){ a=rint(3,6); b=rint(4,8); c=rint(2,9); r=a*b+c; return {t:a+" × "+b+" + "+c+" = ",r:r,w:pick([a*(b+c),r+10,r-1])}; }
     var pr=pick([[1,2,1,3,">"],[1,3,1,4,">"],[1,4,1,2,"<"],[2,4,1,2,"="],[3,4,1,4,">"],[1,6,1,3,"<"],[2,3,1,3,">"]]);
     return {t:'<span class="frs">'+FR(pr[0],pr[1])+" ",fr:1,r:pr[4],tail:" "+FR(pr[2],pr[3])+'</span>',w:pr[4]===">"?"<":">",why:pr}; }
-  function newBoss(){ Q.need=4; Q.k="boss"; Q.bs={pl:0}; Q.scene=mixScene; Q.sub=bsScene; bsNext(); }
+  function newBoss(){ dropBand(); Q.need=4; Q.k="boss"; Q.bs={pl:0}; Q.scene=mixScene; Q.sub=bsScene; bsNext(); }
   function bsNext(){ var bs=Q.bs, L=lv(), cs=[], n=0;
     while(cs.length<4&&n++<60){ var c=bsCard(L), key=c.t+c.r+(c.tail||""); if(cs.some(function(x){ return x.key===key; })) continue; c.key=key; cs.push(c); }
     var bad=K.rnd(4); cs.forEach(function(c,i){ c.bad=i===bad; c.show=c.bad?c.w:c.r; }); bs.cs=cs; bs.bad=bad; bs.st=0; bs.res=""; Q.drop=bsDrop; Q.sel=null; Q.anim=false; K.hideAll();
@@ -677,7 +698,8 @@
     if(Q.typing&&!Q.cl){ if(/^[0-9]$/.test(e.key)) return key(e.key); if(e.key==="Backspace"){ e.preventDefault(); return key("x"); } if(e.key==="Enter"){ e.preventDefault(); return key("ok"); } }
     if(!Q.sp) return;
     if(e.key==="Enter"){ e.preventDefault(); Q.sp("go"); } });
-  function band(){ var ks=Object.keys(S.album||{}).filter(function(k){ return BAND[k]; }); if(!ks.length) return; var d=document.createElement("div"); d.className="band"; d.style.top=(H*.42)+"px";
+  function dropBand(){ var ob=document.querySelectorAll("#stage .band"); for(var i=0;i<ob.length;i++) ob[i].remove(); }
+  function band(){ dropBand(); var ks=Object.keys(S.album||{}).filter(function(k){ return BAND[k]; }); if(!ks.length) return; var d=document.createElement("div"); d.className="band"; d.style.top=(H*.42)+"px";
     d.innerHTML=ks.map(function(k,i){ return '<span data-band="'+i+'" style="animation-delay:'+(i*.12)+'s">'+BAND[k]+'</span>'; }).join("")+'<span data-band="9">'+chefMini()+'</span>'; $("stage").appendChild(d);
     ks.forEach(function(k,i){ K.later(function(){ K.tone([[523,659,784],[392,494,587],[440,554,659]][i%3],.07,"triangle"); },300+i*260); });
     if(ks.length>=7) K.later(function(){ fx(W/2,H*.3,"🌈🎆🌈"); },900); K.later(function(){ d.remove(); },6500); }
