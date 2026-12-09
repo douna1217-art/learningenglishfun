@@ -325,7 +325,7 @@
   function padBad(){ var e=$("av"); if(e){ e.classList.remove("no"); void e.offsetWidth; e.classList.add("no"); } Q.val=""; K.later(function(){ var e2=$("av"); if(e2&&Q.val===""){ e2.textContent=""; e2.className="av"; } },500); }
   function padOk(v){ var e=$("av"); if(e){ e.textContent=v; e.className="av ok"; } }
   // the child types; a wrong answer can keep the pad open (retry) or move on
-  function typeAsk(ans,onRight,onWrong){ pad(); Q.act={t:"type",ans:ans}; Q.typing=function(v){ if(v===ans){ Q.typing=null; padOk(v); onRight(); } else onWrong(v); }; }
+  function typeAsk(ans,onRight,onWrong){ Q.pick=null; pad(); Q.act={t:"type",ans:ans}; Q.typing=function(v){ if(v===ans){ Q.typing=null; padOk(v); onRight(); } else onWrong(v); }; }
   // a finished round: a wrong answer earlier means "now one more like it" (no step); else a step
   function done(miss,next,msg,wait){ Q.typing=null; Q.sp=null;
     if(miss){ Q.anim=true; K.hideAll(); tell([msg[0]+" Now try another one like it!",msg[1]+"再来一道同类的！"]); return K.later(function(){ if(Q.over) return; Q.anim=false; next(); },2600); }
@@ -334,7 +334,7 @@
   // ---------- surprises: once in a while, a little show that does not count (skip counting, equal groups, multiples) ----------
   function surprise(next){ var sc=Q.scene, kind=pick(["parrot","wave","shark"]), i; Q.su={kind:kind,next:next,sc:sc,n:0,got:[]};
     Q.scene=surScene; K.hideAll(); Q.typing=null;
-    if(kind==="parrot"){ var by=rint(2,9), bad=rint(2,5), seq=[]; for(i=1;i<=6;i++) seq.push(by*i); seq[bad]+=pick([1,-1,by]); Q.su.by=by; Q.su.seq=seq; Q.su.bad=bad; K.tone([1200,900,1300],.06,"square");
+    if(kind==="parrot"){ var by=rint(2,9), bad=rint(2,5), seq=[]; for(i=1;i<=6;i++) seq.push(by*i); seq[bad]+=pick([1,-1]); Q.su.by=by; Q.su.seq=seq; Q.su.bad=bad; K.tone([1200,900,1300],.06,"square");
       task(["🦜 The parrot counts by "+by+"s: “"+seq.join(", ")+"!” One number is WRONG. Tap it!","🦜 鹦鹉 "+by+" 个 "+by+" 个地报数：“"+seq.join("、")+"！”有一个数报错了，点它！"]); }
     if(kind==="wave"){ var r=rint(2,5), c=rint(2,5); Q.su.r=r; Q.su.c=c; Q.su.cards=K.shuffle([[r+" × "+c,0],[r+" + "+c,9],[(r+1)+" × "+c,8]]); K.tone([200,300,200],.15,"sine");
       task(["🌊 SPLOOSH! A big wave knocks the coins into piles. Which one tells how many coins there are?","🌊 哗啦！一个大浪把金币冲成了几堆。哪个算式能算出一共多少枚？"]); }
