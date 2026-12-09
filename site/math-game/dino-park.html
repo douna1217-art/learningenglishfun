@@ -646,7 +646,7 @@
   function fx(x,y,s,cls){ var e=document.createElement("div"); e.className="fx "+(cls||""); e.innerHTML=s; e.style.left=f1(x)+"px"; e.style.top=f1(y)+"px"; $("stage").appendChild(e); K.later(function(){ e.remove(); },1500); }
   // the helper and its bubble only show while there is something to read; anything but an explanation of a mistake fades after 3 s
   (function(){ var bb2=$("bub"), hp=bb2&&bb2.parentNode, tm2=0; if(!bb2||!window.MutationObserver) return;
-    function sync(){ var on=bb2.textContent.replace(/\s/g,"")!==""; hp.style.display=on?"":"none"; clearTimeout(tm2); if(on&&!told) tm2=setTimeout(function(){ if(!told) bb2.innerHTML=""; },3000); }
+    function sync(){ var on=bb2.textContent.replace(/\s/g,"")!==""; $("bub").style.display=on?"":"none"; clearTimeout(tm2); if(on&&!told) tm2=setTimeout(function(){ if(!told) bb2.innerHTML=""; },3000); }
     new MutationObserver(function(){ setTimeout(sync,0); }).observe(bb2,{childList:true,characterData:true,subtree:true}); sync(); })();
 
   // ---------- the event is won ----------

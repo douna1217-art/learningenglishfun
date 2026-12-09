@@ -118,9 +118,8 @@
 .mon b{position:absolute;right:-14px;top:-8px;font-size:1.6rem}
 .mon.yum{animation:chew .25s linear 6}@keyframes chew{50%{transform:translate(-50%,-50%) scale(1.15,.85)}}
 .mon.lol{animation:jump .5s ease-out 3}
-.gun{position:absolute;z-index:6;width:74px;height:30px;transform:translate(-50%,-50%) rotate(-25deg);border-radius:8px 16px 16px 8px;background:linear-gradient(#78909c,#455a64);box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
-.gun::after{content:"";position:absolute;left:-10px;top:14px;width:30px;height:30px;border-radius:50%;background:#5d4037;box-shadow:inset 0 0 0 6px #3e2723}
-.gun.boom{animation:recoil .3s ease-out}@keyframes recoil{50%{transform:translate(-62%,-40%) rotate(-25deg)}}
+.gun{position:absolute;z-index:6;width:110px;height:82px;transform:translate(-50%,-50%);line-height:0;filter:drop-shadow(0 4px 0 rgba(0,0,0,.15))}.gun svg{width:100%;height:100%;display:block}
+.gun.boom{animation:recoil .3s ease-out}@keyframes recoil{50%{transform:translate(-62%,-44%)}}
 .gun.jam{animation:shiver .1s linear 8}
 .shot{position:absolute;z-index:9;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e0a070,#8d4a1f 70%);transform:translate(-50%,-50%);pointer-events:none;animation:shot .7s ease-in forwards}
 @keyframes shot{to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.6)}}
@@ -181,7 +180,7 @@
 .lineup{position:absolute;z-index:6;transform:translate(-50%,-50%);font-size:2.2rem;white-space:nowrap}.lineup b{display:inline-block;animation:jump .5s ease-out infinite;font-weight:400}
 .poster.rcpt{background:#fffde7;box-shadow:0 0 0 4px #bcaaa4}.poster.rcpt>b{color:#5d4037}
 .stm{font-variant-numeric:tabular-nums}
-@media (max-width:600px){.sv text{font-size:14px}.sv text.sm{font-size:12px}.btns .sp{font-size:1.05rem}.btns .lb{font-size:1rem}.opt{font-size:1.5rem}.stm{font-size:.8rem;padding:0 6px}
+@media (max-width:600px){.gun{width:70px;height:52px}.sv text{font-size:14px}.sv text.sm{font-size:12px}.btns .sp{font-size:1.05rem}.btns .lb{font-size:1rem}.opt{font-size:1.5rem}.stm{font-size:.8rem;padding:0 6px}
  .mb.s{width:11px;height:11px}.mb.m{width:17px;height:17px}.mb.l{width:27px;height:27px}.mtray>b{font-size:.78rem}.plid b{font-size:2.2rem}.plid span{font-size:1.2rem}.pvt{font-size:.82rem;padding:1px 7px}.tix span{font-size:1rem}.mon{font-size:2.6rem}.pig{font-size:2.8rem}.pig b{font-size:.85rem}
  .pins{font-size:2rem}.ball{width:42px;height:42px;font-size:.8rem;line-height:42px}.strike{font-size:1.8rem}.shaft{width:62px}.cab{width:58px;height:54px}.cab b{font-size:.95rem}.cab span{font-size:1.5rem;line-height:32px}
  .goal{font-size:.9rem}.goal b{font-size:1.15rem}.rmon{font-size:1.9rem}.rmon b{font-size:.78rem}.tv{font-size:.88rem}.bseg{font-size:.9rem}.whole{font-size:1rem}.lineup{font-size:1.8rem}.smon{font-size:3.2rem}.meter{font-size:1.3rem}}
@@ -435,12 +434,12 @@
     task(["🍡 Count the trays and write the number: <span class='av' id='av'></span>","🍡 数一数烤盘，写出这个数：<span class='av' id='av'></span>"]);
     draw(); typeAsk(s,function(){ cnFire(s); },function(v){ cnFire(v); }); }
   function cnGeo(){ var bx=area(), wide=bx.w>560, tw=Math.min(wide?200:130,(bx.w-24)/3-6), th=Math.min(wide?190:150,bx.h*.42), ty=bx.y+(wide?84:80), tx0=bx.x+bx.w/2-1.5*tw-8;
-    return {wide:wide,bx:bx,tw:tw,th:th,ty:ty,X:function(k){ return tx0+(2-k)*(tw+8); },mon:[bx.x+bx.w-(wide?60:40),bx.y+(wide?34:30)],gun:[bx.x+(wide?70:46),Math.min(ty+th+(wide?56:46),bx.y+bx.h-58)]}; }
+    return {wide:wide,bx:bx,tw:tw,th:th,ty:ty,X:function(k){ return tx0+(2-k)*(tw+8); },mon:[bx.x+bx.w-(wide?60:40),bx.y+(wide?34:30)],gun:[bx.x+(wide?70:42),wide?Math.min(ty+th+56,bx.y+bx.h-58):ty+th+34]}; }
   function cnScene(){ var cn=Q.cn, g=cnGeo(), h='', k;
     if(cn.res==="fire") h+='<div class="mon come" style="left:'+f1(g.mon[0])+'px;top:'+f1(g.mon[1])+'px">'+cn.mon[0]+'<b class="yb">'+T("Yummy! 😋","好吃！😋")+'</b></div>';
     if(cn.lid) h+='<div class="plid" style="left:'+f1(g.X(2))+'px;top:'+f1(g.ty)+'px;width:'+f1(3*g.tw+16)+'px;height:'+f1(g.th)+'px"><b>🍲</b><span>'+cn.a+' + '+cn.b+' = ?</span></div>';
     else for(k=0;k<3;k++) h+=trayDiv(g.X(k),g.ty,g.tw,g.th,k,cn.c[k],'data-mt="'+k+'"',"",k<2&&k===cnFull());
-    h+='<div class="gun'+(cn.res==="jam"?" jam":cn.res==="fire"?" boom":"")+'" style="left:'+f1(g.gun[0])+'px;top:'+f1(g.gun[1])+'px"></div>';
+    h+='<div class="gun'+(cn.res==="jam"?" jam":cn.res==="fire"?" boom":"")+'" style="left:'+f1(g.gun[0])+'px;top:'+f1(g.gun[1])+'px">'+'<svg viewBox="0 0 120 90"><path d="M26 44 Q16 34 22 22" fill="none" stroke="#6d4c41" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="20" r="6" fill="#ffca28"/><circle cx="22" cy="20" r="3" fill="#ff7043"/><g transform="rotate(-28 44 50)"><circle cx="30" cy="50" r="10" fill="#263238"/><rect x="30" y="37" width="70" height="26" rx="11" fill="#37474f"/><rect x="32" y="40" width="66" height="6" rx="3" fill="#78909c"/><rect x="52" y="36" width="6" height="28" rx="2" fill="#ffb300"/><rect x="74" y="36" width="6" height="28" rx="2" fill="#ffb300"/><rect x="96" y="32" width="12" height="36" rx="5" fill="#263238"/><circle cx="109" cy="50" r="10" fill="#8d6e63" stroke="#5d4037" stroke-width="2"/></g><path d="M18 80 L86 80 L74 56 L34 60 Z" fill="#a1663a" stroke="#6d4022" stroke-width="3" stroke-linejoin="round"/><circle cx="48" cy="72" r="16" fill="#8d5a2b" stroke="#4e2c12" stroke-width="4"/><path d="M48 56 V88 M32 72 H64 M37 61 L59 83 M59 61 L37 83" stroke="#4e2c12" stroke-width="3"/><circle cx="48" cy="72" r="5" fill="#ffb300"/></svg>'+'</div>';
     if(cn.res==="fire") for(k=0;k<5;k++) h+='<div class="shot" style="left:'+f1(g.gun[0])+'px;top:'+f1(g.gun[1]-10)+'px;--dx:'+f1(g.mon[0]-g.gun[0])+'px;--dy:'+f1(g.mon[1]-g.gun[1]+10)+'px;animation-delay:'+(.5+k*.12)+'s"></div>';
     if(cn.res==="jam") for(k=0;k<6;k++) h+='<div class="splat" style="left:'+f1(g.gun[0]+30+k*14)+'px;top:'+f1(g.gun[1]-20)+'px;animation-delay:'+(k*.07)+'s">🍅</div>';
     if(!Q.anim&&cn.st===0&&!cn.res&&!Q.pick&&!cn.lid){ var m=cnFull(); if(m>=0) Q.act={t:"drag",sel:'#scene [data-ten="'+m+'"]',T:[g.X(m+1)+g.tw/2,g.ty+g.th/2],B:[g.X(2)+g.tw/2,g.ty+g.th+70]}; else Q.act={t:"type",ans:cn.a+cn.b}; }
@@ -743,7 +742,7 @@
 
   // the helper and its bubble only show while there is something to read; anything but an explanation of a mistake fades after 3 s
   (function(){ var bb=$("bub"), hp=bb&&bb.parentNode, tm=0; if(!bb||!window.MutationObserver) return;
-    function sync(){ var on=bb.textContent.replace(/\s/g,"")!==""; hp.style.display=on?"":"none"; clearTimeout(tm); if(on&&!told) tm=setTimeout(function(){ if(!told) bb.innerHTML=""; },3000); }
+    function sync(){ var on=bb.textContent.replace(/\s/g,"")!==""; $("bub").style.display=on?"":"none"; clearTimeout(tm); if(on&&!told) tm=setTimeout(function(){ if(!told) bb.innerHTML=""; },3000); }
     new MutationObserver(function(){ setTimeout(sync,0); }).observe(bb,{childList:true,characterData:true,subtree:true}); sync(); })();
 
   // ---------- the event is won ----------
