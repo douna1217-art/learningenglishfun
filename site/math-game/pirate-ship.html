@@ -164,6 +164,9 @@
 .av{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;min-width:1.9em;height:1.55em;padding:0 .2em;margin:2px .15em;border-radius:12px;background:#fff;border:3px solid #f5b301;box-shadow:0 3px 0 rgba(0,0,0,.12);color:#a06a00;font:700 1.3em/1 Fredoka,sans-serif}.av:empty{animation:avb 1.4s ease-in-out infinite}@keyframes avb{50%{border-color:#ffe08a;background:#fffbe8}}
 .av.no{background:#ffd6d0;color:#b0352c;border-color:#e8504a;animation:avsh .4s}@keyframes avsh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}.av.ok{background:#bff0cf;color:#1f7a3f;border-color:#2f9e5b}
 .vx{font-family:Georgia,serif;font-style:italic;font-weight:700;color:#6a1b9a;font-size:1.1em}
+
+.lboat .rw{display:inline-block;font-style:normal;transform:scaleX(-1)}
+.lboat.gone2{cursor:default;animation:bob 1.4s ease-in-out infinite}
 </style>
 </head><body>
 <script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20270101a"></script><script src="g1kit.js?v=20270101a"></script>
@@ -304,7 +307,7 @@
   function chefDiv(x,y,s,cls,a){ a=a||myC(); return '<div class="chd'+(cls?" "+cls:"")+'" style="left:'+f1(x)+'px;top:'+f1(y)+'px;font-size:'+f1(s)+'px;background:'+APC[a.c][0]+';box-shadow:inset 0 -.12em 0 '+APC[a.c][1]+'"><i class="fc">'+FACES[a.e]+'</i><i class="tp">'+(S.crown&&!Q.cl?"👑":HATS[a.t])+'</i></div>'; }
   function propFx(){ var me=document.querySelector("#scene .rn.me"); if(!me) return; var r=me.getBoundingClientRect(), s=$("stage").getBoundingClientRect(), z=s.width/$("stage").offsetWidth||1; fx((r.left-s.left)/z+10,(r.top-s.top)/z-24,pick(["🪙","✨","🌊","⚓"])); }
   function newMaker(after){ Q.cl={c:K.rnd(4),e:K.rnd(4),t:K.rnd(4),after:after}; Q.scene=makerScene; Q.anim=false; K.hideAll();
-    task(["🏴‍☠️ Make your pirate captain! Tap a coat, a face and a pet, then press Set sail!","🏴‍☠️ 捏一个你的海盗船长！点外套、脸和宠物，然后按“起航！”"]);
+    task(["🏴‍☠️ Make your captain, then press Set sail!","🏴‍☠️ 捏一个海盗船长，然后按“起航！”"]);
     K.btns('<button type="button" class="bb go" data-s="go">⛵ '+T("Set sail!","起航！")+'</button>',1);
     Q.sp=function(){ if(busyQ()) return; S.capt={c:Q.cl.c,e:Q.cl.e,t:Q.cl.t}; K.save(); K.tone([392,523,659,784],.07); burst(); var a=Q.cl.after; Q.cl=null; K.hideAll(); a(); }; draw(); }
   function makerScene(){ var c=Q.cl, bx=area(), wide=bx.w>560, h='', cx=bx.x+bx.w/2, bs=Math.min(wide?58:48,bx.h*.16), y0=bx.y+bs*.95+6, rowH=Math.min(wide?70:58,(bx.h-bs*1.9-24)/3);
@@ -337,10 +340,10 @@
     if(kind==="parrot"){ var by=rint(2,9), bad=rint(2,5), seq=[]; for(i=1;i<=6;i++) seq.push(by*i); seq[bad]+=pick([1,-1]); Q.su.by=by; Q.su.seq=seq; Q.su.bad=bad; K.tone([1200,900,1300],.06,"square");
       task(["🦜 The parrot counts by "+by+"s: “"+seq.join(", ")+"!” One number is WRONG. Tap it!","🦜 鹦鹉 "+by+" 个 "+by+" 个地报数：“"+seq.join("、")+"！”有一个数报错了，点它！"]); }
     if(kind==="wave"){ var r=rint(2,5), c=rint(2,5); Q.su.r=r; Q.su.c=c; Q.su.cards=K.shuffle([[r+" × "+c,0],[r+" + "+c,9],[(r+1)+" × "+c,8]]); K.tone([200,300,200],.15,"sine");
-      task(["🌊 SPLOOSH! A big wave knocks the coins into piles. Which one tells how many coins there are?","🌊 哗啦！一个大浪把金币冲成了几堆。哪个算式能算出一共多少枚？"]); }
+      task(["🌊 SPLOOSH! A wave knocks the coins into piles. Which one tells how many coins?","🌊 哗啦！大浪把金币冲成了几堆。哪个算式能算出一共多少枚？"]); }
     if(kind==="shark"){ var f=rint(6,8), fish=[], t=0; do{ fish=[]; for(i=0;i<6;i++) fish.push(rint(2,f*9)); } while((fish.filter(function(v){ return v%f===0; }).length<2||fish.filter(function(v){ return v%f===0; }).length>3)&&t++<400);
       Q.su.f=f; Q.su.fish=fish; Q.su.need=fish.filter(function(v){ return v%f===0; }).length; K.tone([300,250],.1,"sawtooth");
-      task(["🦈 This shark is picky: it only eats multiples of "+f+". Tap every fish it can eat!","🦈 这条鲨鱼很挑食：只吃 "+f+" 的倍数。把它能吃的鱼都点出来！"]); }
+      task(["🦈 This picky shark only eats multiples of "+f+". Tap every fish it can eat!","🦈 挑食的鲨鱼只吃 "+f+" 的倍数。把它能吃的鱼都点出来！"]); }
     draw(); }
   function surNeed(){ return Q.su.kind==="shark"?Q.su.need:1; }
   function surScene(){ var su=Q.su, bx=area(), wide=bx.w>560, h='<div class="dim"></div>', i, cx=bx.x+bx.w/2, nx=null;
@@ -381,12 +384,12 @@
   function coNext(){ var co=Q.co, L=lv(), p, g, t=0;
     do{ if(L<=1){ p=rint(2,4); g=rint(2,5); } else if(L===2){ p=rint(3,5); g=rint(3,7); } else if(L===3){ p=rint(4,7); g=rint(4,9); } else { p=rint(6,9); g=rint(6,9); } } while(!fresh("co"+p+"x"+g)&&t++<60);
     co.p=p; co.g=g; co.N=p*g; co.have=0; co.st=0; co.miss=0; co.fight=0; Q.anim=false; Q.sp=null; K.hideAll();
-    task(["💰 The chest holds "+co.N+" gold coins. Share them equally among "+p+" pirates. How many does each pirate get? <b>"+co.N+" ÷ "+p+" =</b> "+AV,"💰 宝箱里有 "+co.N+" 枚金币，平均分给 "+p+" 个海盗。每个海盗分到几枚？<b>"+co.N+" ÷ "+p+" =</b> "+AV]);
+    task(["💰 The chest holds "+co.N+" gold coins. Share them equally among "+p+" pirates. <b>"+co.N+" ÷ "+p+" =</b> "+AV,"💰 宝箱里有 "+co.N+" 枚金币，平均分给 "+p+" 个海盗，每人几枚？<b>"+co.N+" ÷ "+p+" =</b> "+AV]);
     draw(); typeAsk(g,function(){ coPlay(1); },function(){ coPlay(0); }); }
   function coPlay(right){ var co=Q.co; Q.typing=null; K.hideAll(); co.st=1; co.miss=right?0:1;
     var dl=[" Tap the chest: each tap gives every pirate 1 coin."," 点宝箱：每点一次，每个海盗拿 1 枚。"];
-    if(right) task(["✅ Yes! Now deal them out to check."+dl[0],"✅ 对！现在分一分来验证。"+dl[1]]);
-    else { co.fight=1; fail(["Arr, not right! The pirates start a banana-sword fight over the coins. Let's deal them out and see.","不对哦！海盗们为了金币打起了香蕉剑大战。我们一枚一枚分分看。"]); if(Q.over) return; task(["👀 Deal the coins out."+dl[0],"👀 把金币分一分。"+dl[1]]); }
+    if(right) task(["💰"+dl[0],"💰"+dl[1]]);
+    else { co.fight=1; fail(["Arr, not right! The pirates start a banana-sword fight over the coins. Let's deal them out and see.","不对哦！海盗们为了金币打起了香蕉剑大战。我们一枚一枚分分看。"]); if(Q.over) return; task(["💰"+dl[0],"💰"+dl[1]]); }
     draw(); }
   function coDeal(){ var co=Q.co; if(busyQ()||co.st!==1) return; co.have++; co.fight=0; K.tone([900,1200],.05); var g0=coGeo(); fx(g0.cx,g0.cy-30,"🪙"); draw();
     if(co.have<co.g) return;
@@ -396,7 +399,7 @@
     h+='<div class="chest'+(co.st===1?" open":"")+'" data-ch="1" style="left:'+f1(g.cx)+'px;top:'+f1(g.cy)+'px">'+(co.st===0?"🧰":"💰")+'<b>🪙 '+left+'</b></div>';
     h+=crewRow(g.bx.x+10,g.bx.x+g.bx.w-10,g.py,co.p,g.wide?44:Math.min(36,(g.bx.w-20)/co.p*.8),co.fight?"fight":co.st===2?"dance":"",co.st?function(){ return "🪙×"+co.have; }:null);
     if(co.fight) h+='<div class="fx2" style="left:'+f1(g.cx)+'px;top:'+f1(g.py-50)+'px">🍌⚔️🍌</div>';
-    h+=chefDiv(g.bx.x+(g.wide?60:34),g.cy,g.wide?40:30,co.st===2?"dance":"jig");
+    if(co.st===2) h+=chefDiv(g.bx.x+(g.wide?60:34),g.cy,g.wide?40:30,co.st===2?"dance":"jig");
     if(!Q.anim&&co.st===1) Q.act={t:"tap",sel:'#scene [data-ch="1"]',trap:null};
     return h; }
 
@@ -405,13 +408,13 @@
   function lbNext(){ var lb=Q.lb, L=lv(), k, b, t=0;
     do{ if(L<=1){ k=rint(2,5); b=rint(2,5); } else if(L===2){ k=rint(3,6); b=rint(3,6); } else if(L===3){ k=rint(4,8); b=rint(3,7); } else { k=rint(6,9); b=rint(4,8); } } while(!fresh("lb"+k+"x"+b)&&t++<60);
     lb.k=k; lb.b=b; lb.N=k*b; lb.out=0; lb.st=0; lb.miss=0; lb.v=0; Q.anim=false; Q.sp=null; K.hideAll();
-    task(["🚣 The ship is leaking! "+lb.N+" pirates must get into lifeboats, "+k+" in each boat. How many boats do we need? <b>"+lb.N+" ÷ "+k+" =</b> "+AV,"🚣 船漏水啦！"+lb.N+" 个海盗要坐救生艇，每艘坐 "+k+" 人。需要几艘？<b>"+lb.N+" ÷ "+k+" =</b> "+AV]);
+    task(["🚣 The ship is leaking! "+lb.N+" pirates, "+k+" in each lifeboat. How many boats? <b>"+lb.N+" ÷ "+k+" =</b> "+AV,"🚣 船漏水啦！"+lb.N+" 个海盗，每艘救生艇坐 "+k+" 人，要几艘？<b>"+lb.N+" ÷ "+k+" =</b> "+AV]);
     draw(); typeAsk(b,function(){ lbPlay(1); },function(v){ lb.v=v; lbPlay(0); }); }
   function lbPlay(right){ var lb=Q.lb; Q.typing=null; K.hideAll(); lb.st=1; lb.miss=right?0:1;
-    var dl=[" Tap the lifeboat to fill it with "+lb.k+" pirates and launch it."," 点救生艇：坐满 "+lb.k+" 人就出发。"];
-    if(right) task(["✅ Yes! Let's launch them and check."+dl[0],"✅ 对！放艇验证一下。"+dl[1]]);
+    var dl=[" Tap the lifeboat to launch it."," 点救生艇，放艇！"];
+    if(right) task(["🚣"+dl[0],"🚣"+dl[1]]);
     else { var v=lb.v, msg=v<lb.b?["With only "+v+" boats, "+(lb.N-v*lb.k)+" pirates would have to float away hugging barrels!","只有 "+v+" 艘的话，还有 "+(lb.N-v*lb.k)+" 个海盗只能抱着木桶漂走！"]:["With "+v+" boats, some would sail away empty and the seagulls would take them!","放 "+v+" 艘的话，有的艇会空着，被海鸥霸占！"];
-      fail([msg[0]+" Let's launch them and see.",msg[1]+"我们真的放艇看看。"]); if(Q.over) return; task(["👀 Launch the boats."+dl[0],"👀 放艇。"+dl[1]]); }
+      fail(msg); if(Q.over) return; task(["🚣"+dl[0],"🚣"+dl[1]]); }
     draw(); }
   function lbGo(){ var lb=Q.lb; if(busyQ()||lb.st!==1) return; lb.out++; K.tone([400,600],.06); draw();
     if(lb.out<lb.b) return;
@@ -424,9 +427,10 @@
       for(i=0;i<left;i++) h+='<div class="pq" style="left:'+f1(bx.x+(wide?32:16)+(i%per)*(wide?26:22))+'px;top:'+f1(dy-6+Math.floor(i/per)*(fs+6))+'px;font-size:'+fs+'px">'+CREW[i%CREW.length]+'</div>'; }
     else h+='<div class="leak" style="left:'+f1(bx.x+bx.w*.25)+'px;top:'+f1(sea-6)+'px">💦</div>';
     var bxp=bx.x+bx.w*(wide?.62:.78), bw=wide?Math.min(54,bx.w*.3/Math.max(4,lb.b)):0;
-    if(lb.st>=1&&lb.out<lb.b) h+='<div class="lboat" data-lb="1" style="left:'+f1(bxp)+'px;top:'+f1(sea+8)+'px">🚣<b>'+lb.k+'</b></div>';
-    var gone=''; for(i=0;i<lb.out;i++) gone+='🚣'; if(lb.out) h+='<div class="gone" style="left:'+f1(bx.x+bx.w-8)+'px;top:'+f1(sea+(wide?60:56))+'px">'+gone+'<b>×'+lb.out+'</b></div>';
-    h+=chefDiv(bx.x+bx.w*(wide?.42:.5),dy-44,wide?36:28,lb.st===2?"dance":"jig");
+    if(lb.st>=1&&lb.out<lb.b) h+='<div class="lboat" data-lb="1" style="left:'+f1(bxp)+'px;top:'+f1(sea+8)+'px"><i class="rw">🚣</i><b>'+lb.k+'</b></div>';
+    var gs=wide?56:44, gx0=bx.x+(wide?40:28), gy=bx.y+bx.h-(wide?44:36), per2=Math.max(1,Math.floor((bx.w-(wide?60:40))/gs));
+    for(i=0;i<lb.out;i++) h+='<div class="lboat gone2" style="left:'+f1(gx0+(i%per2)*gs)+'px;top:'+f1(gy-Math.floor(i/per2)*(wide?62:52))+'px"><i class="rw">🚣</i><b>'+lb.k+'</b></div>';
+    if(lb.st===2) h+=chefDiv(bx.x+bx.w*(wide?.42:.5),dy-44,wide?36:28,lb.st===2?"dance":"jig");
     if(!Q.anim&&lb.st===1) Q.act={t:"tap",sel:'#scene [data-lb="1"]',trap:null};
     return h; }
 
@@ -446,7 +450,7 @@
   function lkScene(){ var lk=Q.lk, bx=area(), wide=bx.w>560, h='', cx=bx.x+bx.w/2, cy=bx.y+bx.h*.45;
     h+='<div class="bigchest'+(lk.res?" "+lk.res:"")+'" style="left:'+f1(cx)+'px;top:'+f1(cy)+'px">'+(lk.res==="open"?"💎":"🧰")+'</div>';
     h+='<div class="lock" style="left:'+f1(cx)+'px;top:'+f1(cy+(wide?78:64))+'px">🔒 '+(lk.st?lk.full:lk.eq)+'</div>';
-    h+=chefDiv(cx-(wide?170:120),cy+10,wide?40:32,lk.res==="punch"?"sad":lk.res==="open"?"dance":"jig");
+    if(lk.res) h+=chefDiv(cx-(wide?170:120),cy+10,wide?40:32,lk.res==="punch"?"sad":lk.res==="open"?"dance":"jig");
     if(lk.res==="punch") h+='<div class="fx2" style="left:'+f1(cx-(wide?120:80))+'px;top:'+f1(cy)+'px">🥊</div>';
     return h; }
 
@@ -455,19 +459,19 @@
   function mpNext(){ var mp=Q.mp, L=lv(), a, b, t=0;
     do{ if(L<=1){ a=rint(2,4); b=rint(6,8); } else if(L===2){ a=rint(3,6); b=rint(6,9); } else { a=rint(6,9); b=rint(6,9); } } while(!fresh("mp"+a+"x"+b)&&t++<60);
     mp.a=a; mp.b=b; mp.c=0; mp.st=0; mp.grid=L<=2; mp.miss=0; Q.anim=false; Q.sp=null; K.hideAll();
-    task(["🗺️ The treasure zone is "+a+" rows by "+b+" columns. "+a+" × "+b+" is tricky, so tear the map into two easier pieces: tap a line to tear along it!","🗺️ 藏宝区有 "+a+" 行 "+b+" 列。"+a+" × "+b+" 不好算，把地图撕成两块好算的：点一条线，沿着它撕开！"]);
+    task(["🗺️ "+a+" × "+b+" is tricky. Tap a line to tear the map into two easier pieces!","🗺️ "+a+" × "+b+" 不好算。点一条线，把地图撕成两块好算的！"]);
     draw(); }
   function mpGeo(){ var bx=area(), wide=bx.w>560, mw=Math.min(wide?520:bx.w-40,bx.w-40), mh=Math.min(wide?300:240,bx.h*.5), cs=Math.min(mw/Q.mp.b,mh/Q.mp.a,wide?48:34);
     var W2=cs*Q.mp.b, H2=cs*Q.mp.a, x0=bx.x+(bx.w-W2)/2, y0=bx.y+(wide?70:64); return {bx:bx,wide:wide,cs:cs,W2:W2,H2:H2,x0:x0,y0:y0,gap:Q.mp.c?18:0}; }
   function mpCut(c){ var mp=Q.mp; if(busyQ()||mp.st!==0) return; mp.c=c; mp.st=1; K.tone([300,500,250],.06,"sawtooth"); var a=mp.a;
-    task(["✂️ RRRIP! Left piece: "+a+" rows of "+c+". <b>"+a+" × "+c+" =</b> "+AV,"✂️ 嘶啦！左边一块："+a+" 行，每行 "+c+" 格。<b>"+a+" × "+c+" =</b> "+AV]); draw();
+    task(["✂️ Left piece: <b>"+a+" × "+c+" =</b> "+AV,"✂️ 左边一块：<b>"+a+" × "+c+" =</b> "+AV]); draw();
     typeAsk(a*c,function(){ mp.st=2; draw(); mpRight(); },function(){ mpBad(a,c); }); }
   function mpBad(a,c){ var mp=Q.mp; mp.miss=1; padBad(); fail(["The parrot grabs the map and flies a loop! "+a+" × "+c+" means "+a+" rows with "+c+" in each row. Count by "+c+"s.","鹦鹉叼着地图绕了一圈！"+a+" × "+c+" 就是 "+a+" 行，每行 "+c+" 格。"+c+" 个 "+c+" 个地数。"]); }
   function mpRight(){ var mp=Q.mp, a=mp.a, d=mp.b-mp.c;
-    task(["👍 Right piece: "+a+" rows of "+d+". <b>"+a+" × "+d+" =</b> "+AV,"👍 右边一块："+a+" 行，每行 "+d+" 格。<b>"+a+" × "+d+" =</b> "+AV]);
+    task(["✂️ Right piece: <b>"+a+" × "+d+" =</b> "+AV,"✂️ 右边一块：<b>"+a+" × "+d+" =</b> "+AV]);
     typeAsk(a*d,function(){ mp.st=3; draw(); mpTotal(); },function(){ mpBad(a,d); }); }
   function mpTotal(){ var mp=Q.mp, a=mp.a, b=mp.b, c=mp.c, d=b-c;
-    task(["🧩 Put the pieces back together: <b>"+a+" × "+b+" = "+(a*c)+" + "+(a*d)+" =</b> "+AV,"🧩 把两块拼回去：<b>"+a+" × "+b+" = "+(a*c)+" + "+(a*d)+" =</b> "+AV]);
+    task(["🧩 Put them together: <b>"+a+" × "+b+" = "+(a*c)+" + "+(a*d)+" =</b> "+AV,"🧩 拼回去：<b>"+a+" × "+b+" = "+(a*c)+" + "+(a*d)+" =</b> "+AV]);
     typeAsk(a*b,function(){ mp.st=4; K.tone([523,659,784,1047],.07); draw(); done(0,mpNext,["🏴‍☠️ X marks the spot! "+a+" × "+b+" = "+a+" × "+c+" + "+a+" × "+d+" = "+(a*b)+".","🏴‍☠️ 找到宝藏的位置啦！"+a+" × "+b+" = "+a+" × "+c+" + "+a+" × "+d+" = "+(a*b)+"。"]); },
       function(){ padBad(); fail(["Add the two pieces: "+(a*c)+" + "+(a*d)+".","把两块加起来："+(a*c)+" + "+(a*d)+"。"]); }); }
   function mpScene(){ var mp=Q.mp, g=mpGeo(), h='', i, j, c=mp.c;
@@ -478,7 +482,7 @@
     h+='<div class="mlab" style="left:'+f1(g.x0-(c?9:0)-16)+'px;top:'+f1(g.y0+g.H2/2)+'px">'+mp.a+'</div>';
     if(mp.st===4) h+='<div class="xmark" style="left:'+f1(g.x0+g.W2*.7)+'px;top:'+f1(g.y0+g.H2*.5)+'px">❌</div>';
     if(!c) for(j=1;j<mp.b;j++) h+='<div class="cut" data-cut="'+j+'" style="left:'+f1(g.x0+j*g.cs)+'px;top:'+f1(g.y0-6)+'px;height:'+f1(g.H2+12)+'px"><i>✂️</i></div>';
-    h+=chefDiv(g.bx.x+(g.wide?50:28),g.y0+g.H2+(g.wide?60:46),g.wide?38:28,mp.st===4?"dance":"jig");
+    if(mp.st===4) h+=chefDiv(g.bx.x+(g.wide?50:28),g.y0+g.H2+(g.wide?60:46),g.wide?38:28,mp.st===4?"dance":"jig");
     if(!Q.anim&&mp.st===0) Q.act={t:"tap",sel:'#scene [data-cut="'+(mp.b>5?5:2)+'"]',trap:null};
     return h; }
 
@@ -487,12 +491,12 @@
   function cvNext(){ var cv=Q.cv, L=lv(), k, m, t=0;
     do{ if(L<=1){ k=rint(2,4); m=rint(2,5); } else if(L===2){ k=rint(2,6); m=rint(2,9); } else { k=rint(3,9); m=rint(3,9); } } while(!fresh("cv"+k+"x"+m)&&t++<60);
     cv.k=k; cv.m=m; cv.N=k*m*10; cv.fired=0; cv.st=0; cv.miss=0; cv.res=""; Q.anim=false; Q.sp=null; K.hideAll();
-    task(["💣 "+k+" cannons, each loaded with "+(m*10)+" cannonballs. How many cannonballs in all? <b>"+k+" × "+(m*10)+" =</b> "+AV,"💣 "+k+" 门大炮，每门装了 "+(m*10)+" 发炮弹。一共多少发？<b>"+k+" × "+(m*10)+" =</b> "+AV]);
+    task(["💣 "+k+" cannons, "+(m*10)+" cannonballs each. How many in all? <b>"+k+" × "+(m*10)+" =</b> "+AV,"💣 "+k+" 门大炮，每门 "+(m*10)+" 发炮弹，一共几发？<b>"+k+" × "+(m*10)+" =</b> "+AV]);
     draw(); typeAsk(cv.N,function(){ cvPlay(1); },function(){ cvPlay(0); }); }
   function cvPlay(right){ var cv=Q.cv; Q.typing=null; K.hideAll(); cv.st=1; cv.miss=right?0:1;
-    var dl=[" Tap each cannon to fire it and count the cannonballs by "+(cv.m*10)+"s."," 一门一门点大炮开火，"+(cv.m*10)+" 个 "+(cv.m*10)+" 个地数炮弹。"];
-    if(right) task(["✅ Yes! "+(cv.m*10)+" is "+cv.m+" tens, so "+cv.k+" × "+cv.m+" tens = "+(cv.k*cv.m)+" tens."+dl[0],"✅ 对！"+(cv.m*10)+" 是 "+cv.m+" 个十，"+cv.k+" × "+cv.m+" 个十 = "+(cv.k*cv.m)+" 个十。"+dl[1]]);
-    else { cv.res="smoke"; fail(["💨 PFFT! The cannons puff black smoke and your captain turns into a sooty face. "+(cv.m*10)+" is "+cv.m+" tens: "+cv.k+" × "+cv.m+" tens = "+(cv.k*cv.m)+" tens.","💨 噗！大炮喷出一团黑烟，船长变成了“黑脸船长”。"+(cv.m*10)+" 是 "+cv.m+" 个十："+cv.k+" × "+cv.m+" 个十 = "+(cv.k*cv.m)+" 个十。"]); if(Q.over) return; task(["👀 Let's fire and count."+dl[0],"👀 开炮数一数。"+dl[1]]); }
+    var dl=[" Tap each cannon to fire it."," 一门一门点大炮开火！"];
+    if(right) task(["💣"+dl[0],"💣"+dl[1]]);
+    else { cv.res="smoke"; fail(["💨 PFFT! The cannons puff black smoke and your captain turns into a sooty face. "+(cv.m*10)+" is "+cv.m+" tens: "+cv.k+" × "+cv.m+" tens = "+(cv.k*cv.m)+" tens.","💨 噗！大炮喷出一团黑烟，船长变成了“黑脸船长”。"+(cv.m*10)+" 是 "+cv.m+" 个十："+cv.k+" × "+cv.m+" 个十 = "+(cv.k*cv.m)+" 个十。"]); if(Q.over) return; task(["💣"+dl[0],"💣"+dl[1]]); }
     draw(); }
   function cvFire(i){ var cv=Q.cv; if(busyQ()||cv.st!==1) return; if(i!==cv.fired){ K.tone([300],.06); return tell(["Fire them in order, left to right!","从左往右一门一门开火！"]); }
     cv.fired++; cv.res=""; K.tone([90,60,700],.08,"sawtooth"); var st=$("stage"); st.classList.remove("quake"); void st.offsetWidth; st.classList.add("quake"); draw();
@@ -502,7 +506,7 @@
     for(i=0;i<cv.k;i++){ var x=x0+cw*(i+.5), f=i<cv.fired;
       h+='<div class="cnn'+(f?" boom":"")+'" data-cv="'+i+'" style="left:'+f1(x)+'px;top:'+f1(y)+'px;font-size:'+f1(Math.min(wide?54:40,cw*.62))+'px">💣<b>'+(cv.m*10)+'</b></div>';
       if(f) h+='<div class="tally" style="left:'+f1(x)+'px;top:'+f1(y-(wide?78:62))+'px">'+((i+1)*cv.m*10)+'</div>'; }
-    h+=chefDiv(bx.x+(wide?60:30),bx.y+(wide?50:44),wide?40:30,cv.res==="smoke"?"soot":cv.st===2?"dance":"jig");
+    if(cv.res==="smoke"||cv.st===2) h+=chefDiv(bx.x+(wide?60:30),bx.y+(wide?50:44),wide?40:30,cv.res==="smoke"?"soot":cv.st===2?"dance":"jig");
     h+='<div class="tgt" style="left:'+f1(bx.x+bx.w-(wide?70:40))+'px;top:'+f1(bx.y+(wide?50:44))+'px">'+(cv.st===2?"💥":"🏴")+'</div>';
     if(!Q.anim&&cv.st===1) Q.act={t:"tap",sel:'#scene [data-cv="'+cv.fired+'"]',trap:cv.fired+1<cv.k?'#scene [data-cv="'+(cv.fired+1)+'"]':null};
     return h; }
@@ -519,7 +523,7 @@
     ask(strs3(right,[c+" × "+e+nop+"b"+R,c+" + "+e+op+"b"+R]),function(s){ return s.replace(/\bb\b/,B); },function(){ mk.st=1; K.tone([523,659],.06); mkSolve(); },
       function(){ mk.res="grin"; draw(); fail(add?["The dolphin brought MORE, so we add b to "+c+" × "+e+".","海豚是多送来的，所以是在 "+c+" × "+e+" 上加 b。"]:["The monkey took some AWAY, so we subtract b from "+c+" × "+e+".","猴子是拿走了一些，所以是从 "+c+" × "+e+" 里减去 b。"]); K.later(function(){ mk.res=""; if(!Q.over) draw(); },1500); }); draw(); }
   function mkSolve(){ var mk=Q.mk, B='<i class="vx">b</i>', op=mk.add?" + ":" − ";
-    task(["✅ "+mk.c+" × "+mk.e+op+B+" = "+mk.r+". Now find "+B+": <b>"+B+" =</b> "+AV,"✅ "+mk.c+" × "+mk.e+op+B+" = "+mk.r+"。求 "+B+"：<b>"+B+" =</b> "+AV]); K.hideAll(); draw();
+    task(["🔍 "+mk.c+" × "+mk.e+op+B+" = "+mk.r+" <b>"+B+" =</b> "+AV,"🔍 "+mk.c+" × "+mk.e+op+B+" = "+mk.r+" <b>"+B+" =</b> "+AV]); K.hideAll(); draw();
     typeAsk(mk.b,function(){ mk.st=2; mk.res="spit"; K.tone([523,659,784],.07); draw(); done(0,mkNext,mk.add?["🐬 The dolphin flips for joy! "+mk.c+" × "+mk.e+" = "+mk.T+", and "+mk.r+" − "+mk.T+" = "+mk.b+", so b = "+mk.b+".","🐬 海豚高兴得翻了个跟头！"+mk.c+" × "+mk.e+" = "+mk.T+"，"+mk.r+" − "+mk.T+" = "+mk.b+"，所以 b = "+mk.b+"。"]:["🐒 Caught! The monkey spits the "+mk.b+" bananas back out. "+mk.c+" × "+mk.e+" = "+mk.T+", and "+mk.T+" − "+mk.r+" = "+mk.b+", so b = "+mk.b+".","🐒 抓到了！猴子把 "+mk.b+" 根香蕉一根根吐了出来。"+mk.c+" × "+mk.e+" = "+mk.T+"，"+mk.T+" − "+mk.r+" = "+mk.b+"，所以 b = "+mk.b+"。"]); },
       function(){ padBad(); mk.res="grin"; draw(); fail(["The monkey sticks its tongue out! Step 1: "+mk.c+" × "+mk.e+" = ? Step 2: compare that with "+mk.r+".","猴子冲你做鬼脸！第一步：先算 "+mk.c+" × "+mk.e+"；第二步：再和 "+mk.r+" 比一比。"]); K.later(function(){ mk.res=""; if(!Q.over) draw(); },1500); }); }
   function mkScene(){ var mk=Q.mk, bx=area(), wide=bx.w>560, h='', i, cw=Math.min(wide?84:56,(bx.w*.62)/mk.c), y=bx.y+bx.h*(wide?.42:.4);
@@ -528,7 +532,7 @@
     h+='<div class="monk'+(mk.res?" "+mk.res:"")+'" style="left:'+f1(mx)+'px;top:'+f1(y)+'px">'+(mk.add?"🐬":"🐒")+'<b>'+(mk.st===2?mk.b:"b")+' 🍌</b></div>';
     h+='<div class="sign" style="left:'+f1(bx.x+bx.w/2)+'px;top:'+f1(y+(wide?84:70))+'px">'+(mk.add?T("Now ","现在 "):T("Left ","还剩 "))+mk.r+' 🍌</div>';
     if(mk.res==="spit") h+='<div class="fx2" style="left:'+f1(mx-40)+'px;top:'+f1(y-30)+'px">🍌🍌🍌</div>';
-    h+=chefDiv(bx.x+bx.w/2,bx.y+(wide?40:36),wide?36:28,mk.st===2?"dance":"jig");
+    if(mk.st===2) h+=chefDiv(bx.x+bx.w/2,bx.y+(wide?40:36),wide?36:28,mk.st===2?"dance":"jig");
     return h; }
 
   // ---------- 7. walk the plank: quick facts; right moves you back to the deck ----------
@@ -538,7 +542,7 @@
     if(K.rnd(2)){ var s=a; a=b; b=s; }
     return div?{q:(a*b)+" ÷ "+a,v:b,w:(a*b)+" ÷ "+a+" = "+b+", because "+a+" × "+b+" = "+(a*b)+".",wz:(a*b)+" ÷ "+a+" = "+b+"，因为 "+a+" × "+b+" = "+(a*b)+"。"}:{q:a+" × "+b,v:a*b,w:a+" × "+b+" = "+(a*b)+".",wz:a+" × "+b+" = "+(a*b)+"。"}; }
   function pkNext(){ var pk=Q.pk, t=0, f; do{ f=pkFact(lv()); } while(!fresh("pk"+f.q)&&t++<60); pk.f=f; pk.res=""; Q.anim=false; Q.sp=null; K.hideAll();
-    task(["🦈 The shark is waiting below! Answer fast to step back to the deck: <b>"+f.q+" =</b> "+AV,"🦈 鲨鱼在下面等着！快答，退回甲板：<b>"+f.q+" =</b> "+AV]); draw();
+    task(["🦈 The shark is waiting below! Answer fast: <b>"+f.q+" =</b> "+AV,"🦈 鲨鱼在下面等着！快答：<b>"+f.q+" =</b> "+AV]); draw();
     typeAsk(f.v,function(){ pk.res="back"; K.tone([523,659],.06); draw(); burst(); step(pkNext,["⬅️ One step back! "+f.w,"⬅️ 退回一步！"+f.wz],1500); },
       function(){ pk.res="snap"; K.tone([150,100],.12,"sawtooth"); Q.typing=null; draw(); fail(["CHOMP! The shark snaps your captain's boot off. "+f.w,"咔嚓！鲨鱼叼走了船长的一只靴子。"+f.wz]); if(!Q.over){ Q.anim=true; K.later(function(){ if(Q.over) return; Q.anim=false; pkNext(); },2200); } }); }
   function pkScene(){ var pk=Q.pk, bx=area(), wide=bx.w>560, h='', dy=bx.y+bx.h*.42, dx=bx.x+(wide?bx.w*.28:bx.w*.36), len=bx.w*(wide?.42:.5), pos=Math.max(0,Math.min(1,.55-.12*Q.got+.18*Q.wrong));
@@ -599,6 +603,10 @@
     K.tone([392,523,659,784],.08); K.later(function(){ e.remove(); },1450); K.later(function(){ K.float(T("🐬 Dolphin ride! +1 step","🐬 海豚冲浪！多走一步")); },300); }
   function strs3(right,traps){ var o=[right]; traps.forEach(function(x){ if(o.length<3&&o.indexOf(x)<0) o.push(x); }); var k=1; while(o.length<3){ var c=right+" "+k; if(o.indexOf(c)<0) o.push(c); k++; } return o; }
   function fx(x,y,s,cls){ var e=document.createElement("div"); e.className="fx "+(cls||""); e.innerHTML=s; e.style.left=f1(x)+"px"; e.style.top=f1(y)+"px"; $("stage").appendChild(e); K.later(function(){ e.remove(); },1500); }
+  // the helper and its bubble only show while there is something to read; anything but an explanation of a mistake fades after 3 s
+  (function(){ var bb=$("bub"), hp=bb&&bb.parentNode, tm=0; if(!bb||!window.MutationObserver) return;
+    function sync(){ var on=bb.textContent.replace(/\s/g,"")!==""; hp.style.display=on?"":"none"; clearTimeout(tm); if(on&&!told) tm=setTimeout(function(){ if(!told) bb.innerHTML=""; },3000); }
+    new MutationObserver(function(){ setTimeout(sync,0); }).observe(bb,{childList:true,characterData:true,subtree:true}); sync(); })();
 
   // ---------- the event is won ----------
   function win(){

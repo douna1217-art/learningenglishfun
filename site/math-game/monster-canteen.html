@@ -189,6 +189,11 @@
 .btns .pd{font-family:Fredoka,sans-serif;font-size:1.4rem;padding:7px 0}
 .av{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;min-width:1.9em;height:1.55em;padding:0 .2em;margin:2px .15em;border-radius:12px;background:#fff;border:3px solid #f5b301;box-shadow:0 3px 0 rgba(0,0,0,.12);color:#a06a00;font:700 1.3em/1 Fredoka,sans-serif}.av:empty{animation:avb 1.4s ease-in-out infinite}@keyframes avb{50%{border-color:#ffe08a;background:#fffbe8}}
 .av.no{background:#ffd6d0;color:#b0352c;border-color:#e8504a;animation:avsh .4s}@keyframes avsh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}.av.ok{background:#bff0cf;color:#1f7a3f;border-color:#2f9e5b}
+
+.mon.come{animation:mcome .5s ease-out both,chew .25s linear .55s 6}@keyframes mcome{0%{transform:translate(60%,-50%);opacity:0}100%{transform:translate(-50%,-50%);opacity:1}}
+.mon .yb{position:absolute;right:auto;left:50%;top:auto;bottom:100%;transform:translateX(-50%);font:700 1rem Fredoka,sans-serif;background:#fff;border-radius:10px;padding:2px 8px;box-shadow:0 0 0 2px #ffcc80;color:#4e342e;white-space:nowrap;animation:pop .3s ease-out .9s both}
+.pig.eat{animation:chew .25s linear 6,pleave .8s ease-in 1.8s forwards}@keyframes pleave{to{transform:translate(160%,-50%);opacity:0}}
+@keyframes pop{0%{transform:translateX(-50%) scale(0)}100%{transform:translateX(-50%) scale(1)}}
 </style>
 </head><body>
 <script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20270101a"></script><script src="g1kit.js?v=20270101a"></script>
@@ -352,10 +357,10 @@
   function surprise(next){ var sc=Q.scene, kind=pick(["burp","pie","leg"]), bx=area(); Q.su={kind:kind,next:next,sc:sc,n:0,gone:[],pos:[]};
     var cell=shuf([[.22,.32],[.5,.24],[.78,.34]]), i; for(i=0;i<3;i++) Q.su.pos.push([bx.x+bx.w*(cell[i][0]+(K.rnd(7)-3)/100),bx.y+bx.h*(cell[i][1]+(K.rnd(7)-3)/100)]);
     Q.scene=surScene; K.hideAll();
-    if(kind==="burp"){ Q.su.s=rint(12,68)*10; K.tone([120,90],.2,"sawtooth"); task(["💨 Each burp adds 10. Tap the monster 4 times!","💨 每打一个嗝加 10。点怪兽 4 下！"]); }
-    if(kind==="pie"){ Q.su.s=rint(1,5)*100+rint(1,9)*10+rint(1,9); K.tone([900,600],.08,"square"); task(["🥧 Each pie is +100. Catch all 3!","🥧 每个派加 100。3 个全接住！"]); }
+    if(kind==="burp"){ Q.su.s=rint(12,68)*10; K.tone([120,90],.2,"sawtooth"); task(["💨 The big red monster has the burp-hiccups! Each burp adds 10. Tap it 4 times!","💨 大红怪打起了连环嗝！每打一个嗝加 10。点它 4 下！"]); }
+    if(kind==="pie"){ Q.su.s=rint(1,5)*100+rint(1,9)*10+rint(1,9); K.tone([900,600],.08,"square"); task(["🥧 Cream-pie fight! Each pie is +100. Catch all 3!","🥧 奶油派大战！每个派加 100。3 个全接住！"]); }
     if(kind==="leg"){ var a=rint(2,8)*100+rint(10,99), b, t=0; do{ b=Math.floor(a/100)*100+rint(10,99); } while(b===a&&t++<20); Q.su.big=Math.max(a,b); Q.su.sm=Math.min(a,b); Q.su.left=K.rnd(2);
-      K.tone([500,700],.08); task(["🍗 Which number is bigger? Tap that monster!","🍗 哪个数大？点那只怪兽！"]); }
+      K.tone([500,700],.08); task(["🍗 Two monsters fight over the last drumstick! The bigger number gets it. Tap that monster!","🍗 两只怪兽抢最后一个鸡腿！数大的那只能吃到，点它！"]); }
     draw(); }
   function surNeed(){ return Q.su.kind==="burp"?4:Q.su.kind==="pie"?3:1; }
   function surScene(){ var su=Q.su, bx=area(), h='<div class="dim"></div>', i, cx=bx.x+bx.w/2, cy=bx.y+bx.h*.5;
@@ -409,7 +414,7 @@
     var s=a+b, da3=digs(a), db3=digs(b), nc=0, cat="", i;
     for(i=0;i<3;i++) nc+=((da3[i]+db3[i])%10)*P10(i);
     for(i=2;i>=0;i--) if(cat||da3[i]+db3[i]||!i) cat+=String(da3[i]+db3[i]);
-    task(["🍡 How many meatballs? <b>"+a+" + "+b+" =</b> <span class='av' id='av'></span>","🍡 一共多少颗肉丸？<b>"+a+" + "+b+" =</b> <span class='av' id='av'></span>"]);
+    task(["🍡 "+cn.mon[0]+" ordered "+a+" and "+b+" meatballs! How many in all? <b>"+a+" + "+b+" =</b> <span class='av' id='av'></span>","🍡 "+cn.mon[0]+cn.mon[2]+"点了 "+a+" 颗和 "+b+" 颗肉丸！一共多少颗？<b>"+a+" + "+b+" =</b> <span class='av' id='av'></span>"]);
     draw(); typeAsk(s,function(){ K.tone([523,659,784],.07); cnOpen(1); },function(){ cnOpen(0); }); }
   // open the lid: right → merge to prove it; wrong → explain, then merge to see why
   function cnOpen(right){ var cn=Q.cn, a=cn.a, b=cn.b, s=a+b, da=digs(a), db=digs(b), os=da[0]+db[0], ts=da[1]+db[1]+(os>=10?1:0), ex;
@@ -423,12 +428,11 @@
   function cnGeo(){ var bx=area(), wide=bx.w>560, tw=Math.min(wide?200:130,(bx.w-24)/3-6), th=Math.min(wide?190:150,bx.h*.42), ty=bx.y+(wide?84:80), tx0=bx.x+bx.w/2-1.5*tw-8;
     return {wide:wide,bx:bx,tw:tw,th:th,ty:ty,X:function(k){ return tx0+(2-k)*(tw+8); },mon:[bx.x+bx.w-(wide?60:40),bx.y+(wide?34:30)],gun:[bx.x+(wide?70:46),Math.min(ty+th+(wide?56:46),bx.y+bx.h-58)]}; }
   function cnScene(){ var cn=Q.cn, g=cnGeo(), h='', k;
-    h+='<div class="tix" style="left:'+f1(g.bx.x+4)+'px;top:'+f1(g.bx.y+4)+'px"><span>🧾 '+cn.a+'</span><span>🧾 '+cn.b+'</span></div>';
-    h+='<div class="mon'+(cn.res==="fire"?" yum":cn.res==="jam"?" lol":"")+'" style="left:'+f1(g.mon[0])+'px;top:'+f1(g.mon[1])+'px">'+cn.mon[0]+(cn.res==="fire"?'<b>😋</b>':'')+'</div>';
+    if(cn.res==="fire") h+='<div class="mon come" style="left:'+f1(g.mon[0])+'px;top:'+f1(g.mon[1])+'px">'+cn.mon[0]+'<b class="yb">'+T("Yummy! 😋","好吃！😋")+'</b></div>';
     if(cn.lid) h+='<div class="plid" style="left:'+f1(g.X(2))+'px;top:'+f1(g.ty)+'px;width:'+f1(3*g.tw+16)+'px;height:'+f1(g.th)+'px"><b>🍲</b><span>'+cn.a+' + '+cn.b+' = ?</span></div>';
     else for(k=0;k<3;k++) h+=trayDiv(g.X(k),g.ty,g.tw,g.th,k,cn.c[k],'data-mt="'+k+'"',cn.c[k]>=10&&k<2?"full":"");
-    h+='<div class="gun'+(cn.res==="jam"?" jam":cn.res==="fire"?" boom":"")+'" style="left:'+f1(g.gun[0])+'px;top:'+f1(g.gun[1])+'px"></div>'+chefDiv(g.gun[0]+(g.wide?84:62),g.gun[1]-4,g.wide?36:28,cn.res==="jam"?"saucy":cn.res==="fire"?"dance":"");
-    if(cn.res==="fire") for(k=0;k<5;k++) h+='<div class="shot" style="left:'+f1(g.gun[0])+'px;top:'+f1(g.gun[1]-10)+'px;--dx:'+f1(g.mon[0]-g.gun[0])+'px;--dy:'+f1(g.mon[1]-g.gun[1]+10)+'px;animation-delay:'+(k*.12)+'s"></div>';
+    h+='<div class="gun'+(cn.res==="jam"?" jam":cn.res==="fire"?" boom":"")+'" style="left:'+f1(g.gun[0])+'px;top:'+f1(g.gun[1])+'px"></div>';
+    if(cn.res==="fire") for(k=0;k<5;k++) h+='<div class="shot" style="left:'+f1(g.gun[0])+'px;top:'+f1(g.gun[1]-10)+'px;--dx:'+f1(g.mon[0]-g.gun[0])+'px;--dy:'+f1(g.mon[1]-g.gun[1]+10)+'px;animation-delay:'+(.5+k*.12)+'s"></div>';
     if(cn.res==="jam") for(k=0;k<6;k++) h+='<div class="splat" style="left:'+f1(g.gun[0]+30+k*14)+'px;top:'+f1(g.gun[1]-20)+'px;animation-delay:'+(k*.07)+'s">🍅</div>';
     if(!Q.anim&&cn.st===0&&!cn.res&&!Q.pick&&!cn.lid){ var m=cn.c[0]>=10?0:cn.c[1]>=10?1:-1; if(m>=0) Q.act={t:"tap",sel:'#scene [data-mt="'+m+'"]',trapType:cn.a+cn.b,P:[g.X(m)+g.tw/2,g.ty+g.th/2],T:[g.X(m+1)+g.tw/2,g.ty+g.th/2]}; else Q.act={t:"type",ans:cn.a+cn.b}; }
     return h; }
@@ -472,7 +476,7 @@
   function hrScene(){ var hr=Q.hr, g=hrGeo(), h='', k;
     for(k=0;k<3;k++){ h+=trayDiv(g.X(k),g.ty,g.tw,g.th,k,hr.c[k],'data-mt="'+k+'"');
       if(k) h+='<div class="ham" data-sm="'+k+'" style="left:'+f1(g.X(k)+g.tw/2)+'px;top:'+f1(g.ty+g.th+20)+'px">🔨<i>'+T("smash","砸")+'</i></div>'; }
-    h+='<div class="pig'+(hr.res?" "+hr.res:"")+'" style="left:'+f1(g.pig[0])+'px;top:'+f1(g.pig[1])+'px">🐷<b>'+T("I want ","我要 ")+hr.M+'</b></div>';
+    h+='<div class="pig'+(hr.res?" "+hr.res:"")+'" style="left:'+f1(g.pig[0])+'px;top:'+f1(g.pig[1])+'px">🐷<b>'+(hr.res==="eat"?T("Just right! 😋","刚刚好！😋"):T("I want ","我要 ")+hr.M)+'</b></div>';
     var gv=''; for(k=2;k>=0;k--) if(hr.g[k]) gv+='<span data-gv="'+k+'">'+balls(k,1)+'<b>×'+hr.g[k]+'</b></span>';
     h+='<div class="bowl" style="left:'+f1(g.bowl[0])+'px;top:'+f1(g.bowl[1])+'px">'+(gv||'<em>🥣</em>')+'</div>';
     if(hr.res==="burp") h+='<div class="lamp2" style="left:'+f1(g.pig[0])+'px;top:'+f1(g.bx.y+6)+'px">💡</div>';
@@ -500,7 +504,7 @@
     if(hr.miss){ Q.anim=true; Q.sp=null; K.hideAll(); tell([msg[0]+" Now try another one like it!",msg[1]+"再来一道同类的！"]); return K.later(function(){ if(Q.over) return; Q.anim=false; hrNext(); },2600); }
     burst(); step(hrNext,msg,2200); }
   function hrAsk(){ var hr=Q.hr, N=hr.N, M=hr.M, R=N-M, dn=digs(N), dm=digs(M), sfl=Math.abs(dn[0]-dm[0])+10*Math.abs(dn[1]-dm[1])+100*Math.abs(dn[2]-dm[2]);
-    task(["🔨 The pig takes "+M+". How many are left? <b>"+N+" − "+M+" =</b> <span class='av' id='av'></span>","🔨 猪拿走 "+M+" 颗，还剩几颗？<b>"+N+" − "+M+" =</b> <span class='av' id='av'></span>"]);
+    task(["🔨 The greedy pig wants "+M+" of your "+N+" meatballs! How many will be left? <b>"+N+" − "+M+" =</b> <span class='av' id='av'></span>","🔨 偷吃猪要从你的 "+N+" 颗肉丸里拿走 "+M+" 颗！还剩几颗？<b>"+N+" − "+M+" =</b> <span class='av' id='av'></span>"]);
     draw(); typeAsk(R,function(){ K.tone([523,659,784],.07); hrPlay(1); },function(){ hrPlay(0); }); }
 
   // ---------- 3. number bowling: rounding; place the ball on the lane, then which pin does it knock down ----------
@@ -527,7 +531,6 @@
     else h+='<div class="ball'+(bw.st===0?" hd":"")+'" style="left:'+f1(bxp)+'px;top:'+f1(g.y)+'px">'+bw.v+'</div>';
     if(bw.st===0) h+=tks(0,10,Q.sl.P,22,60);
     if(bw.res==="strike") h+='<div class="strike" style="left:'+f1((g.x0+g.x1)/2)+'px;top:'+f1(g.y-78)+'px">STRIKE!</div>';
-    h+=chefDiv(g.bx.x+(g.wide?40:30),g.y+(g.wide?100:96),g.wide?34:28,bw.res==="strike"?"dance":bw.res==="miss"?"sad":"");
     if(!Q.anim&&!Q.pick){ if(bw.st===0){ Q.st=Q.bwst; slAct((bw.v-bw.lo)/bw.sp); } else if(bw.st===1&&!bw.res) Q.act={t:"tap",sel:'#scene .pins[data-pin="'+bw.near+'"]',trap:'#scene .pins[data-pin="'+(1-bw.near)+'"]'}; }
     return h; }
   function bwPlace(){ var bw=Q.bw, want=(bw.v-bw.lo)/bw.sp, cur=Q.bwst.cur, at=bw.lo+cur*bw.sp;
@@ -613,7 +616,6 @@
     for(i=0;i<n;i++){ var swim=(rf.res==="swim"||rf.res==="lonely")&&i===n-1, inRaft=on&&!swim, w0=g.W(i), x=inRaft?g.rl+g.rw*(i+.5)/n:swim?g.rx:w0[0], y=inRaft?g.ry-30:swim?g.ry+50:w0[1];
       var sg=i<rf.r.length?"≈"+rf.r[i]:i===rf.k?rf.w[i]:"?";
       h+='<div class="rmon'+(rf.res==="sink"?" bob":"")+(i===rf.k&&rf.st===0?" now":"")+'" style="left:'+f1(x)+'px;top:'+f1(y)+'px">'+rf.mons[i]+(rf.res==="sink"?'<i>'+["🐟","🍲","🐠"][i%3]+'</i>':'')+'<b>'+sg+'</b></div>'; }
-    h+=chefDiv(g.bx.x+(g.wide?40:28),g.bx.y+(g.wide?40:34),g.wide?34:26,rf.res==="sail"||rf.res==="swim"?"dance":"");
     return h; }
 
   // ---------- 6. who ate the pizza: a two-step problem on a bar ----------
@@ -636,7 +638,6 @@
     for(i=0;i<segs.length;i++){ var k=segs[i][0], x=g.SX(i), q=k==="x";
       h+='<div class="bseg'+(q?" q":"")+(tv.done[k]?" set":"")+'" data-sl="'+k+'" style="left:'+f1(x)+'px;top:'+f1(g.by)+'px;width:'+f1(g.ws[i]-4)+'px;height:'+f1(g.bh)+'px">'+(q?(tv.res==="caught"?tv.x+" 🐷":"❓"):tv.done[k]?(k==="a"?"👹 ":"🌙 ")+segs[i][1]:"")+'</div>'; }
     if(tv.res==="caught") h+='<div class="lineup" style="left:'+f1(g.bx.x+g.bx.w/2)+'px;top:'+f1(g.by+g.bh+46)+'px">👹 🐙 <b>🐷🧀</b> 🦕 👻</div>';
-    else h+=chefDiv(g.bx.x+(g.wide?50:34),g.by+g.bh+(g.wide?60:56),g.wide?34:28,"");
     if(!Q.anim&&tv.st===0&&tv.k<tv.clips.length&&!Q.pick){ var c=tv.clips[tv.k], wr=segs.map(function(s){ return s[0]; }).filter(function(s){ return s!==c&&s!=="x"&&!tv.done[s]; }).concat(c!=="S"&&!tv.done.S?["S"]:[]);
       Q.act={t:"tap",sel:'#scene [data-sl="'+c+'"]',trap:wr.length?'#scene [data-sl="'+wr[0]+'"]':null}; }
     return h; }
@@ -660,7 +661,7 @@
     return {s:a+(add?" + ":" − ")+b+" = ",v:v,bad:bad}; }
   function newBoss(){ Q.need=3; Q.bs={hp:3}; Q.scene=bsScene; bsNext(); }
   function bsNext(){ var bs=Q.bs, L=lv(); bs.lines=[0,1,2,3].map(function(){ return bsLine(L); }); bs.w=K.rnd(4); bs.st=0; bs.res=""; bs.ok={}; Q.anim=false; K.hideAll();
-    task(["🤖 One receipt is wrong. Tap it!","🤖 有一张小票算错了，点它！"]); draw(); }
+    task(["🤖 The Cash-Mess robot prints 4 receipts. One is WRONG! Tap it.","🤖 乱算机收银台吐出 4 张小票，有一张算错了！点它。"]); draw(); }
   function bsGeo(){ var bx=area(), wide=bx.w>560, pw=wide?Math.min(460,bx.w-140):bx.w-12, rh=Math.min(wide?48:46,(bx.h-(wide?70:130))/4-6), px=bx.x+(wide?Math.max(6,(bx.w-pw)/2-50):6), py=bx.y+(wide?30:40);
     return {wide:wide,bx:bx,pw:pw,rh:rh,px:px,py:py,R:function(k){ return [px+pw/2,py+36+k*(rh+6)]; }}; }
   function bsScene(){ var bs=Q.bs, g=bsGeo(), h='', k;
@@ -670,7 +671,6 @@
       h+='<div class="stm'+mark+'" data-stm="'+k+'" style="left:'+f1(p[0])+'px;top:'+f1(p[1])+'px;width:'+f1(g.pw-16)+'px;height:'+f1(g.rh)+'px"><i>'+(k+1)+'</i><span>'+l.s+'<b>'+sv+'</b>'+(mark===" caught"?' ❌':mark===" true"?' ✔️':'')+'</span></div>'; }
     var rx=g.wide?g.px+g.pw+56:g.bx.x+g.bx.w-90, ry=g.wide?g.py+90:Math.min(g.py+36+4*(g.rh+6)+44,g.bx.y+g.bx.h-40);
     h+='<div class="robot'+(bs.res?" "+bs.res:"")+'" style="left:'+f1(rx)+'px;top:'+f1(ry)+'px">'+(bs.res==="blowup"?"🎊💰":"🤖")+(bs.st===1&&bs.res==="smoke"?'<b>💨</b>':'')+'</div>';
-    if(!g.wide) h+=chefDiv(g.bx.x+40,ry,30,bs.st>=1?"dance":"jig");
     if(!Q.anim&&bs.st===0&&!bs.res&&!Q.pick){ var tr=-1; for(k=0;k<4;k++) if(k!==bs.w&&!bs.ok[k]){ tr=k; break; } Q.act={t:"tap",sel:'#scene .stm[data-stm="'+bs.w+'"]',trap:tr>=0?'#scene .stm[data-stm="'+tr+'"]':null}; }
     return h; }
   function bsTap(k){ var bs=Q.bs; if(busyQ()||bs.st||bs.res||bs.ok[k]) return; var l=bs.lines[k];
@@ -731,6 +731,11 @@
     if(!Q.cl&&Q.k==="lift"&&Q.lf&&Q.lf.st===0){ var lk={ArrowUp:"+1",ArrowDown:"-1",PageUp:"+10",PageDown:"-10"}[e.key]; if(lk){ e.preventDefault(); return Q.sp(lk); } }
     if(!Q.cl&&Q.act&&Q.act.t==="slide"){ var s={ArrowUp:1,ArrowRight:1,"+":1,ArrowDown:-1,ArrowLeft:-1,"-":-1,Enter:"go"}[e.key]; if(s!=null){ e.preventDefault(); Q.sp(String(s)); } return; }
     if(e.key==="Enter"){ e.preventDefault(); Q.sp("go"); } });
+
+  // the helper and its bubble only show while there is something to read; anything but an explanation of a mistake fades after 3 s
+  (function(){ var bb=$("bub"), hp=bb&&bb.parentNode, tm=0; if(!bb||!window.MutationObserver) return;
+    function sync(){ var on=bb.textContent.replace(/\s/g,"")!==""; hp.style.display=on?"":"none"; clearTimeout(tm); if(on&&!told) tm=setTimeout(function(){ if(!told) bb.innerHTML=""; },3000); }
+    new MutationObserver(function(){ setTimeout(sync,0); }).observe(bb,{childList:true,characterData:true,subtree:true}); sync(); })();
 
   // ---------- the event is won ----------
   function win(){

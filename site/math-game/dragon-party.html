@@ -404,10 +404,10 @@
     if(ck.name){ var cw=Math.min(g.wide?460:g.bx.w-40,g.bx.w-40), x=g.bx.x+(g.bx.w-cw)/2, y=g.bx.y+g.bx.h*.4;
       h+=barDiv(x,y,cw,g.wide?80:60,eqW(ck.n),upTo(ck.n,0),"cake",'',function(i){ return i===ck.g?'data-gone="1"':''; });
       h+='<div class="gob" style="left:'+f1(x+cw*(ck.g+.5)/ck.n)+'px;top:'+f1(y-(g.wide?58:30))+'px">'+(ck.st?"💨":"👺🍰")+'</div>';
-      h+=chefDiv(g.bx.x+(g.wide?60:34),y+(g.wide?150:120),g.wide?40:30,ck.st?"dance":"jig"); return h; }
+      if(ck.st) h+=chefDiv(g.bx.x+(g.wide?60:34),y+(g.wide?150:120),g.wide?40:30,ck.st?"dance":"jig"); return h; }
     for(i=0;i<3;i++){ var c=ck.cakes[i], p=g.P(i), cls="cake"+(ck.st&&c.ok?" fire":"")+(ck.no[i]?" mess":"");
       h+=barDiv(p[0],p[1],g.cw,g.ch,c.ws,null,cls,'data-ck="'+i+'"'); }
-    h+=chefDiv(g.wide?g.bx.x+60:g.bx.x+24,g.wide?g.bx.y+g.bx.h*.2:g.bx.y+30,g.wide?40:28,ck.st?"dance":"jig");
+    if(ck.st) h+=chefDiv(g.wide?g.bx.x+60:g.bx.x+24,g.wide?g.bx.y+g.bx.h*.2:g.bx.y+30,g.wide?40:28,ck.st?"dance":"jig");
     if(!Q.anim&&!ck.st){ var r=-1, w=-1; for(i=0;i<3;i++){ if(ck.cakes[i].ok) r=i; else if(!ck.no[i]&&w<0) w=i; } Q.act={t:"tap",sel:'#scene [data-ck="'+r+'"]',trap:w>=0?'#scene [data-ck="'+w+'"]':null}; }
     return h; }
   function ckTap(i){ var ck=Q.ck; if(busyQ()||ck.st||ck.name||ck.no[i]) return; var c=ck.cakes[i];
@@ -432,10 +432,10 @@
   function chScene(){ var ch=Q.ch, g=chGeo(), h='', i;
     if(ch.form==="trap"){ for(i=0;i<2;i++){ var br=ch.bars[i]; h+=barDiv(g.x,g.bx.y+g.bx.h*(.28+.28*i),g.w,g.h,br.ws,upTo(ch.b,ch.a),"choc"+(ch.no[i]?" mess":"")+(ch.st&&br.ok?" fire":""),'data-cb="'+i+'"'); }
       if(!Q.anim&&!ch.st){ var r=ch.bars[0].ok?0:1; Q.act={t:"tap",sel:'#scene [data-cb="'+r+'"]',trap:ch.no[1-r]?null:'#scene [data-cb="'+(1-r)+'"]'}; }
-      h+=chefDiv(g.bx.x+(g.wide?60:30),g.bx.y+(g.wide?50:40),g.wide?40:28,ch.st?"dance":"jig"); return h; }
+      if(ch.st) h+=chefDiv(g.bx.x+(g.wide?60:30),g.bx.y+(g.wide?50:40),g.wide?40:28,ch.st?"dance":"jig"); return h; }
     h+=barDiv(g.x,g.y,g.w,g.h,eqW(ch.b),ch.fill,"choc"+(ch.res==="over"?" mess":""),'',ch.form==="fill"?function(i){ return 'data-cc="'+i+'"'; }:null);
     if(ch.form==="fill") for(i=0;i<ch.b;i++) h+='<div class="tap" data-cc="'+i+'" style="left:'+f1(g.x+g.w*(i+.5)/ch.b)+'px;top:'+f1(g.y-24)+'px">🚰</div>';
-    h+=chefDiv(g.bx.x+(g.wide?60:30),g.y+g.h+(g.wide?80:60),g.wide?40:30,ch.res==="over"?"choco":ch.st?"dance":"jig");
+    if(ch.res==="over"||ch.st) h+=chefDiv(g.bx.x+(g.wide?60:30),g.y+g.h+(g.wide?80:60),g.wide?40:30,ch.res==="over"?"choco":ch.st?"dance":"jig");
     if(!Q.anim&&!ch.st&&ch.form==="fill"){ var k=0; ch.fill.forEach(function(v){ if(v) k++; }); if(k<ch.a){ var nx=ch.fill.indexOf(false); Q.act={t:"tap",sel:'#scene .tap[data-cc="'+nx+'"]',trapGo:1}; } else Q.act={t:"go"}; }
     return h; }
   function chCell(i){ var ch=Q.ch; if(busyQ()||ch.st||ch.form!=="fill") return; ch.fill[i]=!ch.fill[i]; K.tone([ch.fill[i]?500:350],.05); draw(); }
@@ -497,7 +497,7 @@
     var ex=x+w*bl.a1/bl.b1;
     if(bl.st) h+='<div class="fx2" style="left:'+f1(ex)+'px;top:'+f1(y1-24)+'px">🎊</div><div class="fx2" style="left:'+f1(ex)+'px;top:'+f1(y2+bh+20)+'px">🎊</div>';
     else h+='<div class="bal'+(bl.res?" leak":"")+'" style="left:'+f1(showTop?ex:x+w-20)+'px;top:'+f1(y1-34)+'px">🎈</div>';
-    h+=chefDiv(bx.x+(wide?60:30),bx.y+(wide?44:34),wide?40:30,bl.st?"dance":"jig");
+    if(bl.st) h+=chefDiv(bx.x+(wide?60:30),bx.y+(wide?44:34),wide?40:30,bl.st?"dance":"jig");
     return h; }
 
   // ---------- 5. popcorn gift boxes: whole numbers as fractions ----------
@@ -510,8 +510,8 @@
     typeAsk(pc.rev?pc.n:w,function(){ pcPlay(1); },function(){ pcPlay(0); }); }
   function pcPlay(right){ var pc=Q.pc; Q.typing=null; K.hideAll(); pc.st=1; pc.miss=right?0:1;
     var dl=[" Tap the popcorn machine: each tap pops "+pc.b+" pieces into a box."," 点爆米花机：每点一次，蹦出 "+pc.b+" 颗装进一盒。"];
-    if(right) task(["✅ Yes! Let's pop it and check."+dl[0],"✅ 对！爆一爆来验证。"+dl[1]]);
-    else { pc.res="boom"; fail(["KA-POP! The machine explodes and it rains popcorn! "+pc.b+" pieces of "+FR(1,pc.b)+" fill 1 whole box: "+FR(pc.b,pc.b)+" = 1.","砰！爆米花机炸了，下起了爆米花雨！"+pc.b+" 颗 "+FR(1,pc.b)+" 正好装满 1 盒："+FR(pc.b,pc.b)+" = 1。"]); if(Q.over) return; task(["👀 Let's pop it and see."+dl[0],"👀 爆一爆看看。"+dl[1]]); }
+    if(right) task(["🍿"+dl[0],"🍿"+dl[1]]);
+    else { pc.res="boom"; fail(["KA-POP! The machine explodes and it rains popcorn! "+pc.b+" pieces of "+FR(1,pc.b)+" fill 1 whole box: "+FR(pc.b,pc.b)+" = 1.","砰！爆米花机炸了，下起了爆米花雨！"+pc.b+" 颗 "+FR(1,pc.b)+" 正好装满 1 盒："+FR(pc.b,pc.b)+" = 1。"]); if(Q.over) return; task(["🍿"+dl[0],"🍿"+dl[1]]); }
     draw(); }
   function pcPop(){ var pc=Q.pc; if(busyQ()||pc.st!==1) return; pc.box++; pc.res=""; K.tone([900,1300,700],.04,"square"); draw();
     if(pc.box<pc.w) return;
@@ -525,7 +525,7 @@
       h+='<div class="gbox'+(i<pc.box?" full":"")+'" style="left:'+f1(bx.x+(wide?150:96)+i*(bw+10))+'px;top:'+f1(y-40)+'px;width:'+f1(bw)+'px;grid-template-columns:repeat('+(pc.b>4?pc.b/2:pc.b)+',1fr)">'+cells+(i<pc.box?'<b>🎀</b>':'')+'</div>'; }
     if(!pc.st) h+='<div class="sign" style="left:'+f1(bx.x+bx.w*.6)+'px;top:'+f1(y)+'px">'+(pc.rev?pc.w+" 🎁":FR(pc.n,pc.b))+'</div>';
     if(pc.res==="boom") for(i=0;i<8;i++) h+='<div class="splat" style="left:'+f1(bx.x+30+i*(bx.w-60)/8)+'px;top:'+f1(bx.y+20)+'px;animation-delay:'+(i*.08)+'s">🍿</div>';
-    h+=chefDiv(bx.x+bx.w/2,bx.y+(wide?40:34),wide?38:28,pc.st===2?"dance":"jig");
+    if(pc.st===2) h+=chefDiv(bx.x+bx.w/2,bx.y+(wide?40:34),wide?38:28,pc.st===2?"dance":"jig");
     if(!Q.anim&&pc.st===1) Q.act={t:"tap",sel:'#scene [data-pm="1"]',trap:null};
     return h; }
 
@@ -573,7 +573,7 @@
     bt.f.forEach(function(f,i){ var k=bt.done.indexOf(i), on=k>=0, x=on?bx.x+bx.w/2+(k-(n-1)/2)*cw:bx.x+bx.w/2+(i-(n-1)/2)*cw;
       h+='<div class="cup'+(on?" put":"")+(bt.res===i?" fall":"")+'" data-cu="'+i+'" style="left:'+f1(x)+'px;top:'+f1(on?sy:y)+'px">🧁<b>'+FR(f[0],f[1])+'</b></div>'; });
     if(bt.res>=0) h+='<div class="fx2" style="left:'+f1(bx.x+bx.w-50)+'px;top:'+f1(sy+60)+'px">👺💫</div>';
-    h+=chefDiv(bx.x+(wide?60:30),Math.min(sy+(wide?100:84),bx.y+bx.h-30),wide?38:28,bt.st?"dance":"jig");
+    if(bt.st) h+=chefDiv(bx.x+(wide?60:30),Math.min(sy+(wide?100:84),bx.y+bx.h-30),wide?38:28,bt.st?"dance":"jig");
     if(!Q.anim&&!bt.st){ var r=btNextI(), w=-1; bt.f.forEach(function(f,i){ if(w<0&&i!==r&&bt.done.indexOf(i)<0) w=i; }); Q.act={t:"tap",sel:'#scene [data-cu="'+r+'"]',trap:w>=0?'#scene [data-cu="'+w+'"]':null}; }
     return h; }
   function btTap(i){ var bt=Q.bt; if(busyQ()||bt.st||bt.done.indexOf(i)>=0) return; var r=btNextI();
@@ -603,7 +603,7 @@
     h+='<div class="hab'+(bs.res==="bye"?" fly":"")+'" style="left:'+f1(cx)+'px;top:'+f1(bx.y+(wide?50:44))+'px">🎈<b>👺🎂</b></div>';
     for(k=0;k<4;k++){ var l=bs.lines[k], x=wide?cx+(k-1.5)*(sw+10):cx+((k%2)-.5)*(sw+10), y=wide?y0:y0+Math.floor(k/2)*(wide?0:76), fake=k===bs.w, mark=bs.st>=1&&fake?" caught":bs.ok[k]?" true":"";
       h+='<div class="fsign'+mark+'" data-fs="'+k+'" style="left:'+f1(x)+'px;top:'+f1(y)+'px;width:'+f1(sw)+'px">'+bsTxt(l,fake&&bs.st<2?bsFake(l):l.r)+(mark===" caught"&&bs.st<2?" ❌":mark===" true"?" ✔️":"")+'</div>'; }
-    h+=chefDiv(bx.x+(wide?70:36),bx.y+(wide?50:44),wide?42:32,bs.res==="fire"?"dance":"jig");
+    if(bs.res==="fire") h+=chefDiv(bx.x+(wide?70:36),bx.y+(wide?50:44),wide?42:32,bs.res==="fire"?"dance":"jig");
     if(bs.res==="fire") h+='<div class="fx2" style="left:'+f1(cx)+'px;top:'+f1(bx.y+(wide?90:80))+'px">🔥</div>';
     if(!Q.anim&&bs.st===0&&!Q.pick){ var tr=-1; for(k=0;k<4;k++) if(k!==bs.w&&!bs.ok[k]){ tr=k; break; } Q.act={t:"tap",sel:'#scene [data-fs="'+bs.w+'"]',trap:tr>=0?'#scene [data-fs="'+tr+'"]':null}; }
     return h; }
@@ -646,6 +646,10 @@
     K.tone([392,523,659,784],.08); K.later(function(){ e.remove(); },1450); K.later(function(){ K.float(T("🔥 Dragon fire! The goblin's scooter is toast: +1 step","🔥 小龙喷火！哥布林的滑板车烧成了黑炭：多走一步")); },300); }
   function strs3(right,traps){ var o=[right]; traps.forEach(function(x){ if(o.length<3&&o.indexOf(x)<0) o.push(x); }); var k=1; while(o.length<3){ var c=right+" "+k; if(o.indexOf(c)<0) o.push(c); k++; } return o; }
   function fx(x,y,s,cls){ var e=document.createElement("div"); e.className="fx "+(cls||""); e.innerHTML=s; e.style.left=f1(x)+"px"; e.style.top=f1(y)+"px"; $("stage").appendChild(e); K.later(function(){ e.remove(); },1500); }
+  // the helper and its bubble only show while there is something to read; anything but an explanation of a mistake fades after 3 s
+  (function(){ var bb=$("bub"), hp=bb&&bb.parentNode, tm=0; if(!bb||!window.MutationObserver) return;
+    function sync(){ var on=bb.textContent.replace(/\s/g,"")!==""; hp.style.display=on?"":"none"; clearTimeout(tm); if(on&&!told) tm=setTimeout(function(){ if(!told) bb.innerHTML=""; },3000); }
+    new MutationObserver(function(){ setTimeout(sync,0); }).observe(bb,{childList:true,characterData:true,subtree:true}); sync(); })();
 
   // ---------- the event is won ----------
   function win(){
