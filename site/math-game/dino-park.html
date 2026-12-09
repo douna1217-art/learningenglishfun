@@ -488,14 +488,28 @@
     task(["🐊 The croc stole a plank! How long was it? "+AV+" m","🐊 鳄鱼偷走了一块木板！它有多长？"+AV+" 米"]); draw();
     typeAsk(p.ans,function(){ pk.st=1; pk.res="slap"; draw(); yes(pkNext,["🪵 SLAP! The new plank fits, right on the croc's nose. "+p.why[0],"🪵 啪！新木板正好装上，还拍在鳄鱼鼻子上。"+p.why[1]]); },
       function(v){ pk.res=v>p.ans?"long":"short"; draw(); oops([v>p.ans?"🦅 Too long! The plank pokes out and snags a flying pterosaur. "+p.why[0]:"🦕 Too short! A baby dino squeezes through the gap and pulls a face. "+p.why[0],v>p.ans?"🦅 太长了！木板戳出去，挂住了一只翼龙。"+p.why[1]:"🦕 太短了！小恐龙从缝里钻出来做鬼脸。"+p.why[1]],pkNext); }); }
+  // a convex quadrilateral with sides top, right, bottom, left (in order), drawn to scale; null if none looks good
+  function quadPts(l){ var tp=l[0], rt=l[1], bt=l[2], lf=l[3], best=null, bs=0;
+    if(Math.max.apply(null,l)*2>=l[0]+l[1]+l[2]+l[3]-1) return null;
+    for(var dg=50;dg<=130;dg+=4){ var th=dg*Math.PI/180, D=[lf*Math.cos(th),-lf*Math.sin(th)], B=[bt,0], dx=B[0]-D[0], dy=B[1]-D[1], d=Math.sqrt(dx*dx+dy*dy);
+      if(d>tp+rt||d<Math.abs(tp-rt)) continue; var a=(tp*tp-rt*rt+d*d)/(2*d), hh=Math.sqrt(Math.max(0,tp*tp-a*a)), mx=D[0]+a*dx/d, my=D[1]+a*dy/d;
+      var cands=[[mx+hh*dy/d,my-hh*dx/d],[mx-hh*dy/d,my+hh*dx/d]];
+      cands.forEach(function(C){ var P=[D,C,B,[0,0]], ok=true, mn=9;
+        for(var i=0;i<4;i++){ var p0=P[(i+3)%4], p1=P[i], p2=P[(i+1)%4], ux=p0[0]-p1[0], uy=p0[1]-p1[1], vx=p2[0]-p1[0], vy=p2[1]-p1[1], cr=ux*vy-uy*vx;
+          if(cr>=0){ ok=false; break; } var an=Math.acos((ux*vx+uy*vy)/Math.sqrt((ux*ux+uy*uy)*(vx*vx+vy*vy))); mn=Math.min(mn,an); }
+        if(ok&&C[1]<-1.2&&mn>bs){ bs=mn; best=P; } }); }
+    if(!best||bs<.75) return null; return best.map(function(p){ return [p[0],p[1]]; }); }
   function pkMake(L,r){ var a, b, c, d, s, P, lab, q;
     var kind=L<=2?"quad":L===3?(r%2?"rect":"quad"):L===4?pick(["rect","sq","quad"]):pick(["rect","sq","house","L"]);
-    if(kind==="quad"){ var top=L<=1?9:20; var ls=[rint(2,top),rint(2,top),rint(2,top),rint(2,top)].sort(function(x,y){ return y-x; }); lab=[ls[1],ls[2],ls[0],ls[3]]; if(K.rnd(2)){ var t0=lab[1]; lab[1]=lab[3]; lab[3]=t0; } q=K.rnd(4); s=lab.reduce(function(x,y){ return x+y; },0);
-      var kn=lab.filter(function(v,i){ return i!==q; }); return {pts:[[1,0],[7,0],[8,4],[0,4]],lab:lab.map(function(v,i){ return i===q?null:v; }),q:q,per:s,ans:lab[q],sign:"",why:["P − the others: "+s+" − "+kn.join(" − ")+" = "+lab[q]+" m.","周长减去其他边："+s+" − "+kn.join(" − ")+" = "+lab[q]+" 米。"]}; }
-    if(kind==="rect"){ a=rint(3,12); do{ b=rint(2,10); } while(b===a); s=2*a+2*b; return {pts:[[0,0],[6,0],[6,4],[0,4]],lab:[a,null,null,null],q:1,per:s,ans:b,sign:["Rectangle","长方形"],why:["A rectangle has 2 sides of "+a+": "+s+" − "+a+" − "+a+" = "+(2*b)+", and half of "+(2*b)+" is "+b+" m.","长方形有 2 条 "+a+" 米的边："+s+" − "+a+" − "+a+" = "+(2*b)+"，"+(2*b)+" 的一半是 "+b+" 米。"]}; }
+    if(kind==="quad"){ var top=L<=1?9:20, qp=null, tq=0;
+      while(!qp&&tq++<200){ var ls=[rint(2,top),rint(2,top),rint(2,top),rint(2,top)].sort(function(x,y){ return y-x; }); lab=[ls[1],ls[2],ls[0],ls[3]]; if(K.rnd(2)){ var t0=lab[1]; lab[1]=lab[3]; lab[3]=t0; } qp=quadPts(lab); }
+      if(!qp){ lab=[6,4,8,5]; qp=quadPts(lab); }
+      q=K.rnd(4); s=lab.reduce(function(x,y){ return x+y; },0);
+      var kn=lab.filter(function(v,i){ return i!==q; }); return {pts:qp,lab:lab.map(function(v,i){ return i===q?null:v; }),q:q,per:s,ans:lab[q],sign:"",why:["P − the others: "+s+" − "+kn.join(" − ")+" = "+lab[q]+" m.","周长减去其他边："+s+" − "+kn.join(" − ")+" = "+lab[q]+" 米。"]}; }
+    if(kind==="rect"){ a=rint(3,12); do{ b=rint(2,10); } while(b===a); s=2*a+2*b; return {pts:[[0,0],[a,0],[a,b],[0,b]],lab:[a,null,null,null],q:1,per:s,ans:b,sign:["Rectangle","长方形"],why:["A rectangle has 2 sides of "+a+": "+s+" − "+a+" − "+a+" = "+(2*b)+", and half of "+(2*b)+" is "+b+" m.","长方形有 2 条 "+a+" 米的边："+s+" − "+a+" − "+a+" = "+(2*b)+"，"+(2*b)+" 的一半是 "+b+" 米。"]}; }
     if(kind==="sq"){ a=rint(2,12); s=4*a; return {pts:[[0,0],[5,0],[5,5],[0,5]],lab:[null,null,null,null],q:1,per:s,ans:a,sign:["Square","正方形"],why:["A square has 4 equal sides: "+s+" ÷ 4 = "+a+" m.","正方形 4 条边一样长："+s+" ÷ 4 = "+a+" 米。"]}; }
-    if(kind==="house"){ lab=[rint(3,9),rint(3,9),rint(4,12),rint(3,9),rint(3,9)]; lab[1]=lab[0]; q=K.rnd(5); s=lab.reduce(function(x,y){ return x+y; },0); var kn2=lab.filter(function(v,i){ return i!==q; });
-      return {pts:[[3,0],[6,2],[6,5],[0,5],[0,2]],lab:lab.map(function(v,i){ return i===q?null:v; }),q:q,per:s,ans:lab[q],sign:"",why:["P − the others: "+s+" − "+kn2.join(" − ")+" = "+lab[q]+" m.","周长减去其他边："+s+" − "+kn2.join(" − ")+" = "+lab[q]+" 米。"]}; }
+    if(kind==="house"){ var hw=rint(4,12), wl=rint(3,9), rf=rint(Math.floor(hw/2)+2,Math.floor(hw/2)+5); lab=[rf,rf,wl,hw,wl]; q=K.rnd(5); var rh=Math.sqrt(rf*rf-hw*hw/4); s=lab.reduce(function(x,y){ return x+y; },0); var kn2=lab.filter(function(v,i){ return i!==q; });
+      return {pts:[[hw/2,0],[hw,rh],[hw,rh+wl],[0,rh+wl],[0,rh]],lab:lab.map(function(v,i){ return i===q?null:v; }),q:q,per:s,ans:lab[q],sign:"",why:["P − the others: "+s+" − "+kn2.join(" − ")+" = "+lab[q]+" m.","周长减去其他边："+s+" − "+kn2.join(" − ")+" = "+lab[q]+" 米。"]}; }
     var R=rectil(3,false), sd=sides(R.pts); q=K.rnd(sd.length); var kn3=sd.filter(function(v,i){ return i!==q; });
     return {pts:R.pts,lab:sd.map(function(v,i){ return i===q?null:v; }),q:q,per:R.per,ans:sd[q],sign:"",why:["P − the others: "+R.per+" − "+kn3.join(" − ")+" = "+sd[q]+" m.","周长减去其他边："+R.per+" − "+kn3.join(" − ")+" = "+sd[q]+" 米。"]}; }
   function pkScene(){ var pk=Q.pk, p=pk.p, bx=area(), wide=bx.w>560, h='', sv='', F=fit(p.pts,bx.x+bx.w*(wide?.42:.5),bx.y+bx.h*.54,bx.w-(wide?260:90),bx.h*.5,wide?44:34), P=p.pts.map(F.f), n=P.length, i;
@@ -592,7 +606,7 @@
     bd.p=p; bd.st=0; bd.res=""; Q.anim=false; Q.sp=null; K.hideAll(); task(p.q); draw();
     typeAsk(p.ans,function(){ bd.st=1; bd.res="play"; draw(); yes(bdNext,["🛝 "+p.w[0]+". The dinos rush in to play!","🛝 "+p.w[1]+"。恐龙们冲进来玩啦！"]); },
       function(){ bd.res="hat"; draw(); oops(["🦅 A pterosaur grabs your hat and drops it in the mud! "+p.w[0]+".","🦅 翼龙叼走你的帽子，扔进了泥坑！"+p.w[1]+"。"],bdNext); }); }
-  function bdScene(){ var bd=Q.bd, p=bd.p, bx=area(), wide=bx.w>560, h='', sv='', cx=bx.x+bx.w/2, cy=bx.y+bx.h*.5, dw=typeof p.dims[1]==="number"?p.dims[1]:Math.max(2,Math.round(p.dims[0]/2)), pts=[[0,0],[p.dims[0],0],[p.dims[0],dw],[0,dw]], F=fit(pts,cx,cy,bx.w*(wide?.5:.7),bx.h*.5,wide?24:18), P=pts.map(F.f);
+  function bdScene(){ var bd=Q.bd, p=bd.p, bx=area(), wide=bx.w>560, h='', sv='', cx=bx.x+bx.w/2, cy=bx.y+bx.h*.5, dw=typeof p.dims[1]==="number"?p.dims[1]:p.ans, pts=[[0,0],[p.dims[0],0],[p.dims[0],dw],[0,dw]], F=fit(pts,cx,cy,bx.w*(wide?.5:.7),bx.h*.5,wide?24:18), P=pts.map(F.f);
     sv+=poly(P,bd.res==="play"?"#c8e6c9":"#f1f8e9","#8d6e63",6); if(p.two){ var m1=F.f([p.dims[0]/2,0]), m2=F.f([p.dims[0]/2,dw]); sv+=line(m1,m2,"#c5e1a5",3); }
     h+=OV(sv)+'<div class="sl" style="left:'+f1((P[0][0]+P[1][0])/2)+'px;top:'+f1(P[0][1]-18)+'px">'+(p.two?p.dims[1]+" "+p.u+" + "+p.dims[1]+" "+p.u:p.dims[0]+" "+p.u)+'</div><div class="sl" style="left:'+f1(P[0][0]-30)+'px;top:'+f1((P[0][1]+P[3][1])/2)+'px">'+p.dims[1]+(p.dims[1]==="?"?"":" "+p.u)+'</div>';
     h+='<div class="dino" style="left:'+f1(cx)+'px;top:'+f1(cy)+'px">'+p.ic+'</div>';
