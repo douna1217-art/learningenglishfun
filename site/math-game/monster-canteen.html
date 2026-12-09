@@ -388,7 +388,7 @@
     K.later(function(){ if(Q.over) return; var s2=Q.su; Q.su=null; Q.scene=s2.sc; Q.anim=false; s2.next(); },1500); }
 
   // ---------- the number pad: the child writes the number ----------
-  function pad(){ var h=""; for(var d=1;d<=9;d++) h+='<button type="button" class="bb pd" data-d="'+d+'">'+d+'</button>'; h+='<button type="button" class="bb pd" data-d="0">0</button><button type="button" class="bb pd" data-d="x">⌫</button><button type="button" class="bb pd main" data-d="ok">✓</button>'; K.btns(h,innerWidth>=700?12:6); Q.val=""; }
+  function pad(){ var h=""; for(var d=1;d<=9;d++) h+='<button type="button" class="bb pd" data-d="'+d+'">'+d+'</button>'; h+='<button type="button" class="bb pd" data-d="0">0</button><button type="button" class="bb pd" data-d="x">⌫</button><button type="button" class="bb pd main" data-d="ok">✓</button>'; var h0=$("stage").clientHeight; K.btns(h,innerWidth>=700?12:6); Q.val=""; if($("stage").clientHeight!==h0) draw(); }
   function setVal(v){ Q.val=v; var e=$("av"); if(e){ e.textContent=v||""; e.className="av"; } }
   function key(d){ if(busyQ()||!Q.typing) return;
     if(d==="ok"){ if(Q.val!=="") Q.typing(+Q.val); return; }
