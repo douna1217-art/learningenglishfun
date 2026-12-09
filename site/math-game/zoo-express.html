@@ -229,6 +229,14 @@
 .tkp.zzz{animation:tzzz 1.4s ease-out infinite both}@keyframes tzzz{0%{transform:translate(-50%,-50%) scale(.5)}100%{transform:translate(20%,-200%) scale(1.1)}}
 .tkp.silly{z-index:9;animation:tsilly .3s ease-in-out 6 alternate}@keyframes tsilly{from{transform:translate(-50%,-50%) rotate(-15deg)}to{transform:translate(-50%,-50%) rotate(15deg) scale(1.15)}}
 .hd.hh{width:24px;height:24px}.hd.hh::after{width:8px;height:8px;margin:-4px 0 0 -4px}.hd.hm{width:30px;height:30px}
+
+.hd.hh,.hd.hm{background:none;box-shadow:none;animation:none;width:36px;height:36px}
+.hd.hh::after,.hd.hm::after{display:none}
+.tkgrab{position:absolute;z-index:7;transform:translate(-50%,-50%);border-radius:50%;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+
+.tlab.ld{background:#fff3e0;color:#e65100;box-shadow:0 0 0 2px #ffb74d}
+.tick.ld{background:#ff7043}
+@keyframes ldin{from{transform:translate(-50%,-6px) scale(.6)}}
 </style>
 </head><body>
 <script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20270101a"></script><script src="g1kit.js?v=20270101a"></script>
@@ -520,8 +528,8 @@
       if(k==="bath"){ h+=em(cx,cy+1.35*R,R*1.9,"🛁","tub"); h+=em(cx+1.05*R,cy+1.05*R,R*.45,"🦆","duck"); for(i=0;i<6;i++) h+=em(cx-1.3*R+i*.52*R,cy+.9*R,R*.35,"🫧","bub",i*.15); }
       if(k==="sleep"){ h+=em(cx-1.95*R,cy-1.85*R,R*.7,"🌙","rise")+em(cx+1.8*R,cy-2*R,R*.35,"⭐","twk")+em(cx-1.5*R,cy-.6*R,R*.3,"⭐","twk",.4); for(i=0;i<3;i++) h+=em(cx+.7*R,cy-1.7*R,R*(.3+.1*i),"💤","zzz",i*.45); } }
     if(bad) h+=em(cx+(da.k==="lunch"||da.k==="brush"?.3*R:1.55*R),da.k==="lunch"||da.k==="brush"?my+.04*R:cy-.4*R,R*(da.k==="lunch"||da.k==="brush"?.45:.6),da.bad,"silly");
-    if(tk.set&&!tk.st&&!Q.anim){ var tm1=tkTip(tk.cur,G,0), th1=tkTip(tk.cur,G,1), tm0=tkTip(tk.cur,{R:G.R,cx:G.cx,cy:G.cy,r:.74},0);
-      h+='<svg style="position:absolute;left:0;top:0;z-index:7;pointer-events:none;overflow:visible" width="'+f1(W)+'" height="'+f1(H)+'"><line x1="'+f1(tm0[0])+'" y1="'+f1(tm0[1])+'" x2="'+f1(tm1[0])+'" y2="'+f1(tm1[1])+'" stroke="#1e88e5" stroke-width="3" stroke-linecap="round"/></svg>';
+    if(tk.set&&!tk.st&&!Q.anim){ var tm1=tkTip(tk.cur,{R:G.R,cx:G.cx,cy:G.cy,r:.6},0), th1=tkTip(tk.cur,{R:G.R,cx:G.cx,cy:G.cy,r:.3},1);
+      h+='<div class="tkgrab" data-hd="a" style="left:'+f1(cx)+'px;top:'+f1(cy)+'px;width:'+f1(2.3*R)+'px;height:'+f1(2.3*R)+'px"></div>';
       h+='<div class="hd hh" data-hd="h" style="left:'+f1(th1[0])+'px;top:'+f1(th1[1])+'px"></div><div class="hd hm" data-hd="m" style="left:'+f1(tm1[0])+'px;top:'+f1(tm1[1])+'px"></div>'; }
     if(!Q.anim&&tk.set&&!tk.st){ var d=tk.t-tk.cur; if(d>360) d-=720; if(d<-360) d+=720;
       if(!d) Q.act={t:"go"}; else { var dm=(tk.t%60)-(tk.cur%60); if(dm>30) dm-=60; if(dm<-30) dm+=60; var path=[], c=tk.cur, sn=lv()>=3?1:5, gg=0;
@@ -567,6 +575,9 @@
     var labs=[tn.S]; for(var t=Math.ceil((tn.S+1)/60)*60;t<tn.E;t+=60) if(X(t)-X(tn.S)>40&&X(tn.E)-X(t)>40) labs.push(t); if(!tn.end||tn.st) labs.push(tn.E);
     labs.forEach(function(t,i){ h+='<i class="tick" style="left:'+f1(X(t))+'px;top:'+f1(y)+'px"></i><div class="tlab'+(t===tn.E?" ex":"")+'" style="left:'+f1(X(t))+'px;top:'+f1(y+(i%2&&wide?26:24))+'px">'+(t===tn.E?"🚪":"")+tm(t)+'</div>'; });
     tn.hops.forEach(function(p,i){ var l=X(p[0]), r=X(Math.min(p[1],b)); h+='<div class="hop" style="left:'+f1(l)+'px;top:'+f1(y-30)+'px;width:'+f1(Math.max(6,r-l))+'px"></div><div class="hopl" style="left:'+f1((l+r)/2)+'px;top:'+f1(y-44-(i%2)*18)+'px">+'+(p[1]-p[0])+'</div>'; });
+    var seen=labs.slice(), rows=[labs.map(X),[],[]]; tn.hops.forEach(function(p,i){ var t=p[1]; if(t>b||seen.indexOf(t)>=0) return; seen.push(t); var xx=X(t), ex=t===tn.E, gap=wide?56:48, row=0;
+      while(row<2&&rows[row].some(function(v){ return Math.abs(v-xx)<gap; })) row++; rows[row].push(xx);
+      h+='<i class="tick ld" style="left:'+f1(xx)+'px;top:'+f1(y)+'px"></i><div class="tlab ld'+(ex?" ex":"")+'" style="left:'+f1(xx)+'px;top:'+f1(y+24+row*(wide?34:30))+'px">'+tm(t)+'</div>'; });
     h+=chefDiv(X(Math.min(tn.cur,b)),y-(wide?96:86),wide?34:28,tn.st===2?"dance":"");
     if(tn.res==="dino") h+='<div class="fx2 big" style="left:'+f1(x1-30)+'px;top:'+f1(bx.y+bx.h*.22)+'px">🦖🌋</div>';
     if(!Q.anim&&!tn.st&&!tn.end){ var d=tn.E-tn.cur, s=d>=60?60:d>=10?10:d>=5?5:1; Q.act={t:"btn",s:String(s),trapS:d<60?"60":null}; }
@@ -766,7 +777,10 @@
   var hdg=null;
   function scP(e){ var sc=$("scene"), r=sc.getBoundingClientRect(), z=r.width/sc.offsetWidth||1; return [(e.clientX-r.left)/z,(e.clientY-r.top)/z]; }
   $("scene").addEventListener("pointerdown",function(e){ if(!Q||busyQ()||!e.target.closest) return; var el=e.target.closest("[data-hd]"); if(!el) return;
-    hdg={w:el.getAttribute("data-hd")}; try{ $("scene").setPointerCapture(e.pointerId); }catch(er){} e.preventDefault(); });
+    var w=el.getAttribute("data-hd"); if(w==="a"&&Q.tk){ var g=tkGeo(), pp=scP(e), dx=pp[0]-g.cx, dy=pp[1]-g.cy, an=Math.atan2(dx,-dy), m=((Q.tk.cur%60)+60)%60, hh=((Q.tk.cur%720)+720)%720/60;
+      var df=function(b){ var x=Math.abs(an-b)%(2*Math.PI); return x>Math.PI?2*Math.PI-x:x; }, am=df(m*Math.PI/30), ah=df(hh*Math.PI/6);
+      w=(Math.abs(am-ah)<.35?Math.sqrt(dx*dx+dy*dy)<.55*g.R:ah<am)?"h":"m"; }
+    hdg={w:w}; try{ $("scene").setPointerCapture(e.pointerId); }catch(er){} e.preventDefault(); });
   $("scene").addEventListener("pointermove",function(e){ if(!hdg||!Q||!Q.hdMove||busyQ()) return; Q.hdMove(scP(e),hdg.w); });
   function hdEnd(){ if(!hdg) return; hdg=null; if(Q) draw(); }
   $("scene").addEventListener("pointerup",hdEnd); $("scene").addEventListener("pointercancel",hdEnd);
