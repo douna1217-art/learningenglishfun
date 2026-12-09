@@ -169,6 +169,24 @@
 .jball.drop{animation:jdrop .6s ease-in both}@keyframes jdrop{0%{transform:translateY(-30px)}60%{transform:translateY(40px)}80%{transform:translateY(30px)}100%{transform:translateY(40px)}}
 .jsum{position:absolute;z-index:22;transform:translate(-50%,-50%);background:#fff;border-radius:10px;padding:2px 10px;font:700 1rem Fredoka,sans-serif;color:#6a1b9a;box-shadow:0 0 0 2px #ce93d8;white-space:nowrap}
 @keyframes land{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+
+.pump{position:absolute;z-index:4;transform:translate(-50%,-50%);border-radius:12px 12px 6px 6px;background:linear-gradient(#ff8a65,#f4511e);box-shadow:0 0 0 3px #bf360c,0 4px 0 3px rgba(0,0,0,.1);text-align:center}
+.pump b{display:block;margin:10px auto 0;width:70%;background:#fff;border-radius:8px;font-size:1.3rem;line-height:1.6}
+.gun{position:absolute;z-index:9;transform:translate(-50%,-50%) rotate(-8deg);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 3px 0 rgba(0,0,0,.2));animation:gunb 1.1s ease-in-out infinite}
+@keyframes gunb{50%{transform:translate(-50%,-58%) rotate(-8deg)}}
+.gun.sel{filter:drop-shadow(0 0 6px #ffb300)}
+.gun.dock{transform:translate(-50%,-50%) rotate(38deg);animation:none;cursor:pointer}
+.gun.dock.on{transform:translate(-50%,-50%) rotate(44deg) scale(.94)}
+.gunl{position:absolute;z-index:10;transform:translate(-50%,-50%);pointer-events:none;background:#fff;border-radius:10px;padding:1px 7px;font:700 .85rem Fredoka,sans-serif;color:#1b5e20;box-shadow:0 0 0 2px #81c784;white-space:nowrap;animation:gunb2 .9s ease-in-out infinite}
+@keyframes gunb2{50%{margin-top:-4px}}
+.jtop{position:absolute;z-index:2}
+.jstream{position:absolute;z-index:5;width:9px;margin-left:-4px;border-radius:5px;background:linear-gradient(90deg,#4fc3f7,#b3e5fc 50%,#4fc3f7);animation:jfl .2s linear infinite}
+@keyframes jfl{50%{width:7px}}
+.drain{position:absolute;z-index:6;transform:translate(-50%,-50%) scaleX(-1);font-size:1.6rem;line-height:1;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.drain b{position:absolute;right:-12px;top:-12px;transform:scaleX(-1);background:#fff;border-radius:50%;width:18px;height:18px;line-height:18px;text-align:center;font:700 .9rem Fredoka,sans-serif;color:#c62828;box-shadow:0 0 0 2px #ef9a9a}
+.drain.on{transform:translate(-50%,-50%) scaleX(-1) rotate(-15deg)}
+.jdrip{position:absolute;z-index:6;width:8px;height:12px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#29b6f6;animation:jdr .3s linear infinite}
+@keyframes jdr{from{transform:translateY(0)}to{transform:translateY(18px)}}
 </style>
 </head><body>
 <script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20270101a"></script><script src="g1kit.js?v=20270101a"></script>
@@ -580,16 +598,25 @@
 
   // ---------- 5. the juice train: liters, sharing, scales; drag the juice level ----------
   function juNext(){ var L=lv(), H2=hi(), j={st:0,res:""}, n=0, N, b, a, c;
-    do{ if(L<=1){ j.cap=10; j.step=1; j.lab=5; j.T=rint(3,9); j.q=["🚂 The juice train needs exactly "+j.T+" liters in the tank. Drag the juice to "+j.T+" L, then press Go!","🚂 果汁火车的罐子要正好 "+j.T+" 升。把果汁拖到 "+j.T+" 升，然后按“发车！”"]; j.why=["The juice line must sit on the "+j.T+" mark.","果汁的水面要对准 "+j.T+" 的刻度。"]; }
+    do{ if(L<=1){ j.cap=10; j.step=1; j.lab=5; j.T=rint(3,9); j.q=["🚂 The juice train needs exactly "+j.T+" liters in the tank.","🚂 果汁火车的罐子要正好 "+j.T+" 升。"]; j.why=["The juice line must sit on the "+j.T+" mark.","果汁的水面要对准 "+j.T+" 的刻度。"]; }
       else if(L===2){ j.cap=10; j.step=1; j.lab=5; a=rint(2,H2?9:6); N=2*a; j.T=a; j.q=["🚂 "+N+" liters of juice are shared equally by 2 tanks. Fill this tank!","🚂 "+N+" 升果汁平均倒进 2 个罐子。把这个罐子倒满该倒的量！"]; j.why=[N+" ÷ 2 = "+a+" L in each tank.",N+" ÷ 2 = "+a+"，每罐 "+a+" 升。"]; }
       else if(L===3){ j.cap=10; j.step=1; j.lab=5; b=rint(3,6); a=rint(2,9); N=a*b; j.T=a; j.q=["🚂 "+N+" liters of juice are shared equally by "+b+" tanks. Fill this tank!","🚂 "+N+" 升果汁平均倒进 "+b+" 个罐子。倒出一罐该有的量！"]; j.why=[N+" ÷ "+b+" = "+a+" L.",N+" ÷ "+b+" = "+a+" 升。"]; }
       else if(L===4){ j.cap=20; j.step=2; j.lab=10; b=rint(2,5); a=2*rint(2,H2?9:6); if(a>20) a=20; N=a*b; j.T=a; j.q=["🚂 Careful: each mark on this tank is 2 L! "+N+" liters are shared by "+b+" tanks. Fill this tank!","🚂 注意：这个罐子每一小格是 2 升！"+N+" 升果汁平均倒进 "+b+" 个罐子。倒出一罐该有的量！"]; j.why=[N+" ÷ "+b+" = "+a+" L, and each mark is 2 L.",N+" ÷ "+b+" = "+a+" 升，每一小格是 2 升。"]; }
       else { j.cap=20; j.step=2; j.lab=10; b=rint(4,6); a=2*rint(1,4); c=rint(1,b-1); N=a*b; j.T=a*(b-c); if(j.T>20){ c=b-Math.floor(20/a); j.T=a*(b-c); } j.q=["🚂 "+N+" liters are shared equally by "+b+" barrels. The elephants drink "+c+" barrels! Pour what is left into the tank (each mark is 2 L).","🚂 "+N+" 升果汁平均装进 "+b+" 个桶。大象喝掉了 "+c+" 桶！把剩下的倒进罐子（每小格 2 升）。"]; j.why=[N+" ÷ "+b+" = "+a+" L in each barrel; "+(b-c)+" barrels are left: "+(b-c)+" × "+a+" = "+j.T+" L.",N+" ÷ "+b+" = "+a+"，每桶 "+a+" 升；还剩 "+(b-c)+" 桶："+(b-c)+" × "+a+" = "+j.T+" 升。"]; }
     } while(!fresh("ju"+j.q[0])&&n++<30);
-    j.lev=0; Q.ju=j; Q.sub=juScene; Q.hdMove=juMove; task(j.q);
+    j.lev=0; j.dock=0; Q.ju=j; Q.sub=juScene; Q.drop=juDrop; task([j.q[0]+" Drag the juice nozzle to the tank, hold it to pour, then press Go!",j.q[1]+"把加油枪拖到罐子上，按住它倒果汁，然后按“发车！”"]);
     K.btns('<button type="button" class="bb go" data-s="go">🚂 '+T("Go!","发车！")+'</button>',1);
     Q.sp=function(s){ if(busyQ()||j.st) return; if(s==="go") juGo(); }; draw(); }
   function juGeo(){ var bx=area(), wide=bx.w>560, th=Math.min(bx.h*.64,wide?260:240), tw=wide?140:110; return {bx:bx,wide:wide,th:th,tw:tw,tx:bx.x+bx.w*(wide?.4:.42)-tw/2,ty:bx.y+bx.h*.2}; }
+  // the juice nozzle: drag it onto the tank, then hold it to pour (a tap pours one mark); the little tap lets juice out
+  function juDrop(k,t){ var j=Q.ju; if(!j||j.st||busyQ()) return draw(); if(k==="gun"&&t==="tank"){ j.dock=1; K.tone([440,660],.06); } draw(); }
+  var juT=null;
+  function juStep(dir){ var j=Q&&Q.ju; if(!j||j.st||busyQ()||!j.dock) return false; var v=j.lev+dir*j.step; if(v<0||v>j.cap) return false; j.lev=v; j.res=""; j.flow=dir; K.tone([dir>0?300+v*18:500-v*10],.03,"triangle"); draw(); return true; }
+  function juHold(dir){ juStop(); if(!juStep(dir)) return; juT=setTimeout(function rep(){ if(!juStep(dir)) return juStop(); juT=setTimeout(rep,260); },420); }
+  function juStop(){ if(juT){ clearTimeout(juT); juT=null; } var j=Q&&Q.ju; if(j&&j.flow){ j.flow=0; if(Q.sub===juScene) draw(); } }
+  $("scene").addEventListener("pointerdown",function(e){ if(!Q||!Q.ju||Q.sub!==juScene||!e.target.closest) return; var t=e.target.closest("[data-pour],[data-drain]"); if(!t) return; e.preventDefault(); juHold(t.hasAttribute("data-pour")?1:-1); });
+  window.addEventListener("pointerup",juStop); window.addEventListener("pointercancel",juStop);
+  var GUN='<svg viewBox="0 0 80 56" width="100%" height="100%"><path d="M8,14 L52,10 Q60,10 60,18 L60,24 L78,30 L78,36 L56,32 L40,34 Z" fill="#43a047" stroke="#1b5e20" stroke-width="3" stroke-linejoin="round"/><path d="M14,18 L34,18 L30,52 Q29,55 25,55 L16,55 Q12,55 13,51 Z" fill="#2e7d32" stroke="#1b5e20" stroke-width="3" stroke-linejoin="round"/><path d="M30,24 Q40,26 38,38" fill="none" stroke="#1b5e20" stroke-width="3"/><rect x="66" y="29" width="12" height="7" rx="2" fill="#cfd8dc" stroke="#607d8b" stroke-width="2"/><circle cx="20" cy="14" r="3" fill="#a5d6a7"/></svg>';
   function juMove(p){ var j=Q.ju, g=juGeo(), v=Math.round((g.ty+g.th-p[1])/g.th*j.cap/j.step)*j.step; v=Math.max(0,Math.min(j.cap,v)); if(v===j.lev) return; j.lev=v; j.res=""; K.tone([300+v*20],.02); draw(); }
   function juGo(){ var j=Q.ju;
     if(j.lev===j.T){ j.st=1; j.res="ok"; Q.sp=null; Q.hdMove=null; K.hideAll(); draw(); return right(["🚂 TOOT TOOT! "+j.why[0],"🚂 呜呜——！"+j.why[1]]); }
@@ -597,9 +624,16 @@
   function juScene(){ var j=Q.ju, g=juGeo(), h='', i;
     h+='<div class="tub'+(j.res==="flood"?" over":"")+'" style="left:'+f1(g.tx)+'px;top:'+f1(g.ty)+'px;width:'+f1(g.tw)+'px;height:'+f1(g.th)+'px"><i class="wat jw" style="height:'+f1(j.lev/j.cap*100)+'%"></i></div>';
     for(i=0;i<=j.cap;i+=j.step){ var yy=g.ty+g.th-g.th*i/j.cap, big=i%j.lab===0; h+='<i class="mk'+(big?" big":"")+'" style="left:'+f1(g.tx+g.tw)+'px;top:'+f1(yy)+'px"></i>'; if(big) h+='<div class="mkl" style="left:'+f1(g.tx+g.tw+(g.wide?30:24))+'px;top:'+f1(yy)+'px">'+i+' L</div>'; }
-    h+='<div class="smon sm still" style="left:'+f1(g.tx+g.tw/2)+'px;top:'+f1(g.ty-(g.wide?40:32))+'px">'+(j.res==="flood"?"🚂💦":"🚂")+'</div>';
-    var hy=g.ty+g.th-g.th*j.lev/j.cap; if(!j.st) h+='<div class="hd" data-hd="1" style="left:'+f1(g.tx-(g.wide?34:28))+'px;top:'+f1(hy)+'px">⇕</div>';
-    if(!Q.anim&&!j.st&&!Q.vc){ if(j.lev===j.T) Q.act={t:"go"}; else Q.act={t:"drag",sel:'#scene [data-hd]',T:[g.tx-30,g.ty+g.th-g.th*j.T/j.cap],trapGo:j.lev===0?1:0}; }
+    h+='<div class="smon sm still" style="left:'+f1(g.tx+g.tw*.8)+'px;top:'+f1(g.ty-(g.wide?40:32))+'px">'+(j.res==="flood"?"🚂💦":"🚂")+'</div>';
+    var px=g.tx-(g.wide?96:62), py=g.ty+g.th*.66, gw=g.wide?78:60, gx=j.dock?g.tx+g.tw*.2:px+8, gy=j.dock?g.ty-gw*.3:py-gw*.75, wy=g.ty+g.th-g.th*j.lev/j.cap;
+    h+='<div class="pump" style="left:'+f1(px)+'px;top:'+f1(py)+'px;width:'+f1(g.wide?64:48)+'px;height:'+f1(g.wide?96:76)+'px"><b>🧃</b></div>';
+    h+='<svg class="ov" style="z-index:4" width="'+f1(W)+'" height="'+f1(H)+'"><path d="M'+f1(px)+','+f1(py-(g.wide?48:38))+' C'+f1(px)+','+f1(py-(g.wide?120:90))+' '+f1(gx-gw*.9)+','+f1(gy-10)+' '+f1(gx-gw*.3)+','+f1(gy)+'" fill="none" stroke="#263238" stroke-width="6" stroke-linecap="round"/></svg>';
+    if(j.dock&&j.flow>0) h+='<i class="jstream" style="left:'+f1(gx+gw*.42)+'px;top:'+f1(gy+gw*.25)+'px;height:'+f1(Math.max(6,wy-gy-gw*.25))+'px"></i>';
+    if(j.dock&&!j.st) h+='<div class="drain'+(j.flow<0?" on":"")+'" data-drain="1" style="left:'+f1(g.tx-(g.wide?20:16))+'px;top:'+f1(g.ty+g.th-18)+'px">🚰<b>−</b></div>';
+    if(j.dock&&j.flow<0) h+='<i class="jdrip" style="left:'+f1(g.tx-(g.wide?34:28))+'px;top:'+f1(g.ty+g.th+4)+'px"></i>';
+    if(!j.st) h+='<div class="gun'+(j.dock?" dock":"")+(j.flow>0?" on":"")+(Q.sel==="gun"?" sel":"")+'" '+(j.dock?'data-pour="1"':'data-dg="gun"')+' style="left:'+f1(gx)+'px;top:'+f1(gy)+'px;width:'+f1(gw)+'px;height:'+f1(gw*.7)+'px">'+GUN+'</div>'+(j.dock&&!j.flow?'<div class="gunl" style="left:'+f1(gx-gw*.95)+'px;top:'+f1(gy-gw*.2)+'px">👆 '+T("hold","按住")+'</div>':'');
+    if(!j.dock&&!j.st) h+='<div class="jtop" data-drop="tank" style="left:'+f1(g.tx-10)+'px;top:'+f1(g.ty-50)+'px;width:'+f1(g.tw+20)+'px;height:'+f1(g.th*.6+50)+'px"></div>';
+    if(!Q.anim&&!j.st&&!Q.vc){ if(!j.dock) Q.act={t:"drag",sel:'#scene [data-dg="gun"]',to:'#scene [data-drop="tank"]'}; else if(j.lev===j.T) Q.act={t:"go"}; else if(j.lev<j.T) Q.act={t:"tap",sel:'#scene [data-pour]',trapGo:j.lev===0?1:0}; else Q.act={t:"tap",sel:'#scene [data-drain]'}; }
     return h; }
 
   // ---------- 6. dino circus: dividing into rows, rounding the crowd ----------
