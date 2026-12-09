@@ -1081,8 +1081,8 @@ var SHELF_GAMES={'Math|Grade 2':[
   art:'<div style="font-size:64px;line-height:1">🐲</div><div style="font-size:30px;letter-spacing:4px">🎂🍫🎈🧁</div>',q:'¾ ○ ⅔',bg:'linear-gradient(180deg,#fce4ec,#f8bbd0)'},
  {id:'zoo-express',e:'🚂',file:'math-game/zoo-express.html',name:'Crazy Zoo Express',title:'Crazy Zoo Express',sub:'Build your own train and race the raccoon: feed the clock monster, jump through the time tunnel, balance the seesaw elephant, fill the hippo bath and measure the giraffe. 疯狂动物火车：几点几分、经过的时间、克和千克、升、半英寸和四分之一英寸、线图',
   art:'<div style="font-size:64px;line-height:1">🚂</div><div style="font-size:30px;letter-spacing:4px">⏰🐘🦛🦒</div>',q:'3:45 + 20 min',bg:'linear-gradient(180deg,#e0f2f1,#b2dfdb)'},
- {id:'shapes',e:'🔷',file:'math-game/shapes.html',name:'Quadrilaterals Practice',title:'Quadrilaterals Practice',sub:'Sort the shapes and solve shape riddles! 四边形',
-  art:'<div style="font-size:64px;line-height:1">🔷</div><div style="font-size:30px;letter-spacing:4px">🟦🔶🟨🪁</div>',q:'4 sides?',bg:'linear-gradient(180deg,#3f8fd8,#7cc0f0)'}
+ {id:'dino-park',e:'🦕',file:'math-game/dino-park.html',name:'Crazy Dino Park',title:'Crazy Dino Park',sub:'Build your patrol car and race the crocodile bulldozer: sort shapes from the gacha, solve the footprint mystery, fence in the dinos, find the stolen plank and give the long-neck the most room. 疯狂恐龙乐园：四边形、周长、求缺的边、周长和面积',
+  art:'<div style="font-size:64px;line-height:1">🦕</div><div style="font-size:30px;letter-spacing:4px">🎰🧱🍪🐊</div>',q:'P = 2 × (5 + 3)',bg:'linear-gradient(180deg,#f1f8e9,#c5e1a5)'},
  ],
  'Math|Grade 4':[
  {id:'factors',e:'🏰',file:'math-game/factors.html',name:'Factors & Multiples Practice',title:'Factors & Multiples Practice',sub:'Cookie trays, frog hops, prime or composite, balloons and bunnies: build the castle! 因数和倍数：因数城堡',
@@ -1148,7 +1148,7 @@ var SHELF_GAMES={'Math|Grade 2':[
 var GAME_UNIT={'critter-catch':1,'hungry-monsters':2,'shape-ninja':3,'bunny-run':4,'number-arcade':5,'block-town':6,'toy-lab':7,'obstacle-course':'R',
  'duck-pond':1,'story':2,'ten-frame':3,'eggs':4,'beads':5,'rescue':6,'shapes1':7,'island':'R',
  'fair-day':1,'rocket-base':2,'bridge-builders':3,'frog-jump':4,'block-city':[5,7],'shop-day':6,'clock':6,'shapes2':6,'veggie-garden':8,'review-express':'R',
- 'pirate-ship':4,'dragon-party':5,'zoo-express':6,'shapes':7,
+ 'pirate-ship':4,'dragon-party':5,'zoo-express':6,'dino-park':7,
  'factors':1,'fraction-bakery':2,'fraction-station':3,'number-tower':4,'math-park':5,'number-farm':6,'angle-harbor':7,'kite-festival':8,'balloon-tour':'R',
  'cube-warehouse':1,'chocolate-factory':2,'potion-shop':3,'rocket-cargo':4,'decimal-sports':5,'decimal-town':5,'camp-adventure':6,'treasure-island':7,'magic-kitchen':8,
  'gift-workshop':1,'ratio-carnival':2,'night-market':3,'forest-camp':4,'crazy-harbor':5,'crazy-lab':6,'ice-fire-island':7,'animal-games':8,'alien-trip':9,'circus-parade':1,'slime-adventure':2,'monster-canteen':3};
@@ -1167,7 +1167,7 @@ var BOOK_GAMES={'dot-plots-histograms-and-box-plots':'animal-games','mean-median
  'telling-time-to-the-minute':'zoo-express','elapsed-time':'zoo-express','line-plots-with-halves-and-fourths':'zoo-express',
  'understanding-area':'slime-adventure','relating-area-to-multiplication':'slime-adventure',
  'adding-and-subtracting-within-1000':'monster-canteen','rounding-to-ten-and-hundred':'monster-canteen','two-step-problems-bigger-numbers':'monster-canteen',
- 'measuring-liquid-volume-and-mass':'zoo-express','quadrilaterals-and-their-attributes':'shapes'};
+ 'measuring-liquid-volume-and-mass':'zoo-express','quadrilaterals-and-their-attributes':'dino-park','perimeter-around-a-shape':'dino-park'};
 function gameForBook(b){var id=b&&BOOK_GAMES[b.slug],out=null;if(!id)return null;Object.keys(SHELF_GAMES).forEach(function(k){SHELF_GAMES[k].forEach(function(x){if(x.id===id)out=x;});});return out;}
 function gameCrowns(x){if(!window.GameProgress)return '';var n=GameProgress.total(x.id),r=GameProgress.readyCount(x.id);if(!n)return '';return '<span title="Skill crowns 技能皇冠" style="background:#F3E9FF;border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px;color:#4A3394">👑 '+n+'</span>'+(r?'<span style="background:#FFE3EC;border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px;color:#B0244E">'+r+' crown'+(r>1?'s':'')+' ready 可以赢皇冠</span>':'');}
 function gameCard(c,x,i){return '<button class="bk ttgame" data-game="'+i+'" style="box-shadow:0 7px 0 '+c[1]+'55"><div style="position:relative;aspect-ratio:700/520;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:'+x.bg+'">'+x.art+'<div style="font-family:Fredoka,sans-serif;font-weight:700;font-size:30px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.18)">'+x.q+'</div>'+unitBadge(x)+'</div><div style="padding:14px 16px 18px;flex:1;display:flex;flex-direction:column"><div style="font-family:Fredoka,sans-serif;font-weight:700;font-size:22px;line-height:1.1">'+x.title+'</div><div style="font-weight:700;color:#4A5878;margin-top:4px;font-size:15px">'+x.sub+'</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:10px"><span style="background:#FFC93C;border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px">🎮 Game 游戏</span>'+gameCrowns(x)+'</div></div></button>';}
