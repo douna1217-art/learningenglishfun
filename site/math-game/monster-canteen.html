@@ -185,6 +185,10 @@
  .mb.s{width:11px;height:11px}.mb.m{width:17px;height:17px}.mb.l{width:27px;height:27px}.mtray>b{font-size:.78rem}.plid b{font-size:2.2rem}.plid span{font-size:1.2rem}.pvt{font-size:.82rem;padding:1px 7px}.tix span{font-size:1rem}.mon{font-size:2.6rem}.pig{font-size:2.8rem}.pig b{font-size:.85rem}
  .pins{font-size:2rem}.ball{width:42px;height:42px;font-size:.8rem;line-height:42px}.strike{font-size:1.8rem}.shaft{width:62px}.cab{width:58px;height:54px}.cab b{font-size:.95rem}.cab span{font-size:1.5rem;line-height:32px}
  .goal{font-size:.9rem}.goal b{font-size:1.15rem}.rmon{font-size:1.9rem}.rmon b{font-size:.78rem}.tv{font-size:.88rem}.bseg{font-size:.9rem}.whole{font-size:1rem}.lineup{font-size:1.8rem}.smon{font-size:3.2rem}.meter{font-size:1.3rem}}
+
+.btns .pd{font-family:Fredoka,sans-serif;font-size:1.4rem;padding:7px 0}
+.av{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;min-width:1.9em;height:1.55em;padding:0 .2em;margin:2px .15em;border-radius:12px;background:#fff;border:3px solid #f5b301;box-shadow:0 3px 0 rgba(0,0,0,.12);color:#a06a00;font:700 1.3em/1 Fredoka,sans-serif}.av:empty{animation:avb 1.4s ease-in-out infinite}@keyframes avb{50%{border-color:#ffe08a;background:#fffbe8}}
+.av.no{background:#ffd6d0;color:#b0352c;border-color:#e8504a;animation:avsh .4s}@keyframes avsh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}.av.ok{background:#bff0cf;color:#1f7a3f;border-color:#2f9e5b}
 </style>
 </head><body>
 <script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20270101a"></script><script src="g1kit.js?v=20270101a"></script>
@@ -378,6 +382,16 @@
     Q.anim=true; burst(); K.tone([523,659,784],.07);
     K.later(function(){ if(Q.over) return; var s2=Q.su; Q.su=null; Q.scene=s2.sc; Q.anim=false; s2.next(); },1500); }
 
+  // ---------- the number pad: the child writes the number ----------
+  function pad(){ var h=""; for(var d=1;d<=9;d++) h+='<button type="button" class="bb pd" data-d="'+d+'">'+d+'</button>'; h+='<button type="button" class="bb pd" data-d="0">0</button><button type="button" class="bb pd" data-d="x">⌫</button><button type="button" class="bb pd main" data-d="ok">✓</button>'; K.btns(h,innerWidth>=700?12:6); Q.val=""; }
+  function setVal(v){ Q.val=v; var e=$("av"); if(e){ e.textContent=v||""; e.className="av"; } }
+  function key(d){ if(busyQ()||!Q.typing) return;
+    if(d==="ok"){ if(Q.val!=="") Q.typing(+Q.val); return; }
+    K.tone([600],.04); if(d==="x") setVal(Q.val.slice(0,-1)); else if(Q.val.length<4) setVal(Q.val==="0"?d:Q.val+d); }
+  function padBad(){ var e=$("av"); if(e){ e.classList.remove("no"); void e.offsetWidth; e.classList.add("no"); } Q.val=""; K.later(function(){ var e2=$("av"); if(e2&&Q.val===""){ e2.textContent=""; e2.className="av"; } },500); }
+  function padOk(v){ var e=$("av"); if(e){ e.textContent=v; e.className="av ok"; } }
+  function typeAsk(ans,onRight,onWrong){ pad(); Q.act={t:"type",ans:ans}; Q.typing=function(v){ if(v===ans) onRight(); else onWrong(v); }; }
+
   // ---------- meatballs: 1 small, 10 = 1 medium, 10 medium = 1 giant ----------
   var MBN=[["small","小丸"],["medium","中丸"],["giant","巨无霸"]], MBV=[1,10,100], PVN=[["Ones","个位"],["Tens","十位"],["Hundreds","百位"]];
   function balls(k,n){ var o=''; for(var i=0;i<n;i++) o+='<i class="mb '+"sml".charAt(k)+'"></i>'; return o; }
@@ -395,20 +409,20 @@
     var s=a+b, da3=digs(a), db3=digs(b), nc=0, cat="", i;
     for(i=0;i<3;i++) nc+=((da3[i]+db3[i])%10)*P10(i);
     for(i=2;i>=0;i--) if(cat||da3[i]+db3[i]||!i) cat+=String(da3[i]+db3[i]);
-    task(["🍡 "+cn.mon[0]+" ordered "+a+" and "+b+" meatballs, all in the pot under the lid! How many is that? "+a+" + "+b+" = ?","🍡 "+cn.mon[0]+cn.mon[2]+"点了 "+a+" 颗和 "+b+" 颗肉丸，全倒进锅里盖上了锅盖！一共多少颗？"+a+" + "+b+" = ？"]);
-    ask(three(s,[nc,+cat<1000?+cat:0,s+10,s-10,s+100]),null,function(){ K.tone([523,659,784],.07); fx(cnGeo().bx.x+cnGeo().bx.w/2,cnGeo().ty+20,"✓"); cnOpen(1); },function(){ cnOpen(0); }); }
+    task(["🍡 "+cn.mon[0]+" ordered "+a+" and "+b+" meatballs, all in the pot under the lid! How many is that? Write it: <b>"+a+" + "+b+" =</b> <span class='av' id='av'></span>","🍡 "+cn.mon[0]+cn.mon[2]+"点了 "+a+" 颗和 "+b+" 颗肉丸，全倒进锅里盖上了锅盖！一共多少颗？写出来：<b>"+a+" + "+b+" =</b> <span class='av' id='av'></span>"]);
+    draw(); typeAsk(s,function(){ K.tone([523,659,784],.07); cnOpen(1); },function(){ cnOpen(0); }); }
   // open the lid: right → merge to prove it; wrong → explain, then merge to see why
   function cnOpen(right){ var cn=Q.cn, a=cn.a, b=cn.b, s=a+b, da=digs(a), db=digs(b), os=da[0]+db[0], ts=da[1]+db[1]+(os>=10?1:0), ex;
-    Q.pick=null; K.hideAll(); cn.lid=0; cn.miss=right?0:1;
+    Q.pick=null; Q.typing=null; padOk(cn.a+cn.b===0?"":right?String(cn.a+cn.b):""); K.hideAll(); cn.lid=0; cn.miss=right?0:1;
     if(os>=10) ex=["Ones: "+da[0]+" + "+db[0]+" = "+os+" small balls. That's 1 ten and "+(os-10)+" ones, so merge 10 small into 1 medium!","个位："+da[0]+" + "+db[0]+" = "+os+" 颗小丸，就是 1 个十和 "+(os-10)+" 个一，所以要把 10 颗小丸合成 1 颗中丸！"];
     else if(ts>=10) ex=["Tens: "+ts+" medium balls. That's 1 hundred and "+(ts-10)+" tens, so merge 10 medium into 1 giant!","十位："+ts+" 颗中丸，就是 1 个百和 "+(ts-10)+" 个十，所以要把 10 颗中丸合成 1 颗巨无霸！"];
     else ex=["No pile reaches 10 here, so nothing needs merging: just count hundreds, tens and ones.","这次哪一堆都不到 10 颗，不用合体：数一数百位、十位、个位就行。"];
-    if(right) task(["✅ Yes, "+s+"! Lift the lid. "+ex[0]+" Then press Fire!","✅ 对，"+s+"！掀开锅盖。"+ex[1]+"然后按“发射！”"]);
-    else { fail(["Oops, that's not it. Let's lift the lid and look. "+ex[0],"不对哦，我们掀开锅盖看看。"+ex[1]]); if(Q.over) return; task(["👀 "+ex[0]+" Then press Fire!","👀 "+ex[1]+"然后按“发射！”"]); }
-    K.btns('<button type="button" class="bb go" data-s="go">💥 '+T("Fire!","发射！")+'</button>',1);
-    Q.sp=function(){ if(busyQ()||cn.st||cn.res||cn.lid) return; cnFire(); }; draw(); }
+    var wr=[" Then count the trays yourself and write the number: <span class='av' id='av'></span> ✓ fires the cannon!","然后自己数一数烤盘，写出这个数：<span class='av' id='av'></span> 按 ✓ 发射！"];
+    if(right) task(["✅ Yes, "+s+"! Lift the lid. "+ex[0]+wr[0],"✅ 对，"+s+"！掀开锅盖。"+ex[1]+wr[1]]);
+    else { fail(["Oops, that's not it. Let's lift the lid and look. "+ex[0],"不对哦，我们掀开锅盖看看。"+ex[1]]); if(Q.over) return; task(["👀 "+ex[0]+wr[0],"👀 "+ex[1]+wr[1]]); }
+    draw(); typeAsk(s,function(){ cnFire(s); },function(v){ cnFire(v); }); }
   function cnGeo(){ var bx=area(), wide=bx.w>560, tw=Math.min(wide?200:130,(bx.w-24)/3-6), th=Math.min(wide?190:150,bx.h*.42), ty=bx.y+(wide?84:80), tx0=bx.x+bx.w/2-1.5*tw-8;
-    return {wide:wide,bx:bx,tw:tw,th:th,ty:ty,X:function(k){ return tx0+(2-k)*(tw+8); },mon:[bx.x+bx.w-(wide?60:40),bx.y+(wide?34:30)],gun:[bx.x+(wide?70:46),ty+th+(wide?56:46)]}; }
+    return {wide:wide,bx:bx,tw:tw,th:th,ty:ty,X:function(k){ return tx0+(2-k)*(tw+8); },mon:[bx.x+bx.w-(wide?60:40),bx.y+(wide?34:30)],gun:[bx.x+(wide?70:46),Math.min(ty+th+(wide?56:46),bx.y+bx.h-58)]}; }
   function cnScene(){ var cn=Q.cn, g=cnGeo(), h='', k;
     h+='<div class="tix" style="left:'+f1(g.bx.x+4)+'px;top:'+f1(g.bx.y+4)+'px"><span>🧾 '+cn.a+'</span><span>🧾 '+cn.b+'</span></div>';
     h+='<div class="mon'+(cn.res==="fire"?" yum":cn.res==="jam"?" lol":"")+'" style="left:'+f1(g.mon[0])+'px;top:'+f1(g.mon[1])+'px">'+cn.mon[0]+(cn.res==="fire"?'<b>😋</b>':'')+'</div>';
@@ -417,18 +431,19 @@
     h+='<div class="gun'+(cn.res==="jam"?" jam":cn.res==="fire"?" boom":"")+'" style="left:'+f1(g.gun[0])+'px;top:'+f1(g.gun[1])+'px"></div>'+chefDiv(g.gun[0]+(g.wide?84:62),g.gun[1]-4,g.wide?36:28,cn.res==="jam"?"saucy":cn.res==="fire"?"dance":"");
     if(cn.res==="fire") for(k=0;k<5;k++) h+='<div class="shot" style="left:'+f1(g.gun[0])+'px;top:'+f1(g.gun[1]-10)+'px;--dx:'+f1(g.mon[0]-g.gun[0])+'px;--dy:'+f1(g.mon[1]-g.gun[1]+10)+'px;animation-delay:'+(k*.12)+'s"></div>';
     if(cn.res==="jam") for(k=0;k<6;k++) h+='<div class="splat" style="left:'+f1(g.gun[0]+30+k*14)+'px;top:'+f1(g.gun[1]-20)+'px;animation-delay:'+(k*.07)+'s">🍅</div>';
-    if(!Q.anim&&cn.st===0&&!cn.res&&!Q.pick&&!cn.lid){ var m=cn.c[0]>=10?0:cn.c[1]>=10?1:-1; if(m>=0) Q.act={t:"tap",sel:'#scene [data-mt="'+m+'"]',trapGo:1,P:[g.X(m)+g.tw/2,g.ty+g.th/2],T:[g.X(m+1)+g.tw/2,g.ty+g.th/2]}; else Q.act={t:"go"}; }
+    if(!Q.anim&&cn.st===0&&!cn.res&&!Q.pick&&!cn.lid){ var m=cn.c[0]>=10?0:cn.c[1]>=10?1:-1; if(m>=0) Q.act={t:"tap",sel:'#scene [data-mt="'+m+'"]',trapType:cn.a+cn.b,P:[g.X(m)+g.tw/2,g.ty+g.th/2],T:[g.X(m+1)+g.tw/2,g.ty+g.th/2]}; else Q.act={t:"type",ans:cn.a+cn.b}; }
     return h; }
   function cnMerge(k){ var cn=Q.cn; if(busyQ()||cn.st||cn.res||cn.lid) return;
     if(k>=2){ K.tone([300],.06); return tell(["A giant is already the biggest meatball there is!","巨无霸已经是最大的肉丸啦！"]); }
     if(cn.c[k]<10){ K.tone([300],.06); return tell(["Only "+cn.c[k]+" here: you need 10 to merge.","这里只有 "+cn.c[k]+" 颗，要 10 颗才能合体。"]); }
     cn.c[k]-=10; cn.c[k+1]++; cn.merged++; K.tone(k?[200,120,400]:[700,1000],.08,k?"sawtooth":undefined); if(k){ var st=$("stage"); st.classList.remove("quake"); void st.offsetWidth; st.classList.add("quake"); }
     var g=cnGeo(); fx(g.X(k+1)+g.tw/2,g.ty+20,k?T("BOOM!","轰！"):T("POP!","啵！")); draw(); }
-  function cnFire(){ var cn=Q.cn, a=cn.a, b=cn.b, s=a+b;
+  function cnFire(v){ var cn=Q.cn, a=cn.a, b=cn.b, s=a+b; if(busyQ()||cn.st||cn.res||cn.lid) return;
     if(cn.c[0]>=10||cn.c[1]>=10){ var k=cn.c[0]>=10?0:1; cn.res="jam"; K.tone([200,150,90],.12,"sawtooth"); draw();
       fail(["JAM! "+cn.c[k]+" "+(k?"medium":"small")+" balls are stuck in the barrel, and sauce sprays all over your chef! 10 "+(k?"medium balls make 1 giant":"small balls make 1 medium")+": merge first.","堵住啦！"+cn.c[k]+" 颗"+(k?"中丸":"小丸")+"卡在炮管里，番茄酱喷了小厨师一脸！10 颗"+(k?"中丸合成 1 颗巨无霸":"小丸合成 1 颗中丸")+"，要先合体。"]);
-      if(!Q.over){ Q.anim=true; K.later(function(){ if(Q.over) return; cn.res=""; Q.anim=false; draw(); },1700); } return; }
-    cn.res="fire"; cn.st=1; K.tone([90,60,900],.1,"sawtooth"); draw();
+      padBad(); if(!Q.over){ Q.anim=true; K.later(function(){ if(Q.over) return; cn.res=""; Q.anim=false; draw(); },1700); } return; }
+    if(v!==s){ K.tone([300],.06); padBad(); return tell(["Hmm, that's not what the trays show. Count each tray again: hundreds, then tens, then ones.","嗯，烤盘里不是这个数。再数一遍：先数百位，再数十位，最后数个位。"]); }
+    Q.typing=null; padOk(v); cn.res="fire"; cn.st=1; K.tone([90,60,900],.1,"sawtooth"); draw();
     var why=[a+" + "+b+" = "+s+": "+cn.c[2]+" giant, "+cn.c[1]+" medium and "+cn.c[0]+" small.",a+" + "+b+" = "+s+"："+cn.c[2]+" 颗巨无霸、"+cn.c[1]+" 颗中丸、"+cn.c[0]+" 颗小丸。"];
     var msg=["💥 KA-BOOM! The meatballs fly into "+cn.mon[1]+"'s mouth. “Mmm, "+s+"!” "+why[0],"💥 轰！肉丸全飞进了"+cn.mon[2]+"嘴里。“嗯——"+s+" 颗！”"+why[1]];
     if(cn.miss){ Q.anim=true; Q.sp=null; K.hideAll(); tell([msg[0]+" Now try another one like it!",msg[1]+"再来一道同类的！"]); return K.later(function(){ if(Q.over) return; Q.anim=false; cnNext(); },2600); }
@@ -444,7 +459,7 @@
     hr.N=N; hr.M=M; hr.c=digs(N); hr.g=[0,0,0]; hr.res=""; hr.st=0; hr.q=1; hr.miss=0; Q.anim=false; Q.sp=null; K.hideAll(); hrAsk(); }
   // after the answer: give the pig M balls to see it (smash when a pile runs short)
   function hrPlay(right){ var hr=Q.hr, N=hr.N, M=hr.M, R=N-M, dn=digs(N), dm=digs(M), ex;
-    Q.pick=null; K.hideAll(); hr.q=0; hr.miss=right?0:1;
+    Q.pick=null; Q.typing=null; K.hideAll(); hr.q=0; hr.miss=right?0:1;
     if(dn[0]<dm[0]) ex=["Ones: only "+dn[0]+", but the pig wants "+dm[0]+". Smash 1 medium into 10 small first!","个位：只有 "+dn[0]+" 颗，猪要 "+dm[0]+" 颗。先把 1 颗中丸砸成 10 颗小丸！"];
     else if(dn[1]<dm[1]) ex=["Tens: only "+dn[1]+" medium, but the pig wants "+dm[1]+". Smash 1 giant into 10 medium first!","十位：只有 "+dn[1]+" 颗中丸，猪要 "+dm[1]+" 颗。先把 1 颗巨无霸砸成 10 颗中丸！"];
     else ex=["Every pile has enough here, no smashing needed.","这次每一堆都够，不用砸。"];
@@ -475,15 +490,18 @@
     hr.c[k]--; hr.c[k-1]+=10; K.tone([150,90],.1,"square"); var st=$("stage"); st.classList.remove("quake"); void st.offsetWidth; st.classList.add("quake"); var g=hrGeo(); fx(g.X(k-1)+g.tw/2,g.ty+20,T("CRASH!","哐！")); draw(); }
   function hrGo(){ var hr=Q.hr, G=val(hr.g), M=hr.M, N=hr.N, R=N-M;
     if(G===M){ hr.res="eat"; K.tone([300,500,700],.08); draw();
-      hr.st=1; var msg=["🐷 “Nom nom! Exactly "+M+"!” The pig waddles off. Your plate keeps "+N+" − "+M+" = "+(N-M)+".","🐷 “吧唧吧唧！正好 "+M+" 颗！”偷吃猪舔着嘴走开了。盘子里还剩 "+N+" − "+M+" = "+(N-M)+" 颗。"];
-      if(hr.miss){ Q.anim=true; Q.sp=null; K.hideAll(); tell([msg[0]+" Now try another one like it!",msg[1]+"再来一道同类的！"]); return K.later(function(){ if(Q.over) return; Q.anim=false; hrNext(); },2600); }
-      burst(); return step(hrNext,msg,2200); }
+      hr.st=1; Q.sp=null; K.hideAll(); task(["🐷 “Nom nom! Exactly "+M+"!” The pig waddles off. Now count what's left on your plate and write it: <span class='av' id='av'></span>","🐷 “吧唧吧唧！正好 "+M+" 颗！”偷吃猪舔着嘴走开了。现在数一数盘子里还剩多少，写出来：<span class='av' id='av'></span>"]);
+      return typeAsk(N-M,function(){ hrDone(); },function(){ K.tone([300],.06); padBad(); tell(["Hmm, count your plate again: hundreds, then tens, then ones.","嗯，再数一遍盘子：先数百位，再数十位，最后数个位。"]); }); }
     hr.res=G<M?"mad":"burp"; K.tone(G<M?[200,150]:[90,70,60],.14,"sawtooth"); draw();
     fail(G<M?["Only "+G+"? The pig is so cross it takes a bite out of the table! It wants "+M+": "+M+" − "+G+" = "+(M-G)+" more.","才 "+G+" 颗？偷吃猪气得把桌子啃掉了一角！它要 "+M+" 颗：还差 "+M+" − "+G+" = "+(M-G)+" 颗。"]:["You gave "+G+": "+(G-M)+" too many! The pig gulps them all and lets out a burp so huge the lamp swings. It only wanted "+M+".","你给了 "+G+" 颗，多了 "+(G-M)+" 颗！偷吃猪全吞下去，打了一个超大的嗝，吊灯都晃了。它只要 "+M+" 颗。"]);
     if(!Q.over){ Q.anim=true; K.later(function(){ if(Q.over) return; hr.res=""; Q.anim=false; draw(); },1600); } }
+  function hrDone(){ var hr=Q.hr, N=hr.N, M=hr.M; Q.typing=null; padOk(N-M);
+    var msg=["🍽️ Right, "+N+" − "+M+" = "+(N-M)+". Still plenty for the monsters!","🍽️ 对，"+N+" − "+M+" = "+(N-M)+"。还够怪兽们吃！"];
+    if(hr.miss){ Q.anim=true; Q.sp=null; K.hideAll(); tell([msg[0]+" Now try another one like it!",msg[1]+"再来一道同类的！"]); return K.later(function(){ if(Q.over) return; Q.anim=false; hrNext(); },2600); }
+    burst(); step(hrNext,msg,2200); }
   function hrAsk(){ var hr=Q.hr, N=hr.N, M=hr.M, R=N-M, dn=digs(N), dm=digs(M), sfl=Math.abs(dn[0]-dm[0])+10*Math.abs(dn[1]-dm[1])+100*Math.abs(dn[2]-dm[2]);
-    draw(); task(["🔨 The greedy pig wants "+M+" of your "+N+" meatballs! How many will you have left? "+N+" − "+M+" = ?","🔨 偷吃猪要从你的 "+N+" 颗肉丸里拿走 "+M+" 颗！你还剩多少颗？"+N+" − "+M+" = ？"]);
-    ask(three(R,[sfl,R+10,R-10,R+100]),null,function(){ K.tone([523,659,784],.07); hrPlay(1); },function(){ hrPlay(0); }); }
+    task(["🔨 The greedy pig wants "+M+" of your "+N+" meatballs! How many will you have left? Write it: <b>"+N+" − "+M+" =</b> <span class='av' id='av'></span>","🔨 偷吃猪要从你的 "+N+" 颗肉丸里拿走 "+M+" 颗！你还剩多少颗？写出来：<b>"+N+" − "+M+" =</b> <span class='av' id='av'></span>"]);
+    draw(); typeAsk(R,function(){ K.tone([523,659,784],.07); hrPlay(1); },function(){ hrPlay(0); }); }
 
   // ---------- 3. number bowling: rounding; place the ball on the lane, then which pin does it knock down ----------
   function newBowl(){ Q.need=4; Q.bw={}; Q.scene=bwScene; bwNext(); }
@@ -669,6 +687,7 @@
   function sceneZ(){ var sc=$("scene"), r=sc.getBoundingClientRect(); return {r:r,z:(sc.offsetWidth&&r.width/sc.offsetWidth)||1}; }
   function scP(e){ var s=sceneZ(); return [(e.clientX-s.r.left)/s.z,(e.clientY-s.r.top)/s.z]; }
   $("btns").addEventListener("click",function(e){ var b=e.target.closest?e.target.closest("button"):null; if(!b||!Q||b.disabled) return;
+    if(b.hasAttribute("data-d")) return key(b.getAttribute("data-d"));
     if(b.hasAttribute("data-o")&&Q.pick) return Q.pick(+b.getAttribute("data-o"));
     if(b.hasAttribute("data-s")&&Q.sp) return Q.sp(b.getAttribute("data-s")); });
   $("scene").addEventListener("click",function(e){ if(!Q||!e.target.closest||moved) return;
@@ -707,7 +726,7 @@
     if(Q.su) return;
     if(!Q.cl&&Q.k==="boss"&&Q.bs&&Q.bs.st===0&&/^[1-4]$/.test(e.key)) return bsTap(+e.key-1);
     if(!Q.cl&&Q.k==="bowl"&&Q.bw&&Q.bw.st===1&&!Q.bw.res&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){ e.preventDefault(); return bwPin(e.key==="ArrowLeft"?0:1); }
-    if(!Q.cl&&Q.k==="cannon"&&Q.cn&&Q.cn.st===0&&!Q.cn.lid&&/^[1-3]$/.test(e.key)) return cnMerge(3-(+e.key));
+    if(Q.typing&&!Q.cl){ if(/^[0-9]$/.test(e.key)) return key(e.key); if(e.key==="Backspace"){ e.preventDefault(); return key("x"); } if(e.key==="Enter"){ e.preventDefault(); return key("ok"); } }
     if(!Q.sp) return;
     if(!Q.cl&&Q.k==="lift"&&Q.lf&&Q.lf.st===0){ var lk={ArrowUp:"+1",ArrowDown:"-1",PageUp:"+10",PageDown:"-10"}[e.key]; if(lk){ e.preventDefault(); return Q.sp(lk); } }
     if(!Q.cl&&Q.act&&Q.act.t==="slide"){ var s={ArrowUp:1,ArrowRight:1,"+":1,ArrowDown:-1,ArrowLeft:-1,"-":-1,Enter:"go"}[e.key]; if(s!=null){ e.preventDefault(); Q.sp(String(s)); } return; }
