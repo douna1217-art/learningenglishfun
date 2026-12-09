@@ -187,6 +187,11 @@
 .drain.on{transform:translate(-50%,-50%) scaleX(-1) rotate(-15deg)}
 .jdrip{position:absolute;z-index:6;width:8px;height:12px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#29b6f6;animation:jdr .3s linear infinite}
 @keyframes jdr{from{transform:translateY(0)}to{transform:translateY(18px)}}
+
+.jhand{position:absolute;z-index:11;pointer-events:none;font-size:1.9rem;line-height:1;margin:6px 0 0 -4px;animation:jhd 2s ease-in-out infinite}
+@keyframes jhd{0%,15%{transform:translate(0,0)}70%,100%{transform:translate(var(--dx),var(--dy))}}
+.gunl.dr{color:#e65100;box-shadow:0 0 0 2px #ffb74d;font-size:.95rem}
+.jpour{position:absolute;z-index:3;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
 </style>
 </head><body>
 <script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20270101a"></script><script src="g1kit.js?v=20270101a"></script>
@@ -631,8 +636,13 @@
     if(j.dock&&j.flow>0) h+='<i class="jstream" style="left:'+f1(gx+gw*.42)+'px;top:'+f1(gy+gw*.25)+'px;height:'+f1(Math.max(6,wy-gy-gw*.25))+'px"></i>';
     if(j.dock&&!j.st) h+='<div class="drain'+(j.flow<0?" on":"")+'" data-drain="1" style="left:'+f1(g.tx-(g.wide?20:16))+'px;top:'+f1(g.ty+g.th-18)+'px">🚰<b>−</b></div>';
     if(j.dock&&j.flow<0) h+='<i class="jdrip" style="left:'+f1(g.tx-(g.wide?34:28))+'px;top:'+f1(g.ty+g.th+4)+'px"></i>';
-    if(!j.st) h+='<div class="gun'+(j.dock?" dock":"")+(j.flow>0?" on":"")+(Q.sel==="gun"?" sel":"")+'" '+(j.dock?'data-pour="1"':'data-dg="gun"')+' style="left:'+f1(gx)+'px;top:'+f1(gy)+'px;width:'+f1(gw)+'px;height:'+f1(gw*.7)+'px">'+GUN+'</div>'+(j.dock&&!j.flow?'<div class="gunl" style="left:'+f1(gx-gw*.95)+'px;top:'+f1(gy-gw*.2)+'px">👆 '+T("hold","按住")+'</div>':'');
-    if(!j.dock&&!j.st) h+='<div class="jtop" data-drop="tank" style="left:'+f1(g.tx-10)+'px;top:'+f1(g.ty-50)+'px;width:'+f1(g.tw+20)+'px;height:'+f1(g.th*.6+50)+'px"></div>';
+    if(!j.st) h+='<div class="gun'+(j.dock?" dock":"")+(j.flow>0?" on":"")+(Q.sel==="gun"?" sel":"")+'" '+(j.dock?'data-pour="1"':'data-dg="gun"')+' style="left:'+f1(gx)+'px;top:'+f1(gy)+'px;width:'+f1(gw)+'px;height:'+f1(gw*.7)+'px">'+GUN+'</div>'+(j.dock&&!j.flow?'<div class="gunl" style="left:'+f1(gx-gw*.95)+'px;top:'+f1(gy-gw*.2)+'px">👆 '+T("Hold to pour","按住加油")+'</div>':'');
+    if(!j.dock&&!j.st){ var mx=g.tx+g.tw*.3, my=g.ty-gw*.3;
+      h+='<div class="jtop" data-drop="tank" style="left:'+f1(g.tx-14)+'px;top:'+f1(g.ty-60)+'px;width:'+f1(g.tw+28)+'px;height:'+f1(g.th+74)+'px"></div>';
+      h+='<svg class="ov" style="z-index:8" width="'+f1(W)+'" height="'+f1(H)+'"><path d="M'+f1(gx+gw*.3)+','+f1(gy-gw*.45)+' Q'+f1((gx+mx)/2)+','+f1(Math.min(gy,my)-gw*1.1)+' '+f1(mx-gw*.45)+','+f1(my-gw*.35)+'" fill="none" stroke="#ff9800" stroke-width="5" stroke-linecap="round"/><path d="M'+f1(mx-gw*.45-12)+','+f1(my-gw*.35-14)+' L'+f1(mx-gw*.45+4)+','+f1(my-gw*.35+2)+' L'+f1(mx-gw*.45-18)+','+f1(my-gw*.35+6)+'" fill="#ff9800" stroke="#ff9800" stroke-width="4" stroke-linejoin="round"/></svg>';
+      h+='<div class="jhand" style="left:'+f1(gx)+'px;top:'+f1(gy)+'px;--dx:'+f1(mx-gx)+'px;--dy:'+f1(my-gy)+'px">👆</div>';
+      h+='<div class="gunl dr" style="left:'+f1(Math.max(g.bx.x+(g.wide?110:92),px+20))+'px;top:'+f1(py+(g.wide?66:56))+'px">'+T("Drag the nozzle to the tank top!","把加油枪拖到罐口！")+'</div>'; }
+    if(j.dock&&!j.st) h+='<div class="jpour" data-pour="1" style="left:'+f1(g.tx)+'px;top:'+f1(g.ty)+'px;width:'+f1(g.tw)+'px;height:'+f1(g.th)+'px"></div>';
     if(!Q.anim&&!j.st&&!Q.vc){ if(!j.dock) Q.act={t:"drag",sel:'#scene [data-dg="gun"]',to:'#scene [data-drop="tank"]'}; else if(j.lev===j.T) Q.act={t:"go"}; else if(j.lev<j.T) Q.act={t:"tap",sel:'#scene [data-pour]',trapGo:j.lev===0?1:0}; else Q.act={t:"tap",sel:'#scene [data-drain]'}; }
     return h; }
 
