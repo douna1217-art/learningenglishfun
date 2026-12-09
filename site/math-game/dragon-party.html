@@ -113,7 +113,8 @@
 .chd.choco{filter:sepia(1) saturate(3) brightness(.55)}
 .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.02;margin:0 .12em;font-weight:700}
 .fr>b:first-child{border-bottom:2px solid currentColor;padding:0 .12em}.fr>b{display:block;min-width:.8em;text-align:center}
-.fr .av{margin:1px 0;font-size:.9em}
+.fr .av{margin:1px 0;font-size:.8em;height:1.3em;min-width:1.6em;border-width:2px;border-radius:9px;box-shadow:none}
+@media (max-width:699px){.fr{line-height:.98}}
 /* bars */
 .bar{position:absolute;z-index:5;display:flex;border-radius:12px;overflow:hidden;box-shadow:0 0 0 3px #8d6e63,0 4px 0 3px rgba(0,0,0,.08);background:#fffde7}
 .bar .cell{display:block;height:100%;border-right:3px solid #8d6e63}.bar .cell:last-child{border-right:none}
@@ -503,7 +504,7 @@
     do{ b=L<=1?pick([2,4]):L===2?pick([2,3,4]):pick([3,4,6,8]); w=L<=1?rint(1,2):rint(1,3); } while(!fresh("pc"+b+"x"+w)&&t++<40);
     pc.b=b; pc.w=w; pc.n=b*w; pc.box=0; pc.st=0; pc.miss=0; pc.res=""; pc.rev=L>=2&&pc.r%2===0; Q.anim=false; Q.sp=null; K.hideAll();
     var q=pc.rev?w+" = "+FR(AV,b):FR(pc.n,b)+" = "+AV;
-    task(pc.rev?["🍿 Each popcorn piece is "+FR(1,b)+" of a box. How many pieces fill "+w+" whole box"+(w>1?"es":"")+"? <b>"+q+"</b>","🍿 每颗爆米花是一盒的 "+FR(1,b)+"。装满 "+w+" 整盒要几颗？<b>"+q+"</b>"]:["🍿 Each popcorn piece is "+FR(1,b)+" of a box. "+pc.n+" pieces is "+FR(pc.n,b)+". How many whole boxes is that? <b>"+q+"</b>","🍿 每颗爆米花是一盒的 "+FR(1,b)+"。"+pc.n+" 颗就是 "+FR(pc.n,b)+"。能装满几整盒？<b>"+q+"</b>"]); draw();
+    task(pc.rev?["🍿 1 piece = "+FR(1,b)+" box. How many pieces fill "+w+" box"+(w>1?"es":"")+"? <b>"+q+"</b>","🍿 每颗爆米花是一盒的 "+FR(1,b)+"。装满 "+w+" 整盒要几颗？<b>"+q+"</b>"]:["🍿 1 piece = "+FR(1,b)+" box. "+pc.n+" pieces = "+FR(pc.n,b)+". How many full boxes? <b>"+q+"</b>","🍿 每颗爆米花是一盒的 "+FR(1,b)+"。"+pc.n+" 颗就是 "+FR(pc.n,b)+"。能装满几整盒？<b>"+q+"</b>"]); draw();
     typeAsk(pc.rev?pc.n:w,function(){ pcPlay(1); },function(){ pcPlay(0); }); }
   function pcPlay(right){ var pc=Q.pc; Q.typing=null; K.hideAll(); pc.st=1; pc.miss=right?0:1;
     var dl=[" Tap the popcorn machine: each tap pops "+pc.b+" pieces into a box."," 点爆米花机：每点一次，蹦出 "+pc.b+" 颗装进一盒。"];
