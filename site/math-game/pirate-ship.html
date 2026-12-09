@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pirate Ship</title>
+<meta name="theme-color" content="#0277bd">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Crazy Pirate Ship, Grade 3 Unit 4: relating multiplication and division. Share the gold, fill the lifeboats, crack the treasure lock, tear the treasure map, fire cannon volleys, catch the banana thief and walk the plank, racing Captain Blackbeard Duck to the treasure island.">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.badge{position:absolute;right:6px;z-index:7;background:rgba(255,255,255,.92);border-radius:18px;padding:0;box-shadow:0 0 0 3px #fff,0 4px 0 3px rgba(0,0,0,.1);pointer-events:none;overflow:hidden;display:flex;flex-direction:column}
+.badge svg{flex:1;min-height:0;width:100%;display:block}
+.badge b{display:block;background:#ece2ff;font:700 .95rem/1.5 Fredoka,sans-serif;color:#3b2450;text-align:center;white-space:nowrap}
+.wrap.fitted .badge b{font-size:1.1rem}
+.badge.grow{animation:cgrow .7s}@keyframes cgrow{40%{transform:scale(1.25)}}
+.brick{position:absolute;z-index:9;font-size:1.8rem;pointer-events:none;transition:left .8s ease-in,top .8s ease-in,transform .8s ease-in}
+.goldf{z-index:1;border-radius:22px;box-shadow:inset 0 0 0 6px #f5b301,inset 0 0 22px 8px rgba(255,216,74,.7);animation:gpulse 1.6s infinite alternate}
+@keyframes gpulse{to{box-shadow:inset 0 0 0 6px #ffd84a,inset 0 0 30px 12px rgba(255,216,74,.9)}}
+.goldtag{display:block;font:700 .95rem Fredoka,sans-serif;color:#8268e0;margin-bottom:2px}
+.eqbig{font-family:Fredoka,sans-serif;font-size:1.4rem;color:#8268e0}
+.stage .helper{max-width:52%}
+.floor{position:absolute;left:0;right:0;bottom:0;z-index:0;background:repeating-linear-gradient(90deg,#b3e5fc 0 40px,#e1f5fe 40px 80px);box-shadow:inset 0 3px 0 #fff}
+.sv{position:absolute;left:0;top:0;z-index:2;overflow:visible;pointer-events:none}
+.sv text{font:700 14px Fredoka,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.wrap.fitted .sv text{font-size:17px}
+.tag{position:absolute;z-index:6;transform:translate(-50%,0);font:700 1.05rem Fredoka,sans-serif;color:#5a2a0c;background:#fff;border-radius:10px;padding:1px 9px;box-shadow:0 2px 0 rgba(0,0,0,.12);white-space:nowrap;pointer-events:none}
+.tag.ok{background:#d9f7e2;color:#1f7a3f}.tag.no{background:#ffe0dc;color:#b0352c}.tag.big{font-size:1.35rem;padding:3px 12px}
+.wrap.fitted .tag{font-size:1.25rem}
+.btns .bb{font-family:Fredoka,sans-serif;font-size:1.15rem;padding:9px 0}
+.btns .bb.go{background:#f5b301;color:#3b2a00;box-shadow:0 4px 0 #b88a00}
+.btns .card{font-family:Fredoka,sans-serif;font-size:1.35rem;padding:10px 2px;background:#ece2ff;color:#3b2450}
+.btns .bb:disabled{opacity:1;cursor:default;background:#e4e0ea!important;color:#9a93a6!important;box-shadow:none}.btns .bb:disabled b{color:#9a93a6!important}
+.btns .ar{font-size:1.5rem;padding:7px 0}
+.endbadge{width:170px;height:130px;margin:4px auto 0}.endbadge svg{width:100%;height:100%}
+.wrap .stage{height:max(400px,calc(100vh - 390px))}
+.rs{position:absolute;z-index:3;width:6px;height:6px;border-radius:50%;background:#fff;transform:translate(-50%,0)}
+.rn{position:absolute;z-index:6;font-size:1.7rem;line-height:1;transform:translate(-50%,0);transition:left .6s ease-out;pointer-events:none}
+.rn.me{font-size:1.9rem}.rf{position:absolute;z-index:5;font-size:1.6rem;line-height:1;transform:translate(-50%,0);pointer-events:none}
+.ev{position:absolute;z-index:3;transform:translate(-50%,0);font:700 1.05rem Fredoka,sans-serif;color:#3b2450;background:#fff;border-radius:14px;padding:3px 12px;box-shadow:0 2px 0 rgba(0,0,0,.1);white-space:nowrap}
+
+.sv text{font:700 17px Fredoka,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.wrap.fitted .sv text{font-size:19px}
+.sv text.sm{font-size:14px}.wrap.fitted .sv text.sm{font-size:16px}
+.btns .card{background:#e1f5fe;color:#01579b}
+.goldtag,.eqbig{color:#0277bd}
+.hd{position:absolute;z-index:8;width:42px;height:42px;border-radius:50%;background:#f5b301;box-shadow:0 0 0 4px #fff,0 4px 0 4px rgba(0,0,0,.14);transform:translate(-50%,-50%);cursor:ew-resize;touch-action:none;font:700 1.2rem/42px Fredoka,sans-serif;color:#3b2a00;text-align:center;user-select:none;-webkit-user-select:none}
+.hd.drag{filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+.tk{position:absolute;z-index:6;transform:translate(-50%,-50%);cursor:pointer}
+.btns .sp{font-family:Fredoka,sans-serif;font-size:1.3rem;padding:9px 0;background:#e1f5fe;color:#01579b}
+.fx{position:absolute;z-index:14;transform:translate(-50%,-50%);font-size:2rem;line-height:1;pointer-events:none;animation:fxup 1.4s ease-out forwards}@keyframes fxup{60%{transform:translate(-50%,-80%) rotate(20deg) scale(1.4)}100%{transform:translate(-50%,-160%) scale(.6)}}
+.ele{position:absolute;z-index:11;font-size:2.8rem;line-height:1;pointer-events:none;animation:ele 1.4s ease-out forwards}
+@keyframes ele{0%{transform:translate(0,0)}40%{transform:translate(20vw,-20px) rotate(-8deg)}100%{transform:translate(60vw,-60px)}}
+.parade{position:absolute;z-index:12;left:0;white-space:nowrap;font-size:2.2rem;pointer-events:none;animation:parade 3.6s linear forwards}@keyframes parade{from{transform:translateX(-100%)}to{transform:translateX(110vw)}}
+.rn.wag{animation:wag .45s infinite alternate}@keyframes wag{from{transform:translate(-50%,0) rotate(-14deg)}to{transform:translate(-50%,0) rotate(14deg)}}
+.rn.fret{animation:fret .5s infinite}@keyframes fret{50%{transform:translate(-50%,0) rotate(80deg) translateX(6px)}}
+.ghost{position:absolute;z-index:30;transform:translate(-50%,-50%);font-size:2rem;line-height:1;pointer-events:none;white-space:nowrap}
+.quake #scene{animation:quake .4s linear}@keyframes quake{25%{transform:translate(-6px,2px)}50%{transform:translate(5px,-3px)}75%{transform:translate(-3px,3px)}}
+@keyframes fin{from{transform:scale(.3)}}
+@keyframes jump{50%{transform:translate(-50%,-24px)}}
+.opt{position:absolute;z-index:6;transform:translate(-50%,0);background:#fff;border-radius:14px;box-shadow:0 0 0 3px #81d4fa,0 4px 0 3px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;font-size:1.8rem;cursor:pointer;user-select:none;-webkit-user-select:none;white-space:nowrap}
+.opt.on{box-shadow:0 0 0 4px #0277bd,0 4px 0 4px rgba(0,0,0,.12);background:#f1f9fe;transform:translate(-50%,-4px)}
+.opt .dot{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.tag{position:absolute;z-index:7;transform:translate(-50%,-50%);white-space:nowrap}
+.tag.dimt{background:#fff;border-radius:10px;padding:1px 8px;font:700 1rem Fredoka,sans-serif;color:#01579b;box-shadow:0 0 0 2px #81d4fa}
+.dim{position:absolute;inset:0;z-index:18;background:#e1f5fe;pointer-events:none}
+/* boss */
+.hpb{position:absolute;z-index:8;transform:translate(-100%,0);font-size:1.1rem;white-space:nowrap}
+.poster{position:absolute;z-index:3;border-radius:14px;background:#263238;box-shadow:0 0 0 5px #546e7a;text-align:center}
+.poster>b{display:block;font:700 1.1rem/32px Fredoka,sans-serif;color:#ffeb3b}
+.stm{position:absolute;z-index:6;transform:translate(-50%,0);background:#fff;border-radius:10px;display:flex;align-items:center;gap:4px;padding:0 10px;font:600 .95rem/1.15 Fredoka,sans-serif;color:#263238;cursor:pointer;overflow:hidden}
+.stm i{font-style:normal;font-weight:700;color:#9e9e9e;margin-right:4px}
+.stm b{font-weight:700;color:#0d3c61;margin-left:2px;white-space:nowrap}
+.stm.caught{background:#ffcdd2;box-shadow:0 0 0 3px #e53935;cursor:default}
+.stm.true{background:#e8f5e9;cursor:default}
+.robot{position:absolute;z-index:9;transform:translate(-50%,-50%);font-size:3rem;line-height:1;pointer-events:none}
+.robot b{position:absolute;left:60%;top:-30%;font-size:1.4rem;animation:fxup 1s ease-out infinite}
+.robot.smoke{animation:shake .2s linear infinite}@keyframes shake{50%{transform:translate(-46%,-54%)}}
+.robot.bonk{animation:bonk .8s ease-out}@keyframes bonk{50%{transform:translate(-50%,-50%) rotate(180deg) translateY(30px)}}
+.robot.blowup{animation:blowup .9s ease-out forwards}@keyframes blowup{60%{transform:translate(-50%,-50%) scale(1.8)}100%{transform:translate(-50%,-50%) scale(0)}}
+
+/* pirate ship pieces */
+/* my captain */
+.chf{position:relative;display:inline-block;width:1.4em;height:1.25em;border-radius:.5em .5em .35em .35em;vertical-align:bottom;animation:squish 1s ease-in-out infinite}
+.chf .fc{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-size:.75em;font-style:normal;line-height:1}
+.chf .tp{position:absolute;left:50%;top:-.6em;transform:translateX(-50%);font-size:.6em;font-style:normal}
+.rn.me .chf{font-size:1.9rem}
+@keyframes squish{50%{transform:scale(1.08,.9)}}
+.chd{position:absolute;z-index:7;transform:translate(-50%,-50%);width:1.5em;height:1.35em;border-radius:.55em .55em .4em .4em;line-height:1;pointer-events:none}
+.chd .fc{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-size:.72em;font-style:normal}
+.chd .tp{position:absolute;left:50%;top:-.5em;transform:translateX(-50%);font-size:.55em;font-style:normal}
+.chd.jig{animation:jig 1.1s ease-in-out infinite}@keyframes jig{50%{transform:translate(-50%,-50%) scale(1.06,.92)}}
+.chd.dance{animation:dance .4s ease-in-out infinite alternate}@keyframes dance{to{transform:translate(-50%,-70%) rotate(-12deg)}}
+.chd.sad{filter:grayscale(.6);transform:translate(-50%,-40%) rotate(8deg)}
+.chd.su{z-index:20}
+/* surprises */
+.meter{position:absolute;z-index:21;transform:translate(-50%,-50%);background:#fff;border-radius:16px;padding:4px 16px;font:700 1.6rem Fredoka,sans-serif;color:#bf360c;box-shadow:0 0 0 3px #ffab91;white-space:nowrap}
+.smon{position:absolute;z-index:21;transform:translate(-50%,-50%);font-size:4rem;line-height:1;cursor:pointer;text-align:center;animation:jig2 1s ease-in-out infinite}
+.smon b{display:block;font:700 1.3rem Fredoka,sans-serif;color:#bf360c;background:#fff;border-radius:10px;padding:0 8px;margin-top:2px;box-shadow:0 0 0 2px #ffab91}
+.smon.burp{animation:burp .35s ease-out}@keyframes burp{40%{transform:translate(-50%,-50%) scale(1.3,.8)}}
+.smon.chomp{animation:jump .5s ease-out 2}.smon.sad{filter:grayscale(.7);opacity:1}
+@keyframes jig2{50%{transform:translate(-50%,-54%) rotate(-4deg)}}
+.hatfly{position:absolute;z-index:22;font-size:2rem;pointer-events:none;animation:hatfly 1.2s ease-out forwards}@keyframes hatfly{to{transform:translate(30px,-200px) rotate(320deg)}}
+.pie{position:absolute;z-index:21;transform:translate(-50%,-50%);font-size:3rem;line-height:1;cursor:pointer;animation:piefly 1.4s ease-in-out infinite alternate}@keyframes piefly{to{transform:translate(-40%,-70%) rotate(20deg)}}
+.drum{position:absolute;z-index:21;transform:translate(-50%,-50%);font-size:3rem;animation:jig2 .8s ease-in-out infinite}
+.chd.soot{filter:brightness(.35)}.chd.wob{animation:wob2 .9s ease-in-out infinite}@keyframes wob2{25%{transform:translate(-50%,-50%) rotate(-8deg)}75%{transform:translate(-50%,-50%) rotate(8deg)}}
+/* surprises */
+.sbub{position:absolute;z-index:21;transform:translate(-50%,-50%);background:#fff;border-radius:14px;padding:6px 0;text-align:center;font:700 1.3rem Fredoka,sans-serif;color:#01579b;box-shadow:0 0 0 3px #81d4fa,0 4px 0 3px rgba(0,0,0,.08);cursor:pointer;white-space:nowrap}
+.sbub.hit{background:#ffcdd2;box-shadow:0 0 0 4px #e53935;color:#b71c1c}.sbub.wide.hit{background:#c8e6c9;box-shadow:0 0 0 4px #43a047;color:#1b5e20}
+.pile{position:absolute;z-index:21;transform:translate(-50%,0);text-align:center;font-size:1.2rem;line-height:1.1;word-break:break-all}
+.fish{position:absolute;z-index:21;transform:translate(-50%,-50%);font-size:2.4rem;line-height:1;text-align:center;cursor:pointer;animation:jig2 1.2s ease-in-out infinite}
+.fish b{display:block;font:700 1.05rem Fredoka,sans-serif;background:#fff;border-radius:8px;padding:0 6px;color:#01579b;box-shadow:0 0 0 2px #81d4fa}
+.fx2{position:absolute;z-index:9;transform:translate(-50%,-50%);font-size:2rem;pointer-events:none;animation:fin .3s ease-out}
+/* pirates */
+.pir{position:absolute;z-index:6;transform:translate(-50%,-50%);line-height:1;text-align:center}
+.pir b{display:block;font:700 .9rem Fredoka,sans-serif;background:#fff8e1;border-radius:8px;padding:0 4px;margin-top:3px;color:#795548;box-shadow:0 0 0 2px #ffca28;white-space:nowrap}
+.pir.fight{animation:mad .2s linear infinite}.pir.dance{animation:jump .5s ease-out infinite}
+.chest{position:absolute;z-index:6;transform:translate(-50%,-50%);font-size:3.4rem;line-height:1;text-align:center;cursor:pointer}
+.chest b{display:block;font:700 1.15rem Fredoka,sans-serif;background:#fff;border-radius:10px;padding:1px 10px;color:#795548;box-shadow:0 0 0 2px #ffca28;white-space:nowrap}
+.chest.open{animation:jig2 .9s ease-in-out infinite;filter:drop-shadow(0 0 10px #ffd54f)}
+.sea2{position:absolute;z-index:1;border-radius:0 0 14px 14px;background:linear-gradient(#4fc3f7,#0288d1)}
+.ship2{position:absolute;z-index:2;border-radius:10px 10px 60px 20px;background:linear-gradient(#a1887f,#6d4c41);box-shadow:inset 0 -6px 0 #4e342e}
+.ship2 b{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font:700 1.6rem Fredoka,sans-serif;color:#fff;white-space:nowrap}
+.pq{position:absolute;z-index:4;line-height:1;animation:fin .2s ease-out}
+.leak{position:absolute;z-index:3;font-size:1.6rem;animation:jump .7s ease-in-out infinite}
+.lboat{position:absolute;z-index:6;transform:translate(-50%,-50%);font-size:3rem;line-height:1;text-align:center;cursor:pointer;animation:bob 1s ease-in-out infinite;filter:drop-shadow(0 0 6px #fff)}
+.lboat b{display:block;font:700 1rem Fredoka,sans-serif;background:#fff;border-radius:8px;padding:0 8px;color:#01579b;box-shadow:0 0 0 2px #0277bd}
+@keyframes bob{50%{transform:translate(-50%,-38%)}}
+.gone{position:absolute;z-index:5;transform:translate(-100%,0);font-size:1.3rem;white-space:nowrap}.gone b{font:700 1rem Fredoka,sans-serif;color:#fff;margin-left:4px}
+.bigchest{position:absolute;z-index:6;transform:translate(-50%,-50%);font-size:5rem;line-height:1}
+.bigchest.open{animation:jump .6s ease-out 2;filter:drop-shadow(0 0 16px #ffd54f)}.bigchest.punch{animation:shiver .1s linear 6}
+@keyframes shiver{50%{transform:translate(-46%,-50%)}}
+.lock{position:absolute;z-index:6;transform:translate(-50%,-50%);background:#37474f;color:#fff;border-radius:14px;padding:4px 16px;font:700 1.5rem Fredoka,sans-serif;white-space:nowrap;box-shadow:0 0 0 4px #ffca28}
+.mpc{position:absolute;z-index:4;border-radius:6px;background-color:#f3e0b5;background-image:linear-gradient(#a1887f 1.5px,transparent 1.5px),linear-gradient(90deg,#a1887f 1.5px,transparent 1.5px);box-shadow:0 0 0 3px #8d6e63;display:flex;align-items:center;justify-content:center}
+.mpc b{font:700 1.8rem Fredoka,sans-serif;color:#4e342e;background:#fff8e1;border-radius:10px;padding:0 10px;box-shadow:0 0 0 2px #8d6e63}
+.mlab{position:absolute;z-index:6;transform:translate(-50%,-50%);font:700 1.1rem Fredoka,sans-serif;color:#4e342e;background:#fff;border-radius:8px;padding:0 6px;box-shadow:0 0 0 2px #bcaaa4}
+.cut{position:absolute;z-index:6;width:22px;transform:translateX(-50%);cursor:pointer;display:flex;justify-content:center}
+.cut::before{content:"";width:4px;height:100%;border-radius:2px;background:#e65100}
+.cut i{position:absolute;bottom:-26px;font-style:normal;font-size:1.1rem}
+.xmark{position:absolute;z-index:7;transform:translate(-50%,-50%);font-size:2.6rem;animation:fin .4s ease-out}
+.cnn{position:absolute;z-index:6;transform:translate(-50%,-50%);line-height:1;text-align:center;cursor:pointer}
+.cnn b{display:block;font:700 1.05rem Fredoka,sans-serif;background:#fff;border-radius:8px;padding:0 6px;margin-top:4px;color:#37474f;box-shadow:0 0 0 2px #90a4ae}
+.cnn.boom{animation:recoil .4s ease-out;cursor:default}@keyframes recoil{50%{transform:translate(-60%,-46%)}}
+.tally{position:absolute;z-index:7;transform:translate(-50%,-50%);font:700 1.3rem Fredoka,sans-serif;color:#fff;background:#e65100;border-radius:10px;padding:0 8px;animation:fin .3s ease-out}
+.tgt{position:absolute;z-index:5;transform:translate(-50%,-50%);font-size:2.6rem}
+.crate{position:absolute;z-index:6;transform:translate(-50%,-50%);font-size:2.4rem;line-height:1;text-align:center}
+.crate b{display:block;font:700 .95rem Fredoka,sans-serif;background:#fff8e1;border-radius:8px;color:#795548;box-shadow:0 0 0 2px #ffca28;white-space:nowrap}
+.monk{position:absolute;z-index:6;transform:translate(-50%,-50%);font-size:3rem;line-height:1;text-align:center;animation:jig2 1s ease-in-out infinite}
+.monk b{display:block;font:700 1.1rem Fredoka,sans-serif;background:#fff;border-radius:8px;padding:0 6px;color:#6a1b9a;box-shadow:0 0 0 2px #ba68c8;white-space:nowrap}
+.monk.grin{animation:mad .2s linear 6}.monk.spit{animation:jump .5s ease-out 3}
+.sign{position:absolute;z-index:6;transform:translate(-50%,-50%);background:#795548;color:#fff;border-radius:10px;padding:3px 14px;font:700 1.3rem Fredoka,sans-serif;white-space:nowrap}
+.deck{position:absolute;z-index:2;border-radius:10px 0 0 10px;background:repeating-linear-gradient(90deg,#a1887f 0 30px,#8d6e63 30px 32px);box-shadow:inset 0 -5px 0 #5d4037}
+.plank{position:absolute;z-index:3;height:14px;border-radius:0 6px 6px 0;background:#bcaaa4;box-shadow:inset 0 -4px 0 #8d6e63}
+.shark2{position:absolute;z-index:4;transform:translate(-50%,-50%);font-size:3.2rem;animation:bob 1.4s ease-in-out infinite}.shark2.snap{animation:jump .4s ease-out 2}
+.ship3{position:absolute;z-index:3;transform:translate(-50%,-50%);font-size:6rem;line-height:1}
+.octo{position:absolute;z-index:5;transform:translate(-50%,-50%);font-size:4.4rem;line-height:1;animation:jig2 1.4s ease-in-out infinite}
+.octo.tickle{animation:mad .15s linear 8}.octo.flee{animation:flee 1.6s ease-in forwards}@keyframes flee{to{transform:translate(200px,80px) scale(.3)}}.octo.squeeze{animation:burp .4s ease-out 2}
+@keyframes burp{40%{transform:translate(-50%,-50%) scale(1.3,.8)}}@keyframes mad{50%{transform:translate(-50%,-56%) rotate(6deg)}}
+.arm{position:absolute;z-index:4;width:70px;height:12px;margin-top:-6px;border-radius:8px;background:#ab47bc;box-shadow:inset 0 -3px 0 #7b1fa2;transform-origin:0 50%}
+.arm.off{display:none}
+@media (max-width:600px){.opt{font-size:1.5rem}.smon{font-size:3.2rem}.meter{font-size:1.2rem}.sbub{font-size:1rem}.pile{font-size:.95rem}.fish{font-size:2rem}.fish b{font-size:.9rem}
+ .chest{font-size:2.8rem}.chest b{font-size:1rem}.pir b{font-size:.75rem}.lboat{font-size:2.4rem}.ship2 b{font-size:1.2rem}.bigchest{font-size:4rem}.lock{font-size:1.15rem}
+ .mpc b{font-size:1.3rem}.mlab{font-size:.95rem}.cnn b{font-size:.85rem}.tally{font-size:1rem}.crate{font-size:1.9rem}.crate b{font-size:.8rem}.monk{font-size:2.4rem}.monk b{font-size:.95rem}.sign{font-size:1.05rem}
+ .shark2{font-size:2.6rem}.ship3{font-size:4.4rem}.octo{font-size:3.4rem}.arm{width:48px;height:9px}}
+.btns .pd{font-family:Fredoka,sans-serif;font-size:1.4rem;padding:7px 0}
+.av{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;min-width:1.9em;height:1.55em;padding:0 .2em;margin:2px .15em;border-radius:12px;background:#fff;border:3px solid #f5b301;box-shadow:0 3px 0 rgba(0,0,0,.12);color:#a06a00;font:700 1.3em/1 Fredoka,sans-serif}.av:empty{animation:avb 1.4s ease-in-out infinite}@keyframes avb{50%{border-color:#ffe08a;background:#fffbe8}}
+.av.no{background:#ffd6d0;color:#b0352c;border-color:#e8504a;animation:avsh .4s}@keyframes avsh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}.av.ok{background:#bff0cf;color:#1f7a3f;border-color:#2f9e5b}
+.vx{font-family:Georgia,serif;font-style:italic;font-weight:700;color:#6a1b9a;font-size:1.1em}
+</style>
+</head><body>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20270101a"></script><script src="g1kit.js?v=20270101a"></script>
+<script>
+(function(){
+  "use strict";
+  // Crazy Pirate Ship (Grade 3, Unit 4: relating multiplication and division; properties; two-step problems).
+  // First the child makes a pirate captain, which runs the races. A level is 6 events (picked from 7); 5 won opens the next.
+  // Each event is a race against Captain Blackbeard Duck to the treasure island: every right answer takes the captain a step
+  // on, every mistake takes the duck a step on, and the duck wins with 3. Think first, then see: every question is answered
+  // before the picture shows it, then the child acts it out to check. A wrong answer is explained and followed by another
+  // of the same kind. Three right in a row: a dolphin ride gives an extra step. Surprises (a parrot counting by n, a wave
+  // making equal piles, a picky shark eating multiples) do not count. The golden event is the giant octopus boss.
+  //   coins   share N coins among p pirates: N ÷ p, then deal them out round by round         (hands-on)
+  //   boats   N pirates, k per lifeboat: N ÷ k boats, then launch them                       (hands-on)
+  //   lock    the unknown factor: a × ? = P, P ÷ a = ?
+  //   map     tear an a × b map into two pieces: a × b = a × c + a × (b − c)                 (hands-on)
+  //   cannon  k × (m tens): fire each cannon and count on by tens                             (hands-on)
+  //   monkey  two-step problem with a letter: choose the equation, then find b
+  //   plank   quick multiplication and division facts; the shark waits below
+  //   boss    the giant octopus: mixed questions; each right answer tickles 2 arms loose
+  var $=function(id){ return document.getElementById(id); };
+  var Q=null, W=0, H=0, G={}, plan=[], planL=0;
+  var K=G1Kit({
+    id:"pirate-ship", store:"pirateShip.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["🏴‍☠️ Crazy Pirate Ship","🏴‍☠️ 疯狂海盗船"], name:"Crazy Pirate Ship", nameZh:"疯狂海盗船", sub:["Multiplication and division: equal groups, the unknown factor, properties and two-step problems","乘法和除法：平均分、求未知因数、乘法性质和两步应用题"], lang:true, read:"button",
+    score:["Events","项目"], goal:6, need:5, pause:2600,
+    colors:{bg:"#f1f9fe",line:"#b3e5fc",accent:"#0277bd",stage:"linear-gradient(180deg,#e1f5fe 0%,#f5fbff 55%,#d7f0fc 100%)"},
+    how:['<div>🦆 Captain Blackbeard Duck wants the treasure island too! Every event is a race. A right answer takes your captain a step on; a mistake takes the duck a step on. The duck wins with 3. 🐬 Three right in a row and a dolphin gives you a ride: an extra step!</div><div>🧠 Think first, then check: write your answer, then act it out to see if you were right.</div><div>💰 Sharing equally: 24 ÷ 4 asks how many each pirate gets. 🚣 24 ÷ 4 can also ask how many boats of 4.</div><div>🔐 Division is a missing factor: 42 ÷ 6 = ? is the same as 6 × ? = 42.</div><div>🗺️ Tear a big multiplication into two easy ones: 7 × 8 = 7 × 5 + 7 × 3.</div><div>💣 4 × 30 is 4 × 3 tens = 12 tens = 120.</div><div>🐒 A letter can stand for the number you do not know.</div><div>⛵ Each event you win adds an upgrade to your ship. Collect all 7 for the golden crown!</div><div>🏅 Gold with no mistakes, silver with one, bronze with two. The giant octopus boss is a bit harder and gives an extra medal and coins.</div>',
+         '<div>🦆 黑胡子鸭船长也想抢宝岛！每个项目都是一场比赛：答对一次，你的船长往前一步；出错一次，鸭子往前一步。鸭子走 3 步就赢了。🐬 连对 3 次，海豚带你冲浪多走一步！</div><div>🧠 先想后看：先写出答案，再动手演示，看看自己对不对。</div><div>💰 平均分：24 ÷ 4 问每个海盗分几枚。🚣 24 ÷ 4 也可以问每艘坐 4 人要几艘。</div><div>🔐 除法就是求缺少的因数：42 ÷ 6 = ? 和 6 × ? = 42 是一回事。</div><div>🗺️ 把大乘法撕成两个好算的：7 × 8 = 7 × 5 + 7 × 3。</div><div>💣 4 × 30 就是 4 × 3 个十 = 12 个十 = 120。</div><div>🐒 可以用字母表示不知道的数。</div><div>⛵ 每赢一个项目，你的船就升级一次。集齐 7 个，戴上金皇冠！</div><div>🏅 一次没错是金牌，错一次银牌，错两次铜牌。巨型章鱼 Boss 稍难一点，多一枚奖牌，金币也更多。</div>'],
+    welcome:["🏴‍☠️ Welcome aboard the Crazy Pirate Ship!","🏴‍☠️ 欢迎登上疯狂海盗船！"], hello:["Hoist the sails! Beat Captain Blackbeard Duck to the treasure island!","扬帆起航！比黑胡子鸭先抢到宝岛！"],
+    round:round, resize:function(){ if(Q&&!Q.over&&!Q.anim) draw(); }
+  });
+  var S=K.S; if(!S.medals) S.medals={g:0,s:0,b:0};
+  function zh(){ return K.lang()==="zh"; }
+  function T(en,cn){ return zh()?cn:en; }
+  function pick(a){ return a[K.rnd(a.length)]; }
+  function rint(a,b){ return a+K.rnd(b-a+1); }
+  function bad(){ K.tone([200,150],.14,"sawtooth"); }
+  function yay(){ K.tone([660,880,1100],.07); }
+  function pop(){ K.tone([520,780],.05); }
+  function nf(n){ return String(Math.round(n*100)/100); }
+
+  function spoken(h,lang){ var z=lang==="zh"; return String(h).replace(/<sup>(\d+)<\/sup>/g,z?" 的 $1 次方":" to the power of $1").replace(/<[^>]*>/g," ").replace(/½/g,z?"二分之一":" one half").replace(/⅓/g,z?"三分之一":" one third").replace(/¼/g,z?"四分之一":" one quarter").replace(/⅕/g,z?"五分之一":" one fifth").replace(/×/g,z?" 乘 ":" times ").replace(/÷/g,z?" 除以 ":" divided by ").replace(/−/g,z?" 减 ":" minus ").replace(/=/g,z?" 等于 ":" equals ").replace(/\+/g,z?" 加 ":" plus ").replace(/\?/g,z?" 多少":"?").replace(/\s+/g," ").trim(); }
+  function task(pr){ var p=pr; if(told&&!(Q&&Q.over)){ told=false; var bb=document.getElementById("bub"); if(bb) bb.innerHTML=""; } if(Q&&Q.gold&&!Q.over) p=['<span class="goldtag">⭐ Giant octopus boss · a bit harder, extra medal and double coins!</span>'+pr[0],'<span class="goldtag">⭐ 巨型章鱼 Boss · 稍难一点，多一枚奖牌，金币翻倍！</span>'+pr[1]];
+    K.task(p,spoken(pr[0],"en"),spoken(pr[1],"zh")); }
+  // the helper says why; the next new question clears it, so an old explanation never sits beside a new question
+  var told=false;
+  function tell(pr){ K.say(pr); told=true; }
+
+  // ---------- drawing ----------
+  var DK="#143d55";
+  function area(){ return {x:14,y:G.top+6,w:G.rx-28,h:H-G.top-66}; }
+  function f1(n){ return (+n).toFixed(1); }
+  function svg(h){ return '<svg class="sv" width="'+W+'" height="'+H+'"><g class="main">'+h+'</g></svg>'; }
+  function tag(x,y,t,cls){ return '<div class="tag'+(cls?" "+cls:"")+'" style="left:'+f1(x)+'px;top:'+f1(y)+'px">'+t+'</div>'; }
+
+  // ---------- the medal cabinet ----------
+  function cabSvg(){ var m=S.medals, s='<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">';
+    s+='<rect x="8" y="8" width="104" height="80" rx="8" fill="#fbf6ff" stroke="#6b4a9a" stroke-width="2"/>';
+    var rows=[["g","#f5c518","#b8860b"],["s","#d9dde3","#8a929c"],["b","#e0915a","#9a5a2b"]];
+    rows.forEach(function(r,i){ var y=28+i*24, n=Math.min(m[r[0]]||0,8); s+='<rect x="12" y="'+(y+10)+'" width="96" height="2.5" fill="#6b4a9a"/>';
+      for(var k=0;k<n;k++){ var x=20+k*11.5; s+='<path d="M'+(x-3)+' '+(y-10)+' L'+x+' '+(y-3)+' L'+(x+3)+' '+(y-10)+'" stroke="#c0392b" stroke-width="2" fill="none"/><circle cx="'+x+'" cy="'+(y+1)+'" r="5" fill="'+r[1]+'" stroke="'+r[2]+'" stroke-width="1.2"/>'; }
+      if(!(m[r[0]]||0)) s+='<circle cx="20" cy="'+(y+1)+'" r="5" fill="#fff" stroke="'+r[2]+'" stroke-width="1.2"/>'; });
+    return s+'</svg>'; }
+  function medalN(){ var m=S.medals; return (m.g||0)+(m.s||0)+(m.b||0); }
+  function badgeSize(){ return W<700?118:K.fitted()?220:190; }
+  function drawBadge(grow){ var c=$("vilb"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="vilb"></div>'); c=$("vilb"); } geom(); var w=badgeSize(), h=Math.round(w*.82); c.style.width=w+'px'; c.style.height=h+'px';
+    if(W<700){ c.style.top='6px'; c.style.bottom=''; } else { c.style.top=''; c.style.bottom='44px'; }
+    c.innerHTML=cabSvg()+'<b>🏅 '+T("My medals","我的奖牌")+' · '+medalN()+'</b>'; if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
+
+  // ---------- the events of a level: different events, easier ones first ----------
+  var KINDS={1:["coins","boats","lock","map","cannon","monkey","plank"]};
+  var HANDS={coins:1,boats:1,lock:0,map:1,cannon:1,monkey:0,plank:0};
+  var EASE={coins:0,boats:1,plank:2,lock:3,cannon:4,map:5,monkey:6};
+  var NAME={coins:["💰 Share the gold","💰 分金币"],boats:["🚣 Lifeboats","🚣 救生艇"],lock:["🔐 Treasure lock","🔐 宝箱密码锁"],map:["🗺️ Tear the treasure map","🗺️ 撕藏宝图"],cannon:["💣 Cannon volley","💣 大炮齐射"],monkey:["🐒 Banana thief","🐒 猴子偷香蕉"],plank:["🦈 Walk the plank","🦈 跳板快答"],boss:["⭐ Giant octopus boss","⭐ 巨型章鱼 Boss"]};
+  var STAR={coins:"⛵",boats:"🛟",lock:"🗝️",map:"🧭",cannon:"💣",monkey:"🍌",plank:"🦈"};
+  function tierOf(n){ return n<=2?0:n<=4?1:2; }
+  function makePlan(L){ var a; for(var t=0;t<60;t++){ a=planTry(L); if(HANDS[a[3]]&&a.every(function(k,i){ return !i||a[i-1]!==k; })) return a; } return a; }
+  function planTry(L){ var ks=(KINDS[L]||KINDS[1]).slice(), a=K.shuffle(ks).slice(0,6).sort(function(x,y){ return EASE[x]-EASE[y]; });
+    if(!HANDS[a[3]]){ for(var j=4;j<6;j++) if(HANDS[a[j]]){ var s=a[3]; a[3]=a[j]; a[j]=s; break; } }
+    return a; }
+  function round(){
+    var L=K.L, n=K.D.n||1; if(planL!==L||n===1||!plan.length){ plan=makePlan(L); planL=L; }
+    var gold=n===4&&!(K.D.tut&&n===1), k=window.__prOnly||(gold?"boss":plan[(n-1)%6]);
+    Q={k:k,L:L,n:n,gold:gold,tier:tierOf(n),got:0,need:4,streak:0,sur:0,wrong:0,tries:0,used:[],over:false};
+    drawBadge(false);
+    var go=function(){ ({coins:newCoins,boats:newBoats,lock:newLock,map:newMap,cannon:newCannon,monkey:newMonkey,plank:newPlank,boss:newBoss})[k](); };
+    if(!S.capt) return newMaker(go); go();
+  }
+  function miss(){ Q.tries++; Q.wrong++; K.save(); }
+  function busyQ(){ return !Q||Q.anim||Q.over||K.busy; }
+  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.top=Math.max(76,H*.13); var bw=badgeSize();
+    if(W<700) G.top=Math.max(G.top,6+Math.round(bw*.82)+10); G.rx=W<700?W:W-bw-20; }
+  function raceBar(){ var x1=30, x2=G.rx-44, y=H-30, kx=x1+(x2-x1)*Math.min(1,Q.got/Q.need), fx=x1+(x2-x1)*Math.min(1,Q.wrong/3), h='';
+    for(var i=1;i<Q.need;i++) h+='<i class="rs" style="left:'+(x1+(x2-x1)*i/Q.need)+'px;top:'+(y+8)+'px"></i>';
+    return h+'<div class="rf" style="left:'+(x2+18)+'px;top:'+(y-30)+'px">🏝️</div><div class="rn'+(Q.wrong>=2?" wag":Q.got-Q.wrong>=2?" fret":"")+'" style="left:'+fx+'px;top:'+(y-24)+'px">🦆</div><div class="rn me" style="left:'+kx+'px;top:'+(y-30)+'px">'+chefMini()+'</div>'; }
+  function draw(){ geom(); var h=''; if(Q.gold) h+='<div class="bg goldf"></div>'; h+='<div class="floor" style="top:'+(H-30)+'px"></div>'+raceBar()+'<div class="ev" style="left:'+(W<700?(W-badgeSize()-16)/2:G.rx/2)+'px;top:'+(G.top-34)+'px">'+(Q.cl?T("🏴‍☠️ My captain","🏴‍☠️ 我的船长"):T(NAME[Q.k][0],NAME[Q.k][1]))+'</div>'+(Q.scene?Q.scene():''); $("scene").innerHTML=h; }
+  function fresh(key){ if(Q.used.indexOf(key)>=0) return false; Q.used.push(key); return true; }
+  function lost(pr){ Q.over=true; K.hideAll(); Q.act=null; draw(); tell(pr); task(['<span class="eqbig">🦆 Captain Blackbeard Duck wins this time!</span>','<span class="eqbig">🦆 这次黑胡子鸭赢了！</span>']); K.done(false); }
+  function fail(why){ Q.streak=0; miss(); bad(); tell(why); draw(); if(Q.wrong>=3) K.later(function(){ lost(why); },900); }
+  function step(next,pr,wait){ yay(); Q.got++; Q.anim=true; Q.act=null; Q.pick=null; Q.sp=null; K.hideAll(); Q.streak++; var dol=Q.streak%3===0&&Q.got<Q.need; if(dol) Q.got++; draw(); if(pr) tell(pr); if(dol) rainbow(); propFx();
+    K.later(function(){ Q.anim=false; if(Q.got>=Q.need) return win(); if(!Q.sur&&!Q.gold&&Q.got>=1&&(window.__prSur||K.rnd(10)<3)){ Q.sur=1; return surprise(next); } next(); },wait||1500); }
+  function cards(opts,fmtf,cols){ var order=K.shuffle(opts.map(function(o,i){ return i; })); Q.cardOrder=order; K.btns(order.map(function(j,i){ return '<button type="button" class="bb card" data-o="'+i+'">'+fmtf(opts[j])+'</button>'; }).join(""),cols||(opts.length>3?2:opts.length)); return order.indexOf(0); }
+  // answer cards: opts[0] is right; onWrong gets the index in opts of the card picked
+  function ask(opts,fmtf,onRight,onWrong){ var ri=cards(opts,fmtf||nf,3); draw(); Q.act={t:"pick",ans:ri};
+    Q.pick=function(i){ if(busyQ()) return; if(i===ri) return onRight(); var b=document.querySelector('#btns [data-o="'+i+'"]'); if(b) b.disabled=true; onWrong(Q.cardOrder[i]); }; }
+  // three different numbers, the right one first
+
+  // ---------- shared helpers ----------
+  var VX='<i class="vx">x</i>';
+  function P10(n){ return Math.pow(10,n); }
+  function n3(v){ return Math.round(v*1000)/1000; }
+  function fm(v){ v=n3(v); return v<0?"−"+String(-v):String(v); }
+  // three different answers, the right one first (numbers are rounded; strings are kept as they are)
+  function three(a,traps){ var o=[a], num=typeof a==="number"; if(num) o[0]=n3(a);
+    traps.forEach(function(x){ if(o.length>=3) return; if(num){ if(typeof x!=="number"||!isFinite(x)||x<=0) return; x=n3(x); } if(o.indexOf(x)<0) o.push(x); });
+    var k=1; while(o.length<3){ var c=num?n3(o[0]+k):o[0]+" "+k; if(o.indexOf(c)<0) o.push(c); k++; } return o; }
+  function idS(s){ return s; }
+  function tx2(x,y,s,c,anc,cls){ return '<text class="'+(cls||"sm")+'" x="'+f1(x)+'" y="'+f1(y)+'" text-anchor="'+(anc||"middle")+'" dominant-baseline="central" fill="'+(c||DK)+'">'+s+'</text>'; }
+  function seg(a,b,c,w){ return '<line x1="'+f1(a[0])+'" y1="'+f1(a[1])+'" x2="'+f1(b[0])+'" y2="'+f1(b[1])+'" stroke="'+(c||DK)+'" stroke-width="'+(w||2)+'" stroke-linecap="round"/>'; }
+  function rect(x,y,w,h,fill,st,sw,rx){ return '<rect x="'+f1(x)+'" y="'+f1(y)+'" width="'+f1(Math.max(0,w))+'" height="'+f1(Math.max(0,h))+'"'+(rx?' rx="'+rx+'"':'')+' fill="'+fill+'"'+(st?' stroke="'+st+'" stroke-width="'+(sw||2)+'"':'')+'/>'; }
+  // the golden event (the secret recipe) is one level harder
+  function lv(){ return Math.min(5,Q.L+(Q.gold?1:0)); }
+  // the arrow buttons and the go button; st.cur is the number being set
+  function stepper(st,go,onGo,labs){ Q.spu=1; Q.st=st; var b=[-5,-1,1,5]; labs=labs||["⏪","◀","▶","⏩"];
+    K.btns(b.map(function(v,i){ return '<button type="button" class="bb sp" data-s="'+v+'">'+labs[i]+'</button>'; }).join("")+'<button type="button" class="bb go" data-s="go">'+go+'</button>',5);
+    Q.sp=function(c){ if(busyQ()) return; if(c==="go") return onGo(); setv(st,st.cur+(+c)); }; draw(); }
+  function setv(st,v){ v=Math.max(st.min||0,Math.min(st.max,v)); if(v!==st.cur){ st.cur=v; pop(); draw(); } }
+  function burst(){ var r=$("stage").getBoundingClientRect(); K.burst(r.left+r.width/2,r.top+r.height/3); }
+
+  var AV="<span class='av' id='av'></span>";
+  var CREW=["🧔","👩","🧑","👱","👵","🧓","👦","👧","👴"];
+
+  // ---------- my captain: made once, then it runs the races ----------
+  var APC=[["#e53935","#b71c1c"],["#1e88e5","#0d47a1"],["#43a047","#1b5e20"],["#8e24aa","#4a148c"]], FACES=["😀","😎","🤠","🥸"], HATS=["🦜","🐒","🦀","🐢"];
+  function myC(){ return S.capt||{c:0,e:1,t:0}; }
+  function chefMini(){ var a=myC(); return '<span class="chf" style="background:'+APC[a.c][0]+';box-shadow:inset 0 -4px 0 '+APC[a.c][1]+'"><i class="fc">'+FACES[a.e]+'</i><i class="tp">'+(S.crown?"👑":HATS[a.t])+'</i></span>'; }
+  function chefDiv(x,y,s,cls,a){ a=a||myC(); return '<div class="chd'+(cls?" "+cls:"")+'" style="left:'+f1(x)+'px;top:'+f1(y)+'px;font-size:'+f1(s)+'px;background:'+APC[a.c][0]+';box-shadow:inset 0 -.12em 0 '+APC[a.c][1]+'"><i class="fc">'+FACES[a.e]+'</i><i class="tp">'+(S.crown&&!Q.cl?"👑":HATS[a.t])+'</i></div>'; }
+  function propFx(){ var me=document.querySelector("#scene .rn.me"); if(!me) return; var r=me.getBoundingClientRect(), s=$("stage").getBoundingClientRect(), z=s.width/$("stage").offsetWidth||1; fx((r.left-s.left)/z+10,(r.top-s.top)/z-24,pick(["🪙","✨","🌊","⚓"])); }
+  function newMaker(after){ Q.cl={c:K.rnd(4),e:K.rnd(4),t:K.rnd(4),after:after}; Q.scene=makerScene; Q.anim=false; K.hideAll();
+    task(["🏴‍☠️ Make your pirate captain! Tap a coat, a face and a pet, then press Set sail!","🏴‍☠️ 捏一个你的海盗船长！点外套、脸和宠物，然后按“起航！”"]);
+    K.btns('<button type="button" class="bb go" data-s="go">⛵ '+T("Set sail!","起航！")+'</button>',1);
+    Q.sp=function(){ if(busyQ()) return; S.capt={c:Q.cl.c,e:Q.cl.e,t:Q.cl.t}; K.save(); K.tone([392,523,659,784],.07); burst(); var a=Q.cl.after; Q.cl=null; K.hideAll(); a(); }; draw(); }
+  function makerScene(){ var c=Q.cl, bx=area(), wide=bx.w>560, h='', cx=bx.x+bx.w/2, bs=Math.min(wide?58:48,bx.h*.16), y0=bx.y+bs*.95+6, rowH=Math.min(wide?70:58,(bx.h-bs*1.9-24)/3);
+    h+=chefDiv(cx,y0,bs,"jig",{c:c.c,e:c.e,t:c.t});
+    [["c",APC],["e",FACES],["t",HATS]].forEach(function(r,j){ var y=y0+bs*.85+12+j*rowH, sw=Math.min(wide?84:72,(bx.w-20)/4);
+      r[1].forEach(function(v,i){ var x=cx+(i-1.5)*sw, on=c[r[0]]===i;
+        h+='<div class="opt'+(on?" on":"")+'" data-o2="'+r[0]+i+'" style="left:'+f1(x)+'px;top:'+f1(y)+'px;width:'+f1(sw-8)+'px;height:'+f1(rowH-10)+'px">'+(r[0]==="c"?'<i class="dot" style="background:'+v[0]+'"></i>':v)+'</div>'; }); });
+    if(!Q.anim) Q.act={t:"maker"};
+    return h; }
+  function makerPick(s){ var c=Q.cl; if(!c) return; c[s.charAt(0)]=+s.charAt(1); pop(); draw(); }
+
+  // ---------- the number pad: the child writes the number ----------
+  function pad(){ var h=""; for(var d=1;d<=9;d++) h+='<button type="button" class="bb pd" data-d="'+d+'">'+d+'</button>'; h+='<button type="button" class="bb pd" data-d="0">0</button><button type="button" class="bb pd" data-d="x">⌫</button><button type="button" class="bb pd main" data-d="ok">✓</button>'; K.btns(h,innerWidth>=700?12:6); Q.val=""; }
+  function setVal(v){ Q.val=v; var e=$("av"); if(e){ e.textContent=v||""; e.className="av"; } }
+  function key(d){ if(busyQ()||!Q.typing) return;
+    if(d==="ok"){ if(Q.val!=="") Q.typing(+Q.val); return; }
+    K.tone([600],.04); if(d==="x") setVal(Q.val.slice(0,-1)); else if(Q.val.length<4) setVal(Q.val==="0"?d:Q.val+d); }
+  function padBad(){ var e=$("av"); if(e){ e.classList.remove("no"); void e.offsetWidth; e.classList.add("no"); } Q.val=""; K.later(function(){ var e2=$("av"); if(e2&&Q.val===""){ e2.textContent=""; e2.className="av"; } },500); }
+  function padOk(v){ var e=$("av"); if(e){ e.textContent=v; e.className="av ok"; } }
+  // the child types; a wrong answer can keep the pad open (retry) or move on
+  function typeAsk(ans,onRight,onWrong){ pad(); Q.act={t:"type",ans:ans}; Q.typing=function(v){ if(v===ans){ Q.typing=null; padOk(v); onRight(); } else onWrong(v); }; }
+  // a finished round: a wrong answer earlier means "now one more like it" (no step); else a step
+  function done(miss,next,msg,wait){ Q.typing=null; Q.sp=null;
+    if(miss){ Q.anim=true; K.hideAll(); tell([msg[0]+" Now try another one like it!",msg[1]+"再来一道同类的！"]); return K.later(function(){ if(Q.over) return; Q.anim=false; next(); },2600); }
+    burst(); step(next,msg,wait||2400); }
+
+  // ---------- surprises: once in a while, a little show that does not count (skip counting, equal groups, multiples) ----------
+  function surprise(next){ var sc=Q.scene, kind=pick(["parrot","wave","shark"]), i; Q.su={kind:kind,next:next,sc:sc,n:0,got:[]};
+    Q.scene=surScene; K.hideAll(); Q.typing=null;
+    if(kind==="parrot"){ var by=rint(2,9), bad=rint(2,5), seq=[]; for(i=1;i<=6;i++) seq.push(by*i); seq[bad]+=pick([1,-1,by]); Q.su.by=by; Q.su.seq=seq; Q.su.bad=bad; K.tone([1200,900,1300],.06,"square");
+      task(["🦜 The parrot counts by "+by+"s: “"+seq.join(", ")+"!” One number is WRONG. Tap it!","🦜 鹦鹉 "+by+" 个 "+by+" 个地报数：“"+seq.join("、")+"！”有一个数报错了，点它！"]); }
+    if(kind==="wave"){ var r=rint(2,5), c=rint(2,5); Q.su.r=r; Q.su.c=c; Q.su.cards=K.shuffle([[r+" × "+c,0],[r+" + "+c,9],[(r+1)+" × "+c,8]]); K.tone([200,300,200],.15,"sine");
+      task(["🌊 SPLOOSH! A big wave knocks the coins into piles. Which one tells how many coins there are?","🌊 哗啦！一个大浪把金币冲成了几堆。哪个算式能算出一共多少枚？"]); }
+    if(kind==="shark"){ var f=rint(6,8), fish=[], t=0; do{ fish=[]; for(i=0;i<6;i++) fish.push(rint(2,f*9)); } while((fish.filter(function(v){ return v%f===0; }).length<2||fish.filter(function(v){ return v%f===0; }).length>3)&&t++<400);
+      Q.su.f=f; Q.su.fish=fish; Q.su.need=fish.filter(function(v){ return v%f===0; }).length; K.tone([300,250],.1,"sawtooth");
+      task(["🦈 This shark is picky: it only eats multiples of "+f+". Tap every fish it can eat!","🦈 这条鲨鱼很挑食：只吃 "+f+" 的倍数。把它能吃的鱼都点出来！"]); }
+    draw(); }
+  function surNeed(){ return Q.su.kind==="shark"?Q.su.need:1; }
+  function surScene(){ var su=Q.su, bx=area(), wide=bx.w>560, h='<div class="dim"></div>', i, cx=bx.x+bx.w/2, nx=null;
+    if(su.kind==="parrot"){ h+='<div class="smon" style="left:'+f1(cx)+'px;top:'+f1(bx.y+bx.h*.22)+'px">🦜</div>';
+      var cw=Math.min(wide?92:58,(bx.w-16)/6);
+      for(i=0;i<6;i++){ var bad=i===su.bad, x=cx+(i-2.5)*cw; h+='<div class="sbub'+(su.n&&bad?" hit":"")+'" data-u="'+(bad?0:10+i)+'" style="left:'+f1(x)+'px;top:'+f1(bx.y+bx.h*.5)+'px;width:'+f1(cw-6)+'px">'+su.seq[i]+'</div>'; }
+      if(su.n) h+='<div class="meter" style="left:'+f1(cx)+'px;top:'+f1(bx.y+bx.h*.72)+'px">'+su.by+" × "+(su.bad+1)+" = "+(su.by*(su.bad+1))+'</div>';
+      nx='[data-u="0"]'; }
+    if(su.kind==="wave"){ var pw=Math.min(wide?110:66,(bx.w-16)/su.r);
+      for(i=0;i<su.r;i++){ var cs=''; for(var j=0;j<su.c;j++) cs+='🪙'; h+='<div class="pile" style="left:'+f1(cx+(i-(su.r-1)/2)*pw)+'px;top:'+f1(bx.y+bx.h*.25)+'px;width:'+f1(pw-8)+'px">'+cs+'</div>'; }
+      var kw=Math.min(wide?150:110,(bx.w-16)/3);
+      su.cards.forEach(function(cd,k){ h+='<div class="sbub wide'+(su.n&&!cd[1]?" hit":"")+'" data-u="'+cd[1]+'" style="left:'+f1(cx+(k-1)*kw)+'px;top:'+f1(bx.y+bx.h*.6)+'px;width:'+f1(kw-10)+'px">'+cd[0]+'</div>'; });
+      if(su.n) h+='<div class="meter" style="left:'+f1(cx)+'px;top:'+f1(bx.y+bx.h*.8)+'px">'+su.r+" × "+su.c+" = "+(su.r*su.c)+' 🪙</div>';
+      nx='[data-u="0"]'; }
+    if(su.kind==="shark"){ h+='<div class="smon" style="left:'+f1(cx)+'px;top:'+f1(bx.y+bx.h*.2)+'px">🦈<b>'+T("only ","只吃 ")+su.f+T("s"," 的倍数")+'</b></div>';
+      var fw=Math.min(wide?100:62,(bx.w-16)/3);
+      for(i=0;i<6;i++){ var gone=su.got.indexOf(i)>=0, ok=su.fish[i]%su.f===0, x2=cx+((i%3)-1)*fw, y2=bx.y+bx.h*(i<3?.48:.68);
+        if(gone) continue; h+='<div class="fish" data-u="'+(ok?i:20+i)+'" style="left:'+f1(x2)+'px;top:'+f1(y2)+'px">🐟<b>'+su.fish[i]+'</b></div>'; if(ok&&nx===null) nx='[data-u="'+i+'"]'; } }
+    if(!Q.anim&&su.n<surNeed()&&nx) Q.act={t:"tap",sel:'#scene '+nx,trap:null};
+    return h; }
+  function surTap(j){ var su=Q.su; if(!su||Q.anim) return;
+    if(su.kind==="parrot"&&j!==0){ K.tone([300],.06); return tell(["That one is right: "+su.seq[j-10]+" = "+su.by+" × "+(j-9)+".","这个没错："+su.seq[j-10]+" = "+su.by+" × "+(j-9)+"。"]); }
+    if(su.kind==="wave"&&j!==0){ K.tone([300],.06); return tell(["Look again: "+su.r+" piles with "+su.c+" coins in each.","再看看：有 "+su.r+" 堆，每堆 "+su.c+" 枚。"]); }
+    if(su.kind==="shark"){ if(j>=20){ var v=su.fish[j-20]; K.tone([300],.06); return tell(["Yuck! "+v+" is not a multiple of "+su.f+": the shark spits it out.","呸！"+v+" 不是 "+su.f+" 的倍数，鲨鱼吐出来了。"]); } if(su.got.indexOf(j)>=0) return; su.got.push(j); }
+    su.n++; K.tone([500+su.n*110],.08);
+    if(su.kind==="parrot") tell(["Squawk! "+su.by+" × "+(su.bad+1)+" = "+(su.by*(su.bad+1))+". The parrot hides its beak.","嘎！"+su.by+" × "+(su.bad+1)+" = "+(su.by*(su.bad+1))+"，鹦鹉不好意思地把嘴藏了起来。"]);
+    if(su.kind==="wave") tell(["Yes! "+su.r+" piles of "+su.c+": "+su.r+" × "+su.c+" = "+(su.r*su.c)+" coins.","对！"+su.r+" 堆，每堆 "+su.c+" 枚："+su.r+" × "+su.c+" = "+(su.r*su.c)+" 枚。"]);
+    if(su.kind==="shark"){ var w=su.fish[j]; tell(["CHOMP! "+w+" = "+su.f+" × "+(w/su.f)+".","咔嚓！"+w+" = "+su.f+" × "+(w/su.f)+"。"]); }
+    draw(); if(su.n<surNeed()) return;
+    Q.anim=true; burst(); K.tone([523,659,784],.07);
+    K.later(function(){ if(Q.over) return; var s2=Q.su; Q.su=null; Q.scene=s2.sc; Q.anim=false; s2.next(); },1700); }
+
+  // ---------- pirates in a row ----------
+  function crewRow(x0,x1,y,n,fs,cls,lab){ var h='', w=(x1-x0)/n; for(var i=0;i<n;i++) h+='<div class="pir'+(cls?" "+cls:"")+'" style="left:'+f1(x0+w*(i+.5))+'px;top:'+f1(y)+'px;font-size:'+f1(fs)+'px">'+CREW[i%CREW.length]+(lab?'<b>'+lab(i)+'</b>':'')+'</div>'; return h; }
+
+  // ---------- 1. share the gold: how many in each share ----------
+  function newCoins(){ Q.need=4; Q.co={}; Q.scene=coScene; coNext(); }
+  function coNext(){ var co=Q.co, L=lv(), p, g, t=0;
+    do{ if(L<=1){ p=rint(2,4); g=rint(2,5); } else if(L===2){ p=rint(3,5); g=rint(3,7); } else if(L===3){ p=rint(4,7); g=rint(4,9); } else { p=rint(6,9); g=rint(6,9); } } while(!fresh("co"+p+"x"+g)&&t++<60);
+    co.p=p; co.g=g; co.N=p*g; co.have=0; co.st=0; co.miss=0; co.fight=0; Q.anim=false; Q.sp=null; K.hideAll();
+    task(["💰 The chest holds "+co.N+" gold coins. Share them equally among "+p+" pirates. How many does each pirate get? <b>"+co.N+" ÷ "+p+" =</b> "+AV,"💰 宝箱里有 "+co.N+" 枚金币，平均分给 "+p+" 个海盗。每个海盗分到几枚？<b>"+co.N+" ÷ "+p+" =</b> "+AV]);
+    draw(); typeAsk(g,function(){ coPlay(1); },function(){ coPlay(0); }); }
+  function coPlay(right){ var co=Q.co; Q.typing=null; K.hideAll(); co.st=1; co.miss=right?0:1;
+    var dl=[" Tap the chest: each tap gives every pirate 1 coin."," 点宝箱：每点一次，每个海盗拿 1 枚。"];
+    if(right) task(["✅ Yes! Now deal them out to check."+dl[0],"✅ 对！现在分一分来验证。"+dl[1]]);
+    else { co.fight=1; fail(["Arr, not right! The pirates start a banana-sword fight over the coins. Let's deal them out and see.","不对哦！海盗们为了金币打起了香蕉剑大战。我们一枚一枚分分看。"]); if(Q.over) return; task(["👀 Deal the coins out."+dl[0],"👀 把金币分一分。"+dl[1]]); }
+    draw(); }
+  function coDeal(){ var co=Q.co; if(busyQ()||co.st!==1) return; co.have++; co.fight=0; K.tone([900,1200],.05); var g0=coGeo(); fx(g0.cx,g0.cy-30,"🪙"); draw();
+    if(co.have<co.g) return;
+    co.st=2; draw(); done(co.miss,coNext,["🪙 All shared, nothing left! Each pirate got "+co.g+": "+co.N+" ÷ "+co.p+" = "+co.g+", because "+co.p+" × "+co.g+" = "+co.N+".","🪙 分完啦，一枚不剩！每人 "+co.g+" 枚："+co.N+" ÷ "+co.p+" = "+co.g+"，因为 "+co.p+" × "+co.g+" = "+co.N+"。"]); }
+  function coGeo(){ var bx=area(), wide=bx.w>560; return {bx:bx,wide:wide,cx:bx.x+bx.w/2,cy:bx.y+(wide?70:62),py:bx.y+bx.h*(wide?.62:.58)}; }
+  function coScene(){ var co=Q.co, g=coGeo(), h='', left=co.N-co.have*co.p;
+    h+='<div class="chest'+(co.st===1?" open":"")+'" data-ch="1" style="left:'+f1(g.cx)+'px;top:'+f1(g.cy)+'px">'+(co.st===0?"🧰":"💰")+'<b>🪙 '+left+'</b></div>';
+    h+=crewRow(g.bx.x+10,g.bx.x+g.bx.w-10,g.py,co.p,g.wide?44:Math.min(36,(g.bx.w-20)/co.p*.8),co.fight?"fight":co.st===2?"dance":"",co.st?function(){ return "🪙×"+co.have; }:null);
+    if(co.fight) h+='<div class="fx2" style="left:'+f1(g.cx)+'px;top:'+f1(g.py-50)+'px">🍌⚔️🍌</div>';
+    h+=chefDiv(g.bx.x+(g.wide?60:34),g.cy,g.wide?40:30,co.st===2?"dance":"jig");
+    if(!Q.anim&&co.st===1) Q.act={t:"tap",sel:'#scene [data-ch="1"]',trap:null};
+    return h; }
+
+  // ---------- 2. lifeboats: how many groups ----------
+  function newBoats(){ Q.need=4; Q.lb={}; Q.scene=lbScene; lbNext(); }
+  function lbNext(){ var lb=Q.lb, L=lv(), k, b, t=0;
+    do{ if(L<=1){ k=rint(2,5); b=rint(2,5); } else if(L===2){ k=rint(3,6); b=rint(3,6); } else if(L===3){ k=rint(4,8); b=rint(3,7); } else { k=rint(6,9); b=rint(4,8); } } while(!fresh("lb"+k+"x"+b)&&t++<60);
+    lb.k=k; lb.b=b; lb.N=k*b; lb.out=0; lb.st=0; lb.miss=0; lb.v=0; Q.anim=false; Q.sp=null; K.hideAll();
+    task(["🚣 The ship is leaking! "+lb.N+" pirates must get into lifeboats, "+k+" in each boat. How many boats do we need? <b>"+lb.N+" ÷ "+k+" =</b> "+AV,"🚣 船漏水啦！"+lb.N+" 个海盗要坐救生艇，每艘坐 "+k+" 人。需要几艘？<b>"+lb.N+" ÷ "+k+" =</b> "+AV]);
+    draw(); typeAsk(b,function(){ lbPlay(1); },function(v){ lb.v=v; lbPlay(0); }); }
+  function lbPlay(right){ var lb=Q.lb; Q.typing=null; K.hideAll(); lb.st=1; lb.miss=right?0:1;
+    var dl=[" Tap the lifeboat to fill it with "+lb.k+" pirates and launch it."," 点救生艇：坐满 "+lb.k+" 人就出发。"];
+    if(right) task(["✅ Yes! Let's launch them and check."+dl[0],"✅ 对！放艇验证一下。"+dl[1]]);
+    else { var v=lb.v, msg=v<lb.b?["With only "+v+" boats, "+(lb.N-v*lb.k)+" pirates would have to float away hugging barrels!","只有 "+v+" 艘的话，还有 "+(lb.N-v*lb.k)+" 个海盗只能抱着木桶漂走！"]:["With "+v+" boats, some would sail away empty and the seagulls would take them!","放 "+v+" 艘的话，有的艇会空着，被海鸥霸占！"];
+      fail([msg[0]+" Let's launch them and see.",msg[1]+"我们真的放艇看看。"]); if(Q.over) return; task(["👀 Launch the boats."+dl[0],"👀 放艇。"+dl[1]]); }
+    draw(); }
+  function lbGo(){ var lb=Q.lb; if(busyQ()||lb.st!==1) return; lb.out++; K.tone([400,600],.06); draw();
+    if(lb.out<lb.b) return;
+    lb.st=2; draw(); done(lb.miss,lbNext,["🚣 Everyone is safe! "+lb.b+" boats of "+lb.k+": "+lb.N+" ÷ "+lb.k+" = "+lb.b+", because "+lb.b+" × "+lb.k+" = "+lb.N+".","🚣 全员得救！"+lb.b+" 艘，每艘 "+lb.k+" 人："+lb.N+" ÷ "+lb.k+" = "+lb.b+"，因为 "+lb.b+" × "+lb.k+" = "+lb.N+"。"]); }
+  function lbScene(){ var lb=Q.lb, bx=area(), wide=bx.w>560, h='', left=lb.N-lb.out*lb.k, i;
+    var dy=bx.y+bx.h*.36, sea=bx.y+bx.h*.62;
+    h+='<div class="sea2" style="left:'+f1(bx.x)+'px;top:'+f1(sea)+'px;width:'+f1(bx.w)+'px;height:'+f1(bx.y+bx.h-sea)+'px"></div>';
+    h+='<div class="ship2" style="left:'+f1(bx.x+(wide?20:8))+'px;top:'+f1(dy-30)+'px;width:'+f1(bx.w*(wide?.5:.62))+'px;height:'+f1(sea-dy+40)+'px"><b>'+(lb.st===0?"👥 "+lb.N:"")+'</b></div>';
+    if(lb.st>=1){ var qw=bx.w*(wide?.48:.6), per=Math.max(6,Math.floor(qw/(wide?26:22))), fs=wide?20:16;
+      for(i=0;i<left;i++) h+='<div class="pq" style="left:'+f1(bx.x+(wide?32:16)+(i%per)*(wide?26:22))+'px;top:'+f1(dy-6+Math.floor(i/per)*(fs+6))+'px;font-size:'+fs+'px">'+CREW[i%CREW.length]+'</div>'; }
+    else h+='<div class="leak" style="left:'+f1(bx.x+bx.w*.25)+'px;top:'+f1(sea-6)+'px">💦</div>';
+    var bxp=bx.x+bx.w*(wide?.62:.78), bw=wide?Math.min(54,bx.w*.3/Math.max(4,lb.b)):0;
+    if(lb.st>=1&&lb.out<lb.b) h+='<div class="lboat" data-lb="1" style="left:'+f1(bxp)+'px;top:'+f1(sea+8)+'px">🚣<b>'+lb.k+'</b></div>';
+    var gone=''; for(i=0;i<lb.out;i++) gone+='🚣'; if(lb.out) h+='<div class="gone" style="left:'+f1(bx.x+bx.w-8)+'px;top:'+f1(sea+(wide?60:56))+'px">'+gone+'<b>×'+lb.out+'</b></div>';
+    h+=chefDiv(bx.x+bx.w*(wide?.42:.5),dy-44,wide?36:28,lb.st===2?"dance":"jig");
+    if(!Q.anim&&lb.st===1) Q.act={t:"tap",sel:'#scene [data-lb="1"]',trap:null};
+    return h; }
+
+  // ---------- 3. treasure lock: the unknown factor ----------
+  function newLock(){ Q.need=4; Q.lk={}; Q.scene=lkScene; lkNext(); }
+  function lkNext(){ var lk=Q.lk, L=lv(), a, b, t=0, f;
+    do{ if(L<=1){ a=pick([2,5,10]); b=rint(2,9); } else if(L===2){ a=rint(2,5); b=rint(3,9); } else if(L===3){ a=rint(3,7); b=rint(4,9); } else { a=rint(6,9); b=rint(6,9); }
+      f=L<=1?K.rnd(2):L===2?K.rnd(3):K.rnd(4); } while(!fresh("lk"+a+"x"+b+f)&&t++<60);
+    var P=a*b; lk.a=a; lk.b=b; lk.P=P; lk.f=f; lk.st=0; lk.res="";
+    lk.eq=[a+" × ? = "+P,"? × "+a+" = "+P,P+" ÷ "+a+" = ?",P+" ÷ ? = "+a][f];
+    lk.full=[a+" × "+b+" = "+P,b+" × "+a+" = "+P,P+" ÷ "+a+" = "+b,P+" ÷ "+b+" = "+a][f];
+    Q.anim=false; Q.sp=null; K.hideAll();
+    task(["🔐 The treasure chest has a number lock! Find the missing number: <b>"+lk.eq.replace("?","</b>"+AV+"<b>")+"</b>","🔐 宝箱上有一把密码锁！找出缺的数：<b>"+lk.eq.replace("?","</b>"+AV+"<b>")+"</b>"]);
+    draw(); typeAsk(f===3?a:b,function(){ lk.st=1; lk.res="open"; K.tone([700,900,1200],.07); draw(); done(0,lkNext,["🔓 Click! The lid springs open: "+lk.full+". Jewels everywhere!","🔓 咔哒！宝箱弹开了："+lk.full+"。满箱珠宝！"]); },
+      function(){ lk.res="punch"; K.tone([150,90],.12,"square"); draw(); fail(f>=2?["🥊 BOING! A boxing glove pops out of the chest. Division asks: "+a+" times what makes "+P+"? Count by "+a+"s: "+a+", "+(2*a)+", "+(3*a)+"…","🥊 嘣！宝箱里弹出一只拳击手套。除法就是问："+a+" 乘几等于 "+P+"？"+a+" 个 "+a+" 个地数："+a+"、"+(2*a)+"、"+(3*a)+"……"]:["🥊 BOING! A boxing glove pops out of the chest. Count by "+a+"s until you reach "+P+": "+a+", "+(2*a)+", "+(3*a)+"…","🥊 嘣！宝箱里弹出一只拳击手套。"+a+" 个 "+a+" 个地数到 "+P+"："+a+"、"+(2*a)+"、"+(3*a)+"……"]);
+        padBad(); if(!Q.over){ Q.anim=true; K.later(function(){ if(Q.over) return; lk.res=""; Q.anim=false; draw(); },1500); } }); }
+  function lkScene(){ var lk=Q.lk, bx=area(), wide=bx.w>560, h='', cx=bx.x+bx.w/2, cy=bx.y+bx.h*.45;
+    h+='<div class="bigchest'+(lk.res?" "+lk.res:"")+'" style="left:'+f1(cx)+'px;top:'+f1(cy)+'px">'+(lk.res==="open"?"💎":"🧰")+'</div>';
+    h+='<div class="lock" style="left:'+f1(cx)+'px;top:'+f1(cy+(wide?78:64))+'px">🔒 '+(lk.st?lk.full:lk.eq)+'</div>';
+    h+=chefDiv(cx-(wide?170:120),cy+10,wide?40:32,lk.res==="punch"?"sad":lk.res==="open"?"dance":"jig");
+    if(lk.res==="punch") h+='<div class="fx2" style="left:'+f1(cx-(wide?120:80))+'px;top:'+f1(cy)+'px">🥊</div>';
+    return h; }
+
+  // ---------- 4. tear the treasure map: split a rectangle (distributive property) ----------
+  function newMap(){ Q.need=3; Q.mp={}; Q.scene=mpScene; mpNext(); }
+  function mpNext(){ var mp=Q.mp, L=lv(), a, b, t=0;
+    do{ if(L<=1){ a=rint(2,4); b=rint(6,8); } else if(L===2){ a=rint(3,6); b=rint(6,9); } else { a=rint(6,9); b=rint(6,9); } } while(!fresh("mp"+a+"x"+b)&&t++<60);
+    mp.a=a; mp.b=b; mp.c=0; mp.st=0; mp.grid=L<=2; mp.miss=0; Q.anim=false; Q.sp=null; K.hideAll();
+    task(["🗺️ The treasure zone is "+a+" rows by "+b+" columns. "+a+" × "+b+" is tricky, so tear the map into two easier pieces: tap a line to tear along it!","🗺️ 藏宝区有 "+a+" 行 "+b+" 列。"+a+" × "+b+" 不好算，把地图撕成两块好算的：点一条线，沿着它撕开！"]);
+    draw(); }
+  function mpGeo(){ var bx=area(), wide=bx.w>560, mw=Math.min(wide?520:bx.w-40,bx.w-40), mh=Math.min(wide?300:240,bx.h*.5), cs=Math.min(mw/Q.mp.b,mh/Q.mp.a,wide?48:34);
+    var W2=cs*Q.mp.b, H2=cs*Q.mp.a, x0=bx.x+(bx.w-W2)/2, y0=bx.y+(wide?70:64); return {bx:bx,wide:wide,cs:cs,W2:W2,H2:H2,x0:x0,y0:y0,gap:Q.mp.c?18:0}; }
+  function mpCut(c){ var mp=Q.mp; if(busyQ()||mp.st!==0) return; mp.c=c; mp.st=1; K.tone([300,500,250],.06,"sawtooth"); var a=mp.a;
+    task(["✂️ RRRIP! Left piece: "+a+" rows of "+c+". <b>"+a+" × "+c+" =</b> "+AV,"✂️ 嘶啦！左边一块："+a+" 行，每行 "+c+" 格。<b>"+a+" × "+c+" =</b> "+AV]); draw();
+    typeAsk(a*c,function(){ mp.st=2; draw(); mpRight(); },function(){ mpBad(a,c); }); }
+  function mpBad(a,c){ var mp=Q.mp; mp.miss=1; padBad(); fail(["The parrot grabs the map and flies a loop! "+a+" × "+c+" means "+a+" rows with "+c+" in each row. Count by "+c+"s.","鹦鹉叼着地图绕了一圈！"+a+" × "+c+" 就是 "+a+" 行，每行 "+c+" 格。"+c+" 个 "+c+" 个地数。"]); }
+  function mpRight(){ var mp=Q.mp, a=mp.a, d=mp.b-mp.c;
+    task(["👍 Right piece: "+a+" rows of "+d+". <b>"+a+" × "+d+" =</b> "+AV,"👍 右边一块："+a+" 行，每行 "+d+" 格。<b>"+a+" × "+d+" =</b> "+AV]);
+    typeAsk(a*d,function(){ mp.st=3; draw(); mpTotal(); },function(){ mpBad(a,d); }); }
+  function mpTotal(){ var mp=Q.mp, a=mp.a, b=mp.b, c=mp.c, d=b-c;
+    task(["🧩 Put the pieces back together: <b>"+a+" × "+b+" = "+(a*c)+" + "+(a*d)+" =</b> "+AV,"🧩 把两块拼回去：<b>"+a+" × "+b+" = "+(a*c)+" + "+(a*d)+" =</b> "+AV]);
+    typeAsk(a*b,function(){ mp.st=4; K.tone([523,659,784,1047],.07); draw(); done(0,mpNext,["🏴‍☠️ X marks the spot! "+a+" × "+b+" = "+a+" × "+c+" + "+a+" × "+d+" = "+(a*b)+".","🏴‍☠️ 找到宝藏的位置啦！"+a+" × "+b+" = "+a+" × "+c+" + "+a+" × "+d+" = "+(a*b)+"。"]); },
+      function(){ padBad(); fail(["Add the two pieces: "+(a*c)+" + "+(a*d)+".","把两块加起来："+(a*c)+" + "+(a*d)+"。"]); }); }
+  function mpScene(){ var mp=Q.mp, g=mpGeo(), h='', i, j, c=mp.c;
+    var piece=function(x,y,cols,lab,show){ var s='<div class="mpc" style="left:'+f1(x)+'px;top:'+f1(y)+'px;width:'+f1(cols*g.cs)+'px;height:'+f1(g.H2)+'px;'+(mp.grid?'background-size:'+f1(g.cs)+'px '+f1(g.cs)+'px':'background-image:none')+'">'+(show!=null?'<b>'+show+'</b>':'')+'</div>';
+      s+='<div class="mlab" style="left:'+f1(x+cols*g.cs/2)+'px;top:'+f1(y-14)+'px">'+lab+'</div>'; return s; };
+    if(!c) h+=piece(g.x0,g.y0,mp.b,mp.b,null);
+    else { h+=piece(g.x0-9,g.y0,c,c,mp.st>=2?mp.a*c:null); h+=piece(g.x0+c*g.cs+9,g.y0,mp.b-c,mp.b-c,mp.st>=3?mp.a*(mp.b-c):null); }
+    h+='<div class="mlab" style="left:'+f1(g.x0-(c?9:0)-16)+'px;top:'+f1(g.y0+g.H2/2)+'px">'+mp.a+'</div>';
+    if(mp.st===4) h+='<div class="xmark" style="left:'+f1(g.x0+g.W2*.7)+'px;top:'+f1(g.y0+g.H2*.5)+'px">❌</div>';
+    if(!c) for(j=1;j<mp.b;j++) h+='<div class="cut" data-cut="'+j+'" style="left:'+f1(g.x0+j*g.cs)+'px;top:'+f1(g.y0-6)+'px;height:'+f1(g.H2+12)+'px"><i>✂️</i></div>';
+    h+=chefDiv(g.bx.x+(g.wide?50:28),g.y0+g.H2+(g.wide?60:46),g.wide?38:28,mp.st===4?"dance":"jig");
+    if(!Q.anim&&mp.st===0) Q.act={t:"tap",sel:'#scene [data-cut="'+(mp.b>5?5:2)+'"]',trap:null};
+    return h; }
+
+  // ---------- 5. cannon volley: times a multiple of ten ----------
+  function newCannon(){ Q.need=4; Q.cv={}; Q.scene=cvScene; cvNext(); }
+  function cvNext(){ var cv=Q.cv, L=lv(), k, m, t=0;
+    do{ if(L<=1){ k=rint(2,4); m=rint(2,5); } else if(L===2){ k=rint(2,6); m=rint(2,9); } else { k=rint(3,9); m=rint(3,9); } } while(!fresh("cv"+k+"x"+m)&&t++<60);
+    cv.k=k; cv.m=m; cv.N=k*m*10; cv.fired=0; cv.st=0; cv.miss=0; cv.res=""; Q.anim=false; Q.sp=null; K.hideAll();
+    task(["💣 "+k+" cannons, each loaded with "+(m*10)+" cannonballs. How many cannonballs in all? <b>"+k+" × "+(m*10)+" =</b> "+AV,"💣 "+k+" 门大炮，每门装了 "+(m*10)+" 发炮弹。一共多少发？<b>"+k+" × "+(m*10)+" =</b> "+AV]);
+    draw(); typeAsk(cv.N,function(){ cvPlay(1); },function(){ cvPlay(0); }); }
+  function cvPlay(right){ var cv=Q.cv; Q.typing=null; K.hideAll(); cv.st=1; cv.miss=right?0:1;
+    var dl=[" Tap each cannon to fire it and count the cannonballs by "+(cv.m*10)+"s."," 一门一门点大炮开火，"+(cv.m*10)+" 个 "+(cv.m*10)+" 个地数炮弹。"];
+    if(right) task(["✅ Yes! "+(cv.m*10)+" is "+cv.m+" tens, so "+cv.k+" × "+cv.m+" tens = "+(cv.k*cv.m)+" tens."+dl[0],"✅ 对！"+(cv.m*10)+" 是 "+cv.m+" 个十，"+cv.k+" × "+cv.m+" 个十 = "+(cv.k*cv.m)+" 个十。"+dl[1]]);
+    else { cv.res="smoke"; fail(["💨 PFFT! The cannons puff black smoke and your captain turns into a sooty face. "+(cv.m*10)+" is "+cv.m+" tens: "+cv.k+" × "+cv.m+" tens = "+(cv.k*cv.m)+" tens.","💨 噗！大炮喷出一团黑烟，船长变成了“黑脸船长”。"+(cv.m*10)+" 是 "+cv.m+" 个十："+cv.k+" × "+cv.m+" 个十 = "+(cv.k*cv.m)+" 个十。"]); if(Q.over) return; task(["👀 Let's fire and count."+dl[0],"👀 开炮数一数。"+dl[1]]); }
+    draw(); }
+  function cvFire(i){ var cv=Q.cv; if(busyQ()||cv.st!==1) return; if(i!==cv.fired){ K.tone([300],.06); return tell(["Fire them in order, left to right!","从左往右一门一门开火！"]); }
+    cv.fired++; cv.res=""; K.tone([90,60,700],.08,"sawtooth"); var st=$("stage"); st.classList.remove("quake"); void st.offsetWidth; st.classList.add("quake"); draw();
+    if(cv.fired<cv.k) return;
+    cv.st=2; draw(); done(cv.miss,cvNext,["💥 KA-BOOM ×"+cv.k+"! "+cv.k+" × "+(cv.m*10)+" = "+cv.N+": "+(cv.k*cv.m)+" tens make "+cv.N+".","💥 轰 ×"+cv.k+"！"+cv.k+" × "+(cv.m*10)+" = "+cv.N+"："+(cv.k*cv.m)+" 个十就是 "+cv.N+"。"]); }
+  function cvScene(){ var cv=Q.cv, bx=area(), wide=bx.w>560, h='', i, cw=Math.min(wide?110:74,(bx.w-20)/cv.k), x0=bx.x+bx.w/2-cw*cv.k/2, y=bx.y+bx.h*.55;
+    for(i=0;i<cv.k;i++){ var x=x0+cw*(i+.5), f=i<cv.fired;
+      h+='<div class="cnn'+(f?" boom":"")+'" data-cv="'+i+'" style="left:'+f1(x)+'px;top:'+f1(y)+'px;font-size:'+f1(Math.min(wide?54:40,cw*.62))+'px">💣<b>'+(cv.m*10)+'</b></div>';
+      if(f) h+='<div class="tally" style="left:'+f1(x)+'px;top:'+f1(y-(wide?78:62))+'px">'+((i+1)*cv.m*10)+'</div>'; }
+    h+=chefDiv(bx.x+(wide?60:30),bx.y+(wide?50:44),wide?40:30,cv.res==="smoke"?"soot":cv.st===2?"dance":"jig");
+    h+='<div class="tgt" style="left:'+f1(bx.x+bx.w-(wide?70:40))+'px;top:'+f1(bx.y+(wide?50:44))+'px">'+(cv.st===2?"💥":"🏴")+'</div>';
+    if(!Q.anim&&cv.st===1) Q.act={t:"tap",sel:'#scene [data-cv="'+cv.fired+'"]',trap:cv.fired+1<cv.k?'#scene [data-cv="'+(cv.fired+1)+'"]':null};
+    return h; }
+
+  // ---------- 6. banana thief: a two-step problem with a letter ----------
+  function newMonkey(){ Q.need=4; Q.mk={}; Q.scene=mkScene; mkNext(); }
+  function mkNext(){ var mk=Q.mk, L=lv(), c, e, b, t=0, add;
+    do{ if(L<=2){ c=rint(2,5); e=rint(3,9); } else { c=rint(3,9); e=rint(4,9); } add=L>=2&&K.rnd(3)===0; b=rint(4,Math.max(5,c*e-6)); } while((!fresh("mk"+c+"x"+e)||b>=c*e)&&t++<60);
+    mk.c=c; mk.e=e; mk.b=b; mk.add=add; mk.T=c*e; mk.r=add?mk.T+b:mk.T-b; mk.st=0; mk.res=""; Q.anim=false; Q.sp=null; K.hideAll();
+    var B='<i class="vx">b</i>';
+    task(add?["🐬 We had "+c+" crates with "+e+" bananas each. A friendly dolphin brought "+B+" more bananas. Now we have "+mk.r+". Which equation fits?","🐬 船上有 "+c+" 箱香蕉，每箱 "+e+" 根。一只海豚又送来了 "+B+" 根，现在一共 "+mk.r+" 根。哪个算式对？"]:["🐒 We had "+c+" crates with "+e+" bananas each. A monkey stole "+B+" bananas. Now "+mk.r+" are left. Which equation fits?","🐒 船上有 "+c+" 箱香蕉，每箱 "+e+" 根。一只猴子偷走了 "+B+" 根，现在还剩 "+mk.r+" 根。哪个算式对？"]);
+    var op=add?" + ":" − ", nop=add?" − ":" + ", R=" = "+mk.r;
+    var right=c+" × "+e+op+"b"+R;
+    ask(strs3(right,[c+" × "+e+nop+"b"+R,c+" + "+e+op+"b"+R]),function(s){ return s.replace(/\bb\b/,B); },function(){ mk.st=1; K.tone([523,659],.06); mkSolve(); },
+      function(){ mk.res="grin"; draw(); fail(add?["The dolphin brought MORE, so we add b to "+c+" × "+e+".","海豚是多送来的，所以是在 "+c+" × "+e+" 上加 b。"]:["The monkey took some AWAY, so we subtract b from "+c+" × "+e+".","猴子是拿走了一些，所以是从 "+c+" × "+e+" 里减去 b。"]); K.later(function(){ mk.res=""; if(!Q.over) draw(); },1500); }); draw(); }
+  function mkSolve(){ var mk=Q.mk, B='<i class="vx">b</i>', op=mk.add?" + ":" − ";
+    task(["✅ "+mk.c+" × "+mk.e+op+B+" = "+mk.r+". Now find "+B+": <b>"+B+" =</b> "+AV,"✅ "+mk.c+" × "+mk.e+op+B+" = "+mk.r+"。求 "+B+"：<b>"+B+" =</b> "+AV]); K.hideAll(); draw();
+    typeAsk(mk.b,function(){ mk.st=2; mk.res="spit"; K.tone([523,659,784],.07); draw(); done(0,mkNext,mk.add?["🐬 The dolphin flips for joy! "+mk.c+" × "+mk.e+" = "+mk.T+", and "+mk.r+" − "+mk.T+" = "+mk.b+", so b = "+mk.b+".","🐬 海豚高兴得翻了个跟头！"+mk.c+" × "+mk.e+" = "+mk.T+"，"+mk.r+" − "+mk.T+" = "+mk.b+"，所以 b = "+mk.b+"。"]:["🐒 Caught! The monkey spits the "+mk.b+" bananas back out. "+mk.c+" × "+mk.e+" = "+mk.T+", and "+mk.T+" − "+mk.r+" = "+mk.b+", so b = "+mk.b+".","🐒 抓到了！猴子把 "+mk.b+" 根香蕉一根根吐了出来。"+mk.c+" × "+mk.e+" = "+mk.T+"，"+mk.T+" − "+mk.r+" = "+mk.b+"，所以 b = "+mk.b+"。"]); },
+      function(){ padBad(); mk.res="grin"; draw(); fail(["The monkey sticks its tongue out! Step 1: "+mk.c+" × "+mk.e+" = ? Step 2: compare that with "+mk.r+".","猴子冲你做鬼脸！第一步：先算 "+mk.c+" × "+mk.e+"；第二步：再和 "+mk.r+" 比一比。"]); K.later(function(){ mk.res=""; if(!Q.over) draw(); },1500); }); }
+  function mkScene(){ var mk=Q.mk, bx=area(), wide=bx.w>560, h='', i, cw=Math.min(wide?84:56,(bx.w*.62)/mk.c), y=bx.y+bx.h*(wide?.42:.4);
+    for(i=0;i<mk.c;i++) h+='<div class="crate" style="left:'+f1(bx.x+12+cw*(i+.5))+'px;top:'+f1(y)+'px;width:'+f1(cw-6)+'px">📦<b>'+mk.e+'🍌</b></div>';
+    var mx=bx.x+bx.w-(wide?90:56);
+    h+='<div class="monk'+(mk.res?" "+mk.res:"")+'" style="left:'+f1(mx)+'px;top:'+f1(y)+'px">'+(mk.add?"🐬":"🐒")+'<b>'+(mk.st===2?mk.b:"b")+' 🍌</b></div>';
+    h+='<div class="sign" style="left:'+f1(bx.x+bx.w/2)+'px;top:'+f1(y+(wide?84:70))+'px">'+(mk.add?T("Now ","现在 "):T("Left ","还剩 "))+mk.r+' 🍌</div>';
+    if(mk.res==="spit") h+='<div class="fx2" style="left:'+f1(mx-40)+'px;top:'+f1(y-30)+'px">🍌🍌🍌</div>';
+    h+=chefDiv(bx.x+bx.w/2,bx.y+(wide?40:36),wide?36:28,mk.st===2?"dance":"jig");
+    return h; }
+
+  // ---------- 7. walk the plank: quick facts; right moves you back to the deck ----------
+  function newPlank(){ Q.need=5; Q.pk={}; Q.scene=pkScene; pkNext(); }
+  function pkFact(L){ var a, b, div=L>=2&&K.rnd(2)===0;
+    if(L<=1){ a=pick([2,5,10]); b=rint(2,9); } else if(L===2){ a=pick([2,3,4,5,10]); b=rint(2,9); } else if(L===3){ a=rint(3,9); b=rint(3,9); } else { a=rint(6,9); b=rint(4,9); }
+    if(K.rnd(2)){ var s=a; a=b; b=s; }
+    return div?{q:(a*b)+" ÷ "+a,v:b,w:(a*b)+" ÷ "+a+" = "+b+", because "+a+" × "+b+" = "+(a*b)+".",wz:(a*b)+" ÷ "+a+" = "+b+"，因为 "+a+" × "+b+" = "+(a*b)+"。"}:{q:a+" × "+b,v:a*b,w:a+" × "+b+" = "+(a*b)+".",wz:a+" × "+b+" = "+(a*b)+"。"}; }
+  function pkNext(){ var pk=Q.pk, t=0, f; do{ f=pkFact(lv()); } while(!fresh("pk"+f.q)&&t++<60); pk.f=f; pk.res=""; Q.anim=false; Q.sp=null; K.hideAll();
+    task(["🦈 The shark is waiting below! Answer fast to step back to the deck: <b>"+f.q+" =</b> "+AV,"🦈 鲨鱼在下面等着！快答，退回甲板：<b>"+f.q+" =</b> "+AV]); draw();
+    typeAsk(f.v,function(){ pk.res="back"; K.tone([523,659],.06); draw(); burst(); step(pkNext,["⬅️ One step back! "+f.w,"⬅️ 退回一步！"+f.wz],1500); },
+      function(){ pk.res="snap"; K.tone([150,100],.12,"sawtooth"); Q.typing=null; draw(); fail(["CHOMP! The shark snaps your captain's boot off. "+f.w,"咔嚓！鲨鱼叼走了船长的一只靴子。"+f.wz]); if(!Q.over){ Q.anim=true; K.later(function(){ if(Q.over) return; Q.anim=false; pkNext(); },2200); } }); }
+  function pkScene(){ var pk=Q.pk, bx=area(), wide=bx.w>560, h='', dy=bx.y+bx.h*.42, dx=bx.x+(wide?bx.w*.28:bx.w*.36), len=bx.w*(wide?.42:.5), pos=Math.max(0,Math.min(1,.55-.12*Q.got+.18*Q.wrong));
+    h+='<div class="deck" style="left:'+f1(bx.x)+'px;top:'+f1(dy)+'px;width:'+f1(dx-bx.x)+'px;height:'+f1(bx.h*.3)+'px"></div>';
+    h+='<div class="plank" style="left:'+f1(dx)+'px;top:'+f1(dy)+'px;width:'+f1(len)+'px"></div>';
+    h+='<div class="sea2" style="left:'+f1(dx)+'px;top:'+f1(dy+bx.h*.18)+'px;width:'+f1(bx.x+bx.w-dx)+'px;height:'+f1(bx.y+bx.h-dy-bx.h*.18)+'px"></div>';
+    h+='<div class="shark2'+(pk.res==="snap"?" snap":"")+'" style="left:'+f1(dx+len*.8)+'px;top:'+f1(dy+bx.h*(pk.res==="snap"?.12:.24))+'px">🦈</div>';
+    h+=chefDiv(dx+len*pos,dy-(wide?26:22),wide?40:32,pk.res==="snap"?"sad":pk.res==="back"?"dance":"wob");
+    if(pk.res==="snap") h+='<div class="fx2" style="left:'+f1(dx+len*.8)+'px;top:'+f1(dy)+'px">👢</div>';
+    return h; }
+
+  // ---------- golden event: the giant octopus; each right answer tickles 2 arms until it lets go ----------
+  function newBoss(){ Q.need=4; Q.bs={arms:8}; Q.scene=bsScene; bsNext(); }
+  function bsQ(L){ var a=rint(L>=4?6:3,9), b=rint(L>=4?6:3,9), P=a*b, k=K.rnd(4);
+    if(k===0) return {q:P+" ÷ "+a+" =",v:b,w:P+" ÷ "+a+" = "+b+", because "+a+" × "+b+" = "+P+".",wz:P+" ÷ "+a+" = "+b+"，因为 "+a+" × "+b+" = "+P+"。"};
+    if(k===1) return {q:a+" × "+AV2+" = "+P,v:b,w:a+" × "+b+" = "+P+".",wz:a+" × "+b+" = "+P+"。",mid:1};
+    if(k===2){ var m=rint(2,9); return {q:a+" × "+(m*10)+" =",v:a*m*10,w:a+" × "+m+" tens = "+(a*m)+" tens = "+(a*m*10)+".",wz:a+" × "+m+" 个十 = "+(a*m)+" 个十 = "+(a*m*10)+"。"}; }
+    return {q:a+" × "+b+" =",v:P,w:a+" × "+b+" = "+P+".",wz:a+" × "+b+" = "+P+"。"}; }
+  var AV2="@@";
+  function bsNext(){ var bs=Q.bs, t=0, f; do{ f=bsQ(lv()); } while(!fresh("bs"+f.q)&&t++<60); bs.f=f; bs.res=""; Q.anim=false; Q.sp=null; K.hideAll();
+    var qq=f.mid?f.q.replace(AV2,AV):f.q+" "+AV;
+    task(["🐙 The giant octopus has your ship! Answer to tickle its arms: <b>"+qq+"</b>","🐙 巨型章鱼缠住了你的船！答对就挠它的触手：<b>"+qq+"</b>"]); draw();
+    typeAsk(f.v,function(){ bs.arms-=2; bs.res=bs.arms?"tickle":"flee"; K.tone(bs.arms?[700,900,700,900]:[500,700,900,1200],.07); draw();
+      step(function(){ bs.res=""; if(bs.arms>0) bsNext(); },bs.arms?["🤣 Hee-hee! Two arms let go. "+f.w,"🤣 嘻嘻嘻！两只触手松开了。"+f.wz]:["🎆 The octopus giggles so hard it squirts ink and swims away! The treasure is yours!","🎆 章鱼笑得喷出墨汁逃走啦！宝藏是你的了！"],2200); },
+      function(){ bs.res="squeeze"; Q.typing=null; K.tone([150,100],.12,"sawtooth"); draw(); fail(["SQUEEEZE! The octopus hugs the ship tighter. "+f.w,"咯吱——章鱼把船抱得更紧了。"+f.wz]); if(!Q.over){ Q.anim=true; K.later(function(){ if(Q.over) return; Q.anim=false; bsNext(); },2200); } }); }
+  function bsScene(){ var bs=Q.bs, bx=area(), wide=bx.w>560, h='', cx=bx.x+bx.w/2, cy=bx.y+bx.h*.42, i;
+    h+='<div class="hpb" style="left:'+f1(bx.x+bx.w-4)+'px;top:'+f1(bx.y+2)+'px">'+Array(bs.arms+1).join("🦑")+'</div>';
+    h+='<div class="sea2" style="left:'+f1(bx.x)+'px;top:'+f1(cy+20)+'px;width:'+f1(bx.w)+'px;height:'+f1(bx.y+bx.h-cy-20)+'px"></div>';
+    h+='<div class="ship3" style="left:'+f1(cx)+'px;top:'+f1(cy)+'px">⛵</div>';
+    h+='<div class="octo'+(bs.res?" "+bs.res:"")+'" style="left:'+f1(cx+(wide?120:70))+'px;top:'+f1(cy+30)+'px">🐙</div>';
+    for(i=0;i<8;i++){ var on=i<bs.arms, ang=-60+i*17; h+='<div class="arm'+(on?"":" off")+'" style="left:'+f1(cx+(wide?120:70))+'px;top:'+f1(cy+30)+'px;transform:rotate('+ang+'deg) translateX(-'+(wide?90:60)+'px)"></div>'; }
+    h+=chefDiv(cx-(wide?20:14),cy-(wide?44:36),wide?36:28,bs.res==="flee"?"dance":bs.res==="squeeze"?"sad":"jig");
+    return h; }
+
+  // ---------- input ----------
+  var drg=null, moved=false;
+  $("btns").addEventListener("click",function(e){ var b=e.target.closest?e.target.closest("button"):null; if(!b||!Q||b.disabled) return;
+    if(b.hasAttribute("data-d")) return key(b.getAttribute("data-d"));
+    if(b.hasAttribute("data-o")&&Q.pick) return Q.pick(+b.getAttribute("data-o"));
+    if(b.hasAttribute("data-s")&&Q.sp) return Q.sp(b.getAttribute("data-s")); });
+  $("scene").addEventListener("click",function(e){ if(!Q||!e.target.closest) return;
+    var t=e.target.closest("[data-u],[data-o2],[data-ch],[data-lb],[data-cut],[data-cv]"); if(!t) return;
+    if(t.hasAttribute("data-u")) return surTap(+t.getAttribute("data-u"));
+    if(t.hasAttribute("data-o2")) return makerPick(t.getAttribute("data-o2"));
+    if(busyQ()||Q.su) return;
+    if(t.hasAttribute("data-ch")) return coDeal();
+    if(t.hasAttribute("data-lb")) return lbGo();
+    if(t.hasAttribute("data-cut")) return mpCut(+t.getAttribute("data-cut"));
+    if(t.hasAttribute("data-cv")) return cvFire(+t.getAttribute("data-cv")); });
+  document.addEventListener("keydown",function(e){ if(!Q||$("over")||K.busy) return;
+    if(Q.pick&&/^[1-3]$/.test(e.key)) return Q.pick(+e.key-1);
+    if(Q.su) return;
+    if(Q.typing&&!Q.cl){ if(/^[0-9]$/.test(e.key)) return key(e.key); if(e.key==="Backspace"){ e.preventDefault(); return key("x"); } if(e.key==="Enter"){ e.preventDefault(); return key("ok"); } }
+    if(!Q.cl&&e.key===" "){ if(Q.k==="coins"&&Q.co&&Q.co.st===1){ e.preventDefault(); return coDeal(); } if(Q.k==="boats"&&Q.lb&&Q.lb.st===1){ e.preventDefault(); return lbGo(); } if(Q.k==="cannon"&&Q.cv&&Q.cv.st===1){ e.preventDefault(); return cvFire(Q.cv.fired); } }
+    if(!Q.sp) return;
+    if(e.key==="Enter"){ e.preventDefault(); Q.sp("go"); } });
+  function rainbow(){ var e=document.createElement("div"); e.className="ele"; e.textContent="🐬"; e.style.left="2%"; e.style.top=(H-90)+"px"; $("stage").appendChild(e);
+    K.tone([392,523,659,784],.08); K.later(function(){ e.remove(); },1450); K.later(function(){ K.float(T("🐬 Dolphin ride! +1 step","🐬 海豚冲浪！多走一步")); },300); }
+  function strs3(right,traps){ var o=[right]; traps.forEach(function(x){ if(o.length<3&&o.indexOf(x)<0) o.push(x); }); var k=1; while(o.length<3){ var c=right+" "+k; if(o.indexOf(c)<0) o.push(c); k++; } return o; }
+  function fx(x,y,s,cls){ var e=document.createElement("div"); e.className="fx "+(cls||""); e.innerHTML=s; e.style.left=f1(x)+"px"; e.style.top=f1(y)+"px"; $("stage").appendChild(e); K.later(function(){ e.remove(); },1500); }
+
+  // ---------- the event is won ----------
+  function win(){
+    Q.over=true; K.hideAll(); var med=Q.wrong===0?"g":Q.wrong===1?"s":"b", mn=med==="g"?["🥇 Gold medal!","🥇 金牌！"]:med==="s"?["🥈 Silver medal!","🥈 银牌！"]:["🥉 Bronze medal!","🥉 铜牌！"];
+    task(['<span class="eqbig">'+mn[0]+'</span><span class="cn">'+T("You beat Captain Blackbeard Duck!","你赢了黑胡子鸭！")+'</span>','<span class="eqbig">'+mn[1]+'</span><span class="cn">你赢了黑胡子鸭！</span>']);
+    var extra=Q.gold?(Q.tries?1:3):0;
+    K.done(true,Q.tries);
+    if(extra){ S.coins+=extra; K.D.coins+=extra; K.save(); K.hud(); K.later(function(){ K.float("⭐ +"+extra+" 🪙"); },500); }
+    S.medals[med]=(S.medals[med]||0)+(Q.gold?2:1); K.save();
+    S.album=S.album||{}; var nw=STAR[Q.k]&&!S.album[Q.k]; if(STAR[Q.k]) S.album[Q.k]=1; K.save(); var na=albumN();
+    if(nw) K.later(function(){ K.float(T("⛵ New ship upgrade: ","⛵ 船升级：")+STAR[Q.k]); },1300);
+    if(nw&&na===7&&!S.crown){ S.crown=1; K.save(); K.later(function(){ K.float(T("👑 All 7 ship upgrades: your captain gets the golden crown!","👑 集齐 7 个船升级：船长戴上了金皇冠！")); K.tone([523,659,784,1047,1319],.09); },2600); }
+    K.later(function(){ var pd=document.createElement("div"); pd.className="parade"; pd.style.top=(H-96)+"px"; pd.innerHTML=Object.keys(S.album).filter(function(k){ return STAR[k]; }).map(function(k){ return STAR[k]; }).join(" ")+(Q.k==="boss"?" 🐙💨":"")+" "+chefMini(); $("stage").appendChild(pd); K.later(function(){ pd.remove(); },3700); },400);
+    var c=$("vilb"); if(c){ var b=document.createElement("div"); b.className="brick"; b.textContent=med==="g"?"🥇":med==="s"?"🥈":"🥉"; b.style.left=(W/2)+"px"; b.style.top=(H/2)+"px"; $("stage").appendChild(b);
+      var bw=badgeSize(); K.later(function(){ b.style.left=(W-6-bw/2)+"px"; b.style.top=(W<700?6+bw*.35:H-44-bw*.55)+"px"; b.style.transform="scale(.8)"; },60);
+      K.later(function(){ b.remove(); drawBadge(true); K.tone([392,523,659],.06); },900); }
+  }
+  function albumN(){ return S.album?Object.keys(S.album).filter(function(k){ return STAR[k]; }).length:0; }
+  var mo=new MutationObserver(function(){ var o=$("over"); if(!o||o.querySelector(".endbadge")) return; var h2=o.querySelector("h2"); if(!h2) return;
+    h2.insertAdjacentHTML("afterend",'<div class="endbadge" style="background:#f6f0ff;border-radius:18px;padding:6px">'+cabSvg()+'</div><p style="margin:2px 0;font-weight:700;color:#ffe08a">🏅 '+T("My medals","我的奖牌")+' · '+medalN()+'</p><p style="margin:2px 0;font-weight:700;color:#ffe08a">🃏 '+T("Ship upgrades","船升级")+' · '+(S.album?Object.keys(S.album).filter(function(k){ return STAR[k]; }).map(function(k){ return STAR[k]; }).join(""):"")+' '+albumN()+' / 6'+(S.crown?' · 👑':'')+'</p>'); });
+  mo.observe($("wrap"),{childList:true});
+  window.__pr={tierOf:tierOf,q:function(){ return Q; },K:K,plan:function(){ return plan; },makePlan:makePlan,draw:function(){ draw(); },S:function(){ return S; }};
+  K.start(); drawBadge(false);
+})();
+</script>
+</body></html>
