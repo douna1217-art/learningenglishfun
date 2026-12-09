@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Crazy Zoo Express</title>
+<meta name="theme-color" content="#00897b">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="description" content="Crazy Zoo Express, Grade 3 Unit 6: time, elapsed time, grams and kilograms, liters, measuring to the half and quarter inch, line plots and two-step problems. Build your train and race the raccoon across the zoo.">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+.bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.badge{position:absolute;right:6px;z-index:7;background:rgba(255,255,255,.92);border-radius:18px;padding:0;box-shadow:0 0 0 3px #fff,0 4px 0 3px rgba(0,0,0,.1);pointer-events:none;overflow:hidden;display:flex;flex-direction:column}
+.badge svg{flex:1;min-height:0;width:100%;display:block}
+.badge b{display:block;background:#ece2ff;font:700 .95rem/1.5 Fredoka,sans-serif;color:#3b2450;text-align:center;white-space:nowrap}
+.wrap.fitted .badge b{font-size:1.1rem}
+.badge.grow{animation:cgrow .7s}@keyframes cgrow{40%{transform:scale(1.25)}}
+.brick{position:absolute;z-index:9;font-size:1.8rem;pointer-events:none;transition:left .8s ease-in,top .8s ease-in,transform .8s ease-in}
+.goldf{z-index:1;border-radius:22px;box-shadow:inset 0 0 0 6px #f5b301,inset 0 0 22px 8px rgba(255,216,74,.7);animation:gpulse 1.6s infinite alternate}
+@keyframes gpulse{to{box-shadow:inset 0 0 0 6px #ffd84a,inset 0 0 30px 12px rgba(255,216,74,.9)}}
+.goldtag{display:block;font:700 .95rem Fredoka,sans-serif;color:#8268e0;margin-bottom:2px}
+.eqbig{font-family:Fredoka,sans-serif;font-size:1.4rem;color:#8268e0}
+.stage .helper{max-width:52%}
+.floor{position:absolute;left:0;right:0;bottom:0;z-index:0;background:repeating-linear-gradient(90deg,#b2dfdb 0 40px,#e0f2f1 40px 80px);box-shadow:inset 0 3px 0 #fff}
+.sv{position:absolute;left:0;top:0;z-index:2;overflow:visible;pointer-events:none}
+.sv text{font:700 14px Fredoka,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.wrap.fitted .sv text{font-size:17px}
+.tag{position:absolute;z-index:6;transform:translate(-50%,0);font:700 1.05rem Fredoka,sans-serif;color:#5a2a0c;background:#fff;border-radius:10px;padding:1px 9px;box-shadow:0 2px 0 rgba(0,0,0,.12);white-space:nowrap;pointer-events:none}
+.tag.ok{background:#d9f7e2;color:#1f7a3f}.tag.no{background:#ffe0dc;color:#b0352c}.tag.big{font-size:1.35rem;padding:3px 12px}
+.wrap.fitted .tag{font-size:1.25rem}
+.btns .bb{font-family:Fredoka,sans-serif;font-size:1.15rem;padding:9px 0}
+.btns .bb.go{background:#f5b301;color:#3b2a00;box-shadow:0 4px 0 #b88a00}
+.btns .card{font-family:Fredoka,sans-serif;font-size:1.35rem;padding:10px 2px;background:#ece2ff;color:#3b2450}
+.btns .bb:disabled{opacity:1;cursor:default;background:#e4e0ea!important;color:#9a93a6!important;box-shadow:none}.btns .bb:disabled b{color:#9a93a6!important}
+.btns .ar{font-size:1.5rem;padding:7px 0}
+.endbadge{width:170px;height:130px;margin:4px auto 0}.endbadge svg{width:100%;height:100%}
+.wrap .stage{height:max(400px,calc(100vh - 390px))}
+.rs{position:absolute;z-index:3;width:6px;height:6px;border-radius:50%;background:#fff;transform:translate(-50%,0)}
+.rn{position:absolute;z-index:6;font-size:1.7rem;line-height:1;transform:translate(-50%,0);transition:left .6s ease-out;pointer-events:none}
+.rn.me{font-size:1.9rem}.rf{position:absolute;z-index:5;font-size:1.6rem;line-height:1;transform:translate(-50%,0);pointer-events:none}
+.ev{position:absolute;z-index:3;transform:translate(-50%,0);font:700 1.05rem Fredoka,sans-serif;color:#3b2450;background:#fff;border-radius:14px;padding:3px 12px;box-shadow:0 2px 0 rgba(0,0,0,.1);white-space:nowrap}
+
+.sv text{font:700 17px Fredoka,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.wrap.fitted .sv text{font-size:19px}
+.sv text.sm{font-size:14px}.wrap.fitted .sv text.sm{font-size:16px}
+.btns .card{background:#e0f2f1;color:#00695c}
+.goldtag,.eqbig{color:#00897b}
+.hd{position:absolute;z-index:8;width:42px;height:42px;border-radius:50%;background:#f5b301;box-shadow:0 0 0 4px #fff,0 4px 0 4px rgba(0,0,0,.14);transform:translate(-50%,-50%);cursor:ew-resize;touch-action:none;font:700 1.2rem/42px Fredoka,sans-serif;color:#3b2a00;text-align:center;user-select:none;-webkit-user-select:none}
+.hd.drag{filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+.tk{position:absolute;z-index:6;transform:translate(-50%,-50%);cursor:pointer}
+.btns .sp{font-family:Fredoka,sans-serif;font-size:1.3rem;padding:9px 0;background:#e0f2f1;color:#00695c}
+.fx{position:absolute;z-index:14;transform:translate(-50%,-50%);font-size:2rem;line-height:1;pointer-events:none;animation:fxup 1.4s ease-out forwards}@keyframes fxup{60%{transform:translate(-50%,-80%) rotate(20deg) scale(1.4)}100%{transform:translate(-50%,-160%) scale(.6)}}
+.ele{position:absolute;z-index:11;font-size:2.8rem;line-height:1;pointer-events:none;animation:ele 1.4s ease-out forwards}
+@keyframes ele{0%{transform:translate(0,0)}40%{transform:translate(20vw,-20px) rotate(-8deg)}100%{transform:translate(60vw,-60px)}}
+.parade{position:absolute;z-index:12;left:0;white-space:nowrap;font-size:2.2rem;pointer-events:none;animation:parade 3.6s linear forwards}@keyframes parade{from{transform:translateX(-100%)}to{transform:translateX(110vw)}}
+.rn.wag{animation:wag .45s infinite alternate}@keyframes wag{from{transform:translate(-50%,0) rotate(-14deg)}to{transform:translate(-50%,0) rotate(14deg)}}
+.rn.fret{animation:fret .5s infinite}@keyframes fret{50%{transform:translate(-50%,0) rotate(80deg) translateX(6px)}}
+.ghost{position:absolute;z-index:30;transform:translate(-50%,-50%);font-size:2rem;line-height:1;pointer-events:none;white-space:nowrap}
+.quake #scene{animation:quake .4s linear}@keyframes quake{25%{transform:translate(-6px,2px)}50%{transform:translate(5px,-3px)}75%{transform:translate(-3px,3px)}}
+@keyframes fin{from{transform:scale(.3)}}
+@keyframes jump{50%{transform:translate(-50%,-24px)}}
+.opt{position:absolute;z-index:6;transform:translate(-50%,0);background:#fff;border-radius:14px;box-shadow:0 0 0 3px #b2dfdb,0 4px 0 3px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;font-size:1.8rem;cursor:pointer;user-select:none;-webkit-user-select:none;white-space:nowrap}
+.opt.on{box-shadow:0 0 0 4px #00897b,0 4px 0 4px rgba(0,0,0,.12);background:#f4fbfa;transform:translate(-50%,-4px)}
+.opt .dot{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.tag{position:absolute;z-index:7;transform:translate(-50%,-50%);white-space:nowrap}
+.tag.dimt{background:#fff;border-radius:10px;padding:1px 8px;font:700 1rem Fredoka,sans-serif;color:#00695c;box-shadow:0 0 0 2px #b2dfdb}
+.dim{position:absolute;inset:0;z-index:18;background:#e0f2f1;pointer-events:none}
+/* boss */
+.hpb{position:absolute;z-index:8;transform:translate(-100%,0);font-size:1.1rem;white-space:nowrap}
+.poster{position:absolute;z-index:3;border-radius:14px;background:#263238;box-shadow:0 0 0 5px #546e7a;text-align:center}
+.poster>b{display:block;font:700 1.1rem/32px Fredoka,sans-serif;color:#ffeb3b}
+.stm{position:absolute;z-index:6;transform:translate(-50%,0);background:#fff;border-radius:10px;display:flex;align-items:center;gap:4px;padding:0 10px;font:600 .95rem/1.15 Fredoka,sans-serif;color:#263238;cursor:pointer;overflow:hidden}
+.stm i{font-style:normal;font-weight:700;color:#9e9e9e;margin-right:4px}
+.stm b{font-weight:700;color:#004d40;margin-left:2px;white-space:nowrap}
+.stm.caught{background:#ffcdd2;box-shadow:0 0 0 3px #e53935;cursor:default}
+.stm.true{background:#e8f5e9;cursor:default}
+.robot{position:absolute;z-index:9;transform:translate(-50%,-50%);font-size:3rem;line-height:1;pointer-events:none}
+.robot b{position:absolute;left:60%;top:-30%;font-size:1.4rem;animation:fxup 1s ease-out infinite}
+.robot.smoke{animation:shake .2s linear infinite}@keyframes shake{50%{transform:translate(-46%,-54%)}}
+.robot.bonk{animation:bonk .8s ease-out}@keyframes bonk{50%{transform:translate(-50%,-50%) rotate(180deg) translateY(30px)}}
+.robot.blowup{animation:blowup .9s ease-out forwards}@keyframes blowup{60%{transform:translate(-50%,-50%) scale(1.8)}100%{transform:translate(-50%,-50%) scale(0)}}
+
+/* zoo express pieces */
+.chf{position:relative;display:inline-block;width:1.4em;height:1.25em;border-radius:.5em .5em .35em .35em;vertical-align:bottom;animation:squish 1s ease-in-out infinite}
+.chf .fc{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-size:.75em;font-style:normal;line-height:1}
+.chf .tp{position:absolute;left:50%;top:-.6em;transform:translateX(-50%);font-size:.6em;font-style:normal}
+.rn.me .chf{font-size:1.9rem}
+@keyframes squish{50%{transform:scale(1.08,.9)}}
+.chd{position:absolute;z-index:7;transform:translate(-50%,-50%);width:1.5em;height:1.35em;border-radius:.55em .55em .4em .4em;line-height:1;pointer-events:none}
+.chd .fc{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-size:.72em;font-style:normal}
+.chd .tp{position:absolute;left:50%;top:-.5em;transform:translateX(-50%);font-size:.55em;font-style:normal}
+.chd.jig{animation:jig 1.1s ease-in-out infinite}@keyframes jig{50%{transform:translate(-50%,-50%) scale(1.06,.92)}}
+.chd.dance{animation:dance .4s ease-in-out infinite alternate}@keyframes dance{to{transform:translate(-50%,-70%) rotate(-12deg)}}
+.chd.sad{filter:grayscale(.6);transform:translate(-50%,-40%) rotate(8deg)}
+.chd.su{z-index:20}
+.smon{position:absolute;z-index:21;transform:translate(-50%,-50%);font-size:4rem;line-height:1;cursor:pointer;text-align:center;animation:jig2 1s ease-in-out infinite}
+.smon b{display:block;font:700 1.3rem Fredoka,sans-serif;color:#bf360c;background:#fff;border-radius:10px;padding:0 8px;margin-top:2px;box-shadow:0 0 0 2px #ffab91}
+.smon.burp{animation:burp .35s ease-out}@keyframes burp{40%{transform:translate(-50%,-50%) scale(1.3,.8)}}
+.smon.chomp{animation:jump .5s ease-out 2}.smon.sad{filter:grayscale(.7);opacity:1}
+@keyframes jig2{50%{transform:translate(-50%,-54%) rotate(-4deg)}}
+.chd.soot{filter:brightness(.35)}.chd.wob{animation:wob2 .9s ease-in-out infinite}@keyframes wob2{25%{transform:translate(-50%,-50%) rotate(-8deg)}75%{transform:translate(-50%,-50%) rotate(8deg)}}
+.sbub{position:absolute;z-index:21;transform:translate(-50%,-50%);background:#fff;border-radius:14px;padding:6px 0;text-align:center;font:700 1.3rem Fredoka,sans-serif;color:#01579b;box-shadow:0 0 0 3px #81d4fa,0 4px 0 3px rgba(0,0,0,.08);cursor:pointer;white-space:nowrap}
+.sbub.hit{background:#ffcdd2;box-shadow:0 0 0 4px #e53935;color:#b71c1c}.sbub.wide.hit{background:#c8e6c9;box-shadow:0 0 0 4px #43a047;color:#1b5e20}
+.fx2{position:absolute;z-index:9;transform:translate(-50%,-50%);font-size:2rem;pointer-events:none;animation:fin .3s ease-out}
+.chf .sp,.chd .sp{position:absolute;right:-.1em;bottom:0;font-size:.4em;font-style:normal}
+.chd.choco{filter:sepia(1) saturate(3) brightness(.55)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.02;margin:0 .12em;font-weight:700}
+.fr>b:first-child{border-bottom:2px solid currentColor;padding:0 .12em}.fr>b{display:block;min-width:.8em;text-align:center}
+.fr .av{margin:1px 0;font-size:.8em;height:1.3em;min-width:1.6em;border-width:2px;border-radius:9px;box-shadow:none}
+@media (max-width:699px){.fr{line-height:.98}}
+.nline{position:absolute;z-index:3;height:6px;margin-top:-3px;border-radius:3px;background:#5d4037}
+.splat{position:absolute;z-index:9;font-size:1.6rem;pointer-events:none;animation:splat .9s ease-out forwards}@keyframes splat{40%{transform:translate(0,-50px) rotate(90deg)}100%{transform:translate(10px,120px) rotate(200deg)}}
+.btns .card .fr{font-size:1em}
+.btns .pd{font-family:Fredoka,sans-serif;font-size:1.4rem;padding:7px 0}
+.av{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;min-width:1.9em;height:1.55em;padding:0 .2em;margin:2px .15em;border-radius:12px;background:#fff;border:3px solid #f5b301;box-shadow:0 3px 0 rgba(0,0,0,.12);color:#a06a00;font:700 1.3em/1 Fredoka,sans-serif}.av:empty{animation:avb 1.4s ease-in-out infinite}@keyframes avb{50%{border-color:#ffe08a;background:#fffbe8}}
+.av.no{background:#ffd6d0;color:#b0352c;border-color:#e8504a;animation:avsh .4s}@keyframes avsh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}.av.ok{background:#bff0cf;color:#1f7a3f;border-color:#2f9e5b}
+.dim~.bal,.dim~.bar{z-index:21}
+.chf.gold,.chd.gold{background:linear-gradient(135deg,#ffe082,#ffb300)!important;box-shadow:0 0 0 3px #ff8f00,0 0 14px 4px #ffe082!important}
+.opt .dot{display:inline-block;width:1.2em;height:1.2em;border-radius:50%;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.colon{font:700 1.4em Fredoka,sans-serif;margin:0 -.05em;vertical-align:middle}
+/* clock monster */
+.cmon{position:absolute;z-index:6;transform:translate(-50%,-50%);line-height:0;text-align:center}
+.cmon .clk{display:block;filter:drop-shadow(0 4px 0 rgba(0,0,0,.12))}
+.cmon .ey{position:absolute;left:50%;top:-.55em;transform:translateX(-50%);font-size:2.2rem;font-style:normal;line-height:1}
+.cmon .ft{position:absolute;left:50%;bottom:-.75em;transform:translateX(-50%);font-size:1.6rem;font-style:normal;line-height:1;white-space:nowrap}
+.cmon.burp{animation:burp .35s ease-out 2}@keyframes burp{40%{transform:translate(-50%,-50%) scale(1.12,.88)}}
+.cmon.spit{animation:shiver .1s linear 6}@keyframes shiver{50%{transform:translate(-46%,-50%)}}
+.cmon.su{z-index:21}
+.tkt{position:absolute;z-index:6;transform:translate(-50%,-50%);background:#fff8e1;border-radius:12px;padding:4px 14px;font:700 1.5rem Fredoka,sans-serif;color:#004d40;box-shadow:0 0 0 3px #ffb300,0 4px 0 3px rgba(0,0,0,.08);white-space:nowrap}
+.tkt.tun{background:#eceff1;box-shadow:0 0 0 3px #607d8b}
+/* time tunnel */
+.tunnel{position:absolute;z-index:1;border-radius:40px 40px 0 0;background:linear-gradient(90deg,#7e57c2,#26a69a,#ffca28,#ef5350);box-shadow:inset 0 6px 0 rgba(255,255,255,.35)}
+.tick{position:absolute;z-index:4;width:4px;height:22px;margin:-11px 0 0 -2px;border-radius:2px;background:#37474f}
+.tlab{position:absolute;z-index:6;transform:translate(-50%,0);font:700 1.15rem Fredoka,sans-serif;color:#263238;background:#fff;border-radius:8px;padding:1px 6px;white-space:nowrap}
+.tlab.ex{box-shadow:0 0 0 3px #26a69a}.tlab.sm{font-size:1rem;background:none;padding:0}
+.hop{position:absolute;z-index:3;height:24px;border:4px solid #ff7043;border-bottom:none;border-radius:50% 50% 0 0/100% 100% 0 0;box-sizing:border-box}
+.hopl{position:absolute;z-index:6;transform:translate(-50%,-50%);font:700 1.05rem Fredoka,sans-serif;color:#bf360c;background:#fff;border-radius:8px;padding:0 5px;box-shadow:0 0 0 2px #ffab91}
+.fx2.big{font-size:3.4rem;z-index:9}
+/* seesaw */
+.pivot{position:absolute;z-index:2;width:0;height:0;margin-left:-34px;border-left:34px solid transparent;border-right:34px solid transparent;border-bottom:54px solid #6d4c41}
+.plank{position:absolute;z-index:4;height:16px;border-radius:8px;background:#a1887f;box-shadow:inset 0 -4px 0 #6d4c41;transition:transform .45s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 50%}
+.plank .beast{position:absolute;left:8px;bottom:12px;font-size:3.2rem;line-height:1;font-weight:400}
+.plank .beast.fly{animation:bfly 1.2s ease-out forwards}@keyframes bfly{to{transform:translate(-10px,-150px) rotate(-30deg)}}
+.plank .pan{position:absolute;right:4px;bottom:14px;display:flex;flex-wrap:wrap-reverse;justify-content:flex-end;max-width:58%;gap:3px}
+.wb{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:28px;padding:0 4px;border-radius:7px;background:#78909c;color:#fff;font:700 1rem Fredoka,sans-serif;font-style:normal;cursor:pointer;box-shadow:inset 0 -3px 0 #455a64}
+.wb.mid{background:#5c6bc0;box-shadow:inset 0 -3px 0 #283593;height:32px}.wb.big{background:#8e24aa;box-shadow:inset 0 -3px 0 #4a148c;height:36px;min-width:40px}
+.wt{position:absolute;z-index:6;transform:translate(-50%,-50%);height:46px;border-radius:10px;background:#546e7a;color:#fff;font:700 1.25rem/46px Fredoka,sans-serif;text-align:center;cursor:pointer;box-shadow:inset 0 -5px 0 #263238}
+.wt small{font-size:.7em}
+.lvl{position:absolute;z-index:6;transform:translate(-50%,-50%);font-size:2rem}
+.item{position:absolute;z-index:6;transform:translate(-50%,-50%);font-size:5rem;line-height:1;transition:transform .6s}
+.item.giant{transform:translate(-50%,-50%) scale(2.6)}.item.tiny{transform:translate(-50%,-50%) scale(.25)}.item.ok{animation:jump .5s ease-out 2}
+/* hippo bath */
+.tub{position:absolute;z-index:3;border-radius:0 0 26px 26px;background:#fff;box-shadow:0 0 0 5px #90a4ae;overflow:hidden}
+.tub .wat{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#81d4fa,#29b6f6);transition:height .4s}
+.tub.over{box-shadow:0 0 0 5px #e53935}
+.mk{position:absolute;z-index:4;width:12px;height:3px;margin-top:-1.5px;background:#455a64}.mk.big{width:22px;height:4px;margin-top:-2px}
+.mkl{position:absolute;z-index:5;transform:translate(0,-50%);font:700 1.05rem Fredoka,sans-serif;color:#263238}
+.hippo{position:absolute;z-index:6;transform:translate(-50%,-50%);font-size:3.4rem;line-height:1;transition:top .5s}
+.hippo.grump{animation:shiver .1s linear 6}.hippo.splash{animation:jump .5s ease-out 2}.hippo.flood{animation:bfloat 1.6s ease-in-out}@keyframes bfloat{to{transform:translate(60px,-120px) rotate(30deg)}}
+.pour{position:absolute;z-index:6;transform:translate(-50%,-50%);font-size:3rem;line-height:1;text-align:center;cursor:pointer}
+.pour b{display:block;font:700 1.1rem Fredoka,sans-serif;background:#fff;border-radius:8px;padding:1px 8px;color:#01579b;box-shadow:0 0 0 2px #4fc3f7}
+/* giraffe ruler */
+.ruler{position:absolute;z-index:2;height:70px;border-radius:6px;background:#ffe082;box-shadow:0 0 0 3px #c49000}
+.rk{position:absolute;z-index:3;width:3px;margin-left:-1.5px;background:#5d4037}.rk.k3{height:34px}.rk.k2{height:24px}.rk.k1{height:14px}
+.rl{position:absolute;z-index:4;transform:translate(-50%,-50%);font:700 1.2rem Fredoka,sans-serif;color:#4e342e}
+.rt{position:absolute;z-index:5;height:70px;transform:translateX(-50%);cursor:pointer}
+.rt.no{background:#ef9a9a;box-shadow:inset 0 0 0 2px #e53935}
+.neck{position:absolute;z-index:3;height:14px;border-radius:7px;background:repeating-linear-gradient(90deg,#ffb300 0 18px,#8d6e63 18px 26px);transition:width .5s}
+.neck.spring{background:repeating-linear-gradient(90deg,#ffb300 0 5px,#8d6e63 5px 9px)}
+.ghead{position:absolute;z-index:6;transform:translate(-30%,-50%);font-size:2.6rem;line-height:1;transition:left .5s}
+.ghead.zoom{animation:jump .5s ease-out 2}.ghead.duck{transform:translate(-30%,-20%) rotate(40deg)}.ghead.spring{animation:shiver .1s linear 8}
+.mark{position:absolute;z-index:6;transform:translate(-50%,0);font:700 1.2rem Fredoka,sans-serif;color:#004d40;background:#fff;border-radius:8px;padding:1px 8px;box-shadow:0 0 0 3px #26a69a;white-space:nowrap}
+/* caterpillars */
+.wm{position:absolute;z-index:6;transform:translate(-50%,-50%);font-size:2.2rem;line-height:1;text-align:center}
+.wm b{display:block;font:700 1rem Fredoka,sans-serif;background:#fff;border-radius:8px;padding:1px 4px;color:#33691e;box-shadow:0 0 0 2px #aed581;white-space:nowrap}
+.wm.done{filter:grayscale(1)}.wm.cur b{box-shadow:0 0 0 3px #ff7043;background:#fff3e0}.wm.cur{animation:jig2 .8s ease-in-out infinite}
+.wm.conga{filter:none;animation:dance2 .4s ease-in-out infinite alternate}@keyframes dance2{to{transform:translate(-50%,-70%) rotate(-10deg)}}
+.lpc{position:absolute;z-index:5;transform:translate(-50%,-100%);cursor:pointer;border-radius:10px}
+.lpc.no{background:#ffcdd2}
+.xm{position:absolute;z-index:6;transform:translate(-50%,-50%);color:#d84315;font-weight:700;line-height:1;pointer-events:none}
+/* dining car */
+.pdi{position:absolute;z-index:6;transform:translate(-50%,-50%);font-size:3rem;line-height:1;text-align:center}
+.pdi b{display:block;font:700 1rem Fredoka,sans-serif;background:#fff;border-radius:8px;padding:1px 6px;color:#004d40;box-shadow:0 0 0 2px #80cbc4;white-space:nowrap}
+.pdi.chomp{animation:jump .4s ease-out 3}.pdi.chew{animation:shiver .1s linear 10}
+/* bridge */
+.cliff{position:absolute;z-index:2;height:120px;background:linear-gradient(#8bc34a 0 14px,#795548 14px)}
+.river{position:absolute;z-index:1;height:60px;background:repeating-linear-gradient(90deg,#4fc3f7 0 20px,#29b6f6 20px 40px)}
+.plk{position:absolute;z-index:3;height:14px;border-radius:4px;background:#eceff1;box-shadow:inset 0 0 0 2px #b0bec5}.plk.on{background:#a1887f;box-shadow:inset 0 -4px 0 #6d4c41}
+.rac{position:absolute;z-index:6;transform:translate(-50%,-50%);font-size:2.6rem;line-height:1;transition:left .8s,top .8s}.rac.lol{animation:jig2 .3s ease-in-out infinite}.rac.fall{transform:translate(-50%,-50%) rotate(180deg)}
+@media (max-width:600px){.smon{font-size:3.2rem}.sbub{font-size:1rem}.tkt{font-size:1.15rem}.tlab{font-size:.95rem}.tlab.sm{font-size:.85rem}.hopl{font-size:.9rem}.plank .beast{font-size:2.5rem}
+ .wt{font-size:1.05rem;height:40px;line-height:40px}.wb{font-size:.85rem;min-width:24px;height:24px}.item{font-size:4rem}.hippo{font-size:2.8rem}.pour{font-size:2.5rem}.pour b{font-size:.95rem}
+ .rl{font-size:1rem}.ghead{font-size:2.1rem}.mark{font-size:1rem}.wm{font-size:1.7rem}.wm b{font-size:.8rem}.pdi{font-size:2.4rem}.pdi b{font-size:.85rem}.rac{font-size:2.1rem}.cmon .ey{font-size:1.7rem}.cmon .ft{font-size:1.2rem}.mkl{font-size:.9rem}}
+</style>
+</head><body>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20270101a"></script><script src="g1kit.js?v=20270101a"></script>
+<script>
+(function(){
+  "use strict";
+  // Crazy Zoo Express (Grade 3, Unit 6: time to the minute, elapsed time, g and kg, liters, half and quarter inches,
+  // line plots, two-step problems). First the child builds a train (colour, sticker, horn); the horn sounds on every right
+  // answer. A level is 6 events (picked from 7); 5 won opens the next. Each event is a race against the raccoon's junk
+  // train: a right move is a step for you, a mistake is a step for the raccoon, and the raccoon wins with 3. Each won event
+  // brings a new passenger; all 7 and the train turns gold. Three right in a row: a rainbow turbo, an extra step.
+  // Surprises (a monkey spins the clock, a cow on the tracks, ice-cream scoops) do not count.
+  //   clock    the clock monster: read the time to the minute (h then mm), or set it with buttons     (hands-on)
+  //   tunnel   the time tunnel: jump along a number line from start to exit, then the minutes inside   (hands-on)
+  //   seesaw   balance the animal with kg weights, then its weight; or g or kg for a thing            (hands-on)
+  //   bath     fill the hippo's tub with 1 L cups and 5 L buckets; read a scale counting by 2s, 5s     (hands-on)
+  //   giraffe  tap the ruler mark where the neck ends (halves, then quarters); does it fit the tunnel? (hands-on)
+  //   worm     line plot: an X for each caterpillar, then a question about the plot                   (hands-on)
+  //   panda    two-step problems with mass, volume and time
+  //   boss     the broken bridge: mixed questions; each right answer lays a plank
+  var $=function(id){ return document.getElementById(id); };
+  var Q=null, W=0, H=0, G={}, plan=[], planL=0;
+  var K=G1Kit({
+    id:"zoo-express", store:"zooExpress.v1", cheer:["clap1","clap2","hurray","yay"], cheerBig:"big", title:["🚂 Crazy Zoo Express","🚂 疯狂动物火车"], name:"Crazy Zoo Express", nameZh:"疯狂动物火车", sub:["Time to the minute, elapsed time, mass, volume, measuring to ½ and ¼ inch, and line plots","几点几分、经过的时间、克和千克、升、量到半英寸和四分之一英寸、线图"], lang:true, read:"button",
+    score:["Events","项目"], goal:6, need:5, pause:2600,
+    colors:{bg:"#f4fbfa",line:"#b2dfdb",accent:"#00897b",stage:"linear-gradient(180deg,#e0f2f1 0%,#f7fdfc 55%,#d7efe9 100%)"},
+    how:['<div>🦝 The raccoon wants to beat you to the zoo with its junk train! Every event is a race. A right move takes your train a step on; a mistake takes the raccoon a step on. The raccoon wins with 3. 🌈 Three right in a row: rainbow turbo, an extra step!</div><div>⏰ The short red hand shows the hour; the long blue hand shows the minutes. Each number is 5 minutes.</div><div>🌀 Elapsed time: jump to the next hour first, then the rest, and add up the jumps.</div><div>⚖️ Grams (g) for light things like a paperclip; kilograms (kg) for heavy things like a dog.</div><div>🛁 Liters (L) measure how much water fits.</div><div>📏 Between two inch marks: the middle mark is '+FR(1,2)+', the small ones are '+FR(1,4)+' and '+FR(3,4)+'.</div><div>🐛 A line plot: one X for each thing, above its number.</div><div>🎉 Each event you win brings a new passenger. Bring all 7 and your train turns gold!</div><div>🏅 Gold with no mistakes, silver with one, bronze with two. The broken-bridge boss is a bit harder and gives an extra medal and coins.</div>',
+         '<div>🦝 浣熊想开着破火车抢先到动物园！每个项目都是一场比赛：做对一步，你的火车往前一步；出错一次，浣熊往前一步。浣熊走 3 步就赢了。🌈 连对 3 次，彩虹加速多走一步！</div><div>⏰ 红色短针看“时”，蓝色长针看“分”。每个数字是 5 分钟。</div><div>🌀 经过的时间：先跳到下一个整点，再跳剩下的，把每一跳加起来。</div><div>⚖️ 轻的东西用克（g），比如回形针；重的东西用千克（kg），比如小狗。</div><div>🛁 升（L）是装多少水。</div><div>📏 两个整英寸之间：中间那条是 '+FR(1,2)+'，短的是 '+FR(1,4)+' 和 '+FR(3,4)+'。</div><div>🐛 线图：每个东西在它的数上面画一个 X。</div><div>🎉 每赢一个项目，就上来一位乘客。7 位都上车，火车就变成金色！</div><div>🏅 一次没错是金牌，错一次银牌，错两次铜牌。断桥 Boss 稍难一点，多一枚奖牌，金币也更多。</div>'],
+    welcome:["🚂 All aboard the Crazy Zoo Express!","🚂 欢迎乘坐疯狂动物火车！"], hello:["Race the raccoon to the zoo!","和浣熊比赛，看谁先到动物园！"],
+    round:round, resize:function(){ if(Q&&!Q.over&&!Q.anim) draw(); }
+  });
+  function FR(a,b){ return '<span class="fr"><b>'+a+'</b><b>'+b+'</b></span>'; }
+  var S=K.S; if(!S.medals) S.medals={g:0,s:0,b:0};
+  function zh(){ return K.lang()==="zh"; }
+  function T(en,cn){ return zh()?cn:en; }
+  function pick(a){ return a[K.rnd(a.length)]; }
+  function rint(a,b){ return a+K.rnd(b-a+1); }
+  function bad(){ K.tone([200,150],.14,"sawtooth"); }
+  function yay(){ K.tone([660,880,1100],.07); }
+  function pop(){ K.tone([520,780],.05); }
+  function nf(n){ return String(Math.round(n*100)/100); }
+
+  function spoken(h,lang){ var z=lang==="zh"; return String(h).replace(/<span class="fr"><b>([\s\S]*?)<\/b><b>([\s\S]*?)<\/b><\/span>/g,function(m,a,b){ a=a.replace(/<[^>]*>/g,'').trim(); b=b.replace(/<[^>]*>/g,'').trim(); var W={2:['half','halves'],3:['third','thirds'],4:['fourth','fourths'],6:['sixth','sixths'],8:['eighth','eighths']}; if(z) return ' '+(b||'几')+' 分之 '+(a&&a!=='?'?a:'几')+' '; if(!a||a==='?') return ' how many '+(W[b]?W[b][1]:'over '+b)+' '; return ' '+a+' '+(W[b]?W[b][a==='1'?0:1]:'over '+b)+' '; }).replace(/<sup>(\d+)<\/sup>/g,z?" 的 $1 次方":" to the power of $1").replace(/<[^>]*>/g," ").replace(/½/g,z?"二分之一":" one half").replace(/⅓/g,z?"三分之一":" one third").replace(/¼/g,z?"四分之一":" one quarter").replace(/⅕/g,z?"五分之一":" one fifth").replace(/×/g,z?" 乘 ":" times ").replace(/÷/g,z?" 除以 ":" divided by ").replace(/−/g,z?" 减 ":" minus ").replace(/=/g,z?" 等于 ":" equals ").replace(/\+/g,z?" 加 ":" plus ").replace(/\?/g,z?" 多少":"?").replace(/\s+/g," ").trim(); }
+  function task(pr){ var p=pr; if(told&&!(Q&&Q.over)){ told=false; var bb=document.getElementById("bub"); if(bb) bb.innerHTML=""; } if(Q&&Q.gold&&!Q.over) p=['<span class="goldtag">⭐ Broken-bridge boss · a bit harder, extra medal and double coins!</span>'+pr[0],'<span class="goldtag">⭐ 断桥 Boss · 稍难一点，多一枚奖牌，金币翻倍！</span>'+pr[1]];
+    K.task(p,spoken(pr[0],"en"),spoken(pr[1],"zh")); }
+  // the helper says why; the next new question clears it, so an old explanation never sits beside a new question
+  var told=false;
+  function tell(pr){ K.say(pr); told=true; }
+
+  // ---------- drawing ----------
+  var DK="#143d55";
+  function area(){ return {x:14,y:G.top+6,w:G.rx-28,h:H-G.top-66}; }
+  function f1(n){ return (+n).toFixed(1); }
+  function svg(h){ return '<svg class="sv" width="'+W+'" height="'+H+'"><g class="main">'+h+'</g></svg>'; }
+  function tag(x,y,t,cls){ return '<div class="tag'+(cls?" "+cls:"")+'" style="left:'+f1(x)+'px;top:'+f1(y)+'px">'+t+'</div>'; }
+
+  // ---------- the medal cabinet ----------
+  function cabSvg(){ var m=S.medals, s='<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">';
+    s+='<rect x="8" y="8" width="104" height="80" rx="8" fill="#fbf6ff" stroke="#6b4a9a" stroke-width="2"/>';
+    var rows=[["g","#f5c518","#b8860b"],["s","#d9dde3","#8a929c"],["b","#e0915a","#9a5a2b"]];
+    rows.forEach(function(r,i){ var y=28+i*24, n=Math.min(m[r[0]]||0,8); s+='<rect x="12" y="'+(y+10)+'" width="96" height="2.5" fill="#6b4a9a"/>';
+      for(var k=0;k<n;k++){ var x=20+k*11.5; s+='<path d="M'+(x-3)+' '+(y-10)+' L'+x+' '+(y-3)+' L'+(x+3)+' '+(y-10)+'" stroke="#c0392b" stroke-width="2" fill="none"/><circle cx="'+x+'" cy="'+(y+1)+'" r="5" fill="'+r[1]+'" stroke="'+r[2]+'" stroke-width="1.2"/>'; }
+      if(!(m[r[0]]||0)) s+='<circle cx="20" cy="'+(y+1)+'" r="5" fill="#fff" stroke="'+r[2]+'" stroke-width="1.2"/>'; });
+    return s+'</svg>'; }
+  function medalN(){ var m=S.medals; return (m.g||0)+(m.s||0)+(m.b||0); }
+  function badgeSize(){ return W<700?118:K.fitted()?220:190; }
+  function drawBadge(grow){ var c=$("vilb"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="vilb"></div>'); c=$("vilb"); } geom(); var w=badgeSize(), h=Math.round(w*.82); c.style.width=w+'px'; c.style.height=h+'px';
+    if(W<700){ c.style.top='6px'; c.style.bottom=''; } else { c.style.top=''; c.style.bottom='44px'; }
+    c.innerHTML=cabSvg()+'<b>🏅 '+T("My medals","我的奖牌")+' · '+medalN()+'</b>'; if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
+
+  // ---------- the events of a level: different events, easier ones first ----------
+  var KINDS={1:["clock","tunnel","seesaw","bath","giraffe","worm","panda"]};
+  var HANDS={clock:1,tunnel:1,seesaw:1,bath:1,giraffe:1,worm:1,panda:0};
+  var EASE={clock:0,tunnel:1,seesaw:2,bath:3,giraffe:4,worm:5,panda:6};
+  var NAME={clock:["⏰ Clock monster","⏰ 时钟怪兽"],tunnel:["🌀 Time tunnel","🌀 时光隧道"],seesaw:["🐘 Seesaw showdown","🐘 跷跷板大战"],bath:["🦛 Hippo bubble bath","🦛 河马泡泡浴"],giraffe:["🦒 Giraffe in the tunnel","🦒 长颈鹿过隧道"],worm:["🐛 Caterpillar beauty contest","🐛 毛毛虫选美大赛"],panda:["🐼 Dining car chaos","🐼 餐车大混乱"],boss:["⭐ Broken-bridge boss","⭐ 断桥 Boss"]};
+  var STAR={clock:"🦥",tunnel:"🐌",seesaw:"🐘",bath:"🦛",giraffe:"🦒",worm:"🐛",panda:"🐼"};
+  function tierOf(n){ return n<=2?0:n<=4?1:2; }
+  function makePlan(L){ var a; for(var t=0;t<60;t++){ a=planTry(L); if(HANDS[a[3]]&&a.every(function(k,i){ return !i||a[i-1]!==k; })) return a; } return a; }
+  function planTry(L){ var ks=(KINDS[L]||KINDS[1]).slice(), a=K.shuffle(ks).slice(0,6).sort(function(x,y){ return EASE[x]-EASE[y]; });
+    if(!HANDS[a[3]]){ for(var j=4;j<6;j++) if(HANDS[a[j]]){ var s=a[3]; a[3]=a[j]; a[j]=s; break; } }
+    return a; }
+  function round(){
+    var L=K.L, n=K.D.n||1; if(planL!==L||n===1||!plan.length){ plan=makePlan(L); planL=L; }
+    var gold=n===4&&!(K.D.tut&&n===1), k=window.__trOnly||(gold?"boss":plan[(n-1)%6]);
+    Q={k:k,L:L,n:n,gold:gold,tier:tierOf(n),got:0,need:4,streak:0,sur:0,wrong:0,tries:0,used:[],over:false};
+    drawBadge(false);
+    var go=function(){ ({clock:newClock,tunnel:newTunnel,seesaw:newSeesaw,bath:newBath,giraffe:newGiraffe,worm:newWorm,panda:newPanda,boss:newBoss})[k](); };
+    if(!S.drag) return newMaker(go); go();
+  }
+  function miss(){ Q.tries++; Q.wrong++; K.save(); }
+  function busyQ(){ return !Q||Q.anim||Q.over||K.busy; }
+  function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.top=Math.max(76,H*.13); var bw=badgeSize();
+    if(W<700) G.top=Math.max(G.top,6+Math.round(bw*.82)+10); G.rx=W<700?W:W-bw-20; }
+  function raceBar(){ var x1=30, x2=G.rx-44, y=H-30, kx=x1+(x2-x1)*Math.min(1,Q.got/Q.need), fx=x1+(x2-x1)*Math.min(1,Q.wrong/3), h='';
+    for(var i=1;i<Q.need;i++) h+='<i class="rs" style="left:'+(x1+(x2-x1)*i/Q.need)+'px;top:'+(y+8)+'px"></i>';
+    return h+'<div class="rf" style="left:'+(x2+18)+'px;top:'+(y-30)+'px">🏁</div><div class="rn'+(Q.wrong>=2?" wag":Q.got-Q.wrong>=2?" fret":"")+'" style="left:'+fx+'px;top:'+(y-24)+'px">🦝</div><div class="rn me" style="left:'+kx+'px;top:'+(y-30)+'px">'+chefMini()+'</div>'; }
+  function draw(){ geom(); var h=''; if(Q.gold) h+='<div class="bg goldf"></div>'; h+='<div class="floor" style="top:'+(H-30)+'px"></div>'+raceBar()+'<div class="ev" style="left:'+(W<700?(W-badgeSize()-16)/2:G.rx/2)+'px;top:'+(G.top-34)+'px">'+(Q.cl?T("🚂 My train","🚂 我的火车"):T(NAME[Q.k][0],NAME[Q.k][1]))+'</div>'+(Q.scene?Q.scene():''); $("scene").innerHTML=h; }
+  function fresh(key){ if(Q.used.indexOf(key)>=0) return false; Q.used.push(key); return true; }
+  function lost(pr){ Q.over=true; K.hideAll(); Q.act=null; draw(); tell(pr); task(['<span class="eqbig">🦝 The raccoon wins this time!</span>','<span class="eqbig">🦝 这次浣熊赢了！</span>']); K.done(false); }
+  function fail(why){ Q.streak=0; miss(); bad(); tell(why); draw(); if(Q.wrong>=3) K.later(function(){ lost(why); },900); }
+  function step(next,pr,wait){ yay(); Q.got++; Q.anim=true; Q.act=null; Q.pick=null; Q.sp=null; K.hideAll(); Q.streak++; var dol=Q.streak%3===0&&Q.got<Q.need; if(dol) Q.got++; draw(); if(pr) tell(pr); if(dol) rainbow(); propFx();
+    K.later(function(){ Q.anim=false; if(Q.got>=Q.need) return win(); if(!Q.sur&&!Q.gold&&Q.got>=1&&(window.__trSur||K.rnd(10)<3)){ Q.sur=1; return surprise(next); } next(); },wait||1500); }
+  function cards(opts,fmtf,cols){ var order=K.shuffle(opts.map(function(o,i){ return i; })); Q.cardOrder=order; K.btns(order.map(function(j,i){ return '<button type="button" class="bb card" data-o="'+i+'">'+fmtf(opts[j])+'</button>'; }).join(""),cols||(opts.length>3?2:opts.length)); return order.indexOf(0); }
+  // answer cards: opts[0] is right; onWrong gets the index in opts of the card picked
+  function ask(opts,fmtf,onRight,onWrong){ var ri=cards(opts,fmtf||nf,3); draw(); Q.act={t:"pick",ans:ri};
+    Q.pick=function(i){ if(busyQ()) return; if(i===ri) return onRight(); var b=document.querySelector('#btns [data-o="'+i+'"]'); if(b) b.disabled=true; onWrong(Q.cardOrder[i]); }; }
+  // three different numbers, the right one first
+
+  // ---------- shared helpers ----------
+  var VX='<i class="vx">x</i>';
+  function P10(n){ return Math.pow(10,n); }
+  function n3(v){ return Math.round(v*1000)/1000; }
+  function fm(v){ v=n3(v); return v<0?"−"+String(-v):String(v); }
+  // three different answers, the right one first (numbers are rounded; strings are kept as they are)
+  function three(a,traps){ var o=[a], num=typeof a==="number"; if(num) o[0]=n3(a);
+    traps.forEach(function(x){ if(o.length>=3) return; if(num){ if(typeof x!=="number"||!isFinite(x)||x<=0) return; x=n3(x); } if(o.indexOf(x)<0) o.push(x); });
+    var k=1; while(o.length<3){ var c=num?n3(o[0]+k):o[0]+" "+k; if(o.indexOf(c)<0) o.push(c); k++; } return o; }
+  function idS(s){ return s; }
+  function tx2(x,y,s,c,anc,cls){ return '<text class="'+(cls||"sm")+'" x="'+f1(x)+'" y="'+f1(y)+'" text-anchor="'+(anc||"middle")+'" dominant-baseline="central" fill="'+(c||DK)+'">'+s+'</text>'; }
+  function seg(a,b,c,w){ return '<line x1="'+f1(a[0])+'" y1="'+f1(a[1])+'" x2="'+f1(b[0])+'" y2="'+f1(b[1])+'" stroke="'+(c||DK)+'" stroke-width="'+(w||2)+'" stroke-linecap="round"/>'; }
+  function rect(x,y,w,h,fill,st,sw,rx){ return '<rect x="'+f1(x)+'" y="'+f1(y)+'" width="'+f1(Math.max(0,w))+'" height="'+f1(Math.max(0,h))+'"'+(rx?' rx="'+rx+'"':'')+' fill="'+fill+'"'+(st?' stroke="'+st+'" stroke-width="'+(sw||2)+'"':'')+'/>'; }
+  // the golden event (the secret recipe) is one level harder
+  function lv(){ return Math.min(5,Q.L+(Q.gold?1:0)); }
+  // the arrow buttons and the go button; st.cur is the number being set
+  function stepper(st,go,onGo,labs){ Q.spu=1; Q.st=st; var b=[-5,-1,1,5]; labs=labs||["⏪","◀","▶","⏩"];
+    K.btns(b.map(function(v,i){ return '<button type="button" class="bb sp" data-s="'+v+'">'+labs[i]+'</button>'; }).join("")+'<button type="button" class="bb go" data-s="go">'+go+'</button>',5);
+    Q.sp=function(c){ if(busyQ()) return; if(c==="go") return onGo(); setv(st,st.cur+(+c)); }; draw(); }
+  function setv(st,v){ v=Math.max(st.min||0,Math.min(st.max,v)); if(v!==st.cur){ st.cur=v; pop(); draw(); } }
+  function burst(){ var r=$("stage").getBoundingClientRect(); K.burst(r.left+r.width/2,r.top+r.height/3); }
+
+  var AV="<span class='av' id='av'></span>", AVT="<span class='av' id='av'></span><b class='colon'>:</b><span class='av' id='av2'></span>";
+  function tm(t){ t=((t%720)+720)%720; var h=Math.floor(t/60)||12, m=t%60; return h+":"+(m<10?"0":"")+m; }
+  function MXq(q){ var w=Math.floor(q/4), r=q%4, f=r===0?"":r===2?FR(1,2):FR(r,4); return w?(w+(f?" "+f:"")):(f||"0"); }
+
+  // ---------- my train: built once; the horn sounds on every right answer ----------
+  var APC=[["#e53935","#b71c1c"],["#1e88e5","#0d47a1"],["#43a047","#1b5e20"],["#fb8c00","#e65100"]], FACES=["⭐","❤️","⚡","🌸"], HATS=["🦆","🦁","🐷","🎺"];
+  function myC(){ return S.drag||{c:0,e:0,t:0}; }
+  function honk(t){ t=t==null?myC().t:t; [function(){ K.tone([620,560,620,520],.08,"square"); },function(){ K.tone([120,95,80,70],.16,"sawtooth"); },function(){ K.tone([260,220,280,200],.07,"square"); },function(){ K.tone([523,659,784,1047],.08,"triangle"); }][t](); }
+  function chefMini(){ var a=myC(); return '<span class="chf'+(S.crown?" gold":"")+'" style="background:'+APC[a.c][0]+';box-shadow:inset 0 -4px 0 '+APC[a.c][1]+'"><i class="fc">🚂</i><i class="sp">'+FACES[a.e]+'</i><i class="tp">'+(S.crown?"👑":HATS[a.t])+'</i></span>'; }
+  function chefDiv(x,y,s,cls,a){ var mine=!a; a=a||myC(); return '<div class="chd'+(cls?" "+cls:"")+(mine&&S.crown?" gold":"")+'" style="left:'+f1(x)+'px;top:'+f1(y)+'px;font-size:'+f1(s)+'px;background:'+APC[a.c][0]+';box-shadow:inset 0 -.12em 0 '+APC[a.c][1]+'"><i class="fc">🚂</i><i class="sp">'+FACES[a.e]+'</i><i class="tp">'+(S.crown&&mine?"👑":HATS[a.t])+'</i></div>'; }
+  function propFx(){ var me=document.querySelector("#scene .rn.me"); if(!me) return; var r=me.getBoundingClientRect(), s=$("stage").getBoundingClientRect(), z=s.width/$("stage").offsetWidth||1; fx((r.left-s.left)/z+10,(r.top-s.top)/z-24,pick(["💨","✨","🎉","🌈"])); }
+  function newMaker(after){ Q.cl={c:K.rnd(4),e:K.rnd(4),t:K.rnd(4),after:after}; Q.scene=makerScene; Q.anim=false; K.hideAll();
+    task(["🚂 Build your train: a colour, a sticker and a horn, then press All aboard!","🚂 造一列火车：选颜色、贴纸和喇叭，然后按“上车！”"]);
+    K.btns('<button type="button" class="bb go" data-s="go">🚂 '+T("All aboard!","上车！")+'</button>',1);
+    Q.sp=function(){ if(busyQ()) return; S.drag={c:Q.cl.c,e:Q.cl.e,t:Q.cl.t}; K.save(); honk(); burst(); K.float(T("🚂 CHOO-CHOO! Your train is ready!","🚂 呜——呜——！你的火车出发啦！")); var a=Q.cl.after; Q.cl=null; K.hideAll(); a(); }; draw(); }
+  function makerScene(){ var c=Q.cl, bx=area(), wide=bx.w>560, h='', cx=bx.x+bx.w/2, bs=Math.min(wide?58:48,bx.h*.16), y0=bx.y+bs*.95+6, rowH=Math.min(wide?70:58,(bx.h-bs*1.9-24)/3);
+    h+=chefDiv(cx,y0,bs,"jig",{c:c.c,e:c.e,t:c.t});
+    [["c",APC],["e",FACES],["t",HATS]].forEach(function(r,j){ var y=y0+bs*.85+12+j*rowH, sw=Math.min(wide?84:72,(bx.w-20)/4);
+      r[1].forEach(function(v,i){ var x=cx+(i-1.5)*sw, on=c[r[0]]===i;
+        h+='<div class="opt'+(on?" on":"")+'" data-o2="'+r[0]+i+'" style="left:'+f1(x)+'px;top:'+f1(y)+'px;width:'+f1(sw-8)+'px;height:'+f1(rowH-10)+'px">'+(r[0]==="c"?'<i class="dot" style="background:'+v[0]+'"></i>':v)+'</div>'; }); });
+    if(!Q.anim) Q.act={t:"maker"};
+    return h; }
+  function makerPick(s){ var c=Q.cl; if(!c) return; c[s.charAt(0)]=+s.charAt(1); if(s.charAt(0)==="t") honk(c.t); else pop(); draw(); }
+  // a right answer: the horn, confetti, a step
+  function yes(next,msg,ms){ honk(); burst(); step(next,msg,ms||2400); }
+
+  // ---------- the number pad ----------
+  function pad(){ var h=""; for(var d=1;d<=9;d++) h+='<button type="button" class="bb pd" data-d="'+d+'">'+d+'</button>'; h+='<button type="button" class="bb pd" data-d="0">0</button><button type="button" class="bb pd" data-d="x">⌫</button><button type="button" class="bb pd main" data-d="ok">✓</button>'; var h0=$("stage").clientHeight; K.btns(h,innerWidth>=700?12:6); Q.val=""; if($("stage").clientHeight!==h0) draw(); }
+  function setVal(v){ Q.val=v; var e=$("av"); if(e){ e.textContent=v||""; e.className="av"; } }
+  function key(d){ if(busyQ()||!Q.typing) return;
+    if(d==="ok"){ if(Q.val!=="") Q.typing(+Q.val); return; }
+    K.tone([600],.04); if(d==="x") setVal(Q.val.slice(0,-1)); else if(Q.val.length<3) setVal(Q.val==="0"?d:Q.val+d); }
+  function padBad(){ var e=$("av"); if(e){ e.classList.remove("no"); void e.offsetWidth; e.classList.add("no"); } Q.val=""; K.later(function(){ var e2=$("av"); if(e2&&Q.val===""){ e2.textContent=""; e2.className="av"; } },500); }
+  function padOk(v){ var e=$("av"); if(e){ e.textContent=v; e.className="av ok"; } }
+  function typeAsk(ans,onRight,onWrong){ Q.pick=null; pad(); Q.act={t:"type",ans:ans}; Q.typing=function(v){ if(v===ans){ Q.typing=null; padOk(v); onRight(); } else onWrong(v); }; }
+  // a time in two boxes: the hour first, then the minutes
+  function typeTime(t,onRight,onWrong){ var h=Math.floor(((t%720)+720)%720/60)||12, m=((t%60)+60)%60;
+    typeAsk(h,function(){ var e=$("av"), e2=$("av2"); if(e&&e2){ e.id="avh"; e2.id="av"; } typeAsk(m,function(){ var e3=$("av"); if(e3&&m<10) e3.textContent="0"+m; onRight(); },function(v){ onWrong("m",v); }); },function(v){ onWrong("h",v); }); }
+  // a wrong answer: say why, then one more of the same kind (no step)
+  function oops(msg,next){ Q.typing=null; Q.pick=null; Q.sp=null; K.hideAll(); fail(msg); if(Q.over) return; Q.anim=true; K.later(function(){ if(Q.over) return; Q.anim=false; next(); },3000); }
+
+  // ---------- the clock (an SVG face; the short hand is red, the long hand is blue) ----------
+  function clockSVG(R,t,mins){ var h=Math.floor(((t%720)+720)%720/60), m=((t%60)+60)%60, o='<svg class="clk" width="'+f1(2*R)+'" height="'+f1(2*R)+'" viewBox="'+f1(-R)+' '+f1(-R)+' '+f1(2*R)+' '+f1(2*R)+'">', i, a;
+    o+='<circle r="'+f1(R-4)+'" fill="#fff" stroke="#00695c" stroke-width="'+f1(Math.max(4,R*.05))+'"/>';
+    for(i=0;i<60;i++){ var big=i%5===0; if(!big&&!mins) continue; a=i*Math.PI/30; var r1=R*.9, r2=R*(big?.78:.84);
+      o+='<line x1="'+f1(r1*Math.sin(a))+'" y1="'+f1(-r1*Math.cos(a))+'" x2="'+f1(r2*Math.sin(a))+'" y2="'+f1(-r2*Math.cos(a))+'" stroke="#37474f" stroke-width="'+(big?3:1.5)+'" stroke-linecap="round"/>'; }
+    for(i=1;i<=12;i++){ a=i*Math.PI/6; o+='<text x="'+f1(R*.64*Math.sin(a))+'" y="'+f1(-R*.64*Math.cos(a))+'" font-size="'+f1(R*.19)+'" text-anchor="middle" dominant-baseline="central" fill="#263238" font-family="Fredoka,sans-serif" font-weight="700">'+i+'</text>'; }
+    var ha=(h+m/60)*Math.PI/6, ma=m*Math.PI/30;
+    o+='<line x1="0" y1="0" x2="'+f1(R*.42*Math.sin(ha))+'" y2="'+f1(-R*.42*Math.cos(ha))+'" stroke="#e53935" stroke-width="'+f1(R*.075)+'" stroke-linecap="round"/>';
+    o+='<line x1="0" y1="0" x2="'+f1(R*.74*Math.sin(ma))+'" y2="'+f1(-R*.74*Math.cos(ma))+'" stroke="#1e88e5" stroke-width="'+f1(R*.045)+'" stroke-linecap="round"/>';
+    return o+'<circle r="'+f1(R*.06)+'" fill="#263238"/></svg>'; }
+  function monDiv(x,y,R,t,mins,cls){ return '<div class="cmon'+(cls?" "+cls:"")+'" style="left:'+f1(x)+'px;top:'+f1(y)+'px"><i class="ey">👀</i>'+clockSVG(R,t,mins)+'<i class="ft">🦶🦶</i></div>'; }
+
+  // ---------- surprises: a monkey bends the station clock, a cow on the line, the ice-cream cart ----------
+  function surprise(next){ var sc=Q.scene, kind=pick(["monkey","cow","ice"]), L=lv(); Q.su={kind:kind,next:next,sc:sc,n:0};
+    Q.scene=surScene; K.hideAll(); Q.typing=null;
+    if(kind==="monkey"){ var t=rint(1,12)*60+(L<=2?rint(1,11)*5:rint(1,58)); Q.su.t=t;
+      Q.su.cards=K.shuffle([[tm(t),0],[tm(t+60),9],[tm(t-(t%5===0?5:1)),8]]); K.tone([700,500,900],.08);
+      task(["🐒 A cheeky monkey spun the station clock! What time does it show now?","🐒 捣蛋猴把站台大钟拨乱了！现在显示几点几分？"]); }
+    if(kind==="cow"){ Q.su.cards=K.shuffle([["600 kg",0],["600 g",9],["6 kg",8]]); K.tone([150,120],.2,"sawtooth");
+      task(["🐄 MOOO! A cow is sitting on the tracks. About how heavy is she?","🐄 哞——！一头奶牛坐在铁轨上。它大约有多重？"]); }
+    if(kind==="ice"){ var n=rint(2,4), g=pick([40,50,60]); Q.su.n0=n; Q.su.g=g; Q.su.cards=K.shuffle([[(n*g)+" g",0],[(n+g)+" g",9],[(n*g)+" kg",8]]); K.tone([900,1200],.06);
+      task(["🍦 The little monkey buys "+n+" scoops. Each scoop is "+g+" g. How heavy is the ice cream?","🍦 小猴买了 "+n+" 个冰淇淋球，每个 "+g+" 克。一共多重？"]); }
+    draw(); }
+  function surScene(){ var su=Q.su, bx=area(), wide=bx.w>560, h='<div class="dim"></div>', cx=bx.x+bx.w/2, kw=Math.min(wide?160:112,(bx.w-16)/3), cy=bx.y+bx.h*.3;
+    if(su.kind==="monkey"){ var R=Math.min(wide?80:62,bx.h*.24); h+=monDiv(cx,cy,R,su.t,lv()>=3,"su")+'<div class="smon" style="left:'+f1(cx+R+(wide?50:40))+'px;top:'+f1(cy-R*.6)+'px">🐒</div>'; }
+    if(su.kind==="cow") h+='<div class="smon big" style="left:'+f1(cx)+'px;top:'+f1(cy)+'px">🐄<b>🛤️</b></div>';
+    if(su.kind==="ice") h+='<div class="smon" style="left:'+f1(cx)+'px;top:'+f1(cy)+'px">🐒<b>'+Array(su.n0+1).join("🍨")+'</b></div>';
+    su.cards.forEach(function(cd,k){ h+='<div class="sbub wide'+(su.n&&!cd[1]?" hit":"")+'" data-u="'+cd[1]+'" style="left:'+f1(cx+(k-1)*kw)+'px;top:'+f1(bx.y+bx.h*.72)+'px;width:'+f1(kw-10)+'px">'+cd[0]+'</div>'; });
+    if(!Q.anim&&!su.n) Q.act={t:"tap",sel:'#scene [data-u="0"]',trap:null};
+    return h; }
+  function surTap(j){ var su=Q.su; if(!su||Q.anim||su.n) return;
+    if(j!==0){ K.tone([300],.06); return tell(su.kind==="monkey"?["The short red hand shows the hour; the long blue hand shows the minutes.","红色短针看“时”，蓝色长针看“分”。"]:su.kind==="cow"?["A cow is HUGE: grams are for tiny things like a paperclip.","奶牛可大了：“克”是用来称回形针那种小东西的。"]:[su.n0+" scoops of "+su.g+" g: that's "+su.g+" + "+su.g+(su.n0>2?" + …":"")+".",su.n0+" 个 "+su.g+" 克：就是 "+su.g+" + "+su.g+(su.n0>2?" + …":"")+"。"]); }
+    su.n=1; K.tone([523,659,784],.07); honk();
+    tell(su.kind==="monkey"?["🐒 The monkey fixes the clock and runs off giggling.","🐒 捣蛋猴把钟拨回来，嘻嘻笑着跑了。"]:su.kind==="cow"?["🐄 Right! She stands up… very slowly… and moves off the tracks.","🐄 对！它慢——慢——站起来，挪出了铁轨。"]:["🍦 The scoops stack into a wobbly tower!","🍦 冰淇淋球叠成了一座摇摇晃晃的高塔！"]);
+    draw(); Q.anim=true; burst();
+    K.later(function(){ if(Q.over) return; var s2=Q.su; Q.su=null; Q.scene=s2.sc; Q.anim=false; s2.next(); },1800); }
+
+  // ---------- 1. the clock monster: read and set the time to the minute ----------
+  function newClock(){ Q.need=4; Q.tk={r:0}; Q.scene=tkScene; tkNext(); }
+  function tkTime(L){ var h=rint(1,12), m;
+    if(L<=1) m=rint(0,11)*5; else if(L===2) m=pick([rint(8,11)*5,rint(1,7)*5]); else if(L===3) m=rint(1,59); else m=pick([rint(45,59),rint(1,44)]); return h*60+m; }
+  function tkNext(){ var tk=Q.tk, L=lv(), t, n=0; tk.r++;
+    do{ t=tkTime(L); } while(!fresh("tk"+t)&&n++<40);
+    tk.t=t; tk.st=0; tk.res=""; tk.set=tk.r%2===0; Q.anim=false; Q.sp=null; K.hideAll();
+    if(tk.set){ tk.cur=L<=1?Math.floor(t/60)*60:((Math.floor(t/60)+rint(2,9))%12||12)*60;
+      task(["⏰ The clock monster wants to eat "+tm(t)+"! Set its clock, then press Feed!","⏰ 时钟怪兽要吃 "+tm(t)+"！把钟拨好，然后按“喂它！”"]);
+      K.btns([["-60",T("−1 h","−1 时")],["-5","−5"],["-1","−1"],["1","+1"],["5","+5"],["60",T("+1 h","+1 时")]].map(function(b){ return '<button type="button" class="bb sp" data-s="'+b[0]+'">'+b[1]+'</button>'; }).join("")+'<button type="button" class="bb go" data-s="go">🍽️ '+T("Feed!","喂它！")+'</button>',innerWidth>=700?7:6);
+      Q.sp=function(s){ if(busyQ()||tk.st) return; if(s==="go") return tkFeed(); tk.cur=((tk.cur+(+s))%720+720)%720||720; K.tone([500+(+s>0?80:0)],.03); tk.res=""; draw(); }; draw(); return; }
+    task(["⏰ The clock monster is hungry! What time is on its tummy? "+AVT,"⏰ 时钟怪兽饿了！它肚子上是几点几分？"+AVT]); draw();
+    typeTime(t,function(){ tk.st=1; tk.res="burp"; K.tone([1047,1319,1568,1319],.07,"triangle"); draw(); yes(tkNext,["🔔 DING-DONG, BURP! It's "+tm(t)+".","🔔 叮咚——嗝！是 "+tm(t)+"。"]); },
+      function(which){ tk.res="spit"; draw(); oops(tkWhy(t,which),tkNext); }); }
+  function tkWhy(t,which){ var h=Math.floor(t/60)%12||12, m=t%60, nx=h%12+1;
+    if(which==="h") return ["🔩 The monster spits out springs and gears! The short red hand has gone past "+h+(m>=30?" (it's close to "+nx+", but not there yet)":"")+", so the hour is "+h+". It's "+tm(t)+".","🔩 怪兽吐出一堆弹簧和齿轮！红色短针已经过了 "+h+(m>=30?"（快到 "+nx+" 了，但还没到）":"")+"，所以是 "+h+" 时。是 "+tm(t)+"。"];
+    return ["🔩 The monster spits out springs and gears! The long blue hand counts minutes: 5 for each number, then 1 for each small mark. It's "+tm(t)+".","🔩 怪兽吐出一堆弹簧和齿轮！蓝色长针看分钟：每个数字是 5 分，再一小格一小格数 1 分。是 "+tm(t)+"。"]; }
+  function tkFeed(){ var tk=Q.tk;
+    if(tk.cur%720===tk.t%720){ tk.st=1; tk.res="burp"; K.tone([1047,1319,1568,1319],.07,"triangle"); draw(); return yes(tkNext,["🔔 CHOMP… DING-DONG, BURP! "+tm(tk.t)+" was delicious.","🔔 啊呜……叮咚——嗝！"+tm(tk.t)+" 真好吃。"]); }
+    tk.res="spit"; draw(); var sh=Math.floor(tk.cur/60)%12||12, th=Math.floor(tk.t/60)%12||12;
+    fail(sh!==th?["Yuck! That's "+tm(tk.cur)+": wrong hour. The short red hand must be just past "+th+".","呸！那是 "+tm(tk.cur)+"：几时不对。红色短针要刚过 "+th+"。"]:["Yuck! That's "+tm(tk.cur)+". Move the long blue hand to "+(tk.t%60)+" minutes.","呸！那是 "+tm(tk.cur)+"。把蓝色长针拨到 "+(tk.t%60)+" 分。"]);
+    if(!Q.over){ Q.anim=true; K.later(function(){ if(Q.over) return; tk.res=""; Q.anim=false; draw(); },1500); } }
+  function tkScene(){ var tk=Q.tk, bx=area(), wide=bx.w>560, h='', R=Math.min(wide?112:92,bx.h*(tk.set?.33:.36)), cx=bx.x+bx.w/2, cy=bx.y+bx.h*(tk.set&&!wide?.56:.5);
+    if(tk.set){ if(wide) cx=bx.x+bx.w*.42; h+='<div class="tkt" style="left:'+f1(wide?cx+R+110:cx)+'px;top:'+f1(wide?cy:bx.y+24)+'px">🎫 '+tm(tk.t)+'</div>'; }
+    h+=monDiv(cx,cy,R,tk.set?tk.cur:tk.t,lv()>=3,tk.res);
+    if(tk.res==="spit") for(var i=0;i<6;i++) h+='<div class="splat" style="left:'+f1(cx-60+i*24)+'px;top:'+f1(cy-R)+'px;animation-delay:'+(i*.07)+'s">'+["🔩","⚙️","🌀"][i%3]+'</div>';
+    if(tk.res==="burp") h+='<div class="fx2" style="left:'+f1(cx+R*.8)+'px;top:'+f1(cy-R*.9)+'px">🔔</div>';
+    if(!Q.anim&&tk.set&&!tk.st){ var d=tk.t-tk.cur; if(d>360) d-=720; if(d<-360) d+=720;
+      if(!d) Q.act={t:"go"}; else Q.act={t:"btn",s:String(Math.abs(d)>=60?60*Math.sign(d):Math.abs(d)>=5?5*Math.sign(d):Math.sign(d)),trapGo:1}; }
+    return h; }
+
+  // ---------- 2. the time tunnel: elapsed time on an open number line ----------
+  function newTunnel(){ Q.need=4; Q.tn={r:0}; Q.scene=tnScene; tnNext(); }
+  function tnNext(){ var tn=Q.tn, L=lv(), S, D, n=0; tn.r++;
+    do{ if(L<=1){ S=rint(1,11)*60+rint(0,4)*5; D=rint(2,5)*5; if(S%60+D>=60) D=55-S%60; }
+      else if(L===2){ S=rint(1,11)*60+rint(7,11)*5; D=rint(3,9)*5; }
+      else if(L===3){ S=rint(1,11)*60+rint(36,58); D=rint(12,50); }
+      else { S=rint(1,10)*60+rint(20,58); D=L===4?rint(40,90):rint(55,110); } } while((D<5||!fresh("tn"+S+"+"+D))&&n++<40);
+    tn.S=S; tn.D=D; tn.E=S+D; tn.cur=S; tn.hops=[]; tn.st=0; tn.res=""; tn.end=L>=3&&tn.r%2===0; Q.anim=false; Q.sp=null; K.hideAll();
+    if(tn.end){ task(["🌀 The train enters the time tunnel at "+tm(S)+" and rides for "+D+" minutes. What time does it come out? "+AVT,"🌀 火车 "+tm(S)+" 开进时光隧道，在里面开了 "+D+" 分钟。几点出来？"+AVT]); draw();
+      return typeTime(tn.E,function(){ tnAuto(1); },function(){ tnAuto(0); }); }
+    task(["🌀 Into the time tunnel at "+tm(S)+", out at "+tm(tn.E)+". Jump the train to the exit!","🌀 "+tm(S)+" 进时光隧道，"+tm(tn.E)+" 出来。让火车跳到出口！"]);
+    K.btns([["60",T("+1 h","+1 小时")],["10","+10"],["5","+5"],["1","+1"],["r","↩️"]].map(function(b){ return '<button type="button" class="bb sp" data-s="'+b[0]+'">'+b[1]+'</button>'; }).join(""),5);
+    Q.sp=function(s){ if(busyQ()||tn.st) return; if(s==="r"){ tn.cur=tn.S; tn.hops=[]; tn.res=""; return draw(); } tnHop(+s); }; draw(); }
+  function tnHop(d){ var tn=Q.tn; tn.hops.push([tn.cur,tn.cur+d]); tn.cur+=d; K.tone([400+tn.hops.length*60],.05); draw();
+    if(tn.cur>tn.E){ tn.res="dino"; draw(); fail(["🦖 ROAR! Too far: the train pops out at "+tm(tn.cur)+" in DINOSAUR times! The exit is "+tm(tn.E)+". Back to "+tm(tn.S)+".","🦖 嗷——！跳过头了：火车在 "+tm(tn.cur)+" 冲进了恐龙时代！出口是 "+tm(tn.E)+"。退回 "+tm(tn.S)+"。"]);
+      if(!Q.over){ Q.anim=true; K.later(function(){ if(Q.over) return; tn.res=""; tn.cur=tn.S; tn.hops=[]; Q.anim=false; draw(); },1900); } return; }
+    if(tn.cur<tn.E) return;
+    tn.st=1; K.hideAll(); Q.sp=null; K.tone([523,659,784],.06);
+    task(["🚪 Out of the tunnel! How many minutes was the train inside? "+AV+" "+T("min","分钟"),"🚪 出隧道啦！火车在隧道里一共开了几分钟？"+AV+" 分钟"]); draw();
+    typeAsk(tn.D,function(){ tn.st=2; draw(); yes(tnNext,["⏱️ "+tm(tn.S)+" to "+tm(tn.E)+": "+tnSum()+" = "+tn.D+" minutes.","⏱️ "+tm(tn.S)+" 到 "+tm(tn.E)+"："+tnSum()+" = "+tn.D+" 分钟。"]); },
+      function(){ oops(["Add up the jumps: "+tnSum()+" = "+tn.D+" minutes.","把每一跳加起来："+tnSum()+" = "+tn.D+" 分钟。"],tnNext); }); }
+  function tnSum(){ return Q.tn.hops.map(function(h){ return h[1]-h[0]; }).join(" + "); }
+  // the exit-time question: after the answer the train drives itself through, hour mark first
+  function tnAuto(right){ var tn=Q.tn, S=tn.S, E=tn.E, toH=60-S%60, pts=[];
+    if(toH<tn.D){ pts.push(S+toH); var c=S+toH; while(E-c>=60){ c+=60; pts.push(c); } if(c<E) pts.push(E); } else pts.push(E);
+    tn.st=1; Q.typing=null; K.hideAll();
+    if(!right){ tn.res="dino"; draw(); fail(["🦖 The train comes out in DINOSAUR times! Jump from "+tm(S)+": first to the hour, then the rest. It comes out at "+tm(E)+".","🦖 火车冲进了恐龙时代！从 "+tm(S)+" 先跳到整点，再跳剩下的。应该 "+tm(E)+" 出来。"]); if(Q.over) return; }
+    Q.anim=true; var i=0; (function go(){ if(Q.over) return; if(i<pts.length){ var p=pts[i++]; tn.hops.push([tn.cur,p]); tn.cur=p; tn.res=""; K.tone([400+i*80],.06); draw(); return K.later(go,650); }
+      tn.st=2; draw(); Q.anim=false; if(right) return yes(tnNext,["🚪 WHOOSH! "+tm(S)+" + "+tn.D+" minutes = "+tm(E)+".","🚪 呼——！"+tm(S)+" 过 "+tn.D+" 分钟是 "+tm(E)+"。"]);
+      Q.anim=true; K.later(function(){ if(Q.over) return; Q.anim=false; tnNext(); },1800); })(); }
+  function tnScene(){ var tn=Q.tn, bx=area(), wide=bx.w>560, h='', x0=bx.x+(wide?60:34), x1=bx.x+bx.w-(wide?60:34), y=bx.y+bx.h*.62, a=tn.S, b=Math.max(tn.E,tn.cur)+Math.max(5,Math.round((tn.E-tn.S)*.12));
+    function X(t){ return x0+(x1-x0)*(t-a)/(b-a); }
+    h+='<div class="tunnel" style="left:'+f1(X(tn.S))+'px;top:'+f1(y-(wide?78:66))+'px;width:'+f1(X(tn.E)-X(tn.S))+'px;height:'+(wide?78:66)+'px"></div>';
+    h+='<div class="nline" style="left:'+f1(x0)+'px;top:'+f1(y)+'px;width:'+f1(x1-x0)+'px"></div>';
+    var labs=[tn.S]; for(var t=Math.ceil((tn.S+1)/60)*60;t<tn.E;t+=60) if(X(t)-X(tn.S)>40&&X(tn.E)-X(t)>40) labs.push(t); if(!tn.end||tn.st) labs.push(tn.E);
+    labs.forEach(function(t,i){ h+='<i class="tick" style="left:'+f1(X(t))+'px;top:'+f1(y)+'px"></i><div class="tlab'+(t===tn.E?" ex":"")+'" style="left:'+f1(X(t))+'px;top:'+f1(y+(i%2&&wide?26:24))+'px">'+(t===tn.E?"🚪":"")+tm(t)+'</div>'; });
+    tn.hops.forEach(function(p,i){ var l=X(p[0]), r=X(Math.min(p[1],b)); h+='<div class="hop" style="left:'+f1(l)+'px;top:'+f1(y-30)+'px;width:'+f1(Math.max(6,r-l))+'px"></div><div class="hopl" style="left:'+f1((l+r)/2)+'px;top:'+f1(y-44-(i%2)*18)+'px">+'+(p[1]-p[0])+'</div>'; });
+    h+=chefDiv(X(Math.min(tn.cur,b)),y-(wide?96:86),wide?34:28,tn.st===2?"dance":"");
+    if(tn.res==="dino") h+='<div class="fx2 big" style="left:'+f1(x1-30)+'px;top:'+f1(bx.y+bx.h*.22)+'px">🦖🌋</div>';
+    if(!Q.anim&&!tn.st&&!tn.end){ var d=tn.E-tn.cur, s=d>=60?60:d>=10?10:d>=5?5:1; Q.act={t:"btn",s:String(s),trapS:d<60?"60":null}; }
+    return h; }
+
+  // ---------- 3. seesaw showdown: kilograms and grams ----------
+  var BEAST={1:[["🐶","the puppy","小狗"],["🐷","the piglet","小猪"],["🐱","the cat","小猫"]],2:[["🐐","the goat","山羊"],["🐑","the sheep","绵羊"],["🐼","the baby panda","熊猫宝宝"]],3:[["🐻","the bear cub","小熊"],["🦁","the lion cub","小狮子"],["🦌","the deer","小鹿"]],4:[["🐹","the hamster","仓鼠"],["🐸","the frog","青蛙"],["🐦","the bird","小鸟"]]};
+  var ITEMS=[["📎","a paperclip","回形针",1,"g"],["✏️","a pencil","铅笔",5,"g"],["🥚","an egg","鸡蛋",50,"g"],["🍎","an apple","苹果",200,"g"],["🐭","a mouse","小老鼠",20,"g"],["📕","a book","一本书",1,"kg"],["🍉","a watermelon","西瓜",4,"kg"],["🐶","a puppy","小狗",5,"kg"],["🚲","a bike","自行车",12,"kg"],["🐄","a cow","奶牛",600,"kg"]];
+  function newSeesaw(){ Q.need=4; Q.ss={r:0}; Q.scene=ssScene; ssNext(); }
+  function ssNext(){ var ss=Q.ss, L=lv(), n=0, W, tier, unit; ss.r++;
+    ss.unitQ=ss.r%2===0; ss.st=0; ss.res=""; ss.on=[]; Q.anim=false; Q.sp=null; K.hideAll();
+    if(ss.unitQ){ var it; do{ it=pick(ITEMS); } while(!fresh("it"+it[1])&&n++<30); ss.it=it; var other=it[4]==="g"?"kg":"g";
+      task(["⚖️ About how heavy is "+it[1]+"?","⚖️ "+it[2]+"大约有多重？"]); draw();
+      return ask([it[3]+" "+it[4],it[3]+" "+other,(it[4]==="g"?it[3]*100+" kg":it[3]*10+" g")],idS,function(){ ss.st=2; ss.res="ok"; draw(); yes(ssNext,["✅ Right! "+it[1].charAt(0).toUpperCase()+it[1].slice(1)+" is about "+it[3]+" "+it[4]+".","✅ 对！"+it[2]+"大约 "+it[3]+" "+(it[4]==="g"?"克":"千克")+"。"]); },
+        function(k){ ss.res=it[4]==="g"?"giant":"tiny"; draw(); oops([it[4]==="g"?"😱 A GIANT "+it[1].replace(/^an? /,"")+" as big as the train! Grams are for light things: "+it[1]+" is about "+it[3]+" g.":"🔍 A teeny-tiny "+it[1].replace(/^an? /,"")+", smaller than a crumb! Kilograms are for heavy things: "+it[1]+" is about "+it[3]+" kg.",it[4]==="g"?"😱 出现了一个和火车一样大的"+it[2]+"！轻的东西用“克”："+it[2]+"大约 "+it[3]+" 克。":"🔍 出现了一个比面包屑还小的"+it[2]+"！重的东西用“千克”："+it[2]+"大约 "+it[3]+" 千克。"],ssNext); }); }
+    unit=L>=4&&ss.r%4===3?"g":"kg"; tier=unit==="g"?4:Math.min(3,L);
+    do{ W=unit==="g"?rint(23,195):tier===1?rint(6,19):tier===2?rint(15,49):rint(40,99); } while(!fresh("ss"+W+unit)&&n++<40);
+    ss.W=W; ss.u=unit; ss.b=pick(BEAST[tier]); ss.wts=unit==="g"?[1,2,5,10,20,50,100]:tier===1?[1,2,5,10]:tier===2?[1,2,5,10,20]:[1,2,5,10,20,50];
+    task(["🐘 Seesaw showdown! Put weights on the other side until the seesaw is level.","🐘 跷跷板大战！往另一边放砝码，放到跷跷板平了为止。"]); draw(); }
+  function ssSum(){ return Q.ss.on.reduce(function(s,v){ return s+v; },0); }
+  function ssAdd(v){ var ss=Q.ss; if(busyQ()||ss.st||ss.unitQ) return; ss.on.push(v); K.tone([300+v%50*8],.05); var s=ssSum();
+    if(s>ss.W){ ss.res="fly"; K.tone([200,600,1200],.08,"square"); } else ss.res=""; draw(); if(s!==ss.W) return;
+    ss.st=1; K.tone([523,659,784],.06); task(["⚖️ Level! How heavy is "+ss.b[1]+"? "+AV+" "+ss.u,"⚖️ 平了！"+ss.b[2]+"有多重？"+AV+" "+(ss.u==="g"?"克":"千克")]); draw();
+    typeAsk(ss.W,function(){ ss.st=2; draw(); yes(ssNext,["⚖️ "+ss.on.join(" + ")+" = "+ss.W+" "+ss.u+".","⚖️ "+ss.on.join(" + ")+" = "+ss.W+" "+(ss.u==="g"?"克":"千克")+"。"]); },
+      function(){ oops(["Add up the weights on the seesaw: "+ss.on.join(" + ")+" = "+ss.W+" "+ss.u+".","把跷跷板上的砝码加起来："+ss.on.join(" + ")+" = "+ss.W+" "+(ss.u==="g"?"克":"千克")+"。"],ssNext); }); }
+  function ssOff(i){ var ss=Q.ss; if(busyQ()||ss.st) return; ss.on.splice(i,1); ss.res=""; K.tone([350],.05); draw(); }
+  function ssScene(){ var ss=Q.ss, bx=area(), wide=bx.w>560, h='', cx=bx.x+bx.w/2;
+    if(ss.unitQ){ var it=ss.it; h+='<div class="item'+(ss.res?" "+ss.res:"")+'" style="left:'+f1(cx)+'px;top:'+f1(bx.y+bx.h*.42)+'px">'+it[0]+'</div>'; if(ss.res==="ok") h+='<div class="fx2" style="left:'+f1(cx+60)+'px;top:'+f1(bx.y+bx.h*.3)+'px">⚖️</div>'; return h; }
+    var s=ssSum(), ang=s<ss.W?-13:s>ss.W?13:0, pw=Math.min(wide?480:bx.w-36,bx.w-36), py=bx.y+bx.h*.5;
+    h+='<div class="pivot" style="left:'+f1(cx)+'px;top:'+f1(py)+'px"></div>';
+    var stack=ss.on.map(function(v,i){ return '<i class="wb'+(v>=50?" big":v>=10?" mid":"")+'" data-wr="'+i+'">'+v+'</i>'; }).join("");
+    h+='<div class="plank" style="left:'+f1(cx-pw/2)+'px;top:'+f1(py-8)+'px;width:'+f1(pw)+'px;transform:rotate('+ang+'deg)"><b class="beast'+(ss.res==="fly"?" fly":"")+'">'+ss.b[0]+'</b><span class="pan">'+stack+'</span></div>';
+    if(ss.res==="fly") h+='<div class="fx2" style="left:'+f1(cx-pw/2+30)+'px;top:'+f1(bx.y+20)+'px">☁️</div>';
+    if(ss.st>=1) h+='<div class="lvl" style="left:'+f1(cx)+'px;top:'+f1(py+34)+'px">⚖️</div>';
+    var tw=Math.min(wide?74:50,(bx.w-12)/ss.wts.length);
+    ss.wts.forEach(function(v,i){ h+='<div class="wt" data-wt="'+v+'" style="left:'+f1(cx+(i-(ss.wts.length-1)/2)*tw)+'px;top:'+f1(bx.y+bx.h-24)+'px;width:'+f1(tw-6)+'px">'+v+'<small>'+(ss.u==="g"?" g":" kg")+'</small></div>'; });
+    if(!Q.anim&&!ss.st){ var need=ss.W-s, pickv=0; if(need>0) ss.wts.forEach(function(v){ if(v<=need&&v>pickv) pickv=v; });
+      Q.act=need<0?{t:"tap",sel:'#scene [data-wr="'+(ss.on.length-1)+'"]'}:{t:"tap",sel:'#scene [data-wt="'+pickv+'"]'}; }
+    return h; }
+
+  // ---------- 4. hippo bubble bath: liters, reading a scale ----------
+  function newBath(){ Q.need=4; Q.bh={r:0}; Q.scene=bhScene; bhNext(); }
+  function bhNext(){ var bh=Q.bh, L=lv(), n=0, T0; bh.r++; bh.read=bh.r%2===0; bh.st=0; bh.res=""; bh.lev=0; bh.pours=[]; Q.anim=false; Q.sp=null; K.hideAll();
+    if(bh.read){ var cfg=L<=1?[1,10,2]:L===2?[2,20,2]:L===3?[5,50,10]:L===4?[5,100,20]:[2,40,10]; bh.step=cfg[0]; bh.cap=cfg[1]; bh.lab=cfg[2];
+      do{ T0=L===4?rint(1,19)*5:rint(1,bh.cap/bh.step-1)*bh.step; } while(!fresh("bhr"+T0+"/"+bh.cap)&&n++<30); bh.lev=T0;
+      task(["🦛 How much water is in the hippo's tub? "+AV+" L","🦛 河马澡盆里有多少升水？"+AV+" 升"]); draw();
+      return typeAsk(T0,function(){ bh.st=2; bh.res="splash"; draw(); yes(bhNext,["🦛 SPLOOSH! "+T0+" liters: the hippo cannonballs in.","🦛 扑通！"+T0+" 升：河马一个炮弹跳进了澡盆。"]); },
+        function(){ oops(["Each small mark is "+bh.step+" L. Count up from the nearest number to the water line: "+T0+" L.","每一小格是 "+bh.step+" 升。从离水面最近的数往上数：是 "+T0+" 升。"],bhNext); }); }
+    do{ T0=L<=1?rint(6,15):L===2?rint(12,30):rint(21,48); } while(!fresh("bhf"+T0)&&n++<30);
+    bh.T=T0; bh.step=1; bh.cap=Math.ceil((T0+6)/5)*5; bh.lab=5;
+    task(["🦛 The hippo wants exactly "+T0+" liters. Fill the tub, then press Bath time!","🦛 河马要正好 "+T0+" 升水。装好水，然后按“洗澡啦！”"]);
+    K.btns('<button type="button" class="bb sp" data-s="r">↩️ '+T("Empty","倒掉")+'</button><button type="button" class="bb go" data-s="go">🛁 '+T("Bath time!","洗澡啦！")+'</button>',2);
+    Q.sp=function(s){ if(busyQ()||bh.st) return; if(s==="r"){ bh.lev=0; bh.pours=[]; bh.res=""; K.tone([250],.08); return draw(); } bhGo(); }; draw(); }
+  function bhPour(v){ var bh=Q.bh; if(busyQ()||bh.st||bh.read) return; bh.lev+=v; bh.pours.push(v); bh.res=""; K.tone([700,500],.05); draw(); }
+  function bhGo(){ var bh=Q.bh;
+    if(bh.lev===bh.T){ bh.st=2; bh.res="splash"; draw(); return yes(bhNext,["🛁 Perfect! "+bh.pours.join(" + ")+" = "+bh.T+" liters. The hippo blows bubbles.","🛁 刚刚好！"+bh.pours.join(" + ")+" = "+bh.T+" 升。河马开心地吹泡泡。"]); }
+    if(bh.lev>bh.T){ bh.res="flood"; draw(); fail(["🌊 FLOOD! "+bh.lev+" liters is too much: the carriage turns into a pool and everyone floats away on rubber ducks. The hippo wanted "+bh.T+".","🌊 发大水啦！"+bh.lev+" 升太多了：车厢变成游泳池，大家坐着小黄鸭漂走了。河马只要 "+bh.T+" 升。"]);
+      if(!Q.over){ Q.anim=true; K.later(function(){ if(Q.over) return; bh.res=""; bh.lev=0; bh.pours=[]; Q.anim=false; draw(); },1900); } return; }
+    bh.res="grump"; draw(); fail(["😤 Only "+bh.lev+" liters: the hippo's bottom is still dry! It needs "+bh.T+".","😤 才 "+bh.lev+" 升：河马的屁股还是干的！它要 "+bh.T+" 升。"]);
+    if(!Q.over){ Q.anim=true; K.later(function(){ if(Q.over) return; bh.res=""; Q.anim=false; draw(); },1500); } }
+  function bhScene(){ var bh=Q.bh, bx=area(), wide=bx.w>560, h='', th=Math.min(bx.h*.62,wide?250:220), tw=wide?150:116, tx=bx.x+bx.w*(bh.read?.45:wide?.36:.34)-tw/2, ty=bx.y+bx.h*.25, i;
+    var lv2=Math.min(bh.lev,bh.cap)/bh.cap;
+    h+='<div class="tub'+(bh.res==="flood"?" over":"")+'" style="left:'+f1(tx)+'px;top:'+f1(ty)+'px;width:'+f1(tw)+'px;height:'+f1(th)+'px"><i class="wat" style="height:'+f1(lv2*100)+'%"></i></div>';
+    for(i=0;i<=bh.cap;i+=bh.step){ var yy=ty+th-th*i/bh.cap, big=i%bh.lab===0; h+='<i class="mk'+(big?" big":"")+'" style="left:'+f1(tx+tw)+'px;top:'+f1(yy)+'px"></i>'; if(big) h+='<div class="mkl" style="left:'+f1(tx+tw+(wide?30:24))+'px;top:'+f1(yy)+'px">'+i+'</div>'; }
+    h+='<div class="hippo'+(bh.res?" "+bh.res:"")+'" style="left:'+f1(tx+tw/2)+'px;top:'+f1(bh.res==="splash"?ty+th*.5:ty-(wide?40:34))+'px">🦛</div>';
+    if(bh.res==="flood") for(i=0;i<5;i++) h+='<div class="splat" style="left:'+f1(tx+i*30)+'px;top:'+f1(ty)+'px;animation-delay:'+(i*.1)+'s">'+(i%2?"🦆":"💦")+'</div>';
+    if(!bh.read){ var px=bx.x+bx.w*(wide?.72:.78); h+='<div class="pour" data-pr="5" style="left:'+f1(px)+'px;top:'+f1(ty+th*.25)+'px">🪣<b>5 L</b></div><div class="pour" data-pr="1" style="left:'+f1(px)+'px;top:'+f1(ty+th*.7)+'px">🥤<b>1 L</b></div>';
+      if(!Q.anim&&!bh.st){ var need=bh.T-bh.lev; Q.act=need===0?{t:"go"}:{t:"tap",sel:'#scene [data-pr="'+(need>=5?5:1)+'"]',trapGo:1}; } }
+    return h; }
+
+  // ---------- 5. giraffe in the tunnel: measure to the half and quarter inch ----------
+  function newGiraffe(){ Q.need=4; Q.gf={}; Q.scene=gfScene; gfNext(); }
+  function gfNext(){ var gf=Q.gf, L=lv(), g, H, n=0;
+    do{ g=L<=1?rint(2,7)*2:rint(5,15); H=g+pick([-2,-1,1,2,3])*(L<=1?2:1); } while((H<4||H>16||!fresh("gf"+g+"/"+H))&&n++<40);
+    gf.g=g; gf.H=H; gf.st=0; gf.res=""; gf.no={}; gf.q=L<=1?2:1; Q.anim=false; Q.sp=null; K.hideAll();
+    task(["🦒 How long is the giraffe's neck? Tap the mark on the ruler where it ends.","🦒 长颈鹿的脖子有多长？点尺子上它到头的那条刻度。"]); draw(); }
+  function gfTap(q){ var gf=Q.gf; if(busyQ()||gf.st) return;
+    if(q!==gf.g){ gf.no[q]=1; K.tone([200,150],.12,"sawtooth"); draw(); return fail(["That mark is "+MXq(q)+" inches. Find where the neck ends: count the "+(gf.q===2?"half":"quarter")+"-inch marks after the last whole inch.","那条刻度是 "+MXq(q)+" 英寸。看脖子到哪儿结束：从最后一个整英寸往后数"+(gf.q===2?"半英寸":"四分之一英寸")+"的小格。"]); }
+    gf.st=1; K.tone([523,659],.06); task(["🚇 The neck is "+MXq(gf.g)+" in. The tunnel is "+MXq(gf.H)+" in high. Can the giraffe get through?","🚇 脖子长 "+MXq(gf.g)+" 英寸，隧道高 "+MXq(gf.H)+" 英寸。长颈鹿能过去吗？"]); draw();
+    var fits=gf.g<gf.H, o=fits?["fit","tall"]:["tall","fit"];
+    ask(o,function(s){ return s==="fit"?T("✅ It fits","✅ 能过"):T("❌ Too tall","❌ 太高了"); },function(){ gf.st=2; gf.res=fits?"zoom":"duck"; draw(); yes(gfNext,fits?["🦒 WHOOSH! "+MXq(gf.g)+" in is less than "+MXq(gf.H)+" in: the giraffe zooms through.","🦒 嗖——！"+MXq(gf.g)+" 英寸比 "+MXq(gf.H)+" 英寸短：长颈鹿一下就钻过去了。"]:["🦒 Smart! "+MXq(gf.g)+" in is taller than "+MXq(gf.H)+" in, so the giraffe ducks its head.","🦒 聪明！"+MXq(gf.g)+" 英寸比 "+MXq(gf.H)+" 英寸高，长颈鹿把头一低。"]); },
+      function(){ gf.res="spring"; draw(); oops([fits?"🌀 Too careful! "+MXq(gf.g)+" in is less than "+MXq(gf.H)+" in, so it fits.":"🌀 BOING! The neck hits the tunnel and squishes into a spring. "+MXq(gf.g)+" in is more than "+MXq(gf.H)+" in.",fits?"🌀 太小心了！"+MXq(gf.g)+" 英寸比 "+MXq(gf.H)+" 英寸短，能过去。":"🌀 嘣！脖子撞到隧道，被挤成了弹簧。"+MXq(gf.g)+" 英寸比 "+MXq(gf.H)+" 英寸长。"],gfNext); }); }
+  function gfScene(){ var gf=Q.gf, bx=area(), wide=bx.w>560, h='', x0=bx.x+(wide?60:22), x1=bx.x+bx.w-(wide?60:22), u=(x1-x0)/4, ry=bx.y+bx.h*.62, q;
+    h+='<div class="ruler" style="left:'+f1(x0-12)+'px;top:'+f1(ry)+'px;width:'+f1(x1-x0+24)+'px"></div>';
+    for(q=0;q<=16;q++){ var lvq=q%4===0?3:q%2===0?2:1; if(gf.q===2&&lvq===1) continue; var x=x0+u*q/4;
+      h+='<i class="rk k'+lvq+'" style="left:'+f1(x)+'px;top:'+f1(ry)+'px"></i>'; if(lvq===3) h+='<div class="rl" style="left:'+f1(x)+'px;top:'+f1(ry+(wide?42:36))+'px">'+(q/4)+'</div>';
+      if(q&&!gf.st) h+='<div class="rt'+(gf.no[q]?" no":"")+'" data-rt="'+q+'" style="left:'+f1(x)+'px;top:'+f1(ry)+'px;width:'+f1(u*gf.q/4*.92)+'px"></div>'; }
+    var nk=gf.res==="spring"?u*gf.g/8:u*gf.g/4;
+    h+='<div class="neck'+(gf.res==="spring"?" spring":"")+'" style="left:'+f1(x0)+'px;top:'+f1(ry-(wide?34:28))+'px;width:'+f1(nk)+'px"></div><div class="ghead'+(gf.res?" "+gf.res:"")+'" style="left:'+f1(x0+nk)+'px;top:'+f1(ry-(wide?44:38))+'px">🦒</div>';
+    if(gf.st){ h+='<div class="tkt tun" style="left:'+f1(bx.x+bx.w/2)+'px;top:'+f1(bx.y+(wide?40:30))+'px">🚇 '+MXq(gf.H)+' in</div>'; h+='<div class="mark" style="left:'+f1(x0+u*gf.g/4)+'px;top:'+f1(ry+(wide?70:62))+'px">'+MXq(gf.g)+' in</div>'; }
+    if(!Q.anim&&!gf.st){ var tr=[gf.g+gf.q,gf.g-gf.q].filter(function(v){ return v>0&&v<=16&&!gf.no[v]; })[0]; Q.act={t:"tap",sel:'#scene [data-rt="'+gf.g+'"]',trap:tr?'#scene [data-rt="'+tr+'"]':null}; }
+    return h; }
+
+  // ---------- 6. caterpillar beauty contest: a line plot with halves and quarters ----------
+  function newWorm(){ Q.need=4; Q.wm={}; Q.scene=wmScene; wmNext(); }
+  function wmNext(){ var wm=Q.wm, L=lv(), n=0, vals, k;
+    do{ var lo=L<=1?4:pick([8,9]), st=L<=1?2:1, top=L<=1?14:lo+5, pool=[]; for(k=lo;k<=top;k+=st) pool.push(k);
+      var m=L<=1?5:L===2?6:rint(6,8); vals=[]; for(k=0;k<m;k++) vals.push(pick(pool)); } while((Math.max.apply(null,vals)===Math.min.apply(null,vals)||!fresh("wm"+vals.join()))&&n++<40);
+    wm.v=vals; wm.pool=pool; wm.i=0; wm.st=0; wm.res=-1; Q.anim=false; Q.sp=null; K.hideAll();
+    task(["🐛 Caterpillar beauty contest! Put an X on the line plot for each caterpillar's length.","🐛 毛毛虫选美大赛！按每条毛毛虫的长度，在线图上画一个 X。"]); draw(); }
+  function wmTap(q){ var wm=Q.wm; if(busyQ()||wm.st) return; var want=wm.v[wm.i];
+    if(q!==want){ wm.res=q; K.tone([200,150],.12,"sawtooth"); draw(); fail(["That spot is "+MXq(q)+" in. This caterpillar is "+MXq(want)+" in long.","那个位置是 "+MXq(q)+" 英寸。这条毛毛虫长 "+MXq(want)+" 英寸。"]);
+      if(!Q.over){ Q.anim=true; K.later(function(){ if(Q.over) return; wm.res=-1; Q.anim=false; draw(); },1400); } return; }
+    wm.i++; K.tone([500+wm.i*60],.06); draw(); if(wm.i<wm.v.length) return;
+    wm.st=1; K.tone([523,659,784],.06); var L=lv(), mx=Math.max.apply(null,wm.v), mn=Math.min.apply(null,wm.v);
+    if(L>=4){ var d=mx-mn; task(["👑 How much longer is the champion than the shortest caterpillar?","👑 冠军比最短的毛毛虫长多少？"]); draw();
+      return ask([MXq(d)+" in",MXq(d+1)+" in",MXq(mx)+" in"].filter(function(v,i,a){ return a.indexOf(v)===i; }).concat([MXq(d+2)+" in"]).slice(0,3),idS,function(){ wm.st=2; draw(); yes(wmNext,["👑 "+MXq(mx)+" − "+MXq(mn)+" = "+MXq(d)+" in. The champion gets a crown and everyone dances!","👑 "+MXq(mx)+" − "+MXq(mn)+" = "+MXq(d)+" 英寸。冠军戴上皇冠，大家一起跳舞！"]); },
+        function(){ oops(["Find the X furthest right ("+MXq(mx)+") and furthest left ("+MXq(mn)+"), then count the jumps between them: "+MXq(d)+" in.","找最右边的 X（"+MXq(mx)+"）和最左边的 X（"+MXq(mn)+"），数它们之间隔了多少："+MXq(d)+" 英寸。"],wmNext); }); }
+    var counts={}; wm.v.forEach(function(v){ counts[v]=(counts[v]||0)+1; }); var keys=Object.keys(counts).map(Number), tv=pick(keys), more=L>=3&&K.rnd(2);
+    var ans=more?wm.v.filter(function(v){ return v>tv; }).length:counts[tv]; if(more&&ans===0){ more=false; ans=counts[tv]; }
+    task(more?["🐛 How many caterpillars are longer than "+MXq(tv)+" in? "+AV,"🐛 比 "+MXq(tv)+" 英寸长的毛毛虫有几条？"+AV]:["🐛 How many caterpillars are "+MXq(tv)+" in long? "+AV,"🐛 长 "+MXq(tv)+" 英寸的毛毛虫有几条？"+AV]); draw();
+    typeAsk(ans,function(){ wm.st=2; draw(); yes(wmNext,["🐛 Yes, "+ans+"! The caterpillars line up and turn into a little train.","🐛 对，"+ans+" 条！毛毛虫们排成一列，变成了一列小火车。"]); },
+      function(){ oops([more?"Count every X to the right of "+MXq(tv)+": "+ans+".":"Count the Xs above "+MXq(tv)+": "+ans+".",more?"数 "+MXq(tv)+" 右边所有的 X：一共 "+ans+" 个。":"数 "+MXq(tv)+" 上面的 X：一共 "+ans+" 个。"],wmNext); }); }
+  function wmScene(){ var wm=Q.wm, bx=area(), wide=bx.w>560, h='', n=wm.v.length, cw=Math.min(wide?92:60,(bx.w-12)/n), y0=bx.y+(wide?34:28), x0=bx.x+(wide?70:30), x1=bx.x+bx.w-(wide?70:30), ay=bx.y+bx.h*.8, P=wm.pool, i;
+    function X(q){ return x0+(x1-x0)*(q-P[0])/(P[P.length-1]-P[0]); }
+    wm.v.forEach(function(v,i){ h+='<div class="wm'+(i<wm.i?" done":i===wm.i&&!wm.st?" cur":"")+(wm.st===2?" conga":"")+'" style="left:'+f1(bx.x+bx.w/2+(i-(n-1)/2)*cw)+'px;top:'+f1(y0)+'px;animation-delay:'+(i*.1)+'s">🐛<b>'+MXq(v)+'</b></div>'; });
+    h+='<div class="nline" style="left:'+f1(x0-14)+'px;top:'+f1(ay)+'px;width:'+f1(x1-x0+28)+'px"></div>';
+    var stk={}, cell=Math.min(wide?26:22,(ay-y0-90)/8);
+    P.forEach(function(q){ h+='<i class="tick" style="left:'+f1(X(q))+'px;top:'+f1(ay)+'px"></i><div class="tlab sm" style="left:'+f1(X(q))+'px;top:'+f1(ay+20)+'px">'+MXq(q)+'</div>';
+      if(!wm.st) h+='<div class="lpc'+(wm.res===q?" no":"")+'" data-lp="'+q+'" style="left:'+f1(X(q))+'px;top:'+f1(ay-6)+'px;width:'+f1(Math.max(24,(x1-x0)/P.length*.8))+'px;height:'+f1(cell*8+10)+'px"></div>'; });
+    for(i=0;i<wm.i;i++){ var v=wm.v[i]; stk[v]=(stk[v]||0)+1; h+='<div class="xm" style="left:'+f1(X(v))+'px;top:'+f1(ay-8-stk[v]*cell)+'px;font-size:'+f1(cell)+'px">✖</div>'; }
+    if(!Q.anim&&!wm.st){ var w=wm.v[wm.i], tr=P.filter(function(q){ return q!==w; })[0]; Q.act={t:"tap",sel:'#scene [data-lp="'+w+'"]',trap:tr!=null?'#scene [data-lp="'+tr+'"]':null}; }
+    return h; }
+
+  // ---------- 7. dining car chaos: two-step problems ----------
+  function newPanda(){ Q.need=4; Q.pd={}; Q.scene=pdScene; pdNext(); }
+  function pdMake(L){ var k=pick(["eat","juice","bags","tv"]), n=rint(2,L<=1?3:5), a, b, c;
+    if(k==="eat"){ a=rint(2,L<=1?4:8); c=n*a+rint(2,L<=1?9:30); return {k:k,n:n,a:a,c:c,ans:c-n*a,u:"kg",ic:"🐼",it:"🎋",q:["🐼 The dining car has "+c+" kg of bamboo. "+n+" pandas each eat "+a+" kg. How much is left? "+AV+" kg","🐼 餐车里有 "+c+" 千克竹子。"+n+" 只熊猫每只吃 "+a+" 千克。还剩多少？"+AV+" 千克"],w:[c+" − "+n+" × "+a+" = "+c+" − "+(n*a)+" = "+(c-n*a)+" kg",c+" − "+n+" × "+a+" = "+c+" − "+(n*a)+" = "+(c-n*a)+" 千克"]}; }
+    if(k==="juice"){ a=rint(2,L<=1?4:6); c=rint(2,n*a-1); return {k:k,n:n,a:a,c:c,ans:n*a-c,u:"L",ic:"🫙",it:"🧃",q:["🧃 There are "+n+" jugs with "+a+" L of juice each. The monkeys drink "+c+" L. How much is left? "+AV+" L","🧃 有 "+n+" 壶果汁，每壶 "+a+" 升。猴子们喝了 "+c+" 升。还剩多少？"+AV+" 升"],w:[n+" × "+a+" − "+c+" = "+(n*a)+" − "+c+" = "+(n*a-c)+" L",n+" × "+a+" − "+c+" = "+(n*a)+" − "+c+" = "+(n*a-c)+" 升"]}; }
+    if(k==="bags"){ a=rint(2,L<=1?5:9); c=rint(2,L<=1?9:20); return {k:k,n:n,a:a,c:c,ans:n*a+c,u:"kg",ic:"🛍️",it:"🍉",q:["🛍️ The elephant loads "+n+" bags of "+a+" kg each, then one "+c+" kg watermelon. How heavy is it all? "+AV+" kg","🛍️ 大象装了 "+n+" 袋，每袋 "+a+" 千克，又装了一个 "+c+" 千克的西瓜。一共多重？"+AV+" 千克"],w:[n+" × "+a+" + "+c+" = "+(n*a)+" + "+c+" = "+(n*a+c)+" kg",n+" × "+a+" + "+c+" = "+(n*a)+" + "+c+" = "+(n*a+c)+" 千克"]}; }
+    a=pick([5,10,15]); c=rint(1,L<=1?3:5)*5; return {k:k,n:n,a:a,c:c,ans:n*a+c,u:T("min","分钟"),ic:"📺",it:"🍪",q:["📺 The sloth watches "+n+" cartoons, "+a+" minutes each, then has a "+c+"-minute snack. How many minutes is that? "+AV+" min","📺 树懒看了 "+n+" 集动画，每集 "+a+" 分钟，又吃了 "+c+" 分钟零食。一共多少分钟？"+AV+" 分钟"],w:[n+" × "+a+" + "+c+" = "+(n*a)+" + "+c+" = "+(n*a+c)+" minutes",n+" × "+a+" + "+c+" = "+(n*a)+" + "+c+" = "+(n*a+c)+" 分钟"]}; }
+  function pdNext(){ var pd=Q.pd, L=lv(), n=0, p; do{ p=pdMake(L); } while(!fresh("pd"+p.k+p.n+"x"+p.a+"c"+p.c)&&n++<40);
+    pd.p=p; pd.st=0; pd.res=""; Q.anim=false; Q.sp=null; K.hideAll(); task(p.q); draw();
+    typeAsk(p.ans,function(){ pd.st=1; pd.res="chomp"; draw(); yes(pdNext,["🍽️ "+p.w[0],"🍽️ "+p.w[1]]); },function(){ pd.res="chew"; draw(); oops(["😬 The pandas start chewing the table… then your hat! Two steps: "+p.w[0]+".","😬 熊猫开始啃桌子……然后啃你的帽子！分两步："+p.w[1]+"。"],pdNext); }); }
+  function pdScene(){ var pd=Q.pd, p=pd.p, bx=area(), wide=bx.w>560, h='', n=p.n, cw=Math.min(wide?110:70,(bx.w-20)/n), y=bx.y+bx.h*.5, i;
+    for(i=0;i<n;i++) h+='<div class="pdi'+(pd.res?" "+pd.res:"")+'" style="left:'+f1(bx.x+bx.w/2+(i-(n-1)/2)*cw)+'px;top:'+f1(y)+'px;animation-delay:'+(i*.12)+'s">'+(p.k==="eat"?"🐼":p.ic)+'<b>'+p.a+' '+p.u+'</b></div>';
+    h+='<div class="tkt" style="left:'+f1(bx.x+bx.w/2)+'px;top:'+f1(bx.y+(wide?40:30))+'px">'+p.it+' '+p.c+' '+(p.k==="tv"?p.u:p.u)+'</div>';
+    if(pd.res==="chew") h+='<div class="fx2 big" style="left:'+f1(bx.x+bx.w/2)+'px;top:'+f1(y+(wide?90:70))+'px">🪑🎩😬</div>';
+    return h; }
+
+  // ---------- golden event: the broken-bridge chase; each right answer lays a plank ----------
+  function bsQ(L){ var k=K.rnd(5), S, D, n, a, it;
+    if(k===0){ S=rint(1,11)*60+rint(30,55); D=rint(15,45); return {ty:"type",ans:D,q:["⏱️ From "+tm(S)+" to "+tm(S+D)+": how many minutes? "+AV,"⏱️ 从 "+tm(S)+" 到 "+tm(S+D)+"：一共几分钟？"+AV],w:[tm(S)+" to "+tm(S+D)+" is "+D+" minutes.",tm(S)+" 到 "+tm(S+D)+" 是 "+D+" 分钟。"]}; }
+    if(k===1){ S=rint(1,10)*60+rint(30,55); D=rint(2,8)*5; return {ty:"time",ans:S+D,q:["⏰ It's "+tm(S)+". What time is it "+D+" minutes later? "+AVT,"⏰ 现在 "+tm(S)+"。过 "+D+" 分钟是几点？"+AVT],w:[tm(S)+" + "+D+" minutes = "+tm(S+D)+".",tm(S)+" 过 "+D+" 分钟是 "+tm(S+D)+"。"]}; }
+    if(k===2){ it=pick(ITEMS); var o=[it[3]+" "+it[4],it[3]+" "+(it[4]==="g"?"kg":"g")]; return {ty:"pick",o:o.concat([it[4]==="g"?(it[3]*100)+" kg":(it[3]*10)+" g"]),q:["⚖️ About how heavy is "+it[1]+"?","⚖️ "+it[2]+"大约有多重？"],w:[it[1]+" is about "+o[0]+".",it[2]+"大约 "+o[0]+"。"]}; }
+    if(k===3){ n=rint(3,6); a=rint(3,9); return {ty:"type",ans:n*a,q:["🪣 "+n+" buckets with "+a+" L each. How many liters? "+AV,"🪣 "+n+" 桶水，每桶 "+a+" 升。一共几升？"+AV],w:[n+" × "+a+" = "+(n*a)+" L.",n+" × "+a+" = "+(n*a)+" 升。"]}; }
+    a=rint(8,14); var b=a+pick([1,2,3,4,5,6]); return {ty:"pick",o:[MXq(b-a)+" in",MXq(b-a+2)+" in",MXq(b)+" in"],q:["📏 One snake is "+MXq(a)+" in, another is "+MXq(b)+" in. How much longer is the second?","📏 一条蛇 "+MXq(a)+" 英寸，另一条 "+MXq(b)+" 英寸。第二条长多少？"],w:[MXq(b)+" − "+MXq(a)+" = "+MXq(b-a)+" in.",MXq(b)+" − "+MXq(a)+" = "+MXq(b-a)+" 英寸。"]}; }
+  function newBoss(){ Q.need=4; Q.bs={pl:0}; Q.scene=bsScene; bsNext(); }
+  function bsNext(){ var bs=Q.bs, L=lv(), n=0, qq; do{ qq=bsQ(L); } while(!fresh("bs"+qq.q[0])&&n++<30);
+    bs.qq=qq; bs.res=""; Q.anim=false; Q.sp=null; K.hideAll(); task(qq.q); draw();
+    var ok=function(){ bs.pl++; bs.res=bs.pl>=4?"cross":"plank"; K.tone([300,500],.08,"square"); draw(); yes(function(){ bs.res=""; if(bs.pl<4) bsNext(); },bs.pl>=4?["🌉 The bridge is done! Your train flies across, and the raccoon's train goes SPLASH into the river.","🌉 桥修好了！你的火车飞驰而过，浣熊的破火车“扑通”掉进了河里。"]:["🪵 "+qq.w[0]+" One more plank on the bridge!","🪵 "+qq.w[1]+"桥上又铺好一块木板！"]); };
+    var bad2=function(){ bs.res="laugh"; draw(); fail(["🦝 The raccoon laughs and steals a nail. "+qq.w[0],"🦝 浣熊哈哈大笑，偷走了一颗钉子。"+qq.w[1]]); if(!Q.over){ Q.anim=true; K.later(function(){ if(Q.over) return; bs.res=""; Q.anim=false; bsNext(); },2600); } };
+    if(qq.ty==="pick") return ask(qq.o,idS,ok,bad2);
+    if(qq.ty==="time") return typeTime(qq.ans,ok,bad2);
+    typeAsk(qq.ans,ok,bad2); }
+  function bsScene(){ var bs=Q.bs, bx=area(), wide=bx.w>560, h='', y=bx.y+bx.h*.55, gl=bx.x+bx.w*.3, gr=bx.x+bx.w*.7, pw=(gr-gl)/4, i;
+    h+='<div class="cliff" style="left:'+f1(bx.x)+'px;top:'+f1(y)+'px;width:'+f1(gl-bx.x)+'px"></div><div class="cliff" style="left:'+f1(gr)+'px;top:'+f1(y)+'px;width:'+f1(bx.x+bx.w-gr)+'px"></div>';
+    h+='<div class="river" style="left:'+f1(gl)+'px;top:'+f1(y+40)+'px;width:'+f1(gr-gl)+'px"></div>';
+    for(i=0;i<4;i++) h+='<div class="plk'+(i<bs.pl?" on":"")+'" style="left:'+f1(gl+i*pw)+'px;top:'+f1(y)+'px;width:'+f1(pw-3)+'px"></div>';
+    h+=chefDiv(bs.res==="cross"?gr+40:gl-(wide?50:34),y-(wide?30:24),wide?40:30,bs.res==="cross"?"dance":"");
+    h+='<div class="rac'+(bs.res==="cross"?" fall":bs.res==="laugh"?" lol":"")+'" style="left:'+f1(bs.res==="cross"?gl+pw*2:gr+(wide?60:40))+'px;top:'+f1(bs.res==="cross"?y+50:y-(wide?30:26))+'px">🦝</div>';
+    return h; }
+
+  // ---------- input ----------
+  $("btns").addEventListener("click",function(e){ var b=e.target.closest?e.target.closest("button"):null; if(!b||!Q||b.disabled) return;
+    if(b.hasAttribute("data-d")) return key(b.getAttribute("data-d"));
+    if(b.hasAttribute("data-o")&&Q.pick) return Q.pick(+b.getAttribute("data-o"));
+    if(b.hasAttribute("data-s")&&Q.sp) return Q.sp(b.getAttribute("data-s")); });
+  $("scene").addEventListener("click",function(e){ if(!Q||!e.target.closest) return;
+    var t=e.target.closest("[data-u],[data-o2],[data-wt],[data-wr],[data-pr],[data-rt],[data-lp]"); if(!t) return;
+    if(t.hasAttribute("data-u")) return surTap(+t.getAttribute("data-u"));
+    if(t.hasAttribute("data-o2")) return makerPick(t.getAttribute("data-o2"));
+    if(busyQ()||Q.su) return;
+    if(t.hasAttribute("data-wt")) return ssAdd(+t.getAttribute("data-wt"));
+    if(t.hasAttribute("data-wr")) return ssOff(+t.getAttribute("data-wr"));
+    if(t.hasAttribute("data-pr")) return bhPour(+t.getAttribute("data-pr"));
+    if(t.hasAttribute("data-rt")) return gfTap(+t.getAttribute("data-rt"));
+    if(t.hasAttribute("data-lp")) return wmTap(+t.getAttribute("data-lp")); });
+  document.addEventListener("keydown",function(e){ if(!Q||$("over")||K.busy) return;
+    if(Q.pick&&/^[1-3]$/.test(e.key)) return Q.pick(+e.key-1);
+    if(Q.su) return;
+    if(Q.typing&&!Q.cl){ if(/^[0-9]$/.test(e.key)) return key(e.key); if(e.key==="Backspace"){ e.preventDefault(); return key("x"); } if(e.key==="Enter"){ e.preventDefault(); return key("ok"); } }
+    if(!Q.sp) return;
+    if(e.key==="Enter"){ e.preventDefault(); Q.sp("go"); } });
+  function rainbow(){ var e=document.createElement("div"); e.className="ele"; e.textContent="🌈"; e.style.left="2%"; e.style.top=(H-90)+"px"; $("stage").appendChild(e);
+    K.tone([392,523,659,784],.08); K.later(function(){ e.remove(); },1450); K.later(function(){ K.float(T("🌈 Turbo boost! The chimney shoots a rainbow: +1 step","🌈 涡轮加速！烟囱喷出彩虹：多走一步")); },300); }
+  function strs3(right,traps){ var o=[right]; traps.forEach(function(x){ if(o.length<3&&o.indexOf(x)<0) o.push(x); }); var k=1; while(o.length<3){ var c=right+" "+k; if(o.indexOf(c)<0) o.push(c); k++; } return o; }
+  function fx(x,y,s,cls){ var e=document.createElement("div"); e.className="fx "+(cls||""); e.innerHTML=s; e.style.left=f1(x)+"px"; e.style.top=f1(y)+"px"; $("stage").appendChild(e); K.later(function(){ e.remove(); },1500); }
+  // the helper and its bubble only show while there is something to read; anything but an explanation of a mistake fades after 3 s
+  (function(){ var bb=$("bub"), hp=bb&&bb.parentNode, tm2=0; if(!bb||!window.MutationObserver) return;
+    function sync(){ var on=bb.textContent.replace(/\s/g,"")!==""; hp.style.display=on?"":"none"; clearTimeout(tm2); if(on&&!told) tm2=setTimeout(function(){ if(!told) bb.innerHTML=""; },3000); }
+    new MutationObserver(function(){ setTimeout(sync,0); }).observe(bb,{childList:true,characterData:true,subtree:true}); sync(); })();
+
+  // ---------- the event is won ----------
+  function win(){
+    Q.over=true; K.hideAll(); var med=Q.wrong===0?"g":Q.wrong===1?"s":"b", mn=med==="g"?["🥇 Gold medal!","🥇 金牌！"]:med==="s"?["🥈 Silver medal!","🥈 银牌！"]:["🥉 Bronze medal!","🥉 铜牌！"];
+    task(['<span class="eqbig">'+mn[0]+'</span><span class="cn">'+T("You beat the raccoon!","你赢了浣熊！")+'</span>','<span class="eqbig">'+mn[1]+'</span><span class="cn">你赢了浣熊！</span>']);
+    var extra=Q.gold?(Q.tries?1:3):0;
+    K.done(true,Q.tries);
+    if(extra){ S.coins+=extra; K.D.coins+=extra; K.save(); K.hud(); K.later(function(){ K.float("⭐ +"+extra+" 🪙"); },500); }
+    S.medals[med]=(S.medals[med]||0)+(Q.gold?2:1); K.save();
+    S.album=S.album||{}; var nw=STAR[Q.k]&&!S.album[Q.k]; if(STAR[Q.k]) S.album[Q.k]=1; K.save(); var na=albumN();
+    if(nw) K.later(function(){ K.float(T("🎉 A new passenger: ","🎉 新乘客上车：")+STAR[Q.k]); },1300);
+    if(nw&&na===7&&!S.crown){ S.crown=1; K.save(); K.later(function(){ K.float(T("👑 All 7 passengers aboard: your train turns GOLD!","👑 7 位乘客都上车了：你的火车变成金色啦！")); K.tone([523,659,784,1047,1319],.09); },2600); }
+    K.later(function(){ var pd=document.createElement("div"); pd.className="parade"; pd.style.top=(H-96)+"px"; pd.innerHTML=Object.keys(S.album).filter(function(k){ return STAR[k]; }).map(function(k){ return STAR[k]; }).join(" ")+(Q.k==="boss"?" 🌉":"")+" "+chefMini(); $("stage").appendChild(pd); K.later(function(){ pd.remove(); },3700); },400);
+    var c=$("vilb"); if(c){ var b=document.createElement("div"); b.className="brick"; b.textContent=med==="g"?"🥇":med==="s"?"🥈":"🥉"; b.style.left=(W/2)+"px"; b.style.top=(H/2)+"px"; $("stage").appendChild(b);
+      var bw=badgeSize(); K.later(function(){ b.style.left=(W-6-bw/2)+"px"; b.style.top=(W<700?6+bw*.35:H-44-bw*.55)+"px"; b.style.transform="scale(.8)"; },60);
+      K.later(function(){ b.remove(); drawBadge(true); K.tone([392,523,659],.06); },900); }
+  }
+  function albumN(){ return S.album?Object.keys(S.album).filter(function(k){ return STAR[k]; }).length:0; }
+  var mo=new MutationObserver(function(){ var o=$("over"); if(!o||o.querySelector(".endbadge")) return; var h2=o.querySelector("h2"); if(!h2) return;
+    h2.insertAdjacentHTML("afterend",'<div class="endbadge" style="background:#f6f0ff;border-radius:18px;padding:6px">'+cabSvg()+'</div><p style="margin:2px 0;font-weight:700;color:#ffe08a">🏅 '+T("My medals","我的奖牌")+' · '+medalN()+'</p><p style="margin:2px 0;font-weight:700;color:#ffe08a">🃏 '+T("Passengers","乘客")+' · '+(S.album?Object.keys(S.album).filter(function(k){ return STAR[k]; }).map(function(k){ return STAR[k]; }).join(""):"")+' '+albumN()+' / 6'+(S.crown?' · 👑':'')+'</p>'); });
+  mo.observe($("wrap"),{childList:true});
+  window.__tr={tierOf:tierOf,q:function(){ return Q; },K:K,plan:function(){ return plan; },makePlan:makePlan,draw:function(){ draw(); },S:function(){ return S; }};
+  K.start(); drawBadge(false);
+})();
+</script>
+</body></html>
