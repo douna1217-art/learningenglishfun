@@ -167,6 +167,7 @@
 
 .lboat .rw{display:inline-block;font-style:normal;transform:scaleX(-1)}
 .lboat.gone2{cursor:default;animation:bob 1.4s ease-in-out infinite}
+.phead{display:block;margin:0 auto;overflow:visible;filter:drop-shadow(0 2px 0 rgba(0,0,0,.15))}
 </style>
 </head><body>
 <script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20270101a"></script><script src="g1kit.js?v=20270101a"></script>
@@ -377,7 +378,21 @@
     K.later(function(){ if(Q.over) return; var s2=Q.su; Q.su=null; Q.scene=s2.sc; Q.anim=false; s2.next(); },1700); }
 
   // ---------- pirates in a row ----------
-  function crewRow(x0,x1,y,n,fs,cls,lab){ var h='', w=(x1-x0)/n; for(var i=0;i<n;i++) h+='<div class="pir'+(cls?" "+cls:"")+'" style="left:'+f1(x0+w*(i+.5))+'px;top:'+f1(y)+'px;font-size:'+f1(fs)+'px">'+CREW[i%CREW.length]+(lab?'<b>'+lab(i)+'</b>':'')+'</div>'; return h; }
+  // a pirate head drawn in SVG: a tricorn hat with a skull or a spotted bandana, an eye patch, some with a beard, an earring or a gold tooth
+  var PSKIN=["#f1c27d","#e0ac69","#c68642","#ffdbac","#8d5524"], PBEARD=["#3e2723","#bf360c","#212121","#9e9e9e"];
+  function pirate(i){ var sk=PSKIN[i%5], hat=i%2===0, pr=i%3===0?1:0, bd=i%4!==1, side=i%2?1:-1, o='<svg class="phead" viewBox="0 0 64 64" width="1.3em" height="1.3em">';
+    o+='<circle cx="32" cy="38" r="18" fill="'+sk+'" stroke="#5d4037" stroke-width="1.5"/>';
+    if(bd) o+='<path d="M15 40 Q16 58 32 58 Q48 58 49 40 Q44 50 32 50 Q20 50 15 40Z" fill="'+PBEARD[i%4]+'"/>';
+    o+='<path d="M25 46 Q32 51 39 46" fill="none" stroke="#4e342e" stroke-width="2.5" stroke-linecap="round"/>';
+    if(i%5===2) o+='<rect x="33" y="46" width="4" height="4" fill="#ffd54f"/>';
+    var ex=32-side*8, px=32+side*8; o+='<circle cx="'+ex+'" cy="36" r="2.8" fill="#212121"/>';
+    o+='<line x1="'+(32-side*17)+'" y1="27" x2="'+(32+side*17)+'" y2="41" stroke="#212121" stroke-width="2"/><ellipse cx="'+px+'" cy="37" rx="6" ry="5" fill="#212121"/>';
+    o+='<circle cx="'+(32-side*18)+'" cy="44" r="3" fill="none" stroke="#ffc107" stroke-width="2"/>';
+    if(hat) o+='<path d="M4 26 Q32 30 60 26 Q54 8 32 6 Q10 8 4 26Z" fill="#212121"/><path d="M4 26 Q32 32 60 26" fill="none" stroke="#ffc107" stroke-width="2.5"/><circle cx="32" cy="15" r="4.5" fill="#fff"/><rect x="29.5" y="18" width="5" height="3" fill="#fff"/><path d="M25 22 L39 26 M39 22 L25 26" stroke="#fff" stroke-width="2" stroke-linecap="round"/>';
+    else o+='<path d="M13 30 Q14 12 32 12 Q50 12 51 30 Q32 24 13 30Z" fill="#d32f2f"/><circle cx="24" cy="20" r="2" fill="#fff"/><circle cx="34" cy="17" r="2" fill="#fff"/><circle cx="43" cy="23" r="2" fill="#fff"/><path d="M'+(side>0?"50 24 L60 20 L58 32Z":"14 24 L4 20 L6 32Z")+'" fill="#b71c1c"/>';
+    if(pr) o+='<text x="'+(side>0?6:58)+'" y="24" font-size="16" text-anchor="middle">🦜</text>';
+    return o+'</svg>'; }
+  function crewRow(x0,x1,y,n,fs,cls,lab){ var h='', w=(x1-x0)/n; for(var i=0;i<n;i++) h+='<div class="pir'+(cls?" "+cls:"")+'" style="left:'+f1(x0+w*(i+.5))+'px;top:'+f1(y)+'px;font-size:'+f1(fs)+'px">'+pirate(i)+(lab?'<b>'+lab(i)+'</b>':'')+'</div>'; return h; }
 
   // ---------- 1. share the gold: how many in each share ----------
   function newCoins(){ Q.need=4; Q.co={}; Q.scene=coScene; coNext(); }
@@ -424,7 +439,7 @@
     h+='<div class="sea2" style="left:'+f1(bx.x)+'px;top:'+f1(sea)+'px;width:'+f1(bx.w)+'px;height:'+f1(bx.y+bx.h-sea)+'px"></div>';
     h+='<div class="ship2" style="left:'+f1(bx.x+(wide?20:8))+'px;top:'+f1(dy-30)+'px;width:'+f1(bx.w*(wide?.5:.62))+'px;height:'+f1(sea-dy+40)+'px"><b>'+(lb.st===0?"👥 "+lb.N:"")+'</b></div>';
     if(lb.st>=1){ var qw=bx.w*(wide?.48:.6), per=Math.max(6,Math.floor(qw/(wide?26:22))), fs=wide?20:16;
-      for(i=0;i<left;i++) h+='<div class="pq" style="left:'+f1(bx.x+(wide?32:16)+(i%per)*(wide?26:22))+'px;top:'+f1(dy-6+Math.floor(i/per)*(fs+6))+'px;font-size:'+fs+'px">'+CREW[i%CREW.length]+'</div>'; }
+      for(i=0;i<left;i++) h+='<div class="pq" style="left:'+f1(bx.x+(wide?32:16)+(i%per)*(wide?26:22))+'px;top:'+f1(dy-6+Math.floor(i/per)*(fs+6))+'px;font-size:'+fs+'px">'+pirate(i)+'</div>'; }
     else h+='<div class="leak" style="left:'+f1(bx.x+bx.w*.25)+'px;top:'+f1(sea-6)+'px">💦</div>';
     var bxp=bx.x+bx.w*(wide?.62:.78), bw=wide?Math.min(54,bx.w*.3/Math.max(4,lb.b)):0;
     if(lb.st>=1&&lb.out<lb.b) h+='<div class="lboat" data-lb="1" style="left:'+f1(bxp)+'px;top:'+f1(sea+8)+'px"><i class="rw">🚣</i><b>'+lb.k+'</b></div>';

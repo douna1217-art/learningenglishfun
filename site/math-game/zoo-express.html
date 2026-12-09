@@ -187,6 +187,16 @@
 @media (max-width:600px){.smon{font-size:3.2rem}.sbub{font-size:1rem}.tkt{font-size:1.15rem}.tlab{font-size:.95rem}.tlab.sm{font-size:.85rem}.hopl{font-size:.9rem}.plank .beast{font-size:2.5rem}
  .wt{font-size:1.05rem;height:40px;line-height:40px}.wb{font-size:.85rem;min-width:24px;height:24px}.item{font-size:4rem}.hippo{font-size:2.8rem}.pour{font-size:2.5rem}.pour b{font-size:.95rem}
  .rl{font-size:1rem}.ghead{font-size:2.1rem}.mark{font-size:1rem}.wm{font-size:1.7rem}.wm b{font-size:.8rem}.pdi{font-size:2.4rem}.pdi b{font-size:.85rem}.rac{font-size:2.1rem}.cmon .ey{font-size:1.7rem}.cmon .ft{font-size:1.2rem}.mkl{font-size:.9rem}}
+
+.hd{position:absolute;z-index:8;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 4px #fff,0 3px 8px rgba(0,0,0,.3);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;animation:hdp 1.2s ease-in-out infinite}
+.hd::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff}
+.hd.hm{background:#1e88e5}.hd.hh{background:#e53935;width:30px;height:30px}
+@keyframes hdp{50%{transform:translate(-50%,-50%) scale(1.12)}}
+.tmouth{position:absolute;z-index:7;transform:translate(-50%,-50%);border-radius:50% 50% 45% 45%/30% 30% 70% 70%;background:#b71c1c;box-shadow:inset 0 -8px 0 #f06292,0 0 0 4px #4e342e;animation:tmouth .25s ease-in-out 5 alternate}
+@keyframes tmouth{from{transform:translate(-50%,-50%) scaleY(1)}to{transform:translate(-50%,-50%) scaleY(.25)}}
+.tfood{position:absolute;z-index:9;font-size:2rem;line-height:1;pointer-events:none;animation:tfood .5s ease-in both}
+@keyframes tfood{0%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(calc(-50% + var(--dx)*.5),calc(-50% + var(--dy)*.5 - 60px)) scale(1.1) rotate(-20deg)}99%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.5);visibility:visible}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.4);visibility:hidden}}
+.cmon.eat{animation:cmeat .25s ease-in-out 5 alternate}@keyframes cmeat{to{transform:translate(-50%,-50%) scale(1.06,.94)}}
 </style>
 </head><body>
 <script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20270101a"></script><script src="g1kit.js?v=20270101a"></script>
@@ -348,13 +358,15 @@
   function setVal(v){ Q.val=v; var e=$("av"); if(e){ e.textContent=v||""; e.className="av"; } }
   function key(d){ if(busyQ()||!Q.typing) return;
     if(d==="ok"){ if(Q.val!=="") Q.typing(+Q.val); return; }
-    K.tone([600],.04); if(d==="x") setVal(Q.val.slice(0,-1)); else if(Q.val.length<3) setVal(Q.val==="0"?d:Q.val+d); }
+    if(Q.tHour&&d!=="x"&&Q.val==="1"&&+("1"+d)>12){ Q.typing(1); if(Q.tMin&&Q.typing) key(d); return; }
+    K.tone([600],.04); if(d==="x") setVal(Q.val.slice(0,-1)); else if(Q.val.length<((Q.tHour||Q.tMin)?2:3)) setVal(Q.val==="0"?d:Q.val+d);
+    if(Q.tHour&&d!=="x"&&Q.val!==""&&(Q.val.length===2||+Q.val>=2)){ var hv=+Q.val; K.later(function(){ if(Q.typing&&Q.tHour&&Q.val!==""&&+Q.val===hv) Q.typing(hv); },350); } }
   function padBad(){ var e=$("av"); if(e){ e.classList.remove("no"); void e.offsetWidth; e.classList.add("no"); } Q.val=""; K.later(function(){ var e2=$("av"); if(e2&&Q.val===""){ e2.textContent=""; e2.className="av"; } },500); }
   function padOk(v){ var e=$("av"); if(e){ e.textContent=v; e.className="av ok"; } }
-  function typeAsk(ans,onRight,onWrong){ Q.pick=null; pad(); Q.act={t:"type",ans:ans}; Q.typing=function(v){ if(v===ans){ Q.typing=null; padOk(v); onRight(); } else onWrong(v); }; }
+  function typeAsk(ans,onRight,onWrong){ Q.pick=null; Q.tHour=false; Q.tMin=false; pad(); Q.act={t:"type",ans:ans}; Q.typing=function(v){ if(v===ans){ Q.typing=null; padOk(v); onRight(); } else onWrong(v); }; }
   // a time in two boxes: the hour first, then the minutes
   function typeTime(t,onRight,onWrong){ var h=Math.floor(((t%720)+720)%720/60)||12, m=((t%60)+60)%60;
-    typeAsk(h,function(){ var e=$("av"), e2=$("av2"); if(e&&e2){ e.id="avh"; e2.id="av"; } typeAsk(m,function(){ var e3=$("av"); if(e3&&m<10) e3.textContent="0"+m; onRight(); },function(v){ onWrong("m",v); }); },function(v){ onWrong("h",v); }); }
+    typeAsk(h,function(){ var e=$("av"), e2=$("av2"); if(e&&e2){ e.id="avh"; e2.id="av"; } typeAsk(m,function(){ Q.tMin=false; var e3=$("av"); if(e3&&m<10) e3.textContent="0"+m; onRight(); },function(v){ Q.tMin=false; onWrong("m",v); }); Q.tMin=true; },function(v){ Q.tHour=false; onWrong("h",v); }); Q.tHour=true; }
   // a wrong answer: say why, then one more of the same kind (no step)
   function oops(msg,next){ Q.typing=null; Q.pick=null; Q.sp=null; K.hideAll(); fail(msg); if(Q.over) return; Q.anim=true; K.later(function(){ if(Q.over) return; Q.anim=false; next(); },3000); }
 
@@ -401,29 +413,49 @@
     if(L<=1) m=rint(0,11)*5; else if(L===2) m=pick([rint(8,11)*5,rint(1,7)*5]); else if(L===3) m=rint(1,59); else m=pick([rint(45,59),rint(1,44)]); return h*60+m; }
   function tkNext(){ var tk=Q.tk, L=lv(), t, n=0; tk.r++;
     do{ t=tkTime(L); } while(!fresh("tk"+t)&&n++<40);
-    tk.t=t; tk.st=0; tk.res=""; tk.set=tk.r%2===0; Q.anim=false; Q.sp=null; K.hideAll();
+    tk.t=t; tk.st=0; tk.res=""; tk.set=tk.r%2===0; Q.hdMove=null; Q.anim=false; Q.sp=null; K.hideAll();
     if(tk.set){ tk.cur=L<=1?Math.floor(t/60)*60:((Math.floor(t/60)+rint(2,9))%12||12)*60;
-      task(["⏰ The clock monster wants to eat "+tm(t)+"! Set its clock, then press Feed!","⏰ 时钟怪兽要吃 "+tm(t)+"！把钟拨好，然后按“喂它！”"]);
-      K.btns([["-60",T("−1 h","−1 时")],["-5","−5"],["-1","−1"],["1","+1"],["5","+5"],["60",T("+1 h","+1 时")]].map(function(b){ return '<button type="button" class="bb sp" data-s="'+b[0]+'">'+b[1]+'</button>'; }).join("")+'<button type="button" class="bb go" data-s="go">🍽️ '+T("Feed!","喂它！")+'</button>',innerWidth>=700?7:6);
+      task(["⏰ The clock monster wants to eat "+tm(t)+"! Drag the clock hands, then press Feed!","⏰ 时钟怪兽要吃 "+tm(t)+"！拖动钟的指针拨好时间，然后按“喂它！”"]);
+      var fine=L>=3?[["-1","−1"],["1","+1"]]:[];
+      K.btns(fine.map(function(b){ return '<button type="button" class="bb sp" data-s="'+b[0]+'">'+b[1]+'</button>'; }).join("")+'<button type="button" class="bb go" data-s="go">🍽️ '+T("Feed!","喂它！")+'</button>',fine.length?3:1);
+      Q.hdMove=tkMove;
       Q.sp=function(s){ if(busyQ()||tk.st) return; if(s==="go") return tkFeed(); tk.cur=((tk.cur+(+s))%720+720)%720||720; K.tone([500+(+s>0?80:0)],.03); tk.res=""; draw(); }; draw(); return; }
     task(["⏰ The clock monster is hungry! What time is on its tummy? "+AVT,"⏰ 时钟怪兽饿了！它肚子上是几点几分？"+AVT]); draw();
-    typeTime(t,function(){ tk.st=1; tk.res="burp"; K.tone([1047,1319,1568,1319],.07,"triangle"); draw(); yes(tkNext,["🔔 DING-DONG, BURP! It's "+tm(t)+".","🔔 叮咚——嗝！是 "+tm(t)+"。"]); },
+    typeTime(t,function(){ tk.st=1; tkEat(function(){ yes(tkNext,["🔔 CHOMP CHOMP… DING-DONG, BURP! It's "+tm(t)+".","🔔 啊呜啊呜……叮咚——嗝！是 "+tm(t)+"。"]); }); },
       function(which){ tk.res="spit"; draw(); oops(tkWhy(t,which),tkNext); }); }
   function tkWhy(t,which){ var h=Math.floor(t/60)%12||12, m=t%60, nx=h%12+1;
     if(which==="h") return ["🔩 The monster spits out springs and gears! The short red hand has gone past "+h+(m>=30?" (it's close to "+nx+", but not there yet)":"")+", so the hour is "+h+". It's "+tm(t)+".","🔩 怪兽吐出一堆弹簧和齿轮！红色短针已经过了 "+h+(m>=30?"（快到 "+nx+" 了，但还没到）":"")+"，所以是 "+h+" 时。是 "+tm(t)+"。"];
     return ["🔩 The monster spits out springs and gears! The long blue hand counts minutes: 5 for each number, then 1 for each small mark. It's "+tm(t)+".","🔩 怪兽吐出一堆弹簧和齿轮！蓝色长针看分钟：每个数字是 5 分，再一小格一小格数 1 分。是 "+tm(t)+"。"]; }
   function tkFeed(){ var tk=Q.tk;
-    if(tk.cur%720===tk.t%720){ tk.st=1; tk.res="burp"; K.tone([1047,1319,1568,1319],.07,"triangle"); draw(); return yes(tkNext,["🔔 CHOMP… DING-DONG, BURP! "+tm(tk.t)+" was delicious.","🔔 啊呜……叮咚——嗝！"+tm(tk.t)+" 真好吃。"]); }
+    if(tk.cur%720===tk.t%720){ tk.st=1; Q.hdMove=null; return tkEat(function(){ yes(tkNext,["🔔 CHOMP CHOMP… DING-DONG, BURP! "+tm(tk.t)+" was delicious.","🔔 啊呜啊呜……叮咚——嗝！"+tm(tk.t)+" 真好吃。"]); }); }
     tk.res="spit"; draw(); var sh=Math.floor(tk.cur/60)%12||12, th=Math.floor(tk.t/60)%12||12;
     fail(sh!==th?["Yuck! That's "+tm(tk.cur)+": wrong hour. The short red hand must be just past "+th+".","呸！那是 "+tm(tk.cur)+"：几时不对。红色短针要刚过 "+th+"。"]:["Yuck! That's "+tm(tk.cur)+". Move the long blue hand to "+(tk.t%60)+" minutes.","呸！那是 "+tm(tk.cur)+"。把蓝色长针拨到 "+(tk.t%60)+" 分。"]);
     if(!Q.over){ Q.anim=true; K.later(function(){ if(Q.over) return; tk.res=""; Q.anim=false; draw(); },1500); } }
-  function tkScene(){ var tk=Q.tk, bx=area(), wide=bx.w>560, h='', R=Math.min(wide?112:92,bx.h*(tk.set?.33:.36)), cx=bx.x+bx.w/2, cy=bx.y+bx.h*(tk.set&&!wide?.56:.5);
-    if(tk.set){ if(wide) cx=bx.x+bx.w*.42; h+='<div class="tkt" style="left:'+f1(wide?cx+R+110:cx)+'px;top:'+f1(wide?cy:bx.y+24)+'px">🎫 '+tm(tk.t)+'</div>'; }
+  function tkEat(done){ var tk=Q.tk; Q.anim=true; Q.act=null; Q.typing=null; Q.sp=null; K.hideAll(); tk.res="eat"; tk.food=pick([["🍩","🍕","🍪"],["🍔","🍟","🧁"],["🍌","🍉","🍰"]]); draw();
+    [450,700,950].forEach(function(ms){ K.later(function(){ K.tone([220,160],.05,"square"); },ms); });
+    K.later(function(){ if(Q.over) return; tk.res="burp"; K.tone([1047,1319,1568,1319],.07,"triangle"); draw(); Q.anim=false; done(); },1350); }
+  function tkGeo(){ var tk=Q.tk, bx=area(), wide=bx.w>560, R=Math.min(wide?112:92,bx.h*(tk.set?.33:.36)), cx=bx.x+bx.w/2, cy=bx.y+bx.h*(tk.set&&!wide?.56:.5); if(tk.set&&wide) cx=bx.x+bx.w*.42; return {bx:bx,wide:wide,R:R,cx:cx,cy:cy}; }
+  function tkTip(t,g,hr){ var m=((t%60)+60)%60, h=Math.floor((((t%720)+720)%720)/60), a=hr?(h+m/60)*Math.PI/6:m*Math.PI/30, r=g.R*(hr?.42:.74); return [g.cx+r*Math.sin(a),g.cy-r*Math.cos(a)]; }
+  function tkMove(p,w){ var tk=Q.tk, g=tkGeo(); if(tk.st||!tk.set) return; var a=Math.atan2(p[0]-g.cx,-(p[1]-g.cy)); if(a<0) a+=2*Math.PI;
+    var m=((tk.cur%60)+60)%60, d;
+    if(w==="h"){ var hh=Math.round(a/(Math.PI/6)-m/60), h0=Math.floor((((tk.cur%720)+720)%720)/60); d=((hh-h0)%12+12)%12; if(d>6) d-=12; if(!d) return; d*=60; }
+    else { var sn=lv()>=3?1:5, mm=Math.round(a/(Math.PI/30)/sn)*sn%60; d=mm-m; if(d>30) d-=60; if(d<-30) d+=60; if(!d) return; }
+    tk.cur=((tk.cur+d)%720+720)%720||720; tk.res=""; K.tone([w==="h"?380:520+m*4],.02); draw(); }
+  function tkScene(){ var tk=Q.tk, G=tkGeo(), bx=G.bx, wide=G.wide, h='', R=G.R, cx=G.cx, cy=G.cy;
+    if(tk.set){ h+='<div class="tkt" style="left:'+f1(wide?cx+R+110:cx)+'px;top:'+f1(wide?cy:bx.y+24)+'px">🎫 '+tm(tk.t)+'</div>'; }
     h+=monDiv(cx,cy,R,tk.set?tk.cur:tk.t,lv()>=3,tk.res);
     if(tk.res==="spit") for(var i=0;i<6;i++) h+='<div class="splat" style="left:'+f1(cx-60+i*24)+'px;top:'+f1(cy-R)+'px;animation-delay:'+(i*.07)+'s">'+["🔩","⚙️","🌀"][i%3]+'</div>';
     if(tk.res==="burp") h+='<div class="fx2" style="left:'+f1(cx+R*.8)+'px;top:'+f1(cy-R*.9)+'px">🔔</div>';
+    if(tk.res==="eat"){ var sx=tk.set&&wide?cx+R+110:cx+R+70, sy=tk.set&&!wide?bx.y+24:cy-R*.6, my=cy+R*.5;
+      h+='<div class="tmouth" style="left:'+f1(cx)+'px;top:'+f1(my)+'px;width:'+f1(R*.7)+'px;height:'+f1(R*.42)+'px"></div>';
+      tk.food.forEach(function(f,k){ h+='<div class="tfood" style="left:'+f1(sx)+'px;top:'+f1(sy)+'px;--dx:'+f1(cx-sx)+'px;--dy:'+f1(my-sy)+'px;animation-delay:'+(k*.25)+'s">'+f+'</div>'; }); }
+    if(tk.set&&!tk.st&&!Q.anim){ var tm1=tkTip(tk.cur,G,0), th1=tkTip(tk.cur,G,1);
+      h+='<div class="hd hh" data-hd="h" style="left:'+f1(th1[0])+'px;top:'+f1(th1[1])+'px"></div><div class="hd hm" data-hd="m" style="left:'+f1(tm1[0])+'px;top:'+f1(tm1[1])+'px"></div>'; }
     if(!Q.anim&&tk.set&&!tk.st){ var d=tk.t-tk.cur; if(d>360) d-=720; if(d<-360) d+=720;
-      if(!d) Q.act={t:"go"}; else Q.act={t:"btn",s:String(Math.abs(d)>=60?60*Math.sign(d):Math.abs(d)>=5?5*Math.sign(d):Math.sign(d)),trapGo:1}; }
+      if(!d) Q.act={t:"go"}; else { var dm=(tk.t%60)-(tk.cur%60); if(dm>30) dm-=60; if(dm<-30) dm+=60; var path=[], c=tk.cur, sn=lv()>=3?1:5, gg=0;
+        if(dm&&(Math.abs(dm)>=sn)){ var sg=dm>0?sn:-sn; while(Math.abs(dm)>=sn&&gg++<80){ c+=sg; dm-=sg; path.push(tkTip(c,G,0)); } Q.act={t:"hdpath",sel:'#scene [data-hd="m"]',path:path,trapGo:1}; }
+        else if(dm) Q.act={t:"btn",s:String(dm>0?1:-1),trapGo:1};
+        else { var dh=Math.round(d/60), sg2=dh>0?60:-60; while(dh&&gg++<20){ c+=sg2; dh-=sg2/60; path.push(tkTip(c,G,1)); } Q.act={t:"hdpath",sel:'#scene [data-hd="h"]',path:path,trapGo:1}; } } }
     return h; }
 
   // ---------- 2. the time tunnel: elapsed time on an open number line ----------
@@ -655,6 +687,17 @@
   (function(){ var bb=$("bub"), hp=bb&&bb.parentNode, tm2=0; if(!bb||!window.MutationObserver) return;
     function sync(){ var on=bb.textContent.replace(/\s/g,"")!==""; $("bub").style.display=on?"":"none"; clearTimeout(tm2); if(on&&!told) tm2=setTimeout(function(){ if(!told) bb.innerHTML=""; },3000); }
     new MutationObserver(function(){ setTimeout(sync,0); }).observe(bb,{childList:true,characterData:true,subtree:true}); sync(); })();
+
+  document.addEventListener("click",function(e){ var t=e.target; if(!t||!t.closest||!t.closest("#av2")) return; if(Q&&Q.tHour&&Q.typing&&Q.val!==""&&!busyQ()) Q.typing(+Q.val); });
+
+  // drag a clock hand by its round handle
+  var hdg=null;
+  function scP(e){ var sc=$("scene"), r=sc.getBoundingClientRect(), z=r.width/sc.offsetWidth||1; return [(e.clientX-r.left)/z,(e.clientY-r.top)/z]; }
+  $("scene").addEventListener("pointerdown",function(e){ if(!Q||busyQ()||!e.target.closest) return; var el=e.target.closest("[data-hd]"); if(!el) return;
+    hdg={w:el.getAttribute("data-hd")}; try{ $("scene").setPointerCapture(e.pointerId); }catch(er){} e.preventDefault(); });
+  $("scene").addEventListener("pointermove",function(e){ if(!hdg||!Q||!Q.hdMove||busyQ()) return; Q.hdMove(scP(e),hdg.w); });
+  function hdEnd(){ if(!hdg) return; hdg=null; if(Q) draw(); }
+  $("scene").addEventListener("pointerup",hdEnd); $("scene").addEventListener("pointercancel",hdEnd);
 
   // ---------- the event is won ----------
   function win(){
