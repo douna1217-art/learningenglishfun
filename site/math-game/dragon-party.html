@@ -173,6 +173,8 @@
 .av{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;min-width:1.9em;height:1.55em;padding:0 .2em;margin:2px .15em;border-radius:12px;background:#fff;border:3px solid #f5b301;box-shadow:0 3px 0 rgba(0,0,0,.12);color:#a06a00;font:700 1.3em/1 Fredoka,sans-serif}.av:empty{animation:avb 1.4s ease-in-out infinite}@keyframes avb{50%{border-color:#ffe08a;background:#fffbe8}}
 .av.no{background:#ffd6d0;color:#b0352c;border-color:#e8504a;animation:avsh .4s}@keyframes avsh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}.av.ok{background:#bff0cf;color:#1f7a3f;border-color:#2f9e5b}
 .vx{font-family:Georgia,serif;font-style:italic;font-weight:700;color:#6a1b9a;font-size:1.1em}
+
+.dim~.bal,.dim~.bar{z-index:21}
 </style>
 </head><body>
 <script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20270101a"></script><script src="g1kit.js?v=20270101a"></script>
@@ -331,7 +333,7 @@
   function makerPick(s){ var c=Q.cl; if(!c) return; c[s.charAt(0)]=+s.charAt(1); pop(); draw(); }
 
   // ---------- the number pad ----------
-  function pad(){ var h=""; for(var d=1;d<=9;d++) h+='<button type="button" class="bb pd" data-d="'+d+'">'+d+'</button>'; h+='<button type="button" class="bb pd" data-d="0">0</button><button type="button" class="bb pd" data-d="x">⌫</button><button type="button" class="bb pd main" data-d="ok">✓</button>'; K.btns(h,innerWidth>=700?12:6); Q.val=""; }
+  function pad(){ var h=""; for(var d=1;d<=9;d++) h+='<button type="button" class="bb pd" data-d="'+d+'">'+d+'</button>'; h+='<button type="button" class="bb pd" data-d="0">0</button><button type="button" class="bb pd" data-d="x">⌫</button><button type="button" class="bb pd main" data-d="ok">✓</button>'; var h0=$("stage").clientHeight; K.btns(h,innerWidth>=700?12:6); Q.val=""; if($("stage").clientHeight!==h0) draw(); }
   function setVal(v){ Q.val=v; var e=$("av"); if(e){ e.textContent=v||""; e.className="av"; } }
   function key(d){ if(busyQ()||!Q.typing) return;
     if(d==="ok"){ if(Q.val!=="") Q.typing(+Q.val); return; }
@@ -401,7 +403,7 @@
   function ckScene(){ var ck=Q.ck, g=ckGeo(), h='', i;
     if(ck.name){ var cw=Math.min(g.wide?460:g.bx.w-40,g.bx.w-40), x=g.bx.x+(g.bx.w-cw)/2, y=g.bx.y+g.bx.h*.4;
       h+=barDiv(x,y,cw,g.wide?80:60,eqW(ck.n),upTo(ck.n,0),"cake",'',function(i){ return i===ck.g?'data-gone="1"':''; });
-      h+='<div class="gob" style="left:'+f1(x+cw*(ck.g+.5)/ck.n)+'px;top:'+f1(y-30)+'px">'+(ck.st?"💨":"👺🍰")+'</div>';
+      h+='<div class="gob" style="left:'+f1(x+cw*(ck.g+.5)/ck.n)+'px;top:'+f1(y-(g.wide?58:30))+'px">'+(ck.st?"💨":"👺🍰")+'</div>';
       h+=chefDiv(g.bx.x+(g.wide?60:34),y+(g.wide?150:120),g.wide?40:30,ck.st?"dance":"jig"); return h; }
     for(i=0;i<3;i++){ var c=ck.cakes[i], p=g.P(i), cls="cake"+(ck.st&&c.ok?" fire":"")+(ck.no[i]?" mess":"");
       h+=barDiv(p[0],p[1],g.cw,g.ch,c.ws,null,cls,'data-ck="'+i+'"'); }
