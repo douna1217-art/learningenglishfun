@@ -106,6 +106,7 @@
 .mtray .bl{flex:1;display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;padding:6px 4px 0;gap:2px;overflow:hidden}
 .mtray>b{font:700 .95rem Fredoka,sans-serif;color:#6d4c41;text-align:center;padding:2px 0 4px;white-space:nowrap}
 .mtray>s{position:absolute;right:6px;top:4px;text-decoration:none;font:700 .8rem Fredoka,sans-serif;color:#fff;background:#8d4a1f;border-radius:8px;padding:0 6px}
+.plid{position:absolute;z-index:5;border-radius:60px 60px 18px 18px;background:linear-gradient(#b0bec5,#78909c);box-shadow:0 0 0 4px #546e7a,0 6px 0 4px rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.plid b{font-size:3rem;line-height:1}.plid span{font:700 1.6rem Fredoka,sans-serif;color:#fff;background:#37474f;border-radius:12px;padding:2px 14px}
 .pvt{position:absolute;z-index:6;transform:translate(-50%,-100%);font:700 1rem Fredoka,sans-serif;color:#fff;background:#8d4a1f;border-radius:10px;padding:1px 10px;white-space:nowrap}.pvt i{font-style:normal;color:#ffe0b2}
 .mtray.full{box-shadow:0 0 0 4px #e53935,0 4px 0 4px rgba(0,0,0,.1);animation:shiver .2s linear infinite}@keyframes shiver{50%{transform:translateX(2px)}}
 .mb{display:inline-block;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e0a070,#8d4a1f 70%);box-shadow:inset 0 -2px 0 rgba(0,0,0,.2)}
@@ -181,7 +182,7 @@
 .poster.rcpt{background:#fffde7;box-shadow:0 0 0 4px #bcaaa4}.poster.rcpt>b{color:#5d4037}
 .stm{font-variant-numeric:tabular-nums}
 @media (max-width:600px){.sv text{font-size:14px}.sv text.sm{font-size:12px}.btns .sp{font-size:1.05rem}.btns .lb{font-size:1rem}.opt{font-size:1.5rem}.stm{font-size:.8rem;padding:0 6px}
- .mb.s{width:11px;height:11px}.mb.m{width:17px;height:17px}.mb.l{width:27px;height:27px}.mtray>b{font-size:.78rem}.pvt{font-size:.82rem;padding:1px 7px}.tix span{font-size:1rem}.mon{font-size:2.6rem}.pig{font-size:2.8rem}.pig b{font-size:.85rem}
+ .mb.s{width:11px;height:11px}.mb.m{width:17px;height:17px}.mb.l{width:27px;height:27px}.mtray>b{font-size:.78rem}.plid b{font-size:2.2rem}.plid span{font-size:1.2rem}.pvt{font-size:.82rem;padding:1px 7px}.tix span{font-size:1rem}.mon{font-size:2.6rem}.pig{font-size:2.8rem}.pig b{font-size:.85rem}
  .pins{font-size:2rem}.ball{width:42px;height:42px;font-size:.8rem;line-height:42px}.strike{font-size:1.8rem}.shaft{width:62px}.cab{width:58px;height:54px}.cab b{font-size:.95rem}.cab span{font-size:1.5rem;line-height:32px}
  .goal{font-size:.9rem}.goal b{font-size:1.15rem}.rmon{font-size:1.9rem}.rmon b{font-size:.78rem}.tv{font-size:.88rem}.bseg{font-size:.9rem}.whole{font-size:1rem}.lineup{font-size:1.8rem}.smon{font-size:3.2rem}.meter{font-size:1.3rem}}
 </style>
@@ -385,27 +386,40 @@
   // ---------- 1. meatball cannon: add, merge 10 into 1 (regroup), fire ----------
   var MON=[["👹","the big red monster","大红怪"],["🐙","the octopus","章鱼"],["🦕","the long neck","长脖子"],["👻","the ghost","幽灵"],["👾","the purple monster","紫怪"]];
   function newCannon(){ Q.need=4; Q.cn={}; Q.scene=cnScene; cnNext(); }
-  function cnNext(){ var cn=Q.cn, L=lv(), a, b, t=0, ok;
+  function cnNext(){ var cn=Q.cn, L=lv(), a, b, t=0, ok, first=!cn.cnt; cn.cnt=(cn.cnt||0)+1;
     do{ if(L<=1){ a=rint(11,58); b=rint(11,38); } else if(L===2){ a=rint(15,69); b=rint(15,59); } else if(L===3){ a=rint(105,489); b=rint(12,89); } else { a=rint(125,589); b=rint(105,389); }
       var da=digs(a), db=digs(b), co=da[0]+db[0]>=10, ct=da[1]+db[1]+(co?1:0)>=10;
-      ok=L<=1?(!co&&!ct):L===2?(co&&!ct):L===3?((co||ct)&&!(co&&ct)):(co&&ct);
+      ok=L<=1?(first?(!co&&!ct):(co&&!ct)):L===2?(co&&!ct):L===3?((co||ct)&&!(co&&ct)):(co&&ct);
     } while((!ok||a+b>999||!fresh("cn"+a+"+"+b))&&t++<300);
-    var da2=digs(a), db2=digs(b); cn.a=a; cn.b=b; cn.c=[da2[0]+db2[0],da2[1]+db2[1],da2[2]+db2[2]]; cn.res=""; cn.st=0; cn.merged=0; cn.mon=pick(MON); Q.anim=false; K.hideAll();
-    task(["🍡 "+cn.mon[0]+" ordered "+a+" and "+b+" meatballs, all poured into the pot! Tap a pile to merge 10 balls into 1 bigger ball (or drag it onto the next pile), then press Fire!","🍡 "+cn.mon[0]+cn.mon[2]+"点了 "+a+" 颗和 "+b+" 颗肉丸，全倒进锅里了！点一堆肉丸，把 10 颗合成 1 颗大一号的（或者拖到右边那一堆），然后按“发射！”"]);
+    var da2=digs(a), db2=digs(b); cn.a=a; cn.b=b; cn.c=[da2[0]+db2[0],da2[1]+db2[1],da2[2]+db2[2]]; cn.res=""; cn.st=0; cn.merged=0; cn.lid=1; cn.miss=0; cn.mon=pick(MON); Q.anim=false; Q.sp=null; K.hideAll();
+    var s=a+b, da3=digs(a), db3=digs(b), nc=0, cat="", i;
+    for(i=0;i<3;i++) nc+=((da3[i]+db3[i])%10)*P10(i);
+    for(i=2;i>=0;i--) if(cat||da3[i]+db3[i]||!i) cat+=String(da3[i]+db3[i]);
+    task(["🍡 "+cn.mon[0]+" ordered "+a+" and "+b+" meatballs, all in the pot under the lid! How many is that? "+a+" + "+b+" = ?","🍡 "+cn.mon[0]+cn.mon[2]+"点了 "+a+" 颗和 "+b+" 颗肉丸，全倒进锅里盖上了锅盖！一共多少颗？"+a+" + "+b+" = ？"]);
+    ask(three(s,[nc,+cat<1000?+cat:0,s+10,s-10,s+100]),null,function(){ K.tone([523,659,784],.07); fx(cnGeo().bx.x+cnGeo().bx.w/2,cnGeo().ty+20,"✓"); cnOpen(1); },function(){ cnOpen(0); }); }
+  // open the lid: right → merge to prove it; wrong → explain, then merge to see why
+  function cnOpen(right){ var cn=Q.cn, a=cn.a, b=cn.b, s=a+b, da=digs(a), db=digs(b), os=da[0]+db[0], ts=da[1]+db[1]+(os>=10?1:0), ex;
+    Q.pick=null; K.hideAll(); cn.lid=0; cn.miss=right?0:1;
+    if(os>=10) ex=["Ones: "+da[0]+" + "+db[0]+" = "+os+" small balls. That's 1 ten and "+(os-10)+" ones, so merge 10 small into 1 medium!","个位："+da[0]+" + "+db[0]+" = "+os+" 颗小丸，就是 1 个十和 "+(os-10)+" 个一，所以要把 10 颗小丸合成 1 颗中丸！"];
+    else if(ts>=10) ex=["Tens: "+ts+" medium balls. That's 1 hundred and "+(ts-10)+" tens, so merge 10 medium into 1 giant!","十位："+ts+" 颗中丸，就是 1 个百和 "+(ts-10)+" 个十，所以要把 10 颗中丸合成 1 颗巨无霸！"];
+    else ex=["No pile reaches 10 here, so nothing needs merging: just count hundreds, tens and ones.","这次哪一堆都不到 10 颗，不用合体：数一数百位、十位、个位就行。"];
+    if(right) task(["✅ Yes, "+s+"! Lift the lid. "+ex[0]+" Then press Fire!","✅ 对，"+s+"！掀开锅盖。"+ex[1]+"然后按“发射！”"]);
+    else { fail(["Oops, that's not it. Let's lift the lid and look. "+ex[0],"不对哦，我们掀开锅盖看看。"+ex[1]]); if(Q.over) return; task(["👀 "+ex[0]+" Then press Fire!","👀 "+ex[1]+"然后按“发射！”"]); }
     K.btns('<button type="button" class="bb go" data-s="go">💥 '+T("Fire!","发射！")+'</button>',1);
-    Q.sp=function(){ if(busyQ()||cn.st||cn.res) return; cnFire(); }; draw(); }
+    Q.sp=function(){ if(busyQ()||cn.st||cn.res||cn.lid) return; cnFire(); }; draw(); }
   function cnGeo(){ var bx=area(), wide=bx.w>560, tw=Math.min(wide?200:130,(bx.w-24)/3-6), th=Math.min(wide?190:150,bx.h*.42), ty=bx.y+(wide?84:80), tx0=bx.x+bx.w/2-1.5*tw-8;
     return {wide:wide,bx:bx,tw:tw,th:th,ty:ty,X:function(k){ return tx0+(2-k)*(tw+8); },mon:[bx.x+bx.w-(wide?60:40),bx.y+(wide?34:30)],gun:[bx.x+(wide?70:46),ty+th+(wide?56:46)]}; }
   function cnScene(){ var cn=Q.cn, g=cnGeo(), h='', k;
     h+='<div class="tix" style="left:'+f1(g.bx.x+4)+'px;top:'+f1(g.bx.y+4)+'px"><span>🧾 '+cn.a+'</span><span>🧾 '+cn.b+'</span></div>';
     h+='<div class="mon'+(cn.res==="fire"?" yum":cn.res==="jam"?" lol":"")+'" style="left:'+f1(g.mon[0])+'px;top:'+f1(g.mon[1])+'px">'+cn.mon[0]+(cn.res==="fire"?'<b>😋</b>':'')+'</div>';
-    for(k=0;k<3;k++) h+=trayDiv(g.X(k),g.ty,g.tw,g.th,k,cn.c[k],'data-mt="'+k+'"',cn.c[k]>=10&&k<2?"full":"");
+    if(cn.lid) h+='<div class="plid" style="left:'+f1(g.X(2))+'px;top:'+f1(g.ty)+'px;width:'+f1(3*g.tw+16)+'px;height:'+f1(g.th)+'px"><b>🍲</b><span>'+cn.a+' + '+cn.b+' = ?</span></div>';
+    else for(k=0;k<3;k++) h+=trayDiv(g.X(k),g.ty,g.tw,g.th,k,cn.c[k],'data-mt="'+k+'"',cn.c[k]>=10&&k<2?"full":"");
     h+='<div class="gun'+(cn.res==="jam"?" jam":cn.res==="fire"?" boom":"")+'" style="left:'+f1(g.gun[0])+'px;top:'+f1(g.gun[1])+'px"></div>'+chefDiv(g.gun[0]+(g.wide?84:62),g.gun[1]-4,g.wide?36:28,cn.res==="jam"?"saucy":cn.res==="fire"?"dance":"");
     if(cn.res==="fire") for(k=0;k<5;k++) h+='<div class="shot" style="left:'+f1(g.gun[0])+'px;top:'+f1(g.gun[1]-10)+'px;--dx:'+f1(g.mon[0]-g.gun[0])+'px;--dy:'+f1(g.mon[1]-g.gun[1]+10)+'px;animation-delay:'+(k*.12)+'s"></div>';
     if(cn.res==="jam") for(k=0;k<6;k++) h+='<div class="splat" style="left:'+f1(g.gun[0]+30+k*14)+'px;top:'+f1(g.gun[1]-20)+'px;animation-delay:'+(k*.07)+'s">🍅</div>';
-    if(!Q.anim&&cn.st===0&&!cn.res&&!Q.pick){ var m=cn.c[0]>=10?0:cn.c[1]>=10?1:-1; if(m>=0) Q.act={t:"tap",sel:'#scene [data-mt="'+m+'"]',trapGo:1,P:[g.X(m)+g.tw/2,g.ty+g.th/2],T:[g.X(m+1)+g.tw/2,g.ty+g.th/2]}; else Q.act={t:"go"}; }
+    if(!Q.anim&&cn.st===0&&!cn.res&&!Q.pick&&!cn.lid){ var m=cn.c[0]>=10?0:cn.c[1]>=10?1:-1; if(m>=0) Q.act={t:"tap",sel:'#scene [data-mt="'+m+'"]',trapGo:1,P:[g.X(m)+g.tw/2,g.ty+g.th/2],T:[g.X(m+1)+g.tw/2,g.ty+g.th/2]}; else Q.act={t:"go"}; }
     return h; }
-  function cnMerge(k){ var cn=Q.cn; if(busyQ()||cn.st||cn.res) return;
+  function cnMerge(k){ var cn=Q.cn; if(busyQ()||cn.st||cn.res||cn.lid) return;
     if(k>=2){ K.tone([300],.06); return tell(["A giant is already the biggest meatball there is!","巨无霸已经是最大的肉丸啦！"]); }
     if(cn.c[k]<10){ K.tone([300],.06); return tell(["Only "+cn.c[k]+" here: you need 10 to merge.","这里只有 "+cn.c[k]+" 颗，要 10 颗才能合体。"]); }
     cn.c[k]-=10; cn.c[k+1]++; cn.merged++; K.tone(k?[200,120,400]:[700,1000],.08,k?"sawtooth":undefined); if(k){ var st=$("stage"); st.classList.remove("quake"); void st.offsetWidth; st.classList.add("quake"); }
@@ -414,23 +428,30 @@
     if(cn.c[0]>=10||cn.c[1]>=10){ var k=cn.c[0]>=10?0:1; cn.res="jam"; K.tone([200,150,90],.12,"sawtooth"); draw();
       fail(["JAM! "+cn.c[k]+" "+(k?"medium":"small")+" balls are stuck in the barrel, and sauce sprays all over your chef! 10 "+(k?"medium balls make 1 giant":"small balls make 1 medium")+": merge first.","堵住啦！"+cn.c[k]+" 颗"+(k?"中丸":"小丸")+"卡在炮管里，番茄酱喷了小厨师一脸！10 颗"+(k?"中丸合成 1 颗巨无霸":"小丸合成 1 颗中丸")+"，要先合体。"]);
       if(!Q.over){ Q.anim=true; K.later(function(){ if(Q.over) return; cn.res=""; Q.anim=false; draw(); },1700); } return; }
-    cn.res="fire"; K.tone([90,60,900],.1,"sawtooth"); draw();
+    cn.res="fire"; cn.st=1; K.tone([90,60,900],.1,"sawtooth"); draw();
     var why=[a+" + "+b+" = "+s+": "+cn.c[2]+" giant, "+cn.c[1]+" medium and "+cn.c[0]+" small.",a+" + "+b+" = "+s+"："+cn.c[2]+" 颗巨无霸、"+cn.c[1]+" 颗中丸、"+cn.c[0]+" 颗小丸。"];
-    var askIt=function(){ cn.st=1; Q.anim=false; draw(); task(["🍡 KA-BOOM! The meatballs fly into "+cn.mon[1]+"'s mouth. So "+a+" + "+b+" = ?","🍡 轰！肉丸全飞进了"+cn.mon[2]+"嘴里。所以 "+a+" + "+b+" = ？"]);
-      ask(three(s,[s-10,s+10,s-100,s+100]),null,function(){ K.tone([523,659,784,1047],.07); burst(); step(cnNext,["😋 “Mmm, "+s+"!” "+why[0],"😋 “嗯——"+s+" 颗！”"+why[1]],2400); },function(){ fail(["Count again: "+why[0],"再数数："+why[1]]); }); };
-    if(cn.merged) step(askIt,["💥 Perfect shot, no jam!","💥 发射成功，一点没堵！"],1500); else { Q.anim=true; K.later(function(){ if(!Q.over) askIt(); },1100); } }
+    var msg=["💥 KA-BOOM! The meatballs fly into "+cn.mon[1]+"'s mouth. “Mmm, "+s+"!” "+why[0],"💥 轰！肉丸全飞进了"+cn.mon[2]+"嘴里。“嗯——"+s+" 颗！”"+why[1]];
+    if(cn.miss){ Q.anim=true; Q.sp=null; K.hideAll(); tell([msg[0]+" Now try another one like it!",msg[1]+"再来一道同类的！"]); return K.later(function(){ if(Q.over) return; Q.anim=false; cnNext(); },2600); }
+    burst(); step(cnNext,msg,2400); }
 
   // ---------- 2. hammer: subtract; smash 1 bigger ball into 10 smaller ones (regroup) ----------
   function newHammer(){ Q.need=4; Q.hr={}; Q.scene=hrScene; hrNext(); }
-  function hrNext(){ var hr=Q.hr, L=lv(), N, M, t=0, ok;
+  function hrNext(){ var hr=Q.hr, L=lv(), N, M, t=0, ok, first=!hr.cnt; hr.cnt=(hr.cnt||0)+1;
     do{ if(L<=1){ N=rint(35,98); M=rint(11,N-12); } else if(L===2){ N=rint(41,98); M=rint(12,N-8); } else if(L===3){ N=rint(215,689); M=rint(105,N-60); } else if(L===4){ N=rint(312,945); M=rint(118,N-40); } else { N=pick([300,400,500,600,700,800])+pick([0,0,3,5,7]); M=rint(118,N-60); }
       var dn=digs(N), dm=digs(M), bo=dn[0]<dm[0], bt=dn[1]-(bo?1:0)<dm[1];
-      ok=L<=1?(!bo&&!bt):L===2?(bo&&!bt):L===3?((bo||bt)&&!(bo&&bt)):(bo&&bt);
+      ok=L<=1?(first?(!bo&&!bt):(bo&&!bt)):L===2?(bo&&!bt):L===3?((bo||bt)&&!(bo&&bt)):(bo&&bt);
     } while((!ok||M<11||!fresh("hr"+N+"-"+M))&&t++<300);
-    hr.N=N; hr.M=M; hr.c=digs(N); hr.g=[0,0,0]; hr.res=""; hr.st=0; Q.anim=false; K.hideAll();
-    task(["🔨 The greedy pig wants "+M+" of your "+N+" meatballs! Tap a pile to give it 1 ball. Not enough small ones? Smash a bigger ball with the 🔨 into 10 smaller ones. Then press Give!","🔨 偷吃猪要从你的 "+N+" 颗肉丸里拿走 "+M+" 颗！点一堆肉丸，就给它 1 颗。小的不够？用 🔨 把一颗大的砸成 10 颗小一号的。然后按“给猪！”"]);
+    hr.N=N; hr.M=M; hr.c=digs(N); hr.g=[0,0,0]; hr.res=""; hr.st=0; hr.q=1; hr.miss=0; Q.anim=false; Q.sp=null; K.hideAll(); hrAsk(); }
+  // after the answer: give the pig M balls to see it (smash when a pile runs short)
+  function hrPlay(right){ var hr=Q.hr, N=hr.N, M=hr.M, R=N-M, dn=digs(N), dm=digs(M), ex;
+    Q.pick=null; K.hideAll(); hr.q=0; hr.miss=right?0:1;
+    if(dn[0]<dm[0]) ex=["Ones: only "+dn[0]+", but the pig wants "+dm[0]+". Smash 1 medium into 10 small first!","个位：只有 "+dn[0]+" 颗，猪要 "+dm[0]+" 颗。先把 1 颗中丸砸成 10 颗小丸！"];
+    else if(dn[1]<dm[1]) ex=["Tens: only "+dn[1]+" medium, but the pig wants "+dm[1]+". Smash 1 giant into 10 medium first!","十位：只有 "+dn[1]+" 颗中丸，猪要 "+dm[1]+" 颗。先把 1 颗巨无霸砸成 10 颗中丸！"];
+    else ex=["Every pile has enough here, no smashing needed.","这次每一堆都够，不用砸。"];
+    if(right) task(["✅ Yes, "+R+"! Now give the pig "+M+" to check. "+ex[0]+" Then press Give!","✅ 对，"+R+"！现在给猪 "+M+" 颗来验证。"+ex[1]+"然后按“给猪！”"]);
+    else { fail(["Oops, that's not it. Let's give the pig its "+M+" and see. "+ex[0],"不对哦，我们真的给猪 "+M+" 颗看看。"+ex[1]]); if(Q.over) return; task(["👀 Give the pig "+M+". "+ex[0]+" Then press Give!","👀 给猪 "+M+" 颗。"+ex[1]+"然后按“给猪！”"]); }
     K.btns('<button type="button" class="bb go" data-s="go">🐷 '+T("Give!","给猪！")+'</button>',1);
-    Q.sp=function(){ if(busyQ()||hr.st||hr.res) return; hrGo(); }; draw(); }
+    Q.sp=function(){ if(busyQ()||hr.st||hr.res||hr.q) return; hrGo(); }; draw(); }
   function hrGeo(){ var bx=area(), wide=bx.w>560, side=bx.w>760, tw=Math.min(wide?180:116,(side?bx.w-260:bx.w-24)/3-6), th=Math.min(wide?170:128,bx.h*.34), ty=bx.y+(wide?54:50), tx0=side?bx.x+8:bx.x+bx.w/2-1.5*tw-8;
     var pg=side?[bx.x+bx.w-120,ty+th*.45]:[bx.x+bx.w*.28,ty+th+(bx.h-th-36)/2+10];
     return {wide:wide,bx:bx,tw:tw,th:th,ty:ty,X:function(k){ return tx0+(2-k)*(tw+8); },pig:pg,bowl:side?[pg[0],pg[1]+100]:[bx.x+bx.w*.66,pg[1]]}; }
@@ -441,27 +462,28 @@
     var gv=''; for(k=2;k>=0;k--) if(hr.g[k]) gv+='<span data-gv="'+k+'">'+balls(k,1)+'<b>×'+hr.g[k]+'</b></span>';
     h+='<div class="bowl" style="left:'+f1(g.bowl[0])+'px;top:'+f1(g.bowl[1])+'px">'+(gv||'<em>🥣</em>')+'</div>';
     if(hr.res==="burp") h+='<div class="lamp2" style="left:'+f1(g.pig[0])+'px;top:'+f1(g.bx.y+6)+'px">💡</div>';
-    if(!Q.anim&&hr.st===0&&!hr.res&&!Q.pick){ var m=digs(hr.M), c=hr.c, gg=hr.g, sel=null;
+    if(!Q.anim&&hr.st===0&&!hr.res&&!Q.pick&&!hr.q){ var m=digs(hr.M), c=hr.c, gg=hr.g, sel=null;
       if(gg[0]<m[0]) sel=c[0]>0?'[data-mt="0"]':c[1]>0?'[data-sm="1"]':'[data-sm="2"]';
       else if(gg[1]<m[1]) sel=c[1]>0?'[data-mt="1"]':'[data-sm="2"]';
       else if(gg[2]<m[2]) sel='[data-mt="2"]';
       Q.act=sel?{t:"tap",sel:'#scene '+sel,trapGo:val(gg)>0?1:0}:{t:"go"}; }
     return h; }
-  function hrGive(k){ var hr=Q.hr; if(busyQ()||hr.st||hr.res) return; if(!hr.c[k]){ K.tone([300],.06); return tell(["No "+MBN[k][0]+" balls left there. Smash a bigger one!","这里没有"+MBN[k][1]+"了。砸一颗大的！"]); }
+  function hrGive(k){ var hr=Q.hr; if(busyQ()||hr.st||hr.res||hr.q) return; if(!hr.c[k]){ K.tone([300],.06); return tell(["No "+MBN[k][0]+" balls left there. Smash a bigger one!","这里没有"+MBN[k][1]+"了。砸一颗大的！"]); }
     hr.c[k]--; hr.g[k]++; K.tone([600+k*120],.05); draw(); }
-  function hrBack(k){ var hr=Q.hr; if(busyQ()||hr.st||hr.res||!hr.g[k]) return; hr.g[k]--; hr.c[k]++; K.tone([400],.05); draw(); }
-  function hrSmash(k){ var hr=Q.hr; if(busyQ()||hr.st||hr.res) return; if(!hr.c[k]){ K.tone([300],.06); return tell(["Nothing to smash there!","那里没有可以砸的！"]); }
+  function hrBack(k){ var hr=Q.hr; if(busyQ()||hr.st||hr.res||hr.q||!hr.g[k]) return; hr.g[k]--; hr.c[k]++; K.tone([400],.05); draw(); }
+  function hrSmash(k){ var hr=Q.hr; if(busyQ()||hr.st||hr.res||hr.q) return; if(!hr.c[k]){ K.tone([300],.06); return tell(["Nothing to smash there!","那里没有可以砸的！"]); }
     hr.c[k]--; hr.c[k-1]+=10; K.tone([150,90],.1,"square"); var st=$("stage"); st.classList.remove("quake"); void st.offsetWidth; st.classList.add("quake"); var g=hrGeo(); fx(g.X(k-1)+g.tw/2,g.ty+20,T("CRASH!","哐！")); draw(); }
   function hrGo(){ var hr=Q.hr, G=val(hr.g), M=hr.M, N=hr.N, R=N-M;
     if(G===M){ hr.res="eat"; K.tone([300,500,700],.08); draw();
-      return step(hrAsk,["🐷 “Nom nom! Exactly "+M+"!” The pig waddles off, licking its lips.","🐷 “吧唧吧唧！正好 "+M+" 颗！”偷吃猪舔着嘴走开了。"],1800); }
+      hr.st=1; var msg=["🐷 “Nom nom! Exactly "+M+"!” The pig waddles off. Your plate keeps "+N+" − "+M+" = "+(N-M)+".","🐷 “吧唧吧唧！正好 "+M+" 颗！”偷吃猪舔着嘴走开了。盘子里还剩 "+N+" − "+M+" = "+(N-M)+" 颗。"];
+      if(hr.miss){ Q.anim=true; Q.sp=null; K.hideAll(); tell([msg[0]+" Now try another one like it!",msg[1]+"再来一道同类的！"]); return K.later(function(){ if(Q.over) return; Q.anim=false; hrNext(); },2600); }
+      burst(); return step(hrNext,msg,2200); }
     hr.res=G<M?"mad":"burp"; K.tone(G<M?[200,150]:[90,70,60],.14,"sawtooth"); draw();
     fail(G<M?["Only "+G+"? The pig is so cross it takes a bite out of the table! It wants "+M+": "+M+" − "+G+" = "+(M-G)+" more.","才 "+G+" 颗？偷吃猪气得把桌子啃掉了一角！它要 "+M+" 颗：还差 "+M+" − "+G+" = "+(M-G)+" 颗。"]:["You gave "+G+": "+(G-M)+" too many! The pig gulps them all and lets out a burp so huge the lamp swings. It only wanted "+M+".","你给了 "+G+" 颗，多了 "+(G-M)+" 颗！偷吃猪全吞下去，打了一个超大的嗝，吊灯都晃了。它只要 "+M+" 颗。"]);
     if(!Q.over){ Q.anim=true; K.later(function(){ if(Q.over) return; hr.res=""; Q.anim=false; draw(); },1600); } }
   function hrAsk(){ var hr=Q.hr, N=hr.N, M=hr.M, R=N-M, dn=digs(N), dm=digs(M), sfl=Math.abs(dn[0]-dm[0])+10*Math.abs(dn[1]-dm[1])+100*Math.abs(dn[2]-dm[2]);
-    hr.st=1; hr.res=""; Q.anim=false; draw(); task(["🔨 How many meatballs are left on your plate? "+N+" − "+M+" = ?","🔨 你的盘子里还剩多少颗肉丸？"+N+" − "+M+" = ？"]);
-    var why=[N+" − "+M+" = "+R+".",N+" − "+M+" = "+R+"。"];
-    ask(three(R,[sfl,R+10,R-10,R+100]),null,function(){ burst(); step(hrNext,["🍽️ "+why[0]+" Still plenty for the monsters!","🍽️ "+why[1]+"还够怪兽们吃！"],2200); },function(){ fail(["Count the plate: "+why[0],"数一数盘子："+why[1]]); }); }
+    draw(); task(["🔨 The greedy pig wants "+M+" of your "+N+" meatballs! How many will you have left? "+N+" − "+M+" = ?","🔨 偷吃猪要从你的 "+N+" 颗肉丸里拿走 "+M+" 颗！你还剩多少颗？"+N+" − "+M+" = ？"]);
+    ask(three(R,[sfl,R+10,R-10,R+100]),null,function(){ K.tone([523,659,784],.07); hrPlay(1); },function(){ hrPlay(0); }); }
 
   // ---------- 3. number bowling: rounding; place the ball on the lane, then which pin does it knock down ----------
   function newBowl(){ Q.need=4; Q.bw={}; Q.scene=bwScene; bwNext(); }
@@ -663,8 +685,8 @@
     if(t.hasAttribute("data-t")&&Q.st&&Q.act&&Q.act.t==="slide") return setv(Q.st,+t.getAttribute("data-t")); });
   $("scene").addEventListener("pointerdown",function(e){ moved=false; if(!Q||busyQ()||!e.target.closest||Q.su||Q.cl) return; var el;
     if((el=e.target.closest(".ball.hd"))&&Q.sl&&Q.st&&Q.act&&Q.act.t==="slide") drg={t:"hd",el:el,v:Q.st.cur};
-    else if(Q.k==="cannon"&&(el=e.target.closest(".mtray"))&&!Q.cn.st&&+el.getAttribute("data-mt")<2) drg={t:"ghost",p0:scP(e),txt:'<i class="mb '+"sml".charAt(+el.getAttribute("data-mt"))+'"></i>×10',k:+el.getAttribute("data-mt")};
-    else if(Q.k==="hammer"&&(el=e.target.closest(".mtray"))&&!Q.hr.st) drg={t:"ghost",p0:scP(e),txt:'<i class="mb '+"sml".charAt(+el.getAttribute("data-mt"))+'"></i>',k:+el.getAttribute("data-mt")};
+    else if(Q.k==="cannon"&&(el=e.target.closest(".mtray"))&&!Q.cn.st&&!Q.cn.lid&&+el.getAttribute("data-mt")<2) drg={t:"ghost",p0:scP(e),txt:'<i class="mb '+"sml".charAt(+el.getAttribute("data-mt"))+'"></i>×10',k:+el.getAttribute("data-mt")};
+    else if(Q.k==="hammer"&&(el=e.target.closest(".mtray"))&&!Q.hr.st&&!Q.hr.q) drg={t:"ghost",p0:scP(e),txt:'<i class="mb '+"sml".charAt(+el.getAttribute("data-mt"))+'"></i>',k:+el.getAttribute("data-mt")};
     if(drg){ drg.moved=false; try{ (drg.el||el).setPointerCapture(e.pointerId); }catch(er){} e.preventDefault(); } });
   $("scene").addEventListener("pointermove",function(e){ if(!drg) return; var p=scP(e);
     if(!drg.moved){ if(drg.p0&&Math.abs(p[0]-drg.p0[0])+Math.abs(p[1]-drg.p0[1])<6) return; drg.moved=true; moved=true; if(drg.el) drg.el.classList.add("drag"); }
@@ -685,7 +707,7 @@
     if(Q.su) return;
     if(!Q.cl&&Q.k==="boss"&&Q.bs&&Q.bs.st===0&&/^[1-4]$/.test(e.key)) return bsTap(+e.key-1);
     if(!Q.cl&&Q.k==="bowl"&&Q.bw&&Q.bw.st===1&&!Q.bw.res&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){ e.preventDefault(); return bwPin(e.key==="ArrowLeft"?0:1); }
-    if(!Q.cl&&Q.k==="cannon"&&Q.cn&&Q.cn.st===0&&/^[1-3]$/.test(e.key)) return cnMerge(3-(+e.key));
+    if(!Q.cl&&Q.k==="cannon"&&Q.cn&&Q.cn.st===0&&!Q.cn.lid&&/^[1-3]$/.test(e.key)) return cnMerge(3-(+e.key));
     if(!Q.sp) return;
     if(!Q.cl&&Q.k==="lift"&&Q.lf&&Q.lf.st===0){ var lk={ArrowUp:"+1",ArrowDown:"-1",PageUp:"+10",PageDown:"-10"}[e.key]; if(lk){ e.preventDefault(); return Q.sp(lk); } }
     if(!Q.cl&&Q.act&&Q.act.t==="slide"){ var s={ArrowUp:1,ArrowRight:1,"+":1,ArrowDown:-1,ArrowLeft:-1,"-":-1,Enter:"go"}[e.key]; if(s!=null){ e.preventDefault(); Q.sp(String(s)); } return; }
