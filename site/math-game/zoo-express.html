@@ -780,6 +780,9 @@
     var w=el.getAttribute("data-hd"); if(w==="a"&&Q.tk){ var g=tkGeo(), pp=scP(e), dx=pp[0]-g.cx, dy=pp[1]-g.cy, an=Math.atan2(dx,-dy), m=((Q.tk.cur%60)+60)%60, hh=((Q.tk.cur%720)+720)%720/60;
       var df=function(b){ var x=Math.abs(an-b)%(2*Math.PI); return x>Math.PI?2*Math.PI-x:x; }, am=df(m*Math.PI/30), ah=df(hh*Math.PI/6);
       w=(Math.abs(am-ah)<.35?Math.sqrt(dx*dx+dy*dy)<.55*g.R:ah<am)?"h":"m"; }
+    else { // the two round handles can overlap (9:50: both hands point near 10): take the one whose centre is nearer the finger
+      var nd=function(s){ var x=$("scene").querySelector('[data-hd="'+s+'"]'); if(!x) return 1e9; var r=x.getBoundingClientRect(), ex=r.left+r.width/2-e.clientX, ey=r.top+r.height/2-e.clientY; return ex*ex+ey*ey; };
+      w=nd("h")<nd("m")?"h":"m"; }
     hdg={w:w}; try{ $("scene").setPointerCapture(e.pointerId); }catch(er){} e.preventDefault(); });
   $("scene").addEventListener("pointermove",function(e){ if(!hdg||!Q||!Q.hdMove||busyQ()) return; Q.hdMove(scP(e),hdg.w); });
   function hdEnd(){ if(!hdg) return; hdg=null; if(Q) draw(); }
