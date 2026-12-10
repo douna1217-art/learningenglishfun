@@ -171,11 +171,12 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
   var TU=60, TP=34;
   function drawTray(){
     var vw=TP*2+Q.c*TU, vh=TP*2+Q.r*TU, h='<rect x="'+(TP-8)+'" y="'+(TP-8)+'" width="'+(Q.c*TU+16)+'" height="'+(Q.r*TU+16)+'" rx="10" fill="#b0b8c4"/><rect x="'+TP+'" y="'+TP+'" width="'+(Q.c*TU)+'" height="'+(Q.r*TU)+'" fill="#7a4a2a"/>';
-    for(var i=0;i<Q.c*Q.r;i++){ var x=TP+(i%Q.c)*TU, y=TP+Math.floor(i/Q.c)*TU; h+='<circle cx="'+(x+18+(i*7)%24)+'" cy="'+(y+16+(i*11)%28)+'" r="3" fill="#5a3418"/>'; }
-    for(var c=1;c<Q.c;c++){ var x2=TP+c*TU, on=Q.cuts["c"+c]; if(on) h+='<line x1="'+x2+'" y1="'+TP+'" x2="'+x2+'" y2="'+(TP+Q.r*TU)+'" stroke="#fff3e3" stroke-width="5"/>';
-      h+='<path class="tick" d="M'+(x2-9)+' 6L'+(x2+9)+' 6L'+x2+' 24Z" fill="'+(on?"#e0457b":"#2b2a3f")+'"/><rect class="hit" data-cut="c'+c+'" x="'+(x2-20)+'" y="0" width="40" height="34"/>'; }
-    for(var r=1;r<Q.r;r++){ var y2=TP+r*TU, on2=Q.cuts["r"+r]; if(on2) h+='<line x1="'+TP+'" y1="'+y2+'" x2="'+(TP+Q.c*TU)+'" y2="'+y2+'" stroke="#fff3e3" stroke-width="5"/>';
-      h+='<path class="tick" d="M6 '+(y2-9)+'L6 '+(y2+9)+'L24 '+y2+'Z" fill="'+(on2?"#e0457b":"#2b2a3f")+'"/><rect class="hit" data-cut="r'+r+'" x="0" y="'+(y2-20)+'" width="34" height="40"/>'; }
+    var nd=Math.round(Q.c*Q.r*1.6); for(var i=0;i<nd;i++){ h+='<circle cx="'+(TP+10+((.3+i*.7548777)%1)*(Q.c*TU-20)).toFixed(1)+'" cy="'+(TP+10+((.6+i*.5698403)%1)*(Q.r*TU-20)).toFixed(1)+'" r="3" fill="#5a3418"/>'; }
+    var dc=TU/Q.sc, dr=TU/Q.sr;
+    for(var c=1;c<Q.c*Q.sc;c++){ var x2=TP+c*dc, on=Q.cuts["c"+c]; if(on) h+='<line x1="'+x2+'" y1="'+TP+'" x2="'+x2+'" y2="'+(TP+Q.r*TU)+'" stroke="#fff3e3" stroke-width="5"/>';
+      h+='<path class="tick" d="M'+(x2-8)+' 6L'+(x2+8)+' 6L'+x2+' 24Z" fill="'+(on?"#e0457b":"#2b2a3f")+'"/><rect class="hit" data-cut="c'+c+'" x="'+(x2-dc/2)+'" y="0" width="'+dc+'" height="34"/>'; }
+    for(var r=1;r<Q.r*Q.sr;r++){ var y2=TP+r*dr, on2=Q.cuts["r"+r]; if(on2) h+='<line x1="'+TP+'" y1="'+y2+'" x2="'+(TP+Q.c*TU)+'" y2="'+y2+'" stroke="#fff3e3" stroke-width="5"/>';
+      h+='<path class="tick" d="M6 '+(y2-8)+'L6 '+(y2+8)+'L24 '+y2+'Z" fill="'+(on2?"#e0457b":"#2b2a3f")+'"/><rect class="hit" data-cut="r'+r+'" x="0" y="'+(y2-dr/2)+'" width="34" height="'+dr+'"/>'; }
     $("work").innerHTML=h; sizeWork(vw,vh);
   }
   // ---------- level 4: pizza and cake ----------
@@ -224,7 +225,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     if(t==="board"){ q.n=easy?3+rnd(2):hard?5+rnd(2):3+rnd(4); q.path=[]; q.closed=false; q.example=EXAMPLES[q.n]; q.named=L>=5&&!easy&&Math.random()<.5; }
     else if(t==="count"||t==="name"){ var sh=SHAPES.filter(function(s){ return easy?s[0]<=4:true; }); var p=sh[rnd(sh.length)]; q.n=p[0]; q.shape=p[1]; q.what=t==="name"?"name":Math.random()<.5?"sides":"angles"; }
     else if(t==="cube"){ q.what="faces"; q.n=6; }
-    else if(t==="tray"){ q.r=2+rnd(easy?2:3); q.c=2+rnd(easy?2:hard?4:3); q.cuts={}; q.stage="cut"; }
+    else if(t==="tray"){ q.r=2+rnd(easy?2:3); q.c=2+rnd(easy?2:hard?4:3); q.cuts={}; q.stage="cut"; q.sc=q.c<=3&&rnd(2)?3:2; q.sr=q.r<=3&&rnd(2)?3:2; }
     else if(t==="share"||t==="equal"){ q.food=Math.random()<.5?"pizza":"cake"; q.parts=easy?2+rnd(2):2+rnd(3); q.cuts={}; q.stage="cut"; }
     if(!S.tut&&L===1&&D.first) q={t:"board",n:3,path:[],closed:false,example:EXAMPLES[3],tries:0,tut:true};
     return q;
@@ -304,11 +305,18 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     if(Q.tries>=2){ busy=true; say(Lg("It's a "+NAMES[Q.n][0]+": "+Q.n+" sides.","是"+NAMES[Q.n][1]+"："+Q.n+" 条边。")); setTimeout(function(){ done(false); },1600); return; }
     say(Lg("Count the sides: 3 triangle, 4 quadrilateral, 5 pentagon, 6 hexagon.","3 三角形，4 四边形，5 五边形，6 六边形。"));
   }
+  // the pieces along one edge: how many, and are they all the same size
+  function trayCut(k,m){ var at=[0]; for(var i=1;i<m;i++) if(Q.cuts[k+i]) at.push(i); at.push(m);
+    var eq=true; for(var j=2;j<at.length;j++) if(at[j]-at[j-1]!==at[1]-at[0]) eq=false; return {n:at.length-1,eq:eq}; }
   function checkTray(){
     if(busy) return;
-    var all=true; for(var c=1;c<Q.c;c++) if(!Q.cuts["c"+c]) all=false; for(var r=1;r<Q.r;r++) if(!Q.cuts["r"+r]) all=false;
-    if(!all){ Q.tries++; tone([200,150],.12,"sawtooth"); say(Lg("Some pieces are too big! Cut at every mark to make same-size squares.","有的块太大，每个记号都要切！"));
-      if(Q.tries>=2){ busy=true; for(var c2=1;c2<Q.c;c2++) Q.cuts["c"+c2]=1; for(var r2=1;r2<Q.r;r2++) Q.cuts["r"+r2]=1; drawTray(); Q.fixed=true; setTimeout(askCount,1300); } return; }
+    var cs=trayCut("c",Q.c*Q.sc), rs=trayCut("r",Q.r*Q.sr), all=cs.n===Q.c&&cs.eq&&rs.n===Q.r&&rs.eq;
+    if(!all){ Q.tries++; tone([200,150],.12,"sawtooth");
+      var why=rs.n!==Q.r?Lg("That's "+rs.n+" row"+(rs.n===1?"":"s")+". We need "+Q.r+" rows!","现在是 "+rs.n+" 行，要 "+Q.r+" 行！")
+        :cs.n!==Q.c?Lg("That's "+cs.n+" column"+(cs.n===1?"":"s")+". We need "+Q.c+" columns!","现在是 "+cs.n+" 列，要 "+Q.c+" 列！")
+        :Lg("Some pieces are bigger than others! Same-size squares only.","有的块大，有的块小！要切成一样大的方块。");
+      say(why);
+      if(Q.tries>=2){ busy=true; Q.cuts={}; for(var c2=1;c2<Q.c;c2++) Q.cuts["c"+c2*Q.sc]=1; for(var r2=1;r2<Q.r;r2++) Q.cuts["r"+r2*Q.sr]=1; drawTray(); Q.fixed=true; setTimeout(askCount,1300); } return; }
     tone([660,880],.08); say(Lg(Q.r+" rows of "+Q.c+"! Now: how many brownies?",Q.r+" 行，每行 "+Q.c+" 块！一共几块？")); askCount();
   }
   function askCount(){ busy=false; Q.tries=Q.fixed?1:0; btns(""); $("ans").style.display="grid"; setVal(""); $("task").innerHTML=Lg('How many brownies in all?','一共有几块布朗尼？'); }
