@@ -20,7 +20,7 @@
 .rail{position:absolute;z-index:2;height:6px;margin-top:-3px;border-radius:3px;background:#6b4a2b;box-shadow:0 5px 0 #b08a5c}
 .stop{position:absolute;z-index:3;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #3a6fd6;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1}
 .stop.done{background:#ffe680;box-shadow:0 0 0 3px #e0a800}.stop.now{box-shadow:0 0 0 4px #e8504a;animation:snow 1.2s infinite alternate}@keyframes snow{to{box-shadow:0 0 0 7px rgba(232,80,74,.5)}}
-.train{position:absolute;z-index:4;transform:translate(-50%,-100%) scaleX(-1);font-size:34px;line-height:1;transition:left .9s ease-in-out}
+.train{position:absolute;z-index:4;transform:translate(-50%,-100%) scaleX(-1);font-size:34px;line-height:1;transition:left 1.6s cubic-bezier(.45,0,.4,1)}.train.rxgo{animation:trbob .2s ease-in-out infinite alternate}.train.rxgo:after{content:"💨";position:absolute;left:100%;top:-6px;font-size:.6em;animation:trpuff .5s linear infinite}@keyframes trbob{to{margin-top:-3px}}@keyframes trpuff{from{transform:translate(0,0) scale(.6)}to{transform:translate(14px,-12px) scale(1.2)}}
 .unitlab{position:absolute;z-index:4;transform:translateX(-50%);font:700 .95rem Fredoka,sans-serif;color:#24407a;background:rgba(255,255,255,.9);border-radius:10px;padding:1px 10px;white-space:nowrap}
 .vis{position:absolute;z-index:3;display:flex;align-items:center;justify-content:center}
 .vis svg{max-width:100%;max-height:100%;overflow:visible}
@@ -71,6 +71,8 @@
   function bad(){ K.tone([200,150],.14,"sawtooth"); }
   function yay(){ K.tone([660,880,1100],.07); }
   function toot(){ K.tone([392,330],.12,"square"); }
+  // the train drives to the next stop: chugging wheels, then the whistle when it gets there
+  function ride(){ K.tone([110,82,110,82,110,82,110,82,110,82,110,82,110,82],.16,"sawtooth"); setTimeout(function(){ K.tone([587,698,587,698],.22,"sine"); },1450); }
   var AV='<span class="av" id="av"></span>';
   var UNITS={1:["📊","Graphs","图表"],2:["🚀","Adding to 100","百以内加减"],3:["📏","Measuring","量长度"],4:["🐸","Number lines","数轴"],5:["🧱","Place value","百位数"],6:["🪙","Money and time","钱和时间"],7:["➕","Big numbers","千以内加减"],8:["🥕","Equal groups","相等的组"]};
 
@@ -90,7 +92,7 @@
   function nextUnit(){ var only=window.__expressOnly; if(only) return +only; var bag=[];
     pool(Q.L).forEach(function(u){ if(u===lastU) return; var w=1+Math.min(3,S.weak["u"+u]||0); for(var i=0;i<w;i++) bag.push(u); }); return pick(bag); }
   function round(){
-    var L=K.L; curL=L; Q={k:window.__expressOnly?String(window.__expressOnly):"trip",tries:0,wrong:0,gold:K.D.n===4,L:L,done:0};
+    var L=K.L; curL=L; G.tx=null; Q={k:window.__expressOnly?String(window.__expressOnly):"trip",tries:0,wrong:0,gold:K.D.n===4,L:L,done:0};
     Q.n=Q.gold?5:4; Q.stops=[]; drawBadge(false); toot(); stop();
   }
   function stop(){ var u=nextUnit(); lastU=u; Q.u=u; Q.stops[Q.done]=u; var q=GEN[u](Q.L); q.u=u; ask(q);
@@ -101,10 +103,12 @@
     var x0=Math.max(40,W*.08), x1=W-Math.max(40,W*.08), gap=(x1-x0)/Math.max(1,Q.n-1), y=G.ty+14, at=Math.min(Q.done,Q.n-1);
     h+='<div class="rail" style="left:'+(x0-20)+'px;width:'+(x1-x0+40)+'px;top:'+y+'px"></div>';
     for(var i=0;i<Q.n;i++){ var u=Q.stops[i]; h+='<div class="stop'+(i<Q.done?" done":i===Q.done?" now":"")+'" style="left:'+(x0+i*gap)+'px;top:'+y+'px">'+(u&&i<=Q.done?UNITS[u][0]:"")+'</div>'; }
-    h+='<div class="train" style="left:'+(x0+at*gap)+'px;top:'+(y-20)+'px">🚂</div>';
+    var tx=x0+at*gap, from=G.tx!=null&&G.tw===W&&G.tx!==tx?G.tx:tx; G.tx=tx; G.tw=W;
+    h+='<div class="train'+(from!==tx?" rxgo":"")+'" id="rxtrain" style="left:'+from+'px;top:'+(y-20)+'px">🚂</div>';
     if(Q.q){ h+='<div class="unitlab" style="left:'+(W/2)+'px;top:'+(y+28)+'px">'+UNITS[Q.u][0]+' '+T(UNITS[Q.u][1],UNITS[Q.u][2])+'</div>';
       var box={x:16,y:y+60,w:W-32,h:H-y-60-30}; h+='<div class="vis" style="left:'+box.x+'px;top:'+box.y+'px;width:'+box.w+'px;height:'+box.h+'px">'+(Q.q.vis?Q.q.vis(box):"")+'</div>'; }
-    $("scene").innerHTML=h; }
+    $("scene").innerHTML=h;
+    if(from!==tx){ var tr=$("rxtrain"); void tr.offsetWidth; tr.style.left=tx+"px"; setTimeout(function(){ if(tr.parentNode) tr.classList.remove("rxgo"); },1600); } }
   function lost(pr,eq){ Q.over=true; K.hideAll(); tell(pr); task(['<span class="eqbig">'+eq+'</span>','<span class="eqbig">'+eq+'</span>']); K.done(false); }
 
   // ---------- asking ----------
@@ -117,7 +121,7 @@
     if(ok){ if(q.type==="pad") padOk(v); yay(); Q.typing=null; Q.choose=null; Q.act=null; Q.eq=q.eq; Q.anim=true;
       if(!Q.missed&&S.weak["u"+q.u]) S.weak["u"+q.u]--; Q.missed=false;
       tell(pick([["Right!","对了！"],["Great!","真棒！"],["Yes!","没错！"]]));
-      return K.later(function(){ Q.done++; if(Q.done>=Q.n){ Q.done=Q.n-1; draw(); Q.anim=false; return good(["Trip complete!","这一趟跑完啦！"]); } toot(); draw(); K.later(function(){ Q.anim=false; stop(); },900); },900); }
+      return K.later(function(){ Q.done++; if(Q.done>=Q.n){ Q.done=Q.n-1; draw(); Q.anim=false; return good(["Trip complete!","这一趟跑完啦！"]); } ride(); draw(); K.later(function(){ Q.anim=false; stop(); },1900); },900); }
     Q.tries++; Q.wrong++; Q.missed=true; S.weak["u"+q.u]=(S.weak["u"+q.u]||0)+1; K.save();
     bad(); if(q.type==="pad") padBad(); else if(btn) K.bad(btn);
     var w=q.why(v); tell(w); if(Q.wrong>=3) return lost(w,q.eq);
