@@ -11,7 +11,7 @@
 .fr b{display:block;border-bottom:.09em solid currentColor;padding:0 .14em;font-weight:inherit}
 .fr i{display:block;font-style:normal;padding:0 .14em}
 .badge{position:absolute;right:6px;top:6px;z-index:7;width:66px;height:91px;background:rgba(255,255,255,.8);border-radius:14px;padding:3px;box-shadow:0 3px 0 rgba(0,0,0,.1);pointer-events:none}
-.badge svg{width:100%;height:calc(100% - 13px);display:block}.badge b{display:block;font:800 9.5px/13px Nunito,sans-serif;color:#2b2a3f;text-align:center;white-space:nowrap;overflow:hidden}
+.badge svg{width:100%;height:calc(100% - var(--bl,13px));display:block}.badge b{display:block;font:800 var(--bf,9.5px)/var(--bl,13px) Nunito,sans-serif;color:#2b2a3f;text-align:center;white-space:nowrap;overflow:hidden}
 .badge.grow{animation:cgrow .7s}@keyframes cgrow{40%{transform:scale(1.25)}}
 .brick{position:absolute;z-index:9;font-size:1.6rem;pointer-events:none;transition:left .8s ease-in,top .8s ease-in,transform .8s ease-in}
 .goldf{z-index:1;border-radius:22px;box-shadow:inset 0 0 0 6px #f5b301,inset 0 0 22px 8px rgba(255,216,74,.7);animation:gpulse 1.6s infinite alternate}
@@ -135,7 +135,7 @@
     return s+'</svg>';
   }
   function progress(){ var L=curL||K.L, o={}; for(var p=1;p<=5;p++) o[p]=p<Math.max(S.day,L)?1:0; if(curL&&curL<=5&&curL>=S.day&&K.D) o[curL]=Math.min(1,K.D.ok/5); return o; }
-  function drawBadge(grow){ var c=$("tower"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="tower"></div>'); c=$("tower"); } c.innerHTML=towerSvg(progress())+'<b>'+T("🗼 My tower","🗼 我的高塔")+'</b>'; if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
+  function drawBadge(grow){ var c=$("tower"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="tower"></div>'); c=$("tower"); } var st0=$("stage"), bz=[0,100,190][st0.clientWidth<450?0:st0.clientWidth/st0.clientHeight>1.15?2:1]||66; c.style.width=bz+"px"; c.style.height=Math.round(bz*1.3788)+"px"; var bf=Math.max(9.5,bz*.075); c.style.setProperty("--bf",bf.toFixed(1)+"px"); c.style.setProperty("--bl",Math.round(bf*1.37)+"px"); c.innerHTML=towerSvg(progress())+'<b>'+T("🗼 My tower","🗼 我的高塔")+'</b>'; if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
 
   function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.wide=W/H>1.15; G.top=Math.max(80,H*.17); }
   var CLOUDS=[[.08,.3,90],[.62,.22,120],[.4,.55,70]];
