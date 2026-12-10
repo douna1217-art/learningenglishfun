@@ -60,6 +60,17 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
 .wrap.fitted .stage{flex:1;height:auto;min-height:330px}
 .wrap.fitted .shop{height:132px}.wrap.fitted .critter{width:70px;margin-left:-35px}.wrap.fitted .pet{width:60px;height:60px}.wrap.fitted .bub{font-size:.9rem}.wrap.fitted .order{font-size:.9rem}.wrap.fitted .decor{font-size:1.9rem}
 @media(min-width:900px){.wrap.fitted .top,.wrap.fitted .hud,.wrap.fitted .bottom{width:100%;max-width:820px;margin-left:auto;margin-right:auto}.wrap.fitted .keys{grid-template-columns:repeat(12,1fr)}}
+/* rows and columns orders */
+.btns.pick5{grid-template-columns:repeat(5,1fr)}.btns button.own{background:#d6f5e6}
+.oven.no{animation:ovn .9s ease-in-out,shake .3s 3}
+#work .pop{animation:gpop2 .35s ease-out backwards;transform-box:fill-box;transform-origin:center}@keyframes gpop2{from{transform:scale(.3)}}
+#work .sad{animation:shake .4s 2}
+#work.dance .dn{animation:dance .5s ease-in-out 3 alternate;transform-box:fill-box;transform-origin:center}@keyframes dance{50%{transform:translateY(-8px) rotate(-12deg)}100%{transform:rotate(12deg)}}
+#work.run .mrun{animation:mrun 1.25s linear forwards}@keyframes mrun{to{transform:translateX(520px)}}
+#work .spin{transition:transform .7s ease-in-out}
+#work .flame{animation:flick .25s infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes flick{to{transform:scale(.85,1.12) rotate(4deg)}}
+#work .smoke{animation:smk 1.2s ease-out forwards}@keyframes smk{to{transform:translateY(-14px);opacity:0}}
+.order.shake{animation:shake .4s 2}
 </style>
 </head><body>
 <script src="lang.js?v=20261203a"></script><script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261221a"></script><script src="critters.js?v=20261130a"></script>
@@ -149,6 +160,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     var t=e.target; if(!Q||busy) return;
     if(t.dataset&&t.dataset.peg!=null) return tapPeg(+t.dataset.peg);
     if(t.dataset&&t.dataset.cut!=null) return tapCut(t.dataset.cut);
+    if(t.dataset&&t.dataset.spot!=null) return tapSpot(t.dataset.spot);
   });
   function bake(){
     if(busy) return;
@@ -216,12 +228,180 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     return {pieces:parts.length,equal:parts.every(function(p){ return p===parts[0]; })};
   }
   var FR={2:["halves","half","二等份","二分之一"],3:["thirds","third","三等份","三分之一"],4:["fourths","fourth","四等份","四分之一"]};
+  // =====================================================================================================
+  // ---------- rows and columns: shelf, candles, peek box, mouse, cookie sheet, and the boss (turn the tray) ----------
+  // =====================================================================================================
+  function askNum(html,cb){ busy=false; Q.onNum=cb; btns(""); $("ans").style.display="grid"; setVal(""); $("task").innerHTML=html; }
+  function numBad(){ Q.tries++; tone([200,150],.12,"sawtooth"); $("show").classList.remove("shake"); void $("show").offsetWidth; $("show").classList.add("shake"); setVal(""); }
+  function rowsOf(r,c){ return Lg(r+" row"+(r===1?"":"s")+" of "+c,r+" 行，每行 "+c+" 个"); }
+  function addUp(r,c){ var a=[]; for(var i=0;i<r;i++) a.push(c); return a.join(" + "); }
+  // the art
+  function cupcake(x,y,s,k){ var cols=["#ff8fb5","#9fd7ff","#c9a2ff","#ffe08a"], f=cols[k%4];
+    return '<g transform="translate('+x+','+y+') scale('+s+')"><path d="M-14 0L14 0L10 18L-10 18Z" fill="#d9954a" stroke="#8a5a2b" stroke-width="2"/><path d="M-6 0v18M0 0v18M6 0v18" stroke="#b5743a" stroke-width="1.5"/>'+
+      '<path d="M-17 1Q-18 -12 -6 -14Q0 -24 6 -14Q18 -12 17 1Z" fill="'+f+'" stroke="#c2306a" stroke-width="1.6"/><circle cx="0" cy="-20" r="4" fill="#e0304b"/></g>'; }
+  function donut(x,y,s,k){ var cols=["#ff8fb5","#7a4a2a","#9fd7ff","#ffe08a"];
+    return '<g transform="translate('+x+','+y+') scale('+s+')"><circle r="17" fill="#e9b26a" stroke="#a8703a" stroke-width="2"/><circle r="13" fill="'+cols[k%4]+'"/><circle r="5" fill="#fff6ec" stroke="#a8703a" stroke-width="2"/>'+
+      '<path d="M-8 -6l3 1M6 -8l1 3M8 5l-3 1M-7 7l2-2" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>'; }
+  function cookie(x,y,s){ return '<g transform="translate('+x+','+y+') scale('+s+')"><circle r="16" fill="#e2a85c" stroke="#a8703a" stroke-width="2"/><circle cx="-6" cy="-4" r="2.6" fill="#5a3418"/><circle cx="5" cy="-6" r="2.2" fill="#5a3418"/><circle cx="2" cy="6" r="2.6" fill="#5a3418"/><circle cx="-5" cy="7" r="1.8" fill="#5a3418"/></g>'; }
+  function dough(x,y,s){ return '<g transform="translate('+x+','+y+') scale('+s+')"><circle r="15" fill="#f6dfb4" stroke="#c9a06a" stroke-width="2"/><circle cx="-5" cy="-3" r="2" fill="#7a4a2a"/><circle cx="4" cy="4" r="2" fill="#7a4a2a"/></g>'; }
+  function candle(x,y,lit,out){ var h='<g transform="translate('+x+','+y+')"><rect x="-4" y="-26" width="8" height="26" rx="2" fill="#7cc7ff" stroke="#2f7fc0" stroke-width="1.5"/><path d="M-4 -20l8 -4M-4 -12l8 -4M-4 -4l8 -4" stroke="#fff" stroke-width="2"/><path d="M0 -26v-5" stroke="#3b2a00" stroke-width="1.6"/>';
+    if(lit) h+='<path class="flame" d="M0 -43Q7 -34 0 -30Q-7 -34 0 -43Z" fill="#ffb21a" stroke="#ff6a00" stroke-width="1.2"/>';
+    if(out) h+='<path class="smoke" d="M0 -32q-5 -6 0 -12q5 -6 0 -12" fill="none" stroke="#b9b9c6" stroke-width="3" stroke-linecap="round"/>';
+    return h+'</g>'; }
+  function mouse(x,y){ return '<g class="mouse" transform="translate('+x+','+y+')"><ellipse cx="0" cy="0" rx="20" ry="13" fill="#b9b9c6" stroke="#6f6a86" stroke-width="2"/><circle cx="16" cy="-10" r="8" fill="#e4e4ee" stroke="#6f6a86" stroke-width="2"/><circle cx="21" cy="-2" r="2.4" fill="#2b2a3f"/><circle cx="28" cy="2" r="3" fill="#ff7a9a"/><path d="M-20 2q-16 4 -22 -8" fill="none" stroke="#6f6a86" stroke-width="2.5" stroke-linecap="round"/><circle cx="6" cy="6" r="5" fill="#e2a85c"/></g>'; }
+
+  // ---------- grid orders: put cupcakes on the shelf, or candles on the cake ----------
+  // the shelf (or cake) has a spot more than needed each way, so the child must choose where the rows and columns go
+  function startGrid(kind){ var easy=D.n<=2||D.bad; Q.r=2+rnd(easy?2:3); Q.c=2+rnd(easy?3:4); Q.R=Q.r+1+rnd(2); Q.C=Q.c+1+rnd(2); if(Q.C>7) Q.C=7; if(Q.R>5) Q.R=5; Q.on={}; Q.kind=kind; Q.lit=false; Q.out=false; Q.draw=drawGrid; drawGrid();
+    $("task").innerHTML=kind==="shelf"?Lg('Put the cupcakes on the shelf: <b>'+Q.r+' rows</b>, <b>'+Q.c+' in each row</b>! Tap the spots.','把纸杯蛋糕摆上货架：<b>'+Q.r+' 排</b>，<b>每排 '+Q.c+' 个</b>！点空位。'):Lg('Put candles on the cake: <b>'+Q.r+' rows</b>, <b>'+Q.c+' in each row</b>! Tap the spots.','在蛋糕上插蜡烛：<b>'+Q.r+' 行</b>，<b>每行 '+Q.c+' 根</b>！点空位。');
+    btns('<button type="button" id="clr">↺ '+Lg('Clear','清空')+'</button><span></span><button type="button" class="main" id="go">✓ '+Lg('Done','好了')+'</button>');
+    $("clr").onclick=function(){ if(busy) return; Q.on={}; drawGrid(); }; $("go").onclick=checkGrid;
+    say(kind==="shelf"?Lg("Line them up neatly!","摆整齐哦！"):Lg("A birthday cake!","生日蛋糕！")); }
+  var SG=64;
+  function drawGrid(){ var vw=Q.C*SG+40, vh=Q.R*(Q.kind==="shelf"?76:SG)+(Q.kind==="shelf"?34:60), h='';
+    if(Q.kind==="shelf"){ h+='<rect x="4" y="4" width="'+(vw-8)+'" height="'+(vh-8)+'" rx="10" fill="#c98a4b" stroke="#8a5a2b" stroke-width="4"/><rect x="14" y="14" width="'+(vw-28)+'" height="'+(vh-28)+'" rx="6" fill="#fff0dc"/>';
+      for(var r=0;r<Q.R;r++){ var py=14+(r+1)*76-6; h+='<rect x="12" y="'+py+'" width="'+(vw-24)+'" height="9" rx="3" fill="#b5743a"/>';
+        for(var c=0;c<Q.C;c++){ var x=20+SG/2+c*SG, on=Q.on[r+"_"+c]; h+=on?cupcake(x,py-20,1.15,r+c):'<ellipse cx="'+x+'" cy="'+(py-3)+'" rx="15" ry="4" fill="#e9cfa8"/>';
+          h+='<rect class="hit" data-spot="'+r+'_'+c+'" x="'+(x-SG/2)+'" y="'+(py-70)+'" width="'+SG+'" height="74"/>'; } } }
+    else { h+='<rect x="8" y="40" width="'+(vw-16)+'" height="'+(vh-46)+'" rx="22" fill="#c2306a"/><rect x="8" y="30" width="'+(vw-16)+'" height="'+(vh-46)+'" rx="22" fill="#ffb3cf" stroke="#c2306a" stroke-width="4"/>';
+      for(var i=0;i<14;i++) h+='<circle cx="'+(20+((i*.618)%1)*(vw-40)).toFixed(1)+'" cy="'+(36+((i*.38+.1)%1)*(vh-60)).toFixed(1)+'" r="3" fill="'+["#fff","#ffe08a","#9fd7ff"][i%3]+'"/>';
+      for(var r2=0;r2<Q.R;r2++) for(var c2=0;c2<Q.C;c2++){ var x2=20+SG/2+c2*SG, y2=30+SG*.62+r2*SG, on2=Q.on[r2+"_"+c2];
+        h+=on2?candle(x2,y2,Q.lit,Q.out):'<circle cx="'+x2+'" cy="'+y2+'" r="6" fill="#fff" stroke="#e98bb0" stroke-width="2"/>';
+        h+='<rect class="hit" data-spot="'+r2+'_'+c2+'" x="'+(x2-SG/2)+'" y="'+(y2-SG*.7)+'" width="'+SG+'" height="'+SG+'"/>'; } }
+    $("work").innerHTML=h; sizeWork(vw,vh); }
+  function tapSpot(k){ if(busy||Q.locked) return; Q.on[k]=!Q.on[k]; if(!Q.on[k]) delete Q.on[k]; tone([Q.on[k]?720:420],.05); drawGrid(); }
+  // are the treats in r rows of c, lined up in columns?
+  function gridCheck(){ var rows={}, k; for(k in Q.on){ var p=k.split("_"); (rows[p[0]]=rows[p[0]]||[]).push(+p[1]); }
+    var keys=Object.keys(rows).sort(function(a,b){ return a-b; }), what=Q.kind==="shelf"?["cupcake","个"]:["candle","根"];
+    if(keys.length!==Q.r) return Lg("We need "+Q.r+" rows. That's "+keys.length+" row"+(keys.length===1?"":"s")+"!","要 "+Q.r+" 排，现在是 "+keys.length+" 排！");
+    for(var i=0;i<keys.length;i++){ var n=rows[keys[i]].length; if(n!==Q.c) return Lg("Row "+(i+1)+" has "+n+". Each row needs "+Q.c+"!","第 "+(i+1)+" 排有 "+n+" "+what[1]+"，每排要 "+Q.c+" "+what[1]+"！"); }
+    var a=rows[keys[0]].sort().join(); for(var j=1;j<keys.length;j++) if(rows[keys[j]].sort().join()!==a) return Lg("Line them up in straight columns!","要上下对齐，排成整齐的列！");
+    return ""; }
+  function checkGrid(){ if(busy) return; var w=gridCheck();
+    if(w){ Q.tries++; tone([200,150],.12,"sawtooth"); say("😟 "+w); frown();
+      if(Q.tries>=2){ busy=true; Q.on={}; var c0=Math.floor((Q.C-Q.c)/2); for(var r=0;r<Q.r;r++) for(var c=0;c<Q.c;c++) Q.on[r+"_"+(c+c0)]=1; Q.fixed=true; setTimeout(function(){ drawGrid(); setTimeout(gridCount,900); },700); } return; }
+    tone([660,880],.08); Q.locked=true;
+    if(Q.kind==="candles"){ Q.lit=true; drawGrid(); say(Lg("They're lit! 🔥","点亮啦！🔥")); }
+    else say(Lg(rowsOf(Q.r,Q.c)+"! Lovely shelf.",rowsOf(Q.r,Q.c)+"！摆得真漂亮。"));
+    gridCount(); }
+  function gridCount(){ Q.locked=true; askNum(Q.kind==="shelf"?Lg('How many cupcakes on the shelf?','货架上一共有几个纸杯蛋糕？'):Lg('How many candles on the cake?','蛋糕上一共有几根蜡烛？'),function(v){
+    var n=Q.r*Q.c; if(v===n){ if(Q.kind!=="candles") return done(!Q.fixed);
+        $("ans").style.display="none"; if(!Q.lit){ Q.lit=true; drawGrid(); }
+        btns('<span></span><button type="button" class="main" id="blow">🌬️ '+Lg('Blow!','吹！')+'</button><span></span>'); $("task").innerHTML=Lg('Make a wish and blow out the candles!','许个愿，吹灭蜡烛！');
+        $("blow").onclick=function(){ if(busy) return; busy=true; Q.lit=false; Q.out=true; drawGrid(); tone([500,300,180],.18,"sine"); say(Lg("Whoosh! Happy birthday! 🎉","呼～生日快乐！🎉")); setTimeout(function(){ done(!Q.fixed); },1200); }; return; }
+      numBad(); if(Q.tries>=3){ busy=true; say(Lg(rowsOf(Q.r,Q.c)+": "+addUp(Q.r,Q.c)+" = "+n+".",rowsOf(Q.r,Q.c)+"："+addUp(Q.r,Q.c)+" = "+n+"。")); return setTimeout(function(){ done(false); },1800); }
+      say(Lg("Count row by row: "+Q.c+" in each row.","一排一排数：每排 "+Q.c+(Q.kind==="shelf"?" 个。":" 根。"))); }); }
+  function frown(){ var o=document.querySelector("#crit .order"); if(o){ o.classList.remove("shake"); void o.offsetWidth; o.classList.add("shake"); } }
+
+  // ---------- peek: the cream covers most of the box; only the top row and the left column show ----------
+  function startPeek(){ var easy=D.n<=2||D.bad; Q.r=2+rnd(easy?2:3); Q.c=3+rnd(easy?2:3); Q.open=false; Q.draw=drawPeek; drawPeek();
+    say(Lg("Oops, cream all over the box!","哎呀，奶油把盒子盖住了！"));
+    askNum(Lg('How many donuts are in the box?','盒子里一共有几个甜甜圈？'),function(v){ var n=Q.r*Q.c;
+      if(v===n){ Q.open=true; busy=true; drawPeek(); var sv=$("work"); sv.classList.remove("dance"); void sv.offsetWidth; sv.classList.add("dance"); tone([523,659,784],.1); say(Lg(rowsOf(Q.r,Q.c)+" = "+n+"! They dance! 💃",rowsOf(Q.r,Q.c)+" = "+n+"！甜甜圈跳起舞来！💃")); return setTimeout(function(){ done(true); },1500); }
+      numBad(); if(Q.tries>=2){ busy=true; Q.open=true; drawPeek(); say(Lg(Q.r+" rows of "+Q.c+": "+addUp(Q.r,Q.c)+" = "+n+".",Q.r+" 行，每行 "+Q.c+" 个："+addUp(Q.r,Q.c)+" = "+n+"。")); return setTimeout(function(){ done(false); },2200); }
+      say(Lg("The top row shows how many in each row. The left side shows how many rows.","最上面一行告诉你每行几个，左边一列告诉你有几行。")); }); }
+  function drawPeek(){ var S2=54, vw=Q.c*S2+30, vh=Q.r*S2+30, h='<rect x="4" y="4" width="'+(vw-8)+'" height="'+(vh-8)+'" rx="10" fill="#ffd6e4" stroke="#c2306a" stroke-width="4"/>';
+    for(var r=0;r<Q.r;r++) for(var c=0;c<Q.c;c++) h+='<g class="dn" style="animation-delay:'+((r+c)*.08)+'s">'+donut(15+S2/2+c*S2,15+S2/2+r*S2,1.35,r*3+c)+'</g>';
+    if(!Q.open){ var x0=15+S2-4, y0=15+S2-4, w=vw-x0-8, hh=vh-y0-8, d='M'+x0+' '+(y0+10)+'Q'+x0+' '+y0+' '+(x0+10)+' '+y0+'H'+(x0+w)+'V'+(y0+hh)+'H'+x0+'Z';
+      h+='<path d="'+d+'" fill="#fff4f8" stroke="#f0a6c4" stroke-width="3"/>';
+      for(var i=0;i<6;i++) h+='<circle cx="'+(x0+12+((i*.618)%1)*(w-24)).toFixed(1)+'" cy="'+(y0+12+((i*.41+.2)%1)*(hh-24)).toFixed(1)+'" r="'+(5+i%3*2)+'" fill="#ffe0ec"/>';
+      h+='<text x="'+(x0+w/2)+'" y="'+(y0+hh/2+10)+'" text-anchor="middle" font-size="30">🍦</text>'; }
+    $("work").innerHTML=h; sizeWork(vw,vh); }
+
+  // ---------- mouse: a full tray, then a mouse runs off with some cookies ----------
+  function startMouse(){ var easy=D.n<=2||D.bad; Q.r=2+rnd(easy?2:3); Q.c=3+rnd(easy?2:3); var n=Q.r*Q.c, k=2+rnd(easy?2:3); Q.k=k; Q.gone={};
+    var all=[]; for(var i=0;i<n;i++) all.push(i); shuffle(all).slice(0,k).forEach(function(i){ Q.gone[i]=1; });
+    Q.stolen=false; Q.draw=drawMouse; drawMouse(); btns(""); busy=true; $("task").innerHTML=Lg('Look at the cookie tray…','看看这盘饼干……');
+    say(Lg("Fresh cookies!","刚出炉的饼干！"));
+    setTimeout(function(){ var sv=$("work"); sv.classList.add("run"); tone([900,1200,900,1200],.06,"square"); setTimeout(function(){ Q.stolen=true; drawMouse(); say(Lg("Hey! A mouse took some cookies! 🐭","嘿！老鼠偷走了几块饼干！🐭"));
+      askNum(Lg('How many cookies were on the tray <b>before</b> the mouse came?','老鼠来<b>之前</b>，盘子里一共有几块饼干？'),mouseQ1); },1300); },1300); }
+  function mouseQ1(v){ var n=Q.r*Q.c;
+    if(v===n){ tone([660,880],.08); say(Lg(rowsOf(Q.r,Q.c)+" = "+n+"!",rowsOf(Q.r,Q.c)+" = "+n+"！")); return askNum(Lg('How many cookies are <b>left</b> now?','现在盘子里<b>还剩</b>几块？'),mouseQ2); }
+    numBad(); if(Q.tries>=3){ busy=true; say(Lg(rowsOf(Q.r,Q.c)+": "+n+".",rowsOf(Q.r,Q.c)+"："+n+"。")); return setTimeout(function(){ done(false); },1800); }
+    say(Lg("Count the spots too: how many rows, how many in each row?","空位也要算：有几行？每行几块？")); }
+  function mouseQ2(v){ var n=Q.r*Q.c, left=n-Q.k;
+    if(v===left){ tone([660,880],.08); say(Lg(n+" − "+Q.k+" = "+left+". Bad mouse! 🐭",n+" − "+Q.k+" = "+left+"。坏老鼠！🐭")); return done(true); }
+    numBad(); if(Q.tries>=3){ busy=true; say(Lg(n+" − "+Q.k+" = "+left+".",n+" − "+Q.k+" = "+left+"。")); return setTimeout(function(){ done(false); },1800); }
+    say(Lg("There were "+n+". How many did the mouse take?","原来有 "+n+" 块，老鼠拿走了几块？")); }
+  function drawMouse(){ var S2=54, vw=Q.c*S2+30, vh=Q.r*S2+30+50, h='<rect x="4" y="4" width="'+(vw-8)+'" height="'+(vh-58)+'" rx="10" fill="#b0b8c4"/><rect x="12" y="12" width="'+(vw-24)+'" height="'+(vh-74)+'" rx="6" fill="#d8dde5"/>';
+    for(var i=0;i<Q.r*Q.c;i++){ var x=15+S2/2+(i%Q.c)*S2, y=15+S2/2+Math.floor(i/Q.c)*S2;
+      if(Q.stolen&&Q.gone[i]) h+='<circle cx="'+x+'" cy="'+y+'" r="14" fill="#c3c9d3"/><circle cx="'+(x-5)+'" cy="'+(y+3)+'" r="2.4" fill="#e2a85c"/><circle cx="'+(x+6)+'" cy="'+(y-4)+'" r="1.8" fill="#e2a85c"/>';
+      else h+=cookie(x,y,1.35); }
+    h+=Q.stolen?mouse(vw-40,vh-22):'<g class="mrun">'+mouse(-60,vh-22)+'</g>';
+    $("work").innerHTML=h; sizeWork(vw,vh); }
+
+  // ---------- sheet: how many ways can the cookies go in equal rows? find 2 ----------
+  var SHEETN=[8,10,12,18,20];
+  function startSheet(){ Q.n=SHEETN[rnd(SHEETN.length)]; Q.found=[]; Q.rows=0; Q.draw=drawSheet; drawSheet(); sheetBtns();
+    say(Lg("Rows must be equal, with none left over!","每行一样多，一个也不能剩！")); }
+  function sheetBtns(){ $("ans").style.display="none"; busy=false;
+    $("task").innerHTML=Lg('Bake <b>'+Q.n+' cookies</b> in equal rows! How many rows? Find <b>2 ways</b>.','把 <b>'+Q.n+' 块饼干</b>排成一样多的几行去烤！排几行？找出 <b>2 种</b>排法。')+(Q.found.length?' ✅ '+Q.found.map(function(r){ return rowsOf(r,Q.n/r); }).join(" · "):"");
+    btns([2,3,4,5,6].map(function(r){ return '<button type="button" data-r="'+r+'"'+(Q.found.indexOf(r)>=0?' class="own" disabled':'')+'>'+Lg(r+" rows",r+" 行")+'</button>'; }).join(""),"pick5");
+    [].forEach.call($("btns").querySelectorAll("button"),function(b){ b.onclick=function(){ if(!busy) sheetRows(+b.dataset.r); }; }); }
+  function drawSheet(){ var r=Q.rows, n=Q.n, S2=46, per=r?Math.floor(n/r):0, left=r?n-per*r:n, cols=r?Math.max(per,1):6, rows=r?r:Math.ceil(n/6);
+    var vw=Math.max(cols,6)*S2+30, vh=Math.max(rows,2)*S2+30+(r&&left?60:0), h='<rect x="4" y="4" width="'+(vw-8)+'" height="'+(vh-8-(r&&left?60:0))+'" rx="8" fill="#9aa3ad"/><rect x="10" y="10" width="'+(vw-20)+'" height="'+(vh-20-(r&&left?60:0))+'" rx="5" fill="#c7ced6"/>';
+    if(!r){ for(var i=0;i<n;i++) h+=dough(15+S2/2+(i%6)*S2,15+S2/2+Math.floor(i/6)*S2,1.2); }
+    else { for(var a=0;a<r;a++) for(var b=0;b<per;b++) h+='<g class="pop" style="animation-delay:'+((a*per+b)*.03)+'s">'+(Q.baked?cookie(15+S2/2+b*S2,15+S2/2+a*S2,1.2):dough(15+S2/2+b*S2,15+S2/2+a*S2,1.2))+'</g>';
+      for(var e=0;e<left;e++) h+='<g class="sad">'+dough(15+S2/2+e*S2,vh-34,1.2)+'</g>'; if(left) h+='<text x="'+(vw-20)+'" y="'+(vh-26)+'" text-anchor="end" font-size="22">😟</text>'; }
+    $("work").innerHTML=h; sizeWork(vw,vh); }
+  function sheetRows(r){ var n=Q.n; Q.rows=r; Q.baked=false; drawSheet();
+    if(n%r){ Q.tries++; tone([200,150],.12,"sawtooth"); oven(false); var per=Math.floor(n/r);
+      say(Lg(r+" rows of "+per+" leaves "+(n-per*r)+" left over. The oven door won't close!",r+" 行，每行 "+per+" 个，还剩 "+(n-per*r)+" 个。烤箱门关不上！"));
+      if(Q.tries>=3){ busy=true; var good=[2,3,4,5,6].filter(function(x){ return n%x===0&&Q.found.indexOf(x)<0; })[0]; setTimeout(function(){ Q.rows=good; drawSheet(); say(Lg("Like this: "+rowsOf(good,n/good)+".","像这样："+rowsOf(good,n/good)+"。")); setTimeout(function(){ done(false); },1800); },1400); }
+      return; }
+    tone([660,880],.08);
+    askNum(Lg('<b>'+r+'</b> rows of <b>?</b> = '+n,'<b>'+r+'</b> 行，每行 <b>?</b> 个 = '+n),function(v){
+      if(v===n/r){ Q.found.push(r); oven(true); Q.baked=true; setTimeout(drawSheet,500); say(Lg(rowsOf(r,v)+" = "+n+"! Into the oven!",rowsOf(r,v)+" = "+n+"！进烤箱！"));
+        if(Q.found.length>=2){ busy=true; return setTimeout(function(){ done(true); },1600); }
+        busy=true; return setTimeout(function(){ Q.rows=0; drawSheet(); sheetBtns(); say(Lg("Now find another way!","再找一种排法！")); },1700); }
+      numBad(); if(Q.tries>=4){ busy=true; say(Lg(r+" rows of "+(n/r)+": "+addUp(r,n/r)+" = "+n+".",r+" 行，每行 "+(n/r)+" 个："+addUp(r,n/r)+" = "+n+"。")); return setTimeout(function(){ done(false); },1800); }
+      say(Lg("Count the cookies in one row.","数一数一行有几个。")); }); }
+  function oven(ok){ $("table").insertAdjacentHTML("beforeend",'<div class="oven'+(ok?"":" no")+'" id="oven">'+(ok?"♨️":"🚪💨")+'</div>'); setTimeout(function(){ var o=$("oven"); if(o) o.remove(); },900); }
+
+  // ---------- boss: two customers argue. Turn the tray to see who is right ----------
+  function startTurn(){ Q.pair=0; Q.need=2; Q.draw=drawTurn; newPair(); }
+  function newPair(){ var r, c; do{ r=2+rnd(3); c=r+1+rnd(3); }while(c>6);
+    Q.a=[r,c]; if(Q.pair===0||rnd(2)) Q.b=[c,r]; else { var b; do{ b=[c+(rnd(2)?1:-1),r]; }while(b[0]<2||b[0]===r||b[0]*b[1]===r*c); Q.b=b; }
+    Q.turned=false; Q.stage="pick"; busy=false; $("ans").style.display="none"; drawTurn();
+    $("task").innerHTML=Lg('🐰 says <b>'+Q.a[0]+' rows of '+Q.a[1]+'</b> is more. 🐻 says <b>'+Q.b[0]+' rows of '+Q.b[1]+'</b> is more. Who is right?','🐰 说 <b>'+Q.a[0]+' 行，每行 '+Q.a[1]+' 个</b>多；🐻 说 <b>'+Q.b[0]+' 行，每行 '+Q.b[1]+' 个</b>多。谁对？');
+    btns('<button type="button" id="turn">🔄 '+Lg('Turn 🐻\'s tray','转一转🐻的盘子')+'</button><button type="button" data-w="a">🐰 '+Lg('has more','多')+'</button><button type="button" data-w="b">🐻 '+Lg('has more','多')+'</button><button type="button" data-w="s">🤝 '+Lg('Same!','一样多！')+'</button>',"pick4");
+    $("turn").onclick=function(){ if(busy) return; Q.turned=!Q.turned; tone([500,700],.06); drawTurn(); };
+    [].forEach.call($("btns").querySelectorAll("[data-w]"),function(b){ b.onclick=function(){ if(!busy) pickTurn(b.dataset.w,b); }; });
+    say(Q.pair?Lg("Here comes another argument!","又吵起来了！"):Lg("Two customers are arguing!","两个顾客吵起来了！")); }
+  function trayArt(x,y,r,c,S2){ var h='<rect x="'+(x-4)+'" y="'+(y-4)+'" width="'+(c*S2+8)+'" height="'+(r*S2+8)+'" rx="6" fill="#b0b8c4"/><rect x="'+x+'" y="'+y+'" width="'+(c*S2)+'" height="'+(r*S2)+'" fill="#7a4a2a"/>';
+    for(var i=1;i<c;i++) h+='<line x1="'+(x+i*S2)+'" y1="'+y+'" x2="'+(x+i*S2)+'" y2="'+(y+r*S2)+'" stroke="#fff3e3" stroke-width="3"/>';
+    for(var j=1;j<r;j++) h+='<line x1="'+x+'" y1="'+(y+j*S2)+'" x2="'+(x+c*S2)+'" y2="'+(y+j*S2)+'" stroke="#fff3e3" stroke-width="3"/>';
+    return h; }
+  function drawTurn(){ var S2=30, A=Q.a, B=Q.b, side=Math.max(A[0],A[1],B[0],B[1])*S2+20, vw=side*2+40, vh=side+50, h='';
+    var ax=20+(side-A[1]*S2)/2, ay=40+(side-A[0]*S2)/2; h+='<text x="'+(20+side/2)+'" y="28" text-anchor="middle" font-size="24">🐰</text>'+trayArt(ax,ay,A[0],A[1],S2);
+    var bw=B[1]*S2, bh=B[0]*S2, cx=side+40+side/2, cy=40+side/2;
+    h+='<text x="'+cx+'" y="28" text-anchor="middle" font-size="24">🐻</text><g class="spin" style="transform-origin:'+cx+'px '+cy+'px;transform:rotate('+(Q.turned?90:0)+'deg)">'+trayArt(cx-bw/2,cy-bh/2,B[0],B[1],S2)+'</g>';
+    $("work").innerHTML=h; sizeWork(vw,vh); }
+  function pickTurn(w,b){ var na=Q.a[0]*Q.a[1], nb=Q.b[0]*Q.b[1], right=na===nb?"s":na>nb?"a":"b";
+    if(w!==right){ Q.tries++; tone([200,150],.12,"sawtooth"); b.classList.add("bad"); b.disabled=true;
+      say(Lg("Not quite! Turn 🐻's tray and look again.","不对哦！转一转🐻的盘子再看看。"));
+      if(Q.tries>=3){ busy=true; Q.turned=true; drawTurn(); say(Lg(Q.a[0]+" × "+Q.a[1]+" = "+na+", "+Q.b[0]+" × "+Q.b[1]+" = "+nb+".",Q.a[0]+" 行 "+Q.a[1]+" 个 = "+na+"，"+Q.b[0]+" 行 "+Q.b[1]+" 个 = "+nb+"。")); setTimeout(function(){ done(false); },2200); } return; }
+    tone([660,880],.08); if(!Q.turned){ Q.turned=true; drawTurn(); }
+    say(right==="s"?Lg("Same! Turn it and it's the same tray. 🤝","一样多！转过来就是同一盘。🤝"):Lg("Right! Turned, they don't match.","对！转过来也不一样。"));
+    askNum(Lg('How many brownies does 🐰 have?','🐰 的盘子里有几块布朗尼？'),function(v){
+      if(v===na){ tone([523,659,784],.1); hugs(right==="s"); Q.pair++;
+        if(Q.pair>=Q.need){ busy=true; say(Lg("Argument solved! Everyone shares. 💖","吵架解决啦！大家一起分享。💖")); return setTimeout(function(){ done(true); },1500); }
+        busy=true; return setTimeout(newPair,1500); }
+      numBad(); if(Q.tries>=4){ busy=true; say(Lg(rowsOf(Q.a[0],Q.a[1])+": "+addUp(Q.a[0],Q.a[1])+" = "+na+".",rowsOf(Q.a[0],Q.a[1])+"："+addUp(Q.a[0],Q.a[1])+" = "+na+"。")); return setTimeout(function(){ done(false); },1800); }
+      say(Lg("Count by rows: "+Q.a[1]+" in each row.","一行一行数：每行 "+Q.a[1]+" 个。")); }); }
+  function hugs(same){ var t=$("table"), r=t.getBoundingClientRect(); for(var i=0;i<4;i++){ var e=document.createElement("span"); e.className="heart"; e.textContent=same?"💖":"🍫"; e.style.left=(30+i*15)+"%"; e.style.top="20%"; t.appendChild(e); (function(x){ setTimeout(function(){ x.remove(); },1100); })(e); } }
+
+  var NEWB={shelf:function(){ startGrid("shelf"); },candles:function(){ startGrid("candles"); },peek:startPeek,mouse:startMouse,sheet:startSheet,turn:startTurn};
+  // level 3: two lively orders first, the brownie tray in the middle, the boss last
+  function l3Plan(){ var f=shuffle(["shelf","candles","peek","mouse","sheet"]); return [f[0],f[1],"tray",f[2],f[3],"turn"]; }
   // ---------- one order ----------
   function gen(){
     var easy=D.n<=2||D.bad, hard=!easy&&D.streak>=3;
-    var types=L===1?["board"]:L===2?["count","name","count","cube"]:L===3?["tray"]:L===4?["share"]:["board","count","name","tray","share","equal","equal"];
-    if(L>=5&&easy) types=["board","tray","share","count"];
+    var types=L===1?["board"]:L===2?["count","name","count","cube"]:L===3?["tray"]:L===4?["share"]:["board","count","name","tray","share","equal","shelf","peek","candles","mouse","sheet"];
+    if(L>=5&&easy) types=["board","tray","share","count","shelf","peek"];
     var t=types[rnd(types.length)], q={t:t,tries:0};
+    if(L===3){ if(!D.plan||D.n<=1) D.plan=l3Plan(); t=D.plan[(D.n-1)%6]; q={t:t,tries:0}; }
+    if(window.__bakeOnly){ t=window.__bakeOnly; q={t:t,tries:0}; if(t==="tray"){ q.r=3; q.c=4; q.cuts={}; q.stage="cut"; q.sc=2; q.sr=2; } }
     if(t==="board"){ q.n=easy?3+rnd(2):hard?5+rnd(2):3+rnd(4); q.path=[]; q.closed=false; q.example=EXAMPLES[q.n]; q.named=L>=5&&!easy&&Math.random()<.5; }
     else if(t==="count"||t==="name"){ var sh=SHAPES.filter(function(s){ return easy?s[0]<=4:true; }); var p=sh[rnd(sh.length)]; q.n=p[0]; q.shape=p[1]; q.what=t==="name"?"name":Math.random()<.5?"sides":"angles"; }
     else if(t==="cube"){ q.what="faces"; q.n=6; }
@@ -243,13 +423,20 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
   function orderText(){
     if(Q.t==="board") return Q.named?Lg("a "+NAMES[Q.n][0],NAMES[Q.n][1])+" 🍪":Lg(Q.n+" sides",Q.n+" 条边")+" 🍪";
     if(Q.t==="tray") return Lg(Q.r+" rows × "+Q.c+" columns",Q.r+" 行 × "+Q.c+" 列")+" 🟫";
+    if(Q.t==="shelf") return "🧁 "+Lg("rows!","排一排！");
+    if(Q.t==="candles") return "🎂 "+Lg("candles!","蜡烛！");
+    if(Q.t==="peek") return "🍩 ?";
+    if(Q.t==="mouse") return "🍪 🐭!";
+    if(Q.t==="sheet") return "🍪 "+Lg("in rows","排成行");
+    if(Q.t==="turn") return "🐰 🆚 🐻";
     if(Q.t==="share") return (Q.food==="pizza"?"🍕":"🍰")+" "+Lg(FR[Q.parts][0],FR[Q.parts][2]);
     if(Q.t==="equal") return (Q.food==="pizza"?"🍕":"🍰")+" "+Lg(FR[Q.parts][0],FR[Q.parts][2])+" ?";
     return "🍪 ?";
   }
   function btns(html,cls){ var b=$("btns"); b.className="btns"+(cls?" "+cls:""); b.innerHTML=html; b.style.display=html?"grid":"none"; }
   function setup(){
-    var t=Q.t;
+    var t=Q.t; $("work").classList.remove("run","dance");
+    if(NEWB[t]) return NEWB[t]();
     if(t==="board"){
       drawBoard();
       $("task").innerHTML=Q.named?Lg('Make a <b>'+NAMES[Q.n][0]+'</b> cookie on the peg board!','在钉板上做一个<b>'+NAMES[Q.n][1]+'</b>饼干！'):Lg('Make a cookie with <b>'+Q.n+' sides</b>! Tap the pegs, then the first peg again.','做一个有 <b>'+Q.n+' 条边</b>的饼干！依次点钉子，最后再点第一颗。');
@@ -293,6 +480,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     tone([600],.04); if(k==="x") setVal(val.slice(0,-1)); else if(val.length<2) setVal(val==="0"?k:val+k);
   }; });
   function typed(v){
+    if(Q.onNum) return Q.onNum(v);
     var right=Q.t==="tray"?Q.r*Q.c:Q.n;
     if(v===right) return done(!Q.fixed);
     Q.tries++; tone([200,150],.12,"sawtooth"); $("show").classList.remove("shake"); void $("show").offsetWidth; $("show").classList.add("shake"); setVal("");
@@ -375,7 +563,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     // the treat flies to the customer, who hops and walks off
     var cr=$("crit"), st=$("stage").getBoundingClientRect(), z=Z();
     if(cr){ var a=$("work").getBoundingClientRect(), b=cr.getBoundingClientRect(), f=document.createElement("span"); f.className="fly"; f.style.fontSize="2.4rem";
-      f.textContent=Q.t==="share"||Q.t==="equal"?(Q.food==="pizza"?"🍕":"🍰"):Q.t==="tray"?"🟫":"🍪";
+      f.textContent=Q.t==="share"||Q.t==="equal"?(Q.food==="pizza"?"🍕":"🍰"):Q.t==="tray"||Q.t==="turn"?"🟫":Q.t==="shelf"?"🧁":Q.t==="candles"?"🎂":Q.t==="peek"?"🍩":"🍪";
       f.style.left=((a.left-st.left)/z+a.width/z/2)+"px"; f.style.top=((a.top-st.top)/z+a.height/z/3)+"px"; $("stage").appendChild(f); void f.offsetWidth;
       f.style.left=((b.left-st.left)/z+10)+"px"; f.style.top=((b.top-st.top)/z)+"px"; f.style.transform="scale(.5)"; setTimeout(function(){ f.remove(); },550);
       setTimeout(function(){ for(var i=0;i<3;i++){ var hh=document.createElement("span"); hh.className="heart"; hh.textContent=good?"💖":"🙂"; hh.style.left=((b.left-st.left)/z+i*12)+"px"; hh.style.top=((b.top-st.top)/z-10)+"px"; $("stage").appendChild(hh); (function(e){ setTimeout(function(){ e.remove(); },1100); })(hh); }
@@ -413,7 +601,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
   function wirePick(){ if(window.LevelPick) LevelPick.wire(function(n){ L=n; $("day").textContent=L; var b=$("play")||$("nextDay"); if(b) b.textContent=playLabel(); }); }
   function over(html){ closeOver(); var o=document.createElement("div"); o.className="over"; o.id="over"; o.innerHTML=html; $("wrap").appendChild(o); }
   function closeOver(){ var o=$("over"); if(o) o.remove(); }
-  var HOW='<div class="how">'+Lg('<div>🍪 Shape cookies: tap pegs to stretch the dough, then the first peg again to close it. Bake!</div><div>🔢 Count sides and angles, and name the shape.</div><div>🟫 Brownies: tap the marks on the edges to cut rows and columns.</div><div>🍕 Share pizzas and cakes in equal pieces: halves, thirds, fourths.</div>','<div>🍪 形状饼干：点钉子围出形状，最后再点第一颗钉子，然后烤！</div><div>🔢 数一数边和角，说出形状的名字。</div><div>🟫 布朗尼：点边上的记号，切成几行几列。</div><div>🍕 把披萨和蛋糕平均分：二分之一、三分之一、四分之一。</div>')+'</div>';
+  var HOW='<div class="how">'+Lg('<div>🍪 Shape cookies: tap pegs to stretch the dough, then the first peg again to close it. Bake!</div><div>🔢 Count sides and angles, and name the shape.</div><div>🟫 Brownies: tap the marks on the edges to cut rows and columns.</div><div>🍕 Share pizzas and cakes in equal pieces: halves, thirds, fourths.</div><div>🧁 Put cupcakes on the shelf and candles on the cake in rows and columns.</div><div>🍩 Peek into the donut box, catch the cookie mouse, bake cookies in equal rows, and settle an argument between two customers!</div>','<div>🍪 形状饼干：点钉子围出形状，最后再点第一颗钉子，然后烤！</div><div>🔢 数一数边和角，说出形状的名字。</div><div>🟫 布朗尼：点边上的记号，切成几行几列。</div><div>🍕 把披萨和蛋糕平均分：二分之一、三分之一、四分之一。</div><div>🧁 把纸杯蛋糕摆上货架、把蜡烛插上蛋糕，排成行和列。</div><div>🍩 偷看甜甜圈盒、抓偷饼干的老鼠、把饼干排成一样多的几行，还要帮吵架的顾客评评理！</div>')+'</div>';
   function intro(){ over('<h2>🧁 '+Lg('Party Bakery','派对烘焙坊')+'</h2><p>'+Lg('Shapes &amp; Equal Shares Practice','图形和平均分')+'</p>'+GL.pick()+HOW+levelPick()+'<button type="button" class="go" id="play">'+playLabel()+'</button>'); wirePick(); $("play").onclick=startLevel; }
   $("helpBtn").onclick=function(){ var o=document.createElement("div"); o.className="over"; o.innerHTML='<h2>'+Lg('❓ How to play','❓ 怎么玩')+'</h2>'+HOW+'<button type="button" class="go">'+Lg('Got it!','明白了')+'</button>'; $("wrap").appendChild(o); o.querySelector(".go").onclick=function(){ o.remove(); }; };
   var cv=$("fx"), cx=cv.getContext("2d"), parts=[], anim=0;
@@ -421,7 +609,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
   function fx(){ cx.clearRect(0,0,cv.width,cv.height); parts=parts.filter(function(p){ p.x+=p.vx; p.y+=p.vy; p.vy+=.3; p.l--; cx.fillStyle=p.c; cx.fillRect(p.x,p.y,6,6); return p.l>0; }); anim=parts.length?requestAnimationFrame(fx):0; if(!anim) cx.clearRect(0,0,cv.width,cv.height); }
   if(window.FitScreen) FitScreen($("wrap"),{wide:[1000,680],narrow:[520,900],max:1.7});
   // the panel below changes size (buttons, keypad): the work area is sized again
-  function resize(){ if(!Q) return; if(Q.t==="board") drawBoard(); else if(Q.t==="tray") drawTray(); else if(Q.t==="share") drawShare(); else { var sv=$("work"), vb=sv.viewBox.baseVal; if(vb&&vb.width) sizeWork(vb.width,vb.height); } }
+  function resize(){ if(!Q) return; if(Q.draw) return Q.draw(); if(Q.t==="board") drawBoard(); else if(Q.t==="tray") drawTray(); else if(Q.t==="share") drawShare(); else { var sv=$("work"), vb=sv.viewBox.baseVal; if(vb&&vb.width) sizeWork(vb.width,vb.height); } }
   var rt=0; window.addEventListener("resize",function(){ clearTimeout(rt); rt=setTimeout(resize,150); });
   new MutationObserver(function(){ requestAnimationFrame(function(){ if(Q){ var sv=$("work"), vb=sv.viewBox.baseVal; if(vb&&vb.width) sizeWork(vb.width,vb.height); } }); }).observe($("wrap").querySelector(".bottom"),{childList:true,subtree:true,attributes:true,attributeFilter:["style","class"]});
   drawDeco(); hud(); $("task").innerHTML=Lg("🧁 Welcome to the Party Bakery!","🧁 欢迎来派对烘焙坊！");
