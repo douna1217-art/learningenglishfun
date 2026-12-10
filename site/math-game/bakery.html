@@ -524,8 +524,8 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
   }
   // what is each piece called?
   function askName(){
-    $("task").innerHTML=Lg('Each piece is one <b>___</b> of the '+(Q.food==="pizza"?"pizza":"cake")+'.','每一块是整个'+(Q.food==="pizza"?"披萨":"蛋糕")+'的<b>几分之一</b>？');
-    btns([2,3,4].map(function(n){ return '<button type="button" data-v="'+n+'">'+Lg(FR[n][1],FR[n][3])+'</button>'; }).join(""),"pick3");
+    $("task").innerHTML=Lg('Each piece is <b>___</b> of the '+(Q.food==="pizza"?"pizza":"cake")+'.','每一块是整个'+(Q.food==="pizza"?"披萨":"蛋糕")+'的<b>几分之一</b>？');
+    btns([2,3,4].map(function(n){ return '<button type="button" data-v="'+n+'">'+Lg('one '+FR[n][1],FR[n][3])+'</button>'; }).join(""),"pick3");
     [].forEach.call($("btns").querySelectorAll("button"),function(b){ b.onclick=function(){ if(busy) return;
       if(+b.dataset.v===Q.parts){ return done(!Q.fixed); }
       Q.tries++; b.classList.add("bad"); b.disabled=true; tone([200,150],.12,"sawtooth"); say(Lg("Count the pieces: 2 halves, 3 thirds, 4 fourths.","数一数有几块：2 块是二分之一，3 块是三分之一，4 块是四分之一。"));
