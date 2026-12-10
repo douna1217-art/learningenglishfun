@@ -297,9 +297,7 @@
     K.done(true,Q.tries);
     if(extra){ S.coins+=extra; K.D.coins+=extra; K.save(); K.hud(); K.later(function(){ K.float("⭐ +"+extra+" 🪙"); },500); }
     if(!S.harvest) S.harvest=[]; var vg=Q.pl&&Q.k==="plant"?Q.pl.veg[0]:pick(VEG)[0]; S.harvest.push(vg); if(Q.gold) S.harvest.push(pick(VEG)[0]); if(S.harvest.length>200) S.harvest=S.harvest.slice(-200); K.save();
-    var c=$("vilb"); if(c){ var b=document.createElement("div"); b.className="brick"; b.textContent=vg; b.style.left=(W/2)+"px"; b.style.top=(H/2)+"px"; $("stage").appendChild(b);
-      var bw=basketSize(); K.later(function(){ b.style.left=(W-6-bw/2)+"px"; b.style.top=(W<700?6+bw*.35:H-30-bw*.55)+"px"; b.style.transform="scale(.8)"; },60);
-      K.later(function(){ b.remove(); drawBadge(true); K.tone([392,523,659],.06); },900); }
+    var c=$("vilb"); if(c){ K.popBadge(c, null, function(g){ drawBadge(g); }, null); }
   }
   var mo=new MutationObserver(function(){ var o=$("over"); if(!o||o.querySelector(".endbadge")) return; var h2=o.querySelector("h2"); if(!h2) return;
     h2.insertAdjacentHTML("afterend",'<div class="endbadge" style="background:#effbe8;border-radius:18px;padding:6px">'+basketSvg()+'</div><p style="margin:2px 0;font-weight:700;color:#ffe08a">🧺 '+T("My harvest","我的收获")+' · '+(S.harvest||[]).length+'</p>'); });

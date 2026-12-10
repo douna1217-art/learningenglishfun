@@ -647,9 +647,7 @@
     var extra=Q.gold?(Q.tries?1:3):0;
     K.done(true,Q.tries);
     if(extra){ S.coins+=extra; K.D.coins+=extra; K.save(); K.hud(); K.later(function(){ K.float("⭐ +"+extra+" 🪙"); },500); }
-    var c=$("vilb"); if(c){ var b=document.createElement("div"); b.className="brick"; b.textContent="🧱"; b.style.left=(W/2)+"px"; b.style.top=(H/2)+"px"; $("stage").appendChild(b);
-      K.later(function(){ b.style.left=(W-56)+"px"; b.style.top="22px"; b.style.transform="scale(.5)"; },60);
-      K.later(function(){ b.remove(); drawBadge(true); K.tone([392,523,659],.06); },900); }
+    var c=$("vilb"); if(c){ K.popBadge(c, null, function(g){ drawBadge(g); }, null); }
   }
 
   // ---------- my city: spend the coins on buildings, one lot at a time ----------

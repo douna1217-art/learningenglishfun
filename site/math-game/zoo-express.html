@@ -797,9 +797,7 @@
     if(nw) K.later(function(){ K.float(T("🎉 A new passenger: ","🎉 新乘客上车：")+STAR[Q.k]); },1300);
     if(nw&&na===7&&!S.crown){ S.crown=1; K.save(); K.later(function(){ K.float(T("👑 All 7 passengers aboard: your train turns GOLD!","👑 7 位乘客都上车了：你的火车变成金色啦！")); K.tone([523,659,784,1047,1319],.09); },2600); }
     K.later(function(){ var pd=document.createElement("div"); pd.className="parade"; pd.style.top=(H-96)+"px"; pd.innerHTML=Object.keys(S.album).filter(function(k){ return STAR[k]; }).map(function(k){ return STAR[k]; }).join(" ")+(Q.k==="boss"?" 🌉":"")+" "+chefMini(); $("stage").appendChild(pd); K.later(function(){ pd.remove(); },3700); },400);
-    var c=$("vilb"); if(c){ var b=document.createElement("div"); b.className="brick"; b.textContent=med==="g"?"🥇":med==="s"?"🥈":"🥉"; b.style.left=(W/2)+"px"; b.style.top=(H/2)+"px"; $("stage").appendChild(b);
-      var bw=badgeSize(); K.later(function(){ b.style.left=(W-6-bw/2)+"px"; b.style.top=(W<700?6+bw*.35:H-44-bw*.55)+"px"; b.style.transform="scale(.8)"; },60);
-      K.later(function(){ b.remove(); drawBadge(true); K.tone([392,523,659],.06); },900); }
+    var c=$("vilb"); if(c){ K.popBadge(c, null, function(g){ drawBadge(g); }, ["A new medal! 🏅","又得了一枚奖牌！🏅"]); }
   }
   function albumN(){ return S.album?Object.keys(S.album).filter(function(k){ return STAR[k]; }).length:0; }
   var mo=new MutationObserver(function(){ var o=$("over"); if(!o||o.querySelector(".endbadge")) return; var h2=o.querySelector("h2"); if(!h2) return;

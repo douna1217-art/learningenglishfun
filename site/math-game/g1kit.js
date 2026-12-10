@@ -43,6 +43,10 @@
     ".btns button{border:0;border-radius:16px;background:#fff;font:inherit;font-weight:900;font-size:1.1rem;padding:11px 4px;box-shadow:0 5px 0 var(--line);cursor:pointer;color:var(--ink)}" +
     ".btns button.main{background:#f5b301;color:#3b2a00;box-shadow:0 5px 0 #b88a00}.btns button.big{font-family:Fredoka,sans-serif;font-size:1.8rem}" +
     "@keyframes kshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}" +
+    ".kpop{position:absolute;z-index:30;left:50%;top:46%;background:#fff;border-radius:24px;box-shadow:0 0 0 6px #ffd84a,0 10px 0 rgba(0,0,0,.12);transform:translate(-50%,-50%) scale(.2);transition:transform .4s cubic-bezier(.3,1.5,.6,1),left .5s ease-in,top .5s ease-in;pointer-events:none;overflow:hidden}" +
+    ".kpop.in{transform:translate(-50%,-50%) scale(1)}.kpop.out{left:calc(100% - 70px);top:60px;transform:translate(-50%,-50%) scale(.15);transition:transform .5s ease-in,left .5s ease-in,top .5s ease-in}" +
+    ".kpop .kpt{font:700 1.5rem Fredoka,sans-serif;color:#1f7a3f;text-align:center;line-height:1.2;padding-top:10px}.kpop .kpn{position:absolute;left:0;right:0;bottom:10px;font:900 1.1rem Nunito,sans-serif;color:#2b2a3f;text-align:center}" +
+    ".kpop .kpb{position:absolute;left:12px;right:12px;top:52px;bottom:42px}.kpop.notitle .kpb{top:12px}.kpop.grow .kpc{animation:kpgrow .7s}@keyframes kpgrow{40%{filter:brightness(1.15)}}" +
     ".kfloat{position:absolute;font-family:Fredoka,sans-serif;font-weight:700;font-size:1.5rem;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);pointer-events:none;animation:kup 1.1s forwards;z-index:9}@keyframes kup{to{transform:translateY(-50px);opacity:0}}" +
     ".kcheer{position:absolute;left:50%;top:22%;max-width:90%;text-align:center;font-family:Fredoka,sans-serif;font-weight:700;font-size:2.1rem;line-height:1.15;color:#ffd84a;-webkit-text-stroke:1px #b5651d;text-shadow:0 3px 0 rgba(0,0,0,.3);pointer-events:none;z-index:9;transform:translate(-50%,0) scale(.4);animation:kcheer 1.7s forwards}@keyframes kcheer{15%{transform:translate(-50%,0) scale(1.15);opacity:1}25%{transform:translate(-50%,0) scale(1)}75%{opacity:1}to{transform:translate(-50%,-30px) scale(1);opacity:0}}" +
     ".over{position:absolute;inset:0;background:rgba(30,40,60,.86);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow-y:auto;color:#fff;text-align:center;padding:16px;z-index:10}.over>:first-child{margin-top:auto!important}.over>:last-child{margin-bottom:auto!important}" +
@@ -153,6 +157,22 @@
     var phraseFns = [];
     K.phrases = function (fn) { phraseFns.push(fn); };
     root.__gamePhrases = function () { var out = [], seen = {}; phraseFns.forEach(function (fn) { fn().forEach(function (p) { var k = p[0] + "|" + p[1]; if (!seen[k]) { seen[k] = 1; out.push(p); } }); }); return out; };
+    // after a round is won: the corner picture (city, medals, village...) pops up big in the middle,
+    // the new piece grows in, then it shrinks back to its corner. redraw(grow) redraws the corner picture.
+    K.popBadge = function (c, title, redraw, msg) {
+      var st = $("stage"); if (!c || !st || !c.offsetWidth) { redraw(true); return; }
+      var w = c.offsetWidth, h = c.offsetHeight, bw = Math.min(380, st.clientWidth * .84), bh = Math.min(300, st.clientHeight * .64);
+      var big = d.createElement("div"); big.className = "kpop" + (title ? "" : " notitle"); big.style.width = bw + "px"; big.style.height = bh + "px";
+      var k = Math.min((bw - 24) / w, (bh - (title ? 94 : 54)) / h);
+      function fill(note) { var cl = c.cloneNode(true); cl.removeAttribute("id"); cl.classList.remove("grow"); cl.classList.add("kpc");
+        cl.style.cssText += ";position:absolute;left:50%;top:50%;right:auto;bottom:auto;margin:0;width:" + w + "px;height:" + h + "px;transform:translate(-50%,-50%) scale(" + k.toFixed(3) + ");transform-origin:50% 50%;animation:none";
+        big.innerHTML = (title ? '<div class="kpt">' + LT(title) + '</div>' : '') + '<div class="kpb"></div><div class="kpn">' + note + '</div>'; big.querySelector(".kpb").appendChild(cl); }
+      fill("&nbsp;"); st.appendChild(big);
+      setTimeout(function () { big.classList.add("in"); }, 30);
+      setTimeout(function () { redraw(false); fill(LT(msg || ["Look, it grew! 🎉", "看，又多了一样！🎉"])); big.classList.remove("grow"); void big.offsetWidth; big.classList.add("grow"); K.tone([392, 523, 659, 784], .07); }, 650);
+      setTimeout(function () { big.classList.remove("in"); big.classList.add("out"); }, 2300);
+      setTimeout(function () { if (big.parentNode) big.parentNode.removeChild(big); redraw(true); }, 2850);
+    };
     K.zoom = function () { return parseFloat($("wrap").style.zoom) || 1; };
     K.fitted = function () { return $("wrap").classList.contains("fitted"); };
     var cv = $("fx"), cx = cv.getContext("2d"), parts = [], anim = 0;

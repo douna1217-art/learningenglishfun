@@ -14,8 +14,8 @@
 .fr i{display:block;font-style:normal;padding:0 .14em}
 .task .fr{font-size:.95em}
 /* the bakery being built (top right) */
-.badge{position:absolute;right:6px;top:6px;z-index:7;width:78px;height:66px;background:rgba(255,255,255,.75);border-radius:14px;padding:3px;box-shadow:0 3px 0 rgba(0,0,0,.1);pointer-events:none}
-.badge svg{width:100%;height:100%;display:block}
+.badge{position:absolute;right:6px;top:6px;z-index:7;width:78px;height:79px;background:rgba(255,255,255,.75);border-radius:14px;padding:3px;box-shadow:0 3px 0 rgba(0,0,0,.1);pointer-events:none}
+.badge svg{width:100%;height:calc(100% - 13px);display:block}.badge b{display:block;font:800 9.5px/13px Nunito,sans-serif;color:#2b2a3f;text-align:center;white-space:nowrap;overflow:hidden}
 .badge.grow{animation:cgrow .7s}@keyframes cgrow{40%{transform:scale(1.25)}}
 .brick{position:absolute;z-index:9;font-size:1.6rem;pointer-events:none;transition:left .8s ease-in,top .8s ease-in,transform .8s ease-in}
 .goldf{z-index:5;border-radius:22px;box-shadow:inset 0 0 0 6px #f5b301,inset 0 0 22px 8px rgba(255,216,74,.7);animation:gpulse 1.6s infinite alternate}
@@ -192,7 +192,7 @@
   // can be opened first, so the parts before it count as built
   var curL=0;
   function progress(){ var L=curL||K.L, o={}; for(var p=1;p<=5;p++) o[p]=p<Math.max(S.day,L)?1:0; if(curL&&curL<=5&&curL>=S.day&&K.D) o[curL]=Math.min(1,K.D.ok/5); return o; }
-  function drawBadge(grow){ var c=$("bakery"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="bakery"></div>'); c=$("bakery"); } c.innerHTML=bakerySvg(progress()); if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
+  function drawBadge(grow){ var c=$("bakery"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="bakery"></div>'); c=$("bakery"); } c.innerHTML=bakerySvg(progress())+'<b>'+T("🧁 My bakery","🧁 我的面包店")+'</b>'; if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
 
   function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.wide=W/H>1.15; G.top=Math.max(80,H*.17); }
 
@@ -896,9 +896,7 @@
     K.done(true,Q.tries);
     if(extra){ S.coins+=extra; K.D.coins+=extra; K.save(); K.hud(); K.later(function(){ K.float("⭐ +"+extra+" 🪙"); },500); }
     // a cupcake flies to the bakery and that part grows
-    var c=$("bakery"); if(c){ var b=document.createElement("div"); b.className="brick"; b.textContent="🧁"; b.style.left=(W/2)+"px"; b.style.top=(H/2)+"px"; $("stage").appendChild(b);
-      K.later(function(){ b.style.left=(W-50)+"px"; b.style.top="20px"; b.style.transform="scale(.5)"; },60);
-      K.later(function(){ b.remove(); drawBadge(true); K.tone([392,523,659],.06); },900); }
+    var c=$("bakery"); if(c){ K.popBadge(c, null, function(g){ drawBadge(g); }, null); }
   }
   function hand(el){ if(!el) return; var r=el.getBoundingClientRect(), sr=$("stage").getBoundingClientRect(), z=W/sr.width, h=document.createElement("div"); h.className="hand"; h.id="hand"; h.textContent="👆";
     h.style.left=((r.left-sr.left+r.width*.35)*z)+"px"; h.style.top=((r.top-sr.top+r.height*.4)*z)+"px"; h.style.position="absolute";
