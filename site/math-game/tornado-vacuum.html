@@ -192,6 +192,11 @@
 @keyframes jhd{0%,15%{transform:translate(0,0)}70%,100%{transform:translate(var(--dx),var(--dy))}}
 .gunl.dr{color:#e65100;box-shadow:0 0 0 2px #ffb74d;font-size:.95rem}
 .jpour{position:absolute;z-index:3;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+
+.bcard.caught{cursor:default;animation:none;box-shadow:0 0 0 4px #e53935,0 4px 0 3px rgba(0,0,0,.08);background:#fff8f8}
+.bcard.caught s{color:#e53935;text-decoration-thickness:3px}
+.bcard.caught.fixed{box-shadow:0 0 0 4px #43a047,0 4px 0 3px rgba(0,0,0,.08);background:#f1f8e9}
+.bcard.caught i{position:absolute;right:-10px;top:-14px;font-style:normal;font-size:1.3rem}
 </style>
 </head><body>
 <script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20270101a"></script><script src="g1kit.js?v=20270101a"></script>
@@ -719,7 +724,7 @@
   function bsScene(){ var bs=Q.bs, bx=area(), wide=bx.w>560, h='', cx=bx.x+bx.w/2, s=1-bs.pl*.18, cw=Math.min(wide?210:168,(bx.w-24)/2), ch=wide?58:52, i;
     h+='<div class="twbig" style="left:'+f1(cx)+'px;top:'+f1(bx.y+bx.h*.42)+'px;font-size:'+f1((wide?150:118)*s)+'px">🌪️</div>';
     bs.cs.forEach(function(c,i2){ var x=cx+(i2%2?1:-1)*(cw/2+6), y=bx.y+ch/2+(wide?14:10)+Math.floor(i2/2)*Math.min(bx.h*.42,bx.h-ch-(wide?150:140));
-      if(bs.st&&c.bad) return; h+='<div class="bcard'+(Q.sel==="b"+i2?" sel":"")+'" data-dg="b'+i2+'" style="left:'+f1(x)+'px;top:'+f1(y)+'px;width:'+f1(cw-8)+'px;animation-delay:'+(i2*.3)+'s">'+cardHtml(c,c.show)+'</div>'; });
+      if(bs.st&&c.bad){ h+='<div class="bcard caught'+(bs.st===2?" fixed":"")+'" style="left:'+f1(x)+'px;top:'+f1(y)+'px;width:'+f1(cw-8)+'px">'+cardHtml(c,bs.st===2?c.r:'<s>'+c.show+'</s> ?')+'<i>'+(bs.st===2?"✅":"🔧")+'</i></div>'; return; } h+='<div class="bcard'+(Q.sel==="b"+i2?" sel":"")+'" data-dg="b'+i2+'" style="left:'+f1(x)+'px;top:'+f1(y)+'px;width:'+f1(cw-8)+'px;animation-delay:'+(i2*.3)+'s">'+cardHtml(c,c.show)+'</div>'; });
     h+='<div class="noz vac'+(bs.st?" full":"")+'" data-drop="vac" style="left:'+f1(cx)+'px;top:'+f1(bx.y+bx.h-(wide?40:36))+'px">'+NOZ[myC().t]+'<b>'+(bs.st?"🃏":T("Vacuum","吸尘车"))+'</b></div>';
     if(!Q.anim&&!bs.st){ var ok=(bs.bad+1)%4; Q.act={t:"drag",sel:'#scene [data-dg="b'+bs.bad+'"]',to:'#scene [data-drop="vac"]',trapSel:'#scene [data-dg="b'+ok+'"]'}; }
     return h; }
