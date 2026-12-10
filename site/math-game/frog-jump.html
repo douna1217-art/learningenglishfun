@@ -178,13 +178,13 @@
 
   // ---------- a round ----------
   // level 1 starts by reading the number line, then hops; the race (make a ten) comes from level 3
-  // each day: where is the fly, the hop-and-add fly game, three more games, and the fly rain boss last
+  // each day: the bridge, where is the fly, the hop-and-add fly game, two more games, and the fly rain boss last
   var FUN={1:["bubble","guess","bridge"],2:["bubble","guess","bridge","croc"]};
   // the five games of the day are put in order from easy to hard, then the boss
-  // where is the fly? always opens the day (it teaches how to read the line); the hop-and-add fly game is always in too
-  var RANK={where:0,bubble:1,bridge:2,guess:4,fly:5,croc:6,gap:7,plan:8,race:9};
-  function dayPlan(L){ var f=shuf((FUN[L]||["bubble","guess","bridge","croc","plan","race"]).concat(L>=2?["gap"]:[]));
-    return ["where","fly",f[0],f[1],f[2]].sort(function(a,b){ return RANK[a]-RANK[b]; }).concat(["rain"]); }
+  // the lily pad bridge (counting on) opens the day, then where is the fly (reading the line); the hop-and-add fly game is always in too
+  var RANK={bridge:0,where:1,bubble:2,guess:4,fly:5,croc:6,gap:7,plan:8,race:9};
+  function dayPlan(L){ var f=shuf((FUN[L]||["bubble","guess","croc","plan","race"]).filter(function(k){ return k!=="bridge"; }).concat(L>=2?["gap"]:[]));
+    return ["bridge","where","fly",f[0],f[1]].sort(function(a,b){ return RANK[a]-RANK[b]; }).concat(["rain"]); }
   // how hard this part is: 0 for the first part of an early game, up to 2 later in the day
   function lvl(){ return Math.min(2,(Q.done||0)+(K.D.n>=4?1:0)); }
   function round(){
