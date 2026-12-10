@@ -7,10 +7,14 @@
 <link href="/fonts/fonts.css" rel="stylesheet">
 <style>
 .bg{position:absolute;inset:0;z-index:0;pointer-events:none}
-.badge{position:absolute;right:6px;top:6px;z-index:7;width:120px;height:104px;background:rgba(255,255,255,.88);border-radius:14px;padding:3px;box-shadow:0 3px 0 rgba(0,0,0,.1);pointer-events:none}
-.badge svg{width:100%;height:calc(100% - 20px);display:block}.badge .vt{font:700 .8rem Fredoka,sans-serif;color:#1f7a3f;text-align:center;line-height:20px;white-space:nowrap}
-@media (max-width:600px){.badge{width:92px;height:84px}.badge .vt{font-size:.7rem}}
+.badge{position:absolute;right:6px;top:6px;z-index:7;width:190px;height:158px;background:rgba(255,255,255,.88);border-radius:14px;padding:3px;box-shadow:0 3px 0 rgba(0,0,0,.1);pointer-events:none}
+.badge svg{width:100%;height:calc(100% - 20px);display:block}.badge .vt{font:700 1rem Fredoka,sans-serif;color:#1f7a3f;text-align:center;line-height:20px;white-space:nowrap}
+@media (max-width:600px){.badge{width:104px;height:92px}.badge .vt{font-size:.72rem}}
 .badge.grow{animation:cgrow .7s}@keyframes cgrow{40%{transform:scale(1.25)}}
+.vilbig{position:absolute;z-index:30;left:50%;top:46%;width:min(380px,82%);height:min(300px,62%);background:#fff;border-radius:24px;padding:10px;box-shadow:0 0 0 6px #ffd84a,0 10px 0 rgba(0,0,0,.12);transform:translate(-50%,-50%) scale(.2);transition:transform .4s cubic-bezier(.3,1.5,.6,1),left .5s ease-in,top .5s ease-in;pointer-events:none}
+.vilbig.in{transform:translate(-50%,-50%) scale(1)}.vilbig.out{left:calc(100% - 70px);top:60px;transform:translate(-50%,-50%) scale(.15);transition:transform .5s ease-in,left .5s ease-in,top .5s ease-in}
+.vilbig .vt{font:700 1.5rem Fredoka,sans-serif;color:#1f7a3f;text-align:center;line-height:1.3}.vilbig svg{width:100%;height:calc(100% - 64px);display:block}
+.vilbig .vn{font:700 1.1rem Nunito,sans-serif;color:#2b2a3f;text-align:center}.vilbig.grow svg{animation:cgrow .7s}
 .brick{position:absolute;z-index:9;font-size:1.6rem;pointer-events:none;transition:left .8s ease-in,top .8s ease-in,transform .8s ease-in}
 .goldf{z-index:1;border-radius:22px;box-shadow:inset 0 0 0 6px #f5b301,inset 0 0 22px 8px rgba(255,216,74,.7);animation:gpulse 1.6s infinite alternate}
 @keyframes gpulse{to{box-shadow:inset 0 0 0 6px #ffd84a,inset 0 0 30px 12px rgba(255,216,74,.9)}}
@@ -26,7 +30,7 @@
 .tl.st{background:#fff;border-radius:8px;padding:0 5px;box-shadow:0 2px 0 rgba(0,0,0,.15)}.tl.sm{font-size:.85rem}.wrap.fitted .tl.sm{font-size:1.05rem}
 .dotv{position:absolute;z-index:3;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#e8504a;box-shadow:0 0 0 3px #fff}
 .arcs{position:absolute;left:0;top:0;z-index:6;pointer-events:none;overflow:hidden}
-.arcs text{font:700 13px Fredoka,sans-serif}
+.arcs text{font:700 14px Fredoka,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
 .frog{position:absolute;z-index:5;line-height:0;transform:translateX(-50%);transition:left .3s ease-in-out}
 .frog svg{width:100%;height:auto;display:block;overflow:visible}
 .pan{position:absolute;z-index:7;width:36px;height:36px;border-radius:50%;background:#fff;color:#2f9e5b;font:700 1.1rem Fredoka,sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(0,0,0,.15);cursor:pointer;animation:panb 1.2s infinite alternate}
@@ -200,6 +204,9 @@
   }
   function miss(){ Q.tries++; Q.wrong++; S.weak[Q.k]=(S.weak[Q.k]||0)+1; K.save(); }
   function busyQ(){ return !Q||Q.anim||Q.over||K.busy; }
+  function vilB(){ var c=$("vilb"); return c?{l:c.offsetLeft-6,b:c.offsetTop+c.offsetHeight+6}:{l:W,b:0}; }
+  // a fly drawn up near the top right drops just below the village picture
+  function flyTop(x,t){ var v=vilB(); return x>v.l-30&&t-28<v.b?v.b+28:t; }
   function geom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; G.top=Math.max(76,H*.16); G.fw=Math.round(Math.max(38,Math.min(K.fitted()?74:62,W*.1))); }
   function meter(n,done){ var h='<div class="meter" style="left:'+(W/2)+'px;top:'+(G.top-34)+'px">'; for(var i=0;i<n;i++) h+='<i class="'+(i<done?"on":"")+'"></i>'; return h+'</div>'; }
   function draw(){
@@ -248,12 +255,15 @@
     (opts.extra||[]).forEach(function(v){ if(v%10!==0||opts.labEvery) h+='<div class="tl st" style="left:'+X(v)+'px;top:'+(y+15)+'px">'+v+'</div>'; });
     return h;
   }
-  function arcPath(a,b,y,rc){ var x1=X(a), x2=X(b), dx=Math.abs(x2-x1), hgt=Math.min(70,10+dx*.35), xm=(x1+x2)/2, fwd=b>a, col=rc||(fwd?"#2f9e5b":"#e07a2f"), d=b-a;
-    var s='<path d="M'+x1+' '+(y-4)+' Q'+xm+' '+(y-4-hgt*2)+' '+x2+' '+(y-4)+'" fill="none" stroke="'+col+'" stroke-width="3" stroke-linecap="round"/>';
+  function arcPath(a,b,y,rc){ var x1=X(a), x2=X(b), dx=Math.abs(x2-x1), hgt=Math.min(70,10+dx*.35), xm=(x1+x2)/2, fwd=b>a, col=rc||(fwd?"#2563c9":"#e07a2f"), d=b-a;
+    // a white edge under each arc and its number keeps them clear when they cross the green frog
+    var dd='M'+x1+' '+(y-4)+' Q'+xm+' '+(y-4-hgt*2)+' '+x2+' '+(y-4), s='<path d="'+dd+'" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="'+dd+'" fill="none" stroke="'+col+'" stroke-width="3.5" stroke-linecap="round"/>';
     // a hop that runs off the edge of the window keeps its label inside, sitting on the visible part of the arc
     var lx=Math.max(22,Math.min(W-22,xm)), t=dx?Math.abs(lx-x1)/dx:.5, ly=y-4-4*t*(1-t)*hgt-6;
     if(lx!==xm&&(t<=0||t>=1)) lx=null;
-    if(lx!==null&&(simple()&&dx>=13||Math.abs(d)>=10||dx>=22)) s+='<text x="'+lx+'" y="'+ly+'" text-anchor="middle" fill="'+col+'"'+(Math.abs(d)<10?' style="font-size:12px"':'')+'>'+(d>0?"+":"−")+Math.abs(d)+'</text>';
+    // every hop is labelled, even a hop of 1; short hops side by side take turns sitting higher so their labels don't touch
+    if(dx<26&&Math.min(a,b)%2) ly-=13;
+    if(lx!==null) s+='<text x="'+lx+'" y="'+ly+'" text-anchor="middle" fill="'+col+'"'+(Math.abs(d)<10?' style="font-size:12px"':'')+'>'+(d>0?"+":"−")+Math.abs(d)+'</text>';
     return s; }
   // the spot on the line under the frog, so the child can see which number the frog is on
   function hereHtml(v,y){ return '<div class="here" id="here" style="left:'+X(v)+'px;top:'+y+'px"></div>'; }
@@ -275,21 +285,22 @@
     if(Q.k==="plan") h+=chipsHtml();
     var arcs=''; for(var i=0;i<Q.path.length;i++) arcs+=arcPath(Q.path[i][0],Q.path[i][1],y);
     h+='<svg class="arcs" id="arcs" width="'+W+'" height="'+H+'">'+arcs+'</svg>';
-    if((Q.k==="gap"||Q.k==="croc"||Q.k==="plan"||Q.caught)&&!Q.ate) h+='<div class="fly" id="fly" style="left:'+X(p.fly)+'px;top:'+(y-G.fw*1.2-30)+'px">'+FLY+'</div>';
+    if((Q.k==="gap"||Q.k==="croc"||Q.k==="plan"||Q.caught)&&!Q.ate) h+='<div class="fly" id="fly" style="left:'+X(p.fly)+'px;top:'+flyTop(X(p.fly),y-G.fw*1.2-30)+'px">'+FLY+'</div>';
     h+=hereHtml(Q.pos,y)+frogHtml(Q.pos,y,"frog","");
     return h;
   }
 
   // ---------- hopping (fly and gap) ----------
-  function hopBtns(withCatch,back,clear){
+  function hopBtns(withCatch,back,undo){
     var b='';
     // hops of 1, 5 and 10 each way; on a narrow screen the back row, the forward row, then Catch across the bottom
-    geom(); var narrow=W<600&&back;
+    geom(); var narrow=W<600;
     if(back) b+='<button type="button" class="hp back" data-h="-10">−10</button><button type="button" class="hp back" data-h="-5">−5</button><button type="button" class="hp back" data-h="-1">−1</button>';
     b+='<button type="button" class="hp" data-h="1">+1</button><button type="button" class="hp" data-h="5">+5</button><button type="button" class="hp" data-h="10">+10</button>';
-    if(withCatch) b+='<button type="button" class="hp go" data-h="c"'+(narrow?' style="grid-column:1/-1"':'')+'>🐸 '+T("Catch!","抓！")+'</button>';
-    if(clear) b+='<button type="button" class="hp clr" data-h="x"'+(narrow?' style="grid-column:1/-1"':'')+'>↺ '+T("Clear","清除")+'</button>';
-    K.btns(b,narrow?3:(back?6:3)+(withCatch?1:0)+(clear?1:0)); draw();
+    // undo: each tap takes back one hop
+    if(undo) b+='<button type="button" class="hp clr" data-h="x"'+(narrow&&!withCatch?' style="grid-column:1/-1"':'')+'>⌫ '+T("Undo","撤一步")+'</button>';
+    if(withCatch) b+='<button type="button" class="hp go" data-h="c"'+(narrow?' style="grid-column:'+(undo?'span 2':'1/-1')+'"':'')+'>🐸 '+T("Catch!","抓！")+'</button>';
+    K.btns(b,narrow?3:(back?6:3)+(withCatch?1:0)+(undo?1:0)); draw();
   }
   function hop(d){
     if(busyQ()||!Q.p||Q.typing||Q.caught||Q.arrived) return;
@@ -316,7 +327,7 @@
     var p=Q.tut&&!Q.done?{a:20,op:"+",b:12,ans:32}:flyProb(Q.L);
     p.fly=p.ans; if(Q.L<=2){ p.lo=Math.max(0,Math.min(p.a,p.ans)-3); p.hi=Math.max(p.a,p.ans)+3; } else { p.lo=Math.max(0,Math.floor((Math.min(p.a,p.ans-(Q.L>=2?9:0))-1)/10)*10); p.hi=Math.min(100,Math.ceil((Math.max(p.a,p.ans+(Q.L>=2?9:0))+1)/10)*10); }
     Q.p=p; Q.pos=p.a; Q.wlo=null; Q.pan=false; Q.path=[]; Q.hops=0; Q.caught=false; Q.flyWrong=0; Q.ate=false; Q.anim=false; Q.typing=null;
-    hopBtns(true,Q.L>=2);
+    hopBtns(true,Q.L>=2,true);
     var e=p.a+" "+p.op+" "+p.b;
     task(['The fly is hiding at <b>'+e+'</b>. Hop there and catch it!','苍蝇藏在 <b>'+e+'</b>。跳过去抓住它！'],['The fly is hiding at '+sp(e,0)+'. Hop there and catch it!','苍蝇藏在 '+sp(e,1)+'。跳过去抓住它！']);
     if(Q.tut&&!Q.done) tutTell(); else tell(Q.done?["Another fly!","又来一只苍蝇！"]:["Hop by tens, fives and ones!","用十、五和一来跳！"]);
@@ -547,11 +558,12 @@
     var b=Q.bb, y=lineY(), h='<div class="water" style="top:'+(y+58)+'px"></div>'+meter(Q.n,Q.done);
     setLine(b.lo,b.hi); h+=lineHtml(y,{extra:Q.L<=2?[b.v]:[]});
     h+='<div class="glowpt" style="left:'+X(b.v)+'px;top:'+y+'px"></div>';
-    if(!Q.ate) h+='<div class="fly" id="fly" style="left:'+X(b.v)+'px;top:'+(y-G.fw*1.2-30)+'px">'+FLY+'</div>';
+    if(!Q.ate) h+='<div class="fly" id="fly" style="left:'+X(b.v)+'px;top:'+flyTop(X(b.v),y-G.fw*1.2-30)+'px">'+FLY+'</div>';
     h+='<svg class="arcs" id="arcs" width="'+W+'" height="'+H+'"></svg>';
     h+=frogHtml(Q.pos,y,"frog","");
     var k=b.list.length, av, bw=Math.round(W<600?Math.min(88,(W-16)/k-8):Math.min(112,(W-40)/k-24)), av=y-G.fw*1.2-50-G.top; if(bw>av) bw=Math.max(58,Math.round(av)); var top=G.top+bw/2+6, bot=y-G.fw*1.2-50-bw/2; if(bot<top) bot=top;
-    b.list.forEach(function(x,i){ if(x.pop) return; var bx=W*(i+.5)/k, by=i%2?top+(bot-top)*.55:top;
+    var vb=vilB(), Wl=W; if(top-bw/2<vb.b){ if(vb.l/k-8>=bw*.85){ Wl=vb.l; bw=Math.min(bw,Math.round(Wl/k-8)); } else { top=Math.min(vb.b+bw/2,Math.max(top,bot)); if(bot<top) bot=top; } }
+    b.list.forEach(function(x,i){ if(x.pop) return; var bx=Wl*(i+.5)/k, by=i%2?top+(bot-top)*.55:top;
       h+='<div class="bubl" id="bb'+i+'" data-bub="'+i+'" style="left:'+bx.toFixed(0)+'px;top:'+by.toFixed(0)+'px;width:'+bw+'px;height:'+bw+'px;animation-delay:-'+x.dl+'s"><b>'+x.t+'</b><span class="bf">• ᴗ •</span></div>'; });
     return h; }
   function tapBub(i){
@@ -598,7 +610,7 @@
     r.vals.forEach(function(v,i){ var bl=r.blank.indexOf(i)>=0, f=r.fill[i], x=padX(i);
       h+='<div class="pad'+(bl?" blank":"")+'" id="pd'+i+'" data-pad="'+i+'" style="left:'+x+'px;top:'+y+'px;width:'+pw+'px;height:'+ph+'px"></div>';
       h+='<div class="pn'+(bl?(f!==undefined?" ok":" bl"+(r.sel===i?" sel":"")):"")+'" id="pn'+i+'" data-pad="'+i+'" style="left:'+x+'px;top:'+(y+ph/2+6)+'px">'+(bl?(f!==undefined?f:""):v)+'</div>'; });
-    if(!Q.ate) h+='<div class="fly" id="fly" style="left:'+padX(n-1)+'px;top:'+(y-G.fw*1.2-30)+'px">'+FLY+'</div>';
+    if(!Q.ate) h+='<div class="fly" id="fly" style="left:'+padX(n-1)+'px;top:'+flyTop(padX(n-1),y-G.fw*1.2-30)+'px">'+FLY+'</div>';
     h+=frogXY(padX(r.at),y,"");
     return h; }
   function selPad(i){ var r=Q.br; if(busyQ()||Q.k!=="bridge"||r.blank.indexOf(i)<0||r.fill[i]!==undefined) return; r.sel=i; K.tone([600],.04); draw(); }
@@ -651,9 +663,8 @@
     task(['Hop from <b>'+a+'</b> to the fly at <b>'+g+'</b>. Don\'t land on a croc! 🐊','从 <b>'+a+'</b> 跳到 <b>'+g+'</b> 的苍蝇那里，别落在鳄鱼身上！🐊']);
     tell(Q.done?["Another river!","又一条河！"]:["Plan your hops!","想好怎么跳！"]);
   }
-  // the Clear button: wipe the hops and put the frog back at the start
-  function clearHops(){ if(busyQ()||!Q.p||Q.arrived||!Q.path.length) return; Q.pos=Q.p.a; Q.path=[]; Q.hops=0; K.tone([440,330],.05); draw();
-    tell(["Start again from "+Q.p.a+".","从 "+Q.p.a+" 重新开始。"]); }
+  // the Undo button: the frog hops back one step, each tap takes back one more hop
+  function undoHop(){ if(busyQ()||!Q.p||Q.arrived||Q.caught||!Q.path.length) return; var last=Q.path.pop(); Q.pos=last[0]; Q.hops=Math.max(0,Q.hops-1); K.tone([440,330],.05); draw(); }
   function crocLand(){ var p=Q.p, v=Q.pos, y=lineY();
     if(p.crocs.indexOf(v)>=0){ miss(); chomp(); Q.anim=true; var c=document.querySelector('.croc[data-cr="'+v+'"]'); if(c){ c.classList.remove("snap"); void c.offsetWidth; c.classList.add("snap"); }
       var f=$("frog"); if(f) f.classList.add("spin");
@@ -783,13 +794,14 @@
       rainTick(); },250); }
   function drawRain(){
     var r=Q.rn, y=lineY(), h='<div class="water" style="top:'+(y+58)+'px"></div>';
-    h+='<div class="tbar" id="tbar" style="top:'+(G.top-30)+'px"><i style="width:'+(r.left/r.total*100).toFixed(1)+'%"></i></div>';
+    h+='<div class="tbar" id="tbar" style="top:'+(G.top-30)+'px;right:'+Math.max(W*.27,W-vilB().l)+'px"><i style="width:'+(r.left/r.total*100).toFixed(1)+'%"></i></div>';
     setLine(r.lo,r.hi); h+='<div class="nl" style="left:'+(X(r.lo)-6)+'px;width:'+(X(r.hi)-X(r.lo)+12)+'px;top:'+y+'px"></div>';
     for(var v=r.lo;v<=r.hi;v+=10) h+='<div class="tk" style="left:'+X(v)+'px;top:'+(y-11)+'px;height:22px"></div>';
     var pw=Math.round(Math.max(34,Math.min(56,5*G.ux-4)));
     r.pads.forEach(function(v){ h+='<div class="pad rp" data-rp="'+v+'" style="left:'+X(v)+'px;top:'+(y+4)+'px;width:'+pw+'px;height:'+Math.round(pw*.55)+'px"></div><div class="pn" data-rp="'+v+'" style="left:'+X(v)+'px;top:'+(y+pw*.28+8)+'px">'+v+'</div>'; });
     h+='<svg class="arcs" id="arcs" width="'+W+'" height="'+H+'"></svg>';
-    var k=r.flies.length; r.flies.forEach(function(f,i){ if(f.eaten) return; var fx=W*(i+.5)/k, fy=G.top+4+(W<600&&i%2?46:0);
+    var k=r.flies.length, vb=vilB(), Wl=W, ft=G.top+4; if(ft<vb.b){ if(vb.l/k>=84) Wl=vb.l; else ft=vb.b; }
+    r.flies.forEach(function(f,i){ if(f.eaten) return; var fx=Wl*(i+.5)/k, fy=ft+(W<600&&i%2?46:0);
       h+='<div class="rfly'+(r.sel===i?" sel":"")+'" id="rf'+i+'" data-rf="'+i+'" style="left:'+fx.toFixed(0)+'px;top:'+fy+'px"><div class="fl">'+FLY+'</div><b class="ex">'+f.t+'</b></div>'; });
     h+=frogHtml(Q.pos,y,"frog","");
     return h; }
@@ -834,7 +846,7 @@
   function padOk(v){ var e=$("av"); if(e){ e.textContent=v; e.style.background="#bff0cf"; e.style.color="#1f7a3f"; e.style.borderColor="#2f9e5b"; } }
   $("btns").addEventListener("click",function(e){ var b=e.target.closest?e.target.closest("button"):null; if(!b||!Q) return;
     if(b.hasAttribute("data-d")) return key(b.getAttribute("data-d"));
-    if(b.hasAttribute("data-h")){ var hv=b.getAttribute("data-h"); return hv==="c"?catchFly():hv==="x"?clearHops():hop(+hv); }
+    if(b.hasAttribute("data-h")){ var hv=b.getAttribute("data-h"); return hv==="c"?catchFly():hv==="x"?undoHop():hop(+hv); }
     if(b.hasAttribute("data-pl")) return planCard(b.getAttribute("data-pl"));
     if(b.hasAttribute("data-o")&&Q.choose&&!busyQ()) return Q.choose(+b.getAttribute("data-o"),b);
   });
@@ -855,7 +867,8 @@
     if(Q.k==="bubble"&&/^[1-4]$/.test(e.key)){ var bl=document.querySelectorAll(".bubl"); if(bl[+e.key-1]) tapBub(+bl[+e.key-1].getAttribute("data-bub")); return; }
     if(Q.k==="fly"||Q.k==="gap"||Q.k==="croc"){ var m={"ArrowUp":10,"ArrowRight":1,"ArrowLeft":-1,"ArrowDown":-10}[e.key];
       if(m){ if(m>0||Q.L>=2||Q.k!=="fly") hop(m); e.preventDefault(); }
-      if((e.key==="Enter"||e.key===" ")&&Q.k==="fly"){ catchFly(); e.preventDefault(); } }
+      if((e.key==="Enter"||e.key===" ")&&Q.k==="fly"){ catchFly(); e.preventDefault(); }
+      if(e.key==="Backspace"&&Q.k!=="gap"){ undoHop(); e.preventDefault(); } }
   });
 
   // ---------- the round is won ----------
@@ -866,9 +879,12 @@
     var extra=Q.gold?(Q.tries?1:3):0;
     K.done(true,Q.tries);
     if(extra){ S.coins+=extra; K.D.coins+=extra; K.save(); K.hud(); K.later(function(){ K.float("⭐ +"+extra+" 🪙"); },500); }
-    var c=$("vilb"); if(c){ var b=document.createElement("div"); b.className="brick"; b.textContent="🪷"; b.style.left=(W/2)+"px"; b.style.top=(H/2)+"px"; $("stage").appendChild(b);
-      K.later(function(){ b.style.left=(W-56)+"px"; b.style.top="22px"; b.style.transform="scale(.5)"; },60);
-      K.later(function(){ b.remove(); drawBadge(true); K.tone([392,523,659],.06); },900); }
+    var c=$("vilb"); if(c){ var t='<div class="vt">'+T("🏡 My pond village","🏡 我的池塘村")+'</div>', old=c.querySelector("svg"), big=document.createElement("div");
+      big.className="vilbig"; big.innerHTML=t+(old?old.outerHTML:"")+'<div class="vn">&nbsp;</div>'; $("stage").appendChild(big);
+      setTimeout(function(){ big.classList.add("in"); },30);
+      setTimeout(function(){ big.innerHTML=t+vilSvg(progress())+'<div class="vn">'+T("Your village grew!","你的村子长大啦！")+'</div>'; big.classList.add("grow"); drawBadge(false); K.tone([392,523,659,784],.07); },650);
+      setTimeout(function(){ big.classList.remove("in"); big.classList.add("out"); },2300);
+      setTimeout(function(){ big.remove(); drawBadge(true); },2850); }
   }
   var mo=new MutationObserver(function(){ var o=$("over"); if(!o||o.querySelector(".endbadge")) return; var h2=o.querySelector("h2"); if(!h2) return;
     h2.insertAdjacentHTML("afterend",'<div class="endbadge" style="background:#eafaf6;border-radius:18px;padding:6px">'+vilSvg(progress())+'</div>'); });
