@@ -252,7 +252,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
 
   // ---------- grid orders: put cupcakes on the shelf, or candles on the cake ----------
   // the shelf (or cake) has a spot more than needed each way, so the child must choose where the rows and columns go
-  function startGrid(kind){ var easy=D.n<=2||D.bad; Q.r=2+rnd(easy?2:3); Q.c=2+rnd(easy?3:4); Q.R=Q.r+1+rnd(2); Q.C=Q.c+1+rnd(2); if(Q.C>7) Q.C=7; if(Q.R>5) Q.R=5; Q.on={}; Q.kind=kind; Q.lit=false; Q.out=false; Q.draw=drawGrid; drawGrid();
+  function startGrid(kind){ var g=grow(); Q.r=2+rnd(g?3:2); Q.c=2+rnd(2+g); Q.R=Q.r+1+rnd(2); Q.C=Q.c+1+rnd(2); if(Q.C>7) Q.C=7; if(Q.R>5) Q.R=5; Q.on={}; Q.kind=kind; Q.lit=false; Q.out=false; Q.draw=drawGrid; drawGrid();
     $("task").innerHTML=kind==="shelf"?Lg('Put the cupcakes on the shelf: <b>'+Q.r+' rows</b>, <b>'+Q.c+' in each row</b>! Tap the spots.','把纸杯蛋糕摆上货架：<b>'+Q.r+' 排</b>，<b>每排 '+Q.c+' 个</b>！点空位。'):Lg('Put candles on the cake: <b>'+Q.r+' rows</b>, <b>'+Q.c+' in each row</b>! Tap the spots.','在蛋糕上插蜡烛：<b>'+Q.r+' 行</b>，<b>每行 '+Q.c+' 根</b>！点空位。');
     btns('<button type="button" id="clr">↺ '+Lg('Clear','清空')+'</button><span></span><button type="button" class="main" id="go">✓ '+Lg('Done','好了')+'</button>');
     $("clr").onclick=function(){ if(busy) return; Q.on={}; drawGrid(); }; $("go").onclick=checkGrid;
@@ -294,7 +294,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
   function frown(){ var o=document.querySelector("#crit .order"); if(o){ o.classList.remove("shake"); void o.offsetWidth; o.classList.add("shake"); } }
 
   // ---------- peek: the cream covers most of the box; only the top row and the left column show ----------
-  function startPeek(){ var easy=D.n<=2||D.bad; Q.r=2+rnd(easy?2:3); Q.c=3+rnd(easy?2:3); Q.open=false; Q.draw=drawPeek; drawPeek();
+  function startPeek(){ var g=grow(); Q.r=2+rnd(g?3:2); Q.c=3+rnd(1+g); Q.open=false; Q.draw=drawPeek; drawPeek();
     say(Lg("Oops, cream all over the box!","哎呀，奶油把盒子盖住了！"));
     askNum(Lg('How many donuts are in the box?','盒子里一共有几个甜甜圈？'),function(v){ var n=Q.r*Q.c;
       if(v===n){ Q.open=true; busy=true; drawPeek(); var sv=$("work"); sv.classList.remove("dance"); void sv.offsetWidth; sv.classList.add("dance"); tone([523,659,784],.1); say(Lg(rowsOf(Q.r,Q.c)+" = "+n+"! They dance! 💃",rowsOf(Q.r,Q.c)+" = "+n+"！甜甜圈跳起舞来！💃")); return setTimeout(function(){ done(true); },1500); }
@@ -309,7 +309,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     $("work").innerHTML=h; sizeWork(vw,vh); }
 
   // ---------- mouse: a full tray, then a mouse runs off with some cookies ----------
-  function startMouse(){ var easy=D.n<=2||D.bad; Q.r=2+rnd(easy?2:3); Q.c=3+rnd(easy?2:3); var n=Q.r*Q.c, k=2+rnd(easy?2:3); Q.k=k; Q.gone={};
+  function startMouse(){ var g=grow(), easy=!g; Q.r=2+rnd(g?3:2); Q.c=3+rnd(1+g); var n=Q.r*Q.c, k=2+rnd(easy?2:3); Q.k=k; Q.gone={};
     var all=[]; for(var i=0;i<n;i++) all.push(i); shuffle(all).slice(0,k).forEach(function(i){ Q.gone[i]=1; });
     Q.stolen=false; Q.draw=drawMouse; drawMouse(); btns(""); busy=true; $("task").innerHTML=Lg('Look at the cookie tray…','看看这盘饼干……');
     say(Lg("Fresh cookies!","刚出炉的饼干！"));
@@ -331,8 +331,8 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     $("work").innerHTML=h; sizeWork(vw,vh); }
 
   // ---------- sheet: how many ways can the cookies go in equal rows? find 2 ----------
-  var SHEETN=[8,10,12,18,20];
-  function startSheet(){ Q.n=SHEETN[rnd(SHEETN.length)]; Q.found=[]; Q.rows=0; Q.draw=drawSheet; drawSheet(); sheetBtns();
+  var SHEETN=[8,10,12,18,20]; function pick2(a){ return a[rnd(a.length)]; }
+  function startSheet(){ Q.n=grow()<2?pick2([8,10,12]):SHEETN[rnd(SHEETN.length)]; Q.found=[]; Q.rows=0; Q.draw=drawSheet; drawSheet(); sheetBtns();
     say(Lg("Rows must be equal, with none left over!","每行一样多，一个也不能剩！")); }
   function sheetBtns(){ $("ans").style.display="none"; busy=false;
     $("task").innerHTML=Lg('Bake <b>'+Q.n+' cookies</b> in equal rows! How many rows? Find <b>2 ways</b>.','把 <b>'+Q.n+' 块饼干</b>排成一样多的几行去烤！排几行？找出 <b>2 种</b>排法。')+(Q.found.length?' ✅ '+Q.found.map(function(r){ return rowsOf(r,Q.n/r); }).join(" · "):"");
@@ -360,7 +360,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
 
   // ---------- boss: two customers argue. Turn the tray to see who is right ----------
   function startTurn(){ Q.pair=0; Q.need=2; Q.draw=drawTurn; newPair(); }
-  function newPair(){ var r, c; do{ r=2+rnd(3); c=r+1+rnd(3); }while(c>6);
+  function newPair(){ var r, c; do{ r=Q.pair?2+rnd(3):2+rnd(2); c=r+1+rnd(Q.pair?3:2); }while(c>6);
     Q.a=[r,c]; if(Q.pair===0||rnd(2)) Q.b=[c,r]; else { var b; do{ b=[c+(rnd(2)?1:-1),r]; }while(b[0]<2||b[0]===r||b[0]*b[1]===r*c); Q.b=b; }
     Q.turned=false; Q.stage="pick"; busy=false; $("ans").style.display="none"; drawTurn();
     $("task").innerHTML=Lg('🐰 says <b>'+Q.a[0]+' rows of '+Q.a[1]+'</b> is more. 🐻 says <b>'+Q.b[0]+' rows of '+Q.b[1]+'</b> is more. Who is right?','🐰 说 <b>'+Q.a[0]+' 行，每行 '+Q.a[1]+' 个</b>多；🐻 说 <b>'+Q.b[0]+' 行，每行 '+Q.b[1]+' 个</b>多。谁对？');
@@ -393,7 +393,11 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
 
   var NEWB={shelf:function(){ startGrid("shelf"); },candles:function(){ startGrid("candles"); },peek:startPeek,mouse:startMouse,sheet:startSheet,turn:startTurn};
   // level 3: two lively orders first, the brownie tray in the middle, the boss last
-  function l3Plan(){ var f=shuffle(["shelf","candles","peek","mouse","sheet"]); return [f[0],f[1],"tray",f[2],f[3],"turn"]; }
+  // four of the lively orders and the brownie tray, from easy to hard, then the boss
+  var BRANK={shelf:1,candles:2,peek:3,tray:4,mouse:5,sheet:6};
+  function l3Plan(){ var f=shuffle(["shelf","candles","peek","mouse","sheet"]).slice(0,4).concat(["tray"]); return f.sort(function(a,b){ return BRANK[a]-BRANK[b]; }).concat(["turn"]); }
+  // bigger trays as the level goes on
+  function grow(){ return D.n<=2||D.bad?0:D.n<=4?1:2; }
   // ---------- one order ----------
   function gen(){
     var easy=D.n<=2||D.bad, hard=!easy&&D.streak>=3;
@@ -429,7 +433,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
     if(Q.t==="mouse") return "🍪 🐭!";
     if(Q.t==="sheet") return "🍪 "+Lg("in rows","排成行");
     if(Q.t==="turn") return "🐰 🆚 🐻";
-    if(Q.t==="share") return (Q.food==="pizza"?"🍕":"🍰")+" "+Lg(FR[Q.parts][0],FR[Q.parts][2]);
+    if(Q.t==="share") return (Q.food==="pizza"?"🍕":"🍰")+" "+Lg(Q.parts+" equal pieces","平均 "+Q.parts+" 份");
     if(Q.t==="equal") return (Q.food==="pizza"?"🍕":"🍰")+" "+Lg(FR[Q.parts][0],FR[Q.parts][2])+" ?";
     return "🍪 ?";
   }
@@ -464,7 +468,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
       say(Lg("Rows go across ↔, columns go up and down ↕.","行是横的，列是竖的。"));
     } else if(t==="share"){
       drawShare();
-      $("task").innerHTML=Lg('Cut the '+(Q.food==="pizza"?"pizza":"cake")+' into <b>'+FR[Q.parts][0]+'</b>: '+Q.parts+' equal shares! Tap the marks.','把'+(Q.food==="pizza"?"披萨":"蛋糕")+'平均分成 <b>'+Q.parts+' 份</b>（'+FR[Q.parts][2]+'）！点边上的记号。');
+      $("task").innerHTML=Lg('Cut the '+(Q.food==="pizza"?"pizza":"cake")+' into <b>'+Q.parts+' equal shares</b>! Tap the marks.','把'+(Q.food==="pizza"?"披萨":"蛋糕")+'平均分成 <b>'+Q.parts+' 份</b>！点边上的记号。');
       btns('<button type="button" id="clr">↺ '+Lg('Clear','清空')+'</button><span></span><button type="button" class="main" id="go">🔪 '+Lg('Share!','分！')+'</button>');
       $("clr").onclick=function(){ if(busy) return; Q.cuts={}; drawShare(); };
       $("go").onclick=checkShare;
@@ -521,12 +525,12 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:20}
   // what is each piece called?
   function askName(){
     $("task").innerHTML=Lg('Each piece is one <b>___</b> of the '+(Q.food==="pizza"?"pizza":"cake")+'.','每一块是整个'+(Q.food==="pizza"?"披萨":"蛋糕")+'的<b>几分之一</b>？');
-    btns([2,3,4].map(function(n){ return '<button type="button" data-v="'+n+'">'+Lg('one '+FR[n][1],FR[n][3])+'</button>'; }).join(""),"pick3");
+    btns([2,3,4].map(function(n){ return '<button type="button" data-v="'+n+'">'+Lg(FR[n][1],FR[n][3])+'</button>'; }).join(""),"pick3");
     [].forEach.call($("btns").querySelectorAll("button"),function(b){ b.onclick=function(){ if(busy) return;
       if(+b.dataset.v===Q.parts){ return done(!Q.fixed); }
       Q.tries++; b.classList.add("bad"); b.disabled=true; tone([200,150],.12,"sawtooth"); say(Lg("Count the pieces: 2 halves, 3 thirds, 4 fourths.","数一数有几块：2 块是二分之一，3 块是三分之一，4 块是四分之一。"));
       if(Q.tries>=2){ busy=true; setTimeout(function(){ done(false); },1400); } }; });
-    say(Lg("How many equal pieces are there?","一共几块一样大的？"));
+    say(Lg("Name one piece!","给一块起个名字！"));
   }
   // which one is cut into equal shares? (one right, two wrong)
   function showEqual(){

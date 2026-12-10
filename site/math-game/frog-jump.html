@@ -180,12 +180,16 @@
   // level 1 starts by reading the number line, then hops; the race (make a ten) comes from level 3
   // each day: two lively games first, the calmer ones (fly, gap, where) in between, and the fly rain boss last
   var FUN={1:["bubble","guess","bridge"],2:["bubble","guess","bridge","croc"]}, CALM={1:["where","fly"],2:["where","fly","gap"]};
+  // the five games of the day are put in order from easy to hard, then the boss
+  var RANK={bubble:1,bridge:2,where:3,guess:4,fly:5,croc:6,gap:7,plan:8,race:9};
   function dayPlan(L){ var f=shuf((FUN[L]||["bubble","guess","bridge","croc","plan","race"]).slice()), c=shuf((CALM[L]||["fly","gap","where"]).slice());
-    return [f[0],f[1],c[0],f[2],c[1],"rain"]; }
+    return [f[0],f[1],c[0],f[2],c[1]].sort(function(a,b){ return RANK[a]-RANK[b]; }).concat(["rain"]); }
+  // how hard this part is: 0 for the first part of an early game, up to 2 later in the day
+  function lvl(){ return Math.min(2,(Q.done||0)+(K.D.n>=4?1:0)); }
   function round(){
-    var L=K.L, tut=K.D.tut&&K.D.n===3;
+    var L=K.L;
     if(!K.D.plan||K.D.n<=1||K.D.planL!==L){ K.D.plan=dayPlan(L); K.D.planL=L; }
-    var g=tut?"fly":K.D.plan[(K.D.n-1)%6]; if(window.__frogOnly) g=window.__frogOnly;
+    var g=K.D.plan[(K.D.n-1)%6], tut=K.D.tut&&g==="fly"&&K.D.plan.indexOf("fly")===K.D.n-1; if(window.__frogOnly) g=window.__frogOnly;
     curL=L; last=g; Q={k:g,tries:0,wrong:0,gold:K.D.n===4&&!tut,L:L,tut:tut,done:0};
     drawBadge(false);
     if(NEWS[g]) NEWS[g](); else if(g==="fly") startFly(); else if(g==="gap") startGap(); else if(g==="where") startWhere(); else startRace();
@@ -502,9 +506,9 @@
 
   // ---------- bubble: pop the bubble whose sum lands on the glowing spot ----------
   function startBub(){ Q.n=Q.gold?4:3; Q.bg="transparent"; newBub(); }
-  function bubOne(L){ var a,b,op,v;
-    for(var t=0;t<200;t++){ op=L>=2&&K.rnd(2)?"−":"+";
-      if(L===1) b=K.rnd(2)?pick([10,20,30]):rint(2,9); else if(L===2) b=K.rnd(3)?pick([10,20,30,40,rint(2,9)]):rint(1,2)*10+rint(1,9); else b=rint(1,3)*10+rint(1,9);
+  function bubOne(L){ var a,b,op,v, e=lvl();
+    for(var t=0;t<200;t++){ op=L>=2&&e>0&&K.rnd(2)?"−":"+";
+      if(e===0) b=K.rnd(2)?pick([10,20,30]):rint(2,9); else if(L===1) b=K.rnd(2)?pick([10,20,30]):rint(2,9); else if(L===2) b=K.rnd(3)?pick([10,20,30,40,rint(2,9)]):rint(1,2)*10+rint(1,9); else b=rint(1,3)*10+rint(1,9);
       if(op==="+"){ a=rint(10,Math.max(10,95-b)); v=a+b; } else { a=rint(b+6,97); v=a-b; }
       if(v>=3&&v<=97&&v!==Q.lastT) break; }
     return {a:a,op:op,b:b,v:v}; }
@@ -514,7 +518,7 @@
     [[c.a,c.op,c.b+10],[c.a,c.op,c.b-10],[c.a+1,c.op,c.b],[c.a-1,c.op,c.b],[c.a,c.op,c.b+1],[c.a,c.op,c.b-1],[c.a,other,c.b],[c.a+10,c.op,c.b],[c.a-10,c.op,c.b],[c.a,c.op,c.b<10?c.b*10:c.b%10||c.b+1]].forEach(function(x){
       if(x[0]<1||x[2]<1||x[0]>99||(L===1&&x[1]!==c.op)) return; var w=valOf(x[0],x[1],x[2]); if(w<0||w>100||w===v) return;
       if(cand.some(function(y){ return y.v===w; })) return; cand.push({a:x[0],op:x[1],b:x[2],v:w}); });
-    var list=shuf(cand).slice(0,L===1?2:3).concat([c]); shuf(list);
+    var list=shuf(cand).slice(0,L===1||lvl()===0?2:3).concat([c]); shuf(list);
     list.forEach(function(x,i){ x.t=x.a+" "+x.op+" "+x.b; x.pop=false; x.dl=(i*.37%1).toFixed(2); });
     var lo=Math.max(0,Math.floor(v/10)*10-10), hi=lo+30; if(hi>100){ hi=100; lo=70; }
     Q.lastT=v; Q.bb={v:v,lo:lo,hi:hi,list:list,c:c}; Q.pos=lo; Q.ate=false; Q.anim=false; Q.typing=null;
@@ -554,13 +558,13 @@
   function startBridge(){ Q.n=Q.gold?3:2; Q.bg="transparent"; newBridge(); }
   function newBridge(){
     geom(); var L=Q.L, np=W<600?6:8, step, s, vals, i;
-    step=L===1?1:L===2?pick([1,2,10]):pick([2,5,10]); if(L>=4&&K.rnd(3)===0) step=-step;
+    var e=lvl(); step=L===1?1:L===2?[10,1,2][e]:[10,5,2][e]; if(L>=4&&e===2&&K.rnd(2)) step=-step;
     var A=Math.abs(step);
     for(var t=0;t<200;t++){ s=step>0?rint(1,99-A*(np-1)):rint(A*(np-1)+1,99);
       if(A===5&&L<=4) s=s-s%5+5; if(A===10&&s%10===0) s++;
       if(s+step*(np-1)<=100&&s+step*(np-1)>=0&&s<=100&&s!==Q.lastS) break; }
     Q.lastS=s; vals=[]; for(i=0;i<np;i++) vals.push(s+i*step);
-    var nb=L===1?2:3, idx=shuf([2,3,4,5,6,7].filter(function(k){ return k<np; })).slice(0,nb).sort(function(a,b){ return a-b; });
+    var nb=L===1||e===0?2:3, idx=shuf([2,3,4,5,6,7].filter(function(k){ return k<np; })).slice(0,nb).sort(function(a,b){ return a-b; });
     var miss=idx.map(function(k){ return vals[k]; }), extra=[];
     shuf(miss.slice()).forEach(function(m){ [m+1,m-1,m+10,m-10,m+2].forEach(function(d){ if(extra.length<2&&d>=0&&d<=100&&vals.indexOf(d)<0&&extra.indexOf(d)<0&&K.rnd(2)) extra.push(d); }); });
     for(var e=1;extra.length<2;e++){ var d2=miss[0]+(e%2?e:-e)*(A===1?2:1); if(d2>=0&&d2<=100&&vals.indexOf(d2)<0&&extra.indexOf(d2)<0) extra.push(d2); }
@@ -621,7 +625,7 @@
   // ---------- croc: hop to the fly without landing on a croc ----------
   function startCroc(){ Q.n=Q.gold?3:2; Q.bg="transparent"; newCroc(); }
   function newCroc(){
-    var L=Q.L, back=L>=3&&K.rnd(3)===0, tens=L===1?1:L===2?2:rint(2,3), a, g, d;
+    var L=Q.L, e=lvl(), back=L>=3&&e===2&&K.rnd(2)===0, tens=Math.min(L===1?1:L===2?2:3,1+e), a, g, d;
     for(var t=0;t<200;t++){ d=tens*10+rint(2,8); a=back?rint(d+3,97):rint(3,97-d); g=back?a-d:a+d; if(a%10&&a!==Q.lastA) break; }
     Q.lastA=a; var s=back?-1:1, crocs=[]; for(var k=1;k<=tens;k++) crocs.push(a+s*10*k);
     var p={a:a,op:back?"−":"+",b:d,ans:g,fly:g,crocs:crocs};
@@ -646,8 +650,8 @@
   function startPlan(){ Q.n=Q.gold?3:2; Q.bg="transparent"; newPlan(); }
   function opt101(d){ d=Math.abs(d); var t=Math.floor(d/10), o=d%10; return Math.min(t+o,o?t+1+10-o:t); }
   function newPlan(){
-    var L=Q.L, back=L>=3&&K.rnd(3)===0, a, d, g;
-    for(var t=0;t<200;t++){ d=rint(1,L<=2?3:4)*10+pick(L<=1?[1,2,3,8,9]:[1,2,3,4,6,7,8,9]); a=back?rint(d+3,97):rint(3,97-d); g=back?a-d:a+d; if(a%10&&a!==Q.lastA) break; }
+    var L=Q.L, e=lvl(), back=L>=3&&e===2&&K.rnd(2)===0, a, d, g;
+    for(var t=0;t<200;t++){ d=rint(1,Math.min(L<=2?3:4,1+e))*10+pick(e===0?[1,2,3]:L<=1?[1,2,3,8,9]:[1,2,3,4,6,7,8,9]); a=back?rint(d+3,97):rint(3,97-d); g=back?a-d:a+d; if(a%10&&a!==Q.lastA) break; }
     Q.lastA=a; var p={a:a,op:back?"−":"+",b:d,ans:g,fly:g};
     if(Q.L<=2){ p.lo=Math.max(0,Math.min(a,g)-3); p.hi=Math.min(100,Math.max(a,g)+3); } else { p.lo=Math.max(0,Math.floor((Math.min(a,g)-1)/10)*10); p.hi=Math.min(100,Math.ceil((Math.max(a,g)+1)/10)*10); }
     Q.p=p; Q.pos=a; Q.wlo=null; Q.pan=false; Q.path=[]; Q.hops=0; Q.plan=[]; Q.planWrong=0; Q.ate=false; Q.anim=false; Q.typing=null; Q.caught=false; Q.arrived=false;
@@ -690,8 +694,8 @@
 
   // ---------- guess: tap about where the number is on a line marked only at the ends ----------
   function startGuess(){ Q.n=Q.gold?4:3; Q.bg="transparent"; newGuess(); }
-  function newGuess(){ var v; do{ v=rint(4,96); }while(v%10===0||Math.abs(v-50)<3||v===Q.lastG); Q.lastG=v;
-    Q.gs={v:v,tol:Q.L<=2?6:Q.L===3?5:4,tap:null}; Q.ate=false; Q.anim=false; Q.typing=null; noBtns(); draw();
+  function newGuess(){ var v, e=lvl(); do{ v=e===0?pick([25,75,45,55,15,85]):rint(4,96); }while(v%10===0||(e>0&&Math.abs(v-50)<3)||v===Q.lastG); Q.lastG=v;
+    Q.gs={v:v,tol:(Q.L<=2?6:Q.L===3?5:4)+(e===0?2:0),tap:null}; Q.ate=false; Q.anim=false; Q.typing=null; noBtns(); draw();
     task(['Where is <b>'+v+'</b>? Tap the number line!','<b>'+v+'</b> 在哪里？在数轴上点一下！']);
     tell(Q.done?["Another fly!","又来一只！"]:["The fly is hiding there. Aim the tongue!","苍蝇就藏在那里，瞄准甩舌头！"]); }
   function guessY(){ return Math.round(G.top+(H-G.top)*.4); }
@@ -705,7 +709,7 @@
     h+=frogXY(W/2,fy,"");
     return h; }
   function tapGuess(cx,cy){
-    if(busyQ()||Q.k!=="guess"||!Q.gs) return; var sc=$("scene").getBoundingClientRect(), x=cx-sc.left, yy=cy-sc.top, y=guessY(), g=Q.gs;
+    if(busyQ()||Q.k!=="guess"||!Q.gs) return; var se=$("scene"), sc=se.getBoundingClientRect(), z=sc.width/(se.offsetWidth||sc.width)||1, x=(cx-sc.left)/z, yy=(cy-sc.top)/z, y=guessY(), g=Q.gs;
     if(yy>H-G.fw*1.2-20||yy<G.top-10) return;
     x=Math.max(X(0),Math.min(X(100),x)); var tv=Math.round((x-X(0))/G.ux), err=Math.abs(tv-g.v); g.tap=tv; Q.anim=true;
     var fy=H-G.fw*.9-14, mx=W/2, my=fy-G.fw*.84-2+G.fw*.51, L=Math.hypot(x-mx,y-my), ang=Math.atan2(x-mx,my-y)*180/Math.PI;

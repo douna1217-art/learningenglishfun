@@ -263,8 +263,8 @@
   function gridMove(d,to){ var gd=Q.gd; if(!gd||busyQ()||Q.k!=="grid"||(gd.cx&&gd.cy)) return; var ax=gd.cx?"y":"x", M=ax==="x"?gd.a:gd.b;
     gd[ax]=to!=null?Math.max(0,Math.min(M,to)):Math.max(0,Math.min(M,gd[ax]+d)); if(Q.act) Q.act.at=gd[ax]; K.tone([500+gd[ax]*6],.03); draw(); }
   // a tap on the pallet: the nearest whole number along the side being cut
-  function gridTap(ev){ var gd=Q.gd; if(!gd||busyQ()||Q.k!=="grid"||(gd.cx&&gd.cy)) return; var g=gd.geo(), r=$("scene").getBoundingClientRect(), best=0, bd=1e9, M=gd.cx?gd.b:gd.a;
-    for(var p=0;p<=M;p++){ var d=gd.cx?Math.abs(g.py(p)-(ev.clientY-r.top)):Math.abs(g.px(p)-(ev.clientX-r.left)); if(d<bd){ bd=d; best=p; } }
+  function gridTap(ev){ var gd=Q.gd; if(!gd||busyQ()||Q.k!=="grid"||(gd.cx&&gd.cy)) return; var g=gd.geo(), se=$("scene"), r=se.getBoundingClientRect(), z=r.width/(se.offsetWidth||r.width)||1, best=0, bd=1e9, M=gd.cx?gd.b:gd.a;
+    for(var p=0;p<=M;p++){ var d=gd.cx?Math.abs(g.py(p)-(ev.clientY-r.top)/z):Math.abs(g.px(p)-(ev.clientX-r.left)/z); if(d<bd){ bd=d; best=p; } }
     gridMove(0,best); }
   function gridCut(){ var gd=Q.gd; if(!gd||busyQ()||Q.k!=="grid"||(gd.cx&&gd.cy)) return; var a=gd.a, b=gd.b, eq=a+" × "+b+" = "+N(a*b);
     if(!gd.cx){ var p=gd.x;
