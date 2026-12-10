@@ -170,10 +170,18 @@
   // ---------- a round ----------
   var KINDS={1:["truck","blocks","park","cards","vault"],2:["truck","blocks","park","cards","vault"]};
   var START={truck:newTruck,blocks:startBlocks,park:newPark,cards:startCards,vault:startVault,pack:startPack};
+  function dayPlan(games){
+    var calm=["blocks","cards"], fun=games.filter(function(g){ return calm.indexOf(g)<0; }).filter(function(g){ return g!=="truck"; }), cl=games.filter(function(g){ return calm.indexOf(g)>=0; });
+    fun.sort(function(){ return Math.random()-.5; }); cl.sort(function(){ return Math.random()-.5; });
+    var f=["truck"].concat(fun), out=[f.shift(),f.shift()];
+    while(f.length||cl.length){ if(cl.length) out.push(cl.shift()); if(f.length) out.push(f.shift()); }
+    for(var i=0;out.length<6;i++) out.push(out[1+i%(out.length-1)]);
+    return out; }
   function round(){
     var L=K.L, tut=K.D.tut&&K.D.n===1, games=KINDS[L]||["truck","blocks","park","cards","vault","pack"];
-    var bag=[]; games.forEach(function(g){ if(g===last) return; var w=1+Math.min(3,S.weak[g]||0)+(g==="pack"&&L>=4?1:0); for(var i=0;i<w;i++) bag.push(g); });
-    var g=tut?"truck":pick(bag); if(window.__cityOnly) g=window.__cityOnly;
+    // the day opens with the lively games (the truck first), and the calmer ones (blocks, digit cards) come later, between lively ones
+    if(!K.D.plan||K.D.n<=1||K.D.planL!==L) K.D.plan=dayPlan(games), K.D.planL=L;
+    var g=tut?"truck":K.D.plan[(K.D.n-1)%K.D.plan.length]; if(window.__cityOnly) g=window.__cityOnly;
     curL=L; last=g; Q={k:g,tries:0,wrong:0,gold:K.D.n===4&&!tut,L:L,tut:tut,done:0};
     Q.n={truck:3,blocks:3,park:3,cards:2,vault:1,pack:2}[g]+(Q.gold?1:0);
     drawBadge(false); K.hideAll();

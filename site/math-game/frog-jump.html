@@ -41,6 +41,14 @@
 .fly{position:absolute;z-index:6;width:40px;line-height:0;transform:translate(-50%,-50%);transition:left .35s,top .35s,transform .35s}
 .fly svg{width:100%;height:auto}.fly .wg{animation:wing .12s infinite alternate;transform-origin:22px 12px}@keyframes wing{to{transform:scaleY(.6)}}
 .fly.eaten{transform:translate(-50%,-50%) scale(.1)}
+.tongue{position:absolute;z-index:5;width:9px;margin-left:-4.5px;border-radius:5px;background:#ff5d86;box-shadow:inset -2px 0 0 #e23d6b;transform-origin:50% 100%;transform:scaleY(0);animation:tng .62s ease-in-out forwards}
+.tongue::before{content:"";position:absolute;left:50%;top:-9px;width:20px;height:18px;margin-left:-10px;border-radius:50%;background:#ff5d86;box-shadow:inset -3px -2px 0 #e23d6b}
+@keyframes tng{0%{transform:scaleY(0)}35%{transform:scaleY(1)}55%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+.fly.grab{transition:top .26s ease-in,transform .26s ease-in;transform:translate(-50%,-50%) scale(.45)}.fly.grab .wg{animation-duration:.05s}
+.fly.gone{display:none}
+.frog.chew svg{animation:fchew .22s ease-in-out 3}@keyframes fchew{50%{transform:scale(1.12,.88)}}
+.gulpb{position:absolute;z-index:8;transform:translate(-50%,-100%);background:#fff;border-radius:14px;padding:2px 10px;font:700 1.15rem Fredoka,sans-serif;color:#d6394e;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.15);animation:gpop .9s ease-out forwards}
+@keyframes gpop{0%{transform:translate(-50%,-60%) scale(.3)}25%{transform:translate(-50%,-100%) scale(1.15)}40%{transform:translate(-50%,-100%) scale(1)}100%{transform:translate(-50%,-150%) scale(1)}}
 .flag{position:absolute;z-index:3;transform:translate(-50%,-100%);font-size:1.6rem;line-height:1}
 .lane{position:absolute;z-index:1;height:4px;margin-top:-2px;border-radius:2px;background:rgba(214,69,143,.45)}
 .tk.pk{background:rgba(214,69,143,.6)}
@@ -208,7 +216,7 @@
     else { Q.wlo=null; setLine(p.lo,p.hi); h+=lineHtml(y,{extra:[p.a]}); }
     var arcs=''; for(var i=0;i<Q.path.length;i++) arcs+=arcPath(Q.path[i][0],Q.path[i][1],y);
     h+='<svg class="arcs" id="arcs" width="'+W+'" height="'+H+'">'+arcs+'</svg>';
-    if(Q.k==="gap"||Q.caught) h+='<div class="fly" id="fly" style="left:'+X(p.fly)+'px;top:'+(y-G.fw*1.2-30)+'px">'+FLY+'</div>';
+    if((Q.k==="gap"||Q.caught)&&!Q.ate) h+='<div class="fly" id="fly" style="left:'+X(p.fly)+'px;top:'+(y-G.fw*1.2-30)+'px">'+FLY+'</div>';
     h+=hereHtml(Q.pos,y)+frogHtml(Q.pos,y,"frog","");
     return h;
   }
@@ -247,7 +255,7 @@
   function newFly(){
     var p=Q.tut&&!Q.done?{a:20,op:"+",b:12,ans:32}:flyProb(Q.L);
     p.fly=p.ans; if(Q.L<=2){ p.lo=Math.max(0,Math.min(p.a,p.ans)-3); p.hi=Math.max(p.a,p.ans)+3; } else { p.lo=Math.max(0,Math.floor((Math.min(p.a,p.ans-(Q.L>=2?9:0))-1)/10)*10); p.hi=Math.min(100,Math.ceil((Math.max(p.a,p.ans+(Q.L>=2?9:0))+1)/10)*10); }
-    Q.p=p; Q.pos=p.a; Q.wlo=null; Q.pan=false; Q.path=[]; Q.hops=0; Q.caught=false; Q.flyWrong=0; Q.anim=false; Q.typing=null;
+    Q.p=p; Q.pos=p.a; Q.wlo=null; Q.pan=false; Q.path=[]; Q.hops=0; Q.caught=false; Q.flyWrong=0; Q.ate=false; Q.anim=false; Q.typing=null;
     hopBtns(true,Q.L>=2);
     var e=p.a+" "+p.op+" "+p.b;
     task(['The fly is hiding at <b>'+e+'</b>. Hop there and catch it!','苍蝇藏在 <b>'+e+'</b>。跳过去抓住它！'],['The fly is hiding at '+sp(e,0)+'. Hop there and catch it!','苍蝇藏在 '+sp(e,1)+'。跳过去抓住它！']);
@@ -255,11 +263,23 @@
   }
   function tutTell(){ if(!Q||!Q.tut||Q.done||Q.k!=="fly") return; var left=Q.p.ans-Q.pos;
     tell(left>=10?["Tap +10 for a big hop!","点 +10，跳一大步！"]:left>=5?["Tap +5 to hop five!","点 +5，一下跳五个！"]:left>0?["Now tap +1 for small hops.","现在点 +1，跳一小步。"]:left===0?["You are there! Tap 🐸 Catch!","到了！点 🐸 抓！"]:["Too far! Tap −1 to come back.","跳过了！点 −1 跳回来。"]); }
+  // the frog shoots its tongue up, the fly sticks to the tip and is pulled into the mouth, then the frog chews and says GULP
+  function eatFly(){
+    var f=$("frog"), fl=$("fly"), st=$("scene"), y=lineY(), gap=Q.k==="gap"; Q.ate=true; if(!f||!fl||!st) return;
+    var x=X(Q.pos), my=y-G.fw*.33-2, fy=y-G.fw*1.2-30, len=Math.max(20,my-fy);
+    f.classList.add("open"); fl.style.left=x+"px";
+    var t=document.createElement("div"); t.className="tongue"; t.style.left=x+"px"; t.style.top=(my-len)+"px"; t.style.height=len+"px"; st.appendChild(t);
+    K.tone([660],.05,"square");
+    K.later(function(){ fl.classList.add("grab"); fl.style.top=my+"px"; },230);
+    K.later(function(){ fl.classList.add("gone"); f.classList.remove("open"); f.classList.add("chew"); gulp();
+      var b=document.createElement("div"); b.className="gulpb"; b.textContent=pick([T("GULP!","咕嘟！"),T("Yum!","好吃！"),T("Munch!","吧唧！")]); b.style.left=x+"px"; b.style.top=(y-G.fw*.9)+"px"; st.appendChild(b); K.later(function(){ if(b.parentNode) b.parentNode.removeChild(b); },950); },540);
+    K.later(function(){ if(t.parentNode) t.parentNode.removeChild(t); },700);
+    if(gap){ Q.anim=true; K.later(function(){ if(!Q||Q.k!=="gap") return; Q.anim=false; draw(); },800); }
+  }
   function catchFly(){
     if(busyQ()||Q.k!=="fly"||Q.caught) return; var p=Q.p;
     if(Q.pos===p.ans){ Q.caught=true; Q.anim=true; draw(); var f=$("frog"), fl=$("fly"), y=lineY();
-      if(f) f.classList.add("open"); gulp(); yay();
-      K.later(function(){ if(fl){ fl.style.left=X(Q.pos)+"px"; fl.style.top=(y-G.fw*.5)+"px"; fl.classList.add("eaten"); } },250);
+      yay(); eatFly();
       var few=Q.hops<=opt(p.b,Q.L<2)&&!Q.flyWrong;
       tell(few?["Fewest hops! ⭐ A gold coin!","跳得最少！⭐ 奖一个金币！"]:pick([["Got it!","抓到啦！"],["Yum!","真好吃！"]]));
       if(few){ S.coins++; K.D.coins++; K.save(); K.hud(); K.later(function(){ K.float("⭐ +1 🪙"); },300); }
@@ -275,13 +295,13 @@
   function newGap(){
     var L=Q.L, a, d; do{ a=rint(10,70); d=rint(12,L>=4?48:32); }while(a+d>99||d%10===0);
     var p={a:a,op:"+",b:d,ans:d,fly:a+d}; if(L<=2){ p.lo=Math.max(0,a-3); p.hi=a+d+3; } else { p.lo=Math.max(0,Math.floor((a-1)/10)*10); p.hi=Math.min(100,Math.ceil((a+d+9)/10)*10); }
-    Q.p=p; Q.pos=a; Q.wlo=null; Q.pan=false; Q.path=[]; Q.hops=0; Q.arrived=false; Q.anim=false; Q.typing=null;
+    Q.p=p; Q.pos=a; Q.wlo=null; Q.pan=false; Q.path=[]; Q.hops=0; Q.arrived=false; Q.ate=false; Q.anim=false; Q.typing=null;
     hopBtns(false,true);
     task(['The fly is at <b>'+p.fly+'</b>. Hop to it!','苍蝇在 <b>'+p.fly+'</b>。跳过去！']);
     tell(Q.done?["One more!","再来一个！"]:["Watch the jumps you make.","记住你跳了哪几下。"]);
   }
-  function arrived(){ var p=Q.p; Q.arrived=true; K.tone([523,784],.07);
-    Q.typing=gapAns; pad(); draw();
+  function arrived(){ var p=Q.p;
+    Q.typing=gapAns; pad(); draw(); Q.arrived=true; eatFly();
     task(['How far did the frog hop? <b>'+p.a+' + </b><span class="av" id="av"></span><b> = '+p.fly+'</b>','青蛙一共跳了多远？<b>'+p.a+' + </b><span class="av" id="av"></span><b> = '+p.fly+'</b>'],['How far did the frog hop? '+p.a+' plus what equals '+p.fly+'?','青蛙一共跳了多远？'+p.a+' 加几等于 '+p.fly+'？']);
     tell(["You got there! Add up your jumps.","到啦！把跳的每一下加起来。"]); }
   function gapAns(v){ var p=Q.p;
