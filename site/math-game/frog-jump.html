@@ -56,6 +56,7 @@
 .hc{position:absolute;z-index:6;transform:translateX(-50%);white-space:nowrap;background:#fff;border-radius:16px;padding:4px 12px;font:700 1rem Fredoka,sans-serif;box-shadow:0 2px 0 rgba(0,0,0,.12)}.hc .me{color:#2f9e5b}.hc .pk{color:#d6458f}.wrap.fitted .hc{font-size:1.2rem}
 .btns .hp{font-family:Fredoka,sans-serif;font-size:1.35rem;padding:10px 0}
 .btns .hp.back{background:#ffe1cf}.btns .hp.go{background:#f5b301;color:#3b2a00;box-shadow:0 4px 0 #b88a00}
+.btns .hp.clr{background:#e3ecff;color:#2d3f7a;font-size:1.15rem}
 .btns .pd{font-family:Fredoka,sans-serif;font-size:1.4rem;padding:7px 0}
 .btns .card{font-family:Fredoka,sans-serif;font-size:1.7rem;padding:12px 0;background:#e6f7ee;color:#1f7a3f}
 .av{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;min-width:1.9em;height:1.55em;padding:0 .2em;margin:2px .15em;border-radius:12px;background:#fff;border:3px solid #f5b301;box-shadow:0 3px 0 rgba(0,0,0,.12);color:#a06a00;font:700 1.45em/1 Fredoka,sans-serif}.av:empty{animation:avb 1.4s ease-in-out infinite}@keyframes avb{50%{border-color:#ffe08a;background:#fffbe8}}
@@ -280,14 +281,15 @@
   }
 
   // ---------- hopping (fly and gap) ----------
-  function hopBtns(withCatch,back){
+  function hopBtns(withCatch,back,clear){
     var b='';
     // hops of 1, 5 and 10 each way; on a narrow screen the back row, the forward row, then Catch across the bottom
     geom(); var narrow=W<600&&back;
     if(back) b+='<button type="button" class="hp back" data-h="-10">−10</button><button type="button" class="hp back" data-h="-5">−5</button><button type="button" class="hp back" data-h="-1">−1</button>';
     b+='<button type="button" class="hp" data-h="1">+1</button><button type="button" class="hp" data-h="5">+5</button><button type="button" class="hp" data-h="10">+10</button>';
     if(withCatch) b+='<button type="button" class="hp go" data-h="c"'+(narrow?' style="grid-column:1/-1"':'')+'>🐸 '+T("Catch!","抓！")+'</button>';
-    K.btns(b,narrow?3:(back?6:3)+(withCatch?1:0)); draw();
+    if(clear) b+='<button type="button" class="hp clr" data-h="x"'+(narrow?' style="grid-column:1/-1"':'')+'>↺ '+T("Clear","清除")+'</button>';
+    K.btns(b,narrow?3:(back?6:3)+(withCatch?1:0)+(clear?1:0)); draw();
   }
   function hop(d){
     if(busyQ()||!Q.p||Q.typing||Q.caught||Q.arrived) return;
@@ -645,10 +647,13 @@
     var p={a:a,op:back?"−":"+",b:d,ans:g,fly:g,crocs:crocs};
     if(Q.L<=2){ p.lo=Math.max(0,Math.min(a,g)-3); p.hi=Math.min(100,Math.max(a,g)+3); } else { p.lo=Math.max(0,Math.floor((Math.min(a,g)-1)/10)*10); p.hi=Math.min(100,Math.ceil((Math.max(a,g)+1)/10)*10); }
     Q.p=p; Q.pos=a; Q.wlo=null; Q.pan=false; Q.path=[]; Q.hops=0; Q.arrived=false; Q.ate=false; Q.anim=false; Q.typing=null; Q.caught=false;
-    hopBtns(false,true);
+    hopBtns(false,true,true);
     task(['Hop from <b>'+a+'</b> to the fly at <b>'+g+'</b>. Don\'t land on a croc! 🐊','从 <b>'+a+'</b> 跳到 <b>'+g+'</b> 的苍蝇那里，别落在鳄鱼身上！🐊']);
     tell(Q.done?["Another river!","又一条河！"]:["Plan your hops!","想好怎么跳！"]);
   }
+  // the Clear button: wipe the hops and put the frog back at the start
+  function clearHops(){ if(busyQ()||!Q.p||Q.arrived||!Q.path.length) return; Q.pos=Q.p.a; Q.path=[]; Q.hops=0; K.tone([440,330],.05); draw();
+    tell(["Start again from "+Q.p.a+".","从 "+Q.p.a+" 重新开始。"]); }
   function crocLand(){ var p=Q.p, v=Q.pos, y=lineY();
     if(p.crocs.indexOf(v)>=0){ miss(); chomp(); Q.anim=true; var c=document.querySelector('.croc[data-cr="'+v+'"]'); if(c){ c.classList.remove("snap"); void c.offsetWidth; c.classList.add("snap"); }
       var f=$("frog"); if(f) f.classList.add("spin");
@@ -829,7 +834,7 @@
   function padOk(v){ var e=$("av"); if(e){ e.textContent=v; e.style.background="#bff0cf"; e.style.color="#1f7a3f"; e.style.borderColor="#2f9e5b"; } }
   $("btns").addEventListener("click",function(e){ var b=e.target.closest?e.target.closest("button"):null; if(!b||!Q) return;
     if(b.hasAttribute("data-d")) return key(b.getAttribute("data-d"));
-    if(b.hasAttribute("data-h")){ var hv=b.getAttribute("data-h"); return hv==="c"?catchFly():hop(+hv); }
+    if(b.hasAttribute("data-h")){ var hv=b.getAttribute("data-h"); return hv==="c"?catchFly():hv==="x"?clearHops():hop(+hv); }
     if(b.hasAttribute("data-pl")) return planCard(b.getAttribute("data-pl"));
     if(b.hasAttribute("data-o")&&Q.choose&&!busyQ()) return Q.choose(+b.getAttribute("data-o"),b);
   });
