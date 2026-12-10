@@ -75,6 +75,8 @@
 .story .st{display:block;margin-top:6px;padding:4px 8px;border-radius:10px;background:#eef4ff}.story .st.done{background:#d6f5e6}
 .btns .pd{font-family:Fredoka,sans-serif;font-size:1.4rem;padding:7px 0}
 .btns .mv{font-family:Fredoka,sans-serif;font-size:1.3rem;padding:8px 0}
+.btns .mv.hold{font-size:1.15rem}.btns .mv.hold.on{background:#ffe082;box-shadow:0 4px 0 #f9a825}
+.holdsign{position:absolute;left:50%;top:42%;max-width:92%;white-space:normal;text-align:center;transform:translate(-50%,-50%);z-index:30;background:#fff;color:#4527a0;border-radius:18px;padding:10px 20px;font:700 1.25rem Fredoka,sans-serif;box-shadow:0 0 0 4px #7e57c2,0 6px 0 4px rgba(0,0,0,.15);white-space:nowrap;pointer-events:none}
 .av{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;min-width:1.9em;height:1.55em;padding:0 .2em;margin:2px .15em;border-radius:12px;background:#fff;border:3px solid #f5b301;box-shadow:0 3px 0 rgba(0,0,0,.12);color:#a06a00;font:700 1.45em/1 Fredoka,sans-serif}.av:empty{animation:avb 1.4s ease-in-out infinite}@keyframes avb{50%{border-color:#ffe08a;background:#fffbe8}}
 .av.no{background:#ffd6d0;color:#b0352c;border-color:#e8504a;animation:kshake .4s}
 .hand{position:absolute;font-size:2rem;z-index:9;pointer-events:none;animation:tap 1s ease-in-out infinite}@keyframes tap{50%{transform:translateY(10px)}}
@@ -200,20 +202,26 @@
   function padOk(v){ var e=$("av"); if(e){ e.textContent=v; e.style.background="#bff0cf"; e.style.color="#1f7a3f"; e.style.borderColor="#2f9e5b"; } }
   $("btns").addEventListener("click",function(e){ var b=e.target.closest?e.target.closest("button"):null; if(!b||!Q) return;
     if(b.hasAttribute("data-d")) return key(b.getAttribute("data-d"));
+    if(b.hasAttribute("data-hold")) return holdRocket();
     if(b.hasAttribute("data-mv")) return steer(b.getAttribute("data-mv")==="l"?-1:1);
     if(b.hasAttribute("data-w")) return scaleBtn(b.getAttribute("data-w"));
   });
 
   // ---------- rocket: steer under the rock with the answer ----------
   function startRocket(){
-    Q.n=Q.gold?8:6; Q.got=0; Q.lane=1; Q.bg="transparent"; Q.pause=false;
-    K.btns('<button type="button" class="mv" data-mv="l">◀</button><button type="button" class="mv" data-mv="r">▶</button>',2);
+    Q.n=Q.gold?8:6; Q.got=0; Q.lane=1; Q.bg="transparent"; Q.pause=false; Q.hold=false;
+    K.btns('<button type="button" class="mv" data-mv="l">◀</button><button type="button" class="mv hold" data-hold="1">⏸</button><button type="button" class="mv" data-mv="r">▶</button>',3);
     newRow(); draw();
     tell(Q.tut?["Move the rocket under the rock with the answer, then tap its lane to launch!","把火箭开到写着答案的陨石下面，再点一下就发射！"]:["Fly! Tap the rocket's lane to launch!","出发！算好了点一下就发射！"]);
     var lt=0; (function loop(t){ if(!Q||Q.k!=="rocket"||Q.over) return; if(!lt) lt=t; var dt=Math.min(60,t-lt); lt=t;
-      if(!Q.pause&&!K.busy){ var sp2=Q.speed*(window.__baseSpeed||1); if(Q.tut&&Q.y>=.62&&Q.lane!==Q.row.opts.indexOf(Q.row.ans)) sp2=0; Q.y+=dt*sp2; placeRocks(); if(Q.y>=.78) hitRow(); }
+      if(!Q.pause&&!Q.hold&&!K.busy){ var sp2=Q.speed*(window.__baseSpeed||1); if(Q.tut&&Q.y>=.62&&Q.lane!==Q.row.opts.indexOf(Q.row.ans)) sp2=0; Q.y+=dt*sp2; placeRocks(); if(Q.y>=.78) hitRow(); }
       raf=requestAnimationFrame(loop); })(0);
   }
+  // pause: the rocks stop so there is time to work it out; the question stays on screen
+  function holdRocket(){ if(!Q||Q.k!=="rocket"||Q.over||K.busy||Q.pause&&!Q.hold) return; Q.hold=!Q.hold; K.tone(Q.hold?[520,390]:[390,520],.06);
+    var hb=document.querySelector('#btns [data-hold]'); if(hb){ hb.textContent=Q.hold?"▶️ "+T("Go on","继续"):"⏸"; hb.classList.toggle("on",Q.hold); }
+    var sg=$("holdsign"); if(Q.hold&&!sg){ sg=document.createElement("div"); sg.id="holdsign"; sg.className="holdsign"; var ry=rockY(); sg.style.top=(ry<H*.5?Math.min(H-120,ry+Math.min(84,W*.2)+50):Math.max(G.top+30,ry-60))+"px"; sg.innerHTML="⏸ "+T("Paused: work it out, then go on!","暂停：算一算，好了再继续！"); $("stage").appendChild(sg); }
+    if(!Q.hold&&sg) sg.remove(); }
   function newRow(){
     var p=problem(Q.L), ans=p.ans, list=[ans], pref=[];
     var regroup=(p.op==="+"&&p.a%10+p.b%10>=10)||(p.op==="−"&&p.a%10<p.b%10);
@@ -236,9 +244,9 @@
   }
   function placeRocks(){ var y=rockY(); for(var i=0;i<3;i++){ var e=$("rk"+i); if(e) e.style.top=y+"px"; } }
   // launch early: the rocket flies up into the rock above it
-  function launch(){ if(!Q||Q.k!=="rocket"||Q.over||K.busy||Q.pause||Q.res||Date.now()-(Q.moved||0)<300) return; Q.pause=true; var s=$("ship");
+  function launch(){ if(!Q||Q.k!=="rocket"||Q.over||K.busy||Q.pause||Q.hold||Q.res||Date.now()-(Q.moved||0)<300) return; Q.pause=true; var s=$("ship");
     if(s){ s.style.transition="left .18s ease-out,top .32s ease-in"; s.style.top=(rockY()+Math.min(84,W*.2)*.42)+"px"; } K.tone([300,600,900],.05); K.later(hitRow,340); }
-  function steer(d){ if(!Q||Q.k!=="rocket"||Q.over||K.busy||Q.pause) return; var l=Math.max(0,Math.min(2,Q.lane+d)); if(l===Q.lane) return; Q.lane=l; Q.moved=Date.now(); var s=$("ship"); if(s) s.style.left=laneX(l)+"px"; K.tone([440],.03,"sine"); }
+  function steer(d){ if(!Q||Q.k!=="rocket"||Q.over||K.busy||Q.pause||Q.hold) return; var l=Math.max(0,Math.min(2,Q.lane+d)); if(l===Q.lane) return; Q.lane=l; Q.moved=Date.now(); var s=$("ship"); if(s) s.style.left=laneX(l)+"px"; K.tone([440],.03,"sine"); }
   function hitRow(){
     var p=Q.row, ok=p.opts[Q.lane]===p.ans; Q.pause=true; Q.res={lane:Q.lane,ok:ok};
     var e=$("rk"+Q.lane), ge=$("rk"+p.opts.indexOf(p.ans)); if(ge) ge.classList.add("good"); if(e&&!ok) e.classList.add("bad");
@@ -491,7 +499,7 @@
       if(Q.p&&Q.p.op==="−"){ if(c("[data-rod]")) return takeAway("r"); if(c("[data-dot]")||c("#frm")) return takeAway("o"); } }
   });
   document.addEventListener("keydown",function(e){ if(!Q||$("over")||K.busy) return;
-    if(Q.k==="rocket"){ if(e.key===" "||e.key==="Enter"||e.key==="ArrowUp"){ launch(); e.preventDefault(); } if(e.key==="ArrowLeft"){ steer(-1); e.preventDefault(); } if(e.key==="ArrowRight"){ steer(1); e.preventDefault(); } return; }
+    if(Q.k==="rocket"){ if(e.key==="p"||e.key==="P"||e.key==="Escape"){ holdRocket(); e.preventDefault(); return; } if(e.key===" "||e.key==="Enter"||e.key==="ArrowUp"){ launch(); e.preventDefault(); } if(e.key==="ArrowLeft"){ steer(-1); e.preventDefault(); } if(e.key==="ArrowRight"){ steer(1); e.preventDefault(); } return; }
     if(Q.typing){ if(/^[0-9]$/.test(e.key)) key(e.key); if(e.key==="Backspace"){ key("x"); e.preventDefault(); } if(e.key==="Enter"){ key("ok"); e.preventDefault(); } return; }
     if(Q.k==="scale"&&!Q.story){ var m={"ArrowUp":"+10","ArrowRight":"+1","ArrowDown":"-10","ArrowLeft":"-1","Enter":"w"}[e.key]; if(m){ scaleBtn(m); e.preventDefault(); } }
   });

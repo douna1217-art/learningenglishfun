@@ -427,24 +427,38 @@
     return h; }
 
   // ---------- surprises the tornado drops: a cow, a toilet, a smelly sock ----------
-  function surprise(next){ var sc=Q.scene, kind=pick(["cow","loo","sock"]), n=rint(3,9); Q.su={kind:kind,next:next,sc:sc,n:0};
+  var SHP=[
+    ["🚽","A toilet flies past! Its lid is a round oval. Is the lid a quadrilateral?","一个马桶飞过去了！马桶盖是圆圆的椭圆形。它是四边形吗？",0,"A quadrilateral has 4 straight sides. A round lid has no straight sides at all.","四边形有 4 条直直的边。圆圆的盖子一条直边都没有。"],
+    ["🍕","A pizza slice whooshes by! It has 3 straight sides. Is it a quadrilateral?","一块披萨嗖地飞过！它有 3 条直边。它是四边形吗？",0,"A quadrilateral needs 4 sides. 3 sides make a triangle.","四边形要有 4 条边。3 条边是三角形。"],
+    ["📺","A TV spins past! Its screen has 4 straight sides. Is the screen a quadrilateral?","一台电视转着飞过！屏幕有 4 条直边。屏幕是四边形吗？",1,"4 straight sides that close up: that is a quadrilateral.","4 条直边围起来，就是四边形。"],
+    ["🪁","A kite zooms by! It has 4 straight sides. Is it a quadrilateral?","一只风筝飞过！它有 4 条直边。它是四边形吗？",1,"Any shape with 4 straight sides is a quadrilateral, even a kite.","只要有 4 条直边就是四边形，风筝也是。"],
+    ["🚪","A door flaps past! It has 4 sides and 4 square corners. Is it a rectangle?","一扇门扑腾着飞过！它有 4 条边、4 个直角。它是长方形吗？",1,"4 sides and 4 square corners make a rectangle.","4 条边、4 个直角就是长方形。"],
+    ["🧇","A waffle flies by! It has 4 equal sides and 4 square corners. Is it a square?","一块华夫饼飞过！它有 4 条一样长的边和 4 个直角。它是正方形吗？",1,"4 equal sides and 4 square corners: a square.","4 条边一样长，4 个直角，就是正方形。"],
+    ["🪙","A coin rolls through the air! It is a circle. Does it have 4 corners?","一枚硬币在空中滚过！它是圆形。它有 4 个角吗？",0,"A circle has no corners at all.","圆形一个角都没有。"],
+    ["🖼️","A picture frame flips past! Its 4 sides are 2 long and 2 short, with square corners. Is it a square?","一个相框翻着飞过！4 条边 2 条长 2 条短，都是直角。它是正方形吗？",0,"A square needs all 4 sides the same. This one is a rectangle.","正方形 4 条边一样长。这个是长方形。"]];
+  var surBag=[], shpBag=[];
+  function surprise(next){ var sc=Q.scene; if(!surBag.length) surBag=K.shuffle(["cow","loo","sock","hen","octo"]); var kind=surBag.shift(), n=rint(3,9); Q.su={kind:kind,next:next,sc:sc,n:0};
     Q.scene=surScene; K.hideAll(); Q.typing=null; Q.sel=null;
     if(kind==="cow"){ Q.su.cards=K.shuffle([[String(4*n),0],[String(4*n+4),9],[String(n+4),8]]); K.tone([200,150],.2,"sawtooth");
       task(["🐄 MOOO! A cow drops out of the sky: “I have 4 legs. How many legs do "+n+" cows have?”","🐄 哞——！天上掉下一头牛：“我有 4 条腿。"+n+" 头牛一共有几条腿？”"]); }
-    if(kind==="loo"){ Q.su.cards=K.shuffle([[T("No","不是"),0],[T("Yes","是"),9]]); K.tone([500,300],.1);
-      task(["🚽 A toilet flies past! Its lid is a round oval. Is the lid a quadrilateral?","🚽 一个马桶飞过去了！马桶盖是圆圆的椭圆形。它是四边形吗？"]); }
+    if(kind==="loo"){ if(!shpBag.length) shpBag=K.shuffle(SHP.slice()); var sp=shpBag.shift(); Q.su.sp=sp; Q.su.cards=K.shuffle([[T("No","不是"),sp[3]?9:0],[T("Yes","是"),sp[3]?0:9]]); K.tone([500,300],.1);
+      task([sp[0]+" "+sp[1],sp[0]+" "+sp[2]]); }
+    if(kind==="hen"){ Q.su.cards=K.shuffle([[String(2*n),0],[String(2*n+2),9],[String(n+2),8]]); K.tone([700,900,700],.08);
+      task(["🐔 BAWK! "+n+" chickens tumble out of the tornado. Each chicken has 2 legs. How many legs in all?","🐔 咯咯哒！龙卷风里掉出 "+n+" 只鸡。每只鸡 2 条腿，一共几条腿？"]); }
+    if(kind==="octo"){ n=rint(2,5); Q.su.cards=K.shuffle([[String(8*n),0],[String(8*n+8),9],[String(n+8),8]]); K.tone([250,350],.12);
+      task(["🐙 SPLAT! "+n+" octopuses land on the roof. Each one has 8 arms. How many arms in all?","🐙 啪嗒！"+n+" 只章鱼落在屋顶上。每只有 8 条腿，一共几条腿？"]); }
     if(kind==="sock"){ Q.su.cards=K.shuffle([[String(n),0],[String(2*n+2),9],[String(n+2),8]]); K.tone([300,250],.12,"square");
       task(["🧦 PEE-YEW! Smelly socks rain down: "+(2*n)+" socks. A pair is 2 socks. How many pairs?","🧦 好臭！天上掉下 "+(2*n)+" 只臭袜子。一双是 2 只，一共几双？"]); }
     draw(); }
   function surScene(){ var su=Q.su, bx=area(), wide=bx.w>560, h='<div class="dim"></div>', cx=bx.x+bx.w/2, kw=Math.min(wide?170:112,(bx.w-16)/3), cy=bx.y+bx.h*.34;
-    h+='<div class="smon" style="left:'+f1(cx)+'px;top:'+f1(cy)+'px">'+{cow:"🐄",loo:"🚽",sock:"🧦🧦🧦"}[su.kind]+'</div>';
+    h+='<div class="smon" style="left:'+f1(cx)+'px;top:'+f1(cy)+'px">'+(su.kind==="loo"?su.sp[0]:{cow:"🐄",sock:"🧦🧦🧦",hen:"🐔🐔🐔",octo:"🐙🐙"}[su.kind])+'</div>';
     su.cards.forEach(function(cd,k){ h+='<div class="sbub wide'+(su.n&&!cd[1]?" hit":"")+'" data-u="'+cd[1]+'" style="left:'+f1(cx+(k-(su.cards.length-1)/2)*kw)+'px;top:'+f1(bx.y+bx.h*.72)+'px;width:'+f1(kw-10)+'px">'+cd[0]+'</div>'; });
     if(!Q.anim&&!su.n) Q.act={t:"tap",sel:'#scene [data-u="0"]',trap:null};
     return h; }
   function surTap(j){ var su=Q.su; if(!su||Q.anim||su.n) return;
-    if(j!==0){ K.tone([300],.06); return tell(su.kind==="cow"?["Each cow has 4 legs: add 4 for every cow, or multiply.","每头牛 4 条腿：每多一头牛就加 4，也可以用乘法。"]:su.kind==="loo"?["A quadrilateral has 4 straight sides. A round lid has no straight sides at all.","四边形有 4 条直直的边。圆圆的盖子一条直边都没有。"]:["Put the socks in groups of 2: how many groups?","把袜子 2 只 2 只分成一组：能分几组？"]); }
+    if(j!==0){ K.tone([300],.06); return tell(su.kind==="cow"?["Each cow has 4 legs: add 4 for every cow, or multiply.","每头牛 4 条腿：每多一头牛就加 4，也可以用乘法。"]:su.kind==="loo"?[su.sp[4],su.sp[5]]:su.kind==="hen"?["Each chicken has 2 legs: count by 2s, or multiply.","每只鸡 2 条腿：2 个 2 个地数，也可以用乘法。"]:su.kind==="octo"?["Each octopus has 8 arms: add 8 for every octopus, or multiply.","每只章鱼 8 条腿：每多一只就加 8，也可以用乘法。"]:["Put the socks in groups of 2: how many groups?","把袜子 2 只 2 只分成一组：能分几组？"]); }
     su.n=1; K.tone([523,659,784],.07); honk();
-    tell(su.kind==="cow"?["🐄 The cow moos happily and lands on a cloud.","🐄 牛开心地哞了一声，落在一朵云上。"]:su.kind==="loo"?["🚽 FLUSH! The toilet zooms away like a rocket.","🚽 哗啦！马桶像火箭一样飞走了。"]:["🧦 You pin the socks up to dry. Phew!","🧦 你把袜子夹起来晾干。呼！"]);
+    tell(su.kind==="cow"?["🐄 The cow moos happily and lands on a cloud.","🐄 牛开心地哞了一声，落在一朵云上。"]:su.kind==="loo"?[su.sp[0]+" WHOOSH! "+su.sp[4],su.sp[0]+" 呼——！"+su.sp[5]]:su.kind==="hen"?["🐔 The chickens lay an egg each and run off. BAWK!","🐔 每只鸡下了一个蛋就跑了。咯咯哒！"]:su.kind==="octo"?["🐙 The octopuses wave all their arms and slide away.","🐙 章鱼挥着所有的腿滑走了。"]:["🧦 You pin the socks up to dry. Phew!","🧦 你把袜子夹起来晾干。呼！"]);
     draw(); Q.anim=true; burst();
     K.later(function(){ if(Q.over) return; var s2=Q.su; Q.su=null; Q.scene=s2.sc; Q.anim=false; s2.next(); },1800); }
 

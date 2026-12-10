@@ -151,6 +151,9 @@
 @media (max-width:600px){.smon{font-size:3.2rem}.sbub{font-size:1rem}.tkt{font-size:1.1rem}.gmach{font-size:3rem}.bin i{font-size:1.6rem}.bin b{font-size:.72rem}.pill{font-size:.9rem;height:30px;line-height:30px;min-width:32px}
  .sl{font-size:.85rem}.dino{font-size:2rem}.dino.big{font-size:2.4rem}.roll{font-size:2.1rem}.roll b{font-size:.8rem}.chase{font-size:2rem}.dozer{font-size:2.2rem}.poo{font-size:1.4rem}}
 .usq{display:inline-block;width:.9em;height:.9em;vertical-align:-.1em;background:#ffcc80;box-shadow:inset 0 0 0 2px #c98b45;margin-right:2px}
+
+.smon .baby{display:block;margin:0 auto;overflow:visible;animation:bhatch 1.6s ease-in-out infinite}
+@keyframes bhatch{0%,100%{transform:rotate(0)}20%{transform:rotate(-6deg)}40%{transform:rotate(6deg)}60%{transform:rotate(0)}}
 </style>
 </head><body>
 <script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20270101a"></script><script src="g1kit.js?v=20270101a"></script>
@@ -284,7 +287,7 @@
   var AV="<span class='av' id='av'></span>";
 
   // ---------- my patrol car: built once; the horn sounds on every right answer ----------
-  var APC=[["#e53935","#b71c1c"],["#1e88e5","#0d47a1"],["#43a047","#1b5e20"],["#fb8c00","#e65100"]], FACES=["🦖","🐣","🤪","🎺"], HATS=["🚨","🎈","🦴","🌴"];
+  var APC=[["#e53935","#b71c1c"],["#1e88e5","#0d47a1"],["#43a047","#1b5e20"],["#fb8c00","#e65100"]], FACES=["🦖","🐲","🤪","🎺"], HATS=["🚨","🎈","🦴","🌴"];
   function myC(){ return S.drag||{c:0,e:0,t:0}; }
   function honk(t){ t=t==null?myC().e:t; [function(){ K.tone([130,105,85,70],.16,"sawtooth"); },function(){ K.tone([1400,1750,1400,1750],.05,"sine"); },function(){ K.tone([95,75,88,62],.12,"square"); },function(){ K.tone([523,659,784,1047],.08,"triangle"); }][t](); }
   function chefMini(){ var a=myC(); return '<span class="chf'+(S.crown?" gold":"")+'" style="background:'+APC[a.c][0]+';box-shadow:inset 0 -4px 0 '+APC[a.c][1]+'"><i class="fc">🚙</i><i class="sp">'+FACES[a.e]+'</i><i class="tp">'+(S.crown?"👑":HATS[a.t])+'</i></span>'; }
@@ -365,10 +368,19 @@
   $("scene").addEventListener("pointercancel",function(){ if(drg){ if(drg.gh) drg.gh.remove(); drg=null; draw(); } });
 
   // ---------- surprises: a talking egg, a tail drawing, a dino-poo shape ----------
-  function surprise(next){ var sc=Q.scene, kind=pick(["egg","tail","poo"]), L=lv(); Q.su={kind:kind,next:next,sc:sc,n:0};
+  // the baby dino asks a different shape question each time: [question en, zh, caption, answers [en,zh,right?], why en, why zh]
+  var EGGQ=[
+    ["Is a square a rectangle too?","正方形也是长方形吗？","⬛ = ▭ ?",[["Yes","是",1],["No","不是",0],["Only big ones","只有大的才是",0]],"A rectangle needs 4 right angles. A square has 4 right angles, so it IS a rectangle.","长方形要有 4 个直角。正方形也有 4 个直角，所以它也是长方形。"],
+    ["Is every rectangle a square?","每个长方形都是正方形吗？","▭ = ⬛ ?",[["No","不是",1],["Yes","是",0],["Only small ones","只有小的才是",0]],"A square needs 4 equal sides. Most rectangles have 2 long and 2 short sides.","正方形 4 条边要一样长。大多数长方形是 2 条长边、2 条短边。"],
+    ["Is a rhombus a quadrilateral?","菱形是四边形吗？","◆ = 4 ?",[["Yes","是",1],["No","不是",0],["Only when it stands up","只有立起来才是",0]],"A rhombus has 4 straight sides, so it is a quadrilateral.","菱形有 4 条直边，所以是四边形。"],
+    ["Are all 4 sides of a rhombus the same length?","菱形的 4 条边一样长吗？","◆ ?",[["Yes","是",1],["No","不是",0],["Only 2 of them","只有 2 条一样长",0]],"That is what makes a rhombus: 4 equal sides.","菱形就是 4 条边一样长的四边形。"],
+    ["Does a triangle have 4 corners?","三角形有 4 个角吗？","▲ 4 ?",[["No","没有",1],["Yes","有",0],["Only big triangles","只有大三角形有",0]],"A triangle has 3 sides and 3 corners.","三角形有 3 条边、3 个角。"],
+    ["Does a rectangle have 4 right angles?","长方形有 4 个直角吗？","▭ ∟ ?",[["Yes","有",1],["No","没有",0],["Only 2","只有 2 个",0]],"Every rectangle has 4 right angles, like the corners of a book.","长方形都有 4 个直角，就像书的四个角。"]];
+  var surBag=[], eggBag=[];
+  function surprise(next){ var sc=Q.scene; if(!surBag.length) surBag=K.shuffle(["egg","tail","poo"]); var kind=surBag.shift(), L=lv(); Q.su={kind:kind,next:next,sc:sc,n:0};
     Q.scene=surScene; K.hideAll(); Q.typing=null; Q.sel=null;
-    if(kind==="egg"){ Q.su.cards=K.shuffle([[T("Yes","是"),0],[T("No","不是"),9],[T("Only big ones","只有大的才是"),8]]); K.tone([900,1200,900],.05);
-      task(["🥚 CRACK! A baby dino pops out: “Is a square a rectangle too?”","🥚 咔嚓！蹦出一只恐龙宝宝：“正方形也是长方形吗？”"]); }
+    if(kind==="egg"){ if(!eggBag.length) eggBag=K.shuffle(EGGQ.slice()); var eq=eggBag.shift(), wn=9; Q.su.eq=eq; Q.su.cards=K.shuffle(eq[3].map(function(a){ return [T(a[0],a[1]),a[2]?0:wn--]; })); K.tone([900,1200,900],.05);
+      task(["🥚 CRACK! A baby dino pops out: “"+eq[0]+"”","🥚 咔嚓！蹦出一只恐龙宝宝：“"+eq[1]+"”"]); }
     if(kind==="tail"){ var q=K.rnd(3); Q.su.pts=q===0?makeShape(L,"no"):q===1?[[0,0],[5,0],[6,4],[1,4],[0,1]]:makeShape(L,pick(["ot","rh","re"])); Q.su.open=q===1; Q.su.yes=q===2;
       Q.su.cards=K.shuffle(Q.su.yes?[[T("Yes","是"),0],[T("No","不是"),9]]:[[T("No","不是"),0],[T("Yes","是"),9]]); K.tone([300,500],.08);
       task(["🦕 The long-neck draws with its tail: “Is this a quadrilateral?”","🦕 长脖子恐龙用尾巴画了一个图形：“这是四边形吗？”"]); }
@@ -377,7 +389,7 @@
       task(["💩 Oops, the dinos left poo in a shape! How many right angles does it have?","💩 哎呀，恐龙便便摆成了一个形状！它有几个直角？"]); }
     draw(); }
   function surScene(){ var su=Q.su, bx=area(), wide=bx.w>560, h='<div class="dim"></div>', cx=bx.x+bx.w/2, kw=Math.min(wide?170:112,(bx.w-16)/3), cy=bx.y+bx.h*.34, sv='';
-    if(su.kind==="egg") h+='<div class="smon" style="left:'+f1(cx)+'px;top:'+f1(cy)+'px">🐣<b>⬛ = ▭ ?</b></div>';
+    if(su.kind==="egg") h+='<div class="smon" style="left:'+f1(cx)+'px;top:'+f1(cy)+'px"><svg class="baby" viewBox="0 0 120 130" width="2.2em" height="2.38em"><path d="M38,40 L44,22 L52,36 L60,16 L68,34 L78,20 L82,40 Z" fill="#ffb300" stroke="#e65100" stroke-width="3" stroke-linejoin="round"/><ellipse cx="60" cy="58" rx="36" ry="30" fill="#66bb6a" stroke="#2e7d32" stroke-width="4"/><ellipse cx="60" cy="72" rx="26" ry="15" fill="#a5d6a7"/><circle cx="46" cy="52" r="10" fill="#fff" stroke="#2e7d32" stroke-width="2.5"/><circle cx="74" cy="52" r="10" fill="#fff" stroke="#2e7d32" stroke-width="2.5"/><circle cx="48" cy="54" r="5" fill="#212121"/><circle cx="76" cy="54" r="5" fill="#212121"/><circle cx="50" cy="52" r="1.8" fill="#fff"/><circle cx="78" cy="52" r="1.8" fill="#fff"/><circle cx="54" cy="68" r="1.8" fill="#2e7d32"/><circle cx="66" cy="68" r="1.8" fill="#2e7d32"/><path d="M48,76 Q60,86 72,76" fill="none" stroke="#1b5e20" stroke-width="3" stroke-linecap="round"/><path d="M57,79 L59,84 L61,79" fill="#fff" stroke="#1b5e20" stroke-width="1.5"/><circle cx="36" cy="66" r="5" fill="#ef9a9a"/><circle cx="84" cy="66" r="5" fill="#ef9a9a"/><ellipse cx="28" cy="88" rx="9" ry="6" fill="#66bb6a" stroke="#2e7d32" stroke-width="3"/><ellipse cx="92" cy="88" rx="9" ry="6" fill="#66bb6a" stroke="#2e7d32" stroke-width="3"/><path d="M16,86 L28,96 L40,84 L52,96 L64,84 L76,96 L88,84 L104,94 Q108,128 60,128 Q12,128 16,86 Z" fill="#fffde7" stroke="#8d6e63" stroke-width="4" stroke-linejoin="round"/><circle cx="40" cy="110" r="5" fill="#c5e1a5"/><circle cx="76" cy="114" r="6" fill="#c5e1a5"/><circle cx="58" cy="104" r="3.5" fill="#c5e1a5"/></svg><b>'+su.eq[2]+'</b></div>';
     else { var F=fit(su.pts,cx,cy,bx.w*.55,bx.h*.38,wide?34:26), P=su.pts.map(F.f);
       if(su.kind==="tail") sv+=su.open?'<polyline points="'+ptsS(P)+'" fill="none" stroke="#5d4037" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>':poly(P,"#fff8e1","#5d4037",6);
       else { sv+=poly(P,"#efebe9","#795548",5); P.forEach(function(p){ h+='<div class="poo" style="left:'+f1(p[0])+'px;top:'+f1(p[1])+'px">'+(su.n?"🌸":"💩")+'</div>'; }); if(su.n) P.forEach(function(p,i){ if(isRight(su.pts,i)) sv+=rmark(P,i,Math.min(16,F.U*.5)); }); }
@@ -386,9 +398,9 @@
     if(!Q.anim&&!su.n) Q.act={t:"tap",sel:'#scene [data-u="0"]',trap:null};
     return h; }
   function surTap(j){ var su=Q.su; if(!su||Q.anim||su.n) return;
-    if(j!==0){ K.tone([300],.06); return tell(su.kind==="egg"?["A rectangle needs 4 right angles. A square has 4 right angles, so it IS a rectangle.","长方形要有 4 个直角。正方形也有 4 个直角，所以它也是长方形。"]:su.kind==="tail"?(su.yes?["Count the sides: 4 straight sides, closed up. That's a quadrilateral.","数一数：4 条直直的边，而且封口了，是四边形。"]:["A quadrilateral has exactly 4 straight sides and is closed. Count again!","四边形正好有 4 条直边，而且要封口。再数数！"]):["Look for square corners, like the corner of a book.","找像书角那样方方正正的角。"]); }
+    if(j!==0){ K.tone([300],.06); return tell(su.kind==="egg"?[su.eq[4],su.eq[5]]:su.kind==="tail"?(su.yes?["Count the sides: 4 straight sides, closed up. That's a quadrilateral.","数一数：4 条直直的边，而且封口了，是四边形。"]:["A quadrilateral has exactly 4 straight sides and is closed. Count again!","四边形正好有 4 条直边，而且要封口。再数数！"]):["Look for square corners, like the corner of a book.","找像书角那样方方正正的角。"]); }
     su.n=1; K.tone([523,659,784],.07); honk();
-    tell(su.kind==="egg"?["🐣 “MAMA!” The baby dino follows your car everywhere.","🐣 “妈妈！”恐龙宝宝跟在巡逻车后面跑。"]:su.kind==="tail"?["🦕 The long-neck wags its tail happily.","🦕 长脖子开心地摇尾巴。"]:["🌸 POP! The poo turns into flowers.","🌸 啵！便便全变成了小花。"]);
+    tell(su.kind==="egg"?["🦖 “MAMA!” The baby dino follows your car everywhere.","🦖 “妈妈！”恐龙宝宝跟在巡逻车后面跑。"]:su.kind==="tail"?["🦕 The long-neck wags its tail happily.","🦕 长脖子开心地摇尾巴。"]:["🌸 POP! The poo turns into flowers.","🌸 啵！便便全变成了小花。"]);
     draw(); Q.anim=true; burst();
     K.later(function(){ if(Q.over) return; var s2=Q.su; Q.su=null; Q.scene=s2.sc; Q.anim=false; s2.next(); },1800); }
 

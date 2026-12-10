@@ -311,7 +311,13 @@
     task(kind==="tool"?['Which tool is best to measure '+it[1]+'?','量'+it[2]+'用哪种工具最合适？']:['Which unit is best to measure the length of '+it[1]+'?','量'+it[2]+'的长度，用哪个单位最合适？']);
     tell(Q.done?pick([["Next one!","下一个！"],["Keep going!","继续！"]]):["Think: is it small, medium or very long?","想一想：它是小的、中等的，还是很长？"]);
   }
-  function drawUnits(){ var it=Q.u.it; var fs=Math.max(1.1,Math.min(2,H/380)); return meter(Q.n,Q.done,G.top-34)+'<div class="card" style="left:'+(W/2)+'px;top:'+(G.top+(H-G.top)*.45)+'px;font-size:'+fs+'rem;padding:'+(fs*10)+'px '+(fs*18)+'px"><span class="big" style="font-size:'+(fs*3)+'rem">'+it[0]+'</span>'+T(it[1].replace(/^the |^a /,""),it[2])+'</div>'; }
+  // a big blue swimming pool with lane ropes, a ladder and a swimmer, so it looks really long
+  function poolSvg(w){ var h=Math.round(w*.42), i, ln='';
+    for(i=1;i<4;i++){ var y=(h-24)*i/4+12; ln+='<line x1="16" y1="'+y+'" x2="'+(w-16)+'" y2="'+y+'" stroke="#fff" stroke-width="4" stroke-dasharray="1 0"/>';
+      for(var x=24;x<w-16;x+=26) ln+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="'+(x%52<26?"#e53935":"#fdd835")+'"/>'; }
+    return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" style="display:block;margin:0 auto 6px"><rect x="2" y="2" width="'+(w-4)+'" height="'+(h-4)+'" rx="16" fill="#cfd8dc" stroke="#90a4ae" stroke-width="4"/><rect x="12" y="12" width="'+(w-24)+'" height="'+(h-24)+'" rx="10" fill="#29b6f6"/><path d="M12,'+(h*.3)+' Q'+(w*.25)+','+(h*.24)+' '+(w*.5)+','+(h*.3)+' T'+(w-12)+','+(h*.3)+'" fill="none" stroke="#81d4fa" stroke-width="5"/>'+ln+
+      '<g stroke="#eceff1" stroke-width="5" fill="none"><path d="M'+(w-48)+',4 v30 M'+(w-30)+',4 v30"/><path d="M'+(w-48)+',18 h18 M'+(w-48)+',30 h18"/></g><text x="'+(w*.3)+'" y="'+((h-24)*2.5/4+12+h*.085)+'" font-size="'+Math.round(h*.24)+'" text-anchor="middle">🏊</text></svg>'; }
+  function drawUnits(){ var it=Q.u.it; var fs=Math.max(1.1,Math.min(2,H/380)); return meter(Q.n,Q.done,G.top-34)+'<div class="card" style="left:'+(W/2)+'px;top:'+(G.top+(H-G.top)*.45)+'px;font-size:'+fs+'rem;padding:'+(fs*10)+'px '+(fs*18)+'px"><span class="big" style="font-size:'+(fs*3)+'rem">'+(it[0]==="🏊"?poolSvg(Math.min(W*.82,620)):it[0])+'</span>'+T(it[1].replace(/^the |^a /,""),it[2])+'</div>'; }
   function chooseUnit(i,btn){
     var q=Q.u, sz=q.it[3];
     if(i===q.ans){ yay(); Q.done++; var o=q.opts[i]; Q.eq=q.it[0]+" → "+(q.kind==="tool"?{"ruler":"📏","yard":"📐","tape":"🧵"}[o]:ab(o));
@@ -332,13 +338,12 @@
     var L=Q.L, u=L===1?"in":L===2?pick(["cm","in"]):"cm", a, b, st=0;
     do{ a=rint(u==="in"?2:4,u==="in"?9:(L>=3?22:16)); b=rint(u==="in"?2:4,u==="in"?9:(L>=3?22:16)); }while(a===b||Math.abs(a-b)>(u==="in"?6:14));
     if(L>=5&&Math.random()<.45) st=rint(1,Math.min(3,25-Math.max(a,b)));
-    var an=K.shuffle(Critters.list.slice()).slice(0,2);
+    var an=K.shuffle(["mouse","bunny","hedgehog","chick","turtle"].filter(function(k){ return Critters.list.indexOf(k)>=0; })).slice(0,2);
     var r={u:u,st:st,red:[st,st+a],blue:[st,st+b],la:a,lb:b,an:{red:an[0],blue:an[1]},phase:"ready"};
-    var longer=a>b?"red":"blue", shorter=a>b?"blue":"red", one=pick(["red","blue"]), qs=[];
-    if(L<=2) qs.push({t:"len",c:one,ans:one==="red"?a:b});
+    var longer=a>b?"red":"blue", shorter=a>b?"blue":"red", qs=[];
+    // first how far each one ran (top lane, then bottom lane), then how much farther
+    qs.push({t:"len",c:"red",ans:a}); qs.push({t:"len",c:"blue",ans:b});
     qs.push({t:"diff",c:longer,o:shorter,ans:Math.abs(a-b)});
-    if(L>=3) qs.push({t:"len",c:one,ans:one==="red"?a:b});
-    if(Q.gold) qs.push({t:"len",c:one==="red"?"blue":"red",ans:one==="red"?b:a});
     r.qs=qs; Q.r=r; Q.n=qs.length; Q.qi=0; Q.glow=null; Q.drag=false; Q.rx=null; Q.typing=null; Q.anim=true; K.hideAll(); draw();
     task(['🏁 Who will run farther? Press the button to start the race!','🏁 谁会跑得更远？按下按钮，比赛开始！']); tell(["On your marks!","各就各位！"]);
     K.btns('<button type="button" class="op gob" data-go="1"><span class="e">🏁</span>'+T('Ready, set, GO!','预备，跑！')+'</button>',1);
