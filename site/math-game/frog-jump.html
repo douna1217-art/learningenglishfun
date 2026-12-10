@@ -178,12 +178,13 @@
 
   // ---------- a round ----------
   // level 1 starts by reading the number line, then hops; the race (make a ten) comes from level 3
-  // each day: the hop-and-add fly game every time, plus lively games and one more calm game, and the fly rain boss last
-  var FUN={1:["bubble","guess","bridge"],2:["bubble","guess","bridge","croc"]}, CALM={1:["where","fly"],2:["where","fly","gap"]};
+  // each day: where is the fly, the hop-and-add fly game, three more games, and the fly rain boss last
+  var FUN={1:["bubble","guess","bridge"],2:["bubble","guess","bridge","croc"]};
   // the five games of the day are put in order from easy to hard, then the boss
-  var RANK={bubble:1,bridge:2,where:3,guess:4,fly:5,croc:6,gap:7,plan:8,race:9};
-  function dayPlan(L){ var f=shuf((FUN[L]||["bubble","guess","bridge","croc","plan","race"]).slice()), c=["fly"].concat(shuf((CALM[L]||["fly","gap","where"]).filter(function(k){ return k!=="fly"; })));
-    return [f[0],f[1],c[0],f[2],c[1]].sort(function(a,b){ return RANK[a]-RANK[b]; }).concat(["rain"]); }
+  // where is the fly? always opens the day (it teaches how to read the line); the hop-and-add fly game is always in too
+  var RANK={where:0,bubble:1,bridge:2,guess:4,fly:5,croc:6,gap:7,plan:8,race:9};
+  function dayPlan(L){ var f=shuf((FUN[L]||["bubble","guess","bridge","croc","plan","race"]).concat(L>=2?["gap"]:[]));
+    return ["where","fly",f[0],f[1],f[2]].sort(function(a,b){ return RANK[a]-RANK[b]; }).concat(["rain"]); }
   // how hard this part is: 0 for the first part of an early game, up to 2 later in the day
   function lvl(){ return Math.min(2,(Q.done||0)+(K.D.n>=4?1:0)); }
   function round(){
@@ -379,6 +380,8 @@
     else if(step===1){ var lo=rint(0,7)*10, v; do{ v=lo+rint(1,19); }while(v%10===0||v===Q.lastV); w={lo:lo,hi:lo+20,step:1,lab:10,v:v}; }
     else if(step===2){ var lo2=rint(0,7)*10, v2; do{ v2=lo2+2*rint(1,9); }while(v2%10===0||v2===Q.lastV); w={lo:lo2,hi:lo2+20,step:2,lab:10,v:v2}; }
     else { var v5; do{ v5=5*rint(1,19); }while(v5%20===0||v5===Q.lastV); w={lo:0,hi:100,step:5,lab:20,v:v5}; }
+    // the very first one sits right next to a marked number
+    if(w.step===1&&!Q.done&&K.D.n<=1){ var nv=w.lo+w.lab*rint(1,Math.floor((w.hi-w.lo)/w.lab)-1)+pick([1,-1]); if(nv!==Q.lastV) w.v=nv; }
     Q.lastV=w.v; Q.w=w; Q.typing=whereAns; Q.anim=false; pad(); draw();
     var by=w.step===1?"":w.step===2?T(" (it counts by 2s)","（每格是 2）"):T(" (it counts by 5s)","（每格是 5）");
     task(['What number is the fly on?'+by+' <span class="av" id="av"></span>','苍蝇停在几？'+by+'<span class="av" id="av"></span>'],['What number is the fly on?','苍蝇停在几？']);
