@@ -7,8 +7,9 @@
 <link href="/fonts/fonts.css" rel="stylesheet">
 <style>
 .bg{position:absolute;inset:0;z-index:0;pointer-events:none}
-.badge{position:absolute;right:6px;top:6px;z-index:7;width:84px;height:64px;background:rgba(255,255,255,.88);border-radius:14px;padding:3px;box-shadow:0 3px 0 rgba(0,0,0,.1);pointer-events:none}
-.badge svg{width:100%;height:100%;display:block}
+.badge{position:absolute;right:6px;top:6px;z-index:7;width:120px;height:104px;background:rgba(255,255,255,.88);border-radius:14px;padding:3px;box-shadow:0 3px 0 rgba(0,0,0,.1);pointer-events:none}
+.badge svg{width:100%;height:calc(100% - 20px);display:block}.badge .vt{font:700 .8rem Fredoka,sans-serif;color:#1f7a3f;text-align:center;line-height:20px;white-space:nowrap}
+@media (max-width:600px){.badge{width:92px;height:84px}.badge .vt{font-size:.7rem}}
 .badge.grow{animation:cgrow .7s}@keyframes cgrow{40%{transform:scale(1.25)}}
 .brick{position:absolute;z-index:9;font-size:1.6rem;pointer-events:none;transition:left .8s ease-in,top .8s ease-in,transform .8s ease-in}
 .goldf{z-index:1;border-radius:22px;box-shadow:inset 0 0 0 6px #f5b301,inset 0 0 22px 8px rgba(255,216,74,.7);animation:gpulse 1.6s infinite alternate}
@@ -174,7 +175,7 @@
     return s+'</svg>';
   }
   function progress(){ var L=curL||K.L, o={}; for(var p=1;p<=5;p++) o[p]=p<Math.max(S.day,L)?1:0; if(curL&&curL<=5&&curL>=S.day&&K.D) o[curL]=Math.min(1,K.D.ok/5); return o; }
-  function drawBadge(grow){ var c=$("vilb"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="vilb"></div>'); c=$("vilb"); } c.innerHTML=vilSvg(progress()); if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
+  function drawBadge(grow){ var c=$("vilb"); if(!c){ $("stage").insertAdjacentHTML("beforeend",'<div class="badge" id="vilb"></div>'); c=$("vilb"); } c.innerHTML='<div class="vt">'+T("🏡 My pond village","🏡 我的池塘村")+'</div>'+vilSvg(progress()); if(grow){ c.classList.remove("grow"); void c.offsetWidth; c.classList.add("grow"); } }
 
   // ---------- a round ----------
   // level 1 starts by reading the number line, then hops; the race (make a ten) comes from level 3
@@ -333,6 +334,16 @@
     K.later(function(){ if(t.parentNode) t.parentNode.removeChild(t); },700);
     if(gap){ Q.anim=true; K.later(function(){ if(!Q||Q.k!=="gap") return; Q.anim=false; draw(); },800); }
   }
+  // after the catch: the equation without its answer, the child reads it off the number line and types it
+  function askFlyEq(){ var p=Q.p, e=p.a+" "+p.op+" "+p.b;
+    Q.typing=flyEqAns; pad();
+    task(['<b>'+e+' = </b><span class="av" id="av"></span>','<b>'+e+' = </b><span class="av" id="av"></span>'],[sp(e,0)+' equals?',sp(e,1)+' 等于几？']);
+    tell(["Write the answer!","写出得数！"]); }
+  function flyEqAns(v){ var p=Q.p, e=p.a+" "+p.op+" "+p.b;
+    if(v===p.ans){ padOk(v); yay(); Q.typing=null; Q.anim=true;
+      return K.later(function(){ Q.anim=false; if(Q.done>=Q.n) return good(["The frog is full!","青蛙吃饱啦！"]); newFly(); },1100); }
+    bad(); padBad(); Q.tries++;
+    tell(["Look where the frog landed: "+p.ans+". So "+e+" = "+p.ans+".","看青蛙停在哪："+p.ans+"。所以 "+e+" = "+p.ans+"。"]); }
   function catchFly(){
     if(busyQ()||Q.k!=="fly"||Q.caught) return; var p=Q.p;
     if(Q.pos===p.ans){ Q.caught=true; Q.anim=true; draw(); var f=$("frog"), fl=$("fly"), y=lineY();
@@ -341,7 +352,7 @@
       tell(few?["Fewest hops! ⭐ A gold coin!","跳得最少！⭐ 奖一个金币！"]:pick([["Got it!","抓到啦！"],["Yum!","真好吃！"]]));
       if(few){ S.coins++; K.D.coins++; K.save(); K.hud(); K.later(function(){ K.float("⭐ +1 🪙"); },300); }
       Q.done++; Q.eq=p.a+" "+p.op+" "+p.b+" = "+p.ans;
-      return K.later(function(){ Q.anim=false; if(Q.done>=Q.n) return good(["The frog is full!","青蛙吃饱啦！"]); newFly(); },1500); }
+      return K.later(function(){ Q.anim=false; askFlyEq(); },1500); }
     miss(); bad(); Q.flyWrong++; var f3=$("frog"); if(f3){ f3.classList.remove("shake"); void f3.offsetWidth; f3.classList.add("shake"); }
     var w=hopWhy(p.a,p.op,p.b); w=["No fly at "+Q.pos+". "+w[0],Q.pos+" 这里没有苍蝇。"+w[1]];
     tell(w); if(Q.wrong>=3) return lost(w,p.a+" "+p.op+" "+p.b+" = "+p.ans);
