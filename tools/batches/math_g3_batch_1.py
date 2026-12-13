@@ -369,6 +369,16 @@ def coil(x, y):
     return "".join(circle(x, y, r, "none", WOOD, 7) for r in (20, 36, 52, 68)) + circle(x, y, 8, WOOD, WOOD, 1)
 
 
+def loop(d=26):
+    """a closed path all the way round the pen: an arrow on each side (clockwise) and a red dot where it starts and ends"""
+    x0, y0, x1, y1 = FX0 - d, FY0 - d, FX1 + d, FY1 + d
+    mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+    heads = (poly([(mx + 14, y0), (mx - 8, y0 - 12), (mx - 8, y0 + 12)], P, P, 1) + poly([(x1, my + 14), (x1 - 12, my - 8), (x1 + 12, my - 8)], P, P, 1)
+             + poly([(mx - 14, y1), (mx + 8, y1 - 12), (mx + 8, y1 + 12)], P, P, 1) + poly([(x0, my - 14), (x0 - 12, my + 8), (x0 + 12, my + 8)], P, P, 1))
+    return (rect(x0, y0, x1 - x0, y1 - y0, "none", P, 5, 4) + heads + circle(x0, y0, 11, RED, "#8a1f1f", 2)
+            + text(x0 - 4, y0 - 20, "start and end", 22, RED, anchor="start"))
+
+
 ROSA = lambda x=640: adult(x, 440, "#c0563a", "#2c2933", long_hair=True)
 
 BOOKS["the-missing-side"] = dict(
@@ -386,10 +396,7 @@ BOOKS["the-missing-side"] = dict(
     art=[
         svg(GRASS(), TOP(), RIGHT(), BOTTOM(), corners(), text(FX0 - 22, (FY0 + FY1) / 2 + 9, "? m", 28, RED, anchor="end"), goat(220, 200), ROSA(), bg=GREEN),
         svg(coil(220, 230), text(220, 360, "24 m of fence", 32, P), ROSA(), bg=GREEN),
-        svg(GRASS(), rect(FX0, FY0, 8 * FM, 4 * FM, "none", WOOD, 9, 0),
-            '<path d="M%d,%d L%d,%d L%d,%d L%d,%d L%d,%d" fill="none" stroke="%s" stroke-width="5" stroke-linejoin="round"/>' % (
-                FX0 - 26, FY0 + 40, FX0 - 26, FY0 - 26, FX1 + 26, FY0 - 26, FX1 + 26, FY1 + 26, FX0 - 26, FY1 + 26, P)
-            + poly([(FX0 - 26, FY1 - 4), (FX0 - 38, FY1 + 14), (FX0 - 14, FY1 + 14)], P, P, 1),
+        svg(GRASS(), rect(FX0, FY0, 8 * FM, 4 * FM, "none", WOOD, 9, 0), loop(),
             text((FX0 + FX1) / 2, (FY0 + FY1) / 2 + 12, "perimeter", 34, P), text((FX0 + FX1) / 2, FY1 + 70, "all the way around", 26, P), ROSA(), bg=GREEN),
         svg(GRASS(), TOP(), RIGHT(), corners(), ROSA(), bg=GREEN),
         svg(GRASS(), TOP(), RIGHT(), BOTTOM(), corners(), ROSA(), bg=GREEN),
