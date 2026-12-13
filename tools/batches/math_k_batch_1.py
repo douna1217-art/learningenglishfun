@@ -281,9 +281,9 @@ BOOKS["build-a-shape"] = dict(
 
 # ---------------------------------------------------------------- 4  Unit 4: draw it
 pond = '<ellipse cx="360" cy="300" rx="235" ry="90" fill="#8fd0ef" stroke="#4a8ab5" stroke-width="4"/>'
-# 4 ducks in the pond, then the 2 new ducks a little apart, with a solid outline and a "2 more" label
-ducks6 = (row(4, 175, 305, 62, duck) + duck(470, 305) + duck(532, 305)
-          + rect(435, 265, 150, 70, "none", "#5b3fc4", 4, 16) + text(510, 190, "2 more", 28, "#5b3fc4"))
+# the ducks swim to the right: 4 ducks ahead, the 2 new ducks joined at the back (left), in a solid outline labelled "2 more"
+ducks6 = (duck(185, 305) + duck(247, 305) + rect(150, 265, 150, 70, "none", "#5b3fc4", 4, 16) + text(225, 190, "2 more", 28, "#5b3fc4")
+          + row(4, 355, 305, 62, duck))
 paper = rect(90, 120, 420, 260, "#ffffff", "#b8b0c8", 3, 12)
 dot = lambda x, y: circle(x, y, 20, "#ffd23f", "#a07a00", 3)
 X6 = [140, 195, 250, 305, 405, 460]  # 4 circles, a gap with a divider, then the 2 new ones
