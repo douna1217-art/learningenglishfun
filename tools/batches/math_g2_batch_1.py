@@ -246,6 +246,21 @@ def cross(x, y, w, h):
     return line(x - 3, y - 3, x + w + 3, y + h + 3, "#d0302a", 4) + line(x + w + 3, y - 3, x - 3, y + h + 3, "#d0302a", 4)
 
 
+def ghost(x, y, w, h):
+    """where a block used to be: a dashed outline (only for a block that was moved, at the user's request)"""
+    return '<rect x="%d" y="%d" width="%d" height="%d" rx="3" fill="none" stroke="#4a5878" stroke-width="2.5" stroke-dasharray="7 5"/>' % (x, y, w, h)
+
+
+def curve_arrow(x1, y1, cx, cy, x2, y2, c=P):
+    """a solid curved arrow from (x1, y1) to (x2, y2), bending toward (cx, cy)"""
+    import math
+    ang = math.atan2(y2 - cy, x2 - cx)
+    hx, hy = x2 - 16 * math.cos(ang), y2 - 16 * math.sin(ang)
+    px, py = -math.sin(ang) * 9, math.cos(ang) * 9
+    return ('<path d="M%d,%d Q%d,%d %d,%d" fill="none" stroke="%s" stroke-width="4" stroke-linecap="round"/>' % (x1, y1, cx, cy, hx, hy, c)
+            + poly([(x2, y2), (hx + px, hy + py), (hx - px, hy - py)], c, c, 1))
+
+
 def trow(r, n, fill=OLD, crossed=()):
     y = ROWS[r]
     return "".join(stick(TCOL + k * 34, y, fill) + (cross(TCOL + k * 34, y, RW, RH) if k in crossed else "") for k in range(n))
@@ -295,7 +310,9 @@ BOOKS["break-a-ten-to-subtract"] = dict(
             text(530, ROWS[0] + 60, "42", 34, P), text(TCOL + 60, 215, "4 tens", 26, P), text(OCOL + 26, 140, "2 ones", 26, P), SAM(), bg=BLUE),
         svg(colframe(), TOP, BOTTOM, text(260, 490, "17 is 1 ten and 7 ones", 28, SUB), SAM(), bg=BLUE),
         svg(colframe(), TOP, BOTTOM, mark(OCOL - 8, ROWS[0] - 8, 76, 40, "", size=1), text(260, 490, "2 ones, not enough to take away 7", 26, P), SAM(), bg=BLUE),
-        svg(colframe(heads=("3 tens", "12 ones"), hc=P), BROKEN, TEN_BOX, BOTTOM, text(260, 490, "1 ten broke into 10 ones", 28, P), SAM(), bg=BLUE),
+        svg(colframe(heads=("3 tens", "12 ones"), hc=P), BROKEN, ghost(TCOL + 3 * 34, ROWS[0], RW, RH), TEN_BOX, BOTTOM,
+            curve_arrow(TCOL + 3 * 34 + RW + 6, ROWS[0] + 24, 262, ROWS[0] - 6, OCOL - 12, ROWS[0] + OG + 26),
+            text(260, 490, "1 ten broke into 10 ones", 28, P), SAM(), bg=BLUE),
         svg(colframe(answer="5 ones"), trow(0, 3), orow(0, [OLD] * 2), orow(0, [OLD] * 10, start=5, crossed=range(3, 10)), TEN_BOX, BOTTOM_ONES_DONE,
             orow(2, [OLD] * 5), SAM(), bg=BLUE),
         svg(colframe(answer="2 tens"), trow(0, 3, crossed=(2,)), orow(0, [OLD] * 2), orow(0, [OLD] * 10, start=5, crossed=range(3, 10)), TEN_BOX,
@@ -759,9 +776,11 @@ BOOKS["subtracting-bigger-numbers"] = dict(
         svg(hframe(answer="265"), DONE, ELLA(), bg=GREEN),
         svg(hframe(), flats(0, 4), sticks(0, [OLD] * 2), cubes(0, [OLD] * 3), B158(), ELLA(), bg=GREEN),
         svg(hframe(heads=("4 hundreds", "1 ten", "13 ones"), hc=P), flats(0, 4), sticks(0, [OLD]), cubes(0, [OLD] * 3), cubes(0, [OLD] * 10, start=5),
-            ONES_BOX, B158(), text(280, 495, "1 ten broke into 10 ones", 26, P), ELLA(), bg=GREEN),
+            ONES_BOX, ghost(TC + 18, RY[0], SW, SH), curve_arrow(TC + 18 + SW + 6, RY[0] + 20, 330, RY[0] - 14, OCX - 10, RY[0] + CG + 20),
+            B158(), text(280, 495, "1 ten broke into 10 ones", 26, P), ELLA(), bg=GREEN),
         svg(hframe(), text(280, 495, "5 ones left", 28, P), flats(0, 4), sticks(0, [OLD]), ONES_AFTER, ONES_BOX, B158(o=range(8)), cubes(2, [OLD] * 5), ELLA(), bg=GREEN),
-        svg(hframe(heads=("3 hundreds", "11 tens", "ones"), hc=P), flats(0, 3), sticks(0, [OLD] * 11), TENS_BOX, ONES_AFTER, ONES_BOX, B158(o=range(8)),
+        svg(hframe(heads=("3 hundreds", "11 tens", "ones"), hc=P), flats(0, 3), ghost(HC + FS + 6, RY[0] + FS + 6, FS, FS), sticks(0, [OLD] * 11), TENS_BOX,
+            curve_arrow(HC + 2 * FS + 10, RY[0] + FS + 34, 196, RY[0] + 60, TC + 8, RY[0] + 70), ONES_AFTER, ONES_BOX, B158(o=range(8)),
             cubes(2, [OLD] * 5), text(280, 495, "1 hundred broke into 10 tens", 26, P), ELLA(), bg=GREEN),
         svg(hframe(), text(280, 495, "6 tens left", 28, P), flats(0, 3), TENS_AFTER, ONES_AFTER, ONES_BOX, B158(t=range(5), o=range(8)), sticks(2, [OLD] * 6), cubes(2, [OLD] * 5),
             ELLA(), bg=GREEN),
