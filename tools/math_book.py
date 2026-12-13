@@ -12,6 +12,7 @@ Batch file (tools/batches/math_*.py) defines
 
     TEMPLATE = "counting-to-ten"            # a book of the same grade
     GRADE, BAND = "Kindergarten", "Early Reader"
+    MINUTES = "6 min"                       # optional, as on the grade's other books
     BOOKS = {"<slug>": dict(title=..., subtitle=..., game="<game id>", after="<slug of an
              existing book it is shelved after>", focus=[words to highlight],
              pages=[7 page texts], art=[8 SVG strings, cover first],
@@ -121,6 +122,13 @@ def quizzes_for(slug, b):
     return q
 
 
+STOP = set("the and was were did had she her his for that this with you are not they them then there what how".split())
+
+
+def content_words(t):
+    return set(w for w in re.findall(r"[a-z0-9]+", t.lower()) if len(w) > 2 and w not in STOP)
+
+
 VOICE_BAD = re.compile(r"[()…:–—]|\.\.\.| - ")
 
 
@@ -148,6 +156,21 @@ def check(m):
             for it in b[cat]:
                 if not 1 <= it["evidencePage"] <= 7:
                     probs.append((slug, "bad evidence page in %r" % it["q"]))
+                    continue
+                # the page a question sends the child to must hold the answer: flag it when another page
+                # shares more of the explanation's words, or the right answer (a word) is not on that page
+                ev = it["evidencePage"]
+                page = b["pages"][ev - 1].lower()
+                ans = it["choices"][0].lower()
+                if re.fullmatch(r"[a-z]+", ans) and re.search(r"\b%s\b" % ans, page):
+                    continue                    # the answer word is on that page
+                ex = content_words(it["explain"])
+                sc = [len(ex & content_words(t)) for t in b["pages"]]
+                best = max(range(7), key=lambda i: sc[i])
+                if sc[best] > sc[ev - 1]:
+                    probs.append((slug, "%s %r points to page %d, but page %d fits its explanation better" % (cat, it["q"], ev, best + 1)))
+                elif cat == "grammar" and re.fullmatch(r"[a-z]+", ans) and not (content_words(it["q"]) & content_words(page)):
+                    probs.append((slug, "grammar answer %r and its question are not on page %d" % (ans, ev)))
         probs += length_problems(slug, quizzes_for(slug, b))
         if '"slug":"%s"' % slug in open(os.path.join(DIR, "books.js")).read() and slug not in have:
             probs.append((slug, "registered but no file"))
@@ -194,7 +217,7 @@ def register(m):
     for slug, b in m.BOOKS.items():
         if '"slug":"%s"' % slug not in js:
             entry = json.dumps({"slug": slug, "title": b["title"], "subtitle": b["subtitle"], "grade": m.GRADE,
-                                "readingBand": m.BAND, "minutes": "6 min", "modules": ["Listen", "Read", "Math", "Vocabulary"],
+                                "readingBand": m.BAND, "minutes": getattr(m, "MINUTES", "6 min"), "modules": ["Listen", "Read", "Math", "Vocabulary"],
                                 "status": "ready", "cover": "books/math-stories/%s.svg" % slug,
                                 "file": "books/math-stories/%s.html" % slug}, ensure_ascii=False, separators=(",", ":"))
             mm = re.search(r'\{"slug":"%s"[^\n]*?\}' % re.escape(b["after"]), js)
