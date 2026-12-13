@@ -272,7 +272,10 @@ BOOKS["build-a-shape"] = dict(
 )
 
 # ---------------------------------------------------------------- 4  Unit 4: draw it
-pond = '<ellipse cx="300" cy="300" rx="230" ry="90" fill="#8fd0ef" stroke="#4a8ab5" stroke-width="4"/>'
+pond = '<ellipse cx="390" cy="290" rx="185" ry="85" fill="#8fd0ef" stroke="#4a8ab5" stroke-width="4"/>'
+# the 2 new ducks walk in on the grass from the left, an arrow shows them going into the pond
+coming = (duck(70, 420) + duck(140, 420) + '<path d="M185,400 L215,370" stroke="#2c2933" stroke-width="5" stroke-linecap="round"/>'
+          + '<path d="M228,357 L204,363 L222,381z" fill="#2c2933"/>')
 paper = rect(90, 120, 420, 260, "#ffffff", "#b8b0c8", 3, 12)
 dot = lambda x, y: circle(x, y, 20, "#ffd23f", "#a07a00", 3)
 BOOKS["draw-it-to-solve-it"] = dict(
@@ -288,8 +291,8 @@ BOOKS["draw-it-to-solve-it"] = dict(
         "Nora learned that drawing a picture helps you see a story problem and solve it.",
     ],
     art=[
-        svg(pond, row(4, 170, 300, 70, duck), duck(470, 250), duck(530, 330), kid(620, 450, "#f4b942", long_hair=True), bg=GREEN),
-        svg(pond, row(4, 150, 300, 70, duck), duck(460, 240), duck(520, 330), adult(630, 440, "#3a7ac0"), text(300, 80, "How many ducks are there now?", 26), bg=GREEN),
+        svg(pond, row(4, 280, 290, 68, duck), coming, kid(620, 450, "#f4b942", long_hair=True), bg=GREEN),
+        svg(pond, row(4, 280, 290, 68, duck), coming, text(105, 480, "2 more", 24, "#5b3fc4"), adult(630, 440, "#3a7ac0"), text(350, 80, "How many ducks are there now?", 26), bg=GREEN),
         svg(paper, row(4, 150, 220, 60, dot), row(2, 400, 220, 60, dot), kid(600, 450, "#f4b942", long_hair=True), text(300, 320, "4 and 2 more", 26, "#5b3fc4"), bg=CREAM),
         svg(paper, row(6, 150, 220, 60, dot), row(6, 150, 280, 60, lambda x, y: text(x, y, str((x - 150) // 60 + 1), 24, "#5b3fc4")),
             text(300, 350, "6 ducks", 30), kid(600, 450, "#f4b942", long_hair=True), bg=CREAM),
@@ -342,8 +345,11 @@ BOOKS["plus-minus-equals"] = dict(
     ],
     art=[
         svg(sentence("3 + 2 = 5"), tank(150, 180, 360, 180), row(3, 210, 240, 70, fish), row(2, 280, 310, 90, lambda x, y: fish(x, y, "#4a90d9")), kid(600, 450, "#36a3c9"), bg=BLUE),
-        svg(tank(150, 160, 360, 190), row(3, 210, 230, 70, fish), row(2, 280, 300, 90, lambda x, y: fish(x, y, "#4a90d9")),
-            kid(560, 450, "#36a3c9"), adult(630, 440, "#7a5a3a"), bg=BLUE),
+        svg(tank(90, 170, 330, 180), row(3, 170, 260, 85, fish), kid(470, 450, "#36a3c9"), adult(640, 440, "#7a5a3a"),
+            # Dad holds a clear bag with the 2 new fish
+            '<path d="M590,236 L600,206 L610,236" fill="none" stroke="#6a9ab5" stroke-width="4"/>',
+            '<ellipse cx="575" cy="290" rx="58" ry="55" fill="#d8f0fb" stroke="#6a9ab5" stroke-width="4"/>',
+            fish(565, 272, "#4a90d9"), fish(585, 310, "#4a90d9"), text(600, 190, "2 more", 24, "#5b3fc4"), bg=BLUE),
         svg(sentence("3 + 2", 150), text(330, 250, "plus means add", 30, "#5b3fc4"), row(3, 200, 360, 60, fish), text(370, 368, "+", 40, "#2c2933"),
             row(2, 430, 360, 60, lambda x, y: fish(x, y, "#4a90d9")), bg=BLUE),
         svg(sentence("3 + 2 = 5", 150), text(330, 250, "= means the same amount", 28, "#5b3fc4"), row(3, 180, 360, 70, fish), row(2, 390, 360, 70, lambda x, y: fish(x, y, "#4a90d9")), bg=BLUE),
