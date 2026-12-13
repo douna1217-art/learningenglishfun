@@ -102,6 +102,8 @@ class NL:
             dy = 66 if near and all(placed[w] == 40 for w in near) else 40
             out += text(self.px(v), self.y + dy, str(v), 22, P)
             placed[v] = dy
+        for v in labels:            # every number the story names gets a red dot at its spot on the line
+            out += self.dot(v)
         return out
 
     def hop(self, a, b, label, h=None, c=P, size=22):
@@ -521,7 +523,7 @@ BOOKS["jump-back-to-subtract"] = dict(
         "Jumping back on a number line helps us subtract big numbers step by step.",
     ],
     art=[
-        svg(J.draw((52, 42, 32, 24)), J.hop(52, 42, "−10"), J.hop(42, 32, "−10"), J.hop(32, 30, "−2", h=26), J.hop(30, 24, "−6"), J.dot(24),
+        svg(J.draw((52, 42, 32, 30, 24)), J.hop(52, 42, "−10"), J.hop(42, 32, "−10"), J.hop(32, 30, "−2", h=26), J.hop(30, 24, "−6"), J.dot(24),
             text(300, 120, "52 − 28 = 24", 34, P), KIM(), bg=LILAC),
         svg(J.draw((52,)), J.dot(52), text(300, 150, "52 − 28", 40, P), KIM(), bg=LILAC),
         svg(card(60, 140, 100, 70, "10", 34), card(180, 140, 100, 70, "10", 34), text(170, 250, "2 tens", 26, P),
@@ -531,7 +533,7 @@ BOOKS["jump-back-to-subtract"] = dict(
         svg(J.draw((52, 42, 32, 30, 24)), J.hop(52, 42, "−10"), J.hop(42, 32, "−10"), J.hop(32, 30, "−2", h=26), J.hop(30, 24, "−6"), J.dot(24),
             text(300, 120, "2 and 6 make 8", 30, P), KIM(), bg=LILAC),
         svg(J.draw((52, 24)), J.dot(52), J.dot(24), text(300, 150, "52 − 28 = 24", 40, P), KIM(), bg=LILAC),
-        svg(J.draw((52, 42, 32, 24)), J.hop(52, 42, "1"), J.hop(42, 32, "2"), J.hop(32, 30, "3", h=26), J.hop(30, 24, "4"), J.dot(24),
+        svg(J.draw((52, 42, 32, 30, 24)), J.hop(52, 42, "1"), J.hop(42, 32, "2"), J.hop(32, 30, "3", h=26), J.hop(30, 24, "4"), J.dot(24),
             text(300, 120, "step by step", 32, P), KIM(), bg=LILAC),
     ],
     comprehension=[
@@ -598,10 +600,12 @@ BOOKS["the-ribbon-problem"] = dict(
     ],
     art=[
         svg(RIB, text(R.px(9), 160, "18 cm", 24, P), text(R.px(31.5), 160, "27 cm", 24, P), R.draw((18,), every=10, small=5), NORA(), bg=CREAM),
-        svg(RIB, line(R.px(0), 240, R.px(45), 240, P, 4), text(300, 280, "45 centimeters", 28, P), NORA(), bg=CREAM),
-        svg(RIB, text(R.px(9), 160, "18 cm", 26, P), text(R.px(31.5), 160, "? cm", 26, P), NORA(), bg=CREAM),
+        svg(RIB, line(R.px(0), 240, R.px(45), 240, P, 4), line(R.px(0), 228, R.px(0), 252, P, 4), line(R.px(45), 228, R.px(45), 252, P, 4),
+            text(300, 280, "45 centimeters", 28, P), NORA(), bg=CREAM),
+        svg(RIB, text(R.px(9), 160, "18 cm", 26, P), text(R.px(31.5), 160, "? cm", 26, P), line(R.px(0), 240, R.px(45), 240, P, 4),
+            line(R.px(0), 228, R.px(0), 252, P, 4), line(R.px(45), 228, R.px(45), 252, P, 4), text(300, 280, "45 cm in all", 28, P), NORA(), bg=CREAM),
         svg(card(120, 170, 340, 90, "18 + ? = 45", 42), text(290, 320, "find the missing part", 28, P), NORA(), bg=CREAM),
-        svg(ribbon(0, 18, RED, 250), ribbon(18, 45, BLU, 250), R.draw((18,), every=10, small=1), text(R.px(9), 235, "red", 22, P), NORA(), bg=CREAM),
+        svg(ribbon(0, 18, RED, 250), ribbon(18, 45, BLU, 250), R.draw((0, 18), every=10, small=1), text(R.px(9), 235, "red", 22, P), NORA(), bg=CREAM),
         svg(HIGH, R.draw((18, 20, 40, 45), every=10, small=1),
             R.hop(18, 20, "+2", h=36), R.hop(20, 40, "+20", h=64), R.hop(40, 45, "+5", h=36), NORA(), bg=CREAM),
         svg(HIGH, R.draw((18, 45), every=10, small=1), text(R.px(31.5), 100, "27 cm", 30, P), text(300, 425, "2 and 20 and 5 make 27", 28, P),
