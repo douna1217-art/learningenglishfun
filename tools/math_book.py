@@ -42,8 +42,10 @@ sys.path.insert(0, HERE)
 # ---------------------------------------------------------------- drawing helpers (700 x 520, the shelf's flat style)
 def svg(*parts, bg="#eef8de", ground=None):
     g = ground or bg
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 520"><rect width="700" height="520" fill="%s"/>'
-            '<rect y="380" width="700" height="140" fill="%s"/>' % (bg, g)) + "".join(parts) + "</svg>"
+    # drawn on 700 x 520, shown 16:9: the reader crops pictures to 16:9 (object-fit cover), so the background is widened
+    # to 924 x 520 on both sides and nothing at the top or bottom is cut off
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-112 0 924 520"><rect x="-112" width="924" height="520" fill="%s"/>'
+            '<rect x="-112" y="380" width="924" height="140" fill="%s"/>' % (bg, g)) + "".join(parts) + "</svg>"
 
 
 def kid(x, y, shirt="#e8823a", hair="#5b3a1e", skin="#f6c99a", s=1.0, pants="#3d5a86", long_hair=False):
