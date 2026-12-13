@@ -1,5 +1,6 @@
 """Kindergarten Math, batch 1: seven books so every unit has at least four (2026-12).
 Build: python3 tools/math_book.py build tools/batches/math_k_batch_1.py ; then register."""
+import math
 from k1_storybook import Q, T, LOOK, LAST
 from math_book import svg, kid, adult, text, circle, rect, poly, line, row, ring
 
@@ -51,6 +52,13 @@ def duck(x, y):
     return ('<ellipse cx="%d" cy="%d" rx="24" ry="15" fill="#ffd23f" stroke="#a07a00" stroke-width="2"/>' % (x, y)
             + circle(x + 18, y - 16, 11, "#ffd23f", "#a07a00", 2) + '<path d="M%d,%d l12,3 l-12,4z" fill="#f08a24"/>' % (x + 27, y - 18)
             + '<circle cx="%d" cy="%d" r="2" fill="#2c2933"/>' % (x + 21, y - 19))
+
+
+def popped(x, y, fill):
+    """a popped balloon: a jagged burst in the balloon's colour, a limp string and POP!"""
+    pts = [(x + (26 if i % 2 == 0 else 11) * math.cos(math.pi * i / 6), y + (26 if i % 2 == 0 else 11) * math.sin(math.pi * i / 6)) for i in range(12)]
+    return (poly(pts, fill, "#5a4a3a", 2) + line(x, y + 12, x - 6, y + 70, "#7a6a5a", 2)
+            + text(x, y - 38, "POP!", 20, "#c0392b"))
 
 
 def balloon(x, y, fill="#e64a4a", crossed=False):
@@ -272,12 +280,15 @@ BOOKS["build-a-shape"] = dict(
 )
 
 # ---------------------------------------------------------------- 4  Unit 4: draw it
-pond = '<ellipse cx="390" cy="290" rx="185" ry="85" fill="#8fd0ef" stroke="#4a8ab5" stroke-width="4"/>'
-# the 2 new ducks walk in on the grass from the left, an arrow shows them going into the pond
-coming = (duck(70, 420) + duck(140, 420) + '<path d="M185,400 L215,370" stroke="#2c2933" stroke-width="5" stroke-linecap="round"/>'
-          + '<path d="M228,357 L204,363 L222,381z" fill="#2c2933"/>')
+pond = '<ellipse cx="360" cy="300" rx="235" ry="90" fill="#8fd0ef" stroke="#4a8ab5" stroke-width="4"/>'
+# 4 ducks in the pond, then the 2 new ducks a little apart, with a solid outline and a "2 more" label
+ducks6 = (row(4, 175, 305, 62, duck) + duck(470, 305) + duck(532, 305)
+          + rect(435, 265, 150, 70, "none", "#5b3fc4", 4, 16) + text(510, 190, "2 more", 28, "#5b3fc4"))
 paper = rect(90, 120, 420, 260, "#ffffff", "#b8b0c8", 3, 12)
 dot = lambda x, y: circle(x, y, 20, "#ffd23f", "#a07a00", 3)
+X6 = [140, 195, 250, 305, 405, 460]  # 4 circles, a gap with a divider, then the 2 new ones
+def dots6(y, top, bottom):
+    return "".join(dot(x, y) for x in X6) + '<path d="M355,%d L355,%d" stroke="#5b3fc4" stroke-width="5" stroke-linecap="round"/>' % (top, bottom)
 BOOKS["draw-it-to-solve-it"] = dict(
     title="Draw It to Solve It", subtitle="Pictures Help With Story Problems", game="bunny-run", after="taking-apart",
     focus=["problem", "crossed", "left", "drew", "ducks", "how"],
@@ -291,16 +302,16 @@ BOOKS["draw-it-to-solve-it"] = dict(
         "Nora learned that drawing a picture helps you see a story problem and solve it.",
     ],
     art=[
-        svg(pond, row(4, 280, 290, 68, duck), coming, kid(620, 450, "#f4b942", long_hair=True), bg=GREEN),
-        svg(pond, row(4, 280, 290, 68, duck), coming, text(105, 480, "2 more", 24, "#5b3fc4"), adult(630, 440, "#3a7ac0"), text(350, 80, "How many ducks are there now?", 26), bg=GREEN),
-        svg(paper, row(4, 150, 220, 60, dot), row(2, 400, 220, 60, dot), kid(600, 450, "#f4b942", long_hair=True), text(300, 320, "4 and 2 more", 26, "#5b3fc4"), bg=CREAM),
-        svg(paper, row(6, 150, 220, 60, dot), row(6, 150, 280, 60, lambda x, y: text(x, y, str((x - 150) // 60 + 1), 24, "#5b3fc4")),
+        svg(pond, ducks6, kid(630, 450, "#f4b942", long_hair=True), bg=GREEN),
+        svg(pond, ducks6, adult(640, 440, "#3a7ac0"), text(350, 80, "How many ducks are there now?", 26), bg=GREEN),
+        svg(paper, dots6(220, 170, 330), text(222, 300, "4", 34, "#5b3fc4"), text(432, 300, "2 more", 28, "#5b3fc4"), kid(600, 450, "#f4b942", long_hair=True), bg=CREAM),
+        svg(paper, dots6(220, 170, 300), "".join(text(x, 280, str(i + 1), 24, "#5b3fc4") for i, x in enumerate(X6)),
             text(300, 350, "6 ducks", 30), kid(600, 450, "#f4b942", long_hair=True), bg=CREAM),
-        svg(row(7, 120, 200, 64, lambda x, y: balloon(x, y, ["#e64a4a", "#4a90d9", "#3aa06a", "#f4b942", "#9a6ad0", "#e65a7a", "#36a3c9"][(x - 120) // 64])),
+        svg(row(7, 120, 220, 64, lambda x, y: (balloon if (x - 120) // 64 < 4 else popped)(x, y, ["#e64a4a", "#4a90d9", "#3aa06a", "#f4b942", "#9a6ad0", "#e65a7a", "#36a3c9"][(x - 120) // 64])),
             text(330, 80, "How many are left?", 26), adult(620, 440, "#3a7ac0"), bg=BLUE),
         svg(paper, row(7, 130, 200, 54, lambda x, y: balloon(x, y, "#e64a4a", (x - 130) // 54 >= 4)), kid(600, 450, "#f4b942", long_hair=True), bg=CREAM),
         svg(paper, row(7, 130, 200, 54, lambda x, y: balloon(x, y, "#e64a4a", (x - 130) // 54 >= 4)), text(300, 340, "4 are left", 30), kid(600, 450, "#f4b942", long_hair=True), bg=CREAM),
-        svg(paper, row(4, 150, 210, 60, dot), row(2, 400, 210, 60, dot), row(7, 140, 290, 52, lambda x, y: balloon(x, y - 10, "#e64a4a", (x - 140) // 52 >= 4)),
+        svg(paper, dots6(200, 172, 228), row(7, 140, 290, 52, lambda x, y: balloon(x, y - 10, "#e64a4a", (x - 140) // 52 >= 4)),
             text(300, 80, "Draw it to solve it!", 30), kid(600, 450, "#f4b942", long_hair=True), bg=CREAM),
     ],
     comprehension=[
