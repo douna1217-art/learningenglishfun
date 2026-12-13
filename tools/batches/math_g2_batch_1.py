@@ -226,22 +226,52 @@ BOOKS["take-away-by-making-ten"] = dict(
 
 
 # ================================================================ 2  Unit 2: Break a Ten to Subtract (2.NBT.5)
-SAM = lambda x=630: kid(x, 450, "#3a7ac0")
-TY, OY2 = 100, 320          # sticks of ten stand at TY, the ones lie in a row at OY2
-BIG = 22
+SAM = lambda x=640: kid(x, 450, "#3a7ac0")
+# Laid out like the written method: a tens column and a ones column, 42 on top (blue), 17 under it (orange)
+# with a minus sign, a line, and the answer under the line. A crossed-out block is one taken away.
+SUB = "#f39c34"
+TCOL, OCOL, ROWS = 80, 316, (80, 205, 345)       # tens column x, ones column x, top of each row
+RW, RH, OC, OG = 22, 110, 24, 30                 # stick width and height, one cube, gap
 
 
-def rods(colors, x=60):
-    return "".join(ten(x + i * 32, TY, c, w=BIG, h=200) for i, c in enumerate(colors))
+def stick(x, y, fill):
+    return ten(x, y, fill, w=RW, h=RH)
 
 
-def bones(colors, x=60, y=None, gap=28):
-    y = OY2 if y is None else y
-    return "".join(rect(x + i * gap, y, BIG, BIG, c, "#3a3a3a", 2, 3) for i, c in enumerate(colors))
+def cube(x, y, fill):
+    return rect(x, y, OC, OC, fill, "#3a3a3a", 2, 3)
 
 
-def blocks(nt, ones_colors, tcolors=None):
-    return rods(tcolors or [OLD] * nt) + bones(ones_colors)
+def cross(x, y, w, h):
+    return line(x - 3, y - 3, x + w + 3, y + h + 3, "#d0302a", 4) + line(x + w + 3, y - 3, x - 3, y + h + 3, "#d0302a", 4)
+
+
+def trow(r, n, fill=OLD, crossed=()):
+    y = ROWS[r]
+    return "".join(stick(TCOL + k * 34, y, fill) + (cross(TCOL + k * 34, y, RW, RH) if k in crossed else "") for k in range(n))
+
+
+def orow(r, cols, crossed=(), per=5, start=0):
+    """cubes in the ones column of row r, five to a line; `start` skips spots on the first line"""
+    y, out = ROWS[r], ""
+    for k, c in enumerate(cols):
+        q = k + start
+        x, yy = OCOL + (q % per) * OG, y + (q // per) * OG
+        out += cube(x, yy, c) + (cross(x, yy, OC, OC) if k in crossed else "")
+    return out
+
+
+def colframe(top="42", bottom="17", answer="", heads=("tens", "ones"), hc=INK):
+    return (text(TCOL + 60, 62, heads[0], 26, hc) + text(OCOL + 72, 62, heads[1], 26, hc)
+            + line(286, 72, 286, 450, "#b8b0c8", 3)
+            + text(42, ROWS[1] + 66, "−", 60, INK) + line(30, 325, 480, 325, INK, 5)
+            + text(530, ROWS[0] + 60, top, 34, P) + text(530, ROWS[1] + 60, bottom, 34, SUB) + (text(530, ROWS[2] + 60, answer, 34, P) if answer else ""))
+
+
+TOP = trow(0, 4) + orow(0, [OLD] * 2)
+BOTTOM = trow(1, 1, SUB) + orow(1, [SUB] * 7)
+BROKEN = trow(0, 3) + orow(0, [OLD] * 2) + orow(0, [OLD] * 10, start=5)
+TEN_BOX = mark(OCOL - 6, ROWS[0] + OG - 6, 5 * OG + 6, 2 * OG + 6, "", size=1)
 
 
 BOOKS["break-a-ten-to-subtract"] = dict(
@@ -257,19 +287,19 @@ BOOKS["break-a-ten-to-subtract"] = dict(
         "2 tens and 5 ones make 25. So 42 − 17 = 25.",
     ],
     art=[
-        svg(blocks(4, [OLD] * 2), text(400, 220, "42 − 17", 50, P), SAM(), bg=BLUE),
-        svg(blocks(4, [OLD] * 2), text(108, 86, "4 tens", 24, P), text(88, 380, "2 ones", 24, P), SAM(), bg=BLUE),
-        svg(rods([OLD], x=120), bones([OLD] * 7, x=200, y=200), text(131, 86, "1 ten", 24, P), text(284, 186, "7 ones", 24, P),
-            text(300, 330, "17", 50, P), SAM(), bg=BLUE),
-        svg(blocks(4, [OLD] * 2), text(88, 380, "2 ones", 24, P), card(310, 170, 210, 90, "7 ones?", 36), SAM(), bg=BLUE),
-        svg(rods([OLD] * 3), bones([OLD] * 2), mark(122, 312, 284, 38, "10 ones from 1 ten", lx=264, ly=298), bones([NEW] * 10, x=130),
-            text(92, 86, "3 tens", 24, P), text(232, 390, "12 ones", 26, P), SAM(), bg=BLUE),
-        svg(rods([OLD] * 3), bones([OLD] * 2 + [NEW] * 3), text(116, 385, "5 ones left", 24, P),
-            tray(380, 120, 180, 220), "".join(rect(398 + (i % 4) * 38, 160 + (i // 4) * 38, BIG, BIG, NEW, "#3a3a3a", 2, 3) for i in range(7)), SAM(), bg=BLUE),
-        svg(rods([OLD] * 2), bones([OLD] * 2 + [NEW] * 3), text(116, 385, "2 tens left", 24, P),
-            tray(380, 90, 180, 250), ten(459, 115, OLD, w=BIG, h=200), SAM(), bg=BLUE),
-        svg(rods([OLD] * 2), bones([OLD] * 2 + [NEW] * 3), text(116, 390, "2 tens and 5 ones", 22, P),
-            text(410, 230, "42 − 17 = 25", 42, P), SAM(), bg=BLUE),
+        svg(colframe(answer="25"), trow(0, 3, crossed=(2,)), orow(0, [OLD] * 2), orow(0, [OLD] * 10, start=5, crossed=range(3, 10)), TEN_BOX,
+            BOTTOM, trow(2, 2), orow(2, [OLD] * 5), SAM(), bg=BLUE),
+        svg(text(TCOL + 60, 62, "tens", 24, INK), text(OCOL + 62, 62, "ones", 24, INK), line(286, 72, 286, 200, "#b8b0c8", 3), TOP,
+            text(530, ROWS[0] + 60, "42", 34, P), text(TCOL + 60, 215, "4 tens", 26, P), text(OCOL + 26, 140, "2 ones", 26, P), SAM(), bg=BLUE),
+        svg(colframe(), TOP, BOTTOM, text(260, 490, "17 is 1 ten and 7 ones", 28, SUB), SAM(), bg=BLUE),
+        svg(colframe(), TOP, BOTTOM, mark(OCOL - 8, ROWS[0] - 8, 76, 40, "", size=1), text(260, 490, "2 ones, not enough to take away 7", 26, P), SAM(), bg=BLUE),
+        svg(colframe(heads=("3 tens", "12 ones"), hc=P), BROKEN, TEN_BOX, BOTTOM, text(260, 490, "1 ten broke into 10 ones", 28, P), SAM(), bg=BLUE),
+        svg(colframe(answer="5 ones"), trow(0, 3), orow(0, [OLD] * 2), orow(0, [OLD] * 10, start=5, crossed=range(3, 10)), TEN_BOX, BOTTOM,
+            orow(2, [OLD] * 5), SAM(), bg=BLUE),
+        svg(colframe(answer="2 tens"), trow(0, 3, crossed=(2,)), orow(0, [OLD] * 2), orow(0, [OLD] * 10, start=5, crossed=range(3, 10)), TEN_BOX,
+            BOTTOM, trow(2, 2), orow(2, [OLD] * 5), SAM(), bg=BLUE),
+        svg(colframe(answer="25"), trow(0, 3, crossed=(2,)), orow(0, [OLD] * 2), orow(0, [OLD] * 10, start=5, crossed=range(3, 10)), TEN_BOX,
+            BOTTOM, trow(2, 2), orow(2, [OLD] * 5), text(260, 492, "42 − 17 = 25", 34, P), SAM(), bg=BLUE),
     ],
     comprehension=[
         Q("How many blocks did Sam have at first?", "forty-two", "seventeen", "twenty-five", 1, LOOK(1), "Sam had 42 blocks."),
