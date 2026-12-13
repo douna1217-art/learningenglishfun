@@ -693,18 +693,55 @@ BOOKS["three-ways-to-write-a-number"] = dict(
 
 
 # ================================================================ 8  Unit 7: Subtracting Bigger Numbers (2.NBT.7)
-ELLA = lambda x=630: kid(x, 450, "#e65a7a", long_hair=True)
-BH, BT = 40, 260          # hundreds and tens columns
-OY = 250                  # ones sit under the tens
+ELLA = lambda x=662: kid(x, 450, "#e65a7a", long_hair=True)
+# The written method again, with a hundreds column: 423 on top (blue), 158 under it (orange), a minus sign,
+# a line, the answer under the line. Blocks taken away are crossed out on top and in 158 together.
+HC, TC, OCX = 56, 212, 436                # left edge of the hundreds, tens and ones columns
+RY = (74, 204, 348)                       # top of each row
+FS, SW, SH, CS, CG = 56, 13, 104, 18, 23  # flat size, stick width and height, cube size and gap
 
 
-def bb(h, tcol, ocol, hfill=OLD):
-    return hundreds(BH, 120, h, hfill) + tens(BT, 120, tcol, gap=20) + ones(BT, OY, ocol, per=5, gap=22)
+def flats(r, n, fill=OLD, crossed=()):
+    out = ""
+    for k in range(n):
+        x, y = HC + (k % 2) * (FS + 6), RY[r] + (k // 2) * (FS + 6)
+        out += hundred(x, y, fill, FS) + (cross(x, y, FS, FS) if k in crossed else "")
+    return out
 
 
-def LBL(h, t, o, nt):
-    """hundreds label under the flats, tens label above the sticks, ones label under the ones"""
-    return text(140, 345, h, 22, P) + text(BT + nt * 10, 108, t, 22, P) + text(BT + 50, 350, o, 22, P)
+def sticks(r, cols, crossed=()):
+    """sticks of ten; the crossed ones (side by side) get one big cross over the group"""
+    out = "".join(ten(TC + k * 18, RY[r], c, w=SW, h=SH) for k, c in enumerate(cols))
+    if crossed:
+        a, b = min(crossed), max(crossed)
+        out += cross(TC + a * 18, RY[r], (b - a) * 18 + SW, SH)
+    return out
+
+
+def cubes(r, cols, crossed=(), start=0):
+    out = ""
+    for k, c in enumerate(cols):
+        q = k + start
+        x, y = OCX + (q % 5) * CG, RY[r] + (q // 5) * CG
+        out += rect(x, y, CS, CS, c, "#3a3a3a", 2, 3) + (cross(x, y, CS, CS) if k in crossed else "")
+    return out
+
+
+def hframe(heads=("hundreds", "tens", "ones"), hc=INK, answer=""):
+    return (text(HC + 59, 58, heads[0], 22, hc) + text(TC + 100, 58, heads[1], 22, hc) + text(OCX + 55, 58, heads[2], 22, hc)
+            + line(198, 66, 198, 470, "#b8b0c8", 3) + line(422, 66, 422, 470, "#b8b0c8", 3)
+            + text(26, RY[1] + 70, "−", 56, INK) + line(14, 330, 560, 330, INK, 5)
+            + text(598, RY[0] + 64, "423", 28, P) + text(598, RY[1] + 64, "158", 28, SUB) + (text(598, RY[2] + 64, answer, 28, P) if answer else ""))
+
+
+B158 = lambda h=(), t=(), o=(): flats(1, 1, SUB, h) + sticks(1, [SUB] * 5, t) + cubes(1, [SUB] * 8, o)
+ONES_AFTER = cubes(0, [OLD] * 3) + cubes(0, [OLD] * 10, start=5, crossed=range(2, 10))    # 8 of the new ones crossed, 5 left
+ONES_BOX = mark(OCX - 5, RY[0] + CG - 5, 5 * CG + 5, 2 * CG + 5, "", size=1)
+TENS_BOX = mark(TC + 18 - 5, RY[0] - 5, 10 * 18 + 5, SH + 10, "", size=1)
+TENS_AFTER = sticks(0, [OLD] + [OLD] * 10, crossed=range(6, 11)) + TENS_BOX                # 5 of the new tens crossed, 6 left
+DONE = (flats(0, 3, crossed=(2,)) + TENS_AFTER + ONES_AFTER + ONES_BOX + B158(h=(0,), t=range(5), o=range(8))
+        + flats(2, 2) + sticks(2, [OLD] * 6) + cubes(2, [OLD] * 5))
+
 
 BOOKS["subtracting-bigger-numbers"] = dict(
     title="Subtracting Bigger Numbers", subtitle="Breaking Hundreds and Tens to Subtract Within 1000", game="block-city", after="mentally-adding-and-subtracting-10-or-100",
@@ -719,21 +756,17 @@ BOOKS["subtracting-bigger-numbers"] = dict(
         "2 hundreds, 6 tens, and 5 ones make 265. So 423 − 158 = 265.",
     ],
     art=[
-        svg(bb(4, [OLD] * 2, [OLD] * 3), text(450, 200, "423", 40, P), text(450, 250, "− 158", 40, P), ELLA(), bg=GREEN),
-        svg(bb(4, [OLD] * 2, [OLD] * 3), LBL("4 hundreds", "2 tens", "3 ones", 2), text(450, 220, "− 158", 40, P), ELLA(), bg=GREEN),
-        svg(hundreds(BH, 120, 4), tens(BT, 120, [OLD], gap=20), ones(BT, OY - 8, [OLD] * 3), ones(BT, OY + 22, [NEW] * 10, per=5, gap=22),
-            mark(BT - 6, OY + 16, 116, 50, "", size=1), LBL("4 hundreds", "1 ten", "13 ones", 1),
-            text(450, 270, "10 ones", 24, NEW), text(450, 298, "from 1 ten", 24, NEW), ELLA(), bg=GREEN),
-        svg(bb(4, [OLD], [OLD] * 3 + [NEW] * 2), LBL("4 hundreds", "1 ten", "5 ones left", 1), tray(430, 140, 140, 200),
-            ones(452, 170, [NEW] * 8, per=4, gap=26), ELLA(), bg=GREEN),
-        svg(bb(3, [OLD] + [NEW] * 10, [OLD] * 3 + [NEW] * 2), mark(BT + 14, 112, 204, 126, "", size=1), LBL("3 hundreds", "11 tens", "5 ones", 11),
-            text(560, 160, "10 tens", 24, NEW), text(560, 188, "from", 24, NEW), text(560, 216, "1 hundred", 24, NEW), ELLA(), bg=GREEN),
-        svg(bb(3, [OLD] + [NEW] * 5, [OLD] * 3 + [NEW] * 2), LBL("3 hundreds", "6 tens left", "5 ones", 6), tray(430, 140, 140, 200),
-            tens(450, 170, [NEW] * 5, gap=22), ELLA(), bg=GREEN),
-        svg(bb(2, [OLD] + [NEW] * 5, [OLD] * 3 + [NEW] * 2), LBL("2 hundreds left", "6 tens", "5 ones", 6), tray(430, 140, 140, 200),
-            hundred(452, 190, OLD), ELLA(), bg=GREEN),
-        svg(bb(2, [OLD] + [NEW] * 5, [OLD] * 3 + [NEW] * 2), text(250, 380, "2 hundreds, 6 tens, 5 ones", 24, P), text(490, 200, "423 − 158", 32, P),
-            text(490, 250, "= 265", 36, P), ELLA(), bg=GREEN),
+        svg(hframe(answer="265"), DONE, ELLA(), bg=GREEN),
+        svg(hframe(), flats(0, 4), sticks(0, [OLD] * 2), cubes(0, [OLD] * 3), B158(), ELLA(), bg=GREEN),
+        svg(hframe(heads=("4 hundreds", "1 ten", "13 ones"), hc=P), flats(0, 4), sticks(0, [OLD]), cubes(0, [OLD] * 3), cubes(0, [OLD] * 10, start=5),
+            ONES_BOX, B158(), text(280, 495, "1 ten broke into 10 ones", 26, P), ELLA(), bg=GREEN),
+        svg(hframe(), text(280, 495, "5 ones left", 28, P), flats(0, 4), sticks(0, [OLD]), ONES_AFTER, ONES_BOX, B158(o=range(8)), cubes(2, [OLD] * 5), ELLA(), bg=GREEN),
+        svg(hframe(heads=("3 hundreds", "11 tens", "ones"), hc=P), flats(0, 3), sticks(0, [OLD] * 11), TENS_BOX, ONES_AFTER, ONES_BOX, B158(o=range(8)),
+            cubes(2, [OLD] * 5), text(280, 495, "1 hundred broke into 10 tens", 26, P), ELLA(), bg=GREEN),
+        svg(hframe(), text(280, 495, "6 tens left", 28, P), flats(0, 3), TENS_AFTER, ONES_AFTER, ONES_BOX, B158(t=range(5), o=range(8)), sticks(2, [OLD] * 6), cubes(2, [OLD] * 5),
+            ELLA(), bg=GREEN),
+        svg(hframe(), DONE, text(280, 495, "2 hundreds left", 28, P), ELLA(), bg=GREEN),
+        svg(hframe(answer="265"), DONE, text(280, 497, "423 − 158 = 265", 32, P), ELLA(), bg=GREEN),
     ],
     comprehension=[
         Q("How many blocks did Ella have at first?", "423", "158", "265", 1, LOOK(1), "Ella had 423 blocks."),
