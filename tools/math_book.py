@@ -227,6 +227,10 @@ def register(m):
         key = "var BOOK_GAMES={"
         if "'%s':" % slug not in idx[idx.find(key):idx.find("};", idx.find(key))]:
             idx = idx.replace(key, key + "'%s':'%s'," % (slug, b["game"]), 1)
+        if "unit" in b:
+            uk = "var BOOK_UNIT={"
+            if "'%s':" % slug not in idx[idx.find(uk):idx.find("};", idx.find(uk))]:
+                idx = idx.replace(uk, uk + "'%s':%s," % (slug, "null" if b["unit"] is None else int(b["unit"])), 1)
     slugs = re.findall(r'"slug":"([a-z0-9-]+)"', js)
     assert len(slugs) == len(set(slugs)), "duplicate slug"
     open(path, "w", encoding="utf-8").write(js)
