@@ -271,6 +271,8 @@ def colframe(top="42", bottom="17", answer="", heads=("tens", "ones"), hc=INK):
 TOP = trow(0, 4) + orow(0, [OLD] * 2)
 BOTTOM = trow(1, 1, SUB) + orow(1, [SUB] * 7)
 BROKEN = trow(0, 3) + orow(0, [OLD] * 2) + orow(0, [OLD] * 10, start=5)
+BOTTOM_ONES_DONE = trow(1, 1, SUB) + orow(1, [SUB] * 7, crossed=range(7))
+BOTTOM_ALL_DONE = trow(1, 1, SUB, crossed=(0,)) + orow(1, [SUB] * 7, crossed=range(7))
 TEN_BOX = mark(OCOL - 6, ROWS[0] + OG - 6, 5 * OG + 6, 2 * OG + 6, "", size=1)
 
 
@@ -288,18 +290,18 @@ BOOKS["break-a-ten-to-subtract"] = dict(
     ],
     art=[
         svg(colframe(answer="25"), trow(0, 3, crossed=(2,)), orow(0, [OLD] * 2), orow(0, [OLD] * 10, start=5, crossed=range(3, 10)), TEN_BOX,
-            BOTTOM, trow(2, 2), orow(2, [OLD] * 5), SAM(), bg=BLUE),
+            BOTTOM_ALL_DONE, trow(2, 2), orow(2, [OLD] * 5), SAM(), bg=BLUE),
         svg(text(TCOL + 60, 62, "tens", 24, INK), text(OCOL + 62, 62, "ones", 24, INK), line(286, 72, 286, 200, "#b8b0c8", 3), TOP,
             text(530, ROWS[0] + 60, "42", 34, P), text(TCOL + 60, 215, "4 tens", 26, P), text(OCOL + 26, 140, "2 ones", 26, P), SAM(), bg=BLUE),
         svg(colframe(), TOP, BOTTOM, text(260, 490, "17 is 1 ten and 7 ones", 28, SUB), SAM(), bg=BLUE),
         svg(colframe(), TOP, BOTTOM, mark(OCOL - 8, ROWS[0] - 8, 76, 40, "", size=1), text(260, 490, "2 ones, not enough to take away 7", 26, P), SAM(), bg=BLUE),
         svg(colframe(heads=("3 tens", "12 ones"), hc=P), BROKEN, TEN_BOX, BOTTOM, text(260, 490, "1 ten broke into 10 ones", 28, P), SAM(), bg=BLUE),
-        svg(colframe(answer="5 ones"), trow(0, 3), orow(0, [OLD] * 2), orow(0, [OLD] * 10, start=5, crossed=range(3, 10)), TEN_BOX, BOTTOM,
+        svg(colframe(answer="5 ones"), trow(0, 3), orow(0, [OLD] * 2), orow(0, [OLD] * 10, start=5, crossed=range(3, 10)), TEN_BOX, BOTTOM_ONES_DONE,
             orow(2, [OLD] * 5), SAM(), bg=BLUE),
         svg(colframe(answer="2 tens"), trow(0, 3, crossed=(2,)), orow(0, [OLD] * 2), orow(0, [OLD] * 10, start=5, crossed=range(3, 10)), TEN_BOX,
-            BOTTOM, trow(2, 2), orow(2, [OLD] * 5), SAM(), bg=BLUE),
+            BOTTOM_ALL_DONE, trow(2, 2), orow(2, [OLD] * 5), SAM(), bg=BLUE),
         svg(colframe(answer="25"), trow(0, 3, crossed=(2,)), orow(0, [OLD] * 2), orow(0, [OLD] * 10, start=5, crossed=range(3, 10)), TEN_BOX,
-            BOTTOM, trow(2, 2), orow(2, [OLD] * 5), text(260, 492, "42 − 17 = 25", 34, P), SAM(), bg=BLUE),
+            BOTTOM_ALL_DONE, trow(2, 2), orow(2, [OLD] * 5), text(260, 492, "42 − 17 = 25", 34, P), SAM(), bg=BLUE),
     ],
     comprehension=[
         Q("How many blocks did Sam have at first?", "forty-two", "seventeen", "twenty-five", 1, LOOK(1), "Sam had 42 blocks."),
