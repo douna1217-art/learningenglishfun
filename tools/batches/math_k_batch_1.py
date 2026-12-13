@@ -454,7 +454,7 @@ BOOKS["count-out-just-enough"] = dict(
         svg(row(10, 80, 200, 46, lambda x, y: balloon(x, y, "#4a90d9")), row(5, 140, 330, 46, lambda x, y: balloon(x, y, "#e64a4a")),
             text(560, 340, "10 and 5", 30), kid(600, 470, "#3a7ac0"), bg=PINK),
         svg(row(10, 80, 200, 46, lambda x, y: balloon(x, y, "#4a90d9")), row(5, 140, 330, 46, lambda x, y: balloon(x, y, "#e64a4a")),
-            text(560, 340, "exactly 15", 30), adult(620, 460, "#f08a24", "#5b3a1e", long_hair=True), bg=PINK),
+            text(560, 340, "exactly 15", 30), adult(620, 440, "#f08a24", "#5b3a1e", long_hair=True), bg=PINK),
         svg("".join(sticker(90 + (i % 6) * 40, 200 + (i // 6) * 44) for i in range(12)), text(190, 330, "12 stickers", 32, "#5b3fc4"),
             '<g transform="translate(400,150) scale(0.6)">' + "".join(balloon((i % 5) * 70, (i // 5) * 110) for i in range(15)) + "</g>",
             text(520, 400, "15 balloons", 32, "#5b3fc4"), text(350, 90, "Just enough!", 32), bg=PINK),
