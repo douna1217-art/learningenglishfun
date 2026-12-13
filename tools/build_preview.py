@@ -6,7 +6,9 @@ Everything the page loads from the site is put inside it: every script (book lis
 (drawn as SVG files) and the practice games, which open in the reader window as they do on the site. Book pages themselves are not included
 (they would make the file huge), and nothing that needs the network works (sign-in, sync, the sight-words lessons).
 
-    python3 tools/build_preview.py OUT.html
+    python3 tools/build_preview.py OUT.html [BOOK.html ...]
+
+Book pages named after OUT.html (paths inside site/, e.g. books/math-stories/name-that-shape.html) are put in too, so new books can be read in the preview.
 
 The file is only for looking; it is not part of the site and is not committed.
 """
@@ -109,9 +111,11 @@ def game_files(html):
     return {f: one(f) for f in files if os.path.isfile(os.path.join(SITE, f))}
 
 
-def build():
+def build(books=()):
     html = read("index.html")
     games = game_files(html)
+    for b in books:
+        games[b] = with_fonts(read(b))
     html = with_fonts(inline_scripts(html))
     # the games open in the reader window from inside this file
     hook = ("<script>/* preview: the practice games are inside this file */\n"
@@ -119,6 +123,7 @@ def build():
             "(function(){ if(typeof openGame!=='function') return;\n"
             " var og=openGame, cb=closeBook, fr=function(){ return document.getElementById('readerFrame'); };\n"
             " openGame=function(x){ og(x); var t=window.__PREVIEW_FILES[x.file]; if(t){ fr().srcdoc=t; } };\n"
+            " var ob=openBook; openBook=function(f){ var r=ob.apply(this,arguments); var t=window.__PREVIEW_FILES[f]; if(t){ fr().srcdoc=t; } return r; };\n"
             " closeBook=function(){ fr().removeAttribute('srcdoc'); return cb.apply(this,arguments); };\n"
             "})();\n"
             "/* preview: books cannot be finished here, so the book eggs get test eggs (6 the first time, more from the banner button) */\n"
@@ -135,9 +140,9 @@ def build():
 FONTS = fonts_css()
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    if len(sys.argv) < 2:
         sys.exit(__doc__)
-    out = build()
+    out = build(sys.argv[2:])
     with open(sys.argv[1], "w", encoding="utf-8") as f:
         f.write(out)
     print("%s: %.1f MB" % (sys.argv[1], len(out.encode()) / 1e6))
