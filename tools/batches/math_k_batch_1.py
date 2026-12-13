@@ -164,7 +164,7 @@ BOOKS["name-that-shape"] = dict(
     title="Name That Shape", subtitle="Big, Small, or Turned Around", game="shape-ninja", after="two-shapes-one-new-shape",
     focus=["corners", "corner", "sides", "round", "tiny", "small", "big"],
     pages=[
-        "Lila found a triangle in her shape box. It had 3 straight sides and 3 corners.",
+        "Lila found a triangle. It had 3 straight sides and 3 corners.",
         "Then Lila found a tiny triangle. “Is a little one still a triangle?” she asked.",
         "Lila counted. The tiny one had 3 sides and 3 corners too. It was still a triangle!",
         "Lila turned a square onto its corner. “Now it looks like a diamond,” said her brother Sam.",
@@ -174,7 +174,7 @@ BOOKS["name-that-shape"] = dict(
     ],
     art=[
         svg(tri(200, 260), square(360, 270, 0.8, turn=True), circle(520, 270, 55, "#3aa06a"), kid(600, 450, "#e65a7a", long_hair=True), bg=LILAC),
-        svg(rect(120, 330, 300, 90, "#c79a5e", "#7a5a2b", 3, 8), tri(270, 230, 1.4), text(270, 470, "3 sides, 3 corners", 24, "#5b3fc4"),
+        svg(tri(300, 270, 1.8), text(300, 440, "3 sides, 3 corners", 24, "#5b3fc4"),
             kid(560, 440, "#e65a7a", long_hair=True), bg=LILAC),
         svg(tri(220, 250, 1.4), tri(420, 290, 0.45), text(420, 230, "?", 40), kid(580, 440, "#e65a7a", long_hair=True), bg=LILAC),
         svg(tri(220, 250, 1.4), tri(420, 290, 0.45), text(420, 360, "3 sides, 3 corners", 22, "#5b3fc4"), kid(580, 440, "#e65a7a", long_hair=True), bg=LILAC),
