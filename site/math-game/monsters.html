@@ -134,7 +134,7 @@
   // each round the monsters want one food (never the same twice running), with its own word and Chinese measure word
   var FOOD={cookie:{e:"🍪",en:["cookie","cookies"],zh:"饼干",m:"块"},strawberry:{e:"🍓",en:["strawberry","strawberries"],zh:"草莓",m:"颗"},
     donut:{e:"🍩",en:["donut","donuts"],zh:"甜甜圈",m:"个"},carrot:{e:"🥕",en:["carrot","carrots"],zh:"胡萝卜",m:"根"},fish:{e:"🐟",en:["fish","fish"],zh:"小鱼",m:"条"}};
-  var FOODS=Object.keys(FOOD), lastFood="", lastKind="";
+  var FOODS=Object.keys(FOOD), lastFood="", lastKind="", shown={};
   function fw(n,f){ return FOOD[f].en[n===1?0:1]; }
   function fz(n,f){ return ZM[n]+FOOD[f].m+FOOD[f].zh; }
   // a food on the screen: the drawn cookie, or the food's picture
@@ -403,8 +403,9 @@
       say2('Feed me <b>'+n6+'</b> '+FOOD[f].e+'!',P.feed(n6,f),["Tap the food to throw it to me!","点一下食物，扔给我！"]);
       K.btns('<span></span><button type="button" class="main" id="full">'+K.LT(["😋 Full!","😋 饱了"])+'</button><span></span>'); $("full").onclick=full;
     } else if(k==="lunch"){
-      var n7=Math.random()<.12?0:(easy?1+K.rnd(6):1+K.rnd(10)), m7; do{ m7=K.rnd(easy?6:11); }while(m7===n7||(n7===0&&m7===0));
-      Q.n=n7; Q.cells=[]; for(var c7=0;c7<10;c7++) Q.cells.push(false); K.shuffle([0,1,2,3,4,5,6,7,8,9]).slice(0,m7).forEach(function(i){ Q.cells[i]=true; });
+      // the lunchbox starts empty: tap a place to put one in (tap it again to take it out)
+      var n7=Math.random()<.12?0:(easy?1+K.rnd(6):1+K.rnd(10));
+      Q.n=n7; Q.cells=[]; for(var c7=0;c7<10;c7++) Q.cells.push(false);
       say2(n7===0?'Zero! <b>0</b> '+FOOD[f].e:'<b>'+n7+'</b> '+FOOD[f].e+' in the lunchbox!',P.put(n7,f),["Tap a box to put one in or take one out.","点格子：放进去，或拿出来。"]);
       K.btns('<span></span><button type="button" class="main" id="serve">'+K.LT(["🍱 Here you go!","🍱 给你！"])+'</button><span></span>'); $("serve").onclick=serveLunch;
     } else if(k==="balloon"){
@@ -432,7 +433,8 @@
       say2('Count down from <b>10</b>!',P.rocketQ(),["Find ten first!","先找十！"]);
     }
     draw();
-    if(tut) K.later(tutHand,700);
+    // the first time each kind of round comes up, a hand shows where to tap (how to play, never the answer)
+    if(!shown[k]&&k!=="rocket"&&k!=="hide"){ shown[k]=true; K.later(tutHand,700); }
   }
 
   // ---------- feeding ----------
@@ -602,7 +604,7 @@
 
   // ---------- touch ----------
   $("stage").addEventListener("pointerdown",function(e){
-    if(!Q||K.busy) return; var t=e.target;
+    if(!Q||K.busy) return; var t=e.target, hd=$("hand"); if(hd) hd.remove();
     var c=t.closest?t.closest(".ck[data-c]"):null, p=t.closest?t.closest(".plate[data-p]"):null, m=t.closest?t.closest("[data-m]"):null, s=t.closest?t.closest(".star"):null;
     if((Q.k==="feed"||Q.k==="plate")&&c) return feedOne(+c.getAttribute("data-c"),c);
     var jar=t.closest?t.closest("#jar"):null, crate=t.closest?t.closest(".crate"):null, blk=t.closest?t.closest(".blk"):null, card=t.closest?t.closest(".card"):null;
@@ -627,7 +629,7 @@
     K.done(true,Q.tries);
   }
   function tutHand(){
-    var el=document.querySelector(Q.k==="feed"||Q.k==="plate"?".ck[data-c]":Q.k==="toss"?".ck[data-t]":Q.k==="rocket"?".star":Q.k==="bigger"?".crate":Q.k==="next"?".card":".plate"); if(!el) return; var r=el.getBoundingClientRect(), sr=$("stage").getBoundingClientRect(), z=W/sr.width;
+    var el=document.querySelector(Q.k==="feed"||Q.k==="plate"?".ck[data-c]":Q.k==="toss"?".ck[data-t]":Q.k==="lunch"?".cell":Q.k==="more"?".plate[data-p]":Q.k==="next"?".card":".crate"); if(!el) return; var r=el.getBoundingClientRect(), sr=$("stage").getBoundingClientRect(), z=W/sr.width;
     $("scene").insertAdjacentHTML("beforeend",'<div class="hand" id="hand" style="left:'+((r.left-sr.left)*z+r.width*z*.3)+'px;top:'+((r.top-sr.top)*z+r.height*z*.6)+'px">👆</div>');
   }
   window.__mon={q:function(){ return Q; },K:K};
