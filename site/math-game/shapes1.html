@@ -81,6 +81,9 @@
   //   level 1 sort, level 2 build, level 3 share, level 4 clock, level 5 all of them
   var $=function(id){ return document.getElementById(id); };
   var Q=null, W=0, H=0, G={}, anim=0;
+  // the belt speeds up as the child catches the right shapes (it carries over to the next belt), and slows down after a slip: from 1x to 1.4x
+  var boost=1;
+  function setBoost(d){ boost=Math.max(1,Math.min(1.4,Math.round((boost+d)*10)/10)); if(Q&&Q.base) Q.v=Q.base*boost; var b=document.querySelector(".belt"); if(b) b.style.animationDuration=(1.2/boost)+"s"; }
   var COLS=["#ff6b6b","#4a8cff","#2fb36b","#ffb020","#9b5cff","#ff7ac0","#18b5c4"];
   // [English, Chinese, [what it is like: English, Chinese]]
   var NAME={triangle:["triangle","三角形",["3 sides and 3 corners.","三条边，三个角。"]],square:["square","正方形",["4 sides the same and 4 square corners.","四条一样长的边，四个直角。"]],rectangle:["rectangle","长方形",["4 sides and 4 square corners: 2 long, 2 short.","四条边、四个直角，两长两短。"]],circle:["circle","圆形",["round, no sides, no corners.","圆圆的，没有边也没有角。"]],hexagon:["hexagon","六边形",["6 sides and 6 corners.","六条边，六个角。"]]};
@@ -228,23 +231,23 @@
     list=K.shuffle(list); if(list[0]===t){ var j=list.indexOf(list.filter(function(x){ return x!==t; })[0]); list[0]=list[j]; list[j]=t; }
     Q.need=want; draw();
     // the belt's speed in pixels a second (W is known once drawn): a part of the width, but never faster than on a laptop
-    Q.v=Math.min(W*(easy?.13:.17),easy?175:230)*(window.__beltSpeed||1);
+    Q.base=Math.min(W*(easy?.13:.17),easy?175:230)*(window.__beltSpeed||1); setBoost(0);
     list.forEach(function(ty,i){ var el=document.createElement("div"); el.className="shp"; var sc=.62+Math.random()*.38, sz=G.sz*sc; el.style.width=el.style.height=sz+"px";
       el.innerHTML=shapeSvg(ty,COLS[rnd(COLS.length)],rnd(4)*25-30,rnd(5)); var it={t:ty,el:el,x:W+60+i*Math.min(W*.28*Math.max(.8,1.4-W/1400),300),sz:sz,done:false}; el.addEventListener("pointerdown",function(e){ e.preventDefault(); tapShape(it); }); Q.items.push(it); $("scene").appendChild(el); });
     place();
     K.task(['Tap every <b>'+NAME[t][0]+'</b>!','点所有的<b>'+NAME[t][1]+'</b>！'],'Tap every '+NAME[t][0]+'!','点所有的'+NAME[t][1]+'！'); K.say(["A "+NAME[t][0]+": "+NAME[t][2][0],NAME[t][1]+"："+NAME[t][2][1]]);
     var last=0; anim=requestAnimationFrame(function step(ts){ var dt=last?Math.min(.05,(ts-last)/1000):0; last=ts; if(!Q||Q.k!=="sort") return;
-      var left=0; Q.items.forEach(function(it){ if(it.done) return; it.x-=Q.v*dt; if(it.x<-it.sz){ it.done=true; it.el.remove(); if(it.t===Q.t){ Q.miss++; missFlash(); } } else left++; });
+      var left=0; Q.items.forEach(function(it){ if(it.done) return; it.x-=Q.v*dt; if(it.x<-it.sz){ it.done=true; it.el.remove(); if(it.t===Q.t){ Q.miss++; missFlash(); setBoost(-.2); } } else left++; });
       place(); if(left) anim=requestAnimationFrame(step); else endSort(); });
   }
   function place(){ if(!Q||Q.k!=="sort") return; Q.items.forEach(function(it){ if(it.done) return; it.el.style.left=(it.x-it.sz/2)+"px"; it.el.style.top=(G.by-it.sz/2)+"px"; }); }
   function tapShape(it){
     if(it.done||K.busy) return;
-    if(it.t===Q.t){ it.done=true; Q.got++; K.tone([520+Q.got*80],.06);
+    if(it.t===Q.t){ it.done=true; Q.got++; K.tone([520+Q.got*80],.06); setBoost(.1);
       // all caught: no waiting for the rest of the belt
       if(Q.got===Q.need){ cancelAnimationFrame(anim); K.busy=true; K.later(endSort,800); }
       var b=$("box"); it.el.classList.add("got"); it.el.style.left=(G.box[0]-it.sz/2)+"px"; it.el.style.top=(G.box[1]-it.sz/2)+"px"; setTimeout(function(){ it.el.remove(); if(b) b.textContent=nm(Q.t)+" · "+Q.got; },500); return; }
-    Q.wrong++; it.el.classList.remove("no"); void it.el.offsetWidth; it.el.classList.add("no"); K.tone([200,150],.1,"sawtooth"); K.say(["That's a "+NAME[it.t][0]+". A "+NAME[Q.t][0]+": "+NAME[Q.t][2][0],"那是"+NAME[it.t][1]+"。"+NAME[Q.t][1]+"："+NAME[Q.t][2][1]]);
+    Q.wrong++; setBoost(-.2); it.el.classList.remove("no"); void it.el.offsetWidth; it.el.classList.add("no"); K.tone([200,150],.1,"sawtooth"); K.say(["That's a "+NAME[it.t][0]+". A "+NAME[Q.t][0]+": "+NAME[Q.t][2][0],"那是"+NAME[it.t][1]+"。"+NAME[Q.t][1]+"："+NAME[Q.t][2][1]]);
   }
   function missFlash(){ $("scene").insertAdjacentHTML("beforeend",'<div class="miss" style="left:10px;top:'+(G.by-G.bh)+'px">'+K.LT(["missed one!","漏了一个！"])+'</div>'); K.tone([300,200],.1); }
   function endSort(){
@@ -472,7 +475,7 @@
     }
   }
   function good(eq){ K.hideAll(); K.task('<span class="eqbig">'+K.LT(eq)+'</span>'); K.say([["Great work!","做得好！"],["Yes!","对啦！"],["Super!","太棒了！"]][rnd(3)]); K.done(true,Q.tries); }
-  window.__shapes={setDone:function(){ setDone(); },q:function(){ return Q; },K:K,need:function(){ return Q&&Q.k==="build"&&Q.at<PICS[Q.pic].length?PICS[Q.pic][Q.at][0]:null; }};
+  window.__shapes={boost:function(){ return boost; },setDone:function(){ setDone(); },q:function(){ return Q; },K:K,need:function(){ return Q&&Q.k==="build"&&Q.at<PICS[Q.pic].length?PICS[Q.pic][Q.at][0]:null; }};
   K.start();
 })();
 </script>
