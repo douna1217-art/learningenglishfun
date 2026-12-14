@@ -31,7 +31,7 @@ KEEP = {}
 AZURE_GAMES = {"bunny-run", "number-arcade", "block-town", "toy-lab", "obstacle-course", "hungry-monsters", "shape-ninja"}
 AZURE_VOICE = {"en": "en-US-JennyNeural", "zh": "zh-CN-XiaoxiaoNeural"}
 # games voiced by the free Edge voices: the same Jenny and Xiaoxiao as Azure, 10% slower (Edge has no speaking styles)
-EDGE_GAMES = {"critter-catch"}
+EDGE_GAMES = {"critter-catch", "ten-frame", "story", "duck-pond", "eggs", "beads", "rescue", "shapes1", "island"}
 # the speaking style for each mood (Azure ignores a style a voice does not have)
 # (chosen by listening to samples: English in Jenny's "hopeful" and Chinese in Xiaoxiao's "cheerful" sounded best, for every sentence)
 AZURE_STYLE = {("en", "say"): "hopeful", ("en", "happy"): "hopeful", ("en", "kind"): "hopeful",

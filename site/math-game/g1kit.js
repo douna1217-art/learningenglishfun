@@ -121,11 +121,14 @@
     // otherwise the device's own voice reads it. K.task(html, en, cn) puts a speaker button on the task and says it.
     var said = null, aud = null, sayGen = 0;
     function vkey(lang, t) { t = String(t).replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim(); var h = 5381; for (var i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return lang + h.toString(36); }
-    K.vkey = vkey; root.__vkey = vkey;
+    function pieces(t) { t = String(t).replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim(); var m = t.match(/[^.!?。！？]+[.!?。！？]+["”’]?\s*/g) || [], j = m.join(""), out = m.map(function (x) { return x.trim(); }); if (t.slice(j.length).trim()) out.push(t.slice(j.length).trim()); return out; }
+    K.vkey = vkey; root.__vkey = vkey; root.__vpieces = pieces;
     function clip(lang, t) { var V = root.GAME_VOICE; var k = vkey(lang, t); if (V && V.data && V.data[k]) return V.data[k]; return V && V.files && V.files[k] ? "voice/" + V.dir + "/" + k + ".mp3" + (V.v ? "?v=" + V.v : "") : null; }
     function sayOne(lang, t, gen, next) {
       if (gen !== sayGen) return;
       var src = clip(lang, t);
+      // a long text with no clip of its own is read sentence by sentence when every sentence has one (a story: "There are 7 cookies. Dad bakes 3 more.")
+      if (!src) { var ps = pieces(t); if (ps.length > 1 && ps.every(function (p) { return clip(lang, p); })) { var pi = 0; (function nx() { if (gen !== sayGen) return; if (pi >= ps.length) return next(); sayOne(lang, ps[pi++], gen, nx); })(); return; } }
       if (src) { try { aud = new root.Audio(src); aud.onended = function () { if (gen === sayGen) next(); }; aud.onerror = function () { if (gen === sayGen) synth(lang, t, gen, next); }; var pr = aud.play(); if (pr && pr.catch) pr.catch(function () { if (gen === sayGen) next(); }); return; } catch (e) {} }
       synth(lang, t, gen, next);
     }
@@ -156,7 +159,10 @@
     // every sentence a game can say, for voice_games.py: games add theirs with K.phrases(fn) (fn returns [[en, cn], ...])
     var phraseFns = [];
     K.phrases = function (fn) { phraseFns.push(fn); };
-    root.__gamePhrases = function () { var out = [], seen = {}; phraseFns.forEach(function (fn) { fn().forEach(function (p) { var k = p[0] + "|" + p[1]; if (!seen[k]) { seen[k] = 1; out.push(p); } }); }); return out; };
+    root.__gamePhrases = function () { var out = [], seen = {}, fns = phraseFns.slice();
+      // the Grade 1 games cheer aloud (K.praise below) with the voice when they have no recorded claps
+      if (cfg.read === "button" && !cfg.cheer && fns.length) fns.push(function () { var l = []; [CHEER, CHEER_TRIED, CHEER_ROW].forEach(function (c) { c.en.forEach(function (e, i) { l.push([e, c.zh[i], "cheer"]); }); }); return l; });
+      fns.forEach(function (fn) { fn().forEach(function (p) { var k = p[0] + "|" + p[1]; if (!seen[k]) { seen[k] = 1; out.push(p); } }); }); return out; };
     // after a round is won: the corner picture (city, medals, village...) pops up big in the middle,
     // the new piece grows in, then it shrinks back to its corner. redraw(grow) redraws the corner picture.
     K.popBadge = function (c, title, redraw, msg) {

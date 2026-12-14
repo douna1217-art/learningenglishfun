@@ -53,7 +53,7 @@
 .wrap.fitted .plate{font-size:1.6rem}
 </style>
 </head><body>
-<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261221a"></script><script src="g1kit.js?v=20270102a"></script>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261221a"></script><script src="g1kit.js?v=20270103a"></script><script src="voice/rescue.js?v=3362e9ed"></script>
 <script>
 (function(){
   "use strict";
@@ -142,6 +142,12 @@
   function catHtml(x,y){ G.catAt=[x,y]; if(Q&&Q.cat){ x=Q.cat[0]; y=Q.cat[1]; } return '<div class="cat" id="cat" style="left:'+px(x)+';top:'+px(y)+';font-size:'+px(G.u*1.15)+'">🐱</div>'; }
   function placeWho(x,y,now){ var w=$("who"); if(!w) return; if(now){ w.style.transition="none"; } w.style.left=px(x); w.style.top=px(y); if(now){ void w.offsetWidth; w.style.transition=""; } }
   // ---------- a round ----------
+  // every sentence the speaker button can read, for the recorded voice
+  K.phrases(function(){
+    return [["Which ladder is longer? Tap it!","哪架梯子更长？点它！长的梯子才够得着小猫。"],["How tall is the ladder? Stack cubes next to it, up to the branch!","梯子有多高？在梯子旁边往上叠方块，叠到和梯子一样高！"],
+      ["Build the ladder just as high as the cubes, then Go!","梯子要和方块一样高，接好了就出发！"],["Who measured the hose the right way? Tap!","谁量对了水管？点一下！"],["How many cubes tall is the ladder?","梯子有几块方块那么高？"],
+      ["How long is the hose?","水管有几块方块长？"],["Which number is on this floor?","这一层是几？"],
+      ["Put the hoses in order, from the longest to the shortest. Drag each hose to a shelf.","把水管从最长排到最短。把每根水管拖到架子上。"],["Put the hoses in order, from the shortest to the longest. Drag each hose to a shelf.","把水管从最短排到最长。把每根水管拖到架子上。"]]; });
   function round(){
     var L=K.L, easy=K.easy(), hard=K.hard(), kinds=L===1?["compare"]:L===2?["measure"]:L===3?["ladder"]:L===4?["find","order"]:["count","count","ladder","find","order"];
     var k=kinds[K.rnd(kinds.length)]; if(window.__rescueOnly) k=window.__rescueOnly; var n=easy?4+K.rnd(4):hard?7+K.rnd(6):5+K.rnd(6);

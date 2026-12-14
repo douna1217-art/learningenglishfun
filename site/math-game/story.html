@@ -43,7 +43,7 @@ svg.links{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointe
 .hand{position:absolute;font-size:2.2rem;z-index:9;pointer-events:none;transition:left 1s ease-in-out,top 1s ease-in-out}
 </style>
 </head><body>
-<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261221a"></script><script src="g1kit.js?v=20270102a"></script><script src="critters.js?v=20261130a"></script>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261221a"></script><script src="g1kit.js?v=20270103a"></script><script src="critters.js?v=20261130a"></script><script src="voice/story.js?v=1"></script>
 <script>
 (function(){
   "use strict";
@@ -219,6 +219,35 @@ svg.links{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointe
     if(k==="join-chg"||k==="sep-chg") K.btns('<span></span><button type="button" class="main" id="doneBtn">'+LT(["✅ Done","✅ 好了"])+'</button><span></span>'), $("doneBtn").onclick=function(){ if(!K.busy) chgDone(); };
     K.say([["Act it out!","把故事演出来！"],["Your turn!","轮到你了！"],["Show me the story!","演给我看！"]][K.rnd(3)]);
   }
+  // every sentence the stories say, for the recorded voice (a story is read sentence by sentence: the English and Chinese sentences are listed apart)
+  K.phrases(function(){
+    var E=[], Z=[], q0=Q, a, b, c, n;
+    function both(p){ E.push(p[0]); Z.push(p[1]); }
+    both(["Which number sentence tells the story?","哪个算式讲的是这个故事？"]);
+    JS.forEach(function(th){ var nn=th.n, at=" "+th.where+".";
+      for(n=0;n<=20;n++){ both(["There are "+n+" "+pl(th,n)+at,th.wcn+"有"+zn(n)+th.mw+th.cn+"。"]); both([fill(th.add,n),fill(th.addcn,n,1)]); both([fill(th.sub,n),fill(th.subcn,n,1)]);
+        both(["Now there are "+n+".","现在有"+zn(n)+th.mw+"。"]); both([n+" are left.","还剩"+zn(n)+th.mw+"。"]);
+        both(["Drag the "+n+" new "+pl(th,n)+" in.","把新来的"+zn(n)+th.mw+"拖进来。"]); both(["Tap "+n+" "+pl(th,n)+".","点"+zn(n)+th.mw+th.cn+"。"]);
+        both(["Bring "+nn+" in until there are "+n+".","把"+th.cn+"拖进来，直到有"+zn(n)+th.mw+"，再点“好了”。"]);
+        both(["Tap "+nn+" to send them away until "+n+" are left.","点"+th.cn+"让它离开，直到剩下"+zn(n)+th.mw+"，再点“好了”。"]);
+        both(["Bring the "+n+" back.","把离开的"+zn(n)+th.mw+"拿回来。"]); }
+      both([th.some,th.somecn]); both([th.subsome,th.subsomecn]);
+      both(["Some "+nn+" were "+th.where+".",th.wcn+"有一些"+th.cn+"。"]);
+      ["join-res","sep-res","join-chg","sep-chg","join-start"].forEach(function(k){ Q={k:k,th:th}; both(askQ()); }); });
+    E.push("Then tap Done.","The new ones glow.","Tap them to take them back."); Z.push("新来的在发光。","点它们，把它们拿走。");
+    PT.forEach(function(th){
+      for(a=1;a<20;a++) for(b=1;a+b<=20;b++) both([a+" "+th.an+" and "+b+" "+th.bn+".",zn(a)+th.mw+th.acn+"和"+zn(b)+th.mw+th.bcn+"。"]);
+      for(c=2;c<=10;c++){ E.push("There are "+c+" "+th.n+"."); for(a=1;a<c;a++) Z.push("有"+zn(c)+th.mw+th.cn+"，其中"+zn(a)+th.mw+"是"+th.acn+"，其余的是"+th.bcn+"。"); }
+      for(a=1;a<10;a++) E.push(a+" are "+th.an+"."); E.push("The rest are "+th.bn+".");
+      ["put-tot","put-add"].forEach(function(k){ Q={k:k,th:th}; both(askQ()); }); });
+    both(["Put them all in the basket.","把它们都放进篮子。"]); both(["Sort them into the two baskets.","把它们分到两个篮子里。"]);
+    CP.forEach(function(th){
+      for(a=1;a<=10;a++){ E.push(th.p1+" has "+a+" "+th.n+".",th.p2+" has "+a+" "+th.n+"."); for(b=1;b<a;b++) Z.push(th.c1+"有"+zn(a)+th.mw+th.cn+"，"+th.c2+"有"+zn(b)+th.mw+th.cn+"。"); }
+      Q={k:"cmp",th:th,ask:"more"}; both(askQ()); Q.ask="fewer"; both(askQ()); });
+    both(["Match them up: drag from one to one.","一个对一个：从上面的拖到下面的。"]);
+    Q=q0;
+    // the two lists side by side (the shorter one repeats its first sentences: a sentence is recorded once)
+    var l=[], m=Math.max(E.length,Z.length); for(n=0;n<m;n++) l.push([E[n<E.length?n:n%E.length],Z[n<Z.length?n:n%Z.length]]); return l; });
   function inHome(){ return Q.its.filter(function(it){ return it.st==="home"; }).length; }
   function moved(){ K.tone([660+inHome()*30],.05); place(); }
   // the action is done: on to the number sentence

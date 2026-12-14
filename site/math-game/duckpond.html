@@ -55,7 +55,7 @@
 .hand{position:absolute;font-size:2.2rem;z-index:9;pointer-events:none;transition:left 1s ease-in-out,top 1s ease-in-out}
 </style>
 </head><body>
-<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261221a"></script><script src="g1kit.js?v=20270102a"></script>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261221a"></script><script src="g1kit.js?v=20270103a"></script><script src="voice/duck-pond.js?v=1"></script>
 <script>
 (function(){
   "use strict";
@@ -184,6 +184,22 @@
     else if(k==="hop"){ startHop(L,easy,hard); }
     else startGraph(easy);
   }
+  // every sentence the speaker button can read, for the recorded voice
+  K.phrases(function(){
+    var l=[], a, b, c, k=["duck","frog","fish"];
+    for(a=1;a<10;a++) for(b=1;a+b<=10;b++){ var e1=a===1?" duck swims. ":" ducks swim. ", e2=b===1?" more comes! Bring it in.":" more come! Bring them in."; l.push([a+e1+b+e2,zn(a)+"只鸭子在游，又来了"+zn(b)+"只！把"+(b===1?"它":"它们")+"拖进池塘。"]); }
+    for(a=2;a<=10;a++) for(b=1;b<a;b++){ var f1=b===1?" flies away! Tap 1 duck.":" fly away! Tap "+b+" ducks.";
+      l.push([a+" ducks swim. "+b+f1,zn(a)+"只鸭子，飞走了"+zn(b)+"只！点"+zn(b)+"只鸭子让它飞走。"]);
+      l.push(["There are "+a+" apples on the tree. Shake the tree! "+b+" apple"+(b===1?"":"s")+" will fall.","树上有"+zn(a)+"个苹果。摇一摇树！会掉下来"+zn(b)+"个。"]); }
+    for(c=1;c<=10;c++) l.push(["We want "+c+" ducks in the pond! Bring more, then tap Done.","池塘里要有"+zn(c)+"只鸭子！再带几只过来，然后点好了。"]);
+    for(a=0;a<=10;a++) for(b=1;b<=10;b++){
+      if(a+b<=10){ l.push(["The frog is on "+a+". Hop "+b+" more!","青蛙在"+a+"上。再往前跳"+zn(b)+"下！"]); l.push([a+" plus "+b+" equals what?",a+"加"+b+"等于几？"]); }
+      if(b<=a){ l.push(["The frog is on "+a+". Hop back "+b+"!","青蛙在"+a+"上。往回跳"+zn(b)+"下！"]); l.push([a+" minus "+b+" equals what?",a+"减"+b+"等于几？"]); } }
+    l.push(["How many ducks now?","现在一共有几只鸭子？"],["How many ducks are left?","还剩几只鸭子？"],["How many apples are still on the tree?","树上还剩几个苹果？"],["How many ducks did you bring?","你带来了几只鸭子？"]);
+    l.push(["Sort the animals! Drag each one into its basket.","分一分！把每只小动物拖进它的篮子。"],["Which basket has the most?","哪个篮子里最多？"],["Which basket has the fewest?","哪个篮子里最少？"]);
+    k.forEach(function(x){ var X=KIND[x]; l.push(["How many "+X[0]+"?","有几"+X[2]+X[1]+"？"]);
+      k.forEach(function(y){ if(x===y) return; var Y=KIND[y]; l.push(["How many more "+X[0]+" than "+Y[0]+"?",X[1]+"比"+Y[1]+"多几"+X[2]+"？"]); l.push(["How many "+X[0]+" and "+Y[0]+" in all?",X[1]+"和"+Y[1]+"一共几"+X[2]+"？"]); }); });
+    return l; });
   // the question: html shown (one language), and the words the speaker button reads
   function task(h,sp){ K.task(h,sp[0],sp[1]); }
   function doneBtn(fn){ K.btns('<span></span><button type="button" class="main" id="doneBtn">'+LT(["✅ Done","✅ 好了"])+'</button><span></span>'); $("doneBtn").onclick=function(){ if(!K.busy) fn(); }; }

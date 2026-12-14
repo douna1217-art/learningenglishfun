@@ -34,7 +34,7 @@
 .wrap.fitted .tray .tl{font-size:1rem}.wrap.fitted .area .al{font-size:.85rem}
 </style>
 </head><body>
-<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261221a"></script><script src="critters.js?v=20261130a"></script><script src="g1kit.js?v=20270102a"></script>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261221a"></script><script src="critters.js?v=20261130a"></script><script src="g1kit.js?v=20270103a"></script><script src="voice/beads.js?v=1"></script>
 <script>
 (function(){
   "use strict";
@@ -108,6 +108,14 @@
   function left(k){ return k==="t"?rods.filter(function(r){ return r.at==="bx"; }).length:ones.filter(function(o){ return o.at==="bx"; }).length; }
   function count(at){ return rods.filter(function(r){ return r.at===at; }).length*10+ones.filter(function(o){ return o.at===at; }).length; }
   // ---------- a round ----------
+  // every sentence the speaker button can read, for the recorded voice
+  K.phrases(function(){
+    var l=[["10 less! Tap your tens to give one back.","少 10！点你的十，还回去一串。"],["How many beads now? Count the tens, then the ones.","现在一共几颗？先数十，再数一。"],["Move the ladybug to the answer.","把瓢虫移到答案上。"]], b, a;
+    for(b=20;b<=90;b+=10) l.push(["Give back "+b+": tap your tens to give back "+(b/10)+" tens.","还回去 "+b+"：点你的十，还回去 "+(b/10)+" 串。"]);
+    for(b=1;b<10;b++) l.push(["Add "+b+": tap the ones, one bead at a time.","加 "+b+"：点个位，一次一颗。"]);
+    for(b=10;b<90;b++) l.push(["Add "+b+": tap the box to put the beads on your necklace.","加 "+b+"：点盒子，把珠子放到你的项链上。"]);
+    for(a=1;a<=100;a++){ l.push(["Move the ladybug to 10 more than "+a+".","把瓢虫移到比 "+a+" 多 10 的数上。"]); l.push(["Move the ladybug to 10 less than "+a+".","把瓢虫移到比 "+a+" 少 10 的数上。"]); }
+    return l; });
   function round(){
     var L=K.L, easy=K.easy(), hard=K.hard(), kinds=L===1?["more","less","chart"]:L===2?["addtens","subtens","chart"]:L===3?["addones"]:L===4?["add2"]:["more","less","addtens","subtens","addones","add2","chart"];
     if(L===5&&easy) kinds=["more","less","addtens"];
@@ -133,7 +141,7 @@
     layout();
     var en=sub?(b===10?"10 less! Tap your tens to give one back.":"Give back "+b+": tap your tens to give back "+(b/10)+" tens."):(k==="addones"?"Add "+b+": tap the ones, one bead at a time.":"Add "+b+": tap the box to put the beads on your necklace.");
     var zh=sub?(b===10?"少 10！点你的十，还回去一串。":"还回去 "+b+"：点你的十，还回去 "+(b/10)+" 串。"):(k==="addones"?"加 "+b+"：点个位，一次一颗。":"加 "+b+"：点盒子，把珠子放到你的项链上。");
-    K.task(['<b>'+Q.eq+'</b> = ?<br>'+en,'<b>'+Q.eq+'</b> = ?<br>'+zh],Q.eq+" equals what? "+en,Q.eq.replace("−","减").replace("+","加")+"等于几？"+zh);
+    K.task(['<b>'+Q.eq+'</b> = ?<br>'+en,'<b>'+Q.eq+'</b> = ?<br>'+zh],en,zh);
     K.say(sub?["Tap your tens!","点你的十！"]:(k==="addones"?["One bead at a time!","一次一颗！"]:["Tap the box!","点盒子！"]));
     if(K.D.tut&&K.D.n===1) K.later(tutHand,400);
   }
@@ -172,7 +180,7 @@
   // ---------- how many now? ----------
   function ask(){
     Q.ask=true; K.busy=false; layout();
-    K.task(['<b>'+Q.eq+'</b> = ?<br>How many beads now? Count the tens, then the ones.','<b>'+Q.eq+'</b> = ?<br>现在一共几颗？先数十，再数一。'],Q.eq+" equals what? How many beads now?",Q.eq.replace("−","减").replace("+","加")+"等于几？现在一共几颗？"); K.say(["How many beads now?","现在一共几颗？"]);
+    K.task(['<b>'+Q.eq+'</b> = ?<br>How many beads now? Count the tens, then the ones.','<b>'+Q.eq+'</b> = ?<br>现在一共几颗？先数十，再数一。'],"How many beads now? Count the tens, then the ones.","现在一共几颗？先数十，再数一。"); K.say(["How many beads now?","现在一共几颗？"]);
     K.pad2(function(v){
       if(v===Q.ans) return good();
       Q.tries++; K.tone([200,150],.12,"sawtooth"); K.padBad();
@@ -210,7 +218,8 @@
     $("scene").innerHTML=h+'<div class="bug" id="bug">'+Critters.svg("ladybug")+'</div>'; placeBug();
     var en=tens===1?(down?"Move the ladybug to 10 more than "+a+".":"Move the ladybug to 10 less than "+a+"."):"Move the ladybug to "+Q.eq+".";
     var zh=tens===1?(down?"把瓢虫移到比 "+a+" 多 10 的数上。":"把瓢虫移到比 "+a+" 少 10 的数上。"):"把瓢虫移到 "+Q.eq+" 的答案上。";
-    K.task(['<b>'+Q.eq+'</b> = ?<br>'+en,'<b>'+Q.eq+'</b> = ?<br>'+zh],en,zh);
+    // with more than one row the speaker says only what to do (the number sentence is on the screen)
+    K.task(['<b>'+Q.eq+'</b> = ?<br>'+en,'<b>'+Q.eq+'</b> = ?<br>'+zh],tens===1?en:"Move the ladybug to the answer.",tens===1?zh:"把瓢虫移到答案上。");
     K.say(["Drag the ladybug, or tap a number!","拖动瓢虫，或者点一个数！"]);
   }
   function chartGeom(){ var st=$("stage"); W=st.clientWidth; H=st.clientHeight; var top=Math.max(62,H*.13), cs=Math.min(W*.94/10,(H*.97-top)/10); G.cs=cs; G.cx0=(W-cs*10)/2; G.cy0=top+((H*.97-top)-cs*10)/2; }

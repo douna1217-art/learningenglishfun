@@ -35,7 +35,7 @@
 .wrap.fitted .card .vis{font-size:2.4rem}.wrap.fitted .card .eq{font-size:2.5rem}.wrap.fitted .tf i{width:24px;height:24px;font-size:17px;line-height:24px}
 </style>
 </head><body>
-<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261221a"></script><script src="g1kit.js?v=20270102a"></script>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261221a"></script><script src="g1kit.js?v=20270103a"></script><script src="voice/island.js?v=1"></script>
 <script>
 (function(){
   "use strict";
@@ -153,6 +153,19 @@
   function rep(e,n){ return new Array(n+1).join(e); }
   function tf(n,cls){ var h='<span class="tf '+(cls||"")+'">'; for(var i=0;i<10;i++) h+='<i>'+(i<n?"●":"")+'</i>'; return h+'</span>'; }
   // each island makes a quick question: {vis, eq, say, cn, ans, kind ("nums" max | "pad" | "opts" list), why}
+  // every sentence the speaker button can read, for the recorded voice (a long question is read sentence by sentence)
+  K.phrases(function(){
+    var E=["Flick the die to throw it!","Lightning! Answer as many as you can in 10 seconds!","How many ducks in all?","How many are left?","How many now?","How many more make 10?","How many passengers?","How many eggs?","Which sign?","Ten more!","Add the tens!","Add the ones!","Which ladder is longer?","What comes next?","What time is it?"],
+      Z=["用手指甩一下骰子，把它扔出去！","闪电挑战！十秒内答得越多越好！","一共几只鸭子？","再要几个凑成 10？","一共几位乘客？","一共几个鸡蛋？","填哪个符号？","加整十！","加个位！","哪架梯子更长？","下一个是几？","现在几点？","现在有多少？","还剩多少？"], a, b;
+    for(b=1;b<10;b++){ E.push(b+" fly away."); Z.push("飞走了 "+b+" 只，还剩几只？"); }
+    [["Ben","apples","个苹果","小本"],["Mia","stickers","张贴纸","米娅"],["Sam","shells","个贝壳","山姆"],["Ava","cars","辆小汽车","艾娃"]].forEach(function(th){
+      for(a=5;a<=18;a++) E.push(th[0]+" has "+a+" "+th[1]+".");
+      for(b=3;b<=9;b++) E.push(th[0]+" gets "+b+" more.");
+      for(a=5;a<=10;a++) for(b=3;b<=8;b++) Z.push(th[3]+"有 "+a+th[2]+"，又得到 "+b+th[2]+"。");
+      for(a=11;a<=18;a++) for(b=3;b<=9;b++){ E.push(th[0]+" has "+a+" "+th[1]+" and gives "+b+" away."); Z.push(th[3]+"有 "+a+th[2]+"，送出 "+b+th[2]+"。"); } });
+    for(a=1;a<=99;a++) Z.push("比 "+a+" 多 10 是几？");
+    [["triangle","三角形"],["square","正方形"],["hexagon","六边形"],["rectangle","长方形"]].forEach(function(x){ E.push("How many sides does a "+x[0]+" have?"); Z.push(x[1]+"有几条边？"); });
+    var l=[], m=Math.max(E.length,Z.length); for(a=0;a<m;a++) l.push([E[a<E.length?a:a%E.length],Z[a<Z.length?a:a%Z.length]]); return l; });
   function make(t){
     var L=K.L, a, b, c, q={};
     if(t==="pond"){ if(rnd(2)){ a=2+rnd(6); b=1+rnd(10-a); q={vis:rep("🦆",a)+' ➕ '+rep("🦆",b),eq:a+" + "+b+" = ?",ans:a+b,say:"How many ducks in all?",cn:"一共几只鸭子？"}; }

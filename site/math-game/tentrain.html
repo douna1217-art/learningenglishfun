@@ -47,7 +47,7 @@
 .hand{position:absolute;font-size:2.1rem;z-index:9;pointer-events:none;animation:tap 1s ease-in-out infinite}@keyframes tap{50%{transform:translateY(10px)}}
 </style>
 </head><body>
-<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261221a"></script><script src="g1kit.js?v=20270102a"></script>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261221a"></script><script src="g1kit.js?v=20270103a"></script><script src="voice/ten-frame.js?v=1"></script>
 <script>
 (function(){
   "use strict";
@@ -188,6 +188,31 @@
     return q;
   }
   function task(h,sp){ K.task(h,sp[0],sp[1]); }
+  // what the speaker button reads ([English, Chinese]); the same functions list every sentence for the recorded voice
+  var SP={
+    add:function(a,b){ return [a+" are on the train. "+b+" more get on! Tap them.","车上有"+zn(a)+"个，又上来"+zn(b)+"个！点站台上的乘客。"]; },
+    sub:function(a,b){ return [a+" are on the train. "+b+" get off! Tap them.","车上有"+zn(a)+"个，下车"+zn(b)+"个！点乘客让他们下车。"]; },
+    dbl:function(n,near){ return [(near?"Near doubles! ":"Doubles! ")+n+" friends board: each car gets its turn.",(near?"接近双数！":"双数！")+zn(n)+"个朋友上车，两节车厢轮流坐。"]; },
+    three:function(g){ return ["Three groups get on: "+g.join(" plus ")+". Tap a group. Can you make a ten first?","三组乘客上车："+g.join("加")+"。点一组让它上车。能先凑成十吗？"]; },
+    miss:function(a,c){ return [a+" are on the train. We need "+c+"! Board more, then tap Done.","车上有"+zn(a)+"个，要"+zn(c)+"个！再上几个，然后点好了。"]; },
+    swap:function(a,b){ return [a+" in the red car, "+b+" in the blue car.","红车厢"+zn(a)+"个，蓝车厢"+zn(b)+"个。"]; },
+    q:function(t){ return t==="missing"?["How many got on?","上来了几个？"]:t==="sub"?["How many are still on the train?","车上还剩几个？"]:["How many in all?","一共几个？"]; },
+    ask:function(eq,q){ return [eq.replace("?","what")+". "+q[0],eq.replace("?","几")+"。"+q[1]]; },
+    W:[["How many in all?","一共几个？"],["The cars swapped. How many in all?","换了车厢，一共几个？"],["The blue car got off. How many are still on the train?","蓝车厢的下车了，车上还剩几个？"],["The red car got off. How many are still on the train?","红车厢的下车了，车上还剩几个？"]],
+    askSwap:function(e0,w){ return [e0+" equals what? "+w[0],e0.replace("−","减").replace("+","加")+"等于几？"+w[1]]; },
+    step:[["Tap the train: the cars swap places!","点火车：两节车厢换位置！"],["This is the station! The blue car gets off. Tap them!","到站了！蓝车厢的乘客下车，点他们！"],["All aboard! Now the red car gets off. Tap them!","回到车上！现在红车厢的乘客下车，点他们！"]]
+  };
+  // every round gen() can make (see gen): the numbers below are its ranges
+  K.phrases(function(){
+    var o=[], a, b, c, x, z;
+    for(a=6;a<=9;a++) for(b=11-a;b<=Math.min(9,18-a);b++){ o.push(SP.add(a,b),SP.ask(a+" + "+b+" = ?",SP.q("add"))); }
+    for(a=11;a<=18;a++) for(b=a-9;b<=9;b++){ o.push(SP.sub(a,b),SP.ask(a+" − "+b+" = ?",SP.q("sub"))); }
+    for(a=2;a<=9;a++){ o.push(SP.dbl(2*a,false),SP.ask(a+" + "+a+" = ?",SP.q("double"))); if(a>=3&&a<=8){ o.push(SP.dbl(2*a+1,true),SP.ask(a+" + "+(a+1)+" = ?",SP.q("double"))); } }
+    for(x=1;x<=9;x++) for(z=1;z<=9;z++){ [[x,10-x,z],[x,z,10-x],[10-x,x,z],[10-x,z,x],[z,x,10-x],[z,10-x,x]].forEach(function(g){ o.push(SP.three(g),SP.ask(g.join(" + ")+" = ?",SP.q("three"))); }); }
+    for(a=3;a<=9;a++) for(c=Math.max(a+2,11);c<=Math.min(18,a+9);c++){ o.push(SP.miss(a,c),SP.ask(a+" + ? = "+c,SP.q("missing"))); }
+    for(a=2;a<=9;a++) for(b=2;b<=9;b++){ if(a===b) continue; c=a+b; o.push(SP.swap(a,b),SP.askSwap(a+" + "+b,SP.W[0]),SP.askSwap(b+" + "+a,SP.W[1]),SP.askSwap(c+" − "+b,SP.W[2]),SP.askSwap(c+" − "+a,SP.W[3])); }
+    return o.concat(SP.step);
+  });
   function round(){
     $("people").innerHTML=""; P=[]; $("board").style.display="none";
     Q=gen(); geom(); drawTrain();
@@ -195,23 +220,23 @@
     var tr=$("train"); tr.className="train"; tr.style.transition="none"; tr.style.transform="translateX(-"+(G.w+50)+"px)"; void tr.offsetWidth; tr.style.transition=""; tr.className="train in go"; tr.style.transform="translateX(0)"; K.later(function(){ tr.className="train"; },1450); toot();
     var i; K.busy=true;
     if(Q.t==="add"){ for(i=0;i<Q.a;i++) addPerson("seat",i); for(i=0;i<Q.b;i++) addPerson("plat",i,Q.b);
-      task(['<b>'+Q.a+'</b> are on the train. <b>'+Q.b+'</b> more get on! Tap them.','车上有 <b>'+Q.a+'</b> 个，又上来 <b>'+Q.b+'</b> 个！点站台上的乘客。'],[Q.a+" are on the train. "+Q.b+" more get on! Tap them.","车上有"+zn(Q.a)+"个，又上来"+zn(Q.b)+"个！点站台上的乘客。"]);
+      task(['<b>'+Q.a+'</b> are on the train. <b>'+Q.b+'</b> more get on! Tap them.','车上有 <b>'+Q.a+'</b> 个，又上来 <b>'+Q.b+'</b> 个！点站台上的乘客。'],SP.add(Q.a,Q.b));
       say(Q.tut?["Tap a passenger: they fill the first car!","点乘客，先坐满第一节！"]:["Fill the first car to 10!","先把第一节坐满 10 个！"]); }
     else if(Q.t==="sub"){ for(i=0;i<Q.a;i++) addPerson("seat",i); Q.off=0;
-      task(['<b>'+Q.a+'</b> are on the train. <b>'+Q.b+'</b> get off! Tap them.','车上有 <b>'+Q.a+'</b> 个，下车 <b>'+Q.b+'</b> 个！点乘客让他们下车。'],[Q.a+" are on the train. "+Q.b+" get off! Tap them.","车上有"+zn(Q.a)+"个，下车"+zn(Q.b)+"个！点乘客让他们下车。"]);
+      task(['<b>'+Q.a+'</b> are on the train. <b>'+Q.b+'</b> get off! Tap them.','车上有 <b>'+Q.a+'</b> 个，下车 <b>'+Q.b+'</b> 个！点乘客让他们下车。'],SP.sub(Q.a,Q.b));
       say(["Tip: the blue car first, then the red one!","小窍门：先下蓝色车厢的！"]); }
     else if(Q.t==="double"){ for(i=0;i<Q.a+Q.b;i++) addPerson("plat",i,Q.a+Q.b);
-      task([(Q.near?'Near doubles! ':'Doubles! ')+'<b>'+(Q.a+Q.b)+'</b> friends board: each car gets its turn.',(Q.near?"接近双数！":"双数！")+'<b>'+(Q.a+Q.b)+'</b> 个朋友上车，两节车厢轮流坐。'],[(Q.near?"Near doubles! ":"Doubles! ")+(Q.a+Q.b)+" friends board: each car gets its turn.",(Q.near?"接近双数！":"双数！")+zn(Q.a+Q.b)+"个朋友上车，两节车厢轮流坐。"]);
+      task([(Q.near?'Near doubles! ':'Doubles! ')+'<b>'+(Q.a+Q.b)+'</b> friends board: each car gets its turn.',(Q.near?"接近双数！":"双数！")+'<b>'+(Q.a+Q.b)+'</b> 个朋友上车，两节车厢轮流坐。'],SP.dbl(Q.a+Q.b,Q.near));
       say(["Two cars, the same number!","两节车厢，一样多！"]); }
     else if(Q.t==="three"){ var fs=K.shuffle(FACES.slice()); Q.g.forEach(function(n,g){ for(var j=0;j<n;j++){ var p=addPerson("plat",j,n,fs[g]); p.grp3=g; standAt(p,j,n); p.tx=p.el.style.left; p.el.style.left=(G.w+50)+"px"; } });
-      task(['Three groups get on: <b>'+Q.g.join(" + ")+'</b>. Tap a group. Can you make a ten first?','三组乘客上车：<b>'+Q.g.join(" + ")+'</b>。点一组让它上车。能先凑成 10 吗？'],["Three groups get on: "+Q.g.join(" plus ")+". Tap a group. Can you make a ten first?","三组乘客上车："+Q.g.join("加")+"。点一组让它上车。能先凑成十吗？"]);
+      task(['Three groups get on: <b>'+Q.g.join(" + ")+'</b>. Tap a group. Can you make a ten first?','三组乘客上车：<b>'+Q.g.join(" + ")+'</b>。点一组让它上车。能先凑成 10 吗？'],SP.three(Q.g));
       say(["Which two make 10?","哪两组能凑成 10？"]); }
     else if(Q.t==="missing"){ for(i=0;i<Q.a;i++) addPerson("seat",i); for(i=0;i<10;i++) addPerson("plat",i,10);
-      task(['<b>'+Q.a+'</b> are on the train. We need <b>'+Q.c+'</b>! Board more, then tap Done.','车上有 <b>'+Q.a+'</b> 个，要 <b>'+Q.c+'</b> 个！再上几个，然后点“好了”。'],[Q.a+" are on the train. We need "+Q.c+"! Board more, then tap Done.","车上有"+zn(Q.a)+"个，要"+zn(Q.c)+"个！再上几个，然后点好了。"]);
+      task(['<b>'+Q.a+'</b> are on the train. We need <b>'+Q.c+'</b>! Board more, then tap Done.','车上有 <b>'+Q.a+'</b> 个，要 <b>'+Q.c+'</b> 个！再上几个，然后点“好了”。'],SP.miss(Q.a,Q.c));
       K.btns('<span></span><button type="button" class="main" id="doneBtn">'+LT(["✅ Done","✅ 好了"])+'</button><span></span>'); $("doneBtn").onclick=missingDone;
       say(["Count on from "+Q.a+"!","从 "+Q.a+" 往后数！"]); }
     else { for(i=0;i<Q.a;i++) addPerson("seat",i).grp=0; for(i=0;i<Q.b;i++) addPerson("seat",10+i).grp=1;
-      task(['<b>'+Q.a+'</b> in the red car, <b>'+Q.b+'</b> in the blue car.','红车厢 <b>'+Q.a+'</b> 个，蓝车厢 <b>'+Q.b+'</b> 个。'],[Q.a+" in the red car, "+Q.b+" in the blue car.","红车厢"+zn(Q.a)+"个，蓝车厢"+zn(Q.b)+"个。"]);
+      task(['<b>'+Q.a+'</b> in the red car, <b>'+Q.b+'</b> in the blue car.','红车厢 <b>'+Q.a+'</b> 个，蓝车厢 <b>'+Q.b+'</b> 个。'],SP.swap(Q.a,Q.b));
       say(["A number family is riding!","一家人坐火车！"]); K.later(askSwap,1500); }
     $("cnt0").style.display="none"; $("cnt1").style.display="none";
     K.later(function(){ revealPeople(function(){ if(Q.tut) tutHand(); }); },1450);   // first the train comes in and stops
@@ -222,8 +247,8 @@
     K.hideBtns(); ask(); }
   function ask(){
     Q.phase="ask"; Q.aTries=0;
-    var q=Q.t==="missing"?["How many got on?","上来了几个？"]:Q.t==="sub"?["How many are still on the train?","车上还剩几个？"]:["How many in all?","一共几个？"];
-    task(['<span class="eqbig">'+Q.eq+'</span><br>'+q[0],'<span class="eqbig">'+Q.eq+'</span><br>'+q[1]],[Q.eq.replace("?","what")+". "+q[0],Q.eq.replace("?","几")+"。"+q[1]]);
+    var q=SP.q(Q.t);
+    task(['<span class="eqbig">'+Q.eq+'</span><br>'+q[0],'<span class="eqbig">'+Q.eq+'</span><br>'+q[1]],SP.ask(Q.eq,q));
     say(Q.t==="sub"?["How many are still on the train?","车上还剩几个？"]:Q.t==="missing"?["How many did you board?","你让几个上车了？"]:["10 and some more!","10 再加几个！"]);
     K.nums(20,answer);
   }
@@ -263,8 +288,8 @@
   function facts(){ return Q.lines.length?'<span class="facts">'+Q.lines.join(" &nbsp;·&nbsp; ")+'</span>':""; }
   function askSwap(){
     var e=swapEq(); Q.sAns=e[1]; Q.sTries=0; Q.asking=true;
-    var w=[["How many in all?","一共几个？"],["The cars swapped. How many in all?","换了车厢，一共几个？"],["The blue car got off. How many are still on the train?","蓝车厢的下车了，车上还剩几个？"],["The red car got off. How many are still on the train?","红车厢的下车了，车上还剩几个？"]][Q.step];
-    task(['<b>'+e[0]+' = ?</b><br>'+w[0]+facts(),'<b>'+e[0]+' = ?</b><br>'+w[1]+facts()],[e[0]+" equals what? "+w[0],e[0].replace("−","减").replace("+","加")+"等于几？"+w[1]]);
+    var w=SP.W[Q.step];
+    task(['<b>'+e[0]+' = ?</b><br>'+w[0]+facts(),'<b>'+e[0]+' = ?</b><br>'+w[1]+facts()],SP.askSwap(e[0],w));
     K.nums(20,answer);
   }
   function swapAnswer(v,btn){
@@ -273,9 +298,9 @@
       Q.shown=true; say(["It's "+Q.sAns+".","是 "+Q.sAns+"。"]); }
     else K.tone([660,880],.06);
     var e=swapEq(); Q.lines.push(e[0]+" = "+e[1]); K.hideNums(); Q.asking=false; K.busy=true;
-    if(Q.step===0){ Q.step=1; K.later(function(){ K.busy=false; task(['Tap the train: the cars swap places!'+facts(),'点火车：两节车厢换位置！'+facts()],["Tap the train: the cars swap places!","点火车：两节车厢换位置！"]); say(["Swap the cars!","交换车厢！"]); },700); return; }
-    if(Q.step===1){ Q.step=2; K.later(function(){ K.busy=false; task(['This is the station! The <b>blue</b> car gets off. Tap them!'+facts(),'到站了！<b>蓝车厢</b>的乘客下车，点他们！'+facts()],["This is the station! The blue car gets off. Tap them!","到站了！蓝车厢的乘客下车，点他们！"]); say(["Blue car, everybody off!","蓝车厢的，下车啦！"]); },700); return; }
-    if(Q.step===2){ Q.step=3; K.later(function(){ group(1,true); K.later(function(){ K.busy=false; task(['All aboard! Now the <b>red</b> car gets off. Tap them!'+facts(),'回到车上！现在<b>红车厢</b>的乘客下车，点他们！'+facts()],["All aboard! Now the red car gets off. Tap them!","回到车上！现在红车厢的乘客下车，点他们！"]); say(["Red car, your turn!","红车厢的，下车啦！"]); },900); },500); return; }
+    if(Q.step===0){ Q.step=1; K.later(function(){ K.busy=false; task(['Tap the train: the cars swap places!'+facts(),'点火车：两节车厢换位置！'+facts()],SP.step[0]); say(["Swap the cars!","交换车厢！"]); },700); return; }
+    if(Q.step===1){ Q.step=2; K.later(function(){ K.busy=false; task(['This is the station! The <b>blue</b> car gets off. Tap them!'+facts(),'到站了！<b>蓝车厢</b>的乘客下车，点他们！'+facts()],SP.step[1]); say(["Blue car, everybody off!","蓝车厢的，下车啦！"]); },700); return; }
+    if(Q.step===2){ Q.step=3; K.later(function(){ group(1,true); K.later(function(){ K.busy=false; task(['All aboard! Now the <b>red</b> car gets off. Tap them!'+facts(),'回到车上！现在<b>红车厢</b>的乘客下车，点他们！'+facts()],SP.step[2]); say(["Red car, your turn!","红车厢的，下车啦！"]); },900); },500); return; }
     // the four facts, two by two, are the answer shown at the end
     Q.eq=Q.lines[0]+" &nbsp; "+Q.lines[1]+"<br>"+Q.lines[2]+" &nbsp; "+Q.lines[3]; Q.ans="";
     K.later(function(){ group(0,true); K.later(function(){ if(Q.shown) lose(); else win(); },900); },500);

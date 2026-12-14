@@ -68,7 +68,7 @@
 .wrap.fitted .btns .opt svg,.wrap.fitted .btns .optclk{width:84px;height:84px}
 </style>
 </head><body>
-<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261221a"></script><script src="critters.js?v=20261130a"></script><script src="g1kit.js?v=20270102a"></script>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261221a"></script><script src="critters.js?v=20261130a"></script><script src="g1kit.js?v=20270103a"></script><script src="voice/shapes1.js?v=1"></script>
 <script>
 (function(){
   "use strict";
@@ -152,6 +152,20 @@
     return s+'<line x1="0" y1="4" x2="0" y2="-23" stroke="#2b2b3a" stroke-width="5" stroke-linecap="round" transform="rotate('+ha+')"/><line x1="0" y1="5" x2="0" y2="-38" stroke="#e0533f" stroke-width="3" stroke-linecap="round" transform="rotate('+ma+')"/><circle r="3.5" fill="#2b2b3a"/></svg>';
   }
   function tstr(h,m){ return h+":"+(m?"30":"00"); }
+  // every sentence the speaker button can read, for the recorded voice
+  K.phrases(function(){
+    var l=[], pz={rocket:"火箭",house:"房子",boat:"小船",car:"汽车",tree:"大树"}, fz={pizza:"披萨",sandwich:"三明治",cake:"蛋糕"}, P=["your pet","小宠物"];
+    Object.keys(pz).forEach(function(x){ l.push(["Build the "+x+"! Which shape fits the glowing space?","拼一个"+pz[x]+"！哪个图形放得进发亮的空位？"]); });
+    Object.keys(fz).forEach(function(x){ [2,4].forEach(function(n){ l.push(["Share the "+x+" with "+n+" friends: everyone gets the same! Which cut?","把"+fz[x]+"分给"+(n===2?"两":"四")+"个朋友，每人一样多！怎么切？"]); }); });
+    Object.keys(NAME).forEach(function(t){ l.push(["Tap every "+NAME[t][0]+"!","点所有的"+NAME[t][1]+"！"]); });
+    l.push(["What does each friend get?","每个朋友得到多少？"]);
+    [["breakfast","吃早饭"],["school","上学"],["snack","吃点心"],["lunch","吃午饭"],["play","玩"],["art","画画"],["bath","洗澡"],["a story","讲故事"],["bed","睡觉"]].forEach(function(w){
+      l.push(["It's time for "+w[0]+"! What time is it?","该"+w[1]+"了！现在几点？"]); l.push(["Time for "+w[0]+"! Drag the food to "+P[0]+".","该"+w[1]+"了！把吃的拖给"+P[1]+"。"]);
+      for(var h=1;h<=12;h++) [0,30].forEach(function(m){ l.push(["It's time for "+w[0]+" at "+tsay(h,m)+". Which clock?",w[1]+"的时间是"+tzh(h,m)+"，哪个钟对？"]); l.push(["It's time for "+w[0]+"! Set the clock to "+tsay(h,m)+".","该"+w[1]+"了！把钟拨到"+tzh(h,m)+"。"]); }); });
+    l.push(["Bath time! Scrub "+P[0]+" with the sponge.","洗澡啦！用海绵给"+P[1]+"擦一擦。"],["So many bubbles! Tap the shower to rinse.","好多泡泡！点花洒冲一冲。"],["Time for school! Put the backpack on "+P[0]+".","该上学了！给"+P[1]+"背上书包。"],
+      ["Now drag "+P[0]+" to school!","现在把"+P[1]+"拖到学校去！"],["Play time! Flick the ball to "+P[0]+".","玩的时间到！把球甩给"+P[1]+"。"],["Art time! Paint a picture for "+P[0]+" with your finger.","画画时间！用手指给"+P[1]+"画一幅画。"],
+      ["Story time! Tap the page to turn it.","讲故事啦！点书页翻到下一页。"],["Bedtime! Pull the blanket up over "+P[0]+".","该睡觉了！把被子拉上来给"+P[1]+"盖好。"],["Now tap the lamp to turn off the light.","现在点台灯，把灯关掉。"]);
+    return l; });
   function tsay(h,m){ return m?"half past "+h:h+" o'clock"; }
   function tzh(h,m){ return m?h+" 点半":h+" 点"; }
   // ---------- layout ----------
@@ -346,7 +360,8 @@
     var me=node("ppet","",0,0); me.style.width=me.style.height=P+"px";
     function mood(m){ me.innerHTML=pet?MathPet.pic(pet,m,P):'<div style="width:'+P+'px;height:'+P+'px;display:flex;align-items:center">'+Critters.svg("bunny")+'</div>'; S.mood=m; }
     mood("happy");
-    function tell(t){ K.task(t,t[0],t[1]); }
+    // the speaker says "your pet" for the pet's own name (a name the child gave it cannot be recorded)
+    function tell(t){ var sp=t.map(function(x,i){ return pn.length>1?x.split(pn).join(i?"小宠物":"your pet"):x; }); K.task(t,sp[0],sp[1]); }
     // a finger on a thing: tap (it did not move) or drag, then let go
     function grab(d,on){ d.style.touchAction="none"; d.style.cursor="grab";
       d.addEventListener("pointerdown",function(e){ if(S.over||(on.ok&&!on.ok())) return; e.preventDefault(); e.stopPropagation(); var p0=xy(e), c0=pos(d), moved=0, last=[p0[0],p0[1],Date.now()], v=[0,0];

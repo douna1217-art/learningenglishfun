@@ -40,7 +40,7 @@
 .wrap.fitted .goal{font-size:1.05rem}
 </style>
 </head><body>
-<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261221a"></script><script src="g1kit.js?v=20270102a"></script>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261221a"></script><script src="g1kit.js?v=20270103a"></script><script src="voice/eggs.js?v=a51ded50"></script>
 <script>
 (function(){
   "use strict";
@@ -111,6 +111,12 @@
   }
   function drawLoad(){ var l=$("load"); if(l) l.innerHTML=loadHtml(G.load,Q.ts,[Q.os],true); }
   // ---------- a round ----------
+  // every sentence the speaker button can read, for the recorded voice
+  K.phrases(function(){
+    var l=[["Catch the eggs! Move the basket. 10 eggs fill a carton.","接鸡蛋！移动篮子接住鸡蛋，十个装满一盒。"],["Which truck has more eggs? Pick the sign.","哪辆车的鸡蛋多？选大于、小于或等于。"],
+      ["How many eggs did you catch?","你一共有几个鸡蛋？"],["How many tens now?","现在有几个十？"],["How many ones now?","现在有几个一？"]];
+    for(var n=10;n<100;n++){ l.push(["Catch eggs for the order: "+n+" eggs, then send the truck.","订单要"+n+"个鸡蛋：接够了就把卡车送走。"]); l.push(["The truck has "+n+" eggs. Tap a carton to open it!","卡车上有"+n+"个鸡蛋。点一盒，把它打开！"]); }
+    return l; });
   function round(){
     var L=K.L, easy=K.easy(), hard=K.hard(), kinds=L===1?["count"]:L===2?["exact"]:L===3?["compare"]:L===4?["open"]:["count","exact","compare","open"];
     if(L===5&&easy) kinds=["count","compare"];
