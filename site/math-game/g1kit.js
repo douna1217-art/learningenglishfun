@@ -123,13 +123,31 @@
     function vkey(lang, t) { t = String(t).replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim(); var h = 5381; for (var i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return lang + h.toString(36); }
     function pieces(t) { t = String(t).replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim(); var m = t.match(/[^.!?。！？]+[.!?。！？]+["”’]?\s*/g) || [], j = m.join(""), out = m.map(function (x) { return x.trim(); }); if (t.slice(j.length).trim()) out.push(t.slice(j.length).trim()); return out; }
     K.vkey = vkey; root.__vkey = vkey; root.__vpieces = pieces;
-    function clip(lang, t) { var V = root.GAME_VOICE; var k = vkey(lang, t); if (V && V.data && V.data[k]) return V.data[k]; return V && V.files && V.files[k] ? "voice/" + V.dir + "/" + k + ".mp3" + (V.v ? "?v=" + V.v : "") : null; }
+    // a clip: {k, url} (a file, or the preview's data) or {k, off, len} (its bytes in voice/<game>.pack.mp3, fetched on their own)
+    function clip(lang, t) { var V = root.GAME_VOICE; var k = vkey(lang, t); if (V && V.data && V.data[k]) return { k: k, url: V.data[k] }; var f = V && V.files && V.files[k]; if (!f) return null;
+      if (f.length === 2 && V.pack) return { k: k, off: f[0], len: f[1] }; return { k: k, url: "voice/" + V.dir + "/" + k + ".mp3" + (V.v ? "?v=" + V.v : "") }; }
+    // the bytes of a packed clip, once: a list of callbacks while they come, then the address of the sound (null if they could not be fetched)
+    var got = {};
+    function load(c, cb) {
+      if (c.url) return cb(c.url);
+      var g = got[c.k]; if (typeof g === "string") return cb(g); if (g) { g.push(cb); return; }
+      g = got[c.k] = [cb]; var V = root.GAME_VOICE;
+      var fin = function (u) { if (u) got[c.k] = u; else delete got[c.k]; g.forEach(function (f) { f(u); }); };
+      try { var ac = root.AbortController ? new root.AbortController() : null;
+        root.fetch("voice/" + V.pack + "?v=" + V.v, { headers: { Range: "bytes=" + c.off + "-" + (c.off + c.len - 1) }, signal: ac ? ac.signal : undefined })
+          .then(function (r) { if (r.status !== 206) { if (ac) ac.abort(); throw new Error("no range"); } return r.arrayBuffer(); })
+          .then(function (b) { if (b.byteLength !== c.len) throw new Error("short"); fin(root.URL.createObjectURL(new root.Blob([b], { type: "audio/mpeg" }))); })
+          .catch(function () { fin(null); });
+      } catch (e) { fin(null); } }
+    // fetch the clips of a text before it is said (a tap on the speaker then plays at once, as phones want)
+    function fetchSay(lang, t) { if (!t) return; var c = clip(lang, t); if (c) return load(c, function () {}); var ps = pieces(t); if (ps.length > 1) ps.forEach(function (p) { var x = clip(lang, p); if (x) load(x, function () {}); }); }
     function sayOne(lang, t, gen, next) {
       if (gen !== sayGen) return;
       var src = clip(lang, t);
       // a long text with no clip of its own is read sentence by sentence when every sentence has one (a story: "There are 7 cookies. Dad bakes 3 more.")
       if (!src) { var ps = pieces(t); if (ps.length > 1 && ps.every(function (p) { return clip(lang, p); })) { var pi = 0; (function nx() { if (gen !== sayGen) return; if (pi >= ps.length) return next(); sayOne(lang, ps[pi++], gen, nx); })(); return; } }
-      if (src) { try { aud = new root.Audio(src); aud.onended = function () { if (gen === sayGen) next(); }; aud.onerror = function () { if (gen === sayGen) synth(lang, t, gen, next); }; var pr = aud.play(); if (pr && pr.catch) pr.catch(function () { if (gen === sayGen) next(); }); return; } catch (e) {} }
+      if (src) { load(src, function (u) { if (gen !== sayGen) return; if (!u) return synth(lang, t, gen, next);
+        try { aud = new root.Audio(u); aud.onended = function () { if (gen === sayGen) next(); }; aud.onerror = function () { if (gen === sayGen) synth(lang, t, gen, next); }; var pr = aud.play(); if (pr && pr.catch) pr.catch(function () { if (gen === sayGen) next(); }); } catch (e) { synth(lang, t, gen, next); } }); return; }
       synth(lang, t, gen, next);
     }
     function synth(lang, t, gen, next) {
@@ -155,7 +173,13 @@
       sayOne("en", w.en, gen, function () { if (w.cn) setTimeout(function () { sayOne("zh", w.cn, gen, end); }, 250); else end(); }); };
     // show a [English, Chinese] pair in the bubble and say it
     K.tell = function (pr) { K.say(pr); K.speak(pr[0], pr[1]); };
-    K.task = function (h, en, cn, wait) { h = LT(h); if (en) { h = '<button type="button" class="spk" aria-label="Say it again">🔊</button>' + h; } $("task").innerHTML = h; if (en) { var b = $("task").querySelector(".spk"); var w = { en: en, cn: cn || "" }; b.onclick = function () { asked = true; K.speak(w.en, w.cn); asked = false; }; K.speak(en, cn, wait); } };
+    var cheersIn = false;
+    function prefetch(en, cn) {
+      if (!root.GAME_VOICE) return;
+      if (!cfg.lang || LANG !== "zh") fetchSay("en", en); if (!cfg.lang || LANG === "zh") fetchSay("zh", cn || "");
+      // the Grade 1 cheers (said after a right answer, K.praise) once, the first time
+      if (!cheersIn && cfg.read === "button" && !cfg.cheer) { cheersIn = true; var lg = cfg.lang ? LANG : "en"; [CHEER, CHEER_TRIED, CHEER_ROW].forEach(function (c) { c[lg].forEach(function (t) { fetchSay(lg, t); }); }); } }
+    K.task = function (h, en, cn, wait) { h = LT(h); if (en) prefetch(en, cn); if (en) { h = '<button type="button" class="spk" aria-label="Say it again">🔊</button>' + h; } $("task").innerHTML = h; if (en) { var b = $("task").querySelector(".spk"); var w = { en: en, cn: cn || "" }; b.onclick = function () { asked = true; K.speak(w.en, w.cn); asked = false; }; K.speak(en, cn, wait); } };
     // every sentence a game can say, for voice_games.py: games add theirs with K.phrases(fn) (fn returns [[en, cn], ...])
     var phraseFns = [];
     K.phrases = function (fn) { phraseFns.push(fn); };

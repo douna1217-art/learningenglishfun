@@ -92,7 +92,7 @@ def game_files(html):
             vm = re.match(r"math-game/voice/([\w-]+)\.js$", rel.replace(os.sep, "/"))
             if vm:
                 clips = {}
-                for mp3 in sorted(glob.glob(os.path.join(SITE, "math-game", "voice", vm.group(1), "*.mp3"))):
+                for mp3 in sorted(glob.glob(os.path.join(SITE, "..", "tools", "voice_clips", vm.group(1), "*.mp3"))):
                     with open(mp3, "rb") as fh:
                         clips[os.path.basename(mp3)[:-4]] = "data:audio/mpeg;base64," + base64.b64encode(fh.read()).decode()
                 js += "\nwindow.GAME_VOICE.data=" + json.dumps(clips) + ";"

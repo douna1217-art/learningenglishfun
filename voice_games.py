@@ -31,6 +31,8 @@ KEEP = {}
 AZURE_GAMES = {"bunny-run", "number-arcade", "block-town", "toy-lab", "obstacle-course", "hungry-monsters", "shape-ninja"}
 AZURE_VOICE = {"en": "en-US-JennyNeural", "zh": "zh-CN-XiaoxiaoNeural"}
 # games voiced by the free Edge voices: the same Jenny and Xiaoxiao as Azure, 10% slower (Edge has no speaking styles)
+# the recorded clips of each game (packed into the site by manifest())
+CLIPS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools", "voice_clips")
 EDGE_GAMES = {"critter-catch", "ten-frame", "story", "duck-pond", "eggs", "beads", "rescue", "shapes1", "island"}
 # the speaking style for each mood (Azure ignores a style a voice does not have)
 # (chosen by listening to samples: English in Jenny's "hopeful" and Chinese in Xiaoxiao's "cheerful" sounded best, for every sentence)
@@ -231,17 +233,36 @@ def odd(text, lang, mp3):
 
 
 def manifest(vdir, game):
-    files = sorted(os.path.basename(f)[:-4] for f in glob.glob(os.path.join(vdir, game, "*.mp3")))
-    # v changes whenever any clip changes; the game adds it to every clip's address and to the list's own address, so
+    # The clips stay in tools/voice_clips/<game>/ (not on the site: the host takes at most 20,000 files per deploy).
+    # The site gets one file per game, voice/<game>.pack.mp3 (the clips one after the other), and voice/<game>.js says
+    # where each clip is in it: files[key] = [start byte, length]. The game fetches only the bytes of the clip it says.
+    files = sorted(os.path.basename(f)[:-4] for f in glob.glob(os.path.join(CLIPS, game, "*.mp3")))
+    # v changes whenever any clip changes; the game adds it to the pack's address and to the list's own address, so
     # browsers (the site tells them to keep files for a year) fetch the new recordings instead of playing old ones
-    h = hashlib.md5()
+    h = hashlib.md5(b"pack")   # the packed form: a new v from the old one-file-per-clip lists
+    pack, where = [], []
+    off = 0
     for f in files:
         h.update(f.encode())
-        with open(os.path.join(vdir, game, f + ".mp3"), "rb") as fh:
-            h.update(fh.read())
+        with open(os.path.join(CLIPS, game, f + ".mp3"), "rb") as fh:
+            b = fh.read()
+        h.update(b)
+        pack.append(b)
+        where.append('"%s":[%d,%d]' % (f, off, len(b)))
+        off += len(b)
     v = h.hexdigest()[:8]
-    body = ('/* Recorded voice clips of %s, written by voice_games.py (do not edit by hand): files[key] = 1 for voice/%s/<key>.mp3 */\n'
-            'window.GAME_VOICE={dir:"%s",v:"%s",files:{%s}};\n') % (game, game, game, v, ",".join('"%s":1' % f for f in files))
+    with open(os.path.join(vdir, game + ".pack.mp3"), "wb") as fh:
+        fh.write(b"".join(pack))
+    old = os.path.join(vdir, game)
+    if os.path.isdir(old):
+        for f in glob.glob(os.path.join(old, "*.mp3")):
+            os.remove(f)
+        try:
+            os.rmdir(old)
+        except OSError:
+            pass
+    body = ('/* Recorded voice clips of %s, written by voice_games.py (do not edit by hand): files[key] = [start, length] in voice/%s.pack.mp3 */\n'
+            'window.GAME_VOICE={dir:"%s",v:"%s",pack:"%s.pack.mp3",files:{%s}};\n') % (game, game, game, v, game, ",".join(where))
     with open(os.path.join(vdir, game + ".js"), "w", encoding="utf-8") as fh:
         fh.write(body)
     pat = re.compile(r'(voice/%s\.js)(\?v=[0-9A-Za-z]*)?"' % re.escape(game))
@@ -288,7 +309,7 @@ def main():
     for lf in lists:
         d = json.load(open(lf, encoding="utf-8"))
         game = d["game"]
-        os.makedirs(os.path.join(vdir, game), exist_ok=True)
+        os.makedirs(os.path.join(CLIPS, game), exist_ok=True)
         # the voice and mood each clip was recorded in (voice/<game>.moods.json, "nova/happy"); a clip made with another voice,
         # or whose sentence now asks for another mood, is recorded again
         mf = os.path.join(vdir, game + ".moods.json")
@@ -300,7 +321,7 @@ def main():
                 if not t or k in seen:
                     continue
                 seen.add(k)
-                have = os.path.exists(os.path.join(vdir, game, k + ".mp3"))
+                have = os.path.exists(os.path.join(CLIPS, game, k + ".mp3"))
                 if game in KEEP:
                     if not have:
                         todo.append((game, lang, k, t, mood))
@@ -322,7 +343,7 @@ def main():
             print("      (the clip is %.1f s for %d characters: recording it again)" % (seconds(mp3), len(t)))
         else:
             left_odd.append((game, lang, t))
-        with open(os.path.join(vdir, game, k + ".mp3"), "wb") as fh:
+        with open(os.path.join(CLIPS, game, k + ".mp3"), "wb") as fh:
             fh.write(smaller(mp3))
         moods[game][k] = voice_of(game) + "/" + mood
         with open(os.path.join(vdir, game + ".moods.json"), "w", encoding="utf-8") as fh:
@@ -332,7 +353,7 @@ def main():
         game = d["game"]
         # clips of sentences the game no longer says are removed (the game was changed)
         keep = set(p["ken"] for p in d["phrases"]) | set(p["kzh"] for p in d["phrases"])
-        old = [f for f in glob.glob(os.path.join(vdir, game, "*.mp3")) if os.path.basename(f)[:-4] not in keep]
+        old = [f for f in glob.glob(os.path.join(CLIPS, game, "*.mp3")) if os.path.basename(f)[:-4] not in keep]
         for f in old:
             os.remove(f)
         print("%s: %d clips listed%s" % (game, manifest(vdir, game), (", %d old ones removed" % len(old)) if old else ""))
