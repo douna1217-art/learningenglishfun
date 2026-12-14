@@ -225,5 +225,34 @@ document.body.classList.add("les-btnrow");
 <script>window.RV_AUDIO_MARKS={"0": [{"cs": 0.5909, "cf": 0.5913}, {"cs": 1.0, "cf": 1.0}], "1": [{"cs": 0.4769, "cf": 0.3936}, {"cs": 1.0, "cf": 1.0}], "2": [{"cs": 0.4944, "cf": 0.5481}, {"cs": 1.0, "cf": 1.0}], "3": [{"cs": 0.2874, "cf": 0.3119}, {"cs": 1.0, "cf": 1.0}], "4": [{"cs": 0.6883, "cf": 0.631}, {"cs": 1.0, "cf": 1.0}], "5": [{"cs": 0.4744, "cf": 0.497}, {"cs": 1.0, "cf": 1.0}], "6": [{"cs": 0.2174, "cf": 0.3967}, {"cs": 1.0, "cf": 1.0}], "7": [{"cs": 0.3846, "cf": 0.4745}, {"cs": 1.0, "cf": 1.0}]};</script>
 <script>window.RV_WORD_TIMES={"0": [0.0, 0.9, 1.32, 2.04, 2.2, 2.56, 3.64, 3.76, 4.14, 4.38, 4.52, 4.6], "1": [0.0, 1.06, 1.44, 1.74, 1.9, 2.98, 3.08, 3.72, 4.4, 5.04, 6.22, 6.36], "2": [0.0, 0.72, 1.06, 1.54, 1.94, 2.52, 2.86, 2.98, 3.24, 5.1, 5.3, 5.56, 5.86, 6.0, 6.36, 6.8, 7.24, 7.44], "3": [0.0, 0.68, 1.1, 1.32, 1.68, 2.5, 2.86, 3.32, 3.84, 4.24, 4.52, 4.96, 5.34, 5.6, 5.74, 6.02, 6.5, 6.98], "4": [0.0, 0.2, 0.56, 0.96, 1.32, 1.62, 1.76, 2.06, 2.44, 3.0, 3.24, 3.44, 4.18, 4.48, 4.76, 5.12, 5.54], "5": [0.0, 0.18, 0.5, 0.94, 1.44, 1.86, 2.6, 4.58, 4.82, 4.96, 5.3, 5.86, 6.98, 7.18, 7.3], "6": [0.0, 1.08, 1.42, 2.6, 2.88, 4.26, 4.84, 4.98, 5.24, 6.3, 6.52, 6.76, 7.2, 7.82, 7.98, 8.22, 9.08, 9.32, 9.6], "7": [0.0, 0.8, 1.28, 1.46, 1.72, 1.96, 3.12, 3.34, 3.86, 4.32, 4.7, 5.24]};</script>
 <script>window.RV_TEACH_AUDIO={"grammar-0": {"en": "https://learningenglishfun-media-1463631719.cos.ap-hongkong.myqcloud.com/books/math-stories/multiply-fractions-with-an-area-model-audio/teach_grammar-0_en.mp3", "cn": "https://learningenglishfun-media-1463631719.cos.ap-hongkong.myqcloud.com/books/math-stories/multiply-fractions-with-an-area-model-audio/teach_grammar-0_cn.mp3"}, "grammar-1": {"en": "https://learningenglishfun-media-1463631719.cos.ap-hongkong.myqcloud.com/books/math-stories/multiply-fractions-with-an-area-model-audio/teach_grammar-1_en.mp3", "cn": "https://learningenglishfun-media-1463631719.cos.ap-hongkong.myqcloud.com/books/math-stories/multiply-fractions-with-an-area-model-audio/teach_grammar-1_cn.mp3"}, "grammar-2": {"en": "https://learningenglishfun-media-1463631719.cos.ap-hongkong.myqcloud.com/books/math-stories/multiply-fractions-with-an-area-model-audio/teach_grammar-2_en.mp3", "cn": "https://learningenglishfun-media-1463631719.cos.ap-hongkong.myqcloud.com/books/math-stories/multiply-fractions-with-an-area-model-audio/teach_grammar-2_cn.mp3"}};</script>
+<script>/*les-fit-page-js*/
+// Laptops and short windows: the picture and the whole page text fit in the window together (no scrolling to read).
+// The picture keeps its 16:9 shape and gets smaller (centred); the text gets a little smaller only if it still does not fit.
+// Phones and narrow windows (820px and less) keep their own layout.
+(function(){try{
+var wide=window.matchMedia("(min-width:821px)"),busy=0,q=0;
+function S(e,k,v){if(e)e.style.setProperty(k,v,"important");}
+function clear(pg,art,st,p){["width","height","margin","aspect-ratio"].forEach(function(k){art.style.removeProperty(k);});st.style.removeProperty("padding");if(p){p.style.removeProperty("font-size");p.style.removeProperty("line-height");}var r=document.querySelector(".reader");if(r)r.style.removeProperty("min-height");}
+function fit(){q=0;var v=document.getElementById("pageView");if(!v||busy)return;var pg=v.querySelector(".book-page,.cover-page");if(!pg)return;
+var art=pg.querySelector(".art"),st=pg.querySelector(".story");if(!art||!st)return;var p=st.querySelector("p")||st.querySelector("h2");busy=1;clear(pg,art,st,p);
+try{if(!wide.matches)return;
+var ctr=document.querySelector(".controls"),ch=ctr?ctr.offsetHeight:0,top=pg.getBoundingClientRect().top+(window.pageYOffset||0);
+var avail=window.innerHeight-top-ch-10,full=art.offsetWidth,natural=full*9/16,need=natural+st.offsetHeight;
+if(need<=avail+2)return;
+var r=document.querySelector(".reader");S(r,"min-height","0");
+S(st,"padding","18px 34px");
+var minArt=Math.max(170,avail*.5),fs=p?parseFloat(getComputedStyle(p).fontSize):0;
+var lo=p&&p.tagName==="H2"?28:17;while(p&&fs>lo&&avail-st.offsetHeight<minArt){fs-=1;S(p,"font-size",fs+"px");S(p,"line-height",p.tagName==="H2"?"1.05":"1.5");}
+var h=Math.min(natural,Math.max(minArt,avail-st.offsetHeight));
+if(h<natural-1){S(art,"aspect-ratio","auto");S(art,"height",Math.round(h)+"px");S(art,"width",Math.round(h*16/9)+"px");S(art,"margin","0 auto");}
+}finally{busy=0;}}
+function soon(){if(!q)q=requestAnimationFrame(fit);}
+var v=document.getElementById("pageView");if(!v)return;
+new MutationObserver(soon).observe(v,{childList:true});
+window.addEventListener("resize",soon);if(wide.addEventListener)wide.addEventListener("change",soon);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(soon);
+window.addEventListener("load",soon);soon();
+}catch(e){}})();
+</script>
 </body>
 </html>

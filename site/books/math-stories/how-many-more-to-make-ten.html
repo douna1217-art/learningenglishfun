@@ -225,4 +225,33 @@ document.body.classList.add("les-btnrow");
 <script>window.RV_AUDIO_MARKS={"0": [{"cs": 0.5094, "cf": 0.535}, {"cs": 1.0, "cf": 1.0}], "1": [{"cs": 0.6351, "cf": 0.5849}, {"cs": 1.0, "cf": 1.0}], "2": [{"cs": 0.7414, "cf": 0.7094}, {"cs": 1.0, "cf": 1.0}], "3": [{"cs": 0.5765, "cf": 0.3698}, {"cs": 0.7765, "cf": 0.6745}, {"cs": 1.0, "cf": 1.0}], "4": [{"cs": 0.4355, "cf": 0.3145}, {"cs": 0.7097, "cf": 0.6801}, {"cs": 1.0, "cf": 1.0}], "5": [{"cs": 0.3095, "cf": 0.3102}, {"cs": 0.631, "cf": 0.7047}, {"cs": 1.0, "cf": 1.0}], "6": [{"cs": 0.6136, "cf": 0.463}, {"cs": 1.0, "cf": 1.0}]};</script>
 <script>window.RV_WORD_TIMES={"0": [0.0, 0.32, 0.6, 0.98, 1.22, 1.46, 4.06, 4.38, 4.68, 4.88], "1": [0.0, 0.76, 1.0, 1.12, 1.42, 1.84, 2.2, 2.66, 3.32, 4.6, 4.7, 4.96, 5.38, 6.04], "2": [0.0, 0.32, 0.62, 1.02, 1.34, 1.56, 1.88, 2.26, 2.56, 2.76, 3.64, 3.86], "3": [0.0, 0.48, 0.8, 1.02, 1.14, 1.42, 1.86, 2.44, 2.76, 3.78, 4.28, 5.44, 6.68, 6.92, 7.36, 8.18], "4": [0.0, 0.46, 0.92, 1.6, 3.1, 3.26, 3.84, 4.22, 4.8, 6.02, 6.24, 6.76, 7.58], "5": [0.0, 1.04, 1.56, 2.02, 3.26, 3.4, 3.62, 3.94, 4.68, 6.88, 7.08, 7.9, 8.14, 8.62, 8.88], "6": [0.0, 0.46, 0.92, 1.34, 3.32, 3.42, 3.92, 4.3, 4.98], "7": [0.0, 0.42, 0.72, 1.02, 1.4, 1.62, 1.9, 2.36, 2.86, 3.2, 3.38, 3.62, 3.8, 3.98, 4.18, 4.36]};</script>
 <script>window.RV_TEACH_AUDIO={"grammar-0": {"en": "https://learningenglishfun-media-1463631719.cos.ap-hongkong.myqcloud.com/books/math-stories/how-many-more-to-make-ten-audio/teach_grammar-0_en.mp3", "cn": "https://learningenglishfun-media-1463631719.cos.ap-hongkong.myqcloud.com/books/math-stories/how-many-more-to-make-ten-audio/teach_grammar-0_cn.mp3"}, "grammar-1": {"en": "https://learningenglishfun-media-1463631719.cos.ap-hongkong.myqcloud.com/books/math-stories/how-many-more-to-make-ten-audio/teach_grammar-1_en.mp3", "cn": "https://learningenglishfun-media-1463631719.cos.ap-hongkong.myqcloud.com/books/math-stories/how-many-more-to-make-ten-audio/teach_grammar-1_cn.mp3"}, "grammar-2": {"en": "https://learningenglishfun-media-1463631719.cos.ap-hongkong.myqcloud.com/books/math-stories/how-many-more-to-make-ten-audio/teach_grammar-2_en.mp3", "cn": "https://learningenglishfun-media-1463631719.cos.ap-hongkong.myqcloud.com/books/math-stories/how-many-more-to-make-ten-audio/teach_grammar-2_cn.mp3"}};</script>
+<script>/*les-fit-page-js*/
+// Laptops and short windows: the picture and the whole page text fit in the window together (no scrolling to read).
+// The picture keeps its 16:9 shape and gets smaller (centred); the text gets a little smaller only if it still does not fit.
+// Phones and narrow windows (820px and less) keep their own layout.
+(function(){try{
+var wide=window.matchMedia("(min-width:821px)"),busy=0,q=0;
+function S(e,k,v){if(e)e.style.setProperty(k,v,"important");}
+function clear(pg,art,st,p){["width","height","margin","aspect-ratio"].forEach(function(k){art.style.removeProperty(k);});st.style.removeProperty("padding");if(p){p.style.removeProperty("font-size");p.style.removeProperty("line-height");}var r=document.querySelector(".reader");if(r)r.style.removeProperty("min-height");}
+function fit(){q=0;var v=document.getElementById("pageView");if(!v||busy)return;var pg=v.querySelector(".book-page,.cover-page");if(!pg)return;
+var art=pg.querySelector(".art"),st=pg.querySelector(".story");if(!art||!st)return;var p=st.querySelector("p")||st.querySelector("h2");busy=1;clear(pg,art,st,p);
+try{if(!wide.matches)return;
+var ctr=document.querySelector(".controls"),ch=ctr?ctr.offsetHeight:0,top=pg.getBoundingClientRect().top+(window.pageYOffset||0);
+var avail=window.innerHeight-top-ch-10,full=art.offsetWidth,natural=full*9/16,need=natural+st.offsetHeight;
+if(need<=avail+2)return;
+var r=document.querySelector(".reader");S(r,"min-height","0");
+S(st,"padding","18px 34px");
+var minArt=Math.max(170,avail*.5),fs=p?parseFloat(getComputedStyle(p).fontSize):0;
+var lo=p&&p.tagName==="H2"?28:17;while(p&&fs>lo&&avail-st.offsetHeight<minArt){fs-=1;S(p,"font-size",fs+"px");S(p,"line-height",p.tagName==="H2"?"1.05":"1.5");}
+var h=Math.min(natural,Math.max(minArt,avail-st.offsetHeight));
+if(h<natural-1){S(art,"aspect-ratio","auto");S(art,"height",Math.round(h)+"px");S(art,"width",Math.round(h*16/9)+"px");S(art,"margin","0 auto");}
+}finally{busy=0;}}
+function soon(){if(!q)q=requestAnimationFrame(fit);}
+var v=document.getElementById("pageView");if(!v)return;
+new MutationObserver(soon).observe(v,{childList:true});
+window.addEventListener("resize",soon);if(wide.addEventListener)wide.addEventListener("change",soon);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(soon);
+window.addEventListener("load",soon);soon();
+}catch(e){}})();
+</script>
 </body></html>

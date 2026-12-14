@@ -221,4 +221,33 @@ document.body.classList.add("les-btnrow");
 <script src="../../supabase-config.js"></script>
 <script src="../../feedback.js"></script>
 <script>window.RV_WORD_TIMES={"0": [0.0, 0.42, 0.64, 0.84, 1.84, 1.98, 2.3, 2.68, 3.02], "1": [0.0, 0.4, 0.86, 0.98, 1.64, 2.14, 3.02, 3.48, 4.04, 4.4, 4.8], "2": [0.0, 0.28, 0.72, 1.26, 1.52, 1.9, 2.44, 3.2, 3.48, 3.72, 4.06, 4.4], "3": [0.0, 0.38, 0.86, 1.08, 1.36, 1.7, 2.0, 2.86, 3.18, 3.38, 3.74, 4.16], "4": [0.0, 0.36, 0.66, 1.18, 1.6, 2.0, 3.18, 3.8, 4.0, 4.44, 5.06], "5": [0.0, 0.42, 0.78, 1.14, 1.4, 1.52, 1.76, 1.98, 2.16, 3.02, 3.2, 3.46, 3.68, 3.84, 4.22, 4.82, 4.94], "6": [0.0, 0.26, 0.7, 1.18, 1.6, 2.5, 2.74, 2.9, 3.02, 3.92, 4.42, 4.62, 4.8, 5.16, 5.78, 6.04, 6.28]};</script>
+<script>/*les-fit-page-js*/
+// Laptops and short windows: the picture and the whole page text fit in the window together (no scrolling to read).
+// The picture keeps its 16:9 shape and gets smaller (centred); the text gets a little smaller only if it still does not fit.
+// Phones and narrow windows (820px and less) keep their own layout.
+(function(){try{
+var wide=window.matchMedia("(min-width:821px)"),busy=0,q=0;
+function S(e,k,v){if(e)e.style.setProperty(k,v,"important");}
+function clear(pg,art,st,p){["width","height","margin","aspect-ratio"].forEach(function(k){art.style.removeProperty(k);});st.style.removeProperty("padding");if(p){p.style.removeProperty("font-size");p.style.removeProperty("line-height");}var r=document.querySelector(".reader");if(r)r.style.removeProperty("min-height");}
+function fit(){q=0;var v=document.getElementById("pageView");if(!v||busy)return;var pg=v.querySelector(".book-page,.cover-page");if(!pg)return;
+var art=pg.querySelector(".art"),st=pg.querySelector(".story");if(!art||!st)return;var p=st.querySelector("p")||st.querySelector("h2");busy=1;clear(pg,art,st,p);
+try{if(!wide.matches)return;
+var ctr=document.querySelector(".controls"),ch=ctr?ctr.offsetHeight:0,top=pg.getBoundingClientRect().top+(window.pageYOffset||0);
+var avail=window.innerHeight-top-ch-10,full=art.offsetWidth,natural=full*9/16,need=natural+st.offsetHeight;
+if(need<=avail+2)return;
+var r=document.querySelector(".reader");S(r,"min-height","0");
+S(st,"padding","18px 34px");
+var minArt=Math.max(170,avail*.5),fs=p?parseFloat(getComputedStyle(p).fontSize):0;
+var lo=p&&p.tagName==="H2"?28:17;while(p&&fs>lo&&avail-st.offsetHeight<minArt){fs-=1;S(p,"font-size",fs+"px");S(p,"line-height",p.tagName==="H2"?"1.05":"1.5");}
+var h=Math.min(natural,Math.max(minArt,avail-st.offsetHeight));
+if(h<natural-1){S(art,"aspect-ratio","auto");S(art,"height",Math.round(h)+"px");S(art,"width",Math.round(h*16/9)+"px");S(art,"margin","0 auto");}
+}finally{busy=0;}}
+function soon(){if(!q)q=requestAnimationFrame(fit);}
+var v=document.getElementById("pageView");if(!v)return;
+new MutationObserver(soon).observe(v,{childList:true});
+window.addEventListener("resize",soon);if(wide.addEventListener)wide.addEventListener("change",soon);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(soon);
+window.addEventListener("load",soon);soon();
+}catch(e){}})();
+</script>
 </body></html>

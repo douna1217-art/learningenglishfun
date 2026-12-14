@@ -225,5 +225,34 @@ document.body.classList.add("les-btnrow");
 <script>window.RV_AUDIO_MARKS={"0": [{"cs": 0.2258, "cf": 0.3399}, {"cs": 1.0, "cf": 1.0}], "1": [{"cs": 0.4519, "cf": 0.38}, {"cs": 1.0, "cf": 1.0}], "2": [{"cs": 0.2857, "cf": 0.2953}, {"cs": 0.5, "cf": 0.5955}, {"cs": 1.0, "cf": 1.0}], "6": [{"cs": 0.5747, "cf": 0.538}, {"cs": 1.0, "cf": 1.0}]};</script>
 <script>window.RV_WORD_TIMES={"0": [0.0, 0.74, 0.98, 2.06, 2.62, 2.96, 3.72, 4.52, 4.76, 4.98, 5.24, 5.49], "1": [0.0, 0.38, 0.84, 1.04, 1.28, 1.84, 2.16, 2.52, 2.68, 2.96, 3.76, 4.18, 4.44, 4.78, 5.04, 5.18, 5.56, 5.9, 6.12, 6.34, 6.78, 7.08], "2": [0.0, 0.62, 0.94, 1.48, 1.8, 2.2, 2.3, 2.96, 3.36, 3.86, 4.18, 4.82, 5.74, 6.12, 6.52, 6.7, 6.92, 7.72, 8.0, 8.3, 8.6, 8.92], "3": [0.0, 0.36, 1.08, 1.4, 1.68, 1.94, 2.26, 2.9, 3.26, 3.42, 4.22, 4.84, 5.66, 6.22, 6.8], "4": [0.0, 0.12, 0.5, 0.86, 1.44, 1.96, 2.32, 2.58, 2.9, 3.16, 3.52, 3.88, 4.48, 4.8, 4.94, 5.2, 5.48, 5.7], "5": [0.62, 1.18, 1.4, 1.58, 1.68, 1.92, 2.3, 2.44, 2.56, 3.16, 3.82, 4.54, 4.94, 5.66, 5.8, 5.92], "6": [0.0, 0.22, 0.72, 1.38, 1.82, 2.06, 2.18, 2.48, 3.2, 3.75, 4.3, 4.57, 4.84, 5.38, 5.56, 5.98, 6.34, 6.59], "7": [0.0, 0.4, 0.72, 1.16, 1.32, 1.6, 1.92, 2.08, 2.22, 2.34, 2.58, 2.82, 3.3, 3.52, 3.82, 4.04, 4.38, 4.86, 5.24]};</script>
 <script>window.RV_TEACH_AUDIO={"grammar-0": {"en": "https://learningenglishfun-media-1463631719.cos.ap-hongkong.myqcloud.com/books/math-stories/count-to-100-audio/teach_grammar-0_en.mp3", "cn": "https://learningenglishfun-media-1463631719.cos.ap-hongkong.myqcloud.com/books/math-stories/count-to-100-audio/teach_grammar-0_cn.mp3"}, "grammar-1": {"en": "https://learningenglishfun-media-1463631719.cos.ap-hongkong.myqcloud.com/books/math-stories/count-to-100-audio/teach_grammar-1_en.mp3", "cn": "https://learningenglishfun-media-1463631719.cos.ap-hongkong.myqcloud.com/books/math-stories/count-to-100-audio/teach_grammar-1_cn.mp3"}, "grammar-2": {"en": "https://learningenglishfun-media-1463631719.cos.ap-hongkong.myqcloud.com/books/math-stories/count-to-100-audio/teach_grammar-2_en.mp3", "cn": "https://learningenglishfun-media-1463631719.cos.ap-hongkong.myqcloud.com/books/math-stories/count-to-100-audio/teach_grammar-2_cn.mp3"}};</script>
+<script>/*les-fit-page-js*/
+// Laptops and short windows: the picture and the whole page text fit in the window together (no scrolling to read).
+// The picture keeps its 16:9 shape and gets smaller (centred); the text gets a little smaller only if it still does not fit.
+// Phones and narrow windows (820px and less) keep their own layout.
+(function(){try{
+var wide=window.matchMedia("(min-width:821px)"),busy=0,q=0;
+function S(e,k,v){if(e)e.style.setProperty(k,v,"important");}
+function clear(pg,art,st,p){["width","height","margin","aspect-ratio"].forEach(function(k){art.style.removeProperty(k);});st.style.removeProperty("padding");if(p){p.style.removeProperty("font-size");p.style.removeProperty("line-height");}var r=document.querySelector(".reader");if(r)r.style.removeProperty("min-height");}
+function fit(){q=0;var v=document.getElementById("pageView");if(!v||busy)return;var pg=v.querySelector(".book-page,.cover-page");if(!pg)return;
+var art=pg.querySelector(".art"),st=pg.querySelector(".story");if(!art||!st)return;var p=st.querySelector("p")||st.querySelector("h2");busy=1;clear(pg,art,st,p);
+try{if(!wide.matches)return;
+var ctr=document.querySelector(".controls"),ch=ctr?ctr.offsetHeight:0,top=pg.getBoundingClientRect().top+(window.pageYOffset||0);
+var avail=window.innerHeight-top-ch-10,full=art.offsetWidth,natural=full*9/16,need=natural+st.offsetHeight;
+if(need<=avail+2)return;
+var r=document.querySelector(".reader");S(r,"min-height","0");
+S(st,"padding","18px 34px");
+var minArt=Math.max(170,avail*.5),fs=p?parseFloat(getComputedStyle(p).fontSize):0;
+var lo=p&&p.tagName==="H2"?28:17;while(p&&fs>lo&&avail-st.offsetHeight<minArt){fs-=1;S(p,"font-size",fs+"px");S(p,"line-height",p.tagName==="H2"?"1.05":"1.5");}
+var h=Math.min(natural,Math.max(minArt,avail-st.offsetHeight));
+if(h<natural-1){S(art,"aspect-ratio","auto");S(art,"height",Math.round(h)+"px");S(art,"width",Math.round(h*16/9)+"px");S(art,"margin","0 auto");}
+}finally{busy=0;}}
+function soon(){if(!q)q=requestAnimationFrame(fit);}
+var v=document.getElementById("pageView");if(!v)return;
+new MutationObserver(soon).observe(v,{childList:true});
+window.addEventListener("resize",soon);if(wide.addEventListener)wide.addEventListener("change",soon);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(soon);
+window.addEventListener("load",soon);soon();
+}catch(e){}})();
+</script>
 </body>
 </html>

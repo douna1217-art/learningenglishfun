@@ -225,4 +225,33 @@ document.body.classList.add("les-btnrow");
 <script src="../../supabase-config.js"></script>
 <script src="../../feedback.js"></script>
 <script>window.RV_WORD_TIMES={"0": [0.0, 0.62, 1.16, 1.54, 2.32, 2.66, 3.0], "1": [0.0, 0.4, 0.9, 1.08, 1.46, 1.88, 2.24, 2.36, 3.42, 3.88, 4.36, 4.82, 5.2, 5.66, 6.78, 7.44, 7.92], "2": [0.0, 0.44, 0.94, 1.06, 1.4, 1.68, 1.94, 2.42, 3.04, 3.18, 3.44, 3.92, 4.08, 4.72, 4.92, 5.28, 5.78, 6.02, 6.42, 6.82, 6.94, 7.24, 7.52], "3": [0.0, 0.2, 0.58, 1.02, 1.32, 2.08, 2.18, 2.54, 2.96, 3.32, 3.76, 3.9], "4": [0.0, 0.4, 1.0, 1.24, 1.96, 2.04, 2.88, 3.0, 3.14, 3.44, 3.8, 3.94, 4.74, 5.06, 5.34, 5.44], "5": [0.0, 0.24, 0.66, 1.22, 1.4, 1.96, 2.14, 2.26, 2.56, 2.9, 3.26], "6": [0.0, 0.76, 1.28, 1.46, 1.6, 2.1, 2.22, 2.32, 2.56, 2.9, 3.28], "7": [0.0, 0.34, 1.32, 1.46, 1.86, 2.2, 2.58, 2.72, 3.0, 3.44, 3.74, 4.08, 4.54, 4.9, 5.5, 5.78, 6.14, 6.5]};</script>
+<script>/*les-fit-page-js*/
+// Laptops and short windows: the picture and the whole page text fit in the window together (no scrolling to read).
+// The picture keeps its 16:9 shape and gets smaller (centred); the text gets a little smaller only if it still does not fit.
+// Phones and narrow windows (820px and less) keep their own layout.
+(function(){try{
+var wide=window.matchMedia("(min-width:821px)"),busy=0,q=0;
+function S(e,k,v){if(e)e.style.setProperty(k,v,"important");}
+function clear(pg,art,st,p){["width","height","margin","aspect-ratio"].forEach(function(k){art.style.removeProperty(k);});st.style.removeProperty("padding");if(p){p.style.removeProperty("font-size");p.style.removeProperty("line-height");}var r=document.querySelector(".reader");if(r)r.style.removeProperty("min-height");}
+function fit(){q=0;var v=document.getElementById("pageView");if(!v||busy)return;var pg=v.querySelector(".book-page,.cover-page");if(!pg)return;
+var art=pg.querySelector(".art"),st=pg.querySelector(".story");if(!art||!st)return;var p=st.querySelector("p")||st.querySelector("h2");busy=1;clear(pg,art,st,p);
+try{if(!wide.matches)return;
+var ctr=document.querySelector(".controls"),ch=ctr?ctr.offsetHeight:0,top=pg.getBoundingClientRect().top+(window.pageYOffset||0);
+var avail=window.innerHeight-top-ch-10,full=art.offsetWidth,natural=full*9/16,need=natural+st.offsetHeight;
+if(need<=avail+2)return;
+var r=document.querySelector(".reader");S(r,"min-height","0");
+S(st,"padding","18px 34px");
+var minArt=Math.max(170,avail*.5),fs=p?parseFloat(getComputedStyle(p).fontSize):0;
+var lo=p&&p.tagName==="H2"?28:17;while(p&&fs>lo&&avail-st.offsetHeight<minArt){fs-=1;S(p,"font-size",fs+"px");S(p,"line-height",p.tagName==="H2"?"1.05":"1.5");}
+var h=Math.min(natural,Math.max(minArt,avail-st.offsetHeight));
+if(h<natural-1){S(art,"aspect-ratio","auto");S(art,"height",Math.round(h)+"px");S(art,"width",Math.round(h*16/9)+"px");S(art,"margin","0 auto");}
+}finally{busy=0;}}
+function soon(){if(!q)q=requestAnimationFrame(fit);}
+var v=document.getElementById("pageView");if(!v)return;
+new MutationObserver(soon).observe(v,{childList:true});
+window.addEventListener("resize",soon);if(wide.addEventListener)wide.addEventListener("change",soon);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(soon);
+window.addEventListener("load",soon);soon();
+}catch(e){}})();
+</script>
 </body></html>
