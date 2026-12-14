@@ -64,7 +64,7 @@
 .card.sink{transition:transform .6s,opacity .6s;transform:translateY(40px) scale(.6) !important;opacity:0}
 .stone.blank{background:radial-gradient(ellipse at 40% 30%,#e9ecf2,#b8bfcc);box-shadow:0 5px 0 #8a92a3}
 .stone.set{animation:sset .4s}@keyframes sset{50%{transform:translate(-50%,-50%) scale(1.15)}}
-.ck.toss{cursor:grab;touch-action:none;transition:none}.ck.toss.held{z-index:9;cursor:grabbing}
+.ck.toss{transition:none}
 .box{position:absolute;z-index:3;background:#ff9fbf;border:5px solid #b84a72;border-radius:16px;box-shadow:0 6px 0 rgba(0,0,0,.15)}
 .cell{position:absolute;z-index:4;border-radius:10px;background:#fff3f7;border:3px solid #e07ba0;cursor:pointer;touch-action:manipulation}
 .bal{position:absolute;z-index:4;transform:translate(-50%,-50%);cursor:pointer;touch-action:manipulation;transition:left .25s,top .25s}
@@ -97,8 +97,7 @@
   "use strict";
   // Hungry Monsters (Kindergarten, Unit 2: numbers 1-10). 6 rounds a level, 5 right opens the next; any level opened can be played again.
   //   feed    a monster holds up a number: tap that many cookies into its mouth, then tap Full (too many: it burps and gives them back)
-  //   plate   the monster holds up a number (0 to 10): tap the cookie jar to put cookies on its plate, tap a cookie to put it back,
-  //           then serve. Zero: the plate has to be emptied
+  //   plate   a basket of food beside the monster: one tap on a piece (or on the basket) feeds it; the number on its sign, then Full
   //   more    make it fair: two monsters, two plates; add or take cookies until both have the same. The scales button lines the
   //           cookies up in two rows, one opposite the other: the ones left over show who has more
   //   bigger  each monster holds a number: tap its crate to build its tower block by block (tap the top block to take it off);
@@ -106,7 +105,7 @@
   //   next    fix the path: some stepping stones are blank; drag the number cards onto them (counting up or back). A wrong card
   //           splashes into the water and floats back; when the path is whole the monster hops across
   //   rocket  count down from 10: tap the stars 10, 9, 8 ... 0 and the rocket blasts off
-  //   toss    drag the food into the monster's open mouth (let go anywhere else and it goes back); feed it the number on its sign, then tap Full
+  //   toss    a pile of food across the grass: one tap throws a piece into the open mouth; the number on its sign, then Full
   //   lunch   pack the lunchbox, two rows of five (a ten-frame): tap a place to put food in or take it out, then serve
   //   balloon each monster holds a number: tap its bunch to tie on balloons; when both are right they float up, the more balloons the higher
   //   cake    a birthday: put the age's candles on the cake (they light), then blow them out one by one down to zero
@@ -148,10 +147,12 @@
     burp:function(n){ return ["Burp! Too many! My sign says "+WORDS[n]+".","嗝！太多了！我的牌子上是"+ZN[n]+"。"]; },
     yum:function(n,f){ return ["Yum! "+cap(WORDS[n])+" "+fw(n,f)+"!","好吃！"+fz(n,f)+"！"]; },
     wanted:function(n,f){ return ["I wanted "+WORDS[n]+" "+fw(n,f)+".","我要的是"+fz(n,f)+"。"]; },
+    // the plate and the lunchbox: how many must be ON it (the food there at the start counts; a tap on one takes it off)
+    put:function(n,f){ return n===0?P.plate(0,f):["Put "+WORDS[n]+" "+fw(n,f)+" in my lunchbox!","饭盒里要放"+fz(n,f)+"！"]; },
     plate:function(n,f){ return n===0?["I'm not hungry. Zero "+fw(0,f)+", please!","我不饿。请给我零"+FOOD[f].m+FOOD[f].zh+"！"]:["Please give me "+WORDS[n]+" "+fw(n,f)+"!","请给我"+fz(n,f)+"！"]; },
     tooMany:function(n){ return n===0?["Zero means none. Please take them all off!","零就是一个也没有。请全部拿走！"]:["Too many! My sign says "+WORDS[n]+".","太多啦！牌子上是"+ZN[n]+"。"]; },
     tooFew:function(n){ return ["Not enough! My sign says "+WORDS[n]+".","不够！牌子上是"+ZN[n]+"。"]; },
-    zeroYes:function(f){ return ["Zero "+fw(0,f)+"! An empty plate. Thank you!","零"+FOOD[f].m+FOOD[f].zh+"，空盘子！谢谢！"]; },
+    zeroYes:function(f){ return ["Zero "+fw(0,f)+"! An empty lunchbox. Thank you!","零"+FOOD[f].m+FOOD[f].zh+"，空饭盒！谢谢！"]; },
     fair:function(){ return ["Make it fair! Both monsters should have the same number.","要公平！两只小怪兽的要一样多。"]; },
     notSame:function(){ return ["Not the same yet. Look at the rows. Who has more?","还不一样多。看看这两排，谁的多？"]; },
     same:function(n){ return ["Fair! "+cap(WORDS[n])+" and "+WORDS[n]+". The same!","公平啦！"+ZM[n]+"块和"+ZM[n]+"块，一样多！"]; },
@@ -182,7 +183,7 @@
     ["hungry","fair","notSame","tower","pathNo","pathYes","rocketQ","rocketNo","blast","balloon","blow","cakeZero","nobody"].forEach(function(f){ o.push(P[f]()); });
     for(n=3;n<=10;n++) o.push(P.cake(n),P.old(n)); for(n=1;n<=6;n++) o.push(P.hide(n),P.hideYes(n)); for(a=1;a<=10;a++) for(b=1;b<a;b++) o.push(P.balA(a,b));
     for(n=0;n<=10;n++){ o.push(P.tooMany(n),P.towerTop(n)); if(n>0) o.push(P.burp(n),P.tooFew(n),P.same(n)); }
-    FOODS.forEach(function(f){ o.push(P.zeroYes(f)); for(n=0;n<=10;n++){ o.push(P.plate(n,f)); if(n>0) o.push(P.feed(n,f),P.yum(n,f),P.wanted(n,f)); } });
+    FOODS.forEach(function(f){ o.push(P.zeroYes(f)); for(n=0;n<=10;n++){ o.push(P.put(n,f)); if(n>0) o.push(P.feed(n,f),P.yum(n,f),P.wanted(n,f)); } });
     o.push(P.path(true),P.path(false));
     for(a=0;a<=10;a++) for(b=0;b<a;b++) o.push(P.bigA(true,a,b));
     return o;
@@ -204,10 +205,13 @@
       '<g class="mo">'+(open?'<path d="M36 70Q60 110 84 70Z" fill="#5a1d3a" stroke="#2b2a3f" stroke-width="3" stroke-linejoin="round"/><path d="M48 92Q60 100 72 92Q66 84 60 86Q54 84 48 92Z" fill="#ff6f91"/><path d="M42 72L46 80L50 72M70 72L74 80L78 72" fill="#fff"/>':
         '<path d="M42 76Q60 92 78 76" fill="none" stroke="#2b2a3f" stroke-width="3.5" stroke-linecap="round"/>')+'</g></svg>';
   }
-  function jarSvg(){ var f=Q&&Q.f||"cookie", inside=f==="cookie"?'<g fill="#e0a85c" stroke="#8a5a22" stroke-width="2"><circle cx="30" cy="98" r="11"/><circle cx="54" cy="100" r="11"/><circle cx="74" cy="96" r="10"/><circle cx="42" cy="80" r="11"/><circle cx="64" cy="78" r="10"/><circle cx="50" cy="60" r="10"/></g>':
-      [[30,108],[56,110],[78,104],[42,88],[66,86],[52,66]].map(function(p){ return '<text x="'+p[0]+'" y="'+p[1]+'" font-size="24" text-anchor="middle">'+FOOD[f].e+'</text>'; }).join("");
-    return '<svg viewBox="0 0 100 120" aria-hidden="true"><rect x="22" y="4" width="56" height="14" rx="5" fill="#c98a4b" stroke="#2b2a3f" stroke-width="3"/><path d="M18 22H82Q92 22 92 34V104Q92 116 80 116H20Q8 116 8 104V34Q8 22 18 22Z" fill="rgba(220,240,255,.75)" stroke="#2b2a3f" stroke-width="3.5"/>'+
-    inside+'<path d="M20 34V96" stroke="#fff" stroke-width="5" opacity=".6" stroke-linecap="round"/></svg>'; }
+  // a woven basket; full=true puts food inside it (a picture only), else the food sits on it as real pieces
+  function jarSvg(full){ var f=Q&&Q.f||"cookie", inside=!full?"":f==="cookie"?'<g fill="#e0a85c" stroke="#8a5a22" stroke-width="2"><circle cx="34" cy="44" r="12"/><circle cx="60" cy="40" r="12"/><circle cx="86" cy="44" r="12"/><circle cx="47" cy="30" r="11"/><circle cx="73" cy="30" r="11"/></g>':
+      [[34,52],[60,48],[86,52],[47,36],[73,36]].map(function(p){ return '<text x="'+p[0]+'" y="'+p[1]+'" font-size="26" text-anchor="middle">'+FOOD[f].e+'</text>'; }).join("");
+    return '<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M18 48Q18 4 60 4Q102 4 102 48" fill="none" stroke="#8a5a22" stroke-width="7" stroke-linecap="round"/><path d="M18 48Q18 4 60 4Q102 4 102 48" fill="none" stroke="#2b2a3f" stroke-width="2"/>'+inside+
+    '<path d="M8 48H112L101 92Q99 97 93 97H27Q21 97 19 92Z" fill="#d9a25a" stroke="#2b2a3f" stroke-width="3.5" stroke-linejoin="round"/>'+
+    '<g stroke="#a8702f" stroke-width="3" fill="none"><path d="M12 62H108M15 76H105"/><path d="M30 50L34 95M50 50L52 95M70 50L68 95M90 50L86 95"/></g>'+
+    '<rect x="4" y="42" width="112" height="12" rx="6" fill="#c98a4b" stroke="#2b2a3f" stroke-width="3.5"/></svg>'; }
   function balloonSvg(c){ return '<svg viewBox="0 0 40 52" aria-hidden="true"><path d="M20 2C9 2 3 11 3 20C3 32 13 40 20 42C27 40 37 32 37 20C37 11 31 2 20 2Z" fill="'+c+'" stroke="#2b2a3f" stroke-width="2.5"/><path d="M17 42L20 47L23 42Z" fill="'+c+'" stroke="#2b2a3f" stroke-width="2"/><ellipse cx="13" cy="14" rx="4" ry="7" fill="#fff" opacity=".45"/></svg>'; }
   function cakeSvg(){ return '<svg viewBox="0 0 200 110" aria-hidden="true"><ellipse cx="100" cy="104" rx="98" ry="6" fill="rgba(0,0,0,.12)"/><rect x="8" y="58" width="184" height="44" rx="10" fill="#ffb0c8" stroke="#2b2a3f" stroke-width="3.5"/><rect x="22" y="14" width="156" height="48" rx="10" fill="#fff1e0" stroke="#2b2a3f" stroke-width="3.5"/>'+
     '<path d="M22 30Q40 44 58 30T94 30T130 30T166 30L178 30V22H22Z" fill="#ff7aa2"/><path d="M8 74Q30 86 52 74T96 74T140 74T184 74L192 74V66H8Z" fill="#fff"/><g fill="#ff5a5a"><circle cx="40" cy="86" r="4"/><circle cx="80" cy="90" r="4"/><circle cx="120" cy="86" r="4"/><circle cx="160" cy="90" r="4"/></g></svg>'; }
@@ -251,23 +255,22 @@
       var fc=Math.min(c,pw*.15); Q.cookies.forEach(function(k,i){ if(k.s!=="plate") return; var p=cookieXY(i); h+=foodEl("",'data-c="'+i+'"','--c:'+fc+'px;left:'+p[0]+'px;top:'+p[1]+'px'); });
     }
     if(Q.k==="plate"){
-      // the monster with its sign on the right, its plate in the middle, the cookie jar on the left
-      var ms=Math.min(W*(G.wide?.26:.38),H*.4), mx=G.wide?W*.8:W*.76, my=H*.97; G.mon={x:mx,y:my,s:ms}; G.mouth=[mx,my-ms*1.08*.38];
-      var pw=Math.min(W*(G.wide?.4:.5),H*.46), px=G.wide?W*.46:W*.44, py=H*.6; G.plate={x:px,y:py,w:pw}; var js=Math.min(W*.2,H*.3,150); G.jar=[G.wide?W*.13:W*.13,H*.97,js];
-      h+='<div class="plate big" id="plate" style="left:'+(px-pw/2)+'px;top:'+(py-pw*.4)+'px;width:'+pw+'px;height:'+pw*.8+'px"></div>';
-      h+='<div class="jar" id="jar" style="left:'+G.jar[0]+'px;top:'+G.jar[1]+'px;width:'+js*.84+'px;height:'+js+'px">'+jarSvg()+'</div>';
+      // the monster with its sign on the right, a basket of food right beside it: tap a piece and the monster eats it
+      var ms=Math.min(W*(G.wide?.26:.38),H*.4), mx=G.wide?W*.74:W*.76, my=H*.97; G.mon={x:mx,y:my,s:ms}; G.mouth=[mx,my-ms*1.08*.38];
+      var bw=Math.min(W*(G.wide?.3:.44),H*.46), bh=bw*100/120, bx=mx-ms*.5-bw*.5-W*.02; G.jar=[bx,my,bh]; G.bw=bw; G.fc=Math.min(c,bw*.21);
+      h+='<div class="jar" id="jar" style="left:'+bx+'px;top:'+my+'px;width:'+bw+'px;height:'+bh+'px">'+jarSvg(false)+'</div>';
       h+='<div class="mon idle'+(Q.anim?" "+Q.anim:"")+'" id="mon" style="left:'+mx+'px;top:'+my+'px;width:'+ms+'px;height:'+ms*1.08+'px">'+monsterSvg(Q.col,Q.eyes,true)+'</div>';
       h+='<div class="sign" style="left:'+(mx+ms*.38)+'px;top:'+(my-ms*1.02)+'px">'+Q.n+'</div>';
-      var fc=Math.min(c,pw*.15); for(var i=0;i<Q.on;i++){ var pp=plateXY(i); h+=foodEl("",'data-c="'+i+'"','--c:'+fc+'px;left:'+pp[0]+'px;top:'+pp[1]+'px'); }
+      Q.cookies.forEach(function(k,i){ if(k.s!=="plate") return; var p=basketXY(i); h+=foodEl("",'data-c="'+i+'"','--c:'+G.fc+'px;left:'+p[0]+'px;top:'+p[1]+'px'); });
     }
     if(Q.k==="more"){
       // two monsters, each with its plate in front; the cookie jar between them
       var ms2=Math.min(W*(G.wide?.2:.3),H*.3), pw2=Math.min(W*(G.wide?.3:.4),H*.34); G.pw2=pw2; G.fc=Math.min(c,pw2*.15);
-      G.mons=[[W*.22,H*.62],[W*.78,H*.62]]; G.plates=[[W*.22,H*.8],[W*.78,H*.8]]; var js2=Math.min(W*.15,H*.24,120); G.jar=[W*.5,H*.97,js2];
+      G.mons=[[W*.22,H*.62],[W*.78,H*.62]]; G.plates=[[W*.22,H*.8],[W*.78,H*.8]]; var js2=Math.min(W*.15,H*.24,120); G.jar=[W*.5,H*.97,js2*.83];
       [0,1].forEach(function(m){ h+='<div class="mon idle'+(Q.joy?" happy":"")+'" data-m="'+m+'" style="left:'+G.mons[m][0]+'px;top:'+G.mons[m][1]+'px;width:'+ms2+'px;height:'+ms2*1.08+'px">'+monsterSvg(Q.cols[m],m+1,false)+'</div>';
         h+='<div class="plate" data-p="'+m+'" style="left:'+(G.plates[m][0]-pw2/2)+'px;top:'+(G.plates[m][1]-pw2*.36)+'px;width:'+pw2+'px;height:'+pw2*.72+'px"></div>';
         for(var j=0;j<Q.v[m];j++){ var q=moreXY(m,j); h+=foodEl(Q.rows&&Q.extra&&Q.extra[m]&&j>=Q.v[1-m]?"extra":"",'data-c="'+m+'-'+j+'"','--c:'+G.fc+'px;left:'+q[0]+'px;top:'+q[1]+'px'); } });
-      h+='<div class="jar" id="jar" style="left:'+G.jar[0]+'px;top:'+G.jar[1]+'px;width:'+js2*.84+'px;height:'+js2+'px">'+jarSvg()+'</div>';
+      h+='<div class="jar" id="jar" style="left:'+G.jar[0]+'px;top:'+G.jar[1]+'px;width:'+js2+'px;height:'+js2*.83+'px">'+jarSvg(true)+'</div>';
     }
     if(Q.k==="bigger"){
       // two towers on the ground, a crate of blocks beside each; the monster stands on top of its tower
@@ -281,7 +284,7 @@
       Q.cookieY=gy-Math.max(Q.v[0],Q.v[1])*bs-ms4*1.2; h+='<div class="treat" id="treat" style="left:'+(Q.win!=null?G.tx[Q.win]:W/2)+'px;top:'+(Q.win!=null?gy-Q.v[Q.win]*bs-ms4*.45:Math.max(G.top,Q.cookieY))+'px">'+FOOD[Q.f].e+'</div>';
     }
     if(Q.k==="toss"){
-      // the monster on the right with its mouth open; the food waits in a pile on the left, ready to be thrown
+      // the monster on the right with its mouth open; the food waits in a pile on the left: tap one and it flies in
       var mst=Math.min(W*(G.wide?.28:.42),H*.42), mxt=G.wide?W*.78:W*.72, myt=H*.97; G.mon={x:mxt,y:myt,s:mst}; G.mouth=[mxt,myt-mst*1.08*.38]; G.mr=mst*.3;
       h+='<div class="mon idle'+(Q.anim?" "+Q.anim:"")+'" id="mon" style="left:'+mxt+'px;top:'+myt+'px;width:'+mst+'px;height:'+mst*1.08+'px">'+monsterSvg(Q.col,Q.eyes,true)+'</div>';
       h+='<div class="sign" style="left:'+(mxt-mst*.5)+'px;top:'+(myt-mst*1.02)+'px">'+Q.n+'</div>';
@@ -356,7 +359,7 @@
     if(Q.k==="balloon"&&Q.fly&&!Q.flown){ Q.flown=true; requestAnimationFrame(function(){ requestAnimationFrame(function(){ [].forEach.call(document.querySelectorAll(".flier"),function(f){ f.style.transform="translate(0,"+(-G.lift[+f.getAttribute("data-f")])+"px)"; }); var st=$("gstar"); if(st) st.style.opacity=1; }); }); }
   }
   // the plate's cookies (up to 12) in the fixed places of this round
-  function plateXY(i){ var p=G.plate, pts=Q.spots; return [p.x+pts[i][0]*p.w*.38, p.y+pts[i][1]*p.w*.8*.33]; }
+  function basketXY(i){ var r=Math.floor(i/4), col=i%4, fc=G.fc; return [G.jar[0]+(col-1.5)*fc*1.1+(r%2?fc*.28:-fc*.12), G.jar[1]-G.jar[2]*.55-r*fc*.92]; }
   function moreXY(m,j){ if(Q.rows){ var gap=Math.min(G.fc*1.35,W*.85/10), n=Math.max(Q.v[0],Q.v[1]); return [W/2+(j-(n-1)/2)*gap, H*(m?.5:.4)]; }
     var p=G.plates[m], sp=Q.spots[m][j]; return [p[0]+sp[0]*G.pw2*.38, p[1]+sp[1]*G.pw2*.72*.33]; }
   function balXY(m,j,x,y){ var bw=G.bw, n=Q.b[m], per=4, r=Math.floor(j/per), inRow=Math.min(per,n-r*per); return [x+((j%per)-(inRow-1)/2)*bw*.95, y-G.ms6*1.15-bw*.7-r*bw*1.05]; }
@@ -381,11 +384,10 @@
       say2('Feed me <b>'+n+'</b> '+FOOD[f].e+'!',P.feed(n,f),["Yum yum!","好吃好吃！"]);
       K.btns('<span></span><button type="button" class="main" id="full">'+K.LT(["😋 Full!","😋 饱了"])+'</button><span></span>'); $("full").onclick=full;
     } else if(k==="plate"){
-      // the number on the sign, and a different number of cookies on the plate to begin with (zero now and then)
-      var n2=Math.random()<.15?0:(easy?1+K.rnd(5):1+K.rnd(10)), m2; do{ m2=K.rnd(easy?6:11); }while(m2===n2||(n2===0&&m2===0));
-      Q.n=n2; Q.on=m2; Q.spots=scatter(12,Q.seed);
-      say2(n2===0?'Zero! <b>0</b> '+FOOD[f].e:'Put <b>'+n2+'</b> '+FOOD[f].e+' on the plate!',P.plate(n2,f),["Tap the jar!","点罐子！"]);
-      K.btns('<span></span><button type="button" class="main" id="serve">'+K.LT(["🍽️ Here you go!","🍽️ 给你！"])+'</button><span></span>'); $("serve").onclick=serve;
+      // a basket with a few more than the sign asks for, so it can be too many
+      var n2=easy?1+K.rnd(5):1+K.rnd(10); Q.n=n2; Q.fed=0; Q.cookies=[]; for(var i2=0;i2<Math.min(12,n2+2+K.rnd(3));i2++) Q.cookies.push({s:"plate"});
+      say2('Feed me <b>'+n2+'</b> '+FOOD[f].e+'!',P.feed(n2,f),["Tap the food to feed me!","点一下食物就喂我一个！"]);
+      K.btns('<span></span><button type="button" class="main" id="full">'+K.LT(["😋 Full!","😋 饱了"])+'</button><span></span>'); $("full").onclick=full;
     } else if(k==="more"){
       var a2, b3; do{ a2=1+K.rnd(easy?6:9); b3=1+K.rnd(easy?6:9); }while(a2===b3||(easy&&Math.abs(a2-b3)>3));
       Q.v=[a2,b3]; Q.cols=K.shuffle(COL.slice()).slice(0,2); Q.spots=[scatter(12,Q.seed),scatter(12,Q.seed+7)];
@@ -398,12 +400,12 @@
     } else if(k==="toss"){
       // a few more than the sign asks for, so it can be too many
       var n6=tut?3:easy?1+K.rnd(5):2+K.rnd(8); Q.n=n6; Q.fed=0; Q.pile=[]; for(var t6=0;t6<Math.min(12,n6+2+K.rnd(2));t6++) Q.pile.push({});
-      say2('Feed me <b>'+n6+'</b> '+FOOD[f].e+'!',P.feed(n6,f),["Yum yum!","好吃好吃！"]);
+      say2('Feed me <b>'+n6+'</b> '+FOOD[f].e+'!',P.feed(n6,f),["Tap the food to throw it to me!","点一下食物，扔给我！"]);
       K.btns('<span></span><button type="button" class="main" id="full">'+K.LT(["😋 Full!","😋 饱了"])+'</button><span></span>'); $("full").onclick=full;
     } else if(k==="lunch"){
       var n7=Math.random()<.12?0:(easy?1+K.rnd(6):1+K.rnd(10)), m7; do{ m7=K.rnd(easy?6:11); }while(m7===n7||(n7===0&&m7===0));
       Q.n=n7; Q.cells=[]; for(var c7=0;c7<10;c7++) Q.cells.push(false); K.shuffle([0,1,2,3,4,5,6,7,8,9]).slice(0,m7).forEach(function(i){ Q.cells[i]=true; });
-      say2(n7===0?'Zero! <b>0</b> '+FOOD[f].e:'<b>'+n7+'</b> '+FOOD[f].e+' in the lunchbox!',P.plate(n7,f),["Pack it!","装便当！"]);
+      say2(n7===0?'Zero! <b>0</b> '+FOOD[f].e:'<b>'+n7+'</b> '+FOOD[f].e+' in the lunchbox!',P.put(n7,f),["Tap a box to put one in or take one out.","点格子：放进去，或拿出来。"]);
       K.btns('<span></span><button type="button" class="main" id="serve">'+K.LT(["🍱 Here you go!","🍱 给你！"])+'</button><span></span>'); $("serve").onclick=serveLunch;
     } else if(k==="balloon"){
       var a8, b8; do{ a8=1+K.rnd(easy?6:10); b8=1+K.rnd(easy?6:10); }while(a8===b8||(easy&&Math.abs(a8-b8)<2));
@@ -456,24 +458,11 @@
   }
   function reveal(){ K.busy=true; var pw=P.wanted(Q.n,Q.f); K.task('<span class="eqbig">'+Q.n+'</span>',pw[0],pw[1]); K.later(function(){ K.done(false); },2000); }
 
-  // ---------- match the sign: cookies from the jar onto the plate, and back ----------
-  function flyCookie(from,to,cb){ var el=document.createElement("div"); el.className="ck"+(Q.f==="cookie"?"":" emo"); el.textContent=Q.f==="cookie"?"":FOOD[Q.f].e; el.style.cssText="--c:"+Math.min(G.c,(G.plate?G.plate.w:G.pw2)*.15)+"px;left:"+from[0]+"px;top:"+from[1]+"px;pointer-events:none"; $("scene").appendChild(el);
+  // ---------- cookies flying between the basket and the plates ----------
+  function flyCookie(from,to,cb){ var el=document.createElement("div"); el.className="ck"+(Q.f==="cookie"?"":" emo"); el.textContent=Q.f==="cookie"?"":FOOD[Q.f].e; el.style.cssText="--c:"+Math.min(G.c,G.pw2*.15)+"px;left:"+from[0]+"px;top:"+from[1]+"px;pointer-events:none"; $("scene").appendChild(el);
     void el.offsetWidth; el.style.left=to[0]+"px"; el.style.top=to[1]+"px"; K.later(function(){ el.remove(); cb(); },560); }
   function jarTop(){ return [G.jar[0],G.jar[1]-G.jar[2]*.55]; }
   function jarTap(){ var j=$("jar"); if(j){ j.classList.remove("pop"); void j.offsetWidth; j.classList.add("pop"); } }
-  function plateAdd(){ if(Q.on>=12||Q.flying) return; Q.flying=true; jarTap(); K.tone([500+Q.on*30],.05); flyCookie(jarTop(),plateXY(Q.on),function(){ Q.on++; Q.flying=false; draw(); }); }
-  function plateTake(i){ if(Q.flying) return; Q.flying=true; var from=plateXY(i); Q.on--; draw(); K.tone([400],.05); flyCookie(from,jarTop(),function(){ Q.flying=false; }); }
-  function serve(){
-    if(K.busy||Q.flying) return;
-    if(Q.on===Q.n){ K.busy=true; var m=$("mon");
-      // the monster eats the plate's cookies (or, for zero, is happy with the empty plate)
-      [].forEach.call(document.querySelectorAll(".ck[data-c]"),function(el){ el.style.left=G.mouth[0]+"px"; el.style.top=G.mouth[1]+"px"; el.classList.add("eat"); });
-      if(m&&Q.n){ m.classList.remove("chomp"); void m.offsetWidth; m.classList.add("chomp"); }
-      K.later(function(){ K.busy=false; good(Q.n+(Q.n?" "+FOOD[Q.f].e:""),Q.n?P.yum(Q.n,Q.f):P.zeroYes(Q.f)); },Q.n?600:100); return; }
-    Q.tries++; K.tone([200,150],.12,"sawtooth"); var mm=$("mon"); if(mm){ mm.classList.remove("no"); void mm.offsetWidth; mm.classList.add("no"); }
-    if(Q.tries>=3){ K.busy=true; Q.on=Q.n; draw(); var pw=Q.n?P.yum(Q.n,Q.f):P.zeroYes(Q.f); K.task('<span class="eqbig">'+Q.n+'</span>',pw[0],pw[1]); K.later(function(){ K.done(false); },2200); return; }
-    K.tell(Q.on>Q.n?P.tooMany(Q.n):P.tooFew(Q.n));
-  }
 
   // ---------- make it fair: add or take cookies, then line them up ----------
   function moreAdd(m){ if(Q.flying||Q.rows||Q.v[m]>=10) return; Q.flying=true; jarTap(); K.tone([500+Q.v[m]*30],.05); var to=moreXY(m,Q.v[m]); flyCookie(jarTop(),to,function(){ Q.v[m]++; Q.flying=false; draw(); }); }
@@ -506,15 +495,8 @@
     K.busy=true; var w=Q.v[0]>Q.v[1]?0:1; K.later(function(){ Q.win=w; draw(); K.tone([523,659,784,1047],.09); K.busy=false;
       good(Q.v[w]+" &gt; "+Q.v[1-w],P.bigA(true,Q.v[w],Q.v[1-w])); },500); }
 
-  // ---------- toss the food into the mouth ----------
-  var toss=null;
-  function tossDown(e,el){ var i=+el.getAttribute("data-t"), it=Q.pile[i]; if(!it||it.fly||it.gone||K.busy) return; var at=stageXY(e);
-    toss={i:i,el:el,hist:[[at[0],at[1],performance.now()]]}; el.classList.add("held"); try{ el.setPointerCapture(e.pointerId); }catch(x){} e.preventDefault(); }
-  function tossMove(e){ if(!toss) return false; var at=stageXY(e); toss.hist.push([at[0],at[1],performance.now()]); if(toss.hist.length>5) toss.hist.shift(); toss.el.style.left=at[0]+"px"; toss.el.style.top=at[1]+"px"; return true; }
-  function tossUp(){ if(!toss) return false; var t=toss; toss=null; t.el.classList.remove("held"); var b=t.hist[t.hist.length-1], p0=G.pile[t.i], mb=G.mon;
-    // dragged onto the monster and let go: it goes into the mouth. Let go anywhere else: back to the pile
-    if(Math.abs(b[0]-mb.x)<mb.s*.55&&b[1]<mb.y&&b[1]>mb.y-mb.s*1.1) return lob(t.i,t.el,b[0],b[1],.25), true;
-    t.el.style.left=p0[0]+"px"; t.el.style.top=p0[1]+"px"; return true; }
+  // ---------- toss the food into the mouth: one tap throws it ----------
+  function tossTap(el){ var i=+el.getAttribute("data-t"), it=Q.pile[i]; if(!it||it.fly||it.gone) return; var hd=$("hand"); if(hd) hd.remove(); lob(i,el,G.pile[i][0],G.pile[i][1],.6); }
   // an arc from (x, y) that lands in the open mouth after T seconds
   function lob(i,el,x,y,T){ T=T||.7; fly(i,el,x,y,(G.mouth[0]-x)/T,(G.mouth[1]-y-.5*1500*T*T)/T); }
   function fly(i,el,x,y,vx,vy){ var it=Q.pile[i], me=Q, last=0; it.fly=true; K.tone([520],.04);
@@ -622,13 +604,14 @@
   $("stage").addEventListener("pointerdown",function(e){
     if(!Q||K.busy) return; var t=e.target;
     var c=t.closest?t.closest(".ck[data-c]"):null, p=t.closest?t.closest(".plate[data-p]"):null, m=t.closest?t.closest("[data-m]"):null, s=t.closest?t.closest(".star"):null;
-    if(Q.k==="feed"&&c) return feedOne(+c.getAttribute("data-c"),c);
+    if((Q.k==="feed"||Q.k==="plate")&&c) return feedOne(+c.getAttribute("data-c"),c);
     var jar=t.closest?t.closest("#jar"):null, crate=t.closest?t.closest(".crate"):null, blk=t.closest?t.closest(".blk"):null, card=t.closest?t.closest(".card"):null;
-    if(Q.k==="plate"){ if(jar) return plateAdd(); if(c) return plateTake(+c.getAttribute("data-c")); return; }
+    // a tap on the basket feeds the top piece
+    if(Q.k==="plate"){ if(jar){ for(var q=Q.cookies.length-1;q>=0;q--) if(Q.cookies[q].s==="plate"){ var el=document.querySelector('.ck[data-c="'+q+'"]'); if(el) feedOne(q,el); break; } } return; }
     if(Q.k==="more"){ if(c) return moreTake(+c.getAttribute("data-c").split("-")[0]); if(p) return moreAdd(+p.getAttribute("data-p")); if(m) return moreAdd(+m.getAttribute("data-m")); return; }
     if(Q.k==="bigger"){ if(crate) return addBlock(+crate.getAttribute("data-k")); if(blk) return takeBlock(+blk.getAttribute("data-t")); return; }
     if(Q.k==="next"&&card) return cardDown(e,card);
-    if(Q.k==="toss"){ var tf=t.closest?t.closest(".ck[data-t]"):null; if(tf) return tossDown(e,tf); return; }
+    if(Q.k==="toss"){ var tf=t.closest?t.closest(".ck[data-t]"):null; if(tf) return tossTap(tf); return; }
     if(Q.k==="lunch"){ var cell=t.closest?t.closest("[data-l]"):null; if(cell) return lunchTap(+cell.getAttribute("data-l")); return; }
     if(Q.k==="balloon"){ var bl=t.closest?t.closest(".bal"):null; if(crate) return addBalloon(+crate.getAttribute("data-k")); if(bl) return takeBalloon(+bl.getAttribute("data-b").split("-")[0]); if(m) return addBalloon(+m.getAttribute("data-m")); return; }
     if(Q.k==="cake"){ var cn=t.closest?t.closest(".candle"):null; if(crate) return addCandle(); if(cn) return Q.lit?blowOut(+cn.getAttribute("data-cd2")):takeCandle(); return; }
@@ -636,15 +619,15 @@
     if(Q.k==="rocket"&&s) return pickStar(+s.getAttribute("data-s"),s);
   });
 
-  $("stage").addEventListener("pointermove",function(e){ if(!tossMove(e)) cardMove(e); }); $("stage").addEventListener("pointerup",function(e){ if(!tossUp()) cardUp(e); }); $("stage").addEventListener("pointercancel",function(e){ if(!tossUp()) cardUp(e); });
+  $("stage").addEventListener("pointermove",cardMove); $("stage").addEventListener("pointerup",cardUp); $("stage").addEventListener("pointercancel",cardUp);
   function good(eq,pr){
     K.hideAll(); if(pr) K.task('<span class="eqbig">'+eq+'</span>',pr[0],pr[1]); else K.task('<span class="eqbig">'+eq+'</span>');
     K.say([["Yum! You did it!","好吃！你做到了！"],["Yes!","对啦！"],["Super!","太棒了！"]][K.rnd(3)]);
-    var m=document.querySelector(".mon"); if(m&&Q.k==="feed"){ m.classList.remove("chomp"); m.classList.add("happy"); }
+    var m=document.querySelector(".mon"); if(m&&(Q.k==="feed"||Q.k==="plate"||Q.k==="toss")){ m.classList.remove("chomp"); m.classList.add("happy"); }
     K.done(true,Q.tries);
   }
   function tutHand(){
-    var el=document.querySelector(Q.k==="feed"?".ck[data-c]":Q.k==="rocket"?".star":Q.k==="plate"?"#jar":Q.k==="bigger"?".crate":Q.k==="next"?".card":".plate"); if(!el) return; var r=el.getBoundingClientRect(), sr=$("stage").getBoundingClientRect(), z=W/sr.width;
+    var el=document.querySelector(Q.k==="feed"||Q.k==="plate"?".ck[data-c]":Q.k==="toss"?".ck[data-t]":Q.k==="rocket"?".star":Q.k==="bigger"?".crate":Q.k==="next"?".card":".plate"); if(!el) return; var r=el.getBoundingClientRect(), sr=$("stage").getBoundingClientRect(), z=W/sr.width;
     $("scene").insertAdjacentHTML("beforeend",'<div class="hand" id="hand" style="left:'+((r.left-sr.left)*z+r.width*z*.3)+'px;top:'+((r.top-sr.top)*z+r.height*z*.6)+'px">👆</div>');
   }
   window.__mon={q:function(){ return Q; },K:K};
