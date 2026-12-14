@@ -21,7 +21,7 @@
 #    cd /Users/nadou/Desktop/learningenglishfun && python3 voice_games.py site
 #    then paste your key when asked (hidden while typing).
 # =====================================================================
-import os, sys, json, glob, getpass, time, shutil, subprocess, tempfile, urllib.request, urllib.error
+import os, re, hashlib, sys, json, glob, getpass, time, shutil, subprocess, tempfile, urllib.request, urllib.error
 
 MODEL = "gpt-4o-mini-tts"
 VOICE = "nova"   # young, bright and lively
@@ -232,10 +232,26 @@ def odd(text, lang, mp3):
 
 def manifest(vdir, game):
     files = sorted(os.path.basename(f)[:-4] for f in glob.glob(os.path.join(vdir, game, "*.mp3")))
+    # v changes whenever any clip changes; the game adds it to every clip's address and to the list's own address, so
+    # browsers (the site tells them to keep files for a year) fetch the new recordings instead of playing old ones
+    h = hashlib.md5()
+    for f in files:
+        h.update(f.encode())
+        with open(os.path.join(vdir, game, f + ".mp3"), "rb") as fh:
+            h.update(fh.read())
+    v = h.hexdigest()[:8]
     body = ('/* Recorded voice clips of %s, written by voice_games.py (do not edit by hand): files[key] = 1 for voice/%s/<key>.mp3 */\n'
-            'window.GAME_VOICE={dir:"%s",files:{%s}};\n') % (game, game, game, ",".join('"%s":1' % f for f in files))
+            'window.GAME_VOICE={dir:"%s",v:"%s",files:{%s}};\n') % (game, game, game, v, ",".join('"%s":1' % f for f in files))
     with open(os.path.join(vdir, game + ".js"), "w", encoding="utf-8") as fh:
         fh.write(body)
+    pat = re.compile(r'(voice/%s\.js)(\?v=[0-9A-Za-z]*)?"' % re.escape(game))
+    for page in glob.glob(os.path.join(os.path.dirname(vdir), "*.html")):
+        with open(page, encoding="utf-8") as fh:
+            html = fh.read()
+        new = pat.sub(r'\1?v=%s"' % v, html)
+        if new != html:
+            with open(page, "w", encoding="utf-8") as fh:
+                fh.write(new)
     return len(files)
 
 
