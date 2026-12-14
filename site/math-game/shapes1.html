@@ -227,8 +227,8 @@
     while(list.length<n) list.push(others[rnd(others.length)]);
     list=K.shuffle(list); if(list[0]===t){ var j=list.indexOf(list.filter(function(x){ return x!==t; })[0]); list[0]=list[j]; list[j]=t; }
     Q.need=want; draw();
-    // the belt's speed in pixels a second (W is known once drawn): slow enough for a small finger, the same on a wide screen as on a laptop
-    Q.v=Math.min(W*(easy?.1:.13),easy?110:140)*(window.__beltSpeed||1);
+    // the belt's speed in pixels a second (W is known once drawn): a part of the width, but never faster than on a laptop
+    Q.v=Math.min(W*(easy?.13:.17),easy?175:230)*(window.__beltSpeed||1);
     list.forEach(function(ty,i){ var el=document.createElement("div"); el.className="shp"; var sc=.62+Math.random()*.38, sz=G.sz*sc; el.style.width=el.style.height=sz+"px";
       el.innerHTML=shapeSvg(ty,COLS[rnd(COLS.length)],rnd(4)*25-30,rnd(5)); var it={t:ty,el:el,x:W+60+i*Math.min(W*.28*Math.max(.8,1.4-W/1400),300),sz:sz,done:false}; el.addEventListener("pointerdown",function(e){ e.preventDefault(); tapShape(it); }); Q.items.push(it); $("scene").appendChild(el); });
     place();
