@@ -91,7 +91,7 @@
 .btns button.big{font-family:Fredoka,sans-serif;font-size:2rem}
 </style>
 </head><body>
-<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261220a"></script><script src="g1kit.js?v=20270105a"></script><script src="voice/hungry-monsters.js?v=1805680d"></script>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261220a"></script><script src="g1kit.js?v=20270105a"></script><script src="voice/hungry-monsters.js?v=c8caa056"></script>
 <script>
 (function(){
   "use strict";
@@ -158,11 +158,12 @@
     same:function(n){ return ["Fair! "+cap(WORDS[n])+" and "+WORDS[n]+". The same!","公平啦！"+ZM[n]+"块和"+ZM[n]+"块，一样多！"]; },
     tower:function(){ return ["Build each monster a tower. One block for each number on its sign!","给每只小怪兽搭塔，牌子上是几就搭几块！"]; },
     towerTop:function(n){ return ["My sign says "+WORDS[n]+"!","我的牌子上是"+ZN[n]+"！"]; },
-    bigA:function(g,a,b){ return [cap(WORDS[a])+" is greater than "+WORDS[b]+". The taller tower reaches the treat!",ZN[a]+"比"+ZN[b]+"大，高的塔够到了好吃的！"]; },
+    // a (the left one) and b (the right one), read left to right as on the screen: g, a is the greater
+    bigA:function(g,a,b){ return [cap(WORDS[a])+(g?" is greater than ":" is less than ")+WORDS[b]+". The taller tower reaches the treat!",ZN[a]+"比"+ZN[b]+(g?"大":"小")+"，高的塔够到了好吃的！"]; },
     path:function(up){ return up?["Fix the path! Put the missing numbers on the stones.","把路修好！把缺的数放到石头上。"]:["Fix the path! These numbers count back.","把路修好！这些数是倒着数的。"]; },
     pathNo:function(){ return ["Splash! That number does not go there. Say the numbers out loud.","扑通！这个数不在这里。把数念出来试试。"]; },
     balloon:function(){ return ["Give each monster balloons. One balloon for each number on its sign!","给小怪兽系气球，牌子上是几就系几个！"]; },
-    balA:function(a,b){ return [cap(WORDS[a])+" is greater than "+WORDS[b]+". More balloons fly higher!",ZN[a]+"比"+ZN[b]+"大，气球多的飞得更高！"]; },
+    balA:function(a,b){ return [cap(WORDS[a])+(a>b?" is greater than ":" is less than ")+WORDS[b]+". More balloons fly higher!",ZN[a]+"比"+ZN[b]+(a>b?"大":"小")+"，气球多的飞得更高！"]; },
     cake:function(n){ return ["It's my birthday! I am "+WORDS[n]+". Please put "+WORDS[n]+" candles on my cake!","今天是我的生日！我"+ZN[n]+"岁了。请在蛋糕上插"+ZM[n]+"根蜡烛！"]; },
     old:function(n){ return ["I am "+WORDS[n]+" years old!","我"+ZN[n]+"岁！"]; },
     blow:function(){ return ["Now blow them out, one by one!","现在一根一根吹灭吧！"]; },
@@ -181,11 +182,11 @@
   K.phrases(function(){
     var o=[], n, a, b;
     ["hungry","fair","notSame","tower","pathNo","pathYes","rocketQ","rocketNo","blast","balloon","blow","cakeZero","nobody"].forEach(function(f){ o.push(P[f]()); });
-    for(n=3;n<=10;n++) o.push(P.cake(n),P.old(n)); for(n=1;n<=6;n++) o.push(P.hide(n),P.hideYes(n)); for(a=1;a<=10;a++) for(b=1;b<a;b++) o.push(P.balA(a,b));
+    for(n=3;n<=10;n++) o.push(P.cake(n),P.old(n)); for(n=1;n<=6;n++) o.push(P.hide(n),P.hideYes(n)); for(a=1;a<=10;a++) for(b=1;b<=10;b++) if(a!==b) o.push(P.balA(a,b));
     for(n=0;n<=10;n++){ o.push(P.tooMany(n),P.towerTop(n)); if(n>0) o.push(P.burp(n),P.tooFew(n),P.same(n)); }
     FOODS.forEach(function(f){ o.push(P.zeroYes(f)); for(n=0;n<=10;n++){ o.push(P.put(n,f)); if(n>0) o.push(P.feed(n,f),P.yum(n,f),P.wanted(n,f)); } });
     o.push(P.path(true),P.path(false));
-    for(a=0;a<=10;a++) for(b=0;b<a;b++) o.push(P.bigA(true,a,b));
+    for(a=0;a<=10;a++) for(b=0;b<=10;b++) if(a!==b) o.push(P.bigA(a>b,a,b));
     return o;
   });
   function say2(task,pr,bub){ K.task([task,pr[1]],pr[0],pr[1]); if(bub) K.say(bub); }
@@ -495,7 +496,9 @@
   function towersDone(){ if(Q.b[0]!==Q.v[0]||Q.b[1]!==Q.v[1]) return;
     // both towers are right: the monster on the taller one reaches up and gets the cookie
     K.busy=true; var w=Q.v[0]>Q.v[1]?0:1; K.later(function(){ Q.win=w; draw(); K.tone([523,659,784,1047],.09); K.busy=false;
-      good(Q.v[w]+" &gt; "+Q.v[1-w],P.bigA(true,Q.v[w],Q.v[1-w])); },500); }
+      good(cmp(),P.bigA(Q.v[0]>Q.v[1],Q.v[0],Q.v[1])); },500); }
+  // the two numbers as they stand on the screen, left then right
+  function cmp(){ return Q.v[0]+(Q.v[0]>Q.v[1]?" &gt; ":" &lt; ")+Q.v[1]; }
 
   // ---------- toss the food into the mouth: one tap throws it ----------
   function tossTap(el){ var i=+el.getAttribute("data-t"), it=Q.pile[i]; if(!it||it.fly||it.gone) return; var hd=$("hand"); if(hd) hd.remove(); lob(i,el,G.pile[i][0],G.pile[i][1],.6); }
@@ -532,7 +535,7 @@
   function balloonsDone(){ if(Q.b[0]!==Q.v[0]||Q.b[1]!==Q.v[1]) return; K.busy=true;
     // both are right: up they go, more balloons higher; the higher one reaches the star
     K.later(function(){ Q.fly=true; var w=Q.v[0]>Q.v[1]?0:1; Q.win=w; draw(); K.tone([523,659,784,1047],.09);
-      K.later(function(){ K.busy=false; good(Q.v[w]+" &gt; "+Q.v[1-w],P.balA(Q.v[w],Q.v[1-w])); },500); },400); }
+      K.later(function(){ K.busy=false; good(cmp(),P.balA(Q.v[0],Q.v[1])); },500); },400); }
 
   // ---------- the birthday cake ----------
   function addCandle(){ if(Q.lit||K.busy||Q.c>=11) return; Q.c++; K.tone([500+Q.c*30],.05); draw();
