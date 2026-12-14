@@ -8,7 +8,7 @@
 <style>
 /* the belt, the shapes, the picture to build, the food to share, the clock */
 .belt{position:absolute;left:0;right:0;z-index:1;background:repeating-linear-gradient(90deg,#5d6470 0 26px,#4b525d 26px 52px);border-top:6px solid #2f343b;border-bottom:6px solid #2f343b;animation:belt 1.2s linear infinite}@keyframes belt{to{background-position:-52px 0}}
-.shp{position:absolute;z-index:3;cursor:pointer;touch-action:manipulation}
+.shp{position:absolute;z-index:3;cursor:pointer;touch-action:manipulation}.shp::after{content:"";position:absolute;inset:-14px}
 .shp svg{width:100%;height:100%;overflow:visible;display:block;filter:drop-shadow(0 3px 0 rgba(0,0,0,.2))}
 .shp.no{animation:no .4s}@keyframes no{25%{transform:translateX(-8px) rotate(-6deg)}75%{transform:translateX(8px) rotate(6deg)}}
 .shp.got{transition:left .5s ease-in,top .5s ease-in,transform .5s;transform:scale(.4);pointer-events:none}
@@ -218,20 +218,23 @@
   }
   // ---------- sort: the belt ----------
   function startSort(easy){
+    // a shape is caught when the finger touches it (pointerdown), so it cannot slide away before the finger lifts
     var types=["triangle","square","rectangle","circle","hexagon"], t=types[rnd(easy?3:5)];
-    Q.t=t; Q.got=0; Q.miss=0; Q.wrong=0; Q.items=[]; Q.v=(easy?.13:.17)*(window.__beltSpeed||1);
+    Q.t=t; Q.got=0; Q.miss=0; Q.wrong=0; Q.items=[];
     var n=easy?7:9, want=easy?3:4, list=[], i;
     for(i=0;i<want;i++) list.push(t);
     var others=types.filter(function(x){ return x!==t&&!(t==="rectangle"&&x==="square"); });   // a square is a rectangle too: no squares when rectangles are wanted
     while(list.length<n) list.push(others[rnd(others.length)]);
     list=K.shuffle(list); if(list[0]===t){ var j=list.indexOf(list.filter(function(x){ return x!==t; })[0]); list[0]=list[j]; list[j]=t; }
     Q.need=want; draw();
+    // the belt's speed in pixels a second (W is known once drawn): slow enough for a small finger, the same on a wide screen as on a laptop
+    Q.v=Math.min(W*(easy?.1:.13),easy?110:140)*(window.__beltSpeed||1);
     list.forEach(function(ty,i){ var el=document.createElement("div"); el.className="shp"; var sc=.62+Math.random()*.38, sz=G.sz*sc; el.style.width=el.style.height=sz+"px";
-      el.innerHTML=shapeSvg(ty,COLS[rnd(COLS.length)],rnd(4)*25-30,rnd(5)); var it={t:ty,el:el,x:W+60+i*W*.28*Math.max(.8,1.4-W/1400),sz:sz,done:false}; el.onclick=function(){ tapShape(it); }; Q.items.push(it); $("scene").appendChild(el); });
+      el.innerHTML=shapeSvg(ty,COLS[rnd(COLS.length)],rnd(4)*25-30,rnd(5)); var it={t:ty,el:el,x:W+60+i*Math.min(W*.28*Math.max(.8,1.4-W/1400),300),sz:sz,done:false}; el.addEventListener("pointerdown",function(e){ e.preventDefault(); tapShape(it); }); Q.items.push(it); $("scene").appendChild(el); });
     place();
     K.task(['Tap every <b>'+NAME[t][0]+'</b>!','点所有的<b>'+NAME[t][1]+'</b>！'],'Tap every '+NAME[t][0]+'!','点所有的'+NAME[t][1]+'！'); K.say(["A "+NAME[t][0]+": "+NAME[t][2][0],NAME[t][1]+"："+NAME[t][2][1]]);
     var last=0; anim=requestAnimationFrame(function step(ts){ var dt=last?Math.min(.05,(ts-last)/1000):0; last=ts; if(!Q||Q.k!=="sort") return;
-      var left=0; Q.items.forEach(function(it){ if(it.done) return; it.x-=W*Q.v*dt; if(it.x<-it.sz){ it.done=true; it.el.remove(); if(it.t===Q.t){ Q.miss++; missFlash(); } } else left++; });
+      var left=0; Q.items.forEach(function(it){ if(it.done) return; it.x-=Q.v*dt; if(it.x<-it.sz){ it.done=true; it.el.remove(); if(it.t===Q.t){ Q.miss++; missFlash(); } } else left++; });
       place(); if(left) anim=requestAnimationFrame(step); else endSort(); });
   }
   function place(){ if(!Q||Q.k!=="sort") return; Q.items.forEach(function(it){ if(it.done) return; it.el.style.left=(it.x-it.sz/2)+"px"; it.el.style.top=(G.by-it.sz/2)+"px"; }); }
