@@ -123,9 +123,9 @@
     function vkey(lang, t) { t = String(t).replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim(); var h = 5381; for (var i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return lang + h.toString(36); }
     function pieces(t) { t = String(t).replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim(); var m = t.match(/[^.!?。！？]+[.!?。！？]+["”’]?\s*/g) || [], j = m.join(""), out = m.map(function (x) { return x.trim(); }); if (t.slice(j.length).trim()) out.push(t.slice(j.length).trim()); return out; }
     K.vkey = vkey; root.__vkey = vkey; root.__vpieces = pieces;
-    // a clip: {k, url} (a file, or the preview's data) or {k, off, len} (its bytes in voice/<game>.pack.mp3, fetched on their own)
+    // a clip: {k, url} (a file, or the preview's data) or {k, off, len, n} (its bytes in voice/<game>.pack<n>.mp3, fetched on their own)
     function clip(lang, t) { var V = root.GAME_VOICE; var k = vkey(lang, t); if (V && V.data && V.data[k]) return { k: k, url: V.data[k] }; var f = V && V.files && V.files[k]; if (!f) return null;
-      if (f.length === 2 && V.pack) return { k: k, off: f[0], len: f[1] }; return { k: k, url: "voice/" + V.dir + "/" + k + ".mp3" + (V.v ? "?v=" + V.v : "") }; }
+      if (f.length >= 2 && V.pack) return { k: k, off: f[0], len: f[1], n: f[2] || 0 }; return { k: k, url: "voice/" + V.dir + "/" + k + ".mp3" + (V.v ? "?v=" + V.v : "") }; }
     // the bytes of a packed clip, once: a list of callbacks while they come, then the address of the sound (null if they could not be fetched)
     var got = {};
     function load(c, cb) {
@@ -134,7 +134,7 @@
       g = got[c.k] = [cb]; var V = root.GAME_VOICE;
       var fin = function (u) { if (u) got[c.k] = u; else delete got[c.k]; g.forEach(function (f) { f(u); }); };
       try { var ac = root.AbortController ? new root.AbortController() : null;
-        root.fetch("voice/" + V.pack + "?v=" + V.v, { headers: { Range: "bytes=" + c.off + "-" + (c.off + c.len - 1) }, signal: ac ? ac.signal : undefined })
+        root.fetch("voice/" + V.pack + c.n + ".mp3?v=" + V.v, { headers: { Range: "bytes=" + c.off + "-" + (c.off + c.len - 1) }, signal: ac ? ac.signal : undefined })
           .then(function (r) { if (r.status !== 206) { if (ac) ac.abort(); throw new Error("no range"); } return r.arrayBuffer(); })
           .then(function (b) { if (b.byteLength !== c.len) throw new Error("short"); fin(root.URL.createObjectURL(new root.Blob([b], { type: "audio/mpeg" }))); })
           .catch(function () { fin(null); });

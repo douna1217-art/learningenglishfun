@@ -239,20 +239,28 @@ def manifest(vdir, game):
     files = sorted(os.path.basename(f)[:-4] for f in glob.glob(os.path.join(CLIPS, game, "*.mp3")))
     # v changes whenever any clip changes; the game adds it to the pack's address and to the list's own address, so
     # browsers (the site tells them to keep files for a year) fetch the new recordings instead of playing old ones
-    h = hashlib.md5(b"pack")   # the packed form: a new v from the old one-file-per-clip lists
-    pack, where = [], []
+    h = hashlib.md5(b"pack2")   # the packed form: a new v from the earlier lists
+    # pieces of at most 9 MB (hosts limit the size of one file): files[key] = [start, length, piece] in voice/<game>.pack<piece>.mp3
+    packs, cur, where = [], [], []
     off = 0
     for f in files:
         h.update(f.encode())
         with open(os.path.join(CLIPS, game, f + ".mp3"), "rb") as fh:
             b = fh.read()
         h.update(b)
-        pack.append(b)
-        where.append('"%s":[%d,%d]' % (f, off, len(b)))
+        if off and off + len(b) > 9 * 1024 * 1024:
+            packs.append(b"".join(cur)); cur, off = [], 0
+        cur.append(b)
+        where.append('"%s":[%d,%d,%d]' % (f, off, len(b), len(packs)))
         off += len(b)
+    if cur:
+        packs.append(b"".join(cur))
     v = h.hexdigest()[:8]
-    with open(os.path.join(vdir, game + ".pack.mp3"), "wb") as fh:
-        fh.write(b"".join(pack))
+    for f in glob.glob(os.path.join(vdir, game + ".pack*.mp3")):
+        os.remove(f)
+    for i, b in enumerate(packs):
+        with open(os.path.join(vdir, "%s.pack%d.mp3" % (game, i)), "wb") as fh:
+            fh.write(b)
     old = os.path.join(vdir, game)
     if os.path.isdir(old):
         for f in glob.glob(os.path.join(old, "*.mp3")):
@@ -261,8 +269,8 @@ def manifest(vdir, game):
             os.rmdir(old)
         except OSError:
             pass
-    body = ('/* Recorded voice clips of %s, written by voice_games.py (do not edit by hand): files[key] = [start, length] in voice/%s.pack.mp3 */\n'
-            'window.GAME_VOICE={dir:"%s",v:"%s",pack:"%s.pack.mp3",files:{%s}};\n') % (game, game, game, v, game, ",".join(where))
+    body = ('/* Recorded voice clips of %s, written by voice_games.py (do not edit by hand): files[key] = [start, length, n] in voice/%s.pack<n>.mp3 */\n'
+            'window.GAME_VOICE={dir:"%s",v:"%s",pack:"%s.pack",files:{%s}};\n') % (game, game, game, v, game, ",".join(where))
     with open(os.path.join(vdir, game + ".js"), "w", encoding="utf-8") as fh:
         fh.write(body)
     pat = re.compile(r'(voice/%s\.js)(\?v=[0-9A-Za-z]*)?"' % re.escape(game))
