@@ -10,7 +10,9 @@
 #  - checks the length of every clip against its text and records an odd one again
 #  - removes the clips of sentences a game no longer says
 #  - says each sentence in its mood: instructions friendly, right answers joyful, mistakes and hints gentle and encouraging
-#  - most games are voiced by OpenAI; the games in AZURE_GAMES by Microsoft Azure (asks for the Azure key and region)
+#  - most games are voiced by OpenAI; the games in AZURE_GAMES by Microsoft Azure (asks for the Azure key and region);
+#    the games in EDGE_GAMES by the free Edge voices (pip3 install edge-tts; no key)
+#  - only one game:  python3 voice_games.py site --only critter-catch
 #  Runs on your Mac. Your key stays on your computer.
 #
 #  TRY Azure's voices first (six sample clips into the folder azure_try next to the site folder):
@@ -24,10 +26,12 @@ import os, sys, json, glob, getpass, time, shutil, subprocess, tempfile, urllib.
 MODEL = "gpt-4o-mini-tts"
 VOICE = "nova"   # young, bright and lively
 # games that keep the clips they have (never recorded again); a sentence they add later is recorded in their own voice
-KEEP = {"critter-catch": "coral"}
+KEEP = {}
 # games voiced by Microsoft Azure instead of OpenAI (Azure's free tier: 500,000 characters a month)
 AZURE_GAMES = {"bunny-run", "number-arcade", "block-town", "toy-lab", "obstacle-course", "hungry-monsters", "shape-ninja"}
 AZURE_VOICE = {"en": "en-US-JennyNeural", "zh": "zh-CN-XiaoxiaoNeural"}
+# games voiced by the free Edge voices: the same Jenny and Xiaoxiao as Azure, 10% slower (Edge has no speaking styles)
+EDGE_GAMES = {"critter-catch"}
 # the speaking style for each mood (Azure ignores a style a voice does not have)
 # (chosen by listening to samples: English in Jenny's "hopeful" and Chinese in Xiaoxiao's "cheerful" sounded best, for every sentence)
 AZURE_STYLE = {("en", "say"): "hopeful", ("en", "happy"): "hopeful", ("en", "kind"): "hopeful",
@@ -35,7 +39,7 @@ AZURE_STYLE = {("en", "say"): "hopeful", ("en", "happy"): "hopeful", ("en", "kin
 
 
 def voice_of(game):
-    return "azure" if game in AZURE_GAMES else KEEP.get(game, VOICE)
+    return "edge" if game in EDGE_GAMES else "azure" if game in AZURE_GAMES else KEEP.get(game, VOICE)
 # how each sentence sounds: "say" (instructions), "happy" (the child got it right), "kind" (a mistake or a hint)
 INSTR = {
     ("en", "say"): ("You are a young, lively, warm kindergarten teacher with lots of energy talking to a five-year-old child who is playing a math game. "
@@ -106,6 +110,34 @@ def tts_azure(text, lang, az, mood="say"):
             if 400 <= e.code < 500 and e.code != 429:
                 sys.exit("Azure error " + str(e.code) + ": " + msg)
             last = "HTTP %d" % e.code
+        except Exception as e:
+            last = str(e)
+        print("      (retry %d/%d: %s)" % (attempt, RETRIES, last))
+        time.sleep(3 * attempt)
+    raise RuntimeError(str(last))
+
+
+def tts_edge(text, lang):
+    import asyncio
+    try:
+        import edge_tts
+    except ImportError:
+        sys.exit("The free Edge voices need edge-tts: run  pip3 install edge-tts  and try again.")
+    proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") or None
+
+    async def go():
+        out = b""
+        async for c in edge_tts.Communicate(text, AZURE_VOICE[lang], rate="-10%", proxy=proxy).stream():
+            if c["type"] == "audio":
+                out += c["data"]
+        return out
+    last = None
+    for attempt in range(1, RETRIES + 1):
+        try:
+            mp3 = asyncio.run(go())
+            if mp3:
+                return mp3
+            last = "empty clip"
         except Exception as e:
             last = str(e)
         print("      (retry %d/%d: %s)" % (attempt, RETRIES, last))
@@ -230,6 +262,9 @@ def main():
         return try_azure(site)
     vdir = os.path.join(site, "math-game", "voice")
     lists = sorted(glob.glob(os.path.join(vdir, "*.phrases.json")))
+    if "--only" in sys.argv:
+        only = sys.argv[sys.argv.index("--only") + 1]
+        lists = [f for f in lists if os.path.basename(f) == only + ".phrases.json"]
     if not lists:
         sys.exit("No sentence lists in " + vdir + " (is the path to the site folder right?)")
     todo = []
@@ -257,14 +292,15 @@ def main():
                     todo.append((game, lang, k, t, mood))
     print("%d game(s), %d clip(s) to record (new sentences, or a new way to say them).\n" % (len(lists), len(todo)))
     # a key for each service that has something to record
-    key = get_key() if any(voice_of(x[0]) != "azure" for x in todo) else None
+    key = get_key() if any(voice_of(x[0]) not in ("azure", "edge") for x in todo) else None
     az = get_azure() if any(voice_of(x[0]) == "azure" for x in todo) else None
     left_odd = []
     for i, (game, lang, k, t, mood) in enumerate(todo, 1):
         print("[%d/%d] %s %s (%s): %s" % (i, len(todo), game, lang, mood, t))
         mp3 = None
         for n in range(3):
-            mp3 = tts_azure(t, lang, az, mood) if voice_of(game) == "azure" else tts(t, lang, key, mood, KEEP.get(game, VOICE))
+            v = voice_of(game)
+            mp3 = tts_edge(t, lang) if v == "edge" else tts_azure(t, lang, az, mood) if v == "azure" else tts(t, lang, key, mood, KEEP.get(game, VOICE))
             if not odd(t, lang, mp3) and not silent(mp3):
                 break
             print("      (the clip is %.1f s for %d characters: recording it again)" % (seconds(mp3), len(t)))
