@@ -84,7 +84,7 @@
 .wrap .stage{height:max(380px,calc(100vh - 390px))}
 </style>
 </head><body>
-<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261224a"></script><script src="g1kit.js?v=20270115a"></script><script src="voice/rocket-base.js?v=0"></script>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261224a"></script><script src="g1kit.js?v=20270115a"></script>
 <script>
 (function(){
   "use strict";
@@ -145,9 +145,7 @@
     return [e,c];
   }
   // a sum or difference for level L
-  // the questions come from a fixed bank per level (K.bank), so every sentence can be recorded
-  function problem(L){ var l=Math.min(L,5); return K.bank("p"+l,24,function(){ return genProblem(l); }); }
-  function genProblem(L){
+  function problem(L){
     var r=Math.random(), a, b, op="+";
     if(L===1){
       if(r<.4){ a=rint(6,9); b=rint(11-a,9); }
@@ -164,13 +162,6 @@
     return {a:a,op:op,b:b,ans:op==="+"?a+b:a-b};
   }
   function ptxt(p){ return p.a+" "+p.op+" "+p.b; }
-  // what the speaker button says
-  function askSay(p){ return ["What is "+sp(ptxt(p),0)+"?",sp(ptxt(p),1)+" 等于几？"]; }
-  function eqSay(a,op,b,ans){ var t=a+" "+op+" "+b; return [sp(t,0)+" equals "+ans+".",sp(t,1)+" 等于 "+ans+"。"]; }
-  function frameSay(p){ return p.op==="+"?[sp(ptxt(p),0)+". Move the "+p.b+" onto the mat.",sp(ptxt(p),1)+"，把 "+p.b+" 放到左边。"]:[sp(ptxt(p),0)+". Take away "+p.b+".",sp(ptxt(p),1)+"，拿走 "+p.b+"。"]; }
-  function balSay(q){ return q.half?["Pop the balloon that is half of "+q.x+".","点中是 "+q.x+" 的一半的那个气球。"]:["Pop the balloon that is double "+q.x+".","点中是 "+q.x+" 的两倍的那个气球。"]; }
-  function balEq(q){ return q.half?["Half of "+q.x+" is "+q.ans+".",q.x+" 的一半是 "+q.ans+"。"]:["Double "+q.x+" is "+q.ans+".",q.x+" 的两倍是 "+q.ans+"。"]; }
-  function scaleSay(s){ return s.mode==="add"?[s.a+" plus what number equals "+s.c+"?",s.a+" 加几等于 "+s.c+"？"]:[s.a+" minus what number equals "+s.c+"?",s.a+" 减几等于 "+s.c+"？"]; }
 
   // ---------- a round ----------
   var KINDS={1:["rocket","balloon","frame"],2:["rocket","balloon","frame"]};
@@ -197,7 +188,7 @@
   }
   function meter(n,done,y){ var h='<div class="meter" style="left:'+(W/2)+'px;top:'+y+'px">'; for(var i=0;i<n;i++) h+='<i class="'+(i<done?"on":"")+'"></i>'; return h+'</div>'; }
   // lose the round after 3 wrong
-  function lost(pr,eq,say){ Q.over=true; cancelAnimationFrame(raf); K.hideAll(); tell(pr); task(['<span class="eqbig">'+eq+'</span>','<span class="eqbig">'+eq+'</span>'],say); K.done(false); }
+  function lost(pr,eq){ Q.over=true; cancelAnimationFrame(raf); K.hideAll(); tell(pr); task(['<span class="eqbig">'+eq+'</span>','<span class="eqbig">'+eq+'</span>']); K.done(false); }
 
   // ---------- the number pad (frame, scale stories) ----------
   function pad(){ var h=""; for(var d=1;d<=9;d++) h+='<button type="button" class="pd" data-d="'+d+'">'+d+'</button>'; h+='<button type="button" class="pd" data-d="0">0</button><button type="button" class="pd" data-d="x">⌫</button><button type="button" class="pd main" data-d="ok">✓</button>'; K.btns(h,6); Q.val=""; }
@@ -239,7 +230,7 @@
     pref.forEach(function(v){ if(list.length<3&&v>=0&&list.indexOf(v)<0) list.push(v); });
     p.opts=K.shuffle(list); Q.row=p; Q.y=0; Q.res=null;
     var tt=(Q.L>=3?11000:9500)*(Q.gold?.9:1); Q.speed=.78/tt;
-    task([ptxt(p)+' = ?',ptxt(p)+' = ?'],askSay(p));
+    task([ptxt(p)+' = ?',ptxt(p)+' = ?'],[sp(ptxt(p),0)+"?",sp(ptxt(p),1)+"？"]);
   }
   function laneX(l){ var sp2=Math.min(W*.3,190); return W/2+(l-1)*sp2; }
   function rockY(){ return G.top+20+(H-G.top-150)*(Q.y/.78); }
@@ -261,11 +252,11 @@
     var e=$("rk"+Q.lane), ge=$("rk"+p.opts.indexOf(p.ans)); if(ge) ge.classList.add("good"); if(e&&!ok) e.classList.add("bad");
     if(ok){ yay(); Q.got++; var m=document.querySelectorAll(".meter i"); if(m[Q.got-1]) m[Q.got-1].className="on";
       tell(pick([["Bullseye!","正中！"],["Right!","对啦！"],[ptxt(p)+" = "+p.ans+"!",ptxt(p)+" = "+p.ans+"！"]]));
-      if(Q.got>=Q.n){ Q.eq=ptxt(p)+" = "+p.ans; Q.eqs=eqSay(p.a,p.op,p.b,p.ans); cancelAnimationFrame(raf); return K.later(function(){ good(["Every rock hit!","每块陨石都撞对啦！"]); },500); }
+      if(Q.got>=Q.n){ Q.eq=ptxt(p)+" = "+p.ans; cancelAnimationFrame(raf); return K.later(function(){ good(["Every rock hit!","每块陨石都撞对啦！"]); },500); }
       return K.later(function(){ Q.pause=false; newRow(); draw(); },700); }
     miss(); bad(); var s=$("ship"); if(s){ s.classList.remove("hit"); void s.offsetWidth; s.classList.add("hit"); }
     var w=why(p.a,p.op,p.b); tell(w);
-    if(Q.wrong>=3) return lost(w,ptxt(p)+" = "+p.ans,eqSay(p.a,p.op,p.b,p.ans));
+    if(Q.wrong>=3) return lost(w,ptxt(p)+" = "+p.ans);
     K.later(function(){ if(Q.over) return; Q.pause=false; newRow(); draw(); },2600);
   }
 
@@ -287,7 +278,7 @@
     vals=[vals[0],vals[2],vals[3],vals[1],vals[4],vals[5]];
     Q.bq=q; geom(); Q.bal=vals.map(function(v,i){ return {v:v,c:BCOL[i],col:i,y:H*(.42+.58*[0,3,1,4,2,5][i]/6)+30,gone:false}; });
     var pr=q.half?['Pop the balloon: <b>half of '+q.x+'</b>','点中 <b>'+q.x+' 的一半</b> 的气球！']:['Pop the balloon: <b>double '+q.x+'</b>','点中 <b>'+q.x+' 的 2 倍</b> 的气球！'];
-    task(pr,balSay(q));
+    task(pr,q.half?["Pop the balloon that is half of "+q.x+".","点中 "+q.x+" 的一半的气球。"]:["Pop the balloon that is double "+q.x+".","点中 "+q.x+" 的 2 倍的气球。"]);
     tell(Q.got?["Next!","下一个！"]:["Pop it before it flies away!","在它飞走前点中它！"]);
   }
   function bsize(){ return Math.min(84,W/6.6,H/6); }
@@ -306,7 +297,7 @@
     if(busyQ()||Q.k!=="balloon") return; var b=Q.bal[i]; if(!b||b.gone) return; var e=$("bl"+i), q=Q.bq;
     if(b.v===q.ans){ b.gone=true; if(e) e.classList.add("pop"); yay(); Q.got++; var r=e?e.getBoundingClientRect():null; if(r) K.burst(r.left+r.width/2,r.top+r.height/2);
       tell(q.half?[q.x+" = "+q.ans+" + "+q.ans+". Half is "+q.ans+"!",q.x+" = "+q.ans+" + "+q.ans+"，一半是 "+q.ans+"！"]:[q.x+" + "+q.x+" = "+q.ans+"!",q.x+" + "+q.x+" = "+q.ans+"！"]);
-      Q.eq=q.half?T("half of "+q.x+" = "+q.ans,q.x+" 的一半 = "+q.ans):T("double "+q.x+" = "+q.ans,q.x+" 的 2 倍 = "+q.ans); Q.eqs=balEq(q); Q.show=null;
+      Q.eq=q.half?T("half of "+q.x+" = "+q.ans,q.x+" 的一半 = "+q.ans):T("double "+q.x+" = "+q.ans,q.x+" 的 2 倍 = "+q.ans); Q.show=null;
       if(Q.got>=Q.n){ Q.anim=true; return K.later(function(){ Q.anim=false; good(["Every balloon popped!","每个气球都点对啦！"]); },500); }
       Q.anim=true; return K.later(function(){ Q.anim=false; newBq(); draw(); },900); }
     miss(); bad(); if(e){ e.classList.remove("no"); void e.offsetWidth; e.classList.add("no"); }
@@ -316,15 +307,14 @@
     Q.show=sh; draw();
     var w=q.half?["Half means two equal parts: "+q.x+" = "+q.ans+" + "+q.ans+". You popped "+b.v+".","一半就是平分成一样多的两份："+q.x+" = "+q.ans+" + "+q.ans+"。你点的是 "+b.v+"。"]:["Double means two of the same: "+q.x+" + "+q.x+" = "+q.ans+". You popped "+b.v+".","2 倍就是两个一样多的相加："+q.x+" + "+q.x+" = "+q.ans+"。你点的是 "+b.v+"。"];
     tell(w);
-    if(Q.wrong>=3) return lost(w,Q.bq.half?T("half of "+q.x+" = "+q.ans,q.x+" 的一半 = "+q.ans):T("double "+q.x+" = "+q.ans,q.x+" 的 2 倍 = "+q.ans),balEq(q));
+    if(Q.wrong>=3) return lost(w,Q.bq.half?T("half of "+q.x+" = "+q.ans,q.x+" 的一半 = "+q.ans):T("double "+q.x+" = "+q.ans,q.x+" 的 2 倍 = "+q.ans));
     K.later(function(){ if(Q.over||Q.k!=="balloon") return; Q.show=null; draw(); },2600);
   }
 
   // ---------- frame: tens and a ten frame ----------
   function startFrame(){ Q.n=Q.gold?2:1; Q.done=0; Q.bg="transparent"; newFrame(); }
-  function fprob(L){ var l=Math.min(L,5); return K.bank("f"+l,12,function(){ return genFprob(l); }); }
-  function genFprob(L){
-    if(L===1){ var p=genProblem(1); if(p.op!=="+"||p.b%10===0||p.a%10+p.b<=10){ var a=Math.random()<.5?rint(6,9):rint(1,6)*10+rint(6,9); return {a:a,op:"+",b:rint(11-a%10,9)}; } return p; }
+  function fprob(L){
+    if(L===1){ var p=problem(1); if(p.op!=="+"||p.b%10===0||p.a%10+p.b<=10){ var a=Math.random()<.5?rint(6,9):rint(1,6)*10+rint(6,9); return {a:a,op:"+",b:rint(11-a%10,9)}; } return p; }
     if(L===2){ var a2, b2; if(Math.random()<.5){ a2=rint(1,7)*10+rint(5,9); b2=rint(11-a2%10,9); return {a:a2,op:"+",b:b2}; } a2=rint(2,8)*10+rint(1,5); b2=rint(a2%10+1,9); return {a:a2,op:"−",b:b2}; }
     var sub=L>=4&&Math.random()<.5, a3, b3;
     if(!sub){ do{ a3=rint(13,68); b3=rint(12,89-a3); }while(a3%10+b3%10<=10||b3%10===0); return {a:a3,op:"+",b:b3}; }
@@ -337,7 +327,7 @@
     Q.typing=null; Q.anim=false; K.hideAll(); draw();
     task(p.op==="+"?['<b>'+ptxt(p)+'</b>: move the '+p.b+' onto the mat! 10 ones make a ten.','<b>'+ptxt(p)+'</b>：把 '+p.b+' 放到左边！10 个一合成一个十。']:
       ['<b>'+ptxt(p)+'</b>: tap to take away '+p.b+'. No ones left? Tap a ten to open it.','<b>'+ptxt(p)+'</b>：点一点拿走 '+p.b+'。一不够了？点一个十把它拆开。'],
-      frameSay(p));
+      p.op==="+"?[sp(ptxt(p),0)+". Move the "+p.b+" onto the mat.",sp(ptxt(p),1)+"。把 "+p.b+" 放到左边。"]:[sp(ptxt(p),0)+". Take away "+p.b+".",sp(ptxt(p),1)+"。拿走 "+p.b+"。"]);
     if(Q.tut){ tell(["Tap the green dots!","点绿色的圆点！"]); K.later(tutHand,700); }
   }
   function tutHand(){ var t=document.querySelector("[data-tc]"); if(!t||Q.over) return; var st=$("stage").getBoundingClientRect(), r=t.getBoundingClientRect(), z=W/st.width;
@@ -397,37 +387,31 @@
   }
   function checkFrame(){
     var p=Q.p, fin=p.op==="+"?Q.tR===0&&Q.tO===0&&Q.ones<10:Q.kR===0&&Q.kO===0; if(!fin) return;
-    Q.typing=frameAns; pad(); task([ptxt(p)+' = <span class="av" id="av"></span>',ptxt(p)+' = <span class="av" id="av"></span>'],askSay(p));
+    Q.typing=frameAns; pad(); task([ptxt(p)+' = <span class="av" id="av"></span>',ptxt(p)+' = <span class="av" id="av"></span>'],[sp(ptxt(p),0)+"?",sp(ptxt(p),1)+"？"]);
     tell(["How many now?","现在一共是几？"]);
   }
   function frameAns(v){
-    var p=Q.p; if(v===p.ans){ padOk(v); yay(); Q.typing=null; Q.done++; Q.eq=ptxt(p)+" = "+p.ans; Q.eqs=eqSay(p.a,p.op,p.b,p.ans);
+    var p=Q.p; if(v===p.ans){ padOk(v); yay(); Q.typing=null; Q.done++; Q.eq=ptxt(p)+" = "+p.ans;
       if(Q.done>=Q.n){ Q.anim=true; return K.later(function(){ Q.anim=false; good(["Great adding and taking away!","加减法真棒！"]); },500); }
       Q.anim=true; tell(["Right! One more.","对啦！再来一题。"]); return K.later(function(){ Q.anim=false; newFrame(); },1300); }
     miss(); bad(); padBad(); var w=why(p.a,p.op,p.b); w=["Count the tens, then the ones. "+w[0],"先数十，再数一。"+w[1]];
-    tell(w); if(Q.wrong>=3) return lost(w,ptxt(p)+" = "+p.ans,eqSay(p.a,p.op,p.b,p.ans));
+    tell(w); if(Q.wrong>=3) return lost(w,ptxt(p)+" = "+p.ans);
   }
 
   // ---------- scale: find the missing number; stories ----------
   function startScale(){ Q.n=Q.gold?2:1; Q.done=0; Q.bg="transparent"; newScale(); }
-  function genScale(L){
-    var r=Math.random(), s;
-    if(L>=4&&r<.33) return genStory();
+  function newScale(){
+    var L=Q.L, r=Math.random(), s;
+    if(L>=4&&r<.33) return newStory();
     if(L>=4&&r<.66){ var a=rint(35,95), q=rint(L>=5?12:6,Math.min(48,a-10)); s={mode:"sub",a:a,ans:q,c:a-q}; }
     else { var a2=rint(12,70), q2=Math.random()<.5?tens(a2+rint(10,25))+10-a2:rint(6,L>=5?55:35); if(a2+q2>99) q2=99-a2; s={mode:"add",a:a2,ans:q2,c:a2+q2}; }
-    return s;
-  }
-  function scaleBank(L){ var l=Math.max(3,Math.min(L,5)); return ["s"+l,l>=4?18:12,function(){ return genScale(l); }]; }
-  function newScale(){
-    var b=scaleBank(Q.L), s=K.bank(b[0],b[1],b[2]);
-    if(s.story) return newStory(s);
     s.built=0; s.tilt=null; Q.s=s; Q.story=null; Q.typing=null; Q.anim=false;
     K.btns(s.mode==="add"?'<button type="button" class="mv" data-w="+10">+10</button><button type="button" class="mv" data-w="+1">+1</button><button type="button" class="mv" data-w="-10">−10</button><button type="button" class="mv" data-w="-1">−1</button><button type="button" class="main" data-w="w">⚖️</button>':
       '<button type="button" class="mv" data-w="+10">−10</button><button type="button" class="mv" data-w="+1">−1</button><button type="button" class="mv" data-w="-10">+10</button><button type="button" class="mv" data-w="-1">+1</button><button type="button" class="main" data-w="w">⚖️</button>',5);
     draw();
     var eq=s.mode==="add"?s.a+" + ? = "+s.c:s.a+" − ? = "+s.c;
     task(s.mode==="add"?['<b>'+eq+'</b>: put tens and ones on the pan, then weigh ⚖️','<b>'+eq+'</b>：往秤盘上放十和一，再称一称 ⚖️']:['<b>'+eq+'</b>: take tens and ones off the pan, then weigh ⚖️','<b>'+eq+'</b>：从秤盘上拿走十和一，再称一称 ⚖️'],
-      scaleSay(s));
+      [sp(eq,0)+".",sp(eq,1)+"。"]);
     tell(["Make the two sides the same.","让两边一样重。"]);
   }
   function blocks(n,cls){ var t=Math.floor(n/10), o=n%10, h=''; for(var i=0;i<t;i++) h+='<i class="r'+(cls?" "+cls:"")+'" style="height:'+G.u*10+'px;width:'+Math.max(8,G.u)+'px"></i>'; if(o){ var cu=Math.max(7,G.u*.9); h+='<span class="cs" style="width:'+(3*(cu+2))+'px">'; for(var j=0;j<o;j++) h+='<i class="c'+(cls?" "+cls:"")+'" style="width:'+cu+'px;height:'+cu+'px"></i>'; h+='</span>'; } return h; }
@@ -469,40 +453,29 @@
   }
   function weigh(){
     var s=Q.s, right=s.mode==="add"?s.a+s.built:s.a-s.built; s.tilt=right-s.c; draw();
-    if(right===s.c){ yay(); Q.done++; Q.eq=(s.mode==="add"?s.a+" + "+s.ans:s.a+" − "+s.ans)+" = "+s.c; Q.eqs=eqSay(s.a,s.mode==="add"?"+":"−",s.ans,s.c); tell(["It balances! ? = "+s.ans,"平衡了！? = "+s.ans]);
+    if(right===s.c){ yay(); Q.done++; Q.eq=(s.mode==="add"?s.a+" + "+s.ans:s.a+" − "+s.ans)+" = "+s.c; tell(["It balances! ? = "+s.ans,"平衡了！? = "+s.ans]);
       Q.anim=true; return K.later(function(){ Q.anim=false; if(Q.done>=Q.n) return good(["The scale balances!","天平平衡啦！"]); newScale(); },1300); }
     miss(); bad();
     var heavy=right>s.c, ex=s.mode==="add"?s.a+" + "+s.built+" = "+right:s.a+" − "+s.built+" = "+right;
     var w=heavy?[ex+". That is more than "+s.c+", so this side is too heavy.",ex+"，比 "+s.c+" 多，这边太重了。"]:[ex+". That is less than "+s.c+", so this side is too light.",ex+"，比 "+s.c+" 少，这边太轻了。"];
-    tell(w); if(Q.wrong>=3) return lost(w,(s.mode==="add"?s.a+" + "+s.ans:s.a+" − "+s.ans)+" = "+s.c,eqSay(s.a,s.mode==="add"?"+":"−",s.ans,s.c));
+    tell(w); if(Q.wrong>=3) return lost(w,(s.mode==="add"?s.a+" + "+s.ans:s.a+" − "+s.ans)+" = "+s.c);
   }
   // two-step stories
-  function genStory(){
-    var f=K.rnd(3), a, b, c;
-    if(f===0){ a=rint(20,60); b=rint(5,15); c=rint(6,25); }
-    else if(f===1){ a=rint(15,45); b=rint(10,30); c=rint(5,20); }
-    else { a=rint(12,35); b=rint(10,30); c=rint(5,25); }
-    return {story:true,f:f,a:a,b:b,c:c};
-  }
-  function storyOf(o){
-    var f=o.f, a=o.a, b=o.b, c=o.c, s1, s2, st;
-    if(f===0){ s1=a-b; s2=s1+c;
+  function newStory(){
+    var f=K.rnd(3), a, b, c, s1, s2, st;
+    if(f===0){ a=rint(20,60); b=rint(5,15); c=rint(6,25); s1=a-b; s2=s1+c;
       st=['There are <b>'+a+'</b> astronauts on the ship. <b>'+b+'</b> get off. Then <b>'+c+'</b> get on.','飞船上有 <b>'+a+'</b> 个宇航员。下去了 <b>'+b+'</b> 个，又上来 <b>'+c+'</b> 个。'];
-      return {pic:"👩‍🚀",st:st,steps:[{q:["How many after "+b+" get off?","下去 "+b+" 个后还有几个？"],a:a,op:"−",b:b,ans:s1},{q:["How many are on the ship now?","现在飞船上有几个？"],a:s1,op:"+",b:c,ans:s2}]}; }
-    if(f===1){ s1=a+b; s2=s1-c;
+      Q.story={pic:"👩‍🚀",st:st,steps:[{q:["How many after "+b+" get off?","下去 "+b+" 个后还有几个？"],a:a,op:"−",b:b,ans:s1},{q:["How many are on the ship now?","现在飞船上有几个？"],a:s1,op:"+",b:c,ans:s2}]}; }
+    else if(f===1){ a=rint(15,45); b=rint(10,30); c=rint(5,20); s1=a+b; s2=s1-c;
       st=['The rocket has <b>'+a+'</b> boxes. <b>'+b+'</b> more are loaded. Then <b>'+c+'</b> boxes are taken off.','火箭上有 <b>'+a+'</b> 个箱子，又装上 <b>'+b+'</b> 个，然后卸下 <b>'+c+'</b> 个。'];
-      return {pic:"📦",st:st,steps:[{q:["How many after "+b+" are loaded?","装上 "+b+" 个后有几个？"],a:a,op:"+",b:b,ans:s1},{q:["How many boxes are on the rocket now?","现在火箭上有几个箱子？"],a:s1,op:"−",b:c,ans:s2}]}; }
-    s1=a+b; s2=s1+c;
-    st=['Mia saw <b>'+a+'</b> stars on Monday and <b>'+b+'</b> on Tuesday. On Wednesday she saw <b>'+c+'</b>.','米娅星期一看到 <b>'+a+'</b> 颗星星，星期二看到 <b>'+b+'</b> 颗，星期三看到 <b>'+c+'</b> 颗。'];
-    return {pic:"⭐",st:st,steps:[{q:["How many on Monday and Tuesday?","星期一和星期二一共看到几颗？"],a:a,op:"+",b:b,ans:s1},{q:["How many stars in all?","三天一共看到几颗？"],a:s1,op:"+",b:c,ans:s2}]};
-  }
-  function stepSay(s,q){ return [clean2(s.st[0])+" "+q.q[0],clean2(s.st[1])+q.q[1]]; }
-  function newStory(o){
-    Q.story=storyOf(o);
+      Q.story={pic:"📦",st:st,steps:[{q:["How many after "+b+" are loaded?","装上 "+b+" 个后有几个？"],a:a,op:"+",b:b,ans:s1},{q:["How many boxes are on the rocket now?","现在火箭上有几个箱子？"],a:s1,op:"−",b:c,ans:s2}]}; }
+    else { a=rint(12,35); b=rint(10,30); c=rint(5,25); s1=a+b; s2=s1+c;
+      st=['Mia saw <b>'+a+'</b> stars on Monday and <b>'+b+'</b> on Tuesday. On Wednesday she saw <b>'+c+'</b>.','米娅星期一看到 <b>'+a+'</b> 颗星星，星期二看到 <b>'+b+'</b> 颗，星期三看到 <b>'+c+'</b> 颗。'];
+      Q.story={pic:"⭐",st:st,steps:[{q:["How many on Monday and Tuesday?","星期一和星期二一共看到几颗？"],a:a,op:"+",b:b,ans:s1},{q:["How many stars in all?","三天一共看到几颗？"],a:s1,op:"+",b:c,ans:s2}]}; }
     Q.story.i=0; Q.s=null; Q.anim=false; pad(); draw(); askStep(); tell(["Read the story, one step at a time.","读一读故事，一步一步算。"]);
   }
   function askStep(){ var s=Q.story, q=s.steps[s.i]; Q.typing=storyAns; setVal("");
-    task([q.q[0]+' <span class="av" id="av"></span>',q.q[1]+' <span class="av" id="av"></span>'],stepSay(s,q)); }
+    task([q.q[0]+' <span class="av" id="av"></span>',q.q[1]+' <span class="av" id="av"></span>'],[clean2(s.st[0])+" "+q.q[0],clean2(s.st[1])+q.q[1]]); }
   function clean2(t){ return String(t).replace(/<[^>]*>/g,""); }
   function drawStory(){ var s=Q.story, h='<div class="story" style="left:'+(W/2)+'px;top:'+(G.top+(H-G.top)*.42)+'px"><div class="pic">'+s.pic+s.pic+s.pic+'</div>'+T(s.st[0],s.st[1]);
     s.steps.forEach(function(q,i){ if(i<s.i) h+='<span class="st done">'+T(q.q[0],q.q[1])+' '+q.a+' '+q.op+' '+q.b+' = '+q.ans+' ✓</span>'; else if(i===s.i) h+='<span class="st">'+T(q.q[0],q.q[1])+'</span>'; });
@@ -510,10 +483,10 @@
   function storyAns(v){
     var s=Q.story, q=s.steps[s.i];
     if(v===q.ans){ padOk(v); yay(); s.i++; Q.typing=null;
-      if(s.i>=s.steps.length){ Q.done++; Q.eq=q.a+" "+q.op+" "+q.b+" = "+q.ans; Q.eqs=eqSay(q.a,q.op,q.b,q.ans); Q.anim=true; return K.later(function(){ Q.anim=false; draw(); if(Q.done>=Q.n) return good(["Two steps, solved!","两步都算对啦！"]); newScale(); },1000); }
+      if(s.i>=s.steps.length){ Q.done++; Q.eq=q.a+" "+q.op+" "+q.b+" = "+q.ans; Q.anim=true; return K.later(function(){ Q.anim=false; draw(); if(Q.done>=Q.n) return good(["Two steps, solved!","两步都算对啦！"]); newScale(); },1000); }
       Q.anim=true; tell(["Step 1 done! Now step 2.","第一步对啦！再算第二步。"]); return K.later(function(){ Q.anim=false; draw(); askStep(); },1000); }
     miss(); bad(); padBad(); var w=why(q.a,q.op,q.b); w=[(q.op==="+"?"Put together: ":"Take away: ")+w[0],(q.op==="+"?"合起来：":"去掉：")+w[1]];
-    tell(w); if(Q.wrong>=3) return lost(w,q.a+" "+q.op+" "+q.b+" = "+q.ans,eqSay(q.a,q.op,q.b,q.ans));
+    tell(w); if(Q.wrong>=3) return lost(w,q.a+" "+q.op+" "+q.b+" = "+q.ans);
   }
 
   // ---------- touch and keys ----------
@@ -534,8 +507,7 @@
   // ---------- the round is won ----------
   function good(pr){
     Q.over=true; cancelAnimationFrame(raf); K.hideAll(); var eq=Q.eq||"✓";
-    var es=Q.eqs||["",""];
-    task(['<span class="eqbig">'+eq+'</span><span class="cn">'+pr[0]+'</span>','<span class="eqbig">'+eq+'</span><span class="cn">'+pr[1]+'</span>'],[(es[0]?es[0]+" ":"")+pr[0],es[1]+pr[1]]);
+    task(['<span class="eqbig">'+eq+'</span><span class="cn">'+pr[0]+'</span>','<span class="eqbig">'+eq+'</span><span class="cn">'+pr[1]+'</span>']);
     if(!Q.tries&&S.weak[Q.k]) S.weak[Q.k]--;
     var extra=Q.gold?(Q.tries?1:3):0;
     K.done(true,Q.tries);
@@ -546,22 +518,6 @@
     h2.insertAdjacentHTML("afterend",'<div class="endbadge" style="background:#1b1f4a;border-radius:18px;padding:6px">'+baseSvg(progress())+'</div>'); });
   mo.observe($("wrap"),{childList:true});
   window.__base={q:function(){ return Q; },K:K,g:function(){ return G; },problem:problem,fprob:fprob,bq:bq,why:why};
-  // every sentence the speaker button can say (voice_games.py records them)
-  K.phrases(function(){
-    var out=[], add=function(p){ out.push(p); }, l, i;
-    for(l=1;l<=5;l++){
-      K.bankList("p"+l,24,function(){ return genProblem(l); }).forEach(function(p){ add(askSay(p)); add(eqSay(p.a,p.op,p.b,p.ans)); });
-      K.bankList("f"+l,12,function(){ return genFprob(l); }).forEach(function(p){ p.ans=p.op==="+"?p.a+p.b:p.a-p.b; add(frameSay(p)); add(askSay(p)); add(eqSay(p.a,p.op,p.b,p.ans)); });
-    }
-    var BQ=[[1,10,2,10],[4,15,6,15]], ls=[[[10,15,20,25,30,35,40,45,50,12,14,16],[10,15,20,25,30,35,40,45,50,13,14,16]],[[15,25,35,45,20,30,40,13,16,18,24],[15,25,35,45,24,32,18,17,40,50]]];
-    BQ.forEach(function(r){ for(i=r[0];i<=r[1];i++){ add(balSay({half:true,x:2*i})); add(balEq({half:true,x:2*i,ans:i})); } for(i=r[2];i<=r[3];i++){ add(balSay({half:false,x:i})); add(balEq({half:false,x:i,ans:2*i})); } });
-    ls.forEach(function(r){ r[0].forEach(function(v){ add(balSay({half:true,x:2*v})); add(balEq({half:true,x:2*v,ans:v})); }); r[1].forEach(function(v){ add(balSay({half:false,x:v})); add(balEq({half:false,x:v,ans:2*v})); }); });
-    for(l=3;l<=5;l++){ var b=scaleBank(l); K.bankList(b[0],b[1],b[2]).forEach(function(s){
-      if(!s.story){ add(scaleSay(s)); add(eqSay(s.a,s.mode==="add"?"+":"−",s.ans,s.c)); return; }
-      var st=storyOf(s); st.steps.forEach(function(q){ add(stepSay(st,q)); }); var q=st.steps[1]; add(eqSay(q.a,q.op,q.b,q.ans)); }); }
-    [["Every rock hit!","每块陨石都撞对啦！"],["Every balloon popped!","每个气球都点对啦！"],["Great adding and taking away!","加减法真棒！"],["The scale balances!","天平平衡啦！"],["Two steps, solved!","两步都算对啦！"]].forEach(add);
-    return out;
-  });
   K.start(); drawBadge(false);
 })();
 </script>
