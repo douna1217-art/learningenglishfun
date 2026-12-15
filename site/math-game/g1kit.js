@@ -96,6 +96,21 @@
     K.stop = function () { timers.forEach(clearTimeout); timers = []; };
     function rnd(n) { return Math.floor(Math.random() * n); }
     K.rnd = rnd;
+    // a fixed bank of questions, so that every sentence a game says can be recorded (Grade 2: numbers up to 100 and more).
+    // gen() makes one question; it is run with a seeded random (always the same questions) until there are n different ones.
+    // K.bank(name, n, gen) gives the next question of the bank (a copy; the bank is shuffled and gone through before any comes back);
+    // K.bankList(name, n, gen) gives them all (for K.phrases).
+    var banks = {};
+    function bankOf(name, n, gen) {
+      var b = banks[name]; if (b) return b;
+      var seed = 7, str = cfg.id + ":" + name, mr = Math.random, items = [], seen = {}, tries = 0;
+      for (var i = 0; i < str.length; i++) seed = (Math.imul(seed, 31) + str.charCodeAt(i)) >>> 0;
+      Math.random = function () { seed = (seed + 0x6D2B79F5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      try { while (items.length < n && tries < n * 30) { tries++; var it = gen(), k = JSON.stringify(it); if (!seen[k]) { seen[k] = 1; items.push(it); } } } finally { Math.random = mr; }
+      return (banks[name] = { items: items, deck: [] });
+    }
+    K.bank = function (name, n, gen) { var b = bankOf(name, n, gen); if (!b.deck.length) b.deck = K.shuffle(b.items.slice()); return JSON.parse(JSON.stringify(b.deck.pop())); };
+    K.bankList = function (name, n, gen) { return JSON.parse(JSON.stringify(bankOf(name, n, gen).items)); };
     K.lang = function () { return LANG; };
     K.LT = LT;
     // switching the language starts the page again in the other language (the level already opened stays open)
