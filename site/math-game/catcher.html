@@ -75,7 +75,7 @@
 .wcr.glow .bob{filter:drop-shadow(0 0 7px #ffd84a) drop-shadow(0 0 4px #ffd84a)}
 </style>
 </head><body>
-<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261220a"></script><script src="g1kit.js?v=20270105a"></script><script src="critters.js?v=20261130a"></script><script src="voice/critter-catch.js?v=d00bfa50"></script>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261220a"></script><script src="g1kit.js?v=20270105a"></script><script src="critters.js?v=20261130a"></script><script src="voice/critter-catch.js?v=c01eaf05"></script>
 <script>
 (function(){
   "use strict";
@@ -134,7 +134,7 @@
     yesHome:function(m){ return m?["Yes! That home has more.","对！这个家里的多。"]:["Yes! That home has fewer.","对！这个家里的少。"]; },
     thisHome:function(m){ return m?["This home has more.","这个家里的多。"]:["This home has fewer.","这个家里的少。"]; },
     compare:function(){ return ["Count each home. Then compare.","数一数每个家，再比一比。"]; },
-    give:function(k){ var f=FOODN[k]; return ["Give each "+Critters.name(k)+" one "+f[0]+". Tap a "+f[0]+".","每只"+Critters.cn(k)+"分一个"+f[2]+"，点一个"+f[2]+"。"]; },
+    give:function(k){ var f=FOODN[k]; return ["Give each "+Critters.name(k)+" one "+f[0]+". Tap "+(/^[aeiou]/.test(f[0])?"an ":"a ")+f[0]+".","每只"+Critters.cn(k)+"分一个"+f[2]+"，点一个"+f[2]+"。"]; },
     moreQ:function(k){ var f=FOODN[k]; return ["Are there more "+PL[k]+", more "+f[1]+", or the same?",Critters.cn(k)+"多，"+f[2]+"多，还是一样多？"]; },
     same:function(){ return ["The same! Everyone got one.","一样多！每只都分到一个。"]; },
     // d: how many animals got no treat, or how many treats are left over

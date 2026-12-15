@@ -47,7 +47,7 @@
 .hand{position:absolute;font-size:2.1rem;z-index:9;pointer-events:none;animation:tap 1s ease-in-out infinite}@keyframes tap{50%{transform:translateY(10px)}}
 </style>
 </head><body>
-<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261221a"></script><script src="g1kit.js?v=20270105a"></script><script src="voice/ten-frame.js?v=6b9a0064"></script>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261221a"></script><script src="g1kit.js?v=20270105a"></script><script src="voice/ten-frame.js?v=0b5a54fe"></script>
 <script>
 (function(){
   "use strict";
@@ -192,7 +192,7 @@
   var SP={
     add:function(a,b){ return [a+" are on the train. "+b+" more get on! Tap them.","车上有"+zn(a)+"个，又上来"+zn(b)+"个！点站台上的乘客。"]; },
     sub:function(a,b){ return [a+" are on the train. "+b+" get off! Tap them.","车上有"+zn(a)+"个，下车"+zn(b)+"个！点乘客让他们下车。"]; },
-    dbl:function(n,near){ return [(near?"Near doubles! ":"Doubles! ")+n+" friends board: each car gets its turn.",(near?"接近双数！":"双数！")+zn(n)+"个朋友上车，两节车厢轮流坐。"]; },
+    dbl:function(n,near){ return [(near?"Near doubles! ":"Doubles! ")+n+" friends board: each car gets its turn.",(near?"差不多一样的两个数相加！":"两个一样的数相加！")+zn(n)+"个朋友上车，两节车厢轮流坐。"]; },
     three:function(g){ return ["Three groups get on: "+g.join(" plus ")+". Tap a group. Can you make a ten first?","三组乘客上车："+g.join("加")+"。点一组让它上车。能先凑成十吗？"]; },
     miss:function(a,c){ return [a+" are on the train. We need "+c+"! Board more, then tap Done.","车上有"+zn(a)+"个，要"+zn(c)+"个！再上几个，然后点好了。"]; },
     swap:function(a,b){ return [a+" in the red car, "+b+" in the blue car.","红车厢"+zn(a)+"个，蓝车厢"+zn(b)+"个。"]; },
@@ -226,7 +226,7 @@
       task(['<b>'+Q.a+'</b> are on the train. <b>'+Q.b+'</b> get off! Tap them.','车上有 <b>'+Q.a+'</b> 个，下车 <b>'+Q.b+'</b> 个！点乘客让他们下车。'],SP.sub(Q.a,Q.b));
       say(["Tip: the blue car first, then the red one!","小窍门：先下蓝色车厢的！"]); }
     else if(Q.t==="double"){ for(i=0;i<Q.a+Q.b;i++) addPerson("plat",i,Q.a+Q.b);
-      task([(Q.near?'Near doubles! ':'Doubles! ')+'<b>'+(Q.a+Q.b)+'</b> friends board: each car gets its turn.',(Q.near?"接近双数！":"双数！")+'<b>'+(Q.a+Q.b)+'</b> 个朋友上车，两节车厢轮流坐。'],SP.dbl(Q.a+Q.b,Q.near));
+      task([(Q.near?'Near doubles! ':'Doubles! ')+'<b>'+(Q.a+Q.b)+'</b> friends board: each car gets its turn.',(Q.near?"差不多一样的两个数相加！":"两个一样的数相加！")+'<b>'+(Q.a+Q.b)+'</b> 个朋友上车，两节车厢轮流坐。'],SP.dbl(Q.a+Q.b,Q.near));
       say(["Two cars, the same number!","两节车厢，一样多！"]); }
     else if(Q.t==="three"){ var fs=K.shuffle(FACES.slice()); Q.g.forEach(function(n,g){ for(var j=0;j<n;j++){ var p=addPerson("plat",j,n,fs[g]); p.grp3=g; standAt(p,j,n); p.tx=p.el.style.left; p.el.style.left=(G.w+50)+"px"; } });
       task(['Three groups get on: <b>'+Q.g.join(" + ")+'</b>. Tap a group. Can you make a ten first?','三组乘客上车：<b>'+Q.g.join(" + ")+'</b>。点一组让它上车。能先凑成 10 吗？'],SP.three(Q.g));
@@ -258,7 +258,7 @@
     Q.tries++; Q.aTries++; K.bad(btn); K.tone([200,150],.12,"sawtooth");
     // two wrong numbers (a wrong Done before does not count here): the passengers are counted out and the answer shown
     if(Q.aTries>=2){ K.busy=true; countOut(); K.later(function(){ say(["It's "+Q.ans+"!","答案是 "+Q.ans+"！"]); K.later(lose,1400); },onBoard().length*300+200); return; }
-    say(Q.t==="double"?["Double "+Q.a+(Q.near?", plus one":"")+"!","双数 "+Q.a+(Q.near?"，再加 1":"")+"！"]:["The red car has 10. Count on from 10!","红车厢是 10，从 10 往后数！"]);
+    say(Q.t==="double"?["Double "+Q.a+(Q.near?", plus one":"")+"!","两个 "+Q.a+(Q.near?"，再加 1":"")+"！"]:["The red car has 10. Count on from 10!","红车厢是 10，从 10 往后数！"]);
   }
   function countOut(){ var list=Q.t==="missing"?onBoard().filter(function(p){ return p.seat>=Q.a; }):onBoard(); list.sort(function(a,b){ return a.seat-b.seat; });
     list.forEach(function(p,i){ K.later(function(){ var n=document.createElement("span"); n.className="n"; n.textContent=i+1; p.el.appendChild(n); K.tone([500+i*30],.05); },i*300); }); }

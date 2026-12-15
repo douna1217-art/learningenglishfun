@@ -286,8 +286,8 @@
       K.later(function(){ K.busy=false; K.task(['What does each friend get?','每个朋友得到多少？'],'What does each friend get?','每个朋友得到多少？');
         var bt=K.btns('<button type="button" class="big" data-v="half">'+K.LT(["a half","一半"])+'</button><button type="button" class="big" data-v="fourth">'+K.LT(["a fourth","四分之一"])+'</button><button type="button" class="big" data-v="whole">'+K.LT(["the whole","整个"])+'</button>',3);
         [].forEach.call(bt.querySelectorAll("button"),function(x){ x.onclick=function(){ if(K.busy) return; var v=x.getAttribute("data-v"), want=Q.n===2?"half":"fourth";
-          if(v===want) return good(Q.n===2?["2 halves: each gets a half","分成 2 份：每人一半"]:["4 fourths: each gets a fourth","分成 4 份：每人四分之一"]);
-          Q.tries++; K.bad(x); K.tone([200,150],.12,"sawtooth"); K.say(Q.n===2?["2 equal parts are called halves.","分成 2 份，每份是一半。"]:["4 equal parts are called fourths (quarters).","分成 4 份，每份是四分之一。"]); }; }); },900); },600);
+          if(v===want) return good(Q.n===2?["2 halves: each gets a half","平均分成 2 份：每人一半"]:["4 fourths: each gets a fourth","平均分成 4 份：每人四分之一"]);
+          Q.tries++; K.bad(x); K.tone([200,150],.12,"sawtooth"); K.say(Q.n===2?["2 equal parts are called halves.","平均分成 2 份，每份是一半。"]:["4 equal parts are called fourths (quarters).","平均分成 4 份，每份是四分之一。"]); }; }); },900); },600);
   }
   // ---------- clock ----------
   function askRead(){

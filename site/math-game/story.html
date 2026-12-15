@@ -43,7 +43,7 @@ svg.links{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointe
 .hand{position:absolute;font-size:2.2rem;z-index:9;pointer-events:none;transition:left 1s ease-in-out,top 1s ease-in-out}
 </style>
 </head><body>
-<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261221a"></script><script src="g1kit.js?v=20270105a"></script><script src="critters.js?v=20261130a"></script><script src="voice/story.js?v=bd00f203"></script>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261221a"></script><script src="g1kit.js?v=20270105a"></script><script src="critters.js?v=20261130a"></script><script src="voice/story.js?v=d8ea3f1e"></script>
 <script>
 (function(){
   "use strict";
@@ -91,8 +91,15 @@ svg.links{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointe
   var CP=[{e:"🐚",n:"shells",cn:"贝壳",mw:"个",p1:"Mia",p2:"Leo",c1:"米娅",c2:"利奥"},{e:"🚗",n:"cars",cn:"小汽车",mw:"辆",p1:"Sam",p2:"Ava",c1:"山姆",c2:"艾娃"},{e:"✏️",n:"pencils",cn:"铅笔",mw:"支",p1:"Zoe",p2:"Max",c1:"佐伊",c2:"麦克斯"},{e:"🍓",n:"berries",cn:"草莓",mw:"个",p1:"Kim",p2:"Ben",c1:"金",c2:"小本"}];
   // a number in Chinese before a measure word: 两块, not 二块
   function zn(n){ return n<=20?ZH[n]:String(n); }
-  function fill(t,b,cn){ return t.replace("{b}",cn?zn(b):b); }
+  function fill(t,b,cn){ if(!cn&&b===1) t=t.replace(/\b(float|swim|come)\b/,"$1s").replace("go home","goes home"); return t.replace("{b}",cn?zn(b):b); }
   function pl(th,n){ return n===1?th.n1:th.n; }
+  // one of a plural word (tulips, berries), and "1 is left" (not "1 are left")
+  function sg(w){ return w.replace(/ies$/,"y").replace(/s$/,""); }
+  function areLeft(n){ return n+(n===1?" is left.":" are left."); }
+  function putTot(a,b,th){ return a+" "+(a===1&&th.pl?sg(th.an):th.an)+" and "+b+" "+(b===1&&th.pl?sg(th.bn):th.bn)+"."; }
+  function putA(a,th){ return a===1?"1 is "+(th.pl?"a "+sg(th.an):th.an)+".":a+" are "+th.an+"."; }
+  function putRest(r,th){ return r===1?"The other one is "+(th.pl?"a "+sg(th.bn):th.bn)+".":"The rest are "+th.bn+"."; }
+  function has(p,n,th){ return p+" has "+n+" "+(n===1?sg(th.n):th.n)+"."; }
   function round(){
     var L=K.L, easy=K.easy(), hard=K.hard(), max=L>=5&&!easy?(hard?20:15):10;
     var kinds=L===1?["join-res","sep-res"]:L===2?["put-tot","put-add"]:L===3?(easy?["join-chg","sep-chg"]:["join-chg","sep-chg","join-start","sep-start"]):L===4?["cmp"]:["join-res","sep-res","put-tot","put-add","join-chg","sep-chg","join-start","sep-start","cmp"];
@@ -208,12 +215,12 @@ svg.links{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointe
       if(k==="join-res"){ en=["There are "+a+" "+pl(th,a)+at,fill(th.add,b)]; cn=[th.wcn+"有"+zn(a)+th.mw+th.cn+"。",fill(th.addcn,b,1)]; act=["Drag the "+b+" new "+pl(th,b)+" in.","把新来的"+zn(b)+th.mw+"拖进来。"]; }
       if(k==="sep-res"){ en=["There are "+a+" "+pl(th,a)+at,fill(th.sub,b)]; cn=[th.wcn+"有"+zn(a)+th.mw+th.cn+"。",fill(th.subcn,b,1)]; act=["Tap "+b+" "+pl(th,b)+".","点"+zn(b)+th.mw+th.cn+"。"]; }
       if(k==="join-chg"){ en=["There are "+a+" "+pl(th,a)+at,th.some,"Now there are "+c+"."]; cn=[th.wcn+"有"+zn(a)+th.mw+th.cn+"。",th.somecn,"现在有"+zn(c)+th.mw+"。"]; act=["Bring "+nn+" in until there are "+c+". Then tap Done.","把"+th.cn+"拖进来，直到有"+zn(c)+th.mw+"，再点“好了”。"]; }
-      if(k==="sep-chg"){ en=["There are "+a+" "+pl(th,a)+at,th.subsome,c+" are left."]; cn=[th.wcn+"有"+zn(a)+th.mw+th.cn+"。",th.subsomecn,"还剩"+zn(c)+th.mw+"。"]; act=["Tap "+nn+" to send them away until "+c+" are left. Then tap Done.","点"+th.cn+"让它离开，直到剩下"+zn(c)+th.mw+"，再点“好了”。"]; }
+      if(k==="sep-chg"){ en=["There are "+a+" "+pl(th,a)+at,th.subsome,areLeft(c)]; cn=[th.wcn+"有"+zn(a)+th.mw+th.cn+"。",th.subsomecn,"还剩"+zn(c)+th.mw+"。"]; act=["Tap "+nn+" to send them away until "+c+(c===1?" is":" are")+" left. Then tap Done.","点"+th.cn+"让它离开，直到剩下"+zn(c)+th.mw+"，再点“好了”。"]; }
       if(k==="join-start"){ en=["Some "+nn+" were "+th.where+".",fill(th.add,b),"Now there are "+c+"."]; cn=[th.wcn+"有一些"+th.cn+"。",fill(th.addcn,b,1),"现在有"+zn(c)+th.mw+"。"]; act=["The new ones glow. Tap them to take them back.","新来的在发光。点它们，把它们拿走。"]; }
-      if(k==="sep-start"){ en=["Some "+nn+" were "+th.where+".",fill(th.sub,b),c+" are left."]; cn=[th.wcn+"有一些"+th.cn+"。",fill(th.subcn,b,1),"还剩"+zn(c)+th.mw+"。"]; act=["Bring the "+b+" back.","把离开的"+zn(b)+th.mw+"拿回来。"]; }
-    } else if(k==="put-tot"){ en=[a+" "+th.an+" and "+b+" "+th.bn+"."]; cn=[zn(a)+th.mw+th.acn+"和"+zn(b)+th.mw+th.bcn+"。"]; act=["Put them all in the basket.","把它们都放进篮子。"]; }
-    else if(k==="put-add"){ en=["There are "+c+" "+th.n+". "+a+" are "+th.an+". The rest are "+th.bn+"."]; cn=["有"+zn(c)+th.mw+th.cn+"，其中"+zn(a)+th.mw+"是"+th.acn+"，其余的是"+th.bcn+"。"]; act=["Sort them into the two baskets.","把它们分到两个篮子里。"]; }
-    else { en=[th.p1+" has "+a+" "+th.n+". "+th.p2+" has "+b+" "+th.n+"."]; cn=[th.c1+"有"+zn(a)+th.mw+th.cn+"，"+th.c2+"有"+zn(b)+th.mw+th.cn+"。"]; act=["Match them up: drag from one to one.","一个对一个：从上面的拖到下面的。"]; }
+      if(k==="sep-start"){ en=["Some "+nn+" were "+th.where+".",fill(th.sub,b),areLeft(c)]; cn=[th.wcn+"有一些"+th.cn+"。",fill(th.subcn,b,1),"还剩"+zn(c)+th.mw+"。"]; act=["Bring the "+b+" back.","把离开的"+zn(b)+th.mw+"拿回来。"]; }
+    } else if(k==="put-tot"){ en=[putTot(a,b,th)]; cn=[zn(a)+th.mw+th.acn+"和"+zn(b)+th.mw+th.bcn+"。"]; act=["Put them all in the basket.","把它们都放进篮子。"]; }
+    else if(k==="put-add"){ en=["There are "+c+" "+th.n+". "+putA(a,th)+" "+putRest(c-a,th)]; cn=["有"+zn(c)+th.mw+th.cn+"，其中"+zn(a)+th.mw+"是"+th.acn+"，其余的是"+th.bcn+"。"]; act=["Sort them into the two baskets.","把它们分到两个篮子里。"]; }
+    else { en=[has(th.p1,a,th)+" "+has(th.p2,b,th)]; cn=[th.c1+"有"+zn(a)+th.mw+th.cn+"，"+th.c2+"有"+zn(b)+th.mw+th.cn+"。"]; act=["Match them up: drag from one to one.","一个对一个：从上面的拖到下面的。"]; }
     Q.story=[en.join(" "),cn.join("")]; Q.act=act;
     K.task(['<span class="story">'+Q.story[0]+'</span><b>'+act[0]+'</b>','<span class="story">'+Q.story[1]+'</span><b>'+act[1]+'</b>'],Q.story[0]+" "+act[0],Q.story[1]+act[1]);
     if(k==="join-chg"||k==="sep-chg") K.btns('<span></span><button type="button" class="main" id="doneBtn">'+LT(["✅ Done","✅ 好了"])+'</button><span></span>'), $("doneBtn").onclick=function(){ if(!K.busy) chgDone(); };
@@ -226,23 +233,23 @@ svg.links{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointe
     both(["Which number sentence tells the story?","哪个算式讲的是这个故事？"]);
     JS.forEach(function(th){ var nn=th.n, at=" "+th.where+".";
       for(n=0;n<=20;n++){ both(["There are "+n+" "+pl(th,n)+at,th.wcn+"有"+zn(n)+th.mw+th.cn+"。"]); both([fill(th.add,n),fill(th.addcn,n,1)]); both([fill(th.sub,n),fill(th.subcn,n,1)]);
-        both(["Now there are "+n+".","现在有"+zn(n)+th.mw+"。"]); both([n+" are left.","还剩"+zn(n)+th.mw+"。"]);
+        both(["Now there are "+n+".","现在有"+zn(n)+th.mw+"。"]); both([areLeft(n),"还剩"+zn(n)+th.mw+"。"]);
         both(["Drag the "+n+" new "+pl(th,n)+" in.","把新来的"+zn(n)+th.mw+"拖进来。"]); both(["Tap "+n+" "+pl(th,n)+".","点"+zn(n)+th.mw+th.cn+"。"]);
         both(["Bring "+nn+" in until there are "+n+".","把"+th.cn+"拖进来，直到有"+zn(n)+th.mw+"，再点“好了”。"]);
-        both(["Tap "+nn+" to send them away until "+n+" are left.","点"+th.cn+"让它离开，直到剩下"+zn(n)+th.mw+"，再点“好了”。"]);
+        both(["Tap "+nn+" to send them away until "+n+(n===1?" is":" are")+" left.","点"+th.cn+"让它离开，直到剩下"+zn(n)+th.mw+"，再点“好了”。"]);
         both(["Bring the "+n+" back.","把离开的"+zn(n)+th.mw+"拿回来。"]); }
       both([th.some,th.somecn]); both([th.subsome,th.subsomecn]);
       both(["Some "+nn+" were "+th.where+".",th.wcn+"有一些"+th.cn+"。"]);
       ["join-res","sep-res","join-chg","sep-chg","join-start"].forEach(function(k){ Q={k:k,th:th}; both(askQ()); }); });
     E.push("Then tap Done.","The new ones glow.","Tap them to take them back."); Z.push("新来的在发光。","点它们，把它们拿走。");
     PT.forEach(function(th){
-      for(a=1;a<20;a++) for(b=1;a+b<=20;b++) both([a+" "+th.an+" and "+b+" "+th.bn+".",zn(a)+th.mw+th.acn+"和"+zn(b)+th.mw+th.bcn+"。"]);
+      for(a=1;a<20;a++) for(b=1;a+b<=20;b++) both([putTot(a,b,th),zn(a)+th.mw+th.acn+"和"+zn(b)+th.mw+th.bcn+"。"]);
       for(c=2;c<=10;c++){ E.push("There are "+c+" "+th.n+"."); for(a=1;a<c;a++) Z.push("有"+zn(c)+th.mw+th.cn+"，其中"+zn(a)+th.mw+"是"+th.acn+"，其余的是"+th.bcn+"。"); }
-      for(a=1;a<10;a++) E.push(a+" are "+th.an+"."); E.push("The rest are "+th.bn+".");
+      for(a=1;a<10;a++) E.push(putA(a,th)); E.push(putRest(1,th),putRest(2,th));
       ["put-tot","put-add"].forEach(function(k){ Q={k:k,th:th}; both(askQ()); }); });
     both(["Put them all in the basket.","把它们都放进篮子。"]); both(["Sort them into the two baskets.","把它们分到两个篮子里。"]);
     CP.forEach(function(th){
-      for(a=1;a<=10;a++){ E.push(th.p1+" has "+a+" "+th.n+".",th.p2+" has "+a+" "+th.n+"."); for(b=1;b<a;b++) Z.push(th.c1+"有"+zn(a)+th.mw+th.cn+"，"+th.c2+"有"+zn(b)+th.mw+th.cn+"。"); }
+      for(a=1;a<=10;a++){ E.push(has(th.p1,a,th),has(th.p2,a,th)); for(b=1;b<a;b++) Z.push(th.c1+"有"+zn(a)+th.mw+th.cn+"，"+th.c2+"有"+zn(b)+th.mw+th.cn+"。"); }
       Q={k:"cmp",th:th,ask:"more"}; both(askQ()); Q.ask="fewer"; both(askQ()); });
     both(["Match them up: drag from one to one.","一个对一个：从上面的拖到下面的。"]);
     Q=q0;

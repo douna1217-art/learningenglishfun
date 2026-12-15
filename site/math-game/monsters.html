@@ -91,7 +91,7 @@
 .btns button.big{font-family:Fredoka,sans-serif;font-size:2rem}
 </style>
 </head><body>
-<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261220a"></script><script src="g1kit.js?v=20270105a"></script><script src="voice/hungry-monsters.js?v=c8caa056"></script>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261127a"></script><script src="fit.js?v=20261129b"></script><script src="levels.js?v=20261220a"></script><script src="g1kit.js?v=20270105a"></script><script src="voice/hungry-monsters.js?v=fbca194c"></script>
 <script>
 (function(){
   "use strict";
@@ -168,9 +168,9 @@
     old:function(n){ return ["I am "+WORDS[n]+" years old!","我"+ZN[n]+"岁！"]; },
     blow:function(){ return ["Now blow them out, one by one!","现在一根一根吹灭吧！"]; },
     cakeZero:function(){ return ["Zero candles are burning. Happy birthday!","零根蜡烛还亮着。生日快乐！"]; },
-    hide:function(n){ return ["Hide and seek! Find all "+WORDS[n]+(n===1?" monster!":" monsters!"),"捉迷藏！把"+ZM[n]+"只小怪兽都找出来！"]; },
+    hide:function(n){ return n===1?["Hide and seek! Find the one monster!","捉迷藏！把那一只小怪兽找出来！"]:["Hide and seek! Find all "+WORDS[n]+" monsters!","捉迷藏！把"+ZM[n]+"只小怪兽都找出来！"]; },
     nobody:function(){ return ["Nobody here!","这里没有！"]; },
-    hideYes:function(n){ return ["You found all "+WORDS[n]+(n===1?" monster!":" monsters!"),"找到了"+ZM[n]+"只小怪兽！"]; },
+    hideYes:function(n){ return [n===1?"You found the monster!":"You found all "+WORDS[n]+" monsters!","找到了"+ZM[n]+"只小怪兽！"]; },
     pathYes:function(){ return ["The path is fixed! Hop, hop, hop!","路修好啦！跳，跳，跳！"]; },
     rocketQ:function(){ return ["Count down from ten! Tap the numbers: ten, nine, eight, all the way to zero.","从十倒着数！按顺序点数字：十、九、八……一直到零。"]; },
     rocketNo:function(){ return ["Not that one. What comes next when we count down?","不是这个。倒着数，下一个是几？"]; },
