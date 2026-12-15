@@ -53,6 +53,7 @@
     ".over.tight{padding:8px 16px}.over.tight h2{font-size:1.5rem;margin-bottom:2px}.over.tight .endbadge{width:112px!important;height:86px!important}.over.tight p{margin:2px 0}.over.tight .how{font-size:.84rem;padding:7px 12px;max-width:540px;margin-top:4px}.over.tight .how div{margin:2px 0}.over.tight .lgpick{margin:4px 0 0}.over.tight .lgpick button{padding:7px 16px}" +
     ".mytoys{background:rgba(255,255,255,.14);border-radius:14px;padding:6px 12px;margin:6px 0;font-weight:900}.mytoys span{font-size:1.6rem;letter-spacing:3px}.toynote{font-size:.85rem;opacity:.9}" +
     ".over h2{font-family:Fredoka,sans-serif;margin:0 0 6px;font-size:1.9rem}.over p{margin:4px 0;font-weight:800}" +
+    ".go.again{background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--line);border:2px solid var(--line);font-size:1rem;padding:10px 22px}.tbtn.ask{background:#ffd84a;border-color:#e0b400}" +
     ".go{border:0;border-radius:999px;padding:13px 28px;font:inherit;font-weight:900;font-size:1.15rem;background:#f5b301;color:#3b2a00;box-shadow:0 5px 0 #b88a00;cursor:pointer;margin-top:12px}" +
     ".how{background:#fff;color:var(--ink);border-radius:16px;padding:10px 12px;font-weight:800;font-size:.92rem;text-align:left;margin-top:8px;max-width:420px}.how div{margin:4px 0}" +
     ".shop{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-width:380px;margin-top:10px}" +
@@ -81,7 +82,7 @@
     ["title", "sub", "how", "shopName", "welcome", "hello"].forEach(function (k) { if (cfg[k] != null) cfg[k] = LT(cfg[k]); });
     var sc = cfg.score || ["Stars", "星星"];
     d.body.insertAdjacentHTML("afterbegin",
-      '<div class="wrap" id="wrap"><div class="top"><a class="tbtn" href="../index.html" id="home">' + (cfg.lang && LANG === "zh" ? "← 首页" : "← Home") + '</a><b class="ttl">' + cfg.title + '</b><span>' + (cfg.lang ? '<button class="tbtn" type="button" id="langBtn" aria-label="' + (LANG === "zh" ? "English" : "中文") + '">' + (LANG === "zh" ? "EN" : "中") + "</button> " : "") + '<button class="tbtn" type="button" id="helpBtn" aria-label="How to play">?</button> <button class="tbtn" type="button" id="soundBtn">🔔</button></span></div>' +
+      '<div class="wrap" id="wrap"><div class="top"><a class="tbtn" href="../index.html" id="home">' + (cfg.lang && LANG === "zh" ? "← 首页" : "← Home") + '</a><b class="ttl">' + cfg.title + '</b><span>' + (cfg.lang ? '<button class="tbtn" type="button" id="langBtn" aria-label="' + (LANG === "zh" ? "English" : "中文") + '">' + (LANG === "zh" ? "EN" : "中") + "</button> " : "") + '<button class="tbtn" type="button" id="againBtn" aria-label="Start this level again" style="display:none">↺</button> <button class="tbtn" type="button" id="helpBtn" aria-label="How to play">?</button> <button class="tbtn" type="button" id="soundBtn">🔔</button></span></div>' +
       '<div class="hud"><div><small>' + T2(sc[0], sc[1]) + '</small><b id="score">0</b></div><div><small>' + T2("Level", "关卡") + '</small><b id="day">1</b></div><div><small>' + T2("Coins", "金币") + '</small><b id="coins">0</b></div></div>' +
       '<div class="stage" id="stage"><div id="decor"></div><div id="scene"></div><div class="helper"><div class="pet" id="pet"></div><div class="bub" id="bub"></div></div></div>' +
       '<div class="bottom" id="bottom"><div class="task" id="task"></div><div class="btns" id="btns"></div><div class="nums" id="nums"></div><div class="pad2" id="pad2"></div></div></div><canvas id="fx"></canvas>');
@@ -286,7 +287,7 @@
       K.D.n++; hud(); cfg.round(K); K.D.first = false;
     }
     K.next = next;
-    function startLevel() { drawDecor(); K.D = { n: 0, ok: 0, miss: 0, coins: 0, streak: 0, bad: false, first: true, tut: !S.tut && K.L === 1 }; if (root.GameProgress) root.GameProgress.start(cfg.id, "day" + K.L); closeOver(); next(); }
+    function startLevel() { $("againBtn").style.display = ""; drawDecor(); K.D = { n: 0, ok: 0, miss: 0, coins: 0, streak: 0, bad: false, first: true, tut: !S.tut && K.L === 1 }; if (root.GameProgress) root.GameProgress.start(cfg.id, "day" + K.L); closeOver(); next(); }
     function endLevel() {
       var D = K.D, won = D.ok >= NEED, lv = K.L;
       if (root.GameProgress) root.GameProgress.report({ game: cfg.id, level: "day" + lv, name: cfg.name + " Level " + lv, nameZh: (cfg.nameZh || cfg.name) + " 第 " + lv + " 关", won: won, stars: won ? (D.miss ? 2 : 3) : 0, correct: D.ok, total: cfg.scoreText ? D.ok + D.miss : GOAL, best: D.ok });
@@ -294,8 +295,9 @@
       K.tone(won ? [523, 659, 784, 1047] : [392, 330, 262], .2);
       var head = cfg.lang ? (LANG === "zh" ? (won ? "🎉 第 " + lv + " 关完成啦！" : "第 " + lv + " 关") : (won ? "🎉 Level " + lv + " done!" : "Level " + lv)) : (won ? "🎉 Level " + lv + " done!" : "Level " + lv);
       var line = cfg.lang ? (won ? "" : T2("Try again! Get " + NEED + " right to pass.", "再试一次，做对 " + NEED + " 个就过关！")) : (won ? "第 " + lv + " 关完成啦！" : "再试一次，做对 " + NEED + " 个就过关！");
-      over("<h2>" + head + "</h2><p>" + line + '</p><p style="font-size:1.3rem">⭐ ' + D.ok + (cfg.scoreText ? " " + T2("right", "答对") : " / " + GOAL) + " · +" + D.coins + " 🪙</p>" + shopHtml() + levelPick() + '<button type="button" class="go" id="nextDay">' + playLabel() + "</button>");
+      over("<h2>" + head + "</h2><p>" + line + '</p><p style="font-size:1.3rem">⭐ ' + D.ok + (cfg.scoreText ? " " + T2("right", "答对") : " / " + GOAL) + " · +" + D.coins + " 🪙</p>" + shopHtml() + levelPick() + '<button type="button" class="go" id="nextDay">' + playLabel() + "</button>" + (won ? '<br><button type="button" class="go again" id="againLv">🔄 ' + T2("Play level " + lv + " again", "再玩一次第 " + lv + " 关") + "</button>" : ""));
       wireShop(); wirePick(); $("nextDay").onclick = startLevel;
+      if ($("againLv")) $("againLv").onclick = function () { K.L = lv; $("day").textContent = lv; startLevel(); };
     }
     function shopHtml() { if (!cfg.shop) return ""; return '<p style="margin-top:10px">🛒 ' + (cfg.shopName || T2("Shop", "商店")) + ' · 🪙 <span id="shopCoins">' + S.coins + '</span></p><p class="toynote">' + T2("Toys you buy go into this game's playground!", "买的玩具会摆进这个游戏的场地里！") + '</p><div class="shop" id="shop">' + cfg.shop.map(function (x) { var own = S.deco[x.id]; return '<button type="button" data-id="' + x.id + '" class="' + (own ? "own" : "") + '"' + (!own && S.coins < x.p ? " disabled" : "") + "><i>" + x.e + "</i>" + (own ? "✓" : x.p + " 🪙") + "</button>"; }).join("") + "</div>"; }
     // the toys bought in this game's shop, shown on the start screen so the child sees where they went
@@ -309,7 +311,7 @@
     function levelPick() { return root.LevelPick ? root.LevelPick.html(cfg.id, S.day, K.L) : ""; }
     function playLabel() { if (cfg.lang) return S.day > 1 || K.L > 1 ? (LANG === "zh" ? "开始第 " + K.L + " 关 ▶" : "Level " + K.L + " ▶") : T2("Play!", "开始！"); return S.day > 1 || K.L > 1 ? "Level " + K.L + " ▶ 开始第 " + K.L + " 关" : "Play! 开始"; }
     function wirePick() { if (root.LevelPick) root.LevelPick.wire(function (n) { K.L = n; $("day").textContent = n; var b = $("play") || $("nextDay"); if (b) b.textContent = playLabel(); }); }
-    function over(h) { closeOver(); var o = d.createElement("div"); o.className = "over"; o.id = "over"; o.innerHTML = h; $("wrap").appendChild(o); setTimeout(function () { tight(o); }, 0); setTimeout(function () { tight(o); }, 400); if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { tight(o); }); }
+    function over(h) { closeOver(); if ($("againBtn")) $("againBtn").style.display = "none"; var o = d.createElement("div"); o.className = "over"; o.id = "over"; o.innerHTML = h; $("wrap").appendChild(o); setTimeout(function () { tight(o); }, 0); setTimeout(function () { tight(o); }, 400); if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { tight(o); }); }
     // a short screen: the start / end card is made more compact so the play button is seen; it scrolls if it is still too tall
     function tight(o) { if (!o || !o.parentNode) return; o.classList.remove("tight"); if (o.scrollHeight > o.clientHeight + 1) o.classList.add("tight"); }
     root.addEventListener("resize", function () { setTimeout(function () { tight($("over")); }, 150); });
@@ -319,6 +321,10 @@
     function langPick() { if (!cfg.lang) return ""; return '<div class="lgpick"><button type="button" data-lg="en" class="' + (LANG === "en" ? "on" : "") + '">🔊 English</button><button type="button" data-lg="zh" class="' + (LANG === "zh" ? "on" : "") + '">🔊 中文</button></div>'; }
     function intro() { over("<h2>" + cfg.title + "</h2><p>" + (cfg.sub || "") + "</p>" + langPick() + HOW + toysHtml() + levelPick() + '<button type="button" class="go" id="play">' + playLabel() + "</button>"); wirePick(); $("play").onclick = startLevel;
       [].forEach.call(d.querySelectorAll(".lgpick button"), function (b) { b.onclick = function () { var l = b.getAttribute("data-lg"); if (l !== LANG) setLang(l); }; }); }
+    var againT = 0, AKEY = "g1kit_again:" + cfg.id;
+    $("againBtn").onclick = function () { var b = $("againBtn");
+      if (!b.classList.contains("ask")) { b.classList.add("ask"); b.textContent = T2("↺ Again?", "↺ 重来？"); clearTimeout(againT); againT = setTimeout(function () { b.classList.remove("ask"); b.textContent = "↺"; }, 3000); return; }
+      try { root.sessionStorage.setItem(AKEY, String(K.L)); } catch (e) {} root.location.reload(); };
     $("helpBtn").onclick = function () { var o = d.createElement("div"); o.className = "over"; o.innerHTML = "<h2>❓ " + T2("How to play", "怎么玩") + "</h2>" + HOW + '<button type="button" class="go">' + T2("Got it!", "明白了") + "</button>"; $("wrap").appendChild(o); tight(o); o.querySelector(".go").onclick = function () { o.remove(); }; };
     // ---------- fitting the screen: the room changes (the window, the panel below): the game draws again ----------
     K.start = function () {
@@ -328,6 +334,8 @@
       root.addEventListener("resize", rs);
       if (root.MutationObserver) new root.MutationObserver(rs).observe($("bottom"), { childList: true, subtree: true, attributes: true, attributeFilter: ["style"] });
       drawDecor(); hud(); K.task(cfg.welcome || cfg.title); K.say(cfg.hello || "Let's play! 一起玩吧！");
+      var again = null; try { again = root.sessionStorage.getItem(AKEY); root.sessionStorage.removeItem(AKEY); } catch (e) {}
+      if (again && +again >= 1 && +again <= S.day) { K.L = +again; $("day").textContent = K.L; startLevel(); return; }
       intro();
     };
     return K;
