@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """Build and register new Math shelf books (site/books/math-stories) from a batch data file.
+Other shelves with the same book page (Computer Science: site/books/cs) work too: the batch sets
+SHELF = "cs", MODULE = "CS & AI" and UNIT_VAR = "CS_UNIT" (each book then has unit=<number>), and
+its books need no game.
 
 The math books share one page template (only the book's data differs), so a new book is an
 existing book of the same grade with its data swapped: the title, the 7 pages (text and a
@@ -35,7 +38,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
-DIR = os.path.join(ROOT, "site", "books", "math-stories")
+SHELF = "math-stories"
+DIR = os.path.join(ROOT, "site", "books", SHELF)
 INDEX = os.path.join(ROOT, "site", "index.html")
 sys.path.insert(0, HERE)
 
@@ -217,17 +221,22 @@ def register(m):
     for slug, b in m.BOOKS.items():
         if '"slug":"%s"' % slug not in js:
             entry = json.dumps({"slug": slug, "title": b["title"], "subtitle": b["subtitle"], "grade": m.GRADE,
-                                "readingBand": m.BAND, "minutes": getattr(m, "MINUTES", "6 min"), "modules": ["Listen", "Read", "Math", "Vocabulary"],
-                                "status": "ready", "cover": "books/math-stories/%s.svg" % slug,
-                                "file": "books/math-stories/%s.html" % slug}, ensure_ascii=False, separators=(",", ":"))
+                                "readingBand": m.BAND, "minutes": getattr(m, "MINUTES", "6 min"), "modules": ["Listen", "Read", getattr(m, "MODULE", "Math"), "Vocabulary"],
+                                "status": "ready", "cover": "books/%s/%s.svg" % (SHELF, slug),
+                                "file": "books/%s/%s.html" % (SHELF, slug)}, ensure_ascii=False, separators=(",", ":"))
             mm = re.search(r'\{"slug":"%s"[^\n]*?\}' % re.escape(b["after"]), js)
             assert mm, ("no book to shelve after", b["after"])
             js = js[:mm.end()] + ",\n  " + entry + js[mm.end():]
             print("shelved", slug, "after", b["after"])
         key = "var BOOK_GAMES={"
-        if "'%s':" % slug not in idx[idx.find(key):idx.find("};", idx.find(key))]:
+        if "game" in b and "'%s':" % slug not in idx[idx.find(key):idx.find("};", idx.find(key))]:
             idx = idx.replace(key, key + "'%s':'%s'," % (slug, b["game"]), 1)
-        if "unit" in b:
+        uv = getattr(m, "UNIT_VAR", None)
+        if uv and "unit" in b:
+            uk = "var %s={" % uv
+            if '"%s":' % slug not in idx[idx.find(uk):idx.find("};", idx.find(uk))]:
+                idx = idx.replace(uk, uk + '"%s":%d,' % (slug, int(b["unit"])), 1)
+        elif "unit" in b:
             uk = "var BOOK_UNIT={"
             if "'%s':" % slug not in idx[idx.find(uk):idx.find("};", idx.find(uk))]:
                 idx = idx.replace(uk, uk + "'%s':%s," % (slug, "null" if b["unit"] is None else int(b["unit"])), 1)
@@ -242,21 +251,24 @@ def add_to_sitemaps(slugs):
     """Append the new books to sitemap.xml / sitemap.txt after the last Math book. (make_sitemap.py rewrites every
     lastmod from git history, which in a shallow clone changes the whole file; this only adds lines.)"""
     import datetime
-    url = "https://learning-english-fun.com/books/math-stories/%s.html"
+    url = "https://learning-english-fun.com/books/" + SHELF + "/%s.html"
     day = datetime.date.today().isoformat()
     for name, fmt in (("sitemap.xml", '  <url><loc>%s</loc><lastmod>' + day + '</lastmod><priority>0.7</priority></url>'), ("sitemap.txt", "%s")):
         path = os.path.join(ROOT, "site", name)
         lines = open(path, encoding="utf-8").read().split("\n")
         new = [fmt % (url % s) for s in slugs if not any((url % s) + ("<" if name.endswith("xml") else "") in l or l == url % s for l in lines)]
-        last = max(i for i, l in enumerate(lines) if "/books/math-stories/" in l)
+        last = max(i for i, l in enumerate(lines) if "/books/%s/" % SHELF in l)
         lines[last + 1:last + 1] = new
         open(path, "w", encoding="utf-8").write("\n".join(lines))
         print(name, "+%d" % len(new))
 
 
 def main(argv):
+    global DIR, SHELF
     cmd, path = argv[1], argv[2]
     m = load(path)
+    SHELF = getattr(m, "SHELF", "math-stories")
+    DIR = os.path.join(ROOT, "site", "books", SHELF)
     if cmd == "check":
         p = check(m)
         for x in p:
