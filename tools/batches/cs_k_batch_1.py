@@ -93,8 +93,8 @@ BOOKS["wires-and-wi-fi"] = dict(
           "A cable is a long wire that plugs into the wall."),
         Q("What does weak mean on page 5?", "not strong", "very loud", "much too fast", 5, LOOK(5),
           "Weak means not strong, so the signal was not strong far from the router."),
-        Q("What is a router?", "a box that sends Wi-Fi", "a fun game for the tablet", "a wire in the yard", 4, LOOK(4),
-          "A router is a little box that sends the Wi-Fi signal through the air."),
+        Q("What does connect mean?", "join together", "fall apart", "go to sleep at night", 1, LOOK(1),
+          "Connect means join together, so all the devices join the internet."),
     ],
 )
 
@@ -180,7 +180,7 @@ BOOKS["then-and-now-tools-that-help-us"] = dict(
           T("Use the past form for long ago, like <b>write</b> and <b>wrote</b>.", "说很久以前的事要用过去式，比如 <b>write</b> 写，过去式是 <b>wrote</b>。")),
         Q("‘Long ago, families ___ to music on a radio.’", "listened", "listen", "listens", 5, "Add the ending that tells about the past.",
           "Listened tells about the past, so it fits with long ago.",
-          T("Many words add <b>ed</b> for the past, like <b>listen</b> and <b>listened</b>.", "很多词加上 <b>-ed</b> 就变成过去式，比如 <b>listen</b> 听，<b>listened</b> 听过了。")),
+          T("Many words add <b>ed</b> for the past, like <b>listen</b> and <b>listened</b>.", "很多词加上 <b>-ed</b> 就变成过去式，比如 <b>listen</b> 听，过去式是 <b>listened</b>。")),
         Q("‘Now, Leo ___ songs on a tablet.’", "plays", "played", "playing", 5, "Now tells you it is happening these days.",
           "Plays tells about now, because Leo does it these days.",
           T("For now, use words like <b>plays</b>, and for long ago, use <b>played</b>.", "说现在的事用 <b>plays</b>，说以前的事用 <b>played</b>。")),

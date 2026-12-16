@@ -92,9 +92,9 @@ BOOKS["when-the-computer-gets-stuck"] = dict(
           "Troubleshooting means looking for the cause, trying one fix at a time, and testing again."),
     ],
     grammar=[
-        Q("‘The mouse ___ not move.’", "would", "will", "won't", 1, "This tells about the past, when Rosa tried.",
-          "Would not tells us the mouse did not move when Rosa tried in the past.",
-          T("<b>Would not</b> tells that something did not work in the past, like the mouse <b>would not</b> move.", "<b>would not</b> 表示过去怎么弄都不行，比如 the mouse <b>would not</b> move，鼠标怎么也动不了。")),
+        Q("‘Rosa ___ making a slideshow when her computer stopped.’", "was", "were", "be", 1, "Rosa is one person, and this was going on in the past.",
+          "Was making tells us Rosa was in the middle of making it when the computer stopped.",
+          T("Use <b>was</b> plus an <b>ing</b> word for something going on in the past, like Rosa <b>was making</b> a slideshow.", "<b>was</b> 加动词 <b>-ing</b> 形式，表示过去某个时候正在做的事，比如 Rosa <b>was making</b> a slideshow，罗莎当时正在做幻灯片。")),
         Q("‘Check one thing ___ a time.’", "at", "in", "by", 3, "This little word goes in the phrase one thing at a time.",
           "At a time means one by one, not all together.",
           T("<b>One at a time</b> means one by one, not all together.", "<b>one at a time</b> 一次一个，意思是一个一个来，不要一起来。")),
@@ -176,7 +176,7 @@ BOOKS["routers-and-web-addresses"] = dict(
           T("Use <b>like</b> to compare two things that are alike, like routers and crossing guards.", "<b>like</b> 像，用来比较两样相似的东西，比如把路由器比作指挥过马路的人。")),
         Q("‘When all the packets ___, Omar's tablet put them in order.’", "arrived", "arrive", "arrives", 7, "This happened in the past.",
           "Arrived tells us the packets came in the past.",
-          T("Add <b>d</b> to words that end in <b>e</b> for the past, like <b>arrive</b> and <b>arrived</b>.", "以 <b>e</b> 结尾的词，变过去式只加 <b>-d</b>，比如 <b>arrive</b> 到达，<b>arrived</b> 到达了。")),
+          T("Add <b>d</b> to words that end in <b>e</b> for the past, like <b>arrive</b> and <b>arrived</b>.", "以 <b>e</b> 结尾的词，变过去式只加 <b>-d</b>，比如 <b>arrive</b> 到达，过去式是 <b>arrived</b>。")),
     ],
     vocabulary=[
         Q("What is a server?", "a computer that stores web pages", "a waiter who brings food to your table", "a cable that plugs in", 2, LOOK(2),
@@ -265,7 +265,7 @@ BOOKS["a-computer-that-can-see"] = dict(
           "Computer vision can recognize things in pictures, but it can still make mistakes."),
     ],
     grammar=[
-        Q("‘A computer does not see the way we ___.’", "do", "does", "did", 2, "This word goes with we.",
+        Q("‘A computer does not see the way we ___.’", "do", "does", "done", 2, "This word goes with we.",
           "We do is correct, because do goes with we.",
           T("Say <b>we do</b> and <b>it does</b>, like a computer <b>does</b> not see the way we <b>do</b>.", "主语是 <b>we</b> 时用 <b>do</b>，是 <b>it</b> 时用 <b>does</b>，比如 a computer <b>does</b> not see the way we <b>do</b>。")),
         Q("‘It finds small things ___, like edges and colors.’", "first", "last", "never", 5, "This word tells the order.",
@@ -343,7 +343,7 @@ BOOKS["ai-helpers-around-us"] = dict(
           T("<b>Never</b> makes a strong rule, like <b>never</b> tell private things.", "<b>never</b> 永远不要，用来说很严格的规定，比如 <b>never</b> tell private things，千万不要说隐私信息。")),
         Q("‘His science book said eight ___.’", "too", "to", "two", 3, "This word means also.",
           "Too means also, the book said eight as well.",
-          T("<b>Too</b> means also. Do not mix it up with <b>to</b> or <b>two</b>, which sound the same.", "<b>too</b> 也，意思是 also。它和 <b>to</b>、<b>two</b> 发音一样，别弄混了。")),
+          T("The word <b>too</b> means also. Do not mix it up with <b>to</b> or <b>two</b>, which sound the same.", "<b>too</b> 也，意思是 also。它和 <b>to</b>、<b>two</b> 发音一样，别弄混了。")),
     ],
     vocabulary=[
         Q("What is a trusted source?", "a place you can count on for true facts", "a website that plays lots and lots of games", "a friend who tells funny jokes", 6, LOOK(6),
@@ -419,11 +419,11 @@ BOOKS["technology-for-everyone"] = dict(
     grammar=[
         Q("‘Her friend Ben, ___ is deaf, could not hear it.’", "who", "which", "what", 1, "This word tells about a person.",
           "Who is used to tell more about a person, Ben.",
-          T("Use <b>who</b> to add facts about a person, like Ben, <b>who</b> is deaf.", "说明一个人的情况时用 <b>who</b>，比如 Ben, <b>who</b> is deaf，本是一个听不见的孩子。")),
+          T("Use <b>who</b> to add facts about a person, like Ben, <b>who</b> is deaf.", "说明一个人的情况时用 <b>who</b>，比如 Ben, <b>who</b> is deaf，用 who 补充说明本听不见。")),
         Q("‘He makes the text big and bright, ___ he can read his messages.’", "so", "but", "or", 4, "The second part tells why he does it.",
           "So tells the reason he makes the text big, so he can read.",
           T("<b>So</b> can tell the reason or result, like he makes it big, <b>so</b> he can read.", "<b>so</b> 可以表示目的或结果，比如 he makes it big, <b>so</b> he can read，他把字调大，这样就能看清了。")),
-        Q("‘Good designers think about ___ from the start.’", "everyone", "every one", "every", 7, "This one word means all people.",
+        Q("‘Good designers think about ___ from the start.’", "everyone", "everyones", "every", 7, "This one word means all people.",
           "Everyone means all people.",
           T("<b>Everyone</b> is one word that means all people.", "<b>everyone</b> 是一个词，意思是所有人。")),
     ],

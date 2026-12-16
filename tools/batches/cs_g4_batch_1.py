@@ -150,7 +150,7 @@ BOOKS["what-happens-when-you-press-a-key"] = dict(
     title="What Happens When You Press a Key", subtitle="Input, Processing, Output", after="sensors-and-actuators", unit=1,
     focus=["keyboard", "signal", "binary", "processor", "memory", "screen", "pixels", "instant"],
     pages=[
-        "Sam pressed the H key to start typing his name. The letter appeared on the screen in a flash. But a lot happened in that blink of an eye.",
+        "Sam held down the Shift key and pressed H to start typing his name. The letter appeared on the screen in a flash. But a lot happened in that blink of an eye.",
         "Under each key is a small switch. When Sam pressed H, the switch closed and the keyboard sent a signal down the cable to the computer.",
         "The computer does not understand letters the way we do. It turns the signal into a code made of zeros and ones, called binary.",
         "The processor, the computer's brain, read the code and followed instructions in a program. It figured out that Sam wanted a capital H.",
@@ -173,8 +173,8 @@ BOOKS["what-happens-when-you-press-a-key"] = dict(
         svg(flow(20, 160, ["input", "processing", "output"], w=180, gap=50), text(345, 320, "less than a second", 30, "#5b3fc4"), bg=BLUE),
     ],
     comprehension=[
-        Q("What key did Sam press first?", "H", "S", "A", 1, LOOK(1),
-          "Sam pressed the H key to start typing his name."),
+        Q("What letter did Sam type first?", "H", "S", "A", 1, LOOK(1),
+          "Sam pressed H to start typing his name."),
         Q("What is under each key?", "a small switch", "a tiny light bulb", "a drop of glue", 2, LOOK(2),
           "Under each key is a small switch."),
         Q("What is binary?", "a code made of zeros and ones", "a kind of keyboard cable", "a picture made of colors", 3, LOOK(3),
@@ -191,7 +191,7 @@ BOOKS["what-happens-when-you-press-a-key"] = dict(
         Q("‘It only seems instant ___ computers are so fast.’", "because", "although", "unless", 7, "This word gives the reason.",
           "Because gives the reason it seems instant, the computer is fast.",
           T("<b>Because</b> tells the reason for something, like it seems instant <b>because</b> computers are fast.", "<b>because</b> 因为，用来说原因，比如 it seems instant <b>because</b> computers are fast，看起来一瞬间就完成，是因为电脑太快了。")),
-        Q("‘The letter was ___ in memory.’", "stored", "store", "storing", 5, "This sentence uses was plus a past form.",
+        Q("‘The letter was ___ in memory.’", "stored", "store", "stores", 5, "This sentence uses was plus a past form.",
           "Was stored tells us something was done to the letter.",
           T("Use <b>was</b> plus a past form to tell what was done to something, like the letter <b>was stored</b>.", "<b>was</b> 加动词过去分词，表示某物被怎么样了，比如 the letter <b>was stored</b>，这个字母被存了起来。")),
     ],
@@ -338,7 +338,7 @@ BOOKS["technology-changes-how-people-work"] = dict(
           "Technology changes how people work, and being willing to learn is a useful skill."),
     ],
     grammar=[
-        Q("‘That job almost disappeared, ___ new jobs appeared.’", "but", "so", "for", 2, "The two parts show a contrast.",
+        Q("‘That job almost disappeared, ___ new jobs appeared.’", "but", "or", "nor", 2, "The two parts show a contrast.",
           "But shows a contrast, one job went away while new ones came.",
           T("<b>But</b> shows a contrast between two ideas in one sentence.", "<b>but</b> 但是，表示前后意思有转折。")),
         Q("‘Some jobs ___ not exist when Grandma was young.’", "did", "does", "do", 5, "This tells about the past.",
