@@ -126,6 +126,10 @@
       "#rbDone .rbstars{font-weight:800;margin:6px 0}" +
       "#rbDone .rbstars span{display:inline-block;background:#FFF3C4;border-radius:999px;padding:3px 11px;margin:2px}" +
       "#rbDone .rbnext{font-weight:800;font-size:.95rem;margin:8px 0 12px}" +
+      "#rbDone .rbunit{display:flex;align-items:center;gap:12px;text-align:left;background:#FFE9A8;border:3px solid #F2B705;border-radius:18px;padding:10px 14px;margin:10px 0 12px;box-shadow:0 4px 0 #D99A00}" +
+      "#rbDone .rbunit i{display:block;font-style:normal;font-weight:900;color:#8A5A00;font-size:.9rem}" +
+      "#rbDone .rbunit b{display:block;font-family:Fredoka,sans-serif;font-size:1.15rem;color:#1E2A4A}" +
+      "#rbDone .rbunit small{display:block;font-weight:700;color:#5A4A2A;font-size:.8rem}" +
       "#rbDone .rbbar{height:10px;border-radius:99px;background:#E4DCFA;overflow:hidden;margin:6px 6px 0}" +
       "#rbDone .rbbar i{display:block;height:100%;background:linear-gradient(90deg,#FFC93C,#FF8A3C);border-radius:99px}" +
       "#rbDone .rbbtn{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}" +
@@ -278,6 +282,32 @@
       '<button type="button" id="rbSave">Sign up to save 注册保存</button></div>'
     );
   }
+  // the unit of the book just read (cfg.unitOf), or null
+  function unitOf() {
+    try {
+      return cfg && cfg.unitOf ? cfg.unitOf(cur) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+  // the unit line of the ceremony: how far the child is in this book's unit, or a gold banner when the unit is now complete
+  function unitHtml() {
+    var u = unitOf();
+    if (!u || !u.books || !u.books.length || u.k === "M") return "";
+    var done = u.books.filter(function (b) {
+      return b.slug === cur.slug || !!(cfg.bookState(b.slug) || {}).fin;
+    }).length;
+    if (done >= u.books.length)
+      return (
+        '<div class="rbunit"><span style="font-size:34px">🏅</span><span><i>Unit complete! 单元全部读完！</i><b>' + esc(u.en) + " " + esc(u.zh) +
+        "</b><small>All " + u.books.length + " books read 这个单元的 " + u.books.length + " 本书都读完了</small></span></div>"
+      );
+    return (
+      '<div class="rbnext">' + esc(u.en) + " " + esc(u.zh) + ": " + done + " / " + u.books.length +
+      '<br><span style="color:#6A5A8A">' + (u.books.length - done) + " more to finish this unit 再读 " + (u.books.length - done) + " 本读完这个单元</span>" +
+      '<div class="rbbar"><i style="width:' + Math.round((100 * done) / u.books.length) + '%"></i></div></div>'
+    );
+  }
   // up to two choices after a book: more of the same, or a subject the child reads less (next-book.js)
   function choices() {
     var N = root.NextBook,
@@ -300,8 +330,17 @@
             return !!opened[slug];
           },
           day: Math.floor(Date.now() / 86400000),
+          unit: unitOf(),
         });
-        if (r.more) list.push({ b: r.more, tag: r.harder ? "A little harder 再难一点" : "More like this 同类再来一本" });
+        if (r.more)
+          list.push({
+            b: r.more,
+            tag:
+              r.unit === "same" ? "Next in this unit 本单元下一本"
+              : r.unit === "next" && r.nextUnit ? "Next unit: " + r.nextUnit.en + " 下一个单元：" + r.nextUnit.zh
+              : r.harder ? "A little harder 再难一点"
+              : "More like this 同类再来一本",
+          });
         if (r.fresh) list.push({ b: r.fresh, tag: "Something new 换个科目试试" });
       } catch (e) {
         list = [];
@@ -407,6 +446,7 @@
         ? '<button type="button" class="rbgame" id="rbGame"><span class="ge">' + esc(bonus.e || "🎮") + '</span><span><i>🎁 Bonus game unlocked! 奖励游戏</i><b>' +
           esc(bonus.name) + "</b><small>Practice what you just read 练一练刚学的</small></span><span class=\"play\">Play ▶</span></button>"
         : "") +
+      unitHtml() +
       outfit +
       prog +
       saveHtml +

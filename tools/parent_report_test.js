@@ -35,5 +35,10 @@ ok(PR.streakOf([19990], 20000) === 0, "streak broken");
 });
 ok(/Mia this week/.test(PR.text("Mia", s)) && /3 of 7/.test(PR.text("Mia", s)) && /67%/.test(PR.text("Mia", s)), "text " + PR.text("Mia", s));
 ok(!/<script/i.test(PR.html(PR.summarize({ hist: [{ slug: "<script>", subject: "<b>", t: today * D }] }, today))), "escaped");
+// units
+const uh = PR.unitsHtml([{ subject: "Fiction", id: "fiction", grade: "Grade 2", en: "Animal Tales", zh: "动物故事", done: 6, total: 6 }, { subject: "Science", id: "science", grade: "Grade 2", en: "Land", zh: "陆地", done: 2, total: 5 }]);
+ok(/1 complete/.test(uh) && /Stories 故事 · Animal Tales/.test(uh) && /2 \/ 5/.test(uh) && uh.indexOf("Animal") < uh.indexOf("Land"), "units html");
+ok(PR.unitsHtml([]) === "" && PR.unitsHtml(null) === "", "no units: nothing");
+ok(!/<img/i.test(PR.unitsHtml([{ subject: "x", grade: "g", en: "<img>", zh: "", done: 1, total: 2 }])), "units escaped");
 console.log(pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

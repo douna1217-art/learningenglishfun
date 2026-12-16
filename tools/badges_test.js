@@ -87,7 +87,8 @@ ok(B.swMetrics({ words: {}, lessons: {}, rev: { "chest8-36": 5, "chest8-37": 5, 
 const zero = { words: 0, words1: 0, words12: 0, words123: 0, words1234: 0, words12345: 0, words123456: 0, words1234567: 0, words3: 0, words4: 0, words5: 0, words6: 0, words7: 0, words8: 0, stars3: 0, swrev: 0, chests: 0, chests1: 0, chests2: 0, chests3: 0, chests4: 0, chests5: 0, chests6: 0, chests7: 0, chests8: 0, monsters: 0 };
 ok(eq(B.swMetrics(null), zero) && eq(B.swMetrics({ words: 5, rev: "x" }), zero), "sight words: missing or broken progress counts as zero");
 const swIds = ["sw10", "sw50", "sw92", "sw179", "sw136", "sw315", "sw140", "sw455", "sw140b", "sw595", "swstar3", "swrev5", "chest1", "chest5", "chest10", "chest15", "chest20", "chest25", "sw140c", "sw735", "chest30", "sw140d", "sw875", "chest35", "sw140e", "sw1015", "chest40", "mon1", "mon5"];
-ok(swIds.every((id) => B.DEFS.some((d) => d.id === id)) && B.DEFS.length === 42, "sight words: twenty-nine badges were added to the thirteen that were there");
+ok(swIds.every((id) => B.DEFS.some((d) => d.id === id)) && B.DEFS.length === 44, "sight words: twenty-nine badges were added to the thirteen that were there (and two unit badges)");
+ok(B.DEFS.filter((d) => d.metric === "units").map((d) => d.need).join() === "1,5", "two unit badges: 1 and 5 units");
 let swr = B.evaluate({ words: 10, words1: 10, stars3: 0, swrev: 0, chests: 0 }, {});
 ok(eq(swr.fresh, ["sw10"]), "sight words: ten known words earn First Words only", swr.fresh);
 swr = B.evaluate({ words: 1015, words1: 92, words12: 179, words123: 315, words1234: 455, words12345: 595, words123456: 735, words1234567: 875, words3: 136, words4: 140, words5: 140, words6: 140, words7: 140, words8: 140, stars3: 3, swrev: 5, chests: 30, chests1: 5, chests2: 5, chests3: 5, chests4: 5, chests5: 5, chests6: 5, chests7: 5, chests8: 5, monsters: 5 }, {});

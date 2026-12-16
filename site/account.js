@@ -470,7 +470,12 @@
         },
         sum = root.ParentReport.summarize({ stats: r.data.lef_stats_v1, books: r.data.lef_books_v1, hist: r.data.lef_hist_v1 }, undefined, titleOf),
         h = root.ParentReport.html(sum),
-        sw = root.SightWords && root.SightWords.report ? (r.local ? root.SightWords.report() : root.SightWords.report(r.data.lef_words_v1)) : null;
+        up = null;
+      try {
+        up = root.LEF_unitProgress && root.ParentReport.unitsHtml ? root.ParentReport.unitsHtml(root.LEF_unitProgress(r.data.lef_books_v1 || {})) : "";
+      } catch (e) {}
+      if (up) h += up;
+      var sw = root.SightWords && root.SightWords.report ? (r.local ? root.SightWords.report() : root.SightWords.report(r.data.lef_words_v1)) : null;
       if (sw && sw.stages && sw.stages.some(function (g) { return g.known || g.lessons || g.learning; })) {
         h += '<span class="ac-lab">Sight words by stage 单词各阶段进度</span>';
         sw.stages.forEach(function (g) {

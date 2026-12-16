@@ -176,7 +176,35 @@
     );
   }
 
-  var api = { summarize: summarize, text: text, html: html, streakOf: streakOf, dayNum: dayNum };
+  // how far the child is in each unit (from the shelf's units, see unitProgress() in index.html): units started, most read first
+  function unitsHtml(list) {
+    list = Array.isArray(list) ? list.filter(isObj) : [];
+    if (!list.length) return "";
+    var done = list.filter(function (u) { return u.done >= u.total; }).length,
+      rows = list
+        .slice()
+        .sort(function (a, b) {
+          return b.done / b.total - a.done / a.total || b.done - a.done;
+        })
+        .slice(0, 8)
+        .map(function (u) {
+          var full = u.done >= u.total,
+            pct = Math.round((100 * u.done) / u.total);
+          return (
+            '<div style="margin:7px 0"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:800"><span>' +
+            (full ? "🏅 " : "") + esc(SUBJECTS[u.id] || u.subject) + " · " + esc(u.en) + " " + esc(u.zh) +
+            '</span><span style="flex:none">' + u.done + " / " + u.total + "</span></div>" +
+            '<div style="font-size:11px;font-weight:700;color:#4A5878">' + esc(u.grade) + "</div>" +
+            '<div style="height:8px;border-radius:99px;background:#E6EEF7;overflow:hidden"><i style="display:block;height:100%;width:' + pct + "%;background:" + (full ? "#F2B705" : "#6AA7FF") + '"></i></div></div>'
+          );
+        })
+        .join("");
+    return (
+      '<span class="ac-lab">Units 单元进度' + (done ? " · " + done + " complete 已读完 " + done + " 个" : "") + "</span>" + rows
+    );
+  }
+
+  var api = { summarize: summarize, text: text, html: html, unitsHtml: unitsHtml, streakOf: streakOf, dayNum: dayNum };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.ParentReport = api;
 })(typeof window !== "undefined" ? window : this);

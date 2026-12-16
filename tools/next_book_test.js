@@ -35,4 +35,12 @@ ok(r.more.slug !== "s1" && (!r.fresh || r.fresh.slug !== "s1"), "never the same 
 var a = NB.pick(all[0], all, { isFin: none.isFin, isOpened: none.isOpened, day: 0 }).fresh.subject,
   b = NB.pick(all[0], all, { isFin: none.isFin, isOpened: none.isOpened, day: 1 }).fresh.subject;
 ok(a !== b, "ties rotate with the day");
+// units: the next book of the same unit first, then the first unread book of a later unit
+var uA = { en: "Unit A", zh: "A", books: [all[0], all[2]] }, uB = { en: "Unit B", zh: "B", books: [all[1]] };
+r = NB.pick(all[0], all, { isFin: none.isFin, isOpened: none.isOpened, day: 0, unit: { books: uA.books, later: [uB] } });
+ok(r.more.slug === "f3" && r.unit === "same", "unit: next book of the same unit (skips f2 of another unit)");
+r = NB.pick(all[0], all, { isFin: function (s) { return s === "f3"; }, isOpened: none.isOpened, day: 0, unit: { books: uA.books, later: [uB] } });
+ok(r.more.slug === "f2" && r.unit === "next" && r.nextUnit.en === "Unit B", "unit done: first book of the next unit");
+r = NB.pick(all[0], all, { isFin: function (s) { return s === "f3" || s === "f2"; }, isOpened: none.isOpened, day: 0, unit: { books: uA.books, later: [uB] } });
+ok(r.more.slug === "f4" && r.harder && !r.unit, "all units read: falls back to a little harder");
 console.log(n + " checks, " + bad + " failed"); process.exit(bad ? 1 : 0);

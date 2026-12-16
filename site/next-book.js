@@ -1,7 +1,7 @@
 /* Next-book choices for the "book finished" screen: one more of the same kind, and one from a subject the child reads less.
    Pure functions (also used by the node test). Grade is the difficulty unit; finished books are never offered again.
    Written for old Android WebViews: no optional chaining, no spread, no let/const.
-   中文说明：读完一本书后给两个选择：同类再来一本，或者换个读得少的科目；都在同年级、没读过的书里选。 */
+   中文说明：读完一本书后给两个选择：同单元的下一本（单元读完了就推下一个单元；没有单元信息时同科目再来一本），或者换个读得少的科目；都在同年级、没读过的书里选。 */
 (function (root) {
   "use strict";
 
@@ -12,7 +12,7 @@
   }
 
   // cur: the book just finished; all: the catalog in shelf order;
-  // ctx: {isFin(slug), isOpened(slug), day: a day number used to rotate ties}
+  // ctx: {isFin(slug), isOpened(slug), day: a day number used to rotate ties, unit: the book's unit {books, later: [{en, zh, books}]} or none}
   function pick(cur, all, ctx) {
     var fin = ctx.isFin || function () { return false; },
       opened = ctx.isOpened || function () { return false; },
@@ -46,8 +46,38 @@
     var g = cur.grade,
       more = null,
       harder = false,
-      list = ordered(inGrade(g, cur.subject, true), cur.slug);
-    if (list.length) more = list[0];
+      unitTag = null,
+      nextUnit = null,
+      list = [];
+    // the book's unit first (ctx.unit = {books, later: [{en, zh, books}]}): the next unread book of this unit, then of the next unit
+    var U = ctx.unit;
+    function inUnit(books) {
+      var has = {};
+      (books || []).forEach(function (b) {
+        has[b.slug] = 1;
+      });
+      return cand.filter(function (b) {
+        return has[b.slug];
+      });
+    }
+    if (U && U.books) {
+      list = ordered(inUnit(U.books), cur.slug);
+      if (list.length) {
+        more = list[0];
+        unitTag = "same";
+      } else
+        (U.later || []).some(function (u) {
+          var l = ordered(inUnit(u.books), null);
+          if (!l.length) return false;
+          more = l[0];
+          unitTag = "next";
+          nextUnit = { en: u.en, zh: u.zh };
+          return true;
+        });
+    }
+    // no unit, or the unit and the ones after it are all read: one more of the same subject, then the next grade up
+    if (!more) list = ordered(inGrade(g, cur.subject, true), cur.slug);
+    if (more || list.length) more = more || list[0];
     else {
       var up = GRADES[rank(g) + 1];
       if (up) {
@@ -82,7 +112,7 @@
       );
       if (l2.length) fresh = l2[0];
     }
-    return { more: more, harder: harder, fresh: fresh };
+    return { more: more, harder: harder, fresh: fresh, unit: unitTag, nextUnit: nextUnit };
   }
 
   var api = { pick: pick, GRADES: GRADES };

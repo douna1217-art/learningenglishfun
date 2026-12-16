@@ -100,6 +100,8 @@
     { id: "book50", tier: "diamond", glyph: "book", name: "Reading Champion", cn: "阅读冠军", metric: "books", need: 50, en: "Finish 50 books", zh: "读完 50 本书" },
     { id: "sub3", tier: "silver", glyph: "globe", name: "Explorer", cn: "小探险家", metric: "subjects", need: 3, en: "Finish books in 3 different subjects", zh: "读完 3 个不同科目的书" },
     { id: "sub6", tier: "gold", glyph: "globe", name: "World Traveler", cn: "环游世界", metric: "subjects", need: 6, en: "Finish books in all 6 subjects", zh: "读完全部 6 个科目的书" },
+    { id: "unit1", tier: "bronze", glyph: "check", name: "Unit Finisher", cn: "单元小达人", metric: "units", need: 1, en: "Read every book in 1 unit", zh: "读完 1 个单元的全部书" },
+    { id: "unit5", tier: "gold", glyph: "check", name: "Unit Champion", cn: "单元冠军", metric: "units", need: 5, en: "Read every book in 5 units", zh: "读完 5 个单元的全部书" },
     { id: "sharp5", tier: "silver", glyph: "bulb", name: "Sharp Mind", cn: "小聪明", metric: "sharp", need: 5, en: "Get 80% or more on the first try in 5 books", zh: "5 本书一次答对 80% 以上" },
     { id: "day3", tier: "bronze", glyph: "flame", name: "3-Day Streak", cn: "连续 3 天", metric: "streak", need: 3, en: "Learn 3 days in a row", zh: "连续学习 3 天" },
     { id: "day7", tier: "gold", glyph: "flame", name: "7-Day Streak", cn: "连续 7 天", metric: "streak", need: 7, en: "Learn 7 days in a row", zh: "连续学习 7 天", reward: "bd-medal" },
@@ -359,8 +361,13 @@
         });
     } catch (e) {}
     var sm = swMetrics(readJ("lef_words_v1", null), st1, st3, st4, st5, st6, st7, st8);
+    var units = 0;
+    try {
+      units = cfg.unitsDone ? +cfg.unitsDone() || 0 : 0;
+    } catch (e) {}
     return {
       books: fin,
+      units: units,
       subjects: subjects,
       sharp: sharp,
       streak: streakOf(S.days, dayNum()),
@@ -669,7 +676,7 @@
     DEFS: DEFS,
     REWARDS: REWARDS,
     init: function (c) {
-      cfg = { subjectOf: c.subjectOf || null, ownedCount: c.ownedCount || null, seed: c.seed || null };
+      cfg = { subjectOf: c.subjectOf || null, ownedCount: c.ownedCount || null, seed: c.seed || null, unitsDone: c.unitsDone || null };
       registerRewards();
       readStats();
     },
