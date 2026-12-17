@@ -1,4 +1,5 @@
-// node tools/build_search_index.js
+// node tools/build_search_index.js          (make site/search-index.js)
+// node tools/build_search_index.js --check  (only check that it is up to date)
 // Builds site/search-index.js: for every book, the words it is really about (the words its vocabulary
 // questions teach, plus the content words its pages use most). The book finder loads this file when it opens,
 // so a search for "measure" also finds a book whose title never says "measure".
@@ -57,6 +58,9 @@ function bookWords(html, title) {
     .map(([w]) => w);
 }
 
+// Chinese search words (tools/search_zh.json): a Chinese word is turned into English words; the books stay English only
+const zh = JSON.parse(fs.readFileSync(path.join(__dirname, "search_zh.json"), "utf8"));
+delete zh._note;
 const out = {};
 let n = 0, empty = 0;
 IDS.forEach((id) => {
@@ -73,7 +77,20 @@ IDS.forEach((id) => {
 });
 const body =
   "/* Made by tools/build_search_index.js: what each book is about, for the book finder's search. Do not edit by hand. */\n" +
-  "window.LEF_SEARCH=" + JSON.stringify(out) + ";\n";
-fs.writeFileSync(path.join(SITE, "search-index.js"), body);
+  "window.LEF_SEARCH=" + JSON.stringify(out) + ";\n" +
+  "window.LEF_SEARCH_ZH=" + JSON.stringify(zh) + ";\n";
+const file = path.join(SITE, "search-index.js");
+if (process.argv.indexOf("--check") > -1) {
+  // used by run_all_tests.sh: new books or new Chinese words need the index made again
+  let cur = "";
+  try { cur = fs.readFileSync(file, "utf8"); } catch (e) {}
+  if (cur !== body) {
+    console.log("search-index.js is out of date: run node tools/build_search_index.js");
+    process.exit(1);
+  }
+  console.log("search-index.js is up to date (" + n + " books)");
+  process.exit(0);
+}
+fs.writeFileSync(file, body);
 console.log("search-index.js: " + n + " books, " + empty + " without words, " + Math.round(body.length / 1024) + " KB");
 if (require.main === module && empty > n * 0.05) process.exit(1);

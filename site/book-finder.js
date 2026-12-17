@@ -54,9 +54,10 @@
     return (String(text || "").toLowerCase().match(/[a-z0-9]+/g) || []).map(stem);
   }
   // query word w (stem sw) against one field: whole word match, then start of a word (typing "dino" finds "dinosaur")
-  function hit(field, raw, w, sw) {
-    for (var i = 0; i < field.length; i++) if (field[i] === sw || (sw.length >= 3 && field[i].indexOf(sw) === 0)) return true;
-    return raw.indexOf(w) > -1;
+  // exact (words that came from a Chinese word): whole words only
+  function hit(field, raw, w, sw, exact) {
+    for (var i = 0; i < field.length; i++) if (field[i] === sw || (!exact && sw.length >= 4 && field[i].indexOf(sw) === 0)) return true;
+    return !exact && raw.indexOf(w) > -1;
   }
   function prep(b, idx) {
     var kw = (idx && idx[b.file]) || "";
@@ -75,17 +76,58 @@
     return /[\u2e80-\u9fff\uac00-\ud7af]/.test(String(q || ""));
   }
 
-  /* f: {q, subject, grade, band, time, fresh, mine}; ctx: {seen: {slug:1}, myGrade: "Grade 3", index: {file: "words"}} -> sorted list */
+  /* Chinese in the search box: each known Chinese word (longest first) becomes a group of English words, any one of
+     which is enough. Other Chinese characters (的, 书, 关于 ...) are skipped. null when no Chinese word is known. */
+  function zhGroups(q, zh) {
+    var runs = String(q || "").match(/[\u2e80-\u9fff]+/g) || [],
+      keys = zh ? Object.keys(zh) : [],
+      groups = [],
+      longest = 0;
+    keys.forEach(function (k) {
+      if (k.length > longest) longest = k.length;
+    });
+    runs.forEach(function (run) {
+      var i = 0;
+      while (i < run.length) {
+        var got = 0;
+        for (var n = Math.min(longest, run.length - i); n > 0 && !got; n--) {
+          var k = run.substr(i, n);
+          if (zh[k]) {
+            groups.push(String(zh[k]).toLowerCase().split(/\s+/));
+            got = n;
+          }
+        }
+        i += got || 1;
+      }
+    });
+    return groups.length ? groups : null;
+  }
+
+  /* f: {q, subject, grade, band, time, fresh, mine}; ctx: {seen: {slug:1}, myGrade: "Grade 3", index: {file: "words"}, zh: {中文: "english words"}} -> sorted list */
   function filterBooks(all, f, ctx) {
     f = f || {};
     ctx = ctx || {};
     var idx = ctx.index || root.LEF_SEARCH || null,
       q = String(f.q || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim(),
-      words = q ? q.split(" ") : [],
-      sws = words.map(stem),
+      groups = (q ? q.split(" ") : []).map(function (w) {
+        return [w];
+      }),
+      exact = groups.map(function () {
+        return false;
+      }),
       tm = null,
       out = [];
-    if (notEnglish(f.q) && !words.length) return [];
+    if (notEnglish(f.q)) {
+      var zg = zhGroups(f.q, ctx.zh || root.LEF_SEARCH_ZH || null);
+      if (!zg) return [];
+      groups = groups.concat(zg);
+      exact = exact.concat(zg.map(function () {
+        return true;
+      }));
+    }
+    var gstems = groups.map(function (g) {
+      return g.map(stem);
+    });
     TIMES.forEach(function (t) {
       if (t[0] === f.time) tm = t;
     });
@@ -100,16 +142,20 @@
       if (f.fresh && ctx.seen && ctx.seen[b.slug]) return;
       if (f.mine && ctx.myGrade && b.grade !== ctx.myGrade) return;
       var score = 0;
-      if (words.length) {
+      if (groups.length) {
         var F = prep(b, idx);
-        for (var i = 0; i < words.length; i++) {
-          var w = words[i],
-            sw = sws[i];
-          if (hit(F.t, F.tr, w, sw)) score += 4;
-          else if (hit(F.s, F.sr, w, sw)) score += 2;
-          else if (hit(F.k, "", w, sw)) score += 2;
-          else if (hit(F.j, F.jr, w, sw)) score += 1;
-          else return; // every word has to be found somewhere
+        for (var i = 0; i < groups.length; i++) {
+          // a group is one typed word, or the English words for one Chinese word: the best field any of them hits counts
+          var best = 0;
+          for (var j = 0; j < groups[i].length && best < 4; j++) {
+            var w = groups[i][j],
+              sw = gstems[i][j],
+              x = exact[i],
+              v = hit(F.t, F.tr, w, sw, x) ? 4 : hit(F.s, F.sr, w, sw, x) || hit(F.k, "", w, sw, x) ? 2 : hit(F.j, F.jr, w, sw, x) ? 1 : 0;
+            if (v > best) best = v;
+          }
+          if (!best) return; // every word has to be found somewhere
+          score += best;
         }
       }
       out.push({ b: b, score: score, i: out.length });
@@ -126,7 +172,7 @@
     });
   }
 
-  var api = { filterBooks: filterBooks, stem: stem, notEnglish: notEnglish, minutesOf: minutesOf, GRADES: GRADES, LEVELS: LEVELS, TIMES: TIMES };
+  var api = { filterBooks: filterBooks, zhGroups: zhGroups, stem: stem, notEnglish: notEnglish, minutesOf: minutesOf, GRADES: GRADES, LEVELS: LEVELS, TIMES: TIMES };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.BookFinder = api;
   if (typeof document === "undefined" || !root.document) return;
@@ -247,7 +293,7 @@
     var body;
     if (!list.length)
       body = notEnglish(f.q)
-        ? '<div class="bfempty">Try an English word, like <b>animal</b>, <b>space</b> or <b>friend</b>.<br>试试用英文搜，比如 animal、space、friend。</div>'
+        ? '<div class="bfempty">No books found. Try an English word, like <b>animal</b>, <b>space</b> or <b>friend</b>.<br>没找到书，试试用英文搜，比如 animal、space、friend。</div>'
         : '<div class="bfempty">No books found. Try another word, or take one filter away.<br>没找到书，换个词试试，或者去掉一个筛选。</div>';
     else
       body =
@@ -268,7 +314,7 @@
     var nAct = (f.subject ? 1 : 0) + (f.grade ? 1 : 0) + (f.band ? 1 : 0) + (f.time ? 1 : 0) + (f.fresh ? 1 : 0) + (f.mine ? 1 : 0);
     el.innerHTML =
       '<div class="bfw"><div class="bfh"><button type="button" class="bfback" id="bfBack">&larr; Back 返回</button><h2>Find a book <small>找书</small></h2></div>' +
-      '<input class="bfq" id="bfQ" type="search" placeholder="Search in English: moon, robot, measure… 用英文搜" autocomplete="off" value="' + esc(f.q) + '">' +
+      '<input class="bfq" id="bfQ" type="search" placeholder="Search: moon, robot, measure… 搜索书" autocomplete="off" value="' + esc(f.q) + '">' +
       '<details class="bfd" id="bfD"' + (fOpen ? " open" : "") + '><summary>Filters 筛选' + (nAct ? " · " + nAct : "") + '</summary>' +
       '<div class="bfg"><p class="bfl">Quick 快速选择</p><div class="bfc">' + quick + "</div></div>" +
       '<div class="bfg"><p class="bfl">Subject 学科</p><div class="bfc">' + chips("subject", sjOpts, f.subject) + "</div></div>" +

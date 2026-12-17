@@ -32,5 +32,22 @@ ok(slugs({ mine: true }, { myGrade: "Grade 5" }) === "df", "right for me = place
 ok(slugs({ mine: true }, {}) === slugs({}), "right for me ignored without a placement result");
 ok(BF.filterBooks([], { q: "x" }).length === 0 && BF.filterBooks(all, null, null).length === 6, "empty / null input");
 ok(BF.minutesOf({ minutes: "12 min" }) === 12 && BF.minutesOf({}) === 0, "minutes");
+// word forms, the book's own words (search index) and Chinese words
+const all2 = [
+  mk("m", "Measuring with Objects", "Grade 1", "Early Reader", "6 min", "Math"),
+  mk("r", "Rules Help Us", "Grade 1", "Early Reader", "6 min", "Social Studies"),
+  mk("w", "Rain Day", "Grade 2", "Early Reader", "6 min", "Science"),
+].map((b) => Object.assign(b, { file: b.slug + ".html" }));
+const idx = { "w.html": "weather cloud measured" };
+const zh = { 测量: "measure length", 天气: "weather", 规则: "rules" };
+const s2 = (q) => BF.filterBooks(all2, { q }, { index: idx, zh }).map((b) => b.slug).join("");
+ok(BF.stem("measurement") === BF.stem("measure") && BF.stem("measuring") === BF.stem("measured"), "word forms share a stem");
+ok(s2("measurement") === "mw", "measurement finds Measuring (title) and a book whose words say measured: " + s2("measurement"));
+ok(s2("weather") === "w", "the search index is searched: " + s2("weather"));
+ok(s2("测量") === "mw", "Chinese word becomes English words: " + s2("测量"));
+ok(s2("关于天气的书") === "w", "extra Chinese characters are skipped: " + s2("关于天气的书"));
+ok(s2("测量") .indexOf("r") < 0, "words from Chinese match whole words only (no rules for ruler)");
+ok(s2("火星人") === "" && BF.notEnglish("火星人"), "unknown Chinese word: no books, and the finder asks for English");
+ok(s2("meas") === "mw" || s2("meas") === "m", "start of a word while typing: " + s2("meas"));
 console.log(pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
