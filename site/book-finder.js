@@ -263,7 +263,7 @@
     return out;
   }
 
-  function draw(keepFocus) {
+  function draw() {
     var all = root.ALL || [],
       c = ctx(),
       list = filterBooks(all, f, c),
@@ -312,9 +312,19 @@
         (list.length > shown ? '<button type="button" class="bfmore" id="bfMore">Show more 再看一些</button>' : "");
     if (fOpen === null) fOpen = (root.innerWidth || 1024) > 520;
     var nAct = (f.subject ? 1 : 0) + (f.grade ? 1 : 0) + (f.band ? 1 : 0) + (f.time ? 1 : 0) + (f.fresh ? 1 : 0) + (f.mine ? 1 : 0);
-    el.innerHTML =
-      '<div class="bfw"><div class="bfh"><button type="button" class="bfback" id="bfBack">&larr; Back 返回</button><h2>Find a book <small>找书</small></h2></div>' +
-      '<input class="bfq" id="bfQ" type="search" placeholder="Search: moon, robot, measure… 搜索书" autocomplete="off" value="' + esc(f.q) + '">' +
+    // the header and the search box are made once and never redrawn, so typing (and a Chinese input method in the
+    // middle of a word) is never interrupted; only the part under the box is redrawn
+    var q0 = doc.getElementById("bfQ");
+    if (!q0) {
+      el.innerHTML =
+        '<div class="bfw"><div class="bfh"><button type="button" class="bfback" id="bfBack">&larr; Back 返回</button><h2>Find a book <small>找书</small></h2></div>' +
+        '<input class="bfq" id="bfQ" type="search" placeholder="Search: moon, robot, measure… 搜索书" autocomplete="off">' +
+        '<div id="bfRest"></div></div>';
+      q0 = doc.getElementById("bfQ");
+      bindBox(q0);
+    }
+    if (q0.value !== f.q && !composing) q0.value = f.q;
+    doc.getElementById("bfRest").innerHTML =
       '<details class="bfd" id="bfD"' + (fOpen ? " open" : "") + '><summary>Filters 筛选' + (nAct ? " · " + nAct : "") + '</summary>' +
       '<div class="bfg"><p class="bfl">Quick 快速选择</p><div class="bfc">' + quick + "</div></div>" +
       '<div class="bfg"><p class="bfl">Subject 学科</p><div class="bfc">' + chips("subject", sjOpts, f.subject) + "</div></div>" +
@@ -322,29 +332,36 @@
       '<div class="bfg"><p class="bfl">Reading level 阅读水平</p><div class="bfc">' + chips("band", lvOpts, f.band) + "</div></div>" +
       '<div class="bfg"><p class="bfl">Reading time 阅读时间</p><div class="bfc">' + chips("time", tmOpts, f.time) + "</div></div></details>" +
       '<div class="bfn"><span>' + num(list.length) + " book" + (list.length === 1 ? "" : "s") + " · 共 " + num(list.length) + " 本</span>" + (anyFilter ? '<button type="button" id="bfClear">Clear filters 清除筛选</button>' : "") + "</div>" +
-      body +
-      "</div>";
+      body;
     bind(list);
-    if (keepFocus) {
-      var nq = doc.getElementById("bfQ");
-      if (nq) {
-        nq.focus();
-        try {
-          nq.setSelectionRange(nq.value.length, nq.value.length);
-        } catch (e) {}
-      }
-    }
   }
-  function bind(list) {
+  var composing = false,
+    typeTimer = 0;
+  function bindBox(q) {
     doc.getElementById("bfBack").onclick = close;
-    doc.getElementById("bfD").ontoggle = function () {
-      fOpen = this.open;
-    };
-    var q = doc.getElementById("bfQ");
-    q.oninput = function () {
+    function run() {
+      if (f.q === q.value) return;
       f.q = q.value;
       shown = PAGE;
-      draw(true);
+      draw();
+    }
+    // while a Chinese (or other) input method is still building a word, wait; search when the word is done
+    q.addEventListener("compositionstart", function () {
+      composing = true;
+    });
+    q.addEventListener("compositionend", function () {
+      composing = false;
+      run();
+    });
+    q.addEventListener("input", function (e) {
+      if (composing || (e && e.isComposing)) return;
+      clearTimeout(typeTimer);
+      typeTimer = setTimeout(run, 120);
+    });
+  }
+  function bind(list) {
+    doc.getElementById("bfD").ontoggle = function () {
+      fOpen = this.open;
     };
     Array.prototype.forEach.call(el.querySelectorAll("[data-f]"), function (b) {
       b.onclick = function () {
@@ -398,7 +415,7 @@
     sc.async = true;
     sc.onload = function () {
       idxState = 2;
-      if (el && el.style.display !== "none" && f.q) draw(doc.activeElement && doc.activeElement.id === "bfQ");
+      if (el && el.style.display !== "none" && f.q) draw();
     };
     sc.onerror = function () {
       idxState = 0;
