@@ -38,14 +38,54 @@
     return /kindergarten/i.test(g) ? 0 : parseInt((String(g).match(/\d+/) || [])[0], 10) || 0;
   }
 
-  /* f: {q, subject, grade, band, time, fresh, mine}; ctx: {seen: {slug:1}, myGrade: "Grade 3"} -> sorted list */
+  /* word forms: measure, measures, measured, measuring, measurement all become "measur", so any of them finds the others */
+  function stem(w) {
+    w = String(w || "").toLowerCase();
+    if (w.length > 4 && !/ss$/.test(w)) {
+      w = w.replace(/(ments?|ings?|ations?|ers?|ies|ied|ed|es|s|ly)$/, function (m) {
+        return m === "ies" || m === "ied" ? "y" : "";
+      });
+      if (w.length > 4) w = w.replace(/e$/, "");
+      if (/([b-df-hj-np-tv-z])\1$/.test(w) && w.length > 3) w = w.slice(0, -1);
+    }
+    return w;
+  }
+  function stems(text) {
+    return (String(text || "").toLowerCase().match(/[a-z0-9]+/g) || []).map(stem);
+  }
+  // query word w (stem sw) against one field: whole word match, then start of a word (typing "dino" finds "dinosaur")
+  function hit(field, raw, w, sw) {
+    for (var i = 0; i < field.length; i++) if (field[i] === sw || (sw.length >= 3 && field[i].indexOf(sw) === 0)) return true;
+    return raw.indexOf(w) > -1;
+  }
+  function prep(b, idx) {
+    var kw = (idx && idx[b.file]) || "";
+    if (b.__sf && b.__sk === kw) return b.__sf;
+    b.__sk = kw;
+    b.__sf = {
+      t: stems(b.title), tr: String(b.title || "").toLowerCase(),
+      s: stems(b.subtitle), sr: String(b.subtitle || "").toLowerCase(),
+      k: stems(kw),
+      j: stems(b.subject + " " + (b.unitEn || "")), jr: String(b.subject + " " + (b.unitEn || "")).toLowerCase(),
+    };
+    return b.__sf;
+  }
+  /* true when the search box holds Chinese, Japanese or Korean: the finder then asks for an English word */
+  function notEnglish(q) {
+    return /[\u2e80-\u9fff\uac00-\ud7af]/.test(String(q || ""));
+  }
+
+  /* f: {q, subject, grade, band, time, fresh, mine}; ctx: {seen: {slug:1}, myGrade: "Grade 3", index: {file: "words"}} -> sorted list */
   function filterBooks(all, f, ctx) {
     f = f || {};
     ctx = ctx || {};
-    var q = String(f.q || "").toLowerCase().replace(/\s+/g, " ").trim(),
+    var idx = ctx.index || root.LEF_SEARCH || null,
+      q = String(f.q || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim(),
       words = q ? q.split(" ") : [],
+      sws = words.map(stem),
       tm = null,
       out = [];
+    if (notEnglish(f.q) && !words.length) return [];
     TIMES.forEach(function (t) {
       if (t[0] === f.time) tm = t;
     });
@@ -61,14 +101,14 @@
       if (f.mine && ctx.myGrade && b.grade !== ctx.myGrade) return;
       var score = 0;
       if (words.length) {
-        var t = String(b.title || "").toLowerCase(),
-          s = String(b.subtitle || "").toLowerCase(),
-          sj = String(b.subject || "").toLowerCase();
+        var F = prep(b, idx);
         for (var i = 0; i < words.length; i++) {
-          var w = words[i];
-          if (t.indexOf(w) > -1) score += 3;
-          else if (s.indexOf(w) > -1) score += 1;
-          else if (sj.indexOf(w) > -1) score += 1;
+          var w = words[i],
+            sw = sws[i];
+          if (hit(F.t, F.tr, w, sw)) score += 4;
+          else if (hit(F.s, F.sr, w, sw)) score += 2;
+          else if (hit(F.k, "", w, sw)) score += 2;
+          else if (hit(F.j, F.jr, w, sw)) score += 1;
           else return; // every word has to be found somewhere
         }
       }
@@ -86,7 +126,7 @@
     });
   }
 
-  var api = { filterBooks: filterBooks, minutesOf: minutesOf, GRADES: GRADES, LEVELS: LEVELS, TIMES: TIMES };
+  var api = { filterBooks: filterBooks, stem: stem, notEnglish: notEnglish, minutesOf: minutesOf, GRADES: GRADES, LEVELS: LEVELS, TIMES: TIMES };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.BookFinder = api;
   if (typeof document === "undefined" || !root.document) return;
@@ -102,6 +142,9 @@
     return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
+  }
+  function num(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   }
   function readJ(k, d) {
     try {
@@ -203,7 +246,9 @@
     if (c.myGrade) quick += '<button type="button" data-t="mine" aria-pressed="' + f.mine + '">Right for me<small>适合我 · ' + esc(c.myGrade) + "</small></button>";
     var body;
     if (!list.length)
-      body = '<div class="bfempty">No books found. Try taking one filter away.<br>没找到书，试试去掉一个筛选。</div>';
+      body = notEnglish(f.q)
+        ? '<div class="bfempty">Try an English word, like <b>animal</b>, <b>space</b> or <b>friend</b>.<br>试试用英文搜，比如 animal、space、friend。</div>'
+        : '<div class="bfempty">No books found. Try another word, or take one filter away.<br>没找到书，换个词试试，或者去掉一个筛选。</div>';
     else
       body =
         '<div class="bfgrid">' +
@@ -223,14 +268,14 @@
     var nAct = (f.subject ? 1 : 0) + (f.grade ? 1 : 0) + (f.band ? 1 : 0) + (f.time ? 1 : 0) + (f.fresh ? 1 : 0) + (f.mine ? 1 : 0);
     el.innerHTML =
       '<div class="bfw"><div class="bfh"><button type="button" class="bfback" id="bfBack">&larr; Back 返回</button><h2>Find a book <small>找书</small></h2></div>' +
-      '<input class="bfq" id="bfQ" type="search" placeholder="Search by title 按书名搜索" autocomplete="off" value="' + esc(f.q) + '">' +
+      '<input class="bfq" id="bfQ" type="search" placeholder="Search in English: moon, robot, measure… 用英文搜" autocomplete="off" value="' + esc(f.q) + '">' +
       '<details class="bfd" id="bfD"' + (fOpen ? " open" : "") + '><summary>Filters 筛选' + (nAct ? " · " + nAct : "") + '</summary>' +
       '<div class="bfg"><p class="bfl">Quick 快速选择</p><div class="bfc">' + quick + "</div></div>" +
       '<div class="bfg"><p class="bfl">Subject 学科</p><div class="bfc">' + chips("subject", sjOpts, f.subject) + "</div></div>" +
       '<div class="bfg"><p class="bfl">Grade 年级</p><div class="bfc">' + chips("grade", grOpts, f.grade) + "</div></div>" +
       '<div class="bfg"><p class="bfl">Reading level 阅读水平</p><div class="bfc">' + chips("band", lvOpts, f.band) + "</div></div>" +
       '<div class="bfg"><p class="bfl">Reading time 阅读时间</p><div class="bfc">' + chips("time", tmOpts, f.time) + "</div></div></details>" +
-      '<div class="bfn"><span>' + list.length + " book" + (list.length === 1 ? "" : "s") + " 本书</span>" + (anyFilter ? '<button type="button" id="bfClear">Clear filters 清除筛选</button>' : "") + "</div>" +
+      '<div class="bfn"><span>' + num(list.length) + " book" + (list.length === 1 ? "" : "s") + " · 共 " + num(list.length) + " 本</span>" + (anyFilter ? '<button type="button" id="bfClear">Clear filters 清除筛选</button>' : "") + "</div>" +
       body +
       "</div>";
     bind(list);
@@ -297,8 +342,38 @@
   function onKey(e) {
     if (e.key === "Escape" && el && doc.getElementById("readerOverlay") && doc.getElementById("readerOverlay").style.display !== "flex") close();
   }
+  /* the word list (search-index.js) is only fetched when the finder opens; a search already typed is run again when it arrives */
+  var idxState = 0;
+  function loadIndex() {
+    if (idxState || root.LEF_SEARCH) return;
+    idxState = 1;
+    var sc = doc.createElement("script");
+    sc.src = "search-index.js?v=20261217a";
+    sc.async = true;
+    sc.onload = function () {
+      idxState = 2;
+      if (el && el.style.display !== "none" && f.q) draw(doc.activeElement && doc.activeElement.id === "bfQ");
+    };
+    sc.onerror = function () {
+      idxState = 0;
+    };
+    doc.head.appendChild(sc);
+  }
+  var unitsDone = false;
+  function addUnits() {
+    if (unitsDone || !root.LEF_unitOfBook) return;
+    unitsDone = true;
+    (root.ALL || []).forEach(function (b) {
+      try {
+        var u = root.LEF_unitOfBook(b);
+        if (u && u.en) b.unitEn = u.en;
+      } catch (e) {}
+    });
+  }
   function open() {
     css();
+    loadIndex();
+    addUnits();
     if (!el) {
       el = doc.createElement("div");
       el.id = "bfLayer";
