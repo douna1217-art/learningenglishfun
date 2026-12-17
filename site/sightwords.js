@@ -1169,7 +1169,7 @@
       "#swOverlay .sw-ipet svg{display:block;width:100%;height:auto;overflow:visible}" +
       "#swOverlay .sw-album{display:flex;align-items:center;width:100%;text-align:left;background:#fff;border-radius:26px;padding:12px 14px;box-shadow:0 6px 0 #C9D7E8;margin-bottom:10px;transition:transform .15s}" +
       "#swOverlay .sw-album:hover{transform:translateY(-2px)}" +
-      "#swOverlay .sw-album .sw-bk{flex:none;width:60px;margin-right:12px}" +
+      "#swOverlay .sw-album .sw-bk{position:static;background:none;padding:0;flex:none;width:60px;margin-right:12px}" +
       "#swOverlay .sw-album .sw-bk svg{display:block;width:100%;height:auto}" +
       "#swOverlay .sw-at{flex:1;min-width:0;display:block}" +
       "#swOverlay .sw-at b{display:block;font-family:'Fredoka',sans-serif;font-weight:700;font-size:19px;line-height:1.2}" +

@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comparing Words · English Skills</title>
+<meta name="description" content="Grade 3 grammar: comparing words (tall, taller, tallest). Four games: line them up, race day, picture sentences, fix the robot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1E2A4A;--sub:#4A5878;--bg:#EAF4FF;--line:#C9D7E8;--yel:#FFD84D;--yelk:#E0B400;--grn:#2FB36B;--red:#E5533D;--blu:#2F6FD6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,ui-rounded,'Trebuchet MS',Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:12px 16px 24px}
+.top{display:flex;align-items:center;gap:10px}
+.pet{width:48px;height:48px;flex:none;display:flex;align-items:center;justify-content:center}
+.pet:empty{display:none}
+.top h1{flex:1;margin:0;font-family:Fredoka,sans-serif;font-size:22px;line-height:1.15}
+.top h1 small{display:block;font-family:Nunito,sans-serif;font-size:13px;color:var(--sub);font-weight:800}
+.stars{font-weight:900;font-size:16px;background:#fff;border-radius:999px;padding:6px 12px;box-shadow:0 3px 0 var(--line);white-space:nowrap}
+.bar{display:flex;gap:4px;margin:10px 0}
+.bar i{flex:1;height:10px;border-radius:6px;background:#D5E2F2}
+.bar i.skip{background:#B9C6D8}
+.bar i.ok{background:var(--grn)}.bar i.bad{background:#F29A86}.bar i.now{background:#8FB8F2}
+.gtitle{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:2px 0 8px}
+.gtitle b{font-family:Fredoka,sans-serif;font-size:20px}
+.gtitle span{color:var(--sub);font-weight:800;font-size:14px}
+.stage{position:relative;background:#fff;border-radius:22px;box-shadow:0 6px 0 var(--line);overflow:hidden;aspect-ratio:600/300;width:100%;max-width:calc((100vh - 400px) * 2);min-width:min(100%,340px);margin:0 auto}
+.stage > svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.panel{width:100%;max-width:calc((100vh - 400px) * 2);min-width:min(100%,340px);margin:12px auto 0}
+.q{background:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 4px 0 var(--line)}
+.q .en{font-family:Fredoka,sans-serif;font-weight:600;font-size:23px;line-height:1.35}
+.q .zh{color:var(--sub);font-weight:800;font-size:14px;margin-top:3px}
+.blank{display:inline-block;min-width:90px;border-bottom:4px solid var(--ink);text-align:center;margin:0 4px}
+.hl{background:var(--yel);border-radius:8px;padding:0 5px;box-shadow:inset 0 -3px 0 var(--yelk)}
+.opts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.opts button,.card{border:3px solid var(--line);background:#fff;border-radius:16px;padding:10px 14px;font-family:Fredoka,sans-serif;font-weight:600;font-size:22px;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--line)}
+.opts button{flex:1 1 130px}
+.opts button.right,.card.right{border-color:var(--grn);background:#DDF7E8;box-shadow:0 4px 0 #9ED9B7}
+.opts button.wrong{border-color:var(--red);background:#FFE1DB;box-shadow:0 4px 0 #F2B0A2}
+.opts button:disabled{cursor:default}
+.opts button{position:relative}
+.opts button.pulse{border-color:var(--grn);background:#DDF7E8;animation:pulse .9s ease-in-out infinite;z-index:2}
+@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 4px 0 #9ED9B7,0 0 0 0 #2FB36B}50%{transform:scale(1.08);box-shadow:0 4px 0 #9ED9B7,0 0 0 7px #2FB36B}}
+.tapme{display:block;width:max-content;margin:5px auto 0;background:var(--grn);color:#fff;font-family:Nunito,sans-serif;font-weight:900;font-size:13px;border-radius:999px;padding:2px 10px;animation:bob .6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes bob{0%{transform:translateY(0)}100%{transform:translateY(-4px)}}
+.flyword{position:fixed;z-index:60;transform:translate(-50%,-50%) scale(1.1);background:var(--yel);box-shadow:inset 0 -3px 0 var(--yelk),0 6px 14px #8FA3C0;border-radius:10px;padding:2px 10px;font-family:Fredoka,sans-serif;font-weight:600;font-size:24px;color:var(--ink);transition:left .55s cubic-bezier(.4,0,.3,1),top .55s cubic-bezier(.4,0,.3,1);pointer-events:none}
+.land{display:inline-block;animation:land .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes land{0%{transform:scale(1.35)}100%{transform:scale(1)}}
+
+.tray{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px;min-height:56px}
+.card{touch-action:none;user-select:none;-webkit-user-select:none}
+.card.sel{border-color:var(--blu);background:#E3EEFF;box-shadow:0 4px 0 #9DBDF0;transform:translateY(-3px)}
+.card.used{visibility:hidden}
+.card.lift{background:#EEF2F8;color:#8FA3C0;border-color:#D5E2F2;box-shadow:none}
+.ghost{position:fixed;z-index:50;pointer-events:none;margin:0;transform:translate(-50%,-60%) rotate(-3deg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chips button{border:3px solid var(--line);background:#F7FAFF;border-radius:12px;padding:6px 10px;font-family:Fredoka,sans-serif;font-weight:600;font-size:21px;color:var(--ink);cursor:pointer}
+.chips button.pick{border-color:var(--red);background:#FFE1DB}
+.chips button.fixed{border-color:var(--grn);background:#DDF7E8}
+.chips button.miss{border-color:var(--grn);background:#fff;box-shadow:inset 0 -4px 0 var(--grn)}
+.note{margin-top:10px;font-weight:800;font-size:15px;color:var(--sub);min-height:20px}
+.note b{color:var(--ink)}
+.btn{border:0;border-radius:999px;font:inherit;font-weight:900;cursor:pointer;padding:11px 20px;font-size:17px;background:var(--grn);color:#fff;box-shadow:0 4px 0 #1E7F4B}
+.btn.w{background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.btn small{font-weight:800;font-size:13px;margin-left:4px}
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px;background:#FFF7D6}
+.center .big{font-family:Fredoka,sans-serif;font-size:30px;font-weight:700}
+.center .zh{color:var(--sub);font-weight:800}
+.center .st{font-size:46px;letter-spacing:4px}
+.center .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.stage.fit{aspect-ratio:auto;min-height:220px}
+.stage.fit .center{position:relative;inset:auto;min-height:220px}
+.center .msg{font-weight:800;color:var(--sub);font-size:15px;max-width:440px}
+.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1) both;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
+.shake{animation:shake .45s ease-in-out}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.rise{animation:rise .4s ease-out both}
+@keyframes rise{0%{transform:translateY(14px)}100%{transform:translateY(0)}}
+.hop{animation:hop .6s ease-in-out 3;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-16px) scale(1.05)}}
+.ref{cursor:pointer;box-shadow:inset 0 -5px 0 #FF8A3D;border-radius:2px}
+.slot-hi{stroke:var(--blu);stroke-width:4}
+.chips button.slot-hi{border-color:var(--blu);background:#E3EEFF;transform:scale(1.08)}
+.fixrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.nomis{border:3px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:900;font-size:16px;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--line);position:relative}
+.nomis small{font-weight:800;font-size:13px;color:var(--sub);margin-left:3px}
+.nomis.right,.nomis.pulse{border-color:var(--grn);background:#DDF7E8;box-shadow:0 4px 0 #9ED9B7}
+.nomis.pulse{animation:pulse .9s ease-in-out infinite}
+.gears{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.card.gear{position:relative;padding-left:44px}
+.card.gear::before{content:"";position:absolute;left:10px;top:50%;width:24px;height:24px;margin-top:-12px;border-radius:50%;background:radial-gradient(circle,#fff 0 4px,#8FA3C0 5px 8px,transparent 9px),conic-gradient(#8FA3C0 0 12.5%,transparent 0 25%,#8FA3C0 0 37.5%,transparent 0 50%,#8FA3C0 0 62.5%,transparent 0 75%,#8FA3C0 0 87.5%,transparent 0)}
+.card.gear.off{color:#8FA3C0;cursor:default}
+.card.gear.wrong{border-color:var(--red);background:#FFE1DB;box-shadow:0 4px 0 #F2B0A2;cursor:default}
+.card.gear.pulse{border-color:var(--grn);background:#DDF7E8;animation:pulse .9s ease-in-out infinite;z-index:2}
+.card.gear.right{border-color:var(--grn);background:#DDF7E8;box-shadow:0 4px 0 #9ED9B7}
+.snapin{animation:snapin .7s cubic-bezier(.3,1.3,.5,1) both;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes snapin{0%{transform:translate(var(--dx),var(--dy)) scale(.7) rotate(25deg)}100%{transform:translate(0,0) scale(1) rotate(0)}}
+.glitch{animation:glitch .18s steps(2) infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes glitch{0%{transform:translate(-2px,0) rotate(-1deg)}100%{transform:translate(2px,0) rotate(1deg)}}
+.dance{animation:dance .4s ease-in-out 4 alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes dance{0%{transform:rotate(-7deg) translateY(0)}100%{transform:rotate(7deg) translateY(-10px)}}
+.flyoff{animation:flyoff 1.4s ease-in both}
+@keyframes flyoff{0%{transform:translateY(0)}20%{transform:translateY(8px)}100%{transform:translateY(-420px)}}
+.flame{animation:flame .15s steps(2) infinite;transform-box:fill-box;transform-origin:50% 0}
+@keyframes flame{0%{transform:scaleY(.8)}100%{transform:scaleY(1.2)}}
+@media (max-width:520px){.top h1{font-size:19px}.q .en{font-size:20px}.opts button,.card{font-size:19px;padding:9px 10px}.chips button{font-size:18px;padding:5px 8px}.gtitle b{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="pet" id="pet"></span>
+    <h1>Comparing Words<small>比较级和最高级 · 三年级语法</small></h1>
+    <div class="stars" id="score">⭐ 0</div>
+  </div>
+  <div class="bar" id="bar"></div>
+  <div class="gtitle" id="gtitle"></div>
+  <div class="stage" id="stage"></div>
+  <div class="panel" id="panel"></div>
+</div>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="../math-game/pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script>
+<script>
+/* English Skills · Grade 3 grammar · Comparing words (L.3.1g).
+   Four little games, 20 questions a run, drawn at random from the pools below (easy → hard):
+     1 Line Them Up (drag words onto pictures)  2 Race Day (sentences made from a random race)
+     3 Picture Sentences (6 of 11)  4 Fix the Robot (5 of 12 broken sentences + 1 that is already right)
+   A wrong pick: the right answer pulses with "Tap me" and the child taps it, then it flies into the sentence.
+   Kept in localStorage "lef_skills_v1" = {lv: {id: {best, plays, last, seen, lastStars, miss: {tag: n}, lastMiss: {tag: n}, awardDay}}}
+   (synced with the account). Missed questions go to Smart Review ("les_review_v1"). A finished run reports to GameProgress (crowns,
+   today's goals) and gives the pet the stars of the run once a day.
+   Written for old Android WebViews: ES2017 at most, no optional chaining. */
+var LEVEL_ID = "g3-comparatives", AUDIO_DIR = "audio/g3-comparatives/";
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var stage = document.getElementById("stage"), panel = document.getElementById("panel"), barEl = document.getElementById("bar"), gtitle = document.getElementById("gtitle"), scoreEl = document.getElementById("score");
+  var player = new Audio(), actx = null, run = 0;
+  function $(id) { return document.getElementById(id); }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function say(key, cb) {
+    var my = run, done = false;
+    function fin() { if (done || my !== run) return; done = true; if (cb) setTimeout(cb, 250); }
+    try { player.pause(); } catch (e) {}
+    if (!key) return fin();
+    player.src = AUDIO_DIR + key + ".mp3";
+    player.onended = fin;
+    player.onerror = function () { setTimeout(fin, 1200); };
+    var p = player.play();
+    if (p && p.catch) p.catch(function () { setTimeout(fin, 1500); });
+  }
+  function tone(good) {
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      var notes = good ? [660, 880] : [300, 220];
+      notes.forEach(function (f, i) {
+        var o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i * 0.12;
+        o.frequency.value = f; o.type = good ? "triangle" : "square";
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(good ? 0.25 : 0.08, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+        o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 0.2);
+      });
+    } catch (e) {}
+  }
+
+  /* ---------------- art ---------------- */
+  function giraffe(s) {
+    var c = "#F4B942", sp = "#B86B25";
+    return '<g transform="scale(' + s + ')">' +
+      '<rect x="-30" y="-44" width="8" height="44" rx="3" fill="' + c + '"/><rect x="-16" y="-44" width="8" height="44" rx="3" fill="' + c + '"/><rect x="12" y="-44" width="8" height="44" rx="3" fill="' + c + '"/><rect x="25" y="-44" width="8" height="44" rx="3" fill="' + c + '"/>' +
+      '<ellipse cx="0" cy="-56" rx="38" ry="19" fill="' + c + '"/><path d="M18 -66 L31 -68 L46 -146 L35 -148 Z" fill="' + c + '"/>' +
+      '<ellipse cx="50" cy="-152" rx="17" ry="10" transform="rotate(14 50 -152)" fill="' + c + '"/><ellipse cx="64" cy="-148" rx="7" ry="6" fill="#F7D9A6"/>' +
+      '<rect x="40" y="-172" width="3" height="12" fill="#6B4A2B"/><rect x="47" y="-173" width="3" height="12" fill="#6B4A2B"/><circle cx="41.5" cy="-173" r="3.4" fill="#6B4A2B"/><circle cx="48.5" cy="-174" r="3.4" fill="#6B4A2B"/>' +
+      '<circle cx="54" cy="-155" r="2.6" fill="#1E2A4A"/><circle cx="-14" cy="-60" r="7" fill="' + sp + '"/><circle cx="6" cy="-50" r="6" fill="' + sp + '"/><circle cx="20" cy="-62" r="5" fill="' + sp + '"/>' +
+      '<circle cx="31" cy="-90" r="4.5" fill="' + sp + '"/><circle cx="37" cy="-114" r="4" fill="' + sp + '"/><circle cx="41" cy="-134" r="3.5" fill="' + sp + '"/></g>';
+  }
+  function balloon(s) {
+    var r = 22 * s;
+    return '<path d="M0 0 Q-8 -20 0 ' + (-60) + '" stroke="#8FA3C0" stroke-width="2" fill="none"/>' +
+      '<ellipse cx="0" cy="' + (-60 - r) + '" rx="' + r * 0.86 + '" ry="' + r + '" fill="#E5533D"/><path d="M-5 -58 L5 -58 L0 -64 Z" fill="#C23B27"/>' +
+      '<ellipse cx="' + (-r * 0.35) + '" cy="' + (-60 - r * 1.35) + '" rx="' + r * 0.16 + '" ry="' + r * 0.26 + '" fill="#fff"/>';
+  }
+  function snake(s) {
+    var L = 60 * s, d = "M" + (-L) + " -14", n = Math.max(2, Math.round(s * 3)), w = (2 * L) / n;
+    for (var i = 0; i < n; i++) d += " q" + w / 2 + " " + (i % 2 ? 14 : -14) + " " + w + " 0";
+    return '<path d="' + d + '" stroke="#2FB36B" stroke-width="14" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="' + (L + 6) + '" cy="-14" r="11" fill="#2FB36B"/><circle cx="' + (L + 9) + '" cy="-18" r="2.6" fill="#1E2A4A"/><path d="M' + (L + 16) + ' -12 l8 2 m-8 -2 l8 -3" stroke="#E5533D" stroke-width="2"/>';
+  }
+  function pencil(s) {
+    var L = 70 * s;
+    return '<rect x="' + (-L / 2) + '" y="-30" width="' + L + '" height="18" rx="3" fill="#FFC928"/><rect x="' + (-L / 2 - 10) + '" y="-30" width="12" height="18" rx="3" fill="#F29A86"/>' +
+      '<path d="M' + (L / 2) + ' -30 L' + (L / 2 + 18) + ' -21 L' + (L / 2) + ' -12 Z" fill="#F7D9A6"/><path d="M' + (L / 2 + 12) + ' -24 L' + (L / 2 + 18) + ' -21 L' + (L / 2 + 12) + ' -18 Z" fill="#1E2A4A"/>';
+  }
+  function car(col, num) {
+    return '<rect x="-34" y="-26" width="68" height="20" rx="8" fill="' + col + '"/><path d="M-18 -26 L-10 -40 L14 -40 L22 -26 Z" fill="' + col + '"/>' +
+      '<path d="M-12 -28 L-7 -37 L3 -37 L3 -28 Z" fill="#DFF1FF"/><path d="M7 -28 L7 -37 L12 -37 L17 -28 Z" fill="#DFF1FF"/>' +
+      '<circle cx="-20" cy="-6" r="8" fill="#1E2A4A"/><circle cx="20" cy="-6" r="8" fill="#1E2A4A"/><circle cx="-20" cy="-6" r="3" fill="#C9D7E8"/><circle cx="20" cy="-6" r="3" fill="#C9D7E8"/>' +
+      '<rect x="-30" y="-20" width="60" height="4" rx="2" fill="#fff"/>';
+  }
+  function sky() {
+    return '<rect width="600" height="300" fill="#DFF1FF"/><ellipse cx="110" cy="50" rx="40" ry="14" fill="#fff"/><ellipse cx="138" cy="42" rx="26" ry="14" fill="#fff"/><rect y="262" width="600" height="38" fill="#8CD47E"/><rect y="262" width="600" height="5" fill="#6DBA5E"/>';
+  }
+  function svg(inner) { return '<svg viewBox="0 0 600 300" xmlns="' + NS + '">' + inner + "</svg>"; }
+
+  /* ---------------- the level ---------------- */
+  // game 1: put tall / taller / tallest on the right picture (ranks are placed in a random order)
+  var G1, G2, G3, G4; // this run's questions, drawn from the pools P1..P4 by newRun()
+  var P1 = [
+    { word: ["tall", "taller", "tallest"], art: giraffe, sizes: [0.62, 0.86, 1.12], say: "w_tall", thing: "giraffe", desc: [["the shortest", "最矮的"], ["in the middle", "中间的"], ["the tallest", "最高的"]] },
+    { word: ["big", "bigger", "biggest"], art: balloon, sizes: [0.7, 1.1, 1.6], say: "w_big", thing: "balloon", desc: [["the smallest", "最小的"], ["in the middle", "中间的"], ["the biggest", "最大的"]] },
+    { word: ["long", "longer", "longest"], art: snake, sizes: [0.6, 0.95, 1.35], say: "w_long", thing: "snake", desc: [["the shortest", "最短的"], ["in the middle", "中间的"], ["the longest", "最长的"]] },
+    { word: ["short", "shorter", "shortest"], art: pencil, sizes: [1.5, 1.0, 0.55], say: "w_short", thing: "pencil", desc: [["the longest", "最长的"], ["in the middle", "中间的"], ["the shortest", "最短的"]] },
+  ];
+  // game 2: watch the race, then fill the sentence. order = finishing places of [red, blue, green]
+  var END = { 1: 500, 2: 380, 3: 270 }; // where each place stops when the winner reaches the finish line
+  var CARS = [["red", "#E5533D", 1], ["blue", "#2F6FD6", 2], ["green", "#2FB36B", 3]];
+  var CZ = { red: "红车", blue: "蓝车", green: "绿车" };
+  var OPP = { faster: "slower", slower: "faster", fastest: "slowest", slowest: "fastest" };
+  var SUP = { faster: "fastest", slower: "slowest" }, CMP = { fastest: "faster", slowest: "slower" };
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  // three answer buttons in a random order; returns {opts, ans}
+  function mix(right, others) {
+    var o = shuffle([right].concat(others));
+    return { opts: o, ans: o.indexOf(right) };
+  }
+  // one race: a random finishing order and two questions about it (one "-er than", one "the -est"), in a random order
+  function makeRace(not) {
+    var order;
+    do { order = shuffle([1, 2, 3]); } while (not && order.join() === not.join());
+    var name = function (i) { return CARS[i][0]; };
+    var i = rnd(3), j = (i + 1 + rnd(2)) % 3;
+    var w = order[i] < order[j] ? "faster" : "slower", m = mix(w, [SUP[w], OPP[w]]);
+    var cmp = { en: "The " + name(i) + " car is", tail: "than the " + name(j) + " car.", opts: m.opts, ans: m.ans, say: "c_" + name(i) + "_" + w + "_" + name(j), tag: "er",
+      why: "The " + name(i) + " car came " + (w === "faster" ? "before" : "after") + " the " + name(j) + " car. Two cars → <b>" + w + " than</b>.",
+      zh: CZ[name(i)] + "比" + CZ[name(j)] + (w === "faster" ? "先" : "晚") + "到，两辆车比较：" + w + " than。" };
+    var k = order.indexOf(rnd(2) ? 1 : 3), s2 = order[k] === 1 ? "fastest" : "slowest", m2 = mix(s2, [CMP[s2], OPP[s2]]);
+    var sup = { en: "The " + name(k) + " car is the", tail: "of all.", opts: m2.opts, ans: m2.ans, say: "s_" + name(k) + "_" + s2, tag: "est",
+      why: "The " + name(k) + " car came " + (s2 === "fastest" ? "first" : "last") + " of all three → <b>the " + s2 + "</b>.",
+      zh: CZ[name(k)] + "三辆里" + (s2 === "fastest" ? "最先到：最快" : "最后到：最慢") + "，the " + s2 + "。" };
+    var places = [0, 1, 2].sort(function (a, b) { return order[a] - order[b]; }).map(function (c, n) { return name(c) + " " + ["1st", "2nd", "3rd"][n]; }).join(", ");
+    cmp.ctx = sup.ctx = "Race: " + places + ". ";
+    cmp.id = "race-" + cmp.say; sup.id = "race-" + sup.say;
+    return { order: order, qs: rnd(2) ? [cmp, sup] : [sup, cmp] };
+  }
+  // game 3: choose the word (easy → hard)
+  var P3 = [
+    { id: "dog", lvl: 2, tag: "spell", ref: "My dog", en: "My dog is the", tail: "dog on our street.", opts: ["bigest", "biggest", "bigger"], ans: 1, say: "f1", why: "big → bi<b>gg</b>est: double the g.", zh: "big 变最高级要双写 g：biggest。" },
+    { id: "box", lvl: 2, tag: "spell", ref: "This box", en: "This box is", tail: "than that one.", opts: ["heavier", "heaviest", "more heavy"], ans: 0, say: "f2", why: "Two boxes + than → heav<b>ier</b> (y → i).", zh: "两个比较用 -er，y 变 i：heavier。" },
+    { id: "puzzle", lvl: 3, tag: "more", ref: "This puzzle", en: "This puzzle is", tail: "than the last one.", opts: ["difficulter", "more difficult", "most difficult"], ans: 1, say: "f3", why: "Long word → <b>more</b> difficult.", zh: "长单词用 more：more difficult。" },
+    { id: "storm", lvl: 3, tag: "irr", ref: "today", en: "The storm today is", tail: "than the storm yesterday.", opts: ["badder", "worse", "worst"], ans: 1, say: "f4", why: "bad → <b>worse</b> → worst. Two storms → worse.", zh: "bad 是特殊词：worse 更坏，worst 最坏。" },
+    { id: "pictures", lvl: 2, tag: "irr", ref: "this one", en: "Of all my pictures, this one is the", tail: ".", opts: ["goodest", "better", "best"], ans: 2, say: "f5", why: "good → better → <b>best</b>. All my pictures → the best.", zh: "good 是特殊词：所有里最好用 the best。" },
+    { id: "walk", lvl: 3, tag: "more", ref: "you", en: "Please walk", tail: "than you did before.", opts: ["more carefully", "carefullier", "most carefully"], ans: 0, say: "f6", why: "carefully → <b>more</b> carefully (+ than).", zh: "carefully 用 more：more carefully。" },
+    { id: "tree", lvl: 1, tag: "er", ref: "This tree", en: "This tree is", tail: "than my house.", opts: ["taller", "tallest", "more tall"], ans: 0, say: "f7", why: "Two things + than → tall<b>er</b>.", zh: "两样东西比较，用 taller than。" },
+    { id: "snail", lvl: 1, tag: "est", ref: "The snail", en: "The snail is the", tail: "animal in the race.", opts: ["slower", "slowest", "most slow"], ans: 1, say: "f8", why: "Three animals in the race → the slow<b>est</b>.", zh: "三个动物里最慢：the slowest。" },
+    { id: "soup", lvl: 2, tag: "spell", ref: "This soup", en: "This soup is", tail: "than that soup.", opts: ["hoter", "hotter", "hottest"], ans: 1, say: "f9", why: "hot → ho<b>tt</b>er: double the t.", zh: "hot 变比较级要双写 t：hotter。" },
+    { id: "cake", lvl: 3, tag: "more", ref: "Mom's cake", en: "Mom's cake is", tail: "than my cake.", opts: ["deliciouser", "more delicious", "most delicious"], ans: 1, say: "f10", why: "Long word → <b>more</b> delicious.", zh: "长单词用 more：more delicious。" },
+    { id: "birthday", lvl: 3, tag: "spell", ref: "Today", en: "Today is the", tail: "day of my life!", opts: ["happiest", "happier", "most happy"], ans: 0, say: "f11", why: "All the days of my life → the happ<b>iest</b> (y → i).", zh: "一生中所有的日子里最开心：the happiest，y 变 i。" },
+  ];
+  // game 4: one chunk is wrong; tap it, then fix it
+  var P4 = [
+    { id: "taller", lvl: 1, tag: "more", chunks: ["My brother", "is", "more taller", "than me."], bad: 2, opts: ["taller", "tallest", "more tall"], ans: 0, robot: "r1", say: "e1", why: "Use <b>-er</b> or <b>more</b>, never both: taller.", zh: "-er 和 more 不能一起用：taller。" },
+    { id: "pizza", lvl: 1, tag: "irr", chunks: ["This", "is", "the", "goodest", "pizza in town."], bad: 3, opts: ["better", "best", "most good"], ans: 1, robot: "r2", say: "e2", why: "good → better → <b>best</b>.", zh: "good 的最高级是 best。" },
+    { id: "ben", lvl: 2, tag: "spell", chunks: ["Ben", "is", "happyer", "today", "than he was on Monday."], bad: 2, opts: ["happier", "more happy", "happiest"], ans: 0, robot: "r3", say: "e4", why: "happy → happ<b>i</b>er: change y to i.", zh: "happy 变比较级，y 变 i：happier。" },
+    { id: "kites", lvl: 3, tag: "est", chunks: ["Of all three kites,", "the red one", "is", "the", "higher."], bad: 4, opts: ["highest.", "more high.", "highter."], ans: 0, robot: "r4", say: "e3", why: "All three kites → the high<b>est</b>.", zh: "三个里最高：the highest。" },
+    { id: "movie", lvl: 3, tag: "more", chunks: ["That was", "the", "most funniest", "movie", "of all."], bad: 2, opts: ["funniest", "funnier", "most funny"], ans: 0, robot: "r6", say: "e6", why: "funny → funn<b>iest</b>. Never <b>most</b> + -est.", zh: "most 和 -est 不能一起用：funniest。" },
+    { id: "bag", lvl: 2, tag: "spell", chunks: ["My bag", "is", "heavyer", "than your bag."], bad: 2, opts: ["heavier", "heaviest", "more heavy"], ans: 0, robot: "r7", say: "e7", why: "heavy → heav<b>i</b>er: change y to i.", zh: "heavy 变比较级，y 变 i：heavier。" },
+    { id: "today", lvl: 1, tag: "irr", chunks: ["Today", "is", "badder", "than yesterday."], bad: 2, opts: ["worse", "worst", "more bad"], ans: 0, robot: "r8", say: "e8", why: "bad → <b>worse</b> → worst.", zh: "bad 是特殊词：比较级是 worse。" },
+    { id: "sam", lvl: 1, tag: "more", chunks: ["Sam", "runs", "more fast", "than Leo."], bad: 2, opts: ["faster", "fastest", "most fast"], ans: 0, robot: "r9", say: "e9", why: "Short word → fast<b>er</b>, not more fast.", zh: "短单词加 -er：faster，不用 more fast。" },
+    { id: "mia", lvl: 2, tag: "spell", chunks: ["Mia's dog", "is the", "bigest", "dog in the park."], bad: 2, opts: ["biggest", "bigger", "most big"], ans: 0, robot: "r10", say: "e10", why: "big → bi<b>gg</b>est: double the g.", zh: "big 变最高级要双写 g：biggest。" },
+    { id: "book", lvl: 3, tag: "more", chunks: ["This book", "is", "interestinger", "than that one."], bad: 2, opts: ["more interesting", "most interesting", "interesting"], ans: 0, robot: "r11", say: "e11", why: "Long word → <b>more</b> interesting.", zh: "长单词用 more：more interesting。" },
+    { id: "tree", lvl: 1, tag: "est", chunks: ["This is", "the", "most tall", "tree in the park."], bad: 2, opts: ["tallest", "taller", "most taller"], ans: 0, robot: "r12", say: "e12", why: "Short word → the tall<b>est</b>, not most tall.", zh: "短单词加 -est：the tallest，不用 most tall。" },
+  ];
+  // sentences that are already right: one of them comes as question 4 or 5 of the robot game
+  var P4OK = [
+    { id: "cat", chunks: ["My cat", "is", "smaller", "than", "your cat."], bad: -1, robot: "r5", say: "e5", why: "Two cats + than → small<b>er</b>. It was right!", zh: "两只猫比较，用 smaller than，这句话是对的。" },
+    { id: "cheetah", chunks: ["The cheetah", "is", "the", "fastest", "animal of all."], bad: -1, robot: "r13", say: "e13", why: "All the animals → the fast<b>est</b>. It was right!", zh: "所有动物里最快：the fastest，这句话是对的。" },
+    { id: "difficult", chunks: ["This puzzle", "is", "more difficult", "than that one."], bad: -1, robot: "r14", say: "e14", why: "Long word → <b>more</b> difficult. It was right!", zh: "长单词用 more：more difficult，这句话是对的。" },
+    { id: "drawing", chunks: ["Your drawing", "is", "better", "than mine."], bad: -1, robot: "r15", say: "e15", why: "good → <b>better</b> → best. It was right!", zh: "good 的比较级是 better，这句话是对的。" },
+  ];
+  P4OK.forEach(function (q) { q.tag = "check"; q.lvl = 2; });
+  // pick n from a pool, easy → hard (the same level keeps a random order)
+  function pick(pool, n) {
+    return shuffle(pool).slice(0, n).map(function (q, i) { return [q, i]; })
+      .sort(function (a, b) { return (a[0].lvl - b[0].lvl) || (a[1] - b[1]); }).map(function (x) { return x[0]; });
+  }
+  function newRun() {
+    G1 = shuffle(P1);
+    var r1 = makeRace(null);
+    G2 = [r1, makeRace(r1.order)];
+    G3 = pick(P3, 6);
+    G4 = pick(P4, 5);
+    G4.splice(3 + rnd(2), 0, P4OK[rnd(P4OK.length)]);
+  }
+  var GAMES = [
+    { t: "Line Them Up", zh: "排排站：把词放到对的图上", intro: "i1", n: 4, play: playG1 },
+    { t: "Race Day", zh: "赛车比赛：看比赛，选对的词", intro: "i2", n: 4, play: playG2 },
+    { t: "Picture Sentences", zh: "看图选词：选出合适的词", intro: "i3", n: 6, play: playG3 },
+    { t: "Fix the Robot", zh: "修机器人：找出错误并改正", intro: null, n: 6, play: playG4 },
+  ];
+  var TOTAL = 0; GAMES.forEach(function (g) { TOTAL += g.n; });
+  var res = [], score = 0;
+  // a missed question: remembered for Smart Review and for the parent report (by kind of mistake)
+  var missed = [], tagMiss = {};
+  function plain(h) { return String(h).replace(/<[^>]+>/g, ""); }
+  function mark(ok, card) {
+    if (!ok && card) { missed.push(card); tagMiss[card.tag] = (tagMiss[card.tag] || 0) + 1; }
+    res.push(ok);
+    if (ok) score++;
+    scoreEl.textContent = "⭐ " + score;
+    drawBar();
+  }
+  function drawBar() {
+    var h = "";
+    for (var i = 0; i < TOTAL; i++) h += '<i data-i="' + i + '" title="Question ' + (i + 1) + '" class="' + (i < res.length ? (res[i] === null ? "skip" : res[i] ? "ok" : "bad") : i === res.length ? "now" : "") + '"></i>';
+    barEl.innerHTML = h;
+  }
+  function title(g) { gtitle.innerHTML = "<b>" + (GAMES.indexOf(g) + 1) + ". " + g.t + "</b><span>" + g.zh + "</span>"; }
+  function startGame(i, round, sub) {
+    run++;
+    if (i >= GAMES.length) return finish();
+    stage.classList.remove("fit");
+    var g = GAMES[i];
+    title(g);
+    if (!round && !sub) say(g.intro);
+    g.play(round || 0, function () { startGame(i + 1); }, sub || 0);
+  }
+  function nextBtn(cb, label) {
+    var b = document.createElement("button");
+    b.className = "btn rise"; b.style.marginTop = "12px";
+    b.innerHTML = label || "Next ▶ <small>下一题</small>";
+    b.onclick = function () { run++; cb(); };
+    panel.appendChild(b);
+  }
+
+  /* ---- game 1: drag (or tap, then tap) each word onto its picture ---- */
+  function playG1(r, done) {
+    if (r >= G1.length) return done();
+    var R = G1[r], X = [110, 300, 490], ranks = shuffle([0, 1, 2]), placed = 0, wrong = false, sel = null, card = null;
+    var inner = sky();
+    ranks.forEach(function (rk, k) {
+      inner += '<g data-slot="' + k + '" data-rank="' + rk + '" style="cursor:pointer"><rect x="' + (X[k] - 90) + '" y="20" width="180" height="280" fill="none" pointer-events="all"/>' +
+        '<g transform="translate(' + (X[k] - (R.art === giraffe ? 14 : 0)) + ' 262)">' + R.art(R.sizes[rk]) + '</g><g class="lab"></g></g>';
+    });
+    stage.innerHTML = svg(inner);
+    panel.innerHTML = '<div class="q"><div class="en">Put each word on the right picture.</div><div class="zh">把每个词放到对的图上。</div><div class="tray" id="tray"></div><div class="note" id="note"></div></div>';
+    var tray = $("tray");
+    shuffle([0, 1, 2]).forEach(function (w) {
+      var c = document.createElement("button");
+      c.className = "card"; c.textContent = R.word[w]; c.setAttribute("data-w", w);
+      tray.appendChild(c);
+      c.onclick = function () { if (c.dragged) { c.dragged = false; return; } sel = sel === c ? null : c; Array.prototype.forEach.call(tray.children, function (x) { x.classList.toggle("sel", x === sel); }); };
+      dragify(c, function (slot) { drop(c, slot); });
+    });
+    Array.prototype.forEach.call(stage.querySelectorAll("[data-slot]"), function (g) {
+      g.addEventListener("click", function () { if (sel) drop(sel, g); });
+    });
+    function drop(c, g) {
+      if (!g || g.getAttribute("data-done")) return;
+      var w = +c.getAttribute("data-w"), rk = +g.getAttribute("data-rank"), k = +g.getAttribute("data-slot");
+      sel = null; c.classList.remove("sel");
+      if (w === rk) {
+        tone(true);
+        g.setAttribute("data-done", "1");
+        c.classList.add("used");
+        g.querySelector(".lab").innerHTML = '<g class="pop"><rect x="' + (X[k] - 62) + '" y="268" width="124" height="30" rx="10" fill="#DDF7E8" stroke="#2FB36B" stroke-width="3"/><text x="' + X[k] + '" y="290" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="21" fill="#1E2A4A">' + R.word[w] + "</text></g>";
+        if (++placed === 3) {
+          mark(!wrong, card);
+          $("note").innerHTML = "<b>" + R.word.join(" → ") + "</b>";
+          say(R.say);
+          nextBtn(function () { playG1(r + 1, done); }, r + 1 < G1.length ? null : "Next game ▶ <small>下一个游戏</small>");
+        }
+      } else {
+        tone(false);
+        wrong = true;
+        if (!card) card = { id: "line-" + R.say + "-" + rk, tag: rk === 2 ? "est" : "er", choices: R.word, answer: rk,
+          q: "Three " + R.thing + "s in a row. Which word goes with " + (rk === 1 ? "the " + R.thing + " in the middle" : R.desc[rk][0] + " " + R.thing) + "?",
+          explain: R.word.join(" → ") };
+        c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake");
+        var d = R.desc[rk];
+        $("note").innerHTML = "That one is <b>" + d[0] + "</b> of the three. 这个是三个里" + d[1] + "。";
+      }
+    }
+  }
+  // pointer drag for a card; calls back with the [data-slot] group under the finger.
+  // The move and release are listened for on the whole page (not on the card), so a release is never lost,
+  // whatever the browser does with the pointer; if the drag is cut off, the card is dropped where it was last.
+  function dragify(c, onDrop) {
+    var ghost = null, sx = 0, sy = 0, lx = 0, ly = 0, down = false, moved = false, hi = null, pid = null;
+    function light(g) {
+      if (hi === g) return;
+      if (hi) (hi.querySelector("rect") || hi).classList.remove("slot-hi");
+      hi = g;
+      if (g && !g.getAttribute("data-done")) (g.querySelector("rect") || g).classList.add("slot-hi");
+    }
+    function move(e) {
+      if (!down || (pid !== null && e.pointerId !== pid)) return;
+      lx = e.clientX; ly = e.clientY;
+      if (!moved && Math.abs(lx - sx) + Math.abs(ly - sy) < 8) return;
+      if (e.cancelable) e.preventDefault();
+      if (!moved) {
+        moved = true;
+        ghost = c.cloneNode(true);
+        ghost.className = "card sel ghost" + (c.classList.contains("gear") ? " gear" : "");
+        var gt = ghost.querySelector(".tapme"); if (gt) gt.parentNode.removeChild(gt);
+        document.body.appendChild(ghost);
+        c.classList.add("lift");
+      }
+      ghost.style.left = lx + "px"; ghost.style.top = ly + "px";
+      light(slotAt(lx, ly));
+    }
+    function stop(drop) {
+      if (!down) return;
+      down = false;
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", cancel);
+      if (!moved) return;
+      moved = false;
+      c.dragged = true;
+      setTimeout(function () { c.dragged = false; }, 60);
+      if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost);
+      ghost = null;
+      c.classList.remove("lift");
+      var g = slotAt(lx, ly);
+      light(null);
+      if (drop) onDrop(g);
+    }
+    function up(e) { if (pid !== null && e.pointerId !== pid) return; lx = e.clientX; ly = e.clientY; stop(true); }
+    function cancel() { stop(true); }
+    c.addEventListener("pointerdown", function (e) {
+      if (c.classList.contains("used") || c.classList.contains("wrong") || c.classList.contains("off") || down) return;
+      down = true; moved = false; pid = e.pointerId;
+      sx = lx = e.clientX; sy = ly = e.clientY;
+      window.addEventListener("pointermove", move, { passive: false });
+      window.addEventListener("pointerup", up);
+      window.addEventListener("pointercancel", cancel);
+    });
+  }
+  function slotAt(x, y) {
+    var el = document.elementFromPoint(x, y);
+    return el && el.closest ? el.closest("[data-slot]") : null;
+  }
+
+  /* ---- shared: three answer buttons. A wrong pick: the right button pulses with "Tap me" and the child taps it.
+     Either way the right word then flies into the sentence. onRight(firstTry) runs after it lands. ---- */
+  function answers(opts, list, ans, target, onRight) {
+    var my = run, missed = false;
+    opts.innerHTML = "";
+    list.forEach(function (o, k) {
+      var b = document.createElement("button");
+      b.textContent = o;
+      b.onclick = function () {
+        if (my !== run || b.disabled) return;
+        if (k !== ans) {
+          tone(false);
+          missed = true;
+          b.className = "wrong";
+          b.disabled = true;
+          Array.prototype.forEach.call(opts.children, function (x, j) { if (j !== ans) x.disabled = true; });
+          var rb = opts.children[ans];
+          rb.className = "pulse";
+          if (!rb.querySelector(".tapme")) rb.insertAdjacentHTML("beforeend", '<span class="tapme">👆 Tap me 点我</span>');
+          return;
+        }
+        Array.prototype.forEach.call(opts.children, function (x) { x.disabled = true; });
+        b.className = "right";
+        var t = b.querySelector(".tapme");
+        if (t) t.parentNode.removeChild(t);
+        tone(true);
+        fly(b, target, list[ans], function () { if (my === run) onRight(!missed); });
+      };
+      opts.appendChild(b);
+    });
+  }
+  // a copy of the word moves from the button into the sentence
+  function fly(from, to, word, cb) {
+    var a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+    var g = document.createElement("div");
+    g.className = "flyword";
+    g.textContent = word;
+    g.style.left = a.left + a.width / 2 + "px";
+    g.style.top = a.top + a.height / 2 + "px";
+    document.body.appendChild(g);
+    void g.offsetWidth;
+    g.style.left = b.left + b.width / 2 + "px";
+    g.style.top = b.top + b.height / 2 + "px";
+    setTimeout(function () {
+      if (g.parentNode) g.parentNode.removeChild(g);
+      cb();
+    }, 620);
+  }
+
+  /* ---- shared: a sentence with a blank and three choices ---- */
+  function choose(q, onDone) {
+    var my = run;
+    var en = q.en, tail = q.tail;
+    if (q.ref) {
+      var span = '<span class="ref" id="ref">' + q.ref + "</span>";
+      if (en.indexOf(q.ref) > -1) en = en.replace(q.ref, span); else tail = tail.replace(q.ref, span);
+    }
+    panel.innerHTML = '<div class="q"><div class="en">' + en + ' <span class="blank" id="blank">&nbsp;</span> ' + tail + '</div><div class="opts" id="opts"></div><div class="note" id="note"></div></div>';
+    // tapping the underlined words makes the thing in the picture hop again
+    if ($("ref")) $("ref").onclick = function () { var f = $("focus"); if (!f) return; f.classList.remove("hop"); void f.getBoundingClientRect(); f.classList.add("hop"); };
+    answers($("opts"), q.opts, q.ans, $("blank"), function (ok) {
+      $("blank").innerHTML = '<span class="hl land">' + q.opts[q.ans] + "</span>";
+      $("note").innerHTML = (ok ? "✓ " : "") + q.why + "<br>" + q.zh;
+      mark(ok, { id: q.id, tag: q.tag, q: (q.ctx || "") + q.en + " ___" + (q.tail === "." ? "." : " " + q.tail), choices: q.opts, answer: q.ans, explain: plain(q.why) + " " + q.zh });
+      say(q.say);
+      onDone();
+    });
+  }
+
+  /* ---- game 2: race ---- */
+  function playG2(r, done, k0) {
+    if (r >= G2.length) return done();
+    var R = G2[r], my = run;
+    var inner = '<rect width="600" height="300" fill="#DFF1FF"/><rect y="60" width="600" height="240" fill="#9AA6B8"/>' +
+      '<rect y="136" width="600" height="4" fill="#fff"/><rect y="216" width="600" height="4" fill="#fff"/>' +
+      '<rect x="540" y="60" width="14" height="240" fill="#fff"/><rect x="540" y="60" width="7" height="12" fill="#1E2A4A"/><rect x="547" y="72" width="7" height="12" fill="#1E2A4A"/><rect x="540" y="84" width="7" height="12" fill="#1E2A4A"/><rect x="547" y="96" width="7" height="12" fill="#1E2A4A"/><rect x="540" y="108" width="7" height="12" fill="#1E2A4A"/><rect x="547" y="120" width="7" height="12" fill="#1E2A4A"/>' +
+      '<text x="20" y="40" font-family="Fredoka,sans-serif" font-weight="700" font-size="22" fill="#1E2A4A">Race ' + (r + 1) + "</text>";
+    CARS.forEach(function (c, i) {
+      inner += '<g id="car' + i + '" style="transform:translate(60px,' + (124 + i * 80) + 'px);transition:transform 3s cubic-bezier(.3,0,.7,1)">' + car(c[1], c[2]) + "</g><g id=\"pl" + i + '"></g>';
+    });
+    stage.innerHTML = svg(inner);
+    panel.innerHTML = '<div class="q"><div class="en">Watch the race!</div><div class="zh">看比赛！</div></div>';
+    setTimeout(function () {
+      if (my !== run) return;
+      // all three drive for the same time; the race ends when the winner reaches the line, so the others stop behind it
+      CARS.forEach(function (c, i) { $("car" + i).style.transform = "translate(" + END[R.order[i]] + "px," + (124 + i * 80) + "px)"; });
+    }, 900);
+    var NAMES = ["1st", "2nd", "3rd"];
+    setTimeout(function () {
+      if (my !== run) return;
+      CARS.forEach(function (c, i) {
+        $("pl" + i).innerHTML = '<g class="pop"><circle cx="' + (END[R.order[i]] - 68) + '" cy="' + (104 + i * 80) + '" r="21" fill="' + (R.order[i] === 1 ? "#FFC928" : "#fff") + '" stroke="#1E2A4A" stroke-width="3"/><text x="' + (END[R.order[i]] - 68) + '" y="' + (111 + i * 80) + '" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="17" fill="#1E2A4A">' + NAMES[R.order[i] - 1] + "</text></g>";
+      });
+      ask(k0 || 0);
+    }, 900 + 3000 + 200);
+    function ask(k) {
+      if (my !== run) return;
+      if (k >= R.qs.length) return playG2(r + 1, done);
+      choose(R.qs[k], function () { nextBtn(function () { my = run; ask(k + 1); }, k + 1 < R.qs.length ? null : r + 1 < G2.length ? "Next race ▶ <small>下一场</small>" : "Next game ▶ <small>下一个游戏</small>"); });
+    }
+  }
+
+  /* ---- game 3: word machine ---- */
+  /* pictures that go with each sentence of game 3 */
+  function txt(x, y, t, size, col) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="' + (size || 18) + '" fill="' + (col || "#1E2A4A") + '">' + t + "</text>"; }
+  function dog(x, y, s, col) {
+    return '<g transform="translate(' + x + " " + y + ") scale(" + s + ')">' +
+      '<rect x="-26" y="-22" width="8" height="22" rx="3" fill="' + col + '"/><rect x="-12" y="-22" width="8" height="22" rx="3" fill="' + col + '"/><rect x="10" y="-22" width="8" height="22" rx="3" fill="' + col + '"/><rect x="22" y="-22" width="8" height="22" rx="3" fill="' + col + '"/>' +
+      '<path d="M-30 -34 Q-46 -50 -40 -60" stroke="' + col + '" stroke-width="6" fill="none" stroke-linecap="round"/>' +
+      '<ellipse cx="0" cy="-32" rx="34" ry="16" fill="' + col + '"/><circle cx="34" cy="-50" r="16" fill="' + col + '"/>' +
+      '<ellipse cx="26" cy="-58" rx="7" ry="12" transform="rotate(25 26 -58)" fill="#6B4A2B"/><ellipse cx="47" cy="-47" rx="8" ry="6" fill="#F4E1C6"/>' +
+      '<circle cx="53" cy="-49" r="3.5" fill="#1E2A4A"/><circle cx="38" cy="-54" r="2.6" fill="#1E2A4A"/></g>';
+  }
+  function box(x, y, w, col) {
+    return '<rect x="' + (x - w / 2) + '" y="' + (y - w) + '" width="' + w + '" height="' + w + '" rx="4" fill="' + col + '"/><rect x="' + (x - w / 2) + '" y="' + (y - w * 0.62) + '" width="' + w + '" height="' + w * 0.14 + '" fill="#B8813F"/>';
+  }
+  function kid(x, y) {
+    return '<g transform="translate(' + x + " " + y + ')"><circle cx="0" cy="-92" r="15" fill="#F2C9A0"/><path d="M-15 -96 Q0 -116 15 -96 Z" fill="#6B4A2B"/><circle cx="5" cy="-93" r="2.2" fill="#1E2A4A"/>' +
+      '<rect x="-12" y="-76" width="24" height="38" rx="8" fill="#2F6FD6"/><path d="M-12 -70 L-40 -82 M12 -70 L40 -82" stroke="#F2C9A0" stroke-width="7" stroke-linecap="round"/>' +
+      '<path d="M-6 -40 L-12 -6 M6 -40 L16 -10" stroke="#1E2A4A" stroke-width="8" stroke-linecap="round"/><ellipse cx="-14" cy="-4" rx="8" ry="4" fill="#E5533D"/><ellipse cx="19" cy="-9" rx="8" ry="4" transform="rotate(-20 19 -9)" fill="#E5533D"/></g>';
+  }
+  function cloud(x, y, s, col) {
+    return '<g transform="translate(' + x + " " + y + ") scale(" + s + ')"><ellipse cx="0" cy="0" rx="46" ry="22" fill="' + col + '"/><ellipse cx="-22" cy="-12" rx="24" ry="20" fill="' + col + '"/><ellipse cx="18" cy="-18" rx="28" ry="24" fill="' + col + '"/></g>';
+  }
+  function rain(x, y, n, len) {
+    var h = "";
+    for (var i = 0; i < n; i++) h += '<line x1="' + (x - 40 + i * (80 / Math.max(1, n - 1))) + '" y1="' + (y + (i % 2) * 14) + '" x2="' + (x - 46 + i * (80 / Math.max(1, n - 1))) + '" y2="' + (y + len + (i % 2) * 14) + '" stroke="#2F6FD6" stroke-width="4" stroke-linecap="round"/>';
+    return h;
+  }
+  // the thing the sentence talks about: an orange name tag (with a little pointer) and a hop when the question starts
+  function tag(x, y, t, down) {
+    var w = t.length * 11 + 26;
+    return '<g><rect x="' + (x - w / 2) + '" y="' + (y - 17) + '" width="' + w + '" height="30" rx="15" fill="#FF8A3D"/>' +
+      (down ? '<path d="M' + (x - 8) + " " + (y + 12) + " L" + x + " " + (y + 22) + " L" + (x + 8) + " " + (y + 12) + ' Z" fill="#FF8A3D"/>' : '<path d="M' + (x - 8) + " " + (y - 16) + " L" + x + " " + (y - 26) + " L" + (x + 8) + " " + (y - 16) + ' Z" fill="#FF8A3D"/>') +
+      txt(x, y + 5, t, 17, "#fff") + "</g>";
+  }
+  function focus(inner) { return '<g class="hop" id="focus">' + inner + "</g>"; }
+  var STAR = "M0 -16 L4.7 -5 L16 -5 L7 2 L10.5 14 L0 7 L-10.5 14 L-7 2 L-16 -5 L-4.7 -5 Z";
+  var PICS = [
+    function () { // the biggest dog on our street
+      return '<rect width="600" height="300" fill="#DFF1FF"/><rect x="30" y="70" width="110" height="130" fill="#F7D9A6"/><path d="M20 72 L85 26 L150 72 Z" fill="#E5533D"/><rect x="70" y="140" width="30" height="60" fill="#8A5A2B"/>' +
+        '<rect x="450" y="90" width="120" height="110" fill="#BFE3FF"/><path d="M440 92 L510 44 L580 92 Z" fill="#2F6FD6"/><rect x="495" y="145" width="28" height="55" fill="#8A5A2B"/>' +
+        '<rect y="200" width="600" height="34" fill="#D5DCE6"/><rect y="234" width="600" height="66" fill="#9AA6B8"/><rect x="40" y="262" width="60" height="6" fill="#fff"/><rect x="180" y="262" width="60" height="6" fill="#fff"/><rect x="320" y="262" width="60" height="6" fill="#fff"/><rect x="460" y="262" width="60" height="6" fill="#fff"/>' +
+        dog(150, 228, 0.7, "#C98A4B") + dog(300, 228, 1.0, "#8A5A2B") + focus(dog(450, 228, 1.45, "#E0B070")) + tag(480, 116, "my dog", true);
+    },
+    function () { // this box is heavier than that one
+      return '<rect width="600" height="300" fill="#FFF4E0"/><path d="M300 270 L270 270 L300 150 L330 270 Z" fill="#8FA3C0"/>' +
+        '<g transform="rotate(-12 300 150)"><rect x="110" y="144" width="380" height="12" rx="6" fill="#6C8BC2"/>' + focus(box(170, 144, 70, "#D9A35C")) + box(430, 144, 44, "#D9A35C") + "</g>" +
+        tag(170, 240, "this box") + txt(440, 205, "that one", 19, "#4A5878") +
+        '<rect y="270" width="600" height="30" fill="#E8D3B0"/>';
+    },
+    function () { // this puzzle is more difficult than the last one
+      var h = '<rect width="600" height="300" fill="#F1F6FC"/><rect x="60" y="80" width="140" height="140" rx="10" fill="#fff" stroke="#C9D7E8" stroke-width="4"/>';
+      var C4 = ["#FFD84D", "#2FB36B", "#2F6FD6", "#E5533D"];
+      for (var i = 0; i < 4; i++) h += '<rect x="' + (70 + (i % 2) * 62) + '" y="' + (90 + Math.floor(i / 2) * 62) + '" width="58" height="58" rx="6" fill="' + C4[i] + '"/>';
+      var big = '<rect x="290" y="30" width="250" height="210" rx="10" fill="#fff" stroke="#C9D7E8" stroke-width="4"/>';
+      var C = ["#FFD84D", "#2FB36B", "#2F6FD6", "#E5533D", "#9B6BD6", "#F29A86", "#7FC8E8"];
+      for (var r = 0; r < 7; r++) for (var c = 0; c < 9; c++) big += '<rect x="' + (298 + c * 26.4) + '" y="' + (38 + r * 28) + '" width="24" height="26" rx="3" fill="' + C[(r * 3 + c * 5) % 7] + '"/>';
+      return h + focus(big) + txt(130, 250, "the last one", 19, "#4A5878") + tag(415, 274, "this puzzle");
+    },
+    function () { // the storm today is worse than the storm yesterday
+      return '<rect width="300" height="300" fill="#DFF1FF"/><rect x="300" width="300" height="300" fill="#5E6B82"/><rect x="298" width="4" height="300" fill="#fff"/>' +
+        cloud(150, 110, 1, "#fff") + rain(150, 145, 3, 16) + '<rect y="250" width="300" height="50" fill="#8CD47E"/><rect x="200" y="190" width="12" height="60" fill="#8A5A2B"/><circle cx="206" cy="180" r="28" fill="#2FB36B"/>' +
+        focus(cloud(450, 100, 1.2, "#3A4459") + rain(450, 140, 7, 50) + '<path d="M470 120 L450 170 L470 170 L452 220" stroke="#FFD84D" stroke-width="7" fill="none" stroke-linejoin="round"/>') +
+        '<rect x="300" y="250" width="300" height="50" fill="#5E8C55"/><path d="M528 250 Q534 220 556 196" stroke="#8A5A2B" stroke-width="12" fill="none"/><ellipse cx="566" cy="186" rx="30" ry="22" fill="#2E7D4F"/>' +
+        txt(150, 40, "Yesterday", 24) + tag(450, 34, "today", true);
+    },
+    function () { // of all my pictures, this one is the best
+      var frames = [[120, "#BFE3FF"], [300, "#FFF4C2"], [480, "#DDF7E8"]], h = '<rect width="600" height="300" fill="#F7EFE3"/><rect y="262" width="600" height="38" fill="#D9B98C"/>';
+      function frame(f) { return '<rect x="' + (f[0] - 70) + '" y="60" width="140" height="120" rx="6" fill="#8A5A2B"/><rect x="' + (f[0] - 60) + '" y="70" width="120" height="100" fill="' + f[1] + '"/>'; }
+      h += frame(frames[0]) + frame(frames[2]);
+      h += '<rect x="70" y="120" width="44" height="40" fill="#E5533D"/><path d="M64 122 L92 98 L120 122 Z" fill="#8A5A2B"/><circle cx="150" cy="96" r="12" fill="#FFC928"/>';
+      h += '<path d="M430 160 Q480 110 530 160 Z" fill="#2F6FD6"/><circle cx="480" cy="100" r="14" fill="#FFC928"/>';
+      h += focus(frame(frames[1]) + '<circle cx="300" cy="105" r="20" fill="#FFC928"/><path d="M300 125 L300 160" stroke="#2FB36B" stroke-width="5"/><circle cx="300" cy="105" r="8" fill="#E5533D"/><ellipse cx="282" cy="140" rx="12" ry="6" fill="#2FB36B"/>' +
+        '<path d="M290 182 L282 222 L300 212 L318 222 L310 182 Z" fill="#E5533D"/><circle cx="300" cy="186" r="20" fill="#FFC928"/><path transform="translate(300 187) scale(.8)" d="' + STAR + '" fill="#fff"/>');
+      return h + tag(300, 34, "this one", true);
+    },
+    function () { // please walk more carefully than you did before
+      return '<rect width="600" height="300" fill="#EAF4FF"/><rect y="230" width="600" height="70" fill="#C9D7E8"/>' +
+        '<ellipse cx="300" cy="262" rx="120" ry="16" fill="#9DC8F2"/><ellipse cx="270" cy="256" rx="30" ry="4" fill="#fff"/>' +
+        '<g transform="translate(110 232)"><path d="M-34 0 L-14 -96 L14 -96 L34 0" fill="#FFD84D" stroke="#E0B400" stroke-width="4" stroke-linejoin="round"/><path d="M-10 -70 L0 -86 L10 -70 Z" fill="#1E2A4A"/>' +
+        txt(0, -46, "WET", 15) + txt(0, -28, "FLOOR", 13) + "</g>" + focus(kid(330, 250)) + tag(330, 120, "you", true);
+    },
+    function () { // this tree is taller than my house
+      return '<rect width="600" height="300" fill="#DFF1FF"/><rect y="250" width="600" height="50" fill="#8CD47E"/>' +
+        '<rect x="370" y="160" width="130" height="90" fill="#F7D9A6"/><path d="M358 162 L435 110 L512 162 Z" fill="#E5533D"/><rect x="420" y="200" width="30" height="50" fill="#8A5A2B"/><rect x="385" y="180" width="26" height="22" fill="#BFE3FF"/>' +
+        txt(435, 98, "my house", 18, "#4A5878") +
+        focus('<rect x="188" y="130" width="26" height="120" rx="6" fill="#8A5A2B"/><circle cx="201" cy="70" r="52" fill="#2FB36B"/><circle cx="160" cy="112" r="38" fill="#2FB36B"/><circle cx="242" cy="112" r="38" fill="#2FB36B"/><circle cx="182" cy="56" r="10" fill="#E5533D"/><circle cx="226" cy="92" r="10" fill="#E5533D"/>') +
+        tag(201, 280, "this tree");
+    },
+    function () { // the snail is the slowest animal in the race
+      var h = '<rect width="600" height="300" fill="#DFF1FF"/><rect y="150" width="600" height="150" fill="#B6E39C"/><rect y="150" width="600" height="5" fill="#fff"/>';
+      for (var i = 0; i < 8; i++) h += '<rect x="' + (548 + (i % 2) * 10) + '" y="' + (150 + i * 18) + '" width="10" height="18" fill="#1E2A4A"/><rect x="' + (558 - (i % 2) * 10) + '" y="' + (150 + i * 18) + '" width="10" height="18" fill="#fff"/>';
+      // rabbit near the finish, turtle in the middle, snail far behind
+      h += '<g transform="translate(500 250)"><ellipse cx="0" cy="-22" rx="26" ry="18" fill="#fff" stroke="#C9D7E8" stroke-width="3"/><circle cx="24" cy="-40" r="14" fill="#fff" stroke="#C9D7E8" stroke-width="3"/><ellipse cx="20" cy="-68" rx="5" ry="18" fill="#fff" stroke="#C9D7E8" stroke-width="3"/><ellipse cx="32" cy="-66" rx="5" ry="17" fill="#fff" stroke="#C9D7E8" stroke-width="3"/><circle cx="29" cy="-42" r="2.6" fill="#1E2A4A"/><circle cx="-26" cy="-24" r="7" fill="#fff" stroke="#C9D7E8" stroke-width="3"/></g>';
+      h += '<g transform="translate(320 250)"><ellipse cx="0" cy="-20" rx="34" ry="20" fill="#2F9E5B"/><path d="M-20 -24 L0 -34 L20 -24 L0 -14 Z" fill="#7FD39A"/><circle cx="40" cy="-14" r="10" fill="#9BD07A"/><circle cx="44" cy="-16" r="2.4" fill="#1E2A4A"/><rect x="-26" y="-6" width="10" height="10" rx="3" fill="#9BD07A"/><rect x="16" y="-6" width="10" height="10" rx="3" fill="#9BD07A"/></g>';
+      h += focus('<g transform="translate(110 250)"><path d="M-34 0 Q-36 -10 -20 -10 L26 -10 Q34 -12 36 -24 L42 -40 M36 -24 L30 -40" stroke="#E0A86A" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M-34 -4 L28 -4" stroke="#E0A86A" stroke-width="10" stroke-linecap="round"/><circle cx="-6" cy="-30" r="24" fill="#C9772E"/><path d="M-6 -30 m-14 0 a14 14 0 1 1 14 14 a9 9 0 1 1 -9 -9 a4 4 0 1 1 4 4" fill="none" stroke="#8A4A16" stroke-width="3"/><circle cx="42" cy="-42" r="3" fill="#1E2A4A"/><circle cx="30" cy="-42" r="3" fill="#1E2A4A"/></g>');
+      return h + tag(110, 168, "the snail", true);
+    },
+    function () { // this soup is hotter than that soup
+      function bowl(x) { return '<path d="M' + (x - 80) + ' 190 Q' + x + ' 290 ' + (x + 80) + ' 190 Z" fill="#fff" stroke="#C9D7E8" stroke-width="4"/><rect x="' + (x - 86) + '" y="182" width="172" height="14" rx="7" fill="#FF8A3D"/>'; }
+      function steam(x, n, tall) { var h = ""; for (var i = 0; i < n; i++) { var sx = x - 30 + i * 30; h += '<path d="M' + sx + ' 172 q-14 -' + tall / 4 + ' 0 -' + tall / 2 + ' t0 -' + tall / 2 + '" stroke="' + (tall > 60 ? "#E5533D" : "#C9D7E8") + '" stroke-width="6" fill="none" stroke-linecap="round"/>'; } return h; }
+      return '<rect width="600" height="300" fill="#FFF4E0"/><rect y="250" width="600" height="50" fill="#D9A35C"/>' +
+        focus(bowl(170) + steam(170, 3, 110)) + bowl(430) + steam(430, 1, 30) +
+        tag(170, 278, "this soup") + txt(430, 290, "that soup", 19, "#4A5878");
+    },
+    function () { // mom's cake is more delicious than my cake
+      var mom = '<rect x="100" y="190" width="170" height="60" rx="8" fill="#F29A86"/><rect x="120" y="140" width="130" height="52" rx="8" fill="#FFD7E0"/><rect x="142" y="98" width="86" height="44" rx="8" fill="#F29A86"/>' +
+        '<path d="M100 200 q21 14 42 0 t42 0 t42 0 t44 0" stroke="#fff" stroke-width="6" fill="none"/><circle cx="160" cy="92" r="8" fill="#E5533D"/><circle cx="185" cy="90" r="8" fill="#E5533D"/><circle cx="210" cy="92" r="8" fill="#E5533D"/>' +
+        '<rect x="181" y="56" width="8" height="30" fill="#2F6FD6"/><path d="M185 40 q8 10 0 16 q-8 -6 0 -16" fill="#FFC928"/>';
+      return '<rect width="600" height="300" fill="#FFF7D6"/><rect y="250" width="600" height="50" fill="#D9A35C"/>' + focus(mom) +
+        '<path d="M380 250 L380 220 Q430 206 482 222 L482 250 Z" fill="#C99A6B"/><path d="M380 222 Q430 210 482 224" stroke="#fff" stroke-width="5" fill="none"/>' +
+        tag(185, 278, "Mom\'s cake") + txt(431, 290, "my cake", 19, "#4A5878");
+    },
+    function () { // today is the happiest day of my life
+      return '<rect width="600" height="300" fill="#FFF0F6"/><rect y="250" width="600" height="50" fill="#F7C6D8"/>' +
+        '<g transform="translate(120 250)">' + balloon(1.2) + '</g><g transform="translate(170 240) rotate(8)">' + balloon(0.9) + '</g><g transform="translate(470 250)">' + balloon(1.3) + '</g>' +
+        '<path d="M40 40 L560 40" stroke="#FF8A3D" stroke-width="3"/><path d="M60 40 l14 24 l14 -24 M130 40 l14 24 l14 -24 M200 40 l14 24 l14 -24 M370 40 l14 24 l14 -24 M440 40 l14 24 l14 -24 M510 40 l14 24 l14 -24" fill="#FFC928"/>' +
+        focus(kid(300, 250) + '<path d="M285 138 L300 98 L315 138 Z" fill="#2F6FD6"/><circle cx="300" cy="98" r="6" fill="#FFC928"/>') +
+        tag(300, 64, "today", true);
+    },
+  ];
+  P3.forEach(function (q, i) { q.pic = PICS[i]; });
+  function playG3(r, done) {
+    if (r >= G3.length) return done();
+    stage.innerHTML = svg(G3[r].pic());
+    choose(G3[r], function () { nextBtn(function () { playG3(r + 1, done); }, r + 1 < G3.length ? null : "Next game ▶ <small>下一个游戏</small>"); });
+  }
+
+  /* ---- game 4: fix the robot. Each fixed sentence adds one part; the last part is rocket boots and it flies away ---- */
+  var PART_NAMES = ["head", "eyes", "arms", "legs", "antenna", "rocket boots"];
+  function robotArt(n, snap, done, flying) {
+    var C = done ? "#2FB36B" : "#8FA3C0";
+    var P = [
+      [300, 99, '<rect x="290" y="136" width="20" height="14" fill="#4A5878"/><rect x="245" y="58" width="110" height="82" rx="18" fill="' + C + '"/><rect x="265" y="78" width="70" height="38" rx="10" fill="#1E2A4A"/>'],
+      [300, 97, '<circle cx="284" cy="97" r="8" fill="#FFD84D"/><circle cx="316" cy="97" r="8" fill="#FFD84D"/>'],
+      [300, 191, '<rect x="220" y="154" width="24" height="56" rx="10" fill="#6C8BC2"/><circle cx="232" cy="216" r="11" fill="#4A5878"/><rect x="356" y="154" width="24" height="56" rx="10" fill="#6C8BC2"/><circle cx="368" cy="216" r="11" fill="#4A5878"/>'],
+      [300, 249, '<rect x="264" y="230" width="26" height="38" rx="6" fill="#4A5878"/><rect x="310" y="230" width="26" height="38" rx="6" fill="#4A5878"/>'],
+      [300, 40, '<rect x="296" y="34" width="8" height="26" fill="#4A5878"/><circle cx="300" cy="28" r="10" fill="#FFD84D"/>'],
+      [300, 272, '<rect x="256" y="264" width="40" height="16" rx="6" fill="#E5533D"/><rect x="304" y="264" width="40" height="16" rx="6" fill="#E5533D"/>'],
+    ];
+    function part(i) {
+      var p = P[i];
+      if (i !== snap) return p[2];
+      return '<g class="snapin" style="--dx:' + (500 - p[0]) + "px;--dy:" + (222 - p[1]) + 'px">' + p[2] + "</g>";
+    }
+    function has(i) { return i < n; }
+    var h = '<rect width="600" height="300" fill="#FFF4E0"/><rect y="280" width="600" height="20" fill="#E8D6B8"/>';
+    if (n < 6) {
+      var q = P[n];
+      h += '<g class="pop"><ellipse cx="500" cy="262" rx="66" ry="10" fill="#E8D6B8"/><g transform="translate(500 222) scale(.7) translate(' + (-q[0]) + " " + (-q[1]) + ')">' + q[2] + "</g></g>" +
+        '<text x="500" y="296" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="14" fill="#4A5878">next: ' + PART_NAMES[n] + "</text>";
+    }
+    var b = "";
+    if (flying) b += '<path class="flame" d="M266 280 L288 280 L277 306 Z" fill="#FF8A3D"/><path class="flame" d="M312 280 L334 280 L323 306 Z" fill="#FF8A3D"/>';
+    if (has(3)) b += part(3); else b += '<rect x="258" y="232" width="84" height="48" rx="4" fill="#C98B4B"/><path d="M258 256 H342" stroke="#A86F36" stroke-width="3"/>';
+    if (has(5)) b += part(5);
+    b += '<rect x="250" y="146" width="100" height="86" rx="16" fill="' + C + '"/><circle cx="300" cy="188" r="9" fill="' + (done ? "#FFD84D" : "#E5533D") + '"/>';
+    if (has(2)) b += part(2);
+    if (has(0)) b += part(0);
+    if (has(1)) b += part(1);
+    if (has(4)) b += part(4);
+    h += '<g id="botfly"' + (flying ? ' class="flyoff"' : "") + '><g id="bot">' + b + "</g></g>";
+    if (!done) h += '<path d="M410 84 l-14 22 h14 l-10 22" stroke="#FFC928" stroke-width="5" fill="none" stroke-linejoin="round"/>';
+    return svg(h);
+  }
+  function playG4(r, done) {
+    if (r >= G4.length) return done();
+    var Q = G4[r], my = run, tries = 0, found = false;
+    stage.innerHTML = robotArt(r, -1);
+    panel.innerHTML = '<div class="q"><div class="zh">Find the mistake and tap it. 找出错的地方，点一下。</div><div class="chips" id="chips"></div>' +
+      '<div class="fixrow"><button class="nomis" id="nomis">✓ No mistake <small>没有错</small></button></div>' +
+      '<div class="gears" id="gears"></div><div class="note" id="note"></div></div>';
+    var chips = $("chips"), nomis = $("nomis");
+    // the broken robot reads the sentence in its robot voice (and shakes while it talks)
+    function talk() {
+      var bot = $("bot");
+      if (bot) bot.classList.add("glitch");
+      say(Q.robot, function () { var b2 = $("bot"); if (b2) b2.classList.remove("glitch"); });
+    }
+    if (r === 0) say("i4", talk); else talk();
+    Q.chunks.forEach(function (w, k) {
+      var b = document.createElement("button");
+      b.textContent = w;
+      b.onclick = function () {
+        if (my !== run || found) return;
+        if (k === Q.bad) { tone(true); b.className = "pick"; found = true; fixStep(); }
+        else wrongTry(b);
+      };
+      chips.appendChild(b);
+    });
+    nomis.onclick = function () {
+      if (my !== run || found) return;
+      if (Q.bad === -1) {
+        found = true; tone(true);
+        nomis.className = "nomis right";
+        var t = nomis.querySelector(".tapme"); if (t) t.parentNode.removeChild(t);
+        Array.prototype.forEach.call(chips.children, function (c) { c.className = "fixed"; });
+        solved(true);
+      } else wrongTry(nomis);
+    };
+    function wrongTry(el) {
+      tone(false); tries++;
+      el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
+      if (tries < 2) return;
+      if (Q.bad >= 0) {
+        found = true;
+        chips.children[Q.bad].className = "miss";
+        $("note").innerHTML = "The mistake is <b>" + Q.chunks[Q.bad] + "</b>. 错的是 " + Q.chunks[Q.bad] + "。";
+        fixStep();
+      } else {
+        nomis.className = "nomis pulse";
+        if (!nomis.querySelector(".tapme")) nomis.insertAdjacentHTML("beforeend", '<span class="tapme">👆 Tap me 点我</span>');
+      }
+    }
+    function fixStep() {
+      var cb = chips.children[Q.bad];
+      nomis.style.display = "none";
+      if (!$("note").innerHTML) $("note").innerHTML = "Drag the right gear onto the mistake. 把对的齿轮拖到错的地方。";
+      gearAnswers($("gears"), Q.opts, Q.ans, cb, function (ok) {
+        cb.textContent = Q.opts[Q.ans]; cb.className = "fixed land";
+        solved(ok && tries < 2);
+      });
+    }
+    function solved(ok) {
+      mark(ok, Q.bad >= 0 ?
+        { id: "fix-" + Q.id, tag: Q.tag, q: "Fix the mistake: \u201C" + Q.chunks.join(" ") + "\u201D What should \u201C" + Q.chunks[Q.bad] + "\u201D be?", choices: Q.opts, answer: Q.ans, explain: plain(Q.why) + " " + Q.zh } :
+        { id: "fix-" + Q.id, tag: Q.tag, q: "Is this sentence right? \u201C" + Q.chunks.join(" ") + "\u201D", choices: ["Yes, it is right.", "No, it has a mistake."], answer: 0, explain: plain(Q.why) + " " + Q.zh });
+      nomis.style.display = Q.bad === -1 ? "" : "none";
+      $("note").innerHTML = Q.why + "<br>" + Q.zh;
+      stage.innerHTML = robotArt(r + 1, r);
+      say(Q.say);
+      var last = r + 1 >= G4.length;
+      if (!last) return nextBtn(function () { playG4(r + 1, done); });
+      // all six parts: the robot turns green, dances, and flies off on its rocket boots
+      setTimeout(function () {
+        if (my !== run) return;
+        stage.innerHTML = robotArt(6, -1, true);
+        $("bot").classList.add("dance");
+        setTimeout(function () {
+          if (my !== run) return;
+          stage.innerHTML = robotArt(6, -1, true, true);
+          setTimeout(function () { if (my === run) nextBtn(function () { playG4(r + 1, done); }, "Finish ▶ <small>完成</small>"); }, 1300);
+        }, 1700);
+      }, 800);
+    }
+  }
+  // answer choices printed on gears: drag the right gear onto the mistake (or tap it).
+  // A wrong gear: the right one pulses with "Tap me", as in the other games.
+  function gearAnswers(box, list, ans, target, onRight) {
+    var my = run, missed = false, over = false;
+    box.innerHTML = "";
+    target.setAttribute("data-slot", "fix");
+    list.forEach(function (o, k) {
+      var c = document.createElement("button");
+      c.className = "card gear rise"; c.textContent = o;
+      box.appendChild(c);
+      c.onclick = function () { if (c.dragged) { c.dragged = false; return; } pick(k, c, false); };
+      dragify(c, function (slot) { if (slot === target) pick(k, c, true); });
+    });
+    function pick(k, c, dropped) {
+      if (my !== run || over || c.classList.contains("wrong") || c.classList.contains("off")) return;
+      if (k !== ans) {
+        tone(false); missed = true;
+        c.className = "card gear wrong";
+        Array.prototype.forEach.call(box.children, function (x, j) { if (j !== ans && x !== c) x.classList.add("off"); });
+        var rb = box.children[ans];
+        rb.className = "card gear pulse";
+        if (!rb.querySelector(".tapme")) rb.insertAdjacentHTML("beforeend", '<span class="tapme">👆 Tap me 点我</span>');
+        return;
+      }
+      over = true; tone(true);
+      target.removeAttribute("data-slot");
+      var t = c.querySelector(".tapme"); if (t) t.parentNode.removeChild(t);
+      c.className = "card gear right";
+      function land() { if (my !== run) return; box.innerHTML = ""; onRight(!missed); }
+      if (dropped) land(); else fly(c, target, list[ans], land);
+    }
+  }
+
+  /* ---- saving, start and end ---- */
+  var KEY = "lef_skills_v1", REVIEW = "les_review_v1";
+  function readJ(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v && typeof v === "object" ? v : d; } catch (e) { return d; } }
+  function writeJ(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function dayNum() { var d = new Date(); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); }
+  function ymd(add) { var d = new Date(); d.setDate(d.getDate() + (add || 0)); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function myLevel() { var S = readJ(KEY, {}); return (S.lv && S.lv[LEVEL_ID]) || {}; }
+  // returns how many pet stars this run gave (only the first finished run of the day gives any)
+  function saveRun(stars) {
+    var S = readJ(KEY, {}), today = dayNum();
+    S.lv = S.lv && typeof S.lv === "object" ? S.lv : {};
+    var L = S.lv[LEVEL_ID] || {};
+    L.best = Math.max(L.best || 0, stars); L.plays = (L.plays || 0) + 1; L.last = today; L.seen = 1; L.lastStars = stars;
+    L.miss = L.miss || {};
+    Object.keys(tagMiss).forEach(function (t) { L.miss[t] = (L.miss[t] || 0) + tagMiss[t]; });
+    L.lastMiss = tagMiss;
+    var give = L.awardDay === today ? 0 : stars;
+    if (give) L.awardDay = today;
+    S.lv[LEVEL_ID] = L;
+    writeJ(KEY, S);
+    return give;
+  }
+  // missed questions come back in Smart Review from tomorrow, like the ones missed in a book
+  function saveReview() {
+    if (!missed.length) return;
+    var db = readJ(REVIEW, {});
+    db.items = db.items || {};
+    missed.forEach(function (c) {
+      var id = "skills-" + LEVEL_ID + "::grammar-" + c.id, ex = db.items[id];
+      db.items[id] = { book: "skills-" + LEVEL_ID, bookTitle: "English Skills · Comparing Words", tab: "grammar", idx: c.id, q: c.q, choices: c.choices, answer: c.answer,
+        explain: c.explain || "", teach: "", hint: "", box: 1, due: ymd(1), lastResult: "wrong", addedMissed: (ex && ex.addedMissed ? ex.addedMissed : 0) + 1 };
+    });
+    writeJ(REVIEW, db);
+  }
+  function bridge() { try { if (window.parent && window.parent !== window && window.parent.__petBridge) return window.parent.__petBridge; } catch (e) {} return null; }
+  function giveStars(n) {
+    if (!n) return 0;
+    var b = bridge();
+    if (b && b.award) { try { return b.award(n) || 0; } catch (e) { return 0; } }
+    return 0;
+  }
+  function drawPet(mood) {
+    var el = $("pet");
+    if (!el || !window.MathPet) return;
+    var p = MathPet.get();
+    el.innerHTML = p ? MathPet.pic(p, mood || "happy", 48) : "";
+  }
+  function resetRun() { res = []; score = 0; missed = []; tagMiss = {}; scoreEl.textContent = "⭐ 0"; newRun(); drawBar(); }
+  function finish() {
+    run++;
+    var miss = res.filter(function (x) { return !x; }).length, st = miss <= 1 ? 3 : miss <= 4 ? 2 : 1;
+    var got = giveStars(saveRun(st));
+    saveReview();
+    if (window.GameProgress) GameProgress.report({ game: "en-" + LEVEL_ID, level: "main", name: "Comparing Words", nameZh: "比较级和最高级", won: true, stars: st, correct: score, total: TOTAL });
+    drawPet("happy");
+    gtitle.innerHTML = "";
+    stage.classList.add("fit");
+    stage.innerHTML = '<div class="center"><div class="st">' + "⭐".repeat(st) + '</div><div class="big">Great job, sentence fixer!</div><div class="zh">' + score + " / " + TOTAL + " 题答对 · 得到 " + st + " 颗星</div>" +
+      (got ? '<div class="msg">+' + got + " ⭐ for your pet 宠物得到 " + got + " 颗星</div>" : "") +
+      (missed.length ? '<div class="msg">The ' + missed.length + " question" + (missed.length > 1 ? "s" : "") + " you missed will come back in Smart Review. 答错的 " + missed.length + " 题会出现在智能复习里。</div>" : "") + "</div>";
+    panel.innerHTML = '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" id="again">↺ Play again <small>再玩一次</small></button><button class="btn w" id="lesson">📺 Watch the lesson <small>看动画</small></button></div>';
+    $("again").onclick = function () { resetRun(); startGame(0); };
+    $("lesson").onclick = function () { run++; location.href = LEVEL_ID + "-lesson.html"; };
+    say("done");
+  }
+  // for the browser tests: this run's questions and the pools
+  window.__lefTest = { run: function () { return [G1, G2, G3, G4]; }, P3: P3, P4: P4, startGame: function (i, r) { startGame(i, r); }, pics: function (i) { return svg(P3[i].pic()); } };
+  drawPet("happy");
+  // the first time, the lesson comes first; it sends the child back here with ?play=1
+  if (!myLevel().seen && !/[?&]play=1/.test(location.search)) { location.replace(LEVEL_ID + "-lesson.html?first=1"); return; }
+  resetRun();
+  stage.innerHTML = '<div class="center"><div class="big">Sentence Factory 🏭</div><div class="zh">比较级和最高级 · 4 个小游戏，20 题</div><div class="row"><button class="btn" id="go">▶ Start <small>开始闯关</small></button><button class="btn w" id="lesson">📺 Watch the lesson <small>看动画</small></button></div></div>';
+  $("go").onclick = function () { if (window.GameProgress) GameProgress.start("en-" + LEVEL_ID, "main"); startGame(0); };
+  $("lesson").onclick = function () { location.href = LEVEL_ID + "-lesson.html"; };
+})();
+</script>
+</body>
+</html>

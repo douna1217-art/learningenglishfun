@@ -25,12 +25,18 @@ setTimeout(() => { console.log("TIMED OUT: stage_games_check took over 240 s"); 
   page.setDefaultTimeout(15000);
   const errs = [];
   page.on("pageerror", (e) => errs.push(e.message));
+  // Sight words sits inside English Skills: the home tile opens English Skills, then the Sight Words card
+  const openSight = async () => {
+    await page.evaluate(() => document.getElementById("skBtn").click());
+    await page.waitForSelector('#viewSkills [data-p="sight"]', { state: "visible" });
+    await page.evaluate(() => document.querySelector('#viewSkills [data-p="sight"]').click());
+  };
   const open = async (state) => {
     await page.goto(base + "/index.html?swtest=1");
     await page.evaluate((st) => { localStorage.clear(); if (st) localStorage.setItem("lef_words_v1", JSON.stringify(st)); }, state || null);
     await page.goto(base + "/index.html?swtest=1");
     await page.waitForTimeout(700);
-    await page.evaluate(() => { const b = [...document.querySelectorAll("button,a")].find((x) => /sight/i.test(x.textContent) && x.offsetParent); b && b.click(); });
+    await openSight();
     await page.waitForFunction(() => { const o = document.getElementById("swOverlay"); return o && o.innerText.length > 20; }, null, { timeout: 15000 });
     await page.waitForTimeout(500);
   };
@@ -46,7 +52,8 @@ setTimeout(() => { console.log("TIMED OUT: stage_games_check took over 240 s"); 
   await page.waitForFunction(() => window.SightWords && !window.SightWords.__stub, null, { timeout: 15000 });
   ok(true, "the sight-words code arrives by itself");
   await page.goto(base + "/index.html?swtest=1", { waitUntil: "domcontentloaded" });
-  await page.evaluate(() => { localStorage.setItem("lef_howto_v1", "{}"); const b = document.getElementById("swBtn"); b && b.click(); });
+  await page.evaluate(() => localStorage.setItem("lef_howto_v1", "{}"));
+  await openSight();
   await page.waitForFunction(() => { const o = document.getElementById("swOverlay"); return o && o.innerText.length > 20; }, null, { timeout: 15000 });
   ok(true, "tapping the button before the code has arrived opens it as soon as it has");
   await open();

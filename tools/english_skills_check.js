@@ -1,0 +1,222 @@
+#!/usr/bin/env node
+// Browser check of English Skills played the way a child plays it (needs Playwright with Chromium):
+//   node tools/english_skills_check.js
+// Home page → English Skills button → grades and the four parts → Sight Words opens and closes → Grammar → the level with the
+// yellow "Next" ring → the lesson (Start, then Skip) → all 20 questions of the games with taps and drags (3 of them wrong on purpose)
+// → the end screen → stars saved, the pet's stars, the missed questions in Smart Review, the parent report, the home button badge.
+// Phone (touch), tablet (touch) and laptop (mouse) sizes; no sideways scrolling and no page errors at any step.
+const http = require("http"), fs = require("fs"), path = require("path");
+const SITE = path.join(__dirname, "..", "site");
+const { chromium } = require(process.env.PLAYWRIGHT || "playwright");
+const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".mp3": "audio/mpeg" };
+const server = http.createServer((req, res) => {
+  const f = path.join(SITE, decodeURIComponent(req.url.split("?")[0]).replace(/^\/+$/, "/index.html"));
+  if (!f.startsWith(SITE) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { "content-type": types[path.extname(f)] || "application/octet-stream" });
+  fs.createReadStream(f).pipe(res);
+});
+let passed = 0, failed = 0;
+const ok = (c, n, x) => (c ? passed++ : (failed++, console.log("  FAIL:", n, x === undefined ? "" : JSON.stringify(x))));
+const SHOTS = process.env.SHOTS || "";
+const exact = (t) => new RegExp("^" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$");
+setTimeout(() => { console.log("TIMED OUT: english_skills_check took over 420 s"); process.exit(2); }, 420000).unref();
+(async () => {
+  await new Promise((r) => server.listen(0, r));
+  const base = "http://localhost:" + server.address().port;
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined, args: ["--autoplay-policy=no-user-gesture-required"] });
+  for (const [w, h, name] of [[390, 844, "phone"], [820, 1180, "tablet"], [1366, 690, "laptop"]]) {
+    const touch = name !== "laptop";
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: touch });
+    const page = await ctx.newPage();
+    page.setDefaultTimeout(20000);
+    await page.route(/supabase|googletagmanager|google-analytics/, (r) => r.abort());
+    const errs = [];
+    page.on("pageerror", (e) => errs.push(e.message));
+    const wide = async (where) => ok(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)), name + ": no sideways scrolling " + where);
+    const tap = async (loc) => (touch ? loc.tap() : loc.click());
+    const shot = async (n) => { if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + "-" + n + ".png") }); };
+
+    // a child with a pet and 5 stars
+    await page.goto(base + "/index.html");
+    await page.evaluate(() => { const t = Object.keys(window.PETS)[0]; localStorage.setItem("lef_pet_v1", JSON.stringify({ type: t, name: "Mochi", hunger: 50, stars: 5, owned: [], eq: {}, toys: [], home: {} })); });
+    await page.reload();
+    await page.waitForFunction(() => window.EnglishSkills && window.ALL && window.ALL.length > 1000);
+    ok((await page.textContent("#skBtn .hb-t")) === "English Skills", name + ": the home button says English Skills");
+    ok(await page.isVisible("#swBadge"), name + ": the home button shows the sight-words count for Grade 3");
+
+    await shot("1home");
+    // English Skills: Grade 3, four parts
+    await tap(page.locator("#skBtn"));
+    await page.waitForSelector("#viewSkills .skp");
+    ok(await page.isHidden("#viewHome"), name + ": the home page is hidden");
+    ok((await page.textContent("#viewSkills .skg button.on")).trim() === "Grade 3", name + ": Grade 3 is picked");
+    ok((await page.locator("#viewSkills .skp").count()) === 4, name + ": four parts for Grade 3");
+    ok((await page.locator("#viewSkills .skpet svg").count()) === 1, name + ": the pet is at the top left");
+    await wide("on English Skills");
+    await shot("2skills");
+    await tap(page.locator("#viewSkills .skg button", { hasText: "Grade 5" }));
+    ok((await page.locator("#viewSkills .skp").count()) === 3, name + ": no Sight Words part for Grade 5");
+    ok((await page.locator("#viewSkills .skp.off").count()) === 3, name + ": Grade 5 parts say Coming soon");
+    await tap(page.locator("#viewSkills .skg button", { hasText: "Grade 3" }));
+    // sight words open over it and close back to it
+    await tap(page.locator('#viewSkills [data-p="sight"]'));
+    await page.waitForSelector("#swOverlay", { state: "visible", timeout: 30000 });
+    await tap(page.locator("#swClose"));
+    await page.waitForSelector("#swOverlay", { state: "hidden" });
+    ok(await page.isVisible("#viewSkills"), name + ": closing Sight Words goes back to English Skills");
+
+    // Grammar → the level with the Next ring
+    await tap(page.locator('#viewSkills [data-p="grammar"]'));
+    await page.waitForSelector("#viewSkills .lvt");
+    ok((await page.locator("#viewSkills .lvt").count()) === 14, name + ": 14 grammar levels");
+    ok((await page.locator("#viewSkills .lvt.off").count()) === 13, name + ": 13 say Coming soon");
+    const nextId = await page.getAttribute("#viewSkills .lvt.next", "data-id");
+    ok(nextId === "g3-comparatives", name + ": the Next ring is on Comparing words", nextId);
+    await wide("on the grammar levels");
+    await shot("3grammar");
+    await tap(page.locator("#viewSkills .lvt.off").first());
+    ok(!(await page.isVisible("#readerOverlay")), name + ": a Coming soon level does not open");
+    await tap(page.locator("#viewSkills .lvt.next"));
+    await page.waitForSelector("#readerOverlay", { state: "visible" });
+
+    // the first time: the lesson
+    await page.waitForFunction(() => /lesson\.html/.test(document.getElementById("readerFrame").contentWindow.location.href));
+    let fr = page.frame({ url: /lesson\.html/ });
+    await fr.waitForSelector("#startBtn");
+    await tap(fr.locator("#startBtn"));
+    await fr.waitForTimeout(1500);
+    ok((await fr.textContent("#en")).trim().length > 5, name + ": the lesson starts talking (caption shown)");
+    await shot("4lesson");
+    await tap(fr.locator("#skip"));
+    await page.waitForFunction(() => /g3-comparatives\.html\?play=1/.test(document.getElementById("readerFrame").contentWindow.location.href));
+    fr = page.frame({ url: /g3-comparatives\.html/ });
+    await fr.waitForSelector("#go");
+    ok((await fr.locator("#pet svg").count()) === 1, name + ": the pet is at the top left of the game");
+    await tap(fr.locator("#go"));
+    const run = await fr.evaluate(() => JSON.parse(JSON.stringify(window.__lefTest.run(), (k, v) => (typeof v === "function" ? undefined : v))));
+    const next = async () => { await fr.waitForSelector("#panel .btn", { timeout: 20000 }); await tap(fr.locator("#panel .btn")); await fr.waitForTimeout(250); };
+    const wrongShown = async (what) => {
+      ok(!(await fr.isVisible("#panel .btn")), name + ": no Next button after a wrong " + what);
+      ok((await fr.locator(".pulse .tapme, .pulse.tapme, .pulse").count()) > 0, name + ": the right answer pulses after a wrong " + what);
+    };
+    const drag = async (from, to) => {
+      const a = await from.boundingBox(), b = await to.boundingBox();
+      await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(a.x + a.width / 2 + 15, a.y + a.height / 2 - 15, { steps: 3 });
+      await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 10 });
+      await page.mouse.up();
+    };
+
+    // game 1: tap a word, tap its picture (one wrong picture first); the first round by dragging
+    for (let r = 0; r < 4; r++) {
+      await fr.waitForSelector("#tray .card");
+      for (let wi = 0; wi < 3; wi++) {
+        const card = fr.locator('#tray .card[data-w="' + wi + '"]'), slot = fr.locator('[data-slot][data-rank="' + wi + '"]');
+        if (r === 0 && wi === 0) {
+          await drag(card, fr.locator('[data-slot]:not([data-rank="0"])').first());
+          await fr.waitForTimeout(300);
+          ok((await fr.textContent("#note")).includes("of the three"), name + ": a wrong picture says what that picture is");
+        }
+        if (r === 0) await drag(card, slot);
+        else { await tap(card); await tap(slot); }
+        await fr.waitForTimeout(200);
+      }
+      await next();
+    }
+    await shot("5game1");
+    // game 2: two races, two questions each (the first one wrong)
+    for (let r = 0; r < 2; r++) {
+      for (let k = 0; k < 2; k++) {
+        await fr.waitForSelector("#opts button", { timeout: 20000 });
+        const q = run[1][r].qs[k], right = q.opts[q.ans];
+        if (r === 0 && k === 0) {
+          await tap(fr.locator("#opts button", { hasText: exact(q.opts[(q.ans + 1) % 3]) }));
+          await fr.waitForTimeout(250);
+          await wrongShown("race answer");
+          await fr.locator("#opts button.pulse").click({ force: true });
+        } else await tap(fr.locator("#opts button", { hasText: exact(right) }));
+        await fr.waitForTimeout(800);
+        ok((await fr.textContent("#blank")).trim() === right, name + ": the right word lands in the race sentence", await fr.textContent("#blank"));
+        await next();
+      }
+    }
+    // game 3: six picture sentences (the first one wrong)
+    for (let i = 0; i < 6; i++) {
+      await fr.waitForSelector("#opts button");
+      const q = run[2][i];
+      ok((await fr.locator("#focus").count()) === 1 && (await fr.locator("#ref").count()) === 1, name + ": picture " + q.id + " shows what the sentence is about");
+      if (i === 0) {
+        await tap(fr.locator("#opts button", { hasText: exact(q.opts[(q.ans + 1) % 3]) }));
+        await fr.waitForTimeout(250);
+        await wrongShown("picture answer");
+        await fr.locator("#opts button.pulse").click({ force: true });
+      } else await tap(fr.locator("#opts button", { hasText: exact(q.opts[q.ans]) }));
+      await fr.waitForTimeout(800);
+      await next();
+    }
+    // game 4: fix the robot (the first fix by dragging the gear; one sentence is already right)
+    for (let i = 0; i < 6; i++) {
+      await fr.waitForSelector("#chips button");
+      const q = run[3][i];
+      if (q.bad < 0) {
+        await tap(fr.locator("#nomis"));
+      } else {
+        await tap(fr.locator("#chips button").nth(q.bad));
+        await fr.waitForSelector("#gears .card");
+        const gear = fr.locator("#gears .card", { hasText: exact(q.opts[q.ans]) });
+        if (i === 0) await drag(gear, fr.locator("#chips button").nth(q.bad));
+        else await tap(gear);
+        await fr.waitForTimeout(800);
+        if (i === 0) await shot("6robot");
+        ok((await fr.textContent("#chips button:nth-child(" + (q.bad + 1) + ")")).trim() === q.opts[q.ans], name + ": the robot sentence is fixed (" + q.id + ")");
+      }
+      ok((await fr.locator("#bot").count()) === 1, name + ": the robot is on the stage");
+      await next();
+    }
+    // the end
+    await fr.waitForSelector("#again");
+    await fr.waitForTimeout(600);
+    await shot("7end");
+    const endText = await fr.textContent("#stage");
+    ok(endText.includes("17 / 20"), name + ": 17 of 20 right", endText);
+    ok(((await fr.textContent("#stage .st")).match(/⭐/g) || []).length === 2, name + ": 2 stars");
+    ok(/\+2 ⭐ for your pet/.test(endText), name + ": the pet gets 2 stars", endText);
+    ok(/3 questions you missed/.test(endText), name + ": the 3 missed questions go to Smart Review", endText);
+    const S = await page.evaluate(() => JSON.parse(localStorage.getItem("lef_skills_v1")).lv["g3-comparatives"]);
+    ok(S.best === 2 && S.plays === 1 && S.seen === 1, name + ": stars saved", S);
+    ok(Object.keys(S.lastMiss).length >= 1, name + ": the kinds of mistakes are saved", S.lastMiss);
+    ok((await page.evaluate(() => JSON.parse(localStorage.getItem("lef_pet_v1")).stars)) === 7, name + ": the pet's stars went from 5 to 7");
+    const items = await page.evaluate(() => Object.values(JSON.parse(localStorage.getItem("les_review_v1")).items).filter((x) => x.book === "skills-g3-comparatives"));
+    ok(items.length === 3 && items.every((x) => x.q && x.choices.length >= 2 && typeof x.answer === "number" && x.tab === "grammar"), name + ": 3 Smart Review cards", items.length);
+    await wide("on the end screen");
+
+    // back to the levels: the stars are on the tile
+    await tap(page.locator("#readerBack"));
+    await page.waitForSelector("#readerOverlay", { state: "hidden" });
+    ok((await page.locator('#viewSkills .lvt[data-id="g3-comparatives"] [aria-label="2 of 3 stars"]').count()) === 1, name + ": the level tile shows 2 stars");
+
+    // Smart Review: the missed questions come back (made due today here)
+    await page.evaluate(() => { const db = JSON.parse(localStorage.getItem("les_review_v1")); Object.values(db.items).forEach((x) => (x.due = "2000-01-01")); localStorage.setItem("les_review_v1", JSON.stringify(db)); });
+    await page.evaluate(() => document.getElementById("startReview").click());
+    await page.waitForSelector("#revContent .rev-opt");
+    await shot("8review");
+    ok((await page.textContent("#revContent .rev-src")).includes("Comparing Words"), name + ": Smart Review shows an English Skills card");
+    await page.evaluate(() => document.getElementById("reviewBack").click());
+
+    // the parent report and the home button for a Grade 5 child
+    const rep = await page.evaluate(() => window.EnglishSkills.report(JSON.parse(localStorage.getItem("lef_skills_v1"))));
+    ok(rep.includes("Comparing words") && rep.includes("Played 1 time"), name + ": the parent report lists the level");
+    await page.evaluate(() => { localStorage.setItem("lef_skills_grade", JSON.stringify("Grade 5")); window.EnglishSkills.refresh(); });
+    ok((await page.textContent("#skBadge")).trim() === "★ 2" && (await page.isHidden("#swBadge")), name + ": a Grade 5 child's home button shows the English Skills stars");
+    await tap(page.locator("#viewSkills [data-sk=back]"));
+    await tap(page.locator("#viewSkills [data-sk=back]"));
+    ok(await page.isVisible("#viewHome"), name + ": Back, Back goes home");
+    ok(!errs.length, name + ": no page errors", errs);
+    await ctx.close();
+  }
+  await browser.close();
+  server.close();
+  console.log("english_skills_check: " + passed + " passed, " + failed + " failed");
+  process.exit(failed ? 1 : 0);
+})().catch((e) => { console.log("ERROR", e.message); process.exit(1); });

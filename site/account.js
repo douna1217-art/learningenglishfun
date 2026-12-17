@@ -396,7 +396,7 @@
 
   // One child's numbers for the report. The child playing on this device is read from localStorage (always the freshest);
   // the other child comes from the synced rows (key "<child id>:<name>").
-  var REPORT_KEYS = ["lef_stats_v1", "lef_books_v1", "lef_hist_v1", "lef_words_v1"];
+  var REPORT_KEYS = ["lef_stats_v1", "lef_books_v1", "lef_hist_v1", "lef_words_v1", "lef_skills_v1"];
   async function reportData(id) {
     var out = {};
     if (id === st.active) {
@@ -475,6 +475,9 @@
         up = root.LEF_unitProgress && root.ParentReport.unitsHtml ? root.ParentReport.unitsHtml(root.LEF_unitProgress(r.data.lef_books_v1 || {})) : "";
       } catch (e) {}
       if (up) h += up;
+      try {
+        if (root.EnglishSkills && root.EnglishSkills.report) h += root.EnglishSkills.report(r.data.lef_skills_v1);
+      } catch (e) {}
       var sw = root.SightWords && root.SightWords.report ? (r.local ? root.SightWords.report() : root.SightWords.report(r.data.lef_words_v1)) : null;
       if (sw && sw.stages && sw.stages.some(function (g) { return g.known || g.lessons || g.learning; })) {
         h += '<span class="ac-lab">Sight words by stage 单词各阶段进度</span>';
