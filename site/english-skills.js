@@ -1,4 +1,4 @@
-/* English Skills 英语技能练习 (sight words, grammar, vocabulary, reading skills): one place for the English practice beyond the books.
+/* English Skills 英语专项练习 (sight words, grammar, vocabulary, reading skills): one place for the English practice beyond the books.
    Pick a grade (K–6), then one of four parts:
      🔤 Sight Words 高频词 (K–3 only: the sight-word lessons the site already has, opened as before)
      🌱 Vocabulary 词汇   🏭 Grammar 语法 (Sentence Factory 句子工厂)   🔍 Reading Skills 阅读理解
@@ -149,7 +149,7 @@
     h = '<div class="skw"><div class="skt"><span class="skpet">' + petHtml() + '</span>' +
       '<button class="rules-btn" data-sk="back">&larr; Back <span style="font-weight:700">返回</span></button></div><div class="skt">';
     if (!st.part) {
-      h += "<h2>English Skills 英语技能练习<small>Sight words, grammar, vocabulary and reading skills, by grade. 按年级练习：高频词、语法、词汇、阅读理解。</small></h2></div>";
+      h += "<h2>English Skills 英语专项练习<small>Sight Words · Grammar · Vocabulary · Reading</small></h2></div>";
       h += '<div class="skg" role="tablist" aria-label="Grade 年级">' + GRADES.map(function (g) {
         return '<button role="tab" data-sk="grade" data-g="' + g + '" class="' + (g === st.grade ? "on" : "") + '" aria-selected="' + (g === st.grade) + '">' + (g === "Kindergarten" ? "K" : "Grade " + SHORT[g]) + "</button>";
       }).join("") + "</div>";
@@ -252,7 +252,7 @@
   function report(data) {
     var lv = data && data.lv ? data.lv : null, ids = lv ? Object.keys(lv).filter(function (k) { return lv[k] && lv[k].plays; }) : [];
     if (!ids.length) return "";
-    var h = '<span class="ac-lab">English Skills 英语技能练习</span>';
+    var h = '<span class="ac-lab">English Skills 英语专项练习</span>';
     ids.forEach(function (id) {
       var L = lv[id], n = nameOf(id), weak = Object.keys(L.lastMiss || {}).filter(function (t) { return L.lastMiss[t] > 0 && TAGS[t]; });
       h += '<div style="padding:6px 0;border-bottom:1px solid #EEF2F7"><div style="display:flex;justify-content:space-between;gap:10px;font-size:13px"><b>' + esc(n ? n.en + " " + n.zh : id) + "</b><span>" + starRow(L.best || 0, 15) + "</span></div>" +
