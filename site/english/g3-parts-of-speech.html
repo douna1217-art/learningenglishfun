@@ -1,0 +1,1112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parts of Speech · English Skills</title>
+<meta name="description" content="Grade 3 grammar: nouns, pronouns, verbs, adjectives and adverbs. Four games: hungry word monsters, highlighter detective, pronoun stamp, magic picture sentence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1E2A4A;--sub:#4A5878;--bg:#EAF4FF;--line:#C9D7E8;--yel:#FFD84D;--yelk:#E0B400;--grn:#2FB36B;--red:#E5533D;--blu:#2F6FD6;
+--n:#2F6FD6;--nL:#DCE9FF;--nD:#1E4F9E;--v:#E5533D;--vL:#FFE1DB;--vD:#B43A26;--a:#F2B705;--aL:#FFF1B8;--aD:#8A6A00;--p:#7A4FD8;--pL:#ECE3FF;--pD:#5A35A8;--d:#1F9E5A;--dL:#DDF7E8;--dD:#16733F}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,ui-rounded,'Trebuchet MS',Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:12px 16px 24px}
+.top{display:flex;align-items:center;gap:10px}
+.pet{width:48px;height:48px;flex:none;display:flex;align-items:center;justify-content:center}
+.pet:empty{display:none}
+.top h1{flex:1;margin:0;font-family:Fredoka,sans-serif;font-size:22px;line-height:1.15}
+.top h1 small{display:block;font-family:Nunito,sans-serif;font-size:13px;color:var(--sub);font-weight:800}
+.stars{font-weight:900;font-size:16px;background:#fff;border-radius:999px;padding:6px 12px;box-shadow:0 3px 0 var(--line);white-space:nowrap}
+.bar{display:flex;gap:4px;margin:10px 0}
+.bar i{flex:1;height:10px;border-radius:6px;background:#D5E2F2}
+.bar i.ok{background:var(--grn)}.bar i.bad{background:#F29A86}.bar i.now{background:#8FB8F2}
+.gtitle{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:2px 0 8px}
+.gtitle b{font-family:Fredoka,sans-serif;font-size:20px}
+.gtitle span{color:var(--sub);font-weight:800;font-size:14px}
+.stage{position:relative;background:#fff;border-radius:22px;box-shadow:0 6px 0 var(--line);overflow:hidden;aspect-ratio:600/300;width:100%;max-width:calc((100vh - 400px) * 2);min-width:min(100%,340px);margin:0 auto}
+.stage > svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.panel{width:100%;max-width:calc((100vh - 400px) * 2);min-width:min(100%,340px);margin:12px auto 0}
+.q{background:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 4px 0 var(--line)}
+.q .zh{color:var(--sub);font-weight:800;font-size:14px;margin-top:3px}
+.task{font-family:Fredoka,sans-serif;font-weight:600;font-size:20px;line-height:1.3}
+.task small{display:block;font-family:Nunito,sans-serif;color:var(--sub);font-weight:800;font-size:14px}
+.k{display:inline-block;border-radius:9px;padding:0 7px;border:3px solid;font-weight:700}
+.k.n{border-color:var(--n);background:var(--nL);color:var(--nD)}.k.v{border-color:var(--v);background:var(--vL);color:var(--vD)}.k.a{border-color:var(--a);background:var(--aL);color:var(--aD)}.k.p{border-color:var(--p);background:var(--pL);color:var(--pD)}.k.d{border-color:var(--d);background:var(--dL);color:var(--dD)}
+.note{margin-top:10px;font-weight:800;font-size:15px;color:var(--sub);min-height:20px}
+.note b{color:var(--ink)}
+.note .bad{color:var(--red)}
+.btn{border:0;border-radius:999px;font:inherit;font-weight:900;cursor:pointer;padding:11px 20px;font-size:17px;background:var(--grn);color:#fff;box-shadow:0 4px 0 #1E7F4B}
+.btn.w{background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.btn.b{background:var(--p);box-shadow:0 4px 0 var(--pD)}
+.btn small{font-weight:800;font-size:13px;margin-left:4px}
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px;background:#FFF7D6}
+.center .big{font-family:Fredoka,sans-serif;font-size:30px;font-weight:700}
+.center .zh{color:var(--sub);font-weight:800}
+.center .st{font-size:46px;letter-spacing:4px}
+.center .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.center .msg{font-weight:800;color:var(--sub);font-size:15px;max-width:440px}
+.stage.fit{aspect-ratio:auto;min-height:220px}
+.stage.fit .center{position:relative;inset:auto;min-height:220px}
+.rise{animation:rise .4s ease-out both}
+@keyframes rise{0%{transform:translateY(14px)}100%{transform:translateY(0)}}
+/* word cards: drag, or tap then tap */
+.tray{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px;min-height:56px}
+.tray.belt{background:#5B6B86;border-radius:16px;padding:12px 10px 16px;box-shadow:0 5px 0 #3E4B63}
+.card{border:3px solid var(--line);background:#fff;border-radius:14px;padding:6px 14px;font-family:Fredoka,sans-serif;font-weight:600;font-size:22px;color:var(--ink);cursor:grab;box-shadow:0 4px 0 var(--line);touch-action:none;user-select:none;-webkit-user-select:none;position:relative}
+.card.in{animation:slidein .7s cubic-bezier(.2,1,.3,1) both}
+@keyframes slidein{0%{transform:translateX(300px)}100%{transform:translateX(0)}}
+.card.sel{border-color:var(--blu);background:#E3EEFF;box-shadow:0 4px 0 #9DBDF0;transform:translateY(-3px)}
+.card.lift{background:#EEF2F8;color:#8FA3C0;border-color:#D5E2F2;box-shadow:none}
+.card.used{visibility:hidden}
+.card.pulse{border-color:var(--grn);background:#DDF7E8;animation:pulse .9s ease-in-out infinite;z-index:2}
+.card.back{animation:back .5s ease-out}
+@keyframes back{0%{transform:translateY(-30px) rotate(-8deg)}60%{transform:translateY(6px)}100%{transform:none}}
+@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 4px 0 #9ED9B7,0 0 0 0 #2FB36B}50%{transform:scale(1.08);box-shadow:0 4px 0 #9ED9B7,0 0 0 7px #2FB36B}}
+.ghost{position:fixed;z-index:50;pointer-events:none;margin:0;transform:translate(-50%,-60%) rotate(-3deg)}
+.ghost.eat{transition:left .35s ease-in,top .35s ease-in,transform .35s ease-in;transform:translate(-50%,-50%) scale(.1)}
+/* game 2: the highlighter */
+.hlbox{margin-top:10px;display:flex;flex-direction:column;gap:6px;touch-action:none;user-select:none;-webkit-user-select:none}
+.hline{font-family:Fredoka,sans-serif;font-weight:600;font-size:27px;line-height:1.5;display:flex;flex-wrap:wrap;column-gap:9px;row-gap:2px;align-items:baseline}
+.hline .pw{padding:0 2px}
+.hline .pt{margin-left:-2px}
+.hw{border-radius:8px;padding:0 4px;cursor:pointer;box-shadow:inset 0 -3px 0 #C9D7E8;transition:background .1s}
+.hw.hl{background:var(--yel);box-shadow:inset 0 -3px 0 var(--yelk)}
+.hw.got{background:#9BE7B9;box-shadow:inset 0 -3px 0 var(--grn)}
+.hw.bad{background:#FFB3A4;box-shadow:inset 0 -3px 0 var(--red);animation:shake .45s ease-in-out}
+.hw.off{cursor:default;box-shadow:none}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.pen{position:fixed;z-index:40;pointer-events:none;width:40px;height:40px;margin:-36px 0 0 -4px}
+/* game 3: the pronoun stamps */
+.story{font-family:Fredoka,sans-serif;font-weight:600;font-size:25px;line-height:1.7}
+.nm{display:inline-block;border:3px solid var(--p);border-radius:10px;padding:0 8px;line-height:1.35;background:#fff;position:relative}
+.nm.hi{background:var(--pL);transform:scale(1.06)}
+.nm.done{border-color:var(--pD);background:var(--p);color:#fff;transform:rotate(-4deg);animation:stampin .45s cubic-bezier(.2,1.6,.4,1) both}
+.nm.bad{animation:shake .45s ease-in-out;border-color:var(--red);background:#FFE1DB}
+@keyframes stampin{0%{transform:scale(2) rotate(-18deg)}100%{transform:scale(1) rotate(-4deg)}}
+.stamps{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.card.stp{border-color:var(--p);color:var(--pD);background:#fff;box-shadow:0 5px 0 var(--pD);padding:4px 16px 6px;border-radius:12px 12px 16px 16px;font-size:23px}
+.card.stp::before{content:"";display:block;width:26px;height:16px;margin:0 auto 3px;border-radius:7px 7px 3px 3px;background:#A07A4E}
+.card.stp.sel{background:var(--pL)}
+/* game 4: the sentence with coloured boxes */
+.sent{font-family:Fredoka,sans-serif;font-weight:600;font-size:24px;line-height:1.6;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ctx{font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;color:var(--sub);margin-bottom:4px}
+.slot{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:104px;min-height:48px;border:3px solid;border-radius:14px;padding:2px 8px;line-height:1.1;background:#fff}
+.slot small{font-family:Nunito,sans-serif;font-size:11px;font-weight:900;letter-spacing:.2px}
+.slot.hi{transform:scale(1.07);box-shadow:0 0 0 4px #9DBDF0}
+.slot .w{font-size:22px}
+.slot.a{border-color:var(--a);background:var(--aL)}.slot.a small{color:var(--aD)}
+.slot.v{border-color:var(--v);background:var(--vL)}.slot.v small{color:var(--vD)}
+.slot.d{border-color:var(--d);background:var(--dL)}.slot.d small{color:var(--dD)}
+.slot.p{border-color:var(--p);background:var(--pL)}.slot.p small{color:var(--pD)}
+.slot.n{border-color:var(--n);background:var(--nL)}.slot.n small{color:var(--nD)}
+/* the bonus: tap a box to change the word */
+.spin{border:3px solid;border-radius:14px;padding:4px 10px 2px;font-family:Fredoka,sans-serif;font-weight:600;font-size:22px;cursor:pointer;background:#fff;color:var(--ink);line-height:1.1;display:inline-flex;flex-direction:column;align-items:center}
+.spin small{font-family:Nunito,sans-serif;font-size:11px;font-weight:900}
+.spin.a{border-color:var(--a);background:var(--aL)}.spin.n{border-color:var(--n);background:var(--nL)}.spin.v{border-color:var(--v);background:var(--vL)}.spin.d{border-color:var(--d);background:var(--dL)}
+.spin.go{animation:land .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes land{0%{transform:scale(1.3)}100%{transform:scale(1)}}
+/* SVG: monsters */
+.mouth{transform-box:fill-box;transform-origin:50% 50%;transform:scaleY(.45);transition:transform .18s}
+.mon.open .mouth{transform:scaleY(1.25)}
+.mon.chomp .mouth{animation:chomp .6s ease-in-out}
+@keyframes chomp{0%{transform:scaleY(1.25)}25%{transform:scaleY(.08)}50%{transform:scaleY(.9)}75%{transform:scaleY(.08)}100%{transform:scaleY(.45)}}
+.mbody{transform-box:fill-box;transform-origin:50% 100%;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.mwig{transform-box:fill-box;transform-origin:50% 100%}
+.mon.shake .mwig{animation:mshake .45s ease-in-out}
+@keyframes mshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px) rotate(-4deg)}40%{transform:translateX(9px) rotate(4deg)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.mon.glow .mwig{animation:mglow .9s ease-in-out infinite}
+@keyframes mglow{0%,100%{transform:scale(1)}50%{transform:scale(1.1) translateY(-6px)}}
+.mon.dance .mwig{animation:mdance .35s ease-in-out infinite alternate}
+@keyframes mdance{0%{transform:rotate(-9deg) translateY(0)}100%{transform:rotate(9deg) translateY(-14px)}}
+.ring{display:none}
+.mon.glow .ring{display:inline}
+.bub{transform-box:fill-box;transform-origin:50% 100%;animation:bub 1.1s ease-out both}
+@keyframes bub{0%{transform:scale(0)}25%{transform:scale(1.15)}40%{transform:scale(1)}85%{transform:scale(1)}100%{transform:scale(0)}}
+.blink{transform-box:fill-box;transform-origin:50% 50%;animation:blink 3.4s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.pop{animation:pop .55s cubic-bezier(.2,1.6,.4,1) both;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
+/* SVG: people, animals and things doing what the sentence says */
+.fjump{animation:fjump 1s cubic-bezier(.3,0,.7,1) infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes fjump{0%,100%{transform:translateY(0) scaleY(.9)}15%{transform:translateY(0)}50%{transform:translateY(-70px)}85%{transform:translateY(0)}}
+.run{animation:run .32s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.run.fast{animation-duration:.12s}
+@keyframes run{0%{transform:translateY(0) rotate(-3deg)}100%{transform:translateY(-8px) rotate(3deg)}}
+.speed{animation:speed .3s linear infinite}
+@keyframes speed{0%{transform:translateX(8px)}100%{transform:translateX(-8px)}}
+.mnote{animation:mnote 1.5s ease-out infinite}
+@keyframes mnote{0%{transform:translate(0,0) scale(.5)}100%{transform:translate(26px,-64px) scale(1.1)}}
+.beat{animation:beat .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes beat{0%{transform:scale(.85)}100%{transform:scale(1.15)}}
+.sing{animation:sing .35s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes sing{0%{transform:rotate(-5deg)}100%{transform:rotate(5deg)}}
+.hopr{animation:hopr .5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes hopr{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px)}}
+.bob{animation:bob .6s ease-in-out infinite alternate}
+@keyframes bob{0%{transform:translateY(0)}100%{transform:translateY(-7px)}}
+.swing{animation:swing .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes swing{0%{transform:rotate(-25deg)}100%{transform:rotate(25deg)}}
+.flap{animation:flap .22s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes flap{0%{transform:scaleY(1)}100%{transform:scaleY(-.6)}}
+.flyx{animation:flyx 5s linear infinite}
+@keyframes flyx{0%{transform:translate(0,0)}25%{transform:translate(40px,-12px)}50%{transform:translate(80px,0)}75%{transform:translate(40px,10px)}100%{transform:translate(0,0)}}
+.kick{animation:kick .9s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+@keyframes kick{0%,40%,100%{transform:rotate(0)}60%{transform:rotate(-55deg)}}
+.roll{animation:roll 1.8s ease-in infinite}
+@keyframes roll{0%{transform:translate(0,0)}100%{transform:translate(150px,58px)}}
+.rollf{animation:rollf 1.8s ease-out infinite}
+@keyframes rollf{0%,30%{transform:translate(0,0)}100%{transform:translate(170px,0)}}
+.lega,.legb{transform-box:fill-box;transform-origin:50% 0}
+.walking .lega{animation:lega .28s ease-in-out infinite alternate}
+.walking .legb{animation:lega .28s ease-in-out infinite alternate-reverse}
+@keyframes lega{0%{transform:rotate(-30deg)}100%{transform:rotate(30deg)}}
+.walking .kbody{animation:run .28s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.arma,.armb{transform-box:fill-box;transform-origin:50% 8%}
+.dancing .kbody{animation:sing .3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.dancing .arma{animation:arm2 .3s ease-in-out infinite alternate}
+.dancing .armb{animation:arm2 .3s ease-in-out infinite alternate-reverse}
+@keyframes arm2{0%{transform:rotate(-60deg)}100%{transform:rotate(160deg)}}
+.zz{transform-box:fill-box;transform-origin:0% 100%;animation:zz 2.4s ease-out infinite}
+@keyframes zz{0%{transform:translate(0,0) scale(0)}20%{transform:translate(4px,-8px) scale(1)}80%{transform:translate(14px,-40px) scale(1)}100%{transform:translate(16px,-46px) scale(0)}}
+.stampg{transform-box:fill-box;transform-origin:50% 50%;animation:stampg .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stampg{0%{transform:scale(2.4) rotate(-20deg)}100%{transform:scale(1) rotate(-8deg)}}
+/* the magic picture characters */
+.act{transform-box:fill-box;transform-origin:50% 100%}
+.a-idle{animation:idle 2s ease-in-out infinite}
+@keyframes idle{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.035)}}
+.a-dance{animation:dance var(--d,.45s) ease-in-out infinite alternate}
+@keyframes dance{0%{transform:rotate(-11deg) translateY(0)}100%{transform:rotate(11deg) translateY(-12px)}}
+.a-jump{animation:jump var(--d,.8s) cubic-bezier(.3,0,.7,1) infinite}
+@keyframes jump{0%,100%{transform:translateY(0) scaleY(.92)}15%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-46px)}85%{transform:translateY(0) scaleY(1)}}
+.a-spin{transform-origin:50% 55%;animation:spin var(--d,1.1s) linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.a-sleep{animation:idle 3s ease-in-out infinite}
+.a-sing{animation:sing2 var(--d,.6s) ease-in-out infinite alternate}
+@keyframes sing2{0%{transform:translateY(0) rotate(-3deg)}100%{transform:translateY(-5px) rotate(3deg)}}
+.a-fly{animation:fly var(--d,1.4s) ease-in-out infinite alternate}
+@keyframes fly{0%{transform:translateY(-28px)}100%{transform:translateY(-52px)}}
+.wing{transform-box:fill-box;transform-origin:0% 100%;animation:wflap var(--w,.5s) ease-in-out infinite alternate}
+.wing.r{transform-origin:100% 100%;animation-name:wflapr}
+@keyframes wflap{0%{transform:rotate(0)}100%{transform:rotate(-26deg)}}
+@keyframes wflapr{0%{transform:rotate(0)}100%{transform:rotate(26deg)}}
+.a-walk{animation:walk var(--d,.5s) ease-in-out infinite alternate}
+@keyframes walk{0%{transform:translateY(0) rotate(-5deg)}100%{transform:translateY(-6px) rotate(5deg)}}
+.a-tiptoe{animation:tiptoe var(--d,1.1s) ease-in-out infinite alternate}
+@keyframes tiptoe{0%{transform:translateY(-8px) rotate(-2deg) scaleY(1.04)}100%{transform:translateY(-12px) rotate(2deg) scaleY(1.06)}}
+.a-stomp{animation:stomp var(--d,.45s) ease-in infinite}
+@keyframes stomp{0%,100%{transform:translateY(-24px) scaleY(1)}50%{transform:translateY(0) scaleY(.86)}}
+.boom{transform-box:fill-box;transform-origin:50% 100%;animation:boom .45s ease-in infinite}
+@keyframes boom{0%,40%{transform:scale(.7)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
+.wob{animation:wob .25s ease-in-out infinite alternate}
+@keyframes wob{0%{transform:rotate(-5deg)}100%{transform:rotate(5deg)}}
+.note1{transform-box:fill-box;transform-origin:50% 50%;animation:rise1 var(--n,1.6s) ease-out infinite}
+@keyframes rise1{0%{transform:translate(0,0) scale(0)}15%{transform:translate(0,-6px) scale(1)}85%{transform:translate(10px,-58px) scale(1)}100%{transform:translate(12px,-66px) scale(0)}}
+.heart{transform-box:fill-box;transform-origin:50% 50%;animation:rise1 1.8s ease-out infinite}
+.snail{animation:snail 3s linear infinite alternate}
+@keyframes snail{0%{transform:translateX(0)}100%{transform:translateX(-14px)}}
+@media (max-width:520px){.top h1{font-size:19px}.card{font-size:19px;padding:5px 10px}.card.stp{font-size:20px;padding:4px 12px 6px}.gtitle b{font-size:18px}.task{font-size:18px}.hline{font-size:22px;column-gap:6px}.story{font-size:20px}.sent{font-size:20px}.slot{min-width:84px;min-height:44px}.slot .w{font-size:19px}.spin{font-size:19px}.q{padding:10px 12px}}
+@media (min-width:521px) and (max-height:760px){.task{font-size:17px}.task small{font-size:13px}.story{font-size:21px;line-height:1.55}.hline{font-size:23px}.sent{font-size:21px}.q{padding:9px 14px}.note{margin-top:6px;font-size:14px}.stamps,.tray{margin-top:8px}.panel{margin-top:8px}}
+@media (prefers-reduced-motion:reduce){.a-dance,.a-jump,.a-spin,.a-fly,.a-sing,.wing,.speed,.snail,.fjump,.run{animation-duration:3s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="pet" id="pet"></span>
+    <h1>Parts of Speech<small>词性 · 三年级语法</small></h1>
+    <div class="stars" id="score">⭐ 0</div>
+  </div>
+  <div class="bar" id="bar"></div>
+  <div class="gtitle" id="gtitle"></div>
+  <div class="stage" id="stage"></div>
+  <div class="panel" id="panel"></div>
+</div>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="../math-game/pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script>
+<script>
+/* English Skills · Grade 3 grammar · Parts of speech (L.3.1a): nouns, pronouns, verbs, adjectives, adverbs.
+   Four little games, 20 questions a run, drawn at random from the pools below (easy → hard):
+     1 Hungry Word Monsters (4 rounds: drag words into the right monster)   2 Highlighter Detective (6 of 18: swipe the word asked for)
+     3 Pronoun Stamp (4 of 8: stamp a pronoun on the name that repeats)    4 Magic Picture Sentence (6 of 12: fill the boxes so the picture matches)
+   Then an unscored bonus: the Silly Sentence Maker.
+   A wrong answer is explained, then the child tries again (the question counts as missed).
+   Only the subject pronouns taught in the lesson (I, you, he, she, it, we, they); numbers are not used as adjectives.
+   Kept in localStorage "lef_skills_v1" = {lv: {id: {best, plays, last, seen, lastStars, miss: {tag: n}, lastMiss: {tag: n}, awardDay}}}
+   (synced with the account). Missed questions go to Smart Review ("les_review_v1"). A finished run reports to GameProgress (crowns,
+   today's goals) and gives the pet the stars of the run once a day.
+   Written for old Android WebViews: ES2017 at most, no optional chaining. */
+var LEVEL_ID = "g3-parts-of-speech", AUDIO_DIR = "audio/g3-parts-of-speech/";
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var stage = document.getElementById("stage"), panel = document.getElementById("panel"), barEl = document.getElementById("bar"), gtitle = document.getElementById("gtitle"), scoreEl = document.getElementById("score");
+  var player = new Audio(), run = 0;
+  function $(id) { return document.getElementById(id); }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function later(f, ms) { var my = run; setTimeout(function () { if (my === run) f(); }, ms); }
+  function each(list, f) { Array.prototype.forEach.call(list, f); }
+  function say(key, cb) {
+    var my = run, done = false;
+    function fin() { if (done || my !== run) return; done = true; if (cb) setTimeout(cb, 250); }
+    try { player.pause(); } catch (e) {}
+    if (!key) return fin();
+    player.src = AUDIO_DIR + key + ".mp3";
+    player.onended = fin;
+    player.onerror = function () { setTimeout(fin, 1200); };
+    var p = player.play();
+    if (p && p.catch) p.catch(function () { setTimeout(fin, 1500); });
+  }
+
+  /* ---------- sound effects, made in the page: recognisable, not realistic ---------- */
+  var AC = null;
+  function ac() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (AC && AC.state === "suspended") AC.resume(); return AC; }
+  function noise(c, dur) { var b = c.createBuffer(1, Math.floor(c.sampleRate * dur), c.sampleRate), d = b.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; var s = c.createBufferSource(); s.buffer = b; return s; }
+  function env(c, g, t, a, peak, rel) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + rel); }
+  function beep(fr, d, type, vol, slideTo) { var c = ac(); if (!c) return; var t = c.currentTime + (d || 0), o = c.createOscillator(), g = c.createGain(); o.type = type || "sine"; o.frequency.setValueAtTime(fr, t); if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + 0.2); o.connect(g); g.connect(c.destination); env(c, g, t, 0.01, vol || 0.25, 0.22); o.start(t); o.stop(t + 0.3); }
+  var SFX = {
+    chomp: function () { var c = ac(); if (!c) return; [0, 0.13].forEach(function (o) { var t = c.currentTime + o, n = noise(c, 0.09), f = c.createBiquadFilter(), g = c.createGain(); f.type = "bandpass"; f.frequency.value = 900; f.Q.value = 0.8; n.connect(f); f.connect(g); g.connect(c.destination); env(c, g, t, 0.005, 0.9, 0.08); n.start(t); }); },
+    burp: function () { var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain(), l = c.createOscillator(), lg = c.createGain();
+      o.type = "sawtooth"; o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(70, t + 0.5); f.type = "lowpass"; f.frequency.value = 500;
+      l.frequency.value = 28; lg.gain.value = 0.35; l.connect(lg); lg.connect(g.gain); o.connect(f); f.connect(g); g.connect(c.destination); env(c, g, t, 0.03, 0.5, 0.5); o.start(t); l.start(t); o.stop(t + 0.6); l.stop(t + 0.6); },
+    ding: function () { beep(880, 0, "sine", 0.3); beep(1320, 0.09, "sine", 0.3); },
+    oops: function () { beep(300, 0, "square", 0.07); beep(220, 0.12, "square", 0.07); },
+    boing: function () { beep(260, 0, "sine", 0.35, 760); },
+    whoosh: function () { var c = ac(); if (!c) return; var t = c.currentTime, n = noise(c, 0.5), f = c.createBiquadFilter(), g = c.createGain(); f.type = "bandpass"; f.Q.value = 2; f.frequency.setValueAtTime(400, t); f.frequency.exponentialRampToValueAtTime(2400, t + 0.4); n.connect(f); f.connect(g); g.connect(c.destination); env(c, g, t, 0.1, 0.6, 0.35); n.start(t); },
+    spit: function () { var c = ac(); if (!c) return; var t = c.currentTime, n = noise(c, 0.2), f = c.createBiquadFilter(), g = c.createGain(); f.type = "highpass"; f.frequency.value = 1800; n.connect(f); f.connect(g); g.connect(c.destination); env(c, g, t, 0.005, 0.7, 0.15); n.start(t); },
+    snore: function () { var c = ac(); if (!c) return; var t = c.currentTime, n = noise(c, 1.4), f = c.createBiquadFilter(), g = c.createGain(), o = c.createOscillator(), og = c.createGain();
+      f.type = "lowpass"; f.frequency.setValueAtTime(250, t); f.frequency.linearRampToValueAtTime(700, t + 0.9); n.connect(f); f.connect(g); g.connect(c.destination);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + 0.8); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.3);
+      o.type = "sawtooth"; o.frequency.value = 55; o.connect(og); og.connect(c.destination); og.gain.setValueAtTime(0.0001, t); og.gain.exponentialRampToValueAtTime(0.12, t + 0.8); og.gain.exponentialRampToValueAtTime(0.0001, t + 1.3);
+      n.start(t); o.start(t); o.stop(t + 1.4); },
+    tweet: function () { var c = ac(); if (!c) return; [0, 0.16, 0.32].forEach(function (d) { var t = c.currentTime + d, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(2200, t); o.frequency.exponentialRampToValueAtTime(3400, t + 0.09); o.connect(g); g.connect(c.destination); env(c, g, t, 0.005, 0.18, 0.1); o.start(t); o.stop(t + 0.14); }); },
+    tune: function (soft) { [523, 659, 784, 659].forEach(function (f, i) { beep(f, i * 0.16, "triangle", soft ? 0.05 : 0.3); }); },
+    stomp: function () { var c = ac(); if (!c) return; [0, 0.3].forEach(function (d) { var t = c.currentTime + d, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.2); o.connect(g); g.connect(c.destination); env(c, g, t, 0.005, 0.9, 0.22); o.start(t); o.stop(t + 0.3); }); },
+    thump: function () { var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain(), n = noise(c, 0.08), ng = c.createGain(); o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(60, t + 0.12); o.connect(g); g.connect(c.destination); env(c, g, t, 0.004, 0.8, 0.14); n.connect(ng); ng.connect(c.destination); env(c, ng, t, 0.002, 0.3, 0.05); o.start(t); o.stop(t + 0.2); n.start(t); },
+    squeak: function () { beep(1200, 0, "square", 0.08, 1800); beep(1800, 0.1, "square", 0.06, 1100); },
+    pop: function () { beep(600, 0, "sine", 0.3, 1200); }
+  };
+  // the word sounds: what a word does when it lands in the picture
+  var WSND = { sleeps: "snore", sings: "tweet", jumps: "boing", spins: "whoosh", flies: "whoosh", dances: "tune", loudly: "stomp", quickly: "whoosh", happily: "ding", giant: "stomp", tiny: "squeak" };
+  function wsnd(w) { var s = WSND[w]; if (s && SFX[s]) SFX[s](); }
+
+  var POS = {
+    n: { en: "Noun", zh: "名词", c: "#2F6FD6", l: "#DCE9FF", d: "#1E4F9E", job: "names a person, place or thing", jobZh: "名词：人、地方或东西的名字" },
+    v: { en: "Verb", zh: "动词", c: "#E5533D", l: "#FFE1DB", d: "#B43A26", job: "is an action word", jobZh: "动词：表示动作" },
+    a: { en: "Adjective", zh: "形容词", c: "#F2B705", l: "#FFF1B8", d: "#8A6A00", job: "describes a noun (what kind?)", jobZh: "形容词：描述名词是什么样的" },
+    p: { en: "Pronoun", zh: "代词", c: "#7A4FD8", l: "#ECE3FF", d: "#5A35A8", job: "takes the place of a noun", jobZh: "代词：代替名词" },
+    d: { en: "Adverb", zh: "副词", c: "#1F9E5A", l: "#DDF7E8", d: "#16733F", job: "tells how, when or where something happens", jobZh: "副词：说明动作怎样、何时、何地发生" }
+  };
+  var TAGOF = { n: "noun", v: "verb", a: "adj", p: "pron", d: "adv" };
+  var ALLNAMES = ["noun", "verb", "adjective", "pronoun", "adverb"];
+  function nm(k) { return POS[k].en.toLowerCase(); }
+  function an(k) { return /^[AEIOU]/.test(POS[k].en) ? "an" : "a"; }
+  function kk(k, t) { return '<span class="k ' + k + '">' + (t || nm(k)) + "</span>"; }
+  // what each subject pronoun is for (only the ones taught)
+  var PRON = { I: "the person talking", you: "the person you talk to", he: "one boy or man", she: "one girl or woman", it: "one thing or animal", we: "me and other people", they: "two or more people or things" };
+  var PRONZH = { I: "说话的人自己", you: "你（听话的人）", he: "一个男孩或男人", she: "一个女孩或女人", it: "一个东西或动物", we: "我和别人", they: "两个或更多的人或东西" };
+
+  /* ---------- shared drag: a card follows the finger; onDrop(x, y, ghost) where it was let go ---------- */
+  function dragify(c, onMove, onDrop) {
+    var ghost = null, sx = 0, sy = 0, lx = 0, ly = 0, down = false, moved = false, pid = null;
+    function move(e) {
+      if (!down || (pid !== null && e.pointerId !== pid)) return;
+      lx = e.clientX; ly = e.clientY;
+      if (!moved && Math.abs(lx - sx) + Math.abs(ly - sy) < 8) return;
+      if (e.cancelable) e.preventDefault();
+      if (!moved) {
+        moved = true;
+        ghost = c.cloneNode(true);
+        ghost.className = c.className.replace(/\b(in|sel|pulse|back)\b/g, "") + " sel ghost";
+        document.body.appendChild(ghost);
+        c.classList.add("lift");
+      }
+      ghost.style.left = lx + "px"; ghost.style.top = ly + "px";
+      if (onMove) onMove(lx, ly);
+    }
+    function stop(drop) {
+      if (!down) return;
+      down = false;
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", cancel);
+      if (!moved) return;
+      moved = false;
+      c.dragged = true;
+      setTimeout(function () { c.dragged = false; }, 60);
+      var g = ghost; ghost = null;
+      c.classList.remove("lift");
+      if (drop) onDrop(lx, ly, g); else dropGhost(g);
+    }
+    function up(e) { if (pid !== null && e.pointerId !== pid) return; lx = e.clientX; ly = e.clientY; stop(true); }
+    function cancel() { stop(true); }
+    c.addEventListener("pointerdown", function (e) {
+      if (c.classList.contains("used") || c.busy || down) return;
+      down = true; moved = false; pid = e.pointerId;
+      sx = lx = e.clientX; sy = ly = e.clientY;
+      window.addEventListener("pointermove", move, { passive: false });
+      window.addEventListener("pointerup", up);
+      window.addEventListener("pointercancel", cancel);
+    });
+  }
+  function dropGhost(g) { if (g && g.parentNode) g.parentNode.removeChild(g); }
+  // a copy of a card that flies to (x, y) and shrinks away
+  function flyCard(c, x, y, g, cb) {
+    if (!g) {
+      var r = c.getBoundingClientRect();
+      g = c.cloneNode(true); g.className = c.className.replace(/\b(in|sel|pulse|back)\b/g, "") + " sel ghost";
+      g.style.left = (r.left + r.width / 2) + "px"; g.style.top = (r.top + r.height / 2) + "px";
+      document.body.appendChild(g);
+      g.getBoundingClientRect();
+    }
+    g.classList.add("eat");
+    g.style.left = x + "px"; g.style.top = y + "px";
+    setTimeout(function () { dropGhost(g); cb(); }, 360);
+  }
+  // tap a card to pick it up (again to put it down); tap a target to drop it there
+  function selectable(c, state) {
+    c.addEventListener("click", function () {
+      if (c.dragged || c.busy || c.classList.contains("used")) return;
+      if (state.sel) state.sel.classList.remove("sel");
+      state.sel = state.sel === c ? null : c;
+      if (state.sel) state.sel.classList.add("sel");
+    });
+  }
+
+  /* ---------------- art ---------------- */
+  function svg(inner) { return '<svg viewBox="0 0 600 300" xmlns="' + NS + '">' + inner + "</svg>"; }
+  var BG = '<rect width="600" height="300" fill="#EAF6FF"/><rect y="252" width="600" height="48" fill="#BFE6A8"/>';
+  function txt(x, y, t, size, col, fam) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="' + size + '" font-weight="800" fill="' + (col || "#1E2A4A") + '" style="font-family:' + (fam || "Fredoka") + ',sans-serif">' + t + "</text>"; }
+  function g(x, y, k, inner, cls) { return '<g transform="translate(' + x + ' ' + y + ')' + (k && k !== 1 ? " scale(" + k + ")" : "") + '">' + (cls ? '<g class="' + cls + '">' + inner + "</g>" : inner) + "</g>"; }
+  function monsterSVG(k, x, s) {
+    var P = POS[k], top = "";
+    // each monster has its own head shape, so they are told apart by more than colour
+    if (k === "n") top = '<circle cx="-34" cy="-118" r="14" fill="' + P.c + '"/><circle cx="34" cy="-118" r="14" fill="' + P.c + '"/>';
+    if (k === "v") top = '<path d="M-36 -112 L-46 -150 L-20 -122Z M36 -112 L46 -150 L20 -122Z" fill="#FFF3E0"/>';
+    if (k === "a") top = '<path d="M-30 -118 L-24 -146 L-10 -124 L0 -152 L10 -124 L24 -146 L30 -118Z" fill="#FFB020"/>';
+    if (k === "p") top = '<path d="M0 -124 L0 -150" stroke="' + P.d + '" stroke-width="5" stroke-linecap="round"/><circle cx="0" cy="-154" r="9" fill="#FF8FB1"/>';
+    if (k === "d") top = '<path d="M-44 -100 Q-66 -120 -54 -140 Q-40 -122 -32 -112Z M44 -100 Q66 -120 54 -140 Q40 -122 32 -112Z" fill="' + P.d + '"/>';
+    return '<g class="mon" data-k="' + k + '" transform="translate(' + x + ' 250) scale(' + s + ')">' +
+      '<ellipse cx="0" cy="2" rx="56" ry="9" fill="#9FD3A8"/>' +
+      '<g class="mbody"><g class="mwig">' +
+      '<circle class="ring" cx="0" cy="-68" r="72" fill="none" stroke="#2FB36B" stroke-width="7"/>' + top +
+      '<ellipse cx="-24" cy="-4" rx="16" ry="9" fill="' + P.d + '"/><ellipse cx="24" cy="-4" rx="16" ry="9" fill="' + P.d + '"/>' +
+      '<path d="M-56 -10 Q-62 -128 0 -132 Q62 -128 56 -10 Q0 4 -56 -10Z" fill="' + P.c + '"/>' +
+      '<ellipse cx="0" cy="-26" rx="44" ry="16" fill="' + P.l + '"/>' +
+      '<g class="blink"><circle cx="-20" cy="-98" r="14" fill="#fff"/><circle cx="20" cy="-98" r="14" fill="#fff"/><circle cx="-18" cy="-95" r="6" fill="#1E2A4A"/><circle cx="22" cy="-95" r="6" fill="#1E2A4A"/></g>' +
+      '<g class="mouth"><ellipse cx="0" cy="-62" rx="32" ry="17" fill="#5A1530"/><ellipse cx="0" cy="-54" rx="16" ry="7" fill="#FF7A9A"/><path d="M-18 -78 l6 9 6 -9Z M6 -78 l6 9 6 -9Z" fill="#fff"/></g>' +
+      '<text x="0" y="-21" text-anchor="middle" font-size="' + (P.en.length > 5 ? 14 : 18) + '" font-weight="800" fill="' + P.d + '" style="font-family:Fredoka,sans-serif">' + P.en.toUpperCase() + "</text>" +
+      "</g></g>" +
+      '<text x="0" y="30" text-anchor="middle" font-size="21" font-weight="800" fill="' + P.d + '" style="font-family:Nunito,sans-serif">' + P.zh + "</text></g>";
+  }
+  // a child, feet at (x, y); o.girl, o.shirt, o.hair, o.cls (walking / dancing), o.sleep, o.book, o.grown
+  function kid(x, y, s, o) {
+    o = o || {};
+    var skin = o.skin || "#F6C9A0", shirt = o.shirt || "#FF7A9A", pants = o.pants || "#3E5C99", hair = o.hair || "#5A3A1E";
+    function leg(cls, dx) { return '<g transform="translate(' + dx + ' -34)"><g class="' + cls + '"><rect x="-5" y="0" width="11" height="32" rx="5" fill="' + (o.girl ? skin : pants) + '"/><ellipse cx="4" cy="32" rx="10" ry="5" fill="#1E2A4A"/></g></g>'; }
+    var body = o.girl ? '<path d="M-14 -74 H14 L24 -30 H-24Z" fill="' + shirt + '"/>' : '<rect x="-15" y="-74" width="30" height="30" rx="8" fill="' + shirt + '"/><rect x="-15" y="-48" width="30" height="16" rx="5" fill="' + pants + '"/>';
+    var hairD = o.girl ? '<path d="M-19 -92 Q-20 -114 0 -114 Q20 -114 19 -92 Q8 -104 -19 -92Z" fill="' + hair + '"/><circle cx="-21" cy="-100" r="9" fill="' + hair + '"/><path d="M-24 -98 Q-34 -86 -28 -74" stroke="' + hair + '" stroke-width="8" fill="none" stroke-linecap="round"/>'
+      : '<path d="M-19 -92 Q-20 -116 2 -114 Q22 -112 19 -94 Q6 -104 -19 -92Z" fill="' + hair + '"/>';
+    if (o.bun) hairD = '<path d="M-19 -92 Q-20 -114 0 -114 Q20 -114 19 -92 Q8 -104 -19 -92Z" fill="' + hair + '"/><circle cx="0" cy="-118" r="10" fill="' + hair + '"/>';
+    var legs = o.kickLeg ? leg("lega", -8) + '<g transform="translate(4 -34)"><g class="kick"><rect x="-5" y="0" width="11" height="32" rx="5" fill="' + pants + '"/><ellipse cx="4" cy="32" rx="10" ry="5" fill="#1E2A4A"/></g></g>' : leg("lega", -8) + leg("legb", 4);
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><g class="' + (o.cls || "") + '"><g class="kbody">' + legs +
+      '<g class="arma"><rect x="-25" y="-72" width="9" height="30" rx="4.5" fill="' + skin + '" transform="rotate(14 -20 -72)"/></g><g class="armb"><rect x="16" y="-72" width="9" height="30" rx="4.5" fill="' + skin + '" transform="rotate(-14 20 -72)"/></g>' + body +
+      '<circle cx="0" cy="-94" r="19" fill="' + skin + '"/>' + hairD + (o.glasses ? '<circle cx="-7" cy="-94" r="6" fill="none" stroke="#1E2A4A" stroke-width="2"/><circle cx="8" cy="-94" r="6" fill="none" stroke="#1E2A4A" stroke-width="2"/>' : "") +
+      (o.sleep ? '<path d="M-10 -94 q4 3 8 0 M3 -94 q4 3 8 0" stroke="#1E2A4A" stroke-width="2.4" fill="none" stroke-linecap="round"/>' : '<circle cx="-6" cy="-94" r="2.6" fill="#1E2A4A"/><circle cx="7" cy="-94" r="2.6" fill="#1E2A4A"/>') +
+      (o.eat ? '<ellipse cx="1" cy="-83" rx="5" ry="4" fill="#5A1530"/>' : o.laugh ? '<path d="M-7 -86 q7 9 14 0Z" fill="#5A1530"/>' : '<path d="M-6 -85 q6 5 12 0" stroke="#1E2A4A" stroke-width="2.4" fill="none" stroke-linecap="round"/>') +
+      (o.book ? '<rect x="-16" y="-66" width="32" height="22" rx="3" fill="#2F6FD6"/><path d="M0 -66 V-44" stroke="#fff" stroke-width="2"/>' : "") +
+      (o.cup ? '<g transform="translate(20 -76)"><rect x="-7" y="-8" width="14" height="18" rx="3" fill="#fff" stroke="#8FA3C0" stroke-width="2"/><rect x="-5" y="-4" width="10" height="12" fill="#F7F7F7"/></g>' : "") +
+      "</g></g></g>";
+  }
+  function dog(x, y, s, cls, flip) {
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + (flip ? -s : s) + " " + s + ')"><g class="' + (cls || "") + '">' +
+      '<path d="M48 -48 Q70 -62 72 -80" stroke="#A86F36" stroke-width="8" fill="none" stroke-linecap="round"/>' +
+      '<rect x="-36" y="-22" width="12" height="24" rx="5" fill="#A86F36"/><rect x="26" y="-22" width="12" height="24" rx="5" fill="#A86F36"/>' +
+      '<ellipse cx="4" cy="-38" rx="50" ry="26" fill="#C98A4B"/><ellipse cx="0" cy="-30" rx="30" ry="12" fill="#E6BB8A"/>' +
+      '<circle cx="-48" cy="-70" r="26" fill="#D9A066"/><ellipse cx="-66" cy="-60" rx="14" ry="10" fill="#E6BB8A"/><circle cx="-76" cy="-64" r="5" fill="#1E2A4A"/>' +
+      '<path d="M-36 -92 Q-14 -96 -22 -60Z" fill="#8A5A20"/><circle class="blink" cx="-54" cy="-76" r="4.5" fill="#1E2A4A"/>' +
+      '<path d="M-70 -54 q6 5 12 0" stroke="#1E2A4A" stroke-width="2.6" fill="none" stroke-linecap="round"/></g></g>';
+  }
+  function frog(x, y, s, cls) {
+    return g(x, y, s, '<ellipse cx="-30" cy="-6" rx="18" ry="8" fill="#2E9E5B"/><ellipse cx="30" cy="-6" rx="18" ry="8" fill="#2E9E5B"/>' +
+      '<ellipse cx="0" cy="-30" rx="40" ry="30" fill="#4FBF7A"/><ellipse cx="0" cy="-22" rx="24" ry="16" fill="#CFF2D9"/>' +
+      '<circle cx="-20" cy="-60" r="14" fill="#4FBF7A"/><circle cx="20" cy="-60" r="14" fill="#4FBF7A"/><circle cx="-20" cy="-62" r="8" fill="#fff"/><circle cx="20" cy="-62" r="8" fill="#fff"/>' +
+      '<circle class="blink" cx="-19" cy="-61" r="4" fill="#1E2A4A"/><circle class="blink" cx="21" cy="-61" r="4" fill="#1E2A4A"/>' +
+      '<path d="M-16 -38 q16 12 32 0" stroke="#1E2A4A" stroke-width="3" fill="none" stroke-linecap="round"/>', cls);
+  }
+  function catArt(x, y, s, o) {
+    o = o || {};
+    var c = o.grey ? "#B8C2D0" : "#F4A340", d = o.grey ? "#98A3B3" : "#E08A2E", fluff = o.fluffy ? '<g fill="' + c + '"><circle cx="-30" cy="-40" r="12"/><circle cx="30" cy="-40" r="12"/><circle cx="-24" cy="-14" r="12"/><circle cx="24" cy="-14" r="12"/><circle cx="-30" cy="-84" r="9"/><circle cx="30" cy="-84" r="9"/></g>' : "";
+    var eyes = o.sleep ? '<path d="M-17 -86 q6 5 12 0 M5 -86 q6 5 12 0" stroke="#1E2A4A" stroke-width="3.5" fill="none" stroke-linecap="round"/>' : '<g class="blink"><circle cx="-10" cy="-86" r="5" fill="#1E2A4A"/><circle cx="10" cy="-86" r="5" fill="#1E2A4A"/></g>';
+    return g(x, y, s, '<path d="M24 -24 Q62 -30 52 -74" stroke="' + d + '" stroke-width="9" fill="none" stroke-linecap="round"/>' + fluff +
+      '<ellipse cx="0" cy="-32" rx="31" ry="31" fill="' + c + '"/><ellipse cx="0" cy="-26" rx="18" ry="20" fill="#FFF1DE"/>' +
+      '<ellipse cx="-15" cy="-3" rx="11" ry="6" fill="' + d + '"/><ellipse cx="15" cy="-3" rx="11" ry="6" fill="' + d + '"/>' +
+      '<path d="M-26 -92 L-16 -124 L-4 -102Z M26 -92 L16 -124 L4 -102Z" fill="' + c + '"/><circle cx="0" cy="-82" r="29" fill="' + c + '"/>' +
+      '<ellipse cx="0" cy="-76" rx="4" ry="3" fill="#E5533D"/>' + eyes +
+      (o.sleep ? '<g transform="translate(26 -118)"><text class="zz" font-size="22" font-weight="800" fill="#2F6FD6" style="font-family:Fredoka,sans-serif">z</text><text class="zz" x="14" y="-14" font-size="17" font-weight="800" fill="#2F6FD6" style="font-family:Fredoka,sans-serif;animation-delay:.8s">z</text></g>' : ""), o.cls);
+  }
+  function tree(x, y, k) { return g(x, y, k, '<rect x="-7" y="-40" width="14" height="40" rx="4" fill="#A86F36"/><circle cx="0" cy="-62" r="30" fill="#4FBF7A"/><circle cx="-22" cy="-46" r="18" fill="#3FA968"/><circle cx="22" cy="-46" r="18" fill="#3FA968"/>'); }
+  function tallTree(x, y) { return g(x, y, 1, '<rect x="-9" y="-150" width="18" height="150" rx="5" fill="#A86F36"/><path d="M-9 -110 L-46 -126" stroke="#A86F36" stroke-width="9" stroke-linecap="round"/><circle cx="0" cy="-178" r="38" fill="#4FBF7A"/><circle cx="-30" cy="-152" r="26" fill="#3FA968"/><circle cx="30" cy="-152" r="26" fill="#3FA968"/><circle cx="-48" cy="-128" r="16" fill="#4FBF7A"/>'); }
+  function ballArt(x, y, r, col, cls) { return '<g transform="translate(' + x + ' ' + y + ')"><g class="' + (cls || "") + '"><circle r="' + r + '" fill="' + (col || "#fff") + '" stroke="#1E2A4A" stroke-width="3"/>' + (col ? '<path d="M' + (-r) + ' 0 Q0 ' + (r * 0.5) + " " + r + ' 0" stroke="#fff" stroke-width="4" fill="none"/>' : '<path d="M-5 -3 l5 -4 5 4 -2 6 h-6z" fill="#1E2A4A"/>') + "</g></g>"; }
+  function apple(x, y, k, col) { return g(x, y, k, '<path d="M0 -36 C-26 -50 -34 -14 -18 0 C-10 6 -4 2 0 0 C4 2 10 6 18 0 C34 -14 26 -50 0 -36Z" fill="' + (col || "#E5533D") + '"/><path d="M0 -36 q2 -12 8 -14" stroke="#5B3A1E" stroke-width="3" fill="none"/><path d="M4 -44 q10 -8 16 0 q-8 6 -16 0Z" fill="#2E9E5B"/>'); }
+  function birdArt(x, y, k, col, cls) { return g(x, y, k, '<ellipse cx="0" cy="-22" rx="26" ry="22" fill="' + (col || "#4FA3E8") + '"/><ellipse cx="4" cy="-16" rx="14" ry="12" fill="#DCEFFF"/><path d="M-10 -26 Q-30 -20 -20 -6Z" fill="#2F7BC0"/><circle cx="14" cy="-36" r="15" fill="' + (col || "#4FA3E8") + '"/><circle cx="18" cy="-39" r="3.4" fill="#1E2A4A"/><path d="M27 -38 l14 4 -14 4Z" fill="#FFB020"/><path d="M-4 0 v6 M6 0 v6" stroke="#FFB020" stroke-width="3"/>', cls); }
+  function notes(x, y) { var n = function (dx, d) { return '<g transform="translate(' + dx + ' 0)"><g class="mnote" style="animation-delay:' + d + 's"><ellipse cx="0" cy="0" rx="6" ry="4.5" fill="#7A4FD8" transform="rotate(-20)"/><path d="M5 -1 V-20 l7 4" stroke="#7A4FD8" stroke-width="2.6" fill="none"/></g></g>'; }; return '<g transform="translate(' + x + ' ' + y + ')">' + n(0, 0) + n(14, 0.5) + n(-6, 1) + "</g>"; }
+  function zz(x, y) { return '<g transform="translate(' + x + ' ' + y + ')"><text class="zz" font-size="22" font-weight="800" fill="#2F6FD6" style="font-family:Fredoka,sans-serif">z</text><text class="zz" x="14" y="-14" font-size="17" font-weight="800" fill="#2F6FD6" style="font-family:Fredoka,sans-serif;animation-delay:.8s">z</text></g>'; }
+  function logArt(x, y) { return g(x, y, 1, '<rect x="-60" y="-24" width="120" height="24" rx="12" fill="#A86F36"/><ellipse cx="60" cy="-12" rx="8" ry="12" fill="#D9A066"/><path d="M-40 -14 h30 M0 -10 h26" stroke="#8A5A20" stroke-width="3"/>'); }
+  function rock(x, y, k) { return g(x, y, k, '<path d="M-60 0 Q-64 -40 -24 -52 Q20 -64 52 -36 Q66 -14 60 0Z" fill="#9AA8BC"/><path d="M-30 -36 q16 -8 30 -2" stroke="#C9D3E0" stroke-width="5" fill="none" stroke-linecap="round"/>'); }
+  function bed(x, y) { return g(x, y, 1, '<rect x="-80" y="-40" width="160" height="30" rx="10" fill="#8ED0F5"/><rect x="-80" y="-14" width="160" height="14" rx="4" fill="#5B6B86"/><rect x="-86" y="-70" width="14" height="70" rx="5" fill="#A86F36"/><ellipse cx="-50" cy="-44" rx="24" ry="10" fill="#fff"/>'); }
+  function kite(x, y) { return g(x, y, 1, '<path d="M0 -36 L24 0 L0 36 L-24 0Z" fill="#E5533D"/><path d="M0 -36 V36 M-24 0 H24" stroke="#fff" stroke-width="3"/><path d="M0 36 q10 20 -6 34 q-14 14 4 30" stroke="#5B6B86" stroke-width="2.5" fill="none"/>', "bob"); }
+  function pot(x, y) { return g(x, y, 1, '<rect x="-34" y="-40" width="68" height="40" rx="8" fill="#5B6B86"/><rect x="-42" y="-44" width="84" height="8" rx="4" fill="#3E4C66"/><g class="mnote"><path d="M-12 -52 q-8 -10 0 -20 M8 -52 q-8 -10 0 -20" stroke="#B8C2D0" stroke-width="4" fill="none" stroke-linecap="round"/></g>'); }
+  function bone(x, y) { return g(x, y, 1, '<rect x="-16" y="-4" width="32" height="8" rx="4" fill="#fff" stroke="#C9D7E8" stroke-width="2"/><circle cx="-17" cy="-5" r="6" fill="#fff"/><circle cx="-17" cy="5" r="6" fill="#fff"/><circle cx="17" cy="-5" r="6" fill="#fff"/><circle cx="17" cy="5" r="6" fill="#fff"/>'); }
+  function cake(x, y) { return g(x, y, 1, '<rect x="-46" y="-50" width="92" height="50" rx="8" fill="#FFB3C7"/><rect x="-46" y="-50" width="92" height="14" rx="7" fill="#fff"/><rect x="-3" y="-72" width="6" height="22" fill="#2F6FD6"/><path d="M0 -84 q-6 6 0 12 q6 -6 0 -12Z" fill="#FFB020"/>'); }
+  function hill(x, y) { return g(x, y, 1, '<path d="M-140 0 Q-40 -110 140 0Z" fill="#8FD07A"/>'); }
+  function swimmer(x, y, k) { return g(x, y, k, '<g class="bob"><g class="swing"><rect x="10" y="-30" width="8" height="30" rx="4" fill="#F6C9A0"/></g><circle cx="-6" cy="-8" r="15" fill="#F6C9A0"/><path d="M-20 -12 Q-20 -28 -4 -26 Q10 -26 8 -14 Q-2 -22 -20 -12Z" fill="#5A3A1E"/><circle cx="-10" cy="-9" r="2.2" fill="#1E2A4A"/><circle cx="0" cy="-9" r="2.2" fill="#1E2A4A"/></g><path d="M-44 6 q11 -9 22 0 t22 0 t22 0 t22 0" stroke="#2F7BC0" stroke-width="5" fill="none" stroke-linecap="round"/>'); }
+  function fish(x, y, k) { return g(x, y, k, '<path d="M-22 0 Q0 -18 22 0 Q0 18 -22 0Z" fill="#FFB020"/><path d="M-20 0 L-36 -12 V12Z" fill="#F28C28"/><circle cx="10" cy="-3" r="3" fill="#1E2A4A"/>', "speed"); }
+  function water(y) { return '<rect y="' + y + '" width="600" height="' + (300 - y) + '" fill="#8ED0F5"/><path d="M0 ' + (y + 6) + ' h600" stroke="#4FA3E8" stroke-width="4"/>'; }
+  function sunArt(x, y) { return g(x, y, 1, '<circle r="22" fill="#FFD84D"/><path d="M0 -34 V-28 M0 28 V34 M-34 0 H-28 M28 0 H34 M-24 -24 l4 4 M24 24 l-4 -4 M-24 24 l4 -4 M24 -24 l-4 4" stroke="#F2B705" stroke-width="5" stroke-linecap="round"/>', "beat"); }
+  function school(x, y, k) { return g(x, y, k, '<rect x="-40" y="-56" width="80" height="56" fill="#F4A340"/><path d="M-48 -54 L0 -84 L48 -54Z" fill="#E5533D"/><rect x="-10" y="-26" width="20" height="26" fill="#8A5A20"/><rect x="-32" y="-44" width="16" height="14" fill="#BFE3FF"/><rect x="16" y="-44" width="16" height="14" fill="#BFE3FF"/><path d="M0 -84 V-104" stroke="#5B6B86" stroke-width="3"/><path d="M0 -104 h16 v9 h-16Z" fill="#2F6FD6"/>'); }
+  function baby(x, y) { return g(x, y, 1, '<rect x="-70" y="-30" width="140" height="30" rx="12" fill="#FFD6E0"/><rect x="-74" y="-60" width="10" height="60" rx="4" fill="#C98A4B"/><rect x="64" y="-60" width="10" height="60" rx="4" fill="#C98A4B"/><ellipse cx="10" cy="-36" rx="44" ry="14" fill="#B5E0FF"/><circle cx="-40" cy="-40" r="16" fill="#F6C9A0"/><path d="M-48 -42 q4 3 8 0 M-36 -42 q4 3 8 0" stroke="#1E2A4A" stroke-width="2.2" fill="none" stroke-linecap="round"/>') + zz(x - 30, y - 64); }
+  function party(x, y) { return g(x, y, 1, '<path d="M-90 -120 Q0 -96 90 -120" stroke="#5B6B86" stroke-width="2" fill="none"/><path d="M-70 -114 l10 22 10 -20Z M-20 -106 l10 22 10 -20Z M30 -106 l10 22 10 -20Z" fill="#FF7A9A"/><path d="M-45 -110 l10 22 10 -20Z M5 -104 l10 22 10 -20Z M55 -112 l10 22 10 -20Z" fill="#FFD84D"/>'); }
+  function caseCard(k, t) { // the detective's card at the top left: what to find
+    var w = t.length * 12 + 96;
+    return '<g transform="translate(14 14)"><rect width="' + w + '" height="44" rx="12" fill="#fff" stroke="' + POS[k].c + '" stroke-width="4"/><g transform="translate(26 22)"><circle r="11" fill="none" stroke="#1E2A4A" stroke-width="4"/><path d="M8 8 l9 9" stroke="#1E2A4A" stroke-width="5" stroke-linecap="round"/></g>' +
+      '<text x="48" y="30" font-size="21" font-weight="800" fill="' + POS[k].d + '" style="font-family:Fredoka,sans-serif">' + t + "</text></g>";
+  }
+  function okStamp(x, y, label, k) { return '<g transform="translate(' + x + ' ' + y + ')"><g class="stampg"><rect x="-' + (label.length * 7 + 30) + '" y="-22" width="' + (label.length * 14 + 60) + '" height="44" rx="12" fill="#fff" stroke="' + POS[k].c + '" stroke-width="5"/><circle cx="-' + (label.length * 7 + 8) + '" cy="0" r="12" fill="#2FB36B"/><path d="M-' + (label.length * 7 + 14) + ' 0 l5 5 9 -10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>' + txt(10, 8, label, 22, POS[k].d) + "</g></g>"; }
+
+  /* ---------------- the question pools ---------------- */
+  // game 1: words a child can sort with no doubt (no word that is both a noun and a verb)
+  var WORDS = {
+    n: ["teacher", "apple", "school", "kitten", "pencil", "river", "bus", "garden", "doctor", "cookie", "castle", "sister", "park", "farmer"],
+    v: ["sing", "swim", "write", "eat", "climb", "throw", "build", "bring", "draw", "read", "sit"],
+    a: ["happy", "tiny", "shiny", "brave", "purple", "sleepy", "huge", "funny", "sticky", "tall", "fluffy", "red"],
+    p: ["I", "you", "he", "she", "it", "we", "they"],
+    d: ["quickly", "slowly", "carefully", "gently", "today", "loudly", "happily", "outside"]
+  };
+  // round 4: look-alike pairs, the adjective and the adverb made from it
+  var PAIRS = [["quiet", "quietly"], ["loud", "loudly"], ["soft", "softly"], ["careful", "carefully"], ["slow", "slowly"], ["sad", "sadly"]];
+  var ROUNDS = [{ mons: ["n", "v", "a"], n: 4 }, { mons: ["n", "v", "a"], n: 5 }, { mons: ["n", "p", "v", "a", "d"], n: 5 }, { mons: ["n", "p", "v", "a", "d"], n: 5, pair: true }];
+
+  // game 2: word/k marks a word that can be highlighted, with its part of speech; other words can't be picked
+  var P2 = [
+    { lvl: 1, find: "v", lines: ["The frog/n jumps/v over the log/n."], pic: function () { return water(262) + logArt(330, 262) + frog(250, 262, 1.1, "fjump"); } },
+    { lvl: 1, find: "v", lines: ["Mia/n reads/v a book/n."], pic: function () { return tree(470, 252, 1.3) + kid(300, 252, 1.5, { girl: true, book: true }); } },
+    { lvl: 1, find: "v", lines: ["The bird/n sings/v in the tree/n."], pic: function () { return tallTree(320, 252) + birdArt(278, 128, 1.1, null, "sing") + notes(318, 92); } },
+    { lvl: 1, find: "v", lines: ["The cat/n sleeps/v on the bed/n."], pic: function () { return bed(320, 252) + catArt(330, 214, 0.9, { sleep: true }); } },
+    { lvl: 1, find: "d", lines: ["The dog/n runs/v quickly/d."], pic: function () { return '<g class="speed"><path d="M380 190 h60 M370 210 h80 M384 230 h50" stroke="#2F6FD6" stroke-width="5" stroke-linecap="round"/></g>' + dog(300, 252, 1.2, "run fast"); } },
+    { lvl: 1, find: "d", lines: ["The baby/n sleeps/v quietly/d."], pic: function () { return baby(320, 252); } },
+    { lvl: 1, find: "n", lines: ["She/p kicks/v the ball/n."], pic: function () { return kid(280, 252, 1.4, { girl: true, kickLeg: true, shirt: "#4FA3E8" }) + ballArt(330, 238, 14, null, "rollf"); } },
+    { lvl: 2, find: "a", n: 2, lines: ["The big/a dog/n has a red/a ball/n."], pic: function () { return dog(280, 252, 1.5) + ballArt(420, 236, 16, "#E5533D"); } },
+    { lvl: 2, find: "a", n: 2, lines: ["A tiny/a bird/n sits/v in a tall/a tree/n."], pic: function () { return tallTree(330, 252) + birdArt(286, 126, 0.6, "#FFB020"); } },
+    { lvl: 2, find: "a", n: 2, lines: ["The happy/a girl/n eats/v a green/a apple/n."], pic: function () { return kid(300, 252, 1.5, { girl: true, eat: true, laugh: false }) + apple(330, 150, 0.8, "#6CC24A") + sunArt(520, 60); } },
+    { lvl: 2, find: "a", n: 2, lines: ["My fluffy/a cat/n sleeps/v on a soft/a bed/n."], pic: function () { return bed(320, 252) + catArt(330, 214, 0.9, { sleep: true, fluffy: true, grey: true }); } },
+    { lvl: 2, find: "a", n: 2, lines: ["A little/a frog/n sits/v on a big/a rock/n."], pic: function () { return rock(320, 252, 1.6) + frog(320, 174, 0.55); } },
+    { lvl: 3, find: "n", two: "jump", lines: ["I jump/v high.", "What a big jump/n!"], pic: function () { return frog(300, 252, 1.1, "fjump"); } },
+    { lvl: 3, find: "v", two: "swim", lines: ["Fish swim/v fast.", "We had a long swim/n."], pic: function () { return water(170) + fish(220, 240, 1.2) + fish(420, 210, 1) + swimmer(320, 180, 1.4); } },
+    { lvl: 3, find: "n", two: "drink", lines: ["I drink/v milk every day.", "Can I have a drink/n?"], pic: function () { return kid(300, 252, 1.5, { cup: true, shirt: "#2FB36B" }); } },
+    { lvl: 3, find: "v", two: "kick", lines: ["Ben can kick/v the ball.", "That was a great kick/n!"], pic: function () { return kid(280, 252, 1.4, { kickLeg: true }) + ballArt(330, 238, 14, null, "rollf"); } },
+    { lvl: 3, find: "n", two: "dance", lines: ["We dance/v at parties.", "Let's learn a new dance/n."], pic: function () { return party(300, 250) + kid(250, 252, 1.3, { girl: true, cls: "dancing" }) + kid(360, 252, 1.3, { cls: "dancing", shirt: "#FFB020" }) + notes(300, 120); } },
+    { lvl: 3, find: "v", two: "walk", lines: ["Dogs love a long walk/n.", "I walk/v to school."], pic: function () { return school(480, 252, 1.3) + kid(260, 252, 1.4, { cls: "walking", shirt: "#4FA3E8" }) + dog(350, 252, 0.7, "run", true); } }
+  ];
+  // the explanation when the other "jump" (etc.) is picked
+  var TWOWHY = {
+    n: "it is something you do, so it is a <b>verb</b>. We need the noun: it names a thing and comes after <b>a</b> or <b>the</b>. 这里表示动作，是动词；名词表示东西，前面常有 a / the。",
+    v: "it comes after <b>a</b> and names a thing, so it is a <b>noun</b>. We need the verb: something you do. 这里前面有 a，表示东西，是名词；动词表示动作。"
+  };
+
+  // game 3: [the name] that repeats; stamps are the pronouns on offer (only one is right)
+  var P3 = [
+    { lvl: 1, s1: "Mia has a red kite.", s2: ["", "Mia", " flies it in the park."], ans: "She", stamps: ["She", "He", "It", "They"], who: "Mia is one girl.", whoZh: "Mia 是一个女孩。", pic: function () { return kite(170, 80) + '<path d="M170 116 L298 180" stroke="#5B6B86" stroke-width="2"/>' + kid(320, 252, 1.4, { girl: true }); } },
+    { lvl: 1, s1: "Ben is my brother.", s2: ["", "Ben", " plays soccer."], ans: "He", stamps: ["He", "She", "We", "It"], who: "Ben is one boy.", whoZh: "Ben 是一个男孩。", pic: function () { return kid(300, 252, 1.5, { kickLeg: true }) + ballArt(350, 238, 14, null, "rollf"); } },
+    { lvl: 1, s1: "Grandma makes soup.", s2: ["", "Grandma", " is a great cook."], ans: "She", stamps: ["She", "He", "They", "It"], who: "Grandma is one woman.", whoZh: "Grandma（奶奶）是一个女人。", pic: function () { return pot(400, 252) + kid(300, 252, 1.6, { girl: true, bun: true, hair: "#C9D3E0", shirt: "#7A4FD8", glasses: true }); } },
+    { lvl: 2, s1: "The dog is hungry.", s2: ["", "The dog", " wants a bone."], ans: "It", stamps: ["It", "They", "We", "I"], who: "The dog is one animal.", whoZh: "the dog 是一只动物。", pic: function () { return dog(300, 252, 1.4) + bone(420, 200); } },
+    { lvl: 2, s1: "The ball is red.", s2: ["", "The ball", " rolls down the hill."], ans: "It", stamps: ["It", "They", "She", "We"], who: "The ball is one thing.", whoZh: "the ball 是一个东西。", pic: function () { return hill(260, 252) + ballArt(240, 178, 18, "#E5533D", "roll"); } },
+    { lvl: 3, s1: "Tom and Lily are friends.", s2: ["", "Tom and Lily", " play together."], ans: "They", stamps: ["They", "We", "He", "She"], who: "Tom and Lily are two people. The person talking is not one of them.", whoZh: "Tom 和 Lily 是两个人，说话的人不在里面。", pic: function () { return kid(250, 252, 1.4, { cls: "dancing" }) + kid(360, 252, 1.4, { girl: true, cls: "dancing", shirt: "#FFB020" }); } },
+    { lvl: 3, s1: "The birds are in the tree.", s2: ["", "The birds", " sing."], ans: "They", stamps: ["They", "It", "We", "He"], who: "The birds are more than one.", whoZh: "the birds 不止一只。", pic: function () { return tallTree(320, 252) + '<path d="M329 150 L384 136" stroke="#A86F36" stroke-width="9" stroke-linecap="round"/>' + birdArt(270, 128, 0.8, null, "sing") + birdArt(372, 132, 0.8, "#FFB020", "sing") + notes(320, 80); } },
+    { lvl: 3, s1: "My mom and I bake a cake.", s2: ["", "My mom and I", " eat it together."], ans: "We", stamps: ["We", "They", "She", "I"], who: "My mom and I = me and one more person.", whoZh: "my mom and I = 我和另一个人。", pic: function () { return cake(300, 252) + kid(200, 252, 1.6, { girl: true, shirt: "#2F6FD6" }) + kid(410, 252, 1.2, { shirt: "#FFB020" }); } }
+  ];
+
+  // game 4: what each word does to the picture
+  var FX = {
+    tiny: { size: 0.55 }, giant: { size: 1.4 }, happy: { mood: "happy" }, sleepy: { mood: "sleepy" },
+    sleeps: { act: "sleep" }, dances: { act: "dance" }, spins: { act: "spin" }, sings: { act: "sing" }, flies: { act: "fly" }, jumps: { act: "jump" }, walk: { act: "walk" },
+    quickly: { speed: "fast" }, slowly: { speed: "slow" }, loudly: { notes: "big" }, quietly: { notes: "small" }, happily: { mood: "happy", hearts: 1 }
+  };
+  var P4 = [
+    { lvl: 1, ch: "cat", n: 1, frame: ["The", "a", "cat", "sleeps."], base: { act: "sleep" }, ans: { a: "giant" }, tray: ["giant", "tiny", "quickly", "sleep"], pos: { giant: "a", tiny: "a", quickly: "d", sleep: "v" } },
+    { lvl: 1, ch: "robot", n: 1, frame: ["The", "robot", "v", "."], ans: { v: "dances" }, tray: ["dances", "dancer", "happy", "loudly"], pos: { dances: "v", dancer: "n", happy: "a", loudly: "d" } },
+    { lvl: 1, ch: "dragon", n: 1, frame: ["The", "dragon", "flies", "d", "."], base: { act: "fly" }, ans: { d: "quickly" }, tray: ["quickly", "quick", "slowly", "fly"], pos: { quickly: "d", quick: "a", slowly: "d", fly: "v" } },
+    { lvl: 1, ch: "dragon", n: 1, frame: ["The", "a", "dragon", "sleeps."], base: { act: "sleep" }, ans: { a: "tiny" }, tray: ["tiny", "giant", "softly", "spins"], pos: { tiny: "a", giant: "a", softly: "d", spins: "v" } },
+    { lvl: 1, ch: "cat", n: 1, frame: ["The", "cat", "v", "."], ans: { v: "jumps" }, tray: ["jumps", "jumper", "funny", "quietly"], pos: { jumps: "v", jumper: "n", funny: "a", quietly: "d" } },
+    { lvl: 1, ch: "robot", n: 1, frame: ["The", "robot", "sings", "d", "."], base: { act: "sing" }, ans: { d: "loudly" }, tray: ["loudly", "quietly", "loud", "song"], pos: { loudly: "d", quietly: "d", loud: "a", song: "n" } },
+    { lvl: 2, ch: "robot", n: 1, frame: ["The", "a", "robot", "v", "."], ans: { a: "tiny", v: "spins" }, tray: ["tiny", "spins", "giant", "spinner", "softly"], pos: { tiny: "a", spins: "v", giant: "a", spinner: "n", softly: "d" } },
+    { lvl: 2, ch: "cat", n: 1, frame: ["The", "a", "cat", "sings", "d", "."], base: { act: "sing" }, ans: { a: "happy", d: "loudly" }, tray: ["happy", "sleepy", "loudly", "quietly", "song"], pos: { happy: "a", sleepy: "a", loudly: "d", quietly: "d", song: "n" } },
+    { lvl: 2, ch: "cat", n: 1, frame: ["The", "cat", "v", "d", "."], ans: { v: "dances", d: "slowly" }, tray: ["dances", "slowly", "quickly", "happy", "dancer"], pos: { dances: "v", slowly: "d", quickly: "d", happy: "a", dancer: "n" } },
+    { lvl: 3, ch: "dragon", n: 1, ctx: "Look at the dragon! 看这条龙！", frame: ["p", "flies", "d", "."], base: { act: "fly" }, ans: { p: "It", d: "slowly" }, tray: ["It", "They", "slowly", "quickly", "slow"], pos: { It: "p", They: "p", slowly: "d", quickly: "d", slow: "a" },
+      pronNote: { They: "<b>They</b> is for two or more. There is one dragon. They 指两个或更多，这里只有一条龙。" } },
+    { lvl: 3, ch: "robot", n: 1, ctx: "Look at the robot! 看这个机器人！", frame: ["p", "v", "d", "."], ans: { p: "It", v: "spins", d: "quickly" }, tray: ["It", "They", "spins", "quickly", "slowly", "spinner"], pos: { It: "p", They: "p", spins: "v", quickly: "d", slowly: "d", spinner: "n" },
+      pronNote: { They: "<b>They</b> is for two or more. There is one robot. They 指两个或更多，这里只有一个机器人。" } },
+    { lvl: 3, ch: "cat", n: 2, ctx: "Look at the two cats! 看这两只猫！", frame: ["p", "walk", "d", "."], base: { act: "walk" }, dog: true, ans: { p: "They", d: "quietly" }, tray: ["They", "It", "quietly", "loudly", "walker"], pos: { They: "p", It: "p", quietly: "d", loudly: "d", walker: "n" },
+      pronNote: { It: "<b>It</b> is for one thing or animal. There are two cats. It 只能代替一个，这里有两只猫。" } }
+  ];
+
+  var G1, G2, G3, G4; // this run's questions, drawn by newRun()
+  function byLvl(pool, counts) { // counts[l] questions of level l, easy → hard
+    var out = [];
+    [1, 2, 3].forEach(function (l) { out = out.concat(shuffle(pool.filter(function (q) { return q.lvl === l; })).slice(0, counts[l] || 0)); });
+    return out;
+  }
+  function newRun() {
+    G1 = ROUNDS;
+    G2 = byLvl(P2, { 1: 2, 2: 2, 3: 2 });
+    G3 = byLvl(P3, { 1: 2, 2: 1, 3: 1 });
+    G4 = byLvl(P4, { 1: 2, 2: 2, 3: 2 });
+  }
+  var GAMES = [
+    { t: "Hungry Word Monsters", zh: "喂词语怪兽：把词喂给对的怪兽", intro: "i1", n: 4, play: playG1 },
+    { t: "Highlighter Detective", zh: "荧光笔侦探：划出要找的词", intro: "i2", n: 6, play: playG2 },
+    { t: "Pronoun Stamp", zh: "代词印章：盖在重复的名字上", intro: "i3", n: 4, play: playG3 },
+    { t: "Magic Picture Sentence", zh: "魔法造句图：让图变得一样", intro: "i4", n: 6, play: playG4 }
+  ];
+  var TOTAL = 0; GAMES.forEach(function (gm) { TOTAL += gm.n; });
+  var res = [], score = 0;
+  // a missed question: remembered for Smart Review and for the parent report (by part of speech)
+  var missed = [], tagMiss = {};
+  function mark(ok, card) {
+    if (!ok && card) { missed.push(card); tagMiss[card.tag] = (tagMiss[card.tag] || 0) + 1; }
+    res.push(ok);
+    if (ok) score++;
+    scoreEl.textContent = "⭐ " + score;
+    drawBar();
+  }
+  function drawBar() {
+    var h = "";
+    for (var i = 0; i < TOTAL; i++) h += '<i data-i="' + i + '" title="Question ' + (i + 1) + '" class="' + (i < res.length ? (res[i] ? "ok" : "bad") : i === res.length ? "now" : "") + '"></i>';
+    barEl.innerHTML = h;
+  }
+  function title(gm, extra) { gtitle.innerHTML = "<b>" + (GAMES.indexOf(gm) + 1) + ". " + gm.t + "</b><span>" + gm.zh + (extra ? " · " + extra : "") + "</span>"; }
+  function startGame(i, round) {
+    run++;
+    if (i >= GAMES.length) return finish();
+    stage.classList.remove("fit");
+    var gm = GAMES[i];
+    title(gm);
+    gm.play(round || 0, function () { startGame(i + 1); }, !round);
+  }
+  function nextBtn(cb, label) {
+    var b = document.createElement("button");
+    b.className = "btn rise"; b.style.marginTop = "12px";
+    b.innerHTML = label || "Next ▶ <small>下一题</small>";
+    b.onclick = function () { run++; cb(); };
+    panel.appendChild(b);
+  }
+
+  /* ---- game 1: feed each word to the monster that eats that kind of word ---- */
+  function playG1(r, done, first) {
+    if (r >= G1.length) return done();
+    if (first) say("i1");
+    title(GAMES[0], "Round " + (r + 1) + " / 4");
+    var R = G1[r], my = run;
+    var words = [], used = {};
+    function take(k) { var w; do { w = WORDS[k][rnd(WORDS[k].length)]; } while (used[w.toLowerCase()]); used[w.toLowerCase()] = 1; words.push({ w: w, k: k }); }
+    if (R.pair) {
+      var pr = PAIRS[rnd(PAIRS.length)];
+      words.push({ w: pr[0], k: "a" }, { w: pr[1], k: "d" }); used[pr[0]] = used[pr[1]] = 1;
+      take("n"); take("p"); take("v");
+    } else {
+      R.mons.forEach(take);
+      while (words.length < R.n) take(R.mons[rnd(R.mons.length)]);
+    }
+    words = shuffle(words);
+    var n = R.mons.length, s = n === 3 ? 1.2 : 0.9, gap = 600 / n, cap = n === 3 ? 1.22 : 1.1;
+    var h = BG.replace("#EAF6FF", "#F3F8FF");
+    R.mons.forEach(function (k, i) { h += monsterSVG(k, gap / 2 + i * gap, s); });
+    stage.innerHTML = svg(h + '<g id="fx"></g>');
+    var sv = stage.firstChild, mons = {}, eaten = {}, sizes = {};
+    R.mons.forEach(function (k) { mons[k] = sv.querySelector('.mon[data-k="' + k + '"]'); eaten[k] = 0; sizes[k] = 1; });
+    panel.innerHTML = '<div class="q"><div class="task">Feed each word to the right monster.<small>把每个词喂给对的怪兽（拖过去，或先点词再点怪兽）。</small></div><div class="tray belt" id="tray"></div><div class="note" id="note"></div></div>';
+    var tray = $("tray"), missedR = false, card = null, left = words.length, st = { sel: null };
+    words.forEach(function (o, i) {
+      var c = document.createElement("div");
+      c.className = "card in"; c.style.animationDelay = (i * 0.12) + "s";
+      c.textContent = o.w; c.setAttribute("data-k", o.k);
+      tray.appendChild(c);
+      dragify(c, function (x, y) { openNear(x, y); }, function (x, y, gh) { openNear(-1, -1); feed(c, o, monAt(x, y), gh); });
+      selectable(c, st);
+    });
+    R.mons.forEach(function (k) {
+      mons[k].style.cursor = "pointer";
+      mons[k].addEventListener("click", function () {
+        if (!st.sel) return;
+        var c = st.sel; st.sel.classList.remove("sel"); st.sel = null;
+        feed(c, { w: c.textContent, k: c.getAttribute("data-k") }, k, null);
+      });
+    });
+    function monAt(x, y) {
+      var best = null, bd = 1e9;
+      R.mons.forEach(function (k) {
+        var b = mons[k].querySelector(".mwig").getBoundingClientRect();
+        if (x >= b.left - 10 && x <= b.right + 10 && y >= b.top - 30 && y <= b.bottom + 30) { var d = Math.abs(x - (b.left + b.right) / 2); if (d < bd) { bd = d; best = k; } }
+      });
+      return best;
+    }
+    // any monster the word is held over opens its mouth (all of them do it, so it gives nothing away)
+    function openNear(x, y) { var k = monAt(x, y); R.mons.forEach(function (m) { mons[m].classList.toggle("open", m === k); }); }
+    function bubble(k, t, col) {
+      var fx = sv.querySelector("#fx"), el = document.createElementNS(NS, "g");
+      el.setAttribute("transform", mons[k].getAttribute("transform"));
+      el.innerHTML = '<g class="bub"><rect x="-48" y="-196" width="96" height="36" rx="18" fill="#fff" stroke="' + col + '" stroke-width="4"/><text x="0" y="-171" text-anchor="middle" font-size="21" font-weight="800" fill="' + col + '" style="font-family:Fredoka,sans-serif">' + t + "</text></g>";
+      fx.appendChild(el);
+      later(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1200);
+    }
+    function feed(c, o, k, gh) {
+      if (my !== run) return dropGhost(gh);
+      if (!k) return dropGhost(gh);
+      c.busy = true;
+      var m = mons[k], mb = m.querySelector(".mouth").getBoundingClientRect();
+      c.classList.add("used");
+      flyCard(c, mb.left + mb.width / 2, mb.top + mb.height / 2, gh, function () {
+        if (my !== run) return;
+        if (k === o.k) {
+          m.classList.remove("chomp"); m.getBoundingClientRect(); m.classList.add("chomp");
+          SFX.chomp();
+          eaten[k]++; sizes[k] = Math.min(cap, sizes[k] + 0.06);
+          m.querySelector(".mbody").style.transform = "scale(" + sizes[k] + ")";
+          bubble(k, ["Yum!", "Mmm!", "Yummy!"][rnd(3)], POS[k].d);
+          m.classList.remove("glow");
+          $("note").innerHTML = "<b>" + o.w + "</b> " + POS[k].job + ". " + POS[k].jobZh + "。";
+          left--;
+          if (!left) later(roundDone, 900);
+        } else {
+          // the wrong monster spits it back out; the right one glows, and the word goes back on the belt to try again
+          if (!missedR) { missedR = true; card = { id: "w-" + o.w.toLowerCase(), tag: TAGOF[o.k], q: "What kind of word is \"" + o.w + "\"?", choices: ALLNAMES.slice(), answer: nm(o.k), explain: o.w + " " + POS[o.k].job + "." }; }
+          m.classList.remove("shake"); m.getBoundingClientRect(); m.classList.add("shake");
+          SFX.spit(); bubble(k, "Bleh!", "#E5533D");
+          c.classList.remove("used"); c.classList.remove("back"); c.getBoundingClientRect(); c.classList.add("back");
+          c.busy = false;
+          if (mons[o.k]) mons[o.k].classList.add("glow");
+          $("note").innerHTML = '<span class="bad">✗</span> The ' + nm(k) + " monster only eats " + nm(k) + "s. <b>" + o.w + "</b> is " + an(o.k) + " <b>" + nm(o.k) + "</b>: it " + POS[o.k].job + ". " + POS[o.k].jobZh + "。Try again! 再试一次！";
+        }
+      });
+    }
+    function roundDone() {
+      mark(!missedR, card);
+      var top = R.mons.slice().sort(function (a, b) { return eaten[b] - eaten[a]; })[0];
+      mons[top].classList.add("dance");
+      SFX.burp();
+      bubble(top, "BURP!", POS[top].d);
+      $("note").innerHTML = (missedR ? "Round done! 这一轮完成！" : "Perfect round! 全对！") + " The <b>" + nm(top) + "</b> monster ate the most. 吃得最多的是" + POS[top].zh + "怪兽。";
+      nextBtn(function () { playG1(r + 1, done); }, r < 3 ? "Next round ▶ <small>下一轮</small>" : "Next game ▶ <small>下一个游戏</small>");
+    }
+  }
+
+  /* ---- game 2: swipe the highlighter over the word asked for ---- */
+  function parseLine(line) {
+    return line.split(" ").map(function (t) {
+      var m = /^([A-Za-z']+)\/([nvapd])([.,!?]*)$/.exec(t);
+      return m ? { w: m[1], k: m[2], p: m[3] } : { t: t };
+    });
+  }
+  function playG2(r, done, first) {
+    if (r >= G2.length) return done();
+    title(GAMES[1], (r + 1) + " / " + G2.length);
+    var it = G2[r], my = run, need = it.n || 1;
+    var findT = it.two ? "Which " + it.two + " is a " + nm(it.find) + "?" : "Find the " + (need > 1 ? need + " " + nm(it.find) + "s" : nm(it.find));
+    var findZh = it.two ? "哪一个 " + it.two + " 是" + POS[it.find].zh + "？划出来。" : "找出" + (need > 1 ? "两个" : "") + POS[it.find].zh + "，用荧光笔划出来（划过或点一下）。";
+    stage.innerHTML = svg(BG + it.pic() + caseCard(it.find, it.two ? it.two + " = " + nm(it.find) + "?" : (need > 1 ? need + " " : "") + nm(it.find).toUpperCase() + (need > 1 ? "S" : "") + "?") + '<g id="fx"></g>');
+    var h = '<div class="q"><div class="task">🖍️ ' + findT.replace(nm(it.find), kk(it.find)) + "<small>" + findZh + '</small></div><div class="hlbox" id="hlbox">';
+    it.lines.forEach(function (ln, li) {
+      h += '<div class="hline">';
+      parseLine(ln).forEach(function (tk) {
+        if (tk.t) h += '<span class="pw">' + tk.t + "</span>";
+        else h += '<span><span class="hw" data-k="' + tk.k + '" data-l="' + li + '">' + tk.w + "</span>" + (tk.p ? '<span class="pt">' + tk.p + "</span>" : "") + "</span>";
+      });
+      h += "</div>";
+    });
+    h += '</div><div class="note" id="note"></div></div>';
+    panel.innerHTML = h;
+    if (first) say("i2", function () { say("s2_" + P2.indexOf(it)); }); else say("s2_" + P2.indexOf(it));
+    var box = $("hlbox"), words = box.querySelectorAll(".hw"), got = 0, missedQ = false, card = null, stroke = null, busy = false;
+    var targets = [];
+    each(words, function (w) { if (w.getAttribute("data-k") === it.find) targets.push(w); });
+    function wordAt(x, y) { var el = document.elementFromPoint(x, y); return el && el.classList && el.classList.contains("hw") && box.contains(el) ? el : null; }
+    function add(w) { if (!w || w.classList.contains("got") || stroke.indexOf(w) >= 0) return; stroke.push(w); w.classList.add("hl"); }
+    box.addEventListener("pointerdown", function (e) {
+      if (my !== run || busy || got >= need) return;
+      stroke = []; add(wordAt(e.clientX, e.clientY));
+      if (e.cancelable) e.preventDefault();
+      window.addEventListener("pointermove", mv, { passive: false });
+      window.addEventListener("pointerup", upH);
+      window.addEventListener("pointercancel", upH);
+    });
+    function mv(e) { if (!stroke) return; if (e.cancelable) e.preventDefault(); add(wordAt(e.clientX, e.clientY)); }
+    function upH() {
+      window.removeEventListener("pointermove", mv); window.removeEventListener("pointerup", upH); window.removeEventListener("pointercancel", upH);
+      var s = stroke; stroke = null;
+      if (!s || !s.length || my !== run) return;
+      var wrong = s.filter(function (w) { return w.getAttribute("data-k") !== it.find; });
+      s.forEach(function (w) { if (w.getAttribute("data-k") === it.find) { w.classList.remove("hl"); w.classList.add("got"); got++; } });
+      if (wrong.length) {
+        var w0 = wrong[0], k0 = w0.getAttribute("data-k");
+        if (!missedQ) {
+          missedQ = true;
+          card = { id: "hl-" + P2.indexOf(it), tag: it.two ? "two" : TAGOF[it.find], q: it.two ? "Which \"" + it.two + "\" is a " + nm(it.find) + "? " + it.lines.join(" / ").replace(/\/[nvapd]/g, "") : "Which word is " + (need > 1 ? "an adjective" : an(it.find) + " " + nm(it.find)) + "? " + it.lines[0].replace(/\/[nvapd]/g, ""),
+            choices: it.two ? it.lines.map(function (l) { return l.replace(/\/[nvapd]/g, ""); }) : shuffle([targets[0].textContent].concat(Array.prototype.filter.call(words, function (x) { return x.getAttribute("data-k") !== it.find; }).map(function (x) { return x.textContent; })).slice(0, 4)),
+            answer: it.two ? it.lines.filter(function (l) { return l.indexOf("/" + it.find) >= 0; })[0].replace(/\/[nvapd]/g, "") : targets[0].textContent,
+            explain: it.two ? "In this sentence " + it.two + " is a " + nm(it.find) + "." : POS[it.find].en + ": " + POS[it.find].job + "." };
+        }
+        busy = true; SFX.oops();
+        wrong.forEach(function (w) { w.classList.remove("hl"); w.classList.add("bad"); });
+        $("note").innerHTML = '<span class="bad">✗</span> ' + (it.two ? "In <b>“" + it.lines[+w0.getAttribute("data-l")].replace(/\/[nvapd]/g, "") + "”</b>, " + TWOWHY[it.find] : "<b>" + w0.textContent + "</b> is " + an(k0) + " " + kk(k0) + ": it " + POS[k0].job + ". We need " + an(it.find) + " " + kk(it.find) + ": it " + POS[it.find].job + ". " + POS[it.find].jobZh + "。") + " Try again! 再试一次！";
+        later(function () { wrong.forEach(function (w) { w.classList.remove("bad"); }); busy = false; }, 1300);
+      }
+      if (got >= need) {
+        SFX.ding();
+        var fx = stage.querySelector("#fx"), el = document.createElementNS(NS, "g");
+        el.innerHTML = okStamp(470, 50, nm(it.find), it.find);
+        fx.appendChild(el);
+        mark(!missedQ, card);
+        $("note").innerHTML = (missedQ ? "" : "Great detective work! 好眼力！ ") + targets.map(function (t) { return "<b>" + t.textContent + "</b>"; }).join(" and ") + " " + (need > 1 ? "are adjectives: they describe nouns. 它们是形容词，描述名词。" : "is " + an(it.find) + " " + nm(it.find) + ": it " + POS[it.find].job + ". " + POS[it.find].jobZh + "。");
+        nextBtn(function () { playG2(r + 1, done); }, r < G2.length - 1 ? null : "Next game ▶ <small>下一个游戏</small>");
+      } else if (!wrong.length && got) {
+        SFX.pop();
+        $("note").innerHTML = "<b>" + s.filter(function (w) { return w.classList.contains("got"); }).map(function (w) { return w.textContent; }).join(", ") + "</b> ✓ One more to find! 还有一个！";
+      }
+    }
+  }
+
+  /* ---- game 3: stamp a pronoun on the name that repeats ---- */
+  function playG3(r, done, first) {
+    if (r >= G3.length) return done();
+    title(GAMES[2], (r + 1) + " / " + G3.length);
+    var it = G3[r], my = run;
+    stage.innerHTML = svg(BG + it.pic() + '<g transform="translate(470 56)"><g class="bob"><rect x="-26" y="-40" width="52" height="34" rx="12" fill="#A07A4E"/><rect x="-10" y="-50" width="20" height="14" rx="5" fill="#8A5A20"/><rect x="-40" y="-8" width="80" height="22" rx="6" fill="#7A4FD8"/></g></g>');
+    panel.innerHTML = '<div class="q"><div class="task">Too many names! Stamp a ' + kk("p") + ' on the name that repeats.<small>名字重复太多啦！把代词印章盖在重复的名字上（拖过去，或点一下印章）。</small></div>' +
+      '<div class="story">' + it.s1 + " " + it.s2[0] + '<span class="nm" id="nm">' + it.s2[1] + "</span>" + it.s2[2] + '</div><div class="stamps" id="stamps"></div><div class="note" id="note"></div></div>';
+    if (first) say("i3", function () { say("s3_" + P3.indexOf(it)); }); else say("s3_" + P3.indexOf(it));
+    var nmEl = $("nm"), box = $("stamps"), missedQ = false, card = null, over = false;
+    shuffle(it.stamps).forEach(function (p) {
+      var c = document.createElement("div");
+      c.className = "card stp"; c.textContent = p;
+      box.appendChild(c);
+      dragify(c, function (x, y) { nmEl.classList.toggle("hi", onName(x, y)); }, function (x, y, gh) { nmEl.classList.remove("hi"); if (onName(x, y)) { dropGhost(gh); stamp(c); } else dropGhost(gh); });
+      c.addEventListener("click", function () { if (!c.dragged && !c.busy) stamp(c); });
+    });
+    function onName(x, y) { var b = nmEl.getBoundingClientRect(); return x >= b.left - 14 && x <= b.right + 14 && y >= b.top - 20 && y <= b.bottom + 20; }
+    function stamp(c) {
+      if (my !== run || over || c.busy) return;
+      var p = c.textContent;
+      SFX.thump();
+      if (p === it.ans) {
+        over = true;
+        nmEl.textContent = p; nmEl.classList.remove("bad"); nmEl.classList.add("done");
+        c.classList.add("used");
+        each(box.children, function (x) { x.busy = true; });
+        mark(!missedQ, card);
+        var low = p === "I" ? "I" : p.toLowerCase();
+        $("note").innerHTML = "<b>" + p + "</b> takes the place of <b>" + it.s2[1].replace(/^The /, "the ").replace(/^My /, "my ") + "</b>. " + it.who + " " + p + " = " + PRON[low] + ". " + PRONZH[low] + "。";
+        later(function () { SFX.ding(); }, 300);
+        nextBtn(function () { playG3(r + 1, done); }, r < G3.length - 1 ? null : "Next game ▶ <small>下一个游戏</small>");
+        return;
+      }
+      // the stamp does not stick: it falls off, and the child picks again
+      if (!missedQ) { missedQ = true; card = { id: "st-" + P3.indexOf(it), tag: "pron", q: it.s1 + " " + it.s2[0] + "___" + it.s2[2] + " (instead of " + it.s2[1] + ")", choices: it.stamps.slice(), answer: it.ans, explain: it.who + " " + it.ans + " = " + PRON[it.ans === "I" ? "I" : it.ans.toLowerCase()] + "." }; }
+      var lw = p === "I" ? "I" : p.toLowerCase();
+      nmEl.classList.remove("bad"); nmEl.getBoundingClientRect(); nmEl.classList.add("bad");
+      c.busy = true; c.classList.add("back");
+      SFX.oops();
+      $("note").innerHTML = '<span class="bad">✗</span> <b>' + p + "</b> is for " + PRON[lw] + " (" + PRONZH[lw] + "). " + it.who + " " + it.whoZh + " Try again! 再试一次！";
+      later(function () { c.classList.remove("back"); c.busy = false; nmEl.classList.remove("bad"); }, 900);
+    }
+  }
+
+  /* ---- game 4: fill the coloured boxes so the picture matches ---- */
+  function face(mood, conf, open, cx, cy) {
+    var e;
+    if (mood === "happy") e = '<path d="M' + (cx - 16) + " " + cy + " q6 -8 12 0 M" + (cx + 4) + " " + cy + ' q6 -8 12 0" stroke="#1E2A4A" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
+    else if (mood === "sleepy") e = '<path d="M' + (cx - 16) + " " + (cy - 1) + " q6 5 12 0 M" + (cx + 4) + " " + (cy - 1) + ' q6 5 12 0" stroke="#1E2A4A" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
+    else e = '<g class="blink"><circle cx="' + (cx - 10) + '" cy="' + cy + '" r="5" fill="#1E2A4A"/><circle cx="' + (cx + 10) + '" cy="' + cy + '" r="5" fill="#1E2A4A"/></g>';
+    var m;
+    if (open) { var mr = open === "big" ? [12, 14] : open === "small" ? [3.5, 3.5] : [7, 8]; m = '<ellipse cx="' + cx + '" cy="' + (cy + 15) + '" rx="' + mr[0] + '" ry="' + mr[1] + '" fill="#5A1530"/>'; }
+    else if (conf) m = '<path d="M' + (cx - 8) + " " + (cy + 16) + ' q4 -5 8 0 q4 5 8 0" stroke="#1E2A4A" stroke-width="3" fill="none" stroke-linecap="round"/>';
+    else if (mood === "happy") m = '<path d="M' + (cx - 9) + " " + (cy + 12) + ' q9 10 18 0" stroke="#1E2A4A" stroke-width="3.5" fill="#FF7A9A" stroke-linecap="round"/>';
+    else if (mood === "sleepy") m = '<ellipse cx="' + cx + '" cy="' + (cy + 15) + '" rx="4" ry="3" fill="#1E2A4A"/>';
+    else m = '<path d="M' + (cx - 7) + " " + (cy + 14) + ' q7 5 14 0" stroke="#1E2A4A" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
+    return e + m;
+  }
+  // a character, feet at (0,0), about 120 tall
+  function charArt(ch, st) {
+    var mood = st.act === "sleep" ? "sleepy" : st.mood, open = st.act === "sing" ? (st.notes || "mid") : false, conf = st.conf;
+    if (ch === "cat") return '<path d="M24 -24 Q62 -30 52 -74" stroke="#E08A2E" stroke-width="9" fill="none" stroke-linecap="round"/>' +
+      '<ellipse cx="0" cy="-32" rx="31" ry="31" fill="#F4A340"/><ellipse cx="0" cy="-26" rx="18" ry="20" fill="#FFE2B8"/>' +
+      '<ellipse cx="-15" cy="-3" rx="11" ry="6" fill="#E08A2E"/><ellipse cx="15" cy="-3" rx="11" ry="6" fill="#E08A2E"/>' +
+      '<path d="M-26 -92 L-16 -124 L-4 -102Z M26 -92 L16 -124 L4 -102Z" fill="#F4A340"/><path d="M-20 -98 L-15 -114 L-9 -102Z M20 -98 L15 -114 L9 -102Z" fill="#FF9FB8"/>' +
+      '<circle cx="0" cy="-82" r="29" fill="#F4A340"/>' +
+      '<path d="M-30 -76 h-14 M-30 -70 h-14 M30 -76 h14 M30 -70 h14" stroke="#8A5A20" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<ellipse cx="0" cy="-76" rx="4" ry="3" fill="#E5533D"/>' + face(mood, conf, open, 0, -86);
+    if (ch === "dragon") return '<path class="wing" d="M10 -70 Q46 -116 66 -86 Q48 -84 44 -66Z" fill="#2E9E5B"/><path class="wing r" d="M-10 -70 Q-46 -116 -66 -86 Q-48 -84 -44 -66Z" fill="#2E9E5B"/>' +
+      '<path d="M22 -18 Q60 -10 64 -36 L74 -40 L66 -26" stroke="#4FBF7A" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<ellipse cx="0" cy="-34" rx="30" ry="32" fill="#4FBF7A"/><ellipse cx="0" cy="-28" rx="18" ry="22" fill="#CFF2D9"/>' +
+      '<ellipse cx="-15" cy="-3" rx="11" ry="6" fill="#2E9E5B"/><ellipse cx="15" cy="-3" rx="11" ry="6" fill="#2E9E5B"/>' +
+      '<path d="M-14 -108 L-8 -124 L-2 -110 L4 -126 L10 -110 L16 -122 L18 -104Z" fill="#FFB020"/>' +
+      '<circle cx="0" cy="-84" r="27" fill="#4FBF7A"/><ellipse cx="0" cy="-70" rx="18" ry="11" fill="#7FD69C"/><circle cx="-6" cy="-72" r="2" fill="#1E2A4A"/><circle cx="6" cy="-72" r="2" fill="#1E2A4A"/>' +
+      face(mood, conf, open, 0, -90);
+    return '<path d="M0 -120 V-136" stroke="#5B6B86" stroke-width="4"/><circle cx="0" cy="-140" r="7" fill="#E5533D"/>' +
+      '<rect x="-14" y="-16" width="10" height="16" rx="3" fill="#5B6B86"/><rect x="4" y="-16" width="10" height="16" rx="3" fill="#5B6B86"/>' +
+      '<rect x="-30" y="-66" width="60" height="52" rx="12" fill="#8FA8C8"/><rect x="-16" y="-54" width="32" height="20" rx="5" fill="#DCE6F2"/><circle cx="-6" cy="-44" r="4" fill="#FFB020"/><circle cx="6" cy="-44" r="4" fill="#2FB36B"/>' +
+      '<rect x="-42" y="-62" width="12" height="30" rx="6" fill="#7189AB"/><rect x="30" y="-62" width="12" height="30" rx="6" fill="#7189AB"/>' +
+      '<rect x="-28" y="-120" width="56" height="48" rx="14" fill="#A9BDD8"/><rect x="-22" y="-112" width="44" height="32" rx="9" fill="#EEF4FB"/>' +
+      face(mood, conf, open, 0, -102);
+  }
+  function note1(x, y, s, d) { return '<g transform="translate(' + x + " " + y + ") scale(" + s + ')"><g class="note1" style="animation-delay:' + d + 's"><path d="M0 0 V-26 L16 -30 V-6" stroke="#7A4FD8" stroke-width="4" fill="none"/><ellipse cx="-4" cy="0" rx="7" ry="5" fill="#7A4FD8"/><ellipse cx="12" cy="-6" rx="7" ry="5" fill="#7A4FD8"/></g></g>'; }
+  function shh() { return '<g transform="translate(30 -150)"><rect x="0" y="0" width="70" height="34" rx="17" fill="#fff" stroke="#7A4FD8" stroke-width="4"/><path d="M14 32 L8 46 L26 32Z" fill="#fff" stroke="#7A4FD8" stroke-width="4" stroke-linejoin="round"/><rect x="10" y="28" width="18" height="6" fill="#fff"/><text x="35" y="24" text-anchor="middle" font-size="21" font-weight="800" fill="#7A4FD8" style="font-family:Fredoka,sans-serif">shh…</text></g>'; }
+  function charSVG(ch, st, x, y, k) {
+    var s = k * (st.size || 1), act = st.conf ? "idle" : (st.act || "idle");
+    if (act === "walk") act = st.notes === "small" ? "tiptoe" : st.notes === "big" ? "stomp" : "walk";
+    var dur = { dance: 0.45, jump: 0.8, spin: 1.1, sing: 0.6, fly: 1.4, sleep: 3, idle: 2, walk: 0.5, tiptoe: 1.1, stomp: 0.45 }[act];
+    if (st.speed === "fast") dur *= 0.35; if (st.speed === "slow") dur *= 2.6;
+    var fx = "";
+    if (act === "sleep") fx += zz(30, -118);
+    if (act === "sing") { var ns = st.notes === "big" ? 1.7 : st.notes === "small" ? 0.5 : 1; fx += note1(34, -96, ns, 0) + note1(48, -70, ns, 0.55) + note1(-44, -92, ns, 1.1); if (st.notes === "big") fx += '<g transform="translate(-96 -112)"><rect x="0" y="-9" width="12" height="18" rx="2" fill="#5B6B86"/><path d="M12 -9 L26 -20 V20 L12 9Z" fill="#5B6B86"/><path d="M32 -10 q8 10 0 20 M40 -18 q14 18 0 36 M48 -26 q20 26 0 52" stroke="#E5533D" stroke-width="5" fill="none" stroke-linecap="round"/></g>';
+      if (st.notes === "small") fx += shh(); }
+    if (act === "tiptoe") fx += shh();
+    if (act === "stomp") fx += '<g class="boom"><path d="M-44 -2 l-16 -8 M-46 6 l-18 2 M44 -2 l16 -8 M46 6 l18 2" stroke="#E5533D" stroke-width="5" stroke-linecap="round"/><text x="0" y="-136" text-anchor="middle" font-size="24" font-weight="800" fill="#E5533D" style="font-family:Fredoka,sans-serif">STOMP!</text></g>';
+    if (st.speed === "fast") fx += '<g class="speed"><path d="M-58 -70 h-34 M-62 -50 h-44 M-58 -30 h-30" stroke="#2F6FD6" stroke-width="5" stroke-linecap="round"/></g>';
+    if (st.speed === "slow") fx += '<g class="snail" transform="translate(62 -2)"><path d="M-12 0 H18 Q22 -4 18 -6 H8" fill="#9FD3A8"/><circle cx="2" cy="-10" r="10" fill="#C98A4B"/><path d="M2 -10 m-5 0 a5 5 0 1 1 5 5" stroke="#8A5A20" stroke-width="2" fill="none"/><path d="M16 -6 l4 -10 M19 -6 l6 -8" stroke="#5B6B86" stroke-width="2"/></g>';
+    if (st.hearts) fx += '<g transform="translate(-44 -96)"><path class="heart" d="M0 0 c-6 -8 -16 0 0 10 c16 -10 6 -18 0 -10Z" fill="#FF6F91"/></g>';
+    if (st.conf) fx += '<text x="34" y="-122" font-size="40" font-weight="800" fill="#E5533D" style="font-family:Fredoka,sans-serif">?</text>';
+    var wing = st.speed === "fast" ? ".15s" : st.speed === "slow" ? "1.1s" : ".45s";
+    return '<g transform="translate(' + x + " " + y + ") scale(" + s + ')"><g class="' + (st.conf ? "wob" : "") + '"><g class="act a-' + act + '" style="--d:' + dur.toFixed(2) + "s;--w:" + (act === "fly" ? wing : "100s") + ";--n:" + (st.speed === "fast" ? "0.8s" : "1.6s") + '">' + charArt(ch, st) + "</g>" + fx + "</g></g>";
+  }
+  function puppy(x, y, k, awake) {
+    return '<g transform="translate(' + x + " " + y + ") scale(" + k + ')">' +
+      '<ellipse cx="0" cy="-18" rx="42" ry="20" fill="#C98A4B"/><path d="M34 -24 Q52 -34 50 -14" stroke="#A86F36" stroke-width="7" fill="none" stroke-linecap="round"/>' +
+      '<ellipse cx="-30" cy="-4" rx="14" ry="6" fill="#A86F36"/><ellipse cx="-4" cy="-4" rx="14" ry="6" fill="#A86F36"/>' +
+      '<circle cx="-40" cy="-30" r="20" fill="#D9A066"/><ellipse cx="-56" cy="-24" rx="9" ry="6" fill="#8A5A20"/>' +
+      (awake ? '<path d="M-30 -48 Q-22 -66 -16 -44Z" fill="#8A5A20"/><circle cx="-46" cy="-34" r="4.5" fill="#1E2A4A"/><circle cx="-34" cy="-34" r="4.5" fill="#1E2A4A"/><ellipse cx="-40" cy="-20" rx="4" ry="5" fill="#5A1530"/><text x="-42" y="-60" text-anchor="middle" font-size="34" font-weight="800" fill="#E5533D" style="font-family:Fredoka,sans-serif">!</text>'
+        : '<path d="M-28 -46 Q-16 -40 -20 -22Z" fill="#8A5A20"/><path d="M-50 -33 q4 3 8 0 M-38 -33 q4 3 8 0" stroke="#1E2A4A" stroke-width="2.6" fill="none" stroke-linecap="round"/>' + zz(-22, -56)) +
+      "</g>";
+  }
+  function scene4(it, live, target, extra) {
+    var h = '<rect width="600" height="300" fill="#EAF6FF"/><circle cx="560" cy="40" r="22" fill="#FFD84D"/><rect x="220" y="262" width="380" height="38" fill="#BFE6A8"/>' +
+      '<rect x="12" y="12" width="196" height="276" rx="18" fill="#fff" stroke="#FFD84D" stroke-width="5"/>' +
+      txt(110, 42, "Make this!", 19) + txt(110, 62, "照这张图造句", 14, "#4A5878", "Nunito") +
+      '<rect x="24" y="238" width="172" height="38" rx="10" fill="#DFF2D3"/>';
+    var tx = it.dog ? [50, 116] : it.n > 1 ? [68, 152] : [110], lx = it.dog ? [320, 430] : it.n > 1 ? [335, 485] : [410];
+    if (it.dog) h += puppy(178, 260, 0.56, target.notes === "big") + puppy(548, 268, 0.8, live.notes === "big");
+    for (var i = 0; i < it.n; i++) h += charSVG(it.ch, target, tx[i], 256, it.dog ? 0.56 : it.n > 1 ? 0.62 : 0.72);
+    for (var j = 0; j < it.n; j++) h += charSVG(it.ch, live, lx[j], 266, it.dog ? 0.85 : 1);
+    stage.innerHTML = svg(h + (extra || ""));
+  }
+  function mergeFx(base, words) {
+    var st = {}, k;
+    for (k in base || {}) st[k] = base[k];
+    words.forEach(function (w) { var f = FX[w] || {}; for (var q in f) st[q] = f[q]; });
+    return st;
+  }
+  function playG4(r, done, first) {
+    if (r >= G4.length) return done();
+    if (first) say("i4");
+    title(GAMES[3], (r + 1) + " / " + G4.length);
+    var it = G4[r], my = run, keys = Object.keys(it.ans);
+    var target = mergeFx(it.base, keys.map(function (k) { return it.ans[k]; }));
+    var placed = {}, missedQ = false, card = null, st = { sel: null };
+    function vals(o) { return Object.keys(o).map(function (k) { return o[k]; }); }
+    function liveState() { return mergeFx(it.base, vals(placed)); }
+    scene4(it, liveState(), target);
+    var h = '<div class="q">' + (it.ctx ? '<div class="ctx">' + it.ctx + "</div>" : "") + '<div class="sent" id="sent">';
+    it.frame.forEach(function (t) {
+      if (POS[t]) h += '<span class="slot ' + t + '" data-k="' + t + '"><span class="w"></span><small>' + nm(t) + " " + POS[t].zh + "</small></span>";
+      else h += t === "." ? "<span style='margin-left:-6px'>.</span>" : "<span>" + t + "</span>";
+    });
+    h += '</div><div class="tray" id="tray"></div><div class="note" id="note">Drag a word into each coloured box. 把词拖进彩色格子，让右边的图和左边一样。</div></div>';
+    panel.innerHTML = h;
+    var tray = $("tray"), slots = {};
+    each(panel.querySelectorAll(".slot"), function (s) {
+      slots[s.getAttribute("data-k")] = s;
+      s.addEventListener("click", function () { if (st.sel) { var c = st.sel; st.sel.classList.remove("sel"); st.sel = null; place(c, s.getAttribute("data-k")); } });
+    });
+    shuffle(it.tray).forEach(function (w) {
+      var c = document.createElement("div");
+      c.className = "card"; c.textContent = w;
+      tray.appendChild(c);
+      dragify(c, function (x, y) { hiAt(x, y); }, function (x, y, gh) { hiAt(-1, -1); dropGhost(gh); var k = slotAt(x, y); if (k) place(c, k); });
+      selectable(c, st);
+    });
+    function slotAt(x, y) {
+      var best = null;
+      for (var k in slots) { if (placed[k]) continue; var b = slots[k].getBoundingClientRect(); if (x >= b.left - 12 && x <= b.right + 12 && y >= b.top - 16 && y <= b.bottom + 16) best = k; }
+      return best;
+    }
+    function hiAt(x, y) { var k = slotAt(x, y); for (var q in slots) slots[q].classList.toggle("hi", q === k); }
+    function place(c, k) {
+      if (my !== run || placed[k] || c.busy) return;
+      var w = c.textContent, p = it.pos[w], right = it.ans[k];
+      each(tray.children, function (x) { x.classList.remove("pulse"); });
+      if (w === right) {
+        placed[k] = w;
+        c.classList.add("used");
+        var s = slots[k]; s.classList.add("filled"); s.querySelector(".w").textContent = w;
+        scene4(it, liveState(), target);
+        wsnd(w);
+        $("note").innerHTML = "<b>" + w + "</b> is " + an(k) + " " + nm(k) + ". " + POS[k].jobZh + "。";
+        if (Object.keys(placed).length === keys.length) later(fin, 700);
+        return;
+      }
+      if (!missedQ) { missedQ = true; card = { id: "mp-" + P4.indexOf(it), tag: TAGOF[k], q: "Pick the " + nm(k) + " for the picture: " + it.frame.map(function (t) { return t === k ? "___" : POS[t] ? "(" + nm(t) + ")" : t; }).join(" ").replace(/ \./, "."), choices: it.tray.slice(0, 5), answer: right, explain: right + " is " + an(k) + " " + nm(k) + " and matches the picture." }; }
+      c.busy = true;
+      var why;
+      if (p !== k) {
+        // the wrong kind of word: the character gets puzzled and wobbles
+        var cs = liveState(); cs.conf = true;
+        scene4(it, cs, target);
+        SFX.boing();
+        why = '<span class="bad">✗</span> <b>' + w + "</b> is " + an(p) + " " + nm(p) + ". This box needs " + an(k) + " " + kk(k) + ": it " + POS[k].job + ". 这里要" + POS[k].zh + "，" + POS[k].jobZh.split("：")[1] + "。";
+      } else {
+        // the right kind of word, but not what the picture shows: show it for a moment with a big X
+        var tmp = {}; for (var q in placed) tmp[q] = placed[q]; tmp[k] = w;
+        scene4(it, mergeFx(it.base, vals(tmp)), target, '<g transform="translate(410 150)"><g class="stampg"><circle r="44" fill="#fff" stroke="#E5533D" stroke-width="7"/><path d="M-20 -20 L20 20 M20 -20 L-20 20" stroke="#E5533D" stroke-width="9" stroke-linecap="round"/></g></g>');
+        wsnd(w);
+        why = (it.pronNote && it.pronNote[w]) || ('<span class="bad">✗</span> <b>' + w + "</b> is " + an(k) + " " + nm(k) + ", but it does not match the picture. Look at the picture again! 词性对了，可是和图不一样，再看看图！");
+      }
+      $("note").innerHTML = why + " Try again! 再试一次！";
+      c.classList.add("back");
+      later(function () {
+        c.classList.remove("back"); c.busy = false;
+        scene4(it, liveState(), target);
+      }, 1500);
+    }
+    function fin() {
+      mark(!missedQ, card);
+      SFX.ding();
+      scene4(it, liveState(), target, '<g transform="translate(176 40)"><g class="stampg"><circle r="26" fill="#2FB36B"/><path d="M-11 0 l7 8 14 -16" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g>');
+      $("note").innerHTML = (missedQ ? "Now it matches! 现在一样了！" : "Perfect match! 完全一样！") + " <b>" + it.frame.map(function (t) { return POS[t] ? placed[t] : t; }).join(" ").replace(/ \./, ".") + "</b>";
+      nextBtn(function () { playG4(r + 1, done); }, r < G4.length - 1 ? null : "Finish ▶ <small>完成</small>");
+    }
+  }
+
+  /* ---- bonus: the Silly Sentence Maker (no score) ---- */
+  var SILLY = { a: ["tiny", "giant", "happy", "sleepy"], n: ["cat", "robot", "dragon"], v: ["sleeps", "dances", "spins", "sings", "flies", "jumps"], d: ["quickly", "slowly", "loudly", "quietly", "happily"] };
+  function bonus() {
+    run++;
+    var my = run, pick = { a: rnd(4), n: rnd(3), v: rnd(6), d: rnd(5) };
+    gtitle.innerHTML = "<b>🎲 Silly Sentence Maker</b><span>搞笑造句机 · bonus 加分游戏（不计分）</span>";
+    stage.classList.remove("fit");
+    function word(k) { return SILLY[k][pick[k]]; }
+    function draw() {
+      var stt = mergeFx({}, [word("a"), word("v"), word("d")]);
+      if (stt.act === "sleep" && stt.mood === "happy") stt.mood = "sleepy";
+      stage.innerHTML = svg(BG + sunArt(540, 54) + tree(90, 252, 1.2) + charSVG(word("n"), stt, 330, 258, 1.15));
+    }
+    panel.innerHTML = '<div class="q"><div class="task">Tap a box to change the word. Watch the picture!<small>点格子换词，看看图会怎么变！</small></div><div class="sent" id="silly" style="margin-top:8px"><span>The</span>' +
+      ["a", "n", "v", "d"].map(function (k) { return '<button class="spin ' + k + '" data-k="' + k + '"><span class="w"></span><small>' + nm(k) + " " + POS[k].zh + " ▼</small></button>"; }).join("") + '<span style="margin-left:-4px">.</span></div>' +
+      '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button class="btn b" id="mix">🎲 Mix it up! <small>随机</small></button><button class="btn w" id="back">◀ Back <small>返回</small></button></div></div>';
+    function fill() { each(panel.querySelectorAll(".spin"), function (b) { b.querySelector(".w").textContent = word(b.getAttribute("data-k")); }); }
+    each(panel.querySelectorAll(".spin"), function (b) {
+      b.onclick = function () {
+        var k = b.getAttribute("data-k"); pick[k] = (pick[k] + 1) % SILLY[k].length;
+        b.classList.remove("go"); b.getBoundingClientRect(); b.classList.add("go");
+        fill(); draw(); wsnd(word(k));
+      };
+    });
+    $("mix").onclick = function () { pick = { a: rnd(4), n: rnd(3), v: rnd(6), d: rnd(5) }; fill(); draw(); SFX.boing(); later(function () { wsnd(word("v")); }, 300); };
+    $("back").onclick = function () { showEnd(); };
+    fill(); draw();
+    say("bonus");
+  }
+
+  /* ---- saving, start and end ---- */
+  var KEY = "lef_skills_v1", REVIEW = "les_review_v1";
+  function readJ(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v && typeof v === "object" ? v : d; } catch (e) { return d; } }
+  function writeJ(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function dayNum() { var d = new Date(); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); }
+  function ymd(add) { var d = new Date(); d.setDate(d.getDate() + (add || 0)); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function myLevel() { var S = readJ(KEY, {}); return (S.lv && S.lv[LEVEL_ID]) || {}; }
+  // returns how many pet stars this run gave (only the first finished run of the day gives any)
+  function saveRun(stars) {
+    var S = readJ(KEY, {}), today = dayNum();
+    S.lv = S.lv && typeof S.lv === "object" ? S.lv : {};
+    var L = S.lv[LEVEL_ID] || {};
+    L.best = Math.max(L.best || 0, stars); L.plays = (L.plays || 0) + 1; L.last = today; L.seen = 1; L.lastStars = stars;
+    L.miss = L.miss || {};
+    Object.keys(tagMiss).forEach(function (t) { L.miss[t] = (L.miss[t] || 0) + tagMiss[t]; });
+    L.lastMiss = tagMiss;
+    var give = L.awardDay === today ? 0 : stars;
+    if (give) L.awardDay = today;
+    S.lv[LEVEL_ID] = L;
+    writeJ(KEY, S);
+    return give;
+  }
+  // missed questions come back in Smart Review from tomorrow, like the ones missed in a book
+  function saveReview() {
+    if (!missed.length) return;
+    var db = readJ(REVIEW, {});
+    db.items = db.items || {};
+    missed.forEach(function (c) {
+      var id = "skills-" + LEVEL_ID + "::grammar-" + c.id, ex = db.items[id];
+      db.items[id] = { book: "skills-" + LEVEL_ID, bookTitle: "English Skills · Parts of Speech", tab: "grammar", idx: c.id, q: c.q, choices: c.choices, answer: Math.max(0, c.choices.indexOf(c.answer)),
+        explain: c.explain || "", teach: "", hint: "", box: 1, due: ymd(1), lastResult: "wrong", addedMissed: (ex && ex.addedMissed ? ex.addedMissed : 0) + 1 };
+    });
+    writeJ(REVIEW, db);
+  }
+  function bridge() { try { if (window.parent && window.parent !== window && window.parent.__petBridge) return window.parent.__petBridge; } catch (e) {} return null; }
+  function giveStars(n) {
+    if (!n) return 0;
+    var b = bridge();
+    if (b && b.award) { try { return b.award(n) || 0; } catch (e) { return 0; } }
+    return 0;
+  }
+  function drawPet(mood) {
+    var el = $("pet");
+    if (!el || !window.MathPet) return;
+    var p = MathPet.get();
+    el.innerHTML = p ? MathPet.pic(p, mood || "happy", 48) : "";
+  }
+  function resetRun() { res = []; score = 0; missed = []; tagMiss = {}; scoreEl.textContent = "⭐ 0"; newRun(); drawBar(); }
+  var endHTML = "";
+  function weakest() { // the part of speech missed most in this run
+    var best = null;
+    Object.keys(tagMiss).forEach(function (t) { if (!best || tagMiss[t] > tagMiss[best]) best = t; });
+    return best;
+  }
+  var TAGNAME = { noun: ["nouns", "名词"], verb: ["verbs", "动词"], adj: ["adjectives", "形容词"], pron: ["pronouns", "代词"], adv: ["adverbs", "副词"], two: ["words with two jobs (jump / a jump)", "一词两用（jump 动词 / a jump 名词）"] };
+  function finish() {
+    run++;
+    var miss = res.filter(function (x) { return !x; }).length, st = miss <= 1 ? 3 : miss <= 4 ? 2 : 1;
+    var got = giveStars(saveRun(st));
+    saveReview();
+    if (window.GameProgress) GameProgress.report({ game: "en-" + LEVEL_ID, level: "main", name: "Parts of Speech", nameZh: "词性", won: true, stars: st, correct: score, total: TOTAL });
+    drawPet("happy");
+    var wk = weakest();
+    endHTML = '<div class="center"><div class="st">' + "⭐".repeat(st) + '</div><div class="big">Great job, word expert!</div><div class="zh">' + score + " / " + TOTAL + " 题答对 · 得到 " + st + " 颗星</div>" +
+      (got ? '<div class="msg">+' + got + " ⭐ for your pet 宠物得到 " + got + " 颗星</div>" : "") +
+      (wk ? '<div class="msg">Practise more: ' + TAGNAME[wk][0] + " · 多练练：" + TAGNAME[wk][1] + "</div>" : "") +
+      (missed.length ? '<div class="msg">The ' + missed.length + " question" + (missed.length > 1 ? "s" : "") + " you missed will come back in Smart Review. 答错的 " + missed.length + " 题会出现在智能复习里。</div>" : "") + "</div>";
+    showEnd();
+    say("done");
+  }
+  function showEnd() {
+    run++;
+    gtitle.innerHTML = "";
+    stage.classList.add("fit");
+    stage.innerHTML = endHTML;
+    panel.innerHTML = '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn b" id="bonus">🎲 Silly Sentence Maker <small>搞笑造句机</small></button><button class="btn" id="again">↺ Play again <small>再玩一次</small></button><button class="btn w" id="lesson">📺 Watch the lesson <small>看动画</small></button></div>';
+    $("bonus").onclick = bonus;
+    $("again").onclick = function () { resetRun(); startGame(0); };
+    $("lesson").onclick = function () { run++; location.href = LEVEL_ID + "-lesson.html"; };
+  }
+  // for the browser tests: this run's questions and the pools
+  window.__lefTest = { run: function () { return [G1, G2, G3, G4]; }, P2: P2, P3: P3, P4: P4, startGame: function (i, r) { startGame(i, r); }, finish: finish,
+    pic: function (pool, i) { return svg(BG + (pool === 2 ? P2 : P3)[i].pic()); }, scene4: function (i) { var it = P4[i]; var t = mergeFx(it.base, Object.keys(it.ans).map(function (k) { return it.ans[k]; })); scene4(it, t, t); } };
+  drawPet("happy");
+  // the first time, the lesson comes first; it sends the child back here with ?play=1
+  if (!myLevel().seen && !/[?&]play=1/.test(location.search)) { location.replace(LEVEL_ID + "-lesson.html?first=1"); return; }
+  resetRun();
+  stage.innerHTML = '<div class="center"><div class="big">Word Team Games 🧩</div><div class="zh">词性 · 4 个小游戏，20 题</div><div class="row"><button class="btn" id="go">▶ Start <small>开始闯关</small></button><button class="btn w" id="lesson">📺 Watch the lesson <small>看动画</small></button></div></div>';
+  $("go").onclick = function () { ac(); if (window.GameProgress) GameProgress.start("en-" + LEVEL_ID, "main"); startGame(0); };
+  $("lesson").onclick = function () { location.href = LEVEL_ID + "-lesson.html"; };
+})();
+</script>
+</body>
+</html>

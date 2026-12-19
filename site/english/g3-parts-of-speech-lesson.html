@@ -1,0 +1,1180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parts of Speech · Lesson</title>
+<meta name="description" content="A short lesson: nouns, pronouns, verbs, adjectives and adverbs, the word team that builds every sentence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1E2A4A;--sub:#4A5878;--bg:#EAF4FF;--card:#fff;--yel:#FFD84D;--yelk:#E0B400;--grn:#2FB36B;--red:#E5533D;--blu:#2F6FD6}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,ui-rounded,'Trebuchet MS',Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:14px 16px 28px;min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.top h1{flex:1;margin:0;font-family:Fredoka,sans-serif;font-size:24px;line-height:1.15}
+.top h1 small{display:block;font-family:Nunito,sans-serif;font-size:14px;color:var(--sub);font-weight:800}
+.btn{border:0;border-radius:999px;font:inherit;font-weight:900;cursor:pointer;padding:10px 18px;font-size:16px;background:#fff;color:var(--ink);box-shadow:0 4px 0 #C9D7E8}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #C9D7E8}
+.btn.go{background:var(--grn);color:#fff;box-shadow:0 4px 0 #1E7F4B}
+.btn small{font-weight:800;font-size:13px;margin-left:4px}
+.dots{display:flex;gap:6px;justify-content:center;margin:2px 0 10px}
+.dots i{width:10px;height:10px;border-radius:50%;background:#C9D7E8}
+.dots i.on{background:var(--blu)}
+.dots i.done{background:#8FB8F2}
+.stage{position:relative;background:#fff;border-radius:22px;box-shadow:0 6px 0 #C9D7E8;overflow:hidden;aspect-ratio:600/330;width:100%;max-width:calc((100vh - 330px) * 600 / 330);min-width:min(100%,340px);margin:0 auto}
+.cap,.ctl{width:100%;max-width:calc((100vh - 330px) * 600 / 330);min-width:min(100%,340px);margin-left:auto;margin-right:auto}
+.stage > svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{margin-top:14px;background:#fff;border-radius:18px;padding:14px 16px;min-height:96px;box-shadow:0 4px 0 #C9D7E8;display:flex;flex-direction:column;justify-content:center}
+.cap .en{font-family:Fredoka,sans-serif;font-weight:600;font-size:24px;line-height:1.3}
+.cap .zh{color:var(--sub);font-weight:800;font-size:15px;margin-top:4px}
+.hl{background:var(--yel);border-radius:8px;padding:0 5px;box-shadow:inset 0 -3px 0 var(--yelk)}
+.hl2{background:#BFE3FF;border-radius:8px;padding:0 5px;box-shadow:inset 0 -3px 0 #7FB6E8}
+.ctl{display:flex;gap:10px;justify-content:space-between;margin-top:14px;flex-wrap:wrap}
+.choices{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.choices button{flex:1 1 140px;border:3px solid #C9D7E8;background:#fff;border-radius:16px;padding:12px 10px;font-family:Fredoka,sans-serif;font-weight:600;font-size:22px;color:var(--ink);cursor:pointer}
+.choices button.right{border-color:var(--grn);background:#DDF7E8}
+.choices button.wrong{border-color:var(--red);background:#FFE1DB}
+.choices button:disabled{cursor:default}
+.choices button.gone{border-color:#DCE3EC;background:#EEF1F5;color:#9AA6B8}
+.choices button.gone .qi{filter:grayscale(1)}
+.taphint{flex:1;text-align:center;font-family:Fredoka,sans-serif;font-weight:600;font-size:20px;color:#2F6FD6;padding:8px 0}
+.taphint small{display:block;font-family:Nunito,sans-serif;font-weight:800;font-size:14px;color:#4A5878}
+.tapc{cursor:pointer}
+.tapc.nope{animation:shake .4s}
+.start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#FFF7D6;text-align:center;padding:16px}
+.start .big{font-family:Fredoka,sans-serif;font-size:30px;font-weight:700}
+.start .zh{color:var(--sub);font-weight:800}
+.pop{animation:pop .55s cubic-bezier(.2,1.6,.4,1) both;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
+.grow{transition:transform 1.1s cubic-bezier(.3,1.4,.5,1);transform-box:fill-box;transform-origin:50% 100%}
+.rise{animation:rise .45s ease-out both}
+@keyframes rise{0%{transform:translateY(18px)}100%{transform:translateY(0)}}
+.wobble{animation:wob 1s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes wob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.crawl{transition:transform 3s linear}
+.rows{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:12px 16px}
+.row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:6px}
+.item{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.item .pic{width:64px;height:46px}
+.chip{font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(15px,3.6vw,26px);line-height:1.15;background:#F4F8FF;border:3px solid #C9D7E8;border-radius:14px;padding:4px 8px;text-align:center;max-width:100%}
+.arw{color:#8FA3C0;font-weight:900;font-size:20px}
+.mark{color:#C2410C}
+@media (max-width:520px){.top h1{font-size:20px}.cap .en{font-size:20px}.cap .zh{font-size:14px}.btn{padding:9px 14px;font-size:15px}.item .pic{width:44px;height:30px}.rows{gap:6px;padding:8px 8px}.arw{font-size:15px}.chip{border-width:2px;padding:3px 6px}}
+.n,.v,.a,.p,.d{border-radius:8px;padding:0 5px}
+.n{background:#DCE9FF;box-shadow:inset 0 -3px 0 #2F6FD6}.v{background:#FFE1DB;box-shadow:inset 0 -3px 0 #E5533D}.a{background:#FFF1B8;box-shadow:inset 0 -3px 0 #F2B705}
+.p{background:#ECE3FF;box-shadow:inset 0 -3px 0 #7A4FD8}.d{background:#DDF7E8;box-shadow:inset 0 -3px 0 #1F9E5A}
+.mouth{transform-box:fill-box;transform-origin:50% 50%;transform:scaleY(.45)}
+.hi .mouth{animation:talk .35s ease-in-out 4 alternate}
+@keyframes talk{0%{transform:scaleY(.45)}100%{transform:scaleY(1.2)}}
+.hi .mwig{animation:hop2 .5s ease-in-out 2;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes hop2{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.blink{transform-box:fill-box;transform-origin:50% 50%;animation:blink 3.4s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.run{animation:run .32s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.run.fast{animation-duration:.12s}
+@keyframes run{0%{transform:translateY(0) rotate(-3deg)}100%{transform:translateY(-8px) rotate(3deg)}}
+.speed{animation:speed .25s linear infinite}
+@keyframes speed{0%{transform:translateX(10px)}100%{transform:translateX(-10px)}}
+.jump{animation:fjump 1.1s cubic-bezier(.3,0,.7,1) infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes fjump{0%,100%{transform:translateY(0) scaleY(.9)}15%{transform:translateY(0)}50%{transform:translateY(-90px)}85%{transform:translateY(0)}}
+.slide{transition:transform .9s cubic-bezier(.3,1.2,.5,1);transform-box:fill-box;transform-origin:50% 100%}
+.talking .tmouth{animation:tm .16s ease-in-out infinite alternate}
+.tmouth{transform-box:fill-box;transform-origin:50% 50%}
+@keyframes tm{0%{transform:scaleY(.4)}100%{transform:scaleY(1.6)}}
+.talking .mouth{animation:talk .2s ease-in-out infinite alternate}
+.chomp .mouth{animation:chomp .5s ease-in-out}
+@keyframes chomp{0%{transform:scaleY(1.3)}30%{transform:scaleY(.05)}60%{transform:scaleY(1)}100%{transform:scaleY(.45)}}
+.fly{transition:transform .7s cubic-bezier(.5,0,.6,1);transform-box:fill-box;transform-origin:50% 50%}
+.spit{transition:transform .9s cubic-bezier(.2,.8,.4,1);transform-box:fill-box;transform-origin:50% 50%}
+.wob{animation:wob2 .25s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes wob2{0%{transform:rotate(-6deg)}100%{transform:rotate(6deg)}}
+.hopr{animation:hopr .5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes hopr{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px)}}
+.kid{transition:transform 1.8s linear}
+.lega,.legb{transform:rotate(0)}
+.walking .lega{animation:lega .28s ease-in-out infinite alternate}
+.walking .legb{animation:lega .28s ease-in-out infinite alternate-reverse}
+@keyframes lega{0%{transform:rotate(-30deg)}100%{transform:rotate(30deg)}}
+.running .lega{animation:lega2 .15s ease-in-out infinite alternate}
+.running .legb{animation:lega2 .15s ease-in-out infinite alternate-reverse}
+@keyframes lega2{0%{transform:rotate(-55deg)}100%{transform:rotate(55deg)}}
+.arma,.armb{transform-box:fill-box;transform-origin:50% 8%}
+.running .arma{animation:arm2 .15s ease-in-out infinite alternate}
+.running .armb{animation:arm2 .15s ease-in-out infinite alternate-reverse}
+@keyframes arm2{0%{transform:rotate(-60deg)}100%{transform:rotate(60deg)}}
+.running .kbody{animation:runb .15s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes runb{0%{transform:translateY(0) rotate(10deg)}100%{transform:translateY(-12px) rotate(10deg)}}
+.walking .kbody{animation:run .28s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.kick{animation:kick .7s ease-out both}
+@keyframes kick{0%{transform:rotate(0)}35%{transform:rotate(35deg)}65%{transform:rotate(-75deg)}100%{transform:rotate(0)}}
+.ballfly{transition:transform .9s cubic-bezier(.2,.7,.4,1)}
+.note{animation:note 1.5s ease-out infinite}
+@keyframes note{0%{transform:translate(0,0) scale(.5)}100%{transform:translate(26px,-64px) scale(1.1)}}
+.mrun{animation:mrun .16s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes mrun{0%{transform:translateX(-16px) rotate(-7deg)}100%{transform:translateX(16px) rotate(7deg)}}
+.beat{animation:beat .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes beat{0%{transform:scale(.85)}100%{transform:scale(1.15)}}
+.sing{animation:sing .35s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes sing{0%{transform:rotate(-5deg)}100%{transform:rotate(5deg)}}
+.dots i{cursor:pointer}
+.poster{position:absolute;inset:0;display:flex;flex-direction:column;gap:2.2%;padding:2.4% 3%;background:#FFF7D6}
+.prow{flex:1;display:flex;align-items:center;gap:10px;border:3px solid;border-radius:14px;padding:0 10px;min-height:0;transform:scale(.96)}
+.prow.lit{transform:scale(1);box-shadow:0 3px 0 rgba(30,42,74,.25)}
+.pm{height:100%;width:auto;flex:none;overflow:visible}
+.pn{font-family:Fredoka,sans-serif;font-weight:700;font-size:clamp(14px,2.6vw,20px);width:28%;line-height:1}
+.pn small{display:block;font-family:Nunito,sans-serif;font-size:.7em;font-weight:900;margin-top:2px}
+.pt{flex:1;font-family:Fredoka,sans-serif;font-size:clamp(13px,2.4vw,19px);line-height:1.1;display:flex;flex-direction:column}
+.pt span{color:#4A5878;font-size:.85em}
+.pt span.tk{color:#1E2A4A}
+.posterMode .stage{aspect-ratio:auto;max-width:860px}
+.posterMode .poster{position:relative;inset:auto;gap:10px;padding:14px}
+.posterMode .prow{padding:8px 12px}
+.posterMode .pm{height:64px;width:auto}
+.posterMode .pt{gap:2px;line-height:1.2}
+@media (max-width:520px){.posterMode .poster{padding:10px;gap:8px}.posterMode .pm{height:48px}.posterMode .pn{width:30%}}
+.dg,.choices{user-select:none;-webkit-user-select:none}
+.dg{width:100%;display:flex;flex-direction:column;gap:10px}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tgt{border:3px solid #C9D7E8;border-radius:14px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:6px;background:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(16px,3.6vw,21px);cursor:pointer;min-height:52px}
+.tgt .slot{min-width:64px;height:36px;border-radius:10px;background:#F1F5FB;border:3px solid #C9D7E8;display:flex;align-items:center;justify-content:center;color:#5A35A8}
+.tgt.done{border-color:#2FB36B;background:#DDF7E8}.tgt.done .slot{background:#ECE3FF;border-color:#7A4FD8}
+.tgt.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pc{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pcard{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:#ECE3FF;border:3px solid #7A4FD8;color:#5A35A8;border-radius:14px;padding:8px 16px;font-family:Fredoka,sans-serif;font-weight:700;font-size:22px;box-shadow:0 4px 0 #B9A3EE}
+.pcard.sel{background:#7A4FD8;color:#fff}
+.pcard.lift{visibility:hidden}
+.pcard.used{visibility:hidden}
+.pcard.ghost{position:fixed;z-index:50;margin:0;pointer-events:none;box-shadow:0 8px 16px rgba(30,42,74,.25);text-align:center}
+@media (min-width:700px){.tg{grid-template-columns:repeat(4,1fr)}.tgt{flex-direction:column;align-items:stretch;text-align:center}}
+.board{display:none;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px auto 0;width:100%;max-width:calc((100vh - 330px) * 600 / 330);min-width:min(100%,340px)}
+.withBoard .board{display:flex}
+.withBoard .stage,.withBoard .cap,.withBoard .ctl,.withBoard .board{max-width:calc((100vh - 400px) * 600 / 330)}
+.pin{background:#ECE3FF;border:3px solid #7A4FD8;border-radius:14px;padding:6px 12px;text-align:center;min-width:96px}
+.pin .pw{font-family:Fredoka,sans-serif;font-weight:600;font-size:21px;color:#1E2A4A;line-height:1.15}
+.pin .pw b{color:#5A35A8}
+.pin .pr{font-weight:800;font-size:13px;color:#5A35A8}
+.pin.kd{background:#DDF7E8;border-color:#1F9E5A}.pin.kd .pw b,.pin.kd .pr{color:#16733F}
+.pin.kp .pw{font-size:24px}.pin.kp .pr{font-size:15px;font-weight:800}
+.pin.new{animation:pinpop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pinpop{0%{transform:scale(.3)}100%{transform:scale(1)}}
+@media (max-width:520px){.pin{padding:4px 8px;min-width:0}.pin .pw{font-size:17px}.pin .pr{font-size:11.5px}.pin.kp .pw{font-size:20px}.pin.kp .pr{font-size:13px}.board{gap:6px}}
+.isPaused .stage *{animation-play-state:paused !important}
+.choices button .qi{display:block;width:84px;height:62px;margin:0 auto 2px;overflow:visible}
+.tgt .ti{width:46px;height:38px;flex:none;overflow:visible}
+@media (max-width:520px){.choices button .qi{width:64px;height:48px}.tgt .ti{width:42px;height:36px}}
+.flap{animation:flap .22s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes flap{0%{transform:scaleY(1)}100%{transform:scaleY(-.6)}}
+.flyx{animation:flyx 5s linear infinite}
+@keyframes flyx{0%{transform:translate(0,0)}25%{transform:translate(40px,-12px)}50%{transform:translate(80px,0)}75%{transform:translate(40px,10px)}100%{transform:translate(0,0)}}
+.bob{animation:bob .6s ease-in-out infinite alternate}
+@keyframes bob{0%{transform:translateY(0)}100%{transform:translateY(-7px)}}
+.swing{animation:swing .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes swing{0%{transform:rotate(-25deg)}100%{transform:rotate(25deg)}}
+.loud{animation:loud .18s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes loud{0%{transform:scale(.94) rotate(-2deg)}100%{transform:scale(1.06) rotate(2deg)}}
+.boxin{transition:transform 1.4s cubic-bezier(.3,1.1,.5,1)}
+
+.lft{display:flex;gap:10px;flex-wrap:wrap}
+.btn:disabled{opacity:1;color:#9AA8C0;cursor:default}
+.pz{position:absolute;inset:0;margin:auto;width:120px;height:120px;border-radius:50%;border:0;background:#2FB36B;color:#fff;font-size:44px;font-weight:900;cursor:pointer;box-shadow:0 6px 0 #1E7F4B;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;z-index:5}
+.pz small{font-size:12px;font-weight:800;margin-top:6px}
+.pet{width:48px;height:48px;flex:none;display:flex;align-items:center;justify-content:center}
+.pet:empty{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="pet" id="pet"></span>
+    <h1>Parts of Speech<small>词性 · 三年级语法</small></h1>
+    <button class="btn" id="skip">Skip<small>跳过</small></button>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div class="stage" id="stage">
+    <div class="start" id="startBox">
+      <div class="big">Meet the Word Team!</div>
+      <div class="zh" style="font-size:14px">with Professor Bolt · 和 Bolt 教授一起</div>
+      <div class="zh">认识词语小队：名词、代词、动词、形容词、副词</div>
+      <button class="btn go" id="startBtn">▶ Start <small>开始</small></button>
+    </div>
+  </div>
+  <div class="board" id="board"></div>
+  <div class="cap"><div class="en" id="en">&nbsp;</div><div class="zh" id="zh">&nbsp;</div><div class="choices" id="choices"></div></div>
+  <div class="ctl">
+    <span class="lft"><button class="btn" id="again">↺ Again <small>再看一遍</small></button> <button class="btn" id="pause" disabled>⏸ Pause <small>暂停</small></button></span>
+    <button class="btn go" id="next" style="visibility:hidden">Next ▶ <small>下一步</small></button>
+  </div>
+</div>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="../math-game/pet.js?v=20261128a"></script>
+<script>
+var LEVEL_ID = "g3-parts-of-speech", AUDIO_DIR = "audio/g3-parts-of-speech/L-";
+(function () {
+  "use strict";
+  var stage = document.getElementById("stage"),
+    enEl = document.getElementById("en"),
+    zhEl = document.getElementById("zh"),
+    chEl = document.getElementById("choices"),
+    nextB = document.getElementById("next"),
+    dotsEl = document.getElementById("dots"),
+    player = window.__player = new Audio(),
+    scene = 0,
+    run = 0;
+  var NS = "http://www.w3.org/2000/svg";
+  var WB = {"i1":[["Hi",110],["I'm",1637],["Professor",1845],["Bolt",2455],["Today",4003],["you'll",4762],["meet",4926],["the",5119],["Word",5238],["Team",5536]],"i2":[["Five",110],["hungry",482],["monsters",883],["And",2842],["each",3095],["one",3348],["eats",3557],["only",3780],["one",4077],["kind",4390],["of",4673],["word",4807]],"n1":[["I'm",105],["Noun",460],["I",1989],["eat",2230],["names",2500],["Names",4148],["of",4688],["people",4901],["places",5753],["and",6818],["things",7088]],"n2":[["Some",110],["nouns",467],["are",839],["people",958],["Teacher",2604],["Mom",4315],["Boy",5878]],"n2b":[["Some",110],["nouns",467],["are",839],["places",973],["Park",2857],["School",4509],["Zoo",6280]],"n2c":[["And",110],["some",348],["nouns",586],["are",973],["things",1121],["Ball",2902],["Apple",4494],["Book",6131]],"n3":[["Here's",110],["a",496],["trick",586],["Can",2217],["you",2440],["put",2560],["a",2783],["or",2857],["the",3036],["in",3140],["front",3289],["of",3601],["it",3705],["A",5060],["ball",5238],["The park",6815],["A",8661],["teacher",8824],["Yes",10565],["They're",12307],["nouns",12589]],"n3b":[["Hmm.",110],["What",1548],["about",1771],["a",2485],["jump",2560],["Keep",4137],["that",4420],["one",4613],["in",4836],["your",4955],["pocket",5104],["We'll",6890],["come",7128],["back",7366],["to",7679],["it",7857]],"n4":[["Let's",110],["find",482],["the",764],["nouns",868],["together",1270],["My",2991],["sister",3229],["kicks",3690],["the",4033],["ball",4152],["Sister",5744],["is",6295],["a",6443],["person",6533],["Ball",8244],["is",8586],["a",8735],["thing",8824],["They're",10432],["nouns",10699]],"nq1":[["Your",110],["turn",377],["Which",1920],["word",2247],["would",2515],["Noun",2679],["eat",2976]],"nok":[["Yum",107],["Apple",1705],["is",2173],["a",2372],["thing",2472]],"nno":[["Bleh",107],["Happy",1534],["is",2074],["not",2259],["a",2599],["name",2656],["I",4176],["want",4375],["apple",4815]],"nq2":[["Which",110],["word",422],["is",660],["a",794],["place",883]],"nok2":[["Yum",107],["The",1705],["zoo",1932],["is",2315],["a",2514],["place",2614]],"nno2":[["Bleh",107],["Eat",1534],["is",1832],["an",2031],["action",2216],["not",3139],["a",3409],["place",3494],["I",5085],["want",5284],["zoo",5710]],"v1":[["I'm",103],["Verb",422],["I",1822],["eat",2035],["action",2274],["words",2713],["Things",4122],["you",4561],["can",4681],["do",4867]],"v2":[["Let's",110],["play",482],["Do",2083],["what",2277],["I",2455],["say",2574],["Run",4211],["Jump",5804],["Eat",7366],["Sleep",8899],["Read",10565]],"v3":[["Here's",110],["a",496],["trick",586],["Put",2217],["I",2455],["in",2589],["front",2738],["of",3021],["the",3110],["word",3229],["I",4762],["run",4955],["Yes",6533],["That",8274],["makes",8571],["sense",8884],["So",10595],["run",10952],["is",11250],["a",11399],["verb",11488]],"v3b":[["Now",110],["try",392],["blue",690],["I",2292],["blue",2485],["Uh",4033],["oh",4301],["That",5818],["doesn't",6131],["make",6488],["sense",6741],["Blue",8467],["is",8765],["not",8929],["a",9152],["verb",9226]],"v4":[["Let's",110],["find",467],["the",749],["verb",854],["together",1151],["The",2902],["frog",3080],["jumps",3497],["What",5164],["does",5417],["the",5595],["frog",5714],["do",6116],["It",7545],["jumps",7753],["Jumps",9420],["is",9821],["the",9970],["verb",10104]],"vq1":[["Your",110],["turn",377],["Which",1920],["word",2232],["would",2500],["Verb",2664],["eat",2946]],"vok":[["Yum",103],["I",1636],["can",1835],["swim",2035]],"vno":[["Bleh",103],["I",1543],["blue",1769],["No",3165],["way",3537],["I",4960],["want",5173],["swim",5465]],"vq2":[["Birds",110],["fly",511],["Which",2143],["word",2455],["is",2693],["the",2827],["verb",2946]],"vok2":[["Yum",103],["Fly",1636],["is",2035],["what",2207],["birds",2460],["do",2806]],"vno2":[["Birds",103],["are",515],["things",662],["What",2168],["do",2434],["they",2580],["do",2766],["They",4109],["fly",4388],["I",5904],["want",6117],["fly",6423]],"a1":[["I'm",100],["Adjective",398],["I",1499],["eat",1769],["describing",1968],["words",2621],["I",3615],["tell",3814],["what",4155],["kind",4311]],"a2":[["Look",110],["at",407],["this",541],["cat",794],["A",2470],["cat",2634],["A",4286],["fat",4449],["cat",4851],["A",6488],["fat",6637],["sleepy",7247],["orange",8021],["cat",8452]],"a3":[["Adjectives",110],["can",854],["tell",1062],["size",1345],["A",3095],["big",3259],["dog",3527],["A",5104],["small",5268],["dog",5670]],"a4":[["They",110],["can",318],["tell",511],["color",794],["A",2426],["red",2604],["balloon",2872],["A",4539],["blue",4717],["balloon",4985]],"a5":[["They",110],["can",333],["tell",541],["feelings",809],["A",2723],["happy",2872],["boy",3244],["A",4762],["sad",4911],["boy",5312]],"a7":[["Here's",110],["a",496],["trick",586],["Put",2217],["the",2455],["word",2574],["in",2872],["the",2976],["blank",3095],["The",4762],["blank",5223],["cat",5967],["The",7619],["fluffy",7783],["cat",8229],["Yes",9866],["The",11607],["run",11771],["cat",12068],["No",13676],["way",13973]],"aq1":[["Your",110],["turn",377],["Which",1920],["word",2232],["would",2500],["Adjective",2679],["eat",3229]],"aok":[["Yum",100],["Fluffy",1044],["tells",1584],["what",1953],["kind",2124]],"ano":[["Bleh",100],["Sleep",973],["is",1399],["something",1527],["you",1925],["do",2053],["I",2834],["want",3033],["fluffy",3317]],"aq2":[["I",110],["have",288],["a",467],["tall",571],["hat",928],["Which",2515],["word",2827],["is",3080],["the",3214],["adjective",3348]],"aok2":[["Yum",100],["Tall",1044],["tells",1385],["what",1726],["kind",1897],["of",2138],["hat",2223]],"ano2":[["Hat",100],["is",384],["a",512],["thing",597],["so",1009],["it's",1236],["a",1421],["noun",1478],["What",2380],["kind",2621],["of",2848],["hat",2934],["A",3843],["tall",4056],["hat",4368],["I",5235],["want",5419],["tall",5675]],"p1":[["I'm",107],["Pronoun",362],["I",2116],["take",2244],["the",2557],["place",2685],["of",2997],["a",3125],["noun",3210],["so",3949],["you",4162],["don't",4304],["say",4616],["it",4858],["again",5014],["and",5497],["again",5639]],"p2":[["Listen",110],["Mia",1890],["has",2262],["a",2485],["dog",2574],["Mia",4167],["loves",4554],["the",4896],["dog",5030],["Mia",6607],["walks",6964],["the",7321],["dog",7455],["Too",9048],["much",9271],["Mia",9613]],"p3":[["Pronoun",110],["to",601],["the",705],["rescue",839],["Mia",2634],["has",3006],["a",3229],["dog",3318],["She",4911],["loves",5193],["it",5595],["She",7024],["walks",7277],["it",7723]],"p4":[["Now",110],["let's",392],["meet",690],["the",883],["pronoun",1002],["family",1479],["one",2238],["at",2461],["a",2580],["time",2669],["Learn",4330],["one",4702],["then",5312],["practice",5536],["it",6101]],"pI":[["I",110],["means",288],["me",675],["the",1211],["one",1330],["who",1568],["is",1732],["talking",1880],["Ben",3616],["says",3943],["I",4673],["am",4821],["Ben",4970]],"pIq":[["Your",110],["turn",377],["Mia",1920],["says",2307],["I",3051],["like",3140],["cats",3467],["Who",5179],["is",5432],["I",5610]],"pIok":[["Yes",107],["Mia",1676],["is",2060],["the",2273],["one",2401],["talking",2727],["so",3651],["I",3906],["means",4048],["Mia",4446]],"pIno":[["Mia",107],["is",476],["the",689],["one",817],["talking",1186],["So",2884],["I",3239],["means",3381],["Mia",3778]],"pYou":[["You",110],["means",333],["the",615],["one",735],["I",973],["am",1092],["talking",1226],["to",1732],["Ben",3110],["says",3438],["to",3720],["Mia",3869],["You",4479],["are",4628],["my",4747],["friend",4940]],"pYouq":[["Mia",110],["says",482],["to",809],["Ben",943],["You",1583],["are",1746],["funny",1895],["Who",3542],["is",3810],["you",4003]],"pYouok":[["Yes",107],["Mia",1676],["is",2045],["talking",2244],["to",2685],["Ben",2812],["so",3452],["you",3665],["means",3821],["Ben",4148]],"pYouno":[["Mia",107],["is",434],["talking",632],["to",1101],["Ben",1243],["So",2741],["you",3026],["means",3196],["Ben",3580]],"pHe":[["He",110],["means",318],["one",630],["boy",958],["or",1255],["one",1449],["man",1732],["Ben",3274],["is",3571],["tall",3750],["He",5372],["is",5610],["tall",5789]],"pHeq":[["Dad",110],["is",437],["cooking",601],["He",2277],["is",2530],["cooking",2708],["Who",4405],["is",4673],["he",4866]],"pHeok":[["Yes",107],["He",1676],["means",1889],["one",2273],["man",2628],["Dad",4077]],"pHeno":[["Mom",107],["is",434],["a",604],["woman",689],["He",2230],["means",2443],["one",2798],["boy",3125],["or",3409],["one",3551],["man",3906],["Dad",5355]],"pShe":[["She",110],["means",348],["one",660],["girl",928],["or",1345],["one",1523],["woman",1791],["Mia",3363],["is",3795],["happy",3973],["She",5580],["is",5863],["happy",6012]],"pSheq":[["Grandma",110],["is",615],["reading",809],["Which",2396],["word",2708],["can",2961],["take",3140],["the",3378],["place",3497],["of",3854],["Grandma",3973]],"pSheok":[["Yes",107],["Grandma",1676],["is",2301],["a",2500],["woman",2585],["so",3310],["she",3594]],"pSheno":[["He",107],["is",334],["for",547],["a",718],["boy",817],["or",1158],["a",1314],["man",1399],["Grandma",2926],["is",3551],["a",3750],["woman",3835],["so",4560],["she",4844]],"pIt":[["It",110],["means",288],["one",601],["thing",913],["or",1300],["one",1493],["animal",1761],["The",3378],["ball",3557],["is",3884],["red",4062],["It",5580],["is",5774],["red",5952],["The",7485],["dog",7679],["is",8021],["little",8199],["It",9717],["is",9926],["little",10119]],"pItq":[["The",110],["cake",288],["is",615],["yummy",794],["Which",2396],["word",2738],["can",3006],["take",3185],["the",3423],["place",3542],["of",3914],["the",4018],["cake",4137]],"pItok":[["Yes",107],["The",1676],["cake",1847],["is",2202],["one",2372],["thing",2741],["so",3409],["it",3693]],"pItno":[["She",107],["is",405],["for",604],["a",774],["girl",874],["or",1357],["a",1485],["woman",1570],["The",3082],["cake",3253],["is",3608],["a",3764],["thing",3864],["so",4574],["it",4858]],"pWe":[["We",110],["means",333],["me",675],["and",883],["other",1077],["people",1345],["Ben",2991],["and",3378],["I",3542],["play",3661],["We",5298],["play",5506]],"pWeq":[["Mia",110],["and",556],["I",720],["swim",854],["Which",2515],["word",2812],["can",3051],["take",3229],["the",3467],["place",3586],["of",3958],["Mia",4077],["and",4420],["I",4568]],"pWeok":[["Yes",107],["Mia",1676],["and",2045],["me",2230],["together",2827],["We",4489]],"pWeno":[["She",107],["is",405],["only",604],["Mia",973],["Mia",2486],["and",2855],["I",3054],["means",3168],["me",3537],["and",3722],["Mia",3849],["together",4503],["We",6193]],"pThey":[["They",110],["means",303],["other",675],["people",973],["or",1449],["things",1627],["more",2431],["than",2699],["one",2907],["Tom",4390],["and",4747],["Lily",4911],["run",5238],["They",6786],["run",7009],["The",8571],["cats",8750],["sleep",9182],["They",10714],["sleep",10938]],"pTheyq":[["The",110],["dogs",303],["bark",735],["Which",2381],["word",2723],["can",2991],["take",3170],["the",3408],["place",3527],["of",3899],["the",3988],["dogs",4107]],"pTheyok":[["Yes",107],["The",1676],["dogs",1875],["are",2301],["more",2415],["than",2685],["one",2926],["so",3722],["they",4006]],"pTheyno":[["It",107],["is",334],["only",547],["one",874],["thing",1215],["or",1513],["animal",1669],["The",3253],["dogs",3452],["are",3878],["more",3991],["than",4261],["one",4503],["so",5298],["they",5582]],"pMix":[["Great",110],["job",467],["Now",1964],["let's",2232],["mix",2560],["them",2857],["all",3021],["up",3244]],"pDrag":[["Your",110],["turn",377],["Drag",1920],["each",2321],["pronoun",2560],["to",3065],["the",3170],["words",3318],["it",3735],["can",3869],["take",4048],["the",4301],["place",4405],["of",4821]],"pDragOk":[["Wow",107],["You",1619],["matched",1832],["them",2315],["all",2500]],"pm1":[["Ben",110],["says",452],["to",735],["Mia",883],["blank",1508],["are",1895],["my",2014],["best",2163],["friend",2520],["Which",4152],["word",4479],["fits",4762]],"pm1ok":[["Yes",107],["Ben",1676],["is",2003],["talking",2188],["to",2656],["Mia",2798],["so",3452],["you",3693]],"pm1no":[["I",107],["would",263],["mean",448],["Ben",732],["himself",1002],["Ben",2727],["is",3054],["talking",3239],["to",3707],["Mia",3849],["so",4503],["you",4744]],"pm2":[["Ben",110],["and",437],["Tom",571],["play",898],["soccer",1136],["Which",2857],["word",3185],["can",3423],["take",3601],["the",3839],["place",3958],["of",4345],["Ben",4479],["and",4792],["Tom",4940]],"pm2ok":[["Yes",107],["Ben",1676],["and",2003],["Tom",2159],["are",2486],["other",2642],["people",2926],["more",3793],["than",4034],["one",4247],["They",5696]],"pm2no":[["We",107],["has",291],["me",561],["in",746],["it",888],["Ben",2230],["and",2557],["Tom",2713],["are",3068],["other",3224],["people",3509],["so",4375],["they",4645]],"d1":[["I'm",106],["Adverb",383],["I",2000],["tell",2194],["how",2528],["when",3069],["or",3708],["where",3889],["something",4069],["happens",4486]],"d2":[["The",110],["snail",288],["moves",705],["slowly",1002],["The",2753],["rabbit",2917],["runs",3348],["quickly",3705]],"d2b":[["Listen",110],["The",1890],["puppy",2068],["barks",2440],["quietly",2872],["Now",4702],["the",4970],["puppy",5104],["barks",5461],["loudly",5893]],"d3":[["Lots",110],["of",511],["adverbs",630],["end",1240],["in",1508],["L",1672],["Y",1895],["Slow",2163],["slowly",2967],["Quick",4747],["quickly",5446]],"d5":[["Adverbs",110],["can",690],["tell",898],["when",1196],["I",2693],["play",2857],["today",3155],["I",4762],["go",4940],["to",5119],["bed",5253],["now",5536]],"d6":[["And",110],["they",318],["can",482],["tell",705],["where",1032],["The",2560],["cat",2738],["sleeps",3125],["outside",3497],["Come",5283],["here",5551]],"d7":[["Here's",110],["a",496],["trick",586],["Find",2217],["the",2604],["action",2723],["then",3542],["ask",3765],["How",4449],["When",5908],["Where",7500],["The",9077],["answer",9256],["is",9702],["the",9851],["adverb",9985]],"d4":[["The",110],["bird",303],["sings",645],["How",2440],["Which",3958],["word",4271],["is",4524],["the",4658],["adverb",4807]],"dok":[["Yum",106],["Sweetly",1792],["tells",2403],["how",2778],["the",2972],["bird",3125],["sings",3458]],"dno":[["Sweet",106],["is",661],["an",814],["adjective",967],["To",2708],["tell",2861],["how",3194],["it",3417],["sings",3528],["add",4347],["L",4653],["Y",4889],["Sweetly",5375]],"b1":[["Now",110],["the",392],["whole",511],["team",809],["builds",1121],["a",1404],["sentence",1493],["The",3348],["dog",3542],["runs",3899]],"b2":[["The",110],["big",303],["dog",586],["runs",958],["quickly",1315]],"b3":[["Uh",110],["oh",377],["The",1905],["quickly",2068],["dog",2500],["That's",4048],["silly",4420],["Quickly",6071],["can't",6518],["describe",6830],["the",7307],["dog",7426],["That's",8988],["Adjective's",9315],["job",9940]],"b4":[["It",110],["runs",318],["quickly",660],["It",2411],["takes",2604],["the",2917],["place",3051],["of",3438],["the",3542],["big",3661],["dog",3914]],"j1":[["One",110],["last",482],["secret",854],["Some",2604],["words",2976],["can",3318],["do",3497],["two",3661],["jobs",3899]],"j2":[["I",110],["jump",303],["high",630],["Here",2173],["jump",2842],["is",3170],["an",3318],["action",3452],["Verb",5149]],"j3":[["That",110],["was",377],["a",556],["big",645],["jump",928],["Remember",2515],["A",4256],["jump",4435],["with",5015],["a",5208],["in",5298],["front",5461],["Here",7098],["jump",7783],["is",8110],["a",8259],["thing",8348],["Noun",9940]],"j4":[["So",110],["always",407],["look",868],["at",1077],["what",1181],["the",1374],["word",1493],["does",1836],["in",2104],["the",2223],["sentence",2342]],"w1":[["Here",110],["is",407],["your",556],["Word",735],["Team",1017],["poster",1315]],"wn":[["Noun",107],["I",1689],["name",1873],["people",2285],["places",3123],["and",4174],["things",4444],["Put",6065],["a",6349],["or",6562],["the",6847],["in",6989],["front",7216],["of",7585],["me",7741],["A",9091],["ball",9233]],"wv":[["Verb",103],["I",1622],["am",1835],["an",1995],["action",2128],["something",2806],["you",3218],["do",3364],["I",4668],["make",4854],["sense",5093],["after",5452],["I",5851],["I",7074],["run",7314]],"wa":[["Adjective",100],["I",1272],["describe",1456],["a",2010],["noun",2067],["Size",2976],["color",3516],["feelings",3999],["I",5107],["fit",5334],["in",5618],["the",5732],["blank",5831],["The",6641],["fluffy",6854],["cat",7323]],"wp":[["Pronoun",107],["I",1889],["take",2003],["the",2344],["place",2472],["of",2812],["a",2940],["noun",3011],["I",4503],["you",5142],["he",5781],["she",6477],["it",7202],["we",7827],["they",8523],["Mia",9972],["becomes",10355],["she",10824]],"wd":[["Adverb",106],["I",1833],["tell",2028],["how",2375],["when",2958],["or",3625],["where",3819],["Find",5250],["the",5681],["action",5806],["and",6292],["ask",6431],["Slowly",8000],["today",8944],["outside",9694]],"end":[["You",110],["did",348],["it",601],["Now",1979],["let's",2262],["go",2574],["feed",2738],["the",2991],["word",3095],["monsters",3393]],"dH":[["First",110],["adverbs",839],["can",1330],["tell",1523],["how",1806],["something",1985],["happens",2416]],"dWq":[["I",110],["swim",288],["today",645],["Which",2247],["word",2560],["tells",2812],["when",3170]],"dWok":[["Yum",106],["Today",1792],["tells",2278],["when",2708]],"dWno":[["Swim",106],["is",647],["the",800],["action",939],["When",2542],["do",2764],["I",2917],["swim",3028],["Today",4556],["I",6111],["want",6278],["today",6583]],"dPq":[["Put",110],["the",362],["box",482],["here",898],["Which",2381],["word",2693],["tells",2946],["where",3304]],"dPok":[["Yum",106],["Here",1792],["tells",2083],["where",2458]],"dPno":[["Box",106],["is",536],["a",689],["thing",772],["Where",2208],["do",2431],["we",2514],["put",2653],["it",2903],["Here",4083],["I",5542],["want",5722],["here",6069]],"dMix":[["Great",110],["job",467],["Now",1964],["let's",2232],["mix",2560],["them",2872],["up",3051]],"dm1":[["We",110],["play",288],["outside",586],["today",1107],["Which",2679],["word",2991],["tells",3244],["where",3601]],"dm1ok":[["Yum",106],["Outside",1792],["tells",2458],["where",2819]],"dm1no":[["Today",106],["tells",564],["when",981],["not",1439],["where",1744],["Where",3167],["do",3389],["we",3472],["play",3611],["Outside",5042]],"dm2":[["Sam",110],["talks",541],["loudly",958],["Which",2693],["word",3006],["is",3259],["the",3393],["adverb",3542]],"dm2ok":[["Yum",106],["Loudly",1792],["tells",2361],["how",2722],["Sam",2917],["talks",3333]],"dm2no":[["Talks",106],["is",536],["the",703],["action",856],["a",1592],["verb",1661],["How",3125],["does",3347],["Sam",3556],["talk",3889],["Loudly",5361]],"nq3":[["Which",110],["word",422],["is",675],["a",809],["person",898]],"nok3":[["Yum",107],["A",1703],["teacher",1859],["is",2441],["a",2640],["person",2740]],"nno3":[["Bleh",107],["Sing",1534],["is",2060],["an",2259],["action",2429],["I",4119],["want",4304],["teacher",4744]],"nq4":[["The",110],["boy",303],["reads",601],["a",898],["book",988],["Which",2545],["word",2857],["is",3110],["a",3244],["thing",3333]],"nok4":[["Yum",107],["A",1705],["book",1861],["is",2244],["a",2429],["thing",2528]],"nno4":[["Bleh",107],["Reads",1534],["is",2074],["what",2273],["the",2514],["boy",2656],["does",2969],["I",4515],["want",4714],["book",5155]],"vq3":[["Which",110],["word",422],["is",675],["an",809],["action",943]],"vok3":[["Yum",103],["I",1636],["can",1848],["jump",2074]],"vno3":[["Bleh",103],["I",1543],["tree",1729],["No",3192],["way",3564],["A",4987],["tree",5146],["is",5492],["a",5652],["thing",5745],["I",7114],["want",7340],["jump",7646]],"vq4":[["The",110],["dog",303],["eats",645],["a",854],["bone",943],["Which",2545],["word",2857],["is",3095],["the",3229],["verb",3348]],"vok4":[["Yum",103],["Eats",1636],["is",1915],["what",2061],["the",2261],["dog",2407],["does",2726]],"vno4":[["Bleh",103],["The",1543],["dog",1742],["is",2101],["an",2261],["animal",2407],["a",3058],["noun",3125],["What",4521],["does",4787],["it",5013],["do",5160],["It",6489],["eats",6755],["I",8165],["want",8404],["eats",8710]],"aq3":[["A",110],["happy",258],["girl",630],["sings",958],["Which",2768],["word",3080],["is",3333],["the",3467],["adjective",3601]],"aok3":[["Yum",100],["Happy",1044],["tells",1442],["how",1811],["she",1968],["feels",2209]],"ano3":[["Sings",100],["is",597],["what",753],["she",952],["does",1151],["How",2067],["does",2280],["she",2465],["feel",2635],["Happy",3516],["I",4524],["want",4709],["happy",4979]],"aq4":[["I",110],["see",288],["a",556],["red",645],["car",943],["Which",2545],["word",2857],["is",3110],["the",3244],["adjective",3378]],"aok4":[["Yum",100],["Red",1044],["tells",1414],["what",1755],["color",1925]],"ano4":[["Car",100],["is",455],["a",611],["thing",697],["a",1052],["noun",1094],["What",2010],["color",2252],["is",2607],["the",2720],["car",2848],["Red",3757],["I",4738],["want",4922],["red",5192]],"pm3":[["The",110],["cat",288],["is",630],["sleeping",764],["Which",2470],["word",2768],["can",3006],["take",3185],["the",3423],["place",3542],["of",3914],["the",4018],["cat",4137]],"pm3ok":[["Yes",107],["The",1676],["cat",1861],["is",2230],["one",2401],["animal",2741],["so",3580],["it",3878]],"pm3no":[["She",107],["is",405],["for",604],["a",774],["girl",874],["or",1357],["a",1485],["woman",1570],["The",3082],["cat",3267],["is",3636],["one",3807],["animal",4148],["so",4986],["it",5284]],"pm4":[["Mom",110],["and",482],["Dad",615],["cook",928],["Which",2500],["word",2798],["can",3036],["take",3214],["the",3452],["place",3571],["of",3943],["Mom",4048],["and",4360],["Dad",4494]],"pm4ok":[["Yes",107],["Mom",1676],["and",2045],["Dad",2216],["are",2557],["two",2699],["people",3011],["so",3864],["they",4119]],"pm4no":[["He",107],["is",320],["only",505],["one",845],["boy",1201],["or",1485],["man",1641],["Mom",3168],["and",3537],["Dad",3707],["are",4048],["two",4190],["people",4503],["so",5355],["they",5611]],"dHq2":[["The",110],["cat",288],["walks",660],["quietly",1017],["Which",2872],["word",3185],["tells",3438],["how",3780]],"dHok2":[["Yum",106],["Quietly",1792],["tells",2403],["how",2764],["the",2931],["cat",3069],["walks",3361]],"dHno2":[["Walks",106],["is",592],["the",744],["action",883],["How",2486],["does",2694],["the",2875],["cat",2986],["walk",3292],["Quietly",4750],["I",6486],["want",6667],["quietly",7014]],"dWq2":[["We",110],["eat",348],["lunch",601],["now",958],["Which",2455],["word",2768],["tells",3021],["when",3378]],"dWok2":[["Yum",106],["Now",1792],["tells",2153],["when",2569]],"dWno2":[["Lunch",106],["is",508],["a",647],["thing",731],["When",2167],["do",2403],["we",2514],["eat",2722],["Now",4083],["I",5611],["want",5792],["now",6139]],"dPq2":[["My",110],["dog",333],["sleeps",690],["outside",1062],["Which",2842],["word",3155],["tells",3408],["where",3765]],"dPok2":[["Yum",106],["Outside",1792],["tells",2458],["where",2819]],"dPno2":[["Dog",106],["is",564],["an",703],["animal",869],["a",1578],["noun",1619],["Where",3125],["does",3333],["it",3500],["sleep",3625],["Outside",5097],["I",6875],["want",7056],["outside",7375]],"dm3":[["I",110],["read",303],["now",615],["Which",2113],["word",2426],["is",2679],["the",2812],["adverb",2961]],"dm3ok":[["Yum",106],["Now",1792],["tells",2167],["when",2611],["I",2736],["read",2861]],"dm3no":[["Read",106],["is",508],["the",661],["action",814],["a",1592],["verb",1661],["When",3125],["do",3361],["I",3528],["read",3653],["Now",5097],["I",6625],["want",6806],["now",7153]],"r0":[["Final",110],["challenge",601],["All",2411],["five",2664],["monsters",2991],["are",3616],["hungry",3765],["Let's",5432],["mix",5804],["everything",6086],["up",6652]],"r1":[["The",110],["frog",288],["jumps",705],["Which",2381],["word",2693],["is",2932],["the",3065],["noun",3185]],"r1ok":[["Yum",107],["A",1701],["frog",1857],["is",2397],["an",2582],["animal",2795],["Noun",4403]],"r1no":[["Jumps",107],["is",590],["what",774],["the",1016],["frog",1144],["does",1641],["That's",3168],["a",3551],["verb",3651],["I",5142],["want",5341],["frog",5767]],"r2":[["Mia",110],["runs",467],["quickly",839],["Which",2574],["word",2887],["is",3125],["the",3259],["verb",3378]],"r2ok":[["Yum",103],["Runs",1636],["is",2168],["the",2354],["action",2473]],"r2no":[["Quickly",103],["tells",555],["how",914],["That's",2287],["an",2606],["adverb",2753],["I",4189],["want",4402],["runs",4721]],"r3":[["I",110],["see",303],["a",571],["big",660],["dog",928],["Which",2515],["word",2827],["is",3080],["the",3214],["adjective",3348]],"r3ok":[["Yum",100],["Big",1044],["tells",1371],["what",1712],["kind",1882],["of",2152],["dog",2266]],"r3no":[["See",100],["is",384],["an",555],["action",682],["What",1698],["kind",1939],["of",2181],["dog",2294],["Big",3175],["I",4084],["want",4269],["big",4539]],"r4":[["Tom",110],["has",422],["a",630],["cat",720],["He",2381],["loves",2619],["it",3021],["Which",4449],["word",4747],["is",5000],["a",5134],["pronoun",5208]],"r4ok":[["Yes",107],["He",1676],["takes",1875],["the",2273],["place",2415],["of",2798],["Tom",2940]],"r4no":[["Cat",107],["is",419],["a",576],["noun",661],["He",2202],["takes",2386],["the",2784],["place",2926],["of",3310],["Tom",3452],["I",4915],["want",5099],["he",5412]],"r5":[["The",110],["baby",288],["sleeps",660],["quietly",1062],["Which",2917],["word",3229],["is",3482],["the",3616],["adverb",3765]],"r5ok":[["Yum",106],["Quietly",1792],["tells",2403],["how",2778],["the",2958],["baby",3097],["sleeps",3458]],"r5no":[["Baby",106],["is",592],["a",744],["person",828],["a",1578],["noun",1606],["How",3097],["does",3319],["the",3500],["baby",3625],["sleep",3986],["Quietly",5458],["I",7194],["want",7375],["quietly",7722]],"rest":[["Great",110],["job",467],["Take",1964],["a",2262],["little",2336],["break",2634],["if",2976],["you",3110],["like",3289],["Tap",4866],["next",5238],["when",5714],["you're",5833],["ready",5997]]};
+  var SPK = {"i1":"t","i2":"t","n1":"n","n2":"t","n2b":"t","n2c":"t","n3":"t","n3b":"t","n4":"t","nq1":"t","nok":"n","nno":"n","nq2":"t","nok2":"n","nno2":"n","v1":"v","v2":"t","v3":"t","v3b":"t","v4":"t","vq1":"t","vok":"v","vno":"v","vq2":"t","vok2":"v","vno2":"v","a1":"a","a2":"t","a3":"t","a4":"t","a5":"t","a7":"t","aq1":"t","aok":"a","ano":"a","aq2":"t","aok2":"a","ano2":"a","p1":"p","p2":"t","p3":"t","p4":"t","pI":"t","pIq":"t","pIok":"p","pIno":"p","pYou":"t","pYouq":"t","pYouok":"p","pYouno":"p","pHe":"t","pHeq":"t","pHeok":"p","pHeno":"p","pShe":"t","pSheq":"t","pSheok":"p","pSheno":"p","pIt":"t","pItq":"t","pItok":"p","pItno":"p","pWe":"t","pWeq":"t","pWeok":"p","pWeno":"p","pThey":"t","pTheyq":"t","pTheyok":"p","pTheyno":"p","pMix":"t","pDrag":"t","pDragOk":"p","pm1":"t","pm1ok":"p","pm1no":"p","pm2":"t","pm2ok":"p","pm2no":"p","d1":"d","dH":"t","d2":"t","d2b":"t","d3":"t","d5":"t","dWq":"t","dWok":"d","dWno":"d","d6":"t","dPq":"t","dPok":"d","dPno":"d","d7":"t","d4":"t","dok":"d","dno":"d","dMix":"t","dm1":"t","dm1ok":"d","dm1no":"d","dm2":"t","dm2ok":"d","dm2no":"d","b1":"t","b2":"t","b3":"t","b4":"t","j1":"t","j2":"t","j3":"t","j4":"t","w1":"t","wn":"n","wv":"v","wa":"a","wp":"p","wd":"d","end":"t","nq3":"t","nok3":"n","nno3":"n","nq4":"t","nok4":"n","nno4":"n","vq3":"t","vok3":"v","vno3":"v","vq4":"t","vok4":"v","vno4":"v","aq3":"t","aok3":"a","ano3":"a","aq4":"t","aok4":"a","ano4":"a","pm3":"t","pm3ok":"p","pm3no":"p","pm4":"t","pm4ok":"p","pm4no":"p","dHq2":"t","dHok2":"d","dHno2":"d","dWq2":"t","dWok2":"d","dWno2":"d","dPq2":"t","dPok2":"d","dPno2":"d","dm3":"t","dm3ok":"d","dm3no":"d","r0":"t","r1":"t","r1ok":"n","r1no":"n","r2":"t","r2ok":"v","r2no":"v","r3":"t","r3ok":"a","r3no":"a","r4":"t","r4ok":"p","r4no":"p","r5":"t","r5ok":"d","r5no":"d","rest":"t"};  // who says each line: t = Professor Bolt, n v a p d = that monster
+  /* ---------- a clock that can pause: every timer in the lesson goes through it ---------- */
+  var paused = false, pauseAt = 0, pausedMs = 0, timers = [];
+  function vnow() { return (paused ? pauseAt : Date.now()) - pausedMs; }
+  function arm(t) { t.h = setTimeout(function () { var i = timers.indexOf(t); if (i >= 0) timers.splice(i, 1); t.f(); }, Math.max(0, t.due - vnow())); }
+  function wait(f, ms) { var t = { f: f, due: vnow() + ms }; timers.push(t); if (!paused) arm(t); }
+  var holdUntil = 0; function hold(ms) { holdUntil = vnow() + ms; }
+  function later(f, ms) { var my = run; wait(function () { if (my === run) f(); }, ms); }
+
+  /* ---------- sound effects, made in the page (no files): recognisable, not realistic ---------- */
+  var AC = null;
+  function ac() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (AC && AC.state === "suspended") AC.resume(); return AC; }
+  function noise(c, dur) { var b = c.createBuffer(1, Math.floor(c.sampleRate * dur), c.sampleRate), d = b.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; var s = c.createBufferSource(); s.buffer = b; return s; }
+  function env(c, g, t, a, peak, rel) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + rel); }
+  var SFX = {
+    chomp: function () { var c = ac(); if (!c) return; [0, 0.13].forEach(function (o) { var t = c.currentTime + o, n = noise(c, 0.09), f = c.createBiquadFilter(), g = c.createGain(); f.type = "bandpass"; f.frequency.value = 900; f.Q.value = 0.8; n.connect(f); f.connect(g); g.connect(c.destination); env(c, g, t, 0.005, 0.9, 0.08); n.start(t); }); },
+    burp: function () { var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain(), l = c.createOscillator(), lg = c.createGain();
+      o.type = "sawtooth"; o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(70, t + 0.5); f.type = "lowpass"; f.frequency.value = 500;
+      l.frequency.value = 28; lg.gain.value = 0.35; l.connect(lg); lg.connect(g.gain); o.connect(f); f.connect(g); g.connect(c.destination); env(c, g, t, 0.03, 0.5, 0.5); o.start(t); l.start(t); o.stop(t + 0.6); l.stop(t + 0.6); },
+    ding: function () { var c = ac(); if (!c) return; [880, 1320].forEach(function (fr, i) { var t = c.currentTime + i * 0.09, o = c.createOscillator(), g = c.createGain(); o.frequency.value = fr; o.connect(g); g.connect(c.destination); env(c, g, t, 0.01, 0.3, 0.35); o.start(t); o.stop(t + 0.45); }); },
+    boing: function () { var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(260, t); o.frequency.exponentialRampToValueAtTime(760, t + 0.22); o.connect(g); g.connect(c.destination); env(c, g, t, 0.01, 0.35, 0.25); o.start(t); o.stop(t + 0.3); },
+    whoosh: function () { var c = ac(); if (!c) return; var t = c.currentTime, n = noise(c, 0.5), f = c.createBiquadFilter(), g = c.createGain(); f.type = "bandpass"; f.Q.value = 2; f.frequency.setValueAtTime(400, t); f.frequency.exponentialRampToValueAtTime(2400, t + 0.4); n.connect(f); f.connect(g); g.connect(c.destination); env(c, g, t, 0.1, 0.6, 0.35); n.start(t); },
+    spit: function () { var c = ac(); if (!c) return; var t = c.currentTime, n = noise(c, 0.2), f = c.createBiquadFilter(), g = c.createGain(); f.type = "highpass"; f.frequency.value = 1800; n.connect(f); f.connect(g); g.connect(c.destination); env(c, g, t, 0.005, 0.7, 0.15); n.start(t); },
+    snore: function () { var c = ac(); if (!c) return; var t = c.currentTime, n = noise(c, 1.4), f = c.createBiquadFilter(), g = c.createGain(), o = c.createOscillator(), og = c.createGain();
+      f.type = "lowpass"; f.frequency.setValueAtTime(250, t); f.frequency.linearRampToValueAtTime(700, t + 0.9); n.connect(f); f.connect(g); g.connect(c.destination);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + 0.8); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.3);
+      o.type = "sawtooth"; o.frequency.value = 55; o.connect(og); og.connect(c.destination); og.gain.setValueAtTime(0.0001, t); og.gain.exponentialRampToValueAtTime(0.12, t + 0.8); og.gain.exponentialRampToValueAtTime(0.0001, t + 1.3);
+      n.start(t); o.start(t); o.stop(t + 1.4); },
+    bark: function (loud) { var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain(), v = loud ? 0.9 : 0.12;
+      o.type = "sawtooth"; o.frequency.setValueAtTime(loud ? 520 : 700, t); o.frequency.exponentialRampToValueAtTime(loud ? 260 : 420, t + 0.16); f.type = "bandpass"; f.frequency.value = loud ? 900 : 1300; f.Q.value = 1.2;
+      o.connect(f); f.connect(g); g.connect(c.destination); env(c, g, t, 0.008, v, 0.16); o.start(t); o.stop(t + 0.22); },
+    tweet: function () { var c = ac(); if (!c) return; [0, 0.16, 0.32].forEach(function (d) { var t = c.currentTime + d, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(2200, t); o.frequency.exponentialRampToValueAtTime(3400, t + 0.09); o.connect(g); g.connect(c.destination); env(c, g, t, 0.005, 0.18, 0.1); o.start(t); o.stop(t + 0.14); }); },
+    stomp: function () { var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.2); o.connect(g); g.connect(c.destination); env(c, g, t, 0.005, 0.9, 0.22); o.start(t); o.stop(t + 0.3); }
+  };
+
+  var POS = {
+    n: { en: "NOUN", zh: "名词", c: "#2F6FD6", l: "#DCE9FF", d: "#1E4F9E" },
+    v: { en: "VERB", zh: "动词", c: "#E5533D", l: "#FFE1DB", d: "#B43A26" },
+    a: { en: "ADJECTIVE", zh: "形容词", c: "#F2B705", l: "#FFF1B8", d: "#8A6A00" },
+    p: { en: "PRONOUN", zh: "代词", c: "#7A4FD8", l: "#ECE3FF", d: "#5A35A8" },
+    d: { en: "ADVERB", zh: "副词", c: "#1F9E5A", l: "#DDF7E8", d: "#16733F" },
+    x: { c: "#C9D7E8", l: "#fff", d: "#1E2A4A" },
+    bad: { c: "#E5533D", l: "#FFE1DB", d: "#B43A26" }
+  };
+  // the five word monsters, the same ones the games use
+  function monster(k, x, y, s, id, noLabel) {
+    var P = POS[k], top = "";
+    if (k === "n") top = '<circle cx="-34" cy="-118" r="14" fill="' + P.c + '"/><circle cx="34" cy="-118" r="14" fill="' + P.c + '"/>';
+    if (k === "v") top = '<path d="M-36 -112 L-46 -150 L-20 -122Z M36 -112 L46 -150 L20 -122Z" fill="#FFF3E0"/>';
+    if (k === "a") top = '<path d="M-30 -118 L-24 -146 L-10 -124 L0 -152 L10 -124 L24 -146 L30 -118Z" fill="#FFB020"/>';
+    if (k === "p") top = '<path d="M0 -124 L0 -150" stroke="' + P.d + '" stroke-width="5" stroke-linecap="round"/><circle cx="0" cy="-154" r="9" fill="#FF8FB1"/>';
+    if (k === "d") top = '<path d="M-44 -100 Q-66 -120 -54 -140 Q-40 -122 -32 -112Z M44 -100 Q66 -120 54 -140 Q40 -122 32 -112Z" fill="' + P.d + '"/>';
+    return '<g id="' + id + '" data-k="' + k + '" data-x="' + x + '" data-y="' + y + '" data-s="' + s + '" transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><g class="pop"><g class="mwig">' + top +
+      '<ellipse cx="-24" cy="-4" rx="16" ry="9" fill="' + P.d + '"/><ellipse cx="24" cy="-4" rx="16" ry="9" fill="' + P.d + '"/>' +
+      '<path d="M-56 -10 Q-62 -128 0 -132 Q62 -128 56 -10 Q0 4 -56 -10Z" fill="' + P.c + '"/><ellipse cx="0" cy="-26" rx="44" ry="16" fill="' + P.l + '"/>' +
+      '<g class="blink"><circle cx="-20" cy="-98" r="14" fill="#fff"/><circle cx="20" cy="-98" r="14" fill="#fff"/><circle cx="-18" cy="-95" r="6" fill="#1E2A4A"/><circle cx="22" cy="-95" r="6" fill="#1E2A4A"/></g>' +
+      '<g class="mouth"><ellipse cx="0" cy="-62" rx="32" ry="17" fill="#5A1530"/><ellipse cx="0" cy="-54" rx="16" ry="7" fill="#FF7A9A"/></g>' +
+      '<text x="0" y="-21" text-anchor="middle" font-size="' + (P.en.length > 5 ? 14 : 18) + '" font-weight="800" fill="' + P.d + '" style="font-family:Fredoka,sans-serif">' + P.en + "</text></g>" +
+      (noLabel ? "" : '<text x="0" y="30" text-anchor="middle" font-size="22" font-weight="800" fill="' + P.d + '" style="font-family:Nunito,sans-serif">' + P.zh + "</text>") + "</g></g>";
+  }
+  // Professor Bolt, the teacher: a small robot with glasses, feet at (x, y)
+  function prof(x, y, s) {
+    return '<g id="prof" transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><g class="pop">' +
+      '<path d="M0 -150 V-170" stroke="#5B6B86" stroke-width="5"/><circle cx="0" cy="-174" r="9" fill="#FFD84D"/>' +
+      '<ellipse cx="-20" cy="-4" rx="16" ry="8" fill="#3E8E8C"/><ellipse cx="20" cy="-4" rx="16" ry="8" fill="#3E8E8C"/>' +
+      '<rect x="-34" y="-74" width="68" height="68" rx="18" fill="#5BC0BE"/><rect x="-18" y="-52" width="36" height="24" rx="6" fill="#E8F8F7"/><circle cx="-6" cy="-40" r="4" fill="#E5533D"/><circle cx="7" cy="-40" r="4" fill="#2FB36B"/>' +
+      '<path d="M-14 -78 L0 -70 L-14 -62Z M14 -78 L0 -70 L14 -62Z" fill="#E5533D"/>' +
+      '<rect x="-48" y="-66" width="14" height="40" rx="7" fill="#4AA9A7"/><g transform="rotate(-35 41 -62)"><rect x="34" y="-100" width="14" height="42" rx="7" fill="#4AA9A7"/><circle cx="41" cy="-102" r="9" fill="#4AA9A7"/></g>' +
+      '<rect x="-44" y="-154" width="88" height="78" rx="24" fill="#7FD3D1"/>' +
+      '<circle cx="-18" cy="-122" r="15" fill="#fff" stroke="#1E2A4A" stroke-width="4"/><circle cx="18" cy="-122" r="15" fill="#fff" stroke="#1E2A4A" stroke-width="4"/><path d="M-3 -124 h6" stroke="#1E2A4A" stroke-width="4"/>' +
+      '<g class="blink"><circle cx="-16" cy="-120" r="5" fill="#1E2A4A"/><circle cx="20" cy="-120" r="5" fill="#1E2A4A"/></g>' +
+      '<rect class="tmouth" x="-14" y="-98" width="28" height="9" rx="4.5" fill="#1E2A4A"/>' +
+      "</g></g>";
+  }
+  function speakerEl(key) { var s = SPK[key]; if (!s) return null; if (s === "t") return $("prof"); var m = $("mon"); return m && m.getAttribute("data-k") === s ? m : document.querySelector('[data-k="' + s + '"]'); }
+  // a word flies into a monster's mouth and gets eaten (or spat back out)
+  function mouthOf(id) { var m = $(id); return { x: +m.getAttribute("data-x"), y: +m.getAttribute("data-y") - 62 * +m.getAttribute("data-s") }; }
+  function wordChip(w, x, y, k, id) {
+    var P = POS[k || "x"], wd = w.length * 14 + 24;
+    return '<g id="' + id + '" class="fly" style="transform:translate(0px,0px)"><rect x="' + (x - wd / 2) + '" y="' + (y - 20) + '" width="' + wd + '" height="40" rx="12" fill="' + P.l + '" stroke="' + P.c + '" stroke-width="4"/>' +
+      '<text x="' + x + '" y="' + (y + 8) + '" text-anchor="middle" font-size="23" font-weight="600" fill="#1E2A4A" style="font-family:Fredoka,sans-serif">' + w + "</text></g>";
+  }
+  var fid = 0;
+  function feed(words, monId, opt) {
+    opt = opt || {};
+    var m = mouthOf(monId), sx = opt.x || 300, sy = opt.y || 70;
+    words.forEach(function (w, i) {
+      later(function () {
+        var id = "w" + (fid++);
+        add(wordChip(w, sx + (opt.spread ? (i - (words.length - 1) / 2) * opt.spread : 0), sy, opt.k, id));
+        var g = $(id), bx = sx + (opt.spread ? (i - (words.length - 1) / 2) * opt.spread : 0);
+        void g.getBoundingClientRect();
+        $(monId).classList.add("talking");
+        g.style.transform = "translate(" + (m.x - bx) + "px," + (m.y - sy) + "px) scale(.15)";
+        later(function () {
+          if (g.parentNode) g.parentNode.removeChild(g);
+          var mo = $(monId); mo.classList.remove("talking"); mo.classList.remove("chomp"); void mo.getBoundingClientRect(); mo.classList.add("chomp");
+          SFX.chomp();
+          if (opt.burp && i === words.length - 1) later(SFX.burp, 550);
+        }, 700);
+      }, (opt.delay || 0) + i * (opt.gap || 900));
+    });
+  }
+  function spit(w, monId, then) {
+    var m = mouthOf(monId), id = "w" + (fid++);
+    add(wordChip(w, 300, 70, "x", id));
+    var g = $(id); void g.getBoundingClientRect();
+    g.style.transform = "translate(" + (m.x - 300) + "px," + (m.y - 70) + "px) scale(.3)";
+    later(function () {
+      SFX.spit();
+      var mo = $(monId).firstChild; mo.classList.add("wob");
+      g.setAttribute("class", "spit");
+      g.style.transform = "translate(" + (m.x - 300 - 140) + "px," + (m.y - 70 + 60) + "px) scale(.9) rotate(-30deg)";
+      later(function () { mo.classList.remove("wob"); if (g.parentNode) g.parentNode.removeChild(g); if (then) then(); }, 1000);
+    }, 700);
+  }
+  // a row of word chips, centred at cx; [word, kind]
+  function chips(words, y, cx, id, labels) {
+    var w = words.map(function (t) { return t[0].length * 14 + 24; }), tot = w.reduce(function (a, b) { return a + b + 8; }, -8), x = cx - tot / 2, h = '<g id="' + id + '">';
+    words.forEach(function (t, i) {
+      var P = POS[t[1] || "x"];
+      h += '<g class="pop"><rect x="' + x + '" y="' + y + '" width="' + w[i] + '" height="40" rx="12" fill="' + P.l + '" stroke="' + P.c + '" stroke-width="4"/>' +
+        '<text x="' + (x + w[i] / 2) + '" y="' + (y + 28) + '" text-anchor="middle" font-size="23" font-weight="600" fill="#1E2A4A" style="font-family:Fredoka,sans-serif">' + t[0] + "</text>" +
+        (labels && t[1] && POS[t[1]].en ? '<text x="' + (x + w[i] / 2) + '" y="' + (y + 60) + '" text-anchor="middle" font-size="15" font-weight="800" fill="' + P.d + '" style="font-family:Nunito,sans-serif">' + POS[t[1]].en.toLowerCase() + "</text>" : "") + "</g>";
+      x += w[i] + 8;
+    });
+    return h + "</g>";
+  }
+  function setChips(words, y, cx, labels) { var old = $("sent"); if (old) old.parentNode.removeChild(old); add(chips(words, y, cx, "sent", labels)); }
+  function cat(st) { // the adjective cat: thin/fat, awake/sleepy, grey/orange
+    var c = st.orange ? "#F4A340" : "#B8C2D0", d = st.orange ? "#E08A2E" : "#98A3B3", rx = st.fat ? 50 : 30;
+    var eyes = st.sleepy ? '<path d="M-17 -86 q6 5 12 0 M5 -86 q6 5 12 0" stroke="#1E2A4A" stroke-width="3.5" fill="none" stroke-linecap="round"/>' : '<g class="blink"><circle cx="-10" cy="-86" r="5" fill="#1E2A4A"/><circle cx="10" cy="-86" r="5" fill="#1E2A4A"/></g>';
+    return '<g id="cat" transform="translate(250 250) scale(1.1)"><path d="M' + (rx - 6) + ' -24 Q' + (rx + 32) + ' -30 ' + (rx + 22) + ' -74" stroke="' + d + '" stroke-width="9" fill="none" stroke-linecap="round"/>' +
+      '<ellipse cx="0" cy="-32" rx="' + rx + '" ry="31" fill="' + c + '"/><ellipse cx="0" cy="-26" rx="' + (rx * 0.6) + '" ry="20" fill="#FFF1DE"/>' +
+      '<ellipse cx="-15" cy="-3" rx="11" ry="6" fill="' + d + '"/><ellipse cx="15" cy="-3" rx="11" ry="6" fill="' + d + '"/>' +
+      '<path d="M-26 -92 L-16 -124 L-4 -102Z M26 -92 L16 -124 L4 -102Z" fill="' + c + '"/><circle cx="0" cy="-82" r="29" fill="' + c + '"/>' +
+      '<ellipse cx="0" cy="-76" rx="4" ry="3" fill="#E5533D"/>' + eyes +
+      (st.sleepy ? '<g transform="translate(26 -118)"><text class="zz" font-size="22" font-weight="800" fill="#2F6FD6" style="font-family:Fredoka,sans-serif">z</text></g>' : "") + "</g>";
+  }
+  function setCat(st) { var o = $("cat"); if (o) o.parentNode.removeChild(o); add(cat(st)); }
+  function dog(id, x, y, s, still) {
+    return '<g id="' + id + '" class="slide" style="transform:translate(' + x + 'px,' + (y || 214) + 'px) scale(' + (s || 1) + ')"><g id="dogrun" class="' + (still ? "" : "run") + '">' +
+      '<path d="M48 -48 Q70 -62 72 -80" stroke="#A86F36" stroke-width="8" fill="none" stroke-linecap="round"/>' +
+      '<rect x="-36" y="-22" width="12" height="24" rx="5" fill="#A86F36"/><rect x="26" y="-22" width="12" height="24" rx="5" fill="#A86F36"/>' +
+      '<ellipse cx="4" cy="-38" rx="50" ry="26" fill="#C98A4B"/><ellipse cx="0" cy="-30" rx="30" ry="12" fill="#E6BB8A"/>' +
+      '<circle cx="-48" cy="-70" r="26" fill="#D9A066"/><ellipse cx="-66" cy="-60" rx="14" ry="10" fill="#E6BB8A"/><circle cx="-76" cy="-64" r="5" fill="#1E2A4A"/>' +
+      '<path d="M-36 -92 Q-14 -96 -22 -60Z" fill="#8A5A20"/><circle class="blink" cx="-54" cy="-76" r="4.5" fill="#1E2A4A"/>' +
+      '<path d="M-70 -54 q6 5 12 0" stroke="#1E2A4A" stroke-width="2.6" fill="none" stroke-linecap="round"/></g><g id="lines"></g></g>';
+  }
+  function frog(x, y, s, id, cls) {
+    return '<g id="' + id + '" transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><g class="' + (cls || "") + '">' +
+      '<ellipse cx="-30" cy="-6" rx="18" ry="8" fill="#2E9E5B"/><ellipse cx="30" cy="-6" rx="18" ry="8" fill="#2E9E5B"/>' +
+      '<ellipse cx="0" cy="-30" rx="40" ry="30" fill="#4FBF7A"/><ellipse cx="0" cy="-22" rx="24" ry="16" fill="#CFF2D9"/>' +
+      '<circle cx="-20" cy="-60" r="14" fill="#4FBF7A"/><circle cx="20" cy="-60" r="14" fill="#4FBF7A"/><circle cx="-20" cy="-62" r="8" fill="#fff"/><circle cx="20" cy="-62" r="8" fill="#fff"/>' +
+      '<circle class="blink" cx="-19" cy="-61" r="4" fill="#1E2A4A"/><circle class="blink" cx="21" cy="-61" r="4" fill="#1E2A4A"/>' +
+      '<path d="M-16 -38 q16 12 32 0" stroke="#1E2A4A" stroke-width="3" fill="none" stroke-linecap="round"/></g></g>';
+  }
+  function snail(x, y, id) { return '<g id="' + id + '" style="transform:translate(' + x + 'px,' + y + 'px)"><path d="M-22 0 H30 Q36 -6 30 -10 H14" fill="#9FD3A8"/><circle cx="2" cy="-18" r="18" fill="#C98A4B"/><path d="M2 -18 m-8 0 a8 8 0 1 1 8 8" stroke="#8A5A20" stroke-width="3" fill="none"/><path d="M26 -10 l6 -14 M30 -10 l10 -12" stroke="#5B6B86" stroke-width="3"/></g>'; }
+  function rabbit(x, y, id) { return '<g id="' + id + '" style="transform:translate(' + x + 'px,' + y + 'px)"><g class="hopr"><ellipse cx="0" cy="-20" rx="24" ry="18" fill="#fff" stroke="#C9D7E8" stroke-width="3"/><circle cx="20" cy="-34" r="14" fill="#fff" stroke="#C9D7E8" stroke-width="3"/><ellipse cx="18" cy="-62" rx="5" ry="16" fill="#fff" stroke="#C9D7E8" stroke-width="3"/><ellipse cx="28" cy="-60" rx="5" ry="16" fill="#fff" stroke="#C9D7E8" stroke-width="3"/><circle cx="25" cy="-36" r="3" fill="#1E2A4A"/><circle cx="-24" cy="-22" r="6" fill="#fff" stroke="#C9D7E8" stroke-width="3"/></g></g>'; }
+  // a child, feet at (x, y); o.girl, o.shirt, o.tag
+  function kid(id, x, y, s, o) {
+    o = o || {};
+    var skin = o.skin || "#F6C9A0", shirt = o.shirt || "#FF7A9A", pants = o.pants || "#3E5C99", hair = o.hair || "#5A3A1E";
+    function leg(cls, dx) { return '<g transform="translate(' + dx + ' -34)"><g class="' + cls + '"><rect x="-5" y="0" width="11" height="32" rx="5" fill="' + (o.girl ? skin : pants) + '"/><ellipse cx="4" cy="32" rx="10" ry="5" fill="#1E2A4A"/></g></g>'; }
+    var body = o.girl ? '<path d="M-14 -74 H14 L24 -30 H-24Z" fill="' + shirt + '"/>' : '<rect x="-15" y="-74" width="30" height="30" rx="8" fill="' + shirt + '"/><rect x="-15" y="-48" width="30" height="16" rx="5" fill="' + pants + '"/>';
+    var hairD = o.girl ? '<path d="M-19 -92 Q-20 -114 0 -114 Q20 -114 19 -92 Q8 -104 -19 -92Z" fill="' + hair + '"/><circle cx="-21" cy="-100" r="9" fill="' + hair + '"/><path d="M-24 -98 Q-34 -86 -28 -74" stroke="' + hair + '" stroke-width="8" fill="none" stroke-linecap="round"/>'
+      : '<path d="M-19 -92 Q-20 -116 2 -114 Q22 -112 19 -94 Q6 -104 -19 -92Z" fill="' + hair + '"/>';
+    return '<g id="' + id + '" class="kid" style="transform:translate(' + x + 'px,' + y + 'px) scale(' + s + ')"><g class="kbody">' + leg("lega", -8) + leg("legb", 4) +
+      '<g class="arma"><rect x="-25" y="-72" width="9" height="30" rx="4.5" fill="' + skin + '" transform="rotate(14 -20 -72)"/></g><g class="armb"><rect x="16" y="-72" width="9" height="30" rx="4.5" fill="' + skin + '" transform="rotate(-14 20 -72)"/></g>' + body +
+      '<circle cx="0" cy="-94" r="19" fill="' + skin + '"/>' + hairD + (o.sleep ? '<path d="M-10 -94 q4 3 8 0 M3 -94 q4 3 8 0" stroke="#1E2A4A" stroke-width="2.4" fill="none" stroke-linecap="round"/>' : '<circle cx="-6" cy="-94" r="2.6" fill="#1E2A4A"/><circle cx="7" cy="-94" r="2.6" fill="#1E2A4A"/>') +
+      (o.sad ? '<path d="M-6 -82 q6 -5 12 0" stroke="#1E2A4A" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M-9 -90 q-3 6 0 8 q3 -2 0 -8Z" fill="#4FA3E8"/>' : o.eat ? '<ellipse cx="1" cy="-83" rx="5" ry="4" fill="#5A1530"/>' : '<path d="M-6 -85 q6 5 12 0" stroke="#1E2A4A" stroke-width="2.4" fill="none" stroke-linecap="round"/>') +
+      (o.apple ? '<g transform="translate(16 -84)"><circle r="9" fill="#E5533D"/><path d="M0 -8 q2 -6 6 -6" stroke="#5B3A1E" stroke-width="2" fill="none"/></g>' : "") +
+      (o.book ? '<rect x="12" y="-66" width="26" height="20" rx="3" fill="#2F6FD6"/><path d="M25 -66 V-46" stroke="#fff" stroke-width="2"/>' : "") +
+      (o.tag ? '<g transform="translate(0 -136)"><rect x="-' + (o.tag.length * 8 + 14) + '" y="-18" width="' + (o.tag.length * 16 + 28) + '" height="34" rx="12" fill="#fff" stroke="#1E2A4A" stroke-width="3"/><text x="0" y="8" text-anchor="middle" font-size="22" font-weight="800" fill="#1E2A4A" style="font-family:Fredoka,sans-serif">' + o.tag + "</text></g>" : "") + "</g></g>";
+  }
+  function setKid(id, x, y, s, o) { var e = $(id); if (e) e.parentNode.removeChild(e); add(kid(id, x, y, s, o)); return $(id); }
+  function school(x, y, k) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + (k || 1) + ')"><rect x="-40" y="-56" width="80" height="56" fill="#F4A340"/><path d="M-48 -54 L0 -84 L48 -54Z" fill="#E5533D"/><rect x="-10" y="-26" width="20" height="26" fill="#8A5A20"/><rect x="-32" y="-44" width="16" height="14" fill="#BFE3FF"/><rect x="16" y="-44" width="16" height="14" fill="#BFE3FF"/><circle cx="0" cy="-62" r="7" fill="#fff" stroke="#1E2A4A" stroke-width="2"/><path d="M0 -84 V-104" stroke="#5B6B86" stroke-width="3"/><path d="M0 -104 h16 v9 h-16Z" fill="#2F6FD6"/></g>'; }
+  function lion(x, y, k) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + (k || 1) + ')"><rect x="-4" y="-30" width="8" height="30" fill="#A86F36"/><g transform="translate(0 -60)"><circle r="30" fill="#E08A2E"/><circle r="20" fill="#FFC56B"/><circle cx="-7" cy="-4" r="3" fill="#1E2A4A"/><circle cx="7" cy="-4" r="3" fill="#1E2A4A"/><path d="M-4 5 h8 l-4 4Z" fill="#8A5A20"/><path d="M-6 11 q6 4 12 0" stroke="#1E2A4A" stroke-width="2" fill="none"/></g></g>'; }
+  function apple(x, y, k) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + (k || 1) + ')"><path d="M0 -36 C-26 -50 -34 -14 -18 0 C-10 6 -4 2 0 0 C4 2 10 6 18 0 C34 -14 26 -50 0 -36Z" fill="#E5533D"/><path d="M0 -36 q2 -12 8 -14" stroke="#5B3A1E" stroke-width="3" fill="none"/><path d="M4 -44 q10 -8 16 0 q-8 6 -16 0Z" fill="#4FBF7A"/></g>'; }
+  function book(x, y, k) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + (k || 1) + ')"><path d="M-30 -40 Q-14 -46 0 -38 V0 Q-14 -8 -30 -2Z" fill="#2F6FD6"/><path d="M30 -40 Q14 -46 0 -38 V0 Q14 -8 30 -2Z" fill="#4F8FE8"/><path d="M-24 -30 h16 M-24 -22 h16 M8 -30 h16 M8 -22 h16" stroke="#fff" stroke-width="2.5"/></g>'; }
+  function balloon(id, x, y, c) { return '<g id="' + id + '" transform="translate(' + x + ' ' + y + ')"><path d="M0 0 Q-8 30 4 60" stroke="#5B6B86" stroke-width="2.5" fill="none"/><ellipse cx="0" cy="-34" rx="30" ry="36" fill="' + c + '"/><path d="M-5 2 h10 l-5 -6Z" fill="' + c + '"/><ellipse cx="-11" cy="-46" rx="6" ry="10" fill="#fff"/></g>'; }
+  function miniCat(x, y, k, sleep) { var c = "#F4A340"; return '<g transform="translate(' + x + ' ' + y + ') scale(' + (k || 1) + ')"><g class="pop"><path d="M26 -12 Q46 -16 40 -40" stroke="#E08A2E" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="-20" rx="30" ry="20" fill="' + c + '"/><path d="M-30 -54 L-24 -76 L-12 -60Z M-2 -60 L4 -78 L12 -58Z" fill="' + c + '"/><circle cx="-12" cy="-48" r="20" fill="' + c + '"/>' +
+    (sleep ? '<path d="M-22 -50 q4 3 8 0 M-8 -50 q4 3 8 0" stroke="#1E2A4A" stroke-width="2.6" fill="none"/><text x="10" y="-70" font-size="18" font-weight="800" fill="#2F6FD6" style="font-family:Fredoka,sans-serif">z</text>' : '<circle cx="-18" cy="-50" r="3.4" fill="#1E2A4A"/><circle cx="-5" cy="-50" r="3.4" fill="#1E2A4A"/>') + '<ellipse cx="-12" cy="-42" rx="3" ry="2" fill="#E5533D"/></g></g>'; }
+  function house(x, y) { return '<g transform="translate(' + x + ' ' + y + ')"><rect x="-56" y="-80" width="112" height="80" fill="#FFE7B8"/><path d="M-68 -78 L0 -128 L68 -78Z" fill="#B85C38"/><rect x="-14" y="-44" width="28" height="44" rx="3" fill="#8A5A20"/><rect x="-44" y="-62" width="22" height="20" fill="#BFE3FF"/><rect x="22" y="-62" width="22" height="20" fill="#BFE3FF"/></g>'; }
+  function calendar(x, y, plain) { return calendar0(x, y).replace(plain ? ">TODAY<" : "@@", "><"); }
+  function calendar0(x, y) { return '<g id="cal" transform="translate(' + x + ' ' + y + ')"><g class="pop"><rect x="-34" y="-34" width="68" height="64" rx="10" fill="#fff" stroke="#E5533D" stroke-width="4"/><rect x="-34" y="-34" width="68" height="20" rx="8" fill="#E5533D"/><text x="0" y="-19" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" style="font-family:Nunito,sans-serif">TODAY</text><text x="0" y="20" text-anchor="middle" font-size="30" font-weight="800" fill="#1E2A4A" style="font-family:Fredoka,sans-serif">17</text></g></g>'; }
+  function clock(x, y, plain) { return clock0(x, y).replace(plain ? ">NOW<" : "@@", "><"); }
+  function clock0(x, y) { return '<g transform="translate(' + x + ' ' + y + ')"><g class="pop"><circle r="32" fill="#fff" stroke="#2F6FD6" stroke-width="5"/><path d="M0 0 V-20 M0 0 L14 8" stroke="#1E2A4A" stroke-width="4" stroke-linecap="round"/><circle r="4" fill="#1E2A4A"/><text x="0" y="52" text-anchor="middle" font-size="16" font-weight="800" fill="#2F6FD6" style="font-family:Nunito,sans-serif">NOW</text></g></g>'; }
+  function bubble(x, y, html, w, tx) { // speech bubble centred at x, bottom tail to (tx, y+30)
+    return '<g class="pop"><rect x="' + (x - w / 2) + '" y="' + (y - 24) + '" width="' + w + '" height="46" rx="16" fill="#fff" stroke="#1E2A4A" stroke-width="3"/><path d="M' + (x - 8) + ' ' + (y + 21) + ' L' + (tx || x) + ' ' + (y + 40) + ' L' + (x + 10) + ' ' + (y + 21) + 'Z" fill="#fff" stroke="#1E2A4A" stroke-width="3" stroke-linejoin="round"/><rect x="' + (x - 12) + '" y="' + (y + 16) + '" width="24" height="6" fill="#fff"/>' +
+      '<text x="' + x + '" y="' + (y + 8) + '" text-anchor="middle" font-size="22" font-weight="600" fill="#1E2A4A" style="font-family:Fredoka,sans-serif">' + html + "</text></g>"; }
+  function mark(x, y, good) { return '<g class="pop"><circle cx="' + x + '" cy="' + y + '" r="20" fill="' + (good ? "#2FB36B" : "#E5533D") + '"/>' + (good ? '<path d="M' + (x - 9) + ' ' + y + ' l6 7 12 -14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' : '<path d="M' + (x - 7) + ' ' + (y - 7) + ' l14 14 M' + (x + 7) + ' ' + (y - 7) + ' l-14 14" stroke="#fff" stroke-width="5" stroke-linecap="round"/>') + "</g>"; }
+  function bigWord(t, k, x, y) { var P = POS[k || "x"], w = t.length * 20 + 40; return '<g id="bw" transform="translate(' + (x || 250) + ' ' + (y || 46) + ')"><g class="pop"><rect x="' + (-w / 2) + '" y="-28" width="' + w + '" height="56" rx="18" fill="' + P.l + '" stroke="' + P.c + '" stroke-width="4"/><text x="0" y="11" text-anchor="middle" font-size="32" font-weight="700" fill="#1E2A4A" style="font-family:Fredoka,sans-serif">' + t + "</text></g></g>"; }
+  function setBig(t, k, x, y) { var o = $("bw"); if (o) o.parentNode.removeChild(o); add(bigWord(t, k, x, y)); }
+  function rm(id) { var o = $(id); if (o) o.parentNode.removeChild(o); }
+  // word timing from the voice: run f when the nth `word` of line `key` is spoken
+  function wAt(key, word, nth) { var L = WB[key] || [], c = 0, w = word.toLowerCase(); for (var i = 0; i < L.length; i++) if (L[i][0].toLowerCase().replace(/[^a-z']/g, "") === w && ++c === (nth || 1)) return L[i][1] + 120; return 0; }
+  function atW(key, word, f, nth, plus) { later(f, wAt(key, word, nth) + (plus || 0)); }
+  function ball(id, x, y, r) { return '<g id="' + id + '" class="ballfly" style="transform:translate(' + x + 'px,' + y + 'px)"><g transform="scale(' + (r / 13) + ')"><circle r="13" fill="#fff" stroke="#1E2A4A" stroke-width="3"/><path d="M-5 -3 l5 -4 5 4 -2 6 h-6z" fill="#1E2A4A"/><path d="M0 -7 V-12 M5 1 l7 -2 M-5 1 l-7 -2" stroke="#1E2A4A" stroke-width="2"/></g></g>'; }
+  function tree(x, y, k) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + (k || 1) + ')"><g class="pop"><rect x="-7" y="-40" width="14" height="40" rx="4" fill="#A86F36"/><circle cx="0" cy="-62" r="30" fill="#4FBF7A"/><circle cx="-22" cy="-46" r="18" fill="#3FA968"/><circle cx="22" cy="-46" r="18" fill="#3FA968"/><rect x="-36" y="-4" width="72" height="8" rx="4" fill="#9FD3A8"/></g></g>'; }
+  function heart(x, y) { return '<g transform="translate(' + x + ' ' + y + ')"><g class="pop"><g class="beat"><path d="M0 12 C-22 -4 -16 -22 0 -12 C16 -22 22 -4 0 12Z" fill="#FF5C8A"/></g></g></g>'; }
+  function tag(x, y, t, k) { var P = POS[k], w = t.length * 11 + 24; return '<g transform="translate(' + x + ' ' + y + ')"><g class="pop"><rect x="' + (-w / 2) + '" y="-17" width="' + w + '" height="32" rx="12" fill="' + P.l + '" stroke="' + P.c + '" stroke-width="3"/><text x="0" y="6" text-anchor="middle" font-size="18" font-weight="800" fill="' + P.d + '" style="font-family:Nunito,sans-serif">' + t + "</text></g></g>"; }
+  function bird(x, y) {
+    var note = function (dx, d) { return '<g transform="translate(' + dx + ' -40)"><g class="note" style="animation-delay:' + d + 's"><ellipse cx="0" cy="0" rx="6" ry="4.5" fill="#7A4FD8" transform="rotate(-20)"/><path d="M5 -1 V-20 l7 4" stroke="#7A4FD8" stroke-width="2.6" fill="none"/></g></g>'; };
+    return '<g transform="translate(' + x + ' ' + y + ') scale(1.45)"><path d="M-70 4 H60" stroke="#A86F36" stroke-width="9" stroke-linecap="round"/><circle cx="54" cy="-6" r="8" fill="#4FBF7A"/>' +
+      '<g class="pop"><g class="sing"><ellipse cx="0" cy="-22" rx="26" ry="22" fill="#4FA3E8"/><ellipse cx="4" cy="-16" rx="14" ry="12" fill="#DCEFFF"/><path d="M-10 -26 Q-30 -20 -20 -6Z" fill="#2F7BC0"/><circle cx="14" cy="-36" r="15" fill="#4FA3E8"/><circle cx="18" cy="-39" r="3.4" fill="#1E2A4A"/><path d="M27 -38 l14 4 -14 4Z" fill="#FFB020"/><path d="M-4 0 v6 M6 0 v6" stroke="#FFB020" stroke-width="3"/></g></g>' +
+      '<g id="notes">' + note(36, 0) + note(50, 0.5) + note(30, 1) + "</g></g>";
+  }
+  function miaShow(lines, t, stamp) {
+    monKid("p");
+    lines.forEach(function (h, i) { later(function () { add('<text class="pop" x="130" y="' + (42 + i * 36) + '" font-size="23" font-weight="600" fill="#1E2A4A" style="font-family:Fredoka,sans-serif">' + h + "</text>"); }, t[i]); });
+    later(function () { add(kid("mia", 190, 250, 0.82, { girl: 1, shirt: "#FFB020", tag: "Mia" }) + dog("mdog", 300, 250, 0.55, 1)); SFX.boing(); }, t[0] + 200);
+    later(function () { add('<g id="hrt">' + heart(244, 172) + "</g>"); SFX.ding(); }, t[1] + 300);
+    later(function () { var h = $("hrt"); if (h) h.parentNode.removeChild(h);
+      add('<path id="leash" d="M206 182 Q240 214 262 214" stroke="#E5533D" stroke-width="3.5" fill="none"/>');
+      $("mia").classList.add("walking"); $("dogrun").classList.add("run");
+      var m = $("mia"), d = $("mdog"), l = $("leash"); m.style.transition = d.style.transition = "transform 2.4s linear"; l.style.transition = "transform 2.4s linear";
+      m.style.transform = "translate(250px,250px) scale(.82)"; d.style.transform = "translate(360px,250px) scale(.55)"; l.style.transform = "translate(60px,0px)";
+      later(function () { m.classList.remove("walking"); var dr = $("dogrun"); if (dr) dr.classList.remove("run"); }, 2400);
+    }, t[2] + 300);
+    if (stamp) later(function () { add('<g transform="translate(300 96) rotate(-10)"><g class="pop"><rect x="-96" y="-26" width="192" height="48" rx="12" fill="#FFE1DB" stroke="#E5533D" stroke-width="4"/><text x="0" y="8" text-anchor="middle" font-size="26" font-weight="800" fill="#B43A26" style="font-family:Fredoka,sans-serif">Too much Mia!</text></g></g>'); SFX.stomp(); }, stamp);
+  }
+  // small pictures for answer buttons (viewBox -44 -58 88 64, ground at y 0)
+  var IC = {
+    apple: function () { return apple(0, 0, 1.15); },
+    happy: function () { return '<circle cx="0" cy="-26" r="27" fill="#FFD84D" stroke="#E0B400" stroke-width="3"/><circle cx="-9" cy="-33" r="3.6" fill="#1E2A4A"/><circle cx="9" cy="-33" r="3.6" fill="#1E2A4A"/><path d="M-13 -19 q13 13 26 0" stroke="#1E2A4A" stroke-width="3.6" fill="none" stroke-linecap="round"/>'; },
+    eat: function () { return kid("ie", 0, 4, 0.52, { shirt: "#FFB020", apple: 1, eat: 1 }); },
+    zoo: function () { return lion(0, 0, 0.62) + '<path d="M-36 -54 V0 M-18 -54 V0 M18 -54 V0 M36 -54 V0" stroke="#5B6B86" stroke-width="4"/><path d="M-40 -54 H40" stroke="#5B6B86" stroke-width="5"/>'; },
+    blue: function () { return '<path d="M-30 -6 C-40 -30 -20 -52 2 -46 C26 -54 42 -30 32 -10 C26 6 -20 8 -30 -6Z" fill="#2F6FD6"/><circle cx="-34" cy="-46" r="5" fill="#2F6FD6"/><circle cx="38" cy="-44" r="4" fill="#2F6FD6"/>'; },
+    swim: function () { return swimmer(0, -10, 0.8); },
+    fluffy: function () { var h = ""; [[-18, -30], [0, -40], [18, -30], [-22, -14], [22, -14], [0, -18]].forEach(function (c) { h += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="15" fill="#fff" stroke="#C9D7E8" stroke-width="2.5"/>'; }); return h + '<circle cx="0" cy="-24" r="16" fill="#fff"/><circle cx="-6" cy="-28" r="3" fill="#1E2A4A"/><circle cx="6" cy="-28" r="3" fill="#1E2A4A"/><path d="M-3 -21 h6 l-3 4Z" fill="#F4A340"/>'; },
+    sleep: function () { return '<rect x="-40" y="-16" width="80" height="16" rx="5" fill="#8FB8E8"/><rect x="-40" y="-26" width="22" height="12" rx="5" fill="#fff"/><circle cx="-26" cy="-30" r="12" fill="#F6C9A0"/><path d="M-31 -31 q3 2 6 0" stroke="#1E2A4A" stroke-width="2" fill="none"/><text x="2" y="-34" font-size="18" font-weight="800" fill="#2F6FD6" style="font-family:Fredoka,sans-serif">z z</text>'; },
+    girl: function () { return kid("ig", 0, 4, 0.5, { girl: 1, shirt: "#FFB020" }); },
+    ball: function () { return '<g transform="translate(0 -22) scale(1.5)"><circle r="13" fill="#fff" stroke="#1E2A4A" stroke-width="3"/><path d="M-5 -3 l5 -4 5 4 -2 6 h-6z" fill="#1E2A4A"/></g>'; },
+    meAnd: function () { return kid("im1", -14, 4, 0.48, { shirt: "#2F6FD6" }) + kid("im2", 16, 4, 0.48, { shirt: "#FF7A9A" }) + '<text x="-14" y="-58" text-anchor="middle" font-size="12" font-weight="800" fill="#1E2A4A" style="font-family:Nunito,sans-serif">me</text>'; },
+    sing: function () { return kid("is", -6, 4, 0.5, { girl: 1, shirt: "#7A4FD8" }) + notes(22, -40); },
+    teacher: function () { return '<rect x="-6" y="-50" width="44" height="30" rx="3" fill="#2E7D5B" stroke="#8A5A20" stroke-width="3"/><path d="M2 -40 h20 M2 -32 h14" stroke="#fff" stroke-width="2.5"/>' + kid("itc", -20, 4, 0.55, { girl: 1, shirt: "#E5533D", book: 1 }); },
+    tree: function () { return tree(0, 0, 0.75); },
+    jump: function () { return '<g transform="translate(0 -12)"><g class="hopr">' + kid("ij", 0, 16, 0.5, { shirt: "#FFB020" }) + "</g></g>"; },
+    two: function () { return kid("it1", -14, 4, 0.48, { shirt: "#2FB36B" }) + kid("it2", 16, 4, 0.48, { girl: 1, shirt: "#FF7A9A" }); }
+  };
+  function ic(w, k) { return [w, IC[k]()]; }
+  // a child swimming: head and arms over waves
+  function swimmer(x, y, k) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + (k || 1) + ')"><g class="bob"><g class="swing"><rect x="10" y="-30" width="8" height="30" rx="4" fill="#F6C9A0"/></g><circle cx="-6" cy="-8" r="15" fill="#F6C9A0"/><path d="M-20 -12 Q-20 -28 -4 -26 Q10 -26 8 -14 Q-2 -22 -20 -12Z" fill="#5A3A1E"/><circle cx="-10" cy="-9" r="2.2" fill="#1E2A4A"/><circle cx="0" cy="-9" r="2.2" fill="#1E2A4A"/></g><path d="M-44 6 q11 -9 22 0 t22 0 t22 0 t22 0" stroke="#2F7BC0" stroke-width="5" fill="none" stroke-linecap="round"/></g>'; }
+  function flyBird(x, y, d, c) { return '<g transform="translate(' + x + ' ' + y + ')"><g class="flyx" style="animation-delay:' + (d || 0) + 's"><g class="bob"><ellipse cx="0" cy="0" rx="20" ry="13" fill="' + (c || "#4FA3E8") + '"/><circle cx="17" cy="-8" r="10" fill="' + (c || "#4FA3E8") + '"/><circle cx="20" cy="-10" r="2.4" fill="#1E2A4A"/><path d="M26 -8 l9 3 -9 3Z" fill="#FFB020"/><g class="flap"><path d="M-8 -4 Q-2 -34 12 -6Z" fill="#2F7BC0"/></g></g></g></g>'; }
+  function topHat(x, y, h) { return '<g id="hat" transform="translate(' + x + ' ' + y + ')"><g class="grow" id="hatg" style="transform:scaleY(' + (h || 1) + ')"><rect x="-17" y="-46" width="34" height="46" rx="3" fill="#1E2A4A"/><rect x="-17" y="-14" width="34" height="8" fill="#E5533D"/></g><rect x="-27" y="-4" width="54" height="7" rx="3" fill="#1E2A4A"/></g>'; }
+  function pool(x, y, w) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="70" rx="14" fill="#8ED0F5"/><path d="M' + x + ' ' + (y + 6) + ' h' + w + '" stroke="#4FA3E8" stroke-width="4"/>'; }
+  function crate(id, x, y) { return '<g id="' + id + '" class="boxin" style="transform:translate(' + x + 'px,' + y + 'px)"><rect x="-30" y="-48" width="60" height="48" rx="4" fill="#D9A066" stroke="#8A5A20" stroke-width="4"/><path d="M-30 -30 H30" stroke="#8A5A20" stroke-width="4"/></g>'; }
+  function cloudy(x, y) { return '<g transform="translate(' + x + ' ' + y + ')"><g fill="#fff" stroke="#C9D7E8" stroke-width="3"><circle cx="-24" cy="0" r="18"/><circle cx="0" cy="-10" r="24"/><circle cx="26" cy="0" r="18"/></g><rect x="-40" y="-2" width="82" height="18" rx="8" fill="#fff"/></g>'; }
+  function notes(x, y) { var n = function (dx, d) { return '<g transform="translate(' + dx + ' 0)"><g class="note" style="animation-delay:' + d + 's"><ellipse cx="0" cy="0" rx="6" ry="4.5" fill="#7A4FD8" transform="rotate(-20)"/><path d="M5 -1 V-20 l7 4" stroke="#7A4FD8" stroke-width="2.6" fill="none"/></g></g>'; }; return '<g transform="translate(' + x + ' ' + y + ')">' + n(0, 0) + n(14, 0.5) + n(-6, 1) + "</g>"; }
+  function bone(x, y) { return '<g transform="translate(' + x + ' ' + y + ')"><rect x="-16" y="-4" width="32" height="8" rx="4" fill="#fff" stroke="#C9D7E8" stroke-width="2"/><circle cx="-17" cy="-5" r="6" fill="#fff"/><circle cx="-17" cy="5" r="6" fill="#fff"/><circle cx="17" cy="-5" r="6" fill="#fff"/><circle cx="17" cy="5" r="6" fill="#fff"/></g>'; }
+  function doghouse(x, y) { return '<g transform="translate(' + x + ' ' + y + ')"><rect x="-50" y="-70" width="100" height="70" fill="#E08A2E"/><path d="M-62 -66 L0 -110 L62 -66Z" fill="#B85C38"/><path d="M-20 0 V-34 a20 20 0 0 1 40 0 V0Z" fill="#5B3A1E"/></g>'; }
+  function pot(x, y) { return '<g transform="translate(' + x + ' ' + y + ')"><rect x="-34" y="-40" width="68" height="40" rx="8" fill="#5B6B86"/><rect x="-42" y="-44" width="84" height="8" rx="4" fill="#3E4C66"/><g class="note"><path d="M-12 -52 q-8 -10 0 -20 M8 -52 q-8 -10 0 -20" stroke="#B8C2D0" stroke-width="4" fill="none" stroke-linecap="round"/></g></g>'; }
+  function stars(x, y) { var h = '<g transform="translate(' + x + ' ' + y + ')">'; [-70, 0, 70].forEach(function (dx, i) { h += '<g transform="translate(' + dx + ' ' + (i === 1 ? -14 : 0) + ')"><g class="pop" style="animation-delay:' + (i * 0.25) + 's"><path d="M0 -30 L9 -10 L30 -9 L13 5 L19 27 L0 15 L-19 27 L-13 5 L-30 -9 L-9 -10Z" fill="#FFD84D" stroke="#E0B400" stroke-width="3" stroke-linejoin="round"/></g></g>'; }); return h + "</g>"; }
+  function restStep(k) { return ["rest", "Great job! Take a little <b>break</b> if you like. Tap <b>Next</b> when you're ready.", "太棒了！想休息就休息一下，准备好了就点 Next。", function () { show(svg(BG + P0() + monster(k, 470, 292, 1.0, "mon") + stars(270, 120))); later(function () { var m = $("mon"); if (m) m.firstChild.firstChild.classList.add("hopr"); }, 300); SFX.ding(); }]; }
+  function qStage(k) { show(svg(BG + P0() + monster(k, k === "d" ? 520 : 480, k === "d" ? 294 : 292, k === "d" ? 0.85 : 1.0, "mon"))); }
+  function car(x, y) { return '<g transform="translate(' + x + ' ' + y + ')"><path d="M-62 -18 V-40 Q-60 -48 -50 -48 H-30 L-14 -72 H30 L48 -48 H58 Q66 -46 66 -36 V-18Z" fill="#E5533D"/><path d="M-22 -50 L-10 -66 H6 V-50Z M12 -50 V-66 H26 L38 -50Z" fill="#BFE3FF"/><circle cx="-36" cy="-14" r="14" fill="#1E2A4A"/><circle cx="-36" cy="-14" r="5" fill="#C9D7E8"/><circle cx="40" cy="-14" r="14" fill="#1E2A4A"/><circle cx="40" cy="-14" r="5" fill="#C9D7E8"/></g>'; }
+  function sun(x, y) { return '<g transform="translate(' + x + ' ' + y + ')"><g class="beat"><circle r="22" fill="#FFD84D"/><path d="M0 -34 V-28 M0 28 V34 M-34 0 H-28 M28 0 H34 M-24 -24 l4 4 M24 24 l-4 -4 M-24 24 l4 -4 M24 -24 l-4 4" stroke="#F2B705" stroke-width="5" stroke-linecap="round"/></g></g>'; }
+  function monKid(k, o) { show(svg(BG + P0() + monster(k, k === "p" ? 490 : 470, 292, k === "p" ? 0.95 : 1.1, "mon"))); }
+  function svg(inner) { return '<svg viewBox="0 0 600 330" id="sv">' + inner + "</svg>"; }
+  function $(id) { return document.getElementById(id); }
+  function show(html) { stage.innerHTML = html; }
+  function add(html) { var sv = $("sv"), g = document.createElementNS(NS, "g"); g.innerHTML = html; while (g.firstChild) sv.appendChild(g.firstChild); }
+  var BG = '<rect width="600" height="330" fill="#F3F8FF"/><rect y="250" width="600" height="80" fill="#E3EEFA"/>';
+  var P0 = function () { return prof(62, 322, 0.62); };
+  // one monster's scene: the teacher at the left, the monster at the right
+  function monScene(k, extra, mx, ms) { return function () { show(svg(BG + P0() + (extra || "") + monster(k, mx || 470, 292, ms || 1.1, "mon"))); }; }
+  function quiz(opts, ans, ok, no, word, wrongWord) {
+    return { opts: opts, ans: ans, ok: ok, no: no, after: function (good, picked) { if (good) { SFX.ding(); feed([word], "mon"); } else spit(picked, "mon"); } };
+  }
+  var cs = function (t, k) { return '<span class="' + k + '">' + t + "</span>"; };
+  // noun baskets: three groups, each word shows its picture then drops into its basket
+  var BK = { people: 165, places: 285, things: 405 };
+  function basket(name, k) { var x = BK[name], P = POS.n; return '<g id="bk_' + name + '"><g class="pop"><path d="M' + (x - 56) + ' 150 H' + (x + 56) + ' L' + (x + 48) + ' 252 H' + (x - 48) + 'Z" fill="' + P.l + '" stroke="' + P.c + '" stroke-width="4" stroke-linejoin="round"/><text x="' + x + '" y="244" text-anchor="middle" font-size="16" font-weight="900" fill="' + P.d + '" style="font-family:Nunito,sans-serif">' + name.toUpperCase() + "</text></g></g>"; }
+  function sortWords(key, name, items) {
+    var x = BK[name];
+    add(basket(name, "n")); SFX.boing();
+    items.forEach(function (it, i) {
+      atW(key, it[0], function () {
+        add('<g id="pic' + i + name + '"><g class="pop">' + it[1](x, 128) + "</g></g>" + '<g id="pw' + i + name + '">' + chips([[it[0].toLowerCase(), "n"]], 6, x, "pwc" + i + name) + "</g>");
+        later(function () { rm("pic" + i + name); rm("pw" + i + name); add('<text x="' + x + '" y="' + (178 + i * 20) + '" text-anchor="middle" font-size="18" font-weight="700" fill="#1E2A4A" style="font-family:Fredoka,sans-serif">' + it[0].toLowerCase() + "</text>"); SFX.chomp(); }, 1150);
+      });
+    });
+  }
+  function nounStage() { show(svg(BG + P0() + monster("n", 540, 292, 0.8, "mon"))); }
+  // pronoun family: sentence chips swap the name for the pronoun
+  function swapTo(key, word, nth, before, after, cx) {
+    setChips(before, 24, cx || 270);
+    atW(key, word, function () { setChips(after, 24, cx || 270); SFX.ding(); }, nth);
+  }
+  // the pronoun board under the stage: each pronoun stays there once it is learned
+  var PIN = ["I", "you", "he", "she", "it", "we", "they"];
+  function board(on) { var b = $("board"); b.innerHTML = ""; document.body.classList.toggle("withBoard", !!on); }
+  function pin(p, who, rule) { if ($("pin_" + p)) return; pinX(p, p, "", rule, "p", ""); } // meaning only: the sentence above shows who it is
+  function pinX(p, head, who, rule, k, eq) {
+    var b = $("board"), e = $("pin_" + p);
+    if (!e) {
+      e = document.createElement("div"); e.id = "pin_" + p; e.className = "pin";
+      var after = null; for (var i = PIN.indexOf(p) + 1; i < PIN.length && !after; i++) after = $("pin_" + PIN[i]);
+      b.insertBefore(e, after);
+    }
+    e.className = "pin k" + k;
+    e.innerHTML = '<div class="pw"><b>' + head + "</b>" + (eq || "") + " " + who + '</div><div class="pr">' + rule + "</div>";
+    e.classList.remove("new"); void e.offsetWidth; e.classList.add("new"); SFX.ding();
+  }
+  // "who is it?" questions: the answer is a person on the stage
+  function who(opts, ans, kidIds, ok, no) {
+    return { opts: opts, ans: ans, ok: ok, no: no, after: function (good) {
+      if (good) SFX.ding(); else SFX.spit();
+      var k = $(kidIds); if (k) k.firstChild.classList.add("hopr");
+    } };
+  }
+  function cake(x, y) { return '<g transform="translate(' + x + ' ' + y + ')"><g class="pop"><rect x="-50" y="-60" width="100" height="56" rx="8" fill="#F7D9A6"/><rect x="-50" y="-60" width="100" height="18" rx="8" fill="#FF8FB1"/><circle cx="-26" cy="-46" r="5" fill="#E5533D"/><circle cx="0" cy="-46" r="5" fill="#E5533D"/><circle cx="26" cy="-46" r="5" fill="#E5533D"/><rect x="-4" y="-86" width="8" height="26" rx="3" fill="#4FA3E8"/><path d="M0 -98 q7 8 0 12 q-7 -4 0 -12Z" fill="#FFB020"/><rect x="-62" y="-6" width="124" height="8" rx="4" fill="#C9D7E8"/></g></g>'; }
+  function dStage() { show(svg(BG + P0() + monster("d", 520, 294, 0.85, "mon"))); }
+  function famStage() { show(svg(BG + P0() + monster("p", 500, 292, 0.85, "mon"))); }
+  var S = [
+    { // 0 hello
+      start: function () { show(svg(BG + P0())); },
+      steps: [
+        ["i1", "Hi! I'm <b>Professor Bolt</b>. Today you'll meet the <b>Word Team</b>!", "你好！我是 Bolt 教授。今天来认识“词语小队”！", function () {}],
+        ["i2", "Five hungry monsters. Each one eats only <b>one kind</b> of word!", "五只饿肚子的怪兽，每只只吃一种词！", function () {
+          ["n", "v", "a", "p", "d"].forEach(function (k, i) { later(function () { add(monster(k, 190 + i * 92, 250, 0.52, "t" + i)); SFX.boing(); }, 600 + i * 500); });
+        }],
+      ],
+    },
+    { // 1 noun
+      start: monScene("n"),
+      steps: [
+        ["n1", cs("Noun", "n") + ": I eat names of <b>people</b>, <b>places</b> and <b>things</b>!", "名词：我吃人、地方和东西的名字！", function () {}],
+        ["n2", 'Some nouns are <b>people</b>: ' + cs("teacher", "n") + ", " + cs("mom", "n") + ", " + cs("boy", "n"), "有些名词是人：老师、妈妈、男孩。", function () {
+          nounStage();
+          sortWords("n2", "people", [["Teacher", function (x, y) { return kid("pk1", x, y + 10, 0.64, { shirt: "#2FB36B", hair: "#2B2B3A", book: 1 }); }], ["Mom", function (x, y) { return kid("pk2", x, y + 10, 0.68, { girl: 1, shirt: "#7A4FD8", hair: "#8A5A20" }); }], ["Boy", function (x, y) { return kid("pk3", x, y + 10, 0.52, { shirt: "#FFB020" }); }]]);
+          hold(wAt("n2", "boy") + 1600);
+        }],
+        ["n2b", 'Some nouns are <b>places</b>: ' + cs("park", "n") + ", " + cs("school", "n") + ", " + cs("zoo", "n"), "有些名词是地方：公园、学校、动物园。", function () {
+          sortWords("n2b", "places", [["Park", function (x, y) { return tree(x, y + 8, 0.8); }], ["School", function (x, y) { return school(x, y + 8, 0.75); }], ["Zoo", function (x, y) { return lion(x, y + 8, 0.9); }]]);
+          hold(wAt("n2b", "zoo") + 1600);
+        }],
+        ["n2c", 'And some nouns are <b>things</b>: ' + cs("ball", "n") + ", " + cs("apple", "n") + ", " + cs("book", "n"), "还有些名词是东西：球、苹果、书。", function () {
+          sortWords("n2c", "things", [["Ball", function (x, y) { return ball("pb", x, y - 16, 20); }], ["Apple", function (x, y) { return apple(x, y, 1.1); }], ["Book", function (x, y) { return book(x, y - 4, 1.1); }]]);
+          hold(wAt("n2c", "book") + 1600);
+        }],
+        ["n3", "A trick: can you put <b>a</b> or <b>the</b> in front? <b>a</b> ball, <b>the</b> park, <b>a</b> teacher. Yes!", "小窍门：前面能加 a 或 the 的，就是名词。", function () {
+          nounStage();
+          var rows = [["a", "ball", 2], ["the", "park", 1], ["a", "teacher", 2]], ys = [60, 130, 200];
+          rows.forEach(function (r, i) {
+            atW("n3", r[1], function () { add(chips([[r[0]], [r[1], "n"]], ys[i] - 20, 230, "tr" + i)); later(function () { add(mark(340, ys[i], true)); SFX.ding(); }, 500); });
+          });
+          hold(wAt("n3", "nouns") + 800);
+        }],
+        ["n3b", "Hmm… what about <b>a jump</b>? Keep that one in your pocket. We'll come back to it!", "嗯……那 a jump 呢？先放进口袋，等会儿再说！", function () {
+          nounStage();
+          atW("n3b", "jump", function () { add(chips([["a"], ["jump"]], 40, 230, "aj")); add(kid("thk", 230, 250, 0.85, { shirt: "#FFB020" })); add('<text class="pop" x="262" y="150" font-size="44" font-weight="800" fill="#E5533D" style="font-family:Fredoka,sans-serif">?</text>'); SFX.boing(); });
+        }],
+        ["n4", "Let's find the nouns together. My " + cs("sister", "n") + " kicks the " + cs("ball", "n") + ".", "一起来找名词：sister 是人，ball 是东西。", function () {
+          monKid("n");
+          add(kid("sis", 180, 250, 0.9, { girl: 1, shirt: "#FF7A9A" }) + ball("bl", 228, 238, 13));
+          setChips([["My"], ["sister"], ["kicks"], ["the"], ["ball."]], 24, 250);
+          atW("n4", "kicks", function () { $("sis").querySelector(".legb").classList.add("kick"); later(function () { SFX.stomp(); var b = $("bl"); b.style.transform = "translate(350px,140px) rotate(300deg)"; later(function () { b.style.transform = "translate(372px,238px) rotate(520deg)"; SFX.boing(); }, 900); }, 250); });
+          atW("n4", "sister", function () { setChips([["My"], ["sister", "n"], ["kicks"], ["the"], ["ball.", "n"]], 24, 250, true); SFX.ding(); add(tag(180, 118, "person", "n")); }, 2);
+          atW("n4", "ball", function () { add(tag(356, 200, "thing", "n")); SFX.ding(); }, 2);
+        }],
+        ["nq1", "Your turn! Which word would " + cs("Noun", "n") + " eat?", "轮到你了！名词怪兽会吃哪个词？", function () { monKid("n"); },
+          quiz([ic("apple", "apple"), ic("happy", "happy")], 0, ["nok", "Yum! " + cs("apple", "n") + " is a thing!", "好吃！apple 是东西，是名词。"], ["nno", "Bleh! <b>happy</b> is not a name. I want " + cs("apple", "n") + "!", "呸！happy 不是名字，我要 apple！"], "apple")],
+        ["nq2", "Which word is a <b>place</b>?", "哪个词是地方？", function () {},
+          quiz([ic("eat", "eat"), ic("zoo", "zoo")], 1, ["nok2", "Yum! The " + cs("zoo", "n") + " is a place!", "好吃！zoo 是地方。"], ["nno2", "Bleh! <b>eat</b> is an action, not a place. I want " + cs("zoo", "n") + "!", "呸！eat 是动作，不是地方。我要 zoo！"], "zoo")],
+        ["nq3", "Which word is a <b>person</b>?", "哪个词是人？", function () { monKid("n"); },
+          quiz([ic("sing", "sing"), ic("teacher", "teacher")], 1, ["nok3", "Yum! A " + cs("teacher", "n") + " is a person!", "好吃！teacher 是人。"], ["nno3", "Bleh! <b>sing</b> is an action. I want " + cs("teacher", "n") + "!", "呸！sing 是动作，我要 teacher！"], "teacher")],
+        ["nq4", "<b>The boy reads a book.</b> Which word is a <b>thing</b>?", "The boy reads a book. 哪个词是东西？", function () {
+          monKid("n"); add(kid("rbk", 240, 250, 1.05, { shirt: "#2F6FD6", book: 1 })); setChips([["The"], ["boy"], ["reads"], ["a"], ["book."]], 24, 250);
+        }, quiz(["reads", "book"], 1, ["nok4", "Yum! A " + cs("book", "n") + " is a thing!", "好吃！book 是东西。"], ["nno4", "Bleh! <b>reads</b> is what the boy does. I want " + cs("book", "n") + "!", "呸！reads 是男孩做的动作，我要 book！"], "book")],
+        restStep("n"),
+      ],
+    },
+    { // 2 verb
+      start: monScene("v"),
+      steps: [
+        ["v1", cs("Verb", "v") + ": I eat action words, things you can <b>do</b>!", "动词：我吃表示动作的词，就是你能做的事！", function () {}],
+        ["v2", "Do what I say! " + cs("Run", "v") + "! " + cs("Jump", "v") + "! " + cs("Eat", "v") + "! " + cs("Sleep", "v") + "! " + cs("Read", "v") + "!", "照我说的做！跑！跳！吃！睡！读！", function () {
+          var X = 240, Y = 250, K = 1.05;
+          add(kid("vk", X, Y, K, { shirt: "#FFB020" }));
+          atW("v2", "run", function () { setBig("Run!", "v"); $("vk").classList.add("running"); add('<g id="spd" transform="translate(196 200)"><g class="speed"><path d="M0 -30 h-36 M4 -10 h-48 M0 10 h-32" stroke="#E5533D" stroke-width="6" stroke-linecap="round"/></g></g>'); SFX.whoosh(); });
+          atW("v2", "jump", function () { rm("spd"); setBig("Jump!", "v"); var k = setKid("vk", X, Y, K, { shirt: "#FFB020" }); k.firstChild.classList.add("hopr"); SFX.boing(); later(SFX.boing, 500); }, 1);
+          atW("v2", "eat", function () { setBig("Eat!", "v"); setKid("vk", X, Y, K, { shirt: "#FFB020", apple: 1, eat: 1 }); SFX.chomp(); later(SFX.chomp, 450); });
+          atW("v2", "sleep", function () { setBig("Sleep!", "v"); setKid("vk", X, Y, K, { shirt: "#FFB020", sleep: 1 }); add('<text id="vzz" class="zz" x="270" y="120" font-size="26" font-weight="800" fill="#2F6FD6" style="font-family:Fredoka,sans-serif">z z</text>'); SFX.snore(); });
+          atW("v2", "read", function () { rm("vzz"); setBig("Read!", "v"); setKid("vk", X, Y, K, { shirt: "#FFB020", book: 1 }); SFX.ding(); });
+          hold(wAt("v2", "read") + 1400);
+        }],
+        ["v3", "A trick: put <b>I</b> in front. <b>I</b> " + cs("run", "v") + ". Yes! That makes sense, so run is a verb.", "小窍门：在前面加 I。I run 说得通，所以 run 是动词。", function () {
+          monScene("v")();
+          atW("v3", "run", function () { add(chips([["I"], ["run", "v"]], 40, 220, "ir")); add(kid("rk", 220, 250, 0.9, { shirt: "#FFB020" })); $("rk").classList.add("running"); add('<g id="spd2" transform="translate(178 200)"><g class="speed"><path d="M0 -30 h-36 M4 -10 h-48 M0 10 h-32" stroke="#E5533D" stroke-width="6" stroke-linecap="round"/></g></g>'); SFX.whoosh(); });
+          atW("v3", "yes", function () { add(mark(310, 60, true)); SFX.ding(); });
+        }],
+        ["v3b", "Now try <b>blue</b>. <b>I blue</b>? Uh oh! That doesn't make sense. Blue is not a verb!", "再试试 blue。I blue？说不通！blue 不是动词。", function () {
+          monScene("v")();
+          add(kid("bk", 220, 250, 0.9, { shirt: "#FFB020" }));
+          atW("v3b", "blue", function () { add(chips([["I"], ["blue?"]], 40, 220, "ib")); setKid("bk", 220, 250, 0.9, { shirt: "#2F6FD6", skin: "#7FB6F2", sad: 1 }); SFX.boing(); }, 2);
+          atW("v3b", "uh", function () { add(mark(310, 60, false)); add('<text class="pop" x="262" y="150" font-size="44" font-weight="800" fill="#E5533D" style="font-family:Fredoka,sans-serif">?</text>'); SFX.spit(); });
+        }],
+        ["v4", "Let's find the verb together. The frog " + cs("jumps", "v") + ". What does the frog <b>do</b>? It jumps!", "一起来找动词：青蛙做什么？它在跳！jumps 是动词。", function () {
+          show(svg(BG + P0() + monster("v", 470, 292, 1.1, "mon") + frog(260, 250, 1, "fr")));
+          setChips([["The"], ["frog"], ["jumps."]], 24, 260);
+          atW("v4", "jumps", function () { $("fr").firstChild.classList.add("jump"); SFX.boing(); later(SFX.boing, 1100); });
+          atW("v4", "jumps", function () { setChips([["The"], ["frog"], ["jumps.", "v"]], 24, 260, true); SFX.ding(); }, 3);
+        }],
+        ["vq1", "Your turn! Which word would " + cs("Verb", "v") + " eat?", "轮到你了！动词怪兽会吃哪个词？", function () { monScene("v")(); },
+          quiz([ic("blue", "blue"), ic("swim", "swim")], 1, ["vok", "Yum! I can " + cs("swim", "v") + "!", "好吃！I swim 说得通，swim 是动作。"], ["vno", "Bleh! <b>I blue</b>? No way! I want " + cs("swim", "v") + "!", "呸！I blue 说不通，我要 swim！"], "swim")],
+        ["vq3", "Which word is an <b>action</b>?", "哪个词是动作？", function () { monScene("v")(); },
+          quiz([ic("tree", "tree"), ic("jump", "jump")], 1, ["vok3", "Yum! I can " + cs("jump", "v") + "!", "好吃！I jump 说得通。"], ["vno3", "Bleh! <b>I tree</b>? No way! A tree is a thing. I want " + cs("jump", "v") + "!", "呸！I tree 说不通，tree 是东西。我要 jump！"], "jump")],
+        ["vq2", "<b>Birds fly.</b> Which word is the verb?", "Birds fly. 哪个词是动词？", function () { monScene("v")(); add(tree(170, 250, 0.9) + '<g transform="translate(200 120) scale(1.7)">' + flyBird(0, 0, 0) + "</g>" + '<g transform="translate(160 175) scale(1.5)">' + flyBird(0, 0, -1.6, "#FF7A9A") + "</g>"); setChips([["Birds"], ["fly."]], 24, 250); SFX.tweet(); later(SFX.whoosh, 900); },
+          quiz(["Birds", "fly"], 1, ["vok2", "Yum! " + cs("fly", "v") + " is what birds do!", "好吃！fly 是鸟儿做的动作。"], ["vno2", "<b>Birds</b> are things. What do they do? They " + cs("fly", "v") + "!", "Birds 是东西。它们做什么？fly！"], "fly")],
+        ["vq4", "<b>The dog eats a bone.</b> Which word is the verb?", "The dog eats a bone. 哪个词是动词？", function () {
+          monScene("v")(); add(dog("qdog", 270, 250, 1, 1) + '<g id="bn">' + bone(196, 196) + "</g>"); setChips([["The"], ["dog"], ["eats"], ["a"], ["bone."]], 24, 250);
+          atW("vq4", "eats", function () { SFX.chomp(); later(SFX.chomp, 450); var d = $("dogrun"); if (d) d.classList.add("run"); later(function () { rm("bn"); }, 600); });
+        }, quiz(["dog", "eats"], 1, ["vok4", "Yum! " + cs("eats", "v") + " is what the dog does!", "好吃！eats 是小狗做的动作。"], ["vno4", "Bleh! The <b>dog</b> is an animal, a noun. What does it do? It " + cs("eats", "v") + "!", "呸！dog 是动物，是名词。它在做什么？eats！"], "eats")],
+        restStep("v"),
+      ],
+    },
+    { // 3 adjective
+      start: function () { show(svg(BG + P0() + monster("a", 480, 292, 1.0, "mon"))); },
+      steps: [
+        ["a1", cs("Adjective", "a") + ": I eat describing words. I tell <b>what kind</b>!", "形容词：我吃描述的词，告诉你是什么样的！", function () {}],
+        ["a2", "A cat. A " + cs("fat", "a") + " cat. A fat, " + cs("sleepy", "a") + ", " + cs("orange", "a") + " cat!", "一只猫，一只胖猫，一只又胖又困的橘猫！", function () {
+          setCat({});
+          atW("a2", "fat", function () { setCat({ fat: 1 }); SFX.boing(); });
+          atW("a2", "sleepy", function () { setCat({ fat: 1, sleepy: 1 }); SFX.snore(); });
+          atW("a2", "orange", function () { setCat({ fat: 1, sleepy: 1, orange: 1 }); SFX.ding(); });
+          feed(["fat", "sleepy", "orange"], "mon", { x: 330, y: 60, delay: wAt("a2", "cat", 4) + 500, gap: 900, burp: true });
+          hold(wAt("a2", "cat", 4) + 3600);
+        }],
+        ["a3", "Size: a " + cs("big", "a") + " dog. A " + cs("small", "a") + " dog.", "可以说大小：大狗，小狗。", function () {
+          show(svg(BG + P0() + monster("a", 480, 292, 1.0, "mon") + dog("adg", 250, 250, 0.8, 1)));
+          atW("a3", "big", function () { setChips([["a"], ["big", "a"], ["dog"]], 24, 250, true); $("adg").style.transform = "translate(250px,250px) scale(1.35)"; SFX.stomp(); });
+          atW("a3", "small", function () { setChips([["a"], ["small", "a"], ["dog"]], 24, 250, true); $("adg").style.transform = "translate(250px,250px) scale(.45)"; SFX.boing(); });
+          hold(wAt("a3", "dog", 2) + 1000);
+        }],
+        ["a4", "Color: a " + cs("red", "a") + " balloon. A " + cs("blue", "a") + " balloon.", "可以说颜色：红气球，蓝气球。", function () {
+          show(svg(BG + P0() + monster("a", 480, 292, 1.0, "mon")));
+          atW("a4", "red", function () { setChips([["a"], ["red", "a"], ["balloon"]], 24, 250, true); rm("bal"); add('<g class="pop">' + balloon("bal", 250, 170, "#E5533D") + "</g>"); SFX.boing(); });
+          atW("a4", "blue", function () { setChips([["a"], ["blue", "a"], ["balloon"]], 24, 250, true); $("bal").querySelectorAll("ellipse")[0].setAttribute("fill", "#2F6FD6"); $("bal").querySelector("path:nth-of-type(2)").setAttribute("fill", "#2F6FD6"); SFX.ding(); });
+        }],
+        ["a5", "Feelings: a " + cs("happy", "a") + " boy. A " + cs("sad", "a") + " boy.", "可以说感受：开心的男孩，难过的男孩。", function () {
+          show(svg(BG + P0() + monster("a", 480, 292, 1.0, "mon")));
+          atW("a5", "happy", function () { setChips([["a"], ["happy", "a"], ["boy"]], 24, 250, true); setKid("hb", 250, 250, 1.2, { shirt: "#2F6FD6" }).firstChild.classList.add("hopr"); SFX.boing(); });
+          atW("a5", "sad", function () { setChips([["a"], ["sad", "a"], ["boy"]], 24, 250, true); setKid("hb", 250, 250, 1.2, { shirt: "#2F6FD6", sad: 1 }); SFX.burp(); });
+          hold(wAt("a5", "boy", 2) + 900);
+        }],
+        ["a7", "A trick: put it in the blank: <b>the ___ cat</b>. The " + cs("fluffy", "a") + " cat? Yes! The <b>run</b> cat? No way!", "小窍门：放进 the ___ cat 读一读，读得通就是形容词。", function () {
+          show(svg(BG + P0() + monster("a", 480, 292, 1.0, "mon") + miniCat(260, 250, 1.2) +
+            '<text x="130" y="84" font-size="30" font-weight="600" fill="#1E2A4A" style="font-family:Fredoka,sans-serif">the</text><rect x="190" y="86" width="120" height="5" rx="2.5" fill="#1E2A4A"/><text x="320" y="84" font-size="30" font-weight="600" fill="#1E2A4A" style="font-family:Fredoka,sans-serif">cat</text>'));
+          atW("a7", "fluffy", function () { add(chips([["fluffy", "a"]], 44, 250, "fl")); add(mark(410, 74, true)); SFX.ding(); });
+          atW("a7", "run", function () { rm("fl"); add(chips([["run"]], 44, 250, "fr2")); add(mark(410, 74, false)); SFX.spit(); });
+        }],
+        ["aq1", "Your turn! Which word would " + cs("Adjective", "a") + " eat?", "轮到你了！形容词怪兽会吃哪个词？", function () { show(svg(BG + P0() + monster("a", 480, 292, 1.0, "mon"))); },
+          quiz([ic("fluffy", "fluffy"), ic("sleep", "sleep")], 0, ["aok", "Yum! " + cs("fluffy", "a") + " tells what kind!", "好吃！fluffy 告诉你是什么样的。"], ["ano", "Bleh! <b>sleep</b> is something you do. I want " + cs("fluffy", "a") + "!", "呸！sleep 是动作，我要 fluffy！"], "fluffy")],
+        ["aq2", "<b>I have a tall hat.</b> Which word is the adjective?", "I have a tall hat. 哪个词是形容词？", function () {
+          show(svg(BG + P0() + monster("a", 480, 292, 1.0, "mon"))); add(kid("hk", 250, 250, 1, { shirt: "#2FB36B" }) + topHat(251, 136, 0.35));
+          setChips([["I"], ["have"], ["a"], ["tall"], ["hat."]], 24, 250);
+          atW("aq2", "tall", function () { var g = $("hatg"); if (g) g.style.transform = "scaleY(1.5)"; SFX.boing(); });
+        },
+          quiz(["hat", "tall"], 1, ["aok2", "Yum! " + cs("tall", "a") + " tells what kind of hat!", "好吃！tall 告诉你是什么样的帽子。"], ["ano2", "<b>hat</b> is a thing, so it's a noun. What kind of hat? A " + cs("tall", "a") + " hat!", "hat 是东西，是名词。什么样的帽子？tall！"], "tall")],
+        ["aq3", "<b>A happy girl sings.</b> Which word is the adjective?", "A happy girl sings. 哪个词是形容词？", function () {
+          qStage("a"); add(kid("hg", 250, 250, 1.05, { girl: 1, shirt: "#FF7A9A" }) + notes(290, 120)); $("hg").firstChild.classList.add("hopr"); setChips([["A"], ["happy"], ["girl"], ["sings."]], 24, 250); SFX.tweet();
+        }, quiz(["happy", "sings"], 0, ["aok3", "Yum! " + cs("happy", "a") + " tells how she feels!", "好吃！happy 说明她的感受。"], ["ano3", "<b>sings</b> is what she does. How does she feel? " + cs("happy", "a") + "!", "sings 是她做的动作。她感觉怎么样？happy！"], "happy")],
+        ["aq4", "<b>I see a red car.</b> Which word is the adjective?", "I see a red car. 哪个词是形容词？", function () {
+          qStage("a"); add('<g id="rcar" class="crawl" style="transform:translate(0px,0px)">' + car(150, 250) + "</g>"); later(function () { var c = $("rcar"); if (c) c.style.transform = "translate(160px,0px)"; SFX.whoosh(); }, 400);
+          setChips([["I"], ["see"], ["a"], ["red"], ["car."]], 24, 250);
+        }, quiz(["car", "red"], 1, ["aok4", "Yum! " + cs("red", "a") + " tells what color!", "好吃！red 说明颜色。"], ["ano4", "<b>car</b> is a thing, a noun. What color is the car? " + cs("red", "a") + "!", "car 是东西，是名词。车是什么颜色？red！"], "red")],
+        restStep("a"),
+      ],
+    },
+    { // 4 pronoun
+      start: function () { board(true); monScene("p", "", 490, 0.95)(); },
+      steps: [
+        ["p1", cs("Pronoun", "p") + ": I take the place of a noun, so you don't say it again and again.", "代词：我来代替名词，这样就不用一直重复。", function () {}],
+        ["p2", "Mia has a dog. <b>Mia</b> loves <b>the dog</b>. <b>Mia</b> walks <b>the dog</b>. Too much Mia!", "Mia、Mia、Mia……太多 Mia 了！", function () {
+          var R = function (t) { return '<tspan fill="#B43A26">' + t + "</tspan>"; };
+          miaShow([R("Mia") + " has a dog.", R("Mia") + " loves " + R("the dog") + ".", R("Mia") + " walks " + R("the dog") + "."], [wAt("p2", "mia"), wAt("p2", "mia", 2), wAt("p2", "mia", 3)], wAt("p2", "too")); hold(wAt("p2", "mia", 4) + 900);
+        }],
+        ["p3", "Pronoun to the rescue! " + cs("She", "p") + " loves " + cs("it", "p") + ". " + cs("She", "p") + " walks " + cs("it", "p") + ".", "代词来帮忙！She 代替 Mia，it 代替 the dog。", function () {
+          var P = function (t) { return '<tspan fill="#5A35A8">' + t + "</tspan>"; };
+          miaShow(["Mia has a dog.", P("She") + " loves " + P("it") + ".", P("She") + " walks " + P("it") + "."], [wAt("p3", "mia"), wAt("p3", "she"), wAt("p3", "she", 2)]);
+          atW("p3", "it", function () { add(tag(400, 70, "She = Mia", "p")); add(tag(400, 108, "it = the dog", "p")); SFX.ding(); }, 2, 700); hold(wAt("p3", "it", 2) + 3000);
+        }],
+        ["p4", "Now let's meet the <b>pronoun family</b>, one at a time. Learn one, then practice it!", "现在一个一个认识代词家族：学一个，练一个！", function () {
+          famStage();
+          ["I", "you", "he", "she", "it", "we", "they"].forEach(function (w, i) { later(function () { add(chips([[w, "p"]], i < 4 ? 80 : 150, (i < 4 ? 150 : 190) + (i % 4) * 80, "fm" + i)); SFX.boing(); }, 300 + i * 260); });
+          hold(2600);
+        }],
+        // I
+        ["pI", cs("I", "p") + " means <b>me</b>, the one who is talking. Ben says, “<b>I</b> am Ben!”", "I 指“我”，就是正在说话的人。", function () {
+          famStage(); add(kid("ben", 230, 250, 1, { shirt: "#2F6FD6", tag: "Ben" }));
+          atW("pI", "says", function () { add(bubble(330, 70, '<tspan fill="#5A35A8">I</tspan> am Ben!', 150, 262)); SFX.boing(); });
+          atW("pI", "ben", function () { pin("I", "Ben", "the one talking"); }, 3, 200);
+          hold(wAt("pI", "ben", 3) + 1200);
+        }],
+        ["pIq", "Your turn! Mia says, “<b>I</b> like cats!” Who is <b>I</b>?", "轮到你了！Mia 说 “I like cats!”，I 指谁？", function () {
+          famStage(); add(kid("ben", 190, 250, 1, { shirt: "#2F6FD6", tag: "Ben" }) + kid("mia", 330, 250, 1, { girl: 1, shirt: "#FFB020", tag: "Mia" }));
+          add(bubble(250, 50, '<tspan fill="#5A35A8">I</tspan> like cats!', 170, 318));
+        }, who(["Ben", "Mia"], 1, "mia", ["pIok", "Yes! Mia is the one talking, so <b>I</b> means Mia!", "对！Mia 在说话，所以 I 指 Mia。"], ["pIno", "Mia is the one talking. So <b>I</b> means Mia!", "说话的是 Mia，所以 I 指 Mia。"])],
+        // you
+        ["pYou", cs("you", "p") + " means the one I am <b>talking to</b>. Ben says to Mia, “<b>You</b> are my friend!”", "you 指“你”，就是我在跟他说话的人。", function () {
+          famStage(); add(kid("ben", 170, 250, 0.9, { shirt: "#2F6FD6", tag: "Ben" }) + kid("mia", 330, 250, 0.9, { girl: 1, shirt: "#FFB020", tag: "Mia" }));
+          atW("pYou", "says", function () { add(bubble(250, 52, '<tspan fill="#5A35A8">You</tspan> are my friend!', 250, 190)); SFX.boing(); });
+          atW("pYou", "friend", function () { pin("you", "Mia", "the one I talk to"); }, 1, 300);
+          hold(wAt("pYou", "friend") + 1400);
+        }],
+        ["pYouq", "Mia says to Ben, “<b>You</b> are funny!” Who is <b>you</b>?", "Mia 对 Ben 说 “You are funny!”，you 指谁？", function () {
+          famStage(); add(kid("ben", 190, 250, 0.9, { shirt: "#2F6FD6", tag: "Ben" }) + kid("mia", 330, 250, 0.9, { girl: 1, shirt: "#FFB020", tag: "Mia" }));
+          add(bubble(270, 52, '<tspan fill="#5A35A8">You</tspan> are funny!', 190, 320));
+        }, who(["Ben", "Mia"], 0, "ben", ["pYouok", "Yes! Mia is talking <b>to</b> Ben, so <b>you</b> means Ben!", "对！Mia 在跟 Ben 说话，所以 you 指 Ben。"], ["pYouno", "Mia is talking <b>to</b> Ben. So <b>you</b> means Ben!", "Mia 在跟 Ben 说话，所以 you 指 Ben。"])],
+        // he
+        ["pHe", cs("he", "p") + " means one <b>boy</b> or one <b>man</b>. Ben is tall. " + cs("He", "p") + " is tall.", "he 指一个男孩或男人。", function () {
+          famStage(); add(kid("ben", 250, 250, 1.1, { shirt: "#2F6FD6", tag: "Ben" }));
+          swapTo("pHe", "he", 2, [["Ben"], ["is"], ["tall."]], [["He", "p"], ["is"], ["tall."]]);
+          atW("pHe", "he", function () { pin("he", "Ben", "one boy or man"); }, 2, 400);
+        }],
+        ["pHeq", "<b>Dad</b> is cooking. <b>He</b> is cooking. Who is <b>he</b>?", "Dad is cooking. He is cooking. he 指谁？", function () {
+          famStage(); add(kid("dad", 190, 250, 1.1, { shirt: "#2FB36B", hair: "#2B2B3A", tag: "Dad" }) + kid("mom", 320, 250, 1.1, { girl: 1, shirt: "#7A4FD8", hair: "#8A5A20", tag: "Mom" }));
+          setChips([["He", "p"], ["is"], ["cooking."]], 24, 260);
+        }, who(["Dad", "Mom"], 0, "dad", ["pHeok", "Yes! <b>He</b> means one man: Dad!", "对！he 指一个男人：Dad。"], ["pHeno", "Mom is a woman. <b>He</b> means one boy or man: Dad!", "Mom 是女人。he 指男孩或男人：Dad。"])],
+        // she
+        ["pShe", cs("she", "p") + " means one <b>girl</b> or one <b>woman</b>. Mia is happy. " + cs("She", "p") + " is happy.", "she 指一个女孩或女人。", function () {
+          famStage(); var k = setKid("mia", 250, 250, 1.1, { girl: 1, shirt: "#FFB020", tag: "Mia" }); k.firstChild.classList.add("hopr");
+          swapTo("pShe", "she", 2, [["Mia"], ["is"], ["happy."]], [["She", "p"], ["is"], ["happy."]]);
+          atW("pShe", "she", function () { pin("she", "Mia", "one girl or woman"); }, 2, 400);
+        }],
+        ["pSheq", "<b>Grandma</b> is reading. Which word can take the place of <b>Grandma</b>?", "Grandma is reading. 哪个词可以代替 Grandma？", function () {
+          famStage(); add(kid("gma", 250, 250, 1.1, { girl: 1, shirt: "#E5533D", hair: "#C9D2DE", book: 1, tag: "Grandma" }));
+          setChips([["Grandma"], ["is"], ["reading."]], 24, 260);
+        }, quiz(["He", "She"], 1, ["pSheok", "Yes! Grandma is a woman, so " + cs("she", "p") + "!", "对！Grandma 是女人，用 she。"], ["pSheno", "<b>He</b> is for a boy or a man. Grandma is a woman, so " + cs("she", "p") + "!", "he 用于男孩或男人。Grandma 是女人，用 she。"], "She")],
+        // it
+        ["pIt", cs("it", "p") + " means one <b>thing</b> or one <b>animal</b>. The ball is red. " + cs("It", "p") + " is red. The dog is little. " + cs("It", "p") + " is little.", "it 指一个东西或一只动物。", function () {
+          famStage();
+          atW("pIt", "ball", function () { add('<g class="pop">' + ball("rb", 250, 228, 22) + "</g>"); $("rb").querySelector("circle").setAttribute("fill", "#E5533D"); setChips([["The"], ["ball"], ["is"], ["red."]], 24, 270); SFX.boing(); });
+          atW("pIt", "it", function () { setChips([["It", "p"], ["is"], ["red."]], 24, 270); SFX.ding(); pin("it", "the ball", "one thing or animal"); }, 2);
+          atW("pIt", "dog", function () { rm("rb"); add(dog("ldog", 250, 250, 0.6, 1)); setChips([["The"], ["dog"], ["is"], ["little."]], 24, 270); SFX.boing(); });
+          atW("pIt", "it", function () { setChips([["It", "p"], ["is"], ["little."]], 24, 270); SFX.ding(); pin("it", "the ball, the dog", "one thing or animal"); }, 3);
+        }],
+        ["pItq", "<b>The cake</b> is yummy. Which word can take the place of <b>the cake</b>?", "The cake is yummy. 哪个词可以代替 the cake？", function () {
+          famStage(); add(cake(250, 250)); setChips([["The"], ["cake"], ["is"], ["yummy."]], 24, 260);
+        }, quiz(["She", "It"], 1, ["pItok", "Yes! The cake is one thing, so " + cs("it", "p") + "!", "对！the cake 是一个东西，用 it。"], ["pItno", "<b>She</b> is for a girl or a woman. The cake is a thing, so " + cs("it", "p") + "!", "she 用于女孩或女人。the cake 是东西，用 it。"], "It")],
+        // we
+        ["pWe", cs("we", "p") + " means <b>me and other people</b>. Ben and I play. " + cs("We", "p") + " play!", "we 指“我和别人”，我们。", function () {
+          famStage(); add(kid("ben", 210, 250, 1, { shirt: "#2F6FD6", tag: "Ben" }) + kid("me", 300, 250, 1, { girl: 1, shirt: "#FF7A9A", hair: "#2B2B3A", tag: "I" }));
+          setChips([["Ben"], ["and"], ["I"], ["play."]], 24, 270);
+          atW("pWe", "we", function () { setChips([["We", "p"], ["play!"]], 24, 270); add('<ellipse class="pop" cx="255" cy="196" rx="92" ry="76" fill="none" stroke="#7A4FD8" stroke-width="5"/>'); $("ben").firstChild.classList.add("hopr"); $("me").firstChild.classList.add("hopr"); SFX.ding(); pin("we", "Ben + I", "me and others"); }, 2);
+          hold(wAt("pWe", "play", 2) + 1000);
+        }],
+        ["pWeq", "<b>Mia and I</b> swim. Which word can take the place of <b>Mia and I</b>?", "Mia and I swim. 哪个词可以代替 Mia and I？", function () {
+          famStage(); add(kid("mia", 210, 250, 1, { girl: 1, shirt: "#FFB020", tag: "Mia" }) + kid("me", 300, 250, 1, { girl: 1, shirt: "#FF7A9A", hair: "#2B2B3A", tag: "I" }));
+          setChips([["Mia"], ["and"], ["I"], ["swim."]], 24, 270);
+        }, quiz(["She", "We"], 1, ["pWeok", "Yes! Mia and me, together: " + cs("we", "p") + "!", "对！Mia 和我，一起：we。"], ["pWeno", "<b>She</b> is only Mia. Mia and I means me and Mia together: " + cs("we", "p") + "!", "she 只指 Mia。Mia and I 是我和 Mia：we。"], "We")],
+        // they
+        ["pThey", cs("they", "p") + " means <b>other</b> people or things, <b>more than one</b>. Tom and Lily run. " + cs("They", "p") + " run! The cats sleep. " + cs("They", "p") + " sleep!", "they 指别人或别的东西，两个或更多。", function () {
+          famStage(); add(kid("tom", 200, 250, 0.95, { shirt: "#2FB36B", tag: "Tom" }) + kid("lily", 300, 250, 0.95, { girl: 1, shirt: "#4FA3E8", hair: "#C46A2B", tag: "Lily" }));
+          atW("pThey", "tom", function () { setChips([["Tom"], ["and"], ["Lily"], ["run."]], 24, 270); $("tom").classList.add("running"); $("lily").classList.add("running"); SFX.whoosh(); });
+          atW("pThey", "they", function () { setChips([["They", "p"], ["run!"]], 24, 270); SFX.ding(); pin("they", "Tom + Lily", "others, more than one"); }, 2);
+          atW("pThey", "cats", function () { rm("tom"); rm("lily"); [180, 260, 340].forEach(function (x) { add(miniCat(x, 250, 1, 1)); }); setChips([["The"], ["cats"], ["sleep."]], 24, 270); SFX.snore(); });
+          atW("pThey", "they", function () { setChips([["They", "p"], ["sleep!"]], 24, 270); SFX.ding(); pin("they", "Tom + Lily, the cats", "others, more than one"); }, 3);
+          hold(wAt("pThey", "sleep", 2) + 900);
+        }],
+        ["pTheyq", "<b>The dogs</b> bark. Which word can take the place of <b>the dogs</b>?", "The dogs bark. 哪个词可以代替 the dogs？", function () {
+          famStage(); add(dog("dg1", 200, 250, 0.6, 1) + dog("dg2", 320, 250, 0.6, 1)); setChips([["The"], ["dogs"], ["bark."]], 24, 260); SFX.bark(1); later(function () { SFX.bark(1); }, 350);
+        }, quiz(["It", "They"], 1, ["pTheyok", "Yes! The dogs are more than one, so " + cs("they", "p") + "!", "对！the dogs 不止一只，用 they。"], ["pTheyno", "<b>It</b> is only one thing or animal. The dogs are more than one, so " + cs("they", "p") + "!", "it 只指一个。the dogs 不止一只，用 they。"], "They")],
+        // mixed practice
+        ["pMix", "Great job! Now let's <b>mix them all up</b>!", "太棒了！现在混在一起练一练！", function () { famStage(); SFX.boing(); }],
+        ["pDrag", "Your turn! <b>Drag</b> each pronoun to the words it can take the place of.", "把每个代词拖到它能代替的词上。", function () { famStage(); },
+          { drag: [["Mia", "She", IC.girl()], ["the ball", "It", IC.ball()], ["Ben and I", "We", IC.meAnd()], ["Tom and Lily", "They", IC.two()]], ok: ["pDragOk", "Wow! You matched them all!", "哇！全部配对成功！"] }],
+        ["pm1", "Ben says to Mia, “___ are my best friend.” Which word fits?", "Ben 对 Mia 说 “___ are my best friend.” 填哪个词？", function () {
+          famStage(); add(kid("ben", 190, 250, 0.9, { shirt: "#2F6FD6", tag: "Ben" }) + kid("mia", 330, 250, 0.9, { girl: 1, shirt: "#FFB020", tag: "Mia" }));
+          add(bubble(250, 52, "___ are my best friend.", 270, 190));
+        }, quiz(["I", "You"], 1, ["pm1ok", "Yes! Ben is talking <b>to</b> Mia, so " + cs("you", "p") + "!", "对！Ben 在跟 Mia 说话，用 you。"], ["pm1no", "<b>I</b> would mean Ben himself. Ben is talking to Mia, so " + cs("you", "p") + "!", "I 是 Ben 自己。Ben 在跟 Mia 说话，用 you。"], "You")],
+        ["pm2", "<b>Ben and Tom</b> play soccer. Which word can take the place of <b>Ben and Tom</b>?", "Ben and Tom play soccer. 哪个词可以代替 Ben and Tom？", function () {
+          famStage(); add(kid("ben", 190, 250, 0.95, { shirt: "#2F6FD6", tag: "Ben" }) + kid("tom", 310, 250, 0.95, { shirt: "#2FB36B", tag: "Tom" }) + ball("sb", 250, 238, 13)); setChips([["Ben"], ["and"], ["Tom"], ["play"], ["soccer."]], 24, 260);
+        }, quiz(["We", "They"], 1, ["pm2ok", "Yes! Ben and Tom are other people, more than one: " + cs("they", "p") + "!", "对！Ben 和 Tom 是别人，不止一个：they。"], ["pm2no", "<b>We</b> has <b>me</b> in it. Ben and Tom are other people, so " + cs("they", "p") + "!", "we 里面有“我”。Ben 和 Tom 是别人，用 they。"], "They")],
+        ["pm3", "<b>The cat</b> is sleeping. Which word can take the place of <b>the cat</b>?", "The cat is sleeping. 哪个词可以代替 the cat？", function () {
+          famStage(); add(miniCat(260, 250, 1.6, 1)); setChips([["The"], ["cat"], ["is"], ["sleeping."]], 24, 260); SFX.snore();
+        }, quiz(["She", "It"], 1, ["pm3ok", "Yes! The cat is one animal, so " + cs("it", "p") + "!", "对！猫是一只动物，用 it。"], ["pm3no", "<b>She</b> is for a girl or a woman. The cat is one animal, so " + cs("it", "p") + "!", "she 指女孩或女人。猫是一只动物，用 it。"], "It")],
+        ["pm4", "<b>Mom and Dad</b> cook. Which word can take the place of <b>Mom and Dad</b>?", "Mom and Dad cook. 哪个词可以代替 Mom and Dad？", function () {
+          famStage(); add(kid("qmom", 170, 250, 1.1, { girl: 1, shirt: "#E5533D", tag: "Mom" }) + pot(260, 250) + kid("qdad", 350, 250, 1.15, { shirt: "#2F6FD6", tag: "Dad" })); setChips([["Mom"], ["and"], ["Dad"], ["cook."]], 24, 260);
+        }, quiz(["He", "They"], 1, ["pm4ok", "Yes! Mom and Dad are two people, so " + cs("they", "p") + "!", "对！妈妈和爸爸是两个人，用 they。"], ["pm4no", "<b>He</b> is only one boy or man. Mom and Dad are two people, so " + cs("they", "p") + "!", "he 只指一个男孩或男人。妈妈和爸爸是两个人，用 they。"], "They")],
+        restStep("p"),
+      ],
+    },
+    { // 5 adverb
+      start: function () { board(true); dStage(); },
+      steps: [
+        ["d1", cs("Adverb", "d") + ": I tell <b>how</b>, <b>when</b> or <b>where</b> something happens.", "副词：我说明动作怎样、何时、何地发生。", function () {}],
+        // how
+        ["dH", "First, adverbs can tell <b>how</b> something happens.", "第一种：副词可以说明动作“怎样”发生。", function () { dStage(); add(bubble(270, 120, "How?", 120, 270)); SFX.boing(); }],
+        ["d2", "The snail moves " + cs("slowly", "d") + ". The rabbit runs " + cs("quickly", "d") + ".", "蜗牛慢慢地爬，兔子飞快地跑。", function () {
+          show(svg(BG + '<rect x="130" y="120" width="300" height="6" rx="3" fill="#D5E2F2"/><rect x="130" y="196" width="300" height="6" rx="3" fill="#D5E2F2"/><rect x="420" y="80" width="8" height="130" fill="#1E2A4A"/>' + P0() + monster("d", 520, 294, 0.85, "mon")));
+          add(snail(160, 118, "sn") + rabbit(160, 194, "rb"));
+          var sn = $("sn"), rb = $("rb");
+          sn.style.transition = "transform 7s linear"; rb.style.transition = "transform 1.3s cubic-bezier(.4,0,.6,1)";
+          later(function () { sn.style.transform = "translate(250px,118px)"; }, 100);
+          atW("d2", "rabbit", function () { rb.style.transform = "translate(410px,194px)"; SFX.whoosh(); });
+          atW("d2", "quickly", function () { pinX("how", "How?", "slowly, quickly", "tells how something happens", "d"); }, 1, 400);
+        }],
+        ["d2b", "Listen! The puppy barks " + cs("quietly", "d") + ". Now the puppy barks " + cs("loudly", "d") + "!", "听！小狗轻轻地叫……现在大声地叫！", function () {
+          show(svg(BG + P0() + monster("d", 520, 294, 0.85, "mon") + dog("pup", 260, 250, 0.7, 1)));
+          atW("d2b", "quietly", function () { setChips([["barks"], ["quietly", "d"]], 24, 260, true); add('<g id="wf">' + bubble(170, 120, "woof", 90, 210) + "</g>"); SFX.bark(0); });
+          atW("d2b", "loudly", function () { rm("wf"); setChips([["barks"], ["loudly", "d"]], 24, 260, true); add('<g transform="translate(170 118)"><g class="pop"><text x="0" y="0" text-anchor="middle" font-size="50" font-weight="800" fill="#E5533D" style="font-family:Fredoka,sans-serif">WOOF!</text></g></g>'); $("dogrun").classList.add("wob"); SFX.bark(1); later(function () { SFX.bark(1); }, 380); });
+          atW("d2b", "loudly", function () { pinX("how", "How?", "slowly, quickly, quietly, loudly", "tells how something happens", "d"); }, 1, 1000);
+          hold(wAt("d2b", "loudly") + 1600);
+        }],
+        ["d3", "Lots of <b>how</b> adverbs end in " + cs("-ly", "d") + ": slow → slow<b>ly</b>, quick → quick<b>ly</b>.", "很多说明“怎样”的副词以 -ly 结尾：slow → slowly，quick → quickly。", function () {
+          dStage();
+          add('<g class="pop"><rect x="130" y="16" width="300" height="50" rx="14" fill="#fff" stroke="#1F9E5A" stroke-width="4"/><text x="280" y="50" text-anchor="middle" font-size="24" font-weight="700" fill="#1E2A4A" style="font-family:Fredoka,sans-serif">slow<tspan fill="#1F9E5A">ly</tspan>   quick<tspan fill="#1F9E5A">ly</tspan></text></g>');
+          add(snail(200, 160, "lys") + rabbit(360, 160, "lyr"));
+          feed(["slowly", "quickly"], "mon", { x: 280, y: 40, delay: wAt("d3", "quickly") + 600, gap: 900, k: "d" });
+          atW("d3", "quickly", function () { pinX("how", "How?", "slowly, quickly, quietly, loudly", "tells how · often ends in -ly", "d"); }, 2, 300);
+          hold(wAt("d3", "quickly", 2) + 2400);
+        }],
+        ["d4", "Your turn! <b>The bird sings.</b> How does it sing? Which word is the adverb?", "轮到你了！鸟儿在唱歌。怎么唱？哪个词是副词？", function () {
+          show(svg(BG + P0() + monster("d", 520, 294, 0.85, "mon") + bird(270, 196)));
+          SFX.tweet(); later(SFX.tweet, 1300); later(SFX.tweet, 2600);
+        }, quiz(["sweet", "sweetly"], 1, ["dok", "Yum! " + cs("sweetly", "d") + " tells how the bird sings!", "好吃！sweetly 说明鸟儿怎么唱。"], ["dno", "<b>sweet</b> is an adjective. To tell how it sings, add -ly: " + cs("sweetly", "d") + "!", "sweet 是形容词。要说明怎么唱，加 -ly：sweetly！"], "sweetly")],
+        ["dHq2", "<b>The cat walks quietly.</b> Which word tells <b>how</b>?", "The cat walks quietly. 哪个词说明“怎样”？", function () {
+          dStage(); add('<g id="qcw" class="crawl" style="transform:translate(0px,0px)">' + miniCat(170, 250, 1.3) + "</g>"); setChips([["The"], ["cat"], ["walks"], ["quietly."]], 24, 250);
+          later(function () { var c = $("qcw"); if (c) c.style.transform = "translate(180px,0px)"; }, 400);
+        }, quiz(["walks", "quietly"], 1, ["dHok2", "Yum! " + cs("quietly", "d") + " tells how the cat walks!", "好吃！quietly 说明猫怎么走。"], ["dHno2", "<b>walks</b> is the action. How does the cat walk? " + cs("quietly", "d") + "!", "walks 是动作。猫怎么走？quietly！"], "quietly")],
+        // when
+        ["d5", "Next, adverbs can tell <b>when</b>. I play " + cs("today", "d") + ". I go to bed " + cs("now", "d") + ".", "第二种：说明“何时”。我今天玩。我现在去睡觉。", function () {
+          dStage(); add(bubble(400, 70, "When?", 120, 400));
+          add(kid("dk", 230, 250, 1, { shirt: "#FFB020" }) + ball("db", 280, 238, 13));
+          atW("d5", "today", function () { setChips([["I"], ["play"], ["today.", "d"]], 24, 240, true); add(calendar(370, 170)); $("dk").firstChild.classList.add("hopr"); SFX.ding(); });
+          atW("d5", "bed", function () { rm("db"); rm("cal"); $("dk").firstChild.classList.remove("hopr"); setKid("dk", 230, 250, 1, { shirt: "#FFB020", sleep: 1 }); setChips([["I"], ["go"], ["to"], ["bed"], ["now.", "d"]], 24, 240, true); add(clock(370, 170)); SFX.snore(); });
+          atW("d5", "now", function () { pinX("when", "When?", "today, now", "tells when", "d"); }, 1, 600);
+          hold(wAt("d5", "now") + 1600);
+        }],
+        ["dWq", "Your turn! <b>I swim today.</b> Which word tells <b>when</b>?", "I swim today. 哪个词说明“何时”？", function () { dStage(); add(pool(120, 210, 300) + swimmer(250, 228, 1.3) + calendar(380, 120, 1)); setChips([["I"], ["swim"], ["today."]], 24, 250); SFX.whoosh(); },
+          quiz(["swim", "today"], 1, ["dWok", "Yum! " + cs("today", "d") + " tells when!", "好吃！today 说明何时。"], ["dWno", "<b>swim</b> is the action. When do I swim? " + cs("today", "d") + "!", "swim 是动作。什么时候游？today！"], "today")],
+        ["dWq2", "<b>We eat lunch now.</b> Which word tells <b>when</b>?", "We eat lunch now. 哪个词说明“何时”？", function () {
+          dStage(); add(kid("l1", 190, 250, 0.95, { shirt: "#2F6FD6", apple: 1, eat: 1 }) + kid("l2", 290, 250, 0.95, { girl: 1, shirt: "#FF7A9A", apple: 1, eat: 1 }) + clock(400, 90, 1)); setChips([["We"], ["eat"], ["lunch"], ["now."]], 24, 250); SFX.chomp(); later(SFX.chomp, 500);
+        }, quiz(["lunch", "now"], 1, ["dWok2", "Yum! " + cs("now", "d") + " tells when!", "好吃！now 说明何时。"], ["dWno2", "<b>lunch</b> is a thing. When do we eat? " + cs("now", "d") + "!", "lunch 是东西。什么时候吃？now！"], "now")],
+        // where
+        ["d6", "And adverbs can tell <b>where</b>. The cat sleeps " + cs("outside", "d") + ". Come " + cs("here", "d") + "!", "第三种：说明“何地”。猫在外面睡觉。到这里来！", function () {
+          show(svg(BG + P0() + monster("d", 520, 294, 0.85, "mon") + house(190, 250)));
+          atW("d6", "cat", function () { setChips([["The"], ["cat"], ["sleeps"], ["outside.", "d"]], 24, 260); add(miniCat(330, 250, 1, 1)); SFX.snore(); });
+          atW("d6", "outside", function () { setChips([["The"], ["cat"], ["sleeps"], ["outside.", "d"]], 24, 260, true); add('<g class="pop"><path d="M250 150 Q300 140 320 186" stroke="#1F9E5A" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M320 192 l-12 -12 l14 -4Z" fill="#1F9E5A"/></g>'); SFX.ding(); });
+          atW("d6", "come", function () { show(svg(BG + P0() + monster("d", 520, 294, 0.85, "mon") + kid("ck", 230, 250, 1, { shirt: "#2FB36B" }))); setChips([["Come"], ["here!", "d"]], 24, 260, true); add('<g class="pop"><path d="M320 180 V226" stroke="#1F9E5A" stroke-width="7" stroke-linecap="round"/><path d="M308 220 l12 16 l12 -16Z" fill="#1F9E5A"/><ellipse cx="320" cy="246" rx="30" ry="8" fill="#BDEFD3"/></g>'); $("ck").firstChild.classList.add("hopr"); SFX.boing(); });
+          atW("d6", "here", function () { pinX("where", "Where?", "outside, here", "tells where", "d"); }, 1, 600);
+          hold(wAt("d6", "here") + 1600);
+        }],
+        ["dPq", "Your turn! <b>Put the box here.</b> Which word tells <b>where</b>?", "Put the box here. 哪个词说明“何地”？", function () {
+          dStage(); add('<ellipse cx="320" cy="252" rx="44" ry="9" fill="#FFB020"/><g transform="translate(320 150)"><g class="bob"><path d="M0 0 V34 M-14 20 L0 36 L14 20" stroke="#E5533D" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g>' + kid("bxk", 160, 250, 0.95, { shirt: "#2F6FD6" }) + crate("bx", 200, 214));
+          setChips([["Put"], ["the"], ["box"], ["here."]], 24, 250);
+          later(function () { var b = $("bx"); if (b) b.style.transform = "translate(320px,250px)"; SFX.stomp(); }, 700);
+        },
+          quiz(["box", "here"], 1, ["dPok", "Yum! " + cs("here", "d") + " tells where!", "好吃！here 说明在哪里。"], ["dPno", "<b>box</b> is a thing. Where do we put it? " + cs("here", "d") + "!", "box 是东西。放在哪里？here！"], "here")],
+        ["dPq2", "<b>My dog sleeps outside.</b> Which word tells <b>where</b>?", "My dog sleeps outside. 哪个词说明“何地”？", function () {
+          dStage(); add(tree(130, 250, 0.9) + doghouse(380, 250) + dog("sdog", 260, 250, 0.8, 1) + '<text class="zz" x="200" y="150" font-size="24" font-weight="800" fill="#2F6FD6" style="font-family:Fredoka,sans-serif">z z</text>'); setChips([["My"], ["dog"], ["sleeps"], ["outside."]], 24, 250); SFX.snore();
+        }, quiz(["dog", "outside"], 1, ["dPok2", "Yum! " + cs("outside", "d") + " tells where!", "好吃！outside 说明在哪里。"], ["dPno2", "<b>dog</b> is an animal, a noun. Where does it sleep? " + cs("outside", "d") + "!", "dog 是动物，是名词。它在哪里睡？outside！"], "outside")],
+        // trick + mixed
+        ["d7", "A trick: find the action, then ask <b>How? When? Where?</b> The answer is the adverb!", "小窍门：找到动作，再问“怎样？何时？何地？”，答案就是副词。", function () {
+          dStage();
+          [["how", 160, "How?"], ["when", 270, "When?"], ["where", 380, "Where?"]].forEach(function (q) { atW("d7", q[0], function () { add(bubble(q[1], 110, q[2], 100, q[1])); SFX.boing(); }); });
+          atW("d7", "adverb", function () { add(chips([["adverb!", "d"]], 190, 270, "adv")); SFX.ding(); });
+        }],
+        ["dMix", "Great job! Now let's <b>mix them up</b>!", "太棒了！现在混在一起练一练！", function () { dStage(); SFX.boing(); }],
+        ["dm1", "<b>We play outside today.</b> Which word tells <b>where</b>?", "We play outside today. 哪个词说明“何地”？", function () {
+          dStage(); add(sun(400, 70) + tree(120, 250, 0.8) + house(390, 250) + kid("w1", 200, 250, 0.85, { shirt: "#2F6FD6" }) + kid("w2", 300, 250, 0.85, { girl: 1, shirt: "#FF7A9A" }) + ball("wb", 250, 200, 12));
+          $("w1").firstChild.classList.add("hopr"); later(function () { var w = $("w2"); if (w) w.firstChild.classList.add("hopr"); }, 250);
+          setChips([["We"], ["play"], ["outside"], ["today."]], 24, 250);
+        },
+          quiz(["today", "outside"], 1, ["dm1ok", "Yum! " + cs("outside", "d") + " tells where!", "好吃！outside 说明在哪里。"], ["dm1no", "<b>today</b> tells when, not where. Where do we play? " + cs("outside", "d") + "!", "today 说明何时，不是何地。在哪里玩？outside！"], "outside")],
+        ["dm2", "<b>Sam talks loudly.</b> Which word is the adverb?", "Sam talks loudly. 哪个词是副词？", function () {
+          dStage(); add(kid("sam", 190, 250, 1, { shirt: "#FFB020", tag: "Sam" }) + '<g transform="translate(330 150)"><g class="loud"><path d="M-70 -40 L-50 -56 L-30 -38 L-6 -60 L8 -38 L34 -58 L44 -34 L72 -40 L58 -14 L76 6 L48 10 L52 38 L24 24 L6 46 L-8 22 L-36 40 L-36 14 L-70 12 L-52 -12Z" fill="#FFE1DB" stroke="#E5533D" stroke-width="4" stroke-linejoin="round"/><text x="2" y="2" text-anchor="middle" font-size="30" font-weight="800" fill="#E5533D" style="font-family:Fredoka,sans-serif">HELLO!</text></g></g>');
+          setChips([["Sam"], ["talks"], ["loudly."]], 24, 250); SFX.bark(true);
+        },
+          quiz(["talks", "loudly"], 1, ["dm2ok", "Yum! " + cs("loudly", "d") + " tells how Sam talks!", "好吃！loudly 说明 Sam 怎么说话。"], ["dm2no", "<b>talks</b> is the action, a verb. How does Sam talk? " + cs("loudly", "d") + "!", "talks 是动作，是动词。Sam 怎么说话？loudly！"], "loudly")],
+        ["dm3", "<b>I read now.</b> Which word is the adverb?", "I read now. 哪个词是副词？", function () {
+          dStage(); add(kid("rn", 230, 250, 1.05, { shirt: "#FFB020", book: 1 }) + clock(380, 100, 1)); setChips([["I"], ["read"], ["now."]], 24, 250);
+        }, quiz(["read", "now"], 1, ["dm3ok", "Yum! " + cs("now", "d") + " tells when I read!", "好吃！now 说明我什么时候读书。"], ["dm3no", "<b>read</b> is the action, a verb. When do I read? " + cs("now", "d") + "!", "read 是动作，是动词。我什么时候读？now！"], "now")],
+        restStep("d"),
+      ],
+    },
+    { // 6 the team builds a sentence
+      start: function () { show(svg(BG + P0() + dog("dg", 360))); },
+      steps: [
+        ["b1", 'Now the whole team builds a sentence! The <span class="n">dog</span> <span class="v">runs</span>.', "现在整个小队一起造句：The dog runs.", function () { setChips([["The"], ["dog", "n"], ["runs.", "v"]], 250, 360, true); }],
+        ["b2", 'The <span class="a">big</span> dog runs <span class="d">quickly</span>.', "big 说明是什么样的狗，quickly 说明它怎么跑。", function () {
+          setChips([["The"], ["big", "a"], ["dog", "n"], ["runs", "v"], ["quickly.", "d"]], 250, 360, true);
+          $("dg").style.transform = "translate(360px,214px) scale(1.3)";
+          later(function () { $("dogrun").classList.add("fast"); $("lines").innerHTML = '<g class="speed"><path d="M70 -60 h40 M74 -40 h52 M70 -20 h36" stroke="#1F9E5A" stroke-width="6" stroke-linecap="round"/></g>'; SFX.whoosh(); }, 1600);
+        }],
+        ["b3", 'Uh oh! “The <span style="color:#E5533D">quickly</span> dog”? Silly! <b>quickly</b> can\'t describe the dog. That\'s Adjective\'s job!', "哎呀！quickly 不能描述狗，那是形容词的工作！", function () {
+          setChips([["The"], ["quickly", "bad"], ["dog", "n"], ["runs.", "v"]], 250, 360);
+          $("dogrun").classList.remove("fast"); $("lines").innerHTML = '<text x="-40" y="-110" font-size="44" font-weight="800" fill="#E5533D" style="font-family:Fredoka,sans-serif">?</text>';
+          $("dogrun").classList.add("wob"); SFX.spit();
+        }],
+        ["b4", '<span class="p">It</span> runs quickly. <b>It</b> takes the place of the big dog.', "It 是代词，代替了 the big dog。", function () {
+          $("dogrun").classList.remove("wob"); $("dogrun").classList.add("fast"); $("lines").innerHTML = '<g class="speed"><path d="M70 -60 h40 M74 -40 h52 M70 -20 h36" stroke="#1F9E5A" stroke-width="6" stroke-linecap="round"/></g>';
+          setChips([["It", "p"], ["runs", "v"], ["quickly.", "d"]], 250, 360, true);
+          add('<g class="pop"><rect x="270" y="24" width="160" height="38" rx="19" fill="#ECE3FF" stroke="#7A4FD8" stroke-width="4"/><text x="350" y="50" text-anchor="middle" font-size="20" font-weight="800" fill="#5A35A8" style="font-family:Fredoka,sans-serif">It = the big dog</text></g>');
+        }],
+      ],
+    },
+    { // 7 one word, two jobs
+      start: function () { show(svg(BG + P0() + monster("v", 250, 300, 0.62, "mv") + monster("n", 530, 300, 0.62, "mn") + frog(390, 236, 0.9, "fr"))); },
+      steps: [
+        ["j1", "One last secret: some words can do <b>two jobs</b>!", "最后一个秘密：有些词能做两种工作！", function () {}],
+        ["j2", 'I <span class="v">jump</span> high. Here, jump is an <b>action</b>: verb!', "这里 jump 是一个动作，是动词！", function () {
+          $("fr").firstChild.classList.add("jump"); SFX.boing(); later(SFX.boing, 1100); later(SFX.boing, 2200);
+          setChips([["I"], ["jump", "v"], ["high."]], 30, 390);
+          feed(["jump"], "mv", { x: 390, y: 50, delay: wAt("j2", "verb"), k: "v" }); hold(wAt("j2", "verb") + 1400);
+        }],
+        ["j3", 'That was a big <span class="n">jump</span>! Remember? <b>a</b> jump, with <b>a</b> in front. Here, jump is a <b>thing</b>: noun!', "还记得吗？a jump，前面有 a。这里 jump 是一个东西（一次跳跃），是名词！", function () {
+          $("fr").firstChild.classList.remove("jump");
+          setChips([["That"], ["was"], ["a"], ["big"], ["jump!", "n"]], 30, 390);
+          add('<g class="pop"><circle cx="390" cy="120" r="30" fill="#FFD84D" stroke="#E0B400" stroke-width="5"/><text x="390" y="128" text-anchor="middle" font-size="20" font-weight="800" fill="#8A6A00" style="font-family:Fredoka,sans-serif">WOW</text></g>');
+          feed(["jump"], "mn", { x: 470, y: 50, delay: wAt("j3", "noun"), k: "n" }); hold(wAt("j3", "noun") + 1400);
+        }],
+        ["j4", "So always look at what the word <b>does</b> in the sentence.", "所以要看这个词在句子里做什么。", function () { $("mv").firstChild.firstChild.classList.add("hopr"); $("mn").firstChild.firstChild.classList.add("hopr"); }],
+      ],
+    },
+    { // 8 final mixed review
+      start: function () { show(svg(BG + P0())); },
+      steps: [
+        ["r0", "<b>Final challenge!</b> All five monsters are hungry. Let's mix everything up!", "最后挑战！五个怪兽都饿了，所有词性混在一起练！", function () {
+          show(svg(BG + P0())); ["n", "v", "a", "p", "d"].forEach(function (k, i) { later(function () { add(monster(k, 190 + i * 92, 250, 0.52, "t" + i)); SFX.boing(); }, 400 + i * 400); });
+        }],
+        ["r1", "<b>The frog jumps.</b> Which word is the <b>noun</b>?", "The frog jumps. 哪个词是名词？", function () {
+          qStage("n"); add(frog(250, 250, 1.2, "rf", "jump")); setChips([["The"], ["frog"], ["jumps."]], 24, 250); SFX.boing();
+        }, quiz(["frog", "jumps"], 0, ["r1ok", "Yum! A " + cs("frog", "n") + " is an animal. Noun!", "好吃！frog 是动物，是名词。"], ["r1no", "<b>jumps</b> is what the frog does. That's a verb. I want " + cs("frog", "n") + "!", "jumps 是青蛙的动作，是动词。我要 frog！"], "frog")],
+        ["r2", "<b>Mia runs quickly.</b> Which word is the <b>verb</b>?", "Mia runs quickly. 哪个词是动词？", function () {
+          qStage("v"); add(kid("rmia", 150, 250, 1, { girl: 1, shirt: "#FFB020", tag: "Mia" })); var m = $("rmia"); m.classList.add("running"); m.style.transition = "transform 1.6s linear";
+          later(function () { m.style.transform = "translate(330px,250px) scale(1)"; SFX.whoosh(); }, 300); setChips([["Mia"], ["runs"], ["quickly."]], 24, 250);
+        }, quiz(["runs", "quickly"], 0, ["r2ok", "Yum! " + cs("runs", "v") + " is the action!", "好吃！runs 是动作。"], ["r2no", "<b>quickly</b> tells how. That's an adverb. I want " + cs("runs", "v") + "!", "quickly 说明怎样，是副词。我要 runs！"], "runs")],
+        ["r3", "<b>I see a big dog.</b> Which word is the <b>adjective</b>?", "I see a big dog. 哪个词是形容词？", function () {
+          qStage("a"); add(dog("rdog", 290, 250, 1.5, 1)); setChips([["I"], ["see"], ["a"], ["big"], ["dog."]], 24, 250); SFX.bark(true);
+        }, quiz(["see", "big"], 1, ["r3ok", "Yum! " + cs("big", "a") + " tells what kind of dog!", "好吃！big 说明是什么样的狗。"], ["r3no", "<b>see</b> is an action. What kind of dog? " + cs("big", "a") + "!", "see 是动作。什么样的狗？big！"], "big")],
+        ["r4", "<b>Tom has a cat. He loves it.</b> Which word is a <b>pronoun</b>?", "Tom has a cat. He loves it. 哪个词是代词？", function () {
+          qStage("p"); add(kid("rtom", 200, 250, 1, { shirt: "#2FB36B", tag: "Tom" }) + miniCat(300, 250, 1.1) + heart(250, 120)); setChips([["He"], ["loves"], ["it."]], 24, 250);
+        }, quiz(["He", "cat"], 0, ["r4ok", "Yes! " + cs("He", "p") + " takes the place of Tom!", "对！He 代替了 Tom。"], ["r4no", "<b>cat</b> is a noun. " + cs("He", "p") + " takes the place of Tom!", "cat 是名词。He 代替了 Tom。"], "He")],
+        ["r5", "<b>The baby sleeps quietly.</b> Which word is the <b>adverb</b>?", "The baby sleeps quietly. 哪个词是副词？", function () {
+          qStage("d"); add('<g transform="translate(260 250) scale(2.6)">' + IC.sleep() + "</g>"); setChips([["The"], ["baby"], ["sleeps"], ["quietly."]], 24, 250); SFX.snore();
+        }, quiz(["baby", "quietly"], 1, ["r5ok", "Yum! " + cs("quietly", "d") + " tells how the baby sleeps!", "好吃！quietly 说明宝宝怎么睡。"], ["r5no", "<b>baby</b> is a person, a noun. How does the baby sleep? " + cs("quietly", "d") + "!", "baby 是人，是名词。宝宝怎么睡？quietly！"], "quietly")],
+      ],
+    },
+    { // 9 the Word Team poster
+      start: function () { document.body.classList.add("posterMode"); show('<div class="poster" id="poster"></div>'); },
+      steps: [
+        ["w1", "Here is your <b>Word Team poster</b>!", "这是你的词语小队海报！", function () {
+          $("poster").innerHTML = [["n", "names people, places and things", "Trick: <b>a</b> / <b>the</b> ___", "teacher, park, ball"], ["v", "action words: things you do", "Trick: <b>I</b> ___", "run, jump, eat, read"], ["a", "describes a noun: size, color, feeling", "Trick: <b>the</b> ___ <b>cat</b>", "big, red, happy, fluffy"], ["p", "takes the place of a noun", "I, you, he, she, it, we, they", "Mia → she, the dogs → they"], ["d", "tells how, when or where", "Trick: find the action, ask <b>How? When? Where?</b>", "slowly, today, outside"]].map(function (r) {
+            var P = POS[r[0]];
+            return '<div class="prow" id="pr_' + r[0] + '" style="border-color:' + P.c + ';background:' + P.l + '"><svg viewBox="-70 -165 140 205" class="pm">' + monster(r[0], 0, 0, 1, "wm_" + r[0], true) + '</svg><div class="pn" style="color:' + P.d + '">' + P.en + "<small>" + P.zh + '</small></div><div class="pt"><b>' + r[1] + "</b><span class=\"tk\">" + r[2] + "</span><span>" + r[3] + "</span></div></div>";
+          }).join("");
+          SFX.ding();
+        }],
+        ["wn", cs("Noun", "n") + ": I name <b>people, places and things</b>. Put <b>a</b> or <b>the</b> in front of me: a ball!", "名词：表示人、地方和东西的名字，前面能加 a 或 the。", function () { $("pr_n").classList.add("lit"); }],
+        ["wv", cs("Verb", "v") + ": I am an <b>action</b>, something you do. I make sense after <b>I</b>: I run!", "动词：表示动作，是你能做的事，放在 I 后面说得通。", function () { $("pr_v").classList.add("lit"); }],
+        ["wa", cs("Adjective", "a") + ": I <b>describe a noun</b>: size, color, feelings. I fit in the blank: the fluffy cat!", "形容词：描述名词，比如大小、颜色、感受，能放进 the ___ cat。", function () { $("pr_a").classList.add("lit"); }],
+        ["wp", cs("Pronoun", "p") + ": I <b>take the place of a noun</b>. I, you, he, she, it, we, they. Mia becomes she!", "代词：代替名词。I、you、he、she、it、we、they。Mia 可以换成 she！", function () { $("pr_p").classList.add("lit"); }],
+        ["wd", cs("Adverb", "d") + ": I tell <b>how, when or where</b>. Find the action and ask! Slowly, today, outside.", "副词：说明怎样、何时、何地。先找动作，再问一问！", function () { $("pr_d").classList.add("lit"); }],
+        ["end", "You did it! Now let's go feed the word monsters!", "你做到了！我们去喂词语怪兽吧！", function () { SFX.burp(); Array.prototype.forEach.call(document.querySelectorAll(".prow .mwig"), function (m) { m.classList.add("hopr"); }); }],
+      ],
+    },
+  ];
+
+  /* ---------- player ---------- */
+  function say(key, cb) {
+    var my = run;
+    player.pause();
+    player.src = key ? AUDIO_DIR + key + ".mp3" : "";
+    var done = false;
+    function fin() {
+      if (done || my !== run) return;
+      done = true;
+      wait(cb, 900);
+    }
+    var who = speakerEl(key);
+    if (who) who.classList.add("talking");
+    var fin0 = fin; fin = function () { if (who) who.classList.remove("talking"); fin0(); };
+    player.onended = fin;
+    player.onerror = function () { wait(fin, 1800); };
+    var p = player.play();
+    if (p && p.catch) p.catch(function () { if (!paused) wait(fin, 2200); });
+  }
+  function caption(en, zh) {
+    enEl.innerHTML = en;
+    zhEl.textContent = zh;
+    enEl.className = "en rise";
+    void enEl.offsetWidth;
+  }
+  function dots() {
+    var h = "";
+    for (var i = 0; i < S.length; i++) h += '<i data-s="' + i + '" class="' + (i === scene ? "on" : i < scene ? "done" : "") + '"></i>';
+    dotsEl.innerHTML = h;
+  }
+  function playScene(n) {
+    run++;
+    if (paused) setPause(false);
+    $("pause").disabled = false;
+    scene = n;
+    dots();
+    chEl.innerHTML = "";
+    nextB.style.visibility = "hidden";
+    board(false); document.body.classList.remove("posterMode");
+    S[n].start();
+    step(0, run);
+  }
+  function step(i, my) {
+    if (my !== run) return;
+    var st = S[scene].steps;
+    if (i >= st.length) {
+      if (scene < S.length - 1) nextB.style.visibility = "visible";
+      else { nextB.style.visibility = "visible"; nextB.innerHTML = "Let's play! <small>开始游戏</small>"; }
+      return;
+    }
+    var s = st[i];
+    caption(s[1], s[2]);
+    if (s[3]) s[3]();
+    holdUntil = 0;
+    function go(f) { return function () { wait(f, Math.max(0, holdUntil - vnow())); }; }
+    if (s[4] && s[4].drag) return say(s[0], go(function () { dragTask(s[4], function () { step(i + 1, my); }); }));
+    if (s[4]) { s[4].ask = [s[0], s[1], s[2]]; return say(s[0], go(function () { ask(s[4], function () { step(i + 1, my); }); })); }
+    say(s[0], go(function () { step(i + 1, my); }));
+  }
+  // drag each card onto the box it belongs to (tap a card, then a box, also works)
+  function dragTask(q, cb) {
+    var my = run, left = q.drag.length, sel = null;
+    var cards = q.drag.map(function (d) { return d[1]; }).sort(function () { return Math.random() - 0.5; });
+    chEl.innerHTML = '<div class="dg"><div class="tg">' + q.drag.map(function (d) { return '<div class="tgt" data-p="' + d[1] + '">' + (d[2] ? '<svg class="ti" viewBox="-44 -58 88 64">' + d[2] + "</svg>" : "") + '<span class="nm">' + d[0] + '</span><span class="slot"></span></div>'; }).join("") +
+      '</div><div class="pc">' + cards.map(function (c) { return '<div class="pcard" data-p="' + c + '">' + c + "</div>"; }).join("") + "</div></div>";
+    try { chEl.scrollIntoView({ block: "nearest" }); } catch (e) {}
+    function drop(card, tgt) {
+      if (!tgt || tgt.classList.contains("done")) { card.classList.remove("sel"); return; }
+      if (tgt.getAttribute("data-p") === card.getAttribute("data-p")) {
+        tgt.classList.add("done"); tgt.querySelector(".slot").textContent = card.textContent; card.classList.add("used"); card.classList.remove("sel"); sel = null;
+        SFX.ding(); feed([card.textContent], "mon", { k: "p", x: 280, y: 60 });
+        if (--left === 0) { caption(q.ok[1], q.ok[2]); say(q.ok[0], function () { if (my !== run) return; wait(function () { chEl.innerHTML = ""; cb(); }, 300); }); }
+      } else {
+        SFX.spit(); tgt.classList.remove("shake"); void tgt.offsetWidth; tgt.classList.add("shake"); card.classList.remove("sel"); sel = null;
+      }
+    }
+    Array.prototype.forEach.call(chEl.querySelectorAll(".pcard"), function (card) {
+      card.addEventListener("pointerdown", function (e) {
+        if (card.classList.contains("used")) return;
+        e.preventDefault();
+        var r = card.getBoundingClientRect(), ghost = card.cloneNode(true), sx = e.clientX, sy = e.clientY, moved = false;
+        ghost.className = "pcard ghost"; ghost.style.left = r.left + "px"; ghost.style.top = r.top + "px"; ghost.style.width = r.width + "px";
+        function mv(ev) { var dx = ev.clientX - sx, dy = ev.clientY - sy; if (!moved && Math.abs(dx) + Math.abs(dy) > 6) { moved = true; document.body.appendChild(ghost); card.classList.add("lift"); } if (moved) ghost.style.transform = "translate(" + dx + "px," + dy + "px)"; }
+        function up(ev) {
+          document.removeEventListener("pointermove", mv); document.removeEventListener("pointerup", up);
+          card.classList.remove("lift");
+          if (!moved) { Array.prototype.forEach.call(chEl.querySelectorAll(".pcard.sel"), function (x) { x.classList.remove("sel"); }); sel = card; card.classList.add("sel"); return; }
+          if (ghost.parentNode) ghost.parentNode.removeChild(ghost);
+          var el = document.elementFromPoint(ev.clientX, ev.clientY);
+          drop(card, el && el.closest ? el.closest(".tgt") : null);
+        }
+        document.addEventListener("pointermove", mv); document.addEventListener("pointerup", up);
+      });
+    });
+    Array.prototype.forEach.call(chEl.querySelectorAll(".tgt"), function (t) { t.addEventListener("click", function () { if (sel) drop(sel, t); }); });
+  }
+  // a question: pick a word. In a sentence on the stage the child taps the word itself;
+  // otherwise picture buttons. A wrong pick is explained, then the child picks again.
+  function ask(q, cb) {
+    var my = run, done = false, sent = $("sent"), map = null; window.__q = q; q.tapMode = false; q.done = false; q.ready = false;
+    setTimeout(function () { try { chEl.scrollIntoView({ block: "nearest" }); } catch (e) {} }, 0);
+    var label = function (k) { return typeof q.opts[k] === "string" ? q.opts[k] : q.opts[k][0]; };
+    if (sent) {
+      map = [];
+      for (var k = 0; k < q.opts.length && map; k++) {
+        var hit = null;
+        if (typeof q.opts[k] === "string") Array.prototype.forEach.call(sent.children, function (c) { if (c.textContent.replace(/[^A-Za-z']/g, "").toLowerCase() === q.opts[k].toLowerCase()) hit = c; });
+        if (hit) map[k] = hit; else map = null;
+      }
+    }
+    var els;
+    if (map) {
+      q.tapMode = true;
+      chEl.innerHTML = '<div class="taphint">👆 Tap the word in the sentence <small>点上面句子里的词</small></div>';
+      els = map;
+      Array.prototype.forEach.call(sent.children, function (c, n) {
+        var bb = c.getBBox(), r = document.createElementNS(NS, "rect");
+        r.setAttribute("x", bb.x - 4); r.setAttribute("y", bb.y - 14); r.setAttribute("width", bb.width + 8); r.setAttribute("height", bb.height + 28); r.setAttribute("fill", "#fff"); r.setAttribute("fill-opacity", "0");
+        c.appendChild(r); c.classList.add("tapc"); c.setAttribute("data-n", n);
+        var k = map.indexOf(c); if (k >= 0) c.setAttribute("data-opt", k);
+        c.addEventListener("click", function () {
+          if (done || paused) return;
+          var k = map.indexOf(c);
+          if (k < 0) { c.classList.remove("nope"); void c.getBoundingClientRect(); c.classList.add("nope"); SFX.boing(); return; }
+          pick(k);
+        });
+      });
+    } else {
+      chEl.innerHTML = q.opts.map(function (o, k) { return typeof o === "string" ? '<button data-k="' + k + '">' + o + "</button>" : '<button data-k="' + k + '"><svg class="qi" viewBox="-44 -58 88 64">' + o[1] + "</svg>" + o[0] + "</button>"; }).join("");
+      els = Array.prototype.slice.call(chEl.querySelectorAll("button"));
+      els.forEach(function (b, k) { b.onclick = function () { if (!done) pick(k); }; });
+    }
+    q.ready = true;
+    function paint(k, how) {
+      var e = els[k]; if (!e) return;
+      if (!map) { e.className = how; if (how === "gone") e.disabled = true; return; }
+      var r = e.querySelector("rect"), t = e.querySelector("text"), C = { right: ["#DDF7E8", "#2FB36B", "#1E2A4A"], wrong: ["#FFE1DB", "#E5533D", "#1E2A4A"], gone: ["#EEF1F5", "#C9D7E8", "#9AA6B8"] }[how];
+      r.setAttribute("fill", C[0]); r.setAttribute("stroke", C[1]); t.setAttribute("fill", C[2]); e.setAttribute("data-st", how);
+    }
+    function lock(on) { if (!map) els.forEach(function (b) { if (b.className !== "gone") b.disabled = on; }); }
+    function pick(k) {
+      var good = k === q.ans; done = true; q.ready = false; lock(true);
+      paint(k, good ? "right" : "wrong");
+      var r = good ? q.ok : q.no;
+      caption(r[1], r[2]);
+      if (q.after) q.after(good, label(k));
+      say(r[0], function () {
+        if (my !== run) return;
+        if (good) { q.done = true; wait(function () { chEl.innerHTML = ""; if (map) Array.prototype.forEach.call(sent.children, function (c) { c.classList.remove("tapc"); }); cb(); }, 300); return; }
+        // try again: the wrong word goes grey, the question comes back
+        wait(function () { paint(k, "gone"); if (map) map[k] = null; caption(q.ask[1], q.ask[2]); done = false; q.ready = true; lock(false); }, 500);
+      });
+    }
+  }
+  dotsEl.addEventListener("click", function (e) { var t = e.target; if (t && t.hasAttribute && t.hasAttribute("data-s") && scene >= 0) playScene(+t.getAttribute("data-s")); });
+  var wasPlaying = false;
+  function setPause(on) {
+    if (on === paused) return;
+    var pb = $("pause");
+    if (on) {
+      paused = true; pauseAt = Date.now();
+      timers.forEach(function (t) { clearTimeout(t.h); });
+      wasPlaying = !player.paused; player.pause();
+      document.body.classList.add("isPaused");
+      pb.innerHTML = "▶ Play <small>继续</small>"; pb.classList.add("go");
+    } else {
+      pausedMs += Date.now() - pauseAt; paused = false;
+      timers.forEach(arm);
+      if (wasPlaying) { var q = player.play(); if (q && q.catch) q.catch(function () {}); }
+      document.body.classList.remove("isPaused");
+      pb.innerHTML = "⏸ Pause <small>暂停</small>"; pb.classList.remove("go");
+    }
+  }
+  $("pause").onclick = function () { setPause(!paused); };
+  nextB.onclick = function () {
+    if (scene < S.length - 1) playScene(scene + 1);
+    else toGames();
+  };
+  document.getElementById("again").onclick = function () { playScene(scene); };
+  document.getElementById("skip").onclick = toGames;
+  function toGames() {
+    run++; if (paused) setPause(false); player.pause(); $("pause").disabled = true;
+    try { var S0 = JSON.parse(localStorage.getItem("lef_skills_v1")) || {}; S0.lv = S0.lv || {}; S0.lv[LEVEL_ID] = S0.lv[LEVEL_ID] || {}; S0.lv[LEVEL_ID].seen = 1; localStorage.setItem("lef_skills_v1", JSON.stringify(S0)); } catch (e) {}
+    location.href = LEVEL_ID + ".html?play=1";
+  }
+  try { var pe = document.getElementById("pet"), pp = window.MathPet && MathPet.get(); if (pe && pp) pe.innerHTML = MathPet.pic(pp, "happy", 48); } catch (e) {}
+  document.getElementById("startBtn").onclick = function () { ac(); playScene(0); };
+  dots();
+})();
+</script>
+</body>
+</html>

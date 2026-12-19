@@ -23,7 +23,7 @@
   var CATALOG = {
     "Grade 3": {
       grammar: [
-        ["Parts of Speech", "词性车间", [["g3-parts-of-speech", "Nouns, verbs, adjectives & more", "名词、代词、动词、形容词、副词", null]]],
+        ["Parts of Speech", "词性车间", [["g3-parts-of-speech", "Nouns, verbs, adjectives & more", "名词、代词、动词、形容词、副词", "english/g3-parts-of-speech.html"]]],
         ["Nouns", "名词车间", [["g3-plurals", "Plurals", "规则和不规则复数", null], ["g3-abstract-nouns", "Abstract nouns", "抽象名词", null]]],
         ["Verbs", "动词车间", [["g3-irregular-verbs", "Regular & irregular verbs", "规则和不规则动词", null], ["g3-verb-tenses", "Past, present & future", "一般过去时、现在时、将来时", null]]],
         ["Agreement", "搭配车间", [["g3-agreement", "Subject–verb & pronoun agreement", "主谓一致、代词一致", null]]],
@@ -243,6 +243,12 @@
     more: "Long words: more / most 长单词用 more / most",
     irr: "good–better–best, bad–worse–worst 特殊变化",
     check: "Seeing that a sentence is already right 判断句子没有错",
+    noun: "Nouns: people, places, things 名词：人、地方、东西",
+    verb: "Verbs: action words 动词：表示动作",
+    adj: "Adjectives: describe a noun 形容词：描述名词",
+    pron: "Pronouns: I, you, he, she, it, we, they 代词",
+    adv: "Adverbs: how, when, where 副词：怎样、何时、何地",
+    two: "One word, two jobs (I jump / a jump) 一词两用",
   };
   function nameOf(id) {
     var out = null;
