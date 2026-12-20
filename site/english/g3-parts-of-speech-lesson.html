@@ -19,6 +19,10 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,ui-r
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #C9D7E8}
 .btn.go{background:var(--grn);color:#fff;box-shadow:0 4px 0 #1E7F4B}
 .btn small{font-weight:800;font-size:13px;margin-left:4px}
+/* buttons under the stage: English on top, Chinese below, so they fit in one row */
+.ctl .btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;border-radius:18px;padding:7px 14px}
+.ctl .btn small{margin:2px 0 0;font-size:12px}
+.ctl .lft{flex-wrap:nowrap;gap:8px}
 .dots{display:flex;gap:6px;justify-content:center;margin:2px 0 10px}
 .dots i{width:10px;height:10px;border-radius:50%;background:#C9D7E8}
 .dots i.on{background:var(--blu)}
@@ -262,7 +266,7 @@ position:relative;display:flex;align-items:center;gap:6px;padding:26px 28px;min-
   <div class="board" id="board"></div>
   <div class="cap"><div class="en" id="en">&nbsp;</div><div class="zh" id="zh">&nbsp;</div><div class="choices" id="choices"></div></div>
   <div class="ctl">
-    <span class="lft"><button class="btn" id="again">↺ Again <small>再看一遍</small></button> <button class="btn" id="pause" disabled>⏸ Pause <small>暂停</small></button></span>
+    <span class="lft"><button class="btn" id="prev" disabled>◀ Back <small>上一节</small></button> <button class="btn" id="again">↺ Again <small>再看一遍</small></button> <button class="btn" id="pause" disabled>⏸ Pause <small>暂停</small></button></span>
     <button class="btn go" id="next" style="visibility:hidden">Next ▶ <small>下一步</small></button>
   </div>
 </div>
@@ -1079,6 +1083,7 @@ var LEVEL_ID = "g3-parts-of-speech", AUDIO_DIR = "audio/g3-parts-of-speech/L-";
     if (paused) setPause(false);
     $("pause").disabled = false;
     scene = n;
+    document.getElementById("prev").disabled = n === 0;
     dots();
     chEl.innerHTML = "";
     nextB.style.visibility = "hidden";
@@ -1223,6 +1228,8 @@ var LEVEL_ID = "g3-parts-of-speech", AUDIO_DIR = "audio/g3-parts-of-speech/L-";
     else toGames();
   };
   document.getElementById("again").onclick = function () { playScene(scene); };
+  // go back one part, so a child who forgot can look again
+  document.getElementById("prev").onclick = function () { if (scene > 0) playScene(scene - 1); };
   document.getElementById("skip").onclick = toGames;
   function toGames() {
     run++; if (paused) setPause(false); player.pause(); $("pause").disabled = true;
