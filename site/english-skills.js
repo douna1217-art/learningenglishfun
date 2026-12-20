@@ -24,7 +24,7 @@
     "Grade 3": {
       grammar: [
         ["Parts of Speech", "词性车间", [["g3-parts-of-speech", "Nouns, verbs, adjectives & more", "名词、代词、动词、形容词、副词", "english/g3-parts-of-speech.html"]]],
-        ["Nouns", "名词车间", [["g3-plurals", "Plurals", "规则和不规则复数", null], ["g3-abstract-nouns", "Abstract nouns", "抽象名词", null]]],
+        ["Nouns", "名词车间", [["g3-plurals", "Plurals", "规则和不规则复数", "english/g3-plurals.html"], ["g3-abstract-nouns", "Abstract nouns", "抽象名词", null]]],
         ["Verbs", "动词车间", [["g3-irregular-verbs", "Regular & irregular verbs", "规则和不规则动词", null], ["g3-verb-tenses", "Past, present & future", "一般过去时、现在时、将来时", null]]],
         ["Agreement", "搭配车间", [["g3-agreement", "Subject–verb & pronoun agreement", "主谓一致、代词一致", null]]],
         ["Comparing", "比较车间", [["g3-comparatives", "Comparing words", "比较级和最高级", "english/g3-comparatives.html"]]],
@@ -249,6 +249,11 @@
     pron: "Pronouns: I, you, he, she, it, we, they 代词",
     adv: "Adverbs: how, when, where 副词：怎样、何时、何地",
     two: "One word, two jobs (I jump / a jump) 一词两用",
+    s: "Plurals: just add s (cat → cats) 复数：直接加 s",
+    es: "Plurals: add es after s, x, ch, sh (box → boxes) 复数：加 es",
+    y: "Plurals: words ending in y (baby → babies, toy → toys) 复数：以 y 结尾的词",
+    f: "Plurals: f / fe → ves (leaf → leaves) 复数：f / fe 变 ves",
+    sp: "Special plurals (mouse → mice, sheep → sheep) 特殊复数",
   };
   function nameOf(id) {
     var out = null;

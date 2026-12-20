@@ -1,0 +1,1067 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plurals · Lesson</title>
+<meta name="description" content="A short lesson: one and many. Add s, add es, y to ies, f to ves, and the special words, with Professor Bolt's Copy Machine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1E2A4A;--sub:#4A5878;--bg:#EAF4FF;--card:#fff;--yel:#FFD84D;--yelk:#E0B400;--grn:#2FB36B;--red:#E5533D;--blu:#2F6FD6}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,ui-rounded,'Trebuchet MS',Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:14px 16px 28px;min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.top h1{flex:1;margin:0;font-family:Fredoka,sans-serif;font-size:24px;line-height:1.15}
+.top h1 small{display:block;font-family:Nunito,sans-serif;font-size:14px;color:var(--sub);font-weight:800}
+.btn{border:0;border-radius:999px;font:inherit;font-weight:900;cursor:pointer;padding:10px 18px;font-size:16px;background:#fff;color:var(--ink);box-shadow:0 4px 0 #C9D7E8}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #C9D7E8}
+.btn.go{background:var(--grn);color:#fff;box-shadow:0 4px 0 #1E7F4B}
+.btn small{font-weight:800;font-size:13px;margin-left:4px}
+.dots{display:flex;gap:6px;justify-content:center;margin:2px 0 10px}
+.dots i{width:10px;height:10px;border-radius:50%;background:#C9D7E8}
+.dots i.on{background:var(--blu)}
+.dots i.done{background:#8FB8F2}
+.stage{position:relative;background:#fff;border-radius:22px;box-shadow:0 6px 0 #C9D7E8;overflow:hidden;aspect-ratio:600/330;width:100%;max-width:calc((100vh - 330px) * 600 / 330);min-width:min(100%,340px);margin:0 auto}
+.cap,.ctl{width:100%;max-width:calc((100vh - 330px) * 600 / 330);min-width:min(100%,340px);margin-left:auto;margin-right:auto}
+.stage > svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{margin-top:14px;background:#fff;border-radius:18px;padding:14px 16px;min-height:96px;box-shadow:0 4px 0 #C9D7E8;display:flex;flex-direction:column;justify-content:center}
+.cap .en{font-family:Fredoka,sans-serif;font-weight:600;font-size:24px;line-height:1.3}
+.cap .zh{color:var(--sub);font-weight:800;font-size:15px;margin-top:4px}
+.hl{background:var(--yel);border-radius:8px;padding:0 5px;box-shadow:inset 0 -3px 0 var(--yelk)}
+.hl2{background:#BFE3FF;border-radius:8px;padding:0 5px;box-shadow:inset 0 -3px 0 #7FB6E8}
+.ctl{display:flex;gap:10px;justify-content:space-between;margin-top:14px;flex-wrap:wrap}
+.choices{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.choices button{flex:1 1 140px;border:3px solid #C9D7E8;background:#fff;border-radius:16px;padding:12px 10px;font-family:Fredoka,sans-serif;font-weight:600;font-size:22px;color:var(--ink);cursor:pointer}
+.choices button.right{border-color:var(--grn);background:#DDF7E8}
+.choices button.wrong{border-color:var(--red);background:#FFE1DB}
+.choices button:disabled{cursor:default}
+.choices button.gone{border-color:#DCE3EC;background:#EEF1F5;color:#9AA6B8}
+.choices button.gone .qi{filter:grayscale(1)}
+.taphint{flex:1;text-align:center;font-family:Fredoka,sans-serif;font-weight:600;font-size:20px;color:#2F6FD6;padding:8px 0}
+.taphint small{display:block;font-family:Nunito,sans-serif;font-weight:800;font-size:14px;color:#4A5878}
+.tapc{cursor:pointer}
+.tapc.nope{animation:shake .4s}
+.start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#FFF7D6;text-align:center;padding:16px}
+.start .big{font-family:Fredoka,sans-serif;font-size:30px;font-weight:700}
+.start .zh{color:var(--sub);font-weight:800}
+.pop{animation:pop .55s cubic-bezier(.2,1.6,.4,1) both;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
+.grow{transition:transform 1.1s cubic-bezier(.3,1.4,.5,1);transform-box:fill-box;transform-origin:50% 100%}
+.rise{animation:rise .45s ease-out both}
+@keyframes rise{0%{transform:translateY(18px)}100%{transform:translateY(0)}}
+.wobble{animation:wob 1s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes wob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.crawl{transition:transform 3s linear}
+.rows{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:12px 16px}
+.row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:6px}
+.item{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.item .pic{width:64px;height:46px}
+.chip{font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(15px,3.6vw,26px);line-height:1.15;background:#F4F8FF;border:3px solid #C9D7E8;border-radius:14px;padding:4px 8px;text-align:center;max-width:100%}
+.arw{color:#8FA3C0;font-weight:900;font-size:20px}
+.mark{color:#C2410C}
+@media (max-width:520px){.top h1{font-size:20px}.cap .en{font-size:20px}.cap .zh{font-size:14px}.btn{padding:9px 14px;font-size:15px}.item .pic{width:44px;height:30px}.rows{gap:6px;padding:8px 8px}.arw{font-size:15px}.chip{border-width:2px;padding:3px 6px}}
+.n,.v,.a,.p,.d{border-radius:8px;padding:0 5px}
+.n{background:#DCE9FF;box-shadow:inset 0 -3px 0 #2F6FD6}.v{background:#FFE1DB;box-shadow:inset 0 -3px 0 #E5533D}.a{background:#FFF1B8;box-shadow:inset 0 -3px 0 #F2B705}
+.p{background:#ECE3FF;box-shadow:inset 0 -3px 0 #7A4FD8}.d{background:#DDF7E8;box-shadow:inset 0 -3px 0 #1F9E5A}
+.mouth{transform-box:fill-box;transform-origin:50% 50%;transform:scaleY(.45)}
+.hi .mouth{animation:talk .35s ease-in-out 4 alternate}
+@keyframes talk{0%{transform:scaleY(.45)}100%{transform:scaleY(1.2)}}
+.hi .mwig{animation:hop2 .5s ease-in-out 2;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes hop2{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.blink{transform-box:fill-box;transform-origin:50% 50%;animation:blink 3.4s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.run{animation:run .32s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.run.fast{animation-duration:.12s}
+@keyframes run{0%{transform:translateY(0) rotate(-3deg)}100%{transform:translateY(-8px) rotate(3deg)}}
+.speed{animation:speed .25s linear infinite}
+@keyframes speed{0%{transform:translateX(10px)}100%{transform:translateX(-10px)}}
+.jump{animation:fjump 1.1s cubic-bezier(.3,0,.7,1) infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes fjump{0%,100%{transform:translateY(0) scaleY(.9)}15%{transform:translateY(0)}50%{transform:translateY(-90px)}85%{transform:translateY(0)}}
+.slide{transition:transform .9s cubic-bezier(.3,1.2,.5,1);transform-box:fill-box;transform-origin:50% 100%}
+.talking .tmouth{animation:tm .16s ease-in-out infinite alternate}
+.tmouth{transform-box:fill-box;transform-origin:50% 50%}
+@keyframes tm{0%{transform:scaleY(.4)}100%{transform:scaleY(1.6)}}
+.talking .mouth{animation:talk .2s ease-in-out infinite alternate}
+.chomp .mouth{animation:chomp .5s ease-in-out}
+@keyframes chomp{0%{transform:scaleY(1.3)}30%{transform:scaleY(.05)}60%{transform:scaleY(1)}100%{transform:scaleY(.45)}}
+.fly{transition:transform .7s cubic-bezier(.5,0,.6,1);transform-box:fill-box;transform-origin:50% 50%}
+.spit{transition:transform .9s cubic-bezier(.2,.8,.4,1);transform-box:fill-box;transform-origin:50% 50%}
+.wob{animation:wob2 .25s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes wob2{0%{transform:rotate(-6deg)}100%{transform:rotate(6deg)}}
+.hopr{animation:hopr .5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes hopr{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px)}}
+.kid{transition:transform 1.8s linear}
+.lega,.legb{transform:rotate(0)}
+.walking .lega{animation:lega .28s ease-in-out infinite alternate}
+.walking .legb{animation:lega .28s ease-in-out infinite alternate-reverse}
+@keyframes lega{0%{transform:rotate(-30deg)}100%{transform:rotate(30deg)}}
+.running .lega{animation:lega2 .15s ease-in-out infinite alternate}
+.running .legb{animation:lega2 .15s ease-in-out infinite alternate-reverse}
+@keyframes lega2{0%{transform:rotate(-55deg)}100%{transform:rotate(55deg)}}
+.arma,.armb{transform-box:fill-box;transform-origin:50% 8%}
+.running .arma{animation:arm2 .15s ease-in-out infinite alternate}
+.running .armb{animation:arm2 .15s ease-in-out infinite alternate-reverse}
+@keyframes arm2{0%{transform:rotate(-60deg)}100%{transform:rotate(60deg)}}
+.running .kbody{animation:runb .15s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes runb{0%{transform:translateY(0) rotate(10deg)}100%{transform:translateY(-12px) rotate(10deg)}}
+.walking .kbody{animation:run .28s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.kick{animation:kick .7s ease-out both}
+@keyframes kick{0%{transform:rotate(0)}35%{transform:rotate(35deg)}65%{transform:rotate(-75deg)}100%{transform:rotate(0)}}
+.ballfly{transition:transform .9s cubic-bezier(.2,.7,.4,1)}
+.note{animation:note 1.5s ease-out infinite}
+@keyframes note{0%{transform:translate(0,0) scale(.5)}100%{transform:translate(26px,-64px) scale(1.1)}}
+.mrun{animation:mrun .16s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes mrun{0%{transform:translateX(-16px) rotate(-7deg)}100%{transform:translateX(16px) rotate(7deg)}}
+.beat{animation:beat .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes beat{0%{transform:scale(.85)}100%{transform:scale(1.15)}}
+.sing{animation:sing .35s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes sing{0%{transform:rotate(-5deg)}100%{transform:rotate(5deg)}}
+.dots i{cursor:pointer}
+.poster{position:absolute;inset:0;display:flex;flex-direction:column;gap:2.2%;padding:2.4% 3%;background:#FFF7D6}
+.prow{flex:1;display:flex;align-items:center;gap:10px;border:3px solid;border-radius:14px;padding:0 10px;min-height:0;transform:scale(.96)}
+.prow.lit{transform:scale(1);box-shadow:0 3px 0 rgba(30,42,74,.25)}
+.pm{height:100%;width:auto;flex:none;overflow:visible}
+.pn{font-family:Fredoka,sans-serif;font-weight:700;font-size:clamp(14px,2.6vw,20px);width:28%;line-height:1}
+.pn small{display:block;font-family:Nunito,sans-serif;font-size:.7em;font-weight:900;margin-top:2px}
+.pt{flex:1;font-family:Fredoka,sans-serif;font-size:clamp(13px,2.4vw,19px);line-height:1.1;display:flex;flex-direction:column}
+.pt span{color:#4A5878;font-size:.85em}
+.pt span.tk{color:#1E2A4A}
+.posterMode .stage{aspect-ratio:auto;max-width:860px}
+.posterMode .poster{position:relative;inset:auto;gap:10px;padding:14px}
+.posterMode .prow{padding:8px 12px}
+.posterMode .pm{height:64px;width:auto}
+.posterMode .pt{gap:2px;line-height:1.2}
+@media (max-width:520px){.posterMode .poster{padding:10px;gap:8px}.posterMode .pm{height:48px}.posterMode .pn{width:30%}}
+.dg,.choices{user-select:none;-webkit-user-select:none}
+.dg{width:100%;display:flex;flex-direction:column;gap:10px}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tgt{border:3px solid #C9D7E8;border-radius:14px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:6px;background:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(16px,3.6vw,21px);cursor:pointer;min-height:52px}
+.tgt .slot{min-width:64px;height:36px;border-radius:10px;background:#F1F5FB;border:3px solid #C9D7E8;display:flex;align-items:center;justify-content:center;color:#5A35A8}
+.tgt.done{border-color:#2FB36B;background:#DDF7E8}.tgt.done .slot{background:#ECE3FF;border-color:#7A4FD8}
+.tgt.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pc{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pcard{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:#ECE3FF;border:3px solid #7A4FD8;color:#5A35A8;border-radius:14px;padding:8px 16px;font-family:Fredoka,sans-serif;font-weight:700;font-size:22px;box-shadow:0 4px 0 #B9A3EE}
+.pcard.sel{background:#7A4FD8;color:#fff}
+.pcard.lift{visibility:hidden}
+.pcard.used{visibility:hidden}
+.pcard.ghost{position:fixed;z-index:50;margin:0;pointer-events:none;box-shadow:0 8px 16px rgba(30,42,74,.25);text-align:center}
+@media (min-width:700px){.tg{grid-template-columns:repeat(4,1fr)}.tgt{flex-direction:column;align-items:stretch;text-align:center}}
+.board{display:none;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px auto 0;width:100%;max-width:calc((100vh - 330px) * 600 / 330);min-width:min(100%,340px)}
+.withBoard .board{display:flex}
+.withBoard .stage,.withBoard .cap,.withBoard .ctl,.withBoard .board{max-width:calc((100vh - 400px) * 600 / 330)}
+.pin{background:#ECE3FF;border:3px solid #7A4FD8;border-radius:14px;padding:6px 12px;text-align:center;min-width:96px}
+.pin .pw{font-family:Fredoka,sans-serif;font-weight:600;font-size:21px;color:#1E2A4A;line-height:1.15}
+.pin .pw b{color:#5A35A8}
+.pin .pr{font-weight:800;font-size:13px;color:#5A35A8}
+.pin.kd{background:#DDF7E8;border-color:#1F9E5A}.pin.kd .pw b,.pin.kd .pr{color:#16733F}
+.pin.kp .pw{font-size:24px}.pin.kp .pr{font-size:15px;font-weight:800}
+.pin.new{animation:pinpop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pinpop{0%{transform:scale(.3)}100%{transform:scale(1)}}
+@media (max-width:520px){.pin{padding:4px 8px;min-width:0}.pin .pw{font-size:17px}.pin .pr{font-size:11.5px}.pin.kp .pw{font-size:20px}.pin.kp .pr{font-size:13px}.board{gap:6px}}
+.isPaused .stage *{animation-play-state:paused !important}
+.choices button .qi{display:block;width:84px;height:62px;margin:0 auto 2px;overflow:visible}
+.tgt .ti{width:46px;height:38px;flex:none;overflow:visible}
+@media (max-width:520px){.choices button .qi{width:64px;height:48px}.tgt .ti{width:42px;height:36px}}
+.flap{animation:flap .22s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes flap{0%{transform:scaleY(1)}100%{transform:scaleY(-.6)}}
+.flyx{animation:flyx 5s linear infinite}
+@keyframes flyx{0%{transform:translate(0,0)}25%{transform:translate(40px,-12px)}50%{transform:translate(80px,0)}75%{transform:translate(40px,10px)}100%{transform:translate(0,0)}}
+.bob{animation:bob .6s ease-in-out infinite alternate}
+@keyframes bob{0%{transform:translateY(0)}100%{transform:translateY(-7px)}}
+.swing{animation:swing .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes swing{0%{transform:rotate(-25deg)}100%{transform:rotate(25deg)}}
+.loud{animation:loud .18s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes loud{0%{transform:scale(.94) rotate(-2deg)}100%{transform:scale(1.06) rotate(2deg)}}
+.boxin{transition:transform 1.4s cubic-bezier(.3,1.1,.5,1)}
+
+.lft{display:flex;gap:10px;flex-wrap:wrap}
+.btn:disabled{opacity:1;color:#9AA8C0;cursor:default}
+.pz{position:absolute;inset:0;margin:auto;width:120px;height:120px;border-radius:50%;border:0;background:#2FB36B;color:#fff;font-size:44px;font-weight:900;cursor:pointer;box-shadow:0 6px 0 #1E7F4B;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;z-index:5}
+.pz small{font-size:12px;font-weight:800;margin-top:6px}
+.pet{width:48px;height:48px;flex:none;display:flex;align-items:center;justify-content:center}
+.pet:empty{display:none}
+.e{color:#16733F;font-weight:900;background:#DDF7E8;border-radius:6px;padding:0 3px}
+.e2{color:#B0285C;font-weight:900;background:#FFE1EC;border-radius:6px;padding:0 3px}
+.lev{transform-box:view-box;transform-origin:390px 152px;transition:transform .3s cubic-bezier(.4,1.6,.5,1)}
+.lev.down{transform:rotate(70deg)}
+.lev.pulse circle{animation:knob .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes knob{0%{transform:scale(1)}100%{transform:scale(1.3)}}
+#mach.tapc{cursor:pointer}
+.mbody{transform-box:fill-box;transform-origin:50% 100%}
+.shake{animation:msh .1s linear infinite alternate}
+@keyframes msh{0%{transform:rotate(-1.5deg)}100%{transform:rotate(1.5deg)}}
+.shake2{animation:msh2 .09s linear infinite alternate}
+@keyframes msh2{0%{transform:translateX(-6px) rotate(-4deg)}100%{transform:translateX(6px) rotate(4deg)}}
+.blinky .ml1,.blinky .ml2,.blinky .ml3{animation:blk .18s linear infinite alternate}
+.blinky .ml2{animation-delay:.09s}
+@keyframes blk{100%{fill:#fff}}
+.lt{transform-box:fill-box;transform-origin:50% 50%}
+.fall{transition:transform .8s cubic-bezier(.5,0,.9,.6)}
+.pin{transform:rotate(-2deg);box-shadow:0 3px 0 rgba(30,42,74,.15)}
+.pin:nth-child(even){transform:rotate(2deg)}
+.pin .pw{font-weight:700}
+.pin .pr{color:#1E2A4A;font-size:14px}.pin .pr b{color:#16733F}
+.pin .pr2{color:#4A5878;font-size:12px;font-weight:800}.pin .pr2 b{color:#16733F}
+@media (max-height:820px),(max-width:520px){.pin .pr2{display:none}.pin{padding:3px 9px;min-width:0}.pin .pw{font-size:16px}.pin .pr{font-size:12px}.board{gap:6px;margin-top:10px}.withBoard .stage,.withBoard .cap,.withBoard .ctl,.withBoard .board{max-width:calc((100vh - 372px) * 600 / 330)}}
+@media (max-width:520px){.pin .pr{font-size:12px}.pin .pr2{font-size:10.5px}}
+.pcard{background:#FFE6D2;border-color:#E8742C;color:#9A4A16;box-shadow:0 4px 0 #F2B58A}
+.pcard.sel{background:#E8742C;color:#fff}
+.pcard small{font-size:13px;font-weight:800}
+.tgt .nm b{color:#16733F}
+.tgt.done .slot{background:#DDF7E8;border-color:#2FB36B;color:#16733F}
+.tg{grid-template-columns:repeat(auto-fit,minmax(74px,1fr)) !important;gap:6px}
+.tgt{flex-direction:column !important;align-items:center !important;text-align:center;padding:6px 4px;gap:3px;min-height:0;min-width:0}
+.tgt .nm{font-size:clamp(15px,3.6vw,20px);line-height:1.1}
+.tgt .slot{min-width:0;width:100%;max-width:90px;height:32px}
+.pc{gap:6px}
+.pcard{padding:6px 14px;font-size:20px}
+@media (max-width:520px){.tgt .ti{width:38px;height:30px}}
+@media (max-height:820px) and (min-width:521px){.wrap:has(.dg) .stage,.wrap:has(.dg) .cap,.wrap:has(.dg) .ctl,.wrap:has(.dg) .board{max-width:calc((100vh - 470px) * 600 / 330)}}
+@media (max-height:820px),(max-width:520px){.wrap:has(.dg) .board{display:none}}
+.zhead{font-family:Fredoka,sans-serif;font-weight:700;font-size:22px;text-align:center;color:#1E7F4B}
+.posterMode .pm{height:58px}
+@media (max-width:520px){.posterMode .pm{height:40px}.zhead{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="pet" id="pet"></span>
+    <h1>Plurals<small>名词复数 · 三年级语法</small></h1>
+    <button class="btn" id="skip">Skip<small>跳过</small></button>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div class="stage" id="stage">
+    <div class="start" id="startBox">
+      <div class="big">Open the Zoo!</div>
+      <div class="zh" style="font-size:14px">with Professor Bolt and Mo · 和 Bolt 教授、小老鼠 Mo 一起</div>
+      <div class="zh">用“变多机”学名词复数：one cat → many cats</div>
+      <button class="btn go" id="startBtn">▶ Start <small>开始</small></button>
+    </div>
+  </div>
+  <div class="board" id="board"></div>
+  <div class="cap"><div class="en" id="en">&nbsp;</div><div class="zh" id="zh">&nbsp;</div><div class="choices" id="choices"></div></div>
+  <div class="ctl">
+    <span class="lft"><button class="btn" id="again">↺ Again <small>再看一遍</small></button> <button class="btn" id="pause" disabled>⏸ Pause <small>暂停</small></button></span>
+    <button class="btn go" id="next" style="visibility:hidden">Next ▶ <small>下一步</small></button>
+  </div>
+</div>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="../math-game/pet.js?v=20261128a"></script>
+<script>
+var LEVEL_ID = "g3-plurals", AUDIO_DIR = "audio/g3-plurals/L-";
+(function () {
+  "use strict";
+  var stage = document.getElementById("stage"),
+    enEl = document.getElementById("en"),
+    zhEl = document.getElementById("zh"),
+    chEl = document.getElementById("choices"),
+    nextB = document.getElementById("next"),
+    dotsEl = document.getElementById("dots"),
+    player = window.__player = new Audio(),
+    scene = 0,
+    run = 0;
+  var NS = "http://www.w3.org/2000/svg";
+  var WB = {"i1":[["Hi",110],["I'm",1637],["Professor",1845],["Bolt",2455],["Today",4003],["I'm",4762],["opening",4940],["a",5372],["zoo",5461]],"i2":[["But",110],["look",392],["I",1920],["have",2113],["only",2307],["one",2619],["cat",2961],["one",3661],["duck",3958],["and",4613],["one",4762],["fox",5060],["That's",6860],["not",7217],["a",7485],["zoo",7574]],"i3":[["So",110],["I",809],["built",973],["a",1255],["Copy",1330],["Machine",1717],["Put",3408],["in",3631],["one",3795],["thing",4062],["pull",4628],["the",4881],["lever",5030],["and",5804],["out",5952],["come",6161],["many",6399]],"i4":[["Hi",103],["I'm",1476],["Mo",1755],["I",3192],["love",3391],["pressing",3830],["buttons",4362],["Hee",5997],["hee",6316]],"i5":[["Oh",110],["no",318],["Mo",1920],["please",2708],["don't",3021],["touch",3259],["the",3542],["buttons",3676]],"o1":[["Let's",110],["try",482],["it",839],["One",2232],["cat",2560],["goes",2917],["in",3214],["Your",4628],["turn",4896],["Pull",6429],["the",6711],["lever",6875]],"o1ok":[["Look",110],["Three",1756],["cats",2068]],"o2":[["One",110],["cat",452],["is",794],["singular",928],["Two",2738],["or",3021],["more",3155],["cats",3438],["is",3839],["plural",4003],["Plural",5685],["means",6116],["more",6429],["than",6682],["one",6890]],"o3":[["Listen",110],["Cat",1890],["Cats",3527],["The",5238],["plural",5417],["has",5878],["an",6101],["S",6265],["at",6518],["the",6637],["end",6756]],"oq1":[["Your",110],["turn",377],["Which",1920],["picture",2247],["shows",2679],["dogs",3021]],"oq1ok":[["Yes",110],["Dogs",1860],["means",2321],["more",2634],["than",2872],["one",3065],["dog",3318]],"oq1no":[["That",110],["is",422],["one",601],["dog",883],["Dogs",2470],["means",2917],["more",3229],["than",3482],["one",3676]],"oq2":[["A",110],["cat",273],["sees",675],["the",988],["birds",1121],["Which",2827],["word",3155],["means",3423],["more",3735],["than",3973],["one",4182]],"oq2ok":[["Yes",110],["Birds",1860],["ends",2262],["in",2545],["S",2693],["More",4301],["than",4643],["one",4836],["bird",5089]],"oq2no":[["Cat",110],["is",437],["just",601],["one",928],["cat",1226],["Birds",2872],["has",3289],["an",3497],["S",3646],["More",5238],["than",5610],["one",5833]],"s1":[["Most",110],["words",541],["are",883],["easy",1047],["Just",2649],["add",3051],["S",3274],["Dog",4821],["dogs",5551],["Bird",7277],["birds",7902],["Book",9598],["books",10298]],"s2":[["One",110],["duck",437],["goes",735],["in",1047],["Guess",2470],["What",4122],["will",4330],["come",4479],["out",4702]],"s2ok":[["Yes",110],["Just",1860],["add",2277],["S",2485],["Ducks",2768]],"s2no":[["There's",110],["no",437],["E",660],["here",824],["Just",2351],["add",2768],["S",2976],["Ducks",3259]],"s3":[["Now",110],["you",362],["build",571],["it",898],["Drag",2277],["an",2679],["S",2812],["to",3065],["each",3199],["word",3482]],"s3ok":[["Great",110],["Hats",1830],["balls",2574],["and",3304],["cats",3497]],"sq1":[["My",110],["dog",362],["has",705],["three",928],["balls",1181],["Which",2917],["word",3244],["is",3497],["plural",3646]],"sq1ok":[["Yes",110],["Balls",1860],["means",2277],["more",2589],["than",2842],["one",3051],["ball",3304]],"sq1no":[["There",110],["is",333],["just",496],["one",854],["dog",1136],["Balls",2708],["has",3110],["an",3318],["S",3467]],"sq2":[["Look",110],["at",377],["the",511],["picture",615],["Which",2411],["word",2738],["fits",3021]],"sq2ok":[["Yes",110],["Four",1860],["hats",2202],["Add",3884],["S",4167]],"sq2no":[["There",110],["are",348],["four",482],["hats",854],["more",1553],["than",1806],["one",2014],["So",3497],["hats",4241]],"e1":[["Now",110],["look",362],["at",601],["box",735],["Box",2426],["Boxs",4137],["That's",6027],["hard",6354],["to",6607],["say",6726]],"e2":[["When",110],["a",348],["word",437],["ends",749],["in",1017],["S",1181],["X",1821],["C",2520],["H",2818],["or",3488],["S",3681],["H",3919],["we",4604],["add",4827],["E",5095],["S",5214],["Box",5452],["boxes",6211],["Bus",8155],["buses",8854],["Lunch",10714],["lunches",11414],["Dish",13274],["dishes",13914]],"e3":[["Clap",110],["with",496],["me",690],["S",2083],["X",3661],["C",5283],["H",5670],["S",7321],["H",7634],["Add",9256],["E",9524],["S",9658]],"e4":[["Listen",110],["Cats",1890],["has",2277],["one",2500],["beat",2783],["Boxes",4330],["has",4896],["two",5119],["beats",5342],["Box",6994],["iz",7693],["That",9196],["extra",9539],["beat",9985],["means",10312],["E",10640],["S",10774]],"eq1":[["Foxes",110],["How",2113],["many",2321],["claps",2619]],"eq1ok":[["Yes",110],["Fox",1860],["iz",2679],["Two",4211],["claps",4479],["Add",6250],["E",6518],["S",6652]],"eq1no":[["Listen",110],["Fox",1890],["iz",2708],["Two",4241],["claps",4509],["So",6250],["we",6533],["add",6771],["E",7039],["S",7173]],"eq2":[["One",110],["fox",452],["goes",913],["in",1211],["What",2634],["will",2842],["come",2991],["out",3214]],"eq2ok":[["Yes",110],["Fox",1860],["ends",2336],["in",2604],["X",2738],["Add",4345],["E",4613],["S",4717],["Foxes",4985]],"eq2no":[["Fox",110],["ends",586],["in",854],["X",988],["So",2604],["we",2872],["add",3095],["E",3348],["S",3452],["Foxes",3750]],"eq3":[["Drag",110],["the",496],["right",615],["ending",958],["to",1270],["each",1389],["word",1687],["S",3199],["or",3854],["E",4062],["S",4241]],"eq3ok":[["Wow",110],["You",1682],["got",1875],["them",2158],["all",2321]],"eq3no":[["Look",110],["at",407],["the",511],["last",630],["letter",1062],["S",2604],["X",3318],["C",3973],["H",4271],["or",4970],["S",5149],["H",5387],["Then",6964],["add",7336],["E",7574],["S",7723]],"eq4":[["Mom",110],["puts",467],["the",735],["brushes",854],["in",1330],["a",1449],["box",1523],["Which",3274],["word",3601],["is",3854],["plural",4003]],"eq4ok":[["Yes",110],["Brush",1860],["ends",2277],["in",2560],["S",2708],["H",2946],["So",4554],["brushes",5357]],"eq4no":[["A",110],["box",273],["is",690],["just",854],["one",1181],["box",1434],["Brushes",3140],["means",3661],["more",3973],["than",4226],["one",4420]],"y1":[["Now",110],["words",809],["that",1121],["end",1345],["in",1583],["Y",1746],["Look",2163],["at",2416],["baby",2535],["Before",4167],["the",4628],["Y",4777],["is",5089],["B",5268],["B",5640],["is",5878],["not",6057],["A",6354],["E",6830],["I",7336],["O",7932],["or",8497],["U",8720],["So",10193],["cut",10952],["the",11220],["Y",11339],["and",12054],["add",12262],["I",12500],["E",12976],["S",13482],["Babies",13824]],"y2":[["Your",110],["turn",377],["Drag",1920],["the",2307],["scissors",2426],["to",2946],["cut",3080],["the",3348],["Y",3467],["in",3735],["puppy",3884]],"y2ok":[["Snip",110],["Puppy",1771],["puppies",2440]],"y2no":[["Cut",110],["the",362],["Y",482],["at",735],["the",868],["end",988]],"y3":[["But",110],["look",362],["at",586],["toy",735],["Before",2351],["the",2812],["Y",2961],["is",3259],["O",3482],["O",3824],["is",4122],["one",4330],["of",4539],["A",4673],["E",5179],["I",5625],["O",6176],["U",6756],["So",8244],["just",8958],["add",9345],["S",9554],["Toy",9896],["toys",10565],["Key",12351],["keys",13036]],"yq1":[["One",110],["bunny",437],["goes",749],["in",1062],["What",2500],["will",2708],["come",2857],["out",3080]],"yq1ok":[["Yes",110],["Before",1860],["the",2321],["Y",2470],["is",2768],["N",2991],["Cut",3393],["the",3661],["Y",3780],["and",4479],["add",4688],["I",4926],["E",5387],["S",5878],["Bunnies",6190]],"yq1no":[["Before",110],["the",571],["Y",720],["is",1032],["N",1255],["N",1583],["is",1836],["not",2029],["A",2327],["E",2818],["I",3324],["O",3934],["or",4499],["U",4738],["So",6220],["cut",6964],["the",7232],["Y",7351],["and",8051],["add",8259],["I",8497],["E",8958],["S",9464],["Bunnies",9777]],"yq2":[["One",110],["key",437],["goes",675],["in",1002],["What",2426],["will",2634],["come",2783],["out",3006]],"yq2ok":[["Yes",110],["Before",1860],["the",2307],["Y",2455],["is",2753],["E",2932],["Just",4390],["add",4792],["S",5000],["Keys",5312]],"yq2no":[["Before",110],["the",571],["Y",720],["is",1032],["E",1211],["E",1508],["is",1791],["one",1985],["of",2193],["A",2327],["E",2862],["I",3368],["O",3964],["U",4574],["So",6071],["just",6786],["add",7173],["S",7381],["Keys",7693]],"yq3":[["Yummy",110],["Which",1771],["word",2083],["is",2336],["spelled",2470],["right",2842]],"yq3ok":[["Yes",110],["Before",1860],["the",2321],["Y",2470],["is",2768],["R",2946],["Cut",3229],["the",3497],["Y",3616],["and",4330],["add",4539],["I",4777],["E",5253],["S",5744],["Cherries",6071]],"yq3no":[["Before",110],["the",571],["Y",720],["is",1017],["R",1196],["So",2708],["cut",3497],["the",3765],["Y",3884],["and",4598],["add",4821],["I",5060],["E",5536],["S",6042],["Cherries",6414]],"f1":[["Some",110],["words",482],["end",839],["in",1077],["F",1211],["or",1806],["F",1999],["E",2223],["Leaf",2371],["Knife",3988],["Wolf",5729],["Cut",7426],["the",7708],["F",7842],["and",8542],["add",8735],["V",9003],["E",9598],["S",10119],["Leaves",11741],["Knives",13408],["Wolves",15149]],"f2":[["Your",110],["turn",377],["Cut",1920],["the",2188],["F",2307],["in",2530],["wolf",2679]],"f2ok":[["Snip",110],["Wolf",1771],["wolves",2530],["Awoo",4241]],"f2no":[["Cut",110],["the",362],["F",482],["at",705],["the",824],["end",943]],"fq1":[["One",110],["leaf",482],["goes",705],["in",1017],["What",2440],["will",2649],["come",2798],["out",3021]],"fq1ok":[["Yes",110],["Cut",1860],["the",2143],["F",2277],["and",2961],["add",3185],["V",3452],["E",4033],["S",4583],["Leaves",4955]],"fq1no":[["Leaf",110],["ends",496],["in",764],["F",928],["Cut",1360],["the",1627],["F",1761],["and",2461],["add",2654],["V",2922],["E",3517],["S",4053],["Leaves",4395]],"fq2":[["Now",110],["cut",392],["the",660],["F",779],["E",1017],["in",1107],["knife",1285]],"fq2ok":[["Snip",110],["Knife",1771],["knives",2470]],"fq2no":[["Cut",110],["the",348],["F",467],["E",720],["at",839],["the",988],["end",1107]],"fq3":[["One",110],["shelf",452],["goes",794],["in",1092],["What",2515],["will",2723],["come",2872],["out",3095]],"fq3ok":[["Yes",110],["Shelves",1860]],"fq3no":[["Shelf",110],["ends",526],["in",809],["F",973],["Cut",1389],["the",1672],["F",1806],["and",2520],["add",2714],["V",2996],["E",3607],["S",4157],["Shelves",4499]],"m1":[["My",103],["turn",382],["I",1848],["want",2047],["more",2393],["mice",2685],["Beep",4176],["boop",4814],["boop",5439]],"m2":[["Mouses",110],["Oh",1964],["no",2173],["The",3780],["machine",3943],["is",4390],["confused",4554],["Some",6429],["words",6801],["don't",7158],["follow",7411],["the",7738],["rules",7872],["One",9568],["mouse",9911],["two",10640],["mice",10863]],"m3":[["Some",110],["words",467],["change",794],["inside",1151],["Child",2902],["children",3616],["Man",5327],["men",5982],["Woman",7500],["women",8199],["Person",9792],["people",10595]],"m4":[["Look",110],["at",407],["these",541],["Tooth",2188],["teeth",2946],["Foot",4524],["feet",5268],["Goose",6875],["geese",7530],["O",9152],["O",9479],["becomes",9658],["E",10179],["E",10357]],"m5":[["And",110],["some",333],["words",571],["don't",883],["change",1151],["at",1479],["all",1598],["One",3080],["sheep",3408],["two",4092],["sheep",4330],["One",5923],["fish",6295],["two",7068],["fish",7321],["One",9018],["deer",9390],["two",10089],["deer",10327]],"mq1":[["Hee",103],["hee",422],["Now",1689],["I",2061],["want",2194],["more",2540],["children",2832],["Beep",4428]],"mq1q":[["Mo",110],["made",422],["childs",735],["Which",2530],["word",2842],["is",3095],["right",3274]],"mq1ok":[["Yes",110],["One",1860],["child",2232],["two",2902],["children",3125]],"mq1no":[["Child",110],["is",541],["a",675],["special",764],["word",1240],["One",2738],["child",3110],["two",3780],["children",4003]],"mq2":[["One",110],["foot",467],["two",1166],["Which",2738],["word",3051],["is",3304],["right",3482]],"mq2ok":[["Yes",110],["Foot",1860],["feet",2604],["O",4211],["O",4539],["becomes",4717],["E",5238],["E",5417]],"mq2no":[["Foot",110],["is",422],["a",571],["special",660],["word",1151],["O",2649],["O",2991],["becomes",3170],["E",3690],["E",3839],["Feet",4077]],"mq3":[["One",110],["sheep",437],["three",1092],["Which",2634],["word",2946],["is",3199],["right",3378]],"mq3ok":[["Yes",110],["Sheep",1860],["doesn't",2217],["change",2604],["Baa",4315]],"mq3no":[["Sheep",110],["doesn't",467],["change",854],["One",2574],["sheep",2902],["three",3497],["sheep",3780]],"mq4":[["Match",110],["each",511],["word",705],["to",973],["its",1121],["plural",1330]],"mq4ok":[["Super",110],["You",1890],["know",2098],["the",2262],["special",2396],["words",2872]],"mq4no":[["Hmm.",110],["That",1548],["one",1845],["doesn't",2068],["match",2455],["Try",4137],["another",4464]],"x0":[["Final",110],["challenge",601],["Let's",2411],["mix",2783],["all",3095],["the",3304],["rules",3438]],"x1":[["Drag",110],["each",526],["ending",749],["to",1077],["the",1196],["right",1330],["word",1672]],"x1ok":[["Amazing",110],["Four",1979],["rules",2307],["all",2946],["right",3155]],"x1no":[["Look",110],["at",392],["the",496],["end",615],["of",839],["the",928],["word",1062],["and",1732],["think",1910],["of",2178],["the",2267],["rule",2386]],"x2":[["I",110],["see",303],["two",556],["wolfs",794],["Which",2545],["word",2857],["is",3110],["wrong",3289]],"x2ok":[["Yes",110],["Wolf",1860],["wolves",2649],["Cut",4420],["the",4702],["F",4836],["and",5536],["add",5729],["V",5997],["E",6592],["S",7113]],"x2no":[["See",110],["is",422],["fine",615],["Wolfs",2232],["is",2693],["wrong",2887],["It",4449],["should",4643],["be",4866],["wolves",5030]],"x3":[["One",110],["bench",452],["goes",809],["in",1121],["What",2545],["will",2753],["come",2902],["out",3125]],"x3ok":[["Yes",110],["Bench",1860],["ends",2247],["in",2530],["C",2693],["H",2961],["Benches",3348]],"x3no":[["Bench",110],["ends",482],["in",749],["C",928],["H",1211],["Add",2812],["E",3080],["S",3199],["Benches",3482]],"x4":[["The",110],["childs",288],["play",779],["Which",2411],["word",2723],["is",2976],["wrong",3155]],"x4ok":[["Yes",110],["It",1860],["should",2054],["be",2277],["children",2440]],"x4no":[["Play",110],["is",422],["fine",630],["Childs",2247],["is",2738],["wrong",2917],["It",4479],["should",4673],["be",4896],["children",5060]],"x5":[["One",110],["deer",467],["two",1151],["Which",2693],["word",3006],["is",3259],["right",3438]],"x5ok":[["Yes",110],["Deer",1860],["doesn't",2173],["change",2560]],"x5no":[["Deer",110],["doesn't",422],["change",824],["One",2574],["deer",2932],["two",3586],["deer",3824]],"rest":[["Great",110],["job",467],["Take",1964],["a",2262],["little",2336],["break",2634],["if",2976],["you",3110],["like",3289],["Tap",4866],["Next",5238],["when",5714],["you're",5833],["ready",5997]],"z1":[["Here",110],["is",392],["your",541],["zoo",720],["map",958],["Every",2470],["rule",2842],["opened",3274],["a",3616],["new",3676],["part",3899],["of",4226],["the",4315],["zoo",4435]],"zs":[["Most",110],["words",541],["just",1240],["add",1627],["S",1836],["Cats",2163],["dogs",2952]],"zes":[["S",110],["X",794],["C",1508],["H",1806],["S",2505],["H",2743],["add",3443],["E",3681],["S",3815],["Foxes",4098],["boxes",5050]],"zy":[["Y",110],["after",422],["a",764],["letter",839],["that's",1211],["not",1508],["A",1791],["E",2267],["I",2758],["O",3339],["or",3904],["U",4157],["cut",4782],["the",5050],["Y",5169],["and",5854],["add",6062],["I",6300],["E",6791],["S",7312],["Bunnies",7624],["But",9405],["toy",9673],["toys",10387]],"zf":[["F",110],["or",407],["F",615],["E",854],["cut",1479],["it",1761],["and",2252],["add",2476],["V",2758],["E",3383],["S",3979],["Wolves",4321],["leaves",5110]],"zsp":[["Special",110],["words",660],["change",1017],["inside",1360],["or",2193],["don't",2342],["change",2610],["at",2952],["all",3071],["Mice",4539],["geese",5223],["sheep",5818]],"end":[["Your",110],["zoo",392],["is",645],["open",839],["Now",2426],["let's",2679],["play",2991]]};
+  var SPK = {"i1":"t","i2":"t","i3":"t","i4":"m","i5":"t","o1":"t","o1ok":"t","o2":"t","o3":"t","oq1":"t","oq1ok":"t","oq1no":"t","oq2":"t","oq2ok":"t","oq2no":"t","s1":"t","s2":"t","s2ok":"t","s2no":"t","s3":"t","s3ok":"t","sq1":"t","sq1ok":"t","sq1no":"t","sq2":"t","sq2ok":"t","sq2no":"t","e1":"t","e2":"t","e3":"t","e4":"t","eq1":"t","eq1ok":"t","eq1no":"t","eq2":"t","eq2ok":"t","eq2no":"t","eq3":"t","eq3ok":"t","eq3no":"t","eq4":"t","eq4ok":"t","eq4no":"t","y1":"t","y2":"t","y2ok":"t","y2no":"t","y3":"t","yq1":"t","yq1ok":"t","yq1no":"t","yq2":"t","yq2ok":"t","yq2no":"t","yq3":"t","yq3ok":"t","yq3no":"t","f1":"t","f2":"t","f2ok":"t","f2no":"t","fq1":"t","fq1ok":"t","fq1no":"t","fq2":"t","fq2ok":"t","fq2no":"t","fq3":"t","fq3ok":"t","fq3no":"t","m1":"m","m2":"t","m3":"t","m4":"t","m5":"t","mq1":"m","mq1q":"t","mq1ok":"t","mq1no":"t","mq2":"t","mq2ok":"t","mq2no":"t","mq3":"t","mq3ok":"t","mq3no":"t","mq4":"t","mq4ok":"t","mq4no":"t","x0":"t","x1":"t","x1ok":"t","x1no":"t","x2":"t","x2ok":"t","x2no":"t","x3":"t","x3ok":"t","x3no":"t","x4":"t","x4ok":"t","x4no":"t","x5":"t","x5ok":"t","x5no":"t","rest":"t","z1":"t","zs":"t","zes":"t","zy":"t","zf":"t","zsp":"t","end":"t"};  // who says each line: t = Professor Bolt, m = Mo the mouse
+  /* ---------- a clock that can pause: every timer in the lesson goes through it ---------- */
+  var paused = false, pauseAt = 0, pausedMs = 0, timers = [];
+  function vnow() { return (paused ? pauseAt : Date.now()) - pausedMs; }
+  function arm(t) { t.h = setTimeout(function () { var i = timers.indexOf(t); if (i >= 0) timers.splice(i, 1); t.f(); }, Math.max(0, t.due - vnow())); }
+  function wait(f, ms) { var t = { f: f, due: vnow() + ms }; timers.push(t); if (!paused) arm(t); }
+  var holdUntil = 0; function hold(ms) { holdUntil = vnow() + ms; }
+  function later(f, ms) { var my = run; wait(function () { if (my === run) f(); }, ms); }
+
+  /* ---------- sound effects, made in the page (no files): recognisable, not realistic ---------- */
+  var AC = null;
+  function ac() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (AC && AC.state === "suspended") AC.resume(); return AC; }
+  function noise(c, dur) { var b = c.createBuffer(1, Math.floor(c.sampleRate * dur), c.sampleRate), d = b.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; var s = c.createBufferSource(); s.buffer = b; return s; }
+  function env(c, g, t, a, peak, rel) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + rel); }
+  var SFX = {
+    chomp: function () { var c = ac(); if (!c) return; [0, 0.13].forEach(function (o) { var t = c.currentTime + o, n = noise(c, 0.09), f = c.createBiquadFilter(), g = c.createGain(); f.type = "bandpass"; f.frequency.value = 900; f.Q.value = 0.8; n.connect(f); f.connect(g); g.connect(c.destination); env(c, g, t, 0.005, 0.9, 0.08); n.start(t); }); },
+    burp: function () { var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain(), l = c.createOscillator(), lg = c.createGain();
+      o.type = "sawtooth"; o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(70, t + 0.5); f.type = "lowpass"; f.frequency.value = 500;
+      l.frequency.value = 28; lg.gain.value = 0.35; l.connect(lg); lg.connect(g.gain); o.connect(f); f.connect(g); g.connect(c.destination); env(c, g, t, 0.03, 0.5, 0.5); o.start(t); l.start(t); o.stop(t + 0.6); l.stop(t + 0.6); },
+    ding: function () { var c = ac(); if (!c) return; [880, 1320].forEach(function (fr, i) { var t = c.currentTime + i * 0.09, o = c.createOscillator(), g = c.createGain(); o.frequency.value = fr; o.connect(g); g.connect(c.destination); env(c, g, t, 0.01, 0.3, 0.35); o.start(t); o.stop(t + 0.45); }); },
+    boing: function () { var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(260, t); o.frequency.exponentialRampToValueAtTime(760, t + 0.22); o.connect(g); g.connect(c.destination); env(c, g, t, 0.01, 0.35, 0.25); o.start(t); o.stop(t + 0.3); },
+    whoosh: function () { var c = ac(); if (!c) return; var t = c.currentTime, n = noise(c, 0.5), f = c.createBiquadFilter(), g = c.createGain(); f.type = "bandpass"; f.Q.value = 2; f.frequency.setValueAtTime(400, t); f.frequency.exponentialRampToValueAtTime(2400, t + 0.4); n.connect(f); f.connect(g); g.connect(c.destination); env(c, g, t, 0.1, 0.6, 0.35); n.start(t); },
+    spit: function () { var c = ac(); if (!c) return; var t = c.currentTime, n = noise(c, 0.2), f = c.createBiquadFilter(), g = c.createGain(); f.type = "highpass"; f.frequency.value = 1800; n.connect(f); f.connect(g); g.connect(c.destination); env(c, g, t, 0.005, 0.7, 0.15); n.start(t); },
+    snore: function () { var c = ac(); if (!c) return; var t = c.currentTime, n = noise(c, 1.4), f = c.createBiquadFilter(), g = c.createGain(), o = c.createOscillator(), og = c.createGain();
+      f.type = "lowpass"; f.frequency.setValueAtTime(250, t); f.frequency.linearRampToValueAtTime(700, t + 0.9); n.connect(f); f.connect(g); g.connect(c.destination);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + 0.8); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.3);
+      o.type = "sawtooth"; o.frequency.value = 55; o.connect(og); og.connect(c.destination); og.gain.setValueAtTime(0.0001, t); og.gain.exponentialRampToValueAtTime(0.12, t + 0.8); og.gain.exponentialRampToValueAtTime(0.0001, t + 1.3);
+      n.start(t); o.start(t); o.stop(t + 1.4); },
+    bark: function (loud) { var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain(), v = loud ? 0.9 : 0.12;
+      o.type = "sawtooth"; o.frequency.setValueAtTime(loud ? 520 : 700, t); o.frequency.exponentialRampToValueAtTime(loud ? 260 : 420, t + 0.16); f.type = "bandpass"; f.frequency.value = loud ? 900 : 1300; f.Q.value = 1.2;
+      o.connect(f); f.connect(g); g.connect(c.destination); env(c, g, t, 0.008, v, 0.16); o.start(t); o.stop(t + 0.22); },
+    tweet: function () { var c = ac(); if (!c) return; [0, 0.16, 0.32].forEach(function (d) { var t = c.currentTime + d, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(2200, t); o.frequency.exponentialRampToValueAtTime(3400, t + 0.09); o.connect(g); g.connect(c.destination); env(c, g, t, 0.005, 0.18, 0.1); o.start(t); o.stop(t + 0.14); }); },
+    stomp: function () { var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.2); o.connect(g); g.connect(c.destination); env(c, g, t, 0.005, 0.9, 0.22); o.start(t); o.stop(t + 0.3); }
+  };
+
+  function chips(words, y, cx, id, labels) {
+    var w = words.map(function (t) { return t[0].length * 14 + 24; }), tot = w.reduce(function (a, b) { return a + b + 8; }, -8), x = cx - tot / 2, h = '<g id="' + id + '">';
+    words.forEach(function (t, i) {
+      var P = POS[t[1] || "x"];
+      h += '<g class="pop"><rect x="' + x + '" y="' + y + '" width="' + w[i] + '" height="40" rx="12" fill="' + P.l + '" stroke="' + P.c + '" stroke-width="4"/>' +
+        '<text x="' + (x + w[i] / 2) + '" y="' + (y + 28) + '" text-anchor="middle" font-size="23" font-weight="600" fill="#1E2A4A" style="font-family:Fredoka,sans-serif">' + t[0] + "</text>" +
+        (labels && t[1] && POS[t[1]].en ? '<text x="' + (x + w[i] / 2) + '" y="' + (y + 60) + '" text-anchor="middle" font-size="15" font-weight="800" fill="' + P.d + '" style="font-family:Nunito,sans-serif">' + POS[t[1]].en.toLowerCase() + "</text>" : "") + "</g>";
+      x += w[i] + 8;
+    });
+    return h + "</g>";
+  }
+  function setChips(words, y, cx, labels) { var old = $("sent"); if (old) old.parentNode.removeChild(old); add(chips(words, y, cx, "sent", labels)); }
+  function kid(id, x, y, s, o) {
+    o = o || {};
+    var skin = o.skin || "#F6C9A0", shirt = o.shirt || "#FF7A9A", pants = o.pants || "#3E5C99", hair = o.hair || "#5A3A1E";
+    function leg(cls, dx) { return '<g transform="translate(' + dx + ' -34)"><g class="' + cls + '"><rect x="-5" y="0" width="11" height="32" rx="5" fill="' + (o.girl ? skin : pants) + '"/><ellipse cx="4" cy="32" rx="10" ry="5" fill="#1E2A4A"/></g></g>'; }
+    var body = o.girl ? '<path d="M-14 -74 H14 L24 -30 H-24Z" fill="' + shirt + '"/>' : '<rect x="-15" y="-74" width="30" height="30" rx="8" fill="' + shirt + '"/><rect x="-15" y="-48" width="30" height="16" rx="5" fill="' + pants + '"/>';
+    var hairD = o.girl ? '<path d="M-19 -92 Q-20 -114 0 -114 Q20 -114 19 -92 Q8 -104 -19 -92Z" fill="' + hair + '"/><circle cx="-21" cy="-100" r="9" fill="' + hair + '"/><path d="M-24 -98 Q-34 -86 -28 -74" stroke="' + hair + '" stroke-width="8" fill="none" stroke-linecap="round"/>'
+      : '<path d="M-19 -92 Q-20 -116 2 -114 Q22 -112 19 -94 Q6 -104 -19 -92Z" fill="' + hair + '"/>';
+    return '<g id="' + id + '" class="kid" style="transform:translate(' + x + 'px,' + y + 'px) scale(' + s + ')"><g class="kbody">' + leg("lega", -8) + leg("legb", 4) +
+      '<g class="arma"><rect x="-25" y="-72" width="9" height="30" rx="4.5" fill="' + skin + '" transform="rotate(14 -20 -72)"/></g><g class="armb"><rect x="16" y="-72" width="9" height="30" rx="4.5" fill="' + skin + '" transform="rotate(-14 20 -72)"/></g>' + body +
+      '<circle cx="0" cy="-94" r="19" fill="' + skin + '"/>' + hairD + (o.sleep ? '<path d="M-10 -94 q4 3 8 0 M3 -94 q4 3 8 0" stroke="#1E2A4A" stroke-width="2.4" fill="none" stroke-linecap="round"/>' : '<circle cx="-6" cy="-94" r="2.6" fill="#1E2A4A"/><circle cx="7" cy="-94" r="2.6" fill="#1E2A4A"/>') +
+      (o.sad ? '<path d="M-6 -82 q6 -5 12 0" stroke="#1E2A4A" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M-9 -90 q-3 6 0 8 q3 -2 0 -8Z" fill="#4FA3E8"/>' : o.eat ? '<ellipse cx="1" cy="-83" rx="5" ry="4" fill="#5A1530"/>' : '<path d="M-6 -85 q6 5 12 0" stroke="#1E2A4A" stroke-width="2.4" fill="none" stroke-linecap="round"/>') +
+      (o.apple ? '<g transform="translate(16 -84)"><circle r="9" fill="#E5533D"/><path d="M0 -8 q2 -6 6 -6" stroke="#5B3A1E" stroke-width="2" fill="none"/></g>' : "") +
+      (o.book ? '<rect x="12" y="-66" width="26" height="20" rx="3" fill="#2F6FD6"/><path d="M25 -66 V-46" stroke="#fff" stroke-width="2"/>' : "") +
+      (o.tag ? '<g transform="translate(0 -136)"><rect x="-' + (o.tag.length * 8 + 14) + '" y="-18" width="' + (o.tag.length * 16 + 28) + '" height="34" rx="12" fill="#fff" stroke="#1E2A4A" stroke-width="3"/><text x="0" y="8" text-anchor="middle" font-size="22" font-weight="800" fill="#1E2A4A" style="font-family:Fredoka,sans-serif">' + o.tag + "</text></g>" : "") + "</g></g>";
+  }
+  function rm(id) { var o = $(id); if (o) o.parentNode.removeChild(o); }
+  // word timing from the voice: run f when the nth `word` of line `key` is spoken
+  function wAt(key, word, nth) { var L = WB[key] || [], c = 0, w = word.toLowerCase(); for (var i = 0; i < L.length; i++) if (L[i][0].toLowerCase().replace(/[^a-z']/g, "") === w && ++c === (nth || 1)) return L[i][1] + 120; return 0; }
+  function atW(key, word, f, nth, plus) { later(f, wAt(key, word, nth) + (plus || 0)); }
+  function svg(inner) { return '<svg viewBox="0 0 600 330" id="sv">' + inner + "</svg>"; }
+  function $(id) { return document.getElementById(id); }
+  function show(html) { stage.innerHTML = html; }
+  function add(html) { var sv = $("sv"), g = document.createElementNS(NS, "g"); g.innerHTML = html; while (g.firstChild) sv.appendChild(g.firstChild); }
+  // extra sounds for the zoo
+  SFX.click = function () { var c = ac(); if (!c) return; var t = c.currentTime, n = noise(c, 0.05), f = c.createBiquadFilter(), g = c.createGain(); f.type = "highpass"; f.frequency.value = 2500; n.connect(f); f.connect(g); g.connect(c.destination); env(c, g, t, 0.002, 0.8, 0.04); n.start(t); };
+  SFX.whir = function () { var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain(), l = c.createOscillator(), lg = c.createGain();
+    o.type = "sawtooth"; o.frequency.setValueAtTime(80, t); o.frequency.linearRampToValueAtTime(160, t + 0.7); f.type = "lowpass"; f.frequency.value = 700; l.frequency.value = 14; lg.gain.value = 0.15; l.connect(lg); lg.connect(g.gain);
+    o.connect(f); f.connect(g); g.connect(c.destination); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.3, t + 0.1); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.85); o.start(t); l.start(t); o.stop(t + 0.9); l.stop(t + 0.9); };
+  SFX.pop = function () { var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(420, t); o.frequency.exponentialRampToValueAtTime(980, t + 0.08); o.connect(g); g.connect(c.destination); env(c, g, t, 0.005, 0.35, 0.09); o.start(t); o.stop(t + 0.12); };
+  SFX.buzz = function () { var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.type = "square"; o.frequency.value = 110; o.connect(g); g.connect(c.destination); env(c, g, t, 0.01, 0.22, 0.5); o.start(t); o.stop(t + 0.55); };
+  SFX.snip = function () { var c = ac(); if (!c) return; [0, 0.11].forEach(function (d) { var t = c.currentTime + d, n = noise(c, 0.05), f = c.createBiquadFilter(), g = c.createGain(); f.type = "highpass"; f.frequency.value = 4200; n.connect(f); f.connect(g); g.connect(c.destination); env(c, g, t, 0.002, 0.9, 0.04); n.start(t); }); };
+  SFX.clap = function () { var c = ac(); if (!c) return; var t = c.currentTime, n = noise(c, 0.15), f = c.createBiquadFilter(), g = c.createGain(); f.type = "bandpass"; f.frequency.value = 1400; f.Q.value = 0.7; n.connect(f); f.connect(g); g.connect(c.destination); env(c, g, t, 0.002, 1, 0.11); n.start(t); };
+  SFX.baa = function () { var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain(), l = c.createOscillator(), lg = c.createGain();
+    o.type = "sawtooth"; o.frequency.setValueAtTime(330, t); o.frequency.linearRampToValueAtTime(290, t + 0.6); l.frequency.value = 7; lg.gain.value = 18; l.connect(lg); lg.connect(o.frequency); f.type = "bandpass"; f.frequency.value = 900; f.Q.value = 1.5;
+    o.connect(f); f.connect(g); g.connect(c.destination); env(c, g, t, 0.04, 0.6, 0.6); o.start(t); l.start(t); o.stop(t + 0.7); l.stop(t + 0.7); };
+  SFX.honk = function () { var c = ac(); if (!c) return; [0, 0.28].forEach(function (d) { var t = c.currentTime + d, o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain(); o.type = "square"; o.frequency.setValueAtTime(370, t); o.frequency.linearRampToValueAtTime(320, t + 0.2); f.type = "bandpass"; f.frequency.value = 1100; o.connect(f); f.connect(g); g.connect(c.destination); env(c, g, t, 0.01, 0.4, 0.2); o.start(t); o.stop(t + 0.24); }); };
+  SFX.squeak = function () { var c = ac(); if (!c) return; [0, 0.15].forEach(function (d) { var t = c.currentTime + d, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(1900, t); o.frequency.exponentialRampToValueAtTime(2800, t + 0.1); o.connect(g); g.connect(c.destination); env(c, g, t, 0.005, 0.18, 0.09); o.start(t); o.stop(t + 0.13); }); };
+  SFX.awoo = function () { var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(300, t); o.frequency.linearRampToValueAtTime(620, t + 0.5); o.frequency.linearRampToValueAtTime(380, t + 1.2); o.connect(g); g.connect(c.destination); env(c, g, t, 0.15, 0.3, 1.0); o.start(t); o.stop(t + 1.3); };
+
+  var POS = { x: { c: "#C9D7E8", l: "#fff", d: "#1E2A4A" }, pl: { c: "#2FB36B", l: "#DDF7E8", d: "#16733F" }, bad: { c: "#E5533D", l: "#FFE1DB", d: "#B43A26" } };
+  // Professor Bolt, the teacher: a small robot with glasses, feet at (x, y)
+  function prof(x, y, s) {
+    return '<g id="prof" transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><g class="pop">' +
+      '<path d="M0 -150 V-170" stroke="#5B6B86" stroke-width="5"/><circle cx="0" cy="-174" r="9" fill="#FFD84D"/>' +
+      '<ellipse cx="-20" cy="-4" rx="16" ry="8" fill="#3E8E8C"/><ellipse cx="20" cy="-4" rx="16" ry="8" fill="#3E8E8C"/>' +
+      '<rect x="-34" y="-74" width="68" height="68" rx="18" fill="#5BC0BE"/><rect x="-18" y="-52" width="36" height="24" rx="6" fill="#E8F8F7"/><circle cx="-6" cy="-40" r="4" fill="#E5533D"/><circle cx="7" cy="-40" r="4" fill="#2FB36B"/>' +
+      '<path d="M-14 -78 L0 -70 L-14 -62Z M14 -78 L0 -70 L14 -62Z" fill="#E5533D"/>' +
+      '<rect x="-48" y="-66" width="14" height="40" rx="7" fill="#4AA9A7"/><g transform="rotate(-35 41 -62)"><rect x="34" y="-100" width="14" height="42" rx="7" fill="#4AA9A7"/><circle cx="41" cy="-102" r="9" fill="#4AA9A7"/></g>' +
+      '<rect x="-44" y="-154" width="88" height="78" rx="24" fill="#7FD3D1"/>' +
+      '<circle cx="-18" cy="-122" r="15" fill="#fff" stroke="#1E2A4A" stroke-width="4"/><circle cx="18" cy="-122" r="15" fill="#fff" stroke="#1E2A4A" stroke-width="4"/><path d="M-3 -124 h6" stroke="#1E2A4A" stroke-width="4"/>' +
+      '<g class="blink"><circle cx="-16" cy="-120" r="5" fill="#1E2A4A"/><circle cx="20" cy="-120" r="5" fill="#1E2A4A"/></g>' +
+      '<rect class="tmouth" x="-14" y="-98" width="28" height="9" rx="4.5" fill="#1E2A4A"/>' +
+      "</g></g>";
+  }
+  // Mo, the cheeky mouse who presses buttons; feet at (x, y)
+  function mo(x, y, s) {
+    return '<g id="mo" transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><g class="pop"><g class="mwig">' +
+      '<path d="M22 -14 Q52 -10 46 -40" stroke="#FF8FB1" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+      '<ellipse cx="-12" cy="-3" rx="10" ry="5" fill="#FF8FB1"/><ellipse cx="12" cy="-3" rx="10" ry="5" fill="#FF8FB1"/>' +
+      '<ellipse cx="0" cy="-26" rx="26" ry="24" fill="#AEB8C8"/><ellipse cx="0" cy="-22" rx="15" ry="14" fill="#E8ECF2"/>' +
+      '<circle cx="-26" cy="-84" r="18" fill="#AEB8C8"/><circle cx="26" cy="-84" r="18" fill="#AEB8C8"/><circle cx="-26" cy="-84" r="11" fill="#FFB3C8"/><circle cx="26" cy="-84" r="11" fill="#FFB3C8"/>' +
+      '<circle cx="0" cy="-62" r="24" fill="#AEB8C8"/>' +
+      '<g class="blink"><circle cx="-9" cy="-66" r="4.5" fill="#1E2A4A"/><circle cx="9" cy="-66" r="4.5" fill="#1E2A4A"/></g>' +
+      '<circle cx="0" cy="-55" r="5" fill="#FF6F9A"/><path d="M-6 -55 l-18 -3 M-6 -53 l-18 3 M6 -55 l18 -3 M6 -53 l18 3" stroke="#5B6B86" stroke-width="1.6"/>' +
+      '<rect class="tmouth" x="-6" y="-48" width="12" height="5" rx="2.5" fill="#5A1530"/>' +
+      "</g></g></g>";
+  }
+  function speakerEl(key) { var s = SPK[key]; if (s === "t") return $("prof"); if (s === "m") return $("mo"); return null; }
+
+  /* ---------- the zoo pictures: each one stands on (0,0), about 56 tall ---------- */
+  var kidN = 0;
+  var A = {
+    cat: function () { return '<path d="M22 -10 Q38 -14 34 -34" stroke="#E08A2E" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="-16" rx="24" ry="16" fill="#F4A340"/><path d="M-24 -44 L-20 -62 L-10 -50Z M-2 -50 L3 -64 L10 -48Z" fill="#F4A340"/><circle cx="-10" cy="-40" r="16" fill="#F4A340"/><circle cx="-15" cy="-42" r="2.8" fill="#1E2A4A"/><circle cx="-5" cy="-42" r="2.8" fill="#1E2A4A"/><ellipse cx="-10" cy="-35" rx="2.6" ry="1.8" fill="#E5533D"/>'; },
+    dog: function () { return '<path d="M22 -26 Q34 -36 32 -46" stroke="#A86F36" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="-18" y="-14" width="7" height="14" rx="3" fill="#A86F36"/><rect x="12" y="-14" width="7" height="14" rx="3" fill="#A86F36"/><ellipse cx="2" cy="-22" rx="26" ry="14" fill="#C98A4B"/><circle cx="-22" cy="-38" r="14" fill="#D9A066"/><ellipse cx="-32" cy="-33" rx="8" ry="6" fill="#E6BB8A"/><circle cx="-38" cy="-35" r="3" fill="#1E2A4A"/><path d="M-16 -50 Q-4 -52 -10 -32Z" fill="#8A5A20"/><circle cx="-25" cy="-42" r="2.6" fill="#1E2A4A"/>'; },
+    duck: function () { return '<ellipse cx="0" cy="-16" rx="24" ry="15" fill="#FFD84D"/><path d="M-6 -20 Q8 -32 18 -16Z" fill="#F2B705"/><circle cx="-16" cy="-36" r="12" fill="#FFD84D"/><circle cx="-19" cy="-39" r="2.6" fill="#1E2A4A"/><path d="M-27 -37 l-13 3 13 4Z" fill="#FF8A3D"/><path d="M-6 0 v-3 M6 0 v-3" stroke="#FF8A3D" stroke-width="4"/>'; },
+    fox: function () { return '<path d="M18 -18 Q46 -16 40 -42 Q32 -30 18 -28Z" fill="#E8742C"/><path d="M36 -36 l5 -8 2 10Z" fill="#fff"/><ellipse cx="2" cy="-20" rx="22" ry="13" fill="#E8742C"/><rect x="-14" y="-12" width="6" height="12" fill="#5B3A1E"/><rect x="10" y="-12" width="6" height="12" fill="#5B3A1E"/><path d="M-26 -46 L-24 -62 L-16 -48Z M-16 -50 L-10 -64 L-8 -46Z" fill="#C85A1A"/><path d="M-40 -34 L-16 -52 L-8 -28Z" fill="#E8742C"/><path d="M-40 -34 L-20 -30 L-8 -28Z" fill="#fff"/><circle cx="-40" cy="-34" r="3" fill="#1E2A4A"/><circle cx="-22" cy="-40" r="2.6" fill="#1E2A4A"/>'; },
+    bird: function () { return '<ellipse cx="0" cy="-18" rx="18" ry="14" fill="#4FA3E8"/><circle cx="14" cy="-30" r="10" fill="#4FA3E8"/><circle cx="17" cy="-32" r="2.4" fill="#1E2A4A"/><path d="M23 -30 l9 3 -9 3Z" fill="#FFB020"/><path d="M-6 -22 Q-2 -40 10 -22Z" fill="#2F7BC0"/><path d="M-4 -4 v4 M4 -4 v4" stroke="#FFB020" stroke-width="3"/>'; },
+    hat: function () { return '<rect x="-16" y="-44" width="32" height="38" rx="3" fill="#2F6FD6"/><rect x="-16" y="-16" width="32" height="7" fill="#FFD84D"/><rect x="-26" y="-8" width="52" height="8" rx="4" fill="#2F6FD6"/>'; },
+    ball: function () { return '<circle cx="0" cy="-18" r="18" fill="#E5533D"/><path d="M-18 -18 h36" stroke="#fff" stroke-width="4"/><circle cx="-6" cy="-27" r="4" fill="#fff"/>'; },
+    book: function () { return '<path d="M-26 -36 Q-12 -42 0 -34 V0 Q-12 -8 -26 -2Z" fill="#2F6FD6"/><path d="M26 -36 Q12 -42 0 -34 V0 Q12 -8 26 -2Z" fill="#4F8FE8"/><path d="M-20 -26 h13 M-20 -18 h13 M7 -26 h13 M7 -18 h13" stroke="#fff" stroke-width="2.5"/>'; },
+    box: function () { return '<rect x="-24" y="-40" width="48" height="40" rx="3" fill="#D9A066" stroke="#8A5A20" stroke-width="3"/><path d="M-24 -28 H24 M0 -40 V-28" stroke="#8A5A20" stroke-width="3"/>'; },
+    bus: function () { return '<rect x="-34" y="-42" width="68" height="34" rx="7" fill="#FFC22E"/><rect x="-28" y="-36" width="14" height="11" rx="2" fill="#BFE3FF"/><rect x="-10" y="-36" width="14" height="11" rx="2" fill="#BFE3FF"/><rect x="8" y="-36" width="14" height="11" rx="2" fill="#BFE3FF"/><circle cx="-20" cy="-8" r="7" fill="#1E2A4A"/><circle cx="20" cy="-8" r="7" fill="#1E2A4A"/>'; },
+    lunch: function () { return '<rect x="-32" y="-8" width="64" height="8" rx="4" fill="#C9D7E8"/><path d="M-26 -10 L0 -42 L26 -10Z" fill="#F7D9A6" stroke="#C9A06A" stroke-width="3" stroke-linejoin="round"/><path d="M-19 -17 H19" stroke="#4FBF7A" stroke-width="5"/><path d="M-13 -25 H13" stroke="#E5533D" stroke-width="4"/>'; },
+    dish: function () { return '<ellipse cx="0" cy="-10" rx="30" ry="9" fill="#fff" stroke="#8FB8E8" stroke-width="4"/><ellipse cx="0" cy="-11" rx="16" ry="4" fill="#DCEFFF"/>'; },
+    brush: function () { return '<rect x="-34" y="-16" width="44" height="9" rx="4.5" fill="#7A4FD8"/><rect x="6" y="-24" width="26" height="16" rx="4" fill="#B9A3EE"/><path d="M10 -24 v-8 M15 -24 v-8 M20 -24 v-8 M25 -24 v-8 M30 -24 v-8" stroke="#5B6B86" stroke-width="2.5"/>'; },
+    bench: function () { return '<rect x="-34" y="-40" width="68" height="7" rx="3" fill="#A86F36"/><rect x="-34" y="-27" width="68" height="7" rx="3" fill="#A86F36"/><rect x="-28" y="-20" width="6" height="20" fill="#5B6B86"/><rect x="22" y="-20" width="6" height="20" fill="#5B6B86"/>'; },
+    baby: function () { return '<ellipse cx="0" cy="-14" rx="20" ry="14" fill="#BFE3FF"/><circle cx="0" cy="-38" r="15" fill="#F6C9A0"/><path d="M-4 -52 q4 -6 8 0" stroke="#8A5A20" stroke-width="3" fill="none"/><circle cx="-5" cy="-40" r="2.2" fill="#1E2A4A"/><circle cx="5" cy="-40" r="2.2" fill="#1E2A4A"/><circle cx="0" cy="-31" r="3.4" fill="#FF8FB1"/>'; },
+    puppy: function () { return '<g transform="scale(.78)">' + A.dog().replace(/#C98A4B/g, "#E6BB8A").replace(/#D9A066/g, "#F0CFA4") + "</g>"; },
+    bunny: function () { return '<ellipse cx="2" cy="-14" rx="18" ry="14" fill="#fff" stroke="#C9D7E8" stroke-width="3"/><ellipse cx="-16" cy="-52" rx="4" ry="12" fill="#fff" stroke="#C9D7E8" stroke-width="3"/><ellipse cx="-8" cy="-52" rx="4" ry="12" fill="#fff" stroke="#C9D7E8" stroke-width="3"/><circle cx="-12" cy="-30" r="11" fill="#fff" stroke="#C9D7E8" stroke-width="3"/><circle cx="-16" cy="-32" r="2.4" fill="#1E2A4A"/><circle cx="-22" cy="-28" r="2" fill="#FF8FB1"/><circle cx="20" cy="-14" r="5" fill="#fff" stroke="#C9D7E8" stroke-width="3"/>'; },
+    toy: function () { return '<circle cx="-12" cy="-50" r="7" fill="#C98A4B"/><circle cx="12" cy="-50" r="7" fill="#C98A4B"/><ellipse cx="0" cy="-16" rx="18" ry="16" fill="#C98A4B"/><circle cx="0" cy="-40" r="14" fill="#C98A4B"/><ellipse cx="0" cy="-36" rx="6" ry="4" fill="#E6BB8A"/><circle cx="-5" cy="-43" r="2.2" fill="#1E2A4A"/><circle cx="5" cy="-43" r="2.2" fill="#1E2A4A"/><ellipse cx="0" cy="-14" rx="9" ry="8" fill="#E6BB8A"/>'; },
+    key: function () { return '<circle cx="-16" cy="-20" r="11" fill="none" stroke="#F2B705" stroke-width="6"/><path d="M-5 -20 H28 M18 -20 v9 M26 -20 v7" stroke="#F2B705" stroke-width="6" stroke-linecap="round"/>'; },
+    cherry: function () { return '<path d="M-10 -22 Q-4 -46 8 -50 Q10 -40 10 -22" stroke="#4F8A3A" stroke-width="3" fill="none"/><path d="M8 -50 q10 -4 14 4 q-8 4 -14 -4Z" fill="#4FBF7A"/><circle cx="-10" cy="-14" r="11" fill="#D6283B"/><circle cx="10" cy="-14" r="11" fill="#D6283B"/><circle cx="-13" cy="-18" r="3" fill="#fff"/><circle cx="7" cy="-18" r="3" fill="#fff"/>'; },
+    leaf: function () { return '<path d="M-24 -6 Q-28 -44 20 -48 Q22 -6 -24 -6Z" fill="#4FBF7A"/><path d="M-24 -6 Q0 -24 14 -40" stroke="#2E8B57" stroke-width="3" fill="none"/>'; },
+    knife: function () { return '<path d="M-26 -16 H6 Q30 -16 32 -28 Q20 -30 6 -30 H-26Z" fill="#DCE3EC" stroke="#8A96A8" stroke-width="2.5"/><rect x="-44" y="-30" width="20" height="14" rx="5" fill="#8A5A20"/>'; },
+    wolf: function () { return '<path d="M18 -20 Q40 -16 36 -38" stroke="#7D8796" stroke-width="8" fill="none" stroke-linecap="round"/><ellipse cx="2" cy="-20" rx="24" ry="14" fill="#9AA4B2"/><rect x="-14" y="-12" width="7" height="12" fill="#7D8796"/><rect x="10" y="-12" width="7" height="12" fill="#7D8796"/><path d="M-26 -46 L-24 -62 L-16 -48Z M-16 -50 L-10 -64 L-8 -46Z" fill="#7D8796"/><path d="M-42 -34 L-16 -52 L-8 -26Z" fill="#9AA4B2"/><path d="M-42 -34 L-20 -30 L-8 -26Z" fill="#E8ECF2"/><circle cx="-42" cy="-34" r="3" fill="#1E2A4A"/><circle cx="-22" cy="-40" r="2.6" fill="#1E2A4A"/>'; },
+    shelf: function () { return '<rect x="-26" y="-52" width="10" height="22" fill="#E5533D"/><rect x="-14" y="-48" width="10" height="18" fill="#2F6FD6"/><rect x="-2" y="-54" width="10" height="24" fill="#2FB36B"/><rect x="-34" y="-30" width="68" height="7" fill="#A86F36"/><path d="M-26 -23 v10 l8 -10 M26 -23 v10 l-8 -10" stroke="#8A5A20" stroke-width="4" fill="none"/>'; },
+    mouse: function () { return '<path d="M18 -8 Q36 -6 34 -20" stroke="#FF8FB1" stroke-width="3" fill="none"/><ellipse cx="2" cy="-12" rx="18" ry="12" fill="#AEB8C8"/><circle cx="-12" cy="-32" r="7" fill="#AEB8C8"/><circle cx="-12" cy="-32" r="4" fill="#FFB3C8"/><circle cx="-14" cy="-20" r="10" fill="#AEB8C8"/><circle cx="-24" cy="-18" r="2.6" fill="#FF6F9A"/><circle cx="-16" cy="-23" r="2" fill="#1E2A4A"/>'; },
+    child: function () { return kid("ck" + kidN++, 0, 0, 0.5, { shirt: "#FFB020" }); },
+    child2: function () { return kid("ck" + kidN++, 0, 0, 0.5, { girl: 1, shirt: "#FF7A9A" }); },
+    man: function () { return kid("ck" + kidN++, 0, 0, 0.62, { shirt: "#2F6FD6", hair: "#2B2B3A" }); },
+    woman: function () { return kid("ck" + kidN++, 0, 0, 0.62, { girl: 1, shirt: "#7A4FD8", hair: "#8A5A20" }); },
+    person: function () { return kid("ck" + kidN++, 0, 0, 0.56, { shirt: "#2FB36B", hair: "#C46A2B" }); },
+    tooth: function () { return '<path d="M-16 -46 Q0 -54 16 -46 Q23 -32 14 -16 L10 0 Q6 -10 0 -12 Q-6 -10 -10 0 L-14 -16 Q-23 -32 -16 -46Z" fill="#fff" stroke="#AEB8C8" stroke-width="3"/>'; },
+    foot: function () { return '<path d="M-14 -44 Q-22 -14 -10 -4 Q8 4 26 -2 Q30 -12 14 -16 Q8 -22 6 -44Z" fill="#F6C9A0" stroke="#E0A87C" stroke-width="2"/>'; },
+    goose: function () { return '<ellipse cx="4" cy="-14" rx="22" ry="13" fill="#fff" stroke="#AEB8C8" stroke-width="3"/><path d="M-12 -18 Q-20 -36 -16 -52" stroke="#AEB8C8" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M-12 -18 Q-20 -36 -16 -52" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="-16" cy="-54" r="8" fill="#fff" stroke="#AEB8C8" stroke-width="2.5"/><path d="M-23 -55 l-11 3 11 4Z" fill="#FF8A3D"/><circle cx="-17" cy="-56" r="2.2" fill="#1E2A4A"/><path d="M0 0 v-2 M8 0 v-2" stroke="#FF8A3D" stroke-width="4"/>'; },
+    sheep: function () { var h = '<rect x="-14" y="-12" width="6" height="12" fill="#5B6B86"/><rect x="10" y="-12" width="6" height="12" fill="#5B6B86"/>'; [[-14, -26], [0, -32], [14, -26], [-8, -16], [8, -16], [20, -18]].forEach(function (c) { h += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="12" fill="#fff" stroke="#C9D7E8" stroke-width="2.5"/>'; }); return h + '<ellipse cx="2" cy="-22" rx="18" ry="10" fill="#fff"/><ellipse cx="-26" cy="-30" rx="9" ry="11" fill="#5B6B86"/><circle cx="-29" cy="-32" r="2" fill="#fff"/>'; },
+    fish: function () { return '<path d="M16 -22 L32 -34 V-10Z" fill="#FF8A3D"/><path d="M-22 -22 Q0 -42 20 -22 Q0 -2 -22 -22Z" fill="#FFA45C"/><circle cx="-11" cy="-25" r="2.8" fill="#1E2A4A"/><path d="M-2 -32 q6 10 0 20" stroke="#E8742C" stroke-width="2.5" fill="none"/>'; },
+    deer: function () { return '<rect x="-14" y="-14" width="6" height="14" fill="#8A5A20"/><rect x="12" y="-14" width="6" height="14" fill="#8A5A20"/><ellipse cx="2" cy="-22" rx="22" ry="12" fill="#C98A4B"/><circle cx="10" cy="-24" r="2" fill="#fff"/><circle cx="-2" cy="-20" r="2" fill="#fff"/><path d="M-16 -26 L-22 -44" stroke="#C98A4B" stroke-width="8" stroke-linecap="round"/><ellipse cx="-26" cy="-48" rx="10" ry="7" fill="#C98A4B"/><path d="M-24 -54 l-2 -12 m1 6 l6 -4 M-30 -54 l-6 -10 m3 5 l-6 -2" stroke="#8A5A20" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="-34" cy="-47" r="2.6" fill="#1E2A4A"/><circle cx="-26" cy="-50" r="2" fill="#1E2A4A"/>'; },
+    clap1: function () { return '<text x="0" y="-12" text-anchor="middle" font-size="40">👏</text>'; },
+    clap2: function () { return '<text x="-20" y="-12" text-anchor="middle" font-size="36">👏</text><text x="22" y="-12" text-anchor="middle" font-size="36">👏</text>'; }
+  };
+  var WIDE = { knife: 1, shelf: 1, bench: 1, bus: 1 };
+  function gA(name, x, y, k, cls) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + (k || 1) + ')"><g class="' + (cls || "pop") + '">' + A[name]() + "</g></g>"; }
+  function many(name, x, y, k, n, dx, cls) { var h = ""; for (var i = 0; i < n; i++) h += gA(name, x + (i - (n - 1) / 2) * dx, y, k, cls); return h; }
+  // a picture for an answer button (viewBox -44 -58 88 64)
+  function icon(name, n) { if (!n || n === 1) return '<g transform="translate(0 4) scale(.95)">' + A[name]() + "</g>"; var h = ""; for (var i = 0; i < n; i++) h += '<g transform="translate(' + ((i - (n - 1) / 2) * 28) + ' 2) scale(.55)">' + A[name]() + "</g>"; return h; }
+
+  /* ---------- the Copy Machine ---------- */
+  function machine() {
+    return '<g id="mach"><g id="machb" class="mbody">' +
+      '<path d="M214 186 h30 v34 h-30z" fill="#8A96A8"/><path d="M206 180 h12 v46 h-12z" fill="#5B6B86"/>' +
+      '<path d="M388 210 h24 l14 40 h-38z" fill="#8A96A8"/>' +
+      '<rect x="240" y="118" width="150" height="132" rx="18" fill="#FF8A3D" stroke="#C8601E" stroke-width="4"/>' +
+      '<rect x="252" y="130" width="126" height="46" rx="9" fill="#1E2A4A"/>' +
+      '<text id="mscr" x="315" y="161" text-anchor="middle" font-size="22" font-weight="700" fill="#7CF2A8" style="font-family:Fredoka,sans-serif">COPY</text>' +
+      '<circle class="ml1" cx="266" cy="194" r="8" fill="#FFD84D"/><circle class="ml2" cx="288" cy="194" r="8" fill="#7CF2A8"/><circle class="ml3" cx="310" cy="194" r="8" fill="#4FA3E8"/>' +
+      '<g id="mbtn"><rect x="336" y="186" width="38" height="18" rx="9" fill="#E5533D" stroke="#B43A26" stroke-width="3"/></g>' +
+      '<text x="315" y="236" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" style="font-family:Nunito,sans-serif">COPY MACHINE</text>' +
+      '</g><g id="lever" class="lev"><rect x="386" y="98" width="9" height="56" rx="4.5" fill="#5B6B86"/><circle cx="390.5" cy="96" r="14" fill="#E5533D" stroke="#B43A26" stroke-width="3"/></g>' +
+      '<circle cx="390" cy="152" r="7" fill="#3E4C66"/></g>';
+  }
+  var BG = '<rect width="600" height="330" fill="#F3F8FF"/><rect y="250" width="600" height="80" fill="#E3EEFA"/>';
+  var P0 = function () { return prof(62, 322, 0.62); };
+  function base(extra) { show(svg(BG + P0() + (extra || ""))); }
+  function mstage(withMo, extra) { show(svg(BG + P0() + machine() + '<g id="out"></g>' + (withMo ? mo(352, 118, 0.62) : "") + (extra || ""))); }
+  function inp(name) { rm("inp"); add('<g id="inp" class="fly" style="transform:translate(0px,0px)">' + gA(name, 168, 250, 0.9) + "</g>"); }
+  function scr(html, col) { var s = $("mscr"); if (s) { s.innerHTML = html; s.setAttribute("fill", col || "#7CF2A8"); s.setAttribute("font-size", html.replace(/<[^>]+>/g, "").length > 8 ? 18 : 22); } }
+  function endT(word, n) { return word.slice(0, word.length - n) + '<tspan fill="#FFD84D">' + word.slice(word.length - n) + "</tspan>"; }
+  function pullLever() { var l = $("lever"); if (!l) return; SFX.click(); l.classList.add("down"); later(function () { l.classList.remove("down"); }, 600); }
+  // put one in, the machine shakes, many come out. Returns how long it takes.
+  function makeMany(name, n, word, endN, opt) {
+    opt = opt || {};
+    var f = opt.fast ? 0.6 : 1, o = $("out"); if (o) o.innerHTML = "";
+    if (!$("inp")) inp(name);
+    var g = $("inp"); if (!g) return 0; void g.getBoundingClientRect();
+    g.style.transform = "translate(52px,-40px) scale(.2)";
+    later(function () {
+      rm("inp"); var m = $("machb"); if (!m) return; m.classList.add("shake"); m.parentNode.classList.add("blinky"); SFX.whir(); scr("...");
+    }, 700 * f);
+    later(function () {
+      var m = $("machb"); if (!m) return; m.classList.remove("shake"); m.parentNode.classList.remove("blinky");
+      scr(endN === "all" ? '<tspan fill="#FFD84D">' + word + "</tspan>" : endT(word, endN));
+      for (var i = 0; i < n; i++) (function (i) { later(function () { var o = $("out"); if (!o) return; var gg = document.createElementNS(NS, "g"); gg.innerHTML = gA(name, 462 + i * (WIDE[name] ? 54 : 46), 250, WIDE[name] ? 0.7 : 0.82); o.appendChild(gg.firstChild); SFX.pop(); }, i * 260); })(i);
+    }, 1500 * f);
+    return 1500 * f + n * 260 + 200;
+  }
+  // Mo presses the button and the machine gets it wrong
+  function glitch(name, wrong) {
+    var o = $("out"); if (o) o.innerHTML = "";
+    if (!$("inp")) inp(name);
+    var g = $("inp"); if (g) { void g.getBoundingClientRect(); g.style.transform = "translate(52px,-40px) scale(.2)"; }
+    var m = $("mo"); if (m) m.firstChild.firstChild.classList.add("hopr");
+    later(function () { var b = $("mbtn"); if (b) b.setAttribute("transform", "translate(0 4)"); SFX.click(); }, 300);
+    later(function () { rm("inp"); var mb = $("machb"); if (!mb) return; mb.classList.add("shake2"); SFX.whir(); later(SFX.buzz, 500); }, 700);
+    later(function () {
+      var mb = $("machb"); if (!mb) return; mb.classList.remove("shake2"); var b = $("mbtn"); if (b) b.removeAttribute("transform");
+      var mm = $("mo"); if (mm) mm.firstChild.firstChild.classList.remove("hopr");
+      scr(wrong + "?!", "#FF8A7A");
+      add('<g id="spark"><g class="pop"><path d="M250 112 l-14 -20 12 2 -10 -18 M380 112 l14 -20 -12 2 10 -18 M315 108 v-24" stroke="#FFB020" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g>');
+      var o = $("out"), gg = document.createElementNS(NS, "g"); if (!o) return;
+      gg.innerHTML = '<g transform="translate(480 250) rotate(160) translate(0 30) scale(.8)"><g class="pop">' + A[name]().replace(/#[0-9A-Fa-f]{6}/g, (function () { var pal = ["#7CF2A8", "#FF8FB1", "#B9A3EE"], n = 0; return function () { return pal[n++ % 3]; }; })()) + "</g></g>" +
+        '<g transform="translate(540 250) scale(1.2,.7)"><g class="pop">' + A[name]() + "</g></g>" +
+        '<text class="pop" x="512" y="170" text-anchor="middle" font-size="46" font-weight="800" fill="#E5533D" style="font-family:Fredoka,sans-serif">?</text>';
+      while (gg.firstChild) o.appendChild(gg.firstChild);
+      SFX.boing();
+    }, 1900);
+    return 2300;
+  }
+  function fixMachine(name, n, word) { rm("spark"); var o = $("out"); if (o) o.innerHTML = ""; scr('<tspan fill="#FFD84D">' + word + "</tspan>"); SFX.ding(); for (var i = 0; i < n; i++) (function (i) { later(function () { var o = $("out"); if (!o) return; var gg = document.createElementNS(NS, "g"); gg.innerHTML = gA(name, 462 + i * (WIDE[name] ? 54 : 46), 250, WIDE[name] ? 0.7 : 0.82); o.appendChild(gg.firstChild); SFX.pop(); }, 300 + i * 260); })(i); }
+
+  /* ---------- words made of letter tiles (for cutting) ---------- */
+  var LW = 40;
+  function letters(word, cx, y, id, total) {
+    var L = Math.max(word.length, total || 0), x0 = cx - L * LW / 2, h = '<g id="' + id + '" data-x0="' + x0 + '" data-y="' + y + '">';
+    for (var i = 0; i < word.length; i++) h += tile(word[i], x0 + i * LW, y, i, "");
+    return h + "</g>";
+  }
+  function tile(ch, x, y, i, cls, col) {
+    var c = col || ["#fff", "#C9D7E8"];
+    return '<g class="lt ' + cls + '" data-i="' + i + '" style="transform:translate(0px,0px)"><rect x="' + (x + 2) + '" y="' + (y - 42) + '" width="' + (LW - 4) + '" height="52" rx="9" fill="' + c[0] + '" stroke="' + c[1] + '" stroke-width="3"/><text x="' + (x + LW / 2) + '" y="' + (y - 4) + '" text-anchor="middle" font-size="34" font-weight="700" fill="#1E2A4A" style="font-family:Fredoka,sans-serif">' + ch + "</text></g>";
+  }
+  function lit(id, i, col) { var t = document.querySelector("#" + id + ' [data-i="' + i + '"] rect'); if (t) { t.setAttribute("fill", col[0]); t.setAttribute("stroke", col[1]); } }
+  var YEL = ["#FFF1B8", "#F2B705"], GRN = ["#DDF7E8", "#2FB36B"], RED = ["#FFE1DB", "#E5533D"];
+  // the cut letters fall away, the new ending slides in
+  function snipDo(id, from, addS) {
+    var g = $(id); if (!g) return;
+    SFX.snip();
+    Array.prototype.forEach.call(g.querySelectorAll(".lt"), function (t) { if (+t.getAttribute("data-i") >= from) { t.classList.add("fall"); void t.getBoundingClientRect(); t.style.transform = "translate(" + (14 + Math.random() * 20) + "px,150px) rotate(" + (30 + Math.random() * 40) + "deg)"; } });
+    later(function () {
+      Array.prototype.forEach.call(g.querySelectorAll(".fall"), function (t) { t.parentNode.removeChild(t); });
+      var x0 = +g.getAttribute("data-x0"), y = +g.getAttribute("data-y");
+      addS.split("").forEach(function (ch, k) { later(function () { var gg = document.createElementNS(NS, "g"); gg.innerHTML = tile(ch, x0 + (from + k) * LW, y, from + k, "pop", GRN); g.appendChild(gg.firstChild); SFX.pop(); }, k * 220); });
+    }, 800);
+    return 800 + addS.length * 220;
+  }
+  function addEnd(id, from, addS) { var g = $(id), x0 = +g.getAttribute("data-x0"), y = +g.getAttribute("data-y"); addS.split("").forEach(function (ch, k) { later(function () { var gg = document.createElementNS(NS, "g"); gg.innerHTML = tile(ch, x0 + (from + k) * LW, y, from + k, "pop", GRN); g.appendChild(gg.firstChild); SFX.pop(); }, k * 220); }); }
+  function scissorsFly(id, i) {
+    var g = $(id), x = +g.getAttribute("data-x0") + i * LW + LW / 2, y = +g.getAttribute("data-y") - 70;
+    add('<g id="scf" class="fly" style="transform:translate(0px,0px)"><text x="' + (x - 140) + '" y="' + (y - 20) + '" font-size="40" text-anchor="middle">✂️</text></g>');
+    var s = $("scf"); void s.getBoundingClientRect(); s.style.transform = "translate(140px,20px)";
+    later(function () { rm("scf"); }, 900);
+  }
+
+  /* ---------- pictures with a label, a word with its ending in color ---------- */
+  function wt(x, y, word, endN, col, id) {
+    var w = word.length * 15 + 26, a = endN ? word.slice(0, word.length - endN) : word, b = endN ? word.slice(word.length - endN) : "";
+    return '<g' + (id ? ' id="' + id + '"' : "") + ' transform="translate(' + x + ' ' + y + ')"><g class="pop"><rect x="' + (-w / 2) + '" y="-20" width="' + w + '" height="38" rx="12" fill="#fff" stroke="#C9D7E8" stroke-width="3"/><text x="0" y="8" text-anchor="middle" font-size="23" font-weight="600" fill="#1E2A4A" style="font-family:Fredoka,sans-serif">' + a + '<tspan fill="' + (col || "#16733F") + '" font-weight="800">' + b + "</tspan></text></g></g>";
+  }
+  function tag2(x, y, t, c, l) { var w = t.length * 11 + 26; return '<g transform="translate(' + x + ' ' + y + ')"><g class="pop"><rect x="' + (-w / 2) + '" y="-17" width="' + w + '" height="32" rx="12" fill="' + (l || "#DDF7E8") + '" stroke="' + (c || "#2FB36B") + '" stroke-width="3"/><text x="0" y="6" text-anchor="middle" font-size="18" font-weight="800" fill="#1E2A4A" style="font-family:Nunito,sans-serif">' + t + "</text></g></g>"; }
+  function arrow(x, y) { return '<g class="pop"><path d="M' + (x - 14) + ' ' + y + ' h22 m-8 -8 l8 8 -8 8" stroke="#8FA3C0" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>'; }
+  // one row: picture, word → picture(s), plural
+  function pairRow(y, name, sing, sEnd, plur, pEnd, xs, n) {
+    xs = xs || [150, 300, 420];
+    return gA(name, xs[0], y + 4, 0.62) + wt(xs[0] + 70, y - 14, sing, sEnd, "#E5533D") + arrow(xs[1] - 30, y - 14) + many(name, xs[2] - 70, y + 4, 0.5, n || 2, 26) + wt(xs[2] + 40, y - 14, plur, pEnd);
+  }
+  function rmA(cls) { Array.prototype.forEach.call(document.querySelectorAll(cls), function (e) { e.parentNode.removeChild(e); }); }
+  function cs(t, k) { return '<span class="' + (k || "e") + '">' + t + "</span>"; }
+  function E(w, n) { return w.slice(0, w.length - n) + '<span class="e">' + w.slice(w.length - n) + "</span>"; }
+  function zoogate(x, y) {
+    return '<g transform="translate(' + x + ' ' + y + ')"><g class="pop"><rect x="-74" y="-124" width="12" height="124" fill="#8A5A20"/><rect x="62" y="-124" width="12" height="124" fill="#8A5A20"/>' +
+      '<path d="M-56 -100 V0 M-38 -100 V0 M-20 -100 V0 M-2 -100 V0 M16 -100 V0 M34 -100 V0 M52 -100 V0" stroke="#5B6B86" stroke-width="4"/><path d="M-62 -100 H62" stroke="#5B6B86" stroke-width="5"/>' +
+      '<rect x="-86" y="-158" width="172" height="42" rx="14" fill="#2FB36B" stroke="#1E7F4B" stroke-width="4"/><text x="0" y="-128" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" style="font-family:Fredoka,sans-serif">BOLT ZOO</text>' +
+      '<g id="closed"><rect x="-48" y="-72" width="96" height="30" rx="7" fill="#E5533D"/><text x="0" y="-50" text-anchor="middle" font-size="18" font-weight="900" fill="#fff" style="font-family:Nunito,sans-serif">CLOSED</text></g></g></g>';
+  }
+  function stars(x, y) { var h = '<g transform="translate(' + x + ' ' + y + ')">'; [-70, 0, 70].forEach(function (dx, i) { h += '<g transform="translate(' + dx + ' ' + (i === 1 ? -14 : 0) + ')"><g class="pop" style="animation-delay:' + (i * 0.25) + 's"><path d="M0 -30 L9 -10 L30 -9 L13 5 L19 27 L0 15 L-19 27 L-13 5 L-30 -9 L-9 -10Z" fill="#FFD84D" stroke="#E0B400" stroke-width="3" stroke-linejoin="round"/></g></g>'; }); return h + "</g>"; }
+  function restStep() { return ["rest", "Great job! Take a little <b>break</b> if you like. Tap <b>Next</b> when you're ready.", "太棒了！想休息就休息一下，准备好了就点 Next。", function () { base(mo(420, 250, 0.9) + stars(270, 110)); later(function () { var m = $("mo"); if (m) m.firstChild.firstChild.classList.add("hopr"); SFX.squeak(); }, 300); SFX.ding(); }]; }
+
+  /* ---------- the rule stickers under the stage ---------- */
+  var RULES = [
+    ["s", "+s", "cat → cat<b>s</b>", "most words", "#2F6FD6", "#DCE9FF"],
+    ["es", "+es", "box → box<b>es</b>", "s, x, ch, sh", "#E8742C", "#FFE6D2"],
+    ["y", "y → ies", "baby → bab<b>ies</b>", "but toy → toy<b>s</b>", "#7A4FD8", "#ECE3FF"],
+    ["f", "f / fe → ves", "leaf → lea<b>ves</b>", "knife → kni<b>ves</b>", "#1F9E5A", "#DDF7E8"],
+    ["sp", "special", "mouse → <b>mice</b>", "sheep → <b>sheep</b>", "#D6457A", "#FFE1EC"]
+  ];
+  function board(on) { var b = $("board"); b.innerHTML = ""; document.body.classList.toggle("withBoard", !!on); }
+  function sticker(i, anim) {
+    var r = RULES[i], b = $("board"), e = $("pin_" + r[0]);
+    if (!e) { e = document.createElement("div"); e.id = "pin_" + r[0]; b.appendChild(e); }
+    e.className = "pin"; e.style.borderColor = r[4]; e.style.background = r[5];
+    e.innerHTML = '<div class="pw" style="color:' + r[4] + '">' + r[1] + '</div><div class="pr">' + r[2] + '</div><div class="pr2">' + r[3] + "</div>";
+    if (anim) { e.classList.remove("new"); void e.offsetWidth; e.classList.add("new"); SFX.ding(); }
+  }
+  function boardUpTo(n) { board(true); for (var i = 0; i < n; i++) sticker(i, false); }
+
+  /* ---------- question helpers ---------- */
+  function quiz(opts, ans, ok, no, after) { return { opts: opts, ans: ans, ok: ok, no: no, after: function (good, picked) { if (good) { SFX.ding(); if (after) after(); } else SFX.buzz(); } }; }
+  // predict: one thing sits by the machine; pick what comes out; then the machine makes it
+  function predict(name, opts, ans, ok, no, n, word, endN) { return quiz(opts, ans, ok, no, function () { pullLever(); later(function () { makeMany(name, n || 3, word, endN); }, 300); }); }
+  function ic(w, name, n) { return [w, icon(name, n)]; }
+  function dragS(list, ok, no, extra) { return { drag: list, ok: ok, no: no, extra: extra }; }
+  function dItem(sing, end, name, plur) { return [sing, end, icon(name), plur]; }
+
+  var S = [
+    { // 0 the zoo needs animals
+      start: function () { base(zoogate(470, 250)); },
+      steps: [
+        ["i1", "Hi! I'm <b>Professor Bolt</b>. Today I'm opening a <b>zoo</b>!", "你好！我是 Bolt 教授。今天我要开一家动物园！", function () {}],
+        ["i2", "But look: I have only <b>one</b> cat, <b>one</b> duck and <b>one</b> fox. That's not a zoo!", "可是你看：我只有一只猫、一只鸭子、一只狐狸。这可不像动物园！", function () {
+          atW("i2", "cat", function () { add(gA("cat", 180, 250, 1)); SFX.squeak(); });
+          atW("i2", "duck", function () { add(gA("duck", 250, 250, 1)); SFX.honk(); });
+          atW("i2", "fox", function () { add(gA("fox", 330, 250, 1)); SFX.boing(); });
+        }],
+        ["i3", "So I built a <b>Copy Machine</b>! Put in one thing, pull the lever, and out come <b>many</b>!", "所以我造了一台“变多机”！放进一个，拉一下拉杆，就变出很多个！", function () {
+          atW("i3", "copy", function () { mstage(); SFX.whoosh(); });
+          atW("i3", "pull", function () { pullLever(); });
+          atW("i3", "many", function () { var o = $("out"); o.innerHTML = gA("duck", 462, 250, 0.82) + gA("duck", 508, 250, 0.82) + gA("duck", 554, 250, 0.82); scr(endT("ducks", 1)); SFX.pop(); });
+        }],
+        ["i4", "Hi! I'm <b>Mo</b>! I love pressing buttons! Hee hee!", "嗨！我是 Mo！我最喜欢按按钮了！嘻嘻！", function () { add(mo(352, 118, 0.62)); SFX.squeak(); later(function () { var m = $("mo"); if (m) m.firstChild.firstChild.classList.add("hopr"); }, 600); }],
+        ["i5", "Oh no. Mo, please don't touch the buttons!", "哎呀，Mo，请不要乱按按钮！", function () { var m = $("mo"); if (m) m.firstChild.firstChild.classList.remove("hopr"); }],
+      ],
+    },
+    { // 1 one and many
+      start: function () { mstage(); },
+      steps: [
+        ["o1", "Let's try it. One cat goes in. <b>Your turn: pull the lever!</b>", "试一试：放进一只猫。轮到你了：拉一下拉杆！", function () { mstage(); inp("cat"); },
+          { lever: function () { return makeMany("cat", 3, "cats", 1); }, ok: ["o1ok", "Look! <b>Three cats!</b>", "看！三只猫！"] }],
+        ["o2", "One cat is <b>singular</b>. Two or more cats is <b>plural</b>. Plural means <b>more than one</b>!", "一只猫是单数，两只或更多只是复数。复数就是“不止一个”！", function () {
+          base();
+          atW("o2", "singular", function () { add(gA("cat", 200, 236, 1.3) + tag2(200, 90, "singular · 单数", "#2F6FD6", "#DCE9FF")); SFX.pop(); });
+          atW("o2", "plural", function () { add(many("cat", 410, 236, 1, 3, 62) + tag2(410, 90, "plural · 复数", "#2FB36B", "#DDF7E8")); SFX.pop(); });
+          atW("o2", "more", function () { add('<g class="pop"><rect x="320" y="18" width="180" height="40" rx="14" fill="#FFF1B8" stroke="#F2B705" stroke-width="3"/><text x="410" y="45" text-anchor="middle" font-size="20" font-weight="800" fill="#1E2A4A" style="font-family:Fredoka,sans-serif">more than one</text></g>'); SFX.ding(); });
+          hold(wAt("o2", "one", 2) + 1200);
+        }],
+        ["o3", "Listen: cat, cat" + cs("s") + ". The plural has an " + cs("s") + " at the end.", "听：cat，cats。复数的末尾有一个 s。", function () {
+          base(gA("cat", 200, 236, 1.3) + many("cat", 410, 236, 1, 3, 62) + wt(200, 90, "cat") + wt(410, 90, "cat"));
+          atW("o3", "s", function () { add(wt(410, 90, "cats", 1)); SFX.pop(); add('<g class="pop"><circle cx="444" cy="90" r="30" fill="none" stroke="#2FB36B" stroke-width="5"/></g>'); });
+        }],
+        ["oq1", "Your turn! Which picture shows <b>dogs</b>?", "轮到你了！哪张图是 dogs？", function () { base(wt(300, 120, "dogs")); },
+          quiz([ic("", "dog", 1), ic("", "dog", 3)], 1, ["oq1ok", "Yes! <b>dog" + cs("s") + "</b> means more than one dog.", "对！dogs 是不止一只狗。"], ["oq1no", "That is <b>one</b> dog. <b>dog" + cs("s") + "</b> means more than one!", "那是一只狗。dogs 是不止一只！"])],
+        ["oq2", "<b>A cat sees the birds.</b> Which word means <b>more than one</b>?", "A cat sees the birds. 哪个词表示“不止一个”？", function () {
+          base(gA("cat", 200, 250, 1.2) + '<path d="M140 150 H470" stroke="#A86F36" stroke-width="7" stroke-linecap="round"/>' + many("bird", 380, 148, 0.9, 3, 52));
+          setChips([["A"], ["cat"], ["sees"], ["the"], ["birds."]], 24, 300);
+        }, quiz(["cat", "birds"], 1, ["oq2ok", "Yes! <b>bird" + cs("s") + "</b> ends in s. More than one bird!", "对！birds 末尾有 s，不止一只鸟！"], ["oq2no", "<b>cat</b> is just one cat. <b>bird" + cs("s") + "</b> has an s: more than one!", "cat 只有一只。birds 有 s，不止一只！"])],
+      ],
+    },
+    { // 2 add s
+      start: function () { boardUpTo(0); mstage(); },
+      steps: [
+        ["s1", "Most words are easy. Just add " + cs("s") + "! dog → dog" + cs("s") + ", bird → bird" + cs("s") + ", book → book" + cs("s"), "大多数词很简单：直接加 s！", function () {
+          [["dog", "dogs"], ["bird", "birds"], ["book", "books"]].forEach(function (p) { atW("s1", p[0], function () { inp(p[0]); pullLever(); makeMany(p[0], 3, p[1], 1, { fast: 1 }); }); });
+          atW("s1", "books", function () { sticker(0, true); }, 1, 600);
+          hold(wAt("s1", "books") + 2200);
+        }],
+        ["s2", "One duck goes in. <b>Guess!</b> What will come out?", "放进一只鸭子。猜一猜：会出来什么？", function () { mstage(); inp("duck"); },
+          predict("duck", ["ducks", "duckes"], 0, ["s2ok", "Yes! Just add " + cs("s") + ": duck" + cs("s") + "!", "对！直接加 s：ducks！"], ["s2no", "There's no <b>e</b> here. Just add " + cs("s") + ": duck" + cs("s") + "!", "这里不加 e，直接加 s：ducks！"], 3, "ducks", 1)],
+        ["s3", "Now you build it! <b>Drag</b> an " + cs("s") + " to each word.", "现在你来造词！把 s 拖到每个词后面。", function () { base(); },
+          dragS([dItem("hat", "s", "hat", "hat<b>s</b>"), dItem("ball", "s", "ball", "ball<b>s</b>"), dItem("cat", "s", "cat", "cat<b>s</b>")], ["s3ok", "Great! hat" + cs("s") + ", ball" + cs("s") + " and cat" + cs("s") + "!", "太棒了！hats、balls、cats！"])],
+        ["sq1", "<b>My dog has three balls.</b> Which word is <b>plural</b>?", "My dog has three balls. 哪个词是复数？", function () {
+          base(gA("dog", 210, 250, 1.4) + many("ball", 390, 250, 0.9, 3, 44)); setChips([["My"], ["dog"], ["has"], ["three"], ["balls."]], 24, 300);
+        }, quiz(["dog", "balls"], 1, ["sq1ok", "Yes! <b>ball" + cs("s") + "</b> means more than one ball.", "对！balls 是不止一个球。"], ["sq1no", "There is just one <b>dog</b>. <b>ball" + cs("s") + "</b> has an s!", "狗只有一只。balls 有 s！"])],
+        ["sq2", "Look at the picture. Which word fits?", "看图：哪个词合适？", function () { base(many("hat", 330, 230, 1.2, 4, 64)); },
+          quiz(["hat", "hats"], 1, ["sq2ok", "Yes! Four hat" + cs("s") + ". Add s!", "对！四顶帽子：hats。"], ["sq2no", "There are four hats, more than one. So, hat" + cs("s") + "!", "有四顶，不止一个，所以是 hats！"])],
+        restStep(),
+      ],
+    },
+    { // 3 add es
+      start: function () { boardUpTo(1); mstage(); },
+      steps: [
+        ["e1", "Now look at <b>box</b>. Box… box<b>s</b>? That's hard to say!", "再看 box。box…boxs？太难读了！", function () {
+          mstage(); inp("box");
+          atW("e1", "boxs", function () { var g = $("inp"); if (!g) return; g.style.transform = "translate(52px,-40px) scale(.2)"; later(function () { rm("inp"); var mb = $("machb"); if (!mb) return; mb.classList.add("shake2"); SFX.buzz(); scr("boxs?!", "#FF8A7A"); later(function () { var m = $("machb"); if (m) m.classList.remove("shake2"); }, 900); }, 600); });
+        }],
+        ["e2", "When a word ends in <b>s, x, ch</b> or <b>sh</b>, we add " + cs("es") + ". box" + cs("es") + ", bus" + cs("es") + ", lunch" + cs("es") + ", dish" + cs("es"), "以 s、x、ch、sh 结尾的词，加 es。", function () {
+          base();
+          [["box", 1, "boxes", 66], ["bus", 1, "buses", 130], ["lunch", 2, "lunches", 194], ["dish", 2, "dishes", 258]].forEach(function (r, i) {
+            atW("e2", r[0], function () { var y = r[3]; add(gA(r[0], 150, y + 4, 0.55) + wt(225, y - 14, r[0], r[1], "#E8742C") + arrow(310, y - 14)); SFX.pop(); }, i === 1 ? 1 : 1);
+            atW("e2", r[2], function () { var y = r[3]; add(many(r[0], 380, y + 4, 0.45, 2, 30) + wt(475, y - 14, r[2], 2)); SFX.pop(); });
+          });
+          atW("e2", "dishes", function () { sticker(1, true); }, 1, 600);
+          hold(wAt("e2", "dishes") + 1500);
+        }],
+        ["e3", "Clap with me! <b>s! x! ch! sh!</b> Add " + cs("es") + "!", "跟我一起拍手：s! x! ch! sh! 加 es！", function () {
+          base();
+          [["s", 170, "s", 1], ["x", 250, "x", 1], ["ch", 330, "c", 1], ["sh", 410, "s", 2]].forEach(function (c, i) {
+            atW("e3", c[2], function () { add('<g class="pop"><circle cx="' + c[1] + '" cy="120" r="34" fill="#FFE6D2" stroke="#E8742C" stroke-width="4"/><text x="' + c[1] + '" y="132" text-anchor="middle" font-size="34" font-weight="800" fill="#1E2A4A" style="font-family:Fredoka,sans-serif">' + c[0] + "</text></g>" + '<text class="pop" x="' + c[1] + '" y="210" text-anchor="middle" font-size="36">👏</text>'); SFX.clap(); }, c[3]);
+          });
+          atW("e3", "add", function () { add(wt(290, 270, "+es", 2)); SFX.clap(); later(SFX.clap, 250); });
+          hold(wAt("e3", "add") + 1400);
+        }],
+        ["e4", "Listen: cat" + cs("s") + " has <b>one</b> beat. box" + cs("es") + " has <b>two</b> beats: box·" + cs("es") + "! That extra beat means " + cs("es") + ".", "听：cats 只有一拍，boxes 有两拍：box·es！多出来的那一拍就是 es。", function () {
+          base(gA("cat", 200, 250, 1.4) + gA("box", 420, 250, 1.4));
+          atW("e4", "cats", function () { add(wt(200, 60, "cats", 1) + '<text class="pop" x="200" y="140" text-anchor="middle" font-size="40">👏</text>'); SFX.clap(); });
+          atW("e4", "box", function () { add(wt(420, 60, "box·es", 2) + '<text class="pop" x="396" y="140" text-anchor="middle" font-size="40">👏</text>'); SFX.clap(); });
+          atW("e4", "iz", function () { add('<text class="pop" x="446" y="140" text-anchor="middle" font-size="40">👏</text>'); SFX.clap(); });
+          hold(wAt("e4", "iz") + 800);
+        }],
+        ["eq1", "<b>foxes</b>. How many claps?", "foxes 要拍几下？", function () { base(many("fox", 300, 230, 1.1, 2, 90) + wt(300, 80, "foxes")); },
+          quiz([ic("1 clap", "clap1"), ic("2 claps", "clap2")], 1, ["eq1ok", "Yes! fox·" + cs("es") + ": two claps. Add es!", "对！fox·es，拍两下，加 es！"], ["eq1no", "Listen: fox·" + cs("es") + ". Two claps! So we add es.", "听：fox·es，两拍！所以加 es。"], function () { SFX.clap(); later(SFX.clap, 300); })],
+        ["eq2", "One fox goes in. What will come out?", "放进一只狐狸，会出来什么？", function () { mstage(); inp("fox"); },
+          predict("fox", ["foxs", "foxes"], 1, ["eq2ok", "Yes! fox ends in <b>x</b>. Add es: fox" + cs("es") + "!", "对！fox 以 x 结尾，加 es：foxes！"], ["eq2no", "fox ends in <b>x</b>. So we add es: fox" + cs("es") + "!", "fox 以 x 结尾，所以加 es：foxes！"], 3, "foxes", 2)],
+        ["eq3", "<b>Drag</b> the right ending to each word: " + cs("s") + " or " + cs("es") + "?", "把正确的词尾拖到每个词后面：s 还是 es？", function () { base(); },
+          dragS([dItem("bus", "es", "bus", "bus<b>es</b>"), dItem("dog", "s", "dog", "dog<b>s</b>"), dItem("dish", "es", "dish", "dish<b>es</b>"), dItem("book", "s", "book", "book<b>s</b>")], ["eq3ok", "Wow! You got them all!", "哇！全对了！"], ["eq3no", "Look at the last letter: s, x, ch or sh? Then add es.", "看最后的字母：是 s、x、ch、sh 吗？是就加 es。"])],
+        ["eq4", "<b>Mom puts the brushes in a box.</b> Which word is <b>plural</b>?", "Mom puts the brushes in a box. 哪个词是复数？", function () {
+          base(kid("mom", 180, 250, 1.05, { girl: 1, shirt: "#7A4FD8", hair: "#8A5A20" }) + gA("box", 360, 250, 1.5) + many("brush", 360, 186, 0.7, 2, 40)); setChips([["Mom"], ["puts"], ["the"], ["brushes"], ["in"], ["a"], ["box."]], 24, 300);
+        }, quiz(["brushes", "box"], 0, ["eq4ok", "Yes! brush ends in <b>sh</b>, so brush" + cs("es") + "!", "对！brush 以 sh 结尾，所以是 brushes！"], ["eq4no", "A <b>box</b> is just one box. brush" + cs("es") + " means more than one!", "a box 只有一个。brushes 才是不止一个！"])],
+        restStep(),
+      ],
+    },
+    { // 4 y → ies
+      start: function () { boardUpTo(2); base(); },
+      steps: [
+        ["y1", "Words that end in <b>y</b>: look at <b>baby</b>. Before the y is <b>b</b>, not a, e, i, o or u. So cut the y and add " + cs("ies") + ": bab" + cs("ies") + "!", "以 y 结尾的词：看 baby。y 前面是 b，不是 a、e、i、o、u，所以去掉 y，加 ies：babies！", function () {
+          base(gA("baby", 160, 250, 1.3) + letters("baby", 340, 140, "wd", 6));
+          atW("y1", "y", function () { lit("wd", 3, YEL); SFX.pop(); }, 1);
+          atW("y1", "b", function () { lit("wd", 2, RED); SFX.pop(); }, 1);
+          atW("y1", "cut", function () { scissorsFly("wd", 3); later(function () { snipDo("wd", 3, "ies"); }, 700); });
+          atW("y1", "babies", function () { add(many("baby", 470, 250, 0.8, 3, 44)); SFX.ding(); });
+          hold(wAt("y1", "babies") + 1200);
+        }],
+        ["y2", "Your turn! <b>Drag the scissors</b> to cut the <b>y</b> in <b>puppy</b>.", "轮到你了！把剪刀拖到 puppy 的 y 上，把它剪掉。", function () { base(gA("puppy", 160, 250, 1.4) + letters("puppy", 340, 140, "wd", 7)); },
+          { snip: { id: "wd", from: 4, add: "ies", done: function () { add(many("puppy", 470, 250, 0.9, 3, 44)); SFX.bark(0); } }, ok: ["y2ok", "Snip! puppy → pupp" + cs("ies") + "!", "咔嚓！puppy → puppies！"], no: ["y2no", "Cut the <b>y</b> at the end!", "剪掉最后的 y！"] }],
+        ["y3", "But look at <b>toy</b>. Before the y is <b>o</b>, one of a, e, i, o, u! So just add " + cs("s") + ": toy" + cs("s") + ", key" + cs("s") + ".", "但是看 toy：y 前面是 o，是 a、e、i、o、u 之一！所以直接加 s：toys、keys。", function () {
+          base(gA("toy", 160, 250, 1.3) + letters("toy", 340, 140, "wd", 4));
+          atW("y3", "o", function () { lit("wd", 1, GRN); SFX.pop(); }, 1);
+          atW("y3", "toys", function () { addEnd("wd", 3, "s"); add(many("toy", 470, 250, 0.8, 3, 44)); });
+          atW("y3", "key", function () {  base(gA("key", 160, 240, 1.3) + letters("key", 340, 140, "wd", 4)); lit("wd", 1, GRN); });
+          atW("y3", "keys", function () { addEnd("wd", 3, "s"); add(many("key", 470, 240, 0.7, 3, 44)); sticker(2, true); });
+          hold(wAt("y3", "keys") + 1500);
+        }],
+        ["yq1", "One bunny goes in. What will come out?", "放进一只小兔子，会出来什么？", function () { mstage(); inp("bunny"); },
+          predict("bunny", ["bunnys", "bunnies"], 1, ["yq1ok", "Yes! Before the y is <b>n</b>. Cut the y, add ies: bunn" + cs("ies") + "!", "对！y 前面是 n，去 y 加 ies：bunnies！"], ["yq1no", "Before the y is <b>n</b>, not a, e, i, o or u. So cut the y and add ies: bunn" + cs("ies") + "!", "y 前面是 n，不是 a、e、i、o、u，所以去 y 加 ies：bunnies！"], 3, "bunnies", 3)],
+        ["yq2", "One key goes in. What will come out?", "放进一把钥匙，会出来什么？", function () { mstage(); inp("key"); },
+          predict("key", ["keys", "keies"], 0, ["yq2ok", "Yes! Before the y is <b>e</b>. Just add s: key" + cs("s") + "!", "对！y 前面是 e，直接加 s：keys！"], ["yq2no", "Before the y is <b>e</b>, one of a, e, i, o, u. So just add s: key" + cs("s") + "!", "y 前面是 e，是 a、e、i、o、u 之一，所以直接加 s：keys！"], 3, "keys", 1)],
+        ["yq3", "Yummy! Which word is spelled right?", "真好吃！哪个词拼对了？", function () { base(many("cherry", 320, 236, 1.4, 3, 70)); },
+          quiz(["cherrys", "cherries"], 1, ["yq3ok", "Yes! Before the y is <b>r</b>. Cut the y, add ies: cherr" + cs("ies") + "!", "对！y 前面是 r，去 y 加 ies：cherries！"], ["yq3no", "Before the y is <b>r</b>. So cut the y and add ies: cherr" + cs("ies") + "!", "y 前面是 r，所以去 y 加 ies：cherries！"])],
+        restStep(),
+      ],
+    },
+    { // 5 f / fe → ves
+      start: function () { boardUpTo(3); base(); },
+      steps: [
+        ["f1", "Some words end in <b>f</b> or <b>fe</b>. Cut the f and add " + cs("ves") + "! lea" + cs("ves") + ", kni" + cs("ves") + ", wol" + cs("ves"), "有些词以 f 或 fe 结尾：去掉 f（fe），加 ves！", function () {
+          base();
+          [["leaf", 1, "leaves", 76], ["knife", 2, "knives", 156], ["wolf", 1, "wolves", 236]].forEach(function (r) {
+            atW("f1", r[0], function () { var y = r[3]; add(gA(r[0], 150, y + 4, 0.62) + wt(232, y - 14, r[0], r[1], "#E5533D") + arrow(320, y - 14)); SFX.pop(); });
+            atW("f1", r[2], function () { var y = r[3]; add(many(r[0], 392, y + 4, 0.5, 2, 30) + wt(490, y - 14, r[2], 3)); SFX.pop(); if (r[0] === "wolf") later(SFX.awoo, 300); });
+          });
+          atW("f1", "wolves", function () { sticker(3, true); }, 1, 900);
+          hold(wAt("f1", "wolves") + 1800);
+        }],
+        ["f2", "Your turn! <b>Cut the f</b> in <b>wolf</b>.", "轮到你了！剪掉 wolf 里的 f。", function () { base(gA("wolf", 160, 250, 1.4) + letters("wolf", 340, 140, "wd", 6)); },
+          { snip: { id: "wd", from: 3, add: "ves", done: function () { add(many("wolf", 470, 250, 0.85, 3, 46)); SFX.awoo(); } }, ok: ["f2ok", "Snip! wolf → wol" + cs("ves") + "! Awoo!", "咔嚓！wolf → wolves！嗷呜！"], no: ["f2no", "Cut the <b>f</b> at the end!", "剪掉最后的 f！"] }],
+        ["fq1", "One leaf goes in. What will come out?", "放进一片叶子，会出来什么？", function () { mstage(); inp("leaf"); },
+          predict("leaf", ["leafs", "leaves"], 1, ["fq1ok", "Yes! Cut the f, add ves: lea" + cs("ves") + "!", "对！去 f 加 ves：leaves！"], ["fq1no", "leaf ends in <b>f</b>. Cut the f and add ves: lea" + cs("ves") + "!", "leaf 以 f 结尾，去 f 加 ves：leaves！"], 3, "leaves", 3)],
+        ["fq2", "Now <b>cut the fe</b> in <b>knife</b>.", "现在剪掉 knife 里的 fe。", function () { base(gA("knife", 160, 240, 1.4) + letters("knife", 340, 140, "wd", 6)); },
+          { snip: { id: "wd", from: 3, add: "ves", done: function () { add(many("knife", 478, 240, 0.62, 3, 50)); SFX.ding(); } }, ok: ["fq2ok", "Snip! knife → kni" + cs("ves") + "!", "咔嚓！knife → knives！"], no: ["fq2no", "Cut the <b>fe</b> at the end!", "剪掉最后的 fe！"] }],
+        ["fq3", "One shelf goes in. What will come out?", "放进一个架子，会出来什么？", function () { mstage(); inp("shelf"); },
+          predict("shelf", ["shelves", "shelfs"], 0, ["fq3ok", "Yes! shel" + cs("ves") + "!", "对！shelves！"], ["fq3no", "shelf ends in <b>f</b>. Cut the f and add ves: shel" + cs("ves") + "!", "shelf 以 f 结尾，去 f 加 ves：shelves！"], 3, "shelves", 3)],
+        restStep(),
+      ],
+    },
+    { // 6 special words (Mo breaks the machine)
+      start: function () { boardUpTo(4); mstage(true); },
+      steps: [
+        ["m1", "My turn! I want more <b>mice</b>! Beep, boop, boop!", "该我了！我要更多老鼠！哔、啵、啵！", function () { mstage(true); inp("mouse"); atW("m1", "beep", function () { glitch("mouse", "mouses"); }); hold(wAt("m1", "beep") + 2300); }],
+        ["m2", "Mouse<b>s</b>? Oh no! Some words <b>don't follow the rules</b>. One mouse, two <b>mice</b>!", "mouses？糟糕！有些词不守规则：一只 mouse，两只 mice！", function () { atW("m2", "mice", function () { fixMachine("mouse", 3, "mice"); SFX.squeak(); }); }],
+        ["m3", "Some words <b>change inside</b>: child → <b>children</b>, man → <b>men</b>, woman → <b>women</b>, person → <b>people</b>.", "有些词“变身”：child → children，man → men，woman → women，person → people。", function () {
+          base();
+          [["child", "children", 70], ["man", "men", 140], ["woman", "women", 210], ["person", "people", 280]].forEach(function (r, i) {
+            atW("m3", r[0], function () { var y = r[2] - 4; add(gA(i === 0 ? "child" : r[0], 140, y + 6, 0.55) + wt(214, y - 18, r[0], 0) + arrow(300, y - 18)); SFX.pop(); });
+            atW("m3", r[1], function () { var y = r[2] - 4; add(gA(r[0] === "child" ? "child" : r[0], 360, y + 6, 0.5) + gA(r[0] === "child" ? "child2" : r[0], 388, y + 6, 0.5) + wt(476, y - 18, r[1], r[1].length, "#D6457A")); SFX.pop(); });
+          });
+          hold(wAt("m3", "people") + 1200);
+        }],
+        ["m4", "Look: t<b>oo</b>th → t" + cs("ee", "e2") + "th, f<b>oo</b>t → f" + cs("ee", "e2") + "t, g<b>oo</b>se → g" + cs("ee", "e2") + "se. <b>oo</b> becomes " + cs("ee", "e2") + "!", "看：tooth → teeth，foot → feet，goose → geese。oo 变成 ee！", function () {
+          base();
+          [["tooth", "teeth", 80], ["foot", "feet", 160], ["goose", "geese", 240]].forEach(function (r) {
+            atW("m4", r[0], function () { var y = r[2]; add(gA(r[0], 150, y + 4, 0.62) + '<g transform="translate(230 ' + (y - 14) + ')"><g class="pop"><rect x="-50" y="-20" width="100" height="38" rx="12" fill="#fff" stroke="#C9D7E8" stroke-width="3"/><text x="0" y="8" text-anchor="middle" font-size="23" font-weight="600" fill="#1E2A4A" style="font-family:Fredoka,sans-serif">' + r[0].replace("oo", '<tspan fill="#E5533D" font-weight="800">oo</tspan>') + "</text></g></g>" + arrow(316, y - 14)); SFX.pop(); });
+            atW("m4", r[1], function () { var y = r[2]; add(many(r[0], 384, y + 4, 0.5, 2, 32) + '<g transform="translate(480 ' + (y - 14) + ')"><g class="pop"><rect x="-50" y="-20" width="100" height="38" rx="12" fill="#fff" stroke="#C9D7E8" stroke-width="3"/><text x="0" y="8" text-anchor="middle" font-size="23" font-weight="600" fill="#1E2A4A" style="font-family:Fredoka,sans-serif">' + r[1].replace("ee", '<tspan fill="#D6457A" font-weight="800">ee</tspan>') + "</text></g></g>"); SFX.pop(); if (r[0] === "goose") later(SFX.honk, 200); });
+          });
+          hold(wAt("m4", "becomes") + 1500);
+        }],
+        ["m5", "And some words <b>don't change at all</b>! One sheep, two <b>sheep</b>. One fish, two <b>fish</b>. One deer, two <b>deer</b>.", "还有些词完全不变！one sheep, two sheep；fish、deer 也一样。", function () {
+          base();
+          [["sheep", 80], ["fish", 160], ["deer", 240]].forEach(function (r) {
+            atW("m5", r[0], function () { var y = r[1]; add(gA(r[0], 118, y + 4, 0.62) + wt(222, y - 14, "one " + r[0], 0) + arrow(326, y - 14)); SFX.pop(); }, 1);
+            atW("m5", r[0], function () { var y = r[1]; add(many(r[0], 386, y + 4, 0.5, 2, 34) + wt(500, y - 14, "two " + r[0], r[0].length, "#D6457A")); if (r[0] === "sheep") SFX.baa(); else SFX.pop(); }, 2);
+          });
+          atW("m5", "deer", function () { sticker(4, true); }, 2, 800);
+          hold(wAt("m5", "deer", 2) + 1600);
+        }],
+        ["mq1", "Hee hee! Now I want more <b>children</b>! Beep!", "嘻嘻！现在我要更多小朋友！哔！", function () { mstage(true); inp("child"); atW("mq1", "beep", function () { glitch("child", "childs"); }); hold(wAt("mq1", "beep") + 2300); }],
+        ["mq1q", "Mo made <b>childs</b>! Which word is right?", "Mo 变出了 childs！哪个词才对？", function () {},
+          quiz(["childs", "children"], 1, ["mq1ok", "Yes! One child, two <b>children</b>!", "对！one child, two children！"], ["mq1no", "<b>child</b> is a special word. One child, two <b>children</b>!", "child 是特殊词：one child, two children！"], function () { fixMachine("child", 3, "children"); })],
+        ["mq2", "One foot, two… Which word is right?", "one foot, two… 哪个词对？", function () { base(gA("foot", 190, 240, 1.3) + many("foot", 420, 240, 1.1, 2, 70)); },
+          quiz(["foots", "feet"], 1, ["mq2ok", "Yes! f<b>oo</b>t → f" + cs("ee", "e2") + "t!", "对！foot → feet，oo 变 ee！"], ["mq2no", "<b>foot</b> is a special word. oo becomes ee: f" + cs("ee", "e2") + "t!", "foot 是特殊词，oo 变 ee：feet！"])],
+        ["mq3", "One sheep, three… Which word is right?", "one sheep, three… 哪个词对？", function () { base(many("sheep", 330, 240, 1.3, 3, 80)); SFX.baa(); },
+          quiz(["sheeps", "sheep"], 1, ["mq3ok", "Yes! <b>sheep</b> doesn't change. Baa!", "对！sheep 不变。咩～"], ["mq3no", "<b>sheep</b> doesn't change. One sheep, three <b>sheep</b>!", "sheep 不变：one sheep, three sheep！"], function () { SFX.baa(); })],
+        ["mq4", "<b>Match</b> each word to its plural.", "把每个词和它的复数配对。", function () { base(); },
+          dragS([dItem("mouse", "mice", "mouse"), dItem("tooth", "teeth", "tooth"), dItem("man", "men", "man"), dItem("goose", "geese", "goose")], ["mq4ok", "Super! You know the special words!", "太厉害了！特殊词你都会了！"], ["mq4no", "Hmm. That one doesn't match. Try another!", "嗯……这个不配对，再试试别的！"])],
+        restStep(),
+      ],
+    },
+    { // 7 final mixed review
+      start: function () { boardUpTo(5); base(); },
+      steps: [
+        ["x0", "<b>Final challenge!</b> Let's mix all the rules!", "最后挑战！所有规则混在一起练！", function () { base(mo(470, 250, 0.9)); SFX.squeak(); later(function () { var m = $("mo"); if (m) m.firstChild.firstChild.classList.add("hopr"); }, 300); }],
+        ["x1", "<b>Drag</b> each ending to the right word.", "把每个词尾拖到正确的词后面。", function () { base(); },
+          dragS([dItem("cat", "s", "cat", "cat<b>s</b>"), dItem("box", "es", "box", "box<b>es</b>"), dItem("baby", "ies", "baby", "bab<b>ies</b>"), dItem("leaf", "ves", "leaf", "lea<b>ves</b>")], ["x1ok", "Amazing! Four rules, all right!", "太棒了！四条规则全对！"], ["x1no", "Look at the end of the word, and think of the rule!", "看词的结尾，想想是哪条规则！"])],
+        ["x2", "<b>I see two wolfs.</b> Which word is <b>wrong</b>?", "I see two wolfs. 哪个词错了？", function () { base(kid("xk", 170, 250, 1, { shirt: "#2F6FD6" }) + many("wolf", 400, 250, 1.1, 2, 90)); setChips([["I"], ["see"], ["two"], ["wolfs."]], 24, 300); },
+          quiz(["see", "wolfs"], 1, ["x2ok", "Yes! wolf → wol" + cs("ves") + ". Cut the f, add ves!", "对！wolf → wolves，去 f 加 ves！"], ["x2no", "<b>see</b> is fine. <b>wolfs</b> is wrong. It should be wol" + cs("ves") + "!", "see 没错。wolfs 错了，应该是 wolves！"], function () { setChips([["I"], ["see"], ["two"], ["wolves.", "pl"]], 24, 300); SFX.awoo(); })],
+        ["x3", "One bench goes in. What will come out?", "放进一张长椅，会出来什么？", function () { mstage(); inp("bench"); },
+          predict("bench", ["benchs", "benches"], 1, ["x3ok", "Yes! bench ends in <b>ch</b>: bench" + cs("es") + "!", "对！bench 以 ch 结尾：benches！"], ["x3no", "bench ends in <b>ch</b>. Add es: bench" + cs("es") + "!", "bench 以 ch 结尾，加 es：benches！"], 3, "benches", 2)],
+        ["x4", "<b>The childs play.</b> Which word is <b>wrong</b>?", "The childs play. 哪个词错了？", function () {
+          base(kid("c1", 200, 250, 1, { shirt: "#FFB020" }) + kid("c2", 300, 250, 1, { girl: 1, shirt: "#FF7A9A" }) + kid("c3", 400, 250, 1, { shirt: "#2FB36B" }));
+          ["c1", "c2", "c3"].forEach(function (id, i) { later(function () { var k = $(id); if (k) k.firstChild.classList.add("hopr"); }, i * 200); });
+          setChips([["The"], ["childs"], ["play."]], 24, 300);
+        }, quiz(["childs", "play"], 0, ["x4ok", "Yes! It should be <b>children</b>!", "对！应该是 children！"], ["x4no", "<b>play</b> is fine. <b>childs</b> is wrong. It should be <b>children</b>!", "play 没错。childs 错了，应该是 children！"], function () { setChips([["The"], ["children", "pl"], ["play."]], 24, 300); })],
+        ["x5", "One deer, two… Which word is right?", "one deer, two… 哪个词对？", function () { base(gA("deer", 190, 250, 1.4) + many("deer", 420, 250, 1.2, 2, 80)); },
+          quiz(["deers", "deer"], 1, ["x5ok", "Yes! <b>deer</b> doesn't change!", "对！deer 不变！"], ["x5no", "<b>deer</b> doesn't change. One deer, two <b>deer</b>!", "deer 不变：one deer, two deer！"])],
+      ],
+    },
+    { // 8 the zoo map poster
+      start: function () { document.body.classList.add("posterMode"); show('<div class="poster" id="poster"></div>'); },
+      steps: [
+        ["z1", "Here is your <b>zoo map</b>! Every rule opened a new part of the zoo.", "这是你的动物园地图！每学会一条规则，就开放一个新园区。", function () {
+          var Z = [
+            ["s", "Just add <b>s</b>", "most words · 大多数词", "cat → cats · dog → dogs", [["cat", 0], ["dog", 0], ["bird", 0]]],
+            ["es", "Add <b>es</b>", "after s, x, ch, sh", "fox → foxes · box → boxes", [["fox", 0], ["bus", 0], ["box", 0]]],
+            ["y", "y → <b>ies</b>", "but a/e/i/o/u + y → +s", "bunny → bunnies · toy → toys", [["bunny", 0], ["baby", 0], ["toy", 0]]],
+            ["f", "f / fe → <b>ves</b>", "cut the f, add ves", "wolf → wolves · knife → knives", [["wolf", 0], ["leaf", 0], ["knife", 0]]],
+            ["sp", "Special words", "change inside, or don't change", "mouse → mice · goose → geese · sheep → sheep", [["mouse", 0], ["goose", 0], ["sheep", 0]]]
+          ];
+          $("poster").innerHTML = '<div class="zhead">🦁 BOLT ZOO · map</div>' + Z.map(function (z, i) {
+            var r = RULES[i], pics = z[4].map(function (p, k) { return '<g transform="translate(' + (k * 60 - 60) + ' 0) scale(.85)">' + A[p[0]]() + "</g>"; }).join("");
+            return '<div class="prow" id="pr_' + z[0] + '" style="border-color:' + r[4] + ';background:' + r[5] + '"><svg viewBox="-96 -62 192 70" class="pm">' + pics + '</svg><div class="pn" style="color:' + r[4] + '">' + z[1] + "<small>" + z[2] + '</small></div><div class="pt"><span class="tk">' + z[3] + "</span></div></div>";
+          }).join("");
+          SFX.ding();
+        }],
+        ["zs", "Most words: just add " + cs("s") + ". cat" + cs("s") + ", dog" + cs("s") + ".", "大多数词：直接加 s。", function () { $("pr_s").classList.add("lit"); }],
+        ["zes", "<b>s, x, ch, sh</b>: add " + cs("es") + ". fox" + cs("es") + ", box" + cs("es") + ".", "s、x、ch、sh 结尾：加 es。", function () { $("pr_es").classList.add("lit"); }],
+        ["zy", "<b>y</b> after a letter that's not a, e, i, o, u: cut the y, add " + cs("ies") + ". bunn" + cs("ies") + "! But toy → toy" + cs("s") + ".", "y 前面不是 a、e、i、o、u：去 y 加 ies。但 toy → toys。", function () { $("pr_y").classList.add("lit"); }],
+        ["zf", "<b>f</b> or <b>fe</b>: cut it, add " + cs("ves") + ". wol" + cs("ves") + ", lea" + cs("ves") + ".", "f 或 fe 结尾：去掉，加 ves。", function () { $("pr_f").classList.add("lit"); }],
+        ["zsp", "<b>Special words</b> change inside, or don't change at all: mice, geese, sheep!", "特殊词：要么“变身”，要么完全不变：mice、geese、sheep！", function () { $("pr_sp").classList.add("lit"); }],
+        ["end", "Your zoo is open! Now let's play!", "你的动物园开张啦！我们去玩游戏吧！", function () { SFX.honk(); later(SFX.baa, 500); later(SFX.squeak, 1000); }],
+      ],
+    },
+  ];
+  // pull the lever: the child taps the lever (or the machine) on the stage
+  function leverTask(q, cb) {
+    var my = run, done = false, lv = $("lever"), mb = $("mach");
+    chEl.innerHTML = '<div class="taphint">👆 Pull the lever! <small>点一下拉杆</small></div>';
+    lv.classList.add("pulse", "tapc");
+    function go() {
+      if (done || paused) return; done = true; lv.classList.remove("pulse");
+      pullLever(); var t = q.lever(); chEl.innerHTML = "";
+      wait(function () { if (my !== run) return; caption(q.ok[1], q.ok[2]); say(q.ok[0], function () { if (my === run) cb(); }); }, t);
+    }
+    mb.addEventListener("click", go);
+    window.__lever = go;
+  }
+  // drag the scissors onto the letters to cut (or tap the scissors, then a letter)
+  function snipTask(q, cb) {
+    var my = run, sp = q.snip, g = $(sp.id), sel = false, done = false, saidNo = false;
+    window.__snipFrom = sp.from;
+    chEl.innerHTML = '<div class="dg"><div class="pc"><div class="pcard scis" id="scis">✂️ scissors <small>剪刀</small></div></div></div>';
+    var card = $("scis");
+    Array.prototype.forEach.call(g.querySelectorAll(".lt"), function (t) { t.classList.add("tapc"); t.addEventListener("click", function () { if (sel) cut(t); }); });
+    function cut(t) {
+      if (done || !t) return; sel = false; card.classList.remove("sel");
+      var i = +t.getAttribute("data-i");
+      if (i === sp.from) {
+        done = true; card.classList.add("used");
+        var ms = snipDo(sp.id, sp.from, sp.add);
+        wait(function () { if (my !== run) return; if (sp.done) sp.done(); caption(q.ok[1], q.ok[2]); say(q.ok[0], function () { if (my === run) { chEl.innerHTML = ""; cb(); } }); }, ms + 300);
+      } else {
+        SFX.boing(); t.classList.remove("nope"); void t.getBoundingClientRect(); t.classList.add("nope");
+        if (!saidNo) { saidNo = true; caption(q.no[1], q.no[2]); say(q.no[0], function () {}); }
+      }
+    }
+    window.__snip = function (i) { cut(g.querySelector('[data-i="' + i + '"]')); };
+    card.addEventListener("pointerdown", function (e) {
+      if (done) return; e.preventDefault();
+      var r = card.getBoundingClientRect(), ghost = card.cloneNode(true), sx = e.clientX, sy = e.clientY, moved = false;
+      ghost.className = "pcard scis ghost"; ghost.style.left = r.left + "px"; ghost.style.top = r.top + "px"; ghost.style.width = r.width + "px";
+      function mv(ev) { var dx = ev.clientX - sx, dy = ev.clientY - sy; if (!moved && Math.abs(dx) + Math.abs(dy) > 6) { moved = true; document.body.appendChild(ghost); card.classList.add("lift"); } if (moved) ghost.style.transform = "translate(" + dx + "px," + dy + "px)"; }
+      function up(ev) {
+        document.removeEventListener("pointermove", mv); document.removeEventListener("pointerup", up);
+        card.classList.remove("lift");
+        if (!moved) { sel = !sel; card.classList.toggle("sel", sel); return; }
+        if (ghost.parentNode) ghost.parentNode.removeChild(ghost);
+        var el = document.elementFromPoint(ev.clientX, ev.clientY), t = el && el.closest ? el.closest(".lt") : null;
+        if (t && g.contains(t)) cut(t);
+      }
+      document.addEventListener("pointermove", mv); document.addEventListener("pointerup", up);
+    });
+  }
+
+  /* ---------- player ---------- */
+  function say(key, cb) {
+    var my = run; window.__key = key;
+    player.pause();
+    player.src = key ? AUDIO_DIR + key + ".mp3" : "";
+    var done = false;
+    function fin() {
+      if (done || my !== run) return;
+      done = true;
+      wait(cb, 900);
+    }
+    var who = speakerEl(key);
+    if (who) who.classList.add("talking");
+    var fin0 = fin; fin = function () { if (who) who.classList.remove("talking"); fin0(); };
+    player.onended = fin;
+    player.onerror = function () { wait(fin, 1800); };
+    var p = player.play();
+    if (p && p.catch) p.catch(function () { if (!paused) wait(fin, 2200); });
+  }
+  function caption(en, zh) {
+    enEl.innerHTML = en;
+    zhEl.textContent = zh;
+    enEl.className = "en rise";
+    void enEl.offsetWidth;
+  }
+  function dots() {
+    var h = "";
+    for (var i = 0; i < S.length; i++) h += '<i data-s="' + i + '" class="' + (i === scene ? "on" : i < scene ? "done" : "") + '"></i>';
+    dotsEl.innerHTML = h;
+  }
+  function playScene(n) {
+    run++;
+    if (paused) setPause(false);
+    $("pause").disabled = false;
+    scene = n;
+    dots();
+    chEl.innerHTML = "";
+    nextB.style.visibility = "hidden";
+    board(false); document.body.classList.remove("posterMode");
+    S[n].start();
+    step(0, run);
+  }
+  function step(i, my) {
+    if (my !== run) return;
+    var st = S[scene].steps;
+    if (i >= st.length) {
+      if (scene < S.length - 1) nextB.style.visibility = "visible";
+      else { nextB.style.visibility = "visible"; nextB.innerHTML = "Let's play! <small>开始游戏</small>"; }
+      return;
+    }
+    var s = st[i];
+    caption(s[1], s[2]);
+    if (s[3]) s[3]();
+    holdUntil = 0;
+    function go(f) { return function () { wait(f, Math.max(0, holdUntil - vnow())); }; }
+    if (s[4] && s[4].lever) return say(s[0], go(function () { leverTask(s[4], function () { step(i + 1, my); }); }));
+    if (s[4] && s[4].snip) return say(s[0], go(function () { snipTask(s[4], function () { step(i + 1, my); }); }));
+    if (s[4] && s[4].drag) return say(s[0], go(function () { dragTask(s[4], function () { step(i + 1, my); }); }));
+    if (s[4]) { s[4].ask = [s[0], s[1], s[2]]; return say(s[0], go(function () { ask(s[4], function () { step(i + 1, my); }); })); }
+    say(s[0], go(function () { step(i + 1, my); }));
+  }
+  // drag each card onto the box it belongs to (tap a card, then a box, also works)
+  function dragTask(q, cb) {
+    var my = run, left = q.drag.length, sel = null;
+    var saidNo = false, cards = q.drag.map(function (d) { return d[1]; }).concat(q.extra || []).sort(function () { return Math.random() - 0.5; });
+    chEl.innerHTML = '<div class="dg"><div class="tg">' + q.drag.map(function (d) { return '<div class="tgt" data-p="' + d[1] + '">' + (d[2] ? '<svg class="ti" viewBox="-44 -58 88 64">' + d[2] + "</svg>" : "") + '<span class="nm">' + d[0] + '</span><span class="slot"></span></div>'; }).join("") +
+      '</div><div class="pc">' + cards.map(function (c) { return '<div class="pcard" data-p="' + c + '">' + c + "</div>"; }).join("") + "</div></div>";
+    try { chEl.scrollIntoView({ block: "nearest" }); } catch (e) {}
+    function drop(card, tgt) {
+      if (!tgt || tgt.classList.contains("done")) { card.classList.remove("sel"); return; }
+      if (tgt.getAttribute("data-p") === card.getAttribute("data-p")) {
+        tgt.classList.add("done"); tgt.querySelector(".slot").textContent = card.textContent; card.classList.add("used"); card.classList.remove("sel"); sel = null;
+        SFX.ding(); var dd = q.drag.filter(function (d) { return d[0] === tgt.querySelector(".nm").textContent; })[0]; if (dd && dd[3]) tgt.querySelector(".nm").innerHTML = dd[3];
+        if (--left === 0) { caption(q.ok[1], q.ok[2]); say(q.ok[0], function () { if (my !== run) return; wait(function () { chEl.innerHTML = ""; cb(); }, 300); }); }
+      } else {
+        SFX.buzz(); if (q.no && !saidNo) { saidNo = true; caption(q.no[1], q.no[2]); say(q.no[0], function () {}); } tgt.classList.remove("shake"); void tgt.offsetWidth; tgt.classList.add("shake"); card.classList.remove("sel"); sel = null;
+      }
+    }
+    Array.prototype.forEach.call(chEl.querySelectorAll(".pcard"), function (card) {
+      card.addEventListener("pointerdown", function (e) {
+        if (card.classList.contains("used")) return;
+        e.preventDefault();
+        var r = card.getBoundingClientRect(), ghost = card.cloneNode(true), sx = e.clientX, sy = e.clientY, moved = false;
+        ghost.className = "pcard ghost"; ghost.style.left = r.left + "px"; ghost.style.top = r.top + "px"; ghost.style.width = r.width + "px";
+        function mv(ev) { var dx = ev.clientX - sx, dy = ev.clientY - sy; if (!moved && Math.abs(dx) + Math.abs(dy) > 6) { moved = true; document.body.appendChild(ghost); card.classList.add("lift"); } if (moved) ghost.style.transform = "translate(" + dx + "px," + dy + "px)"; }
+        function up(ev) {
+          document.removeEventListener("pointermove", mv); document.removeEventListener("pointerup", up);
+          card.classList.remove("lift");
+          if (!moved) { Array.prototype.forEach.call(chEl.querySelectorAll(".pcard.sel"), function (x) { x.classList.remove("sel"); }); sel = card; card.classList.add("sel"); return; }
+          if (ghost.parentNode) ghost.parentNode.removeChild(ghost);
+          var el = document.elementFromPoint(ev.clientX, ev.clientY);
+          drop(card, el && el.closest ? el.closest(".tgt") : null);
+        }
+        document.addEventListener("pointermove", mv); document.addEventListener("pointerup", up);
+      });
+    });
+    Array.prototype.forEach.call(chEl.querySelectorAll(".tgt"), function (t) { t.addEventListener("click", function () { if (sel) drop(sel, t); }); });
+  }
+  // a question: pick a word. In a sentence on the stage the child taps the word itself;
+  // otherwise picture buttons. A wrong pick is explained, then the child picks again.
+  function ask(q, cb) {
+    var my = run, done = false, sent = $("sent"), map = null; window.__q = q; q.tapMode = false; q.done = false; q.ready = false;
+    setTimeout(function () { try { chEl.scrollIntoView({ block: "nearest" }); } catch (e) {} }, 0);
+    var label = function (k) { return typeof q.opts[k] === "string" ? q.opts[k] : q.opts[k][0]; };
+    if (sent) {
+      map = [];
+      for (var k = 0; k < q.opts.length && map; k++) {
+        var hit = null;
+        if (typeof q.opts[k] === "string") Array.prototype.forEach.call(sent.children, function (c) { if (c.textContent.replace(/[^A-Za-z']/g, "").toLowerCase() === q.opts[k].toLowerCase()) hit = c; });
+        if (hit) map[k] = hit; else map = null;
+      }
+    }
+    var els;
+    if (map) {
+      q.tapMode = true;
+      chEl.innerHTML = '<div class="taphint">👆 Tap the word in the sentence <small>点上面句子里的词</small></div>';
+      els = map;
+      Array.prototype.forEach.call(sent.children, function (c, n) {
+        var bb = c.getBBox(), r = document.createElementNS(NS, "rect");
+        r.setAttribute("x", bb.x - 4); r.setAttribute("y", bb.y - 14); r.setAttribute("width", bb.width + 8); r.setAttribute("height", bb.height + 28); r.setAttribute("fill", "#fff"); r.setAttribute("fill-opacity", "0");
+        c.appendChild(r); c.classList.add("tapc"); c.setAttribute("data-n", n);
+        var k = map.indexOf(c); if (k >= 0) c.setAttribute("data-opt", k);
+        c.addEventListener("click", function () {
+          if (done || paused) return;
+          var k = map.indexOf(c);
+          if (k < 0) { c.classList.remove("nope"); void c.getBoundingClientRect(); c.classList.add("nope"); SFX.boing(); return; }
+          pick(k);
+        });
+      });
+    } else {
+      chEl.innerHTML = q.opts.map(function (o, k) { return typeof o === "string" ? '<button data-k="' + k + '">' + o + "</button>" : '<button data-k="' + k + '"><svg class="qi" viewBox="-44 -58 88 64">' + o[1] + "</svg>" + o[0] + "</button>"; }).join("");
+      els = Array.prototype.slice.call(chEl.querySelectorAll("button"));
+      els.forEach(function (b, k) { b.onclick = function () { if (!done) pick(k); }; });
+    }
+    q.ready = true;
+    function paint(k, how) {
+      var e = els[k]; if (!e) return;
+      if (!map) { e.className = how; if (how === "gone") e.disabled = true; return; }
+      var r = e.querySelector("rect"), t = e.querySelector("text"), C = { right: ["#DDF7E8", "#2FB36B", "#1E2A4A"], wrong: ["#FFE1DB", "#E5533D", "#1E2A4A"], gone: ["#EEF1F5", "#C9D7E8", "#9AA6B8"] }[how];
+      r.setAttribute("fill", C[0]); r.setAttribute("stroke", C[1]); t.setAttribute("fill", C[2]); e.setAttribute("data-st", how);
+    }
+    function lock(on) { if (!map) els.forEach(function (b) { if (b.className !== "gone") b.disabled = on; }); }
+    function pick(k) {
+      var good = k === q.ans; done = true; q.ready = false; lock(true);
+      paint(k, good ? "right" : "wrong");
+      var r = good ? q.ok : q.no;
+      caption(r[1], r[2]);
+      if (q.after) q.after(good, label(k));
+      say(r[0], function () {
+        if (my !== run) return;
+        if (good) { q.done = true; wait(function () { chEl.innerHTML = ""; if (map) Array.prototype.forEach.call(sent.children, function (c) { c.classList.remove("tapc"); }); cb(); }, 300); return; }
+        // try again: the wrong word goes grey, the question comes back
+        wait(function () { paint(k, "gone"); if (map) map[k] = null; caption(q.ask[1], q.ask[2]); done = false; q.ready = true; lock(false); }, 500);
+      });
+    }
+  }
+  dotsEl.addEventListener("click", function (e) { var t = e.target; if (t && t.hasAttribute && t.hasAttribute("data-s") && scene >= 0) playScene(+t.getAttribute("data-s")); });
+  var wasPlaying = false;
+  function setPause(on) {
+    if (on === paused) return;
+    var pb = $("pause");
+    if (on) {
+      paused = true; pauseAt = Date.now();
+      timers.forEach(function (t) { clearTimeout(t.h); });
+      wasPlaying = !player.paused; player.pause();
+      document.body.classList.add("isPaused");
+      pb.innerHTML = "▶ Play <small>继续</small>"; pb.classList.add("go");
+    } else {
+      pausedMs += Date.now() - pauseAt; paused = false;
+      timers.forEach(arm);
+      if (wasPlaying) { var q = player.play(); if (q && q.catch) q.catch(function () {}); }
+      document.body.classList.remove("isPaused");
+      pb.innerHTML = "⏸ Pause <small>暂停</small>"; pb.classList.remove("go");
+    }
+  }
+  $("pause").onclick = function () { setPause(!paused); };
+  nextB.onclick = function () {
+    if (scene < S.length - 1) playScene(scene + 1);
+    else toGames();
+  };
+  document.getElementById("again").onclick = function () { playScene(scene); };
+  document.getElementById("skip").onclick = toGames;
+  function toGames() {
+    run++; if (paused) setPause(false); player.pause(); $("pause").disabled = true;
+    try { var S0 = JSON.parse(localStorage.getItem("lef_skills_v1")) || {}; S0.lv = S0.lv || {}; S0.lv[LEVEL_ID] = S0.lv[LEVEL_ID] || {}; S0.lv[LEVEL_ID].seen = 1; localStorage.setItem("lef_skills_v1", JSON.stringify(S0)); } catch (e) {}
+    location.href = LEVEL_ID + ".html?play=1";
+  }
+  try { var pe = document.getElementById("pet"), pp = window.MathPet && MathPet.get(); if (pe && pp) pe.innerHTML = MathPet.pic(pp, "happy", 48); } catch (e) {}
+  document.getElementById("startBtn").onclick = function () { ac(); playScene(0); };
+  dots();
+})();
+</script>
+</body>
+</html>
