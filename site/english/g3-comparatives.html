@@ -106,6 +106,13 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,ui-r
 .flame{animation:flame .15s steps(2) infinite;transform-box:fill-box;transform-origin:50% 0}
 @keyframes flame{0%{transform:scaleY(.8)}100%{transform:scaleY(1.2)}}
 @media (max-width:520px){.top h1{font-size:19px}.q .en{font-size:20px}.opts button,.card{font-size:19px;padding:9px 10px}.chips button{font-size:18px;padding:5px 8px}.gtitle b{font-size:18px}}
+/* wide screens: picture left, questions right */
+@media (min-width:900px) and (min-aspect-ratio:5/4){
+.wrap{max-width:1700px;display:grid;grid-template-columns:auto minmax(300px,420px);justify-content:center;column-gap:22px;grid-template-areas:"top top" "bar bar" "gtitle gtitle" "stage panel";align-items:start}
+.top{grid-area:top}.bar{grid-area:bar}.gtitle{grid-area:gtitle}
+.wrap .stage{grid-area:stage;width:min(calc((100vh - 170px) * 600 / 300), calc(100vw - 500px));max-width:none;min-width:0;margin:0}
+.wrap .panel{grid-area:panel;margin:0;max-width:none;width:auto;min-width:0}
+}
 </style>
 </head>
 <body>

@@ -223,6 +223,18 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,ui-r
 @media (max-height:820px),(max-width:520px){.wrap:has(.dg) .board{display:none}}
 .zhead{font-family:Fredoka,sans-serif;font-weight:700;font-size:22px;text-align:center;color:#1E7F4B}
 .posterMode .pm{height:58px}
+/* wide screens (computers, tablets held sideways): the picture on the left, big; the words and buttons on the right */
+@media (min-width:900px) and (min-aspect-ratio:5/4){
+.wrap{max-width:1700px;display:grid;grid-template-columns:auto minmax(300px,420px);justify-content:center;column-gap:22px;grid-template-rows:auto auto auto 1fr auto;grid-template-areas:"top top" "dots dots" "stage cap" "stage ctl" "board .";align-content:start;min-height:0}
+.top{grid-area:top}.dots{grid-area:dots}
+.wrap .stage{grid-area:stage;width:min(calc((100vh - 150px) * 600 / 330), calc(100vw - 500px));max-width:none !important;min-width:0;margin:0}
+.withBoard .wrap .stage{width:min(calc((100vh - 230px) * 600 / 330), calc(100vw - 500px))}
+.wrap:has(.dg) .stage{width:min(calc((100vh - 150px) * 600 / 330), calc(100vw - 500px))}
+.wrap .board{grid-area:board;max-width:none !important;width:auto}
+.wrap .cap{grid-area:cap;margin-top:0;max-width:none !important;width:auto;min-width:0;align-self:start}
+.wrap .ctl{grid-area:ctl;max-width:none !important;width:auto;min-width:0;align-self:start}
+.posterMode .wrap .stage{width:min(860px, calc(100vw - 500px))}
+}
 @media (max-width:520px){.posterMode .pm{height:40px}.zhead{font-size:18px}}
 </style>
 </head>
@@ -740,7 +752,7 @@ var LEVEL_ID = "g3-plurals", AUDIO_DIR = "audio/g3-plurals/L-";
       start: function () { boardUpTo(4); mstage(true); },
       steps: [
         ["m1", "My turn! I want more <b>mice</b>! Beep, boop, boop!", "该我了！我要更多老鼠！哔、啵、啵！", function () { mstage(true); inp("mouse"); atW("m1", "beep", function () { glitch("mouse", "mouses"); }); hold(wAt("m1", "beep") + 2300); }],
-        ["m2", "Mouse<b>s</b>? Oh no! Some words <b>don't follow the rules</b>. One mouse, two <b>mice</b>!", "mouses？糟糕！有些词不守规则：一只 mouse，两只 mice！", function () { atW("m2", "mice", function () { fixMachine("mouse", 3, "mice"); SFX.squeak(); }); }],
+        ["m2", "Mouse<b>s</b>? Oh no! Some words <b>don't follow the rules</b>. One mouse, two <b>mice</b>!", "mouses？糟糕！有些词不守规则：一只 mouse，两只 mice！", function () { atW("m2", "mice", function () { fixMachine("mouse", 2, "mice"); SFX.squeak(); }); }],
         ["m3", "Some words <b>change inside</b>: child → <b>children</b>, man → <b>men</b>, woman → <b>women</b>, person → <b>people</b>.", "有些词“变身”：child → children，man → men，woman → women，person → people。", function () {
           base();
           [["child", "children", 70], ["man", "men", 140], ["woman", "women", 210], ["person", "people", 280]].forEach(function (r, i) {
@@ -768,7 +780,7 @@ var LEVEL_ID = "g3-plurals", AUDIO_DIR = "audio/g3-plurals/L-";
         }],
         ["mq1", "Hee hee! Now I want more <b>children</b>! Beep!", "嘻嘻！现在我要更多小朋友！哔！", function () { mstage(true); inp("child"); atW("mq1", "beep", function () { glitch("child", "childs"); }); hold(wAt("mq1", "beep") + 2300); }],
         ["mq1q", "Mo made <b>childs</b>! Which word is right?", "Mo 变出了 childs！哪个词才对？", function () {},
-          quiz(["childs", "children"], 1, ["mq1ok", "Yes! One child, two <b>children</b>!", "对！one child, two children！"], ["mq1no", "<b>child</b> is a special word. One child, two <b>children</b>!", "child 是特殊词：one child, two children！"], function () { fixMachine("child", 3, "children"); })],
+          quiz(["childs", "children"], 1, ["mq1ok", "Yes! One child, two <b>children</b>!", "对！one child, two children！"], ["mq1no", "<b>child</b> is a special word. One child, two <b>children</b>!", "child 是特殊词：one child, two children！"], function () { fixMachine("child", 2, "children"); })],
         ["mq2", "One foot, two… Which word is right?", "one foot, two… 哪个词对？", function () { base(gA("foot", 190, 240, 1.3) + many("foot", 420, 240, 1.1, 2, 70)); },
           quiz(["foots", "feet"], 1, ["mq2ok", "Yes! f<b>oo</b>t → f" + cs("ee", "e2") + "t!", "对！foot → feet，oo 变 ee！"], ["mq2no", "<b>foot</b> is a special word. oo becomes ee: f" + cs("ee", "e2") + "t!", "foot 是特殊词，oo 变 ee：feet！"])],
         ["mq3", "One sheep, three… Which word is right?", "one sheep, three… 哪个词对？", function () { base(many("sheep", 330, 240, 1.3, 3, 80)); SFX.baa(); },

@@ -58,6 +58,18 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,ui-r
 @media (max-width:520px){.top h1{font-size:20px}.cap .en{font-size:20px}.cap .zh{font-size:14px}.btn{padding:9px 14px;font-size:15px}.item .pic{width:44px;height:30px}.rows{gap:6px;padding:8px 8px}.arw{font-size:15px}.chip{border-width:2px;padding:3px 6px}}
 .pet{width:48px;height:48px;flex:none;display:flex;align-items:center;justify-content:center}
 .pet:empty{display:none}
+/* wide screens: picture left, questions right */
+@media (min-width:900px) and (min-aspect-ratio:5/4){
+.wrap{max-width:1700px;display:grid;grid-template-columns:auto minmax(300px,420px);justify-content:center;column-gap:22px;grid-template-rows:auto auto auto 1fr auto;grid-template-areas:"top top" "dots dots" "stage cap" "stage ctl" "board .";align-content:start;min-height:0}
+.top{grid-area:top}.dots{grid-area:dots}
+.wrap .stage{grid-area:stage;width:min(calc((100vh - 150px) * 600 / 330), calc(100vw - 500px));max-width:none !important;min-width:0;margin:0}
+.withBoard .wrap .stage{width:min(calc((100vh - 230px) * 600 / 330), calc(100vw - 500px))}
+.wrap:has(.dg) .stage{width:min(calc((100vh - 150px) * 600 / 330), calc(100vw - 500px))}
+.wrap .board{grid-area:board;max-width:none !important;width:auto}
+.wrap .cap{grid-area:cap;margin-top:0;max-width:none !important;width:auto;min-width:0;align-self:start}
+.wrap .ctl{grid-area:ctl;max-width:none !important;width:auto;min-width:0;align-self:start}
+.posterMode .wrap .stage{width:min(860px, calc(100vw - 500px))}
+}
 </style>
 </head>
 <body>

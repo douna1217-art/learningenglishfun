@@ -209,6 +209,13 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,ui-r
 @media (max-width:520px){.top h1{font-size:19px}.card{font-size:19px;padding:5px 10px}.card.stp{font-size:20px;padding:4px 12px 6px}.gtitle b{font-size:18px}.task{font-size:18px}.hline{font-size:22px;column-gap:6px}.story{font-size:20px}.sent{font-size:20px}.slot{min-width:84px;min-height:44px}.slot .w{font-size:19px}.spin{font-size:19px}.q{padding:10px 12px}}
 @media (min-width:521px) and (max-height:760px){.task{font-size:17px}.task small{font-size:13px}.story{font-size:21px;line-height:1.55}.hline{font-size:23px}.sent{font-size:21px}.q{padding:9px 14px}.note{margin-top:6px;font-size:14px}.stamps,.tray{margin-top:8px}.panel{margin-top:8px}}
 @media (prefers-reduced-motion:reduce){.a-dance,.a-jump,.a-spin,.a-fly,.a-sing,.wing,.speed,.snail,.fjump,.run{animation-duration:3s}}
+/* wide screens: picture left, questions right */
+@media (min-width:900px) and (min-aspect-ratio:5/4){
+.wrap{max-width:1700px;display:grid;grid-template-columns:auto minmax(300px,420px);justify-content:center;column-gap:22px;grid-template-areas:"top top" "bar bar" "gtitle gtitle" "stage panel";align-items:start}
+.top{grid-area:top}.bar{grid-area:bar}.gtitle{grid-area:gtitle}
+.wrap .stage{grid-area:stage;width:min(calc((100vh - 170px) * 600 / 300), calc(100vw - 500px));max-width:none;min-width:0;margin:0}
+.wrap .panel{grid-area:panel;margin:0;max-width:none;width:auto;min-width:0}
+}
 </style>
 </head>
 <body>

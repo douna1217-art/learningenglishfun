@@ -264,6 +264,14 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,ui-r
 .zb svg{width:54px;height:40px;display:block;margin:0 auto}
 .zb span{font-size:14px}
 .zb:active{transform:translateY(2px);box-shadow:none}
+/* wide screens (computers, tablets held sideways): the game picture on the left, big; the question and cards on the right */
+@media (min-width:900px) and (min-aspect-ratio:5/4){
+.wrap{max-width:1700px;display:grid;grid-template-columns:auto minmax(300px,420px);justify-content:center;column-gap:22px;grid-template-areas:"top top" "bar bar" "gtitle gtitle" "stage panel";align-items:start}
+.top{grid-area:top}.bar{grid-area:bar}.gtitle{grid-area:gtitle}
+.wrap .stage{grid-area:stage;width:min(calc((100vh - 170px) * 600 / 330), calc(100vw - 500px));max-width:none;min-width:0;margin:0}
+.wrap .panel{grid-area:panel;margin:0;max-width:none;width:auto;min-width:0}
+.zbtns{grid-template-columns:repeat(2,1fr)}
+}
 @media (max-width:520px){.card.end{font-size:19px;padding:5px 10px}.zb svg{width:44px;height:32px}}
 
 </style>
@@ -680,7 +688,8 @@ var LEVEL_ID = "g3-plurals", AUDIO_DIR = "audio/g3-plurals/";
     return ["<b>" + w + "</b> is a special word: it does not just add s.", w + " 是特殊词，不是加 s 就行。"];
   }
   // the rule and the answer
-  function why(it) { var r = rule(it); return [r[0] + " One " + it.w + ", two <b>" + it.pl + "</b>.", r[1] + "one " + it.w + "，two " + it.pl + "。"]; }
+  function why(it, n) { var r = rule(it), nw = n === 3 ? "three" : "two"; return [r[0] + " One " + it.w + ", " + nw + " <b>" + it.pl + "</b>.", r[1] + "one " + it.w + "，" + nw + " " + it.pl + "。"]; }
+  function signN(s) { var m = / (two|three) (\w+)/i.exec(s.t); return m && (m[2].replace(/\W/g, "") === s.bad || m[2].replace(/\W/g, "") === s.fix) && m[1].toLowerCase() === "two" ? 2 : 3; }
   function tile3(it) { // three spellings for a review card: the right one first
     var wrong = { s: [it.w + "es", it.w + "ies"], es: [it.w + "s", it.w + "ies"], ies: [it.w + "s", it.w + "es"], ys: [build(it.w, "ies"), it.w + "es"], ves: [it.w + "s", it.w + "es"], sp: it.bad || [it.w + "s", it.w + "es"] }[it.r];
     return [it.pl].concat(wrong.slice(0, 2));
@@ -813,7 +822,7 @@ var LEVEL_ID = "g3-plurals", AUDIO_DIR = "audio/g3-plurals/";
         if (ok) {
           pullLever(); makeMany(it.art, 3, it.pl, it.pl.length - same(it.w, it.pl));
           later(function () { asnd(it.art); }, 1700);
-          var y = why(it); good(y[0], y[1]);
+          var y = why(it, 3); good(y[0], y[1]);
           if (!missedQ) collect(it.art);
           mark(!missedQ, missedQ ? revCard(it) : null);
           each(tray.children, function (x) { x.busy = true; });
@@ -1003,7 +1012,7 @@ var LEVEL_ID = "g3-plurals", AUDIO_DIR = "audio/g3-plurals/";
           x += lens[i] + 8;
         });
       });
-      h += "</g>" + many(it.art, 300, 250, 0.9, 3, 70);
+      h += "</g>" + many(it.art, 300, 250, 0.9, signN(it), 70);
       show(svg(h));
       each(stage.querySelectorAll(".sw"), function (g) { g.style.cursor = "pointer"; g.addEventListener("click", function () { tapWord(+g.getAttribute("data-i"), g); }); });
     }
@@ -1032,7 +1041,7 @@ var LEVEL_ID = "g3-plurals", AUDIO_DIR = "audio/g3-plurals/";
             if (o === it.fix) {
               words[i] = words[i].replace(it.bad, it.fix); draw();
               var g2 = stage.querySelector('.sw[data-i="' + i + '"]'); paint(g2, "#DDF7E8", "#2FB36B");
-              var y = why(it2); win("Fixed! " + y[0], y[1]);
+              var y = why(it2, signN(it)); win("Fixed! " + y[0], y[1]);
             } else {
               missedQ = true; b.disabled = true; b.classList.add("gone"); SFX.buzz();
               var y2 = rule(it2); bad("<b>" + o + "</b> isn't right. " + y2[0], y2[1]);
