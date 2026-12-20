@@ -25,7 +25,7 @@
       grammar: [
         ["Parts of Speech", "词性车间", [["g3-parts-of-speech", "Nouns, verbs, adjectives & more", "名词、代词、动词、形容词、副词", "english/g3-parts-of-speech.html"]]],
         ["Nouns", "名词车间", [["g3-plurals", "Plurals", "规则和不规则复数", "english/g3-plurals.html"], ["g3-abstract-nouns", "Abstract nouns", "抽象名词", null]]],
-        ["Verbs", "动词车间", [["g3-irregular-verbs", "Regular & irregular verbs", "规则和不规则动词", null], ["g3-verb-tenses", "Past, present & future", "一般过去时、现在时、将来时", null]]],
+        ["Verbs", "动词车间", [["g3-irregular-verbs", "Regular & irregular verbs", "规则和不规则动词", "english/g3-irregular-verbs.html"], ["g3-verb-tenses", "Past, present & future", "一般过去时、现在时、将来时", null]]],
         ["Agreement", "搭配车间", [["g3-agreement", "Subject–verb & pronoun agreement", "主谓一致、代词一致", null]]],
         ["Comparing", "比较车间", [["g3-comparatives", "Comparing words", "比较级和最高级", "english/g3-comparatives.html"]]],
         ["Sentences", "句子车间", [["g3-conjunctions", "Joining words", "并列连词和从属连词", null], ["g3-sentence-types", "Simple, compound & complex sentences", "简单句、并列句、复合句", null]]],
@@ -254,6 +254,14 @@
     y: "Plurals: words ending in y (baby → babies, toy → toys) 复数：以 y 结尾的词",
     f: "Plurals: f / fe → ves (leaf → leaves) 复数：f / fe 变 ves",
     sp: "Special plurals (mouse → mice, sheep → sheep) 特殊复数",
+    "pt-ed": "Past tense: just add ed (walk → walked) 过去式：直接加 ed",
+    "pt-d": "Past tense: ends in e, add d (bake → baked) 过去式：以 e 结尾加 d",
+    "pt-y": "Past tense: words ending in y (cry → cried, play → played) 过去式：以 y 结尾的词",
+    "pt-new": "Irregular: a new word (go → went) 不规则：变成新词",
+    "pt-a": "Irregular: vowel → a (sit → sat) 不规则：元音变 a",
+    "pt-ew": "Irregular: -ew (fly → flew) 不规则：变成 -ew",
+    "pt-ought": "Irregular: -ought / -aught (think → thought) 不规则：-ought / -aught",
+    "pt-same": "Irregular: no change (cut → cut) 不规则：不变",
   };
   function nameOf(id) {
     var out = null;

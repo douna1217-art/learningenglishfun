@@ -37,6 +37,7 @@ if node -e 'require.resolve(process.env.PLAYWRIGHT || "playwright")' >/dev/null 
   run english_skills_check
   run parts_of_speech_check
   run plurals_check
+  run irregular_verbs_check
   out=$(lim node tools/game_phrases.js --check 2>&1); said game_phrases_check $? "$out"
 else
   echo "stage_games_check, game_phrases_check: skipped (Playwright is not installed)"

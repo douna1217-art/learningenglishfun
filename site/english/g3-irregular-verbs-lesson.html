@@ -1,0 +1,1271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Irregular Verbs · Lesson</title>
+<meta name="description" content="A short lesson on the past tense: add ed, add d, y to ied, and the irregular verb families, with Professor Bolt's Time Machine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1E2A4A;--sub:#4A5878;--bg:#EAF4FF;--card:#fff;--yel:#FFD84D;--yelk:#E0B400;--grn:#2FB36B;--red:#E5533D;--blu:#2F6FD6}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,ui-rounded,'Trebuchet MS',Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:14px 16px 28px;min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.top h1{flex:1;margin:0;font-family:Fredoka,sans-serif;font-size:24px;line-height:1.15}
+.top h1 small{display:block;font-family:Nunito,sans-serif;font-size:14px;color:var(--sub);font-weight:800}
+.btn{border:0;border-radius:999px;font:inherit;font-weight:900;cursor:pointer;padding:10px 18px;font-size:16px;background:#fff;color:var(--ink);box-shadow:0 4px 0 #C9D7E8}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #C9D7E8}
+.btn.go{background:var(--grn);color:#fff;box-shadow:0 4px 0 #1E7F4B}
+.btn small{font-weight:800;font-size:13px;margin-left:4px}
+.dots{display:flex;gap:6px;justify-content:center;margin:2px 0 10px}
+.dots i{width:10px;height:10px;border-radius:50%;background:#C9D7E8}
+.dots i.on{background:var(--blu)}
+.dots i.done{background:#8FB8F2}
+.stage{position:relative;background:#fff;border-radius:22px;box-shadow:0 6px 0 #C9D7E8;overflow:hidden;aspect-ratio:600/330;width:100%;max-width:calc((100vh - 330px) * 600 / 330);min-width:min(100%,340px);margin:0 auto}
+.cap,.ctl{width:100%;max-width:calc((100vh - 330px) * 600 / 330);min-width:min(100%,340px);margin-left:auto;margin-right:auto}
+.stage > svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{margin-top:14px;background:#fff;border-radius:18px;padding:14px 16px;min-height:96px;box-shadow:0 4px 0 #C9D7E8;display:flex;flex-direction:column;justify-content:center}
+.cap .en{font-family:Fredoka,sans-serif;font-weight:600;font-size:24px;line-height:1.3}
+.cap .zh{color:var(--sub);font-weight:800;font-size:15px;margin-top:4px}
+.hl{background:var(--yel);border-radius:8px;padding:0 5px;box-shadow:inset 0 -3px 0 var(--yelk)}
+.hl2{background:#BFE3FF;border-radius:8px;padding:0 5px;box-shadow:inset 0 -3px 0 #7FB6E8}
+.ctl{display:flex;gap:10px;justify-content:space-between;margin-top:14px;flex-wrap:wrap}
+.choices{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.choices button{flex:1 1 140px;border:3px solid #C9D7E8;background:#fff;border-radius:16px;padding:12px 10px;font-family:Fredoka,sans-serif;font-weight:600;font-size:22px;color:var(--ink);cursor:pointer}
+.choices button.right{border-color:var(--grn);background:#DDF7E8}
+.choices button.wrong{border-color:var(--red);background:#FFE1DB}
+.choices button:disabled{cursor:default}
+.choices button.gone{border-color:#DCE3EC;background:#EEF1F5;color:#9AA6B8}
+.choices button.gone .qi{filter:grayscale(1)}
+.taphint{flex:1;text-align:center;font-family:Fredoka,sans-serif;font-weight:600;font-size:20px;color:#2F6FD6;padding:8px 0}
+.taphint small{display:block;font-family:Nunito,sans-serif;font-weight:800;font-size:14px;color:#4A5878}
+.tapc{cursor:pointer}
+.tapc.nope{animation:shake .4s}
+.start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#FFF7D6;text-align:center;padding:16px}
+.start .big{font-family:Fredoka,sans-serif;font-size:30px;font-weight:700}
+.start .zh{color:var(--sub);font-weight:800}
+.pop{animation:pop .55s cubic-bezier(.2,1.6,.4,1) both;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
+.grow{transition:transform 1.1s cubic-bezier(.3,1.4,.5,1);transform-box:fill-box;transform-origin:50% 100%}
+.rise{animation:rise .45s ease-out both}
+@keyframes rise{0%{transform:translateY(18px)}100%{transform:translateY(0)}}
+.wobble{animation:wob 1s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes wob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.crawl{transition:transform 3s linear}
+.rows{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:12px 16px}
+.row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:6px}
+.item{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.item .pic{width:64px;height:46px}
+.chip{font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(15px,3.6vw,26px);line-height:1.15;background:#F4F8FF;border:3px solid #C9D7E8;border-radius:14px;padding:4px 8px;text-align:center;max-width:100%}
+.arw{color:#8FA3C0;font-weight:900;font-size:20px}
+.mark{color:#C2410C}
+@media (max-width:520px){.top h1{font-size:20px}.cap .en{font-size:20px}.cap .zh{font-size:14px}.btn{padding:9px 14px;font-size:15px}.item .pic{width:44px;height:30px}.rows{gap:6px;padding:8px 8px}.arw{font-size:15px}.chip{border-width:2px;padding:3px 6px}}
+.n,.v,.a,.p,.d{border-radius:8px;padding:0 5px}
+.n{background:#DCE9FF;box-shadow:inset 0 -3px 0 #2F6FD6}.v{background:#FFE1DB;box-shadow:inset 0 -3px 0 #E5533D}.a{background:#FFF1B8;box-shadow:inset 0 -3px 0 #F2B705}
+.p{background:#ECE3FF;box-shadow:inset 0 -3px 0 #7A4FD8}.d{background:#DDF7E8;box-shadow:inset 0 -3px 0 #1F9E5A}
+.mouth{transform-box:fill-box;transform-origin:50% 50%;transform:scaleY(.45)}
+.hi .mouth{animation:talk .35s ease-in-out 4 alternate}
+@keyframes talk{0%{transform:scaleY(.45)}100%{transform:scaleY(1.2)}}
+.hi .mwig{animation:hop2 .5s ease-in-out 2;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes hop2{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.blink{transform-box:fill-box;transform-origin:50% 50%;animation:blink 3.4s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.run{animation:run .32s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.run.fast{animation-duration:.12s}
+@keyframes run{0%{transform:translateY(0) rotate(-3deg)}100%{transform:translateY(-8px) rotate(3deg)}}
+.speed{animation:speed .25s linear infinite}
+@keyframes speed{0%{transform:translateX(10px)}100%{transform:translateX(-10px)}}
+.jump{animation:fjump 1.1s cubic-bezier(.3,0,.7,1) infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes fjump{0%,100%{transform:translateY(0) scaleY(.9)}15%{transform:translateY(0)}50%{transform:translateY(-90px)}85%{transform:translateY(0)}}
+.slide{transition:transform .9s cubic-bezier(.3,1.2,.5,1);transform-box:fill-box;transform-origin:50% 100%}
+.talking .tmouth{animation:tm .16s ease-in-out infinite alternate}
+.tmouth{transform-box:fill-box;transform-origin:50% 50%}
+@keyframes tm{0%{transform:scaleY(.4)}100%{transform:scaleY(1.6)}}
+.talking .mouth{animation:talk .2s ease-in-out infinite alternate}
+.chomp .mouth{animation:chomp .5s ease-in-out}
+@keyframes chomp{0%{transform:scaleY(1.3)}30%{transform:scaleY(.05)}60%{transform:scaleY(1)}100%{transform:scaleY(.45)}}
+.fly{transition:transform .7s cubic-bezier(.5,0,.6,1);transform-box:fill-box;transform-origin:50% 50%}
+.spit{transition:transform .9s cubic-bezier(.2,.8,.4,1);transform-box:fill-box;transform-origin:50% 50%}
+.wob{animation:wob2 .25s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes wob2{0%{transform:rotate(-6deg)}100%{transform:rotate(6deg)}}
+.hopr{animation:hopr .5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes hopr{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px)}}
+.kid{transition:transform 1.8s linear}
+.lega,.legb{transform:rotate(0)}
+.walking .lega{animation:lega .28s ease-in-out infinite alternate}
+.walking .legb{animation:lega .28s ease-in-out infinite alternate-reverse}
+@keyframes lega{0%{transform:rotate(-30deg)}100%{transform:rotate(30deg)}}
+.running .lega{animation:lega2 .15s ease-in-out infinite alternate}
+.running .legb{animation:lega2 .15s ease-in-out infinite alternate-reverse}
+@keyframes lega2{0%{transform:rotate(-55deg)}100%{transform:rotate(55deg)}}
+.arma,.armb{transform-box:fill-box;transform-origin:50% 8%}
+.running .arma{animation:arm2 .15s ease-in-out infinite alternate}
+.running .armb{animation:arm2 .15s ease-in-out infinite alternate-reverse}
+@keyframes arm2{0%{transform:rotate(-60deg)}100%{transform:rotate(60deg)}}
+.running .kbody{animation:runb .15s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes runb{0%{transform:translateY(0) rotate(10deg)}100%{transform:translateY(-12px) rotate(10deg)}}
+.walking .kbody{animation:run .28s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.kick{animation:kick .7s ease-out both}
+@keyframes kick{0%{transform:rotate(0)}35%{transform:rotate(35deg)}65%{transform:rotate(-75deg)}100%{transform:rotate(0)}}
+.ballfly{transition:transform .9s cubic-bezier(.2,.7,.4,1)}
+.note{animation:note 1.5s ease-out infinite}
+@keyframes note{0%{transform:translate(0,0) scale(.5)}100%{transform:translate(26px,-64px) scale(1.1)}}
+.mrun{animation:mrun .16s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes mrun{0%{transform:translateX(-16px) rotate(-7deg)}100%{transform:translateX(16px) rotate(7deg)}}
+.beat{animation:beat .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes beat{0%{transform:scale(.85)}100%{transform:scale(1.15)}}
+.sing{animation:sing .35s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes sing{0%{transform:rotate(-5deg)}100%{transform:rotate(5deg)}}
+.dots i{cursor:pointer}
+.poster{position:absolute;inset:0;display:flex;flex-direction:column;gap:2.2%;padding:2.4% 3%;background:#FFF7D6}
+.prow{flex:1;display:flex;align-items:center;gap:10px;border:3px solid;border-radius:14px;padding:0 10px;min-height:0;transform:scale(.96)}
+.prow.lit{transform:scale(1);box-shadow:0 3px 0 rgba(30,42,74,.25)}
+.pm{height:100%;width:auto;flex:none;overflow:visible}
+.pn{font-family:Fredoka,sans-serif;font-weight:700;font-size:clamp(14px,2.6vw,20px);width:28%;line-height:1}
+.pn small{display:block;font-family:Nunito,sans-serif;font-size:.7em;font-weight:900;margin-top:2px}
+.pt{flex:1;font-family:Fredoka,sans-serif;font-size:clamp(13px,2.4vw,19px);line-height:1.1;display:flex;flex-direction:column}
+.pt span{color:#4A5878;font-size:.85em}
+.pt span.tk{color:#1E2A4A}
+.posterMode .stage{aspect-ratio:auto;max-width:860px}
+.posterMode .poster{position:relative;inset:auto;gap:10px;padding:14px}
+.posterMode .prow{padding:8px 12px}
+.posterMode .pm{height:64px;width:auto}
+.posterMode .pt{gap:2px;line-height:1.2}
+@media (max-width:520px){.posterMode .poster{padding:10px;gap:8px}.posterMode .pm{height:48px}.posterMode .pn{width:30%}}
+.dg,.choices{user-select:none;-webkit-user-select:none}
+.dg{width:100%;display:flex;flex-direction:column;gap:10px}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tgt{border:3px solid #C9D7E8;border-radius:14px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:6px;background:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(16px,3.6vw,21px);cursor:pointer;min-height:52px}
+.tgt .slot{min-width:64px;height:36px;border-radius:10px;background:#F1F5FB;border:3px solid #C9D7E8;display:flex;align-items:center;justify-content:center;color:#5A35A8}
+.tgt.done{border-color:#2FB36B;background:#DDF7E8}.tgt.done .slot{background:#ECE3FF;border-color:#7A4FD8}
+.tgt.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pc{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pcard{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:#ECE3FF;border:3px solid #7A4FD8;color:#5A35A8;border-radius:14px;padding:8px 16px;font-family:Fredoka,sans-serif;font-weight:700;font-size:22px;box-shadow:0 4px 0 #B9A3EE}
+.pcard.sel{background:#7A4FD8;color:#fff}
+.pcard.lift{visibility:hidden}
+.pcard.used{visibility:hidden}
+.pcard.ghost{position:fixed;z-index:50;margin:0;pointer-events:none;box-shadow:0 8px 16px rgba(30,42,74,.25);text-align:center}
+@media (min-width:700px){.tg{grid-template-columns:repeat(4,1fr)}.tgt{flex-direction:column;align-items:stretch;text-align:center}}
+.board{display:none;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px auto 0;width:100%;max-width:calc((100vh - 330px) * 600 / 330);min-width:min(100%,340px)}
+.withBoard .board{display:flex}
+.withBoard .stage,.withBoard .cap,.withBoard .ctl,.withBoard .board{max-width:calc((100vh - 400px) * 600 / 330)}
+.pin{background:#ECE3FF;border:3px solid #7A4FD8;border-radius:14px;padding:6px 12px;text-align:center;min-width:96px}
+.pin .pw{font-family:Fredoka,sans-serif;font-weight:600;font-size:21px;color:#1E2A4A;line-height:1.15}
+.pin .pw b{color:#5A35A8}
+.pin .pr{font-weight:800;font-size:13px;color:#5A35A8}
+.pin.kd{background:#DDF7E8;border-color:#1F9E5A}.pin.kd .pw b,.pin.kd .pr{color:#16733F}
+.pin.kp .pw{font-size:24px}.pin.kp .pr{font-size:15px;font-weight:800}
+.pin.new{animation:pinpop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pinpop{0%{transform:scale(.3)}100%{transform:scale(1)}}
+@media (max-width:520px){.pin{padding:4px 8px;min-width:0}.pin .pw{font-size:17px}.pin .pr{font-size:11.5px}.pin.kp .pw{font-size:20px}.pin.kp .pr{font-size:13px}.board{gap:6px}}
+.isPaused .stage *{animation-play-state:paused !important}
+.choices button .qi{display:block;width:84px;height:62px;margin:0 auto 2px;overflow:visible}
+.tgt .ti{width:46px;height:38px;flex:none;overflow:visible}
+@media (max-width:520px){.choices button .qi{width:64px;height:48px}.tgt .ti{width:42px;height:36px}}
+.flap{animation:flap .22s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes flap{0%{transform:scaleY(1)}100%{transform:scaleY(-.6)}}
+.flyx{animation:flyx 5s linear infinite}
+@keyframes flyx{0%{transform:translate(0,0)}25%{transform:translate(40px,-12px)}50%{transform:translate(80px,0)}75%{transform:translate(40px,10px)}100%{transform:translate(0,0)}}
+.bob{animation:bob .6s ease-in-out infinite alternate}
+@keyframes bob{0%{transform:translateY(0)}100%{transform:translateY(-7px)}}
+.swing{animation:swing .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes swing{0%{transform:rotate(-25deg)}100%{transform:rotate(25deg)}}
+.loud{animation:loud .18s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes loud{0%{transform:scale(.94) rotate(-2deg)}100%{transform:scale(1.06) rotate(2deg)}}
+.boxin{transition:transform 1.4s cubic-bezier(.3,1.1,.5,1)}
+
+.lft{display:flex;gap:10px;flex-wrap:wrap}
+.btn:disabled{opacity:1;color:#9AA8C0;cursor:default}
+.pz{position:absolute;inset:0;margin:auto;width:120px;height:120px;border-radius:50%;border:0;background:#2FB36B;color:#fff;font-size:44px;font-weight:900;cursor:pointer;box-shadow:0 6px 0 #1E7F4B;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;z-index:5}
+.pz small{font-size:12px;font-weight:800;margin-top:6px}
+.pet{width:48px;height:48px;flex:none;display:flex;align-items:center;justify-content:center}
+.pet:empty{display:none}
+.e{color:#16733F;font-weight:900;background:#DDF7E8;border-radius:6px;padding:0 3px}
+.e2{color:#B0285C;font-weight:900;background:#FFE1EC;border-radius:6px;padding:0 3px}
+.lev{transform-box:view-box;transform-origin:314px 152px;transition:transform .3s cubic-bezier(.4,1.6,.5,1)}
+.lev.down{transform:rotate(70deg)}
+.lev.pulse circle{animation:knob .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes knob{0%{transform:scale(1)}100%{transform:scale(1.3)}}
+#mach.tapc{cursor:pointer}
+.mbody{transform-box:fill-box;transform-origin:50% 100%}
+.shake{animation:msh .1s linear infinite alternate}
+@keyframes msh{0%{transform:rotate(-1.5deg)}100%{transform:rotate(1.5deg)}}
+.shake2{animation:msh2 .09s linear infinite alternate}
+@keyframes msh2{0%{transform:translateX(-6px) rotate(-4deg)}100%{transform:translateX(6px) rotate(4deg)}}
+.blinky .ml1,.blinky .ml2,.blinky .ml3{animation:blk .18s linear infinite alternate}
+.blinky .ml2{animation-delay:.09s}
+@keyframes blk{100%{fill:#fff}}
+.lt{transform-box:fill-box;transform-origin:50% 50%}
+.fall{transition:transform .8s cubic-bezier(.5,0,.9,.6)}
+.pin{transform:rotate(-2deg);box-shadow:0 3px 0 rgba(30,42,74,.15)}
+.pin:nth-child(even){transform:rotate(2deg)}
+.pin .pw{font-weight:700}
+.pin .pr{color:#1E2A4A;font-size:14px}.pin .pr b{color:#16733F}
+.pin .pr2{color:#4A5878;font-size:12px;font-weight:800}.pin .pr2 b{color:#16733F}
+@media (max-height:820px),(max-width:520px){.pin .pr2{display:none}.pin{padding:3px 9px;min-width:0}.pin .pw{font-size:16px}.pin .pr{font-size:12px}.board{gap:6px;margin-top:10px}.withBoard .stage,.withBoard .cap,.withBoard .ctl,.withBoard .board{max-width:calc((100vh - 372px) * 600 / 330)}}
+@media (max-width:520px){.pin .pr{font-size:12px}.pin .pr2{font-size:10.5px}}
+.pcard{background:#FFE6D2;border-color:#E8742C;color:#9A4A16;box-shadow:0 4px 0 #F2B58A}
+.pcard.sel{background:#E8742C;color:#fff}
+.pcard small{font-size:13px;font-weight:800}
+.tgt .nm b{color:#16733F}
+.tgt.done .slot{background:#DDF7E8;border-color:#2FB36B;color:#16733F}
+.tg{grid-template-columns:repeat(auto-fit,minmax(74px,1fr)) !important;gap:6px}
+.tgt{flex-direction:column !important;align-items:center !important;text-align:center;padding:6px 4px;gap:3px;min-height:0;min-width:0}
+.tgt .nm{font-size:clamp(15px,3.6vw,20px);line-height:1.1}
+.tgt .slot{min-width:0;width:100%;max-width:110px;height:32px}
+.tgt.done .slot.slot{color:#1E2A4A}
+.tgt .slot b{color:#16733F}
+.pc{gap:6px}
+.pcard{padding:6px 14px;font-size:20px}
+@media (max-width:520px){.tgt .ti{width:38px;height:30px}}
+@media (max-height:820px) and (min-width:521px){.wrap:has(.dg) .stage,.wrap:has(.dg) .cap,.wrap:has(.dg) .ctl,.wrap:has(.dg) .board{max-width:calc((100vh - 470px) * 600 / 330)}}
+@media (max-height:820px),(max-width:520px){.wrap:has(.dg) .board{display:none}}
+.zhead{font-family:Fredoka,sans-serif;font-weight:700;font-size:22px;text-align:center;color:#1E7F4B}
+.posterMode .pm{height:58px}
+/* wide screens (computers, tablets held sideways): the picture on the left, big; the words and buttons on the right */
+@media (min-width:900px) and (min-aspect-ratio:5/4){
+.wrap{max-width:1700px;display:grid;grid-template-columns:auto minmax(300px,420px);justify-content:center;column-gap:22px;grid-template-rows:auto auto auto 1fr auto;grid-template-areas:"top top" "dots dots" "stage cap" "stage ctl" "board .";align-content:start;min-height:0}
+.top{grid-area:top}.dots{grid-area:dots}
+.wrap .stage{grid-area:stage;width:min(calc((100vh - 150px) * 600 / 330), calc(100vw - 500px));max-width:none !important;min-width:0;margin:0}
+.withBoard .wrap .stage{width:min(calc((100vh - 230px) * 600 / 330), calc(100vw - 500px))}
+.wrap:has(.dg) .stage{width:min(calc((100vh - 150px) * 600 / 330), calc(100vw - 500px))}
+.wrap .board{grid-area:board;max-width:none !important;width:auto}
+.wrap .cap{grid-area:cap;margin-top:0;max-width:none !important;width:auto;min-width:0;align-self:start}
+.wrap .ctl{grid-area:ctl;max-width:none !important;width:auto;min-width:0;align-self:start}
+.posterMode .wrap .stage{width:min(860px, calc(100vw - 500px))}
+}
+@media (max-width:520px){.posterMode .pm{height:40px}.zhead{font-size:18px}}
+.kicking .legb{animation:kick .7s ease-out both}
+.throwing .armb{animation:thr .7s ease-out both}
+@keyframes thr{0%{transform:rotate(0)}35%{transform:rotate(150deg)}70%{transform:rotate(-110deg)}100%{transform:rotate(-70deg)}}
+.dnc{animation:dnc .45s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes dnc{0%{transform:rotate(-10deg)}100%{transform:rotate(10deg) translateY(-8px)}}
+.bnc{animation:bnc .5s cubic-bezier(.3,0,.7,1) infinite alternate}
+@keyframes bnc{0%{transform:translateY(0)}100%{transform:translateY(-60px)}}
+.tear{animation:tear 1s ease-in infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes tear{0%{transform:translateY(0) scale(1)}85%{transform:translateY(28px) scale(1)}100%{transform:translateY(30px) scale(0)}}
+.flt{animation:flt 1.8s ease-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes flt{0%{transform:translateY(0) scale(.6)}20%{transform:translateY(-8px) scale(1)}85%{transform:translateY(-44px) scale(1)}100%{transform:translateY(-50px) scale(0)}}
+.tangle{animation:tng 1.3s ease-in both;transform-box:fill-box;transform-origin:50% 100%}
+.tangle .lega{transform:rotate(30deg)}.tangle .legb{transform:rotate(-30deg)}
+@keyframes tng{0%{transform:rotate(0)}15%{transform:rotate(-14deg)}30%{transform:rotate(14deg)}45%{transform:rotate(-18deg)}62%{transform:rotate(10deg)}100%{transform:rotate(88deg)}}
+.grow0{animation:grow0 1s ease-out both;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes grow0{0%{transform:scale(0)}100%{transform:scale(1)}}
+.wv{animation:wv 1s ease-in-out infinite alternate}
+@keyframes wv{0%{transform:translateX(-15px)}100%{transform:translateX(0)}}
+.mv > *{transition:transform .6s ease-in-out}
+.tilt > *{transform:rotate(-70deg)}
+.stem{transition:transform 1.5s cubic-bezier(.3,1.4,.5,1);transform-box:fill-box;transform-origin:50% 100%}
+.drw{stroke-dasharray:220;stroke-dashoffset:220;animation:drw 1.4s .2s ease-out forwards}
+@keyframes drw{to{stroke-dashoffset:0}}
+.bulb{animation:bulb .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes bulb{0%{transform:scale(1)}100%{transform:scale(1.15)}}
+.batg{transition:transform .25s ease-in}.batg.swing{transform:rotate(100deg)}
+.rewind{animation:rwd .35s linear infinite;transform-box:view-box;transform-origin:226px 84px}
+@keyframes rwd{to{transform:rotate(-360deg)}}
+.rw .wfilm{animation:rwj .12s steps(2) infinite}
+.old .wfilm{filter:sepia(.85) saturate(.75) contrast(.95);animation:flick .3s steps(2) infinite}
+@keyframes flick{0%{filter:sepia(.85) saturate(.75) contrast(.95) brightness(1)}100%{filter:sepia(.85) saturate(.75) contrast(.95) brightness(.96)}}
+.ghost .gh1 *{fill:none !important;stroke:#5B6B86 !important;stroke-width:5px !important;stroke-dasharray:7 6;animation:none !important}
+.ghost .gh2 *{fill:#fff !important;stroke:none !important;animation:none !important}
+.ghost{animation:ghin .6s ease-out both}
+@keyframes ghin{0%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+.beam{animation:beamgo 1.2s ease-in-out forwards}
+@keyframes beamgo{0%{transform:translate(0,0) scale(.6)}50%{transform:translate(-200px,-40px) scale(1.2)}100%{transform:translate(-400px,0) scale(.6)}}
+@keyframes rwj{0%{transform:translateX(-7px)}100%{transform:translateX(7px)}}
+.cal{transform-box:fill-box;transform-origin:50% 50%}
+.cal.flip{animation:flip .5s ease-out}
+@keyframes flip{0%{transform:scaleY(1)}50%{transform:scaleY(0)}100%{transform:scaleY(1)}}
+.dialp{transition:transform .5s cubic-bezier(.4,1.5,.5,1);transform-box:view-box;transform-origin:190px 200px}
+.dialp.past{transform:rotate(-140deg)}
+.dr{transform-box:fill-box;transform-origin:50% 100%}
+.hitd .dr{animation:hitd .22s ease-out}
+@keyframes hitd{0%{transform:scale(1.18,.8)}100%{transform:scale(1,1)}}
+.wing{transform-box:fill-box;transform-origin:50% 100%;animation:flap .18s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleY(-1)}}
+.zb{width:40px;height:62px;vertical-align:middle;margin-right:8px}
+@media (max-width:520px){.zb{width:28px;height:44px}}
+/* start screen: centred, light and clean; each level picks a theme (colours + a background drawn from its own games) */
+.stage.hero{aspect-ratio:auto;max-width:980px !important;background:#fff;box-shadow:0 8px 0 #D6E2F3}
+.wrap .stage.hero{grid-column:1 / -1;justify-self:center;width:min(980px,calc(100vw - 32px))}
+.hz{--bg:#F5F9FF;--ink:#1E2A4A;--accL:#CFE2FF;--sub:#5B6B86;--r1:#E3EEFF;--r2:#F0F5FF;--r3:#C9DBF7;--kb:#1E2A4A;--kf:#fff;--line:#E1EAF6;
+position:relative;display:flex;align-items:center;gap:6px;padding:26px 28px;min-height:min(420px,calc(100vh - 140px));overflow:hidden;color:var(--ink);background:var(--bg)}
+.hbg{position:absolute;inset:0}
+.hbg svg{display:block;width:100%;height:100%}
+.hbg .spin{animation:hspin 40s linear infinite;transform-box:fill-box;transform-origin:50% 50%}
+.hbg .spinb{animation:hspin 60s linear infinite reverse;transform-box:fill-box;transform-origin:50% 50%}
+.hbg .drift{animation:hdrift 4s ease-in-out infinite alternate}
+.hst{position:absolute;width:16px;height:16px;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:htw 1.8s ease-in-out infinite}
+.hchar{position:relative;flex:0 0 42%;align-self:stretch;display:flex;align-items:center;justify-content:center}
+.hchar:before{content:"";position:absolute;left:50%;top:50%;width:min(290px,86%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--r1);box-shadow:0 0 0 12px var(--r2),0 0 0 14px var(--r3),0 0 0 30px var(--bg),0 0 0 32px var(--r3)}
+.hchar svg{position:relative;width:100%;height:auto;max-height:330px;animation:hbob 1.5s ease-in-out infinite alternate}
+.hright{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;min-width:0}
+.hkick{background:var(--kb);color:var(--kf);font-weight:900;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:5px 14px;border-radius:999px}
+.htitle{font-family:Fredoka,sans-serif;font-weight:700;font-size:clamp(32px,4.4vw,56px);line-height:1.02;color:var(--ink);text-shadow:0 4px 0 var(--accL);animation:hpop .6s cubic-bezier(.3,1.6,.5,1) both}
+.hzh{font-weight:800;color:var(--sub);font-size:15px}
+.hroute{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;max-width:450px;margin:4px 0 6px}
+.hstop{display:flex;align-items:center;gap:8px;background:#fff;color:#1E2A4A;border:2px solid var(--line);border-radius:14px;padding:6px 10px;box-shadow:0 4px 0 var(--c);font-family:Fredoka,sans-serif;font-weight:600;font-size:15px;line-height:1.15;text-align:left;animation:hpop .45s cubic-bezier(.3,1.6,.5,1) both}
+.hstop b{flex:0 0 28px;height:28px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center}
+.btn.hgo{background:#FFD84D;color:#2B1F6B;border:0;font-size:25px;padding:14px 32px;box-shadow:0 6px 0 #D99A00;animation:hpulse 1.2s ease-in-out infinite}
+.btn.hgo small{color:#5B4A00}
+.hz .btn.w{border:2px solid var(--line)}
+@keyframes hspin{to{transform:rotate(360deg)}}
+@keyframes hdrift{0%{transform:translateY(0)}100%{transform:translateY(-8px)}}
+@keyframes htw{0%,100%{transform:scale(.45) rotate(0)}50%{transform:scale(1.15) rotate(45deg)}}
+@keyframes hbob{0%{transform:translateY(0)}100%{transform:translateY(-10px)}}
+@keyframes hpulse{0%,100%{box-shadow:0 6px 0 #D99A00,0 0 0 0 #FFE58A}50%{box-shadow:0 6px 0 #D99A00,0 0 0 12px #FFE58A}}
+@keyframes hpop{0%{transform:scale(.3)}100%{transform:scale(1)}}
+/* themes */
+.hz.th-zoo{--bg:#F1FAF3;--ink:#17493A;--accL:#BFE8CB;--sub:#4F7563;--r1:#DDF3E3;--r2:#EDF9F0;--r3:#B8E2C4;--kb:#1F9E5A;--line:#D5EEDD}
+.hz.th-words{--bg:#F4F7FF;--ink:#1E2A4A;--accL:#D6E2FF;--sub:#5B6B86;--r1:#E3EBFF;--r2:#F0F4FF;--r3:#C9D8FA;--kb:#2F6FD6;--line:#DFE7FA}
+.hz.th-factory{--bg:#FFF9EC;--ink:#3B2D14;--accL:#FFE3A3;--sub:#7A6540;--r1:#FFF0CC;--r2:#FFF7E3;--r3:#F3D68F;--kb:#E8742C;--line:#F3E6C6}
+.hz.th-time{--bg:#F2FAF9;--ink:#1F2F5C;--accL:#BDEBE5;--sub:#55708A;--r1:#DEF4F1;--r2:#EEF9F7;--r3:#A9DDD5;--kb:#0F8C80;--line:#D5EEEA}
+@media (max-width:640px){.hz{flex-direction:column;padding:16px 12px 18px;gap:6px;min-height:0}.hchar{flex:none;width:80%;align-self:center}.hchar:before{width:150px}.hchar svg{max-height:150px}.hroute{gap:6px}.hstop{font-size:13px;padding:6px 7px;gap:6px}.hstop b{flex-basis:24px;height:24px;font-size:14px}.btn.hgo{font-size:22px;padding:12px 26px}.hzh{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.hbg .spin,.hbg .spinb,.hbg .drift,.hst,.hchar svg,.btn.hgo{animation:none}}
+/* computers: the start screen grows with the screen and fills its height */
+@media (min-width:900px) and (min-aspect-ratio:5/4){.hz{min-height:calc(100vh - 130px)}}
+@media (min-width:1200px) and (min-height:760px){.wrap .stage.hero{width:min(1130px,calc(100vw - 32px));max-width:1130px !important}.hz{zoom:1.15;min-height:calc((100vh - 130px) / 1.15)}}
+@media (min-width:1400px) and (min-height:860px){.wrap .stage.hero{width:min(1275px,calc(100vw - 32px));max-width:1275px !important}.hz{zoom:1.3;min-height:calc((100vh - 130px) / 1.3)}}
+@media (min-width:1650px) and (min-height:960px){.wrap .stage.hero{width:min(1470px,calc(100vw - 32px));max-width:1470px !important}.hz{zoom:1.5;min-height:calc((100vh - 130px) / 1.5)}}
+@media (min-width:1900px) and (min-height:1080px){.wrap .stage.hero{width:min(1665px,calc(100vw - 32px));max-width:1665px !important}.hz{zoom:1.7;min-height:calc((100vh - 130px) / 1.7)}}
+.heroOn .cap,.heroOn .ctl,.heroOn .board,.heroOn .dots{display:none}
+.hstop em{font-style:normal;color:#16733F;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="pet" id="pet"></span>
+    <h1>Past Tense<small>动词过去式 · 三年级语法</small></h1>
+    <button class="btn" id="skip">Skip<small>跳过</small></button>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div class="stage" id="stage">
+    <div class="start" id="startBox">
+      <div class="big">Start the Time Machine!</div>
+      <div class="zh" style="font-size:14px">with Professor Bolt and Mo · 和 Bolt 教授、小老鼠 Mo 一起</div>
+      <div class="zh">坐时光机学动词过去式：walk → walked，go → went</div>
+      <button class="btn go" id="startBtn">▶ Start <small>开始</small></button>
+    </div>
+  </div>
+  <div class="board" id="board"></div>
+  <div class="cap"><div class="en" id="en">&nbsp;</div><div class="zh" id="zh">&nbsp;</div><div class="choices" id="choices"></div></div>
+  <div class="ctl">
+    <span class="lft"><button class="btn" id="prev" disabled>◀ Back <small>上一节</small></button> <button class="btn" id="again">↺ Again <small>再看一遍</small></button> <button class="btn" id="pause" disabled>⏸ Pause <small>暂停</small></button></span>
+    <button class="btn go" id="next" style="visibility:hidden">Next ▶ <small>下一步</small></button>
+  </div>
+</div>
+<script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="../math-game/pet.js?v=20261128a"></script>
+<script>
+var LEVEL_ID = "g3-irregular-verbs", AUDIO_DIR = "audio/g3-irregular-verbs/L-";
+(function () {
+  "use strict";
+  var stage = document.getElementById("stage"),
+    enEl = document.getElementById("en"),
+    zhEl = document.getElementById("zh"),
+    chEl = document.getElementById("choices"),
+    nextB = document.getElementById("next"),
+    dotsEl = document.getElementById("dots"),
+    player = window.__player = new Audio(),
+    scene = 0,
+    run = 0;
+  var NS = "http://www.w3.org/2000/svg";
+  var WB = {"i1":[["Hi",110],["I'm",1637],["Professor",1845],["Bolt",2455],["Look",4003],["what",4286],["I",4449],["built",4554],["a",5223],["Time",5298],["Machine",5625]],"i2":[["Look",110],["at",377],["the",511],["window",630],["Today",2336],["Kim",3140],["walks",3408],["to",3750],["the",3869],["park",4003]],"i3":[["Now",110],["watch",392],["I",2083],["turn",2262],["the",2560],["dial",2693],["to",3080],["yesterday",3214],["and",4152],["pull",4315],["the",4598],["lever",4747]],"i4":[["We",110],["went",303],["back",526],["in",809],["time",943],["Yesterday",2560],["Kim",3512],["walked",3780],["to",4137],["the",4241],["park",4360],["Walked",6012]],"i5":[["Hi",103],["I'm",1476],["Mo",1755],["I",3192],["love",3391],["pressing",3830],["buttons",4362],["Hee",5997],["hee",6316]],"i6":[["Oh",110],["no",318],["Mo",1920],["please",2708],["don't",3021],["touch",3259],["the",3542],["buttons",3676]],"p1":[["Walk",110],["is",467],["a",601],["verb",690],["A",2188],["verb",2351],["tells",2723],["what",3080],["someone",3289],["does",3690]],"p2":[["When",110],["something",348],["already",779],["happened",1181],["we",1880],["use",2029],["the",2267],["past",2386],["tense",2833],["Walk",4524],["becomes",4881],["walked",5402]],"p3":[["Words",110],["like",526],["yesterday",735],["last",1627],["night",1999],["and",2654],["ago",2773],["tell",3101],["us",3398],["it's",3577],["the",3785],["past",3904]],"pq1":[["Yesterday",110],["Kim",1062],["jumped",1360],["Which",2961],["word",3289],["is",3527],["the",3661],["verb",3795],["in",4122],["the",4226],["past",4330],["tense",4732]],"pq1ok":[["Yes",110],["Jumped",1860],["It",3452],["already",3646],["happened",4077]],"pq1no":[["Kim",110],["is",392],["a",541],["name",615],["The",2173],["verb",2336],["is",2649],["jumped",2827],["It",4420],["already",4613],["happened",5045]],"r1":[["Most",110],["verbs",541],["are",868],["easy",1047],["Just",2649],["add",3051],["E",3244],["D",3348],["Jump",3676],["jumped",4256],["Walk",5848],["walked",6577]],"r2":[["Today",110],["Kim",913],["kicks",1226],["the",1553],["ball",1687],["Your",3274],["turn",3542],["pull",4211],["the",4464],["lever",4613]],"r2ok":[["Kick",110],["kicked",794],["Yesterday",2396],["Kim",3363],["kicked",3646],["the",3973],["ball",4092]],"rq1":[["Yesterday",110],["Kim",1092],["blank",1360],["to",1732],["the",1836],["park",1955],["Which",3616],["word",3943],["fits",4226]],"rq1ok":[["Yes",110],["Yesterday",1860],["is",2500],["the",2664],["past",2783],["so",3557],["we",3765],["say",3943],["walked",4196]],"rq1no":[["Yesterday",110],["tells",764],["us",1151],["it's",1315],["the",1523],["past",1642],["So",3438],["we",3705],["add",3943],["E",4196],["D",4286],["Walked",4509]],"d1":[["If",110],["a",303],["verb",392],["ends",720],["in",988],["E",1121],["just",1612],["add",1970],["D",2193],["Dance",2416],["danced",3190]],"d2":[["Bake",110],["baked",764],["Yesterday",2351],["Kim",3304],["baked",3571],["a",3869],["cake",3958]],"dq1":[["Smile",110],["ends",601],["in",854],["E",1002],["What",2411],["is",2664],["the",2798],["past",2917],["tense",3348],["of",3646],["smile",3750]],"dq1ok":[["Yes",110],["Smile",1860],["ends",2336],["in",2574],["E",2708],["so",3229],["just",3482],["add",3839],["D",4048],["Smiled",4315]],"dq1no":[["Smile",110],["already",675],["ends",1107],["in",1389],["E",1523],["Just",2932],["add",3318],["D",3542],["Smiled",3824]],"y1":[["Now",110],["verbs",422],["that",764],["end",988],["in",1226],["Y",1389],["Look",1865],["at",2104],["the",2208],["letter",2327],["before",2684],["the",3071],["Y",3205],["If",4732],["it",4940],["is",5060],["a",5208],["vowel",5298],["just",5982],["add",6339],["E",6503],["D",6607],["Play",6845],["played",7574]],"y1b":[["If",110],["a",288],["consonant",377],["comes",1017],["before",1345],["the",1717],["Y",1851],["change",2520],["the",2907],["Y",3026],["to",3249],["I",3488],["and",4127],["add",4336],["E",4559],["D",4648],["Cry",4931],["cried",5645]],"y2":[["Carry",110],["ends",511],["in",809],["Y",958],["Before",2500],["the",2961],["Y",3095],["is",3378],["R",3557],["a",4107],["consonant",4182],["Cut",6057],["the",6310],["Y",6429],["with",6682],["the",6860],["scissors",6994]],"y2ok":[["Snip",110],["Carry",1771],["carried",2470],["Kim",4077],["carried",4420],["a",4807],["big",4881],["box",5164]],"y2no":[["Cut",110],["the",392],["Y",511],["at",794],["the",928],["end",1047],["of",1270],["the",1360],["word",1479]],"yq1":[["What",110],["is",362],["the",496],["past",615],["tense",1032],["of",1330],["stay",1434]],"yq1ok":[["Yes",110],["Before",1860],["the",2321],["Y",2455],["is",2753],["A",2946],["a",3497],["vowel",3571],["Just",5208],["add",5610],["E",5804],["D",5908],["Stayed",6235]],"yq1no":[["Before",110],["the",571],["Y",705],["is",1002],["A",1196],["a",1746],["vowel",1821],["So",3467],["we",3705],["just",3869],["add",4241],["E",4420],["D",4524],["Stayed",4851]],"yq2":[["Drag",110],["each",526],["ending",749],["to",1077],["the",1196],["right",1330],["verb",1627]],"yq2ok":[["Walked",110],["baked",854],["cried",1464],["Great",3095],["job",3452]],"yq2no":[["Look",110],["at",392],["the",496],["end",615],["of",854],["the",943],["verb",1062],["Does",2545],["it",2783],["end",2917],["in",3140],["E",3274],["Does",4613],["it",4851],["end",4985],["in",5208],["Y",5342]],"rest":[["Great",110],["job",467],["Take",1964],["a",2262],["little",2336],["break",2634],["if",2976],["you",3110],["like",3289],["Tap",4866],["Next",5238],["when",5714],["you're",5833],["ready",5997]],"g1":[["My",103],["turn",382],["I",1848],["want",2021],["to",2340],["go",2460],["to",2713],["yesterday",2859],["Beep",4561],["boop",5199]],"g2":[["Goed",110],["That's",1607],["not",1979],["a",2217],["word",2292],["Some",3824],["verbs",4182],["don't",4524],["follow",4777],["the",5104],["rule",5238],["We",6786],["call",6994],["them",7262],["irregular",7440],["verbs",8051]],"g3":[["Go",110],["becomes",333],["a",794],["new",868],["word",1107],["went",1717],["Yesterday",3304],["Kim",4256],["went",4524],["to",4717],["the",4821],["park",4940]],"g4":[["Hee",103],["hee",422],["Now",1689],["eat",2367],["Beep",3657]],"g5":[["Eated",110],["Splat",1607],["No",3452],["no",4167],["Eat",5670],["becomes",5923],["ate",6443],["Yesterday",7976],["Kim",8914],["ate",9182],["a",9345],["cake",9435]],"gq1":[["Today",110],["Kim",898],["sees",1151],["a",1479],["rainbow",1568],["What",3304],["did",3586],["Kim",3765],["do",4018],["yesterday",4152]],"gq1ok":[["Yes",110],["See",1860],["becomes",2158],["saw",2649],["Yesterday",4137],["Kim",5060],["saw",5327],["a",5595],["rainbow",5685]],"gq1no":[["See",110],["is",437],["irregular",586],["It",2411],["becomes",2589],["a",3021],["new",3095],["word",3333],["saw",3929]],"g6":[["Make",110],["made",824],["Come",2336],["came",3021],["Have",4554],["had",5208],["These",6711],["words",7039],["change",7381],["so",8095],["we",8274],["learn",8423],["them",8735],["by",8899],["heart",9062]],"v1":[["Some",110],["irregular",467],["verbs",1077],["are",1479],["a",1687],["family",1761],["They",3512],["change",3720],["a",4107],["vowel",4182],["to",4598],["A",4777],["Sit",5000],["sat",5595],["Swim",7277],["swam",7946]],"v2":[["Sing",110],["sang",809],["Drink",2411],["drank",3080],["Run",4717],["ran",5387]],"v3":[["Let's",110],["say",482],["it",690],["to",824],["the",928],["beat",1062],["Sit",2634],["sat",3304],["Swim",5015],["swam",5685],["Sing",7366],["sang",8065],["Drink",9658],["drank",10327]],"vq1":[["Yesterday",110],["Kim",1077],["blank",1345],["in",1702],["the",1821],["pool",1925],["Which",3527],["word",3854],["fits",4137]],"vq1ok":[["Yes",110],["Swim",1860],["swam",2560],["The",4241],["I",4420],["changes",4554],["to",5089],["A",5268]],"vq1no":[["Swim",110],["is",526],["irregular",690],["The",2530],["I",2708],["changes",2857],["to",3378],["A",3527],["Swam",3720]],"vq2":[["Yesterday",110],["Kim",1092],["blank",1345],["some",1717],["milk",1940],["Which",3482],["word",3810],["fits",4092]],"vq2ok":[["Yes",110],["Drink",1860],["drank",2574],["The",4211],["I",4390],["changes",4524],["to",5060],["A",5238]],"vq2no":[["Drink",110],["is",496],["irregular",645],["The",2485],["I",2664],["changes",2812],["to",3333],["A",3497],["Drank",3690]],"w1":[["This",110],["family",437],["ends",898],["in",1211],["E",1345],["W",1434],["Fly",2133],["flew",2892],["Look",4494],["the",5179],["bird",5327],["flew",5625],["away",5908]],"w2":[["Grow",110],["grew",809],["The",2411],["little",2589],["plant",2887],["grew",3274],["tall",3497]],"w3":[["Throw",110],["threw",809],["Draw",2381],["drew",3051]],"wq1":[["Which",110],["word",437],["is",690],["the",824],["past",943],["tense",1389],["of",1687],["grow",1806]],"wq1ok":[["Yes",110],["Grow",1860],["grew",2574],["It",4167],["ends",4375],["in",4643],["E",4777],["W",4881]],"wq1no":[["Grow",110],["is",437],["irregular",601],["It",2440],["ends",2649],["in",2932],["E",3065],["W",3170],["Grew",3705]],"wq2":[["Kim",110],["throwed",407],["the",735],["ball",854],["Which",2440],["word",2753],["is",3006],["wrong",3185]],"wq2ok":[["Yes",110],["Throw",1860],["threw",2589],["Kim",4152],["threw",4420],["the",4613],["ball",4747]],"wq2no":[["Kim",110],["is",377],["fine",571],["Throw",2188],["is",2515],["irregular",2664],["threw",3616]],"o1":[["This",110],["family",437],["ends",883],["in",1196],["O",1389],["U",1553],["G",1776],["H",2059],["T",2446],["Think",2818],["thought",3443],["Kim",5000],["thought",5298],["of",5551],["a",5640],["great",5729],["idea",6042]],"o2":[["Bring",110],["brought",764],["Buy",2426],["bought",3051]],"o3":[["Catch",110],["is",452],["a",586],["cousin",675],["It",2381],["ends",2604],["in",2887],["A",3065],["U",3229],["G",3438],["H",3720],["T",4122],["Catch",4524],["caught",5298],["Kim",6905],["caught",7202],["the",7485],["ball",7604]],"oq1":[["Yesterday",110],["Kim",1077],["blank",1330],["a",1657],["new",1732],["book",1925],["Which",3452],["word",3780],["fits",4062]],"oq1ok":[["Yes",110],["Buy",1860],["bought",2500],["It",4062],["ends",4271],["in",4554],["O",4717],["U",4896],["G",5104],["H",5372],["T",5744]],"oq1no":[["Buy",110],["is",377],["irregular",541],["Buy",2396],["bought",3021]],"oq2":[["Wow",110],["Kim",1682],["blank",1949],["the",2307],["ball",2426],["Which",3973],["word",4301],["fits",4583]],"oq2ok":[["Yes",110],["Catch",1860],["caught",2679],["It",4286],["ends",4494],["in",4792],["A",4955],["U",5119],["G",5312],["H",5580],["T",5952]],"oq2no":[["Catch",110],["is",482],["irregular",615],["Catch",2455],["caught",3229]],"n1":[["Some",110],["verbs",467],["don't",809],["change",1077],["at",1404],["all",1508],["Cut",2961],["cut",3661],["Put",5268],["put",5923],["Hit",7500],["hit",8170]],"n2":[["So",110],["how",348],["do",511],["we",630],["know",779],["it's",1002],["the",1196],["past",1315],["Look",3095],["for",3408],["a",3586],["clue",3676],["like",4449],["yesterday",4673]],"nq1":[["Yesterday",110],["Kim",1077],["blank",1345],["the",1717],["paper",1821],["Which",3482],["word",3810],["fits",4092]],"nq1ok":[["Yes",110],["Cut",1860],["doesn't",2128],["change",2530],["Yesterday",4286],["Kim",5238],["cut",5521],["the",5759],["paper",5863]],"nq1no":[["Cut",110],["doesn't",377],["change",779],["Today",2545],["cut",3318],["Yesterday",4911],["cut",5848]],"x0":[["Final",110],["challenge",601],["Let's",2411],["mix",2783],["all",3110],["the",3304],["verbs",3423]],"x1":[["Drag",110],["each",511],["past",764],["tense",1226],["word",1598],["to",1851],["its",1999],["verb",2223]],"x1ok":[["Amazing",110],["Sat",1979],["flew",2798],["thought",3601],["went",4241],["cut",4851]],"x1no":[["Say",110],["it",467],["in",586],["your",720],["head",883],["Yesterday",2396],["I",3036],["sat.",3170],["Yesterday",4851],["I",5491],["flew",5640]],"x2":[["Yesterday",110],["we",1032],["runned",1196],["home",1493],["Which",3051],["word",3363],["is",3616],["wrong",3795]],"x2ok":[["Yes",110],["Run",1860],["ran",2500],["Yesterday",4048],["we",4970],["ran",5134],["home",5417]],"x2no":[["We",110],["is",333],["fine",526],["Run",2173],["is",2515],["irregular",2664],["ran",3601]],"x3":[["Last",110],["night",526],["Kim",1136],["blank",1389],["a",1732],["picture",1806],["Which",3557],["word",3884],["fits",4167]],"x3ok":[["Yes",110],["Draw",1860],["drew",2545],["It",4137],["ends",4345],["in",4613],["E",4747],["W",4851]],"x3no":[["Draw",110],["is",482],["irregular",660],["Draw",2515],["drew",3185]],"x4":[["Kim",110],["blank",422],["her",779],["bag",928],["Which",2515],["word",2842],["fits",3125]],"x4ok":[["Yes",110],["Carry",1860],["ends",2232],["in",2530],["a",2649],["consonant",2723],["and",3408],["Y",3571],["Change",3929],["the",4345],["Y",4464],["to",4688],["I",4911],["and",5580],["add",5789],["E",6012],["D",6116],["Carried",6369]],"x4no":[["Before",110],["the",571],["Y",705],["is",988],["R",1166],["a",1717],["consonant",1791],["Change",3676],["the",4107],["Y",4226],["to",4464],["I",4673],["and",5327],["add",5536],["E",5759],["D",5848],["Carried",6131]],"z1":[["Here",110],["is",407],["your",556],["time",720],["map",1062],["Every",2545],["family",2902],["of",3423],["verbs",3542]],"z2":[["Most",110],["verbs",541],["add",1002],["E",1196],["D",1300],["Walked",1523],["danced",2238],["cried",2952]],"z3":[["New",110],["words",392],["went",1092],["ate",1717],["saw",2267],["made",2982]],"z4":[["Vowel",110],["to",556],["A",735],["sat",1345],["swam",2074],["sang",2803],["drank",3443],["ran",4142]],"z5":[["E",110],["W",303],["flew",1255],["grew",2029],["threw",2788],["drew",3488]],"z6":[["O",110],["U",362],["G",571],["H",839],["T",1240],["thought",1940],["brought",2505],["bought",3115],["And",4688],["caught",4926]],"z7":[["No",110],["change",407],["cut",1270],["put",1925],["hit",2595]],"end":[["You're",110],["a",362],["time",437],["traveler",779],["now",1255],["Let's",2753],["go",3125],["on",3318],["an",3452],["adventure",3571]]};
+  var SPK = {"i1":"t","i2":"t","i3":"t","i4":"t","i5":"m","i6":"t","p1":"t","p2":"t","p3":"t","pq1":"t","pq1ok":"t","pq1no":"t","r1":"t","r2":"t","r2ok":"t","rq1":"t","rq1ok":"t","rq1no":"t","d1":"t","d2":"t","dq1":"t","dq1ok":"t","dq1no":"t","y1":"t","y1b":"t","y2":"t","y2ok":"t","y2no":"t","yq1":"t","yq1ok":"t","yq1no":"t","yq2":"t","yq2ok":"t","yq2no":"t","rest":"t","g1":"m","g2":"t","g3":"t","g4":"m","g5":"t","gq1":"t","gq1ok":"t","gq1no":"t","g6":"t","v1":"t","v2":"t","v3":"t","vq1":"t","vq1ok":"t","vq1no":"t","vq2":"t","vq2ok":"t","vq2no":"t","w1":"t","w2":"t","w3":"t","wq1":"t","wq1ok":"t","wq1no":"t","wq2":"t","wq2ok":"t","wq2no":"t","o1":"t","o2":"t","o3":"t","oq1":"t","oq1ok":"t","oq1no":"t","oq2":"t","oq2ok":"t","oq2no":"t","n1":"t","n2":"t","nq1":"t","nq1ok":"t","nq1no":"t","x0":"t","x1":"t","x1ok":"t","x1no":"t","x2":"t","x2ok":"t","x2no":"t","x3":"t","x3ok":"t","x3no":"t","x4":"t","x4ok":"t","x4no":"t","z1":"t","z2":"t","z3":"t","z4":"t","z5":"t","z6":"t","z7":"t","end":"t"};  // who says each line: t = Professor Bolt, m = Mo the mouse
+  /* ---------- a clock that can pause: every timer in the lesson goes through it ---------- */
+  var paused = false, pauseAt = 0, pausedMs = 0, timers = [];
+  function vnow() { return (paused ? pauseAt : Date.now()) - pausedMs; }
+  function arm(t) { t.h = setTimeout(function () { var i = timers.indexOf(t); if (i >= 0) timers.splice(i, 1); t.f(); }, Math.max(0, t.due - vnow())); }
+  function wait(f, ms) { var t = { f: f, due: vnow() + ms }; timers.push(t); if (!paused) arm(t); }
+  var holdUntil = 0; function hold(ms) { holdUntil = vnow() + ms; }
+  function later(f, ms) { var my = run; wait(function () { if (my === run) f(); }, ms); }
+
+  /* ---------- sound effects, made in the page (no files): recognisable, not realistic ---------- */
+  var AC = null;
+  function ac() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (AC && AC.state === "suspended") AC.resume(); return AC; }
+  function noise(c, dur) { var b = c.createBuffer(1, Math.floor(c.sampleRate * dur), c.sampleRate), d = b.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; var s = c.createBufferSource(); s.buffer = b; return s; }
+  function env(c, g, t, a, peak, rel) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + rel); }
+  var SFX = {
+    chomp: function () { var c = ac(); if (!c) return; [0, 0.13].forEach(function (o) { var t = c.currentTime + o, n = noise(c, 0.09), f = c.createBiquadFilter(), g = c.createGain(); f.type = "bandpass"; f.frequency.value = 900; f.Q.value = 0.8; n.connect(f); f.connect(g); g.connect(c.destination); env(c, g, t, 0.005, 0.9, 0.08); n.start(t); }); },
+    burp: function () { var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain(), l = c.createOscillator(), lg = c.createGain();
+      o.type = "sawtooth"; o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(70, t + 0.5); f.type = "lowpass"; f.frequency.value = 500;
+      l.frequency.value = 28; lg.gain.value = 0.35; l.connect(lg); lg.connect(g.gain); o.connect(f); f.connect(g); g.connect(c.destination); env(c, g, t, 0.03, 0.5, 0.5); o.start(t); l.start(t); o.stop(t + 0.6); l.stop(t + 0.6); },
+    ding: function () { var c = ac(); if (!c) return; [880, 1320].forEach(function (fr, i) { var t = c.currentTime + i * 0.09, o = c.createOscillator(), g = c.createGain(); o.frequency.value = fr; o.connect(g); g.connect(c.destination); env(c, g, t, 0.01, 0.3, 0.35); o.start(t); o.stop(t + 0.45); }); },
+    boing: function () { var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(260, t); o.frequency.exponentialRampToValueAtTime(760, t + 0.22); o.connect(g); g.connect(c.destination); env(c, g, t, 0.01, 0.35, 0.25); o.start(t); o.stop(t + 0.3); },
+    whoosh: function () { var c = ac(); if (!c) return; var t = c.currentTime, n = noise(c, 0.5), f = c.createBiquadFilter(), g = c.createGain(); f.type = "bandpass"; f.Q.value = 2; f.frequency.setValueAtTime(400, t); f.frequency.exponentialRampToValueAtTime(2400, t + 0.4); n.connect(f); f.connect(g); g.connect(c.destination); env(c, g, t, 0.1, 0.6, 0.35); n.start(t); },
+    spit: function () { var c = ac(); if (!c) return; var t = c.currentTime, n = noise(c, 0.2), f = c.createBiquadFilter(), g = c.createGain(); f.type = "highpass"; f.frequency.value = 1800; n.connect(f); f.connect(g); g.connect(c.destination); env(c, g, t, 0.005, 0.7, 0.15); n.start(t); },
+    snore: function () { var c = ac(); if (!c) return; var t = c.currentTime, n = noise(c, 1.4), f = c.createBiquadFilter(), g = c.createGain(), o = c.createOscillator(), og = c.createGain();
+      f.type = "lowpass"; f.frequency.setValueAtTime(250, t); f.frequency.linearRampToValueAtTime(700, t + 0.9); n.connect(f); f.connect(g); g.connect(c.destination);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + 0.8); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.3);
+      o.type = "sawtooth"; o.frequency.value = 55; o.connect(og); og.connect(c.destination); og.gain.setValueAtTime(0.0001, t); og.gain.exponentialRampToValueAtTime(0.12, t + 0.8); og.gain.exponentialRampToValueAtTime(0.0001, t + 1.3);
+      n.start(t); o.start(t); o.stop(t + 1.4); },
+    bark: function (loud) { var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain(), v = loud ? 0.9 : 0.12;
+      o.type = "sawtooth"; o.frequency.setValueAtTime(loud ? 520 : 700, t); o.frequency.exponentialRampToValueAtTime(loud ? 260 : 420, t + 0.16); f.type = "bandpass"; f.frequency.value = loud ? 900 : 1300; f.Q.value = 1.2;
+      o.connect(f); f.connect(g); g.connect(c.destination); env(c, g, t, 0.008, v, 0.16); o.start(t); o.stop(t + 0.22); },
+    tweet: function () { var c = ac(); if (!c) return; [0, 0.16, 0.32].forEach(function (d) { var t = c.currentTime + d, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(2200, t); o.frequency.exponentialRampToValueAtTime(3400, t + 0.09); o.connect(g); g.connect(c.destination); env(c, g, t, 0.005, 0.18, 0.1); o.start(t); o.stop(t + 0.14); }); },
+    stomp: function () { var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.2); o.connect(g); g.connect(c.destination); env(c, g, t, 0.005, 0.9, 0.22); o.start(t); o.stop(t + 0.3); }
+  };
+
+  function chips(words, y, cx, id, labels) {
+    var w = words.map(function (t) { return t[0].length * 14 + 24; }), tot = w.reduce(function (a, b) { return a + b + 8; }, -8), x = cx - tot / 2, h = '<g id="' + id + '">';
+    words.forEach(function (t, i) {
+      var P = POS[t[1] || "x"];
+      h += '<g class="pop"><rect x="' + x + '" y="' + y + '" width="' + w[i] + '" height="40" rx="12" fill="' + P.l + '" stroke="' + P.c + '" stroke-width="4"/>' +
+        '<text x="' + (x + w[i] / 2) + '" y="' + (y + 28) + '" text-anchor="middle" font-size="23" font-weight="600" fill="#1E2A4A" style="font-family:Fredoka,sans-serif">' + t[0] + "</text>" +
+        (labels && t[1] && POS[t[1]].en ? '<text x="' + (x + w[i] / 2) + '" y="' + (y + 60) + '" text-anchor="middle" font-size="15" font-weight="800" fill="' + P.d + '" style="font-family:Nunito,sans-serif">' + POS[t[1]].en.toLowerCase() + "</text>" : "") + "</g>";
+      x += w[i] + 8;
+    });
+    return h + "</g>";
+  }
+  function setChips(words, y, cx, labels) { var old = $("sent"); if (old) old.parentNode.removeChild(old); add(chips(words, y, cx, "sent", labels)); }
+  function kid(id, x, y, s, o) {
+    o = o || {};
+    var skin = o.skin || "#F6C9A0", shirt = o.shirt || "#FF7A9A", pants = o.pants || "#3E5C99", hair = o.hair || "#5A3A1E";
+    function leg(cls, dx) { return '<g transform="translate(' + dx + ' -34)"><g class="' + cls + '"><rect x="-5" y="0" width="11" height="32" rx="5" fill="' + (o.girl ? skin : pants) + '"/><ellipse cx="4" cy="32" rx="10" ry="5" fill="#1E2A4A"/></g></g>'; }
+    var body = o.girl ? '<path d="M-14 -74 H14 L24 -30 H-24Z" fill="' + shirt + '"/>' : '<rect x="-15" y="-74" width="30" height="30" rx="8" fill="' + shirt + '"/><rect x="-15" y="-48" width="30" height="16" rx="5" fill="' + pants + '"/>';
+    var hairD = o.girl ? '<path d="M-19 -92 Q-20 -114 0 -114 Q20 -114 19 -92 Q8 -104 -19 -92Z" fill="' + hair + '"/><circle cx="-21" cy="-100" r="9" fill="' + hair + '"/><path d="M-24 -98 Q-34 -86 -28 -74" stroke="' + hair + '" stroke-width="8" fill="none" stroke-linecap="round"/>'
+      : '<path d="M-19 -92 Q-20 -116 2 -114 Q22 -112 19 -94 Q6 -104 -19 -92Z" fill="' + hair + '"/>';
+    return '<g id="' + id + '" class="kid" style="transform:translate(' + x + 'px,' + y + 'px) scale(' + s + ')"><g class="kbody">' + leg("lega", -8) + leg("legb", 4) +
+      '<g class="arma"><rect x="-25" y="-72" width="9" height="30" rx="4.5" fill="' + skin + '" transform="rotate(14 -20 -72)"/></g><g class="armb"><rect x="16" y="-72" width="9" height="30" rx="4.5" fill="' + skin + '" transform="rotate(-14 20 -72)"/></g>' + body +
+      '<circle cx="0" cy="-94" r="19" fill="' + skin + '"/>' + hairD + (o.sleep ? '<path d="M-10 -94 q4 3 8 0 M3 -94 q4 3 8 0" stroke="#1E2A4A" stroke-width="2.4" fill="none" stroke-linecap="round"/>' : '<circle cx="-6" cy="-94" r="2.6" fill="#1E2A4A"/><circle cx="7" cy="-94" r="2.6" fill="#1E2A4A"/>') +
+      (o.sad ? '<path d="M-6 -82 q6 -5 12 0" stroke="#1E2A4A" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M-9 -90 q-3 6 0 8 q3 -2 0 -8Z" fill="#4FA3E8"/>' : o.eat ? '<ellipse cx="1" cy="-83" rx="5" ry="4" fill="#5A1530"/>' : '<path d="M-6 -85 q6 5 12 0" stroke="#1E2A4A" stroke-width="2.4" fill="none" stroke-linecap="round"/>') +
+      (o.apple ? '<g transform="translate(16 -84)"><circle r="9" fill="#E5533D"/><path d="M0 -8 q2 -6 6 -6" stroke="#5B3A1E" stroke-width="2" fill="none"/></g>' : "") +
+      (o.book ? '<rect x="12" y="-66" width="26" height="20" rx="3" fill="#2F6FD6"/><path d="M25 -66 V-46" stroke="#fff" stroke-width="2"/>' : "") +
+      (o.tag ? '<g transform="translate(0 -136)"><rect x="-' + (o.tag.length * 8 + 14) + '" y="-18" width="' + (o.tag.length * 16 + 28) + '" height="34" rx="12" fill="#fff" stroke="#1E2A4A" stroke-width="3"/><text x="0" y="8" text-anchor="middle" font-size="22" font-weight="800" fill="#1E2A4A" style="font-family:Fredoka,sans-serif">' + o.tag + "</text></g>" : "") + "</g></g>";
+  }
+  function rm(id) { var o = $(id); if (o) o.parentNode.removeChild(o); }
+  // word timing from the voice: run f when the nth `word` of line `key` is spoken
+  function wAt(key, word, nth) { var L = WB[key] || [], c = 0, w = word.toLowerCase(); for (var i = 0; i < L.length; i++) if (L[i][0].toLowerCase().replace(/[^a-z']/g, "") === w && ++c === (nth || 1)) return L[i][1] + 120; return 0; }
+  function atW(key, word, f, nth, plus) { later(f, wAt(key, word, nth) + (plus || 0)); }
+  function svg(inner) { return '<svg viewBox="0 0 600 330" id="sv">' + inner + "</svg>"; }
+  function $(id) { return document.getElementById(id); }
+  function show(html) { stage.innerHTML = html; }
+  function add(html) { var sv = $("sv"), g = document.createElementNS(NS, "g"); g.innerHTML = html; while (g.firstChild) sv.appendChild(g.firstChild); }
+  // extra sounds for the zoo
+  SFX.click = function () { var c = ac(); if (!c) return; var t = c.currentTime, n = noise(c, 0.05), f = c.createBiquadFilter(), g = c.createGain(); f.type = "highpass"; f.frequency.value = 2500; n.connect(f); f.connect(g); g.connect(c.destination); env(c, g, t, 0.002, 0.8, 0.04); n.start(t); };
+  SFX.whir = function () { var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain(), l = c.createOscillator(), lg = c.createGain();
+    o.type = "sawtooth"; o.frequency.setValueAtTime(80, t); o.frequency.linearRampToValueAtTime(160, t + 0.7); f.type = "lowpass"; f.frequency.value = 700; l.frequency.value = 14; lg.gain.value = 0.15; l.connect(lg); lg.connect(g.gain);
+    o.connect(f); f.connect(g); g.connect(c.destination); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.3, t + 0.1); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.85); o.start(t); l.start(t); o.stop(t + 0.9); l.stop(t + 0.9); };
+  SFX.pop = function () { var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(420, t); o.frequency.exponentialRampToValueAtTime(980, t + 0.08); o.connect(g); g.connect(c.destination); env(c, g, t, 0.005, 0.35, 0.09); o.start(t); o.stop(t + 0.12); };
+  SFX.buzz = function () { var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.type = "square"; o.frequency.value = 110; o.connect(g); g.connect(c.destination); env(c, g, t, 0.01, 0.22, 0.5); o.start(t); o.stop(t + 0.55); };
+  SFX.snip = function () { var c = ac(); if (!c) return; [0, 0.11].forEach(function (d) { var t = c.currentTime + d, n = noise(c, 0.05), f = c.createBiquadFilter(), g = c.createGain(); f.type = "highpass"; f.frequency.value = 4200; n.connect(f); f.connect(g); g.connect(c.destination); env(c, g, t, 0.002, 0.9, 0.04); n.start(t); }); };
+  SFX.clap = function () { var c = ac(); if (!c) return; var t = c.currentTime, n = noise(c, 0.15), f = c.createBiquadFilter(), g = c.createGain(); f.type = "bandpass"; f.frequency.value = 1400; f.Q.value = 0.7; n.connect(f); f.connect(g); g.connect(c.destination); env(c, g, t, 0.002, 1, 0.11); n.start(t); };
+  SFX.baa = function () { var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain(), l = c.createOscillator(), lg = c.createGain();
+    o.type = "sawtooth"; o.frequency.setValueAtTime(330, t); o.frequency.linearRampToValueAtTime(290, t + 0.6); l.frequency.value = 7; lg.gain.value = 18; l.connect(lg); lg.connect(o.frequency); f.type = "bandpass"; f.frequency.value = 900; f.Q.value = 1.5;
+    o.connect(f); f.connect(g); g.connect(c.destination); env(c, g, t, 0.04, 0.6, 0.6); o.start(t); l.start(t); o.stop(t + 0.7); l.stop(t + 0.7); };
+  SFX.honk = function () { var c = ac(); if (!c) return; [0, 0.28].forEach(function (d) { var t = c.currentTime + d, o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain(); o.type = "square"; o.frequency.setValueAtTime(370, t); o.frequency.linearRampToValueAtTime(320, t + 0.2); f.type = "bandpass"; f.frequency.value = 1100; o.connect(f); f.connect(g); g.connect(c.destination); env(c, g, t, 0.01, 0.4, 0.2); o.start(t); o.stop(t + 0.24); }); };
+  SFX.squeak = function () { var c = ac(); if (!c) return; [0, 0.15].forEach(function (d) { var t = c.currentTime + d, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(1900, t); o.frequency.exponentialRampToValueAtTime(2800, t + 0.1); o.connect(g); g.connect(c.destination); env(c, g, t, 0.005, 0.18, 0.09); o.start(t); o.stop(t + 0.13); }); };
+  SFX.awoo = function () { var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(300, t); o.frequency.linearRampToValueAtTime(620, t + 0.5); o.frequency.linearRampToValueAtTime(380, t + 1.2); o.connect(g); g.connect(c.destination); env(c, g, t, 0.15, 0.3, 1.0); o.start(t); o.stop(t + 1.3); };
+
+  var POS = { x: { c: "#C9D7E8", l: "#fff", d: "#1E2A4A" }, pl: { c: "#2FB36B", l: "#DDF7E8", d: "#16733F" }, bad: { c: "#E5533D", l: "#FFE1DB", d: "#B43A26" } };
+  // Professor Bolt, the teacher: a small robot with glasses, feet at (x, y)
+  function prof(x, y, s) {
+    return '<g id="prof" transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><g class="pop">' +
+      '<path d="M0 -150 V-170" stroke="#5B6B86" stroke-width="5"/><circle cx="0" cy="-174" r="9" fill="#FFD84D"/>' +
+      '<ellipse cx="-20" cy="-4" rx="16" ry="8" fill="#3E8E8C"/><ellipse cx="20" cy="-4" rx="16" ry="8" fill="#3E8E8C"/>' +
+      '<rect x="-34" y="-74" width="68" height="68" rx="18" fill="#5BC0BE"/><rect x="-18" y="-52" width="36" height="24" rx="6" fill="#E8F8F7"/><circle cx="-6" cy="-40" r="4" fill="#E5533D"/><circle cx="7" cy="-40" r="4" fill="#2FB36B"/>' +
+      '<path d="M-14 -78 L0 -70 L-14 -62Z M14 -78 L0 -70 L14 -62Z" fill="#E5533D"/>' +
+      '<rect x="-48" y="-66" width="14" height="40" rx="7" fill="#4AA9A7"/><g transform="rotate(-35 41 -62)"><rect x="34" y="-100" width="14" height="42" rx="7" fill="#4AA9A7"/><circle cx="41" cy="-102" r="9" fill="#4AA9A7"/></g>' +
+      '<rect x="-44" y="-154" width="88" height="78" rx="24" fill="#7FD3D1"/>' +
+      '<circle cx="-18" cy="-122" r="15" fill="#fff" stroke="#1E2A4A" stroke-width="4"/><circle cx="18" cy="-122" r="15" fill="#fff" stroke="#1E2A4A" stroke-width="4"/><path d="M-3 -124 h6" stroke="#1E2A4A" stroke-width="4"/>' +
+      '<g class="blink"><circle cx="-16" cy="-120" r="5" fill="#1E2A4A"/><circle cx="20" cy="-120" r="5" fill="#1E2A4A"/></g>' +
+      '<rect class="tmouth" x="-14" y="-98" width="28" height="9" rx="4.5" fill="#1E2A4A"/>' +
+      "</g></g>";
+  }
+  // Mo, the cheeky mouse who presses buttons; feet at (x, y)
+  function mo(x, y, s) {
+    return '<g id="mo" transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><g class="pop"><g class="mwig">' +
+      '<path d="M22 -14 Q52 -10 46 -40" stroke="#FF8FB1" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+      '<ellipse cx="-12" cy="-3" rx="10" ry="5" fill="#FF8FB1"/><ellipse cx="12" cy="-3" rx="10" ry="5" fill="#FF8FB1"/>' +
+      '<ellipse cx="0" cy="-26" rx="26" ry="24" fill="#AEB8C8"/><ellipse cx="0" cy="-22" rx="15" ry="14" fill="#E8ECF2"/>' +
+      '<circle cx="-26" cy="-84" r="18" fill="#AEB8C8"/><circle cx="26" cy="-84" r="18" fill="#AEB8C8"/><circle cx="-26" cy="-84" r="11" fill="#FFB3C8"/><circle cx="26" cy="-84" r="11" fill="#FFB3C8"/>' +
+      '<circle cx="0" cy="-62" r="24" fill="#AEB8C8"/>' +
+      '<g class="blink"><circle cx="-9" cy="-66" r="4.5" fill="#1E2A4A"/><circle cx="9" cy="-66" r="4.5" fill="#1E2A4A"/></g>' +
+      '<circle cx="0" cy="-55" r="5" fill="#FF6F9A"/><path d="M-6 -55 l-18 -3 M-6 -53 l-18 3 M6 -55 l18 -3 M6 -53 l18 3" stroke="#5B6B86" stroke-width="1.6"/>' +
+      '<rect class="tmouth" x="-6" y="-48" width="12" height="5" rx="2.5" fill="#5A1530"/>' +
+      "</g></g></g>";
+  }
+  function speakerEl(key) { var s = SPK[key]; if (s === "t") return $("prof"); if (s === "m") return $("mo"); return null; }
+  var LW = 40;
+  function letters(word, cx, y, id, total) {
+    var L = Math.max(word.length, total || 0), x0 = cx - L * LW / 2, h = '<g id="' + id + '" data-x0="' + x0 + '" data-y="' + y + '">';
+    for (var i = 0; i < word.length; i++) h += tile(word[i], x0 + i * LW, y, i, "");
+    return h + "</g>";
+  }
+  function tile(ch, x, y, i, cls, col) {
+    var c = col || ["#fff", "#C9D7E8"];
+    return '<g class="lt ' + cls + '" data-i="' + i + '" style="transform:translate(0px,0px)"><rect x="' + (x + 2) + '" y="' + (y - 42) + '" width="' + (LW - 4) + '" height="52" rx="9" fill="' + c[0] + '" stroke="' + c[1] + '" stroke-width="3"/><text x="' + (x + LW / 2) + '" y="' + (y - 4) + '" text-anchor="middle" font-size="34" font-weight="700" fill="#1E2A4A" style="font-family:Fredoka,sans-serif">' + ch + "</text></g>";
+  }
+  function lit(id, i, col) { var t = document.querySelector("#" + id + ' [data-i="' + i + '"] rect'); if (t) { t.setAttribute("fill", col[0]); t.setAttribute("stroke", col[1]); } }
+  var YEL = ["#FFF1B8", "#F2B705"], GRN = ["#DDF7E8", "#2FB36B"], RED = ["#FFE1DB", "#E5533D"];
+  // the cut letters fall away, the new ending slides in
+  function snipDo(id, from, addS) {
+    var g = $(id); if (!g) return;
+    SFX.snip();
+    Array.prototype.forEach.call(g.querySelectorAll(".lt"), function (t) { if (+t.getAttribute("data-i") >= from) { t.classList.add("fall"); void t.getBoundingClientRect(); t.style.transform = "translate(" + (14 + Math.random() * 20) + "px,150px) rotate(" + (30 + Math.random() * 40) + "deg)"; } });
+    later(function () {
+      Array.prototype.forEach.call(g.querySelectorAll(".fall"), function (t) { t.parentNode.removeChild(t); });
+      var x0 = +g.getAttribute("data-x0"), y = +g.getAttribute("data-y");
+      addS.split("").forEach(function (ch, k) { later(function () { var gg = document.createElementNS(NS, "g"); gg.innerHTML = tile(ch, x0 + (from + k) * LW, y, from + k, "pop", GRN); g.appendChild(gg.firstChild); SFX.pop(); }, k * 220); });
+    }, 800);
+    return 800 + addS.length * 220;
+  }
+  function addEnd(id, from, addS) { var g = $(id), x0 = +g.getAttribute("data-x0"), y = +g.getAttribute("data-y"); addS.split("").forEach(function (ch, k) { later(function () { var gg = document.createElementNS(NS, "g"); gg.innerHTML = tile(ch, x0 + (from + k) * LW, y, from + k, "pop", GRN); g.appendChild(gg.firstChild); SFX.pop(); }, k * 220); }); }
+  function scissorsFly(id, i) {
+    var g = $(id), x = +g.getAttribute("data-x0") + i * LW + LW / 2, y = +g.getAttribute("data-y") - 70;
+    add('<g id="scf" class="fly" style="transform:translate(0px,0px)"><text x="' + (x - 140) + '" y="' + (y - 20) + '" font-size="40" text-anchor="middle">✂️</text></g>');
+    var s = $("scf"); void s.getBoundingClientRect(); s.style.transform = "translate(140px,20px)";
+    later(function () { rm("scf"); }, 900);
+  }
+
+  /* ---------- pictures with a label, a word with its ending in color ---------- */
+  function wt(x, y, word, endN, col, id) {
+    var w = word.length * 15 + 26, a = endN ? word.slice(0, word.length - endN) : word, b = endN ? word.slice(word.length - endN) : "";
+    return '<g' + (id ? ' id="' + id + '"' : "") + ' transform="translate(' + x + ' ' + y + ')"><g class="pop"><rect x="' + (-w / 2) + '" y="-20" width="' + w + '" height="38" rx="12" fill="#fff" stroke="#C9D7E8" stroke-width="3"/><text x="0" y="8" text-anchor="middle" font-size="23" font-weight="600" fill="#1E2A4A" style="font-family:Fredoka,sans-serif">' + a + '<tspan fill="' + (col || "#16733F") + '" font-weight="800">' + b + "</tspan></text></g></g>";
+  }
+  function tag2(x, y, t, c, l) { var w = t.length * 11 + 26; return '<g transform="translate(' + x + ' ' + y + ')"><g class="pop"><rect x="' + (-w / 2) + '" y="-17" width="' + w + '" height="32" rx="12" fill="' + (l || "#DDF7E8") + '" stroke="' + (c || "#2FB36B") + '" stroke-width="3"/><text x="0" y="6" text-anchor="middle" font-size="18" font-weight="800" fill="#1E2A4A" style="font-family:Nunito,sans-serif">' + t + "</text></g></g>"; }
+  function arrow(x, y) { return '<g class="pop"><path d="M' + (x - 14) + ' ' + y + ' h22 m-8 -8 l8 8 -8 8" stroke="#8FA3C0" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>'; }
+  // one row: picture, word → picture(s), plural
+  function pairRow(y, name, sing, sEnd, plur, pEnd, xs, n) {
+    xs = xs || [150, 300, 420];
+    return gA(name, xs[0], y + 4, 0.62) + wt(xs[0] + 70, y - 14, sing, sEnd, "#E5533D") + arrow(xs[1] - 30, y - 14) + many(name, xs[2] - 70, y + 4, 0.5, n || 2, 26) + wt(xs[2] + 40, y - 14, plur, pEnd);
+  }
+  function rmA(cls) { Array.prototype.forEach.call(document.querySelectorAll(cls), function (e) { e.parentNode.removeChild(e); }); }
+  function cs(t, k) { return '<span class="' + (k || "e") + '">' + t + "</span>"; }
+  function E(w, n) { return w.slice(0, w.length - n) + '<span class="e">' + w.slice(w.length - n) + "</span>"; }
+  function zoogate(x, y) {
+    return '<g transform="translate(' + x + ' ' + y + ')"><g class="pop"><rect x="-74" y="-124" width="12" height="124" fill="#8A5A20"/><rect x="62" y="-124" width="12" height="124" fill="#8A5A20"/>' +
+      '<path d="M-56 -100 V0 M-38 -100 V0 M-20 -100 V0 M-2 -100 V0 M16 -100 V0 M34 -100 V0 M52 -100 V0" stroke="#5B6B86" stroke-width="4"/><path d="M-62 -100 H62" stroke="#5B6B86" stroke-width="5"/>' +
+      '<rect x="-86" y="-158" width="172" height="42" rx="14" fill="#2FB36B" stroke="#1E7F4B" stroke-width="4"/><text x="0" y="-128" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" style="font-family:Fredoka,sans-serif">BOLT ZOO</text>' +
+      '<g id="closed"><rect x="-48" y="-72" width="96" height="30" rx="7" fill="#E5533D"/><text x="0" y="-50" text-anchor="middle" font-size="18" font-weight="900" fill="#fff" style="font-family:Nunito,sans-serif">CLOSED</text></g></g></g>';
+  }
+  function stars(x, y) { var h = '<g transform="translate(' + x + ' ' + y + ')">'; [-70, 0, 70].forEach(function (dx, i) { h += '<g transform="translate(' + dx + ' ' + (i === 1 ? -14 : 0) + ')"><g class="pop" style="animation-delay:' + (i * 0.25) + 's"><path d="M0 -30 L9 -10 L30 -9 L13 5 L19 27 L0 15 L-19 27 L-13 5 L-30 -9 L-9 -10Z" fill="#FFD84D" stroke="#E0B400" stroke-width="3" stroke-linejoin="round"/></g></g>'; }); return h + "</g>"; }
+  /* ---------- extra sounds for the time machine ---------- */
+  SFX.tick = function () { var c = ac(); if (!c) return; for (var i = 0; i < 8; i++) (function (i) { var t = c.currentTime + i * 0.09, o = c.createOscillator(), g = c.createGain(); o.type = "square"; o.frequency.value = i % 2 ? 1700 : 1300; o.connect(g); g.connect(c.destination); env(c, g, t, 0.003, 0.03, 0.12); o.start(t); o.stop(t + 0.05); })(i); };
+  SFX.rewind = function () { var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain(), l = c.createOscillator(), lg = c.createGain(); o.type = "sawtooth"; o.frequency.setValueAtTime(900, t); o.frequency.exponentialRampToValueAtTime(160, t + 1.0); l.frequency.value = 22; lg.gain.value = 60; l.connect(lg); lg.connect(o.frequency); o.connect(g); g.connect(c.destination); env(c, g, t, 0.05, 1.0, 0.18); o.start(t); l.start(t); o.stop(t + 1.1); l.stop(t + 1.1); };
+  SFX.drum = function () { var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(50, t + 0.18); o.connect(g); g.connect(c.destination); env(c, g, t, 0.003, 0.22, 0.7); o.start(t); o.stop(t + 0.25); };
+  SFX.splat = function () { var c = ac(); if (!c) return; var t = c.currentTime, n = noise(c, 0.3), f = c.createBiquadFilter(), g = c.createGain(); f.type = "lowpass"; f.frequency.setValueAtTime(1800, t); f.frequency.exponentialRampToValueAtTime(200, t + 0.3); n.connect(f); f.connect(g); g.connect(c.destination); env(c, g, t, 0.005, 0.3, 0.6); };
+  SFX.tweet = function () { var c = ac(); if (!c) return; [0, 0.14, 0.28].forEach(function (d) { var t = c.currentTime + d, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(2600, t); o.frequency.exponentialRampToValueAtTime(3600, t + 0.07); o.connect(g); g.connect(c.destination); env(c, g, t, 0.005, 0.08, 0.18); o.start(t); o.stop(t + 0.1); }); };
+  SFX.splash = function () { var c = ac(); if (!c) return; var t = c.currentTime, n = noise(c, 0.5), f = c.createBiquadFilter(), g = c.createGain(); f.type = "bandpass"; f.frequency.value = 900; n.connect(f); f.connect(g); g.connect(c.destination); env(c, g, t, 0.01, 0.45, 0.35); };
+
+  /* ---------- the Time Machine (centre) ---------- */
+  function machine() {
+    return '<g transform="translate(70 0)"><g id="mach"><g id="machb" class="mbody">' +
+      '<rect x="138" y="240" width="176" height="14" rx="7" fill="#5B6B86"/>' +
+      '<rect x="150" y="104" width="152" height="140" rx="20" fill="#7A4FD8" stroke="#4E2FA8" stroke-width="4"/>' +
+      '<circle cx="226" cy="84" r="34" fill="#FFF7D6" stroke="#4E2FA8" stroke-width="5"/>' +
+      '<g fill="#4E2FA8"><circle cx="226" cy="58" r="3"/><circle cx="252" cy="84" r="3"/><circle cx="226" cy="110" r="3"/><circle cx="200" cy="84" r="3"/></g>' +
+      '<g id="hands"><path d="M226 84 V62" stroke="#1E2A4A" stroke-width="5" stroke-linecap="round"/><path d="M226 84 H242" stroke="#E5533D" stroke-width="4" stroke-linecap="round"/></g><circle cx="226" cy="84" r="4" fill="#1E2A4A"/>' +
+      '<rect x="162" y="118" width="128" height="48" rx="10" fill="#1E2A4A"/>' +
+      '<text id="mscr" x="226" y="151" text-anchor="middle" font-size="24" font-weight="700" fill="#7CF2A8" style="font-family:Fredoka,sans-serif">TIME</text>' +
+      '<circle cx="190" cy="200" r="24" fill="#ECE3FF" stroke="#4E2FA8" stroke-width="4"/>' +
+      '<text x="171" y="188" font-size="9" font-weight="900" fill="#8A6A00" style="font-family:Nunito,sans-serif">NOW</text><text x="187" y="230" font-size="9" font-weight="900" fill="#4E2FA8" style="font-family:Nunito,sans-serif" text-anchor="middle">PAST</text>' +
+      '<g id="dialp" class="dialp"><path d="M190 200 L178 186" stroke="#E5533D" stroke-width="6" stroke-linecap="round"/></g><circle cx="190" cy="200" r="6" fill="#4E2FA8"/>' +
+      '<circle class="ml1" cx="242" cy="186" r="7" fill="#FFD84D"/><circle class="ml2" cx="262" cy="186" r="7" fill="#7CF2A8"/><circle class="ml3" cx="282" cy="186" r="7" fill="#4FA3E8"/>' +
+      '<g id="mbtn"><rect x="240" y="204" width="46" height="20" rx="10" fill="#E5533D" stroke="#B43A26" stroke-width="3"/></g>' +
+      '</g><g id="lever" class="lev"><rect x="310" y="96" width="9" height="58" rx="4.5" fill="#5B6B86"/><circle cx="314.5" cy="94" r="14" fill="#E5533D" stroke="#B43A26" stroke-width="3"/></g>' +
+      '<circle cx="314" cy="152" r="7" fill="#3E4C66"/></g></g>';
+  }
+  /* ---------- two windows: YESTERDAY (an old photo) on the left, TODAY on the right ---------- */
+  // what happens inside a window is drawn in the old coordinates (x 352–588, y 32–250) and scaled down into place
+  var WX = 352, WY = 32, WW = 236, WH = 218, WC = 470, GY = 238, WK = 0.8, WINS = { y: [8, 40], t: [404, 40] }, CUR = "t";
+  // a window: m names it (y = yesterday, t = today; a game can add more to WINS); label and old (sepia) can be changed
+  function win1(m, label, old, k) {
+    if (old === undefined) old = m === "y";
+    if (!label) label = m === "y" ? "YESTERDAY" : "TODAY";
+    var K = k || WK, p = WINS[m], w = WW * K, h = WH * K, tx = p[0] - WX * K, ty = p[1] - WY * K, lw = label.length * 12 + 42;
+    return '<defs><clipPath id="wclip' + m + '"><rect x="' + p[0] + '" y="' + p[1] + '" width="' + w + '" height="' + h + '" rx="14"/></clipPath></defs>' +
+      '<g id="win' + m + '" class="win' + (old ? " old" : "") + '"><g clip-path="url(#wclip' + m + ')"><g class="wfilm"><g transform="translate(' + tx + " " + ty + ") scale(" + K + ')">' +
+      '<rect x="' + WX + '" y="' + WY + '" width="' + WW + '" height="' + WH + '" fill="#CFEFFF"/><g id="wbk' + m + '"></g><g id="wact' + m + '"></g></g></g><g transform="translate(' + tx + " " + ty + ") scale(" + K + ')"><g id="wtop' + m + '"></g></g><g>' +
+      (old ? '<path d="M' + (p[0] + 46) + " " + p[1] + " v" + h + " M" + (p[0] + 131) + " " + p[1] + " v" + h + '" stroke="#FFF6E0" stroke-width="1.6"/><path d="M' + (p[0] + 150) + " " + (p[1] + 30) + ' l6 18" stroke="#FFF6E0" stroke-width="1.4"/>' : "") + "</g></g>" +
+      '<rect x="' + p[0] + '" y="' + p[1] + '" width="' + w + '" height="' + h + '" rx="14" fill="none" stroke="' + (old ? "#8A6A40" : "#5B6B86") + '" stroke-width="6"/>' +
+      '<g id="cal' + m + '" class="cal"><rect x="' + (p[0] + w / 2 - lw / 2) + '" y="' + (p[1] - 17) + '" width="' + lw + '" height="32" rx="10" fill="' + (old ? "#7A4FD8" : "#FFD84D") + '" stroke="' + (old ? "#4E2FA8" : "#C99A00") + '" stroke-width="3"/>' +
+      '<text x="' + (p[0] + w / 2) + '" y="' + (p[1] + 6) + '" text-anchor="middle" font-size="18" font-weight="900" fill="' + (old ? "#fff" : "#6B4E00") + '" style="font-family:Nunito,sans-serif">' + label + "</text></g></g>";
+  }
+  // word cards on top of a window keep their colours (even on the old photo)
+  function wtop(html) { var w = $("wtop" + CUR), g = document.createElementNS(NS, "g"); if (!w) return; g.innerHTML = html; while (g.firstChild) w.appendChild(g.firstChild); }
+  function win() { return win1("y") + win1("t"); }
+  // the window the next picture goes into; flip makes its label bounce
+  function setMode(m, flip) { CUR = m; if (flip) { var c = $("cal" + m); if (c) { c.classList.remove("flip"); void c.getBoundingClientRect(); c.classList.add("flip"); } } }
+  // what is around the action: the park, home, the pool, the shop
+  function flower(x, c) { return '<path d="M' + x + " " + GY + ' v-18" stroke="#2E8B57" stroke-width="3"/><circle cx="' + x + '" cy="' + (GY - 20) + '" r="6" fill="' + c + '"/><circle cx="' + x + '" cy="' + (GY - 20) + '" r="2.5" fill="#fff"/>'; }
+  var BK = {
+    park: function () { return '<circle cx="560" cy="66" r="16" fill="#FFD84D"/><g transform="translate(420 62)"><ellipse cx="0" cy="0" rx="24" ry="12" fill="#fff"/><ellipse cx="14" cy="-8" rx="14" ry="11" fill="#fff"/></g><rect x="' + WX + '" y="' + (GY - 2) + '" width="' + WW + '" height="40" fill="#8FD07A"/><rect x="363" y="' + (GY - 46) + '" width="9" height="46" fill="#8A5A20"/><circle cx="367" cy="' + (GY - 62) + '" r="24" fill="#4FBF7A"/><circle cx="354" cy="' + (GY - 50) + '" r="15" fill="#3FA867"/>' + flower(552, "#FF8FB1") + flower(568, "#FFD84D") + '<ellipse cx="588" cy="' + GY + '" rx="18" ry="12" fill="#3FA867"/>' + flower(582, "#B9A3EE"); },
+    home: function () { return '<rect x="' + WX + '" y="' + WY + '" width="' + WW + '" height="' + WH + '" fill="#FFE9D6"/><rect x="' + WX + '" y="' + (GY - 2) + '" width="' + WW + '" height="40" fill="#D9A066"/><rect x="368" y="58" width="50" height="44" rx="4" fill="#CFEFFF" stroke="#fff" stroke-width="5"/><path d="M393 58 v44 M368 80 h50" stroke="#fff" stroke-width="4"/><rect x="548" y="62" width="30" height="24" rx="3" fill="#FFD84D" stroke="#A86F36" stroke-width="3"/>'; },
+    pool: function () { return '<circle cx="560" cy="66" r="16" fill="#FFD84D"/><rect x="' + WX + '" y="' + (GY - 36) + '" width="' + WW + '" height="80" fill="#DCEFFF"/>'; },
+    shop: function () { return '<rect x="' + WX + '" y="' + (GY - 2) + '" width="' + WW + '" height="40" fill="#C9D7E8"/><rect x="356" y="96" width="44" height="' + (GY - 96) + '" fill="#F7B6C8"/><rect x="364" y="110" width="12" height="14" fill="#fff"/><rect x="382" y="110" width="12" height="14" fill="#fff"/><rect x="364" y="134" width="12" height="14" fill="#fff"/><rect x="382" y="134" width="12" height="14" fill="#fff"/>'; }
+  };
+  var WHERE = { walk: "park", jump: "park", kick: "park", play: "park", smile: "park", go: "park", see: "park", run: "park", fly: "park", grow: "park", throw: "park", catch: "park", hit: "park", goed: "park", swim: "pool", buy: "shop" };
+  // play a verb's picture in the current window, with the right place around it
+  function play(v) { var b = $("wbk" + CUR); if (b) b.innerHTML = BK[WHERE[v] || "home"](); return ACT[v](); }
+  var BG = '<rect width="600" height="330" fill="#F3F8FF"/><rect y="250" width="600" height="80" fill="#E3EEFA"/>';
+  var P0 = function () { return prof(54, 326, 0.56); };
+  function base(extra) { show(svg(BG + P0() + (extra || ""))); }
+  // the usual picture: Bolt, the machine, the window (and Mo on top if asked)
+  function mstage(withMo, extra) { show(svg(BG + P0() + machine() + win() + (withMo ? mo(296, 50, 0.5) : "") + (extra || ""))); }
+  function scr(html, col) { var s = $("mscr"); if (s) { s.innerHTML = html; s.setAttribute("fill", col || "#7CF2A8"); var n = html.replace(/<[^>]+>/g, "").length; s.setAttribute("font-size", n > 8 ? 18 : n > 6 ? 21 : 24); } }
+  // a word with some letters in yellow (the part that changed)
+  function hl(word, a, n) { return a < 0 || !n ? word : word.slice(0, a) + '<tspan fill="#FFD84D">' + word.slice(a, a + n) + "</tspan>" + word.slice(a + n); }
+  function wact(html) { Array.prototype.forEach.call(document.querySelectorAll('[id^="wact"]'), function (o) { if (o.id !== "wact" + CUR) Array.prototype.forEach.call(o.querySelectorAll("[id]"), function (e) { e.removeAttribute("id"); }); }); var w = $("wact" + CUR); if (w) w.innerHTML = html; }
+  function wadd(html) { var w = $("wact" + CUR), g = document.createElementNS(NS, "g"); if (!w) return; g.innerHTML = html; while (g.firstChild) w.appendChild(g.firstChild); }
+  function moveTo(id, x, y, s, ms) { var e = $(id); if (!e) return; if (ms) e.style.transition = "transform " + ms + "ms linear"; void e.getBoundingClientRect(); e.style.transform = "translate(" + x + "px," + y + "px)" + (s ? " scale(" + s + ")" : ""); }
+  function cls(id, c, on) { var e = $(id); if (e) e.classList.toggle(c, on !== false); }
+
+  /* ---------- props ---------- */
+  var KIM = { girl: 1, shirt: "#FF7A9A", hair: "#5A3A1E" };
+  function kim(x, o, s) { var k = {}, p; for (p in KIM) k[p] = KIM[p]; for (p in (o || {})) k[p] = o[p]; return kid("kim", x, GY, s || 0.82, k); }
+  function ball(id, x, y, c) { return '<g id="' + id + '" class="mv" style="transform:translate(' + x + 'px,' + y + 'px)"><circle r="11" fill="' + (c || "#E5533D") + '"/><path d="M-11 0 h22" stroke="#fff" stroke-width="3"/></g>'; }
+  function cake(x, y, s) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + (s || 1) + ')"><rect x="-26" y="-6" width="52" height="6" rx="3" fill="#C9D7E8"/><rect x="-20" y="-32" width="40" height="26" rx="5" fill="#F7B6C8"/><path d="M-20 -24 q5 6 10 0 q5 6 10 0 q5 6 10 0 q5 6 10 0" stroke="#fff" stroke-width="4" fill="none"/><rect x="-2" y="-44" width="4" height="12" fill="#FFD84D"/><path d="M0 -52 q4 4 0 8 q-4 -4 0 -8Z" fill="#FF8A3D"/></g>'; }
+  function table(x) { return '<rect x="' + (x - 44) + '" y="' + (GY - 52) + '" width="88" height="8" rx="4" fill="#A86F36"/><rect x="' + (x - 36) + '" y="' + (GY - 46) + '" width="7" height="46" fill="#8A5A20"/><rect x="' + (x + 29) + '" y="' + (GY - 46) + '" width="7" height="46" fill="#8A5A20"/>'; }
+  function cloudS(x, y) { return '<g transform="translate(' + x + ' ' + y + ')"><ellipse cx="0" cy="0" rx="24" ry="12" fill="#fff"/><ellipse cx="14" cy="-8" rx="14" ry="11" fill="#fff"/></g>'; }
+  function tree(x) { return '<rect x="' + (x - 6) + '" y="' + (GY - 60) + '" width="12" height="60" fill="#8A5A20"/><circle cx="' + x + '" cy="' + (GY - 84) + '" r="34" fill="#4FBF7A"/><circle cx="' + (x - 20) + '" cy="' + (GY - 70) + '" r="20" fill="#3FA867"/>'; }
+  function bird(id, x, y) { return '<g id="' + id + '" class="mv" style="transform:translate(' + x + 'px,' + y + 'px)"><g class="flapw"><ellipse cx="0" cy="0" rx="16" ry="11" fill="#4FA3E8"/><circle cx="12" cy="-9" r="8" fill="#4FA3E8"/><circle cx="15" cy="-11" r="2" fill="#1E2A4A"/><path d="M20 -10 l8 2 -8 3Z" fill="#FFB020"/><path class="wing" d="M-6 -4 Q-2 -22 10 -6Z" fill="#2F7FC8"/></g></g>'; }
+  function bag(x, y) { return '<g transform="translate(' + x + ' ' + y + ')"><g class="pop"><path d="M-14 -24 q0 -14 14 -14 q14 0 14 14" stroke="#8A5A20" stroke-width="4" fill="none"/><rect x="-20" y="-26" width="40" height="34" rx="5" fill="#2FB36B"/><rect x="-10" y="-40" width="20" height="16" rx="2" fill="#2F6FD6"/></g></g>'; }
+  function gift(id, x, y) { return '<g id="' + id + '" class="mv" style="transform:translate(' + x + 'px,' + y + 'px)"><rect x="-18" y="-30" width="36" height="30" rx="4" fill="#E5533D"/><rect x="-3" y="-30" width="6" height="30" fill="#FFD84D"/><rect x="-18" y="-18" width="36" height="6" fill="#FFD84D"/><path d="M0 -30 q-12 -14 -14 -2 Z M0 -30 q12 -14 14 -2Z" fill="#FFD84D"/></g>'; }
+  function rainbow(x, y) { var h = '<g transform="translate(' + x + ' ' + y + ')"><g class="grow0">'; [["#E5533D", 60], ["#FFB020", 50], ["#FFD84D", 40], ["#2FB36B", 30], ["#4FA3E8", 20]].forEach(function (c) { h += '<path d="M' + (-c[1]) + ' 0 A' + c[1] + " " + c[1] + " 0 0 1 " + c[1] + ' 0" stroke="' + c[0] + '" stroke-width="10" fill="none"/>'; }); return h + "</g></g>"; }
+  function water() { return '<g class="wv"><path d="M' + (WX - 30) + " " + (GY - 26) + " q15 -8 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 V" + (GY + 14) + " H" + (WX - 30) + 'Z" fill="#4FA3E8"/></g>'; }
+  function chair(x) { return '<g transform="translate(' + x + ' ' + GY + ')"><rect x="-22" y="-80" width="8" height="80" fill="#A86F36"/><rect x="-22" y="-40" width="44" height="8" rx="3" fill="#C98A4B"/><rect x="14" y="-34" width="7" height="34" fill="#A86F36"/></g>'; }
+  function cup(id, x, y) { return '<g id="' + id + '" class="mv" style="transform:translate(' + x + 'px,' + y + 'px)"><path d="M-9 -16 h18 l-3 18 h-12Z" fill="#fff" stroke="#8FB8E8" stroke-width="3"/><rect x="-7" y="-12" width="14" height="6" fill="#DCEFFF"/></g>'; }
+  function notes() { var h = ""; [["♪", 500, 0], ["♫", 520, 0.5], ["♪", 488, 1.0], ["♫", 512, 1.5]].forEach(function (n) { h += '<text class="flt" x="' + n[1] + '" y="' + (GY - 110) + '" font-size="26" fill="#7A4FD8" style="animation-delay:' + n[2] + 's">' + n[0] + "</text>"; }); return h; }
+  function plant(id, x) { return '<g transform="translate(' + x + ' ' + GY + ')"><path d="M-22 0 h44 l-6 -26 h-32Z" fill="#C46A2B"/><g id="' + id + '" class="stem" style="transform:scale(1,.25)"><rect x="-3" y="-120" width="6" height="94" fill="#2E8B57"/><path d="M0 -70 q-26 -8 -30 -26 q22 0 30 20Z M0 -84 q26 -8 30 -26 q-22 0 -30 20Z" fill="#4FBF7A"/><g transform="translate(0 -128)"><circle r="12" fill="#FFD84D"/><circle cx="0" cy="-16" r="8" fill="#FF8FB1"/><circle cx="16" cy="0" r="8" fill="#FF8FB1"/><circle cx="0" cy="16" r="8" fill="#FF8FB1"/><circle cx="-16" cy="0" r="8" fill="#FF8FB1"/><circle r="9" fill="#FFD84D"/></g></g></g>'; }
+  function easel(x) { return '<g transform="translate(' + x + ' ' + GY + ')"><path d="M-30 0 L-14 -110 M30 0 L14 -110" stroke="#8A5A20" stroke-width="6"/><rect x="-36" y="-112" width="72" height="66" rx="4" fill="#fff" stroke="#C9D7E8" stroke-width="3"/>' +
+      '<circle class="drw" cx="-12" cy="-88" r="11" fill="none" stroke="#FFB020" stroke-width="5"/><path class="drw" d="M-28 -56 Q-10 -76 6 -58 Q18 -70 30 -56" stroke="#2FB36B" stroke-width="5" fill="none"/></g>'; }
+  function bubble(x, y) { return '<g transform="translate(' + x + ' ' + y + ')"><circle class="pop" cx="-34" cy="54" r="5" fill="#fff" stroke="#8FA3C0" stroke-width="2"/><circle class="pop" cx="-24" cy="40" r="8" fill="#fff" stroke="#8FA3C0" stroke-width="2" style="animation-delay:.2s"/>' +
+      '<g class="pop" style="animation-delay:.4s"><ellipse cx="0" cy="0" rx="40" ry="30" fill="#fff" stroke="#8FA3C0" stroke-width="3"/><g class="bulb"><circle cx="0" cy="-4" r="13" fill="#FFD84D"/><rect x="-6" y="8" width="12" height="9" rx="2" fill="#8FA3C0"/><path d="M-22 -20 l-7 -7 M22 -20 l7 -7 M0 -26 v-9" stroke="#FFB020" stroke-width="4" stroke-linecap="round"/></g></g></g>'; }
+  function stall(x) { return '<g transform="translate(' + x + ' ' + GY + ')"><rect x="-40" y="-64" width="80" height="64" fill="#FFF1B8" stroke="#C99A00" stroke-width="3"/><path d="M-48 -64 h96 l-8 -24 h-80Z" fill="#E5533D"/><path d="M-32 -88 l-4 24 M-8 -88 v24 M16 -88 l2 24" stroke="#fff" stroke-width="6"/><text x="0" y="-26" text-anchor="middle" font-size="16" font-weight="900" fill="#8A6A00" style="font-family:Nunito,sans-serif">SHOP</text></g>'; }
+  function paper(x) { return '<g transform="translate(' + x + ' ' + (GY - 40) + ')"><g id="pa" class="mv" style="transform:translate(0px,0px)"><rect x="-34" y="-50" width="34" height="62" fill="#fff" stroke="#C9D7E8" stroke-width="3"/></g><g id="pb" class="mv" style="transform:translate(0px,0px)"><rect x="0" y="-50" width="34" height="62" fill="#fff" stroke="#C9D7E8" stroke-width="3"/></g>' +
+      '<g id="scis2" class="mv" style="transform:translate(0px,-80px)"><text x="0" y="0" font-size="34" text-anchor="middle" transform="rotate(90)">✂️</text></g></g>'; }
+  function shelf2(x) { return '<g transform="translate(' + x + ' ' + GY + ')"><rect x="-34" y="-96" width="68" height="8" rx="3" fill="#A86F36"/><rect x="-30" y="-120" width="10" height="24" fill="#2FB36B"/><rect x="-18" y="-116" width="10" height="20" fill="#E5533D"/></g>'; }
+  function book(id, x, y) { return '<g id="' + id + '" class="mv" style="transform:translate(' + x + 'px,' + y + 'px)"><rect x="-8" y="-24" width="16" height="24" rx="2" fill="#2F6FD6"/><path d="M-4 -18 h8" stroke="#fff" stroke-width="2"/></g>'; }
+  function bat(id) { return '<g id="' + id + '" class="batg"><rect x="-4" y="-56" width="9" height="46" rx="4" fill="#C98A4B"/></g>'; }
+  function blocks(n) { var h = "", C = ["#E5533D", "#2F6FD6", "#FFB020", "#2FB36B"]; for (var i = 0; i < n; i++) h += '<rect class="pop" x="' + (520 - 18) + '" y="' + (GY - 26 - i * 26) + '" width="36" height="26" rx="4" fill="' + C[i % 4] + '" stroke="#1E2A4A" stroke-width="2" style="animation-delay:' + (i * 0.35) + 's"/>'; return h; }
+  function zzz(x, y) { return '<text class="flt" x="' + x + '" y="' + y + '" font-size="24" font-weight="900" fill="#7A4FD8" style="font-family:Fredoka,sans-serif">z</text><text class="flt" x="' + (x + 14) + '" y="' + (y - 8) + '" font-size="20" font-weight="900" fill="#7A4FD8" style="animation-delay:.6s;font-family:Fredoka,sans-serif">z</text>'; }
+  function bed(x) { return '<g transform="translate(' + x + ' ' + GY + ')"><rect x="-50" y="-34" width="100" height="24" rx="6" fill="#4FA3E8"/><rect x="-50" y="-48" width="10" height="48" fill="#8A5A20"/><rect x="40" y="-40" width="10" height="40" fill="#8A5A20"/><rect x="-40" y="-44" width="30" height="12" rx="6" fill="#fff"/></g>'; }
+  function splats() { var h = ""; [[440, 130], [500, 110], [540, 160], [420, 180], [520, 196], [470, 150]].forEach(function (p, i) { h += '<g transform="translate(' + p[0] + " " + p[1] + ')"><g class="pop" style="animation-delay:' + (i * 0.05) + 's"><circle r="13" fill="#fff"/><circle cx="10" cy="6" r="7" fill="#fff"/><circle cx="-9" cy="8" r="6" fill="#F7B6C8"/></g></g>'; }); return h; }
+
+  /* ---------- what each verb looks like in the window ---------- */
+  // each function draws the action and starts it moving; it returns how long it takes (ms)
+  var ACT = {
+    walk: function () { wact(kim(392)); cls("kim", "walking"); moveTo("kim", 540, GY, 0.82, 1800); later(function () { cls("kim", "walking", false); }, 1800); return 1800; },
+    jump: function () { wact('<g class="jump">' + kim(WC) + "</g>"); return 1400; },
+    kick: function () { wact(kim(440) + ball("bl", 478, GY - 11)); later(function () { cls("kim", "kicking"); SFX.boing(); moveTo("bl", 600, GY - 90, 0, 900); }, 400); return 1400; },
+    dance: function () { wact('<g class="dnc">' + kim(WC) + "</g>" + notes()); return 1600; },
+    bake: function () { wact(kim(410) + table(512)); later(function () { wadd('<g class="pop">' + cake(512, GY - 52) + "</g>" + '<path class="flt" d="M504 140 q6 -10 0 -20 M520 140 q6 -10 0 -20" stroke="#AEB8C8" stroke-width="4" fill="none"/>'); SFX.ding(); }, 500); return 1400; },
+    smile: function () { wact(kim(WC, {}, 1.05) + '<g class="pop" style="animation-delay:.3s"><path d="M410 90 l5 12 12 2 -9 8 3 12 -11 -6 -11 6 3 -12 -9 -8 12 -2Z M530 80 l5 12 12 2 -9 8 3 12 -11 -6 -11 6 3 -12 -9 -8 12 -2Z" fill="#FFD84D"/></g>'); SFX.ding(); return 1200; },
+    play: function () { wact(kim(440) + '<g class="bnc">' + ball("bl", 500, GY - 11, "#2F6FD6") + "</g>"); return 1400; },
+    cry: function () { wact(kim(WC, { sad: 1 }) + '<g class="tear"><path d="M455 160 q-4 8 0 10 q4 -2 0 -10Z" fill="#4FA3E8"/></g><g class="tear" style="animation-delay:.5s"><path d="M484 160 q-4 8 0 10 q4 -2 0 -10Z" fill="#4FA3E8"/></g>'); return 1500; },
+    carry: function () { wact(kim(392) + '<g id="cbox" class="mv" style="transform:translate(392px,' + (GY - 36) + 'px)"><rect x="-26" y="-34" width="52" height="34" rx="3" fill="#D9A066" stroke="#8A5A20" stroke-width="3"/><path d="M-26 -22 H26" stroke="#8A5A20" stroke-width="3"/></g>'); cls("kim", "walking"); moveTo("kim", 530, GY, 0.82, 1800); moveTo("cbox", 530, GY - 36, 0, 1800); later(function () { cls("kim", "walking", false); }, 1800); return 1800; },
+    // Kim lies in bed: head on the pillow, a blanket over her
+    stay: function () { wact(bed(480) + '<g transform="translate(526 ' + (GY - 52) + ') rotate(-90) translate(-430 -' + GY + ')">' + kim(430, { sleep: 1 }) + '</g><rect x="470" y="' + (GY - 66) + '" width="64" height="34" rx="10" fill="#FFD84D" stroke="#1E2A4A" stroke-width="3"/><path d="M482 ' + (GY - 56) + ' h40 M482 ' + (GY - 44) + ' h40" stroke="#E8A93C" stroke-width="3"/>' + zzz(452, GY - 96)); return 1400; },
+    go: function () { wact(kim(410)); cls("kim", "walking"); moveTo("kim", 640, GY, 0.82, 2000); return 2000; },
+    eat: function () { wact(kim(430, { eat: 1 }) + table(512) + '<g id="ck" class="mv" style="transform:translate(512px,' + (GY - 52) + 'px)">' + cake(0, 0) + "</g>"); later(function () { moveTo("ck", 512, GY - 52, 0.6, 300); SFX.pop(); }, 500); later(function () { moveTo("ck", 512, GY - 52, 0.25, 300); SFX.pop(); }, 1000); later(function () { var c = $("ck"); if (c) c.style.display = "none"; SFX.pop(); }, 1500); return 1700; },
+    see: function () { wact(kim(420) + cloudS(520, 70)); later(function () { wadd(rainbow(510, 160)); SFX.ding(); }, 400); return 1400; },
+    make: function () { wact(kim(430) + blocks(4)); return 1700; },
+    sit: function () { wact(chair(520) + kim(430)); cls("kim", "walking"); moveTo("kim", 512, GY, 0.82, 900); later(function () { cls("kim", "walking", false); moveTo("kim", 514, GY - 30, 0.82, 300); }, 900); return 1400; },
+    swim: function () { wact(kim(420, {}, 0.82) + water()); var k = $("kim"); if (k) { k.style.transition = "none"; k.style.transform = "translate(420px," + (GY + 22) + "px) scale(.82)"; void k.getBoundingClientRect(); } moveTo("kim", 530, GY + 22, 0.82, 1800); SFX.splash(); return 1800; },
+    sing: function () { wact(kim(450) + notes()); return 1600; },
+    drink: function () { wact(kim(WC) + cup("cp", WC + 26, GY - 64)); later(function () { cls("cp", "tilt"); }, 300); return 1500; },
+    run: function () { wact(kim(380)); cls("kim", "running"); moveTo("kim", 560, GY, 0.82, 1000); later(function () { cls("kim", "running", false); }, 1000); return 1200; },
+    fly: function () { wact(tree(520) + bird("bd", 520, GY - 110)); later(function () { SFX.tweet(); moveTo("bd", 650, 20, 0, 1400); }, 400); return 1800; },
+    grow: function () { wact(plant("st", WC)); later(function () { var s = $("st"); if (s) s.style.transform = "scale(1,1)"; SFX.ding(); }, 300); return 1900; },
+    throw: function () { wact(kim(420) + ball("bl", 440, GY - 80)); later(function () { cls("kim", "throwing"); SFX.whoosh(); moveTo("bl", 620, 40, 0, 900); }, 300); return 1300; },
+    draw: function () { wact(kim(410) + easel(510)); return 1800; },
+    think: function () { wact(kim(430) + bubble(510, 96)); later(SFX.ding, 900); return 1500; },
+    bring: function () { wact(kim(380) + gift("gf", 404, GY - 60)); cls("kim", "walking"); moveTo("kim", 480, GY, 0.82, 1400); moveTo("gf", 504, GY - 60, 0, 1400); later(function () { cls("kim", "walking", false); }, 1400); return 1500; },
+    buy: function () { wact(stall(520) + kim(430)); later(function () { wadd(bag(456, GY - 56)); SFX.ding(); }, 600); return 1400; },
+    catch: function () { wact(kim(440) + ball("bl", 640, 60)); later(function () { moveTo("bl", 462, GY - 84, 0, 900); }, 200); later(function () { SFX.pop(); }, 1100); return 1400; },
+    cut: function () { wact(paper(WC)); later(function () { moveTo("scis2", 0, 20, 0, 700); SFX.snip(); }, 300); later(function () { moveTo("pa", -16, 6, 0, 400); moveTo("pb", 16, 6, 0, 400); }, 1000); return 1500; },
+    put: function () { wact(shelf2(530) + kim(440) + book("bk", 462, GY - 60)); later(function () { moveTo("bk", 540, GY - 96, 0, 900); }, 300); later(SFX.pop, 1200); return 1400; },
+    hit: function () { wact(kim(430) + '<g transform="translate(456 ' + (GY - 60) + ')">' + bat("bt") + "</g>" + ball("bl", 520, GY - 70)); later(function () { cls("bt", "swing"); }, 200); later(function () { SFX.boing(); moveTo("bl", 640, 20, 0, 800); }, 450); return 1400; },
+    // Mo's mistakes
+    goed: function () { wact('<g class="tangle">' + kim(WC) + "</g>"); SFX.boing(); return 1400; },
+    eated: function () { wact(kim(430) + table(512) + cake(512, GY - 52)); later(function () { wadd(splats()); SFX.splat(); }, 400); return 1200; }
+  };
+  // past tense and the letters that changed: [word, start, length] (length 0: nothing changed)
+  var PT = {
+    walk: ["walked", 4, 2], jump: ["jumped", 4, 2], kick: ["kicked", 4, 2], dance: ["danced", 5, 1], bake: ["baked", 4, 1], smile: ["smiled", 5, 1], play: ["played", 4, 2], cry: ["cried", 2, 3], carry: ["carried", 4, 3], stay: ["stayed", 4, 2],
+    go: ["went", 0, 4], eat: ["ate", 0, 3], see: ["saw", 0, 3], make: ["made", 0, 4],
+    sit: ["sat", 1, 1], swim: ["swam", 2, 1], sing: ["sang", 2, 1], drink: ["drank", 2, 1], run: ["ran", 1, 1],
+    fly: ["flew", 2, 2], grow: ["grew", 2, 2], throw: ["threw", 3, 2], draw: ["drew", 2, 2],
+    think: ["thought", 2, 5], bring: ["brought", 2, 5], buy: ["bought", 1, 5], catch: ["caught", 1, 5],
+    cut: ["cut", 0, 0], put: ["put", 0, 0], hit: ["hit", 0, 0]
+  };
+  // today: the word on the screen, the action in a yellow window
+  function now(v) { setMode("t"); scr(v, "#fff"); return play(v); }
+  // back in time: the dial turns, the clock spins backwards, the window turns purple, the action plays again
+  function back(v, opt) {
+    opt = opt || {};
+    var f = opt.fast ? 0.6 : 1;
+    ghost();
+    cls("dialp", "past"); cls("machb", "shake"); cls("mach", "blinky"); cls("hands", "rewind"); cls("winy", "rw"); beam();
+    SFX.rewind(); later(SFX.tick, 200 * f); scr("...", "#FFD84D");
+    later(function () {
+      cls("machb", "shake", false); cls("mach", "blinky", false); cls("hands", "rewind", false); cls("winy", "rw", false);
+      setMode("y", true); var p = PT[v]; scr(hl(p[0], p[1], p[2]), p[2] ? "#fff" : "#FFD84D"); SFX.ding();
+      play(v);
+    }, 1300 * f);
+    return 1300 * f + 1600;
+  }
+  function pullLever() { var l = $("lever"); if (!l) return; SFX.click(); l.classList.add("down"); later(function () { l.classList.remove("down"); }, 600); }
+  // Mo presses the button: the machine makes a word that isn't real
+  function glitch(wrong) {
+    var m = $("mo"); if (m) m.firstChild.firstChild.classList.add("hopr");
+    later(function () { var b = $("mbtn"); if (b) b.setAttribute("transform", "translate(0 4)"); SFX.click(); }, 300);
+    later(function () { cls("machb", "shake2"); SFX.whir(); later(SFX.buzz, 500); }, 600);
+    later(function () {
+      cls("machb", "shake2", false); var b = $("mbtn"); if (b) b.removeAttribute("transform");
+      var mm = $("mo"); if (mm) mm.firstChild.firstChild.classList.remove("hopr");
+      setMode("y", true); scr(wrong + "?!", "#FF8A7A"); play(wrong);
+    }, 1500);
+    return 2400;
+  }
+  // Bolt fixes it: the real past tense, and the action works
+  function fix(v) { cls("machb", "shake"); SFX.whir(); later(function () { cls("machb", "shake", false); setMode("y", true); var p = PT[v]; scr(hl(p[0], p[1], p[2])); SFX.ding(); play(v); }, 700); return 2200; }
+  // a spark of light flies from TODAY back to YESTERDAY
+  // when Kim travels to yesterday, TODAY keeps only her dashed outline: she is not in the present any more
+  function ghost() {
+    var w = $("wactt"), k = w && w.querySelector(".kid");
+    if (!k) return;
+    var h = k.outerHTML.replace(/ id="[^"]*"/g, "").replace(/\b(walking|running|kicking|throwing|tangle)\b/g, "");
+    w.innerHTML = '<g class="ghost"><g class="gh1">' + h + '</g><g class="gh2">' + h + "</g></g>";
+  }
+  function beam() { var sv = $("sv"); if (!sv) return; var g = document.createElementNS(NS, "g"); g.innerHTML = '<g class="beam"><circle cx="500" cy="128" r="13" fill="#FFD84D" stroke="#fff" stroke-width="4"/><path d="M516 128 h26 M512 116 l18 -8 M512 140 l18 8" stroke="#FFD84D" stroke-width="5" stroke-linecap="round"/></g>'; sv.appendChild(g.firstChild); later(function () { var b = sv.querySelector(".beam"); if (b) b.parentNode.removeChild(b); }, 1300); }
+  // a word card on the stage, with the letters that changed in color
+  function wcard(x, y, word, a, n, col) {
+    var w = cw(word), s = a < 0 || !n ? word : word.slice(0, a) + '<tspan fill="' + (col || "#16733F") + '">' + word.slice(a, a + n) + "</tspan>" + word.slice(a + n);
+    return '<g transform="translate(' + x + ' ' + y + ')"><g class="pop"><rect x="' + (-w / 2) + '" y="-20" width="' + w + '" height="38" rx="12" fill="#fff" stroke="#C9D7E8" stroke-width="3"/><text x="0" y="8" text-anchor="middle" font-size="23" font-weight="600" fill="#1E2A4A" style="font-family:Fredoka,sans-serif">' + s + "</text></g></g>";
+  }
+  function cw(word) { return word.length * 13 + 26; }
+  function pw(v) { return cw(v) + cw(PT[v][0]) + 40; }
+  // verb → past tense, centred on x (the arrow sits between the cards)
+  function pair(x, y, v) { var p = PT[v], a = cw(v), b = cw(p[0]), l = x - (a + b + 40) / 2; return wcard(l + a / 2, y, v, -1, 0) + '<g class="pop"><path d="M' + (l + a + 9) + " " + y + ' h22 m-8 -8 l8 8 -8 8" stroke="#8FA3C0" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>' + wcard(l + a + 40 + b / 2, y, p[0], p[1], p[2] || 0); }
+  // two pairs side by side on the floor, right of Bolt: returns [first, second]
+  function duo(v1, v2, y) { var w1 = pw(v1), w2 = pw(v2), gap = 26, l = 110 + (488 - w1 - w2 - gap) / 2; return [pair(l + w1 / 2, y, v1), pair(l + w1 + gap + w2 / 2, y, v2)]; }
+  function drum(x, y) { return '<g id="drum" transform="translate(' + x + ' ' + y + ')"><g class="dr"><ellipse cx="0" cy="12" rx="30" ry="10" fill="#B43A26"/><rect x="-30" y="-12" width="60" height="24" fill="#E5533D"/><ellipse cx="0" cy="-12" rx="30" ry="10" fill="#FFF1DC" stroke="#B43A26" stroke-width="3"/><path d="M-30 -8 L-10 12 L10 -8 L30 12" stroke="#FFD84D" stroke-width="3" fill="none"/></g></g>'; }
+  function beat() { var d = $("drum"); if (!d) return; d.classList.remove("hitd"); void d.getBoundingClientRect(); d.classList.add("hitd"); SFX.drum(); }
+
+  PT.come = ["came", 0, 4]; PT.have = ["had", 0, 3];
+  // quick: straight to yesterday, no rewind (when the voice goes fast)
+  // one base → past card on the floor; the next one replaces it
+  function one(v) { rm("one1"); add('<g id="one1">' + pair(380, 292, v) + "</g>"); SFX.pop(); }
+  function past(v) { setMode("y", true); var p = PT[v]; scr(hl(p[0], p[1], p[2]), p[2] ? "#fff" : "#FFD84D"); SFX.whoosh(); return play(v); }
+  // a sentence on the floor (not tappable): blank shown as a line
+  function sline(t, y) { return '<text id="sline" class="pop" x="380" y="' + (y || 300) + '" text-anchor="middle" font-size="24" font-weight="600" fill="#1E2A4A" style="font-family:Fredoka,sans-serif">' + t + "</text>"; }
+  var BL = '<tspan fill="#7A4FD8">____</tspan>';
+  function moHop(on) { var m = $("mo"); if (m) m.firstChild.firstChild.classList.toggle("hopr", on !== false); }
+  function restStep() { return ["rest", "Great job! Take a little <b>break</b> if you like. Tap <b>Next</b> when you're ready.", "太棒了！想休息就休息一下，准备好了就点 Next。", function () { base(mo(420, 250, 0.9) + stars(270, 110)); later(function () { moHop(); SFX.squeak(); }, 300); SFX.ding(); }]; }
+  var VT = function () { return tag2(230, 312, "vowel + y → +ed", "#2FB36B", "#DDF7E8"); };
+  var CT = function () { return tag2(470, 312, "consonant + y → ied", "#E5533D", "#FFE1DB"); };
+
+  /* ---------- the rule stickers under the stage ---------- */
+  var RULES = [
+    ["ed", "+ed", "walk → walk<b>ed</b>", "e: +d · consonant + y: ied", "#2F6FD6", "#DCE9FF"],
+    ["new", "new word", "go → <b>went</b>", "eat → <b>ate</b> · see → <b>saw</b>", "#D6457A", "#FFE1EC"],
+    ["a", "vowel → a", "sit → s<b>a</b>t", "swim → sw<b>a</b>m", "#E8742C", "#FFE6D2"],
+    ["ew", "→ ew", "fly → fl<b>ew</b>", "grow → gr<b>ew</b>", "#1F9E5A", "#DDF7E8"],
+    ["ought", "→ ought", "think → th<b>ought</b>", "catch → c<b>aught</b>", "#7A4FD8", "#ECE3FF"],
+    ["same", "no change", "cut → <b>cut</b>", "put → <b>put</b>", "#5B6B86", "#EEF1F5"]
+  ];
+  function board(on) { var b = $("board"); b.innerHTML = ""; document.body.classList.toggle("withBoard", !!on); }
+  function sticker(i, anim) {
+    var r = RULES[i], b = $("board"), e = $("pin_" + r[0]);
+    if (!e) { e = document.createElement("div"); e.id = "pin_" + r[0]; b.appendChild(e); }
+    e.className = "pin"; e.style.borderColor = r[4]; e.style.background = r[5];
+    e.innerHTML = '<div class="pw" style="color:' + r[4] + '">' + r[1] + '</div><div class="pr">' + r[2] + '</div><div class="pr2">' + r[3] + "</div>";
+    if (anim) { e.classList.remove("new"); void e.offsetWidth; e.classList.add("new"); SFX.ding(); }
+  }
+  function boardUpTo(n) { board(true); for (var i = 0; i < n; i++) sticker(i, false); }
+  function quiz(opts, ans, ok, no, after) { return { opts: opts, ans: ans, ok: ok, no: no, after: function (good) { if (good) { SFX.ding(); if (after) after(); } else SFX.buzz(); } }; }
+  function dragS(list, ok, no) { return { drag: list, ok: ok, no: no }; }
+
+  var S = [
+    { // 0 the Time Machine
+      start: function () { mstage(); },
+      steps: [
+        ["i1", "Hi! I'm <b>Professor Bolt</b>. Look what I built: a <b>Time Machine</b>!", "你好！我是 Bolt 教授。看我造了什么：一台时光机！", function () { atW("i1", "machine", function () { cls("machb", "shake"); SFX.whir(); later(function () { cls("machb", "shake", false); }, 700); }); }],
+        ["i2", "Look at the window. <b>Today</b>, Kim <b>walks</b> to the park.", "看窗户里：今天，Kim 走路去公园。", function () { atW("i2", "walks", function () { now("walk"); }); }],
+        ["i3", "Now watch. I turn the dial to <b>yesterday</b>, and pull the lever!", "看好了：我把转盘拨到“昨天”，再拉下拉杆！", function () { atW("i3", "dial", function () { cls("dialp", "past"); SFX.click(); }); atW("i3", "pull", function () { pullLever(); }); atW("i3", "lever", function () { back("walk"); }, 1, 200); hold(wAt("i3", "lever") + 3200); }],
+        ["i4", "We went back in time! <b>Yesterday</b>, Kim <b>walked</b> to the park. Walk<span class=\"e\">ed</span>!", "我们回到了过去！昨天，Kim 走路去了公园。walked！", function () { atW("i4", "walked", function () { add(pair(380, 292, "walk")); SFX.pop(); }); }],
+        ["i5", "Hi! I'm <b>Mo</b>! I love pressing buttons! Hee hee!", "嗨！我是 Mo！我最喜欢按按钮了！嘻嘻！", function () { add(mo(226, 50, 0.5)); SFX.squeak(); later(function () { moHop(); }, 600); }],
+        ["i6", "Oh no. Mo, please don't touch the buttons!", "哎呀，Mo，请不要乱按按钮！", function () { moHop(false); }]
+      ]
+    },
+    { // 1 past tense
+      start: function () { mstage(); },
+      steps: [
+        ["p1", "<b>Walk</b> is a <b>verb</b>. A verb tells what someone <b>does</b>.", "walk 是动词。动词表示一个人做什么。", function () { now("walk"); }],
+        ["p2", "When something <b>already happened</b>, we use the <b>past tense</b>. walk → walk<span class=\"e\">ed</span>", "已经发生的事，我们用过去式。walk 变成 walked。", function () { atW("p2", "past", function () { back("walk"); }); atW("p2", "walked", function () { add(pair(380, 292, "walk")); SFX.pop(); }); hold(wAt("p2", "past") + 3000); }],
+        ["p3", "Words like <b>yesterday</b>, <b>last night</b>, and <b>ago</b> tell us it's the past.", "yesterday（昨天）、last night（昨晚）、ago（以前）这些词告诉我们：这是过去。", function () {
+          mstage(); setMode("y"); scr("PAST", "#FFD84D");
+          atW("p3", "yesterday", function () { add(tag2(250, 292, "yesterday", "#7A4FD8", "#ECE3FF")); SFX.pop(); });
+          atW("p3", "night", function () { add(tag2(390, 292, "last night", "#7A4FD8", "#ECE3FF")); SFX.pop(); });
+          atW("p3", "ago", function () { add(tag2(520, 292, "2 days ago", "#7A4FD8", "#ECE3FF")); SFX.pop(); });
+        }],
+        ["pq1", "<b>Yesterday, Kim jumped.</b> Which word is the <b>verb</b> in the <b>past tense</b>?", "Yesterday, Kim jumped. 哪个词是过去式的动词？", function () {
+          mstage(); setMode("y"); scr("?", "#FFD84D"); play("jump"); setChips([["Yesterday,"], ["Kim"], ["jumped."]], 270, 400);
+        }, quiz(["Kim", "jumped"], 1, ["pq1ok", "Yes! <b>jump<span class=\"e\">ed</span></b>. It already happened.", "对！jumped，事情已经发生了。"], ["pq1no", "<b>Kim</b> is a name. The verb is <b>jump<span class=\"e\">ed</span></b>. It already happened.", "Kim 是名字。动词是 jumped，事情已经发生了。"], function () { scr(hl("jumped", 4, 2), "#fff"); })]
+      ]
+    },
+    { // 2 just add ed
+      start: function () { mstage(); board(true); },
+      steps: [
+        ["r1", "Most verbs are easy. Just add <span class=\"e\">ed</span>. jump → jump<span class=\"e\">ed</span>! walk → walk<span class=\"e\">ed</span>!", "大多数动词很简单：直接加 ed。jump → jumped，walk → walked！", function () {
+          atW("r1", "jump", function () { now("jump"); });
+          atW("r1", "jumped", function () { past("jump"); add(duo("jump", "walk", 292)[0]); SFX.pop(); });
+          atW("r1", "walked", function () { add(duo("jump", "walk", 292)[1]); SFX.pop(); sticker(0, true); });
+        }],
+        ["r2", "<b>Today</b>, Kim <b>kicks</b> the ball. <b>Your turn: pull the lever!</b>", "今天，Kim 踢球。轮到你了：拉一下拉杆！", function () { mstage(); boardUpTo(1); atW("r2", "kicks", function () { now("kick"); }); },
+          { lever: function () { var t = back("kick"); later(function () { add(pair(380, 292, "kick")); SFX.pop(); }, t); return t; }, ok: ["r2ok", "kick → kick<span class=\"e\">ed</span>! <b>Yesterday</b>, Kim <b>kicked</b> the ball.", "kick → kicked！昨天，Kim 踢了球。"] }],
+        ["rq1", "<b>Yesterday</b>, Kim ____ to the park. Which word fits?", "Yesterday, Kim ____ to the park. 哪个词合适？", function () { mstage(); boardUpTo(1); setMode("y"); scr("?", "#FFD84D"); play("walk"); add(sline("Yesterday, Kim " + BL + " to the park.")); },
+          quiz(["walk", "walked"], 1, ["rq1ok", "Yes! <b>Yesterday</b> is the past, so we say <b>walk<span class=\"e\">ed</span></b>.", "对！yesterday 表示过去，所以用 walked。"], ["rq1no", "<b>Yesterday</b> tells us it's the past. So we add ed: <b>walk<span class=\"e\">ed</span></b>!", "yesterday 告诉我们是过去，所以加 ed：walked！"], function () { scr(hl("walked", 4, 2), "#fff"); var s = $("sline"); if (s) s.innerHTML = 'Yesterday, Kim <tspan fill="#16733F">walked</tspan> to the park.'; })]
+      ]
+    },
+    { // 3 e: just add d
+      start: function () { mstage(); boardUpTo(1); },
+      steps: [
+        ["d1", "If a verb ends in <b>e</b>, just add <span class=\"e\">d</span>. dance → dance<span class=\"e\">d</span>!", "如果动词以 e 结尾，只加 d。dance → danced！", function () { atW("d1", "dance", function () { now("dance"); }); atW("d1", "danced", function () { past("dance"); add(pair(380, 292, "dance")); SFX.pop(); }); }],
+        ["d2", "bake → bake<span class=\"e\">d</span>! <b>Yesterday</b>, Kim <b>baked</b> a cake.", "bake → baked！昨天，Kim 烤了一个蛋糕。", function () { mstage(); boardUpTo(1); atW("d2", "bake", function () { now("bake"); }); atW("d2", "baked", function () { back("bake"); add(pair(380, 292, "bake")); SFX.pop(); }); hold(wAt("d2", "baked") + 3000); }],
+        ["dq1", "<b>Smile</b> ends in <b>e</b>. What is the past tense of <b>smile</b>?", "smile 以 e 结尾。smile 的过去式是什么？", function () { mstage(); boardUpTo(1); now("smile"); },
+          quiz(["smileed", "smiled"], 1, ["dq1ok", "Yes! Smile ends in e, so just add d. <b>smile<span class=\"e\">d</span></b>!", "对！smile 以 e 结尾，只加 d：smiled！"], ["dq1no", "Smile already ends in e. Just add d. <b>smile<span class=\"e\">d</span></b>!", "smile 已经以 e 结尾，只加 d：smiled！"], function () { past("smile"); })]
+      ]
+    },
+    { // 4 y
+      start: function () { mstage(); boardUpTo(1); },
+      steps: [
+        ["y1", "Now verbs that end in <b>y</b>. Look at the letter <b>before</b> the y. If it is a <b>vowel</b> (a, e, i, o, u), just add <span class=\"e\">ed</span>. play → play<span class=\"e\">ed</span>!", "再来看以 y 结尾的动词。看 y 前面的字母：如果是元音字母（a、e、i、o、u），直接加 ed。play → played！", function () {
+          add(VT()); atW("y1", "play", function () { now("play"); }); atW("y1", "played", function () { past("play"); add(pair(380, 272, "play")); SFX.pop(); });
+        }],
+        ["y1b", "If a <b>consonant</b> comes before the y, change the <b>y</b> to <b>i</b>, and add <span class=\"e\">ed</span>. cry → cr<span class=\"e\">ied</span>!", "如果 y 前面是辅音字母，把 y 变成 i，再加 ed。cry → cried！", function () {
+          mstage(); boardUpTo(1); add(VT() + CT()); atW("y1b", "cry", function () { now("cry"); }); atW("y1b", "cried", function () { past("cry"); add(pair(380, 272, "cry")); SFX.pop(); });
+        }],
+        ["y2", "<b>Carry</b> ends in y. Before the y is <b>r</b>, a consonant. <b>Cut the y with the scissors!</b>", "carry 以 y 结尾，y 前面是 r，是辅音字母。用剪刀把 y 剪掉！", function () {
+          base('<g class="old"><g class="wfilm"><g id="wbky"></g><g id="wacty"></g></g></g>' + letters("carry", 330, 120, "wd", 7)); CUR = "y"; boardUpTo(1);
+        }, { snip: { id: "wd", from: 4, add: "ied", done: function () { play("carry"); add(pair(380, 292, "carry")); SFX.pop(); } }, ok: ["y2ok", "Snip! carry → carr<span class=\"e\">ied</span>! Kim <b>carried</b> a big box.", "咔嚓！carry → carried！Kim 搬了一个大箱子。"], no: ["y2no", "Cut the <b>y</b> at the end of the word.", "剪掉词尾的 y。"] }],
+        ["yq1", "What is the past tense of <b>stay</b>?", "stay 的过去式是什么？", function () { mstage(); boardUpTo(1); now("stay"); },
+          quiz(["staied", "stayed"], 1, ["yq1ok", "Yes! Before the y is <b>a</b>, a vowel. Just add ed. <b>stay<span class=\"e\">ed</span></b>!", "对！y 前面是 a，是元音字母，直接加 ed：stayed！"], ["yq1no", "Before the y is <b>a</b>, a vowel. So we just add ed. <b>stay<span class=\"e\">ed</span></b>!", "y 前面是 a，是元音字母，所以直接加 ed：stayed！"], function () { past("stay"); })],
+        ["yq2", "<b>Drag</b> each ending to the right verb.", "把每个词尾拖到正确的动词后面。", function () { mstage(); boardUpTo(1); setMode("y"); scr("+ ?", "#FFD84D"); },
+          dragS([["walk", "ed", "", "walk<b>ed</b>"], ["bake", "d", "", "bake<b>d</b>"], ["cry", "ied", "", "cr<b>ied</b>"]],
+            ["yq2ok", "walk<span class=\"e\">ed</span>, bake<span class=\"e\">d</span>, cr<span class=\"e\">ied</span>! Great job!", "walked、baked、cried！真棒！"],
+            ["yq2no", "Look at the end of the verb. Does it end in <b>e</b>? Does it end in <b>y</b>?", "看看动词的结尾：是不是以 e 结尾？是不是以 y 结尾？"])],
+        restStep()
+      ]
+    },
+    { // 5 Mo breaks it: irregular verbs
+      start: function () { mstage(true); boardUpTo(1); },
+      steps: [
+        ["g1", "My turn! I want to <b>go</b> to yesterday! Beep, boop!", "该我了！我要去“昨天”！哔、啵！", function () { now("go"); atW("g1", "beep", function () { glitch("goed"); }); hold(wAt("g1", "beep") + 2600); }],
+        ["g2", "Go<b>ed</b>? That's not a word! Some verbs don't follow the rule. We call them <b>irregular verbs</b>.", "goed？根本没有这个词！有些动词不守规则，我们叫它们“不规则动词”。", function () { atW("g2", "irregular", function () { add('<g id="irtag">' + tag2(380, 292, "irregular verbs", "#D6457A", "#FFE1EC") + '</g>'); SFX.pop(); }); }],
+        ["g3", "<b>go</b> becomes a new word: <b>went</b>! <b>Yesterday</b>, Kim <b>went</b> to the park.", "go 变成一个新词：went！昨天，Kim 去了公园。", function () { atW("g3", "went", function () { rm("irtag"); fix("go"); add(pair(380, 292, "go")); sticker(1, true); }); hold(wAt("g3", "went") + 2200); }],
+        ["g4", "Hee hee! Now, <b>eat</b>! Beep!", "嘻嘻！现在试试 eat！哔！", function () { mstage(true); boardUpTo(2); now("eat"); atW("g4", "beep", function () { glitch("eated"); }); hold(wAt("g4", "beep") + 2600); }],
+        ["g5", "Eat<b>ed</b>? Splat! No, no. <b>eat</b> becomes <b>ate</b>. <b>Yesterday</b>, Kim <b>ate</b> a cake.", "eated？啪！不对不对。eat 变成 ate。昨天，Kim 吃了一个蛋糕。", function () { atW("g5", "ate", function () { fix("eat"); add(pair(380, 292, "eat")); }); }],
+        ["gq1", "<b>Today</b>, Kim <b>sees</b> a rainbow. What did Kim do <b>yesterday</b>?", "今天，Kim 看见一道彩虹。昨天 Kim 做了什么？", function () { mstage(); boardUpTo(2); now("see"); add(sline("Yesterday, Kim " + BL + " a rainbow.")); },
+          quiz(["seed", "saw"], 1, ["gq1ok", "Yes! <b>see</b> becomes <b>saw</b>. Yesterday, Kim <b>saw</b> a rainbow.", "对！see 变成 saw。昨天，Kim 看见了一道彩虹。"], ["gq1no", "<b>see</b> is irregular. It becomes a new word: <b>saw</b>!", "see 是不规则动词，它变成一个新词：saw！"], function () { past("see"); var s = $("sline"); if (s) s.innerHTML = 'Yesterday, Kim <tspan fill="#16733F">saw</tspan> a rainbow.'; })],
+        ["g6", "make → <b>made</b>. come → <b>came</b>. have → <b>had</b>. These words change, so we learn them <b>by heart</b>.", "make → made，come → came，have → had。这些词会变样，我们要把它们记住。", function () {
+          mstage(); boardUpTo(2); setMode("y"); scr("NEW!", "#FFD84D"); wact("");
+          atW("g6", "made", function () { wtop(pair(WC, 82, "make")); SFX.pop(); }); atW("g6", "came", function () { wtop(pair(WC, 142, "come")); SFX.pop(); }); atW("g6", "had", function () { wtop(pair(WC, 202, "have")); SFX.pop(); });
+        }]
+      ]
+    },
+    { // 6 vowel → a
+      start: function () { mstage(); boardUpTo(2); },
+      steps: [
+        ["v1", "Some irregular verbs are a <b>family</b>. They change a vowel to <b>a</b>. sit → s<span class=\"e\">a</span>t! swim → sw<span class=\"e\">a</span>m!", "有些不规则动词是一个“家族”：把一个元音字母变成 a。sit → sat！swim → swam！", function () {
+          atW("v1", "sit", function () { now("sit"); }); atW("v1", "sat", function () { past("sit"); add(duo("sit", "swim", 292)[0]); SFX.pop(); });
+          atW("v1", "swam", function () { past("swim"); add(duo("sit", "swim", 292)[1]); SFX.pop(); });
+        }],
+        ["v2", "sing → s<span class=\"e\">a</span>ng! drink → dr<span class=\"e\">a</span>nk! run → r<span class=\"e\">a</span>n!", "sing → sang！drink → drank！run → ran！", function () {
+          mstage(); boardUpTo(2);
+          atW("v2", "sang", function () { past("sing"); one("sing"); }); atW("v2", "drank", function () { past("drink"); one("drink"); }); atW("v2", "ran", function () { past("run"); one("run"); sticker(2, true); });
+        }],
+        ["v3", "Let's say it to the beat! sit, s<span class=\"e\">a</span>t! swim, sw<span class=\"e\">a</span>m! sing, s<span class=\"e\">a</span>ng! drink, dr<span class=\"e\">a</span>nk!", "跟着鼓点一起说！sit, sat! swim, swam! sing, sang! drink, drank!", function () {
+          mstage(); boardUpTo(3); setMode("y"); scr("♪ ♪ ♪", "#FFD84D"); wact(""); add(drum(260, 296));
+          [["sit", "sat", 84], ["swim", "swam", 126], ["sing", "sang", 168], ["drink", "drank", 210]].forEach(function (r) {
+            atW("v3", r[0], function () { beat(); wtop(pair(WC, r[2], r[0])); });
+            atW("v3", r[1], function () { beat(); });
+          });
+        }],
+        ["vq1", "<b>Yesterday</b>, Kim ____ in the pool. Which word fits?", "Yesterday, Kim ____ in the pool. 哪个词合适？", function () { mstage(); boardUpTo(3); setMode("y"); scr("?", "#FFD84D"); play("swim"); add(sline("Yesterday, Kim " + BL + " in the pool.")); },
+          quiz(["swimmed", "swam"], 1, ["vq1ok", "Yes! swim → sw<span class=\"e\">a</span>m. The i changes to a.", "对！swim → swam，i 变成了 a。"], ["vq1no", "<b>swim</b> is irregular. The i changes to a. <b>swam</b>!", "swim 是不规则动词，i 变成 a：swam！"], function () { scr(hl("swam", 2, 1), "#fff"); var s = $("sline"); if (s) s.innerHTML = 'Yesterday, Kim <tspan fill="#16733F">swam</tspan> in the pool.'; })],
+        ["vq2", "<b>Yesterday</b>, Kim ____ some milk. Which word fits?", "Yesterday, Kim ____ some milk. 哪个词合适？", function () { mstage(); boardUpTo(3); setMode("y"); scr("?", "#FFD84D"); play("drink"); add(sline("Yesterday, Kim " + BL + " some milk.")); },
+          quiz(["drank", "drinked"], 0, ["vq2ok", "Yes! drink → dr<span class=\"e\">a</span>nk. The i changes to a.", "对！drink → drank，i 变成了 a。"], ["vq2no", "<b>drink</b> is irregular. The i changes to a. <b>drank</b>!", "drink 是不规则动词，i 变成 a：drank！"], function () { scr(hl("drank", 2, 1), "#fff"); var s = $("sline"); if (s) s.innerHTML = 'Yesterday, Kim <tspan fill="#16733F">drank</tspan> some milk.'; })]
+      ]
+    },
+    { // 7 ew
+      start: function () { mstage(); boardUpTo(3); },
+      steps: [
+        ["w1", "This family ends in <span class=\"e\">ew</span>. fly → fl<span class=\"e\">ew</span>! Look, the bird <b>flew</b> away!", "这个家族以 ew 结尾。fly → flew！看，小鸟飞走了！", function () { atW("w1", "family", function () { setMode("t"); scr("fly", "#fff"); wact(tree(520) + bird("bd", 520, GY - 110)); }); atW("w1", "flew", function () { back("fly"); add(pair(380, 292, "fly")); SFX.pop(); }); hold(wAt("w1", "flew") + 3000); }],
+        ["w2", "grow → gr<span class=\"e\">ew</span>! The little plant <b>grew</b> tall.", "grow → grew！小植物长高了。", function () { mstage(); boardUpTo(3); atW("w2", "grow", function () { setMode("t"); scr("grow", "#fff"); wact(plant("st", WC)); }); atW("w2", "grew", function () { past("grow"); add(pair(380, 292, "grow")); SFX.pop(); }); }],
+        ["w3", "throw → thr<span class=\"e\">ew</span>! draw → dr<span class=\"e\">ew</span>!", "throw → threw！draw → drew！", function () { mstage(); boardUpTo(3); atW("w3", "threw", function () { past("throw"); add(duo("throw", "draw", 292)[0]); }); atW("w3", "drew", function () { past("draw"); add(duo("throw", "draw", 292)[1]); sticker(3, true); }); }],
+        ["wq1", "Which word is the past tense of <b>grow</b>?", "grow 的过去式是哪个词？", function () { mstage(); boardUpTo(4); setMode("t"); scr("grow", "#fff"); wact(plant("st", WC)); },
+          quiz(["growed", "grew"], 1, ["wq1ok", "Yes! grow → gr<span class=\"e\">ew</span>. It ends in ew.", "对！grow → grew，以 ew 结尾。"], ["wq1no", "<b>grow</b> is irregular. It ends in ew. <b>grew</b>!", "grow 是不规则动词，以 ew 结尾：grew！"], function () { past("grow"); })],
+        ["wq2", "<b>Kim throwed the ball.</b> Which word is <b>wrong</b>?", "Kim throwed the ball. 哪个词错了？", function () { mstage(); boardUpTo(4); setMode("y"); scr("?!", "#FF8A7A"); play("throw"); setChips([["Kim"], ["throwed"], ["the"], ["ball."]], 270, 400); },
+          quiz(["Kim", "throwed"], 1, ["wq2ok", "Yes! throw → thr<span class=\"e\">ew</span>. Kim <b>threw</b> the ball.", "对！throw → threw。Kim 扔了球。"], ["wq2no", "<b>Kim</b> is fine. <b>throw</b> is irregular: <b>threw</b>!", "Kim 没错。throw 是不规则动词：threw！"], function () { scr(hl("threw", 3, 2), "#fff"); })]
+      ]
+    },
+    { // 8 ought
+      start: function () { mstage(); boardUpTo(4); },
+      steps: [
+        ["o1", "This family ends in <span class=\"e\">ought</span>. think → th<span class=\"e\">ought</span>! Kim <b>thought</b> of a great idea!", "这个家族以 ought 结尾。think → thought！Kim 想到了一个好主意！", function () { atW("o1", "think", function () { setMode("t"); scr("think", "#fff"); wact(kim(430)); }); atW("o1", "thought", function () { back("think"); add(pair(380, 292, "think")); SFX.pop(); }); hold(wAt("o1", "thought") + 3000); }],
+        ["o2", "bring → br<span class=\"e\">ought</span>! buy → b<span class=\"e\">ought</span>!", "bring → brought！buy → bought！", function () { mstage(); boardUpTo(4); atW("o2", "brought", function () { past("bring"); add(duo("bring", "buy", 292)[0]); }); atW("o2", "bought", function () { past("buy"); add(duo("bring", "buy", 292)[1]); }); }],
+        ["o3", "<b>catch</b> is a cousin. It ends in <span class=\"e\">aught</span>. catch → c<span class=\"e\">aught</span>! Kim <b>caught</b> the ball.", "catch 是这个家族的表亲，以 aught 结尾。catch → caught！Kim 接住了球。", function () { mstage(); boardUpTo(4); now("catch"); atW("o3", "caught", function () { past("catch"); add(pair(380, 292, "catch")); sticker(4, true); }); }],
+        ["oq1", "<b>Yesterday</b>, Kim ____ a new book. Which word fits?", "Yesterday, Kim ____ a new book. 哪个词合适？", function () { mstage(); boardUpTo(5); setMode("y"); scr("?", "#FFD84D"); play("buy"); add(sline("Yesterday, Kim " + BL + " a new book.")); },
+          quiz(["buyed", "bought"], 1, ["oq1ok", "Yes! buy → b<span class=\"e\">ought</span>. It ends in ought.", "对！buy → bought，以 ought 结尾。"], ["oq1no", "<b>buy</b> is irregular. buy → <b>bought</b>!", "buy 是不规则动词：buy → bought！"], function () { scr(hl("bought", 1, 5), "#fff"); var s = $("sline"); if (s) s.innerHTML = 'Yesterday, Kim <tspan fill="#16733F">bought</tspan> a new book.'; })],
+        ["oq2", "Wow! Kim ____ the ball! Which word fits?", "哇！Kim ____ the ball! 哪个词合适？", function () { mstage(); boardUpTo(5); setMode("y"); scr("?", "#FFD84D"); play("catch"); add(sline("Wow! Kim " + BL + " the ball!")); },
+          quiz(["caught", "catched"], 0, ["oq2ok", "Yes! catch → c<span class=\"e\">aught</span>. It ends in aught.", "对！catch → caught，以 aught 结尾。"], ["oq2no", "<b>catch</b> is irregular. catch → <b>caught</b>!", "catch 是不规则动词：catch → caught！"], function () { scr(hl("caught", 1, 5), "#fff"); var s = $("sline"); if (s) s.innerHTML = 'Wow! Kim <tspan fill="#16733F">caught</tspan> the ball!'; })]
+      ]
+    },
+    { // 9 no change
+      start: function () { mstage(); boardUpTo(5); },
+      steps: [
+        ["n1", "Some verbs <b>don't change at all</b>! cut → cut. put → put. hit → hit.", "有些动词完全不变！cut → cut，put → put，hit → hit。", function () {
+          atW("n1", "cut", function () { now("cut"); }, 1); atW("n1", "cut", function () { past("cut"); one("cut"); }, 2);
+          atW("n1", "put", function () { past("put"); one("put"); }, 2); atW("n1", "hit", function () { past("hit"); one("hit"); sticker(5, true); }, 2);
+        }],
+        ["n2", "So how do we know it's the past? Look for a <b>clue</b>, like <b>yesterday</b>!", "那怎么知道是过去呢？找线索，比如 yesterday！", function () { mstage(); boardUpTo(6); setMode("y"); scr("cut", "#FFD84D"); play("cut"); atW("n2", "yesterday", function () { add('<g class="pop"><circle cx="102" cy="34" r="44" fill="none" stroke="#1E2A4A" stroke-width="7"/><path d="M132 66 L164 98" stroke="#1E2A4A" stroke-width="12" stroke-linecap="round"/></g>'); SFX.ding(); }); }],
+        ["nq1", "<b>Yesterday</b>, Kim ____ the paper. Which word fits?", "Yesterday, Kim ____ the paper. 哪个词合适？", function () { mstage(); boardUpTo(6); setMode("y"); scr("?", "#FFD84D"); play("cut"); add(sline("Yesterday, Kim " + BL + " the paper.")); },
+          quiz(["cutted", "cut"], 1, ["nq1ok", "Yes! <b>cut</b> doesn't change. Yesterday, Kim <b>cut</b> the paper.", "对！cut 不变。昨天，Kim 剪了纸。"], ["nq1no", "<b>cut</b> doesn't change. Today: cut. Yesterday: <b>cut</b>!", "cut 不变：今天是 cut，昨天也是 cut！"], function () { scr("cut", "#FFD84D"); var s = $("sline"); if (s) s.innerHTML = 'Yesterday, Kim <tspan fill="#16733F">cut</tspan> the paper.'; })]
+      ]
+    },
+    { // 10 final challenge
+      start: function () { mstage(true); boardUpTo(6); },
+      steps: [
+        ["x0", "<b>Final challenge!</b> Let's mix all the verbs!", "最后挑战！所有动词混在一起练！", function () { moHop(); SFX.squeak(); }],
+        ["x1", "<b>Drag</b> each past tense word to its verb.", "把每个过去式拖到它的动词上。", function () { moHop(false); setMode("y"); scr("MIX!", "#FFD84D"); },
+          dragS([["sit", "sat", "", "<b>sat</b>"], ["fly", "flew", "", "<b>flew</b>"], ["think", "thought", "", "<b>thought</b>"], ["go", "went", "", "<b>went</b>"], ["cut", "cut", "", "<b>cut</b>"]],
+            ["x1ok", "Amazing! <b>sat, flew, thought, went, cut</b>!", "太厉害了！sat、flew、thought、went、cut！"],
+            ["x1no", "Say it in your head: yesterday I <b>sat</b>. Yesterday I <b>flew</b>.", "在心里说一说：yesterday I sat. yesterday I flew."])],
+        ["x2", "<b>Yesterday, we runned home.</b> Which word is <b>wrong</b>?", "Yesterday, we runned home. 哪个词错了？", function () { mstage(); boardUpTo(6); setMode("y"); scr("?!", "#FF8A7A"); play("run"); setChips([["Yesterday,"], ["we"], ["runned"], ["home."]], 270, 345); },
+          quiz(["we", "runned"], 1, ["x2ok", "Yes! run → r<span class=\"e\">a</span>n. Yesterday, we <b>ran</b> home.", "对！run → ran。昨天，我们跑回了家。"], ["x2no", "<b>we</b> is fine. <b>run</b> is irregular: <b>ran</b>!", "we 没错。run 是不规则动词：ran！"], function () { scr(hl("ran", 1, 1), "#fff"); })],
+        ["x3", "<b>Last night</b>, Kim ____ a picture. Which word fits?", "Last night, Kim ____ a picture. 哪个词合适？", function () { mstage(); boardUpTo(6); setMode("y"); scr("?", "#FFD84D"); play("draw"); add(sline("Last night, Kim " + BL + " a picture.")); },
+          quiz(["drew", "drawed"], 0, ["x3ok", "Yes! draw → dr<span class=\"e\">ew</span>. It ends in ew.", "对！draw → drew，以 ew 结尾。"], ["x3no", "<b>draw</b> is irregular. draw → <b>drew</b>!", "draw 是不规则动词：draw → drew！"], function () { scr(hl("drew", 2, 2), "#fff"); var s = $("sline"); if (s) s.innerHTML = 'Last night, Kim <tspan fill="#16733F">drew</tspan> a picture.'; })],
+        ["x4", "Kim ____ her bag. Which word fits?", "Kim ____ her bag. 哪个词合适？", function () { mstage(); boardUpTo(6); setMode("y"); scr("?", "#FFD84D"); play("carry"); add(sline("Kim " + BL + " her bag.")); },
+          quiz(["carryed", "carried"], 1, ["x4ok", "Yes! Carry ends in a consonant and y. Change the y to i, and add ed. <b>carr<span class=\"e\">ied</span></b>!", "对！carry 是辅音字母加 y 结尾：把 y 变成 i 再加 ed：carried！"], ["x4no", "Before the y is <b>r</b>, a consonant. Change the y to i, and add ed. <b>carr<span class=\"e\">ied</span></b>!", "y 前面是 r，是辅音字母。把 y 变成 i 再加 ed：carried！"], function () { scr(hl("carried", 4, 3), "#fff"); var s = $("sline"); if (s) s.innerHTML = 'Kim <tspan fill="#16733F">carried</tspan> her bag.'; })]
+      ]
+    },
+    { // 11 the time map
+      start: function () { document.body.classList.add("posterMode"); show('<div class="poster" id="poster"></div>'); },
+      steps: [
+        ["z1", "Here is your <b>time map</b>! Every family of verbs.", "这是你的时光地图！所有动词家族都在这里。", function () {
+          var Z = [
+            ["ed", "Add <b>ed</b>", "e: + d · consonant + y: ied", "walked · danced · cried"],
+            ["new", "New words", "learn them by heart", "went · ate · saw · made"],
+            ["a", "vowel → <b>a</b>", "change a vowel to a", "sat · swam · sang · drank · ran"],
+            ["ew", "→ <b>ew</b>", "ends in ew", "flew · grew · threw · drew"],
+            ["ought", "→ <b>ought</b>", "and caught", "thought · brought · bought · caught"],
+            ["same", "No change", "look for a clue: yesterday", "cut · put · hit"]
+          ];
+          $("poster").innerHTML = '<div class="zhead"><svg class="zb" viewBox="-60 -186 120 190">' + prof(0, 0, 1) + "</svg>⏰ Bolt's TIME MAP</div>" + Z.map(function (z, i) {
+            var r = RULES[i];
+            return '<div class="prow" id="pr_' + z[0] + '" style="border-color:' + r[4] + ";background:" + r[5] + '"><div class="pn" style="color:' + r[4] + '">' + z[1] + "<small>" + z[2] + '</small></div><div class="pt"><span class="tk">' + z[3] + "</span></div></div>";
+          }).join("");
+          SFX.ding();
+        }],
+        ["z2", "Most verbs add <span class=\"e\">ed</span>. walk<span class=\"e\">ed</span>, dance<span class=\"e\">d</span>, cr<span class=\"e\">ied</span>!", "大多数动词加 ed：walked、danced、cried！", function () { $("pr_ed").classList.add("lit"); }],
+        ["z3", "New words: <b>went, ate, saw, made</b>.", "变成新词：went、ate、saw、made。", function () { $("pr_new").classList.add("lit"); }],
+        ["z4", "Vowel to a: <b>sat, swam, sang, drank, ran</b>.", "元音变成 a：sat、swam、sang、drank、ran。", function () { $("pr_a").classList.add("lit"); }],
+        ["z5", "<span class=\"e\">ew</span>: <b>flew, grew, threw, drew</b>.", "ew 家族：flew、grew、threw、drew。", function () { $("pr_ew").classList.add("lit"); }],
+        ["z6", "<span class=\"e\">ought</span>: <b>thought, brought, bought</b>. And <b>caught</b>!", "ought 家族：thought、brought、bought，还有 caught！", function () { $("pr_ought").classList.add("lit"); }],
+        ["z7", "No change: <b>cut, put, hit</b>.", "完全不变：cut、put、hit。", function () { $("pr_same").classList.add("lit"); }],
+        ["end", "You're a <b>time traveler</b> now! Let's go on an adventure!", "你现在是时光旅行家了！我们去冒险吧！", function () { SFX.whoosh(); later(SFX.ding, 400); }]
+      ]
+    }
+  ];
+
+  // pull the lever: the child taps the lever (or the machine) on the stage
+  function leverTask(q, cb) {
+    var my = run, done = false, lv = $("lever"), mb = $("mach");
+    chEl.innerHTML = '<div class="taphint">👆 Pull the lever! <small>点一下拉杆</small></div>';
+    lv.classList.add("pulse", "tapc");
+    function go() {
+      if (done || paused) return; done = true; lv.classList.remove("pulse");
+      pullLever(); var t = q.lever(); chEl.innerHTML = "";
+      wait(function () { if (my !== run) return; caption(q.ok[1], q.ok[2]); say(q.ok[0], function () { if (my === run) cb(); }); }, t);
+    }
+    mb.addEventListener("click", go);
+    window.__lever = go;
+  }
+  // drag the scissors onto the letters to cut (or tap the scissors, then a letter)
+  function snipTask(q, cb) {
+    var my = run, sp = q.snip, g = $(sp.id), sel = false, done = false, saidNo = false;
+    window.__snipFrom = sp.from;
+    chEl.innerHTML = '<div class="dg"><div class="pc"><div class="pcard scis" id="scis">✂️ scissors <small>剪刀</small></div></div></div>';
+    var card = $("scis");
+    Array.prototype.forEach.call(g.querySelectorAll(".lt"), function (t) { t.classList.add("tapc"); t.addEventListener("click", function () { if (sel) cut(t); }); });
+    function cut(t) {
+      if (done || !t) return; sel = false; card.classList.remove("sel");
+      var i = +t.getAttribute("data-i");
+      if (i === sp.from) {
+        done = true; card.classList.add("used");
+        var ms = snipDo(sp.id, sp.from, sp.add);
+        wait(function () { if (my !== run) return; if (sp.done) sp.done(); caption(q.ok[1], q.ok[2]); say(q.ok[0], function () { if (my === run) { chEl.innerHTML = ""; cb(); } }); }, ms + 300);
+      } else {
+        SFX.boing(); t.classList.remove("nope"); void t.getBoundingClientRect(); t.classList.add("nope");
+        if (!saidNo) { saidNo = true; caption(q.no[1], q.no[2]); say(q.no[0], function () {}); }
+      }
+    }
+    window.__snip = function (i) { cut(g.querySelector('[data-i="' + i + '"]')); };
+    card.addEventListener("pointerdown", function (e) {
+      if (done) return; e.preventDefault();
+      var r = card.getBoundingClientRect(), ghost = card.cloneNode(true), sx = e.clientX, sy = e.clientY, moved = false;
+      ghost.className = "pcard scis ghost"; ghost.style.left = r.left + "px"; ghost.style.top = r.top + "px"; ghost.style.width = r.width + "px";
+      function mv(ev) { var dx = ev.clientX - sx, dy = ev.clientY - sy; if (!moved && Math.abs(dx) + Math.abs(dy) > 6) { moved = true; document.body.appendChild(ghost); card.classList.add("lift"); } if (moved) ghost.style.transform = "translate(" + dx + "px," + dy + "px)"; }
+      function up(ev) {
+        document.removeEventListener("pointermove", mv); document.removeEventListener("pointerup", up);
+        card.classList.remove("lift");
+        if (!moved) { sel = !sel; card.classList.toggle("sel", sel); return; }
+        if (ghost.parentNode) ghost.parentNode.removeChild(ghost);
+        var el = document.elementFromPoint(ev.clientX, ev.clientY), t = el && el.closest ? el.closest(".lt") : null;
+        if (t && g.contains(t)) cut(t);
+      }
+      document.addEventListener("pointermove", mv); document.addEventListener("pointerup", up);
+    });
+  }
+
+  /* ---------- player ---------- */
+  function say(key, cb) {
+    var my = run; window.__key = key;
+    player.pause();
+    player.src = key ? AUDIO_DIR + key + ".mp3" : "";
+    var done = false;
+    function fin() {
+      if (done || my !== run) return;
+      done = true;
+      wait(cb, 900);
+    }
+    var who = speakerEl(key);
+    if (who) who.classList.add("talking");
+    var fin0 = fin; fin = function () { if (who) who.classList.remove("talking"); fin0(); };
+    player.onended = fin;
+    player.onerror = function () { wait(fin, 1800); };
+    var p = player.play();
+    if (p && p.catch) p.catch(function () { if (!paused) wait(fin, 2200); });
+  }
+  function caption(en, zh) {
+    enEl.innerHTML = en;
+    zhEl.textContent = zh;
+    enEl.className = "en rise";
+    void enEl.offsetWidth;
+  }
+  function dots() {
+    var h = "";
+    for (var i = 0; i < S.length; i++) h += '<i data-s="' + i + '" class="' + (i === scene ? "on" : i < scene ? "done" : "") + '"></i>';
+    dotsEl.innerHTML = h;
+  }
+  function playScene(n) {
+    run++;
+    if (paused) setPause(false);
+    $("pause").disabled = false;
+    scene = n;
+    document.getElementById("prev").disabled = n === 0;
+    dots();
+    chEl.innerHTML = "";
+    nextB.style.visibility = "hidden";
+    board(false); document.body.classList.remove("posterMode");
+    S[n].start();
+    step(0, run);
+  }
+  function step(i, my) {
+    if (my !== run) return;
+    var st = S[scene].steps;
+    if (i >= st.length) {
+      if (scene < S.length - 1) nextB.style.visibility = "visible";
+      else { nextB.style.visibility = "visible"; nextB.innerHTML = "Let's play! <small>开始游戏</small>"; }
+      return;
+    }
+    var s = st[i];
+    caption(s[1], s[2]);
+    if (s[3]) s[3]();
+    holdUntil = 0;
+    function go(f) { return function () { wait(f, Math.max(0, holdUntil - vnow())); }; }
+    if (s[4] && s[4].lever) return say(s[0], go(function () { leverTask(s[4], function () { step(i + 1, my); }); }));
+    if (s[4] && s[4].snip) return say(s[0], go(function () { snipTask(s[4], function () { step(i + 1, my); }); }));
+    if (s[4] && s[4].drag) return say(s[0], go(function () { dragTask(s[4], function () { step(i + 1, my); }); }));
+    if (s[4]) { s[4].ask = [s[0], s[1], s[2]]; return say(s[0], go(function () { ask(s[4], function () { step(i + 1, my); }); })); }
+    say(s[0], go(function () { step(i + 1, my); }));
+  }
+  // drag each card onto the box it belongs to (tap a card, then a box, also works)
+  function dragTask(q, cb) {
+    var my = run, left = q.drag.length, sel = null;
+    var saidNo = false, cards = q.drag.map(function (d) { return d[1]; }).concat(q.extra || []).sort(function () { return Math.random() - 0.5; });
+    chEl.innerHTML = '<div class="dg"><div class="tg">' + q.drag.map(function (d) { return '<div class="tgt" data-p="' + d[1] + '">' + (d[2] ? '<svg class="ti" viewBox="-44 -58 88 64">' + d[2] + "</svg>" : "") + '<span class="nm">' + d[0] + '</span><span class="slot"></span></div>'; }).join("") +
+      '</div><div class="pc">' + cards.map(function (c) { return '<div class="pcard" data-p="' + c + '">' + c + "</div>"; }).join("") + "</div></div>";
+    try { chEl.scrollIntoView({ block: "nearest" }); } catch (e) {}
+    function drop(card, tgt) {
+      if (!tgt || tgt.classList.contains("done")) { card.classList.remove("sel"); return; }
+      if (tgt.getAttribute("data-p") === card.getAttribute("data-p")) {
+        tgt.classList.add("done"); tgt.querySelector(".slot").textContent = card.textContent; card.classList.add("used"); card.classList.remove("sel"); sel = null;
+        SFX.ding(); var dd = q.drag.filter(function (d) { return d[0] === tgt.querySelector(".nm").textContent; })[0]; if (dd && dd[3]) tgt.querySelector(".slot").innerHTML = dd[3];
+        if (--left === 0) { caption(q.ok[1], q.ok[2]); say(q.ok[0], function () { if (my !== run) return; wait(function () { chEl.innerHTML = ""; cb(); }, 300); }); }
+      } else {
+        SFX.buzz(); if (q.no && !saidNo) { saidNo = true; caption(q.no[1], q.no[2]); say(q.no[0], function () {}); } tgt.classList.remove("shake"); void tgt.offsetWidth; tgt.classList.add("shake"); card.classList.remove("sel"); sel = null;
+      }
+    }
+    Array.prototype.forEach.call(chEl.querySelectorAll(".pcard"), function (card) {
+      card.addEventListener("pointerdown", function (e) {
+        if (card.classList.contains("used")) return;
+        e.preventDefault();
+        var r = card.getBoundingClientRect(), ghost = card.cloneNode(true), sx = e.clientX, sy = e.clientY, moved = false;
+        ghost.className = "pcard ghost"; ghost.style.left = r.left + "px"; ghost.style.top = r.top + "px"; ghost.style.width = r.width + "px";
+        function mv(ev) { var dx = ev.clientX - sx, dy = ev.clientY - sy; if (!moved && Math.abs(dx) + Math.abs(dy) > 6) { moved = true; document.body.appendChild(ghost); card.classList.add("lift"); } if (moved) ghost.style.transform = "translate(" + dx + "px," + dy + "px)"; }
+        function up(ev) {
+          document.removeEventListener("pointermove", mv); document.removeEventListener("pointerup", up);
+          card.classList.remove("lift");
+          if (!moved) { Array.prototype.forEach.call(chEl.querySelectorAll(".pcard.sel"), function (x) { x.classList.remove("sel"); }); sel = card; card.classList.add("sel"); return; }
+          if (ghost.parentNode) ghost.parentNode.removeChild(ghost);
+          var el = document.elementFromPoint(ev.clientX, ev.clientY);
+          drop(card, el && el.closest ? el.closest(".tgt") : null);
+        }
+        document.addEventListener("pointermove", mv); document.addEventListener("pointerup", up);
+      });
+    });
+    Array.prototype.forEach.call(chEl.querySelectorAll(".tgt"), function (t) { t.addEventListener("click", function () { if (sel) drop(sel, t); }); });
+  }
+  // a question: pick a word. In a sentence on the stage the child taps the word itself;
+  // otherwise picture buttons. A wrong pick is explained, then the child picks again.
+  function ask(q, cb) {
+    var my = run, done = false, sent = $("sent"), map = null; window.__q = q; q.tapMode = false; q.done = false; q.ready = false;
+    setTimeout(function () { try { chEl.scrollIntoView({ block: "nearest" }); } catch (e) {} }, 0);
+    var label = function (k) { return typeof q.opts[k] === "string" ? q.opts[k] : q.opts[k][0]; };
+    if (sent) {
+      map = [];
+      for (var k = 0; k < q.opts.length && map; k++) {
+        var hit = null;
+        if (typeof q.opts[k] === "string") Array.prototype.forEach.call(sent.children, function (c) { if (c.textContent.replace(/[^A-Za-z']/g, "").toLowerCase() === q.opts[k].toLowerCase()) hit = c; });
+        if (hit) map[k] = hit; else map = null;
+      }
+    }
+    var els;
+    if (map) {
+      q.tapMode = true;
+      chEl.innerHTML = '<div class="taphint">👆 Tap the word in the sentence <small>点上面句子里的词</small></div>';
+      els = map;
+      Array.prototype.forEach.call(sent.children, function (c, n) {
+        var bb = c.getBBox(), r = document.createElementNS(NS, "rect");
+        r.setAttribute("x", bb.x - 4); r.setAttribute("y", bb.y - 14); r.setAttribute("width", bb.width + 8); r.setAttribute("height", bb.height + 28); r.setAttribute("fill", "#fff"); r.setAttribute("fill-opacity", "0");
+        c.appendChild(r); c.classList.add("tapc"); c.setAttribute("data-n", n);
+        var k = map.indexOf(c); if (k >= 0) c.setAttribute("data-opt", k);
+        c.addEventListener("click", function () {
+          if (done || paused) return;
+          var k = map.indexOf(c);
+          if (k < 0) { c.classList.remove("nope"); void c.getBoundingClientRect(); c.classList.add("nope"); SFX.boing(); return; }
+          pick(k);
+        });
+      });
+    } else {
+      chEl.innerHTML = q.opts.map(function (o, k) { return typeof o === "string" ? '<button data-k="' + k + '">' + o + "</button>" : '<button data-k="' + k + '"><svg class="qi" viewBox="-44 -58 88 64">' + o[1] + "</svg>" + o[0] + "</button>"; }).join("");
+      els = Array.prototype.slice.call(chEl.querySelectorAll("button"));
+      els.forEach(function (b, k) { b.onclick = function () { if (!done) pick(k); }; });
+    }
+    q.ready = true;
+    function paint(k, how) {
+      var e = els[k]; if (!e) return;
+      if (!map) { e.className = how; if (how === "gone") e.disabled = true; return; }
+      var r = e.querySelector("rect"), t = e.querySelector("text"), C = { right: ["#DDF7E8", "#2FB36B", "#1E2A4A"], wrong: ["#FFE1DB", "#E5533D", "#1E2A4A"], gone: ["#EEF1F5", "#C9D7E8", "#9AA6B8"] }[how];
+      r.setAttribute("fill", C[0]); r.setAttribute("stroke", C[1]); t.setAttribute("fill", C[2]); e.setAttribute("data-st", how);
+    }
+    function lock(on) { if (!map) els.forEach(function (b) { if (b.className !== "gone") b.disabled = on; }); }
+    function pick(k) {
+      var good = k === q.ans; done = true; q.ready = false; lock(true);
+      paint(k, good ? "right" : "wrong");
+      var r = good ? q.ok : q.no;
+      caption(r[1], r[2]);
+      if (q.after) q.after(good, label(k));
+      say(r[0], function () {
+        if (my !== run) return;
+        if (good) { q.done = true; wait(function () { chEl.innerHTML = ""; if (map) Array.prototype.forEach.call(sent.children, function (c) { c.classList.remove("tapc"); }); cb(); }, 300); return; }
+        // try again: the wrong word goes grey, the question comes back
+        wait(function () { paint(k, "gone"); if (map) map[k] = null; caption(q.ask[1], q.ask[2]); done = false; q.ready = true; lock(false); }, 500);
+      });
+    }
+  }
+  dotsEl.addEventListener("click", function (e) { var t = e.target; if (t && t.hasAttribute && t.hasAttribute("data-s") && scene >= 0) playScene(+t.getAttribute("data-s")); });
+  var wasPlaying = false;
+  function setPause(on) {
+    if (on === paused) return;
+    var pb = $("pause");
+    if (on) {
+      paused = true; pauseAt = Date.now();
+      timers.forEach(function (t) { clearTimeout(t.h); });
+      wasPlaying = !player.paused; player.pause();
+      document.body.classList.add("isPaused");
+      pb.innerHTML = "▶ Play <small>继续</small>"; pb.classList.add("go");
+    } else {
+      pausedMs += Date.now() - pauseAt; paused = false;
+      timers.forEach(arm);
+      if (wasPlaying) { var q = player.play(); if (q && q.catch) q.catch(function () {}); }
+      document.body.classList.remove("isPaused");
+      pb.innerHTML = "⏸ Pause <small>暂停</small>"; pb.classList.remove("go");
+    }
+  }
+  $("pause").onclick = function () { setPause(!paused); };
+  nextB.onclick = function () {
+    if (scene < S.length - 1) playScene(scene + 1);
+    else toGames();
+  };
+  document.getElementById("again").onclick = function () { playScene(scene); };
+  // go back one part, so a child who forgot can look again
+  document.getElementById("prev").onclick = function () { if (scene > 0) playScene(scene - 1); };
+  document.getElementById("skip").onclick = toGames;
+  function toGames() {
+    run++; if (paused) setPause(false); player.pause(); $("pause").disabled = true;
+    try { var S0 = JSON.parse(localStorage.getItem("lef_skills_v1")) || {}; S0.lv = S0.lv || {}; S0.lv[LEVEL_ID] = S0.lv[LEVEL_ID] || {}; S0.lv[LEVEL_ID].seen = 1; localStorage.setItem("lef_skills_v1", JSON.stringify(S0)); } catch (e) {}
+    location.href = LEVEL_ID + ".html?play=1";
+  }
+  try { var pe = document.getElementById("pet"), pp = window.MathPet && MathPet.get(); if (pe && pp) pe.innerHTML = MathPet.pic(pp, "happy", 48); } catch (e) {}
+    // the start screen's background, drawn from each level's own games (light colours, thin lines, a few slow moving parts)
+  function heroBg(t) {
+    var C = { zoo: ["#E1F2E6", "#CFEBD6"], words: ["#E5EBFA", "#D3DDF5"], factory: ["#F5EBD3", "#EBDDB8"], time: ["#DFF0ED", "#C9E6E1"] }[t] || ["#E4EDF9", "#D3E0F3"];
+    var g = C[0], d = C[1], s = "";
+    s += '<defs><pattern id="hgrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0 H0 V40" fill="none" stroke="' + g + '" stroke-width="1.5"/></pattern></defs><rect width="1000" height="440" fill="url(#hgrid)"/>';
+    function gear(x, y, r, cls) {
+      var p = "", n = 10, i, a;
+      for (i = 0; i < n; i++) { a = i * Math.PI * 2 / n; p += '<rect x="' + (x - 6) + '" y="' + (y - r - 9) + '" width="12" height="14" rx="3" fill="' + d + '" transform="rotate(' + (a * 180 / Math.PI).toFixed(1) + " " + x + " " + y + ')"/>'; }
+      return '<g class="' + cls + '">' + p + '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + d + '"/><circle cx="' + x + '" cy="' + y + '" r="' + (r * 0.45).toFixed(1) + '" fill="#fff"/></g>';
+    }
+    if (t === "zoo") {
+      s += '<path d="M0 380 Q160 330 330 372 T660 360 T1000 350 V440 H0Z" fill="#DDF2E2"/><path d="M0 410 Q220 372 470 404 T1000 392 V440 H0Z" fill="#CFEBD6"/>';
+      s += '<path d="M600 404 H1000 M620 404 V376 M680 404 V376 M740 404 V376 M800 404 V376 M860 404 V376 M920 404 V376 M980 404 V376 M600 386 H1000" stroke="#C3E3CC" stroke-width="5" stroke-linecap="round"/>';
+      [[70, 70, 20], [930, 60, -30], [520, 34, 50], [40, 250, -10]].forEach(function (l) { s += '<g class="drift" transform="translate(' + l[0] + " " + l[1] + ") rotate(" + l[2] + ')"><path d="M0 -26 Q22 -6 0 26 Q-22 -6 0 -26Z" fill="#CFEBD6"/><path d="M0 -20 V20" stroke="#F1FAF3" stroke-width="3"/></g>'; });
+      [[180, 300], [228, 276], [276, 300]].forEach(function (p) { s += '<g transform="translate(' + p[0] + " " + p[1] + ')" fill="#D3EDDA"><ellipse cx="0" cy="6" rx="10" ry="8"/><circle cx="-9" cy="-8" r="4"/><circle cx="0" cy="-12" r="4"/><circle cx="9" cy="-8" r="4"/></g>'; });
+    } else if (t === "words") {
+      var tiles = [[60, 60, "a", "#FFE1DB", "#F5B8AA"], [900, 70, "b", "#DCE9FF", "#A9C4F2"], [80, 330, "N", "#DCE9FF", "#A9C4F2"], [930, 330, "V", "#FFE1DB", "#F5B8AA"], [965, 200, "A", "#FFF1B8", "#EED57A"]];
+      tiles.forEach(function (q, i) { s += '<g class="drift" style="animation-delay:' + (i * 0.5) + 's"><rect x="' + (q[0] - 26) + '" y="' + (q[1] - 26) + '" width="52" height="52" rx="12" fill="' + q[3] + '" stroke="' + q[4] + '" stroke-width="3"/><text x="' + q[0] + '" y="' + (q[1] + 11) + '" text-anchor="middle" font-size="30" font-weight="700" fill="' + q[4] + '" style="font-family:Fredoka,sans-serif">' + q[2] + "</text></g>"; });
+      s += '<g fill="#fff" stroke="' + d + '" stroke-width="3"><path d="M30 380 h120 a14 14 0 0 1 14 14 v28 a14 14 0 0 1 -14 14 h-80 l-18 16 v-16 h-22 a14 14 0 0 1 -14 -14 v-28 a14 14 0 0 1 14 -14Z"/></g>';
+      s += '<g fill="' + d + '"><circle cx="60" cy="409" r="5"/><circle cx="82" cy="409" r="5"/><circle cx="104" cy="409" r="5"/></g>';
+    } else if (t === "factory") {
+      s += '<rect x="0" y="396" width="1000" height="44" fill="#F6E7C1"/>';
+      for (var i = 0; i < 1000; i += 20) s += '<rect x="' + i + '" y="396" width="3" height="' + (i % 100 === 0 ? 22 : 12) + '" fill="#E2CC94"/>';
+      s += '<g fill="#fff" stroke="' + d + '" stroke-width="3"><rect x="846" y="340" width="30" height="40" rx="6"/><rect x="886" y="316" width="30" height="64" rx="6"/><rect x="926" y="284" width="30" height="96" rx="6"/></g>';
+      s += gear(70, 70, 34, "spin") + gear(126, 118, 22, "spinb") + gear(940, 70, 30, "spin");
+    } else if (t === "time") {
+      s += '<g transform="translate(910 320)"><circle r="150" fill="none" stroke="' + d + '" stroke-width="4"/><circle r="128" fill="none" stroke="' + g + '" stroke-width="3"/>';
+      for (var k = 0; k < 12; k++) s += '<rect x="-3" y="-146" width="6" height="' + (k % 3 ? 12 : 22) + '" rx="3" fill="' + d + '" transform="rotate(' + (k * 30) + ')"/>';
+      s += '<g class="spin" style="transform-box:view-box;transform-origin:910px 320px;animation-duration:60s"><rect x="-4" y="-100" width="8" height="100" rx="4" fill="' + d + '"/></g><circle r="10" fill="' + d + '"/></g>';
+      s += gear(80, 70, 32, "spin") + gear(134, 118, 20, "spinb");
+      s += '<ellipse cx="500" cy="420" rx="520" ry="70" fill="none" stroke="' + g + '" stroke-width="4"/><circle class="drift" cx="200" cy="380" r="9" fill="' + d + '"/><circle class="drift" cx="760" cy="374" r="7" fill="' + d + '" style="animation-delay:1s"/>';
+    }
+    return '<div class="hbg"><svg viewBox="0 0 1000 440" preserveAspectRatio="xMidYMid slice">' + s + "</svg></div>";
+  }
+  function heroStars(t) {
+    var P = { zoo: ["#7FCF95", "#F2B33D"], words: ["#7CA8F0", "#F5A08C"], factory: ["#F2B33D", "#E8742C"], time: ["#3CC2B0", "#F2B33D"] }[t] || ["#7CA8F0", "#F2B33D"], h = "";
+    [[4, 12], [44, 6], [92, 14], [96, 60], [62, 92], [36, 82]].forEach(function (s, i) { h += '<i class="hst" style="left:' + s[0] + "%;top:" + s[1] + "%;background:" + P[i % 2] + ";animation-delay:" + (i * 0.37).toFixed(2) + 's"></i>'; });
+    return h;
+  }
+  function lessonHero(o) {
+    var cols = ["#FF6B6B", "#FFA41B", "#2FB36B", "#3D8BFF"];
+    var stops = o.stops.map(function (t, i) { return '<div class="hstop" style="--c:' + cols[i % 4] + ';animation-delay:' + (0.25 + i * 0.1).toFixed(2) + 's"><b>' + (i + 1) + "</b><span>" + t + "</span></div>"; }).join("");
+    return '<div class="hz th-' + (o.theme || "plain") + '">' + heroBg(o.theme) + heroStars(o.theme) + '<div class="hchar">' + o.art + '</div><div class="hright"><div class="hkick">' + o.kick + '</div><div class="htitle">' + o.title + '</div><div class="hzh">' + o.zh + '</div><div class="hroute">' + stops +
+      '</div><div class="hbtns"><button class="btn hgo" id="startBtn">▶ Start <small>开始</small></button></div></div></div>';
+  }
+  stage.classList.add("hero"); document.body.classList.add("heroOn");
+  stage.innerHTML = lessonHero({ kick: "Grade 3 Grammar · Lesson", theme: "time", title: "Past Tense", zh: "动词过去式 · 坐时光机，和 Bolt 教授、小老鼠 Mo 一起学", stops: ["walk → walk<em>ed</em>", "go → <em>went</em>", "sit → s<em>a</em>t · fly → fl<em>ew</em>", "think → th<em>ought</em> · cut → cut"], art: '<svg viewBox="40 20 344 290">' + prof(92, 300, 0.95) + '<g transform="translate(-34 40)">' + machine() + '</g>' + mo(266, 92, 0.62) + '</svg>' });
+  document.getElementById("startBtn").onclick = function () { stage.classList.remove("hero"); document.body.classList.remove("heroOn"); ac(); playScene(0); };
+  dots();
+})();
+</script>
+</body>
+</html>
