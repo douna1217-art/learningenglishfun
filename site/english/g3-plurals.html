@@ -645,7 +645,7 @@ var LEVEL_ID = "g3-plurals", AUDIO_DIR = "audio/g3-plurals/";
   function stars(x, y) { var h = '<g transform="translate(' + x + ' ' + y + ')">'; [-70, 0, 70].forEach(function (dx, i) { h += '<g transform="translate(' + dx + ' ' + (i === 1 ? -14 : 0) + ')"><g class="pop" style="animation-delay:' + (i * 0.25) + 's"><path d="M0 -30 L9 -10 L30 -9 L13 5 L19 27 L0 15 L-19 27 L-13 5 L-30 -9 L-9 -10Z" fill="#FFD84D" stroke="#E0B400" stroke-width="3" stroke-linejoin="round"/></g></g>'; }); return h + "</g>"; }
 
   /* ---------------- the words ---------------- */
-  // rule r: s | es | ies | ys (a, e, i, o, u + y: just s) | ves | sp (special). Report tags: s es y f sp
+  // rule r: s | es | ies | ys (vowel + y: just s) | ves | sp (special). Report tags: s es y f sp
   var TAG = { s: "s", es: "es", ies: "y", ys: "y", ves: "f", sp: "sp" };
   var W = [
     ["cat", "cats", "s", 1], ["dog", "dogs", "s", 1], ["duck", "ducks", "s", 1], ["bird", "birds", "s", 1], ["hat", "hats", "s", 1], ["ball", "balls", "s", 1], ["book", "books", "s", 1],
@@ -673,8 +673,8 @@ var LEVEL_ID = "g3-plurals", AUDIO_DIR = "audio/g3-plurals/";
     var w = it.w, y = w.charAt(w.length - 2);
     if (it.r === "s") return ["Most words just add <b>s</b>.", "大多数词直接加 s。"];
     if (it.r === "es") return ["<b>" + w + "</b> ends in <b>" + lastBit(w) + "</b>, so add <b>es</b>.", w + " 以 " + lastBit(w) + " 结尾，所以加 es。"];
-    if (it.r === "ies") return ["Before the y is <b>" + y + "</b>, not a, e, i, o or u: cut the y, add <b>ies</b>.", "y 前面是 " + y + "，不是 a、e、i、o、u：去 y 加 ies。"];
-    if (it.r === "ys") return ["Before the y is <b>" + y + "</b>, one of a, e, i, o, u: just add <b>s</b>.", "y 前面是 " + y + "（a、e、i、o、u 之一），直接加 s。"];
+    if (it.r === "ies") return ["Before the y is <b>" + y + "</b>, a consonant: change the y to i and add <b>es</b>.", "y 前面是 " + y + "，是辅音字母：把 y 变成 i 再加 es。"];
+    if (it.r === "ys") return ["Before the y is <b>" + y + "</b>, a vowel: just add <b>s</b>.", "y 前面是 " + y + "，是元音字母：直接加 s。"];
     if (it.r === "ves") return ["<b>" + w + "</b> ends in <b>" + (/fe$/.test(w) ? "fe" : "f") + "</b>: cut it, add <b>ves</b>.", w + " 以 " + (/fe$/.test(w) ? "fe" : "f") + " 结尾：去掉，再加 ves。"];
     if (w === it.pl) return ["<b>" + w + "</b> is a special word: it does not add s.", w + " 是特殊词，不加 s。"];
     return ["<b>" + w + "</b> is a special word: it does not just add s.", w + " 是特殊词，不是加 s 就行。"];
