@@ -195,6 +195,52 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,ui-r
 .wrap .ctl{grid-area:ctl;max-width:none !important;width:auto;min-width:0;align-self:start}
 .posterMode .wrap .stage{width:min(860px, calc(100vw - 500px))}
 }
+/* start screen: centred, light and clean; each level picks a theme (colours + a background drawn from its own games) */
+.stage.hero{aspect-ratio:auto;max-width:980px !important;background:#fff;box-shadow:0 8px 0 #D6E2F3}
+.wrap .stage.hero{grid-column:1 / -1;justify-self:center;width:min(980px,calc(100vw - 32px))}
+.hz{--bg:#F5F9FF;--ink:#1E2A4A;--accL:#CFE2FF;--sub:#5B6B86;--r1:#E3EEFF;--r2:#F0F5FF;--r3:#C9DBF7;--kb:#1E2A4A;--kf:#fff;--line:#E1EAF6;
+position:relative;display:flex;align-items:center;gap:6px;padding:26px 28px;min-height:min(420px,calc(100vh - 140px));overflow:hidden;color:var(--ink);background:var(--bg)}
+.hbg{position:absolute;inset:0}
+.hbg svg{display:block;width:100%;height:100%}
+.hbg .spin{animation:hspin 40s linear infinite;transform-box:fill-box;transform-origin:50% 50%}
+.hbg .spinb{animation:hspin 60s linear infinite reverse;transform-box:fill-box;transform-origin:50% 50%}
+.hbg .drift{animation:hdrift 4s ease-in-out infinite alternate}
+.hst{position:absolute;width:16px;height:16px;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:htw 1.8s ease-in-out infinite}
+.hchar{position:relative;flex:0 0 42%;align-self:stretch;display:flex;align-items:center;justify-content:center}
+.hchar:before{content:"";position:absolute;left:50%;top:50%;width:min(290px,86%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--r1);box-shadow:0 0 0 12px var(--r2),0 0 0 14px var(--r3),0 0 0 30px var(--bg),0 0 0 32px var(--r3)}
+.hchar svg{position:relative;width:100%;height:auto;max-height:330px;animation:hbob 1.5s ease-in-out infinite alternate}
+.hright{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;min-width:0}
+.hkick{background:var(--kb);color:var(--kf);font-weight:900;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:5px 14px;border-radius:999px}
+.htitle{font-family:Fredoka,sans-serif;font-weight:700;font-size:clamp(32px,4.4vw,56px);line-height:1.02;color:var(--ink);text-shadow:0 4px 0 var(--accL);animation:hpop .6s cubic-bezier(.3,1.6,.5,1) both}
+.hzh{font-weight:800;color:var(--sub);font-size:15px}
+.hroute{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;max-width:450px;margin:4px 0 6px}
+.hstop{display:flex;align-items:center;gap:8px;background:#fff;color:#1E2A4A;border:2px solid var(--line);border-radius:14px;padding:6px 10px;box-shadow:0 4px 0 var(--c);font-family:Fredoka,sans-serif;font-weight:600;font-size:15px;line-height:1.15;text-align:left;animation:hpop .45s cubic-bezier(.3,1.6,.5,1) both}
+.hstop b{flex:0 0 28px;height:28px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center}
+.btn.hgo{background:#FFD84D;color:#2B1F6B;border:0;font-size:25px;padding:14px 32px;box-shadow:0 6px 0 #D99A00;animation:hpulse 1.2s ease-in-out infinite}
+.btn.hgo small{color:#5B4A00}
+.hz .btn.w{border:2px solid var(--line)}
+@keyframes hspin{to{transform:rotate(360deg)}}
+@keyframes hdrift{0%{transform:translateY(0)}100%{transform:translateY(-8px)}}
+@keyframes htw{0%,100%{transform:scale(.45) rotate(0)}50%{transform:scale(1.15) rotate(45deg)}}
+@keyframes hbob{0%{transform:translateY(0)}100%{transform:translateY(-10px)}}
+@keyframes hpulse{0%,100%{box-shadow:0 6px 0 #D99A00,0 0 0 0 #FFE58A}50%{box-shadow:0 6px 0 #D99A00,0 0 0 12px #FFE58A}}
+@keyframes hpop{0%{transform:scale(.3)}100%{transform:scale(1)}}
+/* themes */
+.hz.th-zoo{--bg:#F1FAF3;--ink:#17493A;--accL:#BFE8CB;--sub:#4F7563;--r1:#DDF3E3;--r2:#EDF9F0;--r3:#B8E2C4;--kb:#1F9E5A;--line:#D5EEDD}
+.hz.th-words{--bg:#F4F7FF;--ink:#1E2A4A;--accL:#D6E2FF;--sub:#5B6B86;--r1:#E3EBFF;--r2:#F0F4FF;--r3:#C9D8FA;--kb:#2F6FD6;--line:#DFE7FA}
+.hz.th-factory{--bg:#FFF9EC;--ink:#3B2D14;--accL:#FFE3A3;--sub:#7A6540;--r1:#FFF0CC;--r2:#FFF7E3;--r3:#F3D68F;--kb:#E8742C;--line:#F3E6C6}
+.hz.th-time{--bg:#F2FAF9;--ink:#1F2F5C;--accL:#BDEBE5;--sub:#55708A;--r1:#DEF4F1;--r2:#EEF9F7;--r3:#A9DDD5;--kb:#0F8C80;--line:#D5EEEA}
+@media (max-width:640px){.hz{flex-direction:column;padding:16px 12px 18px;gap:6px;min-height:0}.hchar{flex:none;width:80%;align-self:center}.hchar:before{width:150px}.hchar svg{max-height:150px}.hroute{gap:6px}.hstop{font-size:13px;padding:6px 7px;gap:6px}.hstop b{flex-basis:24px;height:24px;font-size:14px}.btn.hgo{font-size:22px;padding:12px 26px}.hzh{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.hbg .spin,.hbg .spinb,.hbg .drift,.hst,.hchar svg,.btn.hgo{animation:none}}
+/* computers: the start screen grows with the screen and fills its height */
+@media (min-width:900px) and (min-aspect-ratio:5/4){.hz{min-height:calc(100vh - 130px)}}
+@media (min-width:1200px) and (min-height:760px){.wrap .stage.hero{width:min(1130px,calc(100vw - 32px));max-width:1130px !important}.hz{zoom:1.15;min-height:calc((100vh - 130px) / 1.15)}}
+@media (min-width:1400px) and (min-height:860px){.wrap .stage.hero{width:min(1275px,calc(100vw - 32px));max-width:1275px !important}.hz{zoom:1.3;min-height:calc((100vh - 130px) / 1.3)}}
+@media (min-width:1650px) and (min-height:960px){.wrap .stage.hero{width:min(1470px,calc(100vw - 32px));max-width:1470px !important}.hz{zoom:1.5;min-height:calc((100vh - 130px) / 1.5)}}
+@media (min-width:1900px) and (min-height:1080px){.wrap .stage.hero{width:min(1665px,calc(100vw - 32px));max-width:1665px !important}.hz{zoom:1.7;min-height:calc((100vh - 130px) / 1.7)}}
+.heroOn .cap,.heroOn .ctl,.heroOn .board,.heroOn .dots{display:none}
+.hstop em{font-style:normal;color:#16733F;font-weight:700}
 </style>
 </head>
 <body>
@@ -1184,7 +1230,54 @@ var LEVEL_ID = "g3-parts-of-speech", AUDIO_DIR = "audio/g3-parts-of-speech/L-";
     location.href = LEVEL_ID + ".html?play=1";
   }
   try { var pe = document.getElementById("pet"), pp = window.MathPet && MathPet.get(); if (pe && pp) pe.innerHTML = MathPet.pic(pp, "happy", 48); } catch (e) {}
-  document.getElementById("startBtn").onclick = function () { ac(); playScene(0); };
+    // the start screen's background, drawn from each level's own games (light colours, thin lines, a few slow moving parts)
+  function heroBg(t) {
+    var C = { zoo: ["#E1F2E6", "#CFEBD6"], words: ["#E5EBFA", "#D3DDF5"], factory: ["#F5EBD3", "#EBDDB8"], time: ["#DFF0ED", "#C9E6E1"] }[t] || ["#E4EDF9", "#D3E0F3"];
+    var g = C[0], d = C[1], s = "";
+    s += '<defs><pattern id="hgrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0 H0 V40" fill="none" stroke="' + g + '" stroke-width="1.5"/></pattern></defs><rect width="1000" height="440" fill="url(#hgrid)"/>';
+    function gear(x, y, r, cls) {
+      var p = "", n = 10, i, a;
+      for (i = 0; i < n; i++) { a = i * Math.PI * 2 / n; p += '<rect x="' + (x - 6) + '" y="' + (y - r - 9) + '" width="12" height="14" rx="3" fill="' + d + '" transform="rotate(' + (a * 180 / Math.PI).toFixed(1) + " " + x + " " + y + ')"/>'; }
+      return '<g class="' + cls + '">' + p + '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + d + '"/><circle cx="' + x + '" cy="' + y + '" r="' + (r * 0.45).toFixed(1) + '" fill="#fff"/></g>';
+    }
+    if (t === "zoo") {
+      s += '<path d="M0 380 Q160 330 330 372 T660 360 T1000 350 V440 H0Z" fill="#DDF2E2"/><path d="M0 410 Q220 372 470 404 T1000 392 V440 H0Z" fill="#CFEBD6"/>';
+      s += '<path d="M600 404 H1000 M620 404 V376 M680 404 V376 M740 404 V376 M800 404 V376 M860 404 V376 M920 404 V376 M980 404 V376 M600 386 H1000" stroke="#C3E3CC" stroke-width="5" stroke-linecap="round"/>';
+      [[70, 70, 20], [930, 60, -30], [520, 34, 50], [40, 250, -10]].forEach(function (l) { s += '<g class="drift" transform="translate(' + l[0] + " " + l[1] + ") rotate(" + l[2] + ')"><path d="M0 -26 Q22 -6 0 26 Q-22 -6 0 -26Z" fill="#CFEBD6"/><path d="M0 -20 V20" stroke="#F1FAF3" stroke-width="3"/></g>'; });
+      [[180, 300], [228, 276], [276, 300]].forEach(function (p) { s += '<g transform="translate(' + p[0] + " " + p[1] + ')" fill="#D3EDDA"><ellipse cx="0" cy="6" rx="10" ry="8"/><circle cx="-9" cy="-8" r="4"/><circle cx="0" cy="-12" r="4"/><circle cx="9" cy="-8" r="4"/></g>'; });
+    } else if (t === "words") {
+      var tiles = [[60, 60, "a", "#FFE1DB", "#F5B8AA"], [900, 70, "b", "#DCE9FF", "#A9C4F2"], [80, 330, "N", "#DCE9FF", "#A9C4F2"], [930, 330, "V", "#FFE1DB", "#F5B8AA"], [965, 200, "A", "#FFF1B8", "#EED57A"]];
+      tiles.forEach(function (q, i) { s += '<g class="drift" style="animation-delay:' + (i * 0.5) + 's"><rect x="' + (q[0] - 26) + '" y="' + (q[1] - 26) + '" width="52" height="52" rx="12" fill="' + q[3] + '" stroke="' + q[4] + '" stroke-width="3"/><text x="' + q[0] + '" y="' + (q[1] + 11) + '" text-anchor="middle" font-size="30" font-weight="700" fill="' + q[4] + '" style="font-family:Fredoka,sans-serif">' + q[2] + "</text></g>"; });
+      s += '<g fill="#fff" stroke="' + d + '" stroke-width="3"><path d="M30 380 h120 a14 14 0 0 1 14 14 v28 a14 14 0 0 1 -14 14 h-80 l-18 16 v-16 h-22 a14 14 0 0 1 -14 -14 v-28 a14 14 0 0 1 14 -14Z"/></g>';
+      s += '<g fill="' + d + '"><circle cx="60" cy="409" r="5"/><circle cx="82" cy="409" r="5"/><circle cx="104" cy="409" r="5"/></g>';
+    } else if (t === "factory") {
+      s += '<rect x="0" y="396" width="1000" height="44" fill="#F6E7C1"/>';
+      for (var i = 0; i < 1000; i += 20) s += '<rect x="' + i + '" y="396" width="3" height="' + (i % 100 === 0 ? 22 : 12) + '" fill="#E2CC94"/>';
+      s += '<g fill="#fff" stroke="' + d + '" stroke-width="3"><rect x="846" y="340" width="30" height="40" rx="6"/><rect x="886" y="316" width="30" height="64" rx="6"/><rect x="926" y="284" width="30" height="96" rx="6"/></g>';
+      s += gear(70, 70, 34, "spin") + gear(126, 118, 22, "spinb") + gear(940, 70, 30, "spin");
+    } else if (t === "time") {
+      s += '<g transform="translate(910 320)"><circle r="150" fill="none" stroke="' + d + '" stroke-width="4"/><circle r="128" fill="none" stroke="' + g + '" stroke-width="3"/>';
+      for (var k = 0; k < 12; k++) s += '<rect x="-3" y="-146" width="6" height="' + (k % 3 ? 12 : 22) + '" rx="3" fill="' + d + '" transform="rotate(' + (k * 30) + ')"/>';
+      s += '<g class="spin" style="transform-box:view-box;transform-origin:910px 320px;animation-duration:60s"><rect x="-4" y="-100" width="8" height="100" rx="4" fill="' + d + '"/></g><circle r="10" fill="' + d + '"/></g>';
+      s += gear(80, 70, 32, "spin") + gear(134, 118, 20, "spinb");
+      s += '<ellipse cx="500" cy="420" rx="520" ry="70" fill="none" stroke="' + g + '" stroke-width="4"/><circle class="drift" cx="200" cy="380" r="9" fill="' + d + '"/><circle class="drift" cx="760" cy="374" r="7" fill="' + d + '" style="animation-delay:1s"/>';
+    }
+    return '<div class="hbg"><svg viewBox="0 0 1000 440" preserveAspectRatio="xMidYMid slice">' + s + "</svg></div>";
+  }
+  function heroStars(t) {
+    var P = { zoo: ["#7FCF95", "#F2B33D"], words: ["#7CA8F0", "#F5A08C"], factory: ["#F2B33D", "#E8742C"], time: ["#3CC2B0", "#F2B33D"] }[t] || ["#7CA8F0", "#F2B33D"], h = "";
+    [[4, 12], [44, 6], [92, 14], [96, 60], [62, 92], [36, 82]].forEach(function (s, i) { h += '<i class="hst" style="left:' + s[0] + "%;top:" + s[1] + "%;background:" + P[i % 2] + ";animation-delay:" + (i * 0.37).toFixed(2) + 's"></i>'; });
+    return h;
+  }
+  function lessonHero(o) {
+    var cols = ["#FF6B6B", "#FFA41B", "#2FB36B", "#3D8BFF"];
+    var stops = o.stops.map(function (t, i) { return '<div class="hstop" style="--c:' + cols[i % 4] + ';animation-delay:' + (0.25 + i * 0.1).toFixed(2) + 's"><b>' + (i + 1) + "</b><span>" + t + "</span></div>"; }).join("");
+    return '<div class="hz th-' + (o.theme || "plain") + '">' + heroBg(o.theme) + heroStars(o.theme) + '<div class="hchar">' + o.art + '</div><div class="hright"><div class="hkick">' + o.kick + '</div><div class="htitle">' + o.title + '</div><div class="hzh">' + o.zh + '</div><div class="hroute">' + stops +
+      '</div><div class="hbtns"><button class="btn hgo" id="startBtn">▶ Start <small>开始</small></button></div></div></div>';
+  }
+  stage.classList.add("hero"); document.body.classList.add("heroOn");
+  stage.innerHTML = lessonHero({ kick: "Grade 3 Grammar · Lesson", theme: "words", title: "Parts of Speech", zh: "词性 · 和 Bolt 教授、单词小怪兽一起学", stops: ["<em>noun</em> · a cat, a park", "<em>verb</em> · run, eat", "<em>adjective</em> · big, red", "<em>pronoun</em> · she · <em>adverb</em> · fast"], art: '<svg viewBox="10 60 590 260">' + prof(80, 310, 0.8) + monster("n", 230, 300, 1, "hm1", true) + monster("v", 370, 300, 1.05, "hm2", true) + monster("a", 510, 300, 1, "hm3", true) + "</svg>" });
+  document.getElementById("startBtn").onclick = function () { stage.classList.remove("hero"); document.body.classList.remove("heroOn"); ac(); playScene(0); };
   dots();
 })();
 </script>
