@@ -1,0 +1,7 @@
+@media (min-width:900px) and (min-aspect-ratio:5/4){
+.wrap{max-width:1700px;display:grid;grid-template-columns:auto minmax(300px,420px);justify-content:center;column-gap:22px;grid-template-areas:"top top" "bar bar" "gtitle gtitle" "stage panel";align-items:start}
+.top{grid-area:top}.bar{grid-area:bar}.gtitle{grid-area:gtitle}
+.wrap .stage{grid-area:stage;width:min(calc((100vh - 170px) * 600 / 330), calc(100vw - 500px));max-width:none;min-width:0;margin:0}
+.wrap .panel{grid-area:panel;margin:0;max-width:none;width:auto;min-width:0}
+.zbtns{grid-template-columns:repeat(2,1fr)}
+}

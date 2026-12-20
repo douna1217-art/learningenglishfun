@@ -1,0 +1,52 @@
+# learning-english-fun.com: how we build things
+
+A kids' English and math site. The owner reviews in Chinese: report in Chinese, with short progress lines.
+
+## Working rules
+- Develop on the session's `claude/...` branch. Push to `main` only when the owner says 上线 (or the same in other words).
+- Go live like this:
+  1. `git fetch -q origin main && git merge-base --is-ancestor origin/main HEAD`
+  2. `NODE_PATH=/tmp/jsd/node_modules:$(npm root -g) bash tools/run_all_tests.sh`. The last line must be "all checks passed".
+  3. `git checkout -q -- tools/audit/`
+  4. `git push origin HEAD:main`
+  5. Poll the live site with `curl -L` and `?nocache=$RANDOM`.
+- Discuss new games, big redesigns and new books in chat first. The owner previews every new game before it goes live.
+- Test like a real child before handing over:
+  - type key by key, drag, click through the whole flow;
+  - at phone 390×844, tablet 820×1180 and laptop 1366×690;
+  - send screenshots.
+- Never `git add -A` on the whole repo; add named paths. Keep the repo root clean; previews go in the scratchpad.
+- Commands for the owner's terminal must be ONE line starting `cd /Users/nadou/Desktop/learningenglishfun && ...`.
+- Never ask the owner to paste keys in chat; keys go only into hidden prompts in their terminal.
+- ES2017 only. Original games only. Stop and ask when the owner says 停止 or stop.
+
+## Look and feel
+- Nothing dashed or semi-transparent, except a dashed outline where a ten or hundred was moved.
+- The pet stays visible top-left. Keep the frog's colour. Keep the 🔔 button. Don't change the homepage hero.
+- The site stays English-focused: books get no Chinese labels, and Chinese text uses natural school-textbook terms.
+
+## Teaching rules (lessons and games)
+- Teach before asking, one thing at a time, then practise it right away. Go from easy to hard and mix everything at the end.
+- No hints before the child answers. A wrong pick is explained, then the child picks again.
+- **Pictures, narration and on-screen text must always agree.** If the narration says "two children", exactly two children appear. Count words in sentences and signs ("two foxes") must match the number drawn, and the answer explanations must say the same number.
+- Every example sentence gets a matching animation and picture.
+- Explain a rule one case at a time, each with its own example. For instance, the y rule:
+  - vowel + y → just add s (toy → toys);
+  - consonant + y → change y to i and add es (baby → babies).
+- Narration is slow. One Pause/Play toggle sits below the stage.
+- Each game item has only ONE answer in its tray that fits.
+- Numbers are not adjectives. Use only pronouns that were taught.
+
+## Page layout for English Skills levels (lesson + game pages)
+Reuse `tools/english_level_kit/`.
+- **Wide screens** (min-width 900px and landscape):
+  - picture on the left, text and questions on the right;
+  - the stage is as big as the screen height allows;
+  - copy `wide-game.css` into game pages and `wide-lesson.css` into lesson pages;
+  - phones and tablets keep the single column.
+- **Start screen**: use `hero.py` (CSS from `hero.css`, JS from `hero.js`).
+  - The screen is centred, full width, dark purple with turning rays and twinkling stars.
+  - The level's own characters sit on the left.
+  - On the right: a big outlined title, the four games as numbered cards, a yellow Start button with a glowing ring, and "Watch the lesson".
+  - The Start button must not move: the glow is a box-shadow, so automated clicks work.
+- Check every new page for no sideways scroll at all three sizes, and at 1920×1000.
