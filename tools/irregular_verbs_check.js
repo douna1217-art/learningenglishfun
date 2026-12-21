@@ -51,7 +51,7 @@ setTimeout(() => { console.log("TIMED OUT: irregular_verbs_check took over 540 s
     await page.evaluate(() => {
       const t = Object.keys(window.PETS)[0];
       localStorage.setItem("lef_pet_v1", JSON.stringify({ type: t, name: "Mochi", hunger: 50, stars: 5, owned: [], eq: {}, toys: [], home: {} }));
-      localStorage.setItem("lef_skills_v1", JSON.stringify({ lv: { "g3-parts-of-speech": { best: 3, plays: 1, seen: 1, last: 1, lastStars: 3 }, "g3-plurals": { best: 3, plays: 1, seen: 1, last: 1, lastStars: 3 } } }));
+      localStorage.setItem("lef_skills_v1", JSON.stringify({ lv: { "g3-parts-of-speech": { best: 3, plays: 1, seen: 1, last: 1, lastStars: 3 }, "g3-plurals": { best: 3, plays: 1, seen: 1, last: 1, lastStars: 3 }, "g3-abstract-nouns": { best: 3, plays: 1, seen: 1, last: 1, lastStars: 3 } } }));
     });
     await page.reload();
     await page.waitForFunction(() => window.EnglishSkills && window.ALL && window.ALL.length > 1000);

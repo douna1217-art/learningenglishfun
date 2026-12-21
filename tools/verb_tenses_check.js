@@ -51,7 +51,7 @@ setTimeout(() => { console.log("TIMED OUT: verb_tenses_check took over 540 s"); 
       const t = Object.keys(window.PETS)[0];
       localStorage.setItem("lef_pet_v1", JSON.stringify({ type: t, name: "Mochi", hunger: 50, stars: 5, owned: [], eq: {}, toys: [], home: {} }));
       const done = { best: 3, plays: 1, seen: 1, last: 1, lastStars: 3 };
-      localStorage.setItem("lef_skills_v1", JSON.stringify({ lv: { "g3-parts-of-speech": done, "g3-plurals": done, "g3-comparatives": done, "g3-irregular-verbs": done } }));
+      localStorage.setItem("lef_skills_v1", JSON.stringify({ lv: { "g3-parts-of-speech": done, "g3-plurals": done, "g3-abstract-nouns": done, "g3-comparatives": done, "g3-irregular-verbs": done } }));
     });
     await page.reload();
     await page.waitForFunction(() => window.EnglishSkills && window.ALL && window.ALL.length > 1000);
