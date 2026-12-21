@@ -23,7 +23,7 @@ let pass = 0, fail = 0; const ok = (c, n) => { if (c) pass++; else { fail++; con
     await snap("000-hero");
     await p.click("#startBtn");
     let lastKey = "", nShot = 0;
-    const SHOTK = process.env.ALLSHOTS ? null : /^(a1|a3|a4|b2|b4|b7|c1|c2|c3|c6|c7|c8|d1|d4|d5|e2|f2|g3|k3|k4|z6)$/;
+    const SHOTK = process.env.ALLSHOTS ? null : /^(a1|a3|a3k|a3c|c0|a3p|a3l|a3n|a3t|a4|b2|b4|b7|c1|c2|c3|c6|c7|c8|d1|d4|d5|e2|f2|g3|k3|k4|z6)$/;
     const watcher = setInterval(async () => { try { const k = await p.evaluate(() => window.__key); if (k && k !== lastKey) { lastKey = k; const my = ++nShot; if (!SHOTK || SHOTK.test(k)) setTimeout(() => { snap(String(my).padStart(3, "0") + "-" + k).catch(() => {}); }, 3200 / RATE + 300); } } catch (e) {} }, 250);
     const SC = await p.evaluate(() => document.querySelectorAll("#dots i").length);
     ok(SC === 7, name + " 7 scenes " + SC);
@@ -41,10 +41,11 @@ let pass = 0, fail = 0; const ok = (c, n) => { if (c) pass++; else { fail++; con
           const ms = await p.evaluate(() => window.__sort.cards);
           // a wrong bin first: refused
           const first = await p.evaluate(() => { const c = document.querySelector(".scard:not(.used)"); return [c.dataset.i, window.__sort.cards[+c.dataset.i]]; });
-          await dragTo(`.scard[data-i="${first[0]}"]`, `.sdoor[data-m="${first[1] === "c" ? "a" : "c"}"]`);
+          const wrongBin = await p.evaluate((m) => [...document.querySelectorAll(".sdoor")].map((d) => d.dataset.m).find((x) => x !== m), first[1]);
+          await dragTo(`.scard[data-i="${first[0]}"]`, `.sdoor[data-m="${wrongBin}"]`);
           await p.waitForTimeout(400);
           ok(await p.locator(".scard.used").count() === 0, name + " wrong bin refused");
-          await snap("sortwrong");
+          await snap("sortwrong-" + sc);
           await p.waitForFunction(() => window.__sort.ready, null, { timeout: 30000 });
           for (let i = 0; i < ms.length; i++) {
             if (i % 2) { await press(`.scard[data-i="${i}"]`); await press(`.sdoor[data-m="${ms[i]}"]`); }
@@ -52,7 +53,7 @@ let pass = 0, fail = 0; const ok = (c, n) => { if (c) pass++; else { fail++; con
             await p.waitForFunction(() => window.__sort.ready || window.__sort.done, null, { timeout: 30000 });
           }
           ok(await p.locator(".scard.used").count() === ms.length, name + " all sorted");
-          await snap("sorted");
+          await snap("sorted-" + sc);
           await p.waitForFunction(() => !document.querySelector(".scard"), null, { timeout: 60000 });
         }
         if (st === "quiz") {

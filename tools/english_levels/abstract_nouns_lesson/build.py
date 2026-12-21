@@ -43,6 +43,9 @@ css = """.boxb.shake2{animation:shake .35s 2}
 .wag2{animation:wag2 .3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:100% 100%}
 @keyframes wag2{0%{transform:rotate(-12deg)}100%{transform:rotate(12deg)}}
 .sdoors.two{grid-template-columns:1fr 1fr}
+.sdoors.four{grid-template-columns:repeat(4,1fr);gap:6px}.sdoors.four .sdoor{min-height:70px;padding:6px 2px}.sdoors.four b{font-size:15px}
+@media (max-width:520px){.sdoors.four b{font-size:12px;letter-spacing:0}}
+.hi>g{animation:hop2 .5s ease-in-out 2;transform-box:fill-box;transform-origin:50% 100%}
 .sdoor small{display:block;font-size:12px;font-weight:700;color:#4A5878}
 .sdoor .sin span{display:inline-block;margin:2px 4px;padding:1px 8px;background:#fff;border-radius:8px;font-size:15px}
 .scards.srow{flex-direction:row;flex-wrap:wrap}

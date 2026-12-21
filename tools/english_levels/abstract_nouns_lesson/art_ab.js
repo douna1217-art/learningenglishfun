@@ -1,6 +1,7 @@
   /* ===================== Level 3 Abstract nouns: Bolt's Magic Noun Box ===================== */
   WINS.t = [404, 40];
   CUR = "t";
+  SFX.meow = function () { var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain(); o.type = "sawtooth"; o.frequency.setValueAtTime(520, t); o.frequency.linearRampToValueAtTime(760, t + 0.18); o.frequency.linearRampToValueAtTime(430, t + 0.55); f.type = "bandpass"; f.frequency.value = 1300; f.Q.value = 2; o.connect(f); f.connect(g); g.connect(c.destination); env(c, g, t, 0.03, 0.5, 0.5); o.start(t); o.stop(t + 0.6); };
   SFX.cough = function () { var c = ac(); if (!c) return; [0, 0.32].forEach(function (d) { var t = c.currentTime + d, n = noise(c, 0.25), f = c.createBiquadFilter(), g = c.createGain(); f.type = "bandpass"; f.frequency.value = 520; f.Q.value = 1.2; n.connect(f); f.connect(g); g.connect(c.destination); env(c, g, t, 0.01, 0.9, 0.22); n.start(t); }); };
   SFX.clang = function () { var c = ac(); if (!c) return; [520, 780, 1170].forEach(function (fq) { var t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.type = "triangle"; o.frequency.value = fq; o.connect(g); g.connect(c.destination); env(c, g, t, 0.003, 0.25, 0.7); o.start(t); o.stop(t + 0.75); }); };
   var BOXX = 250, BOXY = 258;

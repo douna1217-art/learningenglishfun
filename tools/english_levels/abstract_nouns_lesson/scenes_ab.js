@@ -59,23 +59,23 @@
   // sort the cards: things go IN THE BOX, feelings go to the FEELINGS CLOUD
   var BINS = [["c", "IN THE BOX", "you can touch it", CC[0], CC[1]], ["a", "FEELINGS CLOUD", "you can feel it", ABC[0], ABC[1]]];
   function sortTask(q, cb) {
-    var my = run, busy = false, sel = null, left = q.cards.length, st = { cards: q.cards.map(function (c) { return c.m; }), ready: true };
+    var bins = q.bins || BINS, my = run, busy = false, sel = null, left = q.cards.length, st = { cards: q.cards.map(function (c) { return c.m; }), ready: true };
     window.__sort = st;
     var order = q.cards.map(function (c, i) { return i; }).sort(function () { return Math.random() - 0.5; });
-    chEl.innerHTML = '<div class="sd"><div class="scards srow">' + order.map(function (i) { return '<div class="scard" data-i="' + i + '">' + q.cards[i].t + "</div>"; }).join("") + '</div><div class="sdoors two">' + BINS.map(function (b) { return '<div class="sdoor" data-m="' + b[0] + '" style="border-color:' + b[3] + ";background:" + b[4] + '"><b style="color:' + b[3] + '">' + b[1] + '</b><small>' + b[2] + '</small><div class="sin"></div></div>'; }).join("") + "</div></div>";
+    chEl.innerHTML = '<div class="sd"><div class="scards srow">' + order.map(function (i) { return '<div class="scard" data-i="' + i + '">' + q.cards[i].t + "</div>"; }).join("") + '</div><div class="sdoors ' + (q.bins ? "four" : "two") + '">' + bins.map(function (b) { return q.bins ? '<div class="sdoor" data-m="' + b[0] + '" style="border-color:' + b[2] + ";background:" + b[3] + '"><b style="color:' + b[2] + '">' + b[1] + '</b><div class="sin"></div></div>' : '<div class="sdoor" data-m="' + b[0] + '" style="border-color:' + b[3] + ";background:" + b[4] + '"><b style="color:' + b[3] + '">' + b[1] + '</b><small>' + b[2] + '</small><div class="sin"></div></div>'; }).join("") + "</div></div>";
     setTimeout(function () { try { chEl.scrollIntoView({ block: "nearest" }); } catch (e) {} }, 0);
     function drop(card, door) {
       if (busy || paused || my !== run || !door) return;
       var c = q.cards[+card.getAttribute("data-i")], m = door.getAttribute("data-m");
       card.classList.remove("sel"); sel = null;
       if (m !== c.m) {
-        var r = q.no[m]; busy = true; st.ready = false; SFX.buzz(); shakeEl(door); caption(r[1], r[2]);
+        var r = q.no[m] || q.no; busy = true; st.ready = false; SFX.buzz(); shakeEl(door); caption(r[1], r[2]);
         say(r[0], function () { if (my !== run) return; busy = false; st.ready = true; caption(q.ask[1], q.ask[2]); });
         return;
       }
       card.classList.add("used"); door.querySelector(".sin").insertAdjacentHTML("beforeend", "<span>" + c.t + "</span>"); SFX.ding();
       busy = true; st.ready = false;
-      var t = c.m === "c" ? feedBox(wtag(c.t, CC[0]), 470, 120) : (function () { add(glow("sg", 470, 130, c.f, 0.9, c.t)); later(function () { moveTo("sg", 330, 40, 0.9, 900); SFX.chime(); }, 100); later(function () { rm("sg"); }, 1200); return 1300; })();
+      var t = q.bins ? (catAdd(c.m, c.t), 600) : c.m === "c" ? feedBox(wtag(c.t, CC[0]), 470, 120) : (function () { add(glow("sg", 470, 130, c.f, 0.9, c.t)); later(function () { moveTo("sg", 330, 40, 0.9, 900); SFX.chime(); }, 100); later(function () { rm("sg"); }, 1200); return 1300; })();
       wait(function () {
         if (my !== run) return; busy = false; st.ready = true;
         if (--left === 0) { st.done = true; caption(q.ok[1], q.ok[2]); say(q.ok[0], function () { if (my !== run) return; wait(function () { chEl.innerHTML = ""; cb(); }, 400); }); }
@@ -87,6 +87,21 @@
     Array.prototype.forEach.call(chEl.querySelectorAll(".sdoor"), function (d) { d.addEventListener("click", function () { if (sel) drop(sel, d); }); });
   }
 
+
+  /* ---------- noun groups on the stage: people, places, animals, things ---------- */
+  var CATS = [["p", "PEOPLE", "#E5533D", "#FFE1DB"], ["l", "PLACES", "#2F6FD6", "#DCE9FF"], ["n", "ANIMALS", "#1F9E5A", "#DDF7E8"], ["t", "THINGS", "#B07A00", "#FFF1C7"]];
+  var CATX = { p: 116, l: 192, n: 268, t: 344 }, CATN = {};
+  function catC(k) { return CATS.filter(function (c) { return c[0] === k; })[0]; }
+  function catHead(k, quiet) { var c = catC(k), x = CATX[k], g = $("cats"); if (!g) return; CATN[k] = 0; g.insertAdjacentHTML("beforeend", '<g id="ch_' + k + '" class="cath"><g class="pop"><rect x="' + (x - 36) + '" y="14" width="72" height="28" rx="9" fill="' + c[3] + '" stroke="' + c[2] + '" stroke-width="3"/><text x="' + x + '" y="33" text-anchor="middle" font-size="13" font-weight="900" fill="' + c[2] + '" style="font-family:Nunito,sans-serif">' + c[1] + '</text></g></g>'); if (!quiet) SFX.ding(); }
+  function catLit(k) { CATS.forEach(function (c) { var r = document.querySelector("#ch_" + c[0] + " rect"); if (r) r.setAttribute("stroke-width", c[0] === k ? 6 : 3); }); }
+  function catAdd(k, w) { var c = catC(k), x = CATX[k], n = CATN[k] || 0, y = 62 + n * 28, ww = w.length * 8 + 18, g = $("cats"); if (!g) return; CATN[k] = n + 1; g.insertAdjacentHTML("beforeend", '<g class="catw"><g class="pop"><rect x="' + (x - ww / 2) + '" y="' + (y - 12) + '" width="' + ww + '" height="25" rx="8" fill="#fff" stroke="' + c[2] + '" stroke-width="2.5"/><text x="' + x + '" y="' + (y + 6) + '" text-anchor="middle" font-size="15" font-weight="600" fill="#1E2A4A" style="font-family:Fredoka,sans-serif">' + w + "</text></g></g>"); SFX.pop(); }
+  // every word card goes into the box, one after another; the group signs stay
+  function eatCats() { var ws = document.querySelectorAll("#cats .catw"); lid(true); Array.prototype.forEach.call(ws, function (w, i) { later(function () { w.style.transition = "transform .4s ease-in, opacity .4s"; var r = w.getBBox(); w.style.transform = "translate(" + (BOXX - (r.x + r.width / 2)) + "px," + (BOXY - 80 - (r.y + r.height / 2)) + "px) scale(.3)"; later(function () { if (w.parentNode) w.parentNode.removeChild(w); SFX.chomp(); }, 420); }, i * 260); }); later(function () { lid(false); boxShake(); SFX.burp(); }, ws.length * 260 + 500); }
+  // the two kinds of nouns, side by side at the top of the stage
+  var KINDS = { c: [155, "CONCRETE", CC], a: [305, "ABSTRACT", ABC] };
+  function kindSign(k) { var g = $("kinds"); if (!g) { add('<g id="kinds"></g>'); g = $("kinds"); } var d = KINDS[k]; g.insertAdjacentHTML("beforeend", '<g id="kd_' + k + '"><g class="pop"><rect x="' + (d[0] - 66) + '" y="14" width="132" height="54" rx="12" fill="' + d[2][1] + '" stroke="' + d[2][0] + '" stroke-width="3"/><text x="' + d[0] + '" y="38" text-anchor="middle" font-size="16" font-weight="900" fill="' + d[2][0] + '" style="font-family:Nunito,sans-serif">' + d[1] + '</text><text x="' + d[0] + '" y="58" text-anchor="middle" font-size="14" font-weight="800" fill="' + d[2][0] + '" style="font-family:Nunito,sans-serif">NOUNS</text></g></g>'); SFX.ding(); }
+  // light one sign; with dim, the other turns grey
+  function kindLit(k, dim) { ["c", "a"].forEach(function (j) { var g = $("kd_" + j); if (!g) return; var r = g.querySelector("rect"), t = g.querySelectorAll("text"), d = KINDS[j], off = dim && j !== k; r.setAttribute("stroke-width", j === k ? 6 : 3); r.setAttribute("fill", off ? "#EEF0F4" : d[2][1]); r.setAttribute("stroke", off ? "#9AA3B5" : d[2][0]); Array.prototype.forEach.call(t, function (x) { x.setAttribute("fill", off ? "#9AA3B5" : d[2][0]); }); }); }
   var BTNS = false;
   // the buttons on the box become the answers: the child taps the box itself
   function btnAsk() { var b = $("btns"); if (b) { b.id = "sent"; b.setAttribute("data-hint", "Tap a button on the box <small>点盒子上的按钮</small>"); } }
@@ -104,23 +119,59 @@
           var k = $("kim"); if (k) k.firstChild.classList.remove("hopr");
           atW("a2", "eat", function () { lid(true); SFX.chomp(); later(function () { lid(false); }, 500); });
         }],
-        ["a3", "A <b>noun</b> is a word for a <b>person</b>, a <b>place</b>, or a <b>thing</b>.", "名词就是表示人、地方或者东西的词。", function () {
-          atW("a3", "person", function () { add(wcard2("n1", "girl", 150, 110, "#2F6FD6")); pic(kimAt(440), "party"); SFX.pop(); });
-          atW("a3", "place", function () { add(wcard2("n2", "park", 250, 110, "#2F6FD6")); pic(kimAt(440), "park"); SFX.pop(); });
-          atW("a3", "thing", function () { add(wcard2("n3", "cake", 350, 110, "#2F6FD6")); pic(kimAt(420) + table(520) + cake(520, GY - 52, 1), "party"); SFX.pop(); });
+        ["a3", "A <b>noun</b> is a naming word. There are <b>two kinds</b> of nouns: <b>concrete nouns</b> and <b>abstract nouns</b>.", "名词就是表示名称的词。名词分两类：具体名词和抽象名词。", function () {
+          atW("a3", "concrete", function () { kindSign("c"); });
+          atW("a3", "abstract", function () { kindSign("a"); });
         }],
-        ["a4", "Girl, park, cake. In they go!", "girl、park、cake，进盒子吧！", function () {
-          lid(true);
-          atW("a4", "girl", function () { moveTo("n1", BOXX, BOXY - 70, 0.3, 450); later(function () { rm("n1"); SFX.chomp(); }, 470); });
-          atW("a4", "park", function () { moveTo("n2", BOXX, BOXY - 70, 0.3, 450); later(function () { rm("n2"); SFX.chomp(); }, 470); });
-          atW("a4", "cake", function () { moveTo("n3", BOXX, BOXY - 70, 0.3, 450); later(function () { rm("n3"); SFX.chomp(); lid(false); boxShake(); }, 470); later(SFX.burp, 900); });
+        ["a3k", "You can <b>see</b> or <b>touch</b> a concrete noun. You <b>can't touch</b> an abstract noun, like a feeling. First, let's learn <b>concrete nouns</b>!", "具体名词，你能看见或摸到。抽象名词摸不着，比如一种感觉。我们先来学具体名词！", function () {
+          atW("a3k", "touch", function () { kindLit("c"); add(ball("kb", 155, 108, "#2F6FD6")); SFX.pop(); });
+          atW("a3k", "feeling", function () { kindLit("a"); add('<g id="kh">' + hearts(305, 108) + "</g>"); SFX.chime(); });
+          atW("a3k", "first", function () { kindLit("c", true); });
+        }],
+        ["a3c", "A concrete noun names a <b>person</b>, a <b>place</b>, an <b>animal</b>, or a <b>thing</b>.", "具体名词可以是人、地方、动物或东西。", function () {
+          atW("a3c", "names", function () { rm("kinds"); rm("kb"); rm("kh"); add('<g id="cats"></g>'); SFX.pop(); });
+          atW("a3c", "person", function () { catHead("p"); });
+          atW("a3c", "place", function () { catHead("l"); });
+          atW("a3c", "animal", function () { catHead("n"); });
+          atW("a3c", "thing", function () { catHead("t"); });
+        }],
+        ["a3p", "First, <b>people</b>. Kim is a <b>girl</b>. Professor Bolt is a <b>teacher</b>. Here is a <b>doctor</b>. Girl, teacher, and doctor are nouns.", "第一类：人。Kim 是一个女孩（girl），Bolt 教授是一位老师（teacher），这是一位医生（doctor）。girl、teacher 和 doctor 都是名词。", function () {
+          catLit("p"); pic(kimAt(470), "party");
+          atW("a3p", "girl", function () { kimHop(); catAdd("p", "girl"); });
+          atW("a3p", "teacher", function () { var k = $("kim"); if (k) k.firstChild.classList.remove("hopr"); cls("prof", "hi"); catAdd("p", "teacher"); });
+          atW("a3p", "doctor", function () { cls("prof", "hi", false); pic(kid("doc", 470, GY, 0.82, { shirt: "#FFFFFF", pants: "#5B6B86", hair: "#2B1B0E" }) + '<rect x="474" y="' + (GY - 52) + '" width="10" height="3.5" fill="#E5533D"/><rect x="477.3" y="' + (GY - 55.3) + '" width="3.5" height="10" fill="#E5533D"/>', "home"); catAdd("p", "doctor"); });
+        }],
+        ["a3l", "Next, <b>places</b>. Kim plays in the <b>park</b>. Kim lives in a <b>home</b>. Kim visits the <b>zoo</b>. Park, home, and zoo are nouns.", "第二类：地方。Kim 在公园（park）玩，Kim 住在家里（home），Kim 去动物园（zoo）参观。park、home 和 zoo 都是名词。", function () {
+          catLit("l"); pic(kimAt(470), "park");
+          atW("a3l", "park", function () { catAdd("l", "park"); });
+          atW("a3l", "home", function () { pic(kimAt(470), "home"); catAdd("l", "home"); });
+          atW("a3l", "zoo", function () { pic(kimAt(420) + '<g><rect x="490" y="' + (GY - 110) + '" width="10" height="110" fill="#8A5A20"/><rect x="566" y="' + (GY - 110) + '" width="10" height="110" fill="#8A5A20"/><rect x="484" y="' + (GY - 128) + '" width="98" height="30" rx="8" fill="#2FB36B" stroke="#16733F" stroke-width="3"/><text x="533" y="' + (GY - 106) + '" text-anchor="middle" font-size="20" font-weight="900" fill="#fff" style="font-family:Fredoka,sans-serif">ZOO</text></g>', "park"); catAdd("l", "zoo"); });
+        }],
+        ["a3n", "Then, <b>animals</b>. A <b>dog</b> is an animal. A <b>cat</b> is an animal. A <b>fish</b> is an animal. Dog, cat, and fish are nouns.", "第三类：动物。狗（dog）、猫（cat）、鱼（fish）都是动物。dog、cat 和 fish 都是名词。", function () {
+          catLit("n"); pic("", "park");
+          atW("a3n", "dog", function () { pic(dog("dg", 470, GY, 0.9), "park"); catAdd("n", "dog"); });
+          atW("a3n", "cat", function () { pic(kitten("kt", 480, GY, 1), "home"); SFX.meow && SFX.meow(); catAdd("n", "cat"); });
+          atW("a3n", "fish", function () { pic('<g transform="translate(480 ' + (GY - 40) + ')"><path d="M-46 -40 h92 v60 q0 20 -20 20 h-52 q-20 0 -20 -20Z" fill="#DCEFFF" stroke="#8FA3C0" stroke-width="3"/><g class="wv"><ellipse cx="0" cy="0" rx="16" ry="10" fill="#FFB020"/><path d="M14 0 l14 -10 v20Z" fill="#FFB020"/><circle cx="-8" cy="-2" r="2.4" fill="#1E2A4A"/></g></g>', "home"); catAdd("n", "fish"); });
+        }],
+        ["a3t", "Last, <b>things</b>. A <b>cake</b> is a thing. A <b>ball</b> is a thing. A <b>hat</b> is a thing. Cake, ball, and hat are nouns.", "第四类：东西。蛋糕（cake）、球（ball）、帽子（hat）都是东西。cake、ball 和 hat 都是名词。", function () {
+          catLit("t"); pic(kimAt(420) + table(520) + cake(520, GY - 52, 1), "party");
+          atW("a3t", "cake", function () { catAdd("t", "cake"); });
+          atW("a3t", "ball", function () { pic(kimAt(430) + ball("bl", 480, GY - 12, "#2F6FD6"), "park"); catAdd("t", "ball"); });
+          atW("a3t", "hat", function () { pic(kimAt(450) + '<g class="pop"><g transform="translate(450 ' + (GY - 114) + ')"><ellipse cx="0" cy="0" rx="26" ry="6" fill="#7A4FD8"/><path d="M-15 0 q0 -24 15 -24 q15 0 15 24Z" fill="#7A4FD8"/><rect x="-15" y="-7" width="30" height="5" fill="#FFD84D"/></g></g>', "party"); catAdd("t", "hat"); });
+        }],
+        ["a4", "People, places, animals, and things: they are all <b>concrete nouns</b>. In they go!", "人、地方、动物和东西：它们都是具体名词。进盒子吧！", function () {
+          catLit(null); atW("a4", "go", function () { eatCats(); });
         }],
         ["a5", "Yum! Nouns are tasty!", "好吃！名词真香！", function () { lid(false); }],
         ["a6", "Ooh! A magic box! I want it!", "哇！魔法盒子！我想要！", function () { add(mo(MOX, MOY, 0.5)); SFX.squeak(); later(function () { moHop(); }, 400); }],
         ["a7", "No, Mo! It's Kim's box. Let's feed it more nouns!", "不行，Mo！这是 Kim 的盒子。我们再喂它一些名词吧！", function () { moHop(false); }],
-        ["aq1", "<b>Your turn!</b> Feed the box. Which word is a <b>noun</b>?", "轮到你了！喂盒子吃东西。哪个词是名词？", function () { rm("mo"); pic(kimAt(440), "park"); },
+        ["as1", "<b>Your turn!</b> Put each noun in the right group.", "轮到你了！把每个名词放进正确的一组。", function () { rm("mo"); rm("cats"); add('<g id="cats"></g>'); ["p", "l", "n", "t"].forEach(function (k) { catHead(k, true); }); pic(kimAt(440), "park"); },
+          { sort: 1, bins: CATS, cards: [{ t: "mom", m: "p" }, { t: "school", m: "l" }, { t: "bird", m: "n" }, { t: "book", m: "t" }, { t: "boy", m: "p" }, { t: "beach", m: "l" }, { t: "frog", m: "n" }, { t: "chair", m: "t" }],
+            no: ["as1no", "Think: is it a person, a place, an animal, or a thing?", "想一想：它是人、地方、动物，还是东西？"],
+            ok: ["as1ok", "Great sorting! Mom and boy are people. School and beach are places. Bird and frog are animals. Book and chair are things.", "分得真棒！mom 和 boy 是人，school 和 beach 是地方，bird 和 frog 是动物，book 和 chair 是东西。"] }],
+        ["aq1", "<b>Your turn!</b> Feed the box. Which word is a <b>noun</b>?", "轮到你了！喂盒子吃东西。哪个词是名词？", function () { rm("cats"); pic(kimAt(440), "park"); },
           qz(["sing", "kite", "big"], 1, ["aq1ok", "Yes! A <b>kite</b> is a thing. It's a noun!", "对！kite（风筝）是一样东西，是名词！"],
-            ["aq1no", "That word is not a person, a place, or a thing. Try again!", "这个词不是人、地方或东西。再试一次！"],
+            ["aq1no", "That word is not a person, a place, an animal, or a thing. Try again!", "这个词不是人、地方、动物或东西。再试一次！"],
             function () { return feedBox(wtag("kite", "#2F6FD6"), 470, 120); }, function () { boxShake(); return 700; })]
       ]
     },
@@ -157,7 +208,11 @@
     { // 2 abstract nouns: feelings
       start: function () { BTNS = false; stageB("KIM'S BIRTHDAY"); pic(kimAt(420) + gift("gf", 500, GY), "party"); withSenses(); pins(NR, 1); },
       steps: [
+        ["c0", "Now, the <b>second kind</b> of noun: <b>abstract nouns</b>!", "现在来学第二类名词：抽象名词！", function () {
+          var sn = $("senses"); if (sn) sn.style.display = "none"; kindSign("c"); kindSign("a"); kindLit("a", true);
+        }],
         ["c1", "Kim opens the gift. She feels so much <b>joy</b>!", "Kim 打开礼物，她感到非常快乐！", function () {
+          rm("kinds"); var sn = $("senses"); if (sn) sn.style.display = "";
           atW("c1", "opens", function () { var g = $("gf"); if (g) { g.querySelector("path").style.transform = "translateY(-30px)"; } SFX.pop(); });
           atW("c1", "joy", function () { kimHop(); add(glow("gj", 360, 128, "joy", 1.1, "joy")); SFX.chime(); });
         }],
