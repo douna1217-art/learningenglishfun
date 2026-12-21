@@ -376,6 +376,10 @@
     "t-y": "Past: yesterday, Kim walked 一般过去时",
     "t-t": "Present: every day, Kim walks (he / she / it + s) 一般现在时",
     "t-f": "Future: tomorrow, Kim will walk 一般将来时",
+    "t-nc": "Concrete nouns: you can see or touch them (dog, park, cake) 具体名词：看得见、摸得着",
+    "t-na": "Abstract nouns: feelings and ideas (joy, kindness) 抽象名词：感觉和想法",
+    "t-ns": "ness, ship, hood (kindness, friendship, childhood) 用 ness、ship、hood 变出抽象名词",
+    "t-ny": "Words ending in y: y → i + ness (happy → happiness) 以 y 结尾：y 变 i 再加 ness",
   };
   function nameOf(id) {
     var out = null;

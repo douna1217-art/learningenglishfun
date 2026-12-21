@@ -1517,7 +1517,7 @@ var LEVEL_ID = "g3-abstract-nouns", PREVIEW = false, LESSON_URL = "g3-abstract-n
     dragify(c, null, function (x, y, g) { if (target() && hitEl(target(), x, y, 24)) { dropGhost(g); onPick(c); } else dropGhost(g); });
     c.addEventListener("click", function () { if (c.dragged) return; onPick(c); });
   }
-  function rc(id, m, q, choices, answer, explain) { return { id: id, tag: "t-" + m, q: q, choices: choices, answer: answer, explain: explain || "" }; }
+  function rc(id, m, q, choices, answer, explain) { return { id: id, tag: "t-n" + m, q: q, choices: choices, answer: answer, explain: explain || "" }; }
   function strip(h) { return h.replace(/<[^>]+>/g, ""); }
   // a wrong pick: the world's funny moment first, then Bolt explains
   function explainLater(n, ms, my, cb) { wait(function () { if (my !== run) return; SFX.buzz(); bad(n[1], n[2]); say(n[0], cb); }, FAST ? 300 : ms); }
@@ -2177,7 +2177,7 @@ var LEVEL_ID = "g3-abstract-nouns", PREVIEW = false, LESSON_URL = "g3-abstract-n
     var p = MathPet.get();
     el.innerHTML = p ? MathPet.pic(p, mood || "happy", 48) : "";
   }
-  var TAGNAME = { "t-c": ["concrete nouns: you can see or touch them (dog, park, cake)", "具体名词：看得见、摸得着（dog、park、cake）"], "t-a": ["abstract nouns: feelings and ideas (joy, kindness)", "抽象名词：感觉和想法（joy、kindness）"], "t-s": ["ness, ship, hood: kind → kindness, friend → friendship, child → childhood", "ness、ship、hood：kind → kindness，friend → friendship，child → childhood"], "t-y": ["words that end in y: change y to i, then add ness (happy → happiness)", "以 y 结尾的词：把 y 变成 i，再加 ness（happy → happiness）"] };
+  var TAGNAME = { "t-nc": ["concrete nouns: you can see or touch them (dog, park, cake)", "具体名词：看得见、摸得着（dog、park、cake）"], "t-na": ["abstract nouns: feelings and ideas (joy, kindness)", "抽象名词：感觉和想法（joy、kindness）"], "t-ns": ["ness, ship, hood: kind → kindness, friend → friendship, child → childhood", "ness、ship、hood：kind → kindness，friend → friendship，child → childhood"], "t-ny": ["words that end in y: change y to i, then add ness (happy → happiness)", "以 y 结尾的词：把 y 变成 i，再加 ness（happy → happiness）"] };
   var endHTML = "";
   function weakest() { var best = null; Object.keys(tagMiss).forEach(function (t) { if (!best || tagMiss[t] > tagMiss[best]) best = t; }); return best; }
   function resetRun() { res = []; score = 0; missed = []; tagMiss = {}; energy = 0; streak = 0; bag = []; hist = []; scoreEl.textContent = "⭐ 0"; nrgEl.textContent = "⚡ 0"; newRun(); drawBar(); }

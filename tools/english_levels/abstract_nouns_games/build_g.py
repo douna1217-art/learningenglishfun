@@ -51,10 +51,12 @@ art += '  FEEL.sadness = ["#7FA7E8", "#DCE9FF", "#2F6FD6"]; FEEL.childhood = ["#
 cut('  /* ================= game 1: Bunny River Hop', '  /* ---- saving, start and end ---- */', art + open(H + '/game1b.js').read() + open(H + '/game2.js').read() + open(H + '/game3.js').read() + open(H + '/game4.js').read())
 
 # saving and the end screen
+# this level's own review tags (t-nc, t-na, t-ns, t-ny), so they never mix with another level's tags in the parent report
+r('return { id: id, tag: "t-" + m,', 'return { id: id, tag: "t-n" + m,')
 r('bookTitle: "English Skills · Past, Present & Future"', 'bookTitle: "English Skills · Concrete & Abstract Nouns"')
 r('name: "Past, Present & Future", nameZh: "一般过去时、现在时和将来时"', 'name: "Concrete & Abstract Nouns", nameZh: "具体名词和抽象名词"')
 i = s.index('  var TAGNAME = {'); j = s.index('\n', i)
-s = s[:i] + '  var TAGNAME = { "t-c": ["concrete nouns: you can see or touch them (dog, park, cake)", "具体名词：看得见、摸得着（dog、park、cake）"], "t-a": ["abstract nouns: feelings and ideas (joy, kindness)", "抽象名词：感觉和想法（joy、kindness）"], "t-s": ["ness, ship, hood: kind → kindness, friend → friendship, child → childhood", "ness、ship、hood：kind → kindness，friend → friendship，child → childhood"], "t-y": ["words that end in y: change y to i, then add ness (happy → happiness)", "以 y 结尾的词：把 y 变成 i，再加 ness（happy → happiness）"] };' + s[j:]
+s = s[:i] + '  var TAGNAME = { "t-nc": ["concrete nouns: you can see or touch them (dog, park, cake)", "具体名词：看得见、摸得着（dog、park、cake）"], "t-na": ["abstract nouns: feelings and ideas (joy, kindness)", "抽象名词：感觉和想法（joy、kindness）"], "t-ns": ["ness, ship, hood: kind → kindness, friend → friendship, child → childhood", "ness、ship、hood：kind → kindness，friend → friendship，child → childhood"], "t-ny": ["words that end in y: change y to i, then add ness (happy → happiness)", "以 y 结尾的词：把 y 变成 i，再加 ness（happy → happiness）"] };' + s[j:]
 r('<div class="big">Great job, party star!</div>', '<div class="big">Great job, noun sorter!</div>')
 i = s.index('  window.__lefTest = {'); j = s.index('\n', i)
 s = s[:i] + '  window.__lefTest = { run: function () { return { R1: R1, R2: R2, R3: R3, R4: R4 }; }, D: D, startGame: function (i, r) { startGame(i, r); }, finish: finish, missed: function () { return missed; }, res: function () { return res; }, paused: function () { return paused; } };' + s[j:]

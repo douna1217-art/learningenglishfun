@@ -84,7 +84,7 @@ setTimeout(() => { console.log("TIMED OUT: abstract_nouns_check took over 540 s"
     const shot2 = async (n) => { await wide(n); await shot(n); };
     const note = async () => (await fr.textContent("#note")).replace(/\s+/g, " ").trim();
     // keep tapping until something shows up (taps wait while the voice talks)
-    const until = async (sel, done, tries) => { for (let i = 0; i < (tries || 200); i++) { if (await done()) return true; const l = fr.locator(sel).first(); if (await l.count()) { if (touch) await l.tap({ timeout: 500 }).catch(() => {}); else await l.click({ timeout: 500 }).catch(() => {}); } await sleep(200); } return done(); };
+    const until = async (sel, done, tries) => { for (let i = 0; i < (tries || 200); i++) { if (await done()) return true; const l = fr.locator(sel).first(); if (await l.count()) { if (touch) await l.tap({ timeout: 500, force: true }).catch(() => {}); else await l.click({ timeout: 500, force: true }).catch(() => {}); } await sleep(200); } return done(); };
     const bad = async () => !!(await fr.$("#note .bad"));
     const nextq = async () => !!(await fr.$("#nextq"));
     const next = async () => { await fr.waitForSelector("#nextq", { timeout: 60000 }); await sleep(300); await tap(fr.locator("#nextq")); await sleep(500); };
@@ -155,7 +155,7 @@ setTimeout(() => { console.log("TIMED OUT: abstract_nouns_check took over 540 s"
     // ---- stars, review cards and the report ----
     const S = await page.evaluate(() => JSON.parse(localStorage.getItem("lef_skills_v1")).lv["g3-abstract-nouns"]);
     ok(S && S.best >= 1 && S.lastStars === S.best && S.plays === 1, name + ": the stars are saved", S);
-    ok(S && Object.keys(S.lastMiss || {}).length >= 1 && Object.keys(S.lastMiss).every((t) => /^t-[casy]$/.test(t)), name + ": what was missed is saved", S && S.lastMiss);
+    ok(S && Object.keys(S.lastMiss || {}).length >= 1 && Object.keys(S.lastMiss).every((t) => /^t-n[casy]$/.test(t)), name + ": what was missed is saved", S && S.lastMiss);
     ok((await page.evaluate(() => JSON.parse(localStorage.getItem("lef_pet_v1")).stars)) === 5 + (S ? S.lastStars : 0), name + ": the pet got the stars");
     const items = await page.evaluate(() => Object.values(JSON.parse(localStorage.getItem("les_review_v1")).items).filter((x) => x.book === "skills-g3-abstract-nouns"));
     ok(items.length >= 4 && items.every((x) => x.q && x.choices.length >= 2 && typeof x.answer === "number" && x.choices[x.answer] !== undefined && x.tab === "grammar"), name + ": Smart Review cards with a right answer each", items.length);
@@ -163,7 +163,7 @@ setTimeout(() => { console.log("TIMED OUT: abstract_nouns_check took over 540 s"
     await page.waitForSelector("#readerOverlay", { state: "hidden" });
     ok((await page.locator('#viewSkills .lvt[data-id="g3-abstract-nouns"] [aria-label="' + (S ? S.best : 0) + ' of 3 stars"]').count()) === 1, name + ": the level tile shows the stars");
     const rep = await page.evaluate(() => window.EnglishSkills.report(JSON.parse(localStorage.getItem("lef_skills_v1"))));
-    ok(/Concrete & abstract/i.test(rep) && /具体名词|抽象名词/.test(rep), name + ": the parent report lists the level and what was missed");
+    ok(/Concrete &amp; abstract/i.test(rep) && /具体名词|抽象名词/.test(rep) && /粉色标签/.test(rep) && !/一般过去时/.test(rep), name + ": the parent report lists the level and what was missed");
     ok(!errs.length, name + ": no page errors", errs);
     await ctx.close();
   }));
