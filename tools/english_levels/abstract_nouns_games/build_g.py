@@ -98,6 +98,17 @@ css = '''.boxb.shake2{animation:shake .35s 2}
 '''
 r('</style>', css + '</style>')
 assert 'g3-verb-tenses' not in s.replace('g3-verb-tenses.html', '')
+
+# preview only: the owner reviews one game at a time. Tap a numbered game card (or open with ?game=2) to jump straight in.
+if not SITE:
+    old = '$("go").onclick = function () { stage.classList.remove("hero"); document.body.classList.remove("heroOn"); ac(); if (window.GameProgress) GameProgress.start("en-" + LEVEL_ID, "main"); startGame(0); };'
+    assert s.count(old) == 1
+    s = s.replace(old, old + r"""
+  function jumpTo(i) { if (i < 0 || i >= GAMES.length) return; stage.classList.remove("hero"); document.body.classList.remove("heroOn"); ac(); startGame(i); }
+  each(document.querySelectorAll(".hstop"), function (c, i) { if (i < GAMES.length) { c.classList.add("pjump"); c.addEventListener("click", function () { jumpTo(i); }); } else c.classList.add("psoon"); });
+  var hb = document.querySelector(".hbtns"); if (hb) hb.insertAdjacentHTML("afterend", '<div class="pnote">Preview: tap a game card to jump straight to it · 预览：点游戏卡直接进入</div>');
+  var gm = /[?&]game=(\d)/.exec(location.search); if (gm) setTimeout(function () { jumpTo(+gm[1] - 1); }, 0);""")
+    s = s.replace('</style>', '.hstop.pjump{cursor:pointer}.hstop.pjump:hover{border-color:#1E2A4A}.hstop.psoon{background:#EEF0F4;color:#8A97AD}\n.pnote{margin-top:8px;font-size:13px;font-weight:700;color:#7A4FD8;text-align:center}\n</style>', 1)
 if not SITE: s = s.replace('src="../', 'src="https://www.learning-english-fun.com/')
 out = REPO + '/site/english/g3-abstract-nouns.html' if SITE else H + '/games.html'
 open(out, 'w').write(s)
