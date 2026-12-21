@@ -81,6 +81,61 @@ for (i, sent, ab, fi, con, vb, lv, zh) in G2:
     if k not in seen: seen.add(k); L.append((k, 't', it['no'][vb][1]))
     L.append((it['say'][0], 't', sent)); L.append((it['ok'][0], 't', it['ok'][1]))
     D['G2'].append(it)
+
+# ---------- game 3: Word Smoothie Bar. A word goes in the blender; one button (ness, ship or hood) makes a real abstract noun ----------
+G3 = [  # id, word, suffix, new word, level (n plain ness, p person word, y ends in y), why (for a wrong button), Chinese word, Chinese new word
+ ('kind', 'kind', 'ness', 'kindness', 'n', '善良的', '善良'),
+ ('sad', 'sad', 'ness', 'sadness', 'n', '难过的', '难过'),
+ ('dark', 'dark', 'ness', 'darkness', 'n', '黑暗的', '黑暗'),
+ ('soft', 'soft', 'ness', 'softness', 'n', '柔软的', '柔软'),
+ ('friend', 'friend', 'ship', 'friendship', 'p', '朋友', '友谊'),
+ ('child', 'child', 'hood', 'childhood', 'p', '孩子', '童年'),
+ ('happy', 'happy', 'ness', 'happiness', 'y', '快乐的', '快乐'),
+ ('silly', 'silly', 'ness', 'silliness', 'y', '傻乎乎的', '傻气'),
+ ('lazy', 'lazy', 'ness', 'laziness', 'y', '懒惰的', '懒惰'),
+]
+GEN3 = {
+ 'i3': ('t', "Game three: Word Smoothie Bar! Put a word in the blender. Press the button that makes an abstract noun: ness, ship, or hood.", "游戏 3：单词奶昔吧！把一个词放进搅拌机，按下能变出抽象名词的按钮：ness、ship 或 hood。"),
+ 'mo3': ('m', "Yum! Can I press the buttons too?", "好好吃！我也能按按钮吗？"),
+ 'fix3': ('t', "Yes, Mo. But only one button makes a real word!", "可以，Mo。但是只有一个按钮能变出真正的单词！"),
+ 'y3': ('t', "Yes, ness! Now fix the spelling. Which letter goes in the gap?", "对，是 ness！现在检查拼写。空格里填哪个字母？"),
+ 'bag2': ('t', "You got a party hat for Kim's party!", "你为 Kim 的派对拿到了一顶派对帽！"),
+}
+for k, v in GEN3.items():
+    D['GEN'][k] = [k, v[1], v[2]]; L.append((k, v[0], v[1]))
+WHY = {'n': ("%s is a describing word, so it takes ness.", "%s 是形容词，所以加 ness。"),
+       'y': ("%s is a describing word, so it takes ness.", "%s 是形容词，所以加 ness。")}
+D['G3'] = []
+for (i, w, suf, out, lv, zhw, zho) in G3:
+    W = w.capitalize()
+    it = {'id': i, 'w': w, 'suf': suf, 'out': out, 'g': lv, 'zh': zhw, 'zho': zho,
+          'say': ['w3_' + i, "%s. Pick a button!" % W, "%s（%s）。选一个按钮！" % (w, zhw)],
+          'ok': ['k3_' + i, "Yes! %s plus %s makes %s." % (W, suf, out), "对！%s 加 %s 变成 %s（%s）。" % (w, suf, out, zho)],
+          'no': {}}
+    if lv == 'y':
+        st = w[:-1]
+        it['ok'] = ['k3_' + i, "Yes! %s ends in y. Change the y to i, then add ness: %s." % (W, out),
+                    "对！%s 以 y 结尾，把 y 变成 i，再加 ness：%s（%s）。" % (w, out, zho)]
+        it['ny'] = ['ny3_' + i, "Oops! %synes is not right. %s ends in y. Change the y to i first." % (W, W) if False else
+                    "Oops! %sness is not right. %s ends in y. Change the y to i first." % (W, W),
+                    "哎呀！%sness 拼错了。%s 以 y 结尾，要先把 y 变成 i。" % (w, w)]
+        L.append((it['ny'][0], 't', it['ny'][1]))
+    for b in ('ness', 'ship', 'hood'):
+        if b == suf: continue
+        bad = w + b
+        if lv in ('n', 'y'):
+            en = "Oops! %s is not a word. %s is a describing word, so it takes ness." % (bad.capitalize(), W)
+            zh = "哎呀！没有 %s 这个词。%s 是形容词，所以加 ness。" % (bad, w)
+        elif i == 'friend':
+            en = "Oops! %s is not a word. Being friends is friendship, so friend takes ship." % bad.capitalize()
+            zh = "哎呀！没有 %s 这个词。做朋友就是 friendship，所以 friend 加 ship。" % bad
+        else:
+            en = "Oops! %s is not a word. The time when you are a child is childhood, so child takes hood." % bad.capitalize()
+            zh = "哎呀！没有 %s 这个词。做孩子的那段时光是 childhood，所以 child 加 hood。" % bad
+        it['no'][b] = ['n3_%s_%s' % (i, b), en, zh]
+        L.append((it['no'][b][0], 't', en))
+    L.append((it['say'][0], 't', it['say'][1])); L.append((it['ok'][0], 't', it['ok'][1]))
+    D['G3'].append(it)
 json.dump(D, open('data.json', 'w'), ensure_ascii=False)
 open('lines.txt', 'w').write('\n'.join('%s|%s|%s' % x for x in L) + '\n')
 print(len(L), 'lines')

@@ -21,7 +21,7 @@ r('<title>Past, Present &amp; Future · English Skills</title>', '<title>Concret
 r('<h1>Past, Present &amp; Future<small>一般过去时、一般现在时、一般将来时 · 三年级语法</small></h1>', '<h1>Concrete &amp; Abstract Nouns<small>具体名词和抽象名词 · 三年级语法</small></h1>')
 i = s.index('/* English Skills'); j = s.index('*/', i) + 2
 s = s[:i] + '''/* English Skills · Grade 3 grammar · Concrete and abstract nouns (Level 3).
-   Games with Professor Bolt, Kim and Mo: 1 Mo's Claw Machine (8), 2 Firefly Night (6).
+   Games with Professor Bolt, Kim and Mo: 1 Mo's Claw Machine (8), 2 Firefly Night (6), 3 Word Smoothie Bar (6).
    Items are drawn at random from larger pools. A wrong answer is explained, then the child tries again (the question counts as missed).
    Written for old Android WebViews: ES2017 at most. */''' + s[j:]
 r('var LEVEL_ID = "g3-verb-tenses", PREVIEW = false, LESSON_URL = "g3-verb-tenses-lesson.html";',
@@ -29,7 +29,7 @@ r('var LEVEL_ID = "g3-verb-tenses", PREVIEW = false, LESSON_URL = "g3-verb-tense
 
 # audio
 D = json.load(open(H + '/data.json'))
-keys = list(D['GEN']) + [it[f][0] for it in D['G1'] for f in ('say', 'ok', 'no')] + [it[f][0] for it in D['G2'] for f in ('say', 'ok')] + sorted(set(v[0] for it in D['G2'] for v in it['no'].values()))
+keys = list(D['GEN']) + [it[f][0] for it in D['G1'] for f in ('say', 'ok', 'no')] + [it[f][0] for it in D['G2'] for f in ('say', 'ok')] + sorted(set(v[0] for it in D['G2'] for v in it['no'].values())) + [it[f][0] for it in D['G3'] for f in ('say', 'ok')] + [v[0] for it in D['G3'] for v in it['no'].values()] + [it['ny'][0] for it in D['G3'] if 'ny' in it]
 A = {}
 if SITE:
     out = REPO + '/site/english/audio/g3-abstract-nouns'; os.makedirs(out, exist_ok=True)
@@ -40,7 +40,7 @@ for k in keys:
         A[k] = 'data:audio/mpeg;base64,' + base64.b64encode(open(H + '/' + k + '.mp3', 'rb').read()).decode()
 cut('  var AU0 = [', '  var WB = /*WB*/{};', '  var AUDIO = ' + json.dumps(A) + ';\n')
 cut('  var D = {"GEN"', '  var SPKM0 = ', '  var D = ' + json.dumps(D, ensure_ascii=False) + ';\n')
-SPKM = {'mo1': 1, 'mo2': 1}
+SPKM = {'mo1': 1, 'mo2': 1, 'mo3': 1}
 for it in D['G1']: SPKM[it['say'][0]] = 1
 cut('  var SPKM0 = ', '  /* ===================== Level 5 games', '  var SPKM0 = ' + json.dumps(SPKM) + ';\n')
 
@@ -48,16 +48,16 @@ cut('  var SPKM0 = ', '  /* ===================== Level 5 games', '  var SPKM0 =
 cut('  /* ---------- this run: a few items from each pool ---------- */', '  var TOTAL = 0;', open(H + '/game1.js').read())
 art = '\n'.join(LESSON[3:15] + LESSON[15:34] + LESSON[84:95] + [LESSON[106], LESSON[109], LESSON[112]]) + '\n'
 art += '  FEEL.sadness = ["#7FA7E8", "#DCE9FF", "#2F6FD6"]; FEEL.childhood = ["#FFA41B", "#FFE7B0", "#C97A00"];\n'
-cut('  /* ================= game 1: Bunny River Hop', '  /* ---- saving, start and end ---- */', art + open(H + '/game1b.js').read() + open(H + '/game2.js').read())
+cut('  /* ================= game 1: Bunny River Hop', '  /* ---- saving, start and end ---- */', art + open(H + '/game1b.js').read() + open(H + '/game2.js').read() + open(H + '/game3.js').read())
 
 # saving and the end screen
 r('bookTitle: "English Skills · Past, Present & Future"', 'bookTitle: "English Skills · Concrete & Abstract Nouns"')
 r('name: "Past, Present & Future", nameZh: "一般过去时、现在时和将来时"', 'name: "Concrete & Abstract Nouns", nameZh: "具体名词和抽象名词"')
 i = s.index('  var TAGNAME = {'); j = s.index('\n', i)
-s = s[:i] + '  var TAGNAME = { "t-c": ["concrete nouns: you can see or touch them (dog, park, cake)", "具体名词：看得见、摸得着（dog、park、cake）"], "t-a": ["abstract nouns: feelings and ideas (joy, kindness)", "抽象名词：感觉和想法（joy、kindness）"] };' + s[j:]
+s = s[:i] + '  var TAGNAME = { "t-c": ["concrete nouns: you can see or touch them (dog, park, cake)", "具体名词：看得见、摸得着（dog、park、cake）"], "t-a": ["abstract nouns: feelings and ideas (joy, kindness)", "抽象名词：感觉和想法（joy、kindness）"], "t-s": ["ness, ship, hood: kind → kindness, friend → friendship, child → childhood", "ness、ship、hood：kind → kindness，friend → friendship，child → childhood"], "t-y": ["words that end in y: change y to i, then add ness (happy → happiness)", "以 y 结尾的词：把 y 变成 i，再加 ness（happy → happiness）"] };' + s[j:]
 r('<div class="big">Great job, party star!</div>', '<div class="big">Great job, noun sorter!</div>')
 i = s.index('  window.__lefTest = {'); j = s.index('\n', i)
-s = s[:i] + '  window.__lefTest = { run: function () { return { R1: R1, R2: R2 }; }, D: D, startGame: function (i, r) { startGame(i, r); }, finish: finish, missed: function () { return missed; }, res: function () { return res; }, paused: function () { return paused; } };' + s[j:]
+s = s[:i] + '  window.__lefTest = { run: function () { return { R1: R1, R2: R2, R3: R3 }; }, D: D, startGame: function (i, r) { startGame(i, r); }, finish: finish, missed: function () { return missed; }, res: function () { return res; }, paused: function () { return paused; } };' + s[j:]
 
 # start screen: Bolt, the claw machine, Mo and the Noun Box
 i = s.index('  stage.innerHTML = heroHTML({'); j = s.index('\n  $("go").onclick', i)
@@ -92,6 +92,9 @@ css = '''.boxb.shake2{animation:shake .35s 2}
 .shiver{animation:shv .12s linear infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
 @keyframes shv{0%{transform:translateX(-2px)}100%{transform:translateX(2px)}}
 .hgo2{font-size:24px;padding:12px 28px;background:#FFD84D;border-color:#E0B400;box-shadow:0 5px 0 #C99A00}
+.b3 rect,.lt3 rect{transition:transform .15s}.b3.prs{transform:translateY(3px)}.b3.prs rect{stroke:#1E2A4A}
+#bl3.shake2,#bljar.shake2{animation:shake .3s 3}
+#fs .gap{color:#E5533D}
 .card.kindc{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15}
 .card.kindc small{display:block;font-size:12px;font-weight:700;color:#4A5878;margin-top:2px}
 .card.kindc.kc{border-color:#1F9E5A;background:#DDF7E8}.card.kindc.ka{border-color:#C23A6B;background:#FFE0EA}
