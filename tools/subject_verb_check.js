@@ -125,7 +125,7 @@ setTimeout(() => { console.log("TIMED OUT: subject_verb_check took over 540 s");
     await page.waitForSelector("#readerOverlay", { state: "hidden" });
     ok((await page.locator('#viewSkills .lvt[data-id="g3-subject-verb"] [aria-label="' + (S ? S.best : 0) + ' of 3 stars"]').count()) === 1, name + ": the level tile shows the stars");
     const rep = await page.evaluate(() => window.EnglishSkills.report(JSON.parse(localStorage.getItem("lef_skills_v1"))));
-    ok(/Subject–verb/.test(rep) && /主谓一致/.test(rep) && /粉色标签/.test(rep) && !/一般过去时/.test(rep), name + ": the parent report lists the level and what was missed");
+    ok(/Subject–verb/.test(rep) && /主谓一致/.test(rep) && /粉色标签/.test(rep) && /动词加 s|动词不加 s|的用法/.test(rep), name + ": the parent report lists the level and what was missed");
     ok(!errs.length, name + ": no page errors", errs);
     await ctx.close();
   }));
