@@ -14,14 +14,14 @@ s = '\n'.join(L[:a5] + [open('art_ab.js').read(), '  var DUR = /*DUR*/{};'] + L[
 def r(a, b, n=1):
     global s
     assert s.count(a) == n, (a[:70], s.count(a)); s = s.replace(a, b)
-r('<title>Past, Present &amp; Future · Lesson</title>', '<title>Abstract Nouns · Lesson</title>')
+r('<title>Past, Present &amp; Future · Lesson</title>', '<title>Concrete and Abstract Nouns · Lesson</title>')
 s = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="A short lesson on concrete and abstract nouns with Professor Bolt\'s Magic Noun Box: the five senses, feelings, and the endings ness, ship and hood.">', s, 1)
-r('<h1>Past, Present &amp; Future<small>动词时态 · 三年级语法</small></h1>', '<h1>Abstract Nouns<small>抽象名词 · 三年级语法</small></h1>')
+r('<h1>Past, Present &amp; Future<small>动词时态 · 三年级语法</small></h1>', '<h1>Concrete &amp; Abstract Nouns<small>具体名词和抽象名词 · 三年级语法</small></h1>')
 r('<div class="big">Start the Time Machine!</div>', '<div class="big">Open the Magic Noun Box!</div>')
 r('<div class="zh">坐时光机学时态：昨天、每天、明天</div>', '<div class="zh">具体名词和抽象名词</div>')
 r('var LEVEL_ID = "g3-verb-tenses";', 'var LEVEL_ID = "g3-abstract-nouns";')
 i0 = s.index('stage.innerHTML = lessonHero({'); i1 = s.index('\n', i0)
-s = s[:i0] + '''stage.innerHTML = lessonHero({ kick: "Grade 3 Grammar · Lesson", theme: "time", title: "Abstract Nouns", zh: "抽象名词 · 打开魔法名词盒，和 Bolt 教授、小老鼠 Mo 一起学", stops: ["You can touch a <em>ball</em>.", "You can feel <em>joy</em>.", "kind → kind<em>ness</em>", "friend → friend<em>ship</em>"], art: '<svg viewBox="20 0 344 310">' + prof(80, 300, 0.95) + nbox(250, 296, 1.25, true) + mo(330, 120, 0.6) + '</svg>' });''' + s[i1:]
+s = s[:i0] + '''stage.innerHTML = lessonHero({ kick: "Grade 3 Grammar · Lesson", theme: "time", title: "Concrete &amp; Abstract Nouns", zh: "具体名词和抽象名词 · 打开魔法名词盒，和 Bolt 教授、小老鼠 Mo 一起学", stops: ["You can touch a <em>ball</em>.", "You can feel <em>joy</em>.", "kind → kind<em>ness</em>", "friend → friend<em>ship</em>"], art: '<svg viewBox="20 0 344 310">' + prof(80, 300, 0.95) + nbox(250, 296, 1.25, true) + mo(330, 120, 0.6) + '</svg>' });''' + s[i1:]
 css = """.boxb.shake2{animation:shake .35s 2}
 #boxmouth{display:none}.talking #boxmouth{display:inline}.talking #boxsm{display:none}
 .bt rect{transition:transform .15s}.bt.prs{transform:translateY(3px)}.bt.prs rect{stroke:#1E2A4A;stroke-width:4}
