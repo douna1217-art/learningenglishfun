@@ -22,7 +22,10 @@ r('<div class="zh">坐时光机学时态：昨天、每天、明天</div>', '<di
 r('var LEVEL_ID = "g3-verb-tenses";', 'var LEVEL_ID = "g3-subject-verb";')
 i0 = s.index('stage.innerHTML = lessonHero({'); i1 = s.index('\n', i0)
 s = s[:i0] + '''stage.innerHTML = lessonHero({ kick: "Grade 3 Grammar · Lesson", theme: "time", title: "Subject–Verb Agreement", zh: "主谓一致 · 和 Bolt 教授的配对机、小老鼠 Mo 一起学", stops: ["Kim jump<em>s</em>.", "They jump.", "I <em>am</em> · it <em>is</em> · we <em>are</em>", "Yesterday we <em>were</em> …"], art: '<svg viewBox="0 36 450 300">' + prof(64, 326, 0.9) + machine6() + moS(400, 326, 0.62, true) + '</svg>' });''' + s[i1:]
-css = """#sc[data-st="gone"],#nb[data-st="gone"]{filter:grayscale(1)}
+css = """/* raindrops fall */
+.rain6{animation:rain6 1.1s linear infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes rain6{0%{transform:translateY(-26px) scale(0)}12%{transform:translateY(-20px) scale(1)}88%{transform:translateY(30px) scale(1)}100%{transform:translateY(36px) scale(0)}}
+#sc[data-st="gone"],#nb[data-st="gone"]{filter:grayscale(1)}
 .gear.spin{animation:rays 1.2s linear infinite;transform-box:fill-box;transform-origin:50% 50%}
 .mmb.mjoy{animation:mjoy .3s ease-in-out 4 alternate;transform-box:fill-box;transform-origin:50% 100%}
 @keyframes mjoy{0%{transform:scale(1,1)}100%{transform:scale(1.04,.96)}}
