@@ -34,6 +34,7 @@ A kids' English and math site. The owner reviews in Chinese: report in Chinese, 
   - vowel + y → just add s (toy → toys);
   - consonant + y → change y to i and add es (baby → babies).
 - Narration is slow. One Pause/Play toggle sits below the stage.
+- Narration never says "blank" for a gap in a sentence: the voice pauses there (about one second) instead.
 - Each game item has only ONE answer in its tray that fits.
 - Numbers are not adjectives. Use only pronouns that were taught.
 - Every lesson ends with a summary poster (like Level 4's "Bolt's TIME MAP"): one row per idea; each row first says what it means, then its clue words, then the rule with an example, lit up one by one as the narration reads it. It goes at the end of the lesson, not in the game.

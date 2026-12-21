@@ -178,7 +178,7 @@ NOUNZH = {'kindness': '善良', 'fear': '害怕', 'joy': '快乐', 'love': '爱'
           'bone': '骨头', 'hat': '帽子', 'cake': '蛋糕', 'pond': '池塘'}
 for (i, kd, sent, ans, wrong, zh) in G4:
     full = sent.replace('___', ans)
-    spoken = sent.replace('___', 'blank')
+    spoken = sent.replace('___', '...')  # the voice never says "blank": a pause is added there (pad4.py)
     it = {'id': i, 'k': kd, 's': sent, 'ans': ans, 'opts': [ans] + wrong, 'zh': zh, 'full': full,
           'say': line('s4_' + i, 't', spoken, sent), 'no': {}}
     kindEn = {'b': "%s is a concrete noun. You can see and touch it." , 'a': "%s is an abstract noun. It is a feeling."}
