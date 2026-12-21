@@ -48,7 +48,13 @@ s = s[:i] + '  window.__lefTest = { run: function () { return { R1: R1, R2: R2, 
 i = s.index('  stage.innerHTML = heroHTML({'); j = s.index('\n  $("go").onclick', i)
 s = s[:i] + '''  stage.innerHTML = heroHTML({ kick: "Grade 3 Grammar", theme: "factory", title: "Subject–Verb Agreement", zh: "主谓一致 · 4 个游戏", icons: ["🚂", "🎈", "🌻", "⚙️"], games: HERO,
     art: '<svg viewBox="0 10 420 320">' + gAt(26, 12, 0.98, engine6(8).replace('id="eng"', 'id="eng" class="go6"')) + prof(298, 318, 0.62) + '<g class="jump6">' + gAt(364, 318, 1, frog(0, 0, 1.1, false)) + "</g>" + mo(388, 226, 0.4) + "</svg>" });''' + s[j:]
-css = '''.wag2{animation:wag2 .3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:100% 100%}
+css = '''#party4[class] .dnc{animation-delay:0s !important;animation-duration:.5s;transform-box:fill-box;transform-origin:50% 100%}
+#party4.sway4 .dnc{animation-name:sway4;animation-direction:alternate}#party4.hop4 .dnc{animation-name:hop4;animation-direction:normal}#party4.spin4 .dnc{animation-name:spin4;animation-duration:1s;animation-direction:normal}
+@keyframes sway4{0%{transform:rotate(-12deg)}100%{transform:rotate(12deg)}}
+@keyframes hop4{0%,100%{transform:scale(1.08,.9)}50%{transform:translateY(-26px) scale(.96,1.05)}}
+@keyframes spin4{0%,100%{transform:scaleX(1)}25%{transform:translateY(-10px) scaleX(.1)}50%{transform:scaleX(-1)}75%{transform:translateY(-10px) scaleX(.1)}}
+.note4{animation:note4 2s ease-out both}@keyframes note4{0%{transform:translateY(20px)}85%{transform:translateY(-90px)}100%{transform:translateY(-100px);visibility:hidden}}
+.wag2{animation:wag2 .3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:100% 100%}
 @keyframes wag2{0%{transform:rotate(-12deg)}100%{transform:rotate(12deg)}}
 .glowc{animation:glc .3s ease-in-out 6 alternate;transform-box:fill-box;transform-origin:50% 50%}
 @keyframes glc{0%{transform:scale(1)}100%{transform:scale(1.07)}}

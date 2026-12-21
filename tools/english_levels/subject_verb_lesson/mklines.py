@@ -1,6 +1,6 @@
 import re, html
 s = open('scenes_sv.js').read()
-SP = {'a2': 'm', 'g2m': 'm', 'k1': 'm', 'cm1': 'm', 'cm2': 'm', 'h2a': 'a'}
+SP = {'a2': 'm', 'g2m': 'm', 'k1': 'm', 'cm1': 'm', 'cm2': 'm', 'g3a': 'a', 'g8a': 'a', 'h4m': 'm', 'h5a': 'a', 'h6a': 'a', 'i3m': 'm', 'i6a': 'a'}
 out = []; seen = set()
 for m in re.finditer(r'\[\s*"(\w+)",\s*"((?:[^"\\]|\\.)*)"', s):
     k, t = m.group(1), m.group(2)

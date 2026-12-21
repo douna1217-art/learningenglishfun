@@ -49,10 +49,10 @@
       end: function () {
         // it works: all gears turn, a gold star is printed and everyone dances
         cls("eng", "go6"); SFX.whir(); kick6("engb", "joy6", T(3000)); rm("fr4"); rm("bo4"); rm("mow4"); rm("sline"); rm("arr4");
-        add('<g id="floor4">' + [0, 1, 2, 3, 4].map(function (j) { return '<rect x="' + (272 + j * 64) + '" y="270" width="64" height="46" fill="' + (j % 2 ? "#FFD84D" : "#FF8FB1") + '"/>'; }).join("") + '</g><g class="dnc">' + prof(350, 298, 0.62) + '</g><g class="dnc" style="animation-delay:-.2s">' + kid("kd4", 440, 298, 0.95, KIM) + '</g><g class="dnc" style="animation-delay:-.35s">' + mo(530, 298, 0.72) + "</g>");
+        add('<g id="floor4">' + [0, 1, 2, 3, 4].map(function (j) { return '<rect x="' + (272 + j * 64) + '" y="270" width="64" height="46" fill="' + (j % 2 ? "#FFD84D" : "#FF8FB1") + '"/>'; }).join("") + '</g><g id="party4"><g class="dnc dA">' + prof(350, 298, 0.62) + '</g><g class="dnc dB" style="animation-delay:-.2s">' + kid("kd4", 440, 298, 0.95, KIM) + '</g><g class="dnc dC" style="animation-delay:-.35s">' + mo(530, 298, 0.72) + "</g></g>");
         add('<g id="star4" class="mv" style="transform:translate(132px,278px) scale(.2)"><path d="M0 -44 L13 -15 L44 -12 L20 9 L28 41 L0 24 L-28 41 L-20 9 L-44 -12 L-13 -15Z" fill="#FFD84D" stroke="#C99A00" stroke-width="5" stroke-linejoin="round"/><path d="M-14 -4 v6 M14 -4 v6 M-12 10 q12 10 24 0" stroke="#6B4E00" stroke-width="4" fill="none" stroke-linecap="round"/></g>');
         SFX.chime(); later(function () { moveTo("star4", 440, 90, 1.5, T(1300)); }, T(500)); later(function () { confetti(50); SFX.tune(); burst(500, 60); burst(370, 70); }, T(1700));
-        say("fin4", function () { if (my === run) nextBtn(function () { playG4(R4.length, done); }); });
+        say("fin4", function () { if (my === run) partyMusic(); if (my === run) nextBtn(function () { playG4(R4.length, done); }); });
       } });
     opts.forEach(function (w, i) { grab6("gr" + i, X6[i], Y6, function (x, y) { return x < 275; }, S.can, function () { S.pick(w); }); });
     // every round starts with "Look at the picture": an arrow points at it, then the sentence is read
@@ -61,4 +61,44 @@
       say("look4", function () { if (my !== run) return; rm("arr4"); cls("fr4", "glowc", false); say(it.say[0], function () { if (my === run) S.open(); }); });
     }
     if (first) sayAll(["i4", "mo4"], function () { if (my === run) go(); }); else go();
+  }
+
+  /* ---------- the dance party: an original tune made in the browser, 120 beats a minute, 8 bars, played twice ---------- */
+  var PB = 0.5, CHD = [[48, 60, 64, 67], [45, 57, 60, 64], [41, 57, 60, 65], [43, 59, 62, 67]];
+  // two eighth notes for every beat (0 = rest)
+  var LEAD4 = [76, 79, 84, 79, 76, 74, 72, 0, 76, 76, 81, 79, 76, 0, 72, 74, 77, 77, 81, 84, 81, 79, 77, 0, 79, 81, 83, 86, 83, 0, 79, 0, 76, 79, 84, 79, 88, 86, 84, 0, 81, 81, 84, 81, 79, 0, 76, 79, 81, 84, 81, 77, 76, 77, 81, 0, 83, 79, 83, 86, 84, 0, 84, 0];
+  function mhz(n) { return 440 * Math.pow(2, (n - 69) / 12); }
+  function tone4(c, out, type, n, t, len, vol) { var o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.value = mhz(n); o.connect(g); g.connect(out); env(c, g, t, 0.008, vol, len); o.start(t); o.stop(t + len + 0.05); }
+  function hit4(c, out, t, type, fq, len, vol) { var n = noise(c, len + 0.05), f = c.createBiquadFilter(), g = c.createGain(); f.type = type; f.frequency.value = fq; n.connect(f); f.connect(g); g.connect(out); env(c, g, t, 0.002, vol, len); n.start(t); }
+  // everything that sounds in beat b, starting at time t
+  function beat4(c, out, t, b) {
+    var ch = CHD[Math.floor(b / 4) % 4], o = c.createOscillator(), g = c.createGain(), h = PB / 2, k = (b % 32) * 2;
+    o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(48, t + 0.12); o.connect(g); g.connect(out); env(c, g, t, 0.003, 0.6, 0.2); o.start(t); o.stop(t + 0.3);
+    if (b % 2) hit4(c, out, t, "bandpass", 1700, 0.13, 0.5);
+    hit4(c, out, t + h, "highpass", 7000, 0.05, 0.16); hit4(c, out, t + h * 1.5, "highpass", 8000, 0.03, 0.08);
+    tone4(c, out, "triangle", ch[0], t, 0.18, 0.3); tone4(c, out, "triangle", ch[0] + (b % 4 === 3 ? 7 : 12), t + h, 0.16, 0.24);
+    [1, 2, 3].forEach(function (i) { tone4(c, out, "sawtooth", ch[i], t + h, 0.09, 0.035); });
+    [0, 1].forEach(function (i) { var n = LEAD4[k + i]; if (n) tone4(c, out, "square", n, t + i * h, 0.17, 0.075); });
+  }
+  // the beats go through the page's own clock, so Pause stops the music and Next ends it; every beat the floor changes and every two bars the dance step
+  function partyMusic() {
+    var c = ac(), my = run, b = 0, next = 0, END = 64, out, cols = ["#FF8FB1", "#FFD84D", "#5BC8F5", "#7ED957", "#B79CFF"], steps = ["sway4", "hop4", "spin4", "hop4"];
+    if (!c) return;
+    out = c.createGain(); out.gain.value = 0.95; out.connect(c.destination); window.__beats = 0;
+    function tick() {
+      if (my !== run) return;
+      if (next < c.currentTime + 0.02) next = c.currentTime + 0.1;
+      if (b === END) { [60, 64, 67, 72, 84].forEach(function (n) { tone4(c, out, "triangle", n, next, 0.9, 0.16); }); hit4(c, out, next, "highpass", 5000, 0.7, 0.2); later(function () { var p = $("party4"); if (p) p.setAttribute("class", "sway4"); }, 100); return; }
+      beat4(c, out, next, b);
+      var n = b;
+      later(function () {
+        window.__beats = n + 1;
+        var f = $("floor4"), p = $("party4"), i; if (f) for (i = 0; i < f.children.length; i++) f.children[i].setAttribute("fill", cols[(i + n) % cols.length]);
+        if (p && n % 8 === 0) p.setAttribute("class", steps[(n / 8) % 4]);
+        if (n % 4 === 0) add('<text class="note4" x="' + (300 + (n * 37) % 270) + '" y="180" font-size="34" font-weight="900" fill="' + ["#7A4FD8", "#E5533D", "#1F9E5A"][n % 3] + '">' + (n % 8 ? "\u266B" : "\u266A") + "</text>");
+      }, Math.max(0, (next - c.currentTime) * 1000));
+      next += PB; b++;
+      later(tick, Math.max(20, (next - c.currentTime) * 1000 - 110));
+    }
+    tick();
   }

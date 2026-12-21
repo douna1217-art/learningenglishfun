@@ -28,14 +28,14 @@ def why(w, num, past, d):
     W = w.capitalize(); en, zh = d
     pro = num if num in ('I', 'you') else None
     if past and w == 'is': return ('Look at the clue word: yesterday. Is tells about today.', '看线索词 yesterday（昨天）。is 说的是今天。')
-    if w == 'am': return (en + ' Am goes only with I.', zh + 'am 只和 I 在一起。')
+    if w == 'am': return (en + ' We only say am after I.', zh + 'am 只用在 I 后面。')
     if w in BE:
-        if pro: return ('%s %s does not go with %s.' % (en, W, pro), '%s%s 不和 %s 在一起。' % (zh, w, pro))
-        if num == 'one': return ('%s %s goes with more than one.' % (en, W), '%s%s 用于不止一个。' % (zh, w))
-        return ('%s %s goes with only one.' % (en, W), '%s%s 只用于一个。' % (zh, w))
-    if num == 'one': return (en + ' With only one, the verb gets an s.', zh + '只有一个：动词要加 s。')
-    if pro: return ('%s With %s, the verb has no s.' % (en, pro), '%s和 %s 在一起，动词不加 s。' % (zh, pro))
-    return (en + ' With more than one, the verb has no s.', zh + '不止一个：动词不加 s。')
+        if pro: return ('%s After %s, we do not say %s.' % (en, pro, w), '%s%s 后面不用 %s。' % (zh, pro, w))
+        if num == 'one': return ('%s We say %s for more than one.' % (en, w), '%s%s 用于不止一个。' % (zh, w))
+        return ('%s We say %s for only one.' % (en, w), '%s%s 只用于一个。' % (zh, w))
+    if num == 'one': return (en + ' Only one, so the verb gets an s.', zh + '只有一个：动词要加 s。')
+    if pro: return ('%s After %s, the verb has no s.' % (en, pro), '%s%s 后面的动词不加 s。' % (zh, pro))
+    return (en + ' More than one, so the verb has no s.', zh + '不止一个：动词不加 s。')
 def item(g, id, k, s, ans, wrong, who, act, num, zh, tag, **o):
     past = s.startswith('Yesterday'); d = o.pop('d', None) or desc(who, num); full = s.replace('___', ans)
     if ':' in who or True: full = full[0].upper() + full[1:]
@@ -104,7 +104,7 @@ def g3(id, k, s, a, w, who, act, verb, zh, **o):
     it['say'] = line('s3_' + id, 't', s.replace('___', '...'), s)
     it['ok'] = line('k3_' + id, 't', 'Yes! ' + full, '对！' + zh)
     c = ', '.join(NUM[i] for i in range(1, n + 1)); V = verb.capitalize()
-    e = "Let's count: %s. %s %s goes with %s." % (c, 'More than one!' if many else 'Only one!', V, 'more than one' if many else 'only one')
+    e = "Let's count: %s. %s We say %s for %s." % (c, 'More than one!' if many else 'Only one!', V.lower(), 'more than one' if many else 'only one')
     z = '我们来数一数：%s。%s%s 用于%s。' % ('、'.join('一二三四'[:n]), '不止一个！' if many else '只有一个！', verb, '不止一个' if many else '一个')
     it['no'] = {w: line('n3_' + id, 't', e, z)}
     D['G3'].append(it)

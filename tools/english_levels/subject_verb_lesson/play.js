@@ -23,10 +23,10 @@ let pass = 0, fail = 0; const ok = (c, n) => { if (c) pass++; else { fail++; con
     await snap("000-hero");
     await p.click("#startBtn");
     let lastKey = "", nShot = 0;
-    const SHOTK = process.env.ALLSHOTS ? null : /^(a2|a3|a4|a5|b2|b4|b5|c2|c3|d1|e1|e2|f1|f2|fs0|fs1|g2m|g3|g4|h1|h2a|i2|i3|k1|k2|z7)$/;
+    const SHOTK = process.env.ALLSHOTS ? null : /^(c1|d1|e1|g1|g2m|g2|g3a|g3|g4|g5|g6|g7|g8a|g8|g9|g10|h1|h2|h4m|h4|h5a|h6a|h7|i1|i2|i3m|i3|i4|i5|i6a|i7|z7)$/;
     const watcher = setInterval(async () => { try { const k = await p.evaluate(() => window.__key); if (k && k !== lastKey) { lastKey = k; const my = ++nShot; if (!SHOTK || SHOTK.test(k)) setTimeout(() => { snap(String(my).padStart(3, "0") + "-" + k).catch(() => {}); }, 3200 / RATE + 300); } } catch (e) {} }, 250);
     const SC = await p.evaluate(() => document.querySelectorAll("#dots i").length);
-    ok(SC === 11, name + " 11 scenes " + SC);
+    ok(SC === 14, name + " 14 scenes " + SC);
     for (let sc = 0; sc < SC; sc++) {
       let quizN = 0;
       for (;;) {
