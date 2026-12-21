@@ -48,6 +48,7 @@ css = """.boxb.shake2{animation:shake .35s 2}
 .scards.srow{flex-direction:row;flex-wrap:wrap}
 """
 s = s.replace('</style>', css + '</style>', 1)
+r("""chEl.innerHTML = '<div class="taphint">👆 Tap the word in the sentence <small>点上面句子里的词</small></div>';""", """chEl.innerHTML = '<div class="taphint">👆 ' + (sent.getAttribute("data-hint") || 'Tap the word in the sentence <small>点上面句子里的词</small>') + '</div>';""")
 # audio, word timings, speakers, lengths
 A = {}; SPK = {}; DUR = {}
 for l in open('lines.txt'):

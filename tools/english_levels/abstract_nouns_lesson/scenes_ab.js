@@ -88,6 +88,9 @@
   }
 
   var BTNS = false;
+  // the buttons on the box become the answers: the child taps the box itself
+  function btnAsk() { var b = $("btns"); if (b) { b.id = "sent"; b.setAttribute("data-hint", "Tap a button on the box <small>点盒子上的按钮</small>"); } }
+  function btnBack() { var b = $("sent"); if (b && b.querySelector(".bt")) { b.id = "btns"; b.removeAttribute("data-hint"); b.innerHTML = btnsHTML(); } }
   function stageB(label, extra) { CUR = "t"; show(svg(BG + P0() + nbox(BOXX, BOXY, 1, BTNS) + win1("t", label || "KIM'S DAY", false) + (extra || ""))); }
   function withSenses() { add(senses()); }
   var S = [
@@ -219,10 +222,10 @@
           pins(MR, 1); pic(kim(440, { sad: 1 }), "room"); atW("d6", "sad", function () { showWord("sad"); });
           atW("d6", "press", function () { makeWord("ness", "sad" + GS("ness")); });
         }],
-        ["dq1", "<b>Your turn!</b> <b>Dark</b>. Which button makes an abstract noun?", "轮到你了！dark（黑暗的）。按哪个按钮能变成抽象名词？", function () { pins(MR, 1); pic(kimAt(440), "room"); var w = $("wbkt"); if (w) w.innerHTML = '<rect x="' + WX + '" y="' + WY + '" width="' + WW + '" height="' + WH + '" fill="#1E2A4A"/><circle cx="560" cy="70" r="14" fill="#FFF7D6"/>'; showWord("dark"); },
+        ["dq1", "<b>Your turn!</b> <b>Dark</b>. Tap the button on the box that makes an abstract noun.", "轮到你了！dark（黑暗的）。点盒子上的按钮，把它变成抽象名词。", function () { pins(MR, 1); pic(kimAt(440), "room"); var w = $("wbkt"); if (w) w.innerHTML = '<rect x="' + WX + '" y="' + WY + '" width="' + WW + '" height="' + WH + '" fill="#1E2A4A"/><circle cx="560" cy="70" r="14" fill="#FFF7D6"/>'; showWord("dark"); btnAsk(); },
           qz(["ship", "ness", "hood"], 1, ["dq1ok", "Yes! Dark, <b>darkness</b>.", "对！dark 变成 darkness（黑暗）。"],
             ["dq1no", "Oops! <b>Dark</b> is a describing word, like kind and sad.", "哎呀！dark 是形容词，就像 kind 和 sad 一样。"],
-            function () { return makeWord("ness", "dark" + GS("ness")); }, function (l) { return wrongBtn(l); })],
+            function () { later(btnBack, 2800); return makeWord("ness", "dark" + GS("ness")); }, function (l) { return wrongBtn(l); })],
         ["e1", "Now, <b>happy</b>. Look! Happy ends in <b>y</b>.", "现在是 happy（快乐的）。看！happy 的结尾是 y。", function () {
           pins(MR, 1); pic(kimAt(440), "party"); kimHop(); showWord("happ" + RS("y"));
           atW("e1", "y", function () { var w = $("wc"); if (w) { w.firstChild.classList.remove("pop"); void w.getBoundingClientRect(); w.firstChild.classList.add("pop"); } SFX.boing(); });
@@ -274,14 +277,14 @@
           atW("g3", "baby", function () { lid(true); add(photo("ph1", BOXX, BOXY - 80, baby(), -8)); later(function () { moveTo("ph1", 150, 150, 1, 600); }, 50); SFX.whoosh(); });
           atW("g3", "photo", function () { add(photo("ph2", BOXX, BOXY - 80, '<g transform="translate(0 16)">' + kid("pk", 0, 0, 0.36, { girl: 1, shirt: "#FF7A9A", hair: "#5A3A1E" }).replace(' id="pk"', "") + "</g>", 8)); later(function () { moveTo("ph2", 350, 150, 1, 600); lid(false); }, 50); SFX.whoosh(); }, 2);
         }],
-        ["gq1", "<b>Your turn!</b> Which button turns <b>child</b> into an abstract noun?", "轮到你了！按哪个按钮能把 child 变成抽象名词？", function () { pins(MR, 4); rm("ph1"); rm("ph2"); showWord("child"); },
+        ["gq1", "<b>Your turn!</b> Tap the button that turns <b>child</b> into an abstract noun.", "轮到你了！点那个能把 child 变成抽象名词的按钮。", function () { pins(MR, 4); rm("ph1"); rm("ph2"); showWord("child"); btnAsk(); },
           qz(["ness", "ship", "hood"], 2, ["gq1ok", "Yes! Child, <b>childhood</b>.", "对！child 变成 childhood。"],
             ["gq1no", "Think of the time when you are a child.", "想一想：你做孩子的那段时光。"],
-            function () { return makeWord("hood", "child" + GS("hood")); }, function (l) { return wrongBtn(l); })],
-        ["gq2", "Which button turns <b>friend</b> into an abstract noun?", "按哪个按钮能把 friend 变成抽象名词？", function () { pins(MR, 4); showWord("friend"); pic(kimAt(440) + friend(500), "park"); },
+            function () { later(btnBack, 2800); return makeWord("hood", "child" + GS("hood")); }, function (l) { return wrongBtn(l); })],
+        ["gq2", "Tap the button that turns <b>friend</b> into an abstract noun.", "点那个能把 friend 变成抽象名词的按钮。", function () { pins(MR, 4); showWord("friend"); pic(kimAt(440) + friend(500), "park"); btnAsk(); },
           qz(["hood", "ness", "ship"], 2, ["gq2ok", "Yes! Friend, <b>friendship</b>.", "对！friend 变成 friendship。"],
             ["gq2no", "Think of being friends.", "想一想：做朋友这件事。"],
-            function () { return makeWord("ship", "friend" + GS("ship")); }, function (l) { return wrongBtn(l); })]
+            function () { later(btnBack, 2800); return makeWord("ship", "friend" + GS("ship")); }, function (l) { return wrongBtn(l); })]
       ]
     },
     { // 5 everything mixed, and Mo learns about kindness

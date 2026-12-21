@@ -13,16 +13,16 @@
 
   /* ---------- the Magic Noun Box: a treasure chest with a face; feet at (x, y) ---------- */
   var SUF = ["ness", "ship", "hood"], SUFC = { ness: ["#2FB36B", "#16733F"], ship: ["#4FA3E8", "#2F6FD6"], hood: ["#FF8FB1", "#C23A6B"] };
+  function btnsHTML() { var b = ""; SUF.forEach(function (w, i) { var cx = -45 + i * 45; b += '<g id="bt_' + w + '" class="bt"><rect x="' + (cx - 21.5) + '" y="-30" width="43" height="25" rx="12" fill="' + SUFC[w][0] + '" stroke="' + SUFC[w][1] + '" stroke-width="2.5"/><text x="' + cx + '" y="-12.5" text-anchor="middle" font-size="13.5" font-weight="900" fill="#fff" style="font-family:Nunito,sans-serif">' + w + "</text></g>"; }); return b; }
   function nbox(x, y, s, btns) {
-    var b = "";
-    if (btns) SUF.forEach(function (w, i) { var cx = -46 + i * 46; b += '<g id="bt_' + w + '" class="bt"><rect x="' + (cx - 21) + '" y="-24" width="42" height="18" rx="9" fill="' + SUFC[w][0] + '" stroke="' + SUFC[w][1] + '" stroke-width="2.5"/><text x="' + cx + '" y="-11" text-anchor="middle" font-size="11.5" font-weight="900" fill="#fff" style="font-family:Nunito,sans-serif">' + w + "</text></g>"; });
+    var b = btns ? btnsHTML() : "";
     return '<g id="box" class="mv" style="transform:translate(' + x + "px," + y + "px) scale(" + (s || 1) + ')"><g id="boxb" class="boxb">' +
       '<ellipse cx="0" cy="2" rx="74" ry="7" fill="#D5E1F0"/>' +
       '<g id="boxin"></g>' +
       '<rect x="-70" y="-80" width="140" height="80" rx="14" fill="#B8742E" stroke="#7A4A1A" stroke-width="4"/>' +
       '<rect x="-68" y="-80" width="136" height="12" fill="#E0B400"/><rect x="-74" y="-50" width="10" height="26" rx="4" fill="#E0B400" stroke="#8A6A00" stroke-width="2"/><rect x="64" y="-50" width="10" height="26" rx="4" fill="#E0B400" stroke="#8A6A00" stroke-width="2"/>' +
-      '<g id="boxeyes" class="blink"><circle cx="-24" cy="-50" r="11" fill="#fff"/><circle cx="24" cy="-50" r="11" fill="#fff"/><circle cx="-22" cy="-48" r="5.5" fill="#1E2A4A"/><circle cx="26" cy="-48" r="5.5" fill="#1E2A4A"/></g>' +
-      '<g id="boxmo"><path id="boxsm" d="M-12 -34 q12 10 24 0" stroke="#1E2A4A" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse class="mouth" id="boxmouth" cx="0" cy="-32" rx="10" ry="6" fill="#5A1530"/></g>' +
+      '<g id="boxeyes" class="blink"><circle cx="-24" cy="-56" r="11" fill="#fff"/><circle cx="24" cy="-56" r="11" fill="#fff"/><circle cx="-22" cy="-54" r="5.5" fill="#1E2A4A"/><circle cx="26" cy="-54" r="5.5" fill="#1E2A4A"/></g>' +
+      '<g id="boxmo"><path id="boxsm" d="M-12 -42 q12 8 24 0" stroke="#1E2A4A" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse class="mouth" id="boxmouth" cx="0" cy="-40" rx="10" ry="5" fill="#5A1530"/></g>' +
       '<g id="btns">' + b + "</g>" +
       '<g id="lid" class="lid"><path d="M-72 -82 Q-72 -124 0 -124 Q72 -124 72 -82Z" fill="#C9863C" stroke="#7A4A1A" stroke-width="4"/><path d="M-10 -124 V-82 M10 -124 V-82" stroke="#E0B400" stroke-width="6"/><circle cx="0" cy="-90" r="7" fill="#E0B400" stroke="#8A6A00" stroke-width="2"/></g>' +
       "</g></g>";
