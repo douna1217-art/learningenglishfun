@@ -98,6 +98,8 @@ css = '''.boxb.shake2{animation:shake .35s 2}
 .rain{animation:rain4 .6s linear infinite}.pour .rain{animation-duration:.22s}
 @keyframes rain4{0%{transform:translateY(0)}100%{transform:translateY(26px)}}
 #cl4b.shake2{animation:shake .3s 2}
+.pt4{animation:pt4 .5s ease-in-out infinite alternate}
+@keyframes pt4{0%{transform:translateX(0)}100%{transform:translateX(-12px)}}
 .card.kindc{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15}
 .card.kindc small{display:block;font-size:12px;font-weight:700;color:#4A5878;margin-top:2px}
 .card.kindc.kc{border-color:#1F9E5A;background:#DDF7E8}.card.kindc.ka{border-color:#C23A6B;background:#FFE0EA}

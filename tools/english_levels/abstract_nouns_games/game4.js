@@ -38,7 +38,10 @@
   /* ---------- the scene for each sentence (game 2 and game 3 pictures, and a few new ones) ---------- */
   var SCN4 = {
     kick: function () { return frameArt(kid("sk", 96, 290, 0.62, KIM) + ball("b4", 166, 279, "#E5533D") + '<path d="M184 262 l14 -6 M186 274 h16" stroke="#8FA3C0" stroke-width="3" stroke-linecap="round"/>'); },
-    eat: function () { return frameArt(mo(84, 290, 0.45) + '<rect x="124" y="250" width="80" height="40" rx="4" fill="#A86F36"/>' + cake(164, 250, 0.6) + '<path d="M150 210 q4 -8 8 0" stroke="#E5533D" stroke-width="3" fill="none"/>', "#FFF1D6"); },
+    // Mo is eating the cake: a big bite is gone, crumbs, and "Yum!"
+    eat: function () { return frameArt(mo(86, 290, 0.48) + '<rect x="128" y="250" width="80" height="40" rx="4" fill="#A86F36"/>' + cake(168, 250, 0.9) +
+      '<circle id="bite4" cx="190" cy="222" r="13" fill="#FFF1D6"/><circle cx="104" cy="226" r="2.5" fill="#F6C1D0"/><circle cx="112" cy="238" r="2" fill="#C98A4B"/><circle cx="196" cy="246" r="2.5" fill="#F6C1D0"/>' +
+      '<text x="70" y="160" font-size="22" font-weight="700" fill="#E5533D" ' + F + '>Yum!</text>', "#FFF1D6"); },
     pillow: function () { return SCN3.soft(); },
     read: function () { return frameArt(kid("sk", 96, 290, 0.62, KIM) + '<g transform="translate(140 236) scale(.7)">' + PIC.book() + "</g>", "#FFF1D6"); },
     doglove: function () { return SCN.doglove(); },
@@ -63,10 +66,10 @@
     var it = R4[r], my = run, missedQ = false, over = false, busy = true;
     var opts = shuffle(it.opts.slice()), last = r === R4.length - 1;
     var fl = ""; for (var i = 0; i < N4; i++) fl += flower4(i, i < BLOOM4);
-    world(theaterBg(), SCN4[it.id]() + curtains() + '<g id="fl4">' + fl + "</g>" + cloud4(BLOOM4) + opts.map(function (w, i) { return tag4(i, w, 336); }).join("") + mo(530, 322, 0.34) + prof(578, 322, 0.28));
+    world(theaterBg(), '<g id="frm4">' + SCN4[it.id]() + curtains() + '</g>' + '<g id="fl4">' + fl + "</g>" + cloud4(BLOOM4) + opts.map(function (w, i) { return tag4(i, w, 336); }).join("") + mo(530, 322, 0.34) + prof(578, 322, 0.28));
     var gapS = it.s.replace("___", '<tspan fill="#E5533D">____</tspan>');
     slAt(gapS, 300, 44, 560, "#1E2A4A");
-    panel.innerHTML = taskHTML("Pick the word that <b>fits</b> the sentence!", "选出适合句子的词！", '<div class="sent" id="fs">' + it.s.replace("___", '<b class="gap">____</b>') + '</div><div class="tray" id="tray"></div>');
+    panel.innerHTML = taskHTML("Look at the <b>picture</b>. Pick the word that <b>fits</b> the sentence!", "看图片，选出适合句子的词！", '<div class="sent" id="fs">' + it.s.replace("___", '<b class="gap">____</b>') + '</div><div class="tray" id="tray"></div>');
     var card = rc("th-" + it.id, TAG4[it.k], 'Which word fits? "' + it.s + '"', it.opts.slice(), it.ans, strip(it.ok[1]));
     var tray = $("tray");
     opts.forEach(function (w, i) {
@@ -74,7 +77,12 @@
       pickable(c, function () { return $("stage"); }, function () { choose(w); });
       var g = $("tg4_" + i); if (g) g.addEventListener("click", function () { choose(w); });
     });
-    function go() { say(it.say[0], function () { if (my === run) busy = false; }); }
+    // every round starts with "Look at the picture": an arrow points at the stage, then the sentence is read
+    function go() {
+      add('<g id="pt4"><g class="pt4"><path d="M250 176 H286 M250 176 l14 -12 M250 176 l14 12" stroke="#FFB020" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g>');
+      cls("frm4", "glowc");
+      say("look4", function () { if (my !== run) return; rm("pt4"); cls("frm4", "glowc", false); say(it.say[0], function () { if (my === run) busy = false; }); });
+    }
     if (first) sayAll(["i4", "mo4"], function () { if (my === run) go(); });
     else go();
     function choose(w) {

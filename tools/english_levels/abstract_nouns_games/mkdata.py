@@ -159,7 +159,8 @@ G4 = [  # id, kind, sentence with ___, answer, wrong words, Chinese
 ]
 VERB4 = {'run', 'jump', 'dance', 'swim', 'sing'}
 GEN4 = {
- 'i4': ('t', "Game four: Kim's Feelings Theater! Oh no, the Grumpy Cloud is raining on the show. Pick the word that fits the sentence.", "游戏 4：Kim 的情绪小剧场！糟糕，坏脾气云在剧场上空下雨。选出适合句子的词。"),
+ 'i4': ('t', "Game four: Kim's Feelings Theater! Oh no, the Grumpy Cloud is raining on the show. Look at the picture on the stage, then pick the word that fits the sentence.", "游戏 4：Kim 的情绪小剧场！糟糕，坏脾气云在剧场上空下雨。先看舞台上的图片，再选出适合句子的词。"),
+ 'look4': ('t', "Look at the picture.", "看图片。"),
  'mo4': ('m', "Every right word sends the cloud a sunbeam. Let's make it smile!", "每选对一个词，就给云送去一道阳光。我们让它笑起来！"),
  'fin4': ('t', "Hooray! The Grumpy Cloud is gone, and Mo's garden is blooming!", "太棒了！坏脾气云不见了，Mo 的花园开满了花！"),
  'bag3': ('t', "You got a gift for Kim's party!", "你为 Kim 的派对拿到了一个礼物！"),
