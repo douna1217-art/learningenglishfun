@@ -1,7 +1,7 @@
   /* ================= game 1: Mo's Claw Machine ================= */
   // the Noun Box keeps concrete nouns; the Feelings Cloud keeps abstract nouns
   var CLOUDK = [], BOXK = [];
-  var BX = 500, BY = 318, BS = 0.62, CX = 503, CY = 92, PX = 336, PY = 146;
+  var BX = 492, BY = 318, BS = 0.86, CX = 500, CY = 70, PX = 332, PY = 146;
   var CAPC = ["#E5533D", "#2F6FD6", "#FFB020", "#2FB36B", "#7A4FD8", "#FF8FB1", "#4FC3C9"];
   function capsule(x, y, c, id) {
     return '<g' + (id ? ' id="' + id + '" class="mv" style="transform:translate(' + x + "px," + y + 'px)"' : ' transform="translate(' + x + " " + y + ')"') + '>' +
@@ -36,22 +36,30 @@
       '<rect x="124" y="284" width="30" height="10" rx="5" fill="#4B2C99"/><path d="M139 286 L139 262" stroke="#C9D2DE" stroke-width="5" stroke-linecap="round"/><circle cx="139" cy="260" r="9" fill="#FFD84D" stroke="#C99A00" stroke-width="2.5"/>' +
       '<rect x="190" y="262" width="44" height="40" rx="8" fill="#1E2A4A"/><text x="212" y="314" text-anchor="middle" font-size="10" font-weight="900" fill="#fff" ' + N + ">PRIZE</text></g>";
   }
+  // the Feelings Cloud: a round cloud; the abstract nouns it keeps sit inside it as word cards
+  var CLC = [[-70, 22, 26], [-46, -6, 30], [-8, -18, 34], [32, -16, 32], [64, 4, 28], [78, 26, 22]];
   function cloudArt() {
-    var c = '<g id="cloud" class="tapc"><g transform="translate(' + CX + " " + CY + ') scale(.86) translate(' + (-CX) + " " + (-CY) + ')"><g id="cloudb">' +
-      '<path d="M' + (CX - 80) + " " + (CY + 30) + " q-26 0 -26 -24 q0 -26 30 -26 q6 -32 42 -30 q22 -26 56 -10 q34 -14 48 18 q34 0 32 30 q0 22 -26 22Z" + '" fill="#FFE0EA" stroke="#C23A6B" stroke-width="4" stroke-linejoin="round"/>' +
-      '<text x="' + CX + '" y="' + (CY - 6) + '" text-anchor="middle" font-size="15" font-weight="900" fill="#C23A6B" ' + N + ">FEELINGS CLOUD</text>" +
-      '<text x="' + CX + '" y="' + (CY + 13) + '" text-anchor="middle" font-size="13" font-weight="800" fill="#C23A6B" ' + N + ">abstract nouns</text>" +
-      '<g id="cloudk">' + CLOUDK.map(function (k, i) { return mini(k, i); }).join("") + "</g></g></g></g>";
-    return c;
+    var sh = function (st) { return '<rect x="' + (CX - 92) + '" y="' + (CY + 4) + '" width="184" height="54" rx="22"' + st + "/>" + CLC.map(function (c) { return '<circle cx="' + (CX + c[0]) + '" cy="' + (CY + c[1]) + '" r="' + c[2] + '"' + st + "/>"; }).join(""); };
+    return '<g id="cloud" class="tapc"><g id="cloudb">' + sh(' fill="#C23A6B" stroke="#C23A6B" stroke-width="8"') + sh(' fill="#FFE0EA"') +
+      '<text x="' + CX + '" y="' + (CY - 22) + '" text-anchor="middle" font-size="15" font-weight="900" fill="#C23A6B" ' + N + ">FEELINGS CLOUD</text>" +
+      '<text x="' + CX + '" y="' + (CY - 6) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#C23A6B" ' + N + ">abstract nouns</text>" +
+      '<g id="cloudk">' + CLOUDK.map(function (w, i) { return wchip(w, i, "a"); }).join("") + "</g></g></g>";
   }
-  // a small glowing face for each abstract noun the cloud keeps
-  function mini(k, i) { return '<g transform="translate(' + (CX - 48 + i * 24) + " " + (CY - 30) + ') scale(.42)"><circle r="19" fill="' + (FEEL[k] || FEEL.joy)[1] + '" stroke="' + (FEEL[k] || FEEL.joy)[0] + '" stroke-width="5"/><circle cx="-6" cy="-3" r="3" fill="#1E2A4A"/><circle cx="6" cy="-3" r="3" fill="#1E2A4A"/></g>'; }
+  // a word card kept in the cloud (stage units) or in the box (box units, two rows peeking over the rim)
+  var SLOT = { a: [[-44, 18], [44, 18], [-44, 41], [44, 41]], c: [[-36, -95], [38, -95], [-30, -117], [42, -117]] };
+  function wchip(w, i, k) {
+    var p = SLOT[k][i] || SLOT[k][0], x = k === "a" ? CX + p[0] : p[0], y = k === "a" ? CY + p[1] : p[1], fs = k === "a" ? 13 : 17, ww = w.length * fs * 0.56 + 12, col = k === "a" ? "#C23A6B" : "#1F9E5A";
+    return '<g class="pop"><rect x="' + (x - ww / 2) + '" y="' + (y - fs * 0.8) + '" width="' + ww + '" height="' + (fs * 1.6) + '" rx="' + (fs * 0.5) + '" fill="#fff" stroke="' + col + '" stroke-width="2.5"/><text x="' + x + '" y="' + (y + fs * 0.36) + '" text-anchor="middle" font-size="' + fs + '" font-weight="600" fill="#1E2A4A" ' + F + ">" + w + "</text></g>";
+  }
+  // the Noun Box keeps its lid open once a word is inside, so the words can be seen
+  function lidWide() { var L = $("lid"); if (L) L.style.display = "none"; var g = $("boxin"); if (g) g.innerHTML = '<ellipse cx="0" cy="-82" rx="62" ry="12" fill="#5A3A1E"/>'; }
+  function lidRest() { if (BOXK.length) lidWide(); else { lid(false); var L = $("lid"); if (L) L.style.display = ""; } }
   function boxArt() {
-    return '<g id="boxt" class="tapc">' + nbox(BX, BY, BS) +
-      '<g transform="translate(' + BX + " " + (BY - 98) + ')"><rect x="-56" y="-26" width="112" height="40" rx="10" fill="#DDF7E8" stroke="#1F9E5A" stroke-width="3"/>' +
-      '<text y="-8" text-anchor="middle" font-size="14" font-weight="900" fill="#1F9E5A" ' + N + ">NOUN BOX</text>" +
-      '<text y="9" text-anchor="middle" font-size="12" font-weight="800" fill="#1F9E5A" ' + N + ">concrete nouns</text></g>" +
-      "</g>";
+    var b = nbox(BX, BY, BS).replace('<g id="boxin"></g>', '<g id="boxin"></g><g id="boxwb">' + BOXK.slice(2).map(function (w, i) { return wchip(w, i + 2, "c"); }).join("") + '</g><g id="boxwf">' + BOXK.slice(0, 2).map(function (w, i) { return wchip(w, i, "c"); }).join("") + "</g>");
+    return '<g id="boxt" class="tapc">' + b +
+      '<g transform="translate(386 296)"><path d="M0 0 V-30" stroke="#8A5A20" stroke-width="5"/><rect x="-46" y="-62" width="92" height="38" rx="9" fill="#DDF7E8" stroke="#1F9E5A" stroke-width="3"/>' +
+      '<text y="-46" text-anchor="middle" font-size="13" font-weight="900" fill="#1F9E5A" ' + N + ">NOUN BOX</text>" +
+      '<text y="-31" text-anchor="middle" font-size="11" font-weight="800" fill="#1F9E5A" ' + N + ">concrete nouns</text></g></g>";
   }
   function arcadeBg() {
     return '<defs><clipPath id="glass"><rect x="36" y="56" width="196" height="180"/></clipPath></defs>' +
@@ -113,13 +121,13 @@
   // right: a concrete noun goes into the box; an abstract noun floats up into the cloud
   function toBox(cb) {
     lid(true); SFX.pop();
-    moveTo("prize", BX, BY - 80, 0.35, T(700));
-    later(function () { rm("prize"); lid(false); SFX.chomp(); cls("boxb", "shake2"); later(function () { cls("boxb", "shake2", false); }, 700); }, T(750));
+    moveTo("prize", BX, BY - 110, 0.35, T(700));
+    later(function () { rm("prize"); SFX.chomp(); cls("boxb", "shake2"); later(function () { cls("boxb", "shake2", false); }, 700); var n = BOXK.length - 1, g = $(n < 2 ? "boxwf" : "boxwb"); if (g) g.insertAdjacentHTML("beforeend", wchip(BOXK[n], n, "c")); lidWide(); }, T(750));
     later(function () { SFX.burp(); cb(); }, T(1300));
   }
   function toCloud(k, cb) {
     moveTo("prize", CX, CY, 0.3, T(800)); SFX.whoosh();
-    later(function () { rm("prize"); SFX.chime(); var g = $("cloudk"); if (g) g.insertAdjacentHTML("beforeend", '<g class="pop">' + mini(k, CLOUDK.length - 1) + "</g>"); cls("cloudb", "glowc"); later(function () { cls("cloudb", "glowc", false); }, 1200); }, T(850));
+    later(function () { rm("prize"); SFX.chime(); var g = $("cloudk"); if (g) g.insertAdjacentHTML("beforeend", wchip(k, CLOUDK.length - 1, "a")); cls("cloudb", "glowc"); later(function () { cls("cloudb", "glowc", false); }, 1200); }, T(850));
     later(cb, T(1400));
   }
   // wrong: the cloud cannot hold a concrete noun (it falls through); the box cannot keep an abstract noun (it is spat out)
@@ -132,10 +140,10 @@
   }
   function spitOut(cb) {
     lid(true); SFX.pop();
-    moveTo("prize", BX, BY - 80, 0.35, T(700));
+    moveTo("prize", BX, BY - 110, 0.35, T(700));
     later(function () { lid(false); SFX.chomp(); cls("boxb", "shake2"); }, T(750));
     later(function () { cls("boxb", "shake2", false); lid(true); SFX.cough(); var e = $("prize"); if (e) e.style.transition = "transform " + T(700) + "ms ease-out"; moveTo("prize", PX, PY, 1); }, T(1600));
-    later(function () { lid(false); }, T(2300));
+    later(lidRest, T(2300));
     later(cb, T(2500));
   }
   var KIND = { c: ["Noun Box", "concrete noun · 具体名词"], a: ["Feelings Cloud", "abstract noun · 抽象名词"] };
@@ -144,6 +152,7 @@
     title(GAMES[0], (r + 1) + " / " + R1.length);
     var it = R1[r], my = run, missedQ = false, over = false, busy = true, grabbed = false;
     world(arcadeBg(), machineArt() + cloudArt() + boxArt() + '<g id="mow" transform="translate(278 318)"><g id="mohop">' + mo(0, 0, 0.4) + "</g></g>" + prof(572, 318, 0.36));
+    if (BOXK.length) lidWide();
     panel.innerHTML = taskHTML("Press <b>GRAB</b> to catch a prize!", "按 GRAB 抓一个奖品！", '<div style="text-align:center"><button class="btn hgo2" id="grabp">🕹️ GRAB <small>抓！</small></button></div>');
     var card = rc("cn-" + it.id, it.k, 'Is "' + it.w + '" a concrete noun or an abstract noun?', ["a concrete noun", "an abstract noun"], it.k === "c" ? "a concrete noun" : "an abstract noun", strip(it.ok[1]));
     function ready() { busy = false; cls("grabb", "ready"); }
