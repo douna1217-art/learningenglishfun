@@ -41,7 +41,7 @@
   function cloudArt() {
     var sh = function (st) { return '<rect x="' + (CX - 92) + '" y="' + (CY + 4) + '" width="184" height="54" rx="22"' + st + "/>" + CLC.map(function (c) { return '<circle cx="' + (CX + c[0]) + '" cy="' + (CY + c[1]) + '" r="' + c[2] + '"' + st + "/>"; }).join(""); };
     return '<g id="cloud" class="tapc"><g id="cloudb">' + sh(' fill="#C23A6B" stroke="#C23A6B" stroke-width="8"') + sh(' fill="#FFE0EA"') +
-      '<text x="' + CX + '" y="' + (CY - 22) + '" text-anchor="middle" font-size="15" font-weight="900" fill="#C23A6B" ' + N + ">FEELINGS CLOUD</text>" +
+      '<text x="' + CX + '" y="' + (CY - 22) + '" text-anchor="middle" font-size="13" font-weight="900" fill="#C23A6B" ' + N + ">FEELINGS CLOUD</text>" +
       '<text x="' + CX + '" y="' + (CY - 6) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#C23A6B" ' + N + ">abstract nouns</text>" +
       '<g id="cloudk">' + CLOUDK.map(function (w, i) { return wchip(w, i, "a"); }).join("") + "</g></g></g>";
   }

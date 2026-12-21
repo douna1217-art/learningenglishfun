@@ -106,9 +106,12 @@ if not SITE:
     s = s.replace(old, old + r"""
   function jumpTo(i) { if (i < 0 || i >= GAMES.length) return; stage.classList.remove("hero"); document.body.classList.remove("heroOn"); ac(); startGame(i); }
   each(document.querySelectorAll(".hstop"), function (c, i) { if (i < GAMES.length) { c.classList.add("pjump"); c.addEventListener("click", function () { jumpTo(i); }); } else c.classList.add("psoon"); });
-  var hb = document.querySelector(".hbtns"); if (hb) hb.insertAdjacentHTML("afterend", '<div class="pnote">Preview: tap a game card to jump straight to it · 预览：点游戏卡直接进入</div>');
+  var hb = document.querySelector(".hbtns"); if (hb) hb.insertAdjacentHTML("afterend", '<div class="pnote">Preview: tap a game card, or a step on the top bar, to jump there · 预览：点游戏卡或顶部进度条直接跳转</div>');
+  // the progress bar: tap a step to jump to that question
+  barEl.classList.add("pjbar");
+  barEl.addEventListener("click", function (e) { var t = e.target; if (!t || t.tagName !== "I") return; var n = +t.getAttribute("data-i"), g = 0; while (g < GAMES.length && n >= GAMES[g].n) { n -= GAMES[g].n; g++; } if (g >= GAMES.length) return; if (paused) setPause(false); stage.classList.remove("hero"); document.body.classList.remove("heroOn"); document.body.classList.remove("endOn"); ac(); var k0 = +t.getAttribute("data-i"); res = []; while (res.length < k0) res.push(true); drawBar(); startGame(g, n); });
   var gm = /[?&]game=(\d)/.exec(location.search); if (gm) setTimeout(function () { jumpTo(+gm[1] - 1); }, 0);""")
-    s = s.replace('</style>', '.hstop.pjump{cursor:pointer}.hstop.pjump:hover{border-color:#1E2A4A}.hstop.psoon{background:#EEF0F4;color:#8A97AD}\n.pnote{margin-top:8px;font-size:13px;font-weight:700;color:#7A4FD8;text-align:center}\n</style>', 1)
+    s = s.replace('</style>', '.hstop.pjump{cursor:pointer}.hstop.pjump:hover{border-color:#1E2A4A}.hstop.psoon{background:#EEF0F4;color:#8A97AD}\n.pjbar i{cursor:pointer}.pjbar i:hover{background:#7A4FD8}\n.pnote{margin-top:8px;font-size:13px;font-weight:700;color:#7A4FD8;text-align:center}\n</style>', 1)
 if not SITE: s = s.replace('src="../', 'src="https://www.learning-english-fun.com/')
 out = REPO + '/site/english/g3-abstract-nouns.html' if SITE else H + '/games.html'
 open(out, 'w').write(s)
