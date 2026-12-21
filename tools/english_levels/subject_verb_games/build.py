@@ -1,5 +1,7 @@
-# Builds the one-file preview of the Level 6 games (subject-verb agreement) from the live Level 5 game page.
-import json, os, re, base64
+# Builds the Level 6 games (subject-verb agreement) from the live Level 5 game page.
+# SITE=1 writes site/english/g3-subject-verb.html with audio files; otherwise a one-file preview with audio inside.
+import json, os, re, base64, shutil
+SITE = os.environ.get('SITE') == '1'
 H = os.path.dirname(os.path.abspath(__file__)); REPO = '/home/user/learningenglishfun'
 s = open(REPO + '/site/english/g3-verb-tenses.html').read()
 def rd(f): return open(H + '/' + f).read()
@@ -17,7 +19,7 @@ s = s[:i] + '''/* English Skills · Grade 3 grammar · Subject-verb agreement (L
    Games with Professor Bolt, Kim, Ben, Mia and Mo: 1 Match Train (8), 2 Mo's Balloon Shop (8), 3 Count Garden (6), 4 Bolt's Matching Machine (8).
    Items are drawn at random from larger pools. A wrong answer is explained, then the child tries again (the question counts as missed).
    Written for old Android WebViews: ES2017 at most. */''' + s[j:]
-r('var LEVEL_ID = "g3-verb-tenses", PREVIEW = false, LESSON_URL = "g3-verb-tenses-lesson.html";', 'var LEVEL_ID = "g3-subject-verb", PREVIEW = true, LESSON_URL = "g3-subject-verb-lesson.html";')
+r('var LEVEL_ID = "g3-verb-tenses", PREVIEW = false, LESSON_URL = "g3-verb-tenses-lesson.html";', 'var LEVEL_ID = "g3-subject-verb", PREVIEW = %s, LESSON_URL = "g3-subject-verb-lesson.html";' % ('false' if SITE else 'true'))
 D = json.loads(rd('data.json')); WB = json.loads(rd('wb.json'))
 # when each number is said in the counting lines
 D['CNT'] = {}
@@ -26,7 +28,11 @@ for it in D['G3']:
         w = WB[v[0]]; k = next(i for i, x in enumerate(w) if x[0].lower().startswith('count')); want = ['one', 'two', 'three'][:it['n']]
         got = [x for x in w[k + 1:k + 1 + it['n']]]; assert [x[0].lower().strip(',.') for x in got] == want, got
         D['CNT'][v[0]] = [x[1] for x in got]
-A = {k: 'data:audio/mpeg;base64,' + base64.b64encode(open(H + '/' + k + '.mp3', 'rb').read()).decode() for k in [l.split('|')[0] for l in rd('lines.txt').split('\n') if l]}
+A = {}; out = REPO + '/site/english/audio/g3-subject-verb'
+if SITE: os.makedirs(out, exist_ok=True)
+for k in [l.split('|')[0] for l in rd('lines.txt').split('\n') if l]:
+    if SITE: shutil.copy(H + '/' + k + '.mp3', out + '/g-' + k + '.mp3'); A[k] = 'audio/g3-subject-verb/g-' + k + '.mp3'
+    else: A[k] = 'data:audio/mpeg;base64,' + base64.b64encode(open(H + '/' + k + '.mp3', 'rb').read()).decode()
 cut('  var AU0 = [', '  var WB = /*WB*/{};', '  var AUDIO = ' + json.dumps(A) + ';\n')
 cut('  var D = {"GEN"', '  var SPKM0 = ', '  var D = ' + json.dumps(D, ensure_ascii=False) + ';\n')
 cut('  var SPKM0 = ', '  /* ===================== Level 5 games', '  var SPKM0 = ' + json.dumps({k: 1 for k in ('mo1', 'mo2', 'mo3', 'mo4', 'fin2')}) + ';\n')
@@ -107,10 +113,12 @@ css = '''#party4[class] .dnc{animation-delay:0s !important;animation-duration:.5
 '''
 r('</style>', css + '</style>')
 assert 'g3-verb-tenses' not in s.replace('g3-verb-tenses.html', '')
-old = '$("go").onclick = function () { stage.classList.remove("hero"); document.body.classList.remove("heroOn"); ac(); if (window.GameProgress) GameProgress.start("en-" + LEVEL_ID, "main"); startGame(0); };'
-assert s.count(old) == 1
-src = open(H + '/../abg/build_g.py').read(); a = src.index('s = s.replace(old, old + r"""') + len('s = s.replace(old, old + r"""'); jump = src[a:src.index('""")', a)]
-s = s.replace(old, old + jump)
-s = s.replace('</style>', '.hstop.pjump{cursor:pointer}.hstop.pjump:hover{border-color:#1E2A4A}\n.pjbar i{cursor:pointer}.pjbar i:hover{background:#7A4FD8}\n.pnote{margin-top:8px;font-size:13px;font-weight:700;color:#7A4FD8;text-align:center}\n</style>', 1)
-s = s.replace('src="../', 'src="https://www.learning-english-fun.com/')
-open(H + '/games.html', 'w').write(s); print(len(s) // 1024, 'KB')
+# preview only: jump to any game or question
+if not SITE:
+    old = '$("go").onclick = function () { stage.classList.remove("hero"); document.body.classList.remove("heroOn"); ac(); if (window.GameProgress) GameProgress.start("en-" + LEVEL_ID, "main"); startGame(0); };'
+    assert s.count(old) == 1
+    src = open(H + '/../abg/build_g.py').read(); a = src.index('s = s.replace(old, old + r"""') + len('s = s.replace(old, old + r"""'); jump = src[a:src.index('""")', a)]
+    s = s.replace(old, old + jump)
+    s = s.replace('</style>', '.hstop.pjump{cursor:pointer}.hstop.pjump:hover{border-color:#1E2A4A}\n.pjbar i{cursor:pointer}.pjbar i:hover{background:#7A4FD8}\n.pnote{margin-top:8px;font-size:13px;font-weight:700;color:#7A4FD8;text-align:center}\n</style>', 1)
+    s = s.replace('src="../', 'src="https://www.learning-english-fun.com/')
+open(REPO + '/site/english/g3-subject-verb.html' if SITE else H + '/games.html', 'w').write(s); print(len(s) // 1024, 'KB')
