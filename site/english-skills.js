@@ -39,6 +39,93 @@
   var UCOL = [["#E9E1FF", "#6C4BD8"], ["#DFF5E7", "#1F8F55"], ["#FFE9D6", "#D9621A"], ["#DDEBFF", "#2F6FD6"], ["#FFF1C7", "#B07A00"], ["#FFE0EA", "#C23A6B"], ["#DDF4F6", "#12808A"]];
   var UICON = { "Parts of Speech": "🧩", Nouns: "📦", Verbs: "🏃", Agreement: "🤝", "Comparatives & superlatives": "⚖️", Sentences: "🔗", "Capitals, punctuation & spelling": "✏️" };
 
+  /* ---------- the cast: the characters from each unit's lessons, drawn on the unit's header ---------- */
+  var CA = {
+    bolt: function (x, y, s) {
+      return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><g class="cbob">' +
+        '<path d="M0 -150 V-170" stroke="#5B6B86" stroke-width="5"/><circle class="cbulb" cx="0" cy="-174" r="9" fill="#FFD84D"/>' +
+        '<ellipse cx="-20" cy="-4" rx="16" ry="8" fill="#3E8E8C"/><ellipse cx="20" cy="-4" rx="16" ry="8" fill="#3E8E8C"/>' +
+        '<rect x="-34" y="-74" width="68" height="68" rx="18" fill="#5BC0BE"/><rect x="-18" y="-52" width="36" height="24" rx="6" fill="#E8F8F7"/><circle cx="-6" cy="-40" r="4" fill="#E5533D"/><circle cx="7" cy="-40" r="4" fill="#2FB36B"/>' +
+        '<path d="M-14 -78 L0 -70 L-14 -62Z M14 -78 L0 -70 L14 -62Z" fill="#E5533D"/>' +
+        '<rect x="-48" y="-66" width="14" height="40" rx="7" fill="#4AA9A7"/><g class="cwave"><g transform="rotate(-35 41 -62)"><rect x="34" y="-100" width="14" height="42" rx="7" fill="#4AA9A7"/><circle cx="41" cy="-102" r="9" fill="#4AA9A7"/></g></g>' +
+        '<rect x="-44" y="-154" width="88" height="78" rx="24" fill="#7FD3D1"/>' +
+        '<circle cx="-18" cy="-122" r="15" fill="#fff" stroke="#1E2A4A" stroke-width="4"/><circle cx="18" cy="-122" r="15" fill="#fff" stroke="#1E2A4A" stroke-width="4"/><path d="M-3 -124 h6" stroke="#1E2A4A" stroke-width="4"/>' +
+        '<g class="cblink"><circle cx="-16" cy="-120" r="5" fill="#1E2A4A"/><circle cx="20" cy="-120" r="5" fill="#1E2A4A"/></g>' +
+        '<path d="M-14 -98 q14 12 28 0" stroke="#1E2A4A" stroke-width="5" fill="none" stroke-linecap="round"/></g></g>';
+    },
+    mo: function (x, y, s) {
+      return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><g class="chop">' +
+        '<path d="M22 -14 Q52 -10 46 -40" stroke="#FF8FB1" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+        '<ellipse cx="-12" cy="-3" rx="10" ry="5" fill="#FF8FB1"/><ellipse cx="12" cy="-3" rx="10" ry="5" fill="#FF8FB1"/>' +
+        '<ellipse cx="0" cy="-26" rx="26" ry="24" fill="#AEB8C8"/><ellipse cx="0" cy="-22" rx="15" ry="14" fill="#E8ECF2"/>' +
+        '<circle cx="-26" cy="-84" r="18" fill="#AEB8C8"/><circle cx="26" cy="-84" r="18" fill="#AEB8C8"/><circle cx="-26" cy="-84" r="11" fill="#FFB3C8"/><circle cx="26" cy="-84" r="11" fill="#FFB3C8"/>' +
+        '<circle cx="0" cy="-62" r="24" fill="#AEB8C8"/>' +
+        '<g class="cblink"><circle cx="-9" cy="-66" r="4.5" fill="#1E2A4A"/><circle cx="9" cy="-66" r="4.5" fill="#1E2A4A"/></g>' +
+        '<circle cx="0" cy="-55" r="5" fill="#FF6F9A"/><path d="M-6 -55 l-18 -3 M-6 -53 l-18 3 M6 -55 l18 -3 M6 -53 l18 3" stroke="#5B6B86" stroke-width="1.6"/>' +
+        '<path d="M-6 -48 q6 5 12 0" stroke="#5A1530" stroke-width="3" fill="none" stroke-linecap="round"/></g></g>';
+    },
+    kid: function (x, y, s, o) {
+      o = o || {};
+      var skin = o.skin || "#F6C9A0", shirt = o.shirt || "#FF7A9A", pants = o.pants || "#3E5C99", hair = o.hair || "#5A3A1E";
+      function leg(dx) { return '<g transform="translate(' + dx + ' -34)"><rect x="-5" y="0" width="11" height="32" rx="5" fill="' + (o.girl ? skin : pants) + '"/><ellipse cx="4" cy="32" rx="10" ry="5" fill="#1E2A4A"/></g>'; }
+      var body = o.girl ? '<path d="M-14 -74 H14 L24 -30 H-24Z" fill="' + shirt + '"/>' : '<rect x="-15" y="-74" width="30" height="30" rx="8" fill="' + shirt + '"/><rect x="-15" y="-48" width="30" height="16" rx="5" fill="' + pants + '"/>';
+      var hd = o.girl ? '<path d="M-19 -92 Q-20 -114 0 -114 Q20 -114 19 -92 Q8 -104 -19 -92Z" fill="' + hair + '"/><circle cx="-21" cy="-100" r="9" fill="' + hair + '"/><path d="M-24 -98 Q-34 -86 -28 -74" stroke="' + hair + '" stroke-width="8" fill="none" stroke-linecap="round"/>'
+        : '<path d="M-19 -92 Q-20 -116 2 -114 Q22 -112 19 -94 Q6 -104 -19 -92Z" fill="' + hair + '"/>';
+      return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><g class="' + (o.hop ? "chop" : "cbob") + '">' + leg(-8) + leg(4) +
+        '<rect x="-25" y="-72" width="9" height="30" rx="4.5" fill="' + skin + '" transform="rotate(' + (o.wave ? 150 : 14) + ' -20 -72)"/><rect x="16" y="-72" width="9" height="30" rx="4.5" fill="' + skin + '" transform="rotate(' + (o.reach ? -80 : -14) + ' 20 -72)"/>' + body +
+        '<circle cx="0" cy="-94" r="19" fill="' + skin + '"/>' + hd + '<g class="cblink"><circle cx="-6" cy="-94" r="2.6" fill="#1E2A4A"/><circle cx="7" cy="-94" r="2.6" fill="#1E2A4A"/></g>' +
+        '<path d="M-6 -85 q6 5 12 0" stroke="#1E2A4A" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+        (o.book ? '<rect x="12" y="-66" width="26" height="20" rx="3" fill="#2F6FD6"/><path d="M25 -66 V-46" stroke="#fff" stroke-width="2"/>' : "") + "</g></g>";
+    },
+    // the word monsters from the Parts of Speech lesson: n v a p d
+    mon: function (k, x, y, s) {
+      var P = { n: ["#2F6FD6", "#DCE9FF", "#1E4F9E"], v: ["#E5533D", "#FFE1DB", "#B43A26"], a: ["#F2B705", "#FFF1B8", "#8A6A00"], p: ["#7A4FD8", "#ECE3FF", "#5A35A8"], d: ["#1F9E5A", "#DDF7E8", "#16733F"] }[k], top = "";
+      if (k === "n") top = '<circle cx="-34" cy="-118" r="14" fill="' + P[0] + '"/><circle cx="34" cy="-118" r="14" fill="' + P[0] + '"/>';
+      if (k === "v") top = '<path d="M-36 -112 L-46 -150 L-20 -122Z M36 -112 L46 -150 L20 -122Z" fill="#FFF3E0"/>';
+      if (k === "a") top = '<path d="M-30 -118 L-24 -146 L-10 -124 L0 -152 L10 -124 L24 -146 L30 -118Z" fill="#FFB020"/>';
+      if (k === "p") top = '<path d="M0 -124 L0 -150" stroke="' + P[2] + '" stroke-width="5" stroke-linecap="round"/><circle cx="0" cy="-154" r="9" fill="#FF8FB1"/>';
+      if (k === "d") top = '<path d="M-44 -100 Q-66 -120 -54 -140 Q-40 -122 -32 -112Z M44 -100 Q66 -120 54 -140 Q40 -122 32 -112Z" fill="' + P[2] + '"/>';
+      return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><g class="cwig">' + top +
+        '<ellipse cx="-24" cy="-4" rx="16" ry="9" fill="' + P[2] + '"/><ellipse cx="24" cy="-4" rx="16" ry="9" fill="' + P[2] + '"/>' +
+        '<path d="M-56 -10 Q-62 -128 0 -132 Q62 -128 56 -10 Q0 4 -56 -10Z" fill="' + P[0] + '"/><ellipse cx="0" cy="-26" rx="44" ry="16" fill="' + P[1] + '"/>' +
+        '<g class="cblink"><circle cx="-20" cy="-98" r="14" fill="#fff"/><circle cx="20" cy="-98" r="14" fill="#fff"/><circle cx="-18" cy="-95" r="6" fill="#1E2A4A"/><circle cx="22" cy="-95" r="6" fill="#1E2A4A"/></g>' +
+        '<ellipse cx="0" cy="-62" rx="32" ry="17" fill="#5A1530"/><ellipse cx="0" cy="-54" rx="16" ry="7" fill="#FF7A9A"/></g></g>';
+    },
+    // the magic treasure box (abstract nouns) with a little face
+    box: function (x, y, s) {
+      return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><g class="cbob">' +
+        '<rect x="-50" y="-62" width="100" height="62" rx="10" fill="#B8742E" stroke="#7A4A1A" stroke-width="4"/><rect x="-50" y="-62" width="100" height="12" fill="#E0B400"/>' +
+        '<path d="M-52 -64 Q-52 -100 0 -100 Q52 -100 52 -64Z" fill="#C9863C" stroke="#7A4A1A" stroke-width="4"/><path d="M-8 -100 V-64 M8 -100 V-64" stroke="#E0B400" stroke-width="5"/>' +
+        '<g class="cblink"><circle cx="-20" cy="-30" r="8" fill="#fff"/><circle cx="20" cy="-30" r="8" fill="#fff"/><circle cx="-19" cy="-29" r="4" fill="#1E2A4A"/><circle cx="21" cy="-29" r="4" fill="#1E2A4A"/></g>' +
+        '<path d="M-10 -14 q10 9 20 0" stroke="#1E2A4A" stroke-width="3.5" fill="none" stroke-linecap="round"/>' +
+        '<g class="ctw"><path d="M44 -112 l4 -10 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4Z" fill="#FFD84D"/></g></g></g>';
+    },
+    // the time machine (verbs): a clock on a purple body
+    clock: function (x, y, s) {
+      return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><rect x="-38" y="-70" width="76" height="70" rx="14" fill="#7A4FD8" stroke="#4E2FA8" stroke-width="4"/><circle cx="0" cy="-84" r="28" fill="#FFF7D6" stroke="#4E2FA8" stroke-width="5"/>' +
+        '<g class="cspin"><path d="M0 -84 V-102" stroke="#1E2A4A" stroke-width="5" stroke-linecap="round"/></g><path d="M0 -84 H12" stroke="#E5533D" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="-84" r="4" fill="#1E2A4A"/>' +
+        '<rect x="-26" y="-56" width="52" height="24" rx="6" fill="#1E2A4A"/><text x="0" y="-38" text-anchor="middle" font-size="14" font-weight="700" fill="#7CF2A8" style="font-family:Fredoka,sans-serif">TIME</text></g>';
+    },
+    // the copy machine (plurals)
+    copy: function (x, y, s) {
+      return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><rect x="-44" y="-74" width="88" height="74" rx="12" fill="#4FA3E8" stroke="#2F6FD6" stroke-width="4"/><rect x="-34" y="-62" width="68" height="26" rx="6" fill="#1E2A4A"/>' +
+        '<text x="0" y="-43" text-anchor="middle" font-size="15" font-weight="700" fill="#7CF2A8" style="font-family:Fredoka,sans-serif">x2</text><rect x="-30" y="-26" width="60" height="10" rx="3" fill="#fff"/>' +
+        '<g class="ccopy"><rect x="-22" y="-90" width="44" height="26" rx="3" fill="#fff" stroke="#8FA3C0" stroke-width="2.5"/><path d="M-14 -82 h28 M-14 -74 h20" stroke="#8FA3C0" stroke-width="2.5"/></g></g>';
+    },
+    star: function (x, y, s, c) { return '<g class="ctw" transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M0 -12 l3.5 8 8.5 1 -6.5 6 2 8.5 -7.5 -4.5 -7.5 4.5 2 -8.5 -6.5 -6 8.5 -1Z" fill="' + (c || "#FFD84D") + '"/></g>'; }
+  };
+  var KIM = { girl: 1, shirt: "#FF7A9A", hair: "#5A3A1E" };
+  // who stands on each unit's header (drawn in a 230 x 120 box, feet on y = 116)
+  var UCAST = {
+    "Parts of Speech": function () { return CA.bolt(46, 116, 0.6) + CA.mon("n", 118, 116, 0.5) + CA.mon("v", 178, 116, 0.42) + CA.star(210, 30, 1) ; },
+    Nouns: function () { return CA.copy(60, 116, 0.95) + CA.mo(122, 116, 0.8) + CA.box(186, 116, 0.68); },
+    Verbs: function () { return CA.bolt(46, 116, 0.6) + CA.clock(120, 116, 0.82) + CA.kid(186, 116, 0.82, { girl: 1, shirt: KIM.shirt, wave: 1, hop: 1 }); },
+    Agreement: function () { return CA.kid(70, 116, 0.82, { girl: 1, shirt: KIM.shirt, reach: 1 }) + CA.kid(128, 116, 0.82, { shirt: "#2FB36B", wave: 1 }) + CA.mo(190, 116, 0.66); },
+    "Comparatives & superlatives": function () { return CA.mon("a", 52, 116, 0.32) + CA.mon("a", 108, 116, 0.46) + CA.mon("a", 180, 116, 0.64); },
+    Sentences: function () { return CA.mon("p", 50, 116, 0.44) + CA.bolt(118, 116, 0.6) + CA.mon("d", 186, 116, 0.44); },
+    "Capitals, punctuation & spelling": function () { return CA.kid(60, 116, 0.82, { girl: 1, shirt: KIM.shirt, book: 1 }) + CA.mo(124, 116, 0.66) + CA.bolt(186, 116, 0.6); }
+  };
+  function castSvg(name) { var f = UCAST[name]; return f ? '<svg class="cast" viewBox="0 0 230 120" aria-hidden="true">' + f() + "</svg>" : ""; }
   function $(id) { return doc.getElementById(id); }
   function readJ(k, d) { try { var v = JSON.parse(root.localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function writeJ(k, v) { try { root.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -108,6 +195,16 @@
       "#viewSkills .sku h3{margin:0;display:flex;align-items:center;gap:12px;padding:12px 16px;font-family:Fredoka,ui-rounded,sans-serif;font-size:21px;line-height:1.15}" +
       "#viewSkills .sku .ui{width:44px;height:44px;flex:none;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px}" +
       "#viewSkills .sku .ut{display:flex;flex-direction:column;min-width:0}#viewSkills .sku .un{font-family:Nunito,sans-serif;font-size:13px;font-weight:900;letter-spacing:.5px;text-transform:uppercase}" +
+      "#viewSkills .sku h3{position:relative;min-height:104px;padding-right:200px}" +
+      "#viewSkills .sku .cast{position:absolute;right:8px;bottom:0;height:100px;width:192px;pointer-events:none}" +
+      "#viewSkills .cast .cbob{animation:cbob 2.6s ease-in-out infinite alternate}#viewSkills .cast .chop{animation:chop 1.4s ease-in-out infinite alternate}" +
+      "#viewSkills .cast .cwig{animation:cwig 1.8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}" +
+      "#viewSkills .cast .cblink{animation:cblink 4s infinite;transform-box:fill-box;transform-origin:50% 50%}#viewSkills .cast .ctw{animation:ctw 1.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}" +
+      "#viewSkills .cast .cspin{animation:cspin 3s linear infinite;transform-box:view-box;transform-origin:0 -84px}#viewSkills .cast .ccopy{animation:ccopy 2s ease-in-out infinite}" +
+      "@keyframes cbob{to{transform:translateY(-4px)}}@keyframes chop{0%,60%{transform:translateY(0)}100%{transform:translateY(-10px)}}@keyframes cwig{0%{transform:rotate(-4deg)}100%{transform:rotate(4deg)}}" +
+      "@keyframes cblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}@keyframes ctw{0%{transform:scale(.7)}100%{transform:scale(1.15)}}@keyframes cspin{to{transform:rotate(360deg)}}@keyframes ccopy{0%,30%{transform:translateY(0)}70%,100%{transform:translateY(-14px)}}" +
+      "@media(prefers-reduced-motion:reduce){#viewSkills .cast *{animation:none!important}}" +
+      "@media(max-width:640px){#viewSkills .sku h3{min-height:84px;padding-right:150px}#viewSkills .sku .cast{height:78px;width:150px;right:4px}}" +
       "#viewSkills .sku h3 small{font-family:Nunito,sans-serif;font-size:14px;color:#4A5878;font-weight:800}" +
       "#viewSkills .lvs{display:flex;flex-direction:column;gap:10px;padding:14px}" +
       "#viewSkills .sku.wide{grid-column:1/-1}#viewSkills .sku.wide .lvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr))}" +
@@ -120,7 +217,7 @@
       "#viewSkills .lvt .tip{background:#FFC928;color:#1E2A4A;border-radius:999px;padding:2px 10px;font-weight:900;font-size:12px;white-space:nowrap}" +
       "#viewSkills .skmsg{background:#fff;border-radius:20px;padding:18px 20px;font-weight:800;color:#4A5878;box-shadow:0 4px 0 #C9D7E8}" +
       "@media(max-width:640px){#viewSkills .skt h2{font-size:24px}#viewSkills .skparts{grid-template-columns:1fr 1fr;gap:12px}#viewSkills .skp{min-height:150px;padding:16px 14px;border-radius:22px}" +
-      "#viewSkills .skp .e{font-size:34px}#viewSkills .skp b{font-size:20px}#viewSkills .skp .z{font-size:14px}#viewSkills .skp .s{font-size:12px}#viewSkills .skhead b{font-size:21px}#viewSkills .skhead{padding:16px 18px;border-radius:24px}#viewSkills .skus{grid-template-columns:1fr;gap:16px}#viewSkills .sku.wide .lvs{display:flex}#viewSkills .lvt{flex-wrap:wrap}#viewSkills .lvt .lt{flex:1 1 calc(100% - 44px)}#viewSkills .lvt .lr{width:100%;flex-direction:row;align-items:center;padding-left:42px}#viewSkills .lvs{padding:10px;gap:8px}#viewSkills .lvt{padding:10px;gap:10px;border-radius:16px;min-height:64px}#viewSkills .lvt .n{width:32px;height:32px;font-size:16px}#viewSkills .lvt b{font-size:15px}#viewSkills .lvt .z{font-size:12px}#viewSkills .lvt .soon{font-size:11px;padding:2px 8px}#viewSkills .sku h3{font-size:18px;padding:10px 12px}#viewSkills .sku .ui{width:38px;height:38px;font-size:20px}}";
+      "#viewSkills .skp .e{font-size:34px}#viewSkills .skp b{font-size:20px}#viewSkills .skp .z{font-size:14px}#viewSkills .skp .s{font-size:12px}#viewSkills .skhead b{font-size:21px}#viewSkills .skhead{padding:16px 18px;border-radius:24px}#viewSkills .skus{grid-template-columns:1fr;gap:16px}#viewSkills .sku.wide .lvs{display:flex}#viewSkills .lvt{flex-wrap:wrap}#viewSkills .lvt .lt{flex:1 1 calc(100% - 44px)}#viewSkills .lvt .lr{width:100%;flex-direction:row;align-items:center;padding-left:42px}#viewSkills .lvs{padding:10px;gap:8px}#viewSkills .lvt{padding:10px;gap:10px;border-radius:16px;min-height:64px}#viewSkills .lvt .n{width:32px;height:32px;font-size:16px}#viewSkills .lvt b{font-size:15px}#viewSkills .lvt .z{font-size:12px}#viewSkills .lvt .soon{font-size:11px;padding:2px 8px}#viewSkills .sku h3{font-size:18px;padding:10px 150px 10px 12px}#viewSkills .sku .ui{width:38px;height:38px;font-size:20px}}";
     doc.head.appendChild(s);
   }
   function view() {
@@ -180,7 +277,7 @@
       units.forEach(function (u, ui) {
         var c = UCOL[ui % UCOL.length], icon = UICON[u[0]] || "⭐";
         h += '<section class="sku' + (units.length % 2 && ui === units.length - 1 ? " wide" : "") + '" style="border-color:' + c[1] + ";box-shadow:0 6px 0 " + c[1] + '"><h3 style="background:' + c[0] + '">' +
-          '<span class="ui" style="background:' + c[1] + '">' + icon + '</span><span class="ut"><span class="un" style="color:' + c[1] + '">Unit ' + (ui + 1) + "</span>" + u[0] + "<small>" + u[1] + '</small></span></h3><div class="lvs">';
+          '<span class="ui" style="background:' + c[1] + '">' + icon + '</span><span class="ut"><span class="un" style="color:' + c[1] + '">Unit ' + (ui + 1) + "</span>" + u[0] + "<small>" + u[1] + '</small></span>' + castSvg(u[0]) + '</h3><div class="lvs">';
         u[2].forEach(function (l) {
           n++;
           var ready = !!l[3], best = bestOf(l[0]), isNext = l[0] === nx;
