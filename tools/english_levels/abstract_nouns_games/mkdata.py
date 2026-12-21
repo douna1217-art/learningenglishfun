@@ -136,6 +136,71 @@ for (i, w, suf, out, lv, zhw, zho) in G3:
         L.append((it['no'][b][0], 't', en))
     L.append((it['say'][0], 't', it['say'][1])); L.append((it['ok'][0], 't', it['ok'][1]))
     D['G3'].append(it)
+
+# ---------- game 4: Kim's Feelings Theater. Fill the gap; only one word in the tray fits. Mixes everything ----------
+# kinds: b needs a concrete noun, a needs an abstract noun (feeling), d needs ness / ship / hood, c needs y -> i
+G4 = [  # id, kind, sentence with ___, answer, wrong words, Chinese
+ ('kick', 'b', "Kim kicked the ___.", 'ball', ['kindness', 'fear'], "Kim 踢了球。"),
+ ('eat', 'b', "Mo ate the ___.", 'cake', ['joy', 'love'], "Mo 吃了蛋糕。"),
+ ('pillow', 'b', "The cat sat on the ___.", 'pillow', ['sadness', 'fear'], "小猫坐在枕头上。"),
+ ('read', 'b', "Kim reads a ___.", 'book', ['friendship', 'darkness'], "Kim 在读一本书。"),
+ ('doglove', 'a', "The dog felt ___ for Kim.", 'love', ['bone', 'run'], "小狗很爱 Kim。"),
+ ('hide', 'a', "Mo hid in ___.", 'fear', ['sing', 'jump'], "Mo 害怕地躲了起来。"),
+ ('party', 'a', "Kim felt ___ at the party.", 'joy', ['cake', 'dance'], "Kim 在派对上感到很快乐。"),
+ ('frog', 'a', "The frog jumped with ___.", 'joy', ['pond', 'swim'], "青蛙高兴得跳了起来。"),
+ ('friends', 'd', "Kim and Mo have a long ___.", 'friendship', ['friendness', 'friendhood'], "Kim 和 Mo 是多年的好朋友。"),
+ ('book', 'd', "Mo reads a book about ___.", 'childhood', ['childness', 'childship'], "Mo 在读一本关于童年的书。"),
+ ('cat', 'd', "The cat showed ___ to Mo.", 'kindness', ['kindship', 'kindhood'], "小猫对 Mo 很友善。"),
+ ('dark', 'd', "Mo is scared of the ___.", 'darkness', ['darkship', 'darkhood'], "Mo 害怕黑暗。"),
+ ('smile', 'c', "Kim smiled with ___.", 'happiness', ['happyness', 'happyship'], "Kim 幸福地笑了。"),
+ ('silly', 'c', "Mo's ___ made Kim laugh.", 'silliness', ['sillyness', 'sillyhood'], "Mo 的傻样逗得 Kim 哈哈大笑。"),
+ ('lazy', 'c', "___ kept Mo on the sofa all day.", 'Laziness', ['Lazyness', 'Lazyhood'], "懒惰让 Mo 在沙发上躺了一整天。"),
+ ('bird', 'c', "The bird sang with ___.", 'happiness', ['happyness', 'happyship'], "小鸟幸福地唱着歌。"),
+]
+VERB4 = {'run', 'jump', 'dance', 'swim', 'sing'}
+GEN4 = {
+ 'i4': ('t', "Game four: Kim's Feelings Theater! Oh no, the Grumpy Cloud is raining on the show. Pick the word that fits the sentence.", "游戏 4：Kim 的情绪小剧场！糟糕，坏脾气云在剧场上空下雨。选出适合句子的词。"),
+ 'mo4': ('m', "Every right word sends the cloud a sunbeam. Let's make it smile!", "每选对一个词，就给云送去一道阳光。我们让它笑起来！"),
+ 'fin4': ('t', "Hooray! The Grumpy Cloud is gone, and Mo's garden is blooming!", "太棒了！坏脾气云不见了，Mo 的花园开满了花！"),
+ 'bag3': ('t', "You got a gift for Kim's party!", "你为 Kim 的派对拿到了一个礼物！"),
+}
+for k, v in GEN4.items():
+    D['GEN'][k] = [k, v[1], v[2]]; L.append((k, v[0], v[1]))
+D['G4'] = []; seen4 = set()
+G3N = {}
+for it3 in D['G3']:
+    for v in it3['no'].values(): G3N[v[0]] = v
+    if 'ny' in it3: G3N[it3['ny'][0]] = it3['ny']
+def line(k, sp, en, zh):
+    if k not in seen4: seen4.add(k); L.append((k, sp, en))
+    return [k, en, zh]
+NOUNZH = {'kindness': '善良', 'fear': '害怕', 'joy': '快乐', 'love': '爱', 'sadness': '难过', 'friendship': '友谊', 'darkness': '黑暗',
+          'bone': '骨头', 'hat': '帽子', 'cake': '蛋糕', 'pond': '池塘'}
+for (i, kd, sent, ans, wrong, zh) in G4:
+    full = sent.replace('___', ans)
+    spoken = sent.replace('___', 'blank')
+    it = {'id': i, 'k': kd, 's': sent, 'ans': ans, 'opts': [ans] + wrong, 'zh': zh, 'full': full,
+          'say': line('s4_' + i, 't', spoken, sent), 'no': {}}
+    kindEn = {'b': "%s is a concrete noun. You can see and touch it." , 'a': "%s is an abstract noun. It is a feeling."}
+    if kd == 'b': it['ok'] = line('k4_' + i, 't', "Yes! %s %s is a concrete noun. You can see and touch it." % (full, ans.capitalize()), "对！%s %s 是具体名词，看得见也摸得着。" % (full, ans))
+    elif kd == 'a': it['ok'] = line('k4_' + i, 't', "Yes! %s %s is an abstract noun. It is a feeling." % (full, ans.capitalize()), "对！%s %s 是抽象名词，它是一种感觉。" % (full, ans))
+    else: it['ok'] = line('k4_' + i, 't', "Yes! %s" % full, "对！%s" % full)
+    for w in wrong:
+        lw = w.lower()
+        if kd == 'b':
+            it['no'][w] = line('n4_b_' + lw, 't', "Oops! You can't touch %s. %s is an abstract noun. Here we need a thing you can see and touch." % (lw, lw.capitalize()),
+                               "哎呀！%s 摸不着，它是抽象名词。这里需要一个看得见、摸得着的东西。" % lw)
+        elif kd == 'a':
+            if lw in VERB4:
+                it['no'][w] = line('n4_v_' + lw, 't', "Oops! %s is a verb, an action word. Here we need a feeling." % lw.capitalize(), "哎呀！%s 是动词，表示动作。这里需要一种感觉。" % lw)
+            else:
+                it['no'][w] = line('n4_c_' + lw, 't', "Oops! %s is a concrete noun. You can see it. Here we need a feeling." % lw.capitalize(), "哎呀！%s 是具体名词，看得见。这里需要一种感觉。" % lw)
+        else:
+            stem = {'friend': 'friend', 'child': 'child', 'kind': 'kind', 'dark': 'dark', 'happy': 'happy', 'silly': 'silly', 'lazy': 'lazy'}
+            base = [b for b in stem if lw.startswith(b)][0]
+            if lw.startswith(base + 'ness') and base.endswith('y'): it['no'][w] = G3N['ny3_' + base]
+            else: it['no'][w] = G3N['n3_%s_%s' % (base, lw[len(base):])]
+    D['G4'].append(it)
 json.dump(D, open('data.json', 'w'), ensure_ascii=False)
 open('lines.txt', 'w').write('\n'.join('%s|%s|%s' % x for x in L) + '\n')
 print(len(L), 'lines')
