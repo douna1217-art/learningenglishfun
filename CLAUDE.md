@@ -36,6 +36,7 @@ A kids' English and math site. The owner reviews in Chinese: report in Chinese, 
 - Narration is slow. One Pause/Play toggle sits below the stage.
 - Each game item has only ONE answer in its tray that fits.
 - Numbers are not adjectives. Use only pronouns that were taught.
+- Every lesson ends with a summary poster (like Level 4's "Bolt's TIME MAP"): one row per rule, each with an example, lit up one by one as the narration reads it. It goes at the end of the lesson, not in the game.
 
 ## Page layout for English Skills levels (lesson + game pages)
 Reuse `tools/english_level_kit/`.
