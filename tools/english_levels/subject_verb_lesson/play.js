@@ -23,7 +23,7 @@ let pass = 0, fail = 0; const ok = (c, n) => { if (c) pass++; else { fail++; con
     await snap("000-hero");
     await p.click("#startBtn");
     let lastKey = "", nShot = 0;
-    const SHOTK = process.env.ALLSHOTS ? null : /^(a2|a3|a4|a5|b2|b4|b5|c2|c3|d1|e1|e2|f1|f2|ch0|g2m|g3|g4|h1|h2a|i2|i3|k1|k2|z7)$/;
+    const SHOTK = process.env.ALLSHOTS ? null : /^(a2|a3|a4|a5|b2|b4|b5|c2|c3|d1|e1|e2|f1|f2|fs0|fs1|g2m|g3|g4|h1|h2a|i2|i3|k1|k2|z7)$/;
     const watcher = setInterval(async () => { try { const k = await p.evaluate(() => window.__key); if (k && k !== lastKey) { lastKey = k; const my = ++nShot; if (!SHOTK || SHOTK.test(k)) setTimeout(() => { snap(String(my).padStart(3, "0") + "-" + k).catch(() => {}); }, 3200 / RATE + 300); } } catch (e) {} }, 250);
     const SC = await p.evaluate(() => document.querySelectorAll("#dots i").length);
     ok(SC === 11, name + " 11 scenes " + SC);

@@ -51,6 +51,32 @@
   function frogs(n, hop) { var h = ""; for (var i = 0; i < n; i++) h += hop ? moving("hopr", frog(400 + i * 70, GY, 1.1), i * 0.15) : frog(400 + i * 70, GY, 1.1); return h; }
   function birds3() { return bird("b1", 410, GY - 120) + bird("b2", 470, GY - 140) + bird("b3", 530, GY - 115); }
 
+  // the s coin and the No s bin under the machine: the child taps one of them
+  var CX = MMX - 70, BX = MMX + 70, CY = 280;
+  function coinBin() {
+    return '<g id="sent" data-hint="Tap the s coin or No s <small>点 s 金币或 No s</small>">' +
+      '<g id="sc"><rect width="0" height="0" style="display:none"/><text style="display:none"></text><g id="scoin" class="mv" style="transform:translate(' + CX + 'px,' + CY + 'px)"><g id="scb"><circle r="26" fill="#FFD84D" stroke="#C99A00" stroke-width="4"/><circle r="19" fill="none" stroke="#E0B400" stroke-width="2.5"/><text y="10" text-anchor="middle" font-size="30" font-weight="900" fill="#6B4E00" style="font-family:Fredoka,sans-serif">s</text></g></g></g>' +
+      '<g id="nb"><rect width="0" height="0" style="display:none"/><text style="display:none"></text><g transform="translate(' + BX + " " + CY + ')"><g id="nbb"><path d="M-30 -16 h60 l-6 40 h-48Z" fill="#E5533D" stroke="#9A2A1A" stroke-width="3.5"/><rect x="-34" y="-24" width="68" height="10" rx="4" fill="#B43A26"/><text y="14" text-anchor="middle" font-size="19" font-weight="900" fill="#fff" style="font-family:Fredoka,sans-serif">no s</text></g></g></g></g>';
+  }
+  function coinShine() { cls("scb", "pop", false); var e = $("scb"); if (e) void e.getBoundingClientRect(); cls("scb", "pop"); SFX.chime && SFX.chime(); }
+  function binShine() { cls("nbb", "pop", false); var e = $("nbb"); if (e) void e.getBoundingClientRect(); cls("nbb", "pop"); SFX.pop(); }
+  function setS(who, verb, pre) {
+    QS = { pre: pre, post: "." }; rm("sline"); add(sline(pre + BL + ".", 46, MMX)); mWho(who); mDoes(verb + "?"); lamp();
+    rm("sent"); add(coinBin());
+  }
+  // s: the coin flies onto the end of the verb; nos: the coin drops into the bin
+  function coinGo(l, back) {
+    if (l === "s") moveTo("scoin", MMX + 96, 168, 0.55, 450); else moveTo("scoin", BX, CY - 8, 0.3, 450);
+    later(function () { if (l !== "s") SFX.pop(); var c = $("scoin"); if (!back && c) c.style.visibility = "hidden"; }, 460);
+    if (back) later(function () { var c = $("scoin"); if (c) c.style.visibility = ""; moveTo("scoin", CX, CY, 1, 400); }, 1100);
+  }
+  function qs(ans, ok, no, verb, act) {
+    var right = ans === 0 ? verb + "s" : verb;
+    return qz(["s", "nos"], ans, ok, no,
+      function (l) { coinGo(l); later(function () { mDoes(ans === 0 ? verb + SY("s") : verb); setLine(QS.pre + GS(right) + "."); matchYes(); if (act) act(); }, 480); return 1600; },
+      function (l) { coinGo(l, true); later(function () { mDoes(l === "s" ? verb + SY("s") : verb); matchNo(); }, 480); later(function () { mDoes(verb + "?"); lamp(); }, 1500); return 1500; });
+  }
+
   var S = [
     { // 0 agree means match: Mo's socks, and the Match Machine
       start: function () { stage6("TODAY"); pic("", "home"); board(false); },
@@ -159,13 +185,19 @@
         ["fq1", "<b>Your turn!</b> Ben and Mia ____.", "轮到你了！Ben and Mia ____。", function () { pins(PC, 2); pic(kid("ben", 430, GY + 30, 0.82, BEN) + kid("mia", 510, GY + 30, 0.82, MIA) + water(), "pool"); setQ("Ben and Mia", "Ben and Mia ", ".", ["swims", "swim"]); },
           qm(["swims", "swim"], 1, ["fq1ok", "Yes! Ben and Mia are two children. Ben and Mia <b>swim</b>.", "对！Ben 和 Mia 是两个孩子。Ben and Mia swim。"],
             ["fq1no", "Ben and Mia: one and one make two. More than one: no s. Try again!", "Ben and Mia：一个加一个就是两个。不止一个：不加 s。再试一次！"], function () { SFX.splash && SFX.splash(); moveTo("ben", 460, GY + 30, 0.82, 1500); moveTo("mia", 545, GY + 30, 0.82, 1500); })],
-        ["ch0", "Let's sing the <b>match song</b>! Clap along!", "我们来唱配对歌！跟着拍手！", function () { pins(PC, 2); rm("sent"); rm("sline"); add(moS(MOX, MOY, 0.55, false)); pic(dog("dg0", 470, GY, 0.85), "park"); mWho(""); mDoes(""); lamp(); },
-          { chant: [
-            ["ch1", "One dog runs! Add an s!", function () { pic(dog("dg0", 390, GY, 0.85), "park"); later(function () { moveTo("dg0", 550, GY, 0.85, 1500); }, 100); mWho("One dog"); mDoes("run" + SY("s")); matchYes(); }, "一只狗跑！加 s！", ["cm1", "Add an s!"]],
-            ["ch2", "Two dogs run! No s!", function () { pic(dogs(2, 400, 80, 0.7), "park"); later(function () { runDogs(2, -80); }, 100); mWho("Two dog" + SY("s")); mDoes("run"); matchYes(); }, "两只狗跑！不加 s！", ["cm2", "No s!"]],
-            ["ch3", "Kim jumps! Add an s!", function () { pic(moving("jump", kim(WC)), "park"); mWho("Kim"); mDoes("jump" + SY("s")); matchYes(); }, "Kim 跳！加 s！", ["cm1", "Add an s!"]],
-            ["ch4", "Kim and Mia jump! No s!", function () { pic(moving("jump", kim(430)) + moving("jump", mia(510), 0.3), "park"); mWho("Kim and Mia"); mDoes("jump"); matchYes(); }, "Kim 和 Mia 跳！不加 s！", ["cm2", "No s!"]]
-          ] }]
+        ["fs0", "<b>Quick game!</b> Mo has an <b>s coin</b>. Does the verb need an s? Tap the <b>s coin</b>, or tap <b>No s</b>.", "快速小游戏！Mo 有一枚 s 金币。动词需要 s 吗？点 s 金币，或者点 No s。", function () { pins(PC, 2); rm("sent"); rm("sline"); add(moS(MOX, MOY, 0.55, false)); pic("", "park"); mWho(""); mDoes(""); lamp(); add(coinBin()); atW("fs0", "coin", function () { coinShine(); }); atW("fs0", "no", function () { binShine(); }); }],
+        ["fs1", "One dog ____. Does <b>run</b> need an s?", "One dog ____。run 需要加 s 吗？", function () { pic(dog("dg0", 400, GY, 0.85), "park"); setS("One dog", "run", "One dog "); },
+          qs(0, ["fs1ok", "Yes! One dog is like it. One dog <b>runs</b>.", "对！一只狗就像 it。One dog runs。"],
+            ["fs1no", "One dog is like it. With it, the verb gets an s. Try again!", "一只狗就像 it。和 it 在一起，动词要加 s。再试一次！"], "run", function () { moveTo("dg0", 550, GY, 0.85, 1300); })],
+        ["fs2", "Two dogs ____. Does <b>run</b> need an s?", "Two dogs ____。run 需要加 s 吗？", function () { pic(dogs(2, 400, 80, 0.7), "park"); setS("Two dog" + SY("s"), "run", "Two dogs "); },
+          qs(1, ["fs2ok", "Yes! Two dogs: more than one. Two dogs <b>run</b>. No s!", "对！两只狗：不止一只。Two dogs run。不加 s！"],
+            ["fs2no", "Count the dogs: one, two. More than one: no s. Try again!", "数一数狗：一、二。不止一个：不加 s。再试一次！"], "run", function () { runDogs(2, -80); })],
+        ["fs3", "Kim and Mia ____. Does <b>jump</b> need an s?", "Kim and Mia ____。jump 需要加 s 吗？", function () { pic(kim(430) + mia(510), "park"); setS("Kim and Mia", "jump", "Kim and Mia "); },
+          qs(1, ["fs3ok", "Yes! Kim and Mia are two girls. Kim and Mia <b>jump</b>. No s!", "对！Kim 和 Mia 是两个女孩。Kim and Mia jump。不加 s！"],
+            ["fs3no", "Kim and Mia: one girl and one girl make two. More than one: no s. Try again!", "Kim and Mia：一个女孩加一个女孩是两个。不止一个：不加 s。再试一次！"], "jump", function () { pic(moving("jump", kim(430)) + moving("jump", mia(510), 0.3), "park"); })],
+        ["fs4", "Kim ____. Does <b>jump</b> need an s?", "Kim ____。jump 需要加 s 吗？", function () { pic(kim(WC), "park"); setS("Kim", "jump", "Kim "); },
+          qs(0, ["fs4ok", "Yes! Kim is one girl, like she. Kim <b>jumps</b>. You are a match master!", "对！Kim 是一个女孩，就像 she。Kim jumps。你是配对小能手！"],
+            ["fs4no", "Kim is one girl, like she. With she, the verb gets an s. Try again!", "Kim 是一个女孩，就像 she。和 she 在一起，动词要加 s。再试一次！"], "jump", function () { pic(moving("jump", kim(WC)), "park"); moHop(); wadd(stars(470, 104)); })]
       ]
     },
     { // 6 am, is, are
