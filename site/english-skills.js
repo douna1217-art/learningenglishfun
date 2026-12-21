@@ -1,7 +1,7 @@
 /* English Skills 英语专项练习 (sight words, grammar, vocabulary, reading skills): one place for the English practice beyond the books.
    Pick a grade (K–6), then one of four parts:
      🔤 Sight Words 高频词 (K–3 only: the sight-word lessons the site already has, opened as before)
-     🌱 Vocabulary 词汇   🏭 Grammar 语法 (Sentence Factory 句子工厂)   🔍 Reading Skills 阅读理解
+     🌱 Vocabulary 词汇   🏭 Grammar 语法   🔍 Reading Skills 阅读理解
    A part is split into units (workshops) and levels, by the California Common Core standards. A level that is ready opens in the
    reader frame like the math games; the others show "Coming soon". The recommended next level gets a yellow ring.
    Stars per level come from the level's page, kept in localStorage "lef_skills_v1" = {lv: {id: {best, plays, last, seen, ...}}}.
@@ -15,26 +15,29 @@
   var SHORT = { Kindergarten: "K", "Grade 1": "1", "Grade 2": "2", "Grade 3": "3", "Grade 4": "4", "Grade 5": "5", "Grade 6": "6" };
   var PARTS = [
     { id: "sight", e: "🔤", en: "Sight Words", zh: "高频词", c: ["#BBAAFF", "#6C4BD8"], upTo: 3 },
-    { id: "vocab", e: "🌱", en: "Vocabulary", zh: "词汇", c: ["#B6EBC8", "#1F8F55"], sub: "Word Garden 词语花园" },
-    { id: "grammar", e: "🏭", en: "Grammar", zh: "语法", c: ["#FFD3B0", "#D9621A"], sub: "Sentence Factory 句子工厂" },
-    { id: "reading", e: "🔍", en: "Reading Skills", zh: "阅读理解", c: ["#BFE0FF", "#2F6FD6"], sub: "Reading Detectives 阅读侦探" },
+    { id: "vocab", e: "🌱", en: "Vocabulary", zh: "词汇", c: ["#B6EBC8", "#1F8F55"] },
+    { id: "grammar", e: "🏭", en: "Grammar", zh: "语法", c: ["#FFD3B0", "#D9621A"] },
+    { id: "reading", e: "🔍", en: "Reading Skills", zh: "阅读理解", c: ["#BFE0FF", "#2F6FD6"] },
   ];
   // [unit name, 中文, [[level id, name, 中文, file or null], ...]]
   var CATALOG = {
     "Grade 3": {
       grammar: [
-        ["Parts of Speech", "词性车间", [["g3-parts-of-speech", "Nouns, verbs, adjectives & more", "名词、代词、动词、形容词、副词", "english/g3-parts-of-speech.html"]]],
-        ["Nouns", "名词车间", [["g3-plurals", "Plurals", "规则和不规则复数", "english/g3-plurals.html"], ["g3-abstract-nouns", "Abstract nouns", "抽象名词", null]]],
-        ["Verbs", "动词车间", [["g3-irregular-verbs", "Regular & irregular verbs", "规则和不规则动词", "english/g3-irregular-verbs.html"], ["g3-verb-tenses", "Past, present & future", "一般过去时、现在时、将来时", null]]],
-        ["Agreement", "搭配车间", [["g3-agreement", "Subject–verb & pronoun agreement", "主谓一致、代词一致", null]]],
-        ["Comparing", "比较车间", [["g3-comparatives", "Comparing words", "比较级和最高级", "english/g3-comparatives.html"]]],
-        ["Sentences", "句子车间", [["g3-conjunctions", "Joining words", "并列连词和从属连词", null], ["g3-sentence-types", "Simple, compound & complex sentences", "简单句、并列句、复合句", null]]],
-        ["Writing Tools", "写作工具车间", [["g3-title-capitals", "Capital letters in titles", "标题里的大写", null], ["g3-address-commas", "Commas in addresses", "地址里的逗号", null],
-          ["g3-dialogue", "Commas & quotation marks in dialogue", "对话的逗号和引号", null], ["g3-possessives", "Possessives", "所有格", null], ["g3-suffix-spelling", "Spelling with suffixes", "加后缀的拼写规则", null]]],
+        ["Parts of Speech", "词性", [["g3-parts-of-speech", "Nouns, verbs, adjectives & more", "名词、代词、动词、形容词、副词", "english/g3-parts-of-speech.html"]]],
+        ["Nouns", "名词", [["g3-plurals", "Plurals", "名词的规则复数和不规则复数", "english/g3-plurals.html"], ["g3-abstract-nouns", "Abstract nouns", "抽象名词", null]]],
+        ["Verbs", "动词", [["g3-irregular-verbs", "Regular & irregular verbs", "规则和不规则动词", "english/g3-irregular-verbs.html"], ["g3-verb-tenses", "Past, present & future", "一般过去时、一般现在时、一般将来时", null]]],
+        ["Agreement", "一致关系", [["g3-agreement", "Subject–verb & pronoun agreement", "主谓一致和代词一致", null]]],
+        ["Comparatives & superlatives", "比较级和最高级", [["g3-comparatives", "Comparing words", "比较级和最高级", "english/g3-comparatives.html"]]],
+        ["Sentences", "句子结构", [["g3-conjunctions", "Joining words", "并列连词和从属连词", null], ["g3-sentence-types", "Simple, compound & complex sentences", "简单句、并列句、复合句", null]]],
+        ["Capitals, punctuation & spelling", "大写、标点和拼写", [["g3-title-capitals", "Capital letters in titles", "标题的大写规则", null], ["g3-address-commas", "Commas in addresses", "地址中的逗号", null],
+          ["g3-dialogue", "Commas & quotation marks in dialogue", "对话中的逗号和引号", null], ["g3-possessives", "Possessives", "名词所有格", null], ["g3-suffix-spelling", "Spelling with suffixes", "加后缀的拼写规则", null]]],
       ],
     },
   };
   var st = { grade: null, part: null };
+  // one colour pair per unit card (light header, strong edge) and an icon per workshop
+  var UCOL = [["#E9E1FF", "#6C4BD8"], ["#DFF5E7", "#1F8F55"], ["#FFE9D6", "#D9621A"], ["#DDEBFF", "#2F6FD6"], ["#FFF1C7", "#B07A00"], ["#FFE0EA", "#C23A6B"], ["#DDF4F6", "#12808A"]];
+  var UICON = { "Parts of Speech": "🧩", Nouns: "📦", Verbs: "🏃", Agreement: "🤝", "Comparatives & superlatives": "⚖️", Sentences: "🔗", "Capitals, punctuation & spelling": "✏️" };
 
   function $(id) { return doc.getElementById(id); }
   function readJ(k, d) { try { var v = JSON.parse(root.localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
@@ -100,17 +103,24 @@
       "#viewSkills .skp.off{cursor:default}" +
       "#viewSkills .skhead{border-radius:30px;padding:22px 26px;color:#fff;margin-bottom:22px}" +
       "#viewSkills .skhead b{display:block;font-family:Fredoka,ui-rounded,sans-serif;font-size:30px;line-height:1.1}#viewSkills .skhead span{font-weight:800;font-size:16px}" +
-      "#viewSkills .sku{margin:0 0 22px}" +
-      "#viewSkills .sku h3{margin:0 0 10px;font-family:Fredoka,ui-rounded,sans-serif;font-size:21px}#viewSkills .sku h3 small{font-family:Nunito,sans-serif;font-size:15px;color:#4A5878;font-weight:800;margin-left:6px}" +
-      "#viewSkills .lvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}" +
-      "#viewSkills .lvt{position:relative;text-align:left;border:3px solid #C9D7E8;background:#fff;border-radius:20px;padding:14px 16px;font:inherit;color:#1E2A4A;cursor:pointer;display:flex;flex-direction:column;gap:4px;box-shadow:0 5px 0 #C9D7E8}" +
-      "#viewSkills .lvt .n{font-weight:900;font-size:13px;color:#4A5878}#viewSkills .lvt b{font-size:18px;line-height:1.2}#viewSkills .lvt .z{font-weight:800;font-size:14px;color:#4A5878}" +
-      "#viewSkills .lvt.off{background:#EEF2F8;border-color:#DCE4EF;box-shadow:none;cursor:default}#viewSkills .lvt.off b{color:#6B7A96}" +
-      "#viewSkills .lvt.next{border-color:#FFC928;box-shadow:0 5px 0 #E0B400,0 0 0 4px #FFE58A}" +
-      "#viewSkills .lvt .tip{position:absolute;right:12px;top:-12px;background:#FFC928;color:#1E2A4A;border-radius:999px;padding:2px 10px;font-weight:900;font-size:12px}" +
+      "#viewSkills .skus{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:22px;align-items:stretch}" +
+      "#viewSkills .sku{margin:0;background:#fff;border:3px solid;border-radius:24px;overflow:hidden}" +
+      "#viewSkills .sku h3{margin:0;display:flex;align-items:center;gap:12px;padding:12px 16px;font-family:Fredoka,ui-rounded,sans-serif;font-size:21px;line-height:1.15}" +
+      "#viewSkills .sku .ui{width:44px;height:44px;flex:none;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px}" +
+      "#viewSkills .sku .ut{display:flex;flex-direction:column;min-width:0}#viewSkills .sku .un{font-family:Nunito,sans-serif;font-size:13px;font-weight:900;letter-spacing:.5px;text-transform:uppercase}" +
+      "#viewSkills .sku h3 small{font-family:Nunito,sans-serif;font-size:14px;color:#4A5878;font-weight:800}" +
+      "#viewSkills .lvs{display:flex;flex-direction:column;gap:10px;padding:14px}" +
+      "#viewSkills .sku.wide{grid-column:1/-1}#viewSkills .sku.wide .lvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr))}" +
+      "#viewSkills .lvt{position:relative;text-align:left;border:3px solid #C9D7E8;background:#fff;border-radius:18px;padding:12px 14px;font:inherit;color:#1E2A4A;cursor:pointer;display:flex;align-items:center;gap:12px;box-shadow:0 4px 0 #C9D7E8;min-height:72px}" +
+      "#viewSkills .lvt .n{width:38px;height:38px;flex:none;border-radius:50%;background:#DCE4EF;color:#6B7A96;display:flex;align-items:center;justify-content:center;font-family:Fredoka,ui-rounded,sans-serif;font-weight:700;font-size:18px}" +
+      "#viewSkills .lvt .lt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}#viewSkills .lvt b{font-size:17px;line-height:1.2}#viewSkills .lvt .z{font-weight:800;font-size:13px;color:#4A5878}" +
+      "#viewSkills .lvt .lr{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}" +
+      "#viewSkills .lvt.off{background:#F3F6FA;border-color:#E3E9F2;box-shadow:none;cursor:default}#viewSkills .lvt.off b{color:#6B7A96}#viewSkills .lvt .soon{background:#E3E9F2}" +
+      "#viewSkills .lvt.next{border-color:#FFC928;background:#FFFBEA;box-shadow:0 4px 0 #E0B400,0 0 0 4px #FFE58A}" +
+      "#viewSkills .lvt .tip{background:#FFC928;color:#1E2A4A;border-radius:999px;padding:2px 10px;font-weight:900;font-size:12px;white-space:nowrap}" +
       "#viewSkills .skmsg{background:#fff;border-radius:20px;padding:18px 20px;font-weight:800;color:#4A5878;box-shadow:0 4px 0 #C9D7E8}" +
       "@media(max-width:640px){#viewSkills .skt h2{font-size:24px}#viewSkills .skparts{grid-template-columns:1fr 1fr;gap:12px}#viewSkills .skp{min-height:150px;padding:16px 14px;border-radius:22px}" +
-      "#viewSkills .skp .e{font-size:34px}#viewSkills .skp b{font-size:20px}#viewSkills .skp .z{font-size:14px}#viewSkills .skp .s{font-size:12px}#viewSkills .skhead b{font-size:24px}#viewSkills .skhead{padding:16px 18px;border-radius:24px}#viewSkills .lvs{grid-template-columns:1fr 1fr;gap:10px}#viewSkills .lvt{padding:10px 12px;border-radius:16px}#viewSkills .lvt b{font-size:15px}#viewSkills .lvt .z{font-size:12px}#viewSkills .lvt .soon{font-size:11px;padding:2px 8px}#viewSkills .sku h3{font-size:18px}}";
+      "#viewSkills .skp .e{font-size:34px}#viewSkills .skp b{font-size:20px}#viewSkills .skp .z{font-size:14px}#viewSkills .skp .s{font-size:12px}#viewSkills .skhead b{font-size:21px}#viewSkills .skhead{padding:16px 18px;border-radius:24px}#viewSkills .skus{grid-template-columns:1fr;gap:16px}#viewSkills .sku.wide .lvs{display:flex}#viewSkills .lvt{flex-wrap:wrap}#viewSkills .lvt .lt{flex:1 1 calc(100% - 44px)}#viewSkills .lvt .lr{width:100%;flex-direction:row;align-items:center;padding-left:42px}#viewSkills .lvs{padding:10px;gap:8px}#viewSkills .lvt{padding:10px;gap:10px;border-radius:16px;min-height:64px}#viewSkills .lvt .n{width:32px;height:32px;font-size:16px}#viewSkills .lvt b{font-size:15px}#viewSkills .lvt .z{font-size:12px}#viewSkills .lvt .soon{font-size:11px;padding:2px 8px}#viewSkills .sku h3{font-size:18px;padding:10px 12px}#viewSkills .sku .ui{width:38px;height:38px;font-size:20px}}";
     doc.head.appendChild(s);
   }
   function view() {
@@ -164,19 +174,23 @@
       h += "</div>";
     } else {
       var P = PARTS.filter(function (p) { return p.id === st.part; })[0], units = CATALOG[st.grade][st.part], list = levels(st.grade, st.part), nx = nextLevel(list), n = 0;
-      h += "<h2>" + P.en + " " + P.zh + "<small>" + st.grade + " · " + (P.sub || "") + "</small></h2></div>";
-      h += '<div class="skhead" style="background:' + P.c[1] + '"><b>' + P.e + " " + (P.sub || P.en) + "</b><span>Pick a level. Each one starts with a short lesson, then four games. 选一关：先看小动画，再玩四个小游戏。</span></div>";
+      h += "<h2>" + P.en + " " + P.zh + "<small>" + st.grade + "</small></h2></div>";
+      h += '<div class="skhead" style="background:' + P.c[1] + '"><b>' + P.e + " " + st.grade + " " + P.en + " · " + P.zh + "</b><span>Pick a level. Each one starts with a short lesson, then four games. 选一关：先看小动画，再玩四个小游戏。</span></div>";
+      h += '<div class="skus">';
       units.forEach(function (u, ui) {
-        h += '<section class="sku"><h3>Unit ' + (ui + 1) + " · " + u[0] + "<small>" + u[1] + '</small></h3><div class="lvs">';
+        var c = UCOL[ui % UCOL.length], icon = UICON[u[0]] || "⭐";
+        h += '<section class="sku' + (units.length % 2 && ui === units.length - 1 ? " wide" : "") + '" style="border-color:' + c[1] + ";box-shadow:0 6px 0 " + c[1] + '"><h3 style="background:' + c[0] + '">' +
+          '<span class="ui" style="background:' + c[1] + '">' + icon + '</span><span class="ut"><span class="un" style="color:' + c[1] + '">Unit ' + (ui + 1) + "</span>" + u[0] + "<small>" + u[1] + '</small></span></h3><div class="lvs">';
         u[2].forEach(function (l) {
           n++;
           var ready = !!l[3], best = bestOf(l[0]), isNext = l[0] === nx;
-          h += '<button class="lvt' + (ready ? "" : " off") + (isNext ? " next" : "") + '" data-sk="level" data-id="' + l[0] + '">' + (isNext ? '<span class="tip">Next 下一关</span>' : "") +
-            '<span class="n">Level ' + n + "</span><b>" + esc(l[1]) + '</b><span class="z">' + esc(l[2]) + "</span>" +
-            (ready ? starRow(best) : '<span><span class="soon">Coming soon 即将开放</span></span>') + "</button>";
+          h += '<button class="lvt' + (ready ? "" : " off") + (isNext ? " next" : "") + '" data-sk="level" data-id="' + l[0] + '">' +
+            '<span class="n" style="' + (ready ? "background:" + c[1] + ";color:#fff" : "") + '">' + n + '</span><span class="lt"><b>' + esc(l[1]) + '</b><span class="z">' + esc(l[2]) + "</span></span>" +
+            '<span class="lr">' + (isNext ? '<span class="tip">Next 下一关</span>' : "") + (ready ? starRow(best, 20) : '<span class="soon">Coming soon 即将开放</span>') + "</span></button>";
         });
         h += "</div></section>";
       });
+      h += "</div>";
     }
     h += "</div>";
     v.innerHTML = h;
