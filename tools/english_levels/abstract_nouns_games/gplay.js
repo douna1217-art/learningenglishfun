@@ -44,7 +44,7 @@ function ok(c, m) { if (c) pass++; else { fail++; console.log('FAIL', m); } }
     await p.waitForSelector('#nextq', { timeout: 30000 });
     await p.screenshot({ path: `${OUT}/${sz}-90-bag.png` });
     await p.click('#nextq');
-    await p.waitForSelector('#again', { timeout: 30000 });
+    await p.waitForSelector('#tray .card', { timeout: 30000 });
     await p.screenshot({ path: `${OUT}/${sz}-99-end.png` });
     ok(await sx() <= 0, sz + ' end sideways');
     ok(errs.length === 0, sz + ' errors: ' + errs.join(' | '));
