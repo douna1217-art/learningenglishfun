@@ -17,8 +17,9 @@
   /* ================= game 1: Light Up the Sign (also used for the child's own movie) ================= */
   // o = { ws (small letters), title, no: [line per word] }; own(right) runs when the lever is pulled and every word is right
   function sign11(o, my, right) {
-    var ws = o.ws, L = lay10(ws, 300, 88, 492, 33, 10), st = ws.map(low10), S = { busy: true, over: false, missed: false };
-    world(street10() + marq10("mq", 34, 28, 532, 122) + '<g id="wds">' + row10("tw", ws, L, "", "tapc") + "</g>" + mow11(168, 300, 0.62) + '<g id="lvw" class="tapc">' + lever10("lev", 446, 270).replace('class="lvr10"', 'class="lvr10 hint"').replace("translate(446 270)", "translate(446 270) scale(1.25)") + '<rect x="404" y="176" width="84" height="122" fill="#fff" fill-opacity="0"/></g><g id="fx"></g>');
+    var ws = o.ws, L = lay10(ws, 300, 88, 492, 33, 10), two = L[0].y !== L[ws.length - 1].y; if (two) L = lay10(ws, 300, 82, 400, 30, 10, 1.75); // two lines: a taller sign
+    var st = ws.map(low10), S = { busy: true, over: false, missed: false };
+    world(street10() + marq10("mq", 34, two ? 6 : 28, 532, two ? 152 : 122) + '<g id="wds">' + row10("tw", ws, L, "", "tapc") + "</g>" + mow11(168, 300, 0.62) + '<g id="lvw" class="tapc">' + lever10("lev", 446, 270).replace('class="lvr10"', 'class="lvr10 hint"').replace("translate(446 270)", "translate(446 270) scale(1.25)") + '<rect x="404" y="176" width="84" height="122" fill="#fff" fill-opacity="0"/></g><g id="fx"></g>');
     S.can = function () { return !S.busy && !S.over && !locked() && my === run; };
     S.state = function () { return st; };
     function line() { var f = $("fs"); if (f) f.textContent = st.join(" "); }
