@@ -26,7 +26,7 @@
         ["Parts of Speech", "词性", [["g3-parts-of-speech", "Nouns, verbs, adjectives & more", "名词、代词、动词、形容词、副词", "english/g3-parts-of-speech.html"]]],
         ["Nouns", "名词", [["g3-plurals", "Plurals", "名词的规则复数和不规则复数", "english/g3-plurals.html"], ["g3-abstract-nouns", "Concrete & abstract nouns", "具体名词和抽象名词", "english/g3-abstract-nouns.html"]]],
         ["Verbs", "动词", [["g3-irregular-verbs", "Regular & irregular verbs", "规则和不规则动词", "english/g3-irregular-verbs.html"], ["g3-verb-tenses", "Past, present & future", "一般过去时、一般现在时、一般将来时", "english/g3-verb-tenses.html"]]],
-        ["Agreement", "一致关系", [["g3-subject-verb", "Subject–verb agreement", "主谓一致", "english/g3-subject-verb.html"], ["g3-pronoun-agreement", "Pronoun agreement", "代词一致", null]]],
+        ["Agreement", "一致关系", [["g3-subject-verb", "Subject–verb agreement", "主谓一致", "english/g3-subject-verb.html"], ["g3-pronoun-agreement", "Pronoun agreement", "代词一致", "english/g3-pronoun-agreement.html"]]],
         ["Comparatives & superlatives", "比较级和最高级", [["g3-comparatives", "Comparing words", "比较级和最高级", "english/g3-comparatives.html"]]],
         ["Sentences", "句子结构", [["g3-conjunctions", "Joining words", "并列连词和从属连词", null], ["g3-sentence-types", "Simple, compound & complex sentences", "简单句、并列句、复合句", null]]],
         ["Capitals, punctuation & spelling", "大写、标点和拼写", [["g3-title-capitals", "Capital letters in titles", "标题的大写规则", null], ["g3-address-commas", "Commas in addresses", "地址中的逗号", null],
@@ -384,6 +384,9 @@
     "t-vb": "am, is, are (I am, you are, it is) am、is、are 的用法",
     "t-vh": "has and have (Kim has, we have) has 和 have 的用法",
     "t-vw": "was and were (it was, they were) was 和 were 的用法",
+    "t-p1": "she, he, it: only one she、he、it：只有一个",
+    "t-pm": "they and we: more than one they、we：不止一个",
+    "t-po": "her, his, its, their: who the owner is her、his、its、their：东西是谁的",
     "t-ny": "Words ending in y: y → i + ness (happy → happiness) 以 y 结尾：y 变 i 再加 ness",
   };
   function nameOf(id) {
