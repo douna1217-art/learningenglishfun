@@ -1,0 +1,3 @@
+const { chromium } = require('playwright');(async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']}),p=await b.newPage({viewport:{width:1366,height:690}});p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,500)));p.on('console',m=>console.log('C',m.text()));
+await p.goto('file://'+__dirname+'/lesson.html');await p.waitForTimeout(500);await p.click('#startBtn');await p.click('#dots i[data-s="4"]');
+for(let i=0;i<14;i++){await p.waitForTimeout(1500);console.log(JSON.stringify(await p.evaluate(()=>[__key,__player.currentTime,__player.duration,__player.paused,__player.ended,__player.readyState,__player.error&&__player.error.message,document.visibilityState])))}await b.close()})()
