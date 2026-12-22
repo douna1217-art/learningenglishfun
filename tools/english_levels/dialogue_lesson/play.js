@@ -22,6 +22,8 @@ let pass = 0, fail = 0; const ok = (c, n) => { if (c) pass++; else { fail++; con
     await p.waitForTimeout(1500); await snap("000-hero");
     await p.click("#startBtn");
     let lastKey = "", nShot = 0;
+    // every mark that lights up: which line, which mark, where
+    const LAMPS = new Set(); const lampW = setInterval(async () => { try { const k = await p.evaluate(() => { const o = [...document.querySelectorAll(".lamp13 text")].map((t) => t.textContent).join(""), T = document.querySelector("#sv .lmpT13") ? "twins" : "", H = [...document.querySelectorAll(".prow .lmpH13,.prow .lmpT13")].map((t) => t.textContent || "pic").join(""); return o || T || H ? window.__key + " " + (o || T || H) : ""; }); if (k && !LAMPS.has(k)) { LAMPS.add(k); await snap("lamp-" + k.replace(/[^\w]/g, (c) => ({ ",": "comma", ".": "period", "?": "q", "!": "ex", " ": "-" }[c] || "quote"))); } } catch (e) {} }, 110);
     const SHOTK = null;
     const watcher = setInterval(async () => { try { const k = await p.evaluate(() => window.__key); if (k && k !== lastKey) { lastKey = k; const my = ++nShot; if (!SHOTK || SHOTK.test(k)) setTimeout(() => { snap(String(my).padStart(3, "0") + "-" + k).catch(() => {}); }, 4600 / RATE + 300); } } catch (e) {} }, 250);
     const SC = await p.evaluate(() => document.querySelectorAll("#dots i").length);
@@ -124,7 +126,7 @@ let pass = 0, fail = 0; const ok = (c, n) => { if (c) pass++; else { fail++; con
       await snap("end-" + sc);
       if (sc < TO) await press("#next");
     }
-    clearInterval(watcher);
+    clearInterval(watcher); clearInterval(lampW); console.log("LAMPS " + [...LAMPS].join(" | "));
     ok(errs.length === 0, name + " no page errors " + errs.join(" | "));
     console.log(name, "done");
   }));

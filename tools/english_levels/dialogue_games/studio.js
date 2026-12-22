@@ -62,3 +62,13 @@
   // a mark in a ball: , . ? ! (all balls look the same)
   function ball13(m, s) { return '<g transform="scale(' + (s || 1) + ')"><circle r="24" fill="#fff" stroke="#1E2A4A" stroke-width="4"/>' + (m === "," ? '<path d="M7 -2 A7.5 7.5 0 1 0 0 6 Q0 12 -6 17 Q9 14 7 -2Z" fill="#1E2A4A"/>' : m === "." ? '<circle cy="4" r="7.5" fill="#1E2A4A"/>' : tt9(m, 0, 14, 40, "#1E2A4A", 800)) + "</g>"; }
   function mic13(x, y, s) { return '<g transform="translate(' + x + " " + y + ") scale(" + (s || 1) + ')"><path d="M0 0 V-56 M-20 0 H20" stroke="#5B6B86" stroke-width="6" stroke-linecap="round"/><rect x="-13" y="-94" width="26" height="42" rx="13" fill="#C9D2DE" stroke="#1E2A4A" stroke-width="3.5"/><path d="M-12 -80 H12 M-12 -70 H12" stroke="#1E2A4A" stroke-width="2.5"/></g>'; }
+  // one mark (or letter) of a written sentence lights up: a yellow spot with a red ring behind it, the mark itself big and red. t = the <text>, i = which letter of it
+  function lamp13(t, i) {
+    var c = t.textContent.charAt(i), p, w, fs, a, b, up; try { p = t.getStartPositionOfChar(i); w = t.getEndPositionOfChar(i).x - p.x; } catch (e) { return null; }
+    fs = parseFloat(t.getAttribute("font-size")) || 30; if (/[“”]/.test(c) && t.querySelector("tspan")) fs *= 1.3; up = /[?!]/.test(c) ? 0.34 : /[A-Za-z]/.test(c) ? 0.35 : /[“”]/.test(c) ? 0.55 : c === "." ? 0.09 : 0.02;
+    var x = p.x + w / 2, low = c === "," || c === ".", y = p.y - fs * up + (low ? fs * 0.16 : 0), r = fs * (low ? 0.5 : /[“”]/.test(c) ? 0.46 : 0.6), k = low ? 2 : /[“”]/.test(c) ? 1.2 : 1.2;
+    a = document.createElementNS("http://www.w3.org/2000/svg", "g"); a.setAttribute("class", "lamp13"); a.innerHTML = '<circle class="lmp13" cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#FFEB3B" stroke="#E5533D" stroke-width="' + Math.max(2.5, fs * 0.1).toFixed(1) + '"/>';
+    b = document.createElementNS("http://www.w3.org/2000/svg", "g"); b.setAttribute("class", "lamp13"); b.innerHTML = '<g class="lmp13">' + tt9(c, x, (y + fs * up * k).toFixed(1), (fs * k).toFixed(1), "#D3221B", 800) + "</g>";
+    t.parentNode.insertBefore(a, t); t.parentNode.insertBefore(b, t.nextSibling); return [a, b];
+  }
+  function lampsOff13() { Array.prototype.slice.call(document.querySelectorAll(".lamp13")).forEach(function (e) { e.parentNode.removeChild(e); }); Array.prototype.forEach.call(document.querySelectorAll(".lmpT13,.lmpH13"), function (e) { e.classList.remove("lmpT13", "lmpH13"); }); }

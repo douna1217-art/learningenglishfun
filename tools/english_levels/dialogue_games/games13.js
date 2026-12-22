@@ -233,7 +233,7 @@
     function tap(e, i) {
       if (!can() || e.gone) return; busy = true;
       if (e.hit) {
-        over = true; SFX.ding(); mark(!missed, rc("jt-" + it.id, it.tag, it.q, shuffle(it.opts.slice()), it.ans, it.full)); put(units13(it, ""), null); sparkle(e.x, 58, true); $("fs").innerHTML = '<b class="fixed">' + it.full + "</b>"; var N = D.GEN["c_" + it.err] || D.GEN[it.err === "out" ? "c_in" : "c_low"], n = D.T[it.voc].length, B = it.b, nb = D.T[B.voc].length;
+        over = true; var u0 = 0; while (!els[u0].hit) u0++; SFX.ding(); mark(!missed, rc("jt-" + it.id, it.tag, it.q, shuffle(it.opts.slice()), it.ans, it.full)); put(units13(it, ""), null); var ft = $("el" + u0).querySelector("text"); if (ft) lamp13(ft, it.err === "cap" || it.err === "said" ? 0 : ft.textContent.length - 1); sparkle(e.x, 58, true); $("fs").innerHTML = '<b class="fixed">' + it.full + "</b>"; var N = D.GEN["c_" + it.err] || D.GEN[it.err === "out" ? "c_in" : "c_low"], n = D.T[it.voc].length, B = it.b, nb = D.T[B.voc].length;
         good(N[1], N[2] + it.zh); say(N[0], function () {
           if (my !== run) return; talk("tka"); speak13(it.voc, 0, n - 1, "", function () {
             off("tka"); SFX.fanfare(); moveUp(); $("jq2i").innerHTML = '<g transform="translate(460 252) scale(.9)">' + J(2) + "</g>"; put(units13(B, ""), null, "#6C2FA8"); $("fs").innerHTML = '<b class="fixed">' + it.full + "<br>" + B.full + "</b>";

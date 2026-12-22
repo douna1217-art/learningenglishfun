@@ -21,13 +21,14 @@
   /* ---------- cars, hooks and boards: tap one, or drag it to its place ----------
      q = { act9:"car", items:[ids], ans, tap (no dragging), at:[[dx,dy]…] where each item goes, r (how near), good(i) → ms, bad(i) → ms, ok, no, hint } */
   function carTask(q, cb) {
-    if (q.at0) q.at = q.at0();
+    if (q.at0) q.at = q.at0(); LM.sc = null;
     var my = run, busy = false, sv = $("sv"), T = window.__t = { kind: "car", ready: true, items: q.items, ans: q.ans, tap: !!q.tp, to: q.at };
     chEl.innerHTML = '<div class="taphint">👆 ' + (q.hint || (q.tp ? "Tap a car <small>点一节车</small>" : "Drag it to its place, or tap it <small>拖过去，也可以直接点</small>")) + "</div>";
     function put(e, x, y, ms) { e.style.transition = ms ? "transform " + ms + "ms ease-out" : "none"; e.style.transform = "translate(" + x + "px," + y + "px)"; }
     function choose(i, near) {
       var e = $(q.items[i]), good = i === q.ans; busy = true; T.ready = false; chEl.innerHTML = ""; e.classList.remove("wig9");
       if (!q.tp) { put(e, q.at[i][0], q.at[i][1], near ? 160 : 450); later(SFX.tap, near ? 150 : 430); if (q.shr) e.firstChild.classList.add("shr13"); }
+      LM.it = e; LM.sc = /^k\d$/.test(q.items[i]) ? e : null;
       later(function () {
         if (good) { rm("arr9"); SFX.ding(); var ms = (q.good && q.good(i)) || 0; finish9(q, my, ms, cb); return; }
         SFX.buzz(); var mb = (q.bad && q.bad(i)) || 0; var no = q.nos ? q.nos[i] : q.no; caption(no[1], no[2]);
@@ -132,7 +133,7 @@
   /* ---------- the stage: strip on top, one comic panel, the monster on the left, Bolt on the right ---------- */
   var DD = {};
   function stage13(d, o) {
-    OO = o = o || {}; AA = dlg13(d); EE = list13(AA, o); FS = lay13(EE, 54, o.gaps ? 566 : o.wide ? 492 : 552, 33, o.gaps ? 5 : o.wide ? 34 : 15);
+    LM.sc = null; OO = o = o || {}; AA = dlg13(d); EE = list13(AA, o); FS = lay13(EE, 54, o.gaps ? 566 : o.wide ? 492 : 552, 33, o.gaps ? 5 : o.wide ? 34 : 15);
     GS = EE.filter(function (e) { return e.k === "g"; });
     var pr = PR13[d.pr] || {}; 
     show(svg(page13(o.pg || [["#7DD3F5", "#5CC3EC", "#A6E3FA"], ["#FFE08A", "#FFD36B", "#FFF0BF"], ["#C9B6F5", "#B9A2F0", "#DDD0FB"], ["#A8E6B8", "#93DBA6", "#CDF3D6"]][scene % 4]) + (o.nos ? "" : strip13(10, 88)) + '<g id="sen"><g id="bdg"></g>' + (o.nos ? "" : EE.map(function (e) { return draw13(e); }).join("")) + "</g>" +
@@ -258,6 +259,36 @@
   }
   // the words light up one by one while the voice reads them
   function wrap9(el) { Array.prototype.slice.call(el.childNodes).forEach(function (n) { if (n.nodeType === 1) return wrap9(n); if (n.nodeType !== 3) return; var f = document.createDocumentFragment(), re = /[A-Za-z0-9']+/g, t = n.nodeValue, m, at = 0, s; while ((m = re.exec(t))) { f.appendChild(document.createTextNode(t.slice(at, m.index))); s = document.createElement("span"); s.className = "cwT"; s.textContent = m[0]; f.appendChild(s); at = m.index + m[0].length; } f.appendChild(document.createTextNode(t.slice(at))); n.parentNode.replaceChild(f, n); }); }
-  var LITK = "";
+  var LITK = "", LM = { k: "", c: "", on: null, sc: null, it: null };
   player.addEventListener("ended", function () { LITK = ""; Array.prototype.forEach.call(enEl.querySelectorAll(".cwT.on"), function (e) { e.classList.remove("on"); }); });
-  setInterval(function () { if (!LITK || paused || player.paused) return; var L = WB[LITK] || [], E = enEl.querySelectorAll(".cwT"), t = player.currentTime * 1000, i, n = -1; if (E.length !== L.length) return; for (i = 0; i < L.length; i++) if (L[i][1] <= t + 40) n = i; for (i = 0; i < E.length; i++) E[i].classList.toggle("on", i === n); }, 60);
+  setInterval(function () { if (LM.c && LITK && LITK !== LM.k) { lampsOff13(); LM.k = LM.c = ""; LM.on = null; } if (!LITK || paused || player.paused) return; var L = WB[LITK] || [], E = enEl.querySelectorAll(".cwT"), t = player.currentTime * 1000, i, n = -1; if (E.length !== L.length) return; for (i = 0; i < L.length; i++) if (L[i][1] <= t + 40) n = i; for (i = 0; i < E.length; i++) E[i].classList.toggle("on", i === n); lamps13(LITK, L, n); }, 60);
+  /* ---------- the voice says "comma", "period", "question mark" ...: that mark lights up in the sentence, until the next one or the end of the line ---------- */
+  // which mark does word n name? "no comma" and "not a period" light nothing
+  function name13(L, n) {
+    function w(i) { return L[i] ? L[i][0].toLowerCase().replace(/[^a-z]/g, "") : ""; }
+    if (w(n - 1) === "no" || w(n - 2) === "not") return "";
+    var x = w(n); return x === "comma" ? "," : x === "period" ? "." : x === "question" && w(n + 1) === "mark" ? "?" : x === "exclamation" ? "!" : x === "capital" ? "A" : x === "twins" || x === "quotation" ? "q" : "";
+  }
+  function lamps13(key, L, n) {
+    if (key !== LM.k) { lampsOff13(); LM.k = key; LM.c = ""; LM.on = null; }
+    var i, c = ""; for (i = 0; i <= n; i++) c = name13(L, i) || c; if (!c) return;
+    if (c !== LM.c) { lampsOff13(); LM.c = c; LM.on = null; }
+    if (LM.on && document.body.contains(LM.on)) return; LM.on = find13(key, c);
+  }
+  player.addEventListener("ended", function () { var k = LM.k; if (LM.c) later(function () { if (LM.k === k) { lampsOff13(); LM.k = ""; } }, 700); });
+  function find13(key, c) {
+    var po = document.querySelectorAll(".prow.lit"), row = po[po.length - 1], e, T, i, j, t, s;
+    if (row) { // the map: the example of this row
+      if (c === "q") { e = row.querySelector(".ptr"); e.classList.add("lmpT13"); return e; }
+      T = row.querySelectorAll(".tk b, .mk13"); for (i = 0; i < T.length; i++) if (T[i].textContent === (c === "A" ? "I" : c)) { T[i].classList.add(T[i].classList.contains("mk13") ? "lmpT13" : "lmpH13"); return T[i]; } return null;
+    }
+    if (key === "fq4no") { t = LM.it && LM.it.querySelector("text"); return t && lampAt13(t, 0); } // the word that was tapped
+    if (c === "q" && $("tlb") && !LM.sc) { ["tlb", "trb"].forEach(function (d) { var b = $(d); if (!b) return; b.classList.add("lmpT13"); b.insertAdjacentHTML("afterbegin", '<g class="lamp13"><circle cy="6" r="' + (FS * 0.72).toFixed(1) + '" fill="#FFEB3B" stroke="#E5533D" stroke-width="3.5"/></g>'); }); return $("tlb"); }
+    if (LM.sc && !document.body.contains(LM.sc)) LM.sc = null;
+    if (c === "A" && !LM.sc && $("sen")) { e = $("w" + AA.s0 + "b"); t = e && e.querySelector("text"); return t && lampAt13(t, 0); }
+    T = (LM.sc || $("sen") || $("act") || document.createElement("i")).querySelectorAll("text"); T = Array.prototype.filter.call(T, function (z) { return !z.closest || !z.closest(".lamp13"); });
+    if (c === "." && key !== "eq3no0") { for (j = T.length - 1; j >= 0; j--) { s = T[j].textContent; i = s.lastIndexOf("."); if (i >= 0) return lampAt13(T[j], i); } return null; }
+    for (j = 0; j < T.length; j++) { s = T[j].textContent; if (c === "A") { i = s.indexOf("“") + 1; if (!i && T.length > 1) continue; return lampAt13(T[j], i); } i = s.indexOf(c === "q" ? "“" : c); if (i >= 0) { if (c === "q" && s.indexOf("”") > 0) lamp13(T[j], s.indexOf("”")); return lampAt13(T[j], i); } }
+    return null;
+  }
+  function lampAt13(t, i) { var r = lamp13(t, i); return r && r[1]; }
