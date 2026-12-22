@@ -1,0 +1,4 @@
+const { chromium } = require('playwright'); (async () => { const b = await chromium.launch(); let i=0; for (const [w,h] of [[390,844],[820,1180],[1366,690],[1920,1000]]) { const p = await b.newPage({ viewport: { width:w, height:h } }); p.on('pageerror',e=>console.log('ERR',e.message)); await p.goto('file://'+__dirname+'/lesson.html'); await p.waitForTimeout(3500); await p.screenshot({path:'h'+(i++)+'.png'}); console.log(w, await p.evaluate(()=>document.documentElement.scrollWidth)); 
+if(i==3||i==1){ // the rest button
+ await p.evaluate(()=>localStorage.setItem('lef-lesson-g3-title-capitals','5')); await p.reload(); await p.waitForTimeout(1500); await p.screenshot({path:'r'+i+'.png'}); await p.click('#contBtn'); await p.waitForTimeout(2500); console.log('cont →', await p.evaluate(()=>window.__key)); await p.screenshot({path:'c'+i+'.png'}); }
+} await b.close(); })();
