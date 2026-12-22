@@ -12,9 +12,9 @@ const DROP = [[300, 228], [300, 160], [300, 200], [226, 138]];
     await p.goto('file://' + __dirname + '/games.html?test=fast'); await p.waitForTimeout(1200);
     await p.screenshot({ path: `${OUT}/${sz}-hero.png` }); ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), sz + ' hero sideways');
     await p.click('#go');
-    for (const g of (process.env.G || '1,2,3,4').split(',').map(Number)) {
+    for (const g of (process.env.G || '1,2,4').split(',').map(Number)) {
       if (process.env.IDS) await p.evaluate(([g, ids]) => window.__setR(g, ids.split(',')), [g, process.env.IDS]);
-      if (g > 1 || process.env.IDS || process.env.G) await p.evaluate(g => window.__lefTest.startGame(g - 1), g);
+      if (g > 1 || process.env.IDS || process.env.G) await p.evaluate(g => window.__lefTest.startGame(document.title.includes('Words 1') && g === 4 ? 2 : g - 1), g);
       const R = await p.evaluate(g => window.__lefTest.run()['R' + g].map(x => [x.id, x.ans, x.opts, x.ring]), g);
       const at = async (x, y) => p.evaluate(([x, y]) => { const s = document.getElementById('sv').getBoundingClientRect(), k = s.width / 600; return [s.x + x * k, s.y + y * k]; }, [x, y]);
       const pick = async v => {

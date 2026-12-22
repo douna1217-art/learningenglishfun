@@ -1,7 +1,8 @@
 # Builds the Level 9 games (joining words: the cake trip to Party Island) from the live Level 5 game page.
 # SITE=1 writes site/english/g3-conjunctions.html with audio files; otherwise a one-file preview with audio inside.
 import json, os, re, base64, shutil
-SITE = os.environ.get('SITE') == '1'
+import sys
+SITE = os.environ.get('SITE') == '1'; LV = int(sys.argv[1]); ID = ['', 'g3-conjunctions', 'g3-conjunctions-2'][LV]; O = os.path.dirname(os.path.abspath(__file__)) + '/../cg%d' % LV
 H = os.path.dirname(os.path.abspath(__file__)); REPO = '/home/user/learningenglishfun'
 s = open(REPO + '/site/english/g3-verb-tenses.html').read()
 def rd(f): return open(H + '/' + f).read()
@@ -11,25 +12,25 @@ def r(a, b, n=1):
 def cut(a, b, new):
     global s
     i = s.index(a); i = s.rindex('\n', 0, i) + 1; j = s.index(b, i); j = s.rindex('\n', 0, j) + 1; s = s[:i] + new + s[j:]
-NAME = 'Joining Words'; ZH = '连词'
+NAME = 'Joining Words %d' % LV; ZH = ['', '并列连词 and, but, or, so', '从属连词 because, when, if'][LV]
 r('<title>Past, Present &amp; Future · English Skills</title>', '<title>%s · English Skills</title>' % NAME)
 r('<h1>Past, Present &amp; Future<small>一般过去时、一般现在时、一般将来时 · 三年级语法</small></h1>', '<h1>%s<small>%s · 三年级语法</small></h1>' % (NAME, ZH))
 i = s.index('/* English Skills'); j = s.index('*/', i) + 2
 s = s[:i] + '''/* English Skills · Grade 3 grammar · Joining words (Level 9).
-   Games with Professor Bolt, Mo, Kim, Ben, Mia and the frog: 1 Wobbly Bridge (8), 2 Silly Story Machine (8), 3 Captain Frog (6), 4 Island Band (6).
+   Games with Professor Bolt, Mo, Kim, Ben, Mia and the frog: Wobbly Bridge, Silly Story Machine, Captain Frog (level 2 only) and Island Band.
    Items are drawn at random from larger pools. A wrong answer is explained, then the child tries again (the question counts as missed).
    Written for old Android WebViews: ES2017 at most. */''' + s[j:]
-r('var LEVEL_ID = "g3-verb-tenses", PREVIEW = false, LESSON_URL = "g3-verb-tenses-lesson.html";', 'var LEVEL_ID = "g3-conjunctions", PREVIEW = %s, LESSON_URL = "g3-conjunctions-lesson.html";' % ('false' if SITE else 'true'))
-D = json.loads(rd('data.json')); WB = json.loads(rd('wb.json'))
-A = {}; out = REPO + '/site/english/audio/g3-conjunctions'
+r('var LEVEL_ID = "g3-verb-tenses", PREVIEW = false, LESSON_URL = "g3-verb-tenses-lesson.html";', 'var LEVEL_ID = "%s", PREVIEW = %s, LESSON_URL = "%s-lesson.html";' % (ID, 'false' if SITE else 'true', ID))
+D = json.loads(open(O + '/data.json').read()); WB = json.loads(open(O + '/wb.json').read())
+A = {}; out = REPO + '/site/english/audio/' + ID
 if SITE: os.makedirs(out, exist_ok=True)
-for k in [l.split('|')[0] for l in rd('lines.txt').split('\n') if l]:
-    if SITE: shutil.copy(H + '/' + k + '.mp3', out + '/g-' + k + '.mp3'); A[k] = 'audio/g3-conjunctions/g-' + k + '.mp3'
-    else: A[k] = 'data:audio/mpeg;base64,' + base64.b64encode(open(H + '/' + k + '.mp3', 'rb').read()).decode()
+for k in [l.split('|')[0] for l in open(O + '/lines.txt').read().split('\n') if l]:
+    if SITE: shutil.copy(O + '/' + k + '.mp3', out + '/g-' + k + '.mp3'); A[k] = 'audio/' + ID + '/g-' + k + '.mp3'
+    else: A[k] = 'data:audio/mpeg;base64,' + base64.b64encode(open(O + '/' + k + '.mp3', 'rb').read()).decode()
 cut('  var AU0 = [', '  var WB = /*WB*/{};', '  var AUDIO = ' + json.dumps(A) + ';\n')
 cut('  var D = {"GEN"', '  var SPKM0 = ', '  var D = ' + json.dumps(D, ensure_ascii=False) + ';\n')
 cut('  var SPKM0 = ', '  /* ===================== Level 5 games', '  var SPKM0 = ' + json.dumps({k: 1 for k in ('mo1', 'mo2', 'mo3', 'mo4')}) + ';\n')
-cut('  /* ---------- this run: a few items from each pool ---------- */', '  var TOTAL = 0;', rd('run.js'))
+cut('  /* ---------- this run: a few items from each pool ---------- */', '  var TOTAL = 0;', rd('run.js').replace('/*LV*/1', str(LV)))
 base = open(H + '/../sva/art_base.js').read().split('\n'); l6 = open(H + '/../sva/art_l6.js').read().split('\n')
 def fn(src, name): m = [x for x in src if x.startswith('  function %s(' % name)]; assert len(m) == 1, name; return m[0] + '\n'
 frog = '\n'.join(l6); a = frog.index('  function frog('); frog = frog[a:frog.index('\n  function ', a + 5) + 1]
@@ -48,8 +49,9 @@ r('<div class="big">Great job, party star!</div>', '<div class="big">Great job, 
 i = s.index('  window.__lefTest = {'); j = s.index('\n', i)
 s = s[:i] + '  window.__lefTest = { run: function () { return { R1: R1, R2: R2, R3: R3, R4: R4 }; }, newRun: newRun, D: D, startGame: function (i, r) { startGame(i, r); }, finish: finish, missed: function () { return missed; }, res: function () { return res; }, paused: function () { return paused; } };' + s[j:]
 i = s.index('  stage.innerHTML = heroHTML({'); j = s.index('\n  $("go").onclick', i)
-s = s[:i] + '''  stage.innerHTML = heroHTML({ kick: "Grade 3 Grammar", theme: "words", title: "Joining Words", zh: "连词 · 4 个游戏", icons: ["🌉", "🎬", "🐸", "🥁"], games: HERO,
-    art: '<svg viewBox="0 10 420 320"><path d="M20 300 Q210 250 400 300 V330 H20Z" fill="#5BB4EE"/>' + isle9(96, 272, 170) + isle9(334, 272, 150) + palm9(366, 270, 1.35) + plank9(214, 262, 118, "and", "#FFD84D") + prof(64, 274, 0.62) + moc9(134, 270, 0.95) + gAt(306, 272, 1, frog(0, 0, 1.15, false)) + "</svg>" });'''+ s[j:]
+s = s[:i] + '''  stage.innerHTML = heroHTML({ kick: "Grade 3 Grammar", theme: "words", title: "@@N", zh: "@@Z", icons: @@I, games: HERO,
+    art: '<svg viewBox="0 10 420 320"><path d="M20 300 Q210 250 400 300 V330 H20Z" fill="#5BB4EE"/>' + isle9(96, 272, 170) + isle9(334, 272, 150) + palm9(366, 270, 1.35) + plank9(214, 262, 118, "@@W", "#FFD84D") + prof(64, 274, 0.62) + moc9(134, 270, 0.95) + gAt(306, 272, 1, frog(0, 0, 1.15, false)) + "</svg>" });'''+ s[j:]
+s = s.replace('@@N', NAME).replace('@@Z', ZH).replace('@@I', '["🌉", "🎬", "🥁"]' if LV == 1 else '["🌉", "🎬", "🐸", "🥁"]').replace('@@W', 'and' if LV == 1 else 'because')
 r('// after each game: something for Kim\'s birthday party goes into the party bag', '// after each game: something goes into Mo\'s magic box')
 i = s.index('  function bagThing(k, x, y, s) {'); j = s.index('  function nextBtn(cb', i)
 s = s[:i] + '''  function bagThing(k, x, y, s) {
@@ -152,7 +154,9 @@ css = '''.spk7{animation:spk7 .9s ease-out both}
 .munch9{animation:munch9 .3s ease-in-out infinite alternate}@keyframes munch9{0%{transform:rotate(-5deg)}100%{transform:rotate(5deg)}}
 .sw9{animation:sw9 1.2s ease-in-out infinite alternate}@keyframes sw9{0%{transform:rotate(-5deg)}100%{transform:rotate(5deg)}}
 .flap9{animation:flap9 1s ease-in infinite}@keyframes flap9{0%{transform:translateY(-50px)}25%{transform:translateY(-58px)}70%,100%{transform:translateY(0)}}
-.grow9{animation:grow9 1.4s ease-out both}@keyframes grow9{0%{transform:scale(.15)}100%{transform:scale(1)}}
+.grow9{animation:grow9 1.4s ease-out both}.rise9{animation:rise9 2.4s ease-out infinite alternate}@keyframes rise9{0%{transform:translateY(8px)}100%{transform:translateY(-40px)}}
+@keyframes smel9{0%{transform:translateY(0) scale(1)}100%{transform:scale(1.15,.35)}}.smel9{animation:smel9 2.6s ease-in infinite alternate}
+@keyframes grow9{0%{transform:scale(.15)}100%{transform:scale(1)}}
 .tw9{animation:tw9 .9s ease-in-out infinite alternate}@keyframes tw9{0%{transform:scale(.7)}100%{transform:scale(1.25)}}
 .spin9{animation:spin6 9s linear infinite}.fast9{animation-duration:1s}
 .ballp9{animation:ballp9 .9s ease-in-out infinite alternate}@keyframes ballp9{0%{transform:translate(-6px,0)}50%{transform:translate(17px,-32px)}100%{transform:translate(40px,0)}}
@@ -174,4 +178,4 @@ if not SITE:
     s = s.replace('</style>', '.hstop.pjump{cursor:pointer}.hstop.pjump:hover{border-color:#1E2A4A}\n.pjbar i{cursor:pointer}.pjbar i:hover{background:#7A4FD8}\n.pnote{margin-top:8px;font-size:13px;font-weight:700;color:#7A4FD8;text-align:center}\n</style>', 1)
     s = s.replace('src="../', 'src="https://www.learning-english-fun.com/')
 else: s = re.sub(r'  window.__v9 = .*\n', '', s)
-open(REPO + '/site/english/g3-conjunctions.html' if SITE else H + '/games.html', 'w').write(s); print(len(s) // 1024, 'KB')
+open(REPO + '/site/english/' + ID + '.html' if SITE else O + '/games.html', 'w').write(s); print(len(s) // 1024, 'KB')

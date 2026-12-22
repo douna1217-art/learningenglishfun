@@ -22,6 +22,13 @@
   function thg(k, x, y, s, cl) { return A9(x, y, s, THING[k], cl); }
   function house9(h) { return '<rect x="-56" y="-62" width="112" height="62" fill="#FFE7B0" stroke="#C97A00" stroke-width="3"/><path d="M-66 -60 L0 -100 L66 -60Z" fill="#E5533D" stroke="#A32A18" stroke-width="3" stroke-linejoin="round"/><rect x="-42" y="-52" width="84" height="46" rx="3" fill="#CFEFFF" stroke="#fff" stroke-width="4"/>' + h; }
   function shadow9(h) { return '<g style="filter:brightness(0)">' + h + "</g>" + txt(0, -66, 34, "#7A4FD8", "?"); }
+  function flake9(x, y, s) { return gAt(x, y, s, '<g class="spin9" stroke="#2F87C9" stroke-width="4" stroke-linecap="round">' + [0, 60, 120].map(function (a) { return '<path d="M0 -20 V20 M-6 -15 L0 -9 L6 -15 M-6 15 L0 9 L6 15" transform="rotate(' + a + ')"/>'; }).join("") + "</g>"); }
+  function lamp9(on) { return '<path d="M34 0 V-44" stroke="#5B6B86" stroke-width="5"/><path d="M20 0 h28" stroke="#5B6B86" stroke-width="6" stroke-linecap="round"/><path d="M14 -42 L24 -70 H44 L54 -42Z" fill="' + (on ? "#FFD84D" : "#8A97AD") + '" stroke="#1E2A4A" stroke-width="2.5"/>' + (on ? '<path d="M4 -30 l-9 8 M64 -30 l9 8 M8 -74 l-8 -7 M60 -74 l8 -7" stroke="#F0B400" stroke-width="4.5" stroke-linecap="round"/>' : ""); }
+  function hatc9(c, d) { return gAt(0, -14, 1.9, '<ellipse rx="26" ry="6" fill="' + c + '" stroke="' + d + '" stroke-width="2"/><path d="M-15 0 q0 -26 15 -26 q15 0 15 26Z" fill="' + c + '" stroke="' + d + '" stroke-width="2"/><path d="M-15 -7 h30 v5 h-30Z" fill="#fff"/>'); }
+  function glass9(x, y, s, c) { return gAt(x, y, s, '<path d="M-11 -34 H11 L8 0 H-8Z" fill="#fff" stroke="#5B6B86" stroke-width="2.5"/><path d="M-10 -24 H10 L7.4 -2 H-7.4Z" fill="' + (c === "#fff" ? "#F3F0E6" : c || "#4FA3E8") + '"/>' + (c === "#fff" ? txt(0, -8, 8, "#5B6B86", "milk") : "")); }
+  function sman9(s) { return gAt(0, 0, s, '<circle cy="-18" r="21" fill="#fff" stroke="#8FB4D4" stroke-width="2.5"/><circle cy="-50" r="15" fill="#fff" stroke="#8FB4D4" stroke-width="2.5"/><circle cx="-5" cy="-54" r="2.4" fill="#1E2A4A"/><circle cx="5" cy="-54" r="2.4" fill="#1E2A4A"/><path d="M0 -50 L16 -47 L0 -45Z" fill="#FF8A3C"/><rect x="-14" y="-39" width="28" height="7" rx="3" fill="#E5533D"/><path d="M-20 -24 L-38 -38 M20 -24 L38 -38" stroke="#8A5A20" stroke-width="3.5" stroke-linecap="round"/><rect x="-11" y="-80" width="22" height="16" fill="#2B3A66"/><rect x="-17" y="-66" width="34" height="5" rx="2" fill="#2B3A66"/>'); }
+  // running: leans forward, speed lines and dust behind
+  function zoom9(n, x, s) { return gAt(x, 0, s || 1, '<path d="M-30 -52 h-26 M-28 -36 h-34 M-26 -20 h-24" stroke="#4FA3E8" stroke-width="5" stroke-linecap="round"/><g fill="#fff" stroke="#8FA3C0" stroke-width="2"><circle class="flt" cx="-30" cy="-3" r="6"/><circle class="flt" style="animation-delay:.5s" cx="-44" cy="-5" r="8"/></g><g transform="rotate(16)">' + K9(n, 0, null, "run6") + "</g>"); }
   // every scene: [background, drawing]; the ground is y = 0, the frame is 190 wide and 126 high
   var V9 = {
     benball: ["park", function () { return K9("Ben", -14) + thg("ball", 18, -30, 0.75, "bob6"); }],
@@ -86,9 +93,74 @@
     catdog: ["park", function () { return K9("Kim", -38) + ct(30, 0.85) + bang9("WOOF", 56, -66); }],
     walk: ["park", function () { return K9("Kim", -26, null, "walk6") + K9("Ben", 24, null, "walk6"); }],
     feet: ["park", function () { function ft(x, y, d) { return '<g transform="translate(' + x + " " + y + ')"><g class="walk6" style="animation-delay:' + d + 's"><ellipse cy="6" rx="15" ry="24" fill="#F6C9A0" stroke="#C98F63" stroke-width="2.5"/>' + [-13, -5, 3, 10, 16].map(function (a, i) { return '<circle cx="' + a + '" cy="' + [-22, -26, -26, -22, -16][i] + '" r="' + [6.5, 5, 4.6, 4.2, 3.8][i] + '" fill="#F6C9A0" stroke="#C98F63" stroke-width="2"/>'; }).join("") + "</g></g>"; } return ft(-34, -34, 0) + ft(34, -46, -0.4); }],
+    // ---- more scenes for the two joining-words levels ----
+    dogrun: ["park", function () { return dg(0, 0.85, "run6"); }],
+    dogjump: ["park", function () { return dg(0, 0.8, "jump6"); }],
+    catjump: ["park", function () { return ct(0, 1, "jump6"); }],
+    catrun: ["park", function () { return ct(0, 1, "run6"); }],
+    kimcatonly: ["park", function () { return K9("Kim", -20) + ct(36, 0.85); }],
+    snowy: ["snow", function () { return snow9() + flake9(0, -48, 2); }],
+    benice: ["snow", function () { return snow9() + K9("Ben", -6, null, "shiv9") + icecream9(18, -44); }],
+    bencoat: ["snow", function () { return snow9() + K9("Ben", 0, { shirt: "#E5533D" }) + '<path d="M-13 -72 Q0 -92 13 -72Z" fill="#2FB36B" stroke="#16733F" stroke-width="2"/><circle cy="-83" r="5" fill="#fff"/>'; }],
+    mosmall: ["room", function () { return A9(0, 0, 0.5, mo(0, 0, 1)) + '<path d="M38 0 V-46 M32 0 h12 M32 -46 h12" stroke="#7A4FD8" stroke-width="3.5"/>'; }],
+    mocake: ["room", function () { return A9(-46, 0, 0.5, mo(0, 0, 1)) + A9(24, 0, 1.12, cake6()); }],
+    umbdry: ["rain", function () { return rain9() + K9("Kim", -8) + umb9(8, -26) + txt(62, -60, 30, "#1F9E5A", "♥"); }],
+    umbwet: ["rain", function () { return rain9() + K9("Kim", -8, { sad: 1 }) + gAt(8, -26, 1, '<path d="M0 0 V-46" stroke="#5B3A1E" stroke-width="3.5"/><path d="M0 -46 L-34 -72 M0 -46 L-14 -78 M0 -46 L14 -78 M0 -46 L34 -72" stroke="#5B3A1E" stroke-width="3"/><path d="M-34 -72 L-24 -58 L-10 -66Z M34 -72 L22 -56 L10 -66Z" fill="#7A4FD8"/>') + '<g fill="#4FA3E8"><circle cx="-30" cy="-46" r="4"/><circle cx="-26" cy="-22" r="4"/><circle cx="20" cy="-14" r="4"/></g><path d="M-38 2 q30 -9 60 0 q-30 9 -60 0Z" fill="#4FA3E8"/>'; }],
+    bendance: ["room", function () { return K9("Ben", 0, null, "sw9") + txt(-44, -52, 28, "#7A4FD8", "♪") + txt(44, -62, 32, "#E5533D", "♫"); }],
+    kimapple: ["room", function () { return K9("Kim", -8) + thg("apple", 18, -34, 0.9, "bob6"); }],
+    kimboth: ["room", function () { return K9("Kim", -2) + thg("apple", -40, -34, 0.9, "bob6") + gAt(46, 0, 0.7, cake6()); }],
+    darkroom: ["dark", function () { return A9(0, 0, 1, lamp9(false)) + K9("Ben", -46, { sad: 1 }); }],
+    lighton: ["room", function () { return lamp9(true) + K9("Ben", -46); }],
+    redhat: ["room", function () { return hatc9("#E5533D", "#A32A18"); }],
+    bluehat: ["room", function () { return hatc9("#4FA3E8", "#2F6FD6"); }],
+    thirsty: ["park", function () { return A9(52, -72, 1, sun9()) + K9("Mia", -24, { sad: 1 }) + think9(18, -78, glass9(0, 14, 0.8)); }],
+    drink: ["park", function () { return K9("Mia", -6, { eat: 1 }) + glass9(16, -34, 0.9); }],
+    eatsand: ["park", function () { return K9("Mia", -14, { eat: 1 }) + '<path d="M12 4 Q40 -44 72 4Z" fill="#F6D58A" stroke="#C99A4B" stroke-width="3"/><circle cx="6" cy="-50" r="4" fill="#C99A4B"/><circle cx="12" cy="-44" r="3" fill="#C99A4B"/>' + bang9("YUCK", 52, -72); }],
+    miarun: ["park", function () { return zoom9("Mia", 14); }],
+    milk: ["room", function () { return glass9(0, 0, 1.7, "#fff"); }],
+    juice: ["room", function () { return glass9(0, 0, 1.7, "#FFB020"); }],
+    shoe: ["room", function () { return gAt(0, 0, 1.3, '<path d="M-34 0 V-34 H-8 Q0 -16 24 -16 Q38 -14 38 0Z" fill="#E5533D" stroke="#A32A18" stroke-width="3" stroke-linejoin="round"/><path d="M-36 0 H40 V7 H-36Z" fill="#fff" stroke="#5B6B86" stroke-width="2.5"/><path d="M-6 -24 l10 -5 M2 -17 l9 -6" stroke="#fff" stroke-width="3.5"/>'); }],
+    kimsing: ["park", function () { return K9("Kim", 0) + txt(-40, -58, 28, "#7A4FD8", "♪") + txt(40, -64, 32, "#2F6FD6", "♫"); }],
+    miadance: ["park", function () { return K9("Mia", 0, null, "sw9") + txt(44, -50, 28, "#C23A6B", "♪"); }],
+    hot: ["park", function () { return A9(0, -48, 1.5, sun9()); }],
+    runkids: ["park", function () { return zoom9("Kim", -14, 0.92) + zoom9("Ben", 62, 0.92); }],
+    mowet: ["park", function () { return A9(0, 0, 0.62, mo(0, 0, 1)) + '<g fill="#4FA3E8"><circle cx="-34" cy="-58" r="5"/><circle cx="36" cy="-48" r="5"/><circle cx="-36" cy="-22" r="5"/><circle cx="38" cy="-16" r="4"/></g><path d="M-44 2 q44 -10 88 0 q-44 10 -88 0Z" fill="#4FA3E8"/>'; }],
+    cakesafe: ["park", function () { return gAt(0, 0, 1.05, cake6()) + txt(58, -50, 40, "#1F9E5A", "✓"); }],
+    birdfly: ["park", function () { return A9(0, -54, 1.7, bird("bf", 0, 0), "bob6"); }],
+    dognofly: ["park", function () { return dg(-10, 0.8) + txt(56, -46, 42, "#E5533D", "✗"); }],
+    cannotrun: ["park", function () { return dg(0, 0.8) + txt(48, -52, 44, "#E5533D", "✗"); }],
+    dogcat: ["park", function () { return ct(-10, 1) + txt(44, -56, 38, "#7A4FD8", "?!"); }],
+    playmud: ["park", function () { return '<path d="M-70 6 q70 -24 140 0 q-70 20 -140 0Z" fill="#7A4A1A"/>' + A9(0, -2, 0.85, dog("dm", 0, 0, 1) + mud6(), "jump6"); }],
+    dogsleep: ["room", function () { return '<ellipse cy="-4" rx="58" ry="12" fill="#8FC7F5" stroke="#2F6FD6" stroke-width="3"/>' + A9(0, -8, 0.7, dog("ds", 0, 0, 1)) + zz9(34, -52); }],
+    dogclean: ["park", function () { return dg(0, 0.85) + [[-44, -52], [44, -64], [54, -20]].map(function (p) { return gAt(p[0], p[1], 1, '<g class="tw9">' + star5(9, "#fff", "#4FA3E8") + "</g>"); }).join(""); }],
+    icemelt: ["park", function () { return A9(0, -46, 1.9, '<path d="M-9 0 L0 24 L9 0Z" fill="#E0A050" stroke="#A86F36" stroke-width="1.5"/><path d="M-12 1 Q0 -14 12 1 Q12 8 8 8 Q7 2 3 4 Q3 14 -2 12 Q-2 4 -6 5 Q-12 8 -12 1Z" fill="#FF8FB1" stroke="#C23A6B" stroke-width="1.5"/>') + '<ellipse cy="2" rx="34" ry="7" fill="#FF8FB1" stroke="#C23A6B" stroke-width="2"/>' + '<path class="rain6" d="M0 -14 q-6 10 0 14 q6 -4 0 -14Z" fill="#FF8FB1"/>'; }],
+    snowman: ["snow", function () { return snow9() + sman9(1); }],
+    snowkids: ["snow", function () { return snow9() + sman9(0.92) + K9("Kim", -58) + K9("Ben", 58); }],
+    smelt: ["park", function () { return A9(58, -76, 1, sun9()) + '<ellipse cy="0" rx="46" ry="9" fill="#8FD0F7" stroke="#2F87C9" stroke-width="2.5"/>' + '<g class="smel9">' + sman9(0.8) + "</g>"; }],
+    bell: ["room", function () { return gAt(0, -20, 1.5, '<g class="munch9"><path d="M-22 0 Q-18 -8 -18 -20 Q-18 -40 0 -40 Q18 -40 18 -20 Q18 -8 22 0Z" fill="#FFD84D" stroke="#C99A00" stroke-width="3"/><circle cy="5" r="6" fill="#C99A00"/></g>') + txt(-58, -54, 24, "#E5533D", "♪") + txt(58, -54, 24, "#E5533D", "♪"); }],
+    bencalls: ["park", function () { return K9("Ben", -24) + bang9("COME", 34, -58); }],
+    dogcomes: ["park", function () { return dg(-6, 0.85, "run6") + '<path d="M44 -34 h26 m-9 -8 l10 8 -10 8" stroke="#7A4FD8" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'; }],
+    sunny: ["park", function () { return A9(-40, -58, 1.2, sun9()) + flower9(20, "#FF8FB1", 0) + flower9(58, "#7A4FD8", 0.2); }],
+    eyesshut: ["night", function () { return K9("Kim", 0, { sleep: 1 }) + txt(44, -66, 34, "#FFE68A", "?"); }],
+    eatshoe: ["room", function () { return K9("Ben", -24, { eat: 1 }) + A9(26, -36, 0.62, '<path d="M-34 0 V-34 H-8 Q0 -16 24 -16 Q38 -14 38 0Z" fill="#E5533D" stroke="#A32A18" stroke-width="4"/>', "munch9") + bang9("YUCK", 50, -80); }],
+    benrun: ["park", function () { return zoom9("Ben", 14); }],
+    boymoon: ["night", function () { return gAt(34, -64, 1.1, moon9()) + K9("Ben", -30); }],
+    crumb: ["park", function () { return K9("Kim", 0, null, "jump6"); }],
+    kimlaugh: ["park", function () { return K9("Kim", -10, null, "hop7") + txt(40, -58, 22, "#C23A6B", "Ha ha!"); }],
+    birdsing: ["park", function () { return A9(0, -40, 1.7, bird("bs", 0, 0), "bob6") + txt(-52, -58, 28, "#7A4FD8", "♪") + txt(52, -62, 32, "#C23A6B", "♫"); }],
+    bus: ["park", function () { return gAt(0, 0, 1.1, '<rect x="-58" y="-56" width="116" height="46" rx="9" fill="#FFB020" stroke="#8A5A20" stroke-width="3"/><g fill="#CFEFFF" stroke="#8A5A20" stroke-width="2.5"><rect x="-48" y="-48" width="22" height="18" rx="3"/><rect x="-18" y="-48" width="22" height="18" rx="3"/><rect x="12" y="-48" width="22" height="18" rx="3"/></g><rect x="40" y="-48" width="13" height="37" rx="3" fill="#CFEFFF" stroke="#8A5A20" stroke-width="2.5"/><g fill="#2B3A66" stroke="#1E2A4A" stroke-width="2"><circle cx="-32" cy="-9" r="11"/><circle cx="26" cy="-9" r="11"/></g><g fill="#C9D2DE"><circle cx="-32" cy="-9" r="4"/><circle cx="26" cy="-9" r="4"/></g>'); }],
+    notking: ["park", function () { return dg(-22, 0.8) + thg("crown", 52, -8, 0.9) + txt(52, -44, 40, "#E5533D", "✗"); }],
+    brokenumb: ["rain", function () { return rain9() + gAt(0, -4, 1.15, '<g class="munch9"><path d="M0 0 V-46 q0 8 10 8" stroke="#5B3A1E" stroke-width="4" fill="none"/><path d="M0 -46 L-34 -72 M0 -46 L-14 -80 M0 -46 L14 -80 M0 -46 L34 -72" stroke="#5B3A1E" stroke-width="3"/><path d="M-34 -72 L-22 -56 L-10 -66Z M34 -72 L20 -54 L10 -66Z" fill="#7A4FD8"/></g>'); }],
+    kimread: ["room", function () { return K9("Kim", 0) + '<path d="M-22 -34 L0 -28 L22 -34 V-12 L0 -6 L-22 -12Z" fill="#fff" stroke="#2F6FD6" stroke-width="3" stroke-linejoin="round"/><path d="M0 -28 V-6 M-16 -26 l10 3 M-16 -20 l10 3 M16 -26 l-10 3 M16 -20 l-10 3" stroke="#2F6FD6" stroke-width="2"/>'; }],
+    birdnofly: ["park", function () { return A9(0, -17, 1.7, bird("bn", 0, 0)) + txt(58, -52, 42, "#E5533D", "✗"); }],
+    heavybox: ["room", function () { return A9(18, 0, 1.1, box9()) + K9("Ben", -44, { sad: 1 }, "shk9") + '<path d="M-34 -34 L-16 -30" stroke="#F6C9A0" stroke-width="7" stroke-linecap="round"/><circle class="flt" cx="-58" cy="-72" r="4" fill="#4FA3E8"/>'; }],
+    dogdirtysit: ["park", function () { return dg(0, 0.8); }],
+    coldswim: ["pool", function () { return A9(0, 22, 1, K9("Ben", 0, null, "shiv9")) + '<path d="M-60 -14 l16 -12 18 4 6 12Z M34 -14 l12 -10 20 3 4 9Z" fill="#fff" stroke="#8FD0F7" stroke-width="2"/>'; }],
+    sunup: ["park", function () { return '<g class="rise9">' + A9(0, -14, 1.9, sun9()) + '</g><path d="M-96 16 V-2 Q-50 -26 0 -8 Q50 8 96 -12 V16Z" fill="#6CCB7F" stroke="#2E8B57" stroke-width="2.5"/>'; }],
     boat: ["pool", function () { return A9(0, 4, 0.9, '<g class="bob6"><path d="M4 -34 V-96 L52 -40Z" fill="#fff" stroke="#5B6B86" stroke-width="2.5"/>' + K9("Kim", -28) + K9("Ben", 8) + '<path d="M-62 -34 H58 L42 6 H-46Z" fill="#E5533D" stroke="#A32A18" stroke-width="3"/></g>'); }]
   };
   function back9(k) {
+    if (k === "dark") return '<rect x="-100" y="-112" width="200" height="134" fill="#4A5578"/><rect x="-100" y="0" width="200" height="24" fill="#39415E"/><rect x="60" y="-96" width="28" height="30" fill="#1E2A4A" stroke="#8A97AD" stroke-width="3"/>';
     if (k === "night") return '<rect x="-100" y="-112" width="200" height="134" fill="#27336B"/>' + [[-70, -90], [-34, -72], [0, -98], [40, -84], [76, -96], [70, -56], [-80, -50]].map(function (p, i) { return gAt(p[0], p[1], 1, '<g class="tw9" style="animation-delay:' + i * 0.2 + 's">' + star5(6, "#FFE68A", "#FFE68A") + "</g>"); }).join("") + '<path d="M-100 0 H100 V24 H-100Z" fill="#3F5B4A"/>';
     if (k === "snow") return '<rect x="-100" y="-112" width="200" height="134" fill="#C9DDF0"/><path d="M-100 -4 Q-40 -16 20 -5 T100 -8 V24 H-100Z" fill="#fff"/>';
     return back6({ bg: k === "rain" ? "park" : k, prop: k === "rain" ? "rain" : "" });

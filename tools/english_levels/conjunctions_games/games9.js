@@ -148,7 +148,7 @@
   function beach9(y) { return sea9(y - 34) + '<path d="M0 ' + (y - 12) + " Q300 " + (y - 38) + " 600 " + (y - 12) + ' V330 H0Z" fill="#F6D58A" stroke="#C99A4B" stroke-width="3"/>'; }
   function playG4(r, done, first) {
     if (r >= R4.length) return done();
-    title(GAMES[3], (r + 1) + " / " + R4.length);
+    title(GAMES[GAMES.length - 1], (r + 1) + " / " + R4.length);
     var it = R4[r], my = run, opts = shuffle(it.opts.slice()), last = r === R4.length - 1, NX = 516, NY = [78, 124, 170], col = shuffle(["#FFD84D", "#FFB3C7", "#A9DDF9", "#A8E6B4", "#D3BDFA"]).slice(0, 3);
     world(beach9(246), band9(r, 316) + pic9("qa", 102, 182, 0.84, it.a) + pic9("qb", 350, 182, 0.84, it.b) + '<g id="slot"><rect x="188" y="120" width="76" height="36" rx="9" fill="#fff" stroke="#E5533D" stroke-width="3.5"/>' + txt(226, 146, 24, "#E5533D", "?") + "</g>" +
       opts.map(function (w, i) { return '<g id="nt' + i + '" class="mv tapc drag6" data-w="' + w + '" style="transform:translate(' + NX + "px," + NY[i] + 'px)"><g id="nt' + i + 'b"><rect x="-60" y="-19" width="120" height="38" rx="19" fill="' + col[i] + '" stroke="#1E2A4A" stroke-width="3"/>' + txt(0, 7, 21, "#1E2A4A", w) + "</g></g>"; }).join("") + '<g id="fx"></g>');
@@ -215,4 +215,4 @@
     tick();
     return { solo: function (i) { solo = i; window.__solo = i; sEnd = b + 8; if (END < b + 16) END = b + 16; if (!on) { on = true; tick(); } } };
   }
-  window.__v9 = function () { var k = Object.keys(V9), h = ""; k.forEach(function (n, i) { h += '<g transform="translate(' + (105 + (i % 10) * 200) + " " + (118 + Math.floor(i / 10) * 160) + ')">' + pic9("v" + i, 0, 0, 1, n) + txt(0, 34, 15, "#000", n) + "</g>"; }); document.body.innerHTML = '<svg width="1500" height="1000" viewBox="0 0 2000 1160">' + h + "</svg>"; return k.length; };
+  window.__v9 = function () { var k = Object.keys(V9), h = ""; k.forEach(function (n, i) { h += '<g transform="translate(' + (105 + (i % 10) * 200) + " " + (118 + Math.floor(i / 10) * 160) + ')">' + pic9("v" + i, 0, 0, 1, n) + txt(0, 34, 15, "#000", n) + "</g>"; }); document.body.innerHTML = '<svg width="1500" height="1400" viewBox="0 0 2000 1866">' + h + "</svg>"; return k.length; };

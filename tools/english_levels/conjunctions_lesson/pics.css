@@ -1,0 +1,62 @@
+.speedv{animation:v_speed .3s linear infinite}
+.speedv{animation:v_speed .25s linear infinite}
+.wingv{transform-box:fill-box;transform-origin:0% 100%;animation:v_wflap var(--w,.5s) ease-in-out infinite alternate}
+.wingv.r{transform-origin:100% 100%;animation-name:v_wflapr}
+.wingv{transform-box:fill-box;transform-origin:50% 100%;animation:v_flap .18s ease-in-out infinite alternate}
+.runningv .lega{animation:v_lega2 .15s ease-in-out infinite alternate}
+.runningv .legb{animation:v_lega2 .15s ease-in-out infinite alternate-reverse}
+.runningv .arma{animation:v_arm2 .15s ease-in-out infinite alternate}
+.runningv .armb{animation:v_arm2 .15s ease-in-out infinite alternate-reverse}
+.runningv .kbody{animation:v_runb .15s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+.fltv{animation:v_flt 1.8s ease-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+.wvv{animation:v_wv 1s ease-in-out infinite alternate}
+.hop7v{animation:v_hop7 .5s ease-in-out infinite}
+.wag2v{animation:v_wag2 .3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:100% 100%}
+.run6v{animation:v_run6 .24s ease-in-out infinite alternate}
+.jump6v{animation:v_jump6 .9s cubic-bezier(.3,0,.7,1) infinite}
+.walk6v{animation:v_walk6 .4s ease-in-out infinite alternate}
+.rain6v{animation:v_rain6 .6s linear infinite}
+.bob6v{animation:v_bob6 2.2s ease-in-out infinite alternate}
+.shk9v{animation:v_shk9 .16s ease-in-out infinite alternate}
+.shiv9v{animation:v_shk9 .09s linear infinite alternate}
+.lift9v{animation:v_lift9 1s ease-in-out infinite alternate}
+.shr9v{animation:v_shr9 1.6s ease-in-out infinite alternate}
+.away9v{animation:v_away9 2.4s ease-in-out infinite alternate}
+.munch9v{animation:v_munch9 .3s ease-in-out infinite alternate}
+.sw9v{animation:v_sw9 1.2s ease-in-out infinite alternate}
+.flap9v{animation:v_flap9 1s ease-in infinite}
+.grow9v{animation:v_grow9 1.4s ease-out both}
+.rise9v{animation:v_rise9 2.4s ease-out infinite alternate}
+.smel9v{animation:v_smel9 2.6s ease-in infinite alternate}
+.tw9v{animation:v_tw9 .9s ease-in-out infinite alternate}
+.spin9v{animation:v_spin6 9s linear infinite}
+.ballp9v{animation:v_ballp9 .9s ease-in-out infinite alternate}
+@keyframes v_munch9{0%{transform:rotate(-5deg)}100%{transform:rotate(5deg)}}
+@keyframes v_arm2{0%{transform:rotate(-60deg)}100%{transform:rotate(160deg)}}
+@keyframes v_speed{0%{transform:translateX(8px)}100%{transform:translateX(-8px)}}
+@keyframes v_rain6{0%{transform:translateY(-6px)}100%{transform:translateY(62px)}}
+@keyframes v_tw9{0%{transform:scale(.7)}100%{transform:scale(1.25)}}
+@keyframes v_flap{0%{transform:scaleY(1)}100%{transform:scaleY(-.6)}}
+@keyframes v_spin6{to{transform:rotate(360deg)}}
+@keyframes v_away9{0%{transform:translate(0,0)}100%{transform:translate(12px,-10px)}}
+@keyframes v_wag2{0%{transform:rotate(-12deg)}100%{transform:rotate(12deg)}}
+@keyframes v_wv{0%{transform:translateX(-15px)}100%{transform:translateX(0)}}
+@keyframes v_shk9{0%{transform:translateX(-2px)}100%{transform:translateX(2px)}}
+@keyframes v_runb{0%{transform:translateY(0) rotate(10deg)}100%{transform:translateY(-12px) rotate(10deg)}}
+@keyframes v_ballp9{0%{transform:translate(-6px,0)}50%{transform:translate(17px,-32px)}100%{transform:translate(40px,0)}}
+@keyframes v_wflap{0%{transform:rotate(0)}100%{transform:rotate(-26deg)}}
+@keyframes v_smel9{0%{transform:translateY(0) scale(1)}100%{transform:scale(1.15,.35)}}
+@keyframes v_sw9{0%{transform:rotate(-5deg)}100%{transform:rotate(5deg)}}
+@keyframes v_walk6{0%{transform:translate(-5px,0) rotate(-3deg)}100%{transform:translate(5px,-2px) rotate(3deg)}}
+@keyframes v_lega2{0%{transform:rotate(-55deg)}100%{transform:rotate(55deg)}}
+@keyframes v_flt{0%{transform:translateY(0) scale(.6)}20%{transform:translateY(-8px) scale(1)}85%{transform:translateY(-44px) scale(1)}100%{transform:translateY(-50px) scale(0)}}
+@keyframes v_flap9{0%{transform:translateY(-50px)}25%{transform:translateY(-58px)}70%,100%{transform:translateY(0)}}
+@keyframes v_shr9{0%,30%{transform:scale(1)}100%{transform:scale(.45)}}
+@keyframes v_bob6{0%{transform:translateY(-3px) rotate(-3deg)}100%{transform:translateY(4px) rotate(3deg)}}
+@keyframes v_rise9{0%{transform:translateY(8px)}100%{transform:translateY(-40px)}}
+@keyframes v_wflapr{0%{transform:rotate(0)}100%{transform:rotate(26deg)}}
+@keyframes v_lift9{0%{transform:translateY(9px)}100%{transform:translateY(-5px)}}
+@keyframes v_jump6{0%,15%,85%,100%{transform:translateY(0)}50%{transform:translateY(-17px)}}
+@keyframes v_hop7{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes v_grow9{0%{transform:scale(.15)}100%{transform:scale(1)}}
+@keyframes v_run6{0%{transform:translate(-3px,0) rotate(-3deg)}100%{transform:translate(3px,-7px) rotate(3deg)}}

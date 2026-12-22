@@ -1,6 +1,6 @@
 const { chromium, devices } = require("playwright");
 const http = require("http"), fs = require("fs"), path = require("path");
-const srv = http.createServer((q, r) => { const f = path.join(__dirname, decodeURIComponent(q.url.split("?")[0])); r.writeHead(200, { "content-type": "text/html" }); fs.createReadStream(f).pipe(r); });
+const srv = http.createServer((q, r) => { const f = path.join(process.env.DIR, decodeURIComponent(q.url.split("?")[0])); r.writeHead(200, { "content-type": "text/html" }); fs.createReadStream(f).pipe(r); });
 const SIZES = [["phone", { ...devices["iPhone 13"] }], ["tablet", { viewport: { width: 820, height: 1180 }, hasTouch: true }], ["laptop", { viewport: { width: 1366, height: 690 } }], ["wide", { viewport: { width: 1920, height: 1000 } }]].filter(([n]) => !process.env.SIZE || process.env.SIZE.split(",").includes(n));
 const RATE = +(process.env.RATE || 2.5), OUT = process.env.OUT || "shots";
 fs.mkdirSync(OUT, { recursive: true });
@@ -23,11 +23,12 @@ let pass = 0, fail = 0; const ok = (c, n) => { if (c) pass++; else { fail++; con
     await snap("000-hero");
     await p.click("#startBtn");
     let lastKey = "", nShot = 0;
-    const SHOTK = process.env.ALLSHOTS ? null : /^([a-e]\d[m]|[a-g]\d|k1|k2|z[28])$/;
-    const watcher = setInterval(async () => { try { const k = await p.evaluate(() => window.__key); if (k && k !== lastKey) { lastKey = k; const my = ++nShot; if (!SHOTK || SHOTK.test(k)) setTimeout(() => { snap(String(my).padStart(3, "0") + "-" + k).catch(() => {}); }, 3200 / RATE + 300); } } catch (e) {} }, 250);
+    const SHOTK = /^([a-j]\d?m?\d?|[a-f]z|k1|k2|z[1-9])$/;
+    const watcher = setInterval(async () => { try { const k = await p.evaluate(() => window.__key); if (k && k !== lastKey) { lastKey = k; const my = ++nShot; if (!SHOTK || SHOTK.test(k)) setTimeout(() => { snap(String(my).padStart(3, "0") + "-" + k).catch(() => {}); }, 4600 / RATE + 300); } } catch (e) {} }, 250);
     const SC = await p.evaluate(() => document.querySelectorAll("#dots i").length);
-    ok(SC === 8, name + " 8 scenes " + SC);
-    for (let sc = 0; sc < SC; sc++) {
+    ok(SC === 9, name + " 9 scenes " + SC);
+    const FROM = +(process.env.FROM || 0), TO = Math.min(SC - 1, +(process.env.TO || 99)); if (FROM) await press(`#dots i[data-s="${FROM}"]`);
+    for (let sc = FROM; sc <= TO; sc++) {
       let quizN = 0;
       for (;;) {
         const st = await p.waitForFunction(() => {
@@ -74,7 +75,7 @@ let pass = 0, fail = 0; const ok = (c, n) => { if (c) pass++; else { fail++; con
       }
       ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), name + " no sideways scroll scene " + sc);
       await snap("end-" + sc);
-      if (sc < SC - 1) await press("#next");
+      if (sc < TO) await press("#next");
     }
     clearInterval(watcher);
     ok(errs.length === 0, name + " no page errors " + errs.join(" | "));

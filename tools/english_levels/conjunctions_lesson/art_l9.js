@@ -38,7 +38,9 @@
 
   /* ---------- Mo and the cake ---------- */
   var MS9 = 0.62, CKH = 60;
-  function cakeIn() { return '<g id="ckw">' + cake(0, 0, 0.85) + "</g>"; }
+  // what Mo carries: the cake (level 1) or the present (level 2)
+  function present9() { return '<rect x="-30" y="-44" width="60" height="44" rx="5" fill="#7A4FD8" stroke="#4B2C9A" stroke-width="3"/><rect x="-35" y="-55" width="70" height="15" rx="5" fill="#9B78E8" stroke="#4B2C9A" stroke-width="3"/><rect x="-6" y="-55" width="12" height="55" fill="#FFD84D"/><path d="M0 -55 q-24 -22 -18 0Z M0 -55 q24 -22 18 0Z" fill="#FFD84D" stroke="#C99A00" stroke-width="2"/>'; }
+  function cakeIn() { return '<g id="ckw">' + (LEVEL_ID === "g3-conjunctions-2" ? '<g transform="translate(0 6)">' + present9() + "</g>" : cake(0, 0, 0.85)) + "</g>"; }
   function mo9(x, y, noCake) { setG("trav", svg9("mo9", x, y == null ? GY : y, mo(0, 0, MS9)) + (noCake ? "" : svg9("ck", x, (y == null ? GY : y) - CKH, cakeIn()))); }
   function moTo(x, y, ms) { moveTo("mo9", x, y, 1, ms); }
   function ckTo(x, y, ms) { moveTo("ck", x, y, 1, ms); }
@@ -90,7 +92,7 @@
   function bubbles9(x) { var h = "", i; for (i = 0; i < 9; i++) h += '<circle class="flt" style="animation-delay:' + ((i * 0.23) % 1.4).toFixed(2) + 's" cx="' + (x - 90 + i * 22) + '" cy="' + (304 + (i % 3) * 7) + '" r="' + (5 + i % 3 * 2) + '" fill="#D8F1FF" stroke="#fff" stroke-width="2"/>'; return '<g id="bub9">' + h + "</g>"; }
   function balloons9(xs, y) { return xs.map(function (x, i) { return '<g transform="translate(' + x + " " + (y + (i % 2) * 14) + ')"><g class="fl" style="animation-delay:-' + i * 0.6 + 's"><path d="M0 18 q-5 18 0 34" stroke="#5B6B86" stroke-width="2" fill="none"/><ellipse rx="15" ry="18" fill="' + MC[(i + 1) % 5] + '" stroke="#1E2A4A" stroke-width="2"/></g></g>'; }).join(""); }
   // five flags across the top
-  function flags9(n) { var h = '<path d="M176 6 Q300 26 424 6" stroke="#5B6B86" stroke-width="3" fill="none"/>', i; for (i = 0; i < 5; i++) { var x = 204 + i * 48, y = [11, 15, 17, 15, 11][i]; h += '<path d="M' + (x - 13) + " " + (y - 2) + " h26 l-13 24Z" + '" fill="' + (i < n ? MC[i] : "#fff") + '" stroke="' + (i < n ? "#1E2A4A" : "#8FA3C0") + '" stroke-width="2.5" stroke-linejoin="round"' + (i === n - 1 ? ' class="pop"' : "") + "/>"; } setG("flags", h); }
+  function flags9(n) { var h = '<path d="M216 5 Q300 20 384 5" stroke="#5B6B86" stroke-width="3" fill="none"/>', i; for (i = 0; i < 5; i++) { var x = 236 + i * 32, y = [9, 12, 13, 12, 9][i]; h += '<path d="M' + (x - 11) + " " + (y - 2) + " h22 l-11 20Z" + '" fill="' + (i < n ? MC[i] : "#fff") + '" stroke="' + (i < n ? "#1E2A4A" : "#8FA3C0") + '" stroke-width="2.5" stroke-linejoin="round"' + (i === n - 1 ? ' class="pop"' : "") + "/>"; } setG("flags", h); }
   function walk9(id, x, ms) { var e = $(id); if (!e) return; cls(id, "walking"); moveTo(id, x, GY, K9, ms); later(function () { cls(id, "walking", false); }, ms); }
   // a big arrow above the bridge
   function arrow9(t, c) { setG("ui", '<g transform="translate(300 152)"><g id="arr" style="transition:transform .9s ease-in-out"><path d="M-52 -9 H18 V-24 L54 0 L18 24 V9 H-52Z" fill="' + c + '" stroke="#1E2A4A" stroke-width="3" stroke-linejoin="round"/></g></g><g id="arrt"></g>'); arrowText(t, c); }

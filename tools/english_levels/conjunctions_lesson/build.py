@@ -1,5 +1,8 @@
 import json, base64, subprocess, sys, os, re
-SITE = os.environ.get('SITE') == '1'
+SITE = os.environ.get('SITE') == '1'; LV = sys.argv[1]; SCAN = len(sys.argv) > 2; D = f'../cj{LV}/'
+ID = {'1': 'g3-conjunctions', '2': 'g3-conjunctions-2'}[LV]
+T = {'1': dict(en='and, but, or, so', name='Joining Words 1', zh='并列连词', stops='["Kim sings <em>and</em> Mia dances", "small <em>but</em> strong", "swim <em>or</em> play ball?", "It rains, <em>so</em> …"]', pl='and', c='cake(0, -122, 1.3)'),
+     '2': dict(en='because, when, if', name='Joining Words 2', zh='从属连词', stops='["Why? <em>because</em>", "What time? <em>when</em>", "Maybe? <em>if</em>", "What is in the present?"]', pl='because', c='\'<g transform="translate(0 -116) scale(.8)">\' + present9() + "</g>"')}[LV]
 L = open('/home/user/learningenglishfun/site/english/g3-verb-tenses-lesson.html').read().split('\n')
 def find(t, start=0):
     for i in range(start, len(L)):
@@ -10,18 +13,18 @@ dur = find('  var DUR = {')
 t5 = find('/* ===================== Level 5 tasks')
 sc = find('/* ===================== Level 5 lesson: past, present and future')
 lev = find('// pull the lever: the child taps')
-s = '\n'.join(L[:a5] + [open('art_base.js').read() + open('art_l6.js').read() + open('art_l7.js').read() + open('art_l9.js').read(), '  var DUR = /*DUR*/{};'] + L[t5:sc] + [open('scenes9.js').read(), ''] + L[lev:])
+s = '\n'.join(L[:a5] + [open('art_base.js').read() + open('art_l6.js').read() + open('art_l7.js').read() + open('art_l9.js').read() + open('pics.js').read(), '  var DUR = /*DUR*/{};'] + L[t5:sc] + [open('common.js').read() + open(f's{LV}.js').read(), ''] + L[lev:])
 def r(a, b, n=1):
     global s
     assert s.count(a) == n, (a[:70], s.count(a)); s = s.replace(a, b)
-r('<title>Past, Present &amp; Future · Lesson</title>', '<title>Joining Words · Lesson</title>')
-s = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="A short lesson on joining words with Bolt\'s Word Bridge: and, but, or, so, because, when, if.">', s, count=1)
-r('<h1>Past, Present &amp; Future<small>动词时态 · 三年级语法</small></h1>', '<h1>Joining Words<small>并列连词和从属连词 · 三年级语法</small></h1>')
+r('<title>Past, Present &amp; Future · Lesson</title>', '<title>' + T['name'] + ' · Lesson</title>')
+s = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="A short lesson on joining words with Bolt\'s Word Bridge: ' + T['en'] + '.">', s, count=1)
+r('<h1>Past, Present &amp; Future<small>动词时态 · 三年级语法</small></h1>', '<h1>' + T['name'] + '<small>' + T['zh'] + ' · ' + T['en'] + '</small></h1>')
 r('<div class="big">Start the Time Machine!</div>', '<div class="big">Build the Word Bridge!</div>')
-r('<div class="zh">坐时光机学时态：昨天、每天、明天</div>', '<div class="zh">并列连词和从属连词</div>')
-r('var LEVEL_ID = "g3-verb-tenses";', 'var LEVEL_ID = "g3-conjunctions";')
+r('<div class="zh">坐时光机学时态：昨天、每天、明天</div>', '<div class="zh">' + T['zh'] + '</div>')
+r('var LEVEL_ID = "g3-verb-tenses";', 'var LEVEL_ID = "' + ID + '";')
 i0 = s.index('stage.innerHTML = lessonHero({'); i1 = s.index('\n', i0)
-s = s[:i0] + '''stage.innerHTML = lessonHero({ kick: "Grade 3 Grammar · Lesson", theme: "words", title: "Joining Words", zh: "并列连词和从属连词 · Bolt 的单词桥", stops: ["Kim sings <em>and</em> Mia dances", "small <em>but</em> strong", "<em>so</em> →  ← <em>because</em>", "Save the cake!"], art: '<svg viewBox="0 36 450 300">' + prof(80, 262, 0.9) + '<g transform="translate(362 262)">' + mo(0, 0, 1.2) + cake(0, -122, 1.3) + '</g><g transform="translate(225 262) scale(1.5)">' + plankIn("and") + '</g><path d="M0 262 H132 L118 340 H0Z M318 262 H450 V340 H332Z" fill="#6CCB7F" stroke="#2E8B57" stroke-width="4"/><g transform="translate(226 338)">' + frog(0, 0, 0.75) + '</g></svg>' });''' + s[i1:]
+s = s[:i0] + ('''stage.innerHTML = lessonHero({ kick: "Grade 3 Grammar · Lesson", theme: "words", title: "@@name@@", zh: "@@zh@@ · @@en@@", stops: @@stops@@, art: '<svg viewBox="0 36 450 300">' + prof(80, 262, 0.9) + '<g transform="translate(362 262)">' + mo(0, 0, 1.2) + @@c@@ + '</g><g transform="translate(225 262) scale(1.5)">' + plankIn("@@pl@@") + '</g><path d="M0 262 H132 L118 340 H0Z M318 262 H450 V340 H332Z" fill="#6CCB7F" stroke="#2E8B57" stroke-width="4"/><g transform="translate(226 338)">' + frog(0, 0, 0.75) + '</g></svg>' });''').replace('@@name@@', T['name']).replace('@@zh@@', T['zh']).replace('@@en@@', T['en']).replace('@@stops@@', T['stops']).replace('@@pl@@', T['pl']).replace('@@c@@', T['c']) + s[i1:]
 css = """@media (max-width:600px){.withBoard .board{gap:5px !important}.withBoard .pin{min-width:0 !important;padding:3px 7px !important}.withBoard .pin .pr{font-size:10.5px !important}}
 @media (min-width:900px){.withBoard .pin{min-width:0 !important;padding:5px 11px !important}.withBoard .pin .pr{font-size:13px}.withBoard .board{gap:7px}}
 .spk7{animation:spk7 .9s ease-out both}
@@ -82,29 +85,34 @@ css = """@media (max-width:600px){.withBoard .board{gap:5px !important}.withBoar
 .sdoor .sin span{display:inline-block;margin:2px 4px;padding:1px 8px;background:#fff;border-radius:8px;font-size:15px}
 .scards.srow{flex-direction:row;flex-wrap:wrap}
 """
-s = s.replace('</style>', css + open('extra9.css').read() + '</style>', 1)
+s = s.replace('</style>', css + open('extra9.css').read() + open('pics.css').read() + open('more.css').read() + '</style>', 1)
 r('wait(cb, 900);', 'wait(cb, 650);')
 r('var good = k === q.ans;', 'var good = q.free || k === q.ans;')
 r('var r = good ? q.ok : q.no;', 'var r = q.free ? q.oks[k] : good ? q.ok : q.no;')
 r("""chEl.innerHTML = '<div class="taphint">👆 Tap the word in the sentence <small>点上面句子里的词</small></div>';""", """chEl.innerHTML = '<div class="taphint">👆 ' + (sent.getAttribute("data-hint") || 'Tap the word in the sentence <small>点上面句子里的词</small>') + '</div>';""")
+r('  document.getElementById("startBtn").onclick = function () { stage.classList.remove("hero"); document.body.classList.remove("heroOn"); ac(); playScene(0); };', '''  function begin9(n) { stage.classList.remove("hero"); document.body.classList.remove("heroOn"); ac(); playScene(n); }
+  document.getElementById("startBtn").onclick = function () { begin9(0); };
+  // a child who took a rest can go on from there
+  if (savedAt() > 0 && savedAt() < S.length) { document.querySelector(".hbtns").insertAdjacentHTML("beforeend", '<button class="btn hgo hcont" id="contBtn">Go on from my rest <small>接着上次学</small></button>'); $("contBtn").onclick = function () { begin9(savedAt()); }; }''')
 # audio, word timings, speakers, lengths
 A = {}; SPK = {}; DUR = {}
-for l in open('lines.txt'):
+for l in ([] if SCAN else open(D + 'lines.txt')):
     if not l.strip(): continue
     k, sp, t = l.strip().split('|', 2); SPK[k] = sp
-    A[k] = ('audio/g3-conjunctions/L-' + k + '.mp3') if SITE else 'data:audio/mpeg;base64,' + base64.b64encode(open(k + '.mp3', 'rb').read()).decode()
-    DUR[k] = int(float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', k + '.mp3']).decode().strip()) * 1000)
-W = json.load(open('wb.json')); W = {k: v for k, v in W.items() if not k.startswith('_') and k in SPK}
+    A[k] = ('audio/' + ID + '/L-' + k + '.mp3') if SITE else 'data:audio/mpeg;base64,' + base64.b64encode(open(D + k + '.mp3', 'rb').read()).decode()
+    DUR[k] = int(float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', D + k + '.mp3']).decode().strip()) * 1000)
+W = json.load(open(D + 'wb.json') if not SCAN else __import__('io').StringIO('{}')); W = {k: v for k, v in W.items() if not k.startswith('_') and k in SPK}
 s = re.sub(r'  var AUDIO = \{.*', lambda m: '  var AUDIO = ' + json.dumps(A) + ';', s, count=1)
 s = re.sub(r'  var WB = \{.*', lambda m: '  var WB = ' + json.dumps(W, separators=(',', ':')) + ';', s, count=1)
 s = re.sub(r'  var SPK = \{.*', lambda m: '  var SPK = ' + json.dumps(SPK) + ';  // t = Bolt, m = Mo, a = Kim', s, count=1)
 r('  var DUR = /*DUR*/{};', '  var DUR = ' + json.dumps(DUR) + ';')
 assert 'g3-verb-tenses' not in s, [m.start() for m in re.finditer('g3-verb-tenses', s)][:3]
 if SITE:
-    os.makedirs('/home/user/learningenglishfun/site/english/audio/g3-conjunctions', exist_ok=True)
-    for k in A: subprocess.run(['cp', k + '.mp3', '/home/user/learningenglishfun/site/english/audio/g3-conjunctions/L-' + k + '.mp3'], check=True)
-    open('/home/user/learningenglishfun/site/english/g3-conjunctions-lesson.html', 'w').write(s)
+    os.makedirs('/home/user/learningenglishfun/site/english/audio/' + ID, exist_ok=True)
+    for k in A: subprocess.run(['cp', D + k + '.mp3', '/home/user/learningenglishfun/site/english/audio/' + ID + '/L-' + k + '.mp3'], check=True)
+    open('/home/user/learningenglishfun/site/english/' + ID + '-lesson.html', 'w').write(s)
 else:
+    s = s.replace('  function lit9(', '  window.__S = function () { return [S, SPK9]; };\n  function lit9(', 1)
     s = s.replace('src="../', 'src="https://www.learning-english-fun.com/')
-    open('bridge.html', 'w').write(s)
+    open(f'../cj{LV}/' + ('scan.html' if SCAN else 'bridge.html'), 'w').write(s)
 print(len(s) // 1024, 'KB')
