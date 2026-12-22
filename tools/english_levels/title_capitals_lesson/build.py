@@ -87,6 +87,8 @@ css = """@media (max-width:600px){.withBoard .board{gap:5px !important}.withBoar
 s = s.replace('</style>', css + open('extra9.css').read() + open('pics.css').read() + open(ST + 'train.css').read() + open(ST + 'cinema.css').read() + open('lesson.css').read() + open('more.css').read() + '</style>', 1)
 r('wait(cb, 900);', 'wait(cb, 650);')
 r('    if (s[4]) { s[4].ask =', '    if (s[4] && s[4].act9) { s[4].ask = [s[0], s[1], s[2]]; return say(s[0], go(function () { act9Task(s[4], function () { step(i + 1, my); }); })); }\n    if (s[4]) { s[4].ask =')
+# the rest: its button is there at once, before the voice has finished
+r('    if (s[4]) { s[4].ask =', '    if (s[4] && s[4].now) { say(s[0], function () {}); ask(s[4], function () { step(i + 1, my); }); chEl.querySelector("button").className = "go9"; return; }\n    if (s[4]) { s[4].ask =')
 r('var good = k === q.ans;', 'var good = q.free || k === q.ans;')
 r('var r = good ? q.ok : q.no;', 'var r = q.free ? q.oks[k] : good ? q.ok : q.no;')
 r("""chEl.innerHTML = '<div class="taphint">👆 Tap the word in the sentence <small>点上面句子里的词</small></div>';""", """chEl.innerHTML = '<div class="taphint">👆 ' + (sent.getAttribute("data-hint") || 'Tap the word in the sentence <small>点上面句子里的词</small>') + '</div>';""")

@@ -134,7 +134,7 @@
         GAP("eq2", "Which one goes in the middle?", "中间该放哪一个？", "Flowers for Mom", 1, ["For", "for"], 1, "flowers", "Yes! For is a little word in the middle. Flowers <b>for</b> Mom!", "对！for 是小词，在中间要小写。《送给妈妈的花》！", "Puff! This For is too big. It is a little word in the middle. Try again!", "噗！这个 For 太大了。它是中间的小词。再试一次！"),
         SIGNS("eq3", "Three signs! Only one is right. Tap it!", "三块灯牌！只有一块是对的。点出来！", ["A Bird In the Sky", "A Bird in the Sky", "A Bird in The Sky"], 1, "birdfly", "Yes! A comes first, so it is big. A Bird <b>in the</b> Sky!", "对！A 是第一个词，所以要大写。《天空中的小鸟》！", "Crack! One little word in the middle is too big. Try again!", "咔！中间有一个小词写得太大了。再试一次！"),
         MEM("ez", "little", "Little word in the middle? Small!", "小词在中间？要小写！", "The King of the Hill"),
-        REST("er", "The King of the Hill! Great work, boss! Mo is on top. You can rest now, too!", "《山丘之王》！老板，真棒！Mo 站在山顶上。你也可以休息一下！", "Welcome back, boss! Let's go on!", "欢迎回来，老板！我们继续！")
+        REST("er", "The King of the Hill! Great work, boss! Mo is on top. You can rest now, or go on!", "《山丘之王》！老板，真棒！Mo 站在山顶上。你可以休息一下，也可以继续！", "Great! Let's go on, boss!", "太好了！老板，我们继续！")
       ]
     },
     { // 5 the last word
