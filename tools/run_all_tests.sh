@@ -21,6 +21,9 @@ run() {
   out=$(lim node "tools/$1.js" 2>&1)
   said "$1" $? "$out"
 }
+if [ "$1" = "--one" ]; then   # one browser check: name, then its argument if it has one
+  out=$(lim node "tools/$2.js" $3 2>&1); said "$2${3:+ $3}" $? "$out"; exit $fail
+fi
 for t in next_book_test first_visit_test report_card_test subject_outfits_test weekly_themes_test book_finder_test parent_report_test sightwords_test badges_test state_sync_test error_report_test festival_test daily_goals_test game_progress_test; do run $t; done
 out=$(lim node tools/build_search_index.js --check 2>&1); said search_index_check $? "$out"
 out=$(lim python3 tools/site_audit_test.py 2>&1); said site_audit_test $? "$out"
@@ -32,20 +35,10 @@ else
   echo "account_test, legacy_syntax_check, book_load_test: skipped (jsdom / acorn are not installed)"
 fi
 if node -e 'require.resolve(process.env.PLAYWRIGHT || "playwright")' >/dev/null 2>&1; then
-  run stage_games_check
-  run finder_typing_check
-  run english_skills_check
-  run parts_of_speech_check
-  run plurals_check
-  run irregular_verbs_check
-  run verb_tenses_check
-  run abstract_nouns_check
-  run subject_verb_check
-  run pronoun_agreement_check
-  for l in 1 2; do out=$(lim node tools/joining_words_check.js $l 2>&1); said "joining_words_check $l" $? "$out"; done
-  run sentence_train_check
-  run movie_house_check
-  out=$(lim node tools/game_phrases.js --check 2>&1); said game_phrases_check $? "$out"
+  # TEST_JOBS=2 runs two browser checks at a time (the same checks, about half the time); the default is one at a time
+  printf '%s\n' stage_games_check finder_typing_check english_skills_check parts_of_speech_check plurals_check irregular_verbs_check \
+    verb_tenses_check abstract_nouns_check subject_verb_check pronoun_agreement_check "joining_words_check 1" "joining_words_check 2" \
+    sentence_train_check movie_house_check "game_phrases --check" | xargs -P "${TEST_JOBS:-1}" -L 1 sh tools/run_all_tests.sh --one || fail=1
 else
   echo "stage_games_check, game_phrases_check: skipped (Playwright is not installed)"
 fi
