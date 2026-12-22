@@ -79,7 +79,7 @@
     h += '<g id="act"></g>';
     if (!two) h += (o.who ? house12("hs", 534, 324, 0.86, { who: WHO12[o.who](), num: o.num, col: o.hc, roof: o.hr }) : "") + prof(56, 326, 0.5);
     if (o.home) h += '<g id="hmg"></g>';
-    h += '<g id="trav">' + (o.tk === false ? "" : truck12("tk", o.tx != null ? o.tx : 60, yR(0), lastP())) + '</g><g id="ui"></g><g id="fx"></g>';
+    h += '<g id="trav">' + (o.tk === false ? "" : truck12("tk", o.tx != null ? o.tx : 60, yR(0), lastP())) + '</g>' + '<g id="ui"></g><g id="fx"></g>';
     show(svg(h)); board(false); if (o.home) homeC();
   }
   function hm12() { return CO.env ? [36, 250] : CO.two ? [62, 280] : [168, 262]; }
@@ -95,14 +95,14 @@
   function pairs(k) { var r = [], i; for (i = 0; i < CA.ws.length - 1; i++) { if (CA.kd[i] === "st" && CA.kd[i + 1] === "st" && (!k || k === "st")) r.push(i); if (CA.kd[i] === "sa" && CA.kd[i + 1] === "zp" && (!k || k === "zp")) r.push(i); } return r; }
 
   /* ---------- the truck drives; it stops at every Comma. returns how long it takes ---------- */
-  function tkTo(x, y, ms) { var e = $("tk"); if (!e) return; e.style.transition = ms ? "transform " + ms + "ms linear" : "none"; e.style.transform = "translate(" + x + "px," + y + "px)"; cls("tk", "drv12", ms > 0); }
+  function tkTo(x, y, ms) { var e = $("tk"); if (!e) return; e.style.transition = ms ? "transform " + ms + "ms linear" : "none"; e.style.transform = "translate(" + x + "px," + y + "px)"; void e.getBoundingClientRect(); cls("tk", "drv12", ms > 0); }
   function brakeAt(i) { cls("tk", "drv12", false); var b = $("tkb"); if (b) { b.classList.remove("brk12"); void b.getBoundingClientRect(); b.classList.add("brk12"); } SFX.brake(); if (i != null) { var c = $("ci" + i + "b"); if (c) { c.classList.remove("hol12"); void c.getBoundingClientRect(); c.classList.add("hol12"); } } }
   function stopX(i) { return CL.g[i].x - 48 * lastP(); }
   function drive(o) {
     o = o || {}; var t = o.t0 || 0, x = o.x != null ? o.x : 60, v = o.v || 0.24, s = lastP(), st = o.stops || commas(), r, R = CO.two ? 2 : 1;
     function go(x2, y) { var d = Math.max(200, Math.abs(x2 - x) / v); later(function () { tkTo(x2, y, d); }, t); t += d; x = x2; }
     for (r = o.row || 0; r < R; r++) {
-      if (r > (o.row || 0)) { x = -70; (function (y) { later(function () { tkTo(-70, y, 0); }, t); })(yR(r)); t += 60; }
+      if (r > (o.row || 0)) { x = -70; (function (y) { later(function () { tkTo(-70, y, 0); }, t); })(yR(r)); t += 500; }
       st.forEach(function (i) { if (CL.g[i].row !== r || stopX(i) <= x) return; go(stopX(i), yR(r)); later(function () { brakeAt(i); }, t); t += 800; });
       if (r < R - 1) go(680, yR(r)); else if (o.end !== false) { go(CO.who ? (CO.two ? 526 : 520) : 690, yR(r)); if (CO.who) { later(function () { brakeAt(); arrive(); }, t); t += 1300; } }
     }

@@ -99,9 +99,11 @@
     function line() { var f = $("fs"); if (f) f.textContent = line12(A.ws, st); if (warn >= 0) { $("gp" + warn).querySelector("circle").setAttribute("fill", "#fff"); warn = -1; } }
     var B = board12(G, st, NX, 0.95, S.can, line); line();
     S.put = B.put; S.off = B.off;
-    function drive(x, f) { var e = $("trk"), m = /translate\((-?[\d.]+)px/.exec(e.style.transform), d = Math.abs(x - (m ? +m[1] : X0)), ms = T(Math.max(260, d * 5.4)); cls("trk", "drv12"); moveTo("trk", x, TY, 0, ms); SFX.whir(); later(function () { cls("trk", "drv12", false); f(); }, ms + 40); }
-    function to(i, f) { var y = RY[L.p[i].row]; if (y !== TY) drive(670, function () { TY = y; moveTo("trk", -70, y, 0, 0); var e = $("trk"); e.style.transition = "none"; e.style.transform = "translate(-70px," + y + "px)"; drive(G[i] ? G[i].x : L.p[i].x, f); }); else drive(G[i] && i < n - 1 ? G[i].x : Math.min(L.p[i].x, 540), f); }
-    function home() { TY = RY[0]; var e = $("trk"); e.style.transition = "none"; e.style.transform = "translate(-70px," + TY + "px)"; drive(X0, function () { S.busy = false; }); }
+    function drive(x, f, v) { var e = $("trk"), m = /translate\((-?[\d.]+)px/.exec(e.style.transform), d = Math.abs(x - (m ? +m[1] : X0)), ms = T(Math.max(260, d * (v || 5.4))); cls("trk", "drv12"); moveTo("trk", x, TY, 0, ms); SFX.whir(); later(function () { cls("trk", "drv12", false); f(); }, ms + 40); }
+    function to(i, f) { var y = RY[L.p[i].row]; if (y !== TY) drive(670, function () { jump(y); later(function () { drive(G[i] ? G[i].x : L.p[i].x, f); }, T(450)); }); else drive(G[i] && i < n - 1 ? G[i].x : Math.min(L.p[i].x, 540), f); }
+    // out of sight at the right, in again at the left: never through the picture
+    function jump(y) { TY = y; var e = $("trk"); e.style.transition = "none"; e.style.transform = "translate(-70px," + y + "px)"; void e.getBoundingClientRect(); }
+    function home() { drive(670, function () { jump(RY[0]); drive(X0, function () { S.busy = false; }); }, 2.6); }
     function step(i) {
       while (i < n - 1 && !A.cm[i] && !st[i]) i++;
       if (i >= n - 1) return to(n - 1, win);
