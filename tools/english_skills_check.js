@@ -69,7 +69,7 @@ setTimeout(() => { console.log("TIMED OUT: english_skills_check took over 420 s"
     await tap(page.locator('#viewSkills [data-p="grammar"]'));
     await page.waitForSelector("#viewSkills .lvt");
     ok((await page.locator("#viewSkills .lvt").count()) === 16, name + ": 16 grammar levels");
-    ok((await page.locator("#viewSkills .lvt.off").count()) === 5, name + ": 5 say Coming soon");
+    ok((await page.locator("#viewSkills .lvt.off").count()) === 4, name + ": 4 say Coming soon");
     const nextId = await page.getAttribute("#viewSkills .lvt.next", "data-id");
     ok(nextId === "g3-parts-of-speech", name + ": the Next ring is on Parts of Speech (the first level)", nextId);
     await wide("on the grammar levels");
