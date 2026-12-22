@@ -22,7 +22,8 @@ r('<div class="zh">坐时光机学时态：昨天、每天、明天</div>', '<di
 r('var LEVEL_ID = "g3-verb-tenses";', 'var LEVEL_ID = "g3-pronoun-agreement";')
 i0 = s.index('stage.innerHTML = lessonHero({'); i1 = s.index('\n', i0)
 s = s[:i0] + '''stage.innerHTML = lessonHero({ kick: "Grade 3 Grammar · Lesson", theme: "words", title: "Pronoun Agreement", zh: "代词一致 · 和 Mo 一起表演魔术", stops: ["Kim → <em>she</em>", "the dogs → <em>they</em>", "<em>her</em> kite · <em>his</em> ball", "Catch five stars!"], art: '<svg viewBox="0 36 450 300">' + prof(74, 326, 0.9) + '<g transform="translate(316 160)">' + THING.kite + '</g><g transform="translate(392 118)">' + THING.balloon + '</g><g transform="translate(350 82)">' + THING.crown + '</g><g transform="translate(404 200)">' + THING.ball + '</g>' + magicHat(360, 328, 1.6) + moM(218, 326, 1.35) + '</svg>' });''' + s[i1:]
-css = """@media (min-width:900px){.withBoard .pin{min-width:0 !important;padding:5px 11px !important}.withBoard .pin .pr{font-size:13px}.withBoard .board{gap:7px}}
+css = """@media (max-width:600px){.withBoard .board{gap:5px !important}.withBoard .pin{min-width:0 !important;padding:3px 7px !important}.withBoard .pin .pr{font-size:10.5px !important}}
+@media (min-width:900px){.withBoard .pin{min-width:0 !important;padding:5px 11px !important}.withBoard .pin .pr{font-size:13px}.withBoard .board{gap:7px}}
 .spk7{animation:spk7 .9s ease-out both}
 @keyframes spk7{0%{transform:translateY(-4px) scale(.3)}70%{transform:translateY(-40px) scale(1)}100%{transform:translateY(-48px) scale(0)}}
 .spk7.bg7{animation-name:spb7}
