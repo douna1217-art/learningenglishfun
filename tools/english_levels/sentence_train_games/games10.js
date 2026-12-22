@@ -72,20 +72,22 @@
     world(land9({ snow: it.id === "snow" }) + '<g id="hay" class="mv" style="transform:translate(0px,0px)"></g>' + cov10("c0", X[0], tx[0], it.a, 236) + cov10("c1", X[1], tx[1], it.b, 236) + '<g id="hk"></g>' + moCap("mow", 300, 280, 0.62) + '<g id="fx"></g>');
     ban9('Which part can go by itself?');
     panel.innerHTML = taskHTML("Tap the part that <b>can go by itself</b>!", "点出自己能开走的那一半！", body6());
-    function open(i, kind) { var e = $("c" + i); if (!e) return; e.outerHTML = tr9("c" + i, kind, X[i], tx[i], i ? it.b : it.a, { w: 236, c: col, ps: 0.8 }); puff(X[i], 150); }
+    function open(i, kind) { var e = $("c" + i); if (!e) return; e.outerHTML = tr9("c" + i, kind, X[i], tx[i], i ? it.b : it.a, kind === "W" ? { w: 236, shr: 1 } : { w: 236, c: col, ps: 0.8, fl: i }); puff(X[i], 150); }
     var S = ask6(it, r, false, my, { pre: "rw", opts: o, next: function () { playG2(r + 1, done); },
       right: function (w, after) {
         var i = o.indexOf(w), q = 1 - i; rm("ban"); open(i, "E"); SFX.toot();
         later(function () { if ($("c" + q)) open(q, "W"); SFX.pop(); top7(); }, T(500));
         // the engine runs a little, then comes back for the wagon
-        later(function () { SFX.chug(7); tgo("c" + i, i ? 46 : -60, T(550)); }, T(900));
+        later(function () { SFX.chug(7); tgo("c" + i, i ? 18 : -60, T(550)); }, T(900));
         later(function () { tgo("c" + i, 0, T(600)); }, T(1550));
-        later(function () { $("hk").innerHTML = hook9("hkk", 300); SFX.clang(); sparkle(300, 250, true); moveTo("mow", X[q], 134, 0, T(420)); SFX.boing(); }, T(2200));
+        later(function () { $("hk").innerHTML = hook9("hkk", 300); SFX.clang(); sparkle(300, 250, true); moveTo("mow", X[q], 172, 0, T(420)); SFX.boing(); }, T(2200));
         later(function () { kick6("mowb", "hop7", T(1200)); SFX.cheer(); after(); }, T(2700));
-        later(function () { SFX.chug(5); tset("c0", "go"); tset("c1", "go"); }, T(2800)); later(function () { tset("c0", "go", false); tset("c1", "go", false); }, T(4400));
+        // the engine pulls its wagon: to the left, or to the right when the wagon comes first
+        function roll(d) { ["c0", "c1", "hkk"].forEach(function (z) { tgo(z, d, T(800)); }); moveTo("mow", X[q] + d, 172, 0, T(800)); }
+        later(function () { SFX.chug(7); roll(i ? 16 : -30); }, T(2900)); later(function () { roll(0); }, T(3900));
       },
       wrong: function (w, after) {
-        var i = o.indexOf(w), d = i ? 1 : -1; open(i, "W"); SFX.oops(); moveTo("mow", X[i], 134, 0, T(420));
+        var i = o.indexOf(w), d = i ? 1 : -1; open(i, "W"); SFX.oops(); moveTo("mow", X[i], 172, 0, T(420));
         later(function () { tset("c" + i, "stuck"); SFX.squeak(); }, T(500));
         later(function () { $("hay").innerHTML = hay9(i ? 572 : 28, 290, 1.25); SFX.whoosh(); tgo("c" + i, d * 420, T(800)); moveTo("mow", i ? 560 : 40, 214, 0, T(520)); }, T(1300));
         later(function () { SFX.splat(); puff(i ? 560 : 40, 240); cls("mowb", "dizzy10"); moveTo("mow", i ? 560 : 40, 250, 0, T(200)); }, T(1850));
@@ -112,7 +114,7 @@
         carry(i, function () {
           rm("cr" + i); rm("slot"); opts.forEach(function (z, j) { if (j !== i) rm("cr" + j); });
           var t = document.querySelector("#en .tbd text"); if (comp && t) t.textContent = it.eng + ",";
-          moveTo("mow", 132, 134, 0, T(400)); $("nw").innerHTML = '<g class="pop">' + tr9("nx", comp ? "E" : "W", 466, rest + ".", it.b, { c: (col + 2) % 5, w: 226 }) + "</g>"; $("hk").innerHTML = hook9("hkk", 299, jw); top7(); SFX.clang(); sparkle(300, 240, true); puff(462, 150);
+          moveTo("mow", 132, 134, 0, T(400)); $("nw").innerHTML = '<g class="pop">' + tr9("nx", comp ? "E" : "W", 466, rest + ".", it.b, { c: (col + 2) % 5, w: 226, shr: comp ? 0 : 1 }) + "</g>"; $("hk").innerHTML = hook9("hkk", 299, jw); top7(); SFX.clang(); sparkle(300, 240, true); puff(462, 150);
           $("rp").innerHTML = rope9("rope", 570); $("rope").classList.add("hint9"); say("pull3");
           var t0 = panel.querySelector(".task"); if (t0) t0.innerHTML = "Now pull the <b>whistle</b>!<small>现在拉汽笛，试一试！</small>";
           var pulled = false;

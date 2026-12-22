@@ -1,0 +1,5 @@
+const { chromium } = require('playwright'); (async () => { const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] }), p = await b.newPage({ viewport: { width: 1366, height: 690 } }); let e = 0; p.on('pageerror', x => { e++; console.log('ERR', x.message); }); await p.goto('file://' + __dirname + '/lesson.html'); await p.waitForTimeout(1500); await p.click('#startBtn'); const seen = {}; for (let i = 0; i < 60; i++) { const w = await p.evaluate(() => { const x = document.querySelector('.cwT.on'); return x && window.__key + ':' + x.textContent; }); if (w) seen[w] = 1; await p.waitForTimeout(100); } console.log(Object.keys(seen).join(' '));
+ // pause stops the voice
+ await p.click('#pause'); const t = await p.evaluate(() => __player.currentTime); await p.waitForTimeout(700); console.log('paused', t === await p.evaluate(() => __player.currentTime)); await p.click('#pause');
+ console.log(await p.evaluate(() => { const S = window.__S()[0], bad = []; const WBn = 0; return S.length; }), 'errors', e);
+ await p.click('#dots i[data-s="5"]'); await p.waitForTimeout(200); await b.close(); })();

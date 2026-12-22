@@ -49,7 +49,7 @@ s = s[:i] + """      '<svg class="museum" viewBox="20 70 460 224">' + '<rect x="
 r('The party table is full! 派对桌摆满了！', 'Your train is ready for the next party! 你的火车准备好参加下一次派对啦！')
 i = s.index('  stage.innerHTML = heroHTML({'); j = s.index('\n  $("go").onclick', i)
 s = s[:i] + '''  stage.innerHTML = heroHTML({ kick: "Grade 3 Grammar", theme: "factory", title: "Sentence Train", zh: "简单句、并列句、复合句", icons: ["🚉", "🚃", "🏭", "🎬"], games: HERO,
-    art: '<svg viewBox="0 60 480 260"><path d="M0 296 H480" stroke="#5B6B86" stroke-width="6"/>' + tr9("h1", "E", 134, "We clap", "clap", { c: 1, w: 206 }) + tr9("h2", "W", 366, "when Mia wins.", "miawin", { w: 206 }) + hook9("h3", 250) + '<g transform="translate(372 132)">' + mo(0, 0, 0.62) + cap9t(0, -57, 0.62) + "</g>" + "</svg>" });''' + s[j:]
+    art: '<svg viewBox="0 60 480 260"><path d="M0 296 H480" stroke="#5B6B86" stroke-width="6"/>' + tr9("h1", "E", 134, "We clap", "clap", { c: 1, w: 206 }) + tr9("h2", "W", 366, "when Mia wins.", "miawin", { w: 206 }) + hook9("h3", 250) + '<g transform="translate(366 170)">' + mo(0, 0, 0.62) + cap9t(0, -57, 0.62) + "</g>" + "</svg>" });''' + s[j:]
 s = s.replace(' party energy · 派对能量 ', ' steam power · 蒸汽能量 ')
 css = rd('../st/train.css') + '''.dizzy10{animation:dz10 .3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes dz10{0%{transform:rotate(-14deg)}100%{transform:rotate(14deg)}}
 .scr10{animation:scr10 6s linear infinite}@keyframes scr10{0%{transform:translateX(0)}100%{transform:translateX(150px)}}
