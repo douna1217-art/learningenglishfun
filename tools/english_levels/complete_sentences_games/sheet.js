@@ -1,0 +1,11 @@
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1500,height:1000}});p.on('pageerror',e=>console.log(e.message));
+const js='function gAt(x,y,s,h){return `<g transform="translate(${x} ${y}) scale(${s})">${h}</g>`}function tt9(t,x,y,s,c,w){return `<text x="${x}" y="${y}" text-anchor="middle" font-family="sans-serif" font-size="${s}" font-weight="${w||700}" fill="${c}">${t}</text>`}'+['../cn/herd.js','../cr/mirror.js','../cp/camp.js','circus.js'].map(f=>fs.readFileSync(f)).join('');
+await p.setContent('<style>body{margin:0;align-content:flex-start;display:flex;flex-wrap:wrap;gap:6px}body>svg{width:490px}'+fs.readFileSync('../cr/mirror.css')+fs.readFileSync('../cp/camp.css')+fs.readFileSync('circus.css')+'</style><script>'+js+`
+var at=(x,y,s,h)=>gAt(x,y,s,h),W=["lion","monkey","bear","seal","eleph","dog","dog2","clown"];
+var S=[circus19()+W.map((w,i)=>at(42+i*74,318,.95,perf19(w,{arm:["","up","wave","out"][i%4]}))).join(""),
+circus19()+at(70,318,1,act19("lion","jump"))+at(190,318,1,act19("monkey","bike"))+at(310,318,1,act19("bear","drum"))+at(430,318,1,act19("seal","ball"))+at(540,318,1,act19("clown","pie")),
+circus19()+at(70,318,1,act19("eleph","dance"))+at(190,318,1,act19("bear","sleep"))+at(310,318,1,act19("dog","sing"))+at(440,312,1,act19("lion","swim"))+at(550,318,1,act19("clown","pie",{done:1})),
+circus19()+at(60,318,1,ice19("lion"))+at(170,318,1,ice19("clown",{pie0:1}))+at(280,318,1,act19("lion","jump",{hid:1}))+at(400,318,1,act19("monkey","bike",{hid:1}))+at(530,318,1,act19("bear","drum",{hid:1})),
+circus19()+at(300,318,1,act19("bear","drum"))+curt19("c",300,70,320,250)+pair19("The lion","jumps over the box.",300,30,{fs:26}),
+circus19({up:1})+at(70,150,1,pool19())+at(210,150,1,cake19())+at(330,150,1,balo19())+at(440,150,1,soup19(1))+at(540,150,1,soup19(0))+foot19(50,220)+peanut19(120,220)+at(200,220,1,glass19())+pair19("The clown","",400,220)+at(110,320,1,perf19("eleph",{trunk:"out"}))+sneez19(180,250,1)+at(480,320,1,perf19("eleph",{trunk:"up",face:"sleep"}))];
+onload=()=>document.body.innerHTML=S.map(s=>'<svg viewBox="0 0 600 330">'+s+'</svg>').join('')</script>`);await p.waitForTimeout(700);await p.screenshot({path:'sheet.png',fullPage:true});await b.close()})()
