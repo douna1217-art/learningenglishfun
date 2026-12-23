@@ -1,5 +1,5 @@
 /* English Skills 英语专项练习 (sight words, grammar, vocabulary, reading skills): one place for the English practice beyond the books.
-   Pick a grade (K–6), then one of four parts:
+   Pick one of four parts, then a grade (K–6) inside it. Each part remembers its own grade (localStorage "lef_skills_grades"):
      🔤 Sight Words 高频词 (K–3 only: the sight-word lessons the site already has, opened as before)
      🌱 Vocabulary 词汇   🏭 Grammar 语法   🔍 Reading Skills 阅读理解
    A part is split into units (workshops) and levels, by the California Common Core standards. A level that is ready opens in the
@@ -13,6 +13,7 @@
   var doc = root.document;
   var GRADES = ["Kindergarten", "Grade 1", "Grade 2", "Grade 3", "Grade 4", "Grade 5", "Grade 6"];
   var SHORT = { Kindergarten: "K", "Grade 1": "1", "Grade 2": "2", "Grade 3": "3", "Grade 4": "4", "Grade 5": "5", "Grade 6": "6" };
+  var GZH = ["幼儿园", "一年级", "二年级", "三年级", "四年级", "五年级", "六年级"];
   var PARTS = [
     { id: "sight", e: "🔤", en: "Sight Words", zh: "高频词", c: ["#BBAAFF", "#6C4BD8"], upTo: 3 },
     { id: "vocab", e: "🌱", en: "Vocabulary", zh: "词汇", c: ["#B6EBC8", "#1F8F55"] },
@@ -131,13 +132,32 @@
   function writeJ(k, v) { try { root.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function gradeNum(g) { return g === "Kindergarten" ? 0 : parseInt(String(g).replace(/\D/g, ""), 10) || 0; }
-  // the grade to show: the last one picked here, else the reading-level test's grade, else Grade 3 (where the first levels are)
-  function myGrade() {
+  // the child's grade: the one picked on the old page, else the reading-level test's grade, else null
+  function knownGrade() {
     var g = readJ("lef_skills_grade", null);
     if (GRADES.indexOf(g) >= 0) return g;
     var P = readJ("les_placement_v1", null);
     if (P && GRADES.indexOf(P.primaryGrade) >= 0) return P.primaryGrade;
-    return "Grade 3";
+    return null;
+  }
+  // the grade for the home page button: the child's grade, else the highest one picked in a part, else Grade 3
+  function myGrade() {
+    var S = readJ("lef_skills_grades", {}) || {}, top = knownGrade();
+    if (top) return top;
+    PARTS.forEach(function (p) { var x = S[p.id]; if (GRADES.indexOf(x) >= 0 && (!top || gradeNum(x) > gradeNum(top))) top = x; });
+    return top || "Grade 3";
+  }
+  function gradeZh(g) { return GZH[gradeNum(g)]; }
+  function hasLevels(g, part) { return levels(g, part).some(function (l) { return l.file; }); }
+  function pickedGrade(part) { var S = readJ("lef_skills_grades", {}), g = S && S[part]; return GRADES.indexOf(g) >= 0 ? g : null; }
+  function pickGrade(part, g) { var S = readJ("lef_skills_grades", {}) || {}; S[part] = g; writeJ("lef_skills_grades", S); }
+  // the grade a part opens with: its own last pick, else the child's grade; the nearest grade with levels when that one has none (null: no levels at all)
+  function gradeFor(part) {
+    var want = pickedGrade(part) || knownGrade() || "Grade 3", best = null;
+    GRADES.forEach(function (g) {
+      if (hasLevels(g, part) && (!best || Math.abs(gradeNum(g) - gradeNum(want)) < Math.abs(gradeNum(best) - gradeNum(want)))) best = g;
+    });
+    return best;
   }
   function levelData(id) { var S = readJ("lef_skills_v1", {}); return (S && S.lv && S.lv[id]) || null; }
   // every level of a grade's part, in order, with its unit
@@ -182,6 +202,8 @@
       "#viewSkills .skg{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}" +
       "#viewSkills .skg button{border:3px solid #C9D7E8;background:#fff;border-radius:999px;min-width:52px;padding:7px 14px;font:inherit;font-weight:900;font-size:16px;color:#1E2A4A;cursor:pointer}" +
       "#viewSkills .skg button.on{background:#1E2A4A;border-color:#1E2A4A;color:#fff}" +
+      "#viewSkills .skg button.off{background:#E9EEF5;border-color:#E9EEF5;color:#66738F;cursor:default}#viewSkills .skg button small{margin-left:6px;font-size:12px;font-weight:900}" +
+      "#viewSkills .skp .mine{display:block;font-weight:900;font-size:16px;color:#1E2A4A;margin-bottom:2px}#viewSkills p.skmsg{margin:0 0 18px}@media(max-width:1000px){#viewSkills .skparts{grid-template-columns:1fr 1fr!important}}" +
       "#viewSkills .skparts{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}" +
       "#viewSkills .skp{position:relative;text-align:left;border:0;border-radius:26px;padding:20px 20px 18px;font:inherit;color:#1E2A4A;cursor:pointer;min-height:170px;display:flex;flex-direction:column;gap:6px}" +
       "#viewSkills .skp .e{font-size:44px;line-height:1}#viewSkills .skp b{font-family:Fredoka,ui-rounded,sans-serif;font-size:26px;line-height:1.1}" +
@@ -245,10 +267,10 @@
     return c && c.t ? "Words learned 已学会 " + esc(c.t) : "Learn the words you see most 学最常见的词";
   }
   function partLine(part) {
-    var list = levels(st.grade, part.id), ready = list.filter(function (l) { return l.file; }), got = 0;
+    var g = gradeFor(part.id), list = levels(g, part.id), ready = list.filter(function (l) { return l.file; }), got = 0;
     if (!ready.length) return null;
     list.forEach(function (l) { got += bestOf(l.id); });
-    return ready.length + " / " + list.length + " levels ready 已开放 · " + got + " ★";
+    return '<span class="mine">' + (pickedGrade(part.id) === g ? "My grade 我的年级: " : "") + g + "</span>" + ready.length + (ready.length === 1 ? " level" : " levels") + " 关 · " + got + " ★";
   }
   function render() {
     css();
@@ -257,12 +279,8 @@
       '<button class="rules-btn" data-sk="back">&larr; Back <span style="font-weight:700">返回</span></button></div><div class="skt">';
     if (!st.part) {
       h += "<h2>English Skills 英语专项练习<small>Sight Words · Grammar · Vocabulary · Reading</small></h2></div>";
-      h += '<div class="skg" role="tablist" aria-label="Grade 年级">' + GRADES.map(function (g) {
-        return '<button role="tab" data-sk="grade" data-g="' + g + '" class="' + (g === st.grade ? "on" : "") + '" aria-selected="' + (g === st.grade) + '">' + (g === "Kindergarten" ? "K" : "Grade " + SHORT[g]) + "</button>";
-      }).join("") + "</div>";
       h += '<div class="skparts">';
       PARTS.forEach(function (p) {
-        if (p.upTo !== undefined && gradeNum(st.grade) > p.upTo) return;
         var line = p.id === "sight" ? sightLine() : partLine(p), off = p.id !== "sight" && !line;
         h += '<button class="skp' + (off ? " off" : "") + '" data-sk="part" data-p="' + p.id + '" style="background:' + p.c[0] + ";box-shadow:0 7px 0 " + p.c[1] + '">' +
           '<span class="e">' + p.e + "</span><b>" + p.en + '</b><span class="z" style="color:' + p.c[1] + '">' + p.zh + (p.sub ? " · " + p.sub.split(" ").pop() : "") + "</span>" +
@@ -270,9 +288,15 @@
       });
       h += "</div>";
     } else {
+      var want = pickedGrade(st.part) || knownGrade() || st.grade;
       var P = PARTS.filter(function (p) { return p.id === st.part; })[0], units = CATALOG[st.grade][st.part], list = levels(st.grade, st.part), nx = nextLevel(list), n = 0;
       h += "<h2>" + P.en + " " + P.zh + "<small>" + st.grade + "</small></h2></div>";
       h += '<div class="skhead" style="background:' + P.c[1] + '"><b>' + P.e + " " + st.grade + " " + P.en + " · " + P.zh + "</b><span>Pick a level. Each one starts with a short lesson, then four games. 选一关：先看小动画，再玩四个小游戏。</span></div>";
+      h += '<div class="skg" role="tablist" aria-label="Grade 年级">' + GRADES.map(function (g) {
+        var on = g === st.grade, off = !hasLevels(g, st.part);
+        return '<button role="tab" data-sk="grade" data-g="' + g + '" class="' + (on ? "on" : off ? "off" : "") + '" aria-selected="' + on + '"' + (off ? ' aria-disabled="true"' : "") + ">" + (g === "Kindergarten" ? "K" : "Grade " + SHORT[g]) + (off ? "<small>Soon</small>" : "") + "</button>";
+      }).join("") + "</div>";
+      if (!hasLevels(want, st.part)) h += '<p class="skmsg">' + want + " is coming soon. Here is " + st.grade + ". " + gradeZh(want) + "还没有开放，先看" + gradeZh(st.grade) + "的关卡。</p>";
       h += '<div class="skus">';
       units.forEach(function (u, ui) {
         var c = UCOL[ui % UCOL.length], icon = UICON[u[0]] || "⭐";
@@ -297,12 +321,15 @@
     if (!b) return;
     var k = b.getAttribute("data-sk");
     if (k === "back") { if (st.part) { st.part = null; render(); root.scrollTo(0, 0); } else home(); return; }
-    if (k === "grade") { st.grade = b.getAttribute("data-g"); writeJ("lef_skills_grade", st.grade); render(); return; }
+    if (k === "grade") { 
+      if (b.classList.contains("off")) { say("Coming soon! 即将开放！"); return; }
+      st.grade = b.getAttribute("data-g"); pickGrade(st.part, st.grade); render(); return;
+    }
     if (k === "part") {
       var p = b.getAttribute("data-p");
       if (p === "sight") { if (root.SightWords) root.SightWords.open(); return; }
       if (b.classList.contains("off")) { say("Coming soon! 即将开放！"); return; }
-      st.part = p; render(); root.scrollTo(0, 0); return;
+      st.part = p; st.grade = gradeFor(p); render(); root.scrollTo(0, 0); return;
     }
     if (k === "level") {
       var id = b.getAttribute("data-id"), l = levels(st.grade, st.part).filter(function (x) { return x.id === id; })[0];
@@ -323,12 +350,12 @@
   function open(part) {
     try { if (root.PetLife) root.PetLife.stop(); } catch (e) {}
     VIEWS.forEach(function (id) { var x = $(id); if (x) x.style.display = "none"; });
-    st.grade = st.grade || myGrade();
-    st.part = part && CATALOG[st.grade] && CATALOG[st.grade][part] ? part : null;
+    st.grade = (part && gradeFor(part)) || null;
+    st.part = st.grade ? part : null;
     render();
     view().style.display = "block";
     root.scrollTo(0, 0);
-    if (root.__trackEvent) root.__trackEvent("skills_open", { grade: st.grade });
+    if (root.__trackEvent) root.__trackEvent("skills_open", { grade: st.grade || myGrade() });
   }
   function home() {
     if (typeof root.openHome === "function") root.openHome();
