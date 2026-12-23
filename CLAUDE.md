@@ -33,6 +33,9 @@ A kids' English and math site. The owner reviews in Chinese: report in Chinese, 
   - what is new in this grade;
   - what is left for the next grade, and how it differs from any level on the site with the same topic.
   The Grade 2 plan is in `tools/english_levels/grade2-plan.md`.
+- Every plan, from its first version, is built to be engaging:
+  - the lesson opens with a question or mystery the child wants solved, gives clues along the way, lets the child guess and act, and answers it at the end;
+  - the games are fun and highly interactive: the child acts directly on the stage, every pick (wrong ones too) makes something happen, and the four games play differently.
 - Teach before asking, one thing at a time, then practise it right away. Go from easy to hard and mix everything at the end.
 - No hints before the child answers. A wrong pick is explained, then the voice reads the sentence again (never only "Listen again"), then the child picks again.
 - Keep each game question to one or two actions. The child's effort goes into the grammar, not into working the machine.
