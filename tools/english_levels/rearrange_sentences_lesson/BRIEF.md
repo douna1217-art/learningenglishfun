@@ -1,0 +1,45 @@
+# Brief: lesson "Rearranging sentences" (g2-rearrange-sentences), "The Mixed-Up Map"
+
+The owner approved this plan. Grade 2 (7-8 years), L.2.1.f "Produce, expand, and rearrange complete simple and compound sentences"; this level is only: REARRANGE simple sentences. Known: a complete sentence (level 9), details what kind / where / when (level 10), phrases like at night, in the pond. New: (1) put mixed-up groups of words in order: first who, then what they do; (2) a new order can change the meaning; (3) a time or a place can move to the front as ONE group and the meaning stays the same. NOT in this level: the comma after an opening phrase (Grade 5; our short phrases have none, never mention it), passive sentences, questions, and / but sentences (next level), because / when clauses.
+You make the animated LESSON in P/mpl. The main session makes the games in P/mpg. P = /tmp/claude-0/s/080531626677/scratchpad.
+
+## Start
+- Copy P/wml (the last finished lesson, "The Wish Machine") to P/mpl, sources only: no voice/*.mp3, shots*, logs, *.png, *.jpg, lesson.html, wb.json, wbm.json, old/. Keep the engine (s.js, build.py, mk.sh, seg.sh, runs.sh, size.sh, play.js, rest.js, look.js, voice/lines.txt + zh.txt + genwb.py ...). Make your own art file art_map_lesson.js + map_lesson.css. Fix every path that names the old folder.
+- Shared art: P/mp/map.js + map.css, loaded after P/wm/wish.js + wish.css (keep everything loaded before it). Look at P/mp/sheet.png and sheet.js. DON'T edit the shared files; override in your own art file (names ending in L21) or ask in your report.
+  Helpers: who21(w, hat) gives a function (arm, face) for cat dog parrot monkey lion bear duck crab fish seal frog Kim Ben Mia; do21(verb, A, B) draws who does it to whom: chases, carries, washes, pulls, catches, hugs; scene21("deck" | "sea" | "island" | "rain" | any scene20 place, {storm, rain, night}); parr21({fly, up, face, hat, beak}); chest21(id, {open}) (#idL lid, #idG gold: class on), cloth21(id) (class on pulls it away), map21(id, have) (3 torn pieces #id0..2, class on shows one), block21(id, text, x, y, {k: who | act | to | when | where, rope, fs, w}) (no k = neutral), rope21, plank21, wheel21, spy21 (round spyglass picture), key21, wind21, rain21, crab21, fish21, octo21, shark21, ink21, palm21, phat21 (pirate hat). Colours D21; choices and blocks BEFORE the answer are all neutral, coloured after.
+  A CSS animation overrides an SVG transform attribute on the same element: put the transform on a wrapping <g>.
+- Read /home/user/learningenglishfun/CLAUDE.md first: all its rules hold. Read the copied s.js for format and tone.
+
+## Story: a mystery that carries the whole lesson
+A pirate ship. Mo is the captain, Bolt is at the wheel, Ben sails along. The ship is magic: WHAT THE SENTENCE SAYS HAPPENS. Overnight somebody mixed up all the words on the treasure map, and the map is in pieces. Who did it, and why? Three suspects: the monkey, the cat, the parrot (cards with their faces). The child votes at once (free), gets one clue per idea and may change the vote once or twice. From the first scene on the parrot sits on something big under a blue cloth; nobody says a word about it (a sharp child notices). Answer only at the end: The parrot sits on the treasure. It mixed up the map because nobody would play with it any more if the treasure was gone. Everybody invites the parrot to the party.
+
+## Scenes (about 7 minutes, NOT more than 8; the child does something about every 25-30 seconds; one idea at a time, teach then practise at once)
+0. Morning on deck, the map: the words are all mixed up. Magic ship in one sentence. Vote: who did it? (q.free) Under 45 s.
+1. First who, then what they do. "kicks / Ben / the ball": Ben is stuck, nothing moves (the wrong order shakes and jumps apart at once, never looks right). Teach: who comes first, then what they do. The child puts the blocks in order: "Ben kicks the ball." The ball flies off and knocks down clue 1: a feather. First map piece. One more order practice with a new sentence.
+2. A new order can change the meaning. "The dog chases the cat." The child swaps the two blocks: "The cat chases the dog." and the chase turns round at once. Say it: same words, new order, new meaning. Then clue 2: a picture of footprints/walkers, the parrot in front, the monkey behind; the sentence says "The parrot follows the monkey."; the child swaps so that it fits: "The monkey follows the parrot." So the parrot was at the map first! Vote change.
+3. A time can move. "We sail today." → "Today we sail." The ship sails just the same. Same meaning! The first letter of the sentence is a capital, so Today gets a capital T and we a small w (letters change visibly while the voice says it). Second example with a name that keeps its capital, e.g. "Kim reads at night." → "At night Kim reads." Second map piece. Then the rest point (green Continue button there at once) with a sailor movement game (Pull the rope! Turn the wheel! Fly like a parrot!).
+4. A place moves as ONE group. "The ducks swim in the rain." The child ties the rope round the words that belong together (tap the group / tap the words), then moves it: "In the rain the ducks swim." If a word is left behind, the group falls into the sea and comes back. Practice with another place (on the ship / at the beach). Third map piece: the X is on a ship: this ship!
+5. Same meaning or new meaning? Two or three quick ones on the stage: the child decides whether the two sentences mean the same; both are acted out. (Buttons: Same meaning / New meaning.)
+6. Clue 3: "Somebody sings at night." → the child moves at night to the front: "At night somebody sings." It gets dark, and a song comes from the blue cloth's direction. Last vote.
+7. Two or three quizzes with different ways of acting, easy to hard. Then the last sentence: the parrot / sits on / the treasure. The wrong order (The treasure sits on the parrot) really happens for a moment, comically: the chest squashes the parrot, "Squawk!", then back. Right: "The parrot sits on the treasure." The cloth comes off. Why, look back kindly at the vote, the invitation. The child opens the chest (tap): coins, party hats. Then the summary poster: rows: rearrange = put words in a new order (调整词序); First who, then what they do; New order, new meaning; A time can move, same meaning; A place moves as one group, same meaning; each row first the meaning, then the clue, then an example, lit up one by one as the voice reads. End: a pirate party.
+
+## Rules that caught us before
+- Drag or tap directly on the stage; tapping always works, too. One or two actions a question.
+- No hint before the first answer. A wrong pick: first a funny result, then the reason, then the voice reads the question/sentence again (never only "Listen again"), then pick again.
+- ONE fitting answer. CHECK every order: "Today we sail" and "We sail today" are both right, so the task must say which one is wanted (Start with the time!). "The cat sees the dog" is a good sentence too: the picture must decide, and the child is told to look at the picture.
+- Every sentence is acted out truly; counts agree (the ducks = the number you name or simply several, never one).
+- Never show a wrong word order as if it were right: it shakes and jumps apart at once.
+- Say what a word means before examples. Terms: sentence, order, rearrange, group of words, meaning, capital letter. Not: phrase, subject, object, verb pattern, comma. Mo and Bolt are never he/she/it; the parrot, the ship are "it". No "boss". The voice never says "blank" (pause about 1 s with " ... "). When the voice names a word group it lights up.
+- A named speaker is on the stage.
+- Natural Chinese: 词序, 调整词序, 意思, 句首, 大写字母, 一组词; names Kim, Ben, Mia, Mo, Bolt stay in Chinese text.
+- Nothing dashed or half transparent. Text only on white or light cards. Narration slow, sentences short and natural (read each aloud: would a teacher say it?). Every answer line is a whole sentence.
+- Header "Grade 2 Grammar · Lesson" / 二年级语法, title "The Mixed-Up Map", zh 调整句子的词序, en "Rearranging Sentences". <title> in the same pattern as the last lesson. LEVEL_ID g2-rearrange-sentences. Own meta description. The start screen shows the ship, the mixed-up map and the three suspects, not the treasure.
+
+## Testing (like a child)
+- Every scene at laptop first (wrong tries too), then phone, tablet, wide, with seg.sh in parts of about a minute, at most 2 browsers at a time (the main session is testing too; 4 cores).
+- LOOK at screenshots of every step (contact sheets) at phone and laptop: overlap, cut-off, counts, text over art. Fix and re-run.
+- No page errors, no sideways scroll at all four sizes. Report the minutes the lesson takes (3 s thinking per question).
+
+## Hand over
+Only write in P/mpl. No git, nothing in the repo, no other agents. Stop only your own processes. Leave old files alone rather than deleting them.
+Final report: what each scene does, the test numbers you really got per size, what is not tested, wording you're unsure of, the path of lesson.html.
