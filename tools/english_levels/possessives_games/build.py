@@ -13,7 +13,7 @@ s = s.replace('<title>Joining Words 2 ·', '<title>Possessives ·')
 r('<h1>Joining Words 2<small>从属连词 because, when, if · 三年级语法</small></h1>', '<h1>Bolt\'s Lost and Found<small>名词所有格 · 三年级语法</small></h1>')
 i = s.index('/* English Skills'); j = s.index('*/', i) + 2
 s = s[:i] + '''/* English Skills · Grade 3 grammar · Possessives.
-   Games in Bolt's Lost and Found with Hook (the apostrophe), Whoosh the wind, Mo, Kim, Ben, Mia and the animals: Slide Delivery, Throw the Hook, Change Machine and Flashlight Detective.
+   Games in Bolt's Lost and Found with Hook (the apostrophe), Whoosh the wind, Mo, Kim, Ben, Mia and the animals: Slide Delivery, Apostrophe Toss, Change Machine and Flashlight Detective.
    A wrong label shows what it really means (more owners run in, or two are blown away). A wrong answer is explained, then the child tries again.
    Written for old Android WebViews: ES2017 at most. */''' + s[j:]
 s = s.replace('g3-conjunctions-2', ID)
@@ -41,7 +41,7 @@ keep = keep.replace('for (var i = 0; i < q.n; i++) if (solo < 0 || solo === i) P
 s = s[:i] + keep + P12 + rd('games14.js') + s[j:]
 r("'Which fits? \"' + it.s + '\"'", "it.q || 'Which fits? \"' + it.s + '\"'"); r('tag: "t-j" + m,', 'tag: "t-o" + m,')
 i = s.index('  var TAGNAME = {'); j = s.index('\n', i)
-s = s[:i] + '''  var TAGNAME = { "t-om": ["what a possessive means", "所有格表示“谁的”"], "t-oo": ["one owner: hook and s", "一个主人：加 ’s"], "t-os": ["many owners: s and hook", "很多主人：s 后面加 ’"], "t-oi": ["special plurals: hook and s", "特别的复数：加 ’s"], "t-on": ["many things, no hook", "只是数量多，不加小钩子"] };''' + s[j:]
+s = s[:i] + '''  var TAGNAME = { "t-om": ["what a possessive means", "所有格表示“谁的”"], "t-oo": ["singular noun: apostrophe and s", "单数名词：加 ’s"], "t-os": ["plural noun with s: only an apostrophe", "以 s 结尾的复数名词：只加 ’"], "t-oi": ["plural noun without s: apostrophe and s", "不以 s 结尾的复数名词：加 ’s"], "t-on": ["just a plural: no apostrophe", "只是复数：不加撇号"] };''' + s[j:]
 s = s.replace('English Skills · Joining Words 2', 'English Skills · Lost and Found').replace('name: "Joining Words 2", nameZh: "从属连词 because, when, if"', 'name: "Bolt\'s Lost and Found", nameZh: "名词所有格"')
 r('Great job, bridge builder!', 'Great job, detective!')
 cut('  // after each game: something goes into', '  function nextBtn(cb', '')

@@ -53,7 +53,7 @@
     function words(put) { var Q = P; if (put) { Q = P.filter(function (p) { return p.k === "w" || p.id === put; }).map(function (p) { var c = {}, k; for (k in p) c[k] = p[k]; return c; }); line14(Q, 306, 500, fs, 0.34); } return Q.map(function (p) { return p.k === "w" ? tt9(p.t, p.x - 300, fs * 0.35, fs.toFixed(1), "#1E2A4A", 700) : p.id === put ? '<g transform="translate(' + (p.x - 300) + " " + -fs * 0.2 + ')">' + hook14(fs / 46) + "</g>" : put ? "" : '<rect x="' + (p.x - 300 - fs * 0.29) + '" y="' + -fs * 0.62 + '" width="' + fs * 0.58 + '" height="' + fs * 0.86 + '" rx="7" fill="#fff" stroke="#D3221B" stroke-width="3.5"/>'; }).join(""); }
     function gang(k, cl) { return '<g id="gng" transform="translate(' + GX + ' 306)"><g id="gngb" class="' + (cl || "") + '">' + gang14("gg", o.w, k, k > 1 ? (o.no ? 1.15 : 0.98) : 1.3) + "</g></g>"; }
     world(park14({ g: 204 }) + '<g id="wds">' + tag14("tag", 300, TYY, 548, 70, '<g id="twd">' + words("") + "</g>") + '</g><g id="gps">' + [ga, gb].map(function (p) { return '<g id="gp' + p.id + '" class="tapc"><rect x="' + (p.x - (p.id === "a" ? fs * 0.75 : fs * 0.58)) + '" y="6" width="' + fs * 1.33 + '" height="84" fill="#fff" fill-opacity="0"/></g>'; }).join("") + "</g>" + gang(n) + (o.no ? "" : '<g id="thw" class="mv" style="transform:translate(446px,306px)"><g id="thb">' + th14(o.th, 1.35, o.c) + "</g></g>") +
-      '<g id="ham" class="tapc" transform="translate(' + NX[0] + " " + NX[1] + ')"><path d="M-46 -34 V44 M46 -34 V44" stroke="#8A5A20" stroke-width="8" stroke-linecap="round"/><path d="M-46 -20 Q0 34 46 -20 Q0 8 -46 -20Z" fill="#8C5BC9" stroke="#4B2C9A" stroke-width="4" stroke-linejoin="round"/>' + tt9("No hook", 0, 42, 17, "#4B2C9A", 800) + tt9("Z", 4, -30, 20, "#4B2C9A", 800) + '<rect x="-56" y="-50" width="112" height="104" fill="#fff" fill-opacity="0"/></g>' + hookAt14("hk", HX[0], HX[1], 1.5, "drag6") + '<g id="fx"></g>');
+      '<g id="ham" class="tapc" transform="translate(' + NX[0] + " " + NX[1] + ')"><path d="M-46 -34 V44 M46 -34 V44" stroke="#8A5A20" stroke-width="8" stroke-linecap="round"/><path d="M-46 -20 Q0 34 46 -20 Q0 8 -46 -20Z" fill="#8C5BC9" stroke="#4B2C9A" stroke-width="4" stroke-linejoin="round"/>' + tt9("No ’", 0, 43, 23, "#4B2C9A", 800) + tt9("Z", 4, -30, 20, "#4B2C9A", 800) + '<rect x="-56" y="-50" width="112" height="104" fill="#fff" fill-opacity="0"/></g>' + hookAt14("hk", HX[0], HX[1], 1.5, "drag6") + '<g id="fx"></g>');
     function line(p) { var f = $("fs"); if (f) f.textContent = o.no ? "I see three " + o.w + (p === "a" ? "’s" : p === "b" ? "s’" : "s") + "." : base + o.w + (p === "a" ? "’s" : p === "b" ? "s’" : "s") + " " + o.th; }
     S.can = function () { return !S.busy && !S.over && !locked() && my === run; };
     function back() { moveTo("hk", HX[0], HX[1], 0, T(420)); }
@@ -90,7 +90,7 @@
     if (r >= R2.length) return done();
     title(GAMES[1], (r + 1) + " / " + R2.length);
     var it = R2[r], my = run;
-    panel.innerHTML = taskHTML("Put <b>Hook</b> in the right place!", "看看图里有几个主人，把小钩子拖到红框里！不用小钩子，就让它去吊床睡觉。", paper12());
+    panel.innerHTML = taskHTML("Put the <b>apostrophe</b> in the right place!", "看看图里有几个主人，把撇号拖到红框里！不用撇号，就让它去吊床睡觉。", paper12());
     var S = hook2(it, my, function (S) { var k = it.no ? "ok2n" : "ok2", G = D.GEN[k]; good(G[1], G[2] + it.zh); mark(!S.missed, rc("hk-" + it.id, it.tag, it.q, shuffle(it.opts.slice()), it.ans, it.t)); sayAll([it.v, k]); nextBtn(function () { playG2(r + 1, done); }); });
     sayAll(first ? ["i2", "mo2"] : [], done9(my, S.open));
   }
@@ -187,7 +187,7 @@
   function own14s(done) {
     bagScreen(3, function () {
       run++; var my = run, m = mine14(), k; for (k in m) my14[k] = m[k]; gtitle.innerHTML = "<b>🏷️ My label</b><span>我的标签</span>";
-      var o = { w: m.w, n: m.n, th: m.th, t: "the " + own14(m.w, m.n) + " " + m.th }; panel.innerHTML = taskHTML("This is <b>your</b> label! Put Hook in the right place!", "这是你的标签！把小钩子放到对的地方！", paper12());
+      var o = { w: m.w, n: m.n, th: m.th, t: "the " + own14(m.w, m.n) + " " + m.th }; panel.innerHTML = taskHTML("This is <b>your</b> label! Put the <b>apostrophe</b> in the right place!", "这是你的标签！把撇号放到对的地方！", paper12());
       var S = hook2(o, my, function () { good("Your label is right!", "你的标签写对了！"); SFX.cheer(); say("own_" + m.w + m.th); nextBtn(function () { kite14s(o, done); }, "Next ▶ <small>下一步</small>", true); });
       $("thb").innerHTML = thc14(m.th, 1.35, m.c); say("own", done9(my, S.open));
     });

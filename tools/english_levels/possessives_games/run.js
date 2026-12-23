@@ -16,7 +16,7 @@
   window.__setR = function (g, ids) { var p = D["G" + g].filter(function (x) { return ids.indexOf(x.id) >= 0; }); if (g === 1) R1 = p; else if (g === 2) R2 = p; else if (g === 3) R3 = p; else R4 = p; };
   var GAMES = [
     { t: "Slide Delivery", zh: "送货滑梯：东西是谁的", n: 4, play: playG1 },
-    { t: "Throw the Hook", zh: "甩小钩子：主人有几个", n: 5, play: playG2 },
+    { t: "Apostrophe Toss", zh: "甩撇号：主人有几个", n: 5, play: playG2 },
     { t: "Change Machine", zh: "变身机：主人变了，标签也要改", n: 4, play: playG3 },
     { t: "Flashlight Detective", zh: "手电筒侦探：按标签找主人", n: 4, play: playG4 }
   ];

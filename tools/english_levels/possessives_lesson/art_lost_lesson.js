@@ -48,7 +48,7 @@
     phrase14(d.ph, -1, true); if (q.from != null) B = PH.G[q.from]; N = PH.G.slice(); if (q.bed) { N.push([480, 270]); setG("ui", ""); }
     if (q.bed && !$("g" + (N.length - 1))) $("hmg").insertAdjacentHTML("beforebegin", '<g id="g' + (N.length - 1) + '" class="grabT">' + hbed14(480, 280) + '<rect x="428" y="232" width="104" height="78" fill="#fff" fill-opacity="0"/></g>');
     ids = N.map(function (x, i) { return i; }).filter(function (i) { return i !== q.from; }); T = window.__t = { kind: "hook", ready: true, ids: ids, need: [q.need] };
-    function hint(again) { chEl.innerHTML = '<div class="taphint">👆 ' + (again ? "Try again! <small>再试一次</small>" : q.hint || "Drag Hook to its place, or tap a circle <small>把 Hook 拖过去，也可以直接点圆圈</small>") + "</div>"; }
+    function hint(again) { chEl.innerHTML = '<div class="taphint">👆 ' + (again ? "Try again! <small>再试一次</small>" : q.hint || "Drag the apostrophe to its place, or tap a circle <small>把撇号拖过去，也可以直接点圆圈</small>") + "</div>"; }
     setG("hmg", '<g id="cmd" class="mvT grabT wig9" style="transform:translate(0px,0px)"><g>' + (q.from == null ? '<circle cx="' + B[0] + '" cy="' + B[1] + '" r="36" fill="#fff" stroke="#1E2A4A" stroke-width="4"/>' : "") + '<g transform="translate(' + B[0] + " " + B[1] + ')"><g id="cmhb">' + hook14(q.from == null ? 1.15 : 0.85) + '</g></g><rect x="' + (B[0] - 24) + '" y="' + (B[1] - 34) + '" width="48" height="68" fill="#fff" fill-opacity="0"/></g></g>');
     hint();
     function to(i) { return [N[i][0] - B[0], N[i][1] - B[1]]; }
