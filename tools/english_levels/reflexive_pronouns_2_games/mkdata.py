@@ -60,7 +60,7 @@ g4('bone', 'Ben washes himself.', 'sponge', 'Ben 给自己洗澡。', [('Ben', '
 # ---------- the child's own campfire party ----------
 for a in ('girls', 'boys', 'dogs'):
     for v, k in (('wash', 'sponge'), ('dry', 'towel'), ('look at', 'glass')): line('v5_%s_%s' % (a, k), 't', 'The %s %s themselves!' % (a, v))
-gen('i1', 't', 'Welcome to the camp! Listen. Is it for one person, or for more than one? Pull the slingshot back, and let go!', '欢迎来到营地！听一听：是对一个人说，还是对好几个人说？把弹弓往后拉，松手！')
+gen('i1', 't', 'Welcome to the camp! Listen to Bolt. Does Bolt talk to one person, or to more than one? Pull the slingshot back, and let go!', '欢迎来到营地！听 Bolt 说话：是对一个人说，还是对好几个人说？把弹弓往后拉，松手！')
 gen('i2', 't', 'Look into the lake! Find the stone with the right word, and throw it over the water!', '看看湖水！找到写着对的词的石头，把它扔过水面！')
 gen('i3', 't', 'The tent has no air! Make the word with two pieces, and the pump will start!', '帐篷没气了！用两块拼成一个词，打气筒就会开始打气！')
 gen('i4', 't', 'Who is in the tent? Read the sentence. Look at the shadows. Then pull the right zipper!', '帐篷里是谁？读一读句子，看看影子，再拉开对的那条拉链！')

@@ -36,10 +36,13 @@
     if (r >= R1.length) return done();
     title(GAMES[0], (r + 1) + " / " + R1.length);
     var it = R1[r], my = run, busy = true, over = false, missed = false, O = shuffle([it.one, it.many]), want = O.indexOf(it.w === "yourself" ? it.one : it.many), X = [118, 482], Y = 262, B = [300, 236], fd = it.prop === "food", gap = function (L) { return L.length > 2 ? 58 : 70; };
-    world(camp18({ g: 208, lake: 160 }) + '<g id="wds">' + card15("cd", 300, 36, 420, 58, tt9("Bolt: “" + it.s + "”", 0, 12, 34, "#1E2A4A", 700)) + "</g>" +
+    // what Bolt says; lit: the end of the word (self or selves) lights up, only after an answer
+    function words(lit) { var e = it.w === "yourself" ? "self" : "selves"; return '<text x="0" y="13" text-anchor="middle" font-size="38" font-weight="700" fill="#1E2A4A" ' + F + ">" + it.s.split(e)[0] + '<tspan fill="' + (lit ? "#D9480F" : "#1E2A4A") + '">' + e + "</tspan>!</text>"; }
+    function light() { $("cdt").innerHTML = words(1); kick6("cdb", "clk14", T(500)); }
+    world(camp18({ g: 208, lake: 160 }) + '<g id="wds">' + card15("cd", 300, 36, 400, 58, '<g id="cdt">' + words() + "</g>") + '<path d="M280 62 L300 90 L318 62Z" fill="#fff"/><path d="M280 65 L300 90 L318 65" fill="none" stroke="#8C5BC9" stroke-width="5" stroke-linejoin="round"/></g>' + prof(300, 212, 0.56) +
       O.map(function (L, i) { return '<g class="tapc" id="tp' + i + '"><ellipse id="rg' + i + '" cx="' + X[i] + '" cy="' + (Y + 8) + '" rx="106" ry="26" fill="#8FD07F" stroke="#3B8A3E" stroke-width="4"/><g id="gp' + i + '">' + team18("g" + i + "_", L, X[i], Y, gap(L), 0.94, fd ? {} : it.prop === "towel" ? { wet: 1 } : { mess: 1 }) + "</g>" + (fd ? table18(X[i], Y + 22, 1.15) : "") + '<rect x="' + (X[i] - 112) + '" y="130" width="224" height="164" fill="#fff" fill-opacity="0"/></g>'; }).join("") +
       '<path d="M300 326 V282 M300 286 Q270 278 270 236 M300 286 Q330 278 330 236" stroke="#4E2F14" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M300 326 V282 M300 286 Q270 278 270 236 M300 286 Q330 278 330 236" stroke="#A8703C" stroke-width="10" fill="none" stroke-linecap="round"/><path id="bnd" stroke="#E5533D" stroke-width="6" fill="none" stroke-linecap="round"/><g id="aw"></g><g id="ac"></g><g id="shot" class="mv drag6" style="transform:translate(' + B[0] + "px," + B[1] + 'px)"><g id="shotb">' + pr17(it.prop) + '</g><rect x="-46" y="-42" width="92" height="84" fill="#fff" fill-opacity="0"/></g><g id="gs"></g><g id="fx"></g>');
-    panel.innerHTML = taskHTML("Who is Bolt talking to? Pull <b>back</b>, let go!", "Bolt 在对谁说话？把弹弓往后拉，松手！也可以直接点一点他们。", listen17());
+    panel.innerHTML = taskHTML("Bolt talks to <b>one person</b>, or <b>more than one</b>?", "Bolt 在对一个人说，还是对好几个人说？把弹弓往后拉，松手，送给他们！也可以直接点。", listen17());
     function can() { return !busy && !over && !locked() && my === run; }
     function band(x, y) { $("bnd").setAttribute("d", "M270 238 L" + x + " " + y + " L330 238"); }
     function ring(i) { [0, 1].forEach(function (j) { $("rg" + j).setAttribute("fill", j === i ? "#FFE45C" : "#8FD07F"); $("rg" + j).setAttribute("stroke", j === i ? "#D99A00" : "#3B8A3E"); }); }
@@ -53,13 +56,13 @@
       function land() {
         SFX.pop(); off15("shot"); sparkle(X[i], 190, ok);
         if (ok) {
-          over = true; $("fs").innerHTML = '<b class="fixed">' + it.t + "</b>"; win17(it, "ok1"); mark(!missed, rc("sl-" + it.id, it.tag, it.q, it.opts.slice(), it.ans, D.GEN["x1_" + it.w][1]));
+          over = true; $("fs").innerHTML = '<b class="fixed">' + it.t + "</b>"; win17(it, "ok1"); light(); var N1 = D.GEN["x1_" + it.w]; good(N1[1], N1[2] + it.zh); mark(!missed, rc("sl-" + it.id, it.tag, it.q, it.opts.slice(), it.ans, D.GEN["x1_" + it.w][1]));
           if (fd) { $("ac").innerHTML = xs.map(function (x) { return gAt(x, Y - 36, 0.8, food18()); }).join(""); L.forEach(function (w, j) { setWho18("g" + i + "_" + j, w, { arm: "up", face: "silly" }); kick6("g" + i + "_" + j + "b", "hop7", T(1400)); }); } else act18(it.prop, "g" + i + "_", L, xs, Y, my);
-          sayAll([it.v, "ok1"]); nextBtn(function () { playG1(r + 1, done); }); return;
+          sayAll([it.v, "ok1", N1[0]]); nextBtn(function () { playG1(r + 1, done); }); return;
         }
-        missed = true; L.forEach(function (w, j) { setWho18("g" + i + "_" + j, w, { face: "o" }); }); var N = D.GEN["x1_" + it.w], d = i ? -1 : 1; SFX.honk ? SFX.honk() : SFX.buzz(); bad(N[1], N[2]);
+        missed = true; L.forEach(function (w, j) { setWho18("g" + i + "_" + j, w, { face: "o" }); }); var N = D.GEN["x1_" + it.w], d = i ? -1 : 1; SFX.quack(); light(); bad(N[1], N[2]);
         $("gs").innerHTML = '<g id="gse" class="mv" style="transform:translate(' + (X[i] + d * 90) + 'px,322px)"><g class="wad18"><g transform="scale(' + d * 0.84 + ' .84)">' + goose18({}) + gAt(78, -88, 0.8, pr17(it.prop)) + "</g></g></g>"; later(function () { if (my === run) moveTo("gse", 300 - d * 60, 322, 0, T(1500)); }, T(250));
-        say(N[0], function () { later(function () { if (my !== run) return; $("gs").innerHTML = ""; L.forEach(function (w, j) { setWho18("g" + i + "_" + j, w, fd ? {} : pre18(it.prop, w)); }); var e = $("shot"); e.style.transition = "none"; e.style.transform = "translate(300px,236px)"; off15("shot", true); ring(-1); busy = false; say(it.v); }, T(700)); });
+        say(N[0], function () { later(function () { if (my !== run) return; $("gs").innerHTML = ""; L.forEach(function (w, j) { setWho18("g" + i + "_" + j, w, fd ? {} : pre18(it.prop, w)); }); var e = $("shot"); e.style.transition = "none"; e.style.transform = "translate(300px,236px)"; off15("shot", true); ring(-1); $("cdt").innerHTML = words(); busy = false; say(it.v); }, T(700)); });
       }
     }
     band(B[0], B[1]);
