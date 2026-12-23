@@ -170,16 +170,16 @@
   }
 
   /* ---------- the child's own label: one choice after each game ---------- */
-  var COL14 = { yellow: "", blue: "#6DC1F5", pink: "#FF9BC0" }, PICK14 = [["w", ["frog", "dog", "cat"], "Who is the <b>owner</b>?", "谁是主人？"], ["n", [1, 3], "How <b>many</b> owners?", "有几个主人？"], ["th", ["crown", "cake", "drum"], "What do they <b>have</b>?", "他们有什么？"], ["c", ["yellow", "blue", "pink"], "Pick a <b>color</b>!", "选一个颜色！"]];
+  var COL14 = { yellow: "#FFD23F", blue: "#6DC1F5", pink: "#FF9BC0" }, PICK14 = [["w", ["frog", "dog", "cat"], "Who is the <b>owner</b>?", "谁是主人？"], ["n", [1, 3], "How <b>many</b> owners?", "有几个主人？"], ["th", ["crown", "cake", "drum"], "What do they <b>have</b>?", "他们有什么？"], ["c", ["yellow", "blue", "pink"], "Pick a <b>color</b>!", "选一个颜色！"]];
   function mine14() { return { w: my14.w || "frog", n: my14.n || 3, th: my14.th || "crown", c: my14.c || "yellow" }; }
-  function thc14(k, s, c) { var h = thing14(k, s), v = COL14[c]; return v ? h.split(k === "cake" ? "#FFB3C7" : k === "drum" ? '"#E5533D"' : "#FFD84D").join(k === "drum" ? '"' + v + '"' : v) : h; }
+  function thc14(k, s, c) { var h = thing14(k, s), v = COL14[c]; if (!v) return h; if (k === "drum") { h = h.split('"#E5533D"').join('"' + v + '"'); return c === "yellow" ? h.split('"#FFD84D"').join('"#E5533D"') : h; } if (k === "cake") return h.split("#FFB3C7").join(v).split("#C93B6B").join("#8A5A20"); return h.split("#FFD84D").join(v); }
   function pic14(m, x, y, s) { return gAt(x, y, s, gang14("mg", m.w, m.n, m.n > 1 ? 0.95 : 1.25)) + (m.th ? gAt(x, y - (m.n > 1 ? 74 : 92) * s, 0.95 * s, '<g class="flt13">' + thc14(m.th, 1, m.c) + "</g>") : ""); }
   function bagScreen(i, cb) {
     run++; var my = run, K = PICK14[i], chosen = false; bag.push(i); gtitle.innerHTML = "<b>🏷️ My label</b><span>我的标签</span>"; var one = i === 2 && (my14.n || 3) === 1;
     function art(v) { return i === 0 ? gAt(0, 34, 1, fig14("pk" + v, v, 0.95)) : i === 1 ? gAt(0, 28, 1, gang14("pn" + v, my14.w || "frog", v, v > 1 ? 0.6 : 0.8)) : i === 2 ? gAt(0, 24, 1.05, thing14(v)) : gAt(0, 24, 1.05, thc14(my14.th || "crown", 1, v)); }
     function draw() {
       var m = { w: my14.w || "frog", n: my14.n || 1, th: i > 1 ? my14.th : "", c: my14.c };
-      world(room14({ g: 236, sign: 1 }) + (my14.w ? pic14(m, 190, 296, 1.15) : hookAt14("hh", 190, 190, 2.4)) + K[1].map(function (v, j) { var on = my14[K[0]] === v && chosen, y = K[1].length > 2 ? 62 + j * 102 : 108 + j * 116; return '<g class="tapc pk10" data-i="' + j + '" transform="translate(500 ' + y + ')"><rect x="-76" y="-46" width="152" height="92" rx="14" fill="#fff" stroke="' + (on ? "#1F9E5A" : "#FFB020") + '" stroke-width="' + (on ? 8 : 4) + '"/>' + art(v) + "</g>"; }).join("") + '<g id="fx"></g>');
+      world(room14({ g: 236 }) + (my14.w ? pic14(m, 190, 296, 1.15) : hookAt14("hh", 190, 190, 2.4)) + K[1].map(function (v, j) { var on = my14[K[0]] === v && chosen, y = K[1].length > 2 ? 62 + j * 102 : 108 + j * 116; return '<g class="tapc pk10" data-i="' + j + '" transform="translate(500 ' + y + ')"><rect x="-76" y="-46" width="152" height="92" rx="14" fill="#fff" stroke="' + (on ? "#1F9E5A" : "#FFB020") + '" stroke-width="' + (on ? 8 : 4) + '"/>' + art(v) + "</g>"; }).join("") + '<g id="fx"></g>');
       each(document.querySelectorAll(".pk10"), function (e) { e.addEventListener("click", function () { if (my !== run || locked()) return; my14[K[0]] = K[1][+e.getAttribute("data-i")]; chosen = true; draw(); SFX.chime(); sparkle(190, 220, true); if (!$("nextq")) nextBtn(cb, i < GAMES.length - 1 ? "Next game ▶ <small>下一个游戏</small>" : "To my label! ▶ <small>去写标签</small>", true); }); });
     }
     draw(); SFX.ding(); later(SFX.tune, 300); panel.innerHTML = '<div class="q"><div class="task">' + (one ? "What does the owner <b>have</b>?" : K[2]) + "<small>" + (one ? "主人有什么？" : K[3]) + '</small></div><div class="note" id="note">🏷️ ' + bag.length + " / " + GAMES.length + "</div></div>"; say(one ? "bag2o" : "bag" + i);
