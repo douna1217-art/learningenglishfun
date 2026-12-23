@@ -8,7 +8,7 @@ def gen(k, sp, en, zh): line(k, sp, en); D['GEN'][k] = [k, en, zh]
 def spell(w, s, k):
     k2 = 'add' if k == 'y' and s == 'ing' else k
     return {'e': w[:-1], 'two': w + w[-1], 'y': w[:-1] + 'i', 'add': w}[k2] + s
-ZH = dict(smiled='微笑（过去）', baked='烘烤（过去）', dancing='正在跳舞', riding='正在骑', cries='哭', flies='飞', happiness='快乐（名词）', carried='搬、提（过去）', played='玩（过去）', crying='正在哭', jumping='正在跳', helped='帮助（过去）', sitting='正坐着', stopped='停下（过去）', running='正在跑', swimming='正在游泳', clapped='拍手（过去）', waving='正在挥手', tries='尝试', silliness='傻气（名词）', painted='画画（过去）')
+ZH = dict(smiled='微笑（过去）', baked='烘烤（过去）', dancing='正在跳舞', riding='正在骑', cries='哭', flies='飞', happiness='快乐（名词）', carried='搬、提（过去）', played='玩（过去）', crying='正在哭', jumping='正在跳', helped='帮助（过去）', sitting='正坐着', stopped='停下（过去）', running='正在跑', swimming='正在游泳', clapped='拍手（过去）', waving='正在挥手', waved='挥手（过去）', cried='哭（过去）', tried='尝试（过去）', helping='正在帮忙', playing='正在玩', clapping='正在拍手', painted='画画（过去）')
 def wrongs(w, s, k, t):
     c = [w + s, spell(w, s, 'e'), spell(w, s, 'two'), spell(w, s, 'y') if s != 'ing' else w[:-1] + 'i' + s]
     if k in ('add', 'two') and not w.endswith('y'): c = [w + s, spell(w, s, 'two'), w + 'e' + s]
@@ -28,8 +28,9 @@ g2('rhop', 'rabbit', '', 2, 'hop', 'The rabbit is', '', 'The rabbit is hopping.'
 g2('fhop', 'frog', '', 2, 'hop', 'The frog is', '', 'The frog is hopping.', '青蛙正在蹦蹦跳跳。'); g2('fhope', 'frog', 'cake', 1, 'hope', 'The frog is', 'for a cake', 'The frog is hoping for a cake.', '青蛙盼着吃蛋糕。')
 g2('btap', 'Ben', 'drum', 2, 'tap', 'Ben is', 'the drum', 'Ben is tapping the drum.', 'Ben 正在轻轻敲鼓。'); g2('btape', 'Ben', 'box', 1, 'tape', 'Ben is', 'the box', 'Ben is taping the box.', 'Ben 正在用胶带封箱子。')
 g2('ktap', 'Kim', 'drum', 2, 'tap', 'Kim is', 'the drum', 'Kim is tapping the drum.', 'Kim 正在轻轻敲鼓。'); g2('ktape', 'Kim', 'box', 1, 'tape', 'Kim is', 'the box', 'Kim is taping the box.', 'Kim 正在用胶带封箱子。')
-# ---------- game 3: Tail Express, four wagons ----------
-for w, s, k in (('help', 'ed', 'add'), ('paint', 'ed', 'add'), ('play', 'ed', 'add'), ('cry', 'ing', 'add'), ('smile', 'ed', 'e'), ('ride', 'ing', 'e'), ('wave', 'ing', 'e'), ('sit', 'ing', 'two'), ('stop', 'ed', 'two'), ('clap', 'ed', 'two'), ('carry', 'ed', 'y'), ('try', 'es', 'y'), ('silly', 'ness', 'y')): item('G3', w, s, k)
+# ---------- game 3: Tail Express. One train has one suffix: ed (four wagons) or ing (three wagons: y never changes before ing) ----------
+for w, s, k in (('help', 'ed', 'add'), ('paint', 'ed', 'add'), ('play', 'ed', 'add'), ('smile', 'ed', 'e'), ('wave', 'ed', 'e'), ('stop', 'ed', 'two'), ('clap', 'ed', 'two'), ('carry', 'ed', 'y'), ('cry', 'ed', 'y'), ('try', 'ed', 'y'),
+                ('help', 'ing', 'add'), ('play', 'ing', 'add'), ('cry', 'ing', 'add'), ('ride', 'ing', 'e'), ('wave', 'ing', 'e'), ('sit', 'ing', 'two'), ('clap', 'ing', 'two')): item('G3', w, s, k)
 # ---------- game 4: Tail Hospital: find the sick word, spell it again ----------
 def g4(id, bad, w, s, k, sen, zh):
     t = spell(w, s, k); assert '%' in sen and t != bad; line('v4_' + id, 't', sen.replace('%', t)); D['G4'].append(dict(id=id, w=w, s=s, k=k, bad=bad, t=t, sen=sen, full=sen.replace('%', t), keys=sorted(set(w + s + t)), zh=zh, v='v4_' + id, r=reason(w, s, k), tag={'e': 'e', 'two': 'd', 'y': 'y'}[k], q=sen.replace('%', '___') + ' Which word is right?', ans=t, opts=[t, bad]))
@@ -56,6 +57,7 @@ gen('ok1', 't', 'Hooray! The suffix fits!', '太好了！后缀装好了！'); g
 gen('i1', 't', 'Welcome to the tail shop! Here, a tail is a suffix. Look at the end of the word. Does it change?', '欢迎来到尾巴店！这里的尾巴就是后缀。看看词尾，要变吗？')
 gen('i2', 't', 'Listen, and look at the picture. One p, or two?', '听一听，看看图。一个 p，还是两个 p？')
 gen('i3', 't', 'Here is the Tail Express! Take each word to the right wagon!', '尾巴快车来了！把单词送到对的车厢！')
+gen('trn', 't', 'Which train do you want? The E D train, or the I N G train?', '你想开哪一列火车？ed 火车，还是 ing 火车？')
 gen('i4', 't', 'Welcome to the word hospital! One word is sick. Tap it, and spell it again!', '欢迎来到单词医院！有一个词生病了。点一点它，再把它拼对！')
 gen('mo1', 'm', 'I want a tail, too!', '我也想要一条尾巴！'); gen('mo3', 'm', 'Choo choo!', '呜呜！'); gen('mo4', 'm', 'Achoo!', '阿嚏！')
 gen('bag0', 't', 'Now make your own word animal! Pick a word!', '来做你自己的单词小动物！选一个词！'); gen('bag1', 't', 'Pick a face!', '选一张脸！'); gen('bag2', 't', 'Pick a tail!', '选一条尾巴！'); gen('bag3', 't', 'Pick a color!', '选一个颜色！')

@@ -82,8 +82,9 @@
 
   /* ================= game 3: Tail Express ================= */
   var ON15 = [], WAY15 = ["add", "e", "two", "y"], WN15 = { add: "Just add", e: "Drop e", two: "Double", y: "y → i" };
-  function wagon15(k, i) {
-    var c = [["#FF9F6B", "#A8431B"], ["#B9A6F2", "#5A3FA8"], ["#FFD35C", "#B87400"], ["#8FDDB6", "#1F8A5B"]][i]; return '<rect x="-62" y="-96" width="124" height="90" rx="12" fill="' + c[0] + '" stroke="' + c[1] + '" stroke-width="5"/><rect x="-54" y="-57" width="108" height="45" rx="9" fill="#fff"/>' + tt9(WN15[k], 0, -78, 17, "#1E2A4A", 800) + tt9("+ suffix", 0, -63, 13, "#1E2A4A", 800) + '<circle cx="-34" cy="0" r="13" fill="#33437F" stroke="#1E2A4A" stroke-width="4"/><circle cx="34" cy="0" r="13" fill="#33437F" stroke="#1E2A4A" stroke-width="4"/>';
+  var ENG15 = '<path d="M-36 -8 V-50 H-6 V-84 H36 V-8Z" fill="#E5533D" stroke="#7A1F2C" stroke-width="5" stroke-linejoin="round"/><rect x="4" y="-74" width="22" height="22" rx="4" fill="#BFE7FF" stroke="#7A1F2C" stroke-width="4"/><path d="M-28 -50 V-72 H-16 V-50" fill="#5B6B86" stroke="#1E2A4A" stroke-width="4"/><circle cx="-20" cy="0" r="13" fill="#33437F" stroke="#1E2A4A" stroke-width="4"/><circle cx="18" cy="0" r="13" fill="#33437F" stroke="#1E2A4A" stroke-width="4"/>';
+  function wagon15(k, i, sfx) {
+    var c = [["#FF9F6B", "#A8431B"], ["#B9A6F2", "#5A3FA8"], ["#FFD35C", "#B87400"], ["#8FDDB6", "#1F8A5B"]][i]; return '<rect x="-62" y="-96" width="124" height="90" rx="12" fill="' + c[0] + '" stroke="' + c[1] + '" stroke-width="5"/><rect x="-54" y="-57" width="108" height="45" rx="9" fill="#fff"/>' + tt9(WN15[k], 0, -79, 17, "#1E2A4A", 800) + tt9("+ " + sfx, 0, -62, 16, "#1E2A4A", 800) + '<circle cx="-34" cy="0" r="13" fill="#33437F" stroke="#1E2A4A" stroke-width="4"/><circle cx="34" cy="0" r="13" fill="#33437F" stroke="#1E2A4A" stroke-width="4"/>';
   }
   // the words that already sit in wagon i, the changed letter and the suffix in colour, and their heads on top
   function in15(i, pop) {
@@ -93,13 +94,23 @@
       return '<g class="' + (pop && j === L.length - 1 ? "pop15" : "") + '"><text x="0" y="' + (L.length > 1 ? -39 + j * 20 : -26) + '" text-anchor="middle" font-size="' + z + '" font-weight="800" fill="#1E2A4A">' + b + '<tspan fill="' + col + '">' + m + '</tspan><tspan fill="#D2491B">' + it.s + "</tspan></text></g>";
     }).join("");
   }
-  function playG3(r, done, first) {
+  // the child picks a train: ed or ing. Every word on one train takes the same suffix
+  function train15(done) {
+    title(GAMES[2], ""); var my = run, gone = false;
+    function mini(s, x, col, dk) { return '<g id="tr' + s + '" class="tapc" transform="translate(' + x + ' 262)"><rect x="-130" y="-124" width="260" height="164" rx="18" fill="#fff" stroke="' + dk + '" stroke-width="5"/><g id="tr' + s + 'b"><path d="M-116 20 H116" stroke="#6E5A46" stroke-width="6"/><g transform="translate(-70 6)">' + ENG15 + '</g><rect x="-28" y="-90" width="140" height="84" rx="12" fill="' + col + '" stroke="' + dk + '" stroke-width="5"/>' + tt9("+ " + s, 42, -36, 38, "#1E2A4A", 800) + '<circle cx="2" cy="6" r="13" fill="#33437F" stroke="#1E2A4A" stroke-width="4"/><circle cx="82" cy="6" r="13" fill="#33437F" stroke="#1E2A4A" stroke-width="4"/></g></g>'; }
+    world(park14({ g: 190 }) + mini("ed", 156, "#FF9F6B", "#A8431B") + mini("ing", 444, "#8FC9FF", "#2563B0") + '<g id="fx"></g>');
+    panel.innerHTML = taskHTML("Which <b>train</b> do you want?", "你想开哪一列火车？点一点！一列火车只练一个后缀。", "");
+    ["ed", "ing"].forEach(function (s) { $("tr" + s).addEventListener("click", function () { if (gone || my !== run || locked()) return; gone = true; R3 = RT15[s]; SFX.tune(); kick6("tr" + s + "b", "hop7", T(700)); later(function () { if (my === run) playG3(0, done, true, true); }, T(800)); }); });
+    say("trn");
+  }
+  function playG3(r, done, first, picked) {
+    if (first && !picked) return train15(done);
     if (r >= R3.length) return done(); ON15 = ON15.filter(function (q) { return q[3] < r && R3[q[3]] === q[2]; });
     title(GAMES[2], (r + 1) + " / " + R3.length);
-    var it = R3[r], my = run, busy = true, over = false, missed = false, v = r % 4, X = [148, 278, 408, 538], Y = 306, PX = 300, PY = 178;
+    var it = R3[r], my = run, busy = true, over = false, missed = false, v = r % 4, ING = it.s === "ing", WG = WAY15.slice(0, ING ? 3 : 4), X = ING ? [213, 343, 473] : [148, 278, 408, 538], Y = 306, PX = 300, PY = 178;
     function pet() { return pet15("pt", it.w, PX, PY, 1, { v: v, room: it.s.length }); }
-    world(park14({ g: 190 }) + '<path d="M0 320 H600" stroke="#6E5A46" stroke-width="7"/><path d="M0 184 H600" stroke="#C9B08A" stroke-width="12"/><g id="trn"><g transform="translate(42 306)"><path d="M-36 -8 V-50 H-6 V-84 H36 V-8Z" fill="#E5533D" stroke="#7A1F2C" stroke-width="5" stroke-linejoin="round"/><rect x="4" y="-74" width="22" height="22" rx="4" fill="#BFE7FF" stroke="#7A1F2C" stroke-width="4"/><path d="M-28 -50 V-72 H-16 V-50" fill="#5B6B86" stroke="#1E2A4A" stroke-width="4"/><circle cx="-20" cy="0" r="13" fill="#33437F" stroke="#1E2A4A" stroke-width="4"/><circle cx="18" cy="0" r="13" fill="#33437F" stroke="#1E2A4A" stroke-width="4"/></g>' +
-      WAY15.map(function (k, i) { return '<g id="wg' + i + '" class="tapc" transform="translate(' + X[i] + " " + Y + ')"><g id="hd' + i + '">' + in15(i).split("|")[0] + '</g><g id="wg' + i + 'b">' + wagon15(k, i) + '<g id="in' + i + '">' + in15(i).split("|")[1] + '</g></g></g>'; }).join("") + "</g>" + '<g id="wds">' + eq15(it, 300, 34) + '</g><g id="ptw">' + pet() + '</g><g id="fx"></g>');
+    world(park14({ g: 190 }) + '<path d="M0 320 H600" stroke="#6E5A46" stroke-width="7"/><path d="M0 184 H600" stroke="#C9B08A" stroke-width="12"/><g id="trn"><g transform="translate(' + (X[0] - 106) + ' 306)">' + ENG15 + "</g>" +
+      WG.map(function (k, i) { return '<g id="wg' + i + '" class="tapc" transform="translate(' + X[i] + " " + Y + ')"><g id="hd' + i + '">' + in15(i).split("|")[0] + '</g><g id="wg' + i + 'b">' + wagon15(k, i, it.s) + '<g id="in' + i + '">' + in15(i).split("|")[1] + '</g></g></g>'; }).join("") + "</g>" + '<g id="wds">' + eq15(it, 300, 34) + '</g><g id="ptw">' + pet() + '</g><g id="fx"></g>');
     panel.innerHTML = taskHTML("Which <b>wagon</b>? Look at the end of the word!", "看看词尾，把单词小动物拖进对的车厢！也可以直接点车厢。", paper12(it.w + " + " + it.s));
     function can() { return !busy && !over && !locked() && my === run; }
     function hold() { cls("pt", "drag6"); drag12("pt", function () { return [PX, PY]; }, can, function () { kick6("ptb", "hop7", T(700)); SFX.squeak(); }, function (x, y) { if (y > 206) { var i = 0; X.forEach(function (q, j) { if (Math.abs(x - q) < Math.abs(x - X[i])) i = j; }); go(i); } else moveTo("pt", PX, PY, 0, T(250)); }); }
@@ -116,7 +127,7 @@
         say(why15(it), function () { if (my !== run) return; $("ptw").innerHTML = pet(); hold(); busy = false; });
       }, T(1100));
     }
-    hold(); WAY15.forEach(function (_, i) { $("wg" + i).addEventListener("click", function () { if (can()) go(i); }); });
+    hold(); WG.forEach(function (_, i) { $("wg" + i).addEventListener("click", function () { if (can()) go(i); }); });
     window.__c = function () { return { can: can(), want: WAY15.indexOf(it.k), X: X, Y: Y - 40, P: [PX, PY - 46], over: over }; };
     sayAll(first ? ["i3", "mo3"] : [], done9(my, function () { busy = false; }));
   }
