@@ -1,5 +1,5 @@
 /* English Skills 英语专项练习 (sight words, grammar, vocabulary, reading skills): one place for the English practice beyond the books.
-   Pick one of four parts, then a grade (K–6) inside it. Each part remembers its own grade (localStorage "lef_skills_grades"):
+   Pick one of four parts, then a grade card (K–6), then a level. Each part remembers its own grade (localStorage "lef_skills_grades"):
      🔤 Sight Words 高频词 (K–3 only: the sight-word lessons the site already has, opened as before)
      🌱 Vocabulary 词汇   🏭 Grammar 语法   🔍 Reading Skills 阅读理解
    A part is split into units (workshops) and levels, by the California Common Core standards. A level that is ready opens in the
@@ -13,7 +13,6 @@
   var doc = root.document;
   var GRADES = ["Kindergarten", "Grade 1", "Grade 2", "Grade 3", "Grade 4", "Grade 5", "Grade 6"];
   var SHORT = { Kindergarten: "K", "Grade 1": "1", "Grade 2": "2", "Grade 3": "3", "Grade 4": "4", "Grade 5": "5", "Grade 6": "6" };
-  var GZH = ["幼儿园", "一年级", "二年级", "三年级", "四年级", "五年级", "六年级"];
   var PARTS = [
     { id: "sight", e: "🔤", en: "Sight Words", zh: "高频词", c: ["#BBAAFF", "#6C4BD8"], upTo: 3 },
     { id: "vocab", e: "🌱", en: "Vocabulary", zh: "词汇", c: ["#B6EBC8", "#1F8F55"] },
@@ -127,6 +126,34 @@
     "Capitals, punctuation & spelling": function () { return CA.kid(60, 116, 0.82, { girl: 1, shirt: KIM.shirt, book: 1 }) + CA.mo(124, 116, 0.66) + CA.bolt(186, 116, 0.6); }
   };
   function castSvg(name) { var f = UCAST[name]; return f ? '<svg class="cast" viewBox="0 0 230 120" aria-hidden="true">' + f() + "</svg>" : ""; }
+  /* ---------- the grade covers: one street, seven buildings. Every cover has the same sky, hill, grass, outline and size; the building, the colour and the friends change ---------- */
+  // [card colour, edge colour, sky]
+  var GCOL = [["#FFE9A8", "#B07A00", "#FFF6D9"], ["#C9EDC0", "#2E8B3D", "#E9F8E3"], ["#FFCFE0", "#C23A6B", "#FFEAF1"], ["#FFD3B0", "#D9621A", "#FFEEDF"], ["#BDEBE6", "#12808A", "#E3F7F5"], ["#BFE0FF", "#2F6FD6", "#E5F2FF"], ["#D9CCFF", "#6C4BD8", "#F0EBFF"]];
+  var OL = ' stroke="#1E2A4A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+  function box(x, y, w, h, c, rx) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx || 0) + '" fill="' + c + '"' + OL + "/>"; }
+  function pth(d, c) { return '<path d="' + d + '" fill="' + (c || "none") + '"' + OL + "/>"; }
+  function dot(x, y, z, c) { return '<circle cx="' + x + '" cy="' + y + '" r="' + z + '" fill="' + c + '"' + OL + "/>"; }
+  function abc(t, x, y, z) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="' + (z || 22) + '" fill="#fff">' + t + "</text>"; }
+  var GART = [
+    // Kindergarten: a house of toy blocks
+    function () { return box(84, 72, 36, 36, "#E5533D", 5) + box(122, 72, 36, 36, "#2F6FD6", 5) + box(103, 35, 36, 36, "#2FA36B", 5) + abc("A", 102, 98) + abc("B", 140, 98) + abc("C", 121, 61) + pth("M98 34 L121 12 L144 34Z", "#FFC93C") + CA.mo(196, 109, 0.62) + dot(46, 97, 11, "#F27BB0") + pth("M36 93 Q46 100 56 93"); },
+    // Grade 1: a tree house
+    function () { return pth("M108 109 Q114 80 110 54 H134 Q130 80 136 109Z", "#B07A45") + dot(88, 44, 22, "#5CC46F") + dot(156, 44, 22, "#5CC46F") + dot(122, 30, 25, "#6FD583") + box(96, 44, 52, 36, "#FFD79A", 3) + pth("M88 46 L122 20 L156 46Z", "#E5533D") + box(114, 58, 16, 22, "#8A5A20", 3) + pth("M150 80 V108 M164 80 V108 M150 88 H164 M150 98 H164") + CA.kid(52, 109, 0.72, { girl: 1, shirt: KIM.shirt }) + CA.mo(200, 109, 0.52); },
+    // Grade 2: the photo studio
+    function () { return box(78, 46, 84, 62, "#FFF3F8", 4) + pth("M70 48 H170 L160 28 H80Z", "#F27BB0") + pth("M87 48 L92 28 M104 48 L107 28 M136 48 L133 28 M153 48 L148 28") + box(88, 62, 26, 24, "#BFE7FF", 3) + box(124, 66, 24, 42, "#C23A6B", 3) + pth("M108 20 V10 H132 V20", "#5B6B86") + box(98, 14, 44, 20, "#33437F", 5) + dot(120, 24, 7, "#6DC1F5") + pth("M198 80 L186 108 M198 80 L210 108 M198 80 V108") + box(182, 58, 32, 24, "#33437F", 5) + dot(198, 70, 7, "#6DC1F5") + CA.bolt(44, 109, 0.5); },
+    // Grade 3: the word factory
+    function () { return pth("M70 108 V62 L94 44 V62 L118 44 V62 L142 44 V62 H168 V108Z", "#F2B56B") + box(76, 20, 11, 34, "#E5533D", 2) + box(100, 20, 11, 28, "#E5533D", 2) + pth("M76 30 H87 M100 30 H111") + '<g fill="#fff" stroke="#1E2A4A" stroke-width="2.500"><circle cx="86" cy="12" r="6"/><circle cx="112" cy="10" r="7"/></g>' + box(80, 74, 16, 14, "#BFE7FF", 2) + box(103, 74, 16, 14, "#BFE7FF", 2) + box(132, 76, 26, 32, "#2F6FD6", 3) + CA.bolt(44, 109, 0.5) + CA.mo(200, 109, 0.56); },
+    // Grade 4: the rocket
+    function () { return pth("M100 108 L92 84 L106 74 M140 108 L148 84 L134 74", "#E5533D") + pth("M104 96 Q96 44 120 10 Q144 44 136 96Z", "#fff") + pth("M110 28 Q115 17 120 10 Q125 17 130 28Z", "#E5533D") + dot(120, 52, 11, "#6DC1F5") + pth("M112 96 H128 L125 108 H115Z", "#5B6B86") + box(168, 34, 8, 74, "#8FA0BA", 2) + pth("M168 50 H138 M168 76 H142 M176 40 L188 108") + CA.kid(48, 109, 0.72, { shirt: "#2F6FD6" }) + dot(206, 28, 10, "#FFD84D") + pth("M192 32 Q206 40 221 24"); },
+    // Grade 5: the castle of books
+    function () { return box(78, 48, 84, 60, "#DCE9F8", 2) + pth("M78 48 V38 H92 V48 H106 V38 H120 V48 H134 V38 H148 V48 H162 V38", "#DCE9F8") + box(62, 34, 26, 74, "#C3D8F2", 2) + box(152, 34, 26, 74, "#C3D8F2", 2) + pth("M57 36 L75 10 L93 36Z", "#2F6FD6") + pth("M147 36 L165 10 L183 36Z", "#2F6FD6") + pth("M106 108 V84 Q120 66 134 84 V108Z", "#8A5A20") + pth("M120 62 Q110 54 100 58 V44 Q110 40 120 48 Q130 40 140 44 V58 Q130 54 120 62Z M120 48 V62", "#fff") + CA.mo(34, 109, 0.52) + CA.bolt(207, 109, 0.46); },
+    // Grade 6: the star tower
+    function () { return pth("M88 108 L94 62 H146 L152 108Z", "#EDE6FF") + pth("M84 62 A36 36 0 0 1 156 62Z", "#6C4BD8") + pth("M116 40 L160 8 L172 22 L128 54Z", "#8FA0BA") + pth("M156 5 L176 26", "#FFD84D") + box(110, 78, 20, 30, "#33437F", 3) + pth("M88 12 l4 9 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1Z", "#FFD84D") + pth("M206 18 l3 7 7 1 -5 5 1 7 -6 -4 -6 4 1 -7 -5 -5 7 -1Z", "#FFD84D") + CA.kid(48, 109, 0.72, { girl: 1, shirt: "#8C5BD9", hair: "#241A16" }) + CA.mo(198, 109, 0.56); }
+  ];
+  function coverSvg(g) {
+    var i = gradeNum(g), c = GCOL[i];
+    return '<svg class="cast cover" viewBox="0 0 240 122" aria-hidden="true"><rect width="240" height="122" fill="' + c[2] + '"/><path d="M0 92 Q60 58 122 84 T240 76 V122 H0Z" fill="' + c[0] + '"/><rect y="104" width="240" height="18" fill="#9AD884"/><path d="M0 104 H240" stroke="#1E2A4A" stroke-width="3"/>' + GART[i]() + "</svg>";
+  }
   function $(id) { return doc.getElementById(id); }
   function readJ(k, d) { try { var v = JSON.parse(root.localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function writeJ(k, v) { try { root.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -147,18 +174,9 @@
     PARTS.forEach(function (p) { var x = S[p.id]; if (GRADES.indexOf(x) >= 0 && (!top || gradeNum(x) > gradeNum(top))) top = x; });
     return top || "Grade 3";
   }
-  function gradeZh(g) { return GZH[gradeNum(g)]; }
   function hasLevels(g, part) { return levels(g, part).some(function (l) { return l.file; }); }
   function pickedGrade(part) { var S = readJ("lef_skills_grades", {}), g = S && S[part]; return GRADES.indexOf(g) >= 0 ? g : null; }
   function pickGrade(part, g) { var S = readJ("lef_skills_grades", {}) || {}; S[part] = g; writeJ("lef_skills_grades", S); }
-  // the grade a part opens with: its own last pick, else the child's grade; the nearest grade with levels when that one has none (null: no levels at all)
-  function gradeFor(part) {
-    var want = pickedGrade(part) || knownGrade() || "Grade 3", best = null;
-    GRADES.forEach(function (g) {
-      if (hasLevels(g, part) && (!best || Math.abs(gradeNum(g) - gradeNum(want)) < Math.abs(gradeNum(best) - gradeNum(want)))) best = g;
-    });
-    return best;
-  }
   function levelData(id) { var S = readJ("lef_skills_v1", {}); return (S && S.lv && S.lv[id]) || null; }
   // every level of a grade's part, in order, with its unit
   function levels(grade, part) {
@@ -199,11 +217,9 @@
       "#viewSkills .skt h2{margin:0;flex:1;min-width:0;font-family:Fredoka,ui-rounded,'Trebuchet MS',Arial,sans-serif;font-size:30px;line-height:1.1}" +
       "#viewSkills .skt h2 small{display:block;font-family:Nunito,sans-serif;font-size:15px;color:#4A5878;font-weight:800;margin-top:2px}" +
       "#viewSkills .skpet{width:56px;height:56px;flex:none;display:flex;align-items:center;justify-content:center}#viewSkills .skpet:empty{display:none}" +
-      "#viewSkills .skg{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}" +
-      "#viewSkills .skg button{border:3px solid #C9D7E8;background:#fff;border-radius:999px;min-width:52px;padding:7px 14px;font:inherit;font-weight:900;font-size:16px;color:#1E2A4A;cursor:pointer}" +
-      "#viewSkills .skg button.on{background:#1E2A4A;border-color:#1E2A4A;color:#fff}" +
-      "#viewSkills .skg button.off{background:#E9EEF5;border-color:#E9EEF5;color:#66738F;cursor:default}#viewSkills .skg button small{margin-left:6px;font-size:12px;font-weight:900}" +
-      "#viewSkills .skp .mine{display:block;font-weight:900;font-size:16px;color:#1E2A4A;margin-bottom:2px}#viewSkills p.skmsg{margin:0 0 18px}@media(max-width:1000px){#viewSkills .skparts{grid-template-columns:1fr 1fr!important}}" +
+      "#viewSkills .skp.gr{padding:0 0 16px;overflow:hidden;gap:2px}#viewSkills .skp .cover{width:100%;height:auto;display:block;border-bottom:3px solid #1E2A4A;margin-bottom:8px}#viewSkills .skp .g{font-family:Fredoka,ui-rounded,sans-serif;font-weight:700;font-size:28px;line-height:1.15;padding:0 18px}#viewSkills .skp.gr b{font-size:18px;padding:0 18px}#viewSkills .skp.gr .z{font-family:Nunito,sans-serif;font-size:16px;font-weight:900}#viewSkills .skp.gr .s{font-size:15px;margin-top:4px;padding:0 18px}" +
+      "#viewSkills .skp .tip{display:inline-block;margin-left:4px;white-space:nowrap;background:#FFC928;color:#1E2A4A;border-radius:999px;padding:3px 10px;font-weight:900;font-size:13px}@media(max-width:1000px){#viewSkills .skparts{grid-template-columns:1fr 1fr!important}}@media(max-width:640px){#viewSkills .skp.gr{padding:0 0 12px}#viewSkills .skp .g{font-size:22px;padding:0 12px}#viewSkills .skp.gr b{font-size:16px;padding:0 12px}#viewSkills .skp.gr .z{font-size:14px}#viewSkills .skp.gr .s{font-size:13px;padding:0 12px}#viewSkills .skp .tip{margin:4px 0 0;font-size:12px;padding:2px 8px}#viewSkills .skp .soon{font-size:11px;padding:3px 7px;white-space:nowrap}}" +
+      "#viewSkills .skp .tip{position:absolute;right:14px;top:14px;background:#FFC928;color:#1E2A4A;border-radius:999px;padding:3px 10px;font-weight:900;font-size:13px}@media(max-width:1000px){#viewSkills .skparts{grid-template-columns:1fr 1fr!important}}@media(max-width:640px){#viewSkills .skp .g{font-size:18px}#viewSkills .skp.gr .s{font-size:13px}#viewSkills .skp .tip{right:8px;top:8px;font-size:11px;padding:2px 7px}}" +
       "#viewSkills .skparts{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}" +
       "#viewSkills .skp{position:relative;text-align:left;border:0;border-radius:26px;padding:20px 20px 18px;font:inherit;color:#1E2A4A;cursor:pointer;min-height:170px;display:flex;flex-direction:column;gap:6px}" +
       "#viewSkills .skp .e{font-size:44px;line-height:1}#viewSkills .skp b{font-family:Fredoka,ui-rounded,sans-serif;font-size:26px;line-height:1.1}" +
@@ -266,11 +282,11 @@
     var c = readJ("lef_sw_badge", null);
     return c && c.t ? "Words learned 已学会 " + esc(c.t) : "Learn the words you see most 学最常见的词";
   }
-  function partLine(part) {
-    var g = gradeFor(part.id), list = levels(g, part.id), ready = list.filter(function (l) { return l.file; }), got = 0;
-    if (!ready.length) return null;
-    list.forEach(function (l) { got += bestOf(l.id); });
-    return '<span class="mine">' + (pickedGrade(part.id) === g ? "My grade 我的年级: " : "") + g + "</span>" + ready.length + (ready.length === 1 ? " level" : " levels") + " 关 · " + got + " ★";
+  function partReady(id) { return GRADES.some(function (g) { return hasLevels(g, id); }); }
+  function gradeLine(g, id) {
+    var ready = levels(g, id).filter(function (l) { return l.file; }), got = 0;
+    ready.forEach(function (l) { got += bestOf(l.id); });
+    return ready.length + (ready.length === 1 ? " level" : " levels") + " 关 · " + got + " ★";
   }
   function render() {
     css();
@@ -281,22 +297,25 @@
       h += "<h2>English Skills 英语专项练习<small>Sight Words · Grammar · Vocabulary · Reading</small></h2></div>";
       h += '<div class="skparts">';
       PARTS.forEach(function (p) {
-        var line = p.id === "sight" ? sightLine() : partLine(p), off = p.id !== "sight" && !line;
+        var line = p.id === "sight" ? sightLine() : "", off = p.id !== "sight" && !partReady(p.id);
         h += '<button class="skp' + (off ? " off" : "") + '" data-sk="part" data-p="' + p.id + '" style="background:' + p.c[0] + ";box-shadow:0 7px 0 " + p.c[1] + '">' +
           '<span class="e">' + p.e + "</span><b>" + p.en + '</b><span class="z" style="color:' + p.c[1] + '">' + p.zh + (p.sub ? " · " + p.sub.split(" ").pop() : "") + "</span>" +
           '<span class="s">' + (off ? '<span class="soon">Coming soon 即将开放</span>' : line) + "</span></button>";
       });
       h += "</div>";
+    } else if (!st.grade) {
+      // the grades of a part, one card each; the grade the child had last time (or has in the reading-level test) wears a yellow ring
+      var Q = PARTS.filter(function (p) { return p.id === st.part; })[0], mine = pickedGrade(st.part) || knownGrade();
+      h += "<h2>" + Q.en + " " + Q.zh + '<small>Pick a grade 选一个年级</small></h2></div><div class="skparts">' + GRADES.map(function (g) {
+        var off = !hasLevels(g, st.part), my = g === mine && !off;
+        var c = GCOL[gradeNum(g)];
+        return '<button class="skp gr' + (off ? " off" : "") + (my ? " my" : "") + '" data-sk="grade" data-g="' + g + '" style="background:' + c[0] + ";box-shadow:0 7px 0 " + c[1] + (my ? ",0 0 0 5px #FFC928" : "") + '">' + coverSvg(g) +
+          '<span class="g">' + g + "</span><b>" + Q.en + ' <span class="z" style="color:' + c[1] + '">' + Q.zh + '</span></b><span class="s">' + (off ? '<span class="soon">Coming soon 即将开放</span>' : gradeLine(g, st.part) + (my ? ' <span class="tip">My grade 我的年级</span>' : "")) + "</span></button>";
+      }).join("") + "</div>";
     } else {
-      var want = pickedGrade(st.part) || knownGrade() || st.grade;
       var P = PARTS.filter(function (p) { return p.id === st.part; })[0], units = CATALOG[st.grade][st.part], list = levels(st.grade, st.part), nx = nextLevel(list), n = 0;
       h += "<h2>" + P.en + " " + P.zh + "<small>" + st.grade + "</small></h2></div>";
       h += '<div class="skhead" style="background:' + P.c[1] + '"><b>' + P.e + " " + st.grade + " " + P.en + " · " + P.zh + "</b><span>Pick a level. Each one starts with a short lesson, then four games. 选一关：先看小动画，再玩四个小游戏。</span></div>";
-      h += '<div class="skg" role="tablist" aria-label="Grade 年级">' + GRADES.map(function (g) {
-        var on = g === st.grade, off = !hasLevels(g, st.part);
-        return '<button role="tab" data-sk="grade" data-g="' + g + '" class="' + (on ? "on" : off ? "off" : "") + '" aria-selected="' + on + '"' + (off ? ' aria-disabled="true"' : "") + ">" + (g === "Kindergarten" ? "K" : "Grade " + SHORT[g]) + (off ? "<small>Soon</small>" : "") + "</button>";
-      }).join("") + "</div>";
-      if (!hasLevels(want, st.part)) h += '<p class="skmsg">' + want + " is coming soon. Here is " + st.grade + ". " + gradeZh(want) + "还没有开放，先看" + gradeZh(st.grade) + "的关卡。</p>";
       h += '<div class="skus">';
       units.forEach(function (u, ui) {
         var c = UCOL[ui % UCOL.length], icon = UICON[u[0]] || "⭐";
@@ -320,16 +339,16 @@
     var b = e.target.closest ? e.target.closest("[data-sk]") : null;
     if (!b) return;
     var k = b.getAttribute("data-sk");
-    if (k === "back") { if (st.part) { st.part = null; render(); root.scrollTo(0, 0); } else home(); return; }
+    if (k === "back") { if (st.part) { if (st.grade) st.grade = null; else st.part = null; render(); root.scrollTo(0, 0); } else home(); return; }
     if (k === "grade") { 
       if (b.classList.contains("off")) { say("Coming soon! 即将开放！"); return; }
-      st.grade = b.getAttribute("data-g"); pickGrade(st.part, st.grade); render(); return;
+      st.grade = b.getAttribute("data-g"); pickGrade(st.part, st.grade); render(); root.scrollTo(0, 0); return;
     }
     if (k === "part") {
       var p = b.getAttribute("data-p");
       if (p === "sight") { if (root.SightWords) root.SightWords.open(); return; }
       if (b.classList.contains("off")) { say("Coming soon! 即将开放！"); return; }
-      st.part = p; st.grade = gradeFor(p); render(); root.scrollTo(0, 0); return;
+      st.part = p; st.grade = null; render(); root.scrollTo(0, 0); return;
     }
     if (k === "level") {
       var id = b.getAttribute("data-id"), l = levels(st.grade, st.part).filter(function (x) { return x.id === id; })[0];
@@ -350,12 +369,12 @@
   function open(part) {
     try { if (root.PetLife) root.PetLife.stop(); } catch (e) {}
     VIEWS.forEach(function (id) { var x = $(id); if (x) x.style.display = "none"; });
-    st.grade = (part && gradeFor(part)) || null;
-    st.part = st.grade ? part : null;
+    st.grade = null;
+    st.part = part && partReady(part) ? part : null;
     render();
     view().style.display = "block";
     root.scrollTo(0, 0);
-    if (root.__trackEvent) root.__trackEvent("skills_open", { grade: st.grade || myGrade() });
+    if (root.__trackEvent) root.__trackEvent("skills_open", { grade: myGrade() });
   }
   function home() {
     if (typeof root.openHome === "function") root.openHome();

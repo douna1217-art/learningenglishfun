@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Browser check of English Skills played the way a child plays it (needs Playwright with Chromium):
 //   node tools/english_skills_check.js
-// Home page → English Skills button → the four parts → Sight Words opens and closes → Grammar → its grades → the level with the
+// Home page → English Skills button → the four parts → Sight Words opens and closes → Grammar → the grade cards → Grade 3 → the level with the
 // yellow "Next" ring → the lesson (Start, then Skip) → all 20 questions of the games with taps and drags (3 of them wrong on purpose)
 // → the end screen → stars saved, the pet's stars, the missed questions in Smart Review, the parent report, the home button badge.
 // Phone (touch), tablet (touch) and laptop (mouse) sizes; no sideways scrolling and no page errors at any step.
@@ -51,7 +51,7 @@ setTimeout(() => { console.log("TIMED OUT: english_skills_check took over 420 s"
     ok(await page.isHidden("#viewHome"), name + ": the home page is hidden");
     ok((await page.locator("#viewSkills .skg").count()) === 0, name + ": the first page asks for a part, not a grade");
     ok((await page.locator("#viewSkills .skp").count()) === 4, name + ": four parts");
-    ok((await page.textContent('#viewSkills [data-p="grammar"]')).includes("Grade 3"), name + ": the Grammar card names its grade");
+    ok(!(await page.textContent('#viewSkills [data-p="grammar"]')).includes("Grade"), name + ": the Grammar card says only Grammar");
     ok((await page.locator("#viewSkills .skpet svg").count()) === 1, name + ": the pet is at the top left");
     await wide("on English Skills");
     await shot("2skills");
@@ -64,18 +64,22 @@ setTimeout(() => { console.log("TIMED OUT: english_skills_check took over 420 s"
 
     // Grammar → the level with the Next ring
     await tap(page.locator('#viewSkills [data-p="grammar"]'));
-    await page.waitForSelector("#viewSkills .lvt");
-    ok((await page.textContent("#viewSkills .skg button.on")).trim() === "Grade 3", name + ": Grammar opens on Grade 3");
-    await page.locator('#viewSkills .skg [data-g="Grade 5"]').click({ force: true }); // marked aria-disabled, but a child can still press it
-    ok((await page.textContent("#viewSkills .skg button.on")).trim() === "Grade 3", name + ": a grade without levels says Soon and does not open");
+    await page.waitForSelector("#viewSkills .skp.gr");
+    ok((await page.locator("#viewSkills .skp.gr").count()) === 7, name + ": seven grade cards in Grammar");
+    ok(/Grade 3.*16 levels/.test(await page.textContent('#viewSkills [data-g="Grade 3"]')), name + ": the Grade 3 card says 16 levels");
+    ok((await page.locator("#viewSkills .skp.gr.off").count()) === 6, name + ": the other grades say Coming soon");
+    await wide("on the grades");
+    await shot("2grades");
+    await tap(page.locator('#viewSkills [data-g="Grade 5"]'));
+    ok((await page.locator("#viewSkills .lvt").count()) === 0, name + ": a grade without levels does not open");
     // each part keeps its own grade (a Grade 2 vocabulary and Grade 1 grammar put in for this test only)
-    const own = await page.evaluate(() => { const S = window.EnglishSkills, C = S.catalog, u = [["Test", "测试", [["x", "x", "x", "x.html"]]]]; C["Grade 1"] = { grammar: u }; C["Grade 2"] = { vocab: u }; C["Grade 3"].vocab = u;
-      const q = (s) => document.querySelector("#viewSkills " + s), go = (p) => { q("[data-sk=back]").click(); q('[data-p="' + p + '"]').click(); return q(".skg .on").textContent; }, out = [];
-      S.refresh(); q('[data-g="Grade 1"]').click(); out.push(go("vocab")); q('[data-g="Grade 2"]').click(); out.push(go("grammar"), go("vocab"));
-      delete C["Grade 1"]; delete C["Grade 2"]; delete C["Grade 3"].vocab; localStorage.setItem("lef_skills_grade", '"Grade 5"'); localStorage.removeItem("lef_skills_grades"); go("grammar"); out.push(q("p.skmsg").textContent);
-      localStorage.removeItem("lef_skills_grade"); go("grammar"); out.push(!!q("p.skmsg")); return out; });
-    ok(own[0] === "Grade 3" && own[1] === "Grade 1" && own[2] === "Grade 2", name + ": each part keeps its own grade", own);
-    ok(own[3].includes("Grade 5 is coming soon. Here is Grade 3") && own[4] === false, name + ": a child in a grade without levels is told which grade is shown", own);
+    const own = await page.evaluate(() => { const S = window.EnglishSkills, C = S.catalog, u = [["Test", "测试", [["x", "x", "x", "x.html"]]]]; C["Grade 1"] = { grammar: u }; C["Grade 2"] = { vocab: u };
+      const q = (s) => document.querySelector("#viewSkills " + s), back = () => q("[data-sk=back]").click(), my = () => { const m = q(".skp.my"); return m ? m.getAttribute("data-g") : ""; }, out = [];
+      S.refresh(); out.push(my()); q('[data-g="Grade 1"]').click(); out.push(!!q(".lvt")); back(); out.push(my()); back(); q('[data-p="vocab"]').click(); out.push(my()); q('[data-g="Grade 2"]').click(); back(); out.push(my()); back(); q('[data-p="grammar"]').click(); out.push(my());
+      delete C["Grade 1"]; delete C["Grade 2"]; localStorage.removeItem("lef_skills_grades"); S.refresh(); return out; });
+    ok(JSON.stringify(own) === JSON.stringify(["", true, "Grade 1", "", "Grade 2", "Grade 1"]), name + ": each part keeps its own grade", own);
+    await tap(page.locator('#viewSkills [data-g="Grade 3"]'));
+    await page.waitForSelector("#viewSkills .lvt");
     ok((await page.locator("#viewSkills .lvt").count()) === 16, name + ": 16 grammar levels");
     ok((await page.locator("#viewSkills .lvt.off").count()) === 0, name + ": nothing says Coming soon");
     const nextId = await page.getAttribute("#viewSkills .lvt.next", "data-id");
@@ -218,7 +222,8 @@ setTimeout(() => { console.log("TIMED OUT: english_skills_check took over 420 s"
     ok((await page.textContent("#skBadge")).trim() === "★ 2" && (await page.isHidden("#swBadge")), name + ": a Grade 5 child's home button shows the English Skills stars");
     await tap(page.locator("#viewSkills [data-sk=back]"));
     await tap(page.locator("#viewSkills [data-sk=back]"));
-    ok(await page.isVisible("#viewHome"), name + ": Back, Back goes home");
+    await tap(page.locator("#viewSkills [data-sk=back]"));
+    ok(await page.isVisible("#viewHome"), name + ": Back, Back, Back goes home");
     ok(!errs.length, name + ": no page errors", errs);
     await ctx.close();
   }
