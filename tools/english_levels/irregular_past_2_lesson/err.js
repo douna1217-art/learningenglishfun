@@ -1,0 +1,1 @@
+const { chromium } = require('playwright'); (async()=>{const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.stack));p.on('console',m=>console.log(m.text()));await p.route(/learning-english/,r=>r.abort());await p.goto('file://'+__dirname+'/'+(process.argv[2]||'scan.html'));await p.waitForTimeout(800);await b.close()})()
