@@ -212,13 +212,51 @@
     });
     window.__e = function () { return { can: can(), P: [0, 1, 2, 3, 4].map(function () { return [300, 262]; }), over: over }; }; say("snap", done9(my, function () { busy = false; }));
   }
+  /* the song: song_sponge / towel / glass.mp3, 2 beats a second, 4 beats before the first word. Everybody dances on the beat; the word that is sung lights up */
+  var LY18 = [["We", "ourselves", 0], ["You", "yourselves", 8], ["They", "themselves", 16]];
   function show17(done) {
-    run++; var my = run, open = false, m = mine17(), L = GRP18[m.w].L, v = "v5_" + m.w + "_" + m.p; gtitle.innerHTML = "<b>🎉 Party time!</b><span>晚会开始</span>";
-    world(stage18("sw", m, pre18(m.p, L[0]), 1) + '<g id="wds"></g><g id="ac"></g><g transform="translate(300 38)"><rect x="-216" y="-24" width="432" height="48" rx="12" fill="#fff" stroke="' + FR17[m.c][1] + '" stroke-width="5"/>' + tt9(line17(m) + "!", 0, 12, 32, "#1E2A4A", 800) + '</g><g id="fx"></g>');
-    panel.innerHTML = '<div class="q"><div class="task"><b>My campfire party!</b><small>我的篝火晚会！</small></div><div class="note" id="note">👏 Tap them! 点一点他们，再演一次！</div></div>'; confetti(40); SFX.fanfare(); BX9 = [120, 210, 300, 390, 480];
-    function dance(on) { L.forEach(function (_, i) { cls("sw" + i + "b", "sprg12", on); }); }
+    run++; var my = run, open = false, m = mine17(), L = GRP18[m.w].L, v = "v5_" + m.w + "_" + m.p, song = "song_" + m.p, C = FR17[m.c][1]; gtitle.innerHTML = "<b>🎉 Party time!</b><span>晚会开始</span>";
+    function sign(h) { return '<rect x="-236" y="-26" width="472" height="52" rx="12" fill="#fff" stroke="' + C + '" stroke-width="5"/>' + h; }
+    world(stage18("sw", m, pre18(m.p, L[0]), 1) + '<g id="wds"></g><g id="ac"></g><g transform="translate(300 38)" id="sgn">' + sign(tt9(line17(m) + "!", 0, 12, 32, "#1E2A4A", 800)) + '</g><g id="fx"></g>');
+    panel.innerHTML = '<div class="q"><div class="task"><b>My campfire party!</b><small>我的篝火晚会！</small></div><div class="note" id="note">🎉 Here they come! 他们来啦！</div></div>'; confetti(40); SFX.fanfare(); BX9 = [120, 210, 300, 390, 480];
     [0, 1, 2].forEach(function (i) { cls("swd" + i + "b", "sprg12"); });
-    function act() { dance(false); act18(m.p, "sw", L, SX18, 296, my, function () { if (my !== run) return; SFX.cheer(); later(function () { if (my === run) { dance(true); open = true; } }, T(200)); }); }
-    $("swt").addEventListener("click", function () { if (!open || my !== run || locked()) return; open = false; L.forEach(function (w, i) { setWho18("sw" + i, w, pre18(m.p, w)); }); say(v); act(); });
-    later(act, T(900)); sayAll([v, "fin"], done9(my, function () { nextBtn(function () { playG4(R4.length, done); }, "Finish ▶ <small>完成</small>", true); }));
+    var n = 0; function both() { if (++n === 2 && my === run) party(); }
+    later(function () { act18(m.p, "sw", L, SX18, 296, my, function () { if (my !== run) return; SFX.cheer(); both(); }); }, T(900)); sayAll([v, "fin", "sing"], done9(my, both));
+    function party() {
+      // 7 dancers in a ring around the fire
+      var W = [L[0], "duck", L[1], "duck2", "bolt", "mo", "duck3"], R = Math.PI / 180, A0 = W.map(function (_, i) { return (90 + (i + 0.5) * 360 / 7) * R; }), face = W.map(function () { return ""; }), ord = "", last = -9, tok = "", nn = 0, NT = [], raf = 0, fade = 0;
+      function pic(i, o) { return W[i] === "bolt" ? prof(0, 0, 0.6).split('class="pop"').join("") : W[i] === "mo" ? fig14("dmo", "mo", 0.95).split('class="pop"').join("") : who18(W[i], o || {}); }
+      world(camp18({ g: 216, lake: 160 }) + lamps18() + '<g class="tapc" id="swt"><g id="dn"><g id="dzf">' + fire18(300, 296, 0.95, FR17[m.c]) + "</g>" + W.map(function (_, i) { return '<g id="dz' + i + '"><g id="dz' + i + 'i">' + pic(i) + "</g></g>"; }).join("") + '</g></g><g id="nt"></g><g id="wds"></g><g transform="translate(300 38)" id="sgn"></g><g id="fx"></g>');
+      panel.innerHTML = '<div class="q"><div class="task">🎵 <b>Sing and dance with us!</b><small>一起唱，一起跳！</small></div><div class="note" id="note">👏 Tap the dancers to sing again! 点一点他们，再唱一遍！</div></div>';
+      nextBtn(function () { player.pause(); playG4(R4.length, done); }, "Finish ▶ <small>完成</small>", true);
+      // the words of the song; b = the beat that is sung now
+      function words(b) {
+        var l = null, P, j; LY18.forEach(function (q) { if (b >= q[2] - 0.5) l = q; });
+        if (b >= 23.5) P = [["Everybody", 24], ["dance!", 26], ["Hooray!", 28]]; else { l = l || LY18[0]; P = [[l[0], l[2]], [VB17[m.p], l[2] + 1], [l[1] + ",", l[2] + 2, l[1]], ["la", l[2] + 4], ["la", l[2] + 5], ["la!", l[2] + 6]]; }
+        j = -1; P.forEach(function (p, i) { if (b >= p[1] - 0.1) j = i; }); if (b > 31.6) j = -1; var k = (l ? l[2] : 0) + (b >= 23.5 ? "e" : "") + j; if (k === tok) return; tok = k;
+        $("sgn").innerHTML = sign('<text y="11" text-anchor="middle" font-size="30" font-weight="800" ' + F + ">" + P.map(function (p, i) { return '<tspan fill="' + (i === j ? (p[2] ? SELF18[p[2]][0] : "#E5533D") : "#1E2A4A") + '">' + p[0] + "</tspan>"; }).join(" ") + "</text>");
+        if (j === 2 && P[2][2]) { var x = ["ourselves", "yourselves", "themselves"].indexOf(P[2][2]); kick6("lm" + x, "sel12", 2000); sparkle([84, 300, 516][x], 120, true); }
+        if (b >= 28 && b < 29) { confetti(40); sparkle(150, 120, true); sparkle(450, 120, true); }
+      }
+      function note18() { var i = nn % 7, p = NT[i] || [300, 200], c = ["#FFE45C", "#FF9BC0", "#9ADCFA", "#A8E6A1"][nn % 4]; nn++; var e = document.createElementNS(NS, "g"); e.setAttribute("transform", "translate(" + p[0].toFixed(0) + " " + (p[1] - 74).toFixed(0) + ")"); e.innerHTML = '<g class="nt18">' + tt9(nn % 2 ? "♪" : "♫", 0, 0, 34, c, 800) + "</g>"; $("nt").appendChild(e); while ($("nt").childNodes.length > 5) $("nt").removeChild($("nt").firstChild); }
+      function pose(b) {
+        var beat = Math.floor(b), f = b - beat, hop = Math.abs(Math.sin(Math.PI * b)), turn = b < 16 ? 0 : b < 28 ? (b - 16) / 12 : 1, Q = W.map(function (_, i) {
+          var a = A0[i] + turn * 2 * Math.PI, x = 300 + 236 * Math.cos(a), y = 274 + 44 * Math.sin(a), up = hop * 7, rot = 0, flip = 1, z = 0.72 + 0.12 * (Math.sin(a) + 1) / 2;
+          if (b >= 0 && b < 8) { rot = Math.sin(Math.PI * b) * 11; x += Math.sin(Math.PI * b) * 9; }                                   // we: sway together
+          else if (b >= 8 && b < 16) up = (beat % 2 === i % 2 ? Math.sin(Math.PI * f) : 0) * 30;                                         // you: one half jumps, then the other half
+          else if (b >= 16 && b < 28) { flip = Math.sin(a) > 0 ? -1 : 1; up = hop * 11; rot = Math.sin(Math.PI * b) * 5; }              // they: around the fire
+          else if (b >= 28 && b < 32) { flip = Math.cos(Math.PI * (b - 28)); if (Math.abs(flip) < 0.12) flip = 0.12; up = hop * 24; }    // hooray: jump and spin
+          return { i: i, x: x, y: y, up: up, rot: rot, z: z * (W[i] === "Mom" ? 0.9 : 1), flip: flip };
+        });
+        Q.forEach(function (q) { NT[q.i] = [q.x, q.y]; $("dz" + q.i).setAttribute("transform", "translate(" + q.x.toFixed(1) + " " + (q.y - q.up).toFixed(1) + ") rotate(" + q.rot.toFixed(1) + ") scale(" + (q.z * q.flip).toFixed(3) + " " + q.z.toFixed(3) + ")"); });
+        var S = Q.concat([{ i: "f", y: 280 }]).sort(function (p, q) { return p.y - q.y; }), k = S.map(function (q) { return q.i; }).join(""); if (k !== ord) { ord = k; S.forEach(function (q) { $("dn").appendChild($("dz" + q.i)); }); }
+        // they sing: the mouths open and close on the beat
+        var sung = b >= 0 && b < 31.5; W.forEach(function (w, i) { if (w === "bolt" || w === "mo") return; var o = sung && f < 0.55 ? "o" : "n", up = b >= 28 || (b >= 8 && b < 16 && beat % 2 === i % 2) ? "u" : "", c = o + up; if (c !== face[i]) { face[i] = c; $("dz" + i + "i").innerHTML = pic(i, { face: o === "o" ? "o" : "", arm: up ? "up" : "wave" }); } });
+        if (beat !== last) { last = beat; if (sung) note18(); }
+      }
+      function frame() { if (my !== run) return; var t = FAST ? 0 : player.currentTime || 0, b = open ? (Date.now() % 100000) / 500 % 1 - 2 : t * 2 - 4; pose(b); if (!open) words(b); window.__sb = b; raf = window.requestAnimationFrame(frame); }
+      function sing() { open = false; tok = ""; $("nt").innerHTML = ""; say(song, function () { if (my !== run) return; open = true; $("nt").innerHTML = ""; SFX.cheer(); $("sgn").innerHTML = sign(tt9(line17(m) + "!", 0, 12, 32, "#1E2A4A", 800)); }); }
+      $("swt").addEventListener("click", function () { if (open && my === run && !locked()) sing(); }); sing(); frame();
+    }
   }
+  window.__party = function (w, p) { my17 = { w: w, p: p, c: "pink" }; show17(function () { __lefTest.startGame(3, 4); }); };

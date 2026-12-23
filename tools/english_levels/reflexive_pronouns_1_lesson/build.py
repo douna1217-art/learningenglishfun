@@ -102,6 +102,11 @@ r('    player.src = AUDIO[key] || "";\n', '    player.ontimeupdate = player.onlo
 r('    enEl.innerHTML = en;\n', '    enEl.innerHTML = en; wrap9(enEl);\n')
 r('var my = run; window.__key = key;', 'var my = run; window.__key = key; LITK = key; SAY9 = true;')
 r('      done = true;\n      wait(cb, 650);', '      done = true; SAY9 = false;\n      wait(cb, 650);')
+# after a wrong pick: why, the picture is reset, then the question sentence is read again; the child may tap while it is read
+r('caption(q.ask[1], q.ask[2]); busy = false; T.ready = true; chEl.innerHTML = \'<div class="taphint">👆 \' + (q.hint2 || "Try again! <small>再试一次</small>") + "</div>"; }, 500);', 'caption(q.ask[1], q.ask[2]); busy = false; T.ready = true; T.again = (T.again || 0) + 1; chEl.innerHTML = \'<div class="taphint">👆 \' + q.hint + "</div>"; re = true; say(q.ask[0], function () { re = false; }); }, 400);')
+r('var e = $(q.items[i]), good = i === q.ans; busy = true;', 'var e = $(q.items[i]), good = i === q.ans; if (re) { re = false; player.pause(); LITK = ""; if (player.onended) player.onended(); } busy = true;')
+r('    if (q.at0) q.at = q.at0(); LM.sc = null;\n', '    if (q.at0) q.at = q.at0(); LM.sc = null; var re = false;\n')
+r('var talk = q.at == null ? ms : q.at;', 'var talk = typeof q.at === "number" ? q.at : ms;')
 # audio, word timings, speakers, lengths
 A = {}; SPK = {}; DUR = {}
 for l in ([] if SCAN else open(D + 'lines.txt')):

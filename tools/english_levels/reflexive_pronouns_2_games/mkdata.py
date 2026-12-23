@@ -68,7 +68,7 @@ gen('mo1', 'm', 'Ready, aim, sandwich!', '预备，瞄准，三明治！'); gen(
 gen('ok1', 't', 'Great shot!', '射得真准！'); gen('ok2', 't', 'Look at the water! That is right!', '看水面！答对了！'); gen('ok3', 't', 'Pop! What a great tent!', '砰！帐篷撑起来了！'); gen('ok4', 't', 'You found the right tent!', '你找对帐篷了！')
 gen('bag0', 't', 'Tonight is your campfire party! Who is in the show?', '今晚是你的篝火晚会！谁来表演？'); gen('bag1', 't', 'What do they do?', '他们做什么？'); gen('bag2', 't', 'Pick a color for the fire!', '给篝火选一个颜色！')
 gen('snap', 't', 'Now play the drum! Five beats, and everybody comes!', '来敲鼓吧！敲五下，大家就都来啦！')
-gen('fin', 't', 'What a party! The action comes back to all of them!', '好棒的晚会！动作回到他们每一个身上啦！'); gen('done', 't', 'Hooray! Ourselves, yourselves, themselves! You are a camp star!', '太好了！ourselves、yourselves、themselves！你是营地小明星！')
+gen('fin', 't', 'What a party! The action comes back to all of them!', '好棒的晚会！动作回到他们每一个身上啦！'); gen('sing', 'm', 'Now sing and dance with us!', '来，和我们一起唱、一起跳！'); gen('done', 't', 'Hooray! Ourselves, yourselves, themselves! You are a camp star!', '太好了！ourselves、yourselves、themselves！你是营地小明星！')
 json.dump(D, open('data.json', 'w'), ensure_ascii=False); open('lines.txt', 'w').write('\n'.join('|'.join(x) for x in L) + '\n'); print(len(L), 'lines', {k: len(D[k]) for k in ('G1', 'G2', 'G3', 'G4')})
 for g in ('G1', 'G2', 'G3', 'G4'):
     for it in D[g]:
