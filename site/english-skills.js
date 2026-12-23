@@ -23,8 +23,15 @@
   var CATALOG = {
     "Grade 2": {
       grammar: [
-        ["Nouns", "名词", [["g2-collective-nouns", "Collective nouns", "集合名词", "english/g2-collective-nouns.html"]]],
+        ["Nouns", "名词", [["g2-collective-nouns", "Collective nouns", "集合名词", "english/g2-collective-nouns.html"], ["g2-irregular-plurals", "Irregular plural nouns", "不规则复数名词", null]]],
         ["Reflexive pronouns", "反身代词", [["g2-reflexive-pronouns-1", "Reflexive pronouns: one", "反身代词（单数）", "english/g2-reflexive-pronouns-1.html"], ["g2-reflexive-pronouns-2", "Reflexive pronouns: more than one", "反身代词（复数）", "english/g2-reflexive-pronouns-2.html"]]],
+        ["Irregular past tense verbs", "不规则动词的过去式", [["g2-irregular-past-1", "Irregular past tense: a new vowel", "不规则过去式（元音变化）", null], ["g2-irregular-past-2", "Irregular past tense: very different words", "不规则过去式（变化较大的词）", null]]],
+        ["Adjectives & adverbs", "形容词和副词", [["g2-adjectives-adverbs", "What adjectives and adverbs describe", "形容词和副词各修饰什么", null], ["g2-choose-adjective-adverb", "Adjective or adverb?", "选用形容词还是副词", null]]],
+        ["Simple sentences", "简单句", [["g2-complete-sentences", "Complete sentences", "完整的句子", null], ["g2-expand-sentences", "Expanding sentences", "扩写句子", null]]],
+        ["Rearranging & joining sentences", "重组和连接句子", [["g2-rearrange-sentences", "Rearranging sentences", "调整句子的词序", null], ["g2-compound-sentences", "Compound sentences with and, but", "并列句（and, but）", null]]],
+        ["Capitals & commas", "大写和逗号", [["g2-capitals-places", "Capital letters: names of places", "地名的大写", null], ["g2-capitals-holidays-products", "Capital letters: holidays & products", "节日和产品名称的大写", null], ["g2-letter-commas", "Commas in letters", "书信中的逗号", null]]],
+        ["Apostrophes", "撇号", [["g2-contractions-1", "Contractions with am, is, are", "缩写形式（am, is, are）", null], ["g2-contractions-2", "Contractions with not", "缩写形式（not）", null], ["g2-singular-possessives", "’s for one owner", "名词所有格（单数）", null]]],
+        ["Spelling & dictionary", "拼写和查字典", [["g2-spelling-ge-dge", "Spelling: ge or dge", "拼写规律：ge 和 dge", null], ["g2-spelling-oi-oy", "Spelling: oi or oy", "拼写规律：oi 和 oy", null], ["g2-dictionary", "Checking spelling in a dictionary", "查字典检查拼写", null]]],
       ],
     },
     "Grade 3": {
@@ -43,7 +50,7 @@
   var st = { grade: null, part: null };
   // one colour pair per unit card (light header, strong edge) and an icon per workshop
   var UCOL = [["#E9E1FF", "#6C4BD8"], ["#DFF5E7", "#1F8F55"], ["#FFE9D6", "#D9621A"], ["#DDEBFF", "#2F6FD6"], ["#FFF1C7", "#B07A00"], ["#FFE0EA", "#C23A6B"], ["#DDF4F6", "#12808A"]];
-  var UICON = { "Parts of Speech": "🧩", Nouns: "📦", "Reflexive pronouns": "🪞", Verbs: "🏃", Agreement: "🤝", "Comparatives & superlatives": "⚖️", Sentences: "🔗", "Capitals, punctuation & spelling": "✏️" };
+  var UICON = { "Parts of Speech": "🧩", Nouns: "📦", "Reflexive pronouns": "🪞", "Irregular past tense verbs": "⏰", "Adjectives & adverbs": "🎨", "Simple sentences": "🎪", "Rearranging & joining sentences": "🔀", "Capitals & commas": "🔠", Apostrophes: "🏷️", "Spelling & dictionary": "📖", Verbs: "🏃", Agreement: "🤝", "Comparatives & superlatives": "⚖️", Sentences: "🔗", "Capitals, punctuation & spelling": "✏️" };
 
   /* ---------- the cast: the characters from each unit's lessons, drawn on the unit's header ---------- */
   var CA = {
@@ -126,6 +133,13 @@
     "Parts of Speech": function () { return CA.bolt(46, 116, 0.6) + CA.mon("n", 118, 116, 0.5) + CA.mon("v", 178, 116, 0.42) + CA.star(210, 30, 1) ; },
     Nouns: function () { return CA.copy(60, 116, 0.95) + CA.mo(122, 116, 0.8) + CA.box(186, 116, 0.68); },
     "Reflexive pronouns": function () { return CA.kid(52, 116, 0.82, { girl: 1, shirt: KIM.shirt, wave: 1 }) + CA.bolt(118, 116, 0.6) + CA.mo(184, 116, 0.8); },
+    "Irregular past tense verbs": function () { return CA.clock(52, 116, 0.82) + CA.mon("v", 118, 116, 0.46) + CA.mo(184, 116, 0.8); },
+    "Adjectives & adverbs": function () { return CA.mon("a", 56, 116, 0.5) + CA.kid(120, 116, 0.82, { shirt: "#2FB36B", wave: 1 }) + CA.mon("d", 182, 116, 0.5); },
+    "Simple sentences": function () { return CA.mon("n", 54, 116, 0.5) + CA.star(118, 44, 1.6) + CA.mon("v", 178, 116, 0.5); },
+    "Rearranging & joining sentences": function () { return CA.mo(48, 116, 0.8) + CA.mon("p", 116, 116, 0.46) + CA.bolt(184, 116, 0.6); },
+    "Capitals & commas": function () { return CA.bolt(46, 116, 0.6) + CA.kid(118, 116, 0.82, { girl: 1, shirt: "#8C5BC9", hair: "#1E1E1E", book: 1 }) + CA.star(194, 60, 1.6); },
+    Apostrophes: function () { return CA.kid(50, 116, 0.82, { shirt: "#2F6FD6", hair: "#1E1E1E", wave: 1 }) + CA.box(120, 116, 0.68) + CA.mo(186, 116, 0.8); },
+    "Spelling & dictionary": function () { return CA.mo(48, 116, 0.8) + CA.bolt(114, 116, 0.6) + CA.kid(182, 116, 0.82, { girl: 1, shirt: KIM.shirt, book: 1 }); },
     Verbs: function () { return CA.bolt(46, 116, 0.6) + CA.clock(120, 116, 0.82) + CA.kid(186, 116, 0.82, { girl: 1, shirt: KIM.shirt, wave: 1, hop: 1 }); },
     Agreement: function () { return CA.kid(70, 116, 0.82, { girl: 1, shirt: KIM.shirt, reach: 1 }) + CA.kid(128, 116, 0.82, { shirt: "#2FB36B", wave: 1 }) + CA.mo(190, 116, 0.66); },
     "Comparatives & superlatives": function () { return CA.mon("a", 52, 116, 0.32) + CA.mon("a", 108, 116, 0.46) + CA.mon("a", 180, 116, 0.64); },
