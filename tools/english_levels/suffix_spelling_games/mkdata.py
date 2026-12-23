@@ -54,7 +54,7 @@ gen('w_hop', 't', 'Hoping comes from hope. But we want hopping, from hop!', 'hop
 gen('w_tap', 't', 'Taping comes from tape. But we want tapping, from tap!', 'taping 是从 tape 来的。我们要的是 tap 变来的 tapping！'); gen('w_tape', 't', 'Tapping comes from tap. But we want taping, from tape!', 'tapping 是从 tap 来的。我们要的是 tape 变来的 taping！')
 gen('w_fine', 't', 'This word is fine! Look again.', '这个词没有生病！再找一找。')
 gen('ok1', 't', 'Hooray! The suffix fits!', '太好了！后缀装好了！'); gen('ok2', 't', 'Yes! The word and the picture match!', '对！单词和图画一样了！'); gen('ok3', 't', 'All aboard! The suffix is on!', '上车啦！后缀加好了！'); gen('ok4', 't', 'The word is well again!', '单词的病治好了！'); gen('sick', 't', 'You found it! Now spell the word.', '找到了！现在把这个词拼对。')
-gen('i1', 't', 'Hi! I'm Bolt! Welcome to my tail shop! Here, a tail is a suffix. Look at the end of the word. Does it change?', '嗨！我是 Bolt！欢迎来到我的尾巴店！这里的尾巴就是后缀。看看词尾，要变吗？')
+gen('i1', 't', 'Hi! I\'m Bolt! Welcome to my tail shop! Here, a tail is a suffix. Look at the end of the word. Does it change?', '嗨！我是 Bolt！欢迎来到我的尾巴店！这里的尾巴就是后缀。看看词尾，要变吗？')
 gen('i2', 't', 'Listen, and look at the picture. One p, or two?', '听一听，看看图。一个 p，还是两个 p？')
 gen('i3', 't', 'All aboard the Tail Express! Take each word to the right wagon!', '尾巴快车要开啦，快上车！把单词送到对的车厢！')
 gen('trn', 't', 'Which train do you want? The E D train, or the I N G train?', '你想开哪一列火车？ed 火车，还是 ing 火车？')
