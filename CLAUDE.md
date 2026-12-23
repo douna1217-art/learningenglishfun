@@ -22,6 +22,7 @@ A kids' English and math site. The owner reviews in Chinese: report in Chinese, 
 - ES2017 only. Original games only. Stop and ask when the owner says 停止 or stop.
 
 ## Look and feel
+- Never use Google Fonts: they are blocked in mainland China. Every page loads the site's own fonts (`<link href="/fonts/fonts.css" rel="stylesheet">`). Don't load scripts, styles or pictures from other outside sites that are blocked there either. `tools/local_fonts_test.js` checks the fonts.
 - Nothing dashed or semi-transparent, except a dashed outline where a ten or hundred was moved.
 - The pet stays visible top-left. Keep the frog's colour. Keep the 🔔 button. Don't change the homepage hero.
 - The site stays English-focused: books get no Chinese labels, and Chinese text uses natural school-textbook terms.
