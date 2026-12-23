@@ -13,7 +13,7 @@ s = s.replace('<title>Joining Words 2 ·', '<title>Reflexive Pronouns ·')
 r('<h1>Joining Words 2<small>从属连词 because, when, if · 三年级语法</small></h1>', '<h1>Boomerang Fun House<small>反身代词 · 二年级语法</small></h1>')
 i = s.index('/* English Skills'); j = s.index('*/', i) + 2
 s = s[:i] + '''/* English Skills · Grade 2 grammar · Reflexive pronouns (one).
-   The Boomerang Fun House: the action comes back to the one who does it. Splash!, Mirror Maze, Snap Together and Director.
+   The Boomerang Fun House: the action comes back to the one who does it. Splash!, Magic Mirror, Snap Together and Director.
    A wrong pick makes the wrong one wet, or shows the wrong one in the mirror. A wrong answer is explained, then the child tries again.
    Written for old Android WebViews: ES2017 at most. */''' + s[j:]
 s = s.replace('g3-conjunctions-2', ID)
@@ -79,5 +79,5 @@ if not SITE:
     s = s.replace('</style>', '.hstop.pjump{cursor:pointer}.hstop.pjump:hover{border-color:#1E2A4A}\n.pjbar i{cursor:pointer}.pjbar i:hover{background:#7A4FD8}\n.pnote{margin-top:8px;font-size:13px;font-weight:700;color:#7A4FD8;text-align:center}\n</style>', 1).replace('src="../', 'src="https://www.learning-english-fun.com/')
     s = s.replace('  window.__lefTest = {', '  window.__v9 = 1; window.__own = mine17;\n  window.__lefTest = {')
 import re as _re
-s = _re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Grade 2 grammar: reflexive pronouns. Pour the water, turn the magic mirrors, snap the word together and direct a show with myself, yourself, himself, herself and itself. Four games.">', s, count=1)
+s = _re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Grade 2 grammar: reflexive pronouns. Pour the water, light up the magic mirror, snap the word together and direct a show with myself, yourself, himself, herself and itself. Four games.">', s, count=1)
 open(REPO + '/site/english/' + ID + '.html' if SITE else H + '/games.html', 'w').write(s); print(len(s) // 1024, 'KB')

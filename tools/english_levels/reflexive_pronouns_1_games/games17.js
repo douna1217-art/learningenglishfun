@@ -37,7 +37,7 @@
           over = true; sparkle(X[i], 200, true); $("fs").innerHTML = '<b class="fixed">' + it.t + "</b>"; win17(it, "ok1"); later(function () { if (my === run) { setWho17("pw" + i, w, { wet: 1, face: "silly" }); kick6("pw" + i + "b", "hop7", T(1200)); } }, T(1200));
           mark(!missed, rc("sp-" + it.id, it.tag, it.q, it.opts.slice(), it.ans, it.t + " " + it.x[1])); sayAll([it.v, "ok1"]); nextBtn(function () { playG1(r + 1, done); }); return;
         }
-        missed = true; bad(it.x[1], it.x[2]); say(it.x[0], function () { if (my !== run) return; dry(i); cls("bkt", "on", false); moveTo("bk", B0, BY, 0, T(350)); at = B0; later(function () { busy = false; }, T(380)); });
+        missed = true; bad(it.x[1], it.x[2]); say(it.x[0], function () { if (my !== run) return; dry(i); cls("bkt", "on", false); moveTo("bk", B0, BY, 0, T(350)); at = B0; later(function () { if (my !== run) return; busy = false; say(it.v); }, T(380)); });
       }, T(640));
     }
     drag12("bk", function () { return [at, BY]; }, can, null, function (x) { aim(-1); pour(near(x)); }, function (x) { put(x); aim(near(at)); });
@@ -46,48 +46,43 @@
     sayAll((first ? ["i1", "mo1"] : []).concat([it.v]), done9(my, function () { busy = false; }));
   }
 
-  /* ================= game 2: Mirror Maze ================= */
+  /* ================= game 2: Magic Mirror ================= */
+  // one step: point the flashlight at a word (or tap the word); the big mirror shows it at once
   function playG2(r, done, first) {
     if (r >= R2.length) return done();
     title(GAMES[1], (r + 1) + " / " + R2.length);
-    var it = R2[r], my = run, busy = true, over = false, missed = false, MX = 192, YS = [104, 192, 284], E = [[78, 104], [306, 104], [78, 284], [306, 284]], O = shuffle(it.opts.concat(["mo"])), want = O.indexOf(it.w), S = [0, 0, 0], BT = [300, 192], tries = 0;
-    // mirror 0 sends the light up (0) or down (1); mirrors 1 (top) and 2 (bottom) send it left (0) or right (1)
-    function end() { return S[0] ? 2 + S[2] : S[1]; }
-    do { S = [rnd2(), rnd2(), rnd2()]; } while (end() === want && ++tries < 60);
-    function rnd2() { return Math.random() < 0.5 ? 0 : 1; }
-    function ang(i) { return i === 0 ? (S[0] ? 45 : -45) : i === 1 ? (S[1] ? -45 : 45) : (S[2] ? 45 : -45); }
-    function beam(on) { var e = E[end()], y = S[0] ? YS[2] : YS[0], x = e[0] < MX ? e[0] + 62 : e[0] - 62; return '<path d="M74 192 H' + MX + " V" + y + " H" + x + '" stroke="' + (on ? "#FFB000" : "#FFD84D") + '" stroke-width="' + (on ? 14 : 8) + '" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M74 192 H' + MX + " V" + y + " H" + x + '" stroke="#FFF8D0" stroke-width="' + (on ? 5 : 3) + '" fill="none" stroke-linejoin="round" stroke-linecap="round"/>'; }
-    function word(i) { return O[i] === "mo" ? gAt(E[i][0], E[i][1] + 34, 1, fig14("mo6", "mo", 0.72)) + '<g id="sung" style="display:none" transform="translate(' + E[i][0] + " " + (E[i][1] + 2) + ')"><path d="M-18 -4 H18" stroke="#1E2A4A" stroke-width="4"/><rect x="-16" y="-6" width="14" height="11" rx="4" fill="#1E2A4A"/><rect x="2" y="-6" width="14" height="11" rx="4" fill="#1E2A4A"/></g>' : plate17(O[i], E[i][0], E[i][1], 25); }
-    var glass = "";
+    var it = R2[r], my = run, busy = true, over = false, missed = false, E = [[82, 188], [193, 112], [304, 188]], LX = 193, LY = 284, O = shuffle(it.opts.slice()), want = O.indexOf(it.w);
+    function ang(i) { return Math.atan2(E[i][0] - LX, LY - E[i][1]) * 180 / Math.PI; }
+    function cone(i) { var a = ang(i) * Math.PI / 180, ux = Math.sin(a), uy = -Math.cos(a), x0 = LX + ux * 40, y0 = LY + uy * 40, x1 = E[i][0], y1 = E[i][1]; return '<path d="M' + (x0 - uy * 16) + " " + (y0 + ux * 16) + " L" + (x1 - uy * 58) + " " + (y1 + ux * 58) + " L" + (x1 + uy * 58) + " " + (y1 - ux * 58) + " L" + (x0 + uy * 16) + " " + (y0 - ux * 16) + 'Z" fill="#FFE45C"/><circle cx="' + x1 + '" cy="' + y1 + '" r="60" fill="#FFE45C"/>'; }
     world('<rect width="600" height="330" fill="#4B3A86"/><path d="M0 0 H600 V10 Q575 28 550 10 Q525 28 500 10 Q475 28 450 10 Q425 28 400 10 Q375 28 350 10 Q325 28 300 10 Q275 28 250 10 Q225 28 200 10 Q175 28 150 10 Q125 28 100 10 Q75 28 50 10 Q25 28 0 10Z" fill="#7A4FD8" stroke="#2B1F55" stroke-width="3"/><rect x="386" y="70" width="214" height="260" fill="#FFE1EC"/><rect x="386" y="292" width="214" height="38" fill="#F2C48B"/><path d="M386 70 V330 M386 292 H600" stroke="#2B1F55" stroke-width="4"/>' +
-      '<g id="wds">' + card15("cd", 300, 40, 560, 54, '<g id="cdt">' + sent17(it.s, "", 530, 31) + "</g>") + '</g><g id="bm">' + beam() + '</g><g id="lamp"><rect x="6" y="166" width="46" height="52" rx="12" fill="#E5533D" stroke="#2B1F55" stroke-width="4"/><path d="M50 172 L76 160 V224 L50 212Z" fill="#FFD84D" stroke="#2B1F55" stroke-width="4" stroke-linejoin="round"/></g>' +
-      E.map(function (_, i) { return '<g id="wd' + i + '">' + word(i) + "</g>"; }).join("") +
-      YS.map(function (_, i) { var y = [192, 104, 284][i]; return '<g class="tapc" id="mi' + i + '"><circle cx="' + MX + '" cy="' + y + '" r="44" fill="#fff" fill-opacity="0"/><circle cx="' + MX + '" cy="' + y + '" r="24" fill="#6A56B0" stroke="#2B1F55" stroke-width="4"/><g transform="translate(' + MX + " " + y + ')"><g id="mr' + i + '" class="trn17" style="transform:rotate(' + ang(i) + 'deg)"><rect x="-33" y="-7" width="66" height="14" rx="6" fill="#BFE7FF" stroke="#1D4F8F" stroke-width="4"/><path d="M-24 -2 H18" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g></g></g>'; }).join("") +
-      '<g class="tapc" id="sh" transform="translate(' + BT[0] + " " + BT[1] + ')"><g id="shb"><rect x="-58" y="-26" width="116" height="52" rx="26" fill="#FFC928" stroke="#2B1F55" stroke-width="5"/>' + tt9("Shine!", 0, 10, 29, "#1E2A4A", 800) + "</g></g>" +
+      '<g id="bm"></g><g id="wds">' + card15("cd", 300, 40, 560, 54, '<g id="cdt">' + sent17(it.s, "", 530, 31) + "</g>") + "</g>" +
+      E.map(function (e, i) { return '<g class="tapc" id="wd' + i + '"><rect x="' + (e[0] - 74) + '" y="' + (e[1] - 34) + '" width="148" height="68" fill="#fff" fill-opacity="0"/><g id="wd' + i + 'b">' + plate17(O[i], e[0], e[1], 25) + "</g></g>"; }).join("") +
+      '<g id="lp" class="mv drag6" style="transform:translate(' + LX + "px," + LY + 'px)"><rect x="-13" y="-6" width="26" height="44" rx="8" fill="#E5533D" stroke="#2B1F55" stroke-width="4"/><path d="M-13 -4 L-25 -34 H25 L13 -4Z" fill="#FFC928" stroke="#2B1F55" stroke-width="4" stroke-linejoin="round"/><ellipse cy="-34" rx="25" ry="7" fill="#FFF8D0" stroke="#2B1F55" stroke-width="4"/><circle cy="12" r="6" fill="#fff" stroke="#2B1F55" stroke-width="3"/><rect x="-46" y="-56" width="92" height="100" fill="#fff" fill-opacity="0"/></g>' +
       put17("pk", it.who, 438, 306, 0.9) + '<g transform="translate(538 316)" id="mg">' + mirror17("mm", { w: 82, h: 128, lit: 0 }) + "</g>" + '<g id="fx"></g>');
-    panel.innerHTML = taskHTML("Turn the mirrors. Light the <b>right word</b>!", "点小镜子转方向，把光送到对的词，再按 Shine！", listen17());
+    panel.innerHTML = taskHTML("Shine the light on the <b>right word</b>!", "把手电筒对准对的词！也可以直接点那个词。", listen17());
     function can() { return !busy && !over && !locked() && my === run; }
     function show(w, ok) { // what the big mirror shows
       var who = ok ? it.who : w === "himself" ? (it.who === "Ben" ? "Dad" : "Ben") : w === "herself" ? (it.who === "Kim" ? "Mom" : "Kim") : w === "itself" ? (it.who === "cat" ? "dog" : "cat") : "";
       $("mg").innerHTML = mirror17("mm", { w: 82, h: 128, lit: 1, col: SELF17[w], "in": who ? refl17(who, 82, 128, 0.92, ok ? { arm: "wave" } : { face: "o" }) : tt9(w === "myself" ? "I" : "you", 41, 84, 38, "#1E2A4A", 800) });
     }
-    function turn(i) { if (!can()) return; S[i] = 1 - S[i]; SFX.click(); $("mr" + i).style.transform = "rotate(" + ang(i) + "deg)"; $("bm").innerHTML = beam(); }
-    function shine() {
-      busy = true; var e = end(), w = O[e]; SFX.whir(); $("bm").innerHTML = beam(1); kick6("shb", "clk14", T(450));
+    function turn(a, ms) { var e = $("lp"); e.style.transition = ms ? "transform " + ms + "ms" : "none"; e.style.transform = "translate(" + LX + "px," + LY + "px) rotate(" + a.toFixed(1) + "deg)"; }
+    function aim(x, y) { var a = Math.atan2(x - LX, Math.max(30, LY + 40 - y)) * 180 / Math.PI; return Math.max(-62, Math.min(62, a)); }
+    function near(a) { var b = 0; E.forEach(function (_, i) { if (Math.abs(ang(i) - a) < Math.abs(ang(b) - a)) b = i; }); return b; }
+    function shine(e) {
+      busy = true; var w = O[e]; turn(ang(e), T(220)); SFX.click();
       later(function () {
-        if (my !== run) return; kick6("wd" + e, "sel12", T(900));
-        if (w === "mo") { SFX.squeak(); off15("sung", true); var M = D.GEN.momax; note("😎 " + M[1] + ' <span class="zhs">' + M[2] + "</span> 转一转镜子！"); sayAll(["momax", "w_x"], done9(my, function () { off15("sung"); $("bm").innerHTML = beam(); busy = false; })); return; }
-        show(w, w === it.w);
+        if (my !== run) return; $("bm").innerHTML = cone(e); kick6("wd" + e + "b", "clk14", T(600)); show(w, w === it.w);
         if (w === it.w) {
           over = true; SFX.chime(); sparkle(538, 200, true); setWho17("pk", it.who, { arm: "wave" }); kick6("pkb", "hop7", T(1100)); $("cdt").innerHTML = sent17(it.s, it.w, 530, 31); kick6("cdb", "clk14", T(500)); $("fs").innerHTML = '<b class="fixed">' + it.t + "</b>"; win17(it, "ok2");
           mark(!missed, rc("mm-" + it.id, it.tag, it.q, shuffle(it.opts.slice()), it.ans, it.t)); sayAll([it.v, "ok2"]); nextBtn(function () { playG2(r + 1, done); }); return;
         }
         missed = true; SFX.boing(); setWho17("pk", it.who, { face: "o" }); kick6("pkb", "shiv17", T(900)); var N = D.GEN["xw_" + w]; bad(N[1], N[2]);
-        say(N[0], function () { later(function () { if (my !== run) return; $("mg").innerHTML = mirror17("mm", { w: 82, h: 128, lit: 0 }); setWho17("pk", it.who, {}); $("bm").innerHTML = beam(); busy = false; }, T(500)); });
-      }, T(420));
+        say(N[0], function () { later(function () { if (my !== run) return; $("mg").innerHTML = mirror17("mm", { w: 82, h: 128, lit: 0 }); setWho17("pk", it.who, {}); $("bm").innerHTML = ""; turn(0, T(200)); busy = false; say(it.p); }, T(500)); });
+      }, T(240));
     }
-    [0, 1, 2].forEach(function (i) { $("mi" + i).addEventListener("click", function () { turn(i); }); }); $("sh").addEventListener("click", function () { if (can()) shine(); });
-    hear17(can, it.p); window.__b = function () { return { can: can(), want: want, mo: O.indexOf("mo"), end: end(), S: S.slice(), M: [[MX, 192], [MX, 104], [MX, 284]], BT: BT, over: over }; };
+    drag12("lp", function () { return [LX, LY]; }, can, null, function (x, y) { if (Math.abs(x - LX) + Math.abs(y - LY) < 24) return turn(0, T(150)); shine(near(aim(x, y))); }, function (x, y) { turn(aim(x, y)); });
+    E.forEach(function (_, i) { $("wd" + i).addEventListener("click", function () { if (can()) shine(i); }); });
+    hear17(can, it.p); window.__b = function () { return { can: can(), want: want, E: E, L: [LX, LY], over: over }; };
     sayAll((first ? ["i2", "mo2"] : []).concat([it.p]), done9(my, function () { busy = false; }));
   }
 
@@ -114,7 +109,7 @@
           act17(it.prop, "pk", it.who, px, py, "pk", it.who, px, py, my); mark(!missed, rc("st-" + it.id, it.tag, it.q, shuffle(it.opts.slice()), it.ans, it.half + " + self = " + it.w + ". " + it.t)); sayAll([it.v, "ok3"]); nextBtn(function () { playG3(r + 1, done); }); return;
         }
         missed = true; SFX.burp(); kick6("mc", "shiv17", T(900)); var N = D.GEN["x3_" + t]; bad(N[1], N[2]); later(function () { if (my === run) { SFX.whoosh(); fly17("hf" + i, [SX - 26, SY], [BX[i] - 60, 60], [BX[i], HY], T(620), -360, function () { return my === run; }, function () { moveTo("hf" + i, BX[i], HY, 0, 1); }); } }, T(700));
-        say(N[0], function () { later(function () { if (my === run) busy = false; }, T(700)); });
+        say(N[0], function () { later(function () { if (my === run) { busy = false; say(it.p); } }, T(700)); });
       }, T(350));
     }
     O.forEach(function (_, i) { drag12("hf" + i, function () { return [BX[i], HY]; }, can, function () { push(i); }, function (x, y) { if (y < 244 && x > 220) push(i); else moveTo("hf" + i, BX[i], HY, 0, T(250)); }); });
@@ -134,44 +129,38 @@
   }
 
   /* ================= game 4: Director ================= */
+  // one step: watch the scene, then pick the word. A wrong word is acted out too, then the right scene again
   function playG4(r, done, first) {
     if (r >= R4.length) return done();
     title(GAMES[3], (r + 1) + " / " + R4.length);
-    var it = R4[r], my = run, busy = true, over = false, missed = false, O = shuffle(it.cast.slice()), X = [282, 402, 524], Y = 300, SX = 110, PR = shuffle(["sponge", "towel", "brush"]), PX = [60, 140, 220], PY = 96, AB = [508, 100], star = -1, pr = -1, tg = -1, last = r === R4.length - 1, dirt = it.prop === "towel" ? { wet: 1 } : { mess: 1 };
-    function look(i) { return (O[i] === "cat" || O[i] === "dog") && !dirt.wet ? {} : dirt; }
-    world(house17({ g: 232 }) + '<rect x="16" y="52" width="250" height="92" rx="14" fill="#C98E52" stroke="#8A5A20" stroke-width="4"/><rect x="26" y="62" width="230" height="66" rx="8" fill="#FFF3DD"/><g id="wds"></g><ellipse cx="' + SX + '" cy="306" rx="78" ry="19" fill="#FFF6C9" stroke="#D99A00" stroke-width="5"/><g id="str" transform="translate(' + SX + ' 262)">' + star5(26, "#FFD84D", "#C99A00") + '</g><path d="M208 326 V160" stroke="#C23A6B" stroke-width="6"/>' +
-      '<g class="tapc" id="ab"><g id="abb"><rect x="' + (AB[0] - 78) + '" y="' + (AB[1] - 30) + '" width="156" height="60" rx="14" fill="#1E2A4A" stroke="#fff" stroke-width="4"/><path d="M' + (AB[0] - 74) + " " + (AB[1] - 14) + ' h148" stroke="#fff" stroke-width="4"/><path d="M' + (AB[0] - 60) + " " + (AB[1] - 28) + " l-10 13 M" + (AB[0] - 28) + " " + (AB[1] - 28) + " l-10 13 M" + (AB[0] + 4) + " " + (AB[1] - 28) + " l-10 13 M" + (AB[0] + 36) + " " + (AB[1] - 28) + " l-10 13 M" + (AB[0] + 68) + " " + (AB[1] - 28) + ' l-10 13" stroke="#fff" stroke-width="7"/>' + tt9("Action!", AB[0], AB[1] + 20, 28, "#FFD84D", 800) + "</g></g>" +
-      O.map(function (w, i) { return '<g id="ps' + i + '" class="mv drag6" style="transform:translate(' + X[i] + "px," + Y + 'px)">' + put17("pw" + i, w, 0, 0, 0.98, look(i)) + name17(w, 0, 14) + '<rect x="-56" y="-124" width="112" height="152" fill="#fff" fill-opacity="0"/></g>'; }).join("") +
-      PR.map(function (p, i) { return '<g id="pp' + i + '" class="mv drag6" style="transform:translate(' + PX[i] + "px," + PY + 'px)"><g id="pp' + i + 'b">' + prop17(p) + '</g><rect x="-38" y="-36" width="76" height="72" fill="#fff" fill-opacity="0"/></g>'; }).join("") + '<g id="ac"></g><g id="fx"></g>');
-    panel.innerHTML = taskHTML("Who does it? Go to the <b>star</b>! Then give the thing to the one who <b>gets it</b>.", "做动作的站到星星上。再把道具给接受动作的那一位，然后按 Action！", listen17(it.s));
+    var it = R4[r], my = run, busy = true, over = false, missed = false, C = [it.doer].concat(shuffle(it.cast.filter(function (w) { return w !== it.doer; }))), X = [116, 330, 496], Y = 300, O = shuffle(it.opts.slice()), want = O.indexOf(it.w), WX = [112, 300, 488], WY = 104, last = r === R4.length - 1, dirt = it.prop === "towel" ? { wet: 1 } : { mess: 1 }, cols = ["#2F6FD6", "#C2489B", "#D9621A"];
+    function look(w) { return (w === "cat" || w === "dog") && !dirt.wet ? {} : dirt; }
+    function cardW(w) { return w.length * 15 + 40; }
+    world(house17({ g: 232 }) + '<g id="wds">' + card15("cd", 300, 36, 500, 56, '<g id="cdt">' + sent17(it.s, "", 470, 33) + "</g>") + '</g><ellipse cx="' + X[0] + '" cy="304" rx="84" ry="20" fill="#FFF6C9" stroke="#D99A00" stroke-width="5"/>' +
+      C.map(function (w, i) { return put17("pw" + i, w, X[i], Y, 0.98, look(w)) + name17(w, X[i], Y + 15); }).join("") + '<g id="ac"></g>' +
+      O.map(function (w, i) { return '<g id="wc' + i + '" class="mv drag6" style="transform:translate(' + WX[i] + "px," + WY + 'px)"><g id="wc' + i + 'b"><rect x="' + -cardW(w) / 2 + '" y="-24" width="' + cardW(w) + '" height="48" rx="14" fill="#fff" stroke="' + cols[i] + '" stroke-width="5"/>' + tt9(w, 0, 10, 29, "#1E2A4A", 800) + '</g><rect x="-86" y="-32" width="172" height="64" fill="#fff" fill-opacity="0"/></g>'; }).join("") + '<g id="fx"></g>');
+    panel.innerHTML = taskHTML("Watch the show. Pick the <b>right word</b>!", "看表演：动作做给谁了？选对的词！", listen17());
     function can() { return !busy && !over && !locked() && my === run; }
-    function px(i) { return star === i ? SX : X[i]; }
-    function hold() { if (pr < 0) return; if (tg < 0) moveTo("pp" + pr, PX[pr], PY, 0, T(260)); else moveTo("pp" + pr, px(tg) + (px(tg) > 480 ? -38 : 40), Y - 54, 0, T(260)); $("pp" + pr).parentNode.insertBefore($("pp" + pr), $("ac")); }
-    function toStar(i) { if (star >= 0 && star !== i) { var o = star; star = -1; moveTo("ps" + o, X[o], Y, 0, T(300)); } star = i; moveTo("ps" + i, SX, Y, 0, T(300)); off15("str"); SFX.pop(); hold(); }
-    function toWing(i) { if (star === i) { star = -1; off15("str", true); } moveTo("ps" + i, X[i], Y, 0, T(260)); hold(); }
-    function give(p, i) { if (pr >= 0 && pr !== p) { moveTo("pp" + pr, PX[pr], PY, 0, T(260)); cls("pp" + pr + "b", "sel12", false); } pr = p; tg = i; cls("pp" + p + "b", "sel12", i < 0); SFX.pop(); hold(); }
-    O.forEach(function (_, i) {
-      drag12("ps" + i, function () { return [px(i), Y]; }, can, function () { if (pr >= 0 && tg < 0) give(pr, i); else if (star !== i) toStar(i); }, function (x) { if (x < 206) toStar(i); else toWing(i); });
-      drag12("pp" + i, function () { return pr === i && tg >= 0 ? [px(tg) + (px(tg) > 480 ? -38 : 40), Y - 54] : [PX[i], PY]; }, can, function () { give(i, -1); }, function (x, y) { var b = -1; O.forEach(function (_, j) { if (y > 150 && Math.abs(px(j) - x) < 66 && (b < 0 || Math.abs(px(j) - x) < Math.abs(px(b) - x))) b = j; }); if (b >= 0) give(i, b); else { if (pr === i) { pr = -1; tg = -1; cls("pp" + i + "b", "sel12", false); } moveTo("pp" + i, PX[i], PY, 0, T(260)); } });
-    });
-    function action() {
-      kick6("abb", "clk14", T(450)); SFX.snip();
-      if (star < 0 || pr < 0 || tg < 0) { var Q = D.GEN.x4need; busy = true; note("🎬 " + Q[1] + ' <span class="zhs">' + Q[2] + "</span>"); say("x4need", function () { if (my === run) busy = false; }); return; }
-      busy = true; var N = O[star] !== it.doer ? D.GEN.x4who : PR[pr] !== it.prop ? D.GEN["x4_" + it.prop] : O[tg] !== it.tgt ? it.x : null, bug = O[star] !== it.doer ? 0 : PR[pr] !== it.prop ? 1 : 2;
-      off15("pp" + pr); act17(PR[pr], "pw" + star, O[star], SX, Y, "pw" + tg, O[tg], px(tg), Y, my, null);
-      // act17 moves the characters' drawings, not their places
+    function wash() { $("ac").innerHTML = ""; C.forEach(function (w, i) { setWho17("pw" + i, w, look(w)); }); }
+    function scene(who, cb) { var t = C.indexOf(who); wash(); act17(it.prop, "pw0", C[0], X[0], Y, "pw" + t, who, X[t], Y, my, cb); }
+    // the scene and the sentence together; the child can pick when both are over
+    function show(keys) { var n = 0; busy = true; function one() { if (++n === 2 && my === run) busy = false; } scene(it.tgt, one); sayAll(keys, one); }
+    function pick(i) {
+      busy = true; SFX.pop(); moveTo("wc" + i, 300, 70, 0, T(200)); var w = O[i];
       later(function () {
-        if (my !== run) return;
-        if (!N) {
-          over = true; SFX.cheer(); $("fs").innerHTML = '<b class="fixed">' + it.t + "</b>"; win17(it, "ok4"); mark(!missed, rc("di-" + it.id, it.tag, it.q, it.opts.slice(), it.ans, it.t + " " + it.x[1])); sayAll([it.v, "ok4"]); nextBtn(function () { if (last) snap17(done); else playG4(r + 1, done); }); return;
+        if (my !== run) return; off15("wc" + i);
+        if (w === it.w) {
+          over = true; $("cdt").innerHTML = sent17(it.s, it.w, 470, 33); kick6("cdb", "clk14", T(500)); $("fs").innerHTML = '<b class="fixed">' + it.t + "</b>"; SFX.cheer(); win17(it, "ok4"); scene(it.tgt);
+          mark(!missed, rc("di-" + it.id, it.tag, it.q, it.opts.slice(), it.ans, it.t + " " + it.x[1])); sayAll([it.v, "ok4"]); nextBtn(function () { if (last) snap17(done); else playG4(r + 1, done); }); return;
         }
-        missed = true; SFX.boing(); bad(N[1], N[2]);
-        say(N[0], function () { later(function () { if (my !== run) return; $("ac").innerHTML = ""; O.forEach(function (w, i) { setWho17("pw" + i, w, look(i)); }); off15("pp" + pr, true); if (bug === 0) toWing(star); if (bug === 1) { var q = pr; pr = -1; tg = -1; moveTo("pp" + q, PX[q], PY, 0, T(300)); } if (bug === 2) { var z = pr; pr = -1; tg = -1; moveTo("pp" + z, PX[z], PY, 0, T(300)); } later(function () { busy = false; }, T(320)); }, T(500)); });
-      }, T(3000));
+        missed = true; SFX.boing(); var N = it.wx[w]; bad(N[1], N[2]); var n = 0;
+        function one() { if (++n < 2 || my !== run) return; off15("wc" + i, true); moveTo("wc" + i, WX[i], WY, 0, T(260)); show([it.p]); }
+        scene(N[3], one); say(N[0], one);
+      }, T(230));
     }
-    $("ab").addEventListener("click", function () { if (can()) action(); });
-    hear17(can, it.v); window.__d = function () { return { can: can(), O: O.slice(), PR: PR.slice(), X: O.map(function (_, i) { return px(i); }), Y: Y - 50, PX: PX, PY: PY, star: star, pr: pr, tg: tg, AB: AB, SX: SX, over: over }; };
-    sayAll((first ? ["i4", "mo4"] : []).concat([it.v]), done9(my, function () { busy = false; }));
+    O.forEach(function (_, i) { drag12("wc" + i, function () { return [WX[i], WY]; }, can, function () { pick(i); }, function (x, y) { if (y < WY - 24) pick(i); else moveTo("wc" + i, WX[i], WY, 0, T(220)); }); });
+    hear17(can, it.p); window.__d = function () { return { can: can(), want: want, X: WX, Y: WY, B: [300, 40], over: over }; };
+    show((first ? ["i4", "mo4"] : []).concat([it.p]));
   }
 
   /* ---------- the child's own show: one choice after each game, then the five lights ---------- */

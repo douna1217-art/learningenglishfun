@@ -33,7 +33,8 @@ A kids' English and math site. The owner reviews in Chinese: report in Chinese, 
   - what is left for the next grade, and how it differs from any level on the site with the same topic.
   The Grade 2 plan is in `tools/english_levels/grade2-plan.md`.
 - Teach before asking, one thing at a time, then practise it right away. Go from easy to hard and mix everything at the end.
-- No hints before the child answers. A wrong pick is explained, then the child picks again.
+- No hints before the child answers. A wrong pick is explained, then the voice reads the sentence again (never only "Listen again"), then the child picks again.
+- Keep each game question to one or two actions. The child's effort goes into the grammar, not into working the machine.
 - **Pictures, narration and on-screen text must always agree.** If the narration says "two children", exactly two children appear. Count words in sentences and signs ("two foxes") must match the number drawn, and the answer explanations must say the same number.
 - Every example sentence gets a matching animation and picture.
 - Explain a rule one case at a time, each with its own example. For instance, the y rule:

@@ -16,7 +16,7 @@ def check(doer, tgt, cast):
     assert doer in cast and tgt in cast and len(set(cast)) == 3
 def why(doer, tgt):
     s, o, z = W[tgt]
-    if doer == tgt: return 'Look at the word %s. It comes back to %s!' % (s, nm(doer)), '看 %s 这个词：动作回到%s自己身上！' % (s, z if z[0] > 'z' else z + ' ')
+    if doer == tgt: return 'Look at the word %s. It comes back to %s!' % (s, nm(doer)), '看 %s 这个词：动作回到%s自己身上！' % (s, z if z[0] > 'z' else ' ' + z + ' ')
     return 'Look at the word %s. It means %s, not %s.' % (o, KIND[o], nm(doer)), '看 %s 这个词：它表示%s，不是%s。' % (o, KZ[o], (W[doer][2] if W[doer][2][0] > 'z' else ' ' + W[doer][2] + ' ').rstrip() )
 # ---------- game 1: Splash! Read the sentence and pour the water over the right one ----------
 def g1(id, doer, tgt, cast):
@@ -25,7 +25,7 @@ def g1(id, doer, tgt, cast):
     D['G1'].append(dict(id=id, doer=doer, tgt=tgt, cast=cast, w=w, s=s, t=s, zh=zh, v='s1_' + id, x=['x1_' + id, e, z], tag='v', q=s + ' Who gets wet?', ans=cap(nm(tgt)), opts=[cap(nm(c)) for c in cast]))
 g1('ben1', 'Ben', 'Ben', ['Ben', 'Dad', 'cat']); g1('kim1', 'Kim', 'Kim', ['Kim', 'Mia', 'dog']); g1('ben2', 'Ben', 'Dad', ['Ben', 'Dad', 'Kim']); g1('kim2', 'Kim', 'Mom', ['Kim', 'Mom', 'Ben'])
 g1('dad1', 'Dad', 'Dad', ['Dad', 'Ben', 'Mia']); g1('mia2', 'Mia', 'Kim', ['Mia', 'Kim', 'Dad']); g1('dog1', 'dog', 'dog', ['dog', 'cat', 'Ben']); g1('dad2', 'Dad', 'Ben', ['Dad', 'Ben', 'Mom'])
-# ---------- game 2: Mirror Maze. Turn the mirrors: the light must reach the right word ----------
+# ---------- game 2: Magic Mirror. Shine the flashlight on the right word ----------
 def g2(id, who, a, sp, w, opts, zh):
     pre = {'Mia': 'Mia: “', 'mo': 'Mo: “'}.get(sp, ''); s = pre + a + ' ___' + ('.”' if pre else '.'); full = a + ' ' + w + '.'; vo = {'Mia': 'a', 'mo': 'm'}.get(sp, 't'); line('p2_' + id, vo, a + '...'); line('v2_' + id, vo, full)
     D['G2'].append(dict(id=id, who=who, sp=sp, w=w, s=s, t=s.replace('___', w), zh=zh, p='p2_' + id, v='v2_' + id, tag='m' if w in ('myself', 'yourself') else 'h', q=s + ' Which word fits?', ans=w, opts=opts))
@@ -35,7 +35,6 @@ g2('kim', 'Kim', 'Kim smiles at', '', 'herself', ['herself', 'himself', 'itself'
 # a pet can also be he or she, so himself and herself are never wrong choices for it
 g2('cat', 'cat', 'The cat looks at', '', 'itself', ['itself', 'myself', 'yourself'], '小猫看着自己。'); g2('dog', 'dog', 'The dog sees', '', 'itself', ['itself', 'yourself', 'myself'], '小狗看见了自己。')
 for w, e, z in (('myself', 'Myself goes with I.', 'myself 和 I 是一对：我自己。'), ('yourself', 'Yourself goes with you.', 'yourself 和 you 是一对：你自己。'), ('himself', 'Himself is for a boy or a man.', 'himself 用于男孩或男人。'), ('herself', 'Herself is for a girl or a woman.', 'herself 用于女孩或女人。'), ('itself', 'Itself is for an animal or a thing.', 'itself 用于动物或东西。')): gen('xw_' + w, 't', e, z)
-gen('momax', 'm', 'Ow! Too bright!', '哎哟！太亮啦！'); line('w_x', 't', 'Turn the mirrors!')
 # ---------- game 3: Snap Together. Two halves make the word ----------
 def g3(id, who, a, sp, prop, half, opts, zh):
     w = half + 'self'; pre = {'Mia': 'Mia: “', 'mo': 'Mo: “'}.get(sp, ''); s = pre + a + ' ___' + ('.”' if pre else '.'); vo = {'Mia': 'a', 'mo': 'm'}.get(sp, 't'); line('p3_' + id, vo, a + '...'); line('v3_' + id, vo, a + ' ' + w + '.')
@@ -46,22 +45,24 @@ for x in ('his', 'he', 'she', 'its', 'me', 'I', 'you'): gen('x3_' + x, 't', 'The
 # ---------- game 4: Director. Who does it, with what, and who gets it? ----------
 VB = dict(washes=('sponge', '洗'), dries=('towel', '擦干'), brushes=('brush', '刷'))
 def g4(id, doer, vb, tgt, cast):
-    check(doer, tgt, cast); w = W[tgt][0 if doer == tgt else 1]; s = '%s %s %s.' % (cap(nm(doer)), vb, w); e, z = why(doer, tgt); line('s4_' + id, 't', s); line('x4_' + id, 't', e); d = W[doer][2] + (' ' if doer in ('Kim', 'Ben', 'Mia') else '')
-    zh = d + ('给自己' if doer == tgt else '给' + (' ' + W[tgt][2] + ' ' if tgt in ('Kim', 'Ben', 'Mia') else W[tgt][2])) + {'washes': '洗澡', 'dries': '擦干', 'brushes': '刷毛'}[vb] + '。'
-    D['G4'].append(dict(id=id, doer=doer, vb=vb, prop=VB[vb][0], tgt=tgt, cast=cast, w=w, s=s, t=s, zh=zh, v='s4_' + id, x=['x4_' + id, e, z], tag='v', q=s + ' Who gets it?', ans=cap(nm(tgt)), opts=[cap(nm(c)) for c in cast]))
+    check(doer, tgt, cast); w = W[tgt][0 if doer == tgt else 1]; s = '%s %s %s.' % (cap(nm(doer)), vb, w); e, z = why(doer, tgt); line('s4_' + id, 't', s); d = W[doer][2] + (' ' if doer in ('Kim', 'Ben', 'Mia') else '')
+    o = '自己' if doer == tgt else (' ' + W[tgt][2] + ' ' if tgt in ('Kim', 'Ben', 'Mia') else W[tgt][2]); zh = d + ('把%s擦干。' % o if vb == 'dries' else '给%s%s。' % (o, {'washes': '洗澡', 'brushes': '刷毛'}[vb]))
+    gs = '%s %s ___.' % (cap(nm(doer)), vb); line('p4_' + id, 't', '%s %s...' % (cap(nm(doer)), vb)); wx = {}; opts = []
+    for c in cast:   # every one on the stage has a word; a wrong word means somebody else on the stage
+        q = W[c][0 if c == doer else 1]; opts.append(q); assert opts.count(q) == 1
+        if q != w:
+            e2 = '%s means %s! Watch the show again!' % (cap(q), nm(c)); line('xd_%s_%s' % (q, c), 't', e2); wx[q] = ['xd_%s_%s' % (q, c), e2, '%s 指的是%s！再看一遍表演！' % (q, (W[c][2] if W[c][2][0] > 'z' else ' ' + W[c][2]) + ('' if c != doer else '自己' if W[c][2][0] > 'z' else ' 自己')), c]
+    D['G4'].append(dict(id=id, doer=doer, vb=vb, prop=VB[vb][0], tgt=tgt, cast=cast, w=w, s=gs, t=s, zh=zh, p='p4_' + id, v='s4_' + id, x=['', e, z], wx=wx, tag='v', q=gs + ' (' + nm(tgt) + ' gets it.) Which word fits?', ans=w, opts=opts))
 g4('ben1', 'Ben', 'washes', 'Ben', ['Ben', 'Dad', 'Mia']); g4('kim1', 'Kim', 'dries', 'Kim', ['Kim', 'Mia', 'Dad']); g4('dad1', 'Dad', 'dries', 'Dad', ['Dad', 'Ben', 'dog'])
 g4('dad2', 'Dad', 'dries', 'Ben', ['Dad', 'Ben', 'Kim']); g4('mom2', 'Mom', 'washes', 'Mia', ['Mom', 'Mia', 'Ben']); g4('kim3', 'Kim', 'brushes', 'dog', ['Kim', 'dog', 'Ben']); g4('cat1', 'cat', 'washes', 'cat', ['cat', 'dog', 'Kim']); g4('dog1', 'dog', 'dries', 'dog', ['dog', 'cat', 'Ben'])
-gen('x4who', 't', 'Listen again. Who does it? Put that one on the star!', '再听一听。是谁做动作？请这一位站到星星上！')
-for v, (p, z) in VB.items(): gen('x4_' + p, 't', 'The word is %s. It needs the %s!' % (v, p), '这里说的是 %s（%s），要用%s！' % (v, z, dict(sponge='海绵', towel='毛巾', brush='刷子')[p]))
-gen('x4need', 't', 'We need an actor on the star, and one thing for the show!', '星星上要有一位演员，还要用一件道具！')
 # ---------- the child's own show ----------
 for a in ('Kim', 'Ben', 'cat'):
     for v, k in (('washes', 'sponge'), ('dries', 'towel'), ('looks at', 'glass')): line('v5_%s_%s' % (a, k), 't', '%s %s %s!' % (cap(nm(a)), v, W[a][0]))
 for w in ('myself', 'yourself', 'himself', 'herself', 'itself'): line('w_' + w, 't', cap(w) + '!')
 gen('i1', 't', 'Welcome to the fun house! Read the sentence. Who gets wet? Pull the bucket over that one, and let go!', '欢迎来到游乐屋！读一读句子，谁会被泼湿？把水桶拉到那一位头上，松手！')
-gen('i2', 't', 'The magic mirror is dark! Tap the small mirrors to turn them. Send the light to the right word. Then press Shine!', '魔法镜子黑了！点一点小镜子，让它转个方向，把光送到对的词，再按 Shine！')
+gen('i2', 't', 'The magic mirror is dark! Shine the flashlight on the right word!', '魔法镜子黑了！把手电筒对准对的词！')
 gen('i3', 't', 'This machine makes words! Push the right piece next to self, and snap!', '这台机器会拼词！把对的那一块推到 self 旁边，咔！')
-gen('i4', 't', 'You are the director! Listen. Put the one who does it on the star. Then give the right thing to the one who gets it. And press Action!', '你来当小导演！听一听：做动作的站到星星上，再把对的道具给接受动作的那一位，然后按 Action！')
+gen('i4', 't', 'Watch the show! Who gets it? Pick the word that tells what you see!', '看表演！动作做给谁了？选出和表演一样的词！')
 gen('mo1', 'm', 'Splash time!', '泼水啦！'); gen('mo2', 'm', 'Shine!', '亮起来！'); gen('mo3', 'm', 'Snap!', '咔！'); gen('mo4', 'm', 'Action!', '开演！')
 gen('ok1', 't', 'Splash! You got the right one!', '哗啦！泼对了！'); gen('ok2', 't', 'The magic mirror is right!', '魔法镜子照对了！'); gen('ok3', 't', 'Snap! The two pieces fit!', '咔！两块拼上了！'); gen('ok4', 't', 'What a great scene!', '这一幕演得真棒！')
 gen('bag0', 't', 'Tonight is your show! Who is the star?', '今晚是你的表演！谁来当主角？'); gen('bag1', 't', 'What does the star do?', '主角做什么？'); gen('bag2', 't', 'Pick a mirror!', '选一面镜子！')
