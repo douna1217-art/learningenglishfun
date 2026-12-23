@@ -26,6 +26,12 @@ A kids' English and math site. The owner reviews in Chinese: report in Chinese, 
 - The site stays English-focused: books get no Chinese labels, and Chinese text uses natural school-textbook terms.
 
 ## Teaching rules (lessons and games)
+- Plan every level from its grade's standard, and from the grades around it. Each plan says:
+  - which standard it covers (code and wording, checked against a source);
+  - what children already know from the grade before (review it briefly, don't teach it again);
+  - what is new in this grade;
+  - what is left for the next grade, and how it differs from any level on the site with the same topic.
+  The Grade 2 plan is in `tools/english_levels/grade2-plan.md`.
 - Teach before asking, one thing at a time, then practise it right away. Go from easy to hard and mix everything at the end.
 - No hints before the child answers. A wrong pick is explained, then the child picks again.
 - **Pictures, narration and on-screen text must always agree.** If the narration says "two children", exactly two children appear. Count words in sentences and signs ("two foxes") must match the number drawn, and the answer explanations must say the same number.
