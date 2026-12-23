@@ -76,4 +76,6 @@ if not SITE:
     src = rd('../abg/build_g.py'); a = src.index('s = s.replace(old, old + r"""') + len('s = s.replace(old, old + r"""'); s = s.replace(old, old + src[a:src.index('""")', a)])
     s = s.replace('</style>', '.hstop.pjump{cursor:pointer}.hstop.pjump:hover{border-color:#1E2A4A}\n.pjbar i{cursor:pointer}.pjbar i:hover{background:#7A4FD8}\n.pnote{margin-top:8px;font-size:13px;font-weight:700;color:#7A4FD8;text-align:center}\n</style>', 1).replace('src="../', 'src="https://www.learning-english-fun.com/')
     s = s.replace('  window.__lefTest = {', '  window.__v9 = 1; window.__own = mine14;\n  window.__lefTest = {')
+import re as _re
+s = _re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Grade 3 grammar: possessives. Take lost things back to their owners and put every apostrophe in the right place. Four games.">', s, count=1)
 open(REPO + '/site/english/' + ID + '.html' if SITE else H + '/games.html', 'w').write(s); print(len(s) // 1024, 'KB')

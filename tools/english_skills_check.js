@@ -69,13 +69,12 @@ setTimeout(() => { console.log("TIMED OUT: english_skills_check took over 420 s"
     await tap(page.locator('#viewSkills [data-p="grammar"]'));
     await page.waitForSelector("#viewSkills .lvt");
     ok((await page.locator("#viewSkills .lvt").count()) === 16, name + ": 16 grammar levels");
-    ok((await page.locator("#viewSkills .lvt.off").count()) === 2, name + ": 2 say Coming soon");
+    ok((await page.locator("#viewSkills .lvt.off").count()) === 0, name + ": nothing says Coming soon");
     const nextId = await page.getAttribute("#viewSkills .lvt.next", "data-id");
     ok(nextId === "g3-parts-of-speech", name + ": the Next ring is on Parts of Speech (the first level)", nextId);
     await wide("on the grammar levels");
     await shot("3grammar");
-    await tap(page.locator("#viewSkills .lvt.off").first());
-    ok(!(await page.isVisible("#readerOverlay")), name + ": a Coming soon level does not open");
+    ok(await page.evaluate(async () => { const F = window.EnglishSkills.levels("Grade 3", "grammar").map((l) => l.file); return (await Promise.all(F.map((f) => fetch(f, { method: "HEAD" }).then((r) => r.ok)))).every(Boolean) && F.every(Boolean); }), name + ": every level has its page");
     await tap(page.locator('#viewSkills .lvt[data-id="g3-comparatives"]'));
     await page.waitForSelector("#readerOverlay", { state: "visible" });
 
