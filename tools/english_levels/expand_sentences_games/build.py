@@ -80,4 +80,6 @@ if not SITE:
     s = s.replace('  window.__lefTest = {', '  window.__v9 = 1; window.__own = mine17;\n  window.__lefTest = {')
 import re as _re
 s = _re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Grade 2 grammar: expanding sentences. Pop the bubble, join the conga line, open the magic door and pick a secret. Details tell what kind, where and when. Four games.">', s, count=1)
+# the site uses its own fonts: Google Fonts is blocked in mainland China
+if SITE: s = re.sub(r'<link[^>]*fonts\.googleapis\.com/css2[^>]*>', '<link href="/fonts/fonts.css" rel="stylesheet">', re.sub(r'<link rel="preconnect"[^>]*fonts\.[^>]*>\n?', '', s)); assert 'fonts.googleapis' not in s and '/fonts/fonts.css' in s
 open(REPO + '/site/english/' + ID + '.html' if SITE else H + '/games.html', 'w').write(s); print(len(s) // 1024, 'KB')

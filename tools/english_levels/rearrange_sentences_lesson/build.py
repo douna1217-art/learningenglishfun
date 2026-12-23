@@ -138,6 +138,8 @@ s = re.sub(r'  var WB = \{.*', lambda m: '  var WB = ' + json.dumps(W, separator
 s = re.sub(r'  var SPK = \{.*', lambda m: '  var SPK = ' + json.dumps(SPK) + ';  // t = Bolt, m = Mo, a = Kim', s, count=1)
 r('  var DUR = /*DUR*/{};', '  var DUR = ' + json.dumps(DUR) + ';')
 assert 'g3-verb-tenses' not in s, [m.start() for m in re.finditer('g3-verb-tenses', s)][:3]
+# the site uses its own fonts: Google Fonts is blocked in mainland China
+if SITE: s = re.sub(r'<link[^>]*fonts\.googleapis\.com/css2[^>]*>', '<link href="/fonts/fonts.css" rel="stylesheet">', re.sub(r'<link rel="preconnect"[^>]*fonts\.[^>]*>\n?', '', s)); assert 'fonts.googleapis' not in s and '/fonts/fonts.css' in s
 if SITE:
     os.makedirs('/home/user/learningenglishfun/site/english/audio/' + ID, exist_ok=True)
     for k in A: subprocess.run(['cp', D + k + '.mp3', '/home/user/learningenglishfun/site/english/audio/' + ID + '/L-' + k + '.mp3'], check=True)

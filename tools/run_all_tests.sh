@@ -24,7 +24,7 @@ run() {
 if [ "$1" = "--one" ]; then   # one browser check: name, then its argument if it has one
   out=$(lim node "tools/$2.js" $3 2>&1); said "$2${3:+ $3}" $? "$out"; exit $fail
 fi
-for t in next_book_test first_visit_test report_card_test subject_outfits_test weekly_themes_test book_finder_test parent_report_test sightwords_test badges_test state_sync_test error_report_test festival_test daily_goals_test game_progress_test; do run $t; done
+for t in local_fonts_test next_book_test first_visit_test report_card_test subject_outfits_test weekly_themes_test book_finder_test parent_report_test sightwords_test badges_test state_sync_test error_report_test festival_test daily_goals_test game_progress_test; do run $t; done
 out=$(lim node tools/build_search_index.js --check 2>&1); said search_index_check $? "$out"
 out=$(lim python3 tools/site_audit_test.py 2>&1); said site_audit_test $? "$out"
 out=$(lim python3 tools/revoice_pages_test.py 2>&1); said revoice_pages_test $? "$out"
