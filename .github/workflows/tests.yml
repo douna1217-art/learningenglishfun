@@ -36,7 +36,8 @@ jobs:
         timeout-minutes: 10
         run: node tools/error_report_test.js
       - name: Library health check (its own tests, and the offline check on the real books)
-        timeout-minutes: 10
+        # 20, not 10: the library keeps growing and this step ran past 10 minutes on 2026-12-23
+        timeout-minutes: 20
         run: |
           command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
           python3 tools/site_audit_test.py
