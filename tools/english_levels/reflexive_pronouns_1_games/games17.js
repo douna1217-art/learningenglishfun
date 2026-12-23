@@ -124,9 +124,9 @@
   // the action flies like a boomerang: away from the one who does it and back again (reflexive), or over to another one.
   // p the thing; a, wa, (ax, ay) the one who does it; b, wb, (bx, by) the one who gets it; the drawing goes into #ac
   function act17(p, a, wa, ax, ay, b, wb, bx, by, my, cb) {
-    var self = a === b, y0 = ay - 56, y1 = by - (wb === "cat" || wb === "dog" ? 46 : 62), alive = function () { return my === run; }; $("ac").innerHTML = '<g id="acp" class="mv" style="transform:translate(' + ax + "px," + y0 + 'px)"><g id="acpb">' + prop17(p) + "</g></g>"; SFX.whoosh();
+    var self = a === b, y0 = ay - 56, y1 = by - (wb === "cat" || wb === "dog" ? 46 : 62), alive = function () { return my === run; }; $("ac").innerHTML = '<g id="acp" class="mv" style="transform:translate(' + ax + "px," + y0 + 'px)"><g id="acpb">' + pr17(p) + "</g></g>"; SFX.whoosh();
     function rub() {
-      if (!alive()) return; cls("acpb", "rub17"); if (p === "sponge") SFX.squeak(); else SFX.whir();
+      if (!alive()) return; cls("acpb", "rub17"); if (p === "sponge") SFX.squeak(); else if (p === "glass") SFX.chime(); else SFX.whir();
       later(function () { if (!alive()) return; setWho17(b, wb, p === "sponge" ? { foam: 1, face: "silly" } : { arm: "up" }); kick6(b + "b", "hop7", T(1300)); sparkle(bx, by - 90, true); }, T(700)); later(function () { if (!alive()) return; $("ac").innerHTML = ""; if (cb) cb(); }, T(1900));
     }
     if (self) { var o = ax < 300 ? 1 : -1; fly17("acp", [ax, y0], [ax + o * 90, y0 - 100], [ax + o * 165, y0 - 40], T(480), 200, alive, function () { fly17("acp", [ax + o * 165, y0 - 40], [ax + o * 150, y0 + 40], [bx, y1], T(480), 160, alive, rub); }); }
@@ -175,17 +175,19 @@
   }
 
   /* ---------- the child's own show: one choice after each game, then the five lights ---------- */
-  var FR17 = { gold: ["#FFD84D", "#B87400"], blue: ["#6DC1F5", "#1D4F8F"], pink: ["#FF9BC0", "#A81F52"] }, VB17 = { sponge: "washes", towel: "dries", brush: "brushes" };
-  var PICK17 = [["w", ["Kim", "Ben", "cat"], "Who is the <b>star</b>?", "谁来当主角？"], ["p", ["sponge", "towel", "brush"], "What does the star <b>do</b>?", "主角做什么？"], ["c", ["gold", "blue", "pink"], "Pick a <b>mirror</b>!", "选一面镜子！"]];
+  var FR17 = { gold: ["#FFD84D", "#B87400"], blue: ["#6DC1F5", "#1D4F8F"], pink: ["#FF9BC0", "#A81F52"] }, VB17 = { sponge: "washes", towel: "dries", glass: "looks at" };
+  var PICK17 = [["w", ["Kim", "Ben", "cat"], "Who is the <b>star</b>?", "谁来当主角？"], ["p", ["sponge", "towel", "glass"], "What does the star <b>do</b>?", "主角做什么？"], ["c", ["gold", "blue", "pink"], "Pick a <b>mirror</b>!", "选一面镜子！"]];
   function mine17() { return { w: my17.w || "Kim", p: my17.p || "sponge", c: my17.c || "gold" }; }
   function line17(m) { return (m.w === "cat" ? "The cat" : m.w) + " " + VB17[m.p] + " " + WHO17[m.w].self; }
-  function state17(m) { return m.p === "sponge" ? { foam: 1, face: "silly" } : { arm: "up" }; }
+  function state17(m) { return m.p === "sponge" ? { foam: 1, face: "silly" } : { arm: m.p === "glass" ? "wave" : "up" }; }
+  // a small hand mirror, only for the child's own show
+  function pr17(p) { return p !== "glass" ? prop17(p) : '<rect x="-5" y="8" width="10" height="28" rx="5" fill="#C2489B" stroke="#1E2A4A" stroke-width="3"/><ellipse cy="-8" rx="20" ry="22" fill="#FF9BC0" stroke="#1E2A4A" stroke-width="4"/><ellipse cy="-8" rx="13" ry="15" fill="#DFF5FF" stroke="#1E2A4A" stroke-width="2"/><path d="M-6 -6 L4 -17 M-2 1 L8 -10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'; }
   // the stage of the show, 600 × 330
   function stage17(id, m, st) { return house17({ g: 236 }) + '<ellipse cx="196" cy="304" rx="104" ry="22" fill="#FFF6C9" stroke="#D99A00" stroke-width="5"/><g class="tapc" id="' + id + 't">' + put17(id, m.w, 196, 302, 1.55, st) + '</g><g transform="translate(424 316)"><g id="' + id + 'm">' + mirror17(id + "x", { w: 146, h: 178, lit: 1, col: FR17[m.c], "in": refl17(m.w, 146, 178, 1.42, st) }) + "</g></g>"; }
   function photo17(id, m) { var c = FR17[m.c]; return '<g id="' + id + '"><rect x="-256" y="-148" width="512" height="296" rx="16" fill="' + c[0] + '" stroke="' + c[1] + '" stroke-width="6"/><svg x="-240" y="-132" width="480" height="264" viewBox="0 0 600 330">' + stage17(id + "s", m, state17(m)) + "</svg>" + [[-248, -140], [248, -140], [-248, 140], [248, 140]].map(function (p) { return gAt(p[0], p[1], 1, star5(14, "#fff", c[1])); }).join("") + "</g>"; }
   function bagScreen(i, cb) {
     run++; var my = run, K = PICK17[i], chosen = false; bag.push(i); gtitle.innerHTML = "<b>🎪 My show</b><span>我的表演</span>";
-    function art(v) { return i === 0 ? gAt(0, 42, 0.74, who17(v, {})) : i === 1 ? gAt(0, -10, 1, prop17(v)) + tt9({ sponge: "wash", towel: "dry", brush: "brush" }[v], 0, 41, 20, "#1E2A4A", 800) : gAt(0, 42, 0.5, mirror17("ar_" + v, { w: 110, h: 104, lit: 1, col: FR17[v] })); }
+    function art(v) { return i === 0 ? gAt(0, 42, 0.74, who17(v, {})) : i === 1 ? gAt(0, v === "glass" ? -16 : -10, v === "glass" ? 0.8 : 1, pr17(v)) + tt9({ sponge: "wash", towel: "dry", glass: "look at" }[v], 0, 41, 20, "#1E2A4A", 800) : gAt(0, 42, 0.5, mirror17("ar_" + v, { w: 110, h: 104, lit: 1, col: FR17[v] })); }
     function draw() {
       var m = mine17(); world('<rect width="600" height="330" fill="#EFE6FF"/><g transform="translate(206 165) scale(.76)">' + photo17("mp", m) + "</g>" + K[1].map(function (v, j) { var on = my17[K[0]] === v && chosen; return '<g class="tapc pk10" data-i="' + j + '" transform="translate(508 ' + (62 + j * 102) + ')"><rect x="-82" y="-48" width="164" height="96" rx="14" fill="#fff" stroke="' + (on ? "#1F9E5A" : "#FFB020") + '" stroke-width="' + (on ? 8 : 4) + '"/>' + art(v) + "</g>"; }).join("") + '<g id="fx"></g>');
       each(document.querySelectorAll(".pk10"), function (e) { e.addEventListener("click", function () { if (my !== run || locked()) return; my17[K[0]] = K[1][+e.getAttribute("data-i")]; chosen = true; draw(); SFX.chime(); sparkle(206, 220, true); if (!$("nextq")) nextBtn(cb, "Next game ▶ <small>下一个游戏</small>", true); }); });
@@ -205,7 +207,7 @@
     window.__e = function () { return { can: can(), P: XM.map(function (x) { return [x, 200]; }), over: over }; }; say("snap", done9(my, function () { busy = false; }));
   }
   function show17(done) {
-    run++; var my = run, open = false, m = mine17(), v = "v5_" + m.w + "_" + m.p, st0 = m.p === "towel" ? { wet: 1 } : { mess: m.w === "cat" ? 0 : 1 }; gtitle.innerHTML = "<b>🎉 Show time!</b><span>演出开始</span>";
+    run++; var my = run, open = false, m = mine17(), v = "v5_" + m.w + "_" + m.p, st0 = m.p === "towel" ? { wet: 1 } : m.p === "glass" ? {} : { mess: m.w === "cat" ? 0 : 1 }; gtitle.innerHTML = "<b>🎉 Show time!</b><span>演出开始</span>";
     world(stage17("sw", m, st0) + '<g id="wds"></g><g id="ac"></g><g transform="translate(300 38)"><rect x="-196" y="-24" width="392" height="48" rx="12" fill="#fff" stroke="' + FR17[m.c][1] + '" stroke-width="5"/>' + tt9(line17(m) + "!", 0, 12, 32, "#1E2A4A", 800) + '</g><g id="fx"></g>');
     panel.innerHTML = '<div class="q"><div class="task"><b>My fun house show!</b><small>我的游乐屋表演！</small></div><div class="note" id="note">👏 Tap the star! 点一点主角，再演一次！</div></div>'; confetti(40); SFX.fanfare(); BX9 = [120, 210, 300, 390, 480];
     function act() { act17(m.p, "sw", m.w, 196, 288, "sw", m.w, 196, 288, my, function () { if (my !== run) return; $("swm").innerHTML = mirror17("swx", { w: 146, h: 178, lit: 1, col: FR17[m.c], "in": refl17(m.w, 146, 178, 1.42, state17(m)) }); SFX.cheer(); open = true; }); }

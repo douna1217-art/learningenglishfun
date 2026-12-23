@@ -56,7 +56,7 @@ for v, (p, z) in VB.items(): gen('x4_' + p, 't', 'The word is %s. It needs the %
 gen('x4need', 't', 'We need an actor on the star, and one thing for the show!', '星星上要有一位演员，还要用一件道具！')
 # ---------- the child's own show ----------
 for a in ('Kim', 'Ben', 'cat'):
-    for v in VB: line('v5_%s_%s' % (a, VB[v][0]), 't', '%s %s %s!' % (cap(nm(a)), v, W[a][0]))
+    for v, k in (('washes', 'sponge'), ('dries', 'towel'), ('looks at', 'glass')): line('v5_%s_%s' % (a, k), 't', '%s %s %s!' % (cap(nm(a)), v, W[a][0]))
 for w in ('myself', 'yourself', 'himself', 'herself', 'itself'): line('w_' + w, 't', cap(w) + '!')
 gen('i1', 't', 'Welcome to the fun house! Read the sentence. Who gets wet? Pull the bucket over that one, and let go!', '欢迎来到游乐屋！读一读句子，谁会被泼湿？把水桶拉到那一位头上，松手！')
 gen('i2', 't', 'The magic mirror is dark! Tap the small mirrors to turn them. Send the light to the right word. Then press Shine!', '魔法镜子黑了！点一点小镜子，让它转个方向，把光送到对的词，再按 Shine！')
