@@ -66,7 +66,8 @@ setTimeout(() => { console.log("TIMED OUT: english_skills_check took over 420 s"
     await tap(page.locator('#viewSkills [data-p="grammar"]'));
     await page.waitForSelector("#viewSkills .skp.gr");
     ok((await page.locator("#viewSkills .skp.gr").count()) === 7, name + ": seven grade cards in Grammar");
-    ok(/Grade 2.*3 levels/.test(await page.textContent('#viewSkills [data-g="Grade 2"]')), name + ": the Grade 2 card says 3 levels");
+    const made = await page.evaluate(() => window.EnglishSkills.levels("Grade 2", "grammar").filter((l) => l.file).length);
+    ok(made >= 6 && new RegExp("Grade 2.*\\b" + made + " levels").test(await page.textContent('#viewSkills [data-g="Grade 2"]')), name + ": the Grade 2 card says how many levels are made (" + made + ")");
     ok(/Grade 3.*16 levels/.test(await page.textContent('#viewSkills [data-g="Grade 3"]')), name + ": the Grade 3 card says 16 levels");
     ok((await page.locator("#viewSkills .skp.gr.off").count()) === 5, name + ": the other grades say Coming soon");
     await wide("on the grades");
