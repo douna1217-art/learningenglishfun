@@ -110,23 +110,23 @@
   function playG3(r, done, first) {
     if (r >= R3.length) return done();
     title(GAMES[2], (r + 1) + " / " + R3.length);
-    var it = R3[r], my = run, busy = true, over = false, missed = false, W = it.base.concat(it.grp), n = W.length, g0 = it.base.length, fs = 27, Y = 290, gp = 7, ws, X = [], A = -1, B = -1, dn = false, fr = -1, HM = [76, 128];
+    var it = R3[r], my = run, busy = true, over = false, missed = false, W = it.base.concat(it.grp), n = W.length, g0 = it.base.length, fs = 27, Y = 290, gp = 7, ws, X = [], A = -1, B = -1, dn = false, fr = -1, tk = 0, HM = [76, 128];
     function wd(t) { return Math.max(38, t.length * fs * 0.545 + 18); }
     do { ws = W.map(function (t, i) { return wd(t + (i === n - 1 ? "." : "")); }); var tot = ws.reduce(function (a, b) { return a + b; }, 0) + (n - 1) * gp; if (tot > 560) fs *= 0.97; } while (tot > 560);
     (function () { var x = 300 - tot / 2; ws.forEach(function (w, i) { X[i] = x + w / 2; x += w + gp; }); })();
     function tile(i) { return '<g id="wt' + i + '" class="mv" style="transform:translate(' + X[i].toFixed(1) + "px," + Y + 'px)"><rect x="' + -ws[i] / 2 + '" y="-24" width="' + ws[i] + '" height="48" rx="10" fill="#fff"' + s19("#5A2A9E", 4) + "/>" + tt9(W[i] + (i === n - 1 ? "." : ""), 0, fs * 0.35, fs, K19, 700) + "</g>"; }
     world(bg3(it) + '<g id="star">' + star3(it) + '</g><rect y="258" width="600" height="80" fill="#4FB3F0"/>' + waves21(262, "#4FB3F0", "#1D6FB0") + '<g id="tl">' + W.map(function (_, i) { return tile(i); }).join("") + '</g><g id="rp"></g><g id="pa" class="mv" style="transform:translate(' + HM[0] + "px," + HM[1] + 'px)">' + parr21({ fly: 1 }) + '</g><g id="fx"></g>');
     var z = $("sv"); z.style.touchAction = "none";
-    panel.innerHTML = taskHTML("Which words tell <b>" + it.k + "</b>? Rope the whole group!", "哪些词说的是“" + (it.k === "when" ? "什么时候" : "在哪里") + "”？用手指画过整组词，或者点第一个和最后一个！", listen17());
+    panel.innerHTML = taskHTML("Which words tell <b>" + it.k + "</b>? Rope the whole group!", "哪些词说的是“" + (it.k === "when" ? "什么时候" : "在哪里") + "”？用手指画过整组词，或者一个一个点！", listen17());
     function can() { return !busy && !over && !locked() && my === run; }
     function ask() { sayAll([it.p, "q3_" + it.k]); }
     function at(x, y) { if (y < Y - 44 || y > Y + 44) return -1; var b = 0; X.forEach(function (q, i) { if (Math.abs(q - x) < Math.abs(X[b] - x)) b = i; }); return b; }
     function rope() { if (A < 0) { $("rp").innerHTML = ""; return; } var a = Math.min(A, B), b = Math.max(A, B), l = X[a] - ws[a] / 2 - 6, w = X[b] + ws[b] / 2 + 6 - l, R = '<rect x="' + l + '" y="' + (Y - 32) + '" width="' + w + '" height="64" rx="20" fill="none"'; $("rp").innerHTML = '<g style="pointer-events:none">' + R + s19("#5A3410", 11) + "/>" + R + s19("#E8B45A", 6) + '/><path transform="translate(' + (l + w / 2) + " " + (Y - 32) + ')" d="M0 0 q-22 -22 -24 -5 q2 10 24 5 q22 -22 24 -5 q-2 10 -24 5Z" fill="#E8B45A"' + s19("#5A3410", 3.500) + "/></g>"; }
-    z.onpointerdown = function (e) { if (!can()) return; var p = evx(e), i = at(p[0], p[1]); if (i < 0) return; dn = true; fr = A; if (A < 0) A = i; else if (fr >= 0) { B = i; rope(); return; } B = i; SFX.pop(); rope(); };
-    z.onpointermove = function (e) { if (!dn || !can()) return; var p = evx(e), i = at(p[0], Y); if (i !== B) { B = i; SFX.pop(); rope(); } };
-    z.onpointerup = z.onpointercancel = function () { if (!dn) return; dn = false; if (!can() || my !== run) return; if (A === B && fr < 0) return; go(Math.min(A, B), Math.max(A, B)); };
+    z.onpointerdown = function (e) { if (!can()) return; var p = evx(e), i = at(p[0], p[1]); if (i < 0) return; dn = true; tk++; fr = A; if (A < 0) A = B = i; else { var l = Math.min(A, B, i); B = Math.max(A, B, i); A = l; } SFX.pop(); rope(); };
+    z.onpointermove = function (e) { if (!dn || !can()) return; if (fr >= 0) return; var p = evx(e), i = at(p[0], Y); if (i !== B) { B = i; SFX.pop(); rope(); } };
+    z.onpointerup = z.onpointercancel = function () { if (!dn) return; dn = false; if (!can() || my !== run) return; var a = Math.min(A, B), b = Math.max(A, B), k = tk; if (a === b && fr < 0) return; if (fr < 0 || (a === g0 && b === n - 1)) return go(a, b); later(function () { if (my === run && k === tk && !dn && can()) go(a, b); }, T(2600)); };
     function go(a, b) {
-      busy = true; try { player.pause(); } catch (e) {} var gx = (X[a] - ws[a] / 2 + X[b] + ws[b] / 2) / 2, ok = a === g0 && b === n - 1; SFX.whoosh(); moveTo("pa", gx, Y - 36, 0, T(450));
+      busy = true; tk++; try { player.pause(); } catch (e) {} var gx = (X[a] - ws[a] / 2 + X[b] + ws[b] / 2) / 2, ok = a === g0 && b === n - 1; SFX.whoosh(); moveTo("pa", gx, Y - 36, 0, T(450));
       later(function () {
         if (my !== run) return; var i; if (ok) return win(gx);
         for (i = a; i <= b; i++) moveTo("wt" + i, X[i], Y - 84, 0, T(380)); $("rp").innerHTML = ""; moveTo("pa", gx, Y - 120, 0, T(380));

@@ -81,7 +81,7 @@
       steps: [
         ["e0", "<b>The dog plays at the beach.</b> Where? <b>At the beach.</b>", "The dog plays at the beach. 狗在海滩上玩。在哪里？At the beach，在海滩上。", function () { deck21({ p: scene20("beach"), cast: moL21(50, 326, 0.66) + prof(552, 326, 0.6), grp: at20(300, play20({}), 1.05) }); var W = ["The dog", "plays", "at the beach."]; setG("sb", rw21(W, null, {})); atW("e0", "where", function () { setG("sb", rw21(W, ["", "", "where"], {})); cls("b2", "glo20"); addLb21(2, 2, "where"); }); H9("e0", 700); }],
         ["e2", "<b>The ducks swim in the rain.</b> Where? <b>In the rain.</b> These words are one group.", "The ducks swim in the rain. 鸭子们在雨里游泳。在哪里？In the rain，在雨里。这几个词是一组。", function () { rain21s(); ropeRow21(RW7); atW("e2", "where", function () { ["b2", "b3", "b4"].forEach(function (i) { cls(i, "glo20"); }); addLb21(2, 4, "where"); }); H9("e2", 700); }],
-        ROPE21("eq1", "Tie a rope around the group. Tap its first word and its last word!", "用绳子把这一组词绑起来。点这组词的第一个词和最后一个词！", { W: RWf("The ducks|swim|in|the|rain"), want: [2, 4], B: B7, from: N3, set: function () { rain21s(); } }, "<b>In the rain!</b> Now the group can move together.", "in the rain，在雨里！现在这组词可以一起移动了。", NOW("eq1")),
+        ROPE21("eq1", "Tie a rope around the group. Tap all its words!", "用绳子把这一组词绑起来。把这组词一个一个点出来！", { W: RWf("The ducks|swim|in|the|rain"), want: [2, 4], B: B7, from: N3, set: function () { rain21s(); } }, "<b>In the rain!</b> Now the group can move together.", "in the rain，在雨里！现在这组词可以一起移动了。", NOW("eq1")),
         FRONT21("eq2", "Now move the place to the front!", "现在把表示地点的词移到句首！", { B: B7, ans: 2, to: FR, rope: 2, set: function () { rain21s(); }, good: function () { SFX.quack(); return 400; } }, "<b>In the rain the ducks swim.</b> Same meaning!", "In the rain the ducks swim. 在雨里，鸭子们在游泳。意思一样！",
           [["eq2no0", "<b>The ducks</b> tells us who. Which group tells us where?", "The ducks 告诉我们是谁。哪一组词告诉我们在哪里？"], ["eq2no1", "Oops! <b>Swim</b> tells us what the ducks do. Which group tells us where?", "哎呀！swim 告诉我们鸭子做什么。哪一组词告诉我们在哪里？"], null]),
         ROPE21("eq3", "<b>The crabs dance on the ship.</b> Tie up the place, and it goes to the front!", "The crabs dance on the ship. 螃蟹们在船上跳舞。把表示地点的那组词绑起来，它就会移到句首！", { W: RWf("The crabs|dance|on|the|ship"), want: [2, 4], B: B8, from: N3, to: FR, go: 1, set: function () { deck21({ grp: crabs21() }); }, good: function () { SFX.tune(); return 500; } }, "Yes! <b>On the ship the crabs dance.</b>", "对！On the ship the crabs dance. 在船上，螃蟹们在跳舞。", NOW("eq3")),
@@ -155,7 +155,7 @@
     return [key, en, zh, function () { q.set(); frontRow21(q.B, N3, q.rope); }, q];
   }
   function ROPE21(key, en, zh, q, ok, okzh, nos) {
-    q.act9 = "rope"; q.nos = nos; q.ok = [key + "ok", ok, okzh]; q.hint = "Tap the first word and the last word <small>点第一个词，再点最后一个词</small>";
+    q.act9 = "rope"; q.nos = nos; q.ok = [key + "ok", ok, okzh]; q.hint = "Tap the words, or draw over them <small>一个一个点，也可以一次划过去</small>";
     q.onOk = function () { var m = {}; setG("ui", ""); if (q.go) { litB21(key + "ok", q.B, q.to); addLb21(0, 0, "where"); } else { addLb21(2, 2, "where"); m.b2 = "in the rain"; light20(key + "ok", m); } H9(key + "ok", 900); };
     return [key, en, zh, function () { q.set(); ropeRow21(q.W); }, q];
   }

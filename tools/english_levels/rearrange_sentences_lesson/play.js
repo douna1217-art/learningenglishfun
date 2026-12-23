@@ -115,8 +115,8 @@ let pass = 0, fail = 0, rr = 0; const ok = (c, n) => { if (c) pass++; else { fai
               const F = await pt(t.x + 10, 38); await rdy(); await tapB(0); await again(0, t.key + "no0"); if (name === "laptop" || name === "phone") await dragB(1, F[0], F[1]); else await tapB(1); await again(1, t.key + "no1");
               if (name === "tablet") await tapB(2); else await dragB(2, F[0], F[1]);
             } else {
-              const [A, B] = t.want, rng = async (a, b, d) => { if (d) { const [X, Y] = await mid(b); await dragB(a, X, Y); } else { await tapB(a); await p.waitForTimeout(250 / RATE); await tapB(b); } };
-              await rng(A + 1, B, drag0); await again(0, t.key + "no0"); await rng(A - 1, B, !drag0); await again(1, t.key + "no1"); await rng(B, B, false); await again(2, t.key + "no0"); await tapB(A); await p.waitForTimeout(250 / RATE); await snap("half-" + t.key); if (name === "phone" || name === "wide") await tapB(B); else { await tapB(B); }
+              const [A, B] = t.want, rng = async (a, b, d) => { if (d) { const [X, Y] = await mid(b); await dragB(a, X, Y); } else { await tapB(a); await p.waitForTimeout(250 / RATE); for (let w = a + 1; w <= b; w++) { await tapB(w); await p.waitForTimeout(250 / RATE); } } };
+              await rng(A + 1, B, drag0); await again(0, t.key + "no0"); await rng(A - 1, B, !drag0); await again(1, t.key + "no1"); await tapB(B); await p.waitForTimeout(250 / RATE); await tapB(B); await again(2, t.key + "no0"); await tapB(A); await p.waitForTimeout(250 / RATE); await snap("half-" + t.key); if (name === "phone" || name === "wide") { await tapB(A + 1); await p.waitForTimeout(900 / RATE); await tapB(B); } else await tapB(B);
             }
             await p.waitForFunction((k) => window.__key === k + "ok", t.key, { timeout: 20000, polling: 40 }); ok(true, ""); await p.waitForTimeout(1500 / RATE); await snap("ok-" + t.key);
             await p.waitForFunction(() => window.__player.ended, null, { timeout: 60000, polling: 40 }).catch(() => {}); await snap("go-" + t.key);

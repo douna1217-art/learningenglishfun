@@ -144,11 +144,11 @@
   function ropeRow21(W) { setG("sb", rw21(capW21(W), null, { gap: 7 })); }
   function lasso21(a, b) { var A = ROW21.P[a], Z = ROW21.P[b], x0 = A.x - A.w / 2 - 7, w = Z.x + Z.w / 2 + 7 - x0, h = ROW21.fs * 1.75 + 14; return '<g id="las" class="mv" style="transform:translate(' + (x0 + w / 2) + "px," + ROW21.y + 'px)"><g><rect x="' + -w / 2 + '" y="' + -h / 2 + '" width="' + w + '" height="' + h + '" rx="16" fill="none"' + s19("#5A3410", 10) + '/><rect x="' + -w / 2 + '" y="' + -h / 2 + '" width="' + w + '" height="' + h + '" rx="16" fill="none"' + s19("#E8B45A", 5) + '/><path d="M' + (w / 2 - 6) + " " + (h / 2) + ' q-20 20 -22 5 q2 -9 22 -5 q20 20 22 5 q-2 -9 -22 -5Z" fill="#E8B45A"' + s19("#5A3410", 3) + "/></g></g>"; }
   function ropeTask21(q, cb) {
-    var U = base21(q), P = ROW21.P, y = ROW21.y, st = -1, T = U.T; T.want = q.want; T.n = P.length;
+    var U = base21(q), P = ROW21.P, y = ROW21.y, st = -1, en = -1, tk = 0, T = U.T; T.want = q.want; T.n = P.length;
     function near(x) { var b = 0, d = 1e9; P.forEach(function (p, i) { var z = Math.max(0, Math.abs(x - p.x) - p.w / 2); if (z < d) { d = z; b = i; } }); return b; }
     function show2(a, b) { setG("act", lasso21(Math.min(a, b), Math.max(a, b))); }
     function done(a, b) {
-      var lo = Math.min(a, b), hi = Math.max(a, b); st = -1; U.lock(); show2(lo, hi); SFX.click();
+      var lo = Math.min(a, b), hi = Math.max(a, b); st = en = -1; tk++; U.lock(); show2(lo, hi); SFX.click();
       if (lo === q.want[0] && hi === q.want[1]) {
         later(function () { setG("act", ""); var o = q.from; setG("sb", rw21(tx21(q.B, o), q.go ? null : ks21(q.B, o).map(function (k, i) { return i === o.length - 1 ? k : ""; }), { rope: o.length - 1 })); SFX.chime(); if (!q.go) return U.yes(cb); later(function () { toFront21(q.B, o, q.to, o.length - 1, function () { top21(q.B, q.to, { rope: 0 }); U.yes(cb); }); }, 350); }, 350); return;
       }
@@ -159,13 +159,15 @@
       later(function () { for (var i = lo; i <= hi; i++) put21("b" + i, P[i].x, y, 480); SFX.boing(); }, 1500);
       U.no(q.nos[lo >= q.want[0] && hi <= q.want[1] ? 0 : 1], 1700);
     }
+    // one word after the other: the rope grows with every tap; the whole group is tied at once, anything else after a short wait
+    function add(i) { var n = ++tk; if (st < 0) { st = en = i; return; } st = Math.min(st, i); en = Math.max(en, i); show2(st, en); if (st === q.want[0] && en === q.want[1]) return done(st, en); later(function () { if (n === tk && st >= 0 && U.ok()) done(st, en); }, 2600); }
     P.forEach(function (p, i) {
       var e = $("b" + i); e.classList.add("grabT");
       e.addEventListener("pointerdown", function (ev) {
         if (!U.ok()) return; ev.preventDefault(); U.stop(); var k = 600 / $("sv").getBoundingClientRect().width, sx = ev.clientX, mvd = false, z = i;
         if (st < 0) show2(i, i);
         function mv(m) { if (Math.abs(m.clientX - sx) > 9) mvd = true; if (mvd && st < 0) { var r = $("sv").getBoundingClientRect(), nz = near((m.clientX - r.left) * k); if (nz !== z) { z = nz; show2(i, z); SFX.tap(); } } }
-        function up() { document.removeEventListener("pointermove", mv); document.removeEventListener("pointerup", up); document.removeEventListener("pointercancel", up); if (!U.ok()) return; if (st >= 0) return done(st, i); if (mvd && z !== i) return done(i, z); st = i; SFX.tap(); }
+        function up() { document.removeEventListener("pointermove", mv); document.removeEventListener("pointerup", up); document.removeEventListener("pointercancel", up); if (!U.ok()) return; if (st < 0 && mvd && z !== i) return done(i, z); SFX.tap(); add(i); }
         document.addEventListener("pointermove", mv); document.addEventListener("pointerup", up); document.addEventListener("pointercancel", up);
       });
     });

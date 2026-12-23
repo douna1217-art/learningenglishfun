@@ -63,7 +63,7 @@ for a, _ in W5:
 for c, t in C5: line('e_' + c, 't', t + '!'); line('f_' + c, 't', cap(t) + ',')
 gen('i1', 't', 'The words are mixed up! Look at the picture. Put the planks in order, and the pirate can walk to the island!', '词都乱了！看看图片，把木板按顺序放好，海盗就能走到岛上！')
 gen('i2', 't', 'Look in the spyglass, and look at our movie! Turn the wheel, and see what happens. When the two are the same, press Action!', '看看望远镜，再看看我们的电影！转动船舵，看看会发生什么。两边一样的时候，就按 Action！')
-gen('i3', 't', 'The parrot can take words to the front! Draw your rope over the whole group. You can also tap the first word and the last word!', '鹦鹉能把词搬到句首！用手指画绳子，圈住整组词。也可以点这组词的第一个和最后一个！')
+gen('i3', 't', 'The parrot can take words to the front! Draw your rope over the whole group. You can also tap the words!', '鹦鹉能把词搬到句首！用手指画绳子，圈住整组词。也可以把词一个一个点出来！')
 gen('i4', 't', 'The octopus guards the treasure! Listen to the octopus. Which chest means the same?', '章鱼守着宝藏！听听章鱼说的话。哪个宝箱的意思一样？')
 gen('q1', 't', 'Which plank comes first?', '哪块木板放在最前面？'); gen('q2', 't', 'Is it the same as in the spyglass?', '和望远镜里的一样吗？'); gen('q4', 't', 'Which chest means the same?', '哪个宝箱的意思一样？')
 gen('ok1', 't', 'The bridge is strong!', '桥很结实！'); gen('ok2', 't', 'Action! The same movie!', '开拍！电影一样了！'); gen('ok3', 't', 'A new order, and the same meaning!', '词序变了，意思没变！'); gen('ok4', 't', 'Gold! It means the same!', '金币！意思一样！')
