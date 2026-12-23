@@ -41,6 +41,12 @@
   function way15(k, s) {
     return '<g transform="scale(' + (s || 1) + ')">' + (k === "add" ? gAt(-24, 0, 0.8, tile15("p")) + '<g transform="translate(-4 0) scale(.8)">' + tail15("ed") + "</g>" : k === "e" ? gAt(-26, 0, 0.8, tile15("l")) + gAt(16, 0, 0.8, tile15("e", "e")) + '<path d="M36 0 h16 m-7 -7 l7 7 -7 7" stroke="#6B4BC4" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' : k === "two" ? gAt(-17, 0, 0.8, tile15("t", "twin")) + gAt(17, 0, 0.8, tile15("t", "twin")) : gAt(-30, 0, 0.8, tile15("y", "y")) + '<path d="M-10 0 h18 m-7 -7 l7 7 -7 7" stroke="#1F8A5B" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' + gAt(30, 4, 0.8, tile15("i", "i"))) + "</g>";
   }
+  // the four ways, each shown on one whole word: jump+ed, bak(e)+ed with the e crossed out, hop+p+ed, fl+i+es. About 100 wide
+  function wword15(k, s) {
+    var W = { add: ["jump", "", "ed", 16], e: ["bak", "e", "ed", 5], two: ["hop", "p", "ed", 5], y: ["fl", "i", "es", -10] }[k], C = { e: ["#D9CCFF", "#6B4BC4"], two: ["#FFE08A", "#B87400"], y: ["#C8F0DC", "#1F8A5B"] }[k], x = W[3], m = W[1] ? 11 : 1;
+    function t(w, x, an, c) { return '<text x="' + x + '" y="9" text-anchor="' + an + '" font-size="26" font-weight="800" fill="' + c + '">' + w + "</text>"; }
+    return '<g transform="scale(' + (s || 1) + ')">' + t(W[0], x - m, "end", "#1E2A4A") + (W[1] ? '<rect x="' + (x - 9.5) + '" y="-14" width="19" height="29" rx="5" fill="' + C[0] + '" stroke="' + C[1] + '" stroke-width="2.5"/>' + t(W[1], x, "middle", "#1E2A4A") + (k === "e" ? '<path d="M' + (x - 11) + " 14 L" + (x + 11) + ' -13" stroke="#E5533D" stroke-width="4" stroke-linecap="round"/>' : "") : "") + t(W[2], x + m, "start", "#D2491B") + "</g>";
+  }
   /* ---------- actors: a rabbit that hops or hopes, the secret guest ---------- */
   // m: "hop" (in the air, legs back) | "hope" (sits and looks at a dream carrot) | "" sits
   function rabbit15(s, m) {

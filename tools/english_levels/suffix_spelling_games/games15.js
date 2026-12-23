@@ -83,7 +83,7 @@
   /* ================= game 3: Tail Express ================= */
   var ON15 = [], WAY15 = ["add", "e", "two", "y"], WN15 = { add: "Just add", e: "Drop e", two: "Double", y: "y → i" };
   function wagon15(k, i) {
-    var c = [["#FF9F6B", "#A8431B"], ["#B9A6F2", "#5A3FA8"], ["#FFD35C", "#B87400"], ["#8FDDB6", "#1F8A5B"]][i]; return '<rect x="-62" y="-86" width="124" height="80" rx="12" fill="' + c[0] + '" stroke="' + c[1] + '" stroke-width="5"/><rect x="-54" y="-60" width="108" height="48" rx="9" fill="#fff"/>' + gAt(0, -34, 0.78, way15(k)) + tt9(WN15[k], 0, -66, 17, "#1E2A4A", 800) + '<circle cx="-34" cy="0" r="13" fill="#33437F" stroke="#1E2A4A" stroke-width="4"/><circle cx="34" cy="0" r="13" fill="#33437F" stroke="#1E2A4A" stroke-width="4"/>';
+    var c = [["#FF9F6B", "#A8431B"], ["#B9A6F2", "#5A3FA8"], ["#FFD35C", "#B87400"], ["#8FDDB6", "#1F8A5B"]][i]; return '<rect x="-62" y="-86" width="124" height="80" rx="12" fill="' + c[0] + '" stroke="' + c[1] + '" stroke-width="5"/><rect x="-54" y="-60" width="108" height="48" rx="9" fill="#fff"/>' + gAt(0, -36, 0.98, wword15(k)) + tt9(WN15[k], 0, -66, 17, "#1E2A4A", 800) + '<circle cx="-34" cy="0" r="13" fill="#33437F" stroke="#1E2A4A" stroke-width="4"/><circle cx="34" cy="0" r="13" fill="#33437F" stroke="#1E2A4A" stroke-width="4"/>';
   }
   function playG3(r, done, first) {
     if (r >= R3.length) return done(); if (!r) ON15 = [];
