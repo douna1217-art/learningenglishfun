@@ -16,12 +16,12 @@ def g1(id, a, A, t, b, B, zh, bad):
         x=[say('w1_%s%d' % (id, i), q[2], q[3]) for i, q in enumerate(bad)]))
 def thing(t, q, z): return ['%s? What about %s? Crash! This is not a complete sentence.' % (cap(t), q), '%s怎么了？没有说。哐当！这不是完整的句子。' % z]
 def place(t, z): return ['%s? That only tells where. Who is there? What do they do? This is not a complete sentence!' % cap(t), '%s？这只说了在哪里。是谁？在做什么？这不是完整的句子！' % z]
-g1('draw', 'Kim draws', ['Kim', 'draw'], 'and', 'Mia reads.', ['Mia', 'read'], 'Kim 在画画，Mia 在看书。', [['a red book.', 'book'] + thing('a red book', 'the book', '一本红色的书'), ['in the park.', 'park'] + place('in the park', '在公园里')])
-g1('drum', 'The bear sleeps', ['bear', 'sleep'], 'but', 'Ben plays the drum.', ['Ben', 'drum'], '熊在睡觉，Ben 却在打鼓。', [['a big drum.', 'drum'] + thing('a big drum', 'the drum', '一个大鼓'), ['in the garden.', 'park'] + place('in the garden', '在花园里')])
+g1('dan', 'Kim dances', ['Kim', 'dance'], 'and', 'Mia sings.', ['Mia', 'sing'], 'Kim 在跳舞，Mia 在唱歌。', [['a funny song.', 'song'] + thing('a funny song', 'the song', '一首好笑的歌'), ['in the street.', 'park'] + place('in the street', '在街上')])
+g1('drum', 'The bear blows bubbles', ['bear', 'bub'], 'and', 'Ben plays the drum.', ['Ben', 'drum'], '熊在吹泡泡，Ben 在打鼓。', [['a big drum.', 'drum'] + thing('a big drum', 'the drum', '一个大鼓'), ['on the road.', 'park'] + place('on the road', '在路上')])
 g1('big', 'The lion is big', ['lion', ''], 'but', 'the duck is small.', ['duck', ''], '狮子很大，鸭子却很小。', [['a small duck.', 'duck'] + thing('a small duck', 'the duck', '一只小鸭子'), ['in the pond.', 'pond'] + place('in the pond', '在池塘里')])
-g1('pie', 'The monkey eats a pie', ['monkey', 'pie'], 'and', 'the frog jumps.', ['frog', 'jump'], '猴子在吃馅饼，青蛙在跳。', [['a green frog.', 'frog'] + thing('a green frog', 'the frog', '一只绿色的青蛙'), ['on the road.', 'park'] + place('on the road', '在路上')])
-g1('sea', 'The crab dances', ['crab', 'dance'], 'and', 'the parrot sings.', ['parrot', 'sing'], '螃蟹在跳舞，鹦鹉在唱歌。', [['a funny song.', 'song'] + thing('a funny song', 'the song', '一首好笑的歌'), ['at the beach.', 'beach'] + place('at the beach', '在海边')])
-g1('soup', 'Ben eats soup', ['Ben', 'soup'], 'and', 'the cat sleeps.', ['cat', 'sleep'], 'Ben 在喝汤，猫在睡觉。', [['a sleepy cat.', 'cat'] + thing('a sleepy cat', 'the cat', '一只困困的猫'), ['at the table.', 'park'] + place('at the table', '在桌子旁边')])
+g1('flag', 'The monkey waves a flag', ['monkey', 'flag'], 'and', 'the frog jumps.', ['frog', 'jump'], '猴子在挥旗子，青蛙在跳。', [['a green frog.', 'frog'] + thing('a green frog', 'the frog', '一只绿色的青蛙'), ['by the lamp.', 'park'] + place('by the lamp', '在路灯旁边')])
+g1('sea', 'The crab dances', ['crab', 'dance'], 'and', 'the parrot sings.', ['parrot', 'sing'], '螃蟹在跳舞，鹦鹉在唱歌。', [['a red balloon.', 'bal'] + thing('a red balloon', 'the balloon', '一个红气球'), ['at the beach.', 'beach'] + place('at the beach', '在海边')])
+g1('loud', 'The dog is loud', ['dog', 'sing'], 'but', 'the cat is quiet.', ['cat', 'still'], '狗很吵，猫却很安静。', [['a quiet cat.', 'cat'] + thing('a quiet cat', 'the cat', '一只安静的猫'), ['at the parade.', 'park'] + place('at the parade', '在游行队伍里')])
 # ---------- game 2: Which Way? And adds one more thing; but brings something different ----------
 def g2(id, w, a, t, ok, no, zh, why, wz):
     s = '%s, %s %s' % (a, t, ok); D['G2'].append(dict(id=id, w=w, a=a + ',', t=t, ok=ok, no=no, s=s, zh=zh, p=line('p2_' + id, 't', '%s, %s ...' % (a, t)), v2=line('v2_' + id, 't', s), tag='b' if t == 'but' else 'a', q='Finish the compound sentence: %s, %s ___' % (a, t), ans=ok, opts=[ok, no], x=say('w2_' + id, why, wz)))
@@ -36,31 +36,31 @@ g2('ca', 'cat', 'The cat is little', 'but', 'it can carry the bear.', 'it has li
 def g3(id, two, s, A, B, zh, parts, why, wz):
     D['G3'].append(dict(id=id, two=two, s=s, A=A, B=B, zh=zh, parts=parts, t='and' if ' and ' in s else 'but', p=line('p3_' + id, 't', s), tag='t', q='One sentence or two? %s' % s, ans='two sentences' if two else 'one sentence', opts=['two sentences', 'one sentence'], x=say('w3_' + id, why, wz)))
 def tw(id, a, t, b, A, B, zh, za, zb): g3(id, 1, '%s, %s %s.' % (a, t, b), A, B, zh, [a + '.', cap(b) + '.'], 'Listen. %s. %s. Each float can go alone. That is two complete sentences!' % (a, cap(b)), '听：%s。%s。每辆花车都能自己走，这是两个完整的句子！' % (za, zb))
-tw('kim', 'Kim reads', 'and', 'Mia sings', ['Kim', 'read'], ['Mia', 'sing'], 'Kim 在看书，Mia 在唱歌。', 'Kim 在看书', 'Mia 在唱歌')
-tw('duck', 'The duck is loud', 'but', 'the rabbit is quiet', ['duck', 'sing'], ['bunny', 'read'], '鸭子很吵，兔子却很安静。', '鸭子很吵', '兔子很安静')
+tw('kim', 'Kim waves', 'and', 'Mia sings', ['Kim', 'wave'], ['Mia', 'sing'], 'Kim 在挥手，Mia 在唱歌。', 'Kim 在挥手', 'Mia 在唱歌')
+tw('duck', 'The duck is loud', 'but', 'the rabbit is quiet', ['duck', 'sing'], ['bunny', 'still'], '鸭子很吵，兔子却很安静。', '鸭子很吵', '兔子很安静')
 tw('fly', 'The parrot can fly', 'but', 'the bear can not fly', ['parrot', 'fly'], ['bear', 'sad'], '鹦鹉会飞，熊却不会飞。', '鹦鹉会飞', '熊不会飞')
 def on(id, s, A, B, zh, parts, why, wz): g3(id, 0, s, A, B, zh, parts, why, wz)
 on('dance', 'Kim and Mia dance.', ['Kim', 'dance'], ['Mia', 'dance'], 'Kim 和 Mia 在跳舞。', ['Kim', 'and Mia dance'], 'Oh no! This half only says Kim. What does Kim do? Kim and Mia dance together. That is one sentence!', '哎呀！这一半只有 Kim。Kim 做什么？Kim 和 Mia 一起跳舞，这是一个句子！')
 on('sing', 'The dog and the cat sing.', ['dog', 'sing'], ['cat', 'sing'], '狗和猫在唱歌。', ['The dog', 'and the cat sing'], 'Oh no! This half only says the dog. What does the dog do? The dog and the cat sing together. That is one sentence!', '哎呀！这一半只有狗。狗做什么？狗和猫一起唱歌，这是一个句子！')
-on('soup', 'Ben eats pie and soup.', ['Ben', 'pie'], ['*soup', ''], 'Ben 吃馅饼，也喝汤。', ['Ben eats pie', 'and soup'], 'Oh no! This half only says soup. Who? What do they do? Ben eats two things. That is one sentence!', '哎呀！这一半只有汤。是谁？做什么？Ben 吃两样东西，这是一个句子！')
+on('flag', 'Ben has a drum and a flag.', ['Ben', 'drum'], ['*flag', ''], 'Ben 有一个鼓和一面旗子。', ['Ben has a drum', 'and a flag'], 'Oh no! This half only says a flag. Who? What do they do? Ben has two things. That is one sentence!', '哎呀！这一半只有旗子。是谁？做什么？Ben 有两样东西，这是一个句子！')
 # ---------- game 4: Float Spinner. Make both halves of the float fit the sentence ----------
-VB = dict(dance=('dances', '跳舞'), sleep=('sleeps', '睡觉'), read=('reads', '看书'), sing=('sings', '唱歌'), jump=('jumps', '跳'), draw=('draws', '画画'), drum=('plays the drum', '打鼓'), pie=('eats a pie', '吃馅饼'))
+VB = dict(dance=('dances', '在跳舞'), sing=('sings', '在唱歌'), jump=('jumps', '在跳'), drum=('plays the drum', '在打鼓'), flag=('waves a flag', '在挥旗子'), bub=('blows bubbles', '在吹泡泡'), wave=('waves', '在挥手'), still=('stands still', '站着不动'))  # only things people do in a parade
 NM = dict(dog=('the dog', '狗'), cat=('the cat', '猫'), bear=('the bear', '熊'), frog=('the frog', '青蛙'), monkey=('the monkey', '猴子'), lion=('the lion', '狮子'), duck=('the duck', '鸭子'), bunny=('the rabbit', '兔子'), Ben=('Ben', ' Ben '), Mia=('Mia', ' Mia '), Kim=('Kim', ' Kim '))
 def cl(w, v): return NM[w][0] + ' ' + VB[v][0]
-def cz(w, v): return NM[w][1].strip() + '在' + VB[v][1]
+def cz(w, v): return (NM[w][1] + VB[v][1]).strip()
 def g4(id, a, v, t, b, u, st):
     s = '%s, %s %s.' % (cap(cl(a, v)), t, cl(b, u)); P = [[[a, v], [a, u], [b, v]], [[b, u], [b, v], [a, u]]]; H = {}
     for q in P:
-        for w, x in q: H[w + '_' + x] = say('h_%s_%s' % (w, x), 'Look! Here, %s.' % cl(w, x), '看！这里是%s。' % cz(w, x))
+        for w, x in q: H[w + '_' + x] = say('h_%s_%s' % (w, x), 'Look! Here, %s.' % cl(w, x), '看！这里%s。' % cz(w, x))
     o = [s, '%s, %s %s.' % (cap(cl(a, u)), t, cl(b, v)), '%s, %s %s.' % (cap(cl(b, v)), t, cl(a, u))]
-    D['G4'].append(dict(id=id, a=cap(cl(a, v)) + ',', t=t, b=cl(b, u) + '.', P=P, st=st, h=H, s=s, zh=cz(a, v) + '，' + (cz(b, u) if t == 'and' else cz(b, u).replace('在', '却在', 1)) + '。', p=line('p4_' + id, 't', s), tag='f', q='%s Which float is it?' % s, ans=o[0], opts=o))
-g4('dog', 'dog', 'dance', 'but', 'cat', 'sleep', [0, 2])
-g4('ben', 'Ben', 'read', 'and', 'bear', 'sing', [2, 2])
-g4('frog', 'frog', 'jump', 'but', 'monkey', 'sleep', [2, 2])
-g4('mia', 'Mia', 'draw', 'and', 'lion', 'drum', [2, 2])
-g4('rab', 'bunny', 'drum', 'but', 'duck', 'sleep', [2, 2])
+    D['G4'].append(dict(id=id, a=cap(cl(a, v)) + ',', t=t, b=cl(b, u) + '.', P=P, st=st, h=H, s=s, zh=cz(a, v) + '，' + (cz(b, u) if t == 'and' else NM[b][1].strip() + ' ' * (b in ('Ben', 'Mia', 'Kim')) + '却' + VB[u][1]) + '。', p=line('p4_' + id, 't', s), tag='f', q='%s Which float is it?' % s, ans=o[0], opts=o))
+g4('dog', 'dog', 'dance', 'but', 'cat', 'still', [0, 2])
+g4('ben', 'Ben', 'flag', 'and', 'bear', 'sing', [2, 2])
+g4('frog', 'frog', 'jump', 'but', 'monkey', 'still', [2, 2])
+g4('mia', 'Mia', 'bub', 'and', 'lion', 'drum', [2, 2])
+g4('rab', 'bunny', 'drum', 'but', 'duck', 'still', [2, 2])
 # ---------- my float ----------
-OW = ['dog', 'lion', 'monkey', 'Kim']; OV = ['dance', 'sing', 'jump', 'draw']; OB = ['cat', 'bear', 'bunny', 'Ben']; OC = ['sleep', 'read', 'drum', 'pie']
+OW = ['dog', 'lion', 'monkey', 'Kim']; OV = ['dance', 'sing', 'jump', 'flag']; OB = ['cat', 'bear', 'bunny', 'Ben']; OC = ['still', 'bub', 'drum', 'wave']
 D['OWN'] = dict(w=[(w, NM[w][0]) for w in OW], v=[(v, VB[v][0]) for v in OV], b=[(w, NM[w][0]) for w in OB], c=[(v, VB[v][0]) for v in OC])
 for w in OW:
     for v in OV: line('oa_%s_%s' % (w, v), 't', cap(cl(w, v)) + ',')

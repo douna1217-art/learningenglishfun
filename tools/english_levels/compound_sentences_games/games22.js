@@ -32,7 +32,7 @@
   // what stands on a float: a friend doing something, or a thing that does nothing
   function pin22(p) { return '<path d="M0 0 V-40"' + s19("#8A5A20", 6) + '/><g transform="translate(-36 -112)"><rect x="-5" y="-5" width="82" height="82" rx="9" fill="#FFD84D"' + s19("#8A5A08", 4) + '/><svg width="72" height="72" viewBox="' + (p === "beach" ? "0" : "150") + ' 70 260 260">' + scene20(p) + "</svg></g>"; }
   function seat22(k) {
-    return k === "book" ? gAt(0, -34, 1.5, book20()) : k === "drum" ? gAt(0, -12, 1.2, drum19()) : k === "song" ? '<rect x="-28" y="-84" width="56" height="70" rx="6" fill="#fff"' + s19(K19, 4) + "/>" + gAt(-4, -52, 1.3, note19(0, 0, "#E5533D")) : k === "*soup" ? gAt(0, -10, 0.9, soup19(1)) : /^(park|pond|beach)$/.test(k) ? pin22(k) : who22(k)("", k === "cat" ? "sleep" : "") + '<g transform="translate(38 -106)"><path d="M-22 -18 h44 q8 0 8 8 v18 q0 8 -8 8 h-28 l-12 12 v-12 h-4 q-8 0 -8 -8 v-18 q0 -8 8 -8Z" fill="#fff"' + s19(K19) + "/>" + tt9("...", 0, 5, 28, K19, 800) + "</g>";
+    return k === "bal" ? '<path d="M0 -4 V-58"' + s19(K19, 3) + '/><ellipse cy="-88" rx="26" ry="32" fill="#E5533D"' + s19("#8E2415", 4) + '/><path d="M-12 -98 q2 -10 11 -12" fill="none"' + s19("#fff", 5) + "/>" : k === "*flag" ? gAt(46, 40, 1, flag22()) : k === "drum" ? gAt(0, -12, 1.2, drum19()) : k === "song" ? '<rect x="-28" y="-84" width="56" height="70" rx="6" fill="#fff"' + s19(K19, 4) + "/>" + gAt(-4, -52, 1.3, note19(0, 0, "#E5533D")) : /^(park|pond|beach)$/.test(k) ? pin22(k) : who22(k)("", "") + '<g transform="translate(38 -106)"><path d="M-22 -18 h44 q8 0 8 8 v18 q0 8 -8 8 h-28 l-12 12 v-12 h-4 q-8 0 -8 -8 v-18 q0 -8 8 -8Z" fill="#fff"' + s19(K19) + "/>" + tt9("...", 0, 5, 28, K19, 800) + "</g>";
   }
   function ride22(w, v) { return w.charAt(0) === "*" ? seat22(w) : v === "fly" ? '<g class="fly19">' + gAt(0, -26, 0.82, parr21({ fly: 1 })) + "</g>" : do22(w, v); }
   function press22(id, t, zh, x, y, w, h, fs) { return '<g id="' + id + '" class="mv tapc" style="transform:translate(' + x + "px," + y + 'px)"><g id="' + id + 'b"><rect x="' + -w / 2 + '" y="' + -h / 2 + '" width="' + w + '" height="' + h + '" rx="14" fill="#fff"' + s19("#5A2A9E", 4) + "/>" + tt9(t, 0, zh ? -h * 0.02 : fs * 0.35, fs, K19, 700) + (zh ? tt9(zh, 0, h * 0.34, fs * 0.68, "#4A5878", 700) : "") + "</g></g>"; }
@@ -68,7 +68,7 @@
   // a float from the front
   function front22(h) { var c = D22.one; return '<rect x="-70" y="-150" width="140" height="156" fill="#fff" fill-opacity="0"/><path d="M-38 -14 V0 M38 -14 V0"' + s19(K19, 15) + '/><rect x="-60" y="-46" width="120" height="34" rx="9" fill="' + c[0] + '"' + s19(c[1], 4) + '/><path d="M-60 -28 q15 18 30 0 t30 0 t30 0 t30 0Z" fill="' + c[2] + '"' + s19(c[1], 3) + '/><path d="M-54 -43 H54"' + s19("#fff", 4) + "/>" + [-44, 44].map(function (x) { return '<circle cx="' + x + '" cy="-10" r="6" fill="#FFD84D"' + s19(K19, 2.4) + "/>"; }).join("") + gAt(0, -45, 0.95, h); }
   function hay22() { return '<path d="M-46 0 V-34 Q-46 -46 -34 -46 H34 Q46 -46 46 -34 V0Z" fill="#FFD36B"' + s19("#A8620A", 4) + '/><path d="M-22 -46 V0 M22 -46 V0"' + s19("#A8620A", 4) + '/><path d="M-38 -30 l8 -6 M-36 -12 l8 5 M-10 -32 l10 5 M-6 -12 l12 -4 M30 -30 l8 5 M30 -10 l8 -5"' + s19("#D9971E", 3) + "/>"; }
-  function first22(it) { return it.id === "mo" ? who22("monkey")("", "o") + '<circle cx="34" cy="-98" r="5" fill="#fff"' + s19(K19, 2.4) + '/><ellipse cx="66" cy="-124" rx="32" ry="24" fill="#fff"' + s19(K19) + "/>" + gAt(66, -118, 0.9, pie19()) : it.id === "do" ? who22("dog")("", "sleep") + zz19(28, -98) : who22(it.w)("", ""); }
+  function first22(it) { return it.id === "mo" ? who22("monkey")("", "o") + '<circle cx="34" cy="-98" r="5" fill="#fff"' + s19(K19, 2.4) + '/><ellipse cx="66" cy="-124" rx="32" ry="24" fill="#fff"' + s19(K19) + "/>" + gAt(66, -118, 0.9, pie19()) : it.id === "do" ? who22("dog")("", "o") + '<circle cx="34" cy="-98" r="5" fill="#fff"' + s19(K19, 2.4) + '/><ellipse cx="66" cy="-124" rx="32" ry="24" fill="#fff"' + s19(K19) + "/>" + tt9("Zzz", 66, -115, 26, "#1D3F8A", 800) : who22(it.w)("", ""); }
   function out22(it) {
     var g = scene20("garden"), W = who22(it.w);
     if (it.id === "el") return g + gAt(300, 316, 1.5, W("out", "")) + gAt(300, 318, 2.05, flow22());
@@ -125,7 +125,7 @@
       busy = true; try { player.pause(); } catch (e) {} SFX.pop(); moveTo("bk", C[0], C[1], 0, T(200)); cls(two ? "p1b" : "p0b", "glp21"); moveTo("hkA", 148, 196, 0, T(380)); moveTo("hkB", 452, 196, 0, T(380));
       later(function () {
         if (my !== run) return; cls("p1b", "glp21", false); cls("p0b", "glp21", false); SFX.whir();
-        var right = two === it.two, bk = it.id === "soup" ? "tbBt" : "tbAt";
+        var right = two === it.two, bk = it.id === "flag" ? "tbBt" : "tbAt";
         if (it.two || two) { apart(1); parts(1); if (it.two) $("wr").classList.remove("stop22"); else later(function () { cls(bk, "fall22"); SFX.boing(); }, T(460)); } else { kick6("tbb", "wob22", T(700)); later(function () { moveTo("hkA", -60, 196, 0, T(400)); moveTo("hkB", 660, 196, 0, T(400)); $("wr").classList.remove("stop22"); }, T(700)); }
         if (right) {
           over = true; later(function () {
@@ -174,7 +174,7 @@
   /* ---------- my float: two friends, two actions, then and / but ---------- */
   var PICK17 = [["w", "Who is on the <b>first float</b>?", "谁在第一辆花车上？"], ["v", "What does your <b>first friend</b> do?", "第一位朋友做什么？"], ["b", "Who is on the <b>second float</b>?", "谁在第二辆花车上？"], ["c", "What does your <b>second friend</b> do?", "第二位朋友做什么？"]];
   function mine17() { return { w: my17.w || "dog", v: my17.v || "", b: my17.b || "", c: my17.c || "", t: my17.t || "and" }; }
-  function full22() { var m = mine17(); return { w: m.w, v: m.v || "dance", b: m.b || "cat", c: m.c || "sleep", t: m.t }; }
+  function full22() { var m = mine17(); return { w: m.w, v: m.v || "dance", b: m.b || "cat", c: m.c || "still", t: m.t }; }
   function own22(k, x) { return D.OWN[k].filter(function (q) { return q[0] === x; })[0][1]; }
   function bk22(m, x, y, s) { return tan22("ow", x, y, s, do22(m.w, m.v), m.b ? do22(m.b, m.c) : "", m.c ? m.t : "", { k: m.c ? m.t : "" }); }
   function ws22(m, end) { return m.v ? sen22(up1(own22("w", m.w)) + " " + own22("v", m.v) + (m.b ? "," : "."), m.b ? m.t : "", m.b ? own22("b", m.b) + (m.c ? " " + own22("c", m.c) + (end || ".") : " ...") : "", 300, 34, { fs: 28, col: 1, id: "os" }) : ""; }

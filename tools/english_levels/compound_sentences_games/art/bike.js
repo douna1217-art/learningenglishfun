@@ -11,6 +11,7 @@
   // everybody: the drawings of who21 plus "bunny"; returns a function (arm, face)
   function who22(w) { var F = w === "bunny" ? function (a, f) { return bun22({ arm: a, face: f, cap: 1 }); } : who21(w); if (w === "bunny") F.h = 144; return F; }
   function pad22() { return '<rect x="-20" y="-16" width="40" height="30" rx="4" fill="#fff"' + s19("#1D3F8A") + '/><path d="M-12 4 L-4 -8 L4 4Z" fill="#5CC48A"/><circle cx="10" cy="-6" r="5" fill="#FFD84D"/>'; }
+  function flag22() { return '<path d="M-34 -44 V-128"' + s19("#8A5A08", 5) + '/><path d="M-34 -126 Q-50 -134 -64 -124 T-92 -124 V-92 Q-78 -102 -64 -92 T-34 -94Z" fill="#FFD84D"' + s19("#8A5A08", 3.4) + "/>" + '<path transform="translate(-63 -109) scale(1.1)" d="M0 -9 L2.600 -3 L9 -3 L4 1.500 L6 8 L0 4 L-6 8 L-4 1.500 L-9 -3 L-2.600 -3Z" fill="#E5533D"/>'; }
   function pen22() { return '<g class="scr21"><path d="M0 0 L14 -20"' + s19("#8A5A08", 9) + '/><path d="M0 0 L14 -20"' + s19("#FFD84D", 5) + "/></g>"; }
   /* what somebody does, standing on the ground at (0, 0) or on a bike seat; the names of the verbs: draw read sing dance sleep jump drum pie clap wave eat (soup) "" */
   function do22(w, v) {
@@ -24,6 +25,11 @@
     if (v === "drum") return F("drum", "") + gAt(0, 2, 0.86, drum19());
     if (v === "pie") return F("out", "o") + m("pie19", gAt(32, -66, 1, pie19()));
     if (v === "soup") return F("", "") + gAt(0, -8, 0.62, soup19(1));
+    // things people do in a parade: flag "waves a flag", bal "holds a balloon", bub "blows bubbles", still "stands still"
+    if (v === "flag") return '<g transform="translate(-2 -14) scale(-1 1)"><g class="flg22">' + flag22() + "</g></g>" + F("wave", "");
+    if (v === "bal") return '<path d="M20 -52 Q34 -90 40 -112"' + s19(K19, 2.6) + ' fill="none"/><g class="bal22"><ellipse cx="42" cy="-136" rx="20" ry="25" fill="#E5533D"' + s19("#8E2415", 3.4) + '/><path d="M42 -111 l-6 8 h12Z" fill="#E5533D"' + s19("#8E2415", 2.4) + '/><path d="M33 -146 q2 -8 9 -9" fill="none"' + s19("#fff", 4) + "/></g>" + F("", "");
+    if (v === "bub") return F("", "o") + '<path d="M20 -48 L30 -66"' + s19("#8A5A08", 5) + '/><circle cx="33" cy="-73" r="8" fill="none"' + s19("#8A5A08", 4) + "/>" + [[52, -84, 7, 0], [64, -104, 11, 0.5], [48, -122, 9, 1], [74, -78, 6, 1.5]].map(function (p) { return '<g class="bub22" style="animation-delay:-' + p[3] + 's"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + p[2] + '" fill="#DDF5FF"' + s19("#2F8FD0", 2.6) + '/><circle cx="' + (p[0] - p[2] * 0.3) + '" cy="' + (p[1] - p[2] * 0.3) + '" r="' + p[2] * 0.25 + '" fill="#fff"/></g>'; }).join("");
+    if (v === "still") return F("", "");
     if (v === "clap") return m("jmp19", F("up", "")); if (v === "wave") return F("wave", ""); if (v === "sad") return F("", "o");
     return F("", "");
   }
