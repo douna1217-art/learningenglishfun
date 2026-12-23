@@ -83,15 +83,23 @@
   /* ================= game 3: Tail Express ================= */
   var ON15 = [], WAY15 = ["add", "e", "two", "y"], WN15 = { add: "Just add", e: "Drop e", two: "Double", y: "y → i" };
   function wagon15(k, i) {
-    var c = [["#FF9F6B", "#A8431B"], ["#B9A6F2", "#5A3FA8"], ["#FFD35C", "#B87400"], ["#8FDDB6", "#1F8A5B"]][i]; return '<rect x="-62" y="-86" width="124" height="80" rx="12" fill="' + c[0] + '" stroke="' + c[1] + '" stroke-width="5"/><rect x="-54" y="-60" width="108" height="48" rx="9" fill="#fff"/>' + gAt(0, -36, 0.98, wword15(k)) + tt9(WN15[k], 0, -66, 17, "#1E2A4A", 800) + '<circle cx="-34" cy="0" r="13" fill="#33437F" stroke="#1E2A4A" stroke-width="4"/><circle cx="34" cy="0" r="13" fill="#33437F" stroke="#1E2A4A" stroke-width="4"/>';
+    var c = [["#FF9F6B", "#A8431B"], ["#B9A6F2", "#5A3FA8"], ["#FFD35C", "#B87400"], ["#8FDDB6", "#1F8A5B"]][i]; return '<rect x="-62" y="-96" width="124" height="90" rx="12" fill="' + c[0] + '" stroke="' + c[1] + '" stroke-width="5"/><rect x="-54" y="-57" width="108" height="45" rx="9" fill="#fff"/>' + tt9(WN15[k], 0, -78, 17, "#1E2A4A", 800) + tt9("+ suffix", 0, -63, 13, "#1E2A4A", 800) + '<circle cx="-34" cy="0" r="13" fill="#33437F" stroke="#1E2A4A" stroke-width="4"/><circle cx="34" cy="0" r="13" fill="#33437F" stroke="#1E2A4A" stroke-width="4"/>';
+  }
+  // the words that already sit in wagon i, the changed letter and the suffix in colour, and their heads on top
+  function in15(i, pop) {
+    var L = ON15.filter(function (q) { return q[0] === i; });
+    return L.map(function (q, j) { return gAt(L.length > 1 ? -24 + j * 48 : 0, -101, 0.5, head15(q[1])); }).join("") + "|" + L.map(function (q, j) {
+      var it = q[2], b = it.w, m = "", col = ["", "#6B4BC4", "#2563D9", "#1F8A5B"][i], z = Math.min(L.length > 1 ? 19 : 25, 172 / it.t.length); if (it.k === "e") b = b.slice(0, -1); if (it.k === "two") m = b.slice(-1); if (it.k === "y") { b = b.slice(0, -1); m = "i"; }
+      return '<g class="' + (pop && j === L.length - 1 ? "pop15" : "") + '"><text x="0" y="' + (L.length > 1 ? -39 + j * 20 : -26) + '" text-anchor="middle" font-size="' + z + '" font-weight="800" fill="#1E2A4A">' + b + '<tspan fill="' + col + '">' + m + '</tspan><tspan fill="#D2491B">' + it.s + "</tspan></text></g>";
+    }).join("");
   }
   function playG3(r, done, first) {
-    if (r >= R3.length) return done(); if (!r) ON15 = [];
+    if (r >= R3.length) return done(); ON15 = ON15.filter(function (q) { return q[3] < r && R3[q[3]] === q[2]; });
     title(GAMES[2], (r + 1) + " / " + R3.length);
     var it = R3[r], my = run, busy = true, over = false, missed = false, v = r % 4, X = [148, 278, 408, 538], Y = 306, PX = 300, PY = 178;
     function pet() { return pet15("pt", it.w, PX, PY, 1, { v: v, room: it.s.length }); }
     world(park14({ g: 190 }) + '<path d="M0 320 H600" stroke="#6E5A46" stroke-width="7"/><path d="M0 184 H600" stroke="#C9B08A" stroke-width="12"/><g id="trn"><g transform="translate(42 306)"><path d="M-36 -8 V-50 H-6 V-84 H36 V-8Z" fill="#E5533D" stroke="#7A1F2C" stroke-width="5" stroke-linejoin="round"/><rect x="4" y="-74" width="22" height="22" rx="4" fill="#BFE7FF" stroke="#7A1F2C" stroke-width="4"/><path d="M-28 -50 V-72 H-16 V-50" fill="#5B6B86" stroke="#1E2A4A" stroke-width="4"/><circle cx="-20" cy="0" r="13" fill="#33437F" stroke="#1E2A4A" stroke-width="4"/><circle cx="18" cy="0" r="13" fill="#33437F" stroke="#1E2A4A" stroke-width="4"/></g>' +
-      WAY15.map(function (k, i) { return '<g id="wg' + i + '" class="tapc" transform="translate(' + X[i] + " " + Y + ')"><g id="hd' + i + '">' + ON15.filter(function (q) { return q[0] === i; }).map(function (q, j) { return gAt(-22 + j * 44, -92, 0.5, head15(q[1])); }).join("") + '</g><g id="wg' + i + 'b">' + wagon15(k, i) + "</g></g>"; }).join("") + "</g>" + '<g id="wds">' + eq15(it, 300, 34) + '</g><g id="ptw">' + pet() + '</g><g id="fx"></g>');
+      WAY15.map(function (k, i) { return '<g id="wg' + i + '" class="tapc" transform="translate(' + X[i] + " " + Y + ')"><g id="hd' + i + '">' + in15(i).split("|")[0] + '</g><g id="wg' + i + 'b">' + wagon15(k, i) + '<g id="in' + i + '">' + in15(i).split("|")[1] + '</g></g></g>'; }).join("") + "</g>" + '<g id="wds">' + eq15(it, 300, 34) + '</g><g id="ptw">' + pet() + '</g><g id="fx"></g>');
     panel.innerHTML = taskHTML("Which <b>wagon</b>? Look at the end of the word!", "看看词尾，把单词小动物拖进对的车厢！也可以直接点车厢。", paper12(it.w + " + " + it.s));
     function can() { return !busy && !over && !locked() && my === run; }
     function hold() { cls("pt", "drag6"); drag12("pt", function () { return [PX, PY]; }, can, function () { kick6("ptb", "hop7", T(700)); SFX.squeak(); }, function (x, y) { if (y > 206) { var i = 0; X.forEach(function (q, j) { if (Math.abs(x - q) < Math.abs(x - X[i])) i = j; }); go(i); } else moveTo("pt", PX, PY, 0, T(250)); }); }
@@ -100,7 +108,8 @@
       later(function () {
         if (my !== run) return;
         if (WAY15[i] === it.k) {
-          over = true; ON15.push([i, v]); $("ptw").innerHTML = '<g class="pop15">' + done15("pt", it, PX, PY, 1, { v: v, st: r % 3 }) + "</g>"; off15("ptw", true); cls("ptTb", "wag15"); rm("eq"); puff(PX, 130); sparkle(PX, 120, true); $("fs").innerHTML = '<b class="fixed">' + it.w + " + " + it.s + " = " + it.t + "</b>"; win15(it, "ok3");
+          over = true; ON15.push([i, v, it, r]); $("ptw").innerHTML = '<g class="pop15">' + done15("pt", it, PX, PY, 1, { v: v, st: r % 3 }) + "</g>"; off15("ptw", true); cls("ptTb", "wag15"); rm("eq"); puff(PX, 130); sparkle(PX, 120, true); $("fs").innerHTML = '<b class="fixed">' + it.w + " + " + it.s + " = " + it.t + "</b>"; win15(it, "ok3");
+          later(function () { if (my !== run || !$("pt")) return; SFX.whoosh(); moveTo("pt", X[i], Y - 40, 0.2, T(600)); later(function () { if (my !== run || !$("in" + i)) return; off15("ptw"); var h = in15(i, true).split("|"); $("hd" + i).innerHTML = h[0]; $("in" + i).innerHTML = h[1]; SFX.click(); kick6("wg" + i + "b", "trm14", T(1000)); sparkle(X[i], Y - 40, true); }, T(600)); }, T(2000)); // the finished word gets on the train
           mark(!missed, rc("te-" + it.id, it.tag, it.q, shuffle(it.opts.slice()), it.ans, it.w + " + " + it.s + " = " + it.t)); sayAll([it.v, "ok3"]); nextBtn(function () { SFX.tune(); playG3(r + 1, done); }); return;
         }
         missed = true; SFX.burp(); kick6("wg" + i + "b", "brp13", T(700)); $("ptw").innerHTML = pet15("pt", it.w, X[i], Y - 90, 0.35, { v: v, room: it.s.length, md: "sad" }); off15("ptw", true); moveTo("pt", PX, PY, 1, T(500)); // the wagon burps the word out again
