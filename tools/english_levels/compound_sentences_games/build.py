@@ -39,9 +39,9 @@ chords = [[48, 64, 67, 72], [48, 64, 67, 72], [50, 65, 69, 74], [43, 62, 67, 71]
 keep = re.sub(r'CH9 = \[\[.*\]\];', 'CH9 = ' + json.dumps(chords) + ';', keep, count=1); keep = re.sub(r'  var TUNE9 = .*', '  var TUNE9 = ' + json.dumps(tune) + ';', keep, count=1); keep = keep.replace('an original island tune', 'an original movie tune')
 keep = keep.replace('for (var i = 0; i < q.n; i++) if (solo < 0 || solo === i) PART9[i](c, out, next, b);', 'for (var i = 0; i < q.n; i++) if (solo < 0 || solo === i) PART9[i](c, out, next, b);\n      [0, 1, 2, 3].forEach(function (z) { hit4(c, out, next + z * PB9 / 4, "bandpass", z % 2 ? 420 : 620, 0.07, z ? 0.12 : 0.24); });')
 s = s[:i] + keep + P12 + rd('games22.js') + s[j:]
-r("'Which fits? \"' + it.s + '\"'", "it.q || 'Which fits? \"' + it.s + '\"'"); r('tag: "t-j" + m,', 'tag: "t-r" + m,')
+r("'Which fits? \"' + it.s + '\"'", "it.q || 'Which fits? \"' + it.s + '\"'"); r('tag: "t-j" + m,', 'tag: "t-b" + m,')
 i = s.index('  var TAGNAME = {'); j = s.index('\n', i)
-s = s[:i] + '''  var TAGNAME = { "t-rw": ["A complete sentence", "完整的句子"], "t-ra": ["and: one more thing", "and：再加一件事"], "t-rb": ["but: something different", "but：不一样的事"], "t-rt": ["One sentence or two?", "一个句子还是两个？"], "t-rf": ["Read both halves", "两半都要读懂"] };''' + s[j:]
+s = s[:i] + '''  var TAGNAME = { "t-bw": ["A complete sentence", "完整的句子"], "t-ba": ["and: one more thing", "and：再加一件事"], "t-bb": ["but: something different", "but：不一样的事"], "t-bt": ["One sentence or two?", "一个句子还是两个？"], "t-bf": ["Read both halves", "两半都要读懂"] };''' + s[j:]
 s = s.replace('English Skills · Joining Words 2', 'English Skills · The Tandem Parade').replace('name: "Joining Words 2", nameZh: "从属连词 because, when, if"', 'name: "The Tandem Parade", nameZh: "并列句：and 和 but"')
 r('Great job, bridge builder!', 'What a parade!')
 cut('  // after each game: something goes into', '  function nextBtn(cb', '')

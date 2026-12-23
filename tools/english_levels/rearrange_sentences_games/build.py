@@ -39,9 +39,9 @@ chords = [[48, 64, 67, 72], [48, 64, 67, 72], [50, 65, 69, 74], [43, 62, 67, 71]
 keep = re.sub(r'CH9 = \[\[.*\]\];', 'CH9 = ' + json.dumps(chords) + ';', keep, count=1); keep = re.sub(r'  var TUNE9 = .*', '  var TUNE9 = ' + json.dumps(tune) + ';', keep, count=1); keep = keep.replace('an original island tune', 'an original movie tune')
 keep = keep.replace('for (var i = 0; i < q.n; i++) if (solo < 0 || solo === i) PART9[i](c, out, next, b);', 'for (var i = 0; i < q.n; i++) if (solo < 0 || solo === i) PART9[i](c, out, next, b);\n      [0, 1, 2, 3].forEach(function (z) { hit4(c, out, next + z * PB9 / 4, "bandpass", z % 2 ? 420 : 620, 0.07, z ? 0.12 : 0.24); });')
 s = s[:i] + keep + P12 + rd('games21.js') + s[j:]
-r("'Which fits? \"' + it.s + '\"'", "it.q || 'Which fits? \"' + it.s + '\"'"); r('tag: "t-j" + m,', 'tag: "t-r" + m,')
+r("'Which fits? \"' + it.s + '\"'", "it.q || 'Which fits? \"' + it.s + '\"'"); r('tag: "t-j" + m,', 'tag: "t-w" + m,')
 i = s.index('  var TAGNAME = {'); j = s.index('\n', i)
-s = s[:i] + '''  var TAGNAME = { "t-ro": ["Words in order", "把词排好顺序"], "t-rm": ["Who comes first?", "谁在前面，意思不一样"], "t-rg": ["Move the whole group", "整组词搬到句首"], "t-rs": ["The same meaning", "词序变了，意思一样"] };''' + s[j:]
+s = s[:i] + '''  var TAGNAME = { "t-wo": ["Words in order", "把词排好顺序"], "t-wm": ["Who comes first?", "谁在前面，意思不一样"], "t-wg": ["Move the whole group", "整组词搬到句首"], "t-ws": ["The same meaning", "词序变了，意思一样"] };''' + s[j:]
 s = s.replace('English Skills · Joining Words 2', 'English Skills · The Mixed-Up Map').replace('name: "Joining Words 2", nameZh: "从属连词 because, when, if"', 'name: "The Mixed-Up Map", nameZh: "调整句子的词序"')
 r('Great job, bridge builder!', 'The map is fixed!')
 cut('  // after each game: something goes into', '  function nextBtn(cb', '')

@@ -1,14 +1,18 @@
 #!/usr/bin/env node
 // Browser check of the Grade 2 grammar levels played the way a child plays them (needs Playwright with Chromium):
-//   node tools/grade2_levels_check.js 1|2|3      (1 collective nouns, 2 reflexive pronouns: one, 3 reflexive pronouns: more than one; SIZE=phone|tablet|laptop, SHOTS=dir)
+//   node tools/grade2_levels_check.js 1|2|3|4|5|6|7      (1 collective nouns, 2 and 3 reflexive pronouns: one, more than one, 4 complete sentences, 5 expanding sentences, 6 rearranging sentences, 7 compound sentences; SIZE=phone|tablet|laptop, SHOTS=dir)
 // Home page → English Skills → Grammar → Grade 2 → the level with the yellow "Next" ring → the lesson (Start, the voice loads from its file, then Skip)
 //   → the game page → every question of the four games, each game with a wrong try first → the child's own photo, show or party
 //   → the end screen → stars, the pet's stars, Smart Review cards, the parent report.
-const LV = process.argv[2] || "1", GAMES = [1, 2, 3, 4];
+const LV = process.argv[2] || "1", GAMES = [1, 2, 3, 4], B3 = ["g2-collective-nouns", "g2-reflexive-pronouns-1", "g2-reflexive-pronouns-2"];
 const [ID, WANT, TAGS, NAME, MISS, DONE] = {
   1: ["g2-collective-nouns", "4+5+5+4", /^t-g[mpat]$/, /集合名词/, /一整群|表示人|表示动物|表示东西/, []],
   2: ["g2-reflexive-pronouns-1", "5+5+5+4", /^t-r[mhvs]$/, /反身代词（单数）/, /myself|himself|反身代词/, ["g2-collective-nouns"]],
   3: ["g2-reflexive-pronouns-2", "5+5+5+4", /^t-r[ypsv]$/, /反身代词（复数）/, /yourselves|ourselves|反身代词/, ["g2-collective-nouns", "g2-reflexive-pronouns-1"]],
+  4: ["g2-complete-sentences", "5+5+4+4", /^t-u[wdc]$/, /完整的句子/, /谁或什么|做什么|完整/, B3],
+  5: ["g2-expand-sentences", "5+5+4+4", /^t-q[kpwd]$/, /扩写句子/, /什么样|形容词|在哪里|细节/, B3.concat("g2-complete-sentences")],
+  6: ["g2-rearrange-sentences", "5+5+4+4", /^t-w[omgs]$/, /调整句子的词序/, /顺序|意思|整组/, B3.concat("g2-complete-sentences", "g2-expand-sentences")],
+  7: ["g2-compound-sentences", "5+5+4+4", /^t-b[wabtf]$/, /并列句/, /完整|再加|不一样|句子/, B3.concat("g2-complete-sentences", "g2-expand-sentences", "g2-rearrange-sentences")],
 }[LV], TOTAL = WANT.split("+").reduce((a, x) => a + +x, 0);
 const http = require("http"), fs = require("fs"), path = require("path");
 const SITE = path.join(__dirname, "..", "site");
@@ -98,11 +102,11 @@ setTimeout(() => { console.log("TIMED OUT: grade2_levels_check took over 540 s")
     const drive = async () => { for (let k = 0; k < 90; k++) { const q = await G("__a"); if (q.st === "count") return true; const m = q.can && q.M.filter((m) => m[2] < 0)[0]; if (m) await at(m[0], m[1]); await sleep(120); } return false; };
     for (const [gi, g] of GAMES.entries()) {
       for (let i = 0; i < n[gi]; i++) {
-        const it = run["R" + g][i]; await fr.waitForSelector("#wds", { state: "attached", timeout: 60000 }); await sleep(200);
-        ok(it.opts.filter((x) => x === it.ans).length === 1 && it.opts.length >= 2 && new Set(it.opts).size === it.opts.length, name + ": one right answer (" + it.id + ")", it.opts);
+        const it = run["R" + g][i]; await fr.waitForSelector(+LV > 3 ? "#sv" : "#wds", { state: "attached", timeout: 60000 }); await sleep(200);
+        if (it.opts) ok(it.opts.filter((x) => x === it.ans).length === 1 && it.opts.length >= 2 && new Set(it.opts).size === it.opts.length, name + ": one right answer (" + it.id + ")", it.opts);
         const wrongNote = async (c) => { ok(c, name + ": a wrong try is explained (game " + g + ")"); R.notes.push("g" + g + " wrong: " + await note()); await shot2(g + "-wrong"); };
         const other = (n) => Object.assign((q) => (q.want + 1) % n, { note: wrongNote }), W = i === 0;
-        const xy = async (q, k) => at(q.X[k], q.Y);
+        const xy = async (q, k) => at(q.X[k], q.Y), yx = async (q, k) => at(q.X, q.Y[k]);
         if (LV === "1") {
           if (g === 1) { ok(await drive(), name + ": everybody is in the ring " + it.id); let q = await can("__a"); if (W) { await at(...q.B[it.n]); await sees("#note .bad"); await wrongNote(await bad()); q = await can("__a"); } await at(...q.B[q.want]); }
           if (g === 2) await wrongFirst("__b", xy, W && other(3));
@@ -111,6 +115,27 @@ setTimeout(() => { console.log("TIMED OUT: grade2_levels_check took over 540 s")
         } else if (LV === "2") {
           if (g === 2) await wrongFirst("__b", async (q, k) => at(...q.E[k]), W && other(3));
           else await wrongFirst({ 1: "__a", 3: "__c", 4: "__d" }[g], xy, W && other(g === 1 ? 4 : 3));
+        } else if (LV === "4") {
+          if (g === 1) await wrongFirst("__a", xy, W && other(3));
+          if (g === 2) await wrongFirst("__b", xy, W && other(2));
+          if (g === 3) await wrongFirst("__c", yx, W && other(3));
+          if (g === 4) { let q = await can("__d"); if (W) { await at(q.X, q.Y[(q.bad + 1) % 3]); await sees("#note .bad"); await wrongNote(await bad()); q = await can("__d"); } await at(q.X, q.Y[q.bad]); for (let z = 0; z < 100 && (await G("__d")).step < 1; z++) await sleep(80); q = await can("__d"); await sleep(200); await at(q.OX[q.want], q.OY); for (let z = 0; z < 100 && !(await G("__d")).over; z++) await sleep(80); }
+        } else if (LV === "5") {
+          if (g === 1) await wrongFirst("__a", xy, W && other(3));
+          if (g === 2) await wrongFirst("__b", xy, W && Object.assign((q) => (q.want ? 0 : 1), { note: wrongNote }));
+          if (g === 3) await wrongFirst("__c", yx, W && other(3));
+          if (g === 4) { let q = await can("__d"); if (q.step === 0) { await at(q.X[1], q.Y); for (let z = 0; z < 100 && (await G("__d")).step < 1; z++) await sleep(80); }
+            for (const s of [1, 2]) { q = await can("__d"); const w = q.S[q.tg][s - 1]; if (W && s === 1) { await at(q.CX[q.ch.findIndex((c) => c !== w)], q.CY); await sees("#note .bad"); await wrongNote(await bad()); q = await can("__d"); } await at(q.CX[q.ch.indexOf(w)], q.CY); for (let z = 0; z < 200 && (s === 1 ? (await G("__d")).step < 2 : !(await G("__d")).over); z++) await sleep(80); } }
+        } else if (LV === "6") {
+          if (g === 1) { const put = async (o) => { for (const j of o) { const q = await can("__a"); await at(q.X[q.O.indexOf(j)], q.Y); await sleep(350); } }; if (W) { await put([1, 0]); await sees("#note .bad"); await wrongNote(await bad()); } await put([0, 1]); }
+          if (g === 2) { let q = await can("__b"); if (W) { if (q.cur === 0) { await at(...q.W); await sleep(250); q = await can("__b"); } await at(...q.A); await sees("#note .bad"); await wrongNote(await bad()); q = await can("__b"); } if (q.cur !== 0) { await at(...q.W); await sleep(250); q = await can("__b"); } await at(...q.A); }
+          if (g === 3) { const tie = async (a, b) => { const q = await can("__c"); for (let w = a; w <= b; w++) { await at(q.X[w], q.Y); await sleep(100); } }; let q = await can("__c"); if (W) { await tie(0, 1); await sees("#note .bad"); await wrongNote(await bad()); q = await can("__c"); } await tie(q.g, q.n - 1); }
+          if (g === 4) await wrongFirst("__d", yx, W && other(3));
+        } else if (LV === "7") {
+          if (g === 1) { const put = async (j) => { const q = await can("__a"); await at(q.X, q.Y[q.O.indexOf(j)]); }; if (W) { await put(1); await sees("#note .bad"); await wrongNote(await bad()); } await put(0); }
+          if (g === 2) await wrongFirst("__b", async (q, k) => at(...q.S[k]), W && other(2));
+          if (g === 3) await wrongFirst("__c", async (q, k) => at(...q.P[+k]), W && Object.assign((q) => (q.want ? 0 : 1), { note: wrongNote }));
+          if (g === 4) { let q = await can("__d"); if (W) { await at(...q.B); await sees("#note .bad"); await wrongNote(await bad()); } for (const k of [0, 1]) for (let u = 0; u < 3; u++) { q = await can("__d"); if (q.I[k] === 0) break; await at(...q.D[k]); await sleep(300); } await at(...(await can("__d")).B); }
         } else {
           if (g === 3) { let q = await can("__c"); const L = async (k) => { await at(...(await can("__c")).L[k]); await sleep(150); }, R = async (k) => { await at(...(await can("__c")).Z[k]); await sleep(150); }; if (W) { await L(q.wl); await R(1 - q.wr); await sees("#note .bad"); await wrongNote(await bad()); await can("__c"); await R(q.wr); } else { await L(q.wl); await R(q.wr); } }
           else await wrongFirst({ 1: "__a", 2: "__b", 4: "__d" }[g], xy, W && other(g === 1 ? 2 : 3));
@@ -122,8 +147,11 @@ setTimeout(() => { console.log("TIMED OUT: grade2_levels_check took over 540 s")
       }
       if (g < 4) { await until(".pk10", nextq); await shot2(g + "-label"); await next(); }
     }
-    // the big photo (1), the mirror show (2) or the campfire party (3)
-    if (LV === "1") { const e = await can("__e"); await at(...e.P); await sees(".tg16"); } else { for (let k = 0; k < 5; k++) { const e = await can("__e"); await at(...e.P[k]); await sleep(200); } ok(await sees("#swt"), name + ": the show starts"); }
+    // the big photo (1), the mirror show (2), the campfire party (3) or the show and the song (4 to 7)
+    if (+LV > 3) { // my own show, then the song of the level
+      if (LV !== "4") { await until(".pk10", nextq); await next(); const q = await can("__p"); if (LV === "5") await at(...q.P); else { await at(...q.S); await sleep(300); await at(...q.M); await next(); } }
+      ok((await can("__e")).can, name + ": the song starts"); await sleep(600);
+    } else if (LV === "1") { const e = await can("__e"); await at(...e.P); await sees(".tg16"); } else { for (let k = 0; k < 5; k++) { const e = await can("__e"); await at(...e.P[k]); await sleep(200); } ok(await sees("#swt"), name + ": the show starts"); }
     await shot2("5-show"); await next();
     await fr.waitForSelector("#again", { timeout: 60000 }); await sleep(1500); await shot2("5-end");
     ok(R.notes.filter((x) => /wrong/.test(x) && /✗/.test(x)).length === GAMES.length, name + ": each wrong pick is explained", R.notes);
