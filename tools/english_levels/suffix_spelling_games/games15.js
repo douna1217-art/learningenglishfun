@@ -3,7 +3,6 @@
   function off15(id, sel) { var e = $(id); if (e) e.style.display = sel ? "" : "none"; }
   // the big finished word: the changed letters keep their look
   function done15(id, it, x, y, s, o) { o = o || {}; var m = {}, b = it.b || it.t.slice(0, -it.s.length); if (it.k === "two") { m[b.length - 1] = "twin"; m[b.length - 2] = "twin"; } if (it.k === "y") m[b.length - 1] = "i"; return pet15(id, b, x, y, s, { v: o.v, tail: it.s, tc: o.tc, st: o.st, m: m, md: o.md }); }
-  function eq15(it, x, y) { return card15("eq", x, y, 232, 52, tt9(it.w + " + " + it.s, 0, 11, 32, "#1E2A4A", 700)); }
   function why15(it) { var N = D.GEN[it.r]; bad(N[1], N[2]); return N[0]; }
   function win15(it, k) { var G = D.GEN[k]; SFX.ding(); confetti(14); good(G[1], G[2] + (it.full ? "" : it.t + "：") + it.zh); }
 
@@ -14,9 +13,9 @@
     var it = R1[r], my = run, busy = true, over = false, missed = false, v = r % 4, n = it.w.length, p = at15(n, it.s.length), X = Math.max(232, p.w / 2 + 6), L = n - 1, HX = [410, 116], TX = [56, 112], DX = [536, 180], lx = p.l[L];
     function pet() { return pet15("pt", it.w, X, SY15, 1, { v: v, room: it.s.length }); }
     world(shop15({ g: 238 }) + '<g transform="translate(536 262)"><path d="M-46 0 V-134 Q-46 -152 -28 -152 H28 Q46 -152 46 -134 V0Z" fill="#8FD0A8" stroke="#2C6E49" stroke-width="6"/><path d="M-34 0 V-130 Q-34 -140 -24 -140 H24 Q34 -140 34 -130 V0Z" fill="#BFE7FF" stroke="#2C6E49" stroke-width="4"/><path d="M-34 -24 Q0 -44 34 -24 V0 H-34Z" fill="#7CC56A"/>' + tt9("OUT", 0, -158, 22, "#2C6E49", 800) + "</g>" +
-      eq15(it, 300, 34) + '<g id="wds"></g><g id="ptw">' + pet() + '</g><g id="hat" class="mv drag6" style="transform:translate(' + HX[0] + "px," + HX[1] + 'px)"><g id="hatb"><path d="M-30 12 H30 M-18 12 V-24 H18 V12Z" fill="#8C5BC9" stroke="#4B2C9A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M-18 2 H18" stroke="#FFD84D" stroke-width="7"/>' + tt9("i", 0, -4, 24, "#fff", 800) + '</g><rect x="-44" y="-38" width="88" height="66" fill="#fff" fill-opacity="0"/></g>' +
+      '<g id="wds"></g><g id="ptw">' + pet() + '</g><g id="hat" class="mv drag6" style="transform:translate(' + HX[0] + "px," + HX[1] + 'px)"><g id="hatb"><path d="M-30 12 H30 M-18 12 V-24 H18 V12Z" fill="#8C5BC9" stroke="#4B2C9A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M-18 2 H18" stroke="#FFD84D" stroke-width="7"/>' + tt9("i", 0, -4, 24, "#fff", 800) + '</g><rect x="-44" y="-38" width="88" height="66" fill="#fff" fill-opacity="0"/></g>' +
       '<path d="M20 86 H' + (TX[0] + it.s.length * 33 + 50) + '" stroke="#8A5A20" stroke-width="7" stroke-linecap="round"/><g id="tl" class="mv drag6" style="transform:translate(' + TX[0] + "px," + TX[1] + 'px)"><g id="tlb">' + tail15(it.s, null, r % 3) + '</g><rect x="-14" y="-32" width="' + (it.s.length * 33 + 50) + '" height="64" fill="#fff" fill-opacity="0"/></g><g id="fx"></g>');
-    panel.innerHTML = taskHTML("Look at the <b>end of the word</b>. Does it change?", "看看词尾，要变吗？把字母拖出门、把 i 的帽子给它戴上，或者直接加后缀！", paper12(it.w + " + " + it.s));
+    panel.innerHTML = taskHTML("Look at the <b>end of the word</b>. Does it change?", "看看词尾，要变吗？把字母拖出门、把 i 的帽子给它戴上，或者直接加后缀！", paper12(it.w));
     function can() { return !busy && !over && !locked() && my === run; }
     function letter() { return "ptL" + L; }
     function reset() { $("ptw").innerHTML = pet(); hold(); moveTo("tl", TX[0], TX[1], 0, T(380)); moveTo("hat", HX[0], HX[1], 0, T(300)); later(function () { busy = false; }, T(400)); }
@@ -32,9 +31,9 @@
       var d = a === "add" ? 0 : T(760); later(function () { moveTo("tl", tx, SY15 - 46, 0, T(420)); SFX.whoosh(); $("fs").textContent = w; }, d);
       later(function () {
         if (my !== run) return; SFX.click();
-        if (w === it.t) { over = true; rm("hat"); rm("eq"); $("ptw").innerHTML = done15("pt", it, X, SY15, 1, { v: v, st: r % 3 }); rm("tl"); cls("ptTb", "wag15"); kick6("ptb", "hop7", T(1400)); $("fs").innerHTML = '<b class="fixed">' + w + "</b>"; sparkle(X, 220, true); win15(it, "ok1"); mark(!missed, rc("t1-" + it.id, it.tag, it.q, shuffle(it.opts.slice()), it.ans, it.w + " + " + it.s + " = " + it.t)); sayAll([it.v, "ok1"]); nextBtn(function () { playG1(r + 1, done); }); return; }
+        if (w === it.t) { over = true; rm("hat"); $("ptw").innerHTML = done15("pt", it, X, SY15, 1, { v: v, st: r % 3 }); rm("tl"); cls("ptTb", "wag15"); kick6("ptb", "hop7", T(1400)); $("fs").innerHTML = '<b class="fixed">' + w + "</b>"; sparkle(X, 220, true); win15(it, "ok1"); mark(!missed, rc("t1-" + it.id, it.tag, it.q, shuffle(it.opts.slice()), it.ans, it.w + " → " + it.t)); sayAll([it.v, "ok1"]); nextBtn(function () { playG1(r + 1, done); }); return; }
         missed = true; kick6("ptb", "no14", T(1300)); SFX.boing(); cls("tlb", "spn14"); moveTo("tl", tx + 60, 110, 0, T(500)); // the tail does not fit: it springs off
-        say(why15(it), function () { if (my !== run) return; cls("tlb", "spn14", false); off15("hat", true); $("fs").textContent = it.w + " + " + it.s; reset(); });
+        say(why15(it), function () { if (my !== run) return; cls("tlb", "spn14", false); off15("hat", true); $("fs").textContent = it.w; reset(); });
       }, d + T(560));
     }
     function hold() { cls(letter(), "drag6"); drag12(letter(), function () { return [lx, -46]; }, can, function () { act("e"); }, function (x, y) { if (x + X > 440) act("e"); else moveTo(letter(), lx, -46, 0, T(250)); }); }
@@ -110,8 +109,8 @@
     var it = R3[r], my = run, busy = true, over = false, missed = false, v = r % 4, ING = it.s === "ing", WG = WAY15.slice(0, ING ? 3 : 4), X = ING ? [213, 343, 473] : [148, 278, 408, 538], Y = 306, PX = 300, PY = 178;
     function pet() { return pet15("pt", it.w, PX, PY, 1, { v: v, room: it.s.length }); }
     world(park14({ g: 190 }) + '<path d="M0 320 H600" stroke="#6E5A46" stroke-width="7"/><path d="M0 184 H600" stroke="#C9B08A" stroke-width="12"/><g id="trn"><g transform="translate(' + (X[0] - 106) + ' 306)">' + ENG15 + "</g>" +
-      WG.map(function (k, i) { return '<g id="wg' + i + '" class="tapc" transform="translate(' + X[i] + " " + Y + ')"><g id="hd' + i + '">' + in15(i).split("|")[0] + '</g><g id="wg' + i + 'b">' + wagon15(k, i, it.s) + '<g id="in' + i + '">' + in15(i).split("|")[1] + '</g></g></g>'; }).join("") + "</g>" + '<g id="wds">' + eq15(it, 300, 34) + '</g><g id="ptw">' + pet() + '</g><g id="fx"></g>');
-    panel.innerHTML = taskHTML("Which <b>wagon</b>? Look at the end of the word!", "看看词尾，把单词小动物拖进对的车厢！也可以直接点车厢。", paper12(it.w + " + " + it.s));
+      WG.map(function (k, i) { return '<g id="wg' + i + '" class="tapc" transform="translate(' + X[i] + " " + Y + ')"><g id="hd' + i + '">' + in15(i).split("|")[0] + '</g><g id="wg' + i + 'b">' + wagon15(k, i, it.s) + '<g id="in' + i + '">' + in15(i).split("|")[1] + '</g></g></g>'; }).join("") + "</g>" + '<g id="wds"></g><g id="ptw">' + pet() + '</g><g id="fx"></g>');
+    panel.innerHTML = taskHTML("Which <b>wagon</b>? Look at the end of the word!", "看看词尾，把单词小动物拖进对的车厢！也可以直接点车厢。", paper12(it.w));
     function can() { return !busy && !over && !locked() && my === run; }
     function hold() { cls("pt", "drag6"); drag12("pt", function () { return [PX, PY]; }, can, function () { kick6("ptb", "hop7", T(700)); SFX.squeak(); }, function (x, y) { if (y > 206) { var i = 0; X.forEach(function (q, j) { if (Math.abs(x - q) < Math.abs(x - X[i])) i = j; }); go(i); } else moveTo("pt", PX, PY, 0, T(250)); }); }
     function go(i) {
@@ -119,9 +118,9 @@
       later(function () {
         if (my !== run) return;
         if (WAY15[i] === it.k) {
-          over = true; ON15.push([i, v, it, r]); $("ptw").innerHTML = '<g class="pop15">' + done15("pt", it, PX, PY, 1, { v: v, st: r % 3 }) + "</g>"; off15("ptw", true); cls("ptTb", "wag15"); rm("eq"); puff(PX, 130); sparkle(PX, 120, true); $("fs").innerHTML = '<b class="fixed">' + it.w + " + " + it.s + " = " + it.t + "</b>"; win15(it, "ok3");
+          over = true; ON15.push([i, v, it, r]); $("ptw").innerHTML = '<g class="pop15">' + done15("pt", it, PX, PY, 1, { v: v, st: r % 3 }) + "</g>"; off15("ptw", true); cls("ptTb", "wag15"); puff(PX, 130); sparkle(PX, 120, true); $("fs").innerHTML = '<b class="fixed">' + it.w + " → " + it.t + "</b>"; win15(it, "ok3");
           later(function () { if (my !== run || !$("pt")) return; SFX.whoosh(); moveTo("pt", X[i], Y - 40, 0.2, T(600)); later(function () { if (my !== run || !$("in" + i)) return; off15("ptw"); var h = in15(i, true).split("|"); $("hd" + i).innerHTML = h[0]; $("in" + i).innerHTML = h[1]; SFX.click(); kick6("wg" + i + "b", "trm14", T(1000)); sparkle(X[i], Y - 40, true); }, T(600)); }, T(2000)); // the finished word gets on the train
-          mark(!missed, rc("te-" + it.id, it.tag, it.q, shuffle(it.opts.slice()), it.ans, it.w + " + " + it.s + " = " + it.t)); sayAll([it.v, "ok3"]); nextBtn(function () { SFX.tune(); playG3(r + 1, done); }); return;
+          mark(!missed, rc("te-" + it.id, it.tag, it.q, shuffle(it.opts.slice()), it.ans, it.w + " → " + it.t)); sayAll([it.v, "ok3"]); nextBtn(function () { SFX.tune(); playG3(r + 1, done); }); return;
         }
         missed = true; SFX.burp(); kick6("wg" + i + "b", "brp13", T(700)); $("ptw").innerHTML = pet15("pt", it.w, X[i], Y - 90, 0.35, { v: v, room: it.s.length, md: "sad" }); off15("ptw", true); moveTo("pt", PX, PY, 1, T(500)); // the wagon burps the word out again
         say(why15(it), function () { if (my !== run) return; $("ptw").innerHTML = pet(); hold(); busy = false; });
@@ -167,7 +166,7 @@
     S.can = function () { return !S.busy && !S.over && !locked() && my === run; };
     function tap(i) {
       if (!S.can() || S.st) return; if (i !== bi) { kick6("wd" + i + "b", "hop7", T(700)); S.missed = true; S.busy = true; SFX.boing(); var N = D.GEN.w_fine; bad(N[1], N[2]); say(N[0], function () { if (my === run) S.busy = false; }); return; }
-      S.st = 1; S.busy = true; SFX.achoo(); kick6("wd" + i + "b", "no14", T(1400)); $("cdt").innerHTML = lay(it.bad, "#D3221B"); $("wd" + bi).setAttribute("class", ""); panel.innerHTML = tk("Now <b>spell</b> the word: " + it.w + " + " + it.s, "现在把这个词拼对，再点 OK！也可以用键盘打字。"); var G = D.GEN.sick; note13(G);
+      S.st = 1; S.busy = true; SFX.achoo(); kick6("wd" + i + "b", "no14", T(1400)); $("cdt").innerHTML = lay(it.bad, "#D3221B"); $("wd" + bi).setAttribute("class", ""); panel.innerHTML = tk("The base word is <b>" + it.w + "</b>. Now spell the word!", "原词是 " + it.w + "。现在把这个词拼对，再点 OK！也可以用键盘打字。"); var G = D.GEN.sick; note13(G);
       say("sick", function () {
         if (my !== run) return; keys15({ t: it.t, keys: it.keys, y: 232, line: function (w) { return it.sen.replace("%", w); }, ok: win, no: function (w, again) { SFX.achoo(); kick6("pcw", "no14", T(1200)); say(why15(it), again); } }, my, S); S.busy = false;
       });
@@ -199,9 +198,9 @@
   function own15(done) {
     bagScreen(3, function () {
       run++; var my = run, S = { busy: true, over: false, missed: false }, m = mine15(), O = D.OWN[m.w], k; for (k in m) my15[k] = m[k]; gtitle.innerHTML = "<b>🐾 My word animal</b><span>我的单词小动物</span>";
-      world(shop15({ g: 200 }) + '<g id="wds">' + eq15(O, 300, 34) + '</g><g id="ptw">' + pet15("pt", m.w, 200, 196, 1, { v: m.v }) + '<g id="mt" transform="translate(' + (O.w.length > 4 ? 378 : 360) + ' 110)">' + tail15("ing", TC15[m.c], m.st) + '</g></g><g id="fx"></g>'); panel.innerHTML = taskHTML("Spell <b>your</b> word: " + O.w + " + ing", "拼出你的单词，再点 OK！也可以用键盘打字。", paper12(""));
+      world(shop15({ g: 200 }) + '<g id="wds"></g><g id="ptw">' + pet15("pt", m.w, 200, 196, 1, { v: m.v }) + '<g id="mt" transform="translate(' + (O.w.length > 4 ? 378 : 360) + ' 110)">' + tail15("ing", TC15[m.c], m.st) + '</g></g><g id="fx"></g>'); panel.innerHTML = taskHTML("Your base word is <b>" + O.w + "</b>. Add the suffix, and spell it!", "你的原词是 " + O.w + "。加上后缀，拼出来，再点 OK！也可以用键盘打字。", paper12(""));
       S.can = function () { return !S.busy && !S.over && !locked() && my === run; };
-      keys15({ t: O.t, keys: O.keys, y: 232, line: function (w) { return O.w + " + ing = " + w; }, ok: function () { rm("eq"); $("ptw").innerHTML = '<g class="pop15">' + myPet15("pt", 300, 280, 1.15, 1) + "</g>"; cls("ptTb", "wag15"); kick6("ptb", "hop7", T(1400)); $("fs").innerHTML = '<b class="fixed">' + O.w + " + ing = " + O.t + "</b>"; confetti(24); SFX.cheer(); good("The tail is on!", "尾巴装好了！"); say("v_" + O.t); nextBtn(function () { card15s(done); }, "Next ▶ <small>下一步</small>", true); }, no: function (w, again) { SFX.boing(); kick6("ptb", "no14", T(1200)); say(why15(O), again); } }, my, S);
+      keys15({ t: O.t, keys: O.keys, y: 232, line: function (w) { return O.w + " → " + w; }, ok: function () { $("ptw").innerHTML = '<g class="pop15">' + myPet15("pt", 300, 280, 1.15, 1) + "</g>"; cls("ptTb", "wag15"); kick6("ptb", "hop7", T(1400)); $("fs").innerHTML = '<b class="fixed">' + O.w + " → " + O.t + "</b>"; confetti(24); SFX.cheer(); good("The tail is on!", "尾巴装好了！"); say("v_" + O.t); nextBtn(function () { card15s(done); }, "Next ▶ <small>下一步</small>", true); }, no: function (w, again) { SFX.boing(); kick6("ptb", "no14", T(1200)); say(why15(O), again); } }, my, S);
       window.__d = function () { return { can: S.can(), st: 1, t: O.t, w: O.w, s: "ing", bad: O.w + "ing", K: S.K, over: S.over }; }; say("own", done9(my, function () { S.busy = false; }));
     });
   }
@@ -224,7 +223,7 @@
   function give15s(done) {
     run++; var my = run, busy = true, over = false, T3 = [[0, "gold"], [1, "blue"], [2, "pink"]]; gtitle.innerHTML = "<b>🎁 A tail for the snail</b><span>送蜗牛一条尾巴</span>";
     world(stage15() + '<g id="snw">' + gAt(290, 250, 1.35, snail15(1)) + "</g>" + T3.map(function (q, i) { return '<g id="gt' + i + '" class="mv drag6" style="transform:translate(' + (96 + i * 168) + 'px,298px)"><g id="gt' + i + 'b">' + tail15("ing", TC15[q[1]], q[0]) + '</g><rect x="-20" y="-34" width="150" height="66" fill="#fff" fill-opacity="0"/></g>'; }).join("") + '<g id="wds"></g><g id="fx"></g>');
-    panel.innerHTML = taskHTML("Give the snail a <b>tail</b>!", "选一条尾巴，拖给蜗牛！", paper12("hope + ing = hoping"));
+    panel.innerHTML = taskHTML("Give the snail a <b>tail</b>!", "选一条尾巴，拖给蜗牛！", paper12("hope → hoping"));
     function can() { return !busy && !over && !locked() && my === run; }
     function give(i) { over = true; var q = T3[i]; SFX.whoosh(); moveTo("gt" + i, 356, 234, 0.84, T(400)); later(function () { if (my !== run) return; [0, 1, 2].forEach(function (j) { rm("gt" + j); }); my15.sn = i; $("snw").innerHTML = '<g id="snj">' + gAt(290, 280, 1.5, snail15(1, false, "ing", TC15[q[1]], q[0])) + "</g>"; kick6("snj", "hop7", T(1500)); SFX.cheer(); confetti(36); sparkle(290, 200, true); good("Thank you! I love my tail!", "谢谢你！我好喜欢我的尾巴！"); say("thx"); nextBtn(function () { show15s(done); }, "The tail show! ▶ <small>时装秀</small>", true); }, T(420)); }
     [0, 1, 2].forEach(function (i) { drag12("gt" + i, function () { return [96 + i * 168, 298]; }, can, function () { give(i); }, function (x, y) { if (y < 262) give(i); else moveTo("gt" + i, 96 + i * 168, 298, 0, T(250)); }); });

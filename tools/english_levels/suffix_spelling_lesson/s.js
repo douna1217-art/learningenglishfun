@@ -25,7 +25,7 @@
     sit = { w: "sit", s: "ing", v: 0, tool: "twin" }, stop = { w: "stop", s: "ed", v: 1, tool: "twin" }, runn = { w: "run", s: "ing", v: 2, tool: "twin" }, jump2 = { w: "jump", s: "ing", v: 1, tool: "twin" },
     cry = { w: "cry", s: "es", v: 3, tool: "hat" }, happy = { w: "happy", s: "ness", v: 2, tool: "hat" }, carry = { w: "carry", s: "ed", v: 0, tool: "hat" }, play2 = { w: "play", s: "ed", v: 2, tool: "hat" }, cry2 = { w: "cry", s: "ing", v: 3, tool: "hat" }, fly = { w: "fly", s: "ing", v: 2, tool: "hat" };
   // the two words side by side: hop doubles p, hope drops e
-  function pair15() { return [["hopp", "two", "hop", 154], ["hop", "", "hope", 446]].map(function (a, i) { return '<g id="pr' + i + '" ' + (i ? 'style="visibility:hidden"' : "") + '><rect x="' + (a[3] - 136) + '" y="16" width="272" height="298" rx="18" fill="#fff" stroke="#8C5BC9" stroke-width="5"/>' + tt9(a[2] + " + ing", a[3], 54, 29, "#6C2FB0", 800) + frame15(a[2], true, a[3] - 85, 66, 0.9) + pet15("pp" + i, a[0], a[3] + 3, 302, 0.72, { v: 1, tail: "ing", m: mood15(a[0], a[1]) }) + "</g>"; }).join(""); }
+  function pair15() { return [["hopp", "two", "hop", 154], ["hop", "", "hope", 446]].map(function (a, i) { return '<g id="pr' + i + '" ' + (i ? 'style="visibility:hidden"' : "") + '><rect x="' + (a[3] - 136) + '" y="16" width="272" height="298" rx="18" fill="#fff" stroke="#8C5BC9" stroke-width="5"/>' + tt9(a[2], a[3], 54, 29, "#6C2FB0", 800) + frame15(a[2], true, a[3] - 85, 66, 0.9) + pet15("pp" + i, a[0], a[3] + 3, 302, 0.72, { v: 1, tail: "ing", m: mood15(a[0], a[1]) }) + "</g>"; }).join(""); }
 
   var S = [
     { // 0 the tail shop

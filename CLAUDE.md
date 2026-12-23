@@ -38,6 +38,7 @@ A kids' English and math site. The owner reviews in Chinese: report in Chinese, 
 - Each game item has only ONE answer in its tray that fits.
 - Use academic language in narration, rules, questions and explanations: apostrophe, singular noun, plural noun, suffix, silent e, consonant, vowel. A cartoon nickname (like Hook) is said once, when the character is introduced. Chinese uses the textbook terms too (撇号, 单数名词, 后缀).
 - Answer buttons and boxes show only the rule, never a worked example (that gives the answer away). Practise one suffix at a time; don't mix suffixes in one round.
+- In spelling questions, show only the base word (stop), never "stop + ed": children read it as the right spelling. The suffix sits on its own (a tail, a wagon label).
 - Choices shown side by side must look clearly different (colours included).
 - Numbers are not adjectives. Use only pronouns that were taught.
 - Every lesson ends with a summary poster (like Level 4's "Bolt's TIME MAP"): one row per idea; each row first says what it means, then its clue words, then the rule with an example, lit up one by one as the narration reads it. It goes at the end of the lesson, not in the game.

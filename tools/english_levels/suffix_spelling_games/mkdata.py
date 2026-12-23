@@ -17,7 +17,7 @@ def wrongs(w, s, k, t):
     return [x for x in dict.fromkeys(c) if x != t][:2]
 def reason(w, s, k): return {'e': 'r_e', 'two': 'r_two', 'y': 'r_y'}.get(k) or ('r_ying' if w.endswith('y') and s == 'ing' else 'r_ay' if w.endswith('y') else 'r_add')
 def item(g, w, s, k):
-    t = spell(w, s, k); line('v_' + t, 't', t[0].upper() + t[1:] + '!'); D[g].append(dict(id=t, w=w, s=s, k=k, t=t, b=t[:-len(s)], zh=ZH[t], v='v_' + t, r=reason(w, s, k), tag={'add': 'a', 'e': 'e', 'two': 'd', 'y': 'y'}[k], q='%s + %s = ?' % (w, s), ans=t, opts=[t] + wrongs(w, s, k, t)))
+    t = spell(w, s, k); line('v_' + t, 't', t[0].upper() + t[1:] + '!'); D[g].append(dict(id=t, w=w, s=s, k=k, t=t, b=t[:-len(s)], zh=ZH[t], v='v_' + t, r=reason(w, s, k), tag={'add': 'a', 'e': 'e', 'two': 'd', 'y': 'y'}[k], q='The base word is %s. Add the suffix -%s. Which word is right?' % (w, s), ans=t, opts=[t] + wrongs(w, s, k, t)))
 # ---------- game 1: Door and Hat (e goes out, y puts on a hat, or just the tail) ----------
 for w, s, k in (('smile', 'ed', 'e'), ('bake', 'ed', 'e'), ('dance', 'ing', 'e'), ('cry', 'es', 'y'), ('fly', 'es', 'y'), ('happy', 'ness', 'y'), ('play', 'ed', 'add'), ('cry', 'ing', 'add'), ('jump', 'ing', 'add')): item('G1', w, s, k)
 # ---------- game 2: Hop or Hope. p = how many p's; the voice says the sentence, the child spells it ----------
