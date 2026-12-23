@@ -1,4 +1,4 @@
-  /* ===================== The Tandem Parade: compound sentences with and, but ===================== */
+  /* ===================== The Float Parade: compound sentences with and, but ===================== */
   function off15(id, sel) { var e = $(id); if (e) e.style.display = sel ? "" : "none"; }
   function win17(it, k) { var G = D.GEN[k]; SFX.ding(); confetti(16); good(G[1], G[2] + " " + it.zh); }
   function listen17(en) { return '<button class="hear15" id="hear">🔊 Listen <small>再听一遍</small></button>' + paper12(en || ""); }
@@ -29,7 +29,7 @@
   D20.one = D22.one; D20.two = D22.two; D20.and = D22.and; D20.but = D22.but; D20.gap = ["#fff", "#5A2A9E", "#fff"];
   SFX.ring22 = function () { [0, 0.16].forEach(function (d) { beepX(1976, d, 0.3, "triangle"); beepX(2637, d + 0.02, 0.22, "sine"); }); };
   function up1(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
-  // what sits on a seat: a rider doing something, or a thing that can not pedal
+  // what stands on a float: a friend doing something, or a thing that does nothing
   function pin22(p) { return '<path d="M0 0 V-40"' + s19("#8A5A20", 6) + '/><g transform="translate(-36 -112)"><rect x="-5" y="-5" width="82" height="82" rx="9" fill="#FFD84D"' + s19("#8A5A08", 4) + '/><svg width="72" height="72" viewBox="' + (p === "beach" ? "0" : "150") + ' 70 260 260">' + scene20(p) + "</svg></g>"; }
   function seat22(k) {
     return k === "book" ? gAt(0, -34, 1.5, book20()) : k === "drum" ? gAt(0, -12, 1.2, drum19()) : k === "song" ? '<rect x="-28" y="-84" width="56" height="70" rx="6" fill="#fff"' + s19(K19, 4) + "/>" + gAt(-4, -52, 1.3, note19(0, 0, "#E5533D")) : k === "*soup" ? gAt(0, -10, 0.9, soup19(1)) : /^(park|pond|beach)$/.test(k) ? pin22(k) : who22(k)("", k === "cat" ? "sleep" : "") + '<g transform="translate(38 -106)"><path d="M-22 -18 h44 q8 0 8 8 v18 q0 8 -8 8 h-28 l-12 12 v-12 h-4 q-8 0 -8 -8 v-18 q0 -8 8 -8Z" fill="#fff"' + s19(K19) + "/>" + tt9("...", 0, 5, 28, K19, 800) + "</g>";
@@ -44,7 +44,7 @@
     var it = R1[r], my = run, busy = true, over = false, missed = false, O = shuffle([0, 1, 2]), Y = [112, 176, 240], X = 466, fs = Math.min(27, 224 / (it.opts.reduce(function (a, t) { return Math.max(a, t.length); }, 0) * 0.52));
     function sen(b, col) { return sen22(it.a, it.t, b, 300, 34, { col: col, fs: 28 }); }
     world('<g id="wr" class="stop22">' + stre22({ flags: 0 }) + pass22() + tan22("tb", 186, 306, 1.02, do22(it.A[0], it.A[1]), "", it.t) + '</g><g id="sn">' + sen("?") + '</g><g id="cds">' + O.map(function (j, i) { return press22("cd" + i, it.opts[j], "", X, Y[i], 240, 50, fs); }).join("") + '</g><g id="fx"></g>');
-    panel.innerHTML = taskHTML("Who can ride on the back seat? Finish the sentence!", "谁能坐上后座？把句子补完整，点一下，也可以拖上车！", listen17());
+    panel.innerHTML = taskHTML("Who can go on the second float? Finish the sentence!", "谁能站上第二辆花车？把句子补完整，点一下，也可以拖上去！", listen17());
     function can() { return !busy && !over && !locked() && my === run; }
     function ask() { sayAll([it.p, "q1"]); }
     function pick(i) {
@@ -65,8 +65,8 @@
   }
 
   /* ================= game 2: Which Way? ================= */
-  // a bike from the front
-  function front22(h) { return '<ellipse cy="-24" rx="9" ry="24" fill="#fff"' + s19(K19, 7) + '/><path d="M0 -30 V-58"' + s19("#9C3310", 11) + '/><path d="M0 -30 V-58"' + s19("#F26B3A", 6) + "/>" + gAt(0, -26, 0.95, h) + '<path d="M-38 -56 Q0 -44 38 -56"' + s19(K19, 11) + ' fill="none"/><path d="M-38 -56 Q0 -44 38 -56"' + s19("#8FA4C4", 6) + ' fill="none"/><circle cy="-48" r="8" fill="#FFD84D"' + s19(K19) + "/>"; }
+  // a float from the front
+  function front22(h) { var c = D22.one; return '<rect x="-70" y="-150" width="140" height="156" fill="#fff" fill-opacity="0"/><path d="M-38 -14 V0 M38 -14 V0"' + s19(K19, 15) + '/><rect x="-60" y="-46" width="120" height="34" rx="9" fill="' + c[0] + '"' + s19(c[1], 4) + '/><path d="M-60 -28 q15 18 30 0 t30 0 t30 0 t30 0Z" fill="' + c[2] + '"' + s19(c[1], 3) + '/><path d="M-54 -43 H54"' + s19("#fff", 4) + "/>" + [-44, 44].map(function (x) { return '<circle cx="' + x + '" cy="-10" r="6" fill="#FFD84D"' + s19(K19, 2.4) + "/>"; }).join("") + gAt(0, -45, 0.95, h); }
   function hay22() { return '<path d="M-46 0 V-34 Q-46 -46 -34 -46 H34 Q46 -46 46 -34 V0Z" fill="#FFD36B"' + s19("#A8620A", 4) + '/><path d="M-22 -46 V0 M22 -46 V0"' + s19("#A8620A", 4) + '/><path d="M-38 -30 l8 -6 M-36 -12 l8 5 M-10 -32 l10 5 M-6 -12 l12 -4 M30 -30 l8 5 M30 -10 l8 -5"' + s19("#D9971E", 3) + "/>"; }
   function first22(it) { return it.id === "mo" ? who22("monkey")("", "o") + '<circle cx="34" cy="-98" r="5" fill="#fff"' + s19(K19, 2.4) + '/><ellipse cx="66" cy="-124" rx="32" ry="24" fill="#fff"' + s19(K19) + "/>" + gAt(66, -118, 0.9, pie19()) : it.id === "do" ? who22("dog")("", "sleep") + zz19(28, -98) : who22(it.w)("", ""); }
   function out22(it) {
@@ -86,7 +86,7 @@
     var it = R2[r], my = run, busy = true, over = false, missed = false, want = Math.random() < 0.5 ? 0 : 1, H = [300, 322], E = [[150, 236], [450, 236]];
     function road(c, k, w) { return '<path d="M300 350 Q300 262 140 190 M300 350 Q300 262 460 190" fill="none"' + s19(c, w) + "/>"; }
     world(scene20("garden").replace(/<g transform="translate\(540 262\)">[\s\S]*$/, "") + '<g id="rds" class="tapc">' + road("#5B6B86", 0, 74) + road("#A9B1C2", 0, 64) + "</g>" + sign22("sa", want ? it.no : it.ok, 136) + sign22("sb2", want ? it.ok : it.no, 464) + '<g id="hy"></g><g id="bk" class="mv" style="transform:translate(' + H[0] + "px," + H[1] + 'px)"><g id="bkb">' + gAt(0, 0, 1.12, front22(first22(it))) + '</g></g><g id="sn">' + sen22(it.a, it.t, "?", 300, 32, { fs: 27 }) + '</g><g id="out"></g><g id="fx"></g>');
-    panel.innerHTML = taskHTML("Which road finishes the sentence?", "哪条路上的话能接上这个句子？点路牌，也可以把车拖过去！", listen17());
+    panel.innerHTML = taskHTML("Which road finishes the sentence?", "哪条路上的话能接上这个句子？点路牌，也可以把花车拖过去！", listen17());
     function can() { return !busy && !over && !locked() && my === run; }
     function ask() { sayAll([it.p, "q2"]); }
     function go(d) {
@@ -116,7 +116,7 @@
     var it = R3[r], my = run, busy = true, over = false, missed = false, C = [300, 226], PX = [152, 448], PY = 284, S = 0.86;
     function plain(t) { return sen22("", "", t, 300, 34, { fs: 30 }); }
     world(shop22() + '<g id="hkA" class="mv" style="transform:translate(-60px,196px)">' + hook22(-1) + '</g><g id="hkB" class="mv" style="transform:translate(660px,196px)">' + hook22(1) + "</g>" + press22("p1", "Two sentences", "两个句子", PX[0], PY, 268, 66, 27) + press22("p0", "One sentence", "一个句子", PX[1], PY, 268, 66, 27) + '<g id="bk" class="mv" style="transform:translate(' + C[0] + "px," + C[1] + 'px)"><rect x="-150" y="-130" width="300" height="134" fill="#fff" fill-opacity="0"/><g id="wr" class="stop22">' + tan22("tb", 0, 0, S, ride22(it.A[0], it.A[1]), ride22(it.B[0], it.B[1]), it.t) + '</g></g><g id="sn">' + plain(it.s) + '</g><g id="ps"></g><g id="fx"></g>');
-    panel.innerHTML = taskHTML("Can we pull it apart? One sentence, or two?", "能拆开吗？是一个句子，还是两个句子？点一下，也可以把车拖过去！", listen17());
+    panel.innerHTML = taskHTML("Can we pull it apart? One sentence, or two?", "能拆开吗？是一个句子，还是两个句子？点一下，也可以把花车拖过去！", listen17());
     function can() { return !busy && !over && !locked() && my === run; }
     function ask() { sayAll([it.p, "q3"]); }
     function parts(on) { $("ps").innerHTML = on ? it.parts.map(function (t, i) { var ok = it.two, w = t.length * 23 * 0.52 + 24; return '<g transform="translate(' + (i ? 452 : 148) + ' 86)"><rect x="' + -w / 2 + '" y="-20" width="' + w + '" height="40" rx="11" fill="' + (ok ? D22[i ? "two" : "one"][2] : "#fff") + '"' + s19(ok ? D22[i ? "two" : "one"][1] : "#5A2A9E", 4) + "/>" + tt9(t, 0, 8, 23, K19, 700) + "</g>"; }).join("") : ""; }
@@ -171,8 +171,8 @@
     sayAll((first ? ["i4"] : []).concat([it.p, "q4"]), done9(my, function () { busy = false; }));
   }
 
-  /* ---------- my float: two riders, two actions, then and / but ---------- */
-  var PICK17 = [["w", "Who rides <b>in front</b>?", "谁坐在前面？"], ["v", "What does your <b>first rider</b> do?", "第一位骑手做什么？"], ["b", "Who rides on the <b>back seat</b>?", "谁坐在后座？"], ["c", "What does your <b>second rider</b> do?", "第二位骑手做什么？"]];
+  /* ---------- my float: two friends, two actions, then and / but ---------- */
+  var PICK17 = [["w", "Who is on the <b>first float</b>?", "谁在第一辆花车上？"], ["v", "What does your <b>first friend</b> do?", "第一位朋友做什么？"], ["b", "Who is on the <b>second float</b>?", "谁在第二辆花车上？"], ["c", "What does your <b>second friend</b> do?", "第二位朋友做什么？"]];
   function mine17() { return { w: my17.w || "dog", v: my17.v || "", b: my17.b || "", c: my17.c || "", t: my17.t || "and" }; }
   function full22() { var m = mine17(); return { w: m.w, v: m.v || "dance", b: m.b || "cat", c: m.c || "sleep", t: m.t }; }
   function own22(k, x) { return D.OWN[k].filter(function (q) { return q[0] === x; })[0][1]; }
@@ -195,17 +195,17 @@
     panel.innerHTML = '<div class="q"><div class="task">Press <b>and</b>, or press <b>but</b>!<small>按 and，或者按 but，听听你的句子！</small></div><div class="note" id="note"></div></div>';
     function keys() { return ["oa_" + m.w + "_" + m.v, ok22(m)]; }
     function draw(pf) { my17.t = m.t; $("stt").innerHTML = stre22({ flags: 0, p: m.t === "but" ? "beach" : "" }) + pass22() + bk22(m, 300, 306, 1.3) + (pf ? poof20(300, 200, 2.2) : ""); $("sgn").innerHTML = ws22(m, "!"); }
-    function press(t) { if (my !== run || locked()) return; used[t] = 1; m.t = t; SFX.ring22(); draw(1); var G = D.GEN["md_" + t]; note("<b>" + t + "</b>: " + G[1] + " " + G[2]); sayAll(keys().concat([G[0]])); if (used.and && used.but && !$("nextq")) nextBtn(function () { song22(done); }, "Sing and ride ▶ <small>一起唱歌骑车</small>", true); }
+    function press(t) { if (my !== run || locked()) return; used[t] = 1; m.t = t; SFX.ring22(); draw(1); var G = D.GEN["md_" + t]; note("<b>" + t + "</b>: " + G[1] + " " + G[2]); sayAll(keys().concat([G[0]])); if (used.and && used.but && !$("nextq")) nextBtn(function () { song22(done); }, "Sing and dance ▶ <small>一起唱歌跳舞</small>", true); }
     draw(); SFX.cheer(); confetti(30); $("bna").addEventListener("click", function () { press("and"); }); $("bnb").addEventListener("click", function () { press("but"); }); window.__p = function () { return { can: my === run, S: [60, 108], M: [540, 108], m: m }; }; sayAll(keys().concat(["mov"]));
   }
   function btn21(id, t, zh, x, y, w, col) { return '<g id="' + id + '" class="tapc" transform="translate(' + x + " " + y + ')"><g id="' + id + 'b"><rect x="' + -w / 2 + '" y="-26" width="' + w + '" height="52" rx="14" fill="' + col[0] + '"' + s19(col[1], 5) + "/>" + tt9(t, 0, 10, 30, "#fff", 800) + "</g></g>"; }
-  /* the bike song: song_bike.mp3, 2 beats a second, 4 beats before the first word. It never stops; and / but snaps in just before it is sung */
-  var LY22 = [[0, ["You ride,", 0], ["and", 3, "and"], ["I ride!", 4], ["Ring ring!", 6.5]], [8, ["You sing,", 8], ["and", 11, "and"], ["I sing!", 12], ["Ring ring!", 14.5]], [16, ["Birds can fly,", 16], ["but", 20, "but"], ["fish can swim!", 21]], [24, ["Two sentences,", 24], ["one big bike!", 28]], [32, ["Ring ring ring!", 32]]], STOP22 = [2.6, 19.4];
+  /* the float song: song_bike.mp3, 2 beats a second, 4 beats before the first word. It never stops; and / but snaps in just before it is sung */
+  var LY22 = [[0, ["You ride,", 0], ["and", 3, "and"], ["I ride!", 4], ["Ring ring!", 6.5]], [8, ["You sing,", 8], ["and", 11, "and"], ["I sing!", 12], ["Ring ring!", 14.5]], [16, ["Birds can fly,", 16], ["but", 20, "but"], ["fish can swim!", 21]], [24, ["Two sentences,", 24], ["one big float!", 28]], [32, ["Ring ring ring!", 32]]], STOP22 = [2.6, 19.4];
   function song22(done) {
-    run++; var my = run, nx = 0, open = false, tok = "", pl = "", WH = "🎵 Two sentences, one big bike! 两个句子，一辆大车！", BX = [536, 112];
-    gtitle.innerHTML = "<b>🎵 The bike song</b><span>骑车歌</span>";
+    run++; var my = run, nx = 0, open = false, tok = "", pl = "", WH = "🎵 Two sentences, one big float! 两个句子，一辆大花车！", BX = [536, 112];
+    gtitle.innerHTML = "<b>🎵 The float song</b><span>花车歌</span>";
     world('<g class="tapc" id="swt"><g id="wr">' + stre22({ flags: 0 }) + pass22() + '<g id="ex"></g><g id="dn"></g></g></g><g id="big" class="tapc"><g transform="translate(' + BX[0] + " " + BX[1] + ')">' + hit20(130, 120) + '<circle r="50" fill="#fff"' + s19("#8A5A08", 5) + "/>" + bell22("bel") + '</g></g><g id="sgn"></g><g id="fx"></g>');
-    panel.innerHTML = '<div class="q"><div class="task">🎵 <b>Sing and ride!</b> Ring the bell when you hear <b>Ring ring!</b><small>一起唱，一起骑！听到 Ring ring，就按车铃！</small></div><div class="note" id="note">' + WH + "</div></div>";
+    panel.innerHTML = '<div class="q"><div class="task">🎵 <b>Sing and dance!</b> Ring the bell when you hear <b>Ring ring!</b><small>一起唱，一起跳！听到 Ring ring，就按铃铛！</small></div><div class="note" id="note">' + WH + "</div></div>";
     nextBtn(function () { player.pause(); player.ontimeupdate = null; playG4(R4.length, done); }, "Finish ▶ <small>完成</small>", true);
     function lyr(P, j) { var h = "", fs = 31, W, t; for (;;) { W = P.map(function (p) { return wd20(p[0], fs) + (p[2] ? 18 : 4); }); t = W.reduce(function (a, b) { return a + b + 10; }, 24); if (t <= 580) break; fs *= 0.97; } var x = 300 - t / 2 + 17; h = '<rect x="' + (300 - t / 2) + '" y="8" width="' + t + '" height="54" rx="14" fill="#fff"' + s19("#43208A", 4) + "/>"; P.forEach(function (p, i) { var c = D20[p[2]]; if (c) h += '<rect x="' + x + '" y="14" width="' + W[i] + '" height="42" rx="9" fill="' + c[2] + '"' + s19(c[1], 3) + "/>"; h += tt9(p[0], x + W[i] / 2, 46, fs, i === j ? "#D6321E" : c ? c[1] : K19, 700); x += W[i] + 10; }); return h; }
     function words(b) { var q = LY22[0]; LY22.forEach(function (l) { if (b >= l[0] - 0.4) q = l; }); var P = q.slice(1), j = -1; P.forEach(function (p, i) { if (b >= p[1] - 0.12) j = i; }); var k = q[0] + "/" + j; if (k === tok) return; tok = k; if (/^Ring/.test((P[j] || [""])[0])) kick6("bel", "on", 700); if (q[0] === 32 && j === 0) { SFX.cheer(); confetti(40); } $("sgn").innerHTML = lyr(P, j); }
@@ -213,7 +213,7 @@
       // who sings, and the joint: empty until the bell rings
       var part = b >= 23.4 ? 2 : b >= 15.4 ? 1 : 0, up = !still && b >= 0 && b - Math.floor(b) < 0.5, L = ((b % 8) + 8) % 8, s1 = part === 0 && b >= 0 && L < 2.6, s2 = part === 0 && L >= 3.9 && L < 6.2, ring = L >= 6.3, t = part === 0 ? (b >= 2.7 ? "and" : "") : b >= 19.5 ? "but" : "", hop = still ? 0 : Math.abs(Math.sin(Math.PI * b)) * 5;
       var key = part + (part < 2 ? t + (s1 && up ? 1 : 0) + (s2 && up ? 1 : 0) + (ring ? 1 : 0) : (up ? 1 : 0)) + (still ? "s" : "");
-      if (key !== pl) { pl = key; $("dn").innerHTML = '<g id="dn2">' + (part === 0 ? tan22("sb", 270, 306, 1.36, who22("Kim")(ring ? "up" : "wave", s1 && up ? "o" : ""), who22("bunny")(ring ? "up" : "wave", s2 && up ? "o" : ""), t, { k: t }) : part === 1 ? tan22("sb", 270, 306, 1.36, '<g class="fly19">' + gAt(-24, 0, 0.92, perf19("bird", {})) + gAt(30, -52, 0.92, perf19("bird", {})) + "</g>", gAt(0, -16, 1, pool19(96)) + '<g class="jmp19">' + gAt(-24, -34, 0.56, fish21()) + gAt(26, -62, 0.56, fish21()) + "</g>", t, { k: t }) : gAt(270, 306, 0.98, long22(["Kim", "bunny", "dog", "cat", "bear", "Ben"].map(function (w, i) { return who22(w)(up === (i % 2 === 0) ? "up" : "wave", up ? "o" : ""); })))) + "</g>"; }
+      if (key !== pl) { pl = key; $("dn").innerHTML = '<g id="dn2">' + (part === 0 ? tan22("sb", 270, 306, 1.36, who22("Kim")(ring ? "up" : "wave", s1 && up ? "o" : ""), who22("bunny")(ring ? "up" : "wave", s2 && up ? "o" : ""), t, { k: t }) : part === 1 ? tan22("sb", 270, 306, 1.36, '<g class="fly19">' + gAt(-24, 0, 0.92, perf19("bird", {})) + gAt(30, -52, 0.92, perf19("bird", {})) + "</g>", gAt(0, -16, 1, pool19(96)) + '<g class="jmp19">' + gAt(-24, -34, 0.56, fish21()) + gAt(26, -62, 0.56, fish21()) + "</g>", t, { k: t }) : gAt(270, 306, 0.98, flt22(["Kim", "bunny", "dog", "cat", "bear", "Ben"].map(function (w, i) { return who22(w)(up === (i % 2 === 0) ? "up" : "wave", up ? "o" : ""); })))) + "</g>"; }
       $("dn2").setAttribute("transform", "translate(0 " + (-hop).toFixed(1) + ")"); cls("wr", "stop22", !!still);
     }
     function frame() {
@@ -221,10 +221,10 @@
       if (!open && nx < 2 && b >= STOP22[nx]) join();
       pose(b); if (!open) words(b); window.__sb = b; window.requestAnimationFrame(frame);
     }
-    function sing() { open = false; nx = 0; tok = ""; pl = ""; say("song_bike", function () { if (my !== run) return; open = true; SFX.cheer(); note("👏 Tap the bell to sing again! 按车铃，再唱一遍！"); }); }
+    function sing() { open = false; nx = 0; tok = ""; pl = ""; say("song_bike", function () { if (my !== run) return; open = true; SFX.cheer(); note("👏 Tap the bell to sing again! 按铃铛，再唱一遍！"); }); }
     $("big").addEventListener("click", function () { if (my !== run || locked()) return; kick6("bel", "on", 700); SFX.ring22(); if (open) sing(); });
     $("swt").addEventListener("click", function () { if (my !== run || locked()) return; if (open) sing(); else SFX.pop(); });
-    // and / but snaps onto the bike in time with the song
+    // and / but snaps onto the hook in time with the song
     function join() { nx++; kick6("bel", "on", 700); SFX.ring22(); sparkle(270, 250, true); }
     window.__e = function () { return { can: my === run, open: open, P: BX }; }; sing(); frame();
   }

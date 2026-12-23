@@ -1,4 +1,4 @@
-# Items and voice lines of the four Tandem Parade games (compound sentences with and / but, Grade 2).
+# Items and voice lines of the four Float Parade games (compound sentences with and / but, Grade 2).
 import json
 D = {'GEN': {}, 'G1': [], 'G2': [], 'G3': [], 'G4': []}; L = []; seen = {}
 def line(k, sp, en):
@@ -8,13 +8,13 @@ def line(k, sp, en):
 def say(k, en, zh, sp='t'): return [line(k, sp, en), en, zh]
 def gen(k, sp, en, zh): D['GEN'][k] = say(k, en, zh, sp)
 def cap(s): return s[0].upper() + s[1:]
-# ---------- game 1: Hop On! The back seat needs a complete sentence ----------
+# ---------- game 1: Hop On! The second float needs a complete sentence ----------
 # A, B: [who, verb]; bad: [text, picture, why, why zh]
 def g1(id, a, A, t, b, B, zh, bad):
     s = '%s, %s %s' % (a, t, b); o = [b] + [q[0] for q in bad]
     D['G1'].append(dict(id=id, a=a + ',', A=A, t=t, b=b, B=B, s=s, zh=zh, pic=[q[1] for q in bad], p=line('p1_' + id, 't', '%s, %s ...' % (a, t)), v1=line('v1_' + id, 't', s), tag='w', q='Finish the compound sentence: %s, %s ___' % (a, t), ans=b, opts=o,
         x=[say('w1_%s%d' % (id, i), q[2], q[3]) for i, q in enumerate(bad)]))
-def thing(t, q, z): return ['%s? What about %s? This is not a complete sentence. Nobody pedals!' % (cap(t), q), '%s怎么了？没有说。这不是完整的句子，没有人蹬车！' % z]
+def thing(t, q, z): return ['%s? What about %s? Crash! This is not a complete sentence.' % (cap(t), q), '%s怎么了？没有说。哐当！这不是完整的句子。' % z]
 def place(t, z): return ['%s? That only tells where. Who is there? What do they do? This is not a complete sentence!' % cap(t), '%s？这只说了在哪里。是谁？在做什么？这不是完整的句子！' % z]
 g1('draw', 'Kim draws', ['Kim', 'draw'], 'and', 'Mia reads.', ['Mia', 'read'], 'Kim 在画画，Mia 在看书。', [['a red book.', 'book'] + thing('a red book', 'the book', '一本红色的书'), ['in the park.', 'park'] + place('in the park', '在公园里')])
 g1('drum', 'The bear sleeps', ['bear', 'sleep'], 'but', 'Ben plays the drum.', ['Ben', 'drum'], '熊在睡觉，Ben 却在打鼓。', [['a big drum.', 'drum'] + thing('a big drum', 'the drum', '一个大鼓'), ['in the garden.', 'park'] + place('in the garden', '在花园里')])
@@ -35,7 +35,7 @@ g2('ca', 'cat', 'The cat is little', 'but', 'it can carry the bear.', 'it has li
 # two: both halves are sentences; one: h = what is left when it is pulled apart
 def g3(id, two, s, A, B, zh, parts, why, wz):
     D['G3'].append(dict(id=id, two=two, s=s, A=A, B=B, zh=zh, parts=parts, t='and' if ' and ' in s else 'but', p=line('p3_' + id, 't', s), tag='t', q='One sentence or two? %s' % s, ans='two sentences' if two else 'one sentence', opts=['two sentences', 'one sentence'], x=say('w3_' + id, why, wz)))
-def tw(id, a, t, b, A, B, zh, za, zb): g3(id, 1, '%s, %s %s.' % (a, t, b), A, B, zh, [a + '.', cap(b) + '.'], 'Listen. %s. %s. Each half can ride alone. That is two complete sentences!' % (a, cap(b)), '听：%s。%s。每一半都能自己走，这是两个完整的句子！' % (za, zb))
+def tw(id, a, t, b, A, B, zh, za, zb): g3(id, 1, '%s, %s %s.' % (a, t, b), A, B, zh, [a + '.', cap(b) + '.'], 'Listen. %s. %s. Each float can go alone. That is two complete sentences!' % (a, cap(b)), '听：%s。%s。每辆花车都能自己走，这是两个完整的句子！' % (za, zb))
 tw('kim', 'Kim reads', 'and', 'Mia sings', ['Kim', 'read'], ['Mia', 'sing'], 'Kim 在看书，Mia 在唱歌。', 'Kim 在看书', 'Mia 在唱歌')
 tw('duck', 'The duck is loud', 'but', 'the rabbit is quiet', ['duck', 'sing'], ['bunny', 'read'], '鸭子很吵，兔子却很安静。', '鸭子很吵', '兔子很安静')
 tw('fly', 'The parrot can fly', 'but', 'the bear can not fly', ['parrot', 'fly'], ['bear', 'sad'], '鹦鹉会飞，熊却不会飞。', '鹦鹉会飞', '熊不会飞')
@@ -67,17 +67,17 @@ for w in OW:
 for w in OB:
     for v in OC:
         for t in ('and', 'but'): line('o%s_%s_%s' % (t[0], w, v), 't', '%s %s!' % (t, cl(w, v)))
-gen('i1', 't', 'The parade starts soon! Every bike needs two complete sentences. Who can ride on the back seat?', '游行马上开始！每辆双人车都要有两个完整的句子。谁能坐上后座？')
+gen('i1', 't', 'The parade starts soon! Let’s join two complete sentences. Who can go on the second float?', '游行马上开始！我们来连接两个完整的句子。谁能站上第二辆花车？')
 gen('i2', 't', 'The road splits in two! And adds one more thing. But tells something different. Which way?', '前面有两条路！and 是再加一件事，but 是说不一样的事。走哪边？')
-gen('i3', 't', 'We test the bikes! Two sentences can ride alone. One sentence must stay together. What do you think?', '我们来检查车！两个句子，拆开也能走；一个句子，不能拆。你觉得呢？')
+gen('i3', 't', 'We test the floats! Two sentences can go alone. One sentence must stay together. What do you think?', '我们来检查花车！两个句子，拆开也能走；一个句子，不能拆。你觉得呢？')
 gen('i4', 't', 'Here comes your float! Listen to the sentence. Tap a stage, and it turns. When both sides fit, ring the bell!', '花车来了！听句子，点一下舞台，它就会转。两边都对了，就按铃！')
-gen('q1', 't', 'Who can ride on the back seat?', '谁能坐上后座？'); gen('q2', 't', 'Which way?', '走哪边？'); gen('q3', 't', 'One sentence, or two sentences?', '是一个句子，还是两个句子？'); gen('q4', 't', 'Do both sides fit?', '两边都对了吗？')
-gen('ok1', 't', 'Two complete sentences! The bike can ride!', '两个完整的句子！车能走了！'); gen('ok2a', 't', 'And adds one more thing!', 'and 再加了一件事！'); gen('ok2b', 't', 'What a surprise! But tells something different!', '真想不到！but 说的是不一样的事！')
-gen('ok3t', 't', 'Each half can ride alone. Two sentences!', '每一半都能自己走，是两个句子！'); gen('ok3o', 't', 'They stay together. One sentence!', '它们要在一起，是一个句子！'); gen('ok4', 't', 'Both sides fit! What a float!', '两边都对了！花车真棒！')
-gen('bag0', 't', 'Let’s make your own float! Who rides in front?', '来做你自己的花车！谁坐在前面？'); gen('bag1', 't', 'What does your first rider do?', '第一位骑手做什么？'); gen('bag2', 't', 'Who rides on the back seat?', '谁坐在后座？'); gen('bag3', 't', 'What does your second rider do?', '第二位骑手做什么？')
+gen('q1', 't', 'Who can go on the second float?', '谁能站上第二辆花车？'); gen('q2', 't', 'Which way?', '走哪边？'); gen('q3', 't', 'One sentence, or two sentences?', '是一个句子，还是两个句子？'); gen('q4', 't', 'Do both sides fit?', '两边都对了吗？')
+gen('ok1', 't', 'Two complete sentences! The floats can go!', '两个完整的句子！花车能开了！'); gen('ok2a', 't', 'And adds one more thing!', 'and 再加了一件事！'); gen('ok2b', 't', 'What a surprise! But tells something different!', '真想不到！but 说的是不一样的事！')
+gen('ok3t', 't', 'Each float can go alone. Two sentences!', '每辆花车都能自己走，是两个句子！'); gen('ok3o', 't', 'They stay together. One sentence!', '它们要在一起，是一个句子！'); gen('ok4', 't', 'Both sides fit! What a float!', '两边都对了！花车真棒！')
+gen('bag0', 't', 'Let’s make your own float! Who is on the first float?', '来做你自己的花车！谁在第一辆花车上？'); gen('bag1', 't', 'What does your first friend do?', '第一位朋友做什么？'); gen('bag2', 't', 'Who is on the second float?', '谁在第二辆花车上？'); gen('bag3', 't', 'What does your second friend do?', '第二位朋友做什么？')
 gen('mov', 't', 'This is your float! Press and, or press but!', '这就是你的花车！按 and，或者按 but！')
 gen('md_and', 't', 'One more thing!', '再加一件事！'); gen('md_but', 't', 'Something different!', '不一样的事！')
-gen('sing', 'm', 'Let’s sing! When the music stops, ring the bell!', '一起唱歌吧！音乐一停，就按车铃！')
+gen('sing', 'm', 'Let’s sing! When the music stops, ring the bell!', '一起唱歌吧！音乐一停，就按铃铛！')
 gen('done', 't', 'Hooray! You can make compound sentences!', '太好了！你会说并列句了！')
 json.dump(D, open('data.json', 'w'), ensure_ascii=False); open('lines.txt', 'w').write('\n'.join('|'.join(x) for x in L) + '\n'); print(len(L), 'lines', {k: len(D[k]) for k in ('G1', 'G2', 'G3', 'G4')})
 for g in ('G1', 'G2', 'G3', 'G4'):

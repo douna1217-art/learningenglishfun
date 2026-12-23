@@ -10,9 +10,9 @@
   }
   window.__setR = function (g, ids) { var p = D["G" + g].filter(function (x) { return ids.indexOf(x.id) >= 0; }); if (g === 1) R1 = p; else if (g === 2) R2 = p; else if (g === 3) R3 = p; else R4 = p; };
   var GAMES = [
-    { t: "Hop On!", zh: "接骑手：完整的句子坐后座", n: 5, play: playG1 },
+    { t: "Hop On!", zh: "接朋友：完整的句子上花车", n: 5, play: playG1 },
     { t: "Which Way?", zh: "惊喜转弯：and 还是 but 的路", n: 5, play: playG2 },
-    { t: "Pull It Apart!", zh: "拆车试验场：一个句子还是两个？", n: 4, play: playG3 },
+    { t: "Pull It Apart!", zh: "拆花车试验场：一个句子还是两个？", n: 4, play: playG3 },
     { t: "Float Spinner", zh: "花车转转台：两边都要对", n: 4, play: playG4 }
   ];
   var HERO = GAMES.map(function (g) { return { t: g.t }; });

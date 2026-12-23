@@ -3,7 +3,7 @@ SITE = os.environ.get('SITE') == '1'; SCAN = 'scan' in sys.argv; D = 'voice/'; S
 CP = '../cp/'; FC = '../fc/'; ID = 'g2-compound-sentences'; WM = '../wm/'; PO = '../mp/'; CS = '../cs/'; LF = '../lf/'; CN = '../cn/'; CR = '../cr/'
 G12 = open('games12.js').read(); G12 = G12[G12.index('  // a friend, feet'):G12.index('  // the presents')]
 PICS = open('pics.js').read(); assert PICS.count('  return pic9;') == 1; PICS = PICS.replace('  return pic9;', G12 + '  pic9.fig12 = fig12; pic9.back9 = back9; return pic9;')
-T = dict(en="Compound Sentences", name="The Tandem Parade", zh='并列句：and 和 but', stops='["Two <em>sentences</em>", "<em>And</em> adds", "<em>But</em> surprises", "One or <em>two</em>?"]')
+T = dict(en="Compound Sentences", name="The Float Parade", zh='并列句：and 和 but', stops='["Two <em>sentences</em>", "<em>And</em> adds", "<em>But</em> surprises", "One or <em>two</em>?"]')
 L = open('/home/user/learningenglishfun/site/english/g3-verb-tenses-lesson.html').read().split('\n')
 def find(t, start=0):
     for i in range(start, len(L)):
@@ -21,7 +21,7 @@ def r(a, b, n=1):
 r('<title>Past, Present &amp; Future · Lesson</title>', '<title>' + T['en'] + ' · Lesson · English Skills</title>')
 s = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="A short animated lesson for Grade 2 on compound sentences: join two complete sentences with and or but, and find out what hides under the cloth at the bike parade.">', s, count=1)
 r('<h1>Past, Present &amp; Future<small>动词时态 · 三年级语法</small></h1>', '<h1>' + T['name'] + '<small>' + T['zh'] + ' · 二年级语法</small></h1>')
-r('<div class="big">Start the Time Machine!</div>', '<div class="big">The Tandem Parade</div>')
+r('<div class="big">Start the Time Machine!</div>', '<div class="big">The Float Parade</div>')
 r('<div class="zh">坐时光机学时态：昨天、每天、明天</div>', '<div class="zh">' + T['zh'] + '</div>')
 r('var LEVEL_ID = "g3-verb-tenses";', 'var LEVEL_ID = "' + ID + '";')
 i0 = s.index('stage.innerHTML = lessonHero({'); i1 = s.index('\n', i0)

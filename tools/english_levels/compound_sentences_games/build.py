@@ -1,4 +1,4 @@
-# Builds the Tandem Parade (compound sentences, Grade 2) games from the joining-words games page (cjg/build.py output). SITE=1 writes the site version.
+# Builds the Float Parade (compound sentences, Grade 2) games from the joining-words games page (cjg/build.py output). SITE=1 writes the site version.
 import json, os, re, base64, shutil, subprocess
 SITE = os.environ.get('SITE') == '1'; H = os.path.dirname(os.path.abspath(__file__)); REPO = '/home/user/learningenglishfun'; ID = 'g2-compound-sentences'
 s = open(REPO + '/site/english/g3-conjunctions-2.html').read(); prev = open(H + '/../cg2/games.html').read()
@@ -10,10 +10,10 @@ def cut(a, b, new):
     global s
     i = s.index(a); i = s.rindex('\n', 0, i) + 1; j = s.index(b, i); j = s.rindex('\n', 0, j) + 1; s = s[:i] + new + s[j:]
 s = s.replace('<title>Joining Words 2 ·', '<title>Compound Sentences ·')
-r('<h1>Joining Words 2<small>从属连词 because, when, if · 三年级语法</small></h1>', '<h1>The Tandem Parade<small>并列句：and 和 but · 二年级语法</small></h1>')
+r('<h1>Joining Words 2<small>从属连词 because, when, if · 三年级语法</small></h1>', '<h1>The Float Parade<small>并列句：and 和 but · 二年级语法</small></h1>')
 i = s.index('/* English Skills'); j = s.index('*/', i) + 2
 s = s[:i] + '''/* English Skills · Grade 2 grammar · Compound sentences with and, but.
-   The Tandem Parade: two complete sentences ride one bike; and adds one more thing, but tells something different.
+   The Float Parade: two complete sentences make two floats; and adds one more thing, but tells something different.
    Hop On!, Which Way?, Pull It Apart! and Float Spinner. A wrong pick really happens, is explained, then the child tries again.
    Written for old Android WebViews: ES2017 at most. */''' + s[j:]
 s = s.replace('g3-conjunctions-2', ID)
@@ -42,16 +42,16 @@ s = s[:i] + keep + P12 + rd('games22.js') + s[j:]
 r("'Which fits? \"' + it.s + '\"'", "it.q || 'Which fits? \"' + it.s + '\"'"); r('tag: "t-j" + m,', 'tag: "t-b" + m,')
 i = s.index('  var TAGNAME = {'); j = s.index('\n', i)
 s = s[:i] + '''  var TAGNAME = { "t-bw": ["A complete sentence", "完整的句子"], "t-ba": ["and: one more thing", "and：再加一件事"], "t-bb": ["but: something different", "but：不一样的事"], "t-bt": ["One sentence or two?", "一个句子还是两个？"], "t-bf": ["Read both halves", "两半都要读懂"] };''' + s[j:]
-s = s.replace('English Skills · Joining Words 2', 'English Skills · The Tandem Parade').replace('name: "Joining Words 2", nameZh: "从属连词 because, when, if"', 'name: "The Tandem Parade", nameZh: "并列句：and 和 but"')
+s = s.replace('English Skills · Joining Words 2', 'English Skills · The Float Parade').replace('name: "Joining Words 2", nameZh: "从属连词 because, when, if"', 'name: "The Float Parade", nameZh: "并列句：and 和 but"')
 r('Great job, bridge builder!', 'What a parade!')
 cut('  // after each game: something goes into', '  function nextBtn(cb', '')
 i = s.index("""      '<svg class="museum\""""); j = s.index('"</svg>" +', i) + len('"</svg>" +')
 s = s[:i] + """      '<svg class="museum" viewBox="0 0 600 330">' + '<g transform="translate(300 165)">' + photo17("fp", mine17()) + "</g>" + "</svg>" +""" + s[j:]
 r('The party table is full! 派对桌摆满了！', 'What a parade! 游行真精彩！')
 i = s.index('  stage.innerHTML = heroHTML({'); j = s.index('\n  $("go").onclick', i)
-s = s[:i] + '''  stage.innerHTML = heroHTML({ kick: "Grade 2 Grammar", theme: "factory", title: "The Tandem Parade", zh: "并列句：and 和 but", icons: ["🚲", "🔀", "🔧", "🎡"], games: HERO,
+s = s[:i] + '''  stage.innerHTML = heroHTML({ kick: "Grade 2 Grammar", theme: "factory", title: "The Float Parade", zh: "并列句：and 和 but", icons: ["🎉", "🔀", "🔧", "🎡"], games: HERO,
     art: '<svg viewBox="0 0 480 300"><clipPath id="hcl"><rect width="480" height="300" rx="22"/></clipPath><g clip-path="url(#hcl)"><g transform="scale(.8 .91)">' + stre22({ flags: 1 }) + "</g>" + pass22() + tan22("ht", 240, 284, 1.36, do22("bunny", "wave"), do22("dog", "dance"), "and", { k: "and" }) + "</g></svg>" });''' + s[j:]
-s = s.replace(' party energy · 派对能量 ', ' pedal power · 蹬车能量 ')
+s = s.replace(' party energy · 派对能量 ', ' float power · 花车能量 ')
 css = rd('../mt/train.css') + rd('../mt/cinema.css') + rd('../mp/post.css') + rd('../cs/studio.css') + rd('../lf/lost.css') + rd('../ts/tail.css') + rd('../cn/herd.css') + rd('../cr/mirror.css') + rd('../cp/camp.css') + rd('../fc/circus.css') + rd('../wm/wish.css') + rd('../mp/map.css') + rd('../tb/bike.css') + rd('games.css') + '.nt18{animation:nt18 2.2s ease-out both}@keyframes nt18{0%{transform:translate(0,0) scale(.3)}25%{transform:translate(8px,-18px) scale(1)}80%{transform:translate(-8px,-52px) scale(1)}100%{transform:translate(4px,-64px) scale(0)}}' + '.shad18 .foam17 *,.shad18 .shp18 *{fill:#A08BD0!important;stroke:#7A62B4!important}' + '.tlt17{transition:transform .28s ease-in}.tlt17.on{transform:rotate(128deg)}.trn17{transition:transform .2s ease-out}' + '.hear15{font:inherit;font-weight:800;font-size:18px;color:#1E2A4A;background:#FFF1CF;border:3px solid #B8863B;border-radius:14px;padding:8px 18px;margin:8px 0;cursor:pointer}.hear15 small{font-size:13px;color:#4A5878}#fx{pointer-events:none}.cur14{transition:transform .45s ease-in;transform-box:fill-box;transform-origin:50% 0}' + '''.fly13{animation:fly13 1.4s ease-in-out infinite alternate}@keyframes fly13{0%{transform:translateY(-18px) rotate(-5deg)}100%{transform:translateY(-92px) rotate(5deg)}}.hid13{animation:hid13 1.2s ease-in-out infinite alternate}@keyframes hid13{0%{transform:translateX(26px)}100%{transform:translateX(-14px)}}
 .sel12{animation:sel12 .4s ease-in-out infinite alternate}@keyframes sel12{0%{transform:scale(1)}100%{transform:scale(1.12)}}
 .tip12{animation:tip12 .7s ease-out;transform-box:fill-box;transform-origin:0 0}@keyframes tip12{0%{transform:rotate(0)}40%{transform:rotate(24deg)}70%{transform:rotate(-8deg)}100%{transform:rotate(0)}}
@@ -79,7 +79,7 @@ if not SITE:
     s = s.replace('</style>', '.hstop.pjump{cursor:pointer}.hstop.pjump:hover{border-color:#1E2A4A}\n.pjbar i{cursor:pointer}.pjbar i:hover{background:#7A4FD8}\n.pnote{margin-top:8px;font-size:13px;font-weight:700;color:#7A4FD8;text-align:center}\n</style>', 1).replace('src="../', 'src="https://www.learning-english-fun.com/')
     s = s.replace('  window.__lefTest = {', '  window.__v9 = 1; window.__own = mine17;\n  window.__lefTest = {')
 import re as _re
-s = _re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Grade 2 grammar: compound sentences with and and but. Find the back rider, choose the road, pull the bike apart and turn the float. Four games.">', s, count=1)
+s = _re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Grade 2 grammar: compound sentences with and and but. Fill the second float, choose the road, pull the floats apart and turn the float. Four games.">', s, count=1)
 # the site uses its own fonts: Google Fonts is blocked in mainland China
 if SITE: s = re.sub(r'<link[^>]*fonts\.googleapis\.com/css2[^>]*>', '<link href="/fonts/fonts.css" rel="stylesheet">', re.sub(r'<link rel="preconnect"[^>]*fonts\.[^>]*>\n?', '', s)); assert 'fonts.googleapis' not in s and '/fonts/fonts.css' in s
 open(REPO + '/site/english/' + ID + '.html' if SITE else H + '/games.html', 'w').write(s); print(len(s) // 1024, 'KB')

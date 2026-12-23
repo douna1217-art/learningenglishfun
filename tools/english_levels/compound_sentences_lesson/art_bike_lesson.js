@@ -1,4 +1,4 @@
-  /* ===================== The Tandem Parade, the lesson: street, sentences and tasks (the bike itself comes from tb/bike.js) ===================== */
+  /* ===================== The Float Parade, the lesson: street, sentences and tasks (the bike itself comes from tb/bike.js) ===================== */
   var SX22 = 1.1;
   // the verbs of do22, with the action easy to see: a microphone, a twirl, a spoon, a high jump
   function mic22() { return '<g transform="translate(-19 -58) rotate(28)"><path d="M0 4 V30"' + s19(K19, 9) + '/><path d="M0 4 V30"' + s19("#5B6B86", 4) + '/><circle r="9" fill="#8FA4C4"' + s19(K19) + '/><path d="M-6 -2 H6 M-5 3 H5"' + s19(K19, 1.6) + "/></g>"; }
@@ -27,7 +27,7 @@
   function arr22(k, c) { return k === "and" ? '<path d="M0 15 V-13 M-11 -3 L0 -15 L11 -3" fill="none"' + s19(c, 7) + "/>" : '<path d="M11 16 V2 Q11 -7 2 -7 H-12 M-3 -17 L-14 -7 L-3 3" fill="none"' + s19(c, 7) + "/>"; }
   function sign22(k, x) { var c = D22[k]; return '<g transform="translate(' + (x || 300) + ' 262)"><path d="M0 0 V-54"' + s19("#5B6B86", 7) + '/><g transform="translate(0 -84)"><g class="cldn16"><rect x="-27" y="-27" width="54" height="54" rx="12" fill="#fff"' + s19(c[1], 5) + "/>" + arr22(k, c[0]) + "</g></g></g>"; }
   /* ---------- halves ---------- */
-  function sup22(id, side) { var e = $(id + "i"); if (e && !$(id + "w")) e.insertAdjacentHTML("beforeend", '<g id="' + id + 'w" class="up22">' + whe22(side === "A" ? 88 : -88, 15) + "</g>"); } // a little wheel: this half can ride alone
+  function sup22() {} // every float has its own wheels
   function T22(a, b, t, o) { return tan22("t1", 300, 306, SX22, a, b, t, o); }
   function join22(t) { rm("t1Aw"); rm("t1Bw"); setG("t1L", link22(t, t)); SFX.click(); }
   /* ---------- the sentence: a row of cards ---------- P: [[text, "one" | "two" | "and" | "but" | "", id]]; "" text = an empty card */
@@ -62,8 +62,10 @@
   function pool22(h) { return h + '<path d="M-50 -22 Q-40 -30 -28 -22 T-4 -22 T20 -22 T50 -22 L46 2 Q0 12 -46 2Z" fill="#6DC1F5"' + s19("#1D6FB0") + '/><path d="M-32 -10 q8 -6 16 0 t16 0 t16 0" fill="none"' + s19("#fff", 3) + "/>"; }
   function cld22(h) { return h + [[-26, 0], [-8, 0.35], [10, 0.15], [28, 0.5]].map(function (p) { return '<g transform="translate(' + p[0] + ' -112)"><path class="drp22" style="animation-delay:-' + p[1] + 's" d="M0 -6 V6"' + s19("#2F6FD6", 4) + "/></g>"; }).join("") + '<path d="M-38 -120 q-6 -16 12 -18 q8 -18 28 -8 q20 -8 24 10 q16 2 12 16Z" fill="#C9D3E0"' + s19("#4A5670") + "/>"; }
   function swim22(ok) { return pool22('<g class="' + (ok ? "swm22" : "shv22") + '">' + who22(ok ? "duck" : "cat")(ok ? "" : "up", ok ? "" : "o") + "</g>"); }
-  // two riders on one short bike: one sentence, no joint
-  function solo22(id, a, b, x, s) { var h = long22([a, b], 88); D22.two.forEach(function (c, i) { h = h.split(c).join(D22.one[i]); }); return '<g transform="translate(' + (x || 300) + " 306) scale(" + (s || 1.18) + ')"><g id="' + id + '" class="mv"><g id="' + id + 'b">' + h + "</g></g></g>"; }
+  // two friends on one float: one sentence, no hook
+  function solo22(id, a, b, x, s) { return '<g transform="translate(' + (x || 300) + " 306) scale(" + (s || 1.18) + ')"><g id="' + id + '" class="mv"><g id="' + id + 'b">' + flt22([a, b], 88) + "</g></g></g>"; }
+  function solb22(a, b) { return '<g transform="translate(300 306) scale(1.3)">' + long22([a, b], 88) + "</g>"; } // two riders on a bike
+  function steer22(id, x, y, s) { return '<g transform="translate(' + x + " " + y + ") scale(" + (s || 1) + ')"><g id="' + id + '"><circle r="58" fill="#fff"' + s19(K19, 5) + '/><g id="' + id + 't" class="trnO22"><circle r="33" fill="none"' + s19(K19, 16) + '/><circle r="33" fill="none"' + s19("#FFD84D", 8) + '/><path d="M-30 0 H30 M0 0 V30"' + s19(K19, 13) + '/><path d="M-30 0 H30 M0 0 V30"' + s19("#FFD84D", 6) + '/><circle r="9" fill="#E5533D"' + s19(K19) + '/></g><path d="M20 -47 Q0 -56 -20 -46 M-14 -57 L-22 -45 L-8 -41" fill="none"' + s19("#D6247A", 4.5) + "/></g></g>"; }
   function handle22(id, x, y, s, c) { return '<g transform="translate(' + x + " " + y + ") scale(" + (s || 1) + ')"><g id="' + id + '"><circle r="58" fill="#fff"' + s19(K19, 5) + '/><g id="' + id + 't" class="' + (c || "trnO22") + '"><path d="M0 34 V-6 M-36 -14 Q-20 -22 0 -8 Q20 -22 36 -14"' + s19(K19, 14) + ' fill="none"/><path d="M0 34 V-6 M-36 -14 Q-20 -22 0 -8 Q20 -22 36 -14"' + s19("#FFD84D", 7) + ' fill="none"/><path d="M-44 -16 L-30 -18 M44 -16 L30 -18"' + s19("#E5533D", 14) + '/></g><path d="M22 -40 Q0 -54 -22 -40 M-20 -53 L-24 -39 L-9 -36" fill="none"' + s19("#D6247A", 5) + "/></g></g>"; }
   /* ---------- the guess cards ---------- */
   var SUS22 = ["bus", "train", "dragon", "bike"], SN22 = ["bus", "train", "dragon", "long bike"], VX22 = [80, 227, 373, 520], OFF22 = {};
@@ -107,7 +109,7 @@
     function half(i) { return '<g transform="translate(' + X[i] + " 306) scale(" + s + ')"><g id="k' + i + 't" class="tip22 b22"><g id="k' + i + 'r">' + halfIn22("B", '<g id="k' + i + 'f">' + B[i][0] + "</g>", { c: ["#C9B6F5", "#5A2A9E"] }) + "</g></g></g>"; }
     return [key, en, zh, function () {
       st22({ cast: '<g id="moH">' + mo(22, 318, 0.42) + "</g>" + prof(577, 318, 0.4), grp: '<g transform="translate(' + AX + " 306) scale(" + s + ')">' + half22("t1A", "A", 0, 0, A[0]) + '<g transform="translate(92 -34)">' + link22(t, "") + "</g></g>", its: [0, 1].map(function (i) { return itm("k" + i, '<rect x="' + (X[i] - 84) + '" y="86" width="150" height="230" fill="#fff" fill-opacity="0"/>' + half(i) + cardH(i)); }).join("") }); rs22(A[1], t, "", { col: 0 }); lt22(key, lit[0], t, null);
-    }, { act9: "car", items: ["k0", "k1"], ans: ans, r: 120, at: [0, 1].map(function (i) { return [JX + 92 * s - X[i], 0]; }), hint: "Drag a back half to the bike, or tap it <small>把后半辆拖过去，也可以点一下</small>",
+    }, { act9: "car", items: ["k0", "k1"], ans: ans, r: 120, at: [0, 1].map(function (i) { return [JX + 92 * s - X[i], 0]; }), hint: "Drag a float to the first one, or tap it <small>把花车拖过去，也可以点一下</small>",
       good: function () { st22({ ride: 1, grp: T22(A[0], B[ans][0], t, { k: t }) }); rs22(A[1], t, B[ans][1]); SFX.click(); if (t === "but") turn22(o.p || "park"); else setG("sgn", sign22(t)); return t === "but" ? 900 : 300; },
       bad: function (i) { $("fx").insertAdjacentHTML("beforeend", '<g id="jlk" transform="translate(' + JX + " " + (306 - 34 * s) + ") scale(" + s + ')">' + link22(t, "") + "</g>"); if (i) put21("k0", X[1] - X[0], 0, 240); if (B[i][2]) { cls("k" + i + "t", "fall22"); later(function () { cls("k" + i + "f", "fal22"); SFX.stomp(); }, 350); } else { cls("k" + i + "r", "wob22"); SFX.honk(); } return 900; },
       back: function (i) { rm("jlk"); if (i) put21("k0", 0, 0, 350); cls("k" + i + "t", "fall22", false); cls("k" + i + "f", "fal22", false); cls("k" + i + "r", "wob22", false); },
@@ -157,14 +159,14 @@
   function act9Task(q, cb) { var a = q.act9; return a === "pull" ? pullTask(q, cb) : a === "ord" ? ordTask21(q, cb) : a === "cross" ? crossTask22(q, cb) : carTask(q, cb); }
   /* ---------- the rest: ride along ---------- */
   function mov22(k) {
-    var g = k === 0 ? '<g class="rid22">' + solo22("s1", who22("Ben")("up", ""), who22("Mia")("up", ""), 300, 1.3) + "</g>" : k === 1 ? gAt(300, 230, 2.7, bell22("rb")) : handle22("rh", 300, 196, 1.75, "trnL22");
+    var g = k === 0 ? '<g class="rid22">' + solb22(who22("Ben")("", ""), who22("Mia")("", "")) + "</g>" : k === 1 ? gAt(300, 230, 2.7, bell22("rb")) : handle22("rh", 300, 196, 1.75, "trnL22");
     setG("grp", g); ride22(k !== 1); if (k === 1) { cls("rb", "on"); ring22(); } else if (k === 0) SFX.whir(); else SFX.whoosh();
     setG("ui", '<g class="pop"><rect x="110" y="10" width="380" height="58" rx="20" fill="#fff"' + s19(K19, 5) + "/>" + tt9(["Pedal, pedal, pedal!", "Ring the bell!", "Turn left!"][k], 300, 51, 36, K19, 800) + "</g>");
   }
   function ring22() { [0, 0.16, 0.32].forEach(function (d) { bz(1760, d, 0.18, "sine", 0.16); bz(2217, d + 0.07, 0.2, "sine", 0.12); }); }
   function REST22(key, en, zh, okEn, okZh) {
     return [key, en, zh, function () {
-      st22({ ride: 1, grp: solo22("s1", who22("Ben")("wave", ""), who22("Mia")("wave", ""), 300, 1.3) }); saveAt(scene + 1); var my = run; DONE21 = false;
+      st22({ ride: 1, grp: solb22(who22("Ben")("", ""), who22("Mia")("", "")) }); saveAt(scene + 1); var my = run; DONE21 = false;
       function f(k) { return function () { if (my === run && !DONE21 && window.__key === key) mov22(k); }; }
       atW(key, "pedal", f(0), 1, -400); atW(key, "ring", f(1), 1, -200); atW(key, "turn", f(2), 1, -200);
       (function go(k, t) { later(function () { if (DONE21 || window.__key !== key) return; mov22(k); go((k + 1) % 3, 3600); }, t); })(0, (DUR[key] || 9000) + 1800);
