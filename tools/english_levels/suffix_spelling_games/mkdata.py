@@ -54,11 +54,11 @@ gen('w_hop', 't', 'Hoping comes from hope. But we want hopping, from hop!', 'hop
 gen('w_tap', 't', 'Taping comes from tape. But we want tapping, from tap!', 'taping 是从 tape 来的。我们要的是 tap 变来的 tapping！'); gen('w_tape', 't', 'Tapping comes from tap. But we want taping, from tape!', 'tapping 是从 tap 来的。我们要的是 tape 变来的 taping！')
 gen('w_fine', 't', 'This word is fine! Look again.', '这个词没有生病！再找一找。')
 gen('ok1', 't', 'Hooray! The suffix fits!', '太好了！后缀装好了！'); gen('ok2', 't', 'Yes! The word and the picture match!', '对！单词和图画一样了！'); gen('ok3', 't', 'All aboard! The suffix is on!', '上车啦！后缀加好了！'); gen('ok4', 't', 'The word is well again!', '单词的病治好了！'); gen('sick', 't', 'You found it! Now spell the word.', '找到了！现在把这个词拼对。')
-gen('i1', 't', 'Welcome to the tail shop! Here, a tail is a suffix. Look at the end of the word. Does it change?', '欢迎来到尾巴店！这里的尾巴就是后缀。看看词尾，要变吗？')
+gen('i1', 't', 'Hi! I'm Bolt! Welcome to my tail shop! Here, a tail is a suffix. Look at the end of the word. Does it change?', '嗨！我是 Bolt！欢迎来到我的尾巴店！这里的尾巴就是后缀。看看词尾，要变吗？')
 gen('i2', 't', 'Listen, and look at the picture. One p, or two?', '听一听，看看图。一个 p，还是两个 p？')
-gen('i3', 't', 'Here is the Tail Express! Take each word to the right wagon!', '尾巴快车来了！把单词送到对的车厢！')
+gen('i3', 't', 'All aboard the Tail Express! Take each word to the right wagon!', '尾巴快车要开啦，快上车！把单词送到对的车厢！')
 gen('trn', 't', 'Which train do you want? The E D train, or the I N G train?', '你想开哪一列火车？ed 火车，还是 ing 火车？')
-gen('i4', 't', 'Welcome to the word hospital! One word is sick. Tap it, and spell it again!', '欢迎来到单词医院！有一个词生病了。点一点它，再把它拼对！')
+gen('i4', 't', 'Uh-oh! One word is sick! Welcome to the word hospital! Tap it, and spell it again!', '糟糕！有一个词生病了！欢迎来到单词医院！点一点它，再把它拼对！')
 gen('mo1', 'm', 'I want a tail, too!', '我也想要一条尾巴！'); gen('mo3', 'm', 'Choo choo!', '呜呜！'); gen('mo4', 'm', 'Achoo!', '阿嚏！')
 gen('bag0', 't', 'Now make your own word animal! Pick a word!', '来做你自己的单词小动物！选一个词！'); gen('bag1', 't', 'Pick a face!', '选一张脸！'); gen('bag2', 't', 'Pick a tail!', '选一条尾巴！'); gen('bag3', 't', 'Pick a color!', '选一个颜色！')
 gen('own', 't', 'Add the suffix I N G to your word. Now spell it!', '给你的词加上后缀 -ing。现在把它拼出来！')
@@ -66,7 +66,7 @@ gen('card', 't', 'Here is the card from the secret guest. We wait for someone wh
 gen('snail', 'a', 'I am hoping for a tail!', '我盼着有一条尾巴！'); gen('snl2', 't', 'It is a snail! The snail was not hopping. The snail was hoping! Give the snail a tail!', '原来是一只蜗牛！蜗牛不是在跳，是一直在盼着！送给蜗牛一条尾巴吧！')
 gen('thx', 'a', 'Thank you! I love my tail!', '谢谢你！我好喜欢我的尾巴！')
 gen('fin4', 't', 'Here comes the big tail show! Tap your friends!', '尾巴时装秀开始啦！点一点朋友们！')
-gen('done', 't', 'Great job, boss! Every tail is on!', '老板，真棒！每条尾巴都装好了！')
+gen('done', 't', 'Woo-hoo! Every tail is on! You are a super helper!', '太棒了！每条尾巴都装好了！你真是超级小帮手！')
 del D['GEN']['r_ai']; L = [x for x in L if x[0] != 'r_ai']
 json.dump(D, open('data.json', 'w'), ensure_ascii=False); open('lines.txt', 'w').write('\n'.join('|'.join(x) for x in L) + '\n'); print(len(L), 'lines', {k: len(D[k]) for k in ('G1', 'G2', 'G3', 'G4')})
 for g in ('G1', 'G2', 'G3', 'G4'):

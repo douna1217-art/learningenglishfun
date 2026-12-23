@@ -63,7 +63,7 @@
         ["a2", "Where is my hat?", "我的帽子在哪里？", function () { callOut(0, "Where is my hat?", "a2"); }],
         ["a3", "Where is my bone?", "我的骨头在哪里？", function () { callOut(2, "Where is my bone?", "a3"); }],
         ["a4", "Where is my cup?", "我的杯子在哪里？", function () { callOut(1, "Where is my cup?", "a4"); }],
-        ["aq1", "Help them, boss! Put the three things back!", "老板，帮帮他们！把三样东西还回去！", function () { mess(AWAY); }, { act9: "home", th: ["t0", "t1", "t2"], own: [0, 2, 1], ow: ["o0", "o1", "o2", "o3"], at: OX, tg: HOME, nw: [XL13.wMia, XL13.wfrog, XL13.wdog, XL13.wcat], onOk: function () { [["hat", 0, 0], ["bone", 1, 2], ["cup", 2, 1]].forEach(function (p) { atW("aq1ok", p[0], function () { sparkle(HOME[p[1]][0], HOME[p[1]][1] - 10, true); SFX.pop(); }); }); H9("aq1ok", 800); }, ok: ["aq1ok", "Great! The hat belongs to Mia. The bone belongs to the dog. The cup belongs to the frog.", "太棒了！帽子是 Mia 的，骨头是小狗的，杯子是青蛙的。"] }],
+        ["aq1", "Oh dear! Can you help them? Put the three things back!", "哎呀！你能帮帮他们吗？把三样东西还回去！", function () { mess(AWAY); }, { act9: "home", th: ["t0", "t1", "t2"], own: [0, 2, 1], ow: ["o0", "o1", "o2", "o3"], at: OX, tg: HOME, nw: [XL13.wMia, XL13.wfrog, XL13.wdog, XL13.wcat], onOk: function () { [["hat", 0, 0], ["bone", 1, 2], ["cup", 2, 1]].forEach(function (p) { atW("aq1ok", p[0], function () { sparkle(HOME[p[1]][0], HOME[p[1]][1] - 10, true); SFX.pop(); }); }); H9("aq1ok", 800); }, ok: ["aq1ok", "Great! The hat belongs to Mia. The bone belongs to the dog. The cup belongs to the frog.", "太棒了！帽子是 Mia 的，骨头是小狗的，杯子是青蛙的。"] }],
         ["a5", "A <b>possessive</b> says who a thing belongs to. Look! The dog's bone!", "possessive 就是所有格，它告诉我们一样东西是谁的。看！小狗的骨头！", function () { stage14(bone, { st: "home", at: 0 }); vis("tgw", false); atW("a5", "look", function () { vis("tgw", true); SFX.pop(); sparkle(280, 46, true); hopAll("ow", 1); }); H9("a5", 900); }],
         ["a6", "This is Whoosh, the little wind. Whoosh lost something, too. What is it?", "这是小风 Whoosh。Whoosh 也丢了一样东西。会是什么呢？", function () { show(svg(park14({ g: 214 }) + whoosh14("wh", 260, 170, 1.7, "") + prof(500, 318, 0.95) + '<g id="act"></g><g id="ui"></g><g id="fx"></g>')); SFX.whoosh(); atW("a6", "lost", function () { rm("wh"); act(whoosh14("wh", 260, 170, 1.7, "sad")); }); atW("a6", "what", function () { setG("ui", '<g class="pop">' + tt9("?", 410, 120, 90, "#E5533D", 800) + "</g>"); SFX.pop(); }); H9("a6", 900); }]
       ]
@@ -98,8 +98,8 @@
     { // 3 a clue and a rest
       start: function () {},
       steps: [
-        CLUE("d0", "Look, boss! One more clue. It is a colorful tail!", "老板，看！又有一条线索。是一条彩色的尾巴！", 1),
-        REST("dr", "The wind is soft now. You can rest now, or go on!", "现在风很轻。你可以休息一下，也可以继续！", "Great! Let's go on, boss!", "太好了！老板，我们继续吧！")
+        CLUE("d0", "Ooh, look! One more clue! It is a colorful tail!", "哇，快看！又有一条线索！是一条彩色的尾巴！", 1),
+        REST("dr", "The wind is soft now. You can rest now, or go on!", "现在风很轻。你可以休息一下，也可以继续！", "Yay! Let's go!", "太棒了！我们出发吧！")
       ]
     },
     { // 4 special plurals
@@ -129,7 +129,7 @@
     { // 6 two detective steps, three cases
       start: function () {},
       steps: [
-        ["g0", "You are a detective now, boss! Step one: find the owner.", "老板，你现在是侦探了！第一步：找到主人。", function () { show(svg(room14({ g: 236 }) + '<g id="act"></g>' + prof(516, 318, 1) + '<g id="ui"></g><g id="fx"></g>')); atW("g0", "step", function () { act(steps14(1)); SFX.pop(); }); H9("g0", 700); }],
+        ["g0", "Wow! Now you are a detective! Step one: find the owner.", "哇！你现在是侦探了！第一步：找到主人。", function () { show(svg(room14({ g: 236 }) + '<g id="act"></g>' + prof(516, 318, 1) + '<g id="ui"></g><g id="fx"></g>')); atW("g0", "step", function () { act(steps14(1)); SFX.pop(); }); H9("g0", 700); }],
         ["g1", "Step two: is it one, or many? Does the word end in s?", "第二步：是一个，还是很多？词的结尾有 s 吗？", function () { show(svg(room14({ g: 236 }) + '<g id="act"></g>' + prof(516, 318, 1) + '<g id="ui"></g><g id="fx"></g>')); act(steps14(2)); SFX.pop(); H9("g1", 1000); }],
         WHO("gq1", "Case one! Two ducks swim in this pond every day. Who are the owners?", "第一个案子！两只鸭子每天在这个池塘里游泳。谁是主人？", [{ w: "duck", n: 2, s: 1.3, b: '<g transform="translate(0 6)">' + thing14("pond", 2) + "</g>" }, { w: "cat", n: 1 }], "Case 1: a pond", 0, "Yes! The two ducks!", "对！是两只鸭子！", "The cat does not swim here. Try again!", "小猫不在这里游泳。再试一次！", 1),
         HK("gq2", "Now add the apostrophe!", "现在加上撇号！", ducks, 1, "Case closed! This is the ducks' pond.", "破案了！这是鸭子们的池塘。", [["Now the tag says one duck. But there are two ducks. Try again!", "现在标签上说只有一只鸭子。可是有两只鸭子。再试一次！"], null]),
@@ -150,7 +150,7 @@
         ["z5", "A plural noun that does not end in s: add an apostrophe and s. The children's toys.", "不以 s 结尾的复数名词：加撇号和 s。孩子们的玩具。", litT("sp")],
         ["z6", "Nothing belongs to them: no apostrophe! Two cats.", "没有东西是它们的：不用撇号！两只小猫。", litT("nn")],
         ["z7", "Now look at the clues. A string, a tail, and a corner. What did Whoosh lose?", "现在看看线索。一根绳子，一条尾巴，一个角。Whoosh 丢了什么？", function () { wall14(); atW("z7", "string", function () { clueOn(0); }); atW("z7", "tail", function () { clueOn(1); }); atW("z7", "corner", function () { clueOn(2); }); atW("z7", "what", function () { setG("ui", '<g class="pop"><g transform="translate(432 128) scale(0.95)">' + kite14(1, true) + "</g>" + tt9("?", 432, 146, 54, "#FFD84D", 800) + "</g>"); SFX.whoosh(); }); H9("z7", 1500); }],
-        ["z8", "Let's play and find out, boss!", "老板，我们去玩游戏，找出答案吧！", function () { if (!$("wall")) wall14(3); SFX.chime(); saveAt(0); }]
+        ["z8", "Come on! Let's play and find out!", "来吧！我们去玩游戏，找出答案！", function () { if (!$("wall")) wall14(3); SFX.chime(); saveAt(0); }]
       ]
     }
   ];

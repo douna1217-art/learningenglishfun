@@ -43,7 +43,7 @@ r("'Which fits? \"' + it.s + '\"'", "it.q || 'Which fits? \"' + it.s + '\"'"); r
 i = s.index('  var TAGNAME = {'); j = s.index('\n', i)
 s = s[:i] + '''  var TAGNAME = { "t-xa": ["just add the suffix", "直接加后缀"], "t-xe": ["drop the silent e", "去掉不发音的 e 再加后缀"], "t-xd": ["double the last consonant", "双写最后一个辅音字母"], "t-xy": ["change y to i", "把 y 变成 i 再加后缀"], "t-xh": ["hopping or hoping", "双写不双写，意思不同"] };''' + s[j:]
 s = s.replace('English Skills · Joining Words 2', 'English Skills · Tail Shop').replace('name: "Joining Words 2", nameZh: "从属连词 because, when, if"', 'name: "Bolt\'s Tail Shop", nameZh: "加后缀的拼写规则"')
-r('Great job, bridge builder!', 'Great job, boss!')
+r('Great job, bridge builder!', 'You are a super helper!')
 cut('  // after each game: something goes into', '  function nextBtn(cb', '')
 i = s.index("""      '<svg class="museum\""""); j = s.index('"</svg>" +', i) + len('"</svg>" +')
 s = s[:i] + """      '<svg class="museum" viewBox="0 0 600 330">' + shop15({ g: 238, sign: 1 }) + myPet15("fp", 214, 304, 0.92, 1) + gAt(480, 300, 1, snail15(1, false, "ing", TC15[["gold", "blue", "pink"][my15.sn || 0]], my15.sn || 0)) + "</svg>" +""" + s[j:]

@@ -31,14 +31,14 @@
     { // 0 the tail shop
       start: function () {},
       steps: [
-        ["a0", "Welcome to Bolt's Tail Shop!", "欢迎来到 Bolt 的尾巴店！", function () { shopFull(prof(300, 318, 1.15), { sign: 1 }); MK = {}; SFX.chime(); H9("a0", 600); }],
+        ["a0", "Hi! I'm Bolt! Welcome to my Tail Shop!", "嗨！我是 Bolt！欢迎来到我的尾巴店！", function () { shopFull(prof(300, 318, 1.15), { sign: 1 }); MK = {}; SFX.chime(); H9("a0", 600); }],
         ["a1", "Tonight is the big tail show! Every word here is a little animal. We call it a <b>base word</b>.", "今晚有盛大的尾巴时装秀！这里的每个单词都是一只小动物，我们叫它 base word，也就是原词。", function () { shopFull(pet15("q0", "play", 128, 306, 0.78, { v: 2 }) + pet15("q1", "smile", 330, 306, 0.78, { v: 0 }) + pet15("q2", "sit", 516, 306, 0.78, { v: 1 })); MK = {}; atW("a1", "animal", function () { [0, 1, 2].forEach(function (i) { later(function () { $("q" + i + "b").classList.add("hopr"); SFX.pop(); }, i * 220); }); }); H9("a1", 900); }],
         TAIL("aq1", "This is jump. Give jump a tail!", "这是 jump。给 jump 装一条尾巴吧！", jump, "Look! Jumping! The frog is jumping now.", "看！jumping！青蛙正在跳。", null, null, { one: true }),
         ["a2", "This is a <b>suffix</b>. A suffix is like a tail at the end of a word.", "这就是 suffix，后缀。后缀就像装在单词末尾的尾巴。", function () { SHOW15(jump); atW("a2", "suffix", function () { setG("ui", lab15("suffix", "后缀", "#1D4F8F")); SFX.pop(); }); atW("a2", "tail", function () { $("ptTb").classList.add("wag15"); }); H9("a2", 900); }],
         ["a3", "This suffix says: it is happening now. The frog is jumping.", "这个后缀表示：现在正在做。青蛙正在跳。", function () { SHOW15(jump); atW("a3", "now", function () { setG("ui", lab15("now", "现在", "#1F8A5B")); SFX.pop(); }); H9("a3", 800); }],
         ["a4", "This suffix says: it already happened. Yesterday, the frog jumped.", "这个后缀表示：已经做过了。昨天，青蛙跳了。", function () { SHOW15({ w: "jump", s: "ed", v: 1 }); setG("frm", frame15("jump", false)); atW("a4", "yesterday", function () { setG("ui", lab15("yesterday", "昨天", "#A8431B")); SFX.pop(); }); H9("a4", 900); }],
-        ["a5", "Look! A secret guest left a card. It says: I am hopping for a tail!", "看！一位神秘客人留下了一张卡片，上面写着：I am hopping for a tail!", function () { show(svg(stage15({ shut: 1 }) + '<g id="act">' + cardIt(false) + '</g><g id="ui"></g>' + prof(500, 318, 0.85) + '<g id="fx"></g>')); MK = {}; SFX.whoosh(); atW("a5", "says", function () { act(cardIt(true)); $("cdb").classList.add("pop"); SFX.pop(); }); H9("a5", 1200); }],
-        ["a6", "Who is hopping? Everybody is waiting. Let's get the words ready, boss!", "是谁在跳呢？大家都在等。老板，我们先把单词准备好吧！", function () { show(svg(stage15({ shut: 1 }) + cardIt(true) + '<g id="act"></g><g transform="translate(110 316)">' + fig14("w1", "frog", 1.3) + '</g><g transform="translate(212 316)">' + fig14("w2", "dog", 1.2) + "</g>" + prof(500, 318, 0.85) + '<g id="ui"></g><g id="fx"></g>')); atW("a6", "who", function () { setG("ui", '<g class="pop">' + tt9("?", 350, 246, 80, "#fff", 800) + "</g>"); SFX.pop(); }); H9("a6", 800); }]
+        ["a5", "Ooh, look! A secret guest left a card! It says: I am hopping for a tail!", "哇，快看！一位神秘客人留下了一张卡片！上面写着：I am hopping for a tail!", function () { show(svg(stage15({ shut: 1 }) + '<g id="act">' + cardIt(false) + '</g><g id="ui"></g>' + prof(500, 318, 0.85) + '<g id="fx"></g>')); MK = {}; SFX.whoosh(); atW("a5", "says", function () { act(cardIt(true)); $("cdb").classList.add("pop"); SFX.pop(); }); H9("a5", 1200); }],
+        ["a6", "Who is hopping? I can't wait to find out! But first, the words need their tails. Will you help me?", "是谁在跳呢？我好想知道！不过，单词们得先装好尾巴。你愿意帮我吗？", function () { show(svg(stage15({ shut: 1 }) + cardIt(true) + '<g id="act"></g><g transform="translate(110 316)">' + fig14("w1", "frog", 1.3) + '</g><g transform="translate(212 316)">' + fig14("w2", "dog", 1.2) + "</g>" + prof(500, 318, 0.85) + '<g id="ui"></g><g id="fx"></g>')); atW("a6", "who", function () { setG("ui", '<g class="pop">' + tt9("?", 350, 246, 80, "#fff", 800) + "</g>"); SFX.pop(); }); H9("a6", 800); }]
       ]
     },
     { // 1 just add the suffix
@@ -76,7 +76,7 @@
     },
     { // 4 a rest
       start: function () {},
-      steps: [ REST15("er", "The shop is quiet now. You can rest now, or go on!", "店里现在很安静。你可以休息一下，也可以继续！", "Great! Let's go on, boss!", "太好了！老板，我们继续吧！") ]
+      steps: [ REST15("er", "The shop is quiet now. You can rest now, or go on!", "店里现在很安静。你可以休息一下，也可以继续！", "Yay! Let's go!", "太棒了！我们出发吧！") ]
     },
     { // 5 change y to i
       start: function () {},
@@ -106,7 +106,7 @@
         WAYS("gq5", "This is carry. " + CH, "这是 carry。" + CHZ, { w: "carry", s: "es", v: 2 }, "Yes! Change y to i. Ben carries the box!", "对！把 y 变成 i。Ben 搬着箱子，carries！", [XL13.xnc, XL13.xne, XL13.xnt, null]),
         WAYS("gq6", "This is wave. " + CH, "这是 wave。" + CHZ, { w: "wave", s: "ed", v: 0 }, "Yes! Drop the silent e. Waved!", "对！去掉不发音的 e。waved！", [XL13.xnc, null, XL13.xnt, XL13.xny]),
         WAYS("gq7", "This is paint. " + CH, "这是 paint。" + CHZ, { w: "paint", s: "ed", v: 3 }, "Yes! No change. Just add the suffix. Painted!", "对！不用变，直接加后缀。painted！", [null, XL13.xne, XL13.xnt, XL13.xny]),
-        ["g2", "All the words are ready for the show! Great job, boss!", "单词们都准备好上台了！老板，你真棒！", function () { shopFull(pet15("e0", "swimm", 176, 190, 0.7, { v: 3, tail: "ing", m: { 3: "twin", 4: "twin" } }) + pet15("e1", "carri", 446, 190, 0.7, { v: 2, tail: "es", m: { 4: "i" }, st: 2 }) + pet15("e2", "wav", 130, 310, 0.7, { v: 0, tail: "ed", st: 1 }) + pet15("e3", "paint", 370, 310, 0.7, { v: 3, tail: "ed" }) + prof(560, 318, 0.55), {}); MK = {}; ["e0", "e1", "e2", "e3"].forEach(function (i) { $(i + "b").classList.add("hopr"); }); SFX.cheer(); confetti7(); H9("g2", 1300); }]
+        ["g2", "Wow! All the words are ready for the show! You are a super helper!", "哇！单词们都准备好上台了！你真是超级小帮手！", function () { shopFull(pet15("e0", "swimm", 176, 190, 0.7, { v: 3, tail: "ing", m: { 3: "twin", 4: "twin" } }) + pet15("e1", "carri", 446, 190, 0.7, { v: 2, tail: "es", m: { 4: "i" }, st: 2 }) + pet15("e2", "wav", 130, 310, 0.7, { v: 0, tail: "ed", st: 1 }) + pet15("e3", "paint", 370, 310, 0.7, { v: 3, tail: "ed" }) + prof(560, 318, 0.55), {}); MK = {}; ["e0", "e1", "e2", "e3"].forEach(function (i) { $(i + "b").classList.add("hopr"); }); SFX.cheer(); confetti7(); H9("g2", 1300); }]
       ]
     },
     { // 7 the map and the curtain
@@ -119,8 +119,8 @@
         ["z5", "One short vowel, then one consonant: double the last consonant. Sit, sitting.", "一个短元音，后面只有一个辅音字母：双写最后一个辅音字母。sit，sitting。", litT("tw")],
         ["z6", "A consonant before the y: change y to i. Cry, cries.", "y 的前面是辅音字母：把 y 变成 i。cry，cries。", litT("yi")],
         ["z7", "A vowel before the y, or the suffix in crying: keep the y. Played, crying.", "y 的前面是元音字母，或者加的是 crying 里的后缀：y 不变。played，crying。", litT("ys")],
-        ["z8", "The show starts soon! The secret guest is here. But look! It does not hop. It just sits.", "时装秀快开始了！神秘客人来了。可是你看！它不跳，只是坐着。", function () { document.body.classList.remove("posterMode"); MK = {}; show(svg(stage15({ shut: 1 }) + '<g id="act"></g>' + prof(500, 318, 0.85) + '<g id="ui"></g><g id="fx"></g>')); atW("z8", "guest", function () { act('<g class="pop"><g transform="translate(296 250) scale(1.5)">' + snail15(1, true) + "</g></g>"); SFX.whoosh(); }); H9("z8", 1000); }],
-        ["z9", "Who is it? Let's play and find out, boss!", "它是谁呢？老板，我们去玩游戏，找出答案吧！", function () { show(svg(stage15({ shut: 1 }) + '<g transform="translate(296 250) scale(1.5)">' + snail15(1, true) + "</g>" + prof(500, 318, 0.85) + '<g id="fx"></g>')); SFX.chime(); saveAt(0); }]
+        ["z8", "Shh! The show starts soon! The secret guest is here! But wait! It does not hop. It just sits.", "嘘！时装秀快开始了！神秘客人来了！可是等一等！它不跳，只是坐着。", function () { document.body.classList.remove("posterMode"); MK = {}; show(svg(stage15({ shut: 1 }) + '<g id="act"></g>' + prof(500, 318, 0.85) + '<g id="ui"></g><g id="fx"></g>')); atW("z8", "guest", function () { act('<g class="pop"><g transform="translate(296 250) scale(1.5)">' + snail15(1, true) + "</g></g>"); SFX.whoosh(); }); H9("z8", 1000); }],
+        ["z9", "Hmm, who is it? Come on! Let's play and find out!", "嗯，它是谁呢？来吧！我们去玩游戏，找出答案！", function () { show(svg(stage15({ shut: 1 }) + '<g transform="translate(296 250) scale(1.5)">' + snail15(1, true) + "</g>" + prof(500, 318, 0.85) + '<g id="fx"></g>')); SFX.chime(); saveAt(0); }]
       ]
     }
   ];
