@@ -11,6 +11,7 @@ A kids' English and math site. The owner reviews in Chinese: report in Chinese, 
   4. `git push origin HEAD:main`
   5. Poll the live site with `curl -L` and `?nocache=$RANDOM`.
 - Discuss new games, big redesigns and new books in chat first. The owner previews every new game before it goes live.
+- Build every new level together with a helper agent: the helper makes the animated lesson from a written brief, the main session makes the shared art and the games.
 - Test like a real child before handing over:
   - type key by key, drag, click through the whole flow;
   - at phone 390×844, tablet 820×1180 and laptop 1366×690;
@@ -49,6 +50,7 @@ A kids' English and math site. The owner reviews in Chinese: report in Chinese, 
 - Choices shown side by side must look clearly different (colours included).
 - Numbers are not adjectives. Use only pronouns that were taught.
 - Every lesson ends with a summary poster (like Level 4's "Bolt's TIME MAP"): one row per idea; each row first says what it means, then its clue words, then the rule with an example, lit up one by one as the narration reads it. It goes at the end of the lesson, not in the game.
+- The games of a level end with a party: a song of about 20 seconds made from the level's own rule, with its own tune, and the characters sing and dance.
 
 ## Page layout for English Skills levels (lesson + game pages)
 Reuse `tools/english_level_kit/`.

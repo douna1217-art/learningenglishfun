@@ -203,7 +203,7 @@
 - **例词 / 例句**：The dog barks. Mia has a kite. The soup is hot. My little brother sleeps. Birds fly. 不完整：The big dog / Runs in the park / My red hat
 - **常见错误**：以为词多就是完整的句子：The big brown dog in the park。
 - **和三年级的区别**：三年级教三种句型和从句；这里只问“两半齐不齐”，不出现 because / when 半句，不用 simple / complex 等词。主语、谓语两个术语也不教。
-- **故事世界**：**两节电池的手电筒**：要两节电池才亮；少一节，动物们就在黑暗里撞成一团。
+- **故事世界**：**冻住的马戏团**：一声巨响，每个句子断成两半。只有“谁”，演员冻住；只有“做什么”，演员隐身。孩子边学边找线索，最后发现是小象打了个喷嚏。
 
 ### 10. Expanding sentences（扩写句子）
 - **id**：`g2-expand-sentences`　**课标**：L.2.1.f（expand）
