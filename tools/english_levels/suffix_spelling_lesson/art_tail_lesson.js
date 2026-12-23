@@ -85,7 +85,7 @@
   function SHOW15(d, k, md) { var h = how15(d.w, d.s); LM.sc = null; show(svg(base15({ w: d.w, pic: d.pic }, true) + '<g id="act">' + body15(h.b, k == null ? h.k === "two" ? "two" : h.k === "y" ? "i" : end15(h.b) : k, d.s, d, true, md) + '</g><g id="ui"></g><g id="fx"></g>')); board(false); }
 
   /* ---------- four ways: tap how the word changes ---------- */
-  var WX15 = [["add", "just add"], ["e", "drop the e"], ["two", "double it"], ["y", "change y to i"]];
+  var WX15 = [["add", "Just add", "the suffix", "#FFD9BF", "#A8431B"], ["e", "Drop the", "silent e", "#E0D6FF", "#5A3FA8"], ["two", "Double the", "last consonant", "#FFE9A6", "#A86400"], ["y", "Change", "y to i", "#CDF1DF", "#1F8A5B"]];
   function WAYS(key, en, zh, d, ok, okzh, nos) {
     var h = how15(d.w, d.s), ans = [0, 1, 2, 3].filter(function (i) { return WX15[i][0] === h.k; })[0]; d.noP = 1;
     return [key, en, zh, function () { put15(d); $("trav").insertAdjacentHTML("beforebegin", ""); PETUP15(d); },
@@ -95,7 +95,7 @@
   // the four buttons stand on the floor; the animal stands above them until the answer is right
   function PETUP15(d) {
     PY15 = 226; setG("act", body15(d.w, end15(d.w), d.s, { tool: "", v: d.v }, false)); PY15 = 306;
-    $("its").insertAdjacentHTML("afterend", '<g id="wys">' + WX15.map(function (w, i) { return itm("w" + i, '<g transform="translate(' + (77 + i * 149) + ' 280)"><rect x="-70" y="-46" width="140" height="92" rx="15" fill="#fff" stroke="#8C5BC9" stroke-width="4.5"/><g transform="translate(0 -9)">' + wword15(w[0], 1.2) + "</g>" + tt9(w[1], 0, 39, 18.5, "#1E2A4A", 800) + "</g>"); }).join("") + "</g>");
+    $("its").insertAdjacentHTML("afterend", '<g id="wys">' + WX15.map(function (w, i) { return itm("w" + i, '<g transform="translate(' + (77 + i * 149) + ' 280)"><rect x="-70" y="-46" width="140" height="92" rx="15" fill="' + w[3] + '" stroke="' + w[4] + '" stroke-width="4.5"/>' + tt9(w[1], 0, -8, 18.5, "#1E2A4A", 800) + tt9(w[2], 0, 20, 18.5, "#1E2A4A", 800) + "</g>"); }).join("") + "</g>");
   }
 
   /* ---------- hopping / hoping: letters on a shelf; one p can go away and come back ---------- */
