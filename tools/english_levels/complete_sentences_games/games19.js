@@ -184,7 +184,7 @@
   /* the freeze dance: song_freeze.mp3, 2 beats a second, 4 beats before the first word. After "The lion …" the music stops and everybody freezes; the child taps the drum and the song goes on */
   var LY19 = [["The lion", "jumps!", 0, "lion"], ["The clowns", "dance!", 8, "clown"], ["The dogs", "sing!", 16, "dog"]], STOP19 = [3.3, 11.3, 19.3];
   function dance19(done) {
-    run++; var my = run, W = [["clown", 92], ["dog", 196], ["lion", 300], ["dog2", 404], ["clown", 508]], nx = 0, froze = false, open = false, raf = 0, tok = "", face = [], beat0 = -9, n = 0;
+    run++; var wt = 0, my = run, W = [["clown", 92], ["dog", 196], ["lion", 300], ["dog2", 404], ["clown", 508]], nx = 0, froze = false, open = false, raf = 0, tok = "", face = [], beat0 = -9, n = 0;
     gtitle.innerHTML = "<b>🥁 Freeze dance!</b><span>冻结舞</span>";
     world(circus19({ y: 214 }) + '<g id="dn">' + W.map(function (_, i) { return '<g id="dz' + i + '"><g id="dz' + i + 'i"></g></g>'; }).join("") + '</g><g class="tapc" id="swt"><rect x="0" y="0" width="600" height="330" fill="#fff" fill-opacity="0"/></g><g class="tapc" id="dr" transform="translate(300 330)"><g id="drb"><g transform="scale(1.3)">' + drum19() + '</g></g><rect x="-60" y="-66" width="120" height="70" fill="#fff" fill-opacity="0"/></g><g id="wds"></g><g id="sgn"></g><g id="fx"></g>');
     panel.innerHTML = '<div class="q"><div class="task">🎵 <b>Dance! When the music stops, freeze!</b><small>一起跳！音乐一停，就不许动！</small></div><div class="note" id="note">🥁 Tap the drum to go on! 敲一下鼓，继续！</div></div>';
@@ -210,12 +210,13 @@
     function frame() {
       if (my !== run) return; var t = FAST ? 0 : player.currentTime || 0, b = open ? (Date.now() % 100000) / 500 % 4 + 40 : t * 2 - 4;
       if (froze && !player.paused) player.pause();
-      if (!open && !froze && nx < 3 && b >= STOP19[nx]) { froze = true; player.pause(); SFX.buzz(); words(b); pose(b, 1); cls("drb", "sel12"); note("🧊 <b>Freeze!</b> Tap the drum! 不许动！敲一下鼓！"); }
+      if (!open && !froze && nx < 3 && b >= STOP19[nx]) { froze = true; player.pause(); SFX.buzz(); words(b); pose(b, 1); cls("drb", "sel12"); note("🧊 <b>Freeze!</b> Tap the drum! 不许动！敲一下鼓！"); wt = Date.now(); }
+      if (froze && !locked() && Date.now() - wt > 4000) $("dr").dispatchEvent(new MouseEvent("click"));
       if (!froze) { pose(b); if (!open) words(b); } window.__sb = b; window.__fz = froze; raf = window.requestAnimationFrame(frame);
     }
     function sing() { open = false; froze = false; nx = 0; tok = ""; face = []; say("song_freeze", function () { if (my !== run) return; open = true; SFX.cheer(); note("👏 Tap the dancers to dance again! 点一点他们，再跳一遍！"); }); }
     $("dr").addEventListener("click", function () { if (my !== run || locked()) return; kick6("drb", "clk14", T(260)); SFX.drum(); if (froze) { froze = false; nx++; cls("drb", "sel12", false); note("🎵 Go! 继续跳！"); player.play(); } });
-    $("swt").addEventListener("click", function () { if (open && my === run && !locked()) sing(); });
+    $("swt").addEventListener("click", function () { if (my !== run || locked()) return; if (froze) $("dr").dispatchEvent(new MouseEvent("click")); else if (open) sing(); });
     window.__e = function () { return { can: my === run, froze: froze, open: open, P: [300, 300] }; }; sing(); frame();
   }
   window.__party = function (w, v, c) { my17 = { w: w, v: v, c: c }; show19(function () { __lefTest.startGame(3, 4); }); };

@@ -239,10 +239,10 @@
   /* the song that grows: song_grow.mp3, 2 beats a second, 4 beats before the first word. The music stops twice; the child pulls the lever, and one more detail comes in */
   var LY20 = [[0, ["The frog", 0], ["dances!", 2]], [8, ["The", 8], ["green", 9, "kind"], ["frog", 10], ["dances!", 12]], [16, ["The", 16], ["green", 17, "kind"], ["frog", 18], ["dances", 20], ["in the pond!", 22, "where"]], [28, ["Add a detail!", 28], ["Make it clear!", 32]], [34.8, ["Hooray!", 35]]], STOP20 = [6.4, 14.4];
   function song20(done) {
-    run++; var my = run, nx = 0, froze = false, open = false, tok = "", pl = "", fc = {}, WH = "🎵 The sentence grows! 句子变长啦！";
+    run++; var my = run, nx = 0, open = false, tok = "", pl = "", fc = {}, WH = "🎵 The sentence grows! 句子变长啦！";
     gtitle.innerHTML = "<b>🎵 The song that grows</b><span>越唱越长的歌</span>";
     world('<g id="bgd"></g><g id="dn">' + ["dg", "fr", "dr"].map(function (d) { return '<g id="' + d + '"><g id="' + d + 'i"></g></g>'; }).join("") + '</g><g class="tapc" id="swt"><rect width="600" height="330" fill="#fff" fill-opacity="0"/></g><g id="big" class="tapc" transform="translate(76 324) scale(.84)">' + mach20("m", { word: "♪ ♪" }) + '<g transform="translate(20 -100)">' + hit20(200, 210) + '</g></g><g id="sgn"></g><g id="fx"></g>');
-    panel.innerHTML = '<div class="q"><div class="task">🎵 <b>Sing and dance!</b> When the music stops, pull the lever!<small>一起唱，一起跳！音乐一停，就拉下拉杆！</small></div><div class="note" id="note">' + WH + "</div></div>";
+    panel.innerHTML = '<div class="q"><div class="task">🎵 <b>Sing and dance!</b> Listen: the sentence grows!<small>一起唱，一起跳！听，句子越变越长！</small></div><div class="note" id="note">' + WH + "</div></div>";
     nextBtn(function () { player.pause(); player.ontimeupdate = null; playG4(R4.length, done); }, "Finish ▶ <small>完成</small>", true);
     function verse(b) { var q = LY20[0]; LY20.forEach(function (l) { if (b >= l[0] - 0.6) q = l; }); return q; }
     function put(id, k, f) { if (fc[id] === k) return; fc[id] = k; $(id + "i").innerHTML = f(); }
@@ -261,13 +261,15 @@
     }
     function frame() {
       if (my !== run) return; var t = FAST ? 0 : player.currentTime || 0, b = open ? (Date.now() % 100000) / 500 % 4 + 40 : t * 2 - 4;
-      if (froze && !player.paused) player.pause();
-      if (!open && !froze && nx < 2 && b >= STOP20[nx]) { froze = true; player.pause(); SFX.hic(); pose(b, 1); $("sgn").innerHTML = sent20(nx ? [["The", ""], ["green", "kind"], ["frog dances", ""], ["", "gap"]] : [["The", ""], ["", "gap"], ["frog dances.", ""]], 300, 34, 31, 580); tok = ""; cls("big", "glo20"); note(nx ? "🤚 <b>Where?</b> Pull the lever! 在哪里？拉下拉杆！" : "🤚 <b>What kind?</b> Pull the lever! 什么样的？拉下拉杆！"); }
-      if (!froze) { pose(b); if (!open) words(b); } window.__sb = b; window.requestAnimationFrame(frame);
+      if (!open && nx < 2 && b >= STOP20[nx]) grow();
+      pose(b); if (!open) words(b); window.__sb = b; window.requestAnimationFrame(frame);
     }
-    function sing() { open = false; froze = false; nx = 0; tok = ""; fc = {}; pl = ""; say("song_grow", function () { if (my !== run) return; open = true; SFX.cheer(); note("👏 Tap the dancers to sing again! 点一点他们，再唱一遍！"); }); }
-    $("big").addEventListener("click", function () { if (my !== run || locked()) return; if (!froze) { if (open) sing(); else SFX.pop(); return; } froze = false; nx++; pull20("m"); machFace20("m", "work"); cls("big", "glo20", false); SFX.zap20(); fx(poof20(330, 230, 1.6)); note(WH); player.play(); later(function () { pull20("m", false); machFace20("m", ""); }, 900); });
+    function sing() { open = false; nx = 0; tok = ""; fc = {}; pl = ""; say("song_grow", function () { if (my !== run) return; open = true; SFX.cheer(); note("👏 Tap the dancers to sing again! 点一点他们，再唱一遍！"); }); }
+    function lever() { pull20("m"); machFace20("m", "work"); SFX.zap20(); fx(poof20(330, 230, 1.6)); later(function () { pull20("m", false); machFace20("m", ""); }, 900); }
+    // the machine adds a detail between two lines; the song goes on
+    function grow() { nx++; lever(); }
+    $("big").addEventListener("click", function () { if (my !== run || locked()) return; if (open) sing(); else lever(); });
     $("swt").addEventListener("click", function () { if (open && my === run && !locked()) sing(); });
-    window.__e = function () { return { can: my === run, froze: froze, open: open, P: [140, 170] }; }; sing(); frame();
+    window.__e = function () { return { can: my === run, open: open, P: [140, 170] }; }; sing(); frame();
   }
   window.__party = function (w, k, v, c) { my17 = { w: w, k: k, v: v, c: c }; show20(function () { __lefTest.startGame(3, 4); }); };

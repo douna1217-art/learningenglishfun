@@ -56,7 +56,7 @@ A kids' English and math site. The owner reviews in Chinese: report in Chinese, 
 - Choices shown side by side must look clearly different (colours included).
 - Numbers are not adjectives. Use only pronouns that were taught.
 - Every lesson ends with a summary poster (like Level 4's "Bolt's TIME MAP"): one row per idea; each row first says what it means, then its clue words, then the rule with an example, lit up one by one as the narration reads it. It goes at the end of the lesson, not in the game.
-- The games of a level end with a party: a song of about 20 seconds made from the level's own rule, with its own tune, and the characters sing and dance.
+- The games of a level end with a party: a song of about 20 seconds made from the level's own rule, with its own tune, and the characters sing and dance. The song plays through to the end without stopping: a stop that waits for a tap looks like the end of the song.
 
 ## Page layout for English Skills levels (lesson + game pages)
 Reuse `tools/english_level_kit/`.

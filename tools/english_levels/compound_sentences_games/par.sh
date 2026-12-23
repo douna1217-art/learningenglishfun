@@ -1,0 +1,1 @@
+printf '%s\n' "SIZE=phone G=1,2 MODE=drag" "SIZE=phone G=3,4 MODE=drag" "SIZE=tablet G=1,2" "SIZE=tablet G=3,4" "SIZE=wide G=1,2 MODE=drag" "SIZE=wide G=3,4" "SIZE=laptop G=1,2,3,4 MODE=drag" | xargs -P 4 -I{} sh -c 'env {} OUT=n node t.js'

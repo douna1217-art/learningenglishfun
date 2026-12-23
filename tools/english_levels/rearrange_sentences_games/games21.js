@@ -203,10 +203,10 @@
   /* the sailor song: song_sail.mp3, 2 beats a second, 4 beats before the first word. The music stops twice; the child taps the parrot, and the words move */
   var LY21 = [[0, ["We sail", 0], ["today!", 2, "when"]], [4, ["Yo ho!", 4]], [8, ["Today", 8, "when"], ["we sail!", 10]], [12, ["Yo ho!", 12]], [16, ["The parrot", 16], ["sings", 18], ["at night!", 20, "when"]], [24, ["At night", 24, "when"], ["the parrot", 26], ["sings!", 28]], [32, ["New order!", 32], ["Same meaning!", 34]], [36, ["Yo ho ho!", 36]]], STOP21 = [6.4, 22.4];
   function song21(done) {
-    run++; var my = run, nx = 0, froze = false, open = false, tok = "", pl = "", fc = {}, WH = "🎵 The words move! 词搬家啦！", PX = [500, 210];
+    run++; var my = run, nx = 0, open = false, tok = "", pl = "", fc = {}, WH = "🎵 The words move! 词搬家啦！", PX = [500, 210];
     gtitle.innerHTML = "<b>🎵 The sailor song</b><span>水手歌</span>";
     world('<g id="bgd"></g>' + gAt(500, 314, 1.05, chest21("ch", { open: 0 })) + '<g id="dn">' + ["ct", "cr", "dg"].map(function (d) { return '<g id="' + d + '"><g id="' + d + 'i"></g></g>'; }).join("") + '</g><g class="tapc" id="swt"><rect width="600" height="330" fill="#fff" fill-opacity="0"/></g><g id="big" class="tapc"><g id="pr" class="mv" style="transform:translate(' + PX[0] + "px," + PX[1] + 'px)"><g id="pri"></g>' + '<g transform="translate(0 -50)">' + hit20(150, 150) + '</g></g></g><g id="sgn"></g><g id="fx"></g>');
-    panel.innerHTML = '<div class="q"><div class="task">🎵 <b>Sing and dance!</b> When the music stops, tap the parrot!<small>一起唱，一起跳！音乐一停，就点鹦鹉！</small></div><div class="note" id="note">' + WH + "</div></div>";
+    panel.innerHTML = '<div class="q"><div class="task">🎵 <b>Sing and dance!</b> Watch the words move to the front!<small>一起唱，一起跳！看看哪些词搬到了句首！</small></div><div class="note" id="note">' + WH + "</div></div>";
     nextBtn(function () { player.pause(); player.ontimeupdate = null; playG4(R4.length, done); }, "Finish ▶ <small>完成</small>", true);
     function put(id, k, f) { if (fc[id] === k) return; fc[id] = k; $(id + "i").innerHTML = f(); }
     function words(b) {
@@ -218,17 +218,18 @@
       var s = b >= 15.4 && b < 40 ? "night" : "day", hop = still ? 0 : Math.abs(Math.sin(Math.PI * b)), sw = still ? 0 : Math.sin(Math.PI * b), upb = b - Math.floor(b) < 0.5, L = ((b % 8) + 8) % 8, big = b >= 31.6 || (b >= 0 && L >= 3.8 && L < 6 && b < 16), m = upb && !still ? "o" : "", psing = b >= 17.6 && b < 31.5;
       if (pl !== s) { pl = s; $("bgd").innerHTML = scene21("deck", { night: s === "night" }); }
       [["ct", "cat", 170, 1], ["cr", "crab", 280, 1.15], ["dg", "dog", 390, 1]].forEach(function (d, i) { var f = big ? "up" : i === 1 ? "" : "wave"; put(d[0], f + (big ? m : ""), function () { return who21(d[1], 1)(f, big ? m : ""); }); $(d[0]).setAttribute("transform", "translate(" + d[2] + " " + (312 - hop * (big ? 26 : 9)).toFixed(1) + ") rotate(" + (sw * (i % 2 ? -8 : 8)).toFixed(1) + ") scale(" + d[3] + ")"); });
-      put("pr", "p" + (psing ? m : "") + big + (froze ? 1 : 0), function () { return parr21({ up: big || froze, face: psing ? m : "", hat: 1 }); }); $("pri").setAttribute("transform", "translate(0 " + (-hop * 8).toFixed(1) + ") rotate(" + (sw * 6).toFixed(1) + ")");
+      put("pr", "p" + (psing ? m : "") + big, function () { return parr21({ up: big, face: psing ? m : "", hat: 1 }); }); $("pri").setAttribute("transform", "translate(0 " + (-hop * 8).toFixed(1) + ") rotate(" + (sw * 6).toFixed(1) + ")");
     }
     function frame() {
       if (my !== run) return; var t = FAST ? 0 : player.currentTime || 0, b = open ? (Date.now() % 100000) / 500 % 4 + 40 : t * 2 - 4;
-      if (froze && !player.paused) player.pause();
-      if (!open && !froze && nx < 2 && b >= STOP21[nx]) { froze = true; player.pause(); SFX.hic(); pose(b, 1); $("sgn").innerHTML = lyr(nx ? [["The parrot", 0], ["sings", 0], ["at night.", 0, "when"]] : [["We sail", 0], ["today.", 0, "when"]], -1); tok = ""; cls("big", "glp21"); note("🤚 <b>Move " + (nx ? "at night" : "today") + "!</b> Tap the parrot! 点鹦鹉，把 " + (nx ? "at night" : "today") + " 搬到句首！"); }
-      if (!froze) { pose(b); if (!open) words(b); } window.__sb = b; window.requestAnimationFrame(frame);
+      if (!open && nx < 2 && b >= STOP21[nx]) join();
+      pose(b); if (!open) words(b); window.__sb = b; window.requestAnimationFrame(frame);
     }
-    function sing() { open = false; froze = false; nx = 0; tok = ""; fc = {}; pl = ""; $("chL").classList.remove("on"); $("chG").classList.remove("on"); say("song_sail", function () { if (my !== run) return; open = true; SFX.cheer(); note("👏 Tap the dancers to sing again! 点一点他们，再唱一遍！"); }); }
-    $("big").addEventListener("click", function () { if (my !== run || locked()) return; if (!froze) { if (open) sing(); else SFX.pop(); return; } froze = false; var P = LY21[nx ? 5 : 2].slice(1); nx++; cls("big", "glp21", false); SFX.zap20(); $("sgn").innerHTML = lyr(P, -1); tok = "x"; fx(poof20(200, 40, 1)); note(WH); moveTo("pr", 190, 160, 0, 350); later(function () { if (my === run) moveTo("pr", PX[0], PX[1], 0, 500); }, 420); player.play(); });
-    $("swt").addEventListener("click", function () { if (open && my === run && !locked()) sing(); });
-    window.__e = function () { return { can: my === run, froze: froze, open: open, P: [PX[0], PX[1] - 50] }; }; sing(); frame();
+    function sing() { open = false; nx = 0; tok = ""; fc = {}; pl = ""; $("chL").classList.remove("on"); $("chG").classList.remove("on"); say("song_sail", function () { if (my !== run) return; open = true; SFX.cheer(); note("👏 Tap the dancers to sing again! 点一点他们，再唱一遍！"); }); }
+    $("big").addEventListener("click", function () { if (my !== run || locked()) return; if (open) sing(); else { SFX.squawk ? SFX.squawk() : SFX.pop(); sparkle(PX[0], PX[1] - 50, true); } });
+    // the parrot carries the time to the front, in the pause between two lines; the song goes on
+    function join() { nx++; fx(poof20(200, 40, 1)); moveTo("pr", 190, 160, 0, 350); later(function () { if (my === run) moveTo("pr", PX[0], PX[1], 0, 500); }, 420); }
+    $("swt").addEventListener("click", function () { if (my !== run || locked()) return; if (open) sing(); else { SFX.pop(); kick6("dn", "bounce", 400); } });
+    window.__e = function () { return { can: my === run, open: open, P: [PX[0], PX[1] - 50] }; }; sing(); frame();
   }
   window.__party = function (w, v, b, c) { my17 = { w: w, v: v, b: b, c: c }; show21(function () { __lefTest.startGame(3, 4); }); };
