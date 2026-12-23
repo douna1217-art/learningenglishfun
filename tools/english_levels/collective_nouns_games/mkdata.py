@@ -17,8 +17,8 @@ def cap(s): return s[0].upper() + s[1:]
 # ---------- game 1: Round Them Up. The child drives them together, then: how many groups? ----------
 def g1(id, k, n, pens, zh, wz):
     w, o, _ = K[k]; full = ('%s %s. ' % (cap(NUM[n]), o)) + ('One %s!' % w if pens == 1 else 'Two %s!' % PL[w]); wrong = 'There are %s %s. But count the groups! Each group is one %s.' % (NUM[n], o, w) if pens == 2 else 'There are %s %s. But they make one group. It is one %s!' % (NUM[n], o, w)
-    line('v1_' + id, 't', full); line('x1_' + id, 't', wrong)
-    D['G1'].append(dict(id=id, k=k, n=n, pens=pens, w=w, pl=PL[w], of=o, t=full, zh=zh, v='v1_' + id, x=['x1_' + id, wrong, wz], tag='m', q='There are %s %s in %s. How many %s are there?' % (NUM[n], o, 'one group' if pens == 1 else 'two groups', PL[w]), ans=str(pens), opts=[str(pens), str(n)]))
+    line('v1_' + id, 't', full); line('x1_' + id, 't', wrong); line('q1_' + id, 't', 'How many %s are there?' % PL[w])
+    D['G1'].append(dict(id=id, k=k, n=n, pens=pens, w=w, pl=PL[w], of=o, t=full, zh=zh, v='v1_' + id, ask='q1_' + id, x=['x1_' + id, wrong, wz], tag='m', q='There are %s %s in %s. How many %s are there?' % (NUM[n], o, 'one group' if pens == 1 else 'two groups', PL[w]), ans=str(pens), opts=[str(pens), str(n)]))
 g1('cows', 'cows', 5, 1, '五头牛，一个牛群！', '牛有五头，可是它们合成一群，就是一个 herd！')
 g1('sheep', 'sheep', 6, 2, '六只羊，两个羊群！', '羊有六只，可是要数有几群！每一群就是一个 flock。')
 g1('fish', 'fish', 6, 1, '六条鱼，一个鱼群！', '鱼有六条，可是它们合成一群，就是一个 school！')
@@ -28,7 +28,7 @@ ASK = dict(team=('A ___ of players', '一支球队'), crowd=('A ___ of people at
 O2 = dict(cows=['herd', 'flock', 'team'], elephants=['herd', 'flock', 'class'], birds=['flock', 'herd', 'team'], sheep=['flock', 'school', 'class'], fish=['school', 'herd', 'team'], bananas=['bunch', 'herd', 'class'], grapes=['bunch', 'flock', 'team'], team=['team', 'herd', 'family'], crowd=['crowd', 'flock', 'family'], family=['family', 'team', 'herd'])
 O2['class'] = ['class', 'flock', 'family']
 for k in K:
-    s, z = ASK.get(k, ('A ___ of ' + K[k][1], K[k][2])); full = s.replace('___', K[k][0]); line('v2_' + k, 't', full + '!'); D['G2'].append(dict(id=k, k=k, w=K[k][0], s=s, t=full, zh=z, v='v2_' + k, tag=TAG[K[k][0]], q=s + '. Which word fits?', ans=K[k][0], opts=O2[k]))
+    s, z = ASK.get(k, ('A ___ of ' + K[k][1], K[k][2])); full = s.replace('___', K[k][0]); line('v2_' + k, 't', full + '!'); line('p2_' + k, 't', s.replace('___', '...') + ('' if s.endswith('_') else '.')) ; D['G2'].append(dict(id=k, k=k, w=K[k][0], s=s, t=full, zh=z, v='v2_' + k, p='p2_' + k, tag=TAG[K[k][0]], q=s + '. Which word fits?', ans=K[k][0], opts=O2[k]))
 # the wrong group that runs in when the child calls this word, and the horn's voice
 D['COME'] = dict(herd='cows', flock='birds', school='fish', bunch='bananas', team='team', family='family', crowd='crowd'); D['COME']['class'] = 'class'
 XW = dict(herd=('Oh! A herd of cows! A herd is a group of cows or elephants.', '哎呀！来的是一群牛！herd 是牛群或象群。'), flock=('Oh! A flock of birds! A flock is a group of birds or sheep.', '哎呀！来的是一群鸟！flock 是鸟群或羊群。'), school=('Splash! A school of fish! Here, a school is a group of fish.', '扑通！来的是一群鱼！这里的 school 是鱼群。'),
@@ -40,12 +40,12 @@ def g3(id, k, others):
     w, o, z = K[k]; en = 'Here comes a %s!' % w; line('s3_' + w, 't', en); line('v3_' + k, 't', cap(ph(k)) + '!')
     D['G3'].append(dict(id=id, k=k, w=w, gates=[k] + others, say='s3_' + w, line=en, t=cap(ph(k)) + '!', zh=z, v='v3_' + k, tag=TAG[w], q=en + ' Which group is it?', ans=(o or w), opts=[K[x][1] for x in [k] + others]))
 g3('birds', 'birds', ['cows', 'fish']); g3('cows', 'cows', ['birds', 'bananas']); g3('fish', 'fish', ['elephants', 'birds']); g3('elephants', 'elephants', ['fish', 'birds']); g3('sheep', 'sheep', ['fish', 'grapes']); g3('class', 'class', ['cows', 'birds']); g3('team', 'team', ['cows', 'birds']); g3('crowd', 'crowd', ['fish', 'bananas'])
-def why3(k): w, o, z = K[k]; e = 'These are %s. We say %s. Listen again!' % (o, ph(k)); return e, '%s要说 %s。再听一听！' % (z, ph(k))
+def why3(k): w, o, z = K[k]; e = 'These are %s. We say %s.' % (o, ph(k)); return e, '%s要说 %s。' % (z, ph(k))
 for k in ('cows', 'fish', 'birds', 'bananas', 'elephants', 'grapes'): gen('x3_' + k, 't', *why3(k))
 # ---------- game 4: Silly Photos. One word in the caption is wrong, and the picture did what it says ----------
 def g4(id, bad, k, one, zh, wz, sil):
-    w, o, z = K[k]; t = 'a %s of %s' % (w, o); b = 'a %s of %s' % (bad, o); line('v4_' + id, 't', cap(t) + '!'); line('b4_' + id, 't', sil[0])
-    D['G4'].append(dict(id=id, k=k, w=w, bad=bad, of=o, one=one, t=t, b=b, zh=z, v='v4_' + id, silly=['b4_' + id] + list(sil), tag=TAG[w], q='Fix the caption: %s. Which word is right?' % b, ans=w, opts=[w, bad] + [zh]))
+    w, o, z = K[k]; t = 'a %s of %s' % (w, o); b = 'a %s of %s' % (bad, o); line('v4_' + id, 't', cap(t) + '!'); line('b4_' + id, 't', sil[0]); line('c4_' + id, 't', cap(b) + '? One word is wrong!'); line('p4_' + id, 't', 'A ... of %s.' % o)
+    D['G4'].append(dict(id=id, k=k, w=w, bad=bad, of=o, one=one, t=t, b=b, zh=z, v='v4_' + id, c='c4_' + id, p='p4_' + id, silly=['b4_' + id] + list(sil), tag=TAG[w], q='Fix the caption: %s. Which word is right?' % b, ans=w, opts=[w, bad] + [zh]))
 g4('fish', 'flock', 'fish', dict(wing=1), 'herd', '', ('Ha ha! The fish have wings!', '哈哈！鱼长出翅膀了！')); g4('birds', 'herd', 'birds', dict(horn=1), 'school', '', ('Ha ha! The birds have horns!', '哈哈！鸟长出牛角了！'))
 g4('cows', 'school', 'cows', dict(snk=1), 'flock', '', ('Ha ha! The cows are under the sea!', '哈哈！牛跑到海里去了！')); g4('elephants', 'flock', 'elephants', dict(wing=1), 'class', '', ('Ha ha! The elephants have wings!', '哈哈！大象长出翅膀了！'))
 g4('bananas', 'team', 'bananas', dict(shirt=1), 'herd', '', ('Ha ha! The bananas play soccer!', '哈哈！香蕉踢足球了！')); g4('players', 'flock', 'team', dict(wing=1), 'herd', '', ('Ha ha! The players have wings!', '哈哈！球员长出翅膀了！'))

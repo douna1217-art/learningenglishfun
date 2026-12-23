@@ -58,6 +58,7 @@ setTimeout(() => { console.log("TIMED OUT: irregular_verbs_check took over 540 s
     await tap(page.locator("#skBtn"));
     await page.waitForSelector("#viewSkills .skp");
     await tap(page.locator('#viewSkills [data-p="grammar"]'));
+    await tap(page.locator('#viewSkills [data-g="Grade 3"]'));
     await page.waitForSelector("#viewSkills .lvt");
     ok((await page.getAttribute("#viewSkills .lvt.next", "data-id")) === "g3-irregular-verbs", name + ": the Next ring is on Regular & irregular verbs");
     await tap(page.locator("#viewSkills .lvt.next"));

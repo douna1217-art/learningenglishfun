@@ -1,0 +1,152 @@
+#!/usr/bin/env node
+// Browser check of the Grade 2 grammar levels played the way a child plays them (needs Playwright with Chromium):
+//   node tools/grade2_levels_check.js 1|2|3      (1 collective nouns, 2 reflexive pronouns: one, 3 reflexive pronouns: more than one; SIZE=phone|tablet|laptop, SHOTS=dir)
+// Home page → English Skills → Grammar → Grade 2 → the level with the yellow "Next" ring → the lesson (Start, the voice loads from its file, then Skip)
+//   → the game page → every question of the four games, each game with a wrong try first → the child's own photo, show or party
+//   → the end screen → stars, the pet's stars, Smart Review cards, the parent report.
+const LV = process.argv[2] || "1", GAMES = [1, 2, 3, 4];
+const [ID, WANT, TAGS, NAME, MISS, DONE] = {
+  1: ["g2-collective-nouns", "4+5+5+4", /^t-g[mpat]$/, /集合名词/, /一整群|表示人|表示动物|表示东西/, []],
+  2: ["g2-reflexive-pronouns-1", "5+5+5+4", /^t-r[mhvs]$/, /反身代词（单数）/, /myself|himself|反身代词/, ["g2-collective-nouns"]],
+  3: ["g2-reflexive-pronouns-2", "5+5+5+4", /^t-r[ypsv]$/, /反身代词（复数）/, /yourselves|ourselves|反身代词/, ["g2-collective-nouns", "g2-reflexive-pronouns-1"]],
+}[LV], TOTAL = WANT.split("+").reduce((a, x) => a + +x, 0);
+const http = require("http"), fs = require("fs"), path = require("path");
+const SITE = path.join(__dirname, "..", "site");
+const { chromium } = require(process.env.PLAYWRIGHT || "playwright");
+const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".mp3": "audio/mpeg" };
+const server = http.createServer((req, res) => {
+  const f = path.join(SITE, decodeURIComponent(req.url.split("?")[0]).replace(/^\/+$/, "/index.html"));
+  if (!f.startsWith(SITE) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { "content-type": types[path.extname(f)] || "application/octet-stream" });
+  fs.createReadStream(f).pipe(res);
+});
+let passed = 0, failed = 0;
+const ok = (c, n, x) => (c ? passed++ : (failed++, console.log("  FAIL:", n, x === undefined ? "" : JSON.stringify(x))));
+const SHOTS = process.env.SHOTS || "";
+const SIZES = [[390, 844, "phone"], [820, 1180, "tablet"], [1366, 690, "laptop"]].filter((s) => !process.env.SIZE || s[2] === process.env.SIZE);
+setTimeout(() => { console.log("TIMED OUT: grade2_levels_check took over 540 s"); process.exit(2); }, 540000).unref();
+(async () => {
+  await new Promise((r) => server.listen(0, r));
+  const base = "http://localhost:" + server.address().port;
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined, args: ["--autoplay-policy=no-user-gesture-required"] });
+  await Promise.all(SIZES.map(async ([w, h, name]) => {
+    const touch = name !== "laptop";
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: touch });
+    const page = await ctx.newPage();
+    page.setDefaultTimeout(20000);
+    await page.route(/supabase|googletagmanager|google-analytics/, (r) => r.abort());
+    const errs = [];
+    page.on("pageerror", (e) => errs.push(e.message));
+    const shot = async (n) => { if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + "-" + n + ".png") }); };
+    const tap = async (loc) => (touch ? loc.tap() : loc.click());
+    await page.goto(base + "/index.html");
+    await page.evaluate((ids) => {
+      const t = Object.keys(window.PETS)[0];
+      localStorage.setItem("lef_pet_v1", JSON.stringify({ type: t, name: "Mochi", hunger: 50, stars: 5, owned: [], eq: {}, toys: [], home: {} }));
+      const done = { best: 3, plays: 1, seen: 1, last: 1, lastStars: 3 };
+      const lv = {}; ids.forEach((x) => (lv[x] = done)); localStorage.setItem("lef_skills_v1", JSON.stringify({ lv }));
+    }, DONE);
+    await page.reload();
+    await page.waitForFunction(() => window.EnglishSkills && window.ALL && window.ALL.length > 1000);
+    await tap(page.locator("#skBtn"));
+    await page.waitForSelector("#viewSkills .skp");
+    await tap(page.locator('#viewSkills [data-p="grammar"]'));
+    await tap(page.locator('#viewSkills [data-g="Grade 2"]'));
+    await page.waitForSelector("#viewSkills .lvt");
+    ok((await page.getAttribute("#viewSkills .lvt.next", "data-id")) === ID, name + ": the Next ring is on this level", await page.getAttribute("#viewSkills .lvt.next", "data-id"));
+    await tap(page.locator('#viewSkills .lvt[data-id="' + ID + '"]'));
+    await page.waitForSelector("#readerOverlay", { state: "visible" });
+    await page.waitForFunction((id) => document.getElementById("readerFrame").contentWindow.location.href.includes(id + "-lesson.html"), ID);
+    let fr = page.frame({ url: /lesson\.html/ });
+    await fr.waitForSelector("#startBtn");
+    ok((await fr.locator("#pet svg").count()) === 1, name + ": the pet is at the top left of the lesson");
+    await tap(fr.locator("#startBtn"));
+    await fr.waitForTimeout(2500);
+    ok((await fr.textContent("#en")).trim().length > 5, name + ": the lesson starts talking (caption shown)");
+    ok(await fr.evaluate((id) => window.__player.src.includes("audio/" + id + "/L-") && window.__player.readyState > 0, ID), name + ": the lesson voice loads from its audio file");
+    await shot("1lesson");
+    await tap(fr.locator("#skip"));
+    await page.waitForFunction((id) => document.getElementById("readerFrame").contentWindow.location.href.includes(id + ".html?play=1"), ID);
+    fr = page.frame({ url: (u) => u.href.includes(ID + ".html") });
+    await fr.waitForSelector("#go");
+    ok((await fr.locator("#pet svg").count()) === 1, name + ": the pet is at the top left of the game");
+    await fr.goto(base + "/english/" + ID + ".html?play=1&test=fast");
+    const p = fr;
+    const R = { notes: [] };
+    const sleep = (ms) => fr.waitForTimeout(ms);
+    const wide = async (where) => ok(!(await fr.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) && !(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)), name + ": no sideways scrolling " + where);
+    const shot2 = async (n) => { await wide(n); await shot(n); };
+    const note = async () => (await fr.textContent("#note")).replace(/\s+/g, " ").trim();
+    // keep tapping until something shows up (taps wait while the voice talks)
+    const until = async (sel, done, tries) => { for (let i = 0; i < (tries || 200); i++) { if (await done()) return true; const l = fr.locator(sel).first(); if (await l.count()) { if (touch) await l.tap({ timeout: 500, force: true }).catch(() => {}); else await l.click({ timeout: 500, force: true }).catch(() => {}); } await sleep(200); } return done(); };
+    const bad = async () => !!(await fr.$("#note .bad"));
+    const nextq = async () => !!(await fr.$("#nextq"));
+    const next = async () => { await fr.waitForSelector("#nextq", { timeout: 60000 }); await sleep(300); await tap(fr.locator("#nextq")); await sleep(500); };
+    const card = (w) => `#tray .card[data-w="${w}"]`;
+    await fr.waitForSelector("#go"); await sleep(800); await shot2("hero");
+    await tap(fr.locator("#go")); await sleep(800);
+    const run = await fr.evaluate(() => JSON.parse(JSON.stringify(window.__lefTest.run())));
+    const n = GAMES.map((g) => run["R" + g].length);
+    ok(n.join("+") === WANT, name + ": " + TOTAL + " questions", n);
+    const right = async () => !!(await fr.$("#note .ok")), hit = async (sel) => { const l = fr.locator(sel).first(); if (!(await l.count())) return; if (touch) await l.tap({ timeout: 500, force: true }).catch(() => {}); else await l.click({ timeout: 500, force: true }).catch(() => {}); };
+    // a place on the 600-wide stage, tapped with a finger or a mouse
+    const at = async (x, y) => { const l = fr.locator("#sv"); await l.scrollIntoViewIfNeeded(); const r = await l.boundingBox(), k = r.width / 600; if (touch) await page.touchscreen.tap(r.x + x * k, r.y + y * k); else await page.mouse.click(r.x + x * k, r.y + y * k); await sleep(90); };
+    const G = (f) => fr.evaluate((f) => (window[f] ? JSON.parse(JSON.stringify(window[f]())) : {}), f), can = async (f) => { for (let i = 0; i < 250; i++) { const z = await G(f); if (z.can) return z; await sleep(80); } return G(f); }, sees = (sel) => fr.waitForSelector(sel, { timeout: 25000 }).then(() => true, () => false);
+    await fr.evaluate(() => { const o = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { this.defaultPlaybackRate = this.playbackRate = 4; return o.call(this); }; });
+    const wrongFirst = async (f, act, wrong) => { const q = await can(f); if (wrong) { await act(q, wrong(q)); await sees("#note .bad"); await wrong.note(await bad()); } const z = await can(f); await act(z, z.want); };
+    // level 1, game 1: tap where the dog should run until everybody is in the ring
+    const drive = async () => { for (let k = 0; k < 90; k++) { const q = await G("__a"); if (q.st === "count") return true; const m = q.can && q.M.filter((m) => m[2] < 0)[0]; if (m) await at(m[0], m[1]); await sleep(120); } return false; };
+    for (const [gi, g] of GAMES.entries()) {
+      for (let i = 0; i < n[gi]; i++) {
+        const it = run["R" + g][i]; await fr.waitForSelector("#wds", { state: "attached", timeout: 60000 }); await sleep(200);
+        ok(it.opts.filter((x) => x === it.ans).length === 1 && it.opts.length >= 2 && new Set(it.opts).size === it.opts.length, name + ": one right answer (" + it.id + ")", it.opts);
+        const wrongNote = async (c) => { ok(c, name + ": a wrong try is explained (game " + g + ")"); R.notes.push("g" + g + " wrong: " + await note()); await shot2(g + "-wrong"); };
+        const other = (n) => Object.assign((q) => (q.want + 1) % n, { note: wrongNote }), W = i === 0;
+        const xy = async (q, k) => at(q.X[k], q.Y);
+        if (LV === "1") {
+          if (g === 1) { ok(await drive(), name + ": everybody is in the ring " + it.id); let q = await can("__a"); if (W) { await at(...q.B[it.n]); await sees("#note .bad"); await wrongNote(await bad()); q = await can("__a"); } await at(...q.B[q.want]); }
+          if (g === 2) await wrongFirst("__b", xy, W && other(3));
+          if (g === 3) await wrongFirst("__c", xy, W && other(3));
+          if (g === 4) { let q = await can("__d"); if (W) { await at(q.X[3], q.CY); await sees("#note .bad"); await wrongNote(await bad()); q = await can("__d"); } await at(q.X[1], q.CY); await sees("#tg0"); await can("__d"); await wrongFirst("__d", async (q, k) => at(q.TX[k], q.TY)); }
+        } else if (LV === "2") {
+          if (g === 2) await wrongFirst("__b", async (q, k) => at(...q.E[k]), W && other(3));
+          else await wrongFirst({ 1: "__a", 3: "__c", 4: "__d" }[g], xy, W && other(g === 1 ? 4 : 3));
+        } else {
+          if (g === 3) { let q = await can("__c"); const L = async (k) => { await at(...(await can("__c")).L[k]); await sleep(150); }, R = async (k) => { await at(...(await can("__c")).Z[k]); await sleep(150); }; if (W) { await L(q.wl); await R(1 - q.wr); await sees("#note .bad"); await wrongNote(await bad()); await can("__c"); await R(q.wr); } else { await L(q.wl); await R(q.wr); } }
+          else await wrongFirst({ 1: "__a", 2: "__b", 4: "__d" }[g], xy, W && other(g === 1 ? 2 : 3));
+        }
+        ok(await sees("#note .ok"), name + ": game " + g + " is right " + it.id);
+        ok(await fr.waitForSelector("#nextq", { timeout: 60000 }).then(() => true, () => false), name + ": game " + g + " question " + (i + 1) + " " + it.id);
+        if (i === 0) await shot2(g + "-right");
+        await next();
+      }
+      if (g < 4) { await until(".pk10", nextq); await shot2(g + "-label"); await next(); }
+    }
+    // the big photo (1), the mirror show (2) or the campfire party (3)
+    if (LV === "1") { const e = await can("__e"); await at(...e.P); await sees(".tg16"); } else { for (let k = 0; k < 5; k++) { const e = await can("__e"); await at(...e.P[k]); await sleep(200); } ok(await sees("#swt"), name + ": the show starts"); }
+    await shot2("5-show"); await next();
+    await fr.waitForSelector("#again", { timeout: 60000 }); await sleep(1500); await shot2("5-end");
+    ok(R.notes.filter((x) => /wrong/.test(x) && /✗/.test(x)).length === GAMES.length, name + ": each wrong pick is explained", R.notes);
+    const end = await fr.evaluate(() => ({ t: document.getElementById("stage").textContent, missed: window.__lefTest.missed().length }));
+    ok(new RegExp("\\d+ / " + TOTAL).test(end.t), name + ": the end screen shows the score (" + end.t.replace(/\s+/g, " ").slice(0, 80) + ")");
+    ok(end.missed >= GAMES.length, name + ": the missed questions go to review", end.missed);
+    // ---- stars, review cards and the report ----
+    const S = await page.evaluate((id) => JSON.parse(localStorage.getItem("lef_skills_v1")).lv[id], ID);
+    ok(S && S.best >= 1 && S.lastStars === S.best && S.plays === 1, name + ": the stars are saved", S);
+    ok(S && Object.keys(S.lastMiss || {}).length >= 1 && Object.keys(S.lastMiss).every((t) => TAGS.test(t)), name + ": what was missed is saved", S && S.lastMiss);
+    ok((await page.evaluate(() => JSON.parse(localStorage.getItem("lef_pet_v1")).stars)) === 5 + (S ? S.lastStars : 0), name + ": the pet got the stars");
+    const items = await page.evaluate((id) => Object.values(JSON.parse(localStorage.getItem("les_review_v1")).items).filter((x) => x.book === "skills-" + id), ID);
+    ok(items.length >= GAMES.length && items.every((x) => x.q && x.choices.length >= 2 && typeof x.answer === "number" && x.choices[x.answer] !== undefined && x.tab === "grammar"), name + ": Smart Review cards with a right answer each", items.length);
+    await page.evaluate(() => document.getElementById("readerBack").click());
+    await page.waitForSelector("#readerOverlay", { state: "hidden" });
+    ok((await page.locator('#viewSkills .lvt[data-id="' + ID + '"] [aria-label="' + (S ? S.best : 0) + ' of 3 stars"]').count()) === 1, name + ": the level tile shows the stars");
+    const rep = await page.evaluate(() => window.EnglishSkills.report(JSON.parse(localStorage.getItem("lef_skills_v1"))));
+    ok(NAME.test(rep) && /粉色标签/.test(rep) && MISS.test(rep), name + ": the parent report lists the level and what was missed");
+    ok(!errs.length, name + ": no page errors", errs);
+    await ctx.close();
+  }));
+  await browser.close();
+  server.close();
+  console.log("grade2_levels_check " + LV + ": " + passed + " passed, " + failed + " failed");
+  process.exit(failed ? 1 : 0);
+})().catch((e) => { console.log("ERROR", e.message); process.exit(1); });

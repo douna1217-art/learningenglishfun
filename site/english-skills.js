@@ -21,6 +21,12 @@
   ];
   // [unit name, 中文, [[level id, name, 中文, file or null], ...]]
   var CATALOG = {
+    "Grade 2": {
+      grammar: [
+        ["Nouns", "名词", [["g2-collective-nouns", "Collective nouns", "集合名词", "english/g2-collective-nouns.html"]]],
+        ["Reflexive pronouns", "反身代词", [["g2-reflexive-pronouns-1", "Reflexive pronouns: one", "反身代词（单数）", "english/g2-reflexive-pronouns-1.html"], ["g2-reflexive-pronouns-2", "Reflexive pronouns: more than one", "反身代词（复数）", "english/g2-reflexive-pronouns-2.html"]]],
+      ],
+    },
     "Grade 3": {
       grammar: [
         ["Parts of Speech", "词性", [["g3-parts-of-speech", "Nouns, verbs, adjectives & more", "名词、代词、动词、形容词、副词", "english/g3-parts-of-speech.html"]]],
@@ -37,7 +43,7 @@
   var st = { grade: null, part: null };
   // one colour pair per unit card (light header, strong edge) and an icon per workshop
   var UCOL = [["#E9E1FF", "#6C4BD8"], ["#DFF5E7", "#1F8F55"], ["#FFE9D6", "#D9621A"], ["#DDEBFF", "#2F6FD6"], ["#FFF1C7", "#B07A00"], ["#FFE0EA", "#C23A6B"], ["#DDF4F6", "#12808A"]];
-  var UICON = { "Parts of Speech": "🧩", Nouns: "📦", Verbs: "🏃", Agreement: "🤝", "Comparatives & superlatives": "⚖️", Sentences: "🔗", "Capitals, punctuation & spelling": "✏️" };
+  var UICON = { "Parts of Speech": "🧩", Nouns: "📦", "Reflexive pronouns": "🪞", Verbs: "🏃", Agreement: "🤝", "Comparatives & superlatives": "⚖️", Sentences: "🔗", "Capitals, punctuation & spelling": "✏️" };
 
   /* ---------- the cast: the characters from each unit's lessons, drawn on the unit's header ---------- */
   var CA = {
@@ -119,6 +125,7 @@
   var UCAST = {
     "Parts of Speech": function () { return CA.bolt(46, 116, 0.6) + CA.mon("n", 118, 116, 0.5) + CA.mon("v", 178, 116, 0.42) + CA.star(210, 30, 1) ; },
     Nouns: function () { return CA.copy(60, 116, 0.95) + CA.mo(122, 116, 0.8) + CA.box(186, 116, 0.68); },
+    "Reflexive pronouns": function () { return CA.kid(52, 116, 0.82, { girl: 1, shirt: KIM.shirt, wave: 1 }) + CA.bolt(118, 116, 0.6) + CA.mo(184, 116, 0.8); },
     Verbs: function () { return CA.bolt(46, 116, 0.6) + CA.clock(120, 116, 0.82) + CA.kid(186, 116, 0.82, { girl: 1, shirt: KIM.shirt, wave: 1, hop: 1 }); },
     Agreement: function () { return CA.kid(70, 116, 0.82, { girl: 1, shirt: KIM.shirt, reach: 1 }) + CA.kid(128, 116, 0.82, { shirt: "#2FB36B", wave: 1 }) + CA.mo(190, 116, 0.66); },
     "Comparatives & superlatives": function () { return CA.mon("a", 52, 116, 0.32) + CA.mon("a", 108, 116, 0.46) + CA.mon("a", 180, 116, 0.64); },
@@ -457,6 +464,16 @@
     "t-xd": "double the last consonant 双写最后一个辅音字母 (sit, sitting)",
     "t-xy": "change y to i 把 y 变成 i 再加后缀 (cry, cries)",
     "t-xh": "hopping or hoping 双写不双写，意思不同 (hop, hope)",
+    "t-gm": "one word for a whole group 一个词表示一整群 (one herd)",
+    "t-gp": "groups of people 表示人的集合名词 (team, class, family, crowd)",
+    "t-ga": "groups of animals 表示动物的集合名词 (herd, flock, school)",
+    "t-gt": "groups of things 表示东西的集合名词 (a bunch of grapes)",
+    "t-rm": "myself and yourself: myself 和 yourself (I see myself.)",
+    "t-rh": "himself, herself, itself: himself、herself 和 itself (Dad dries himself.)",
+    "t-rp": "ourselves, yourselves, themselves: ourselves、yourselves 和 themselves (We dry ourselves.)",
+    "t-ry": "yourself or yourselves: 对一个人说 yourself，对两个或更多人说 yourselves",
+    "t-rs": "spelling reflexive pronouns: self or selves 反身代词的拼写：单数 self，复数 selves",
+    "t-rv": "a reflexive pronoun or him, her, them: 反身代词还是 him、her、them (He washes himself. He washes him.)",
     "t-p1": "she, he, it: only one she、he、it：只有一个",
     "t-pm": "they and we: more than one they、we：不止一个",
     "t-po": "her, his, its, their: who the owner is her、his、its、their：东西是谁的",

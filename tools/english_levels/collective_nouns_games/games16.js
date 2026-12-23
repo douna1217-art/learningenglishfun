@@ -58,7 +58,7 @@
         mark(!missed, rc("ru-" + it.id, it.tag, it.q, it.opts.slice(), it.ans, it.t)); sayAll([it.v, "ok1"]); nextBtn(function () { playG1(r + 1, done); }); return;
       }
       missed = true; SFX.boing(); bad(it.x[1], it.x[2]); M.forEach(function (_, i) { later(function () { if (my === run) { kick6("mi" + i, "hop7", T(500)); SFX.click(); } }, T(i * 260)); });
-      later(function () { if (my === run) PN.forEach(function (p, j) { kick6("pn" + j, "sel12", T(1600)); }); }, T(it.n * 260 + 300)); say(it.x[0], function () { if (my === run) busy = false; });
+      later(function () { if (my === run) PN.forEach(function (p, j) { kick6("pn" + j, "sel12", T(1600)); }); }, T(it.n * 260 + 300)); say(it.x[0], function () { if (my !== run) return; busy = false; say(it.ask); });
     }
     drag12("dg", function () { goal = null; return dog; }, function () { return can() && st === "drive"; }, null, function (x, y) { dog = [Math.max(20, Math.min(580, x)), Math.max(sea ? 40 : 120, Math.min(322, y))]; put("dg", dog[0], dog[1]); }, function (x, y) { face("dgf", x < dog[0] - 0.5 || (x < dog[0] + 0.5 && $("dgf").getAttribute("transform"))); dog = [x, y]; });
     $("sv").addEventListener("click", function (e) { if (!can() || st !== "drive" || (e.target.closest && e.target.closest("#dg"))) return; var R = $("sv").getBoundingClientRect(), k = 600 / R.width; goal = [Math.max(24, Math.min(576, (e.clientX - R.left) * k)), Math.max(sea ? 50 : 130, Math.min(320, (e.clientY - R.top) * k + (sea ? 0 : 26)))]; cls("dgb", sea ? "swim16" : "walk16"); });
@@ -88,12 +88,12 @@
           over = true; win16(it, "ok2"); mark(!missed, rc("bh-" + it.id, it.tag, it.q, shuffle(it.opts.slice()), it.ans, it.t)); sayAll([it.v, "ok2"]); nextBtn(function () { playG2(r + 1, done); }); return;
         }
         missed = true; var N = D.GEN["xw_" + w]; bad(N[1], N[2]); // the wrong group runs through the town
-        say(N[0], function () { later(function () { if (my !== run) return; $("run").innerHTML = ""; off15("tg" + i, true); off15("tags", true); moveTo("tg" + i, X[i], Y, 0, T(320)); later(function () { busy = false; }, T(360)); }, T(500)); });
+        say(N[0], function () { later(function () { if (my !== run) return; $("run").innerHTML = ""; off15("tg" + i, true); off15("tags", true); moveTo("tg" + i, X[i], Y, 0, T(320)); later(function () { if (my !== run) return; busy = false; say(it.p); }, T(360)); }, T(500)); });
       }, T(1300));
     }
     [0, 1, 2].forEach(function (i) { drag12("tg" + i, function () { return [X[i], Y]; }, can, function () { call(i); }, function (x, y) { if (y < 250 && x < 300) call(i); else moveTo("tg" + i, X[i], Y, 0, T(250)); }); });
     window.__b = function () { return { can: can(), want: O.indexOf(it.w), X: X, Y: Y, H: H, over: over }; };
-    sayAll(first ? ["i2", "mo2"] : [], done9(my, function () { busy = false; }));
+    sayAll((first ? ["i2", "mo2"] : []).concat([it.p]), done9(my, function () { busy = false; }));
   }
 
   /* ================= game 3: Parade Gates ================= */
@@ -145,7 +145,7 @@
     function wire() { P.forEach(function (_, i) { $("wd" + i).addEventListener("click", function () { tap(i); }); }); }
     function tap(i) {
       if (!can() || st) return; busy = true;
-      if (i !== 1) { missed = true; SFX.boing(); kick6("wd" + i + "b", "hop7", T(700)); var N = D.GEN.fine; bad(N[1], N[2]); say("fine", function () { if (my === run) busy = false; }); return; }
+      if (i !== 1) { missed = true; SFX.boing(); kick6("wd" + i + "b", "hop7", T(700)); var N = D.GEN.fine; bad(N[1], N[2]); say("fine", function () { if (my !== run) return; busy = false; say(it.c); }); return; }
       st = 1; SFX.pop(); $("cdt").innerHTML = lay(it.bad, "#D3221B"); kick6("wd1b", "no14", T(1000)); panel.innerHTML = taskHTML("Which <b>word</b> do we need?", "应该用哪个词？把它拖到照片下面！", paper12("")); note("🔍 " + D.GEN.found[1] + ' <span class="zhs">' + D.GEN.found[2] + "</span>");
       add('<g id="tags">' + O.map(function (w, j) { return tag16("tg" + j, w, X[j], Y, ["#2F6FD6", "#D9621A", "#8C5BC9"][j]); }).join("") + "</g>"); top7(); O.forEach(function (_, j) { drag12("tg" + j, function () { return [X[j], Y]; }, can, function () { fix(j); }, function (x, y) { if (y < 268) fix(j); else moveTo("tg" + j, X[j], Y, 0, T(250)); }); });
       say("found", done9(my, function () { busy = false; }));
@@ -154,7 +154,7 @@
       busy = true; SFX.whoosh(); moveTo("tg" + j, P[1].x, CY, 0.8, T(300));
       later(function () {
         if (my !== run) return;
-        if (O[j] !== it.w) { missed = true; SFX.boing(); kick6("phw", "no14", T(1200)); var N = D.GEN["e_" + O[j]]; bad(N[1], N[2]); moveTo("tg" + j, X[j], Y, 0, T(400)); say(N[0], function () { if (my === run) busy = false; }); return; }
+        if (O[j] !== it.w) { missed = true; SFX.boing(); kick6("phw", "no14", T(1200)); var N = D.GEN["e_" + O[j]]; bad(N[1], N[2]); moveTo("tg" + j, X[j], Y, 0, T(400)); say(N[0], function () { if (my !== run) return; busy = false; say(it.p); }); return; }
         over = true; rm("tags"); $("cdt").innerHTML = lay(it.w, "#1F9E5A"); kick6("cdb", "clk14", T(500)); SFX.whir(); cls("phw", "trn15"); later(function () { if (my !== run) return; cls("phw", "trn15", false); $("phi").innerHTML = '<g class="pop15">' + pic16(it, false) + "</g>"; snd16(it.k); sparkle(300, 110, true); }, T(500));
         $("fs").innerHTML = '<b class="fixed">' + it.t.charAt(0).toUpperCase() + it.t.slice(1) + "</b>"; win16(it, "ok4"); mark(!missed, rc("sp-" + it.id, it.tag, it.q, shuffle(it.opts.slice()), it.ans, it.b + " → " + it.t)); sayAll([it.v, "ok4"]); nextBtn(function () { if (last) snap16(done); else playG4(r + 1, done); });
       }, T(320));

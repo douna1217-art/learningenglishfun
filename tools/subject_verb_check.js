@@ -57,6 +57,7 @@ setTimeout(() => { console.log("TIMED OUT: subject_verb_check took over 540 s");
     await tap(page.locator("#skBtn"));
     await page.waitForSelector("#viewSkills .skp");
     await tap(page.locator('#viewSkills [data-p="grammar"]'));
+    await tap(page.locator('#viewSkills [data-g="Grade 3"]'));
     await page.waitForSelector("#viewSkills .lvt");
     ok((await page.getAttribute("#viewSkills .lvt.next", "data-id")) === "g3-subject-verb", name + ": the Next ring is on Subject–verb agreement", await page.getAttribute("#viewSkills .lvt.next", "data-id"));
     await tap(page.locator('#viewSkills .lvt[data-id="g3-subject-verb"]'));

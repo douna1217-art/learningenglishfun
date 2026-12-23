@@ -66,17 +66,18 @@ setTimeout(() => { console.log("TIMED OUT: english_skills_check took over 420 s"
     await tap(page.locator('#viewSkills [data-p="grammar"]'));
     await page.waitForSelector("#viewSkills .skp.gr");
     ok((await page.locator("#viewSkills .skp.gr").count()) === 7, name + ": seven grade cards in Grammar");
+    ok(/Grade 2.*3 levels/.test(await page.textContent('#viewSkills [data-g="Grade 2"]')), name + ": the Grade 2 card says 3 levels");
     ok(/Grade 3.*16 levels/.test(await page.textContent('#viewSkills [data-g="Grade 3"]')), name + ": the Grade 3 card says 16 levels");
-    ok((await page.locator("#viewSkills .skp.gr.off").count()) === 6, name + ": the other grades say Coming soon");
+    ok((await page.locator("#viewSkills .skp.gr.off").count()) === 5, name + ": the other grades say Coming soon");
     await wide("on the grades");
     await shot("2grades");
     await tap(page.locator('#viewSkills [data-g="Grade 5"]'));
     ok((await page.locator("#viewSkills .lvt").count()) === 0, name + ": a grade without levels does not open");
     // each part keeps its own grade (a Grade 2 vocabulary and Grade 1 grammar put in for this test only)
-    const own = await page.evaluate(() => { const S = window.EnglishSkills, C = S.catalog, u = [["Test", "测试", [["x", "x", "x", "x.html"]]]]; C["Grade 1"] = { grammar: u }; C["Grade 2"] = { vocab: u };
+    const own = await page.evaluate(() => { const S = window.EnglishSkills, C = S.catalog, G2 = C["Grade 2"], u = [["Test", "测试", [["x", "x", "x", "x.html"]]]]; C["Grade 1"] = { grammar: u }; C["Grade 2"] = { vocab: u };
       const q = (s) => document.querySelector("#viewSkills " + s), back = () => q("[data-sk=back]").click(), my = () => { const m = q(".skp.my"); return m ? m.getAttribute("data-g") : ""; }, out = [];
       S.refresh(); out.push(my()); q('[data-g="Grade 1"]').click(); out.push(!!q(".lvt")); back(); out.push(my()); back(); q('[data-p="vocab"]').click(); out.push(my()); q('[data-g="Grade 2"]').click(); back(); out.push(my()); back(); q('[data-p="grammar"]').click(); out.push(my());
-      delete C["Grade 1"]; delete C["Grade 2"]; localStorage.removeItem("lef_skills_grades"); S.refresh(); return out; });
+      delete C["Grade 1"]; C["Grade 2"] = G2; localStorage.removeItem("lef_skills_grades"); S.refresh(); return out; });
     ok(JSON.stringify(own) === JSON.stringify(["", true, "Grade 1", "", "Grade 2", "Grade 1"]), name + ": each part keeps its own grade", own);
     await tap(page.locator('#viewSkills [data-g="Grade 3"]'));
     await page.waitForSelector("#viewSkills .lvt");
@@ -86,7 +87,7 @@ setTimeout(() => { console.log("TIMED OUT: english_skills_check took over 420 s"
     ok(nextId === "g3-parts-of-speech", name + ": the Next ring is on Parts of Speech (the first level)", nextId);
     await wide("on the grammar levels");
     await shot("3grammar");
-    ok(await page.evaluate(async () => { const F = window.EnglishSkills.levels("Grade 3", "grammar").map((l) => l.file); return (await Promise.all(F.map((f) => fetch(f, { method: "HEAD" }).then((r) => r.ok)))).every(Boolean) && F.every(Boolean); }), name + ": every level has its page");
+    ok(await page.evaluate(async () => { const F = window.EnglishSkills.levels("Grade 3", "grammar").map((l) => l.file); return (await Promise.all(F.concat(window.EnglishSkills.levels("Grade 2", "grammar").map((l) => l.file)).map((f) => fetch(f, { method: "HEAD" }).then((r) => r.ok)))).every(Boolean) && F.every(Boolean); }), name + ": every level has its page");
     await tap(page.locator('#viewSkills .lvt[data-id="g3-comparatives"]'));
     await page.waitForSelector("#readerOverlay", { state: "visible" });
 

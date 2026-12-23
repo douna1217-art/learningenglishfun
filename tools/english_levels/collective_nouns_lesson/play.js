@@ -4,7 +4,7 @@ const srv = http.createServer((q, r) => { const f = path.join(process.env.DIR, d
 const SIZES = [["phone", { ...devices["iPhone 13"] }], ["tablet", { viewport: { width: 820, height: 1180 }, hasTouch: true }], ["laptop", { viewport: { width: 1366, height: 690 } }], ["wide", { viewport: { width: 1920, height: 1000 } }]].filter(([n]) => !process.env.SIZE || process.env.SIZE.split(",").includes(n));
 const RATE = +(process.env.RATE || 2.5), OUT = process.env.OUT || "shots";
 fs.mkdirSync(OUT, { recursive: true });
-let pass = 0, fail = 0; const ok = (c, n) => { if (c) pass++; else { fail++; console.log("FAIL", n); } };
+let pass = 0, fail = 0, rr = 0; const ok = (c, n) => { if (c) pass++; else { fail++; console.log("FAIL", n); } };
 (async () => {
   const PORT = +(process.env.PORT || 8796);
   await new Promise((r) => srv.listen(PORT, r));
@@ -112,7 +112,7 @@ let pass = 0, fail = 0; const ok = (c, n) => { if (c) pass++; else { fail++; con
           }
           else {
             const choose = async (i, drag) => { if (t.tap || !drag) return tapAt("#" + t.items[i]); const [x, y] = await at("#" + t.items[i]), dx = t.to[i][0] * svgk, dy = t.to[i][1] * svgk; await p.mouse.move(x, y); await p.mouse.down(); for (let j = 1; j <= 8; j++) await p.mouse.move(x + dx * j / 8, y + dy * j / 8); await p.mouse.up(); };
-            for (let i = 0; i < t.items.length; i++) if (i !== t.ans) { await choose(i, i % 2); await p.waitForTimeout(2600 / RATE); await snap("no-" + t.key + i); ok(await p.evaluate((k) => window.__key.indexOf(k + "no") === 0 || /^x[a-zA-Z]+$/.test(window.__key), t.key), name + " wrong pick explained " + t.key + i); await p.waitForFunction(() => window.__t.ready, null, { timeout: 40000 }); await p.waitForTimeout(150); }
+            for (let i = 0; i < t.items.length; i++) if (i !== t.ans) { await choose(i, i % 2); await p.waitForTimeout(2600 / RATE); await snap("no-" + t.key + i); ok(await p.evaluate((k) => window.__key.indexOf(k + "no") === 0 || /^x[a-zA-Z]+$/.test(window.__key), t.key), name + " wrong pick explained " + t.key + i); await p.waitForFunction(() => window.__t.ready, null, { timeout: 40000, polling: 50 }); await p.waitForTimeout(200); const R = await p.evaluate(() => ({ k: window.__key, play: !window.__player.paused, cap: document.getElementById("en").textContent, up: document.querySelectorAll(".offT").length })); ok(R.k === t.key && R.play, name + " question read again " + t.key + JSON.stringify(R)); rr++; await snap("again-" + t.key + i); if (name === "laptop" || name === "tablet") { await p.waitForFunction(() => window.__player.ended, null, { timeout: 40000 }); await p.waitForTimeout(300); } }
             // dropped far away: it goes back
             if (!t.tap) { const [x, y] = await at("#" + t.items[t.ans]); await p.mouse.move(x, y); await p.mouse.down(); await p.mouse.move(x + 10, y + 10); const far = (t.to[t.ans][0] < -150 ? 40 : 150); const [tx, ty] = t.to[t.ans], up = Math.hypot(tx, ty + 90) < 80 ? 190 : 90; await p.mouse.move(x, y - up * svgk); await p.mouse.up(); await p.waitForTimeout(350); if (!(await p.evaluate(() => window.__t.ready))) ok(false, name + " far drop refused " + t.key); }
             await choose(t.ans, name !== "tablet"); await p.waitForTimeout(3000 / RATE); await snap("ok-" + t.key);
@@ -147,5 +147,5 @@ let pass = 0, fail = 0; const ok = (c, n) => { if (c) pass++; else { fail++; con
     console.log(name, "done");
   }));
   await b.close(); srv.close();
-  console.log("PASS", pass, "FAIL", fail);
+  console.log("READ AGAIN", rr); console.log("PASS", pass, "FAIL", fail);
 })();

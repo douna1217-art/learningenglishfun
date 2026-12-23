@@ -38,7 +38,8 @@ if node -e 'require.resolve(process.env.PLAYWRIGHT || "playwright")' >/dev/null 
   # TEST_JOBS=2 runs two browser checks at a time (the same checks, about half the time); the default is one at a time
   printf '%s\n' stage_games_check finder_typing_check english_skills_check parts_of_speech_check plurals_check irregular_verbs_check \
     verb_tenses_check abstract_nouns_check subject_verb_check pronoun_agreement_check "joining_words_check 1" "joining_words_check 2" \
-    sentence_train_check movie_house_check post_office_check comic_studio_check lost_found_check tail_shop_check "game_phrases --check" | xargs -P "${TEST_JOBS:-1}" -L 1 sh tools/run_all_tests.sh --one || fail=1
+    sentence_train_check movie_house_check post_office_check comic_studio_check lost_found_check tail_shop_check \
+    "grade2_levels_check 1" "grade2_levels_check 2" "grade2_levels_check 3" "game_phrases --check" | xargs -P "${TEST_JOBS:-1}" -L 1 sh tools/run_all_tests.sh --one || fail=1
 else
   echo "stage_games_check, game_phrases_check: skipped (Playwright is not installed)"
 fi
