@@ -41,6 +41,7 @@ A kids' English and math site. The owner reviews in Chinese: report in Chinese, 
 - Keep each game question to one or two actions. The child's effort goes into the grammar, not into working the machine.
 - **Pictures, narration and on-screen text must always agree.** If the narration says "two children", exactly two children appear. Count words in sentences and signs ("two foxes") must match the number drawn, and the answer explanations must say the same number.
 - Every example sentence gets a matching animation and picture.
+- The action itself must be easy to see: a verb like chase, follow, run or walk needs characters drawn from the side (`side21`, `chase21`, `walk21`) with moving legs, who really travel, one behind the other. A front view that only tilts or hops is not enough.
 - A label or explanation sits right under the words it explains ("Who or what?" under "The bear"), in the same colour, never in the middle of the stage.
 - One example is not enough for a new idea: explain it fully with two examples, then let the child point out the parts in a third, then build a fourth.
 - Explain a rule one case at a time, each with its own example. For instance, the y rule:

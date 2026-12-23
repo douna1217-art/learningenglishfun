@@ -25,8 +25,8 @@
   function feather21() { return '<path d="M-26 22 Q-16 -14 26 -26 Q24 6 -14 18Z" fill="#EF4B3A"' + s19("#8E1B12", 3.5) + '/><path d="M-34 32 Q-10 6 16 -16"' + s19("#8E1B12", 3) + ' fill="none"/>'; }
   function foot21(x, y) { return '<g transform="translate(' + x + " " + y + ')" fill="#5A3410"><ellipse rx="7" ry="4.500"/><circle cx="9" cy="-4" r="2"/><circle cx="11" cy="0" r="2"/><circle cx="9" cy="4" r="2"/></g>'; }
   // A walks behind, B walks in front, to the right
-  function fol21(A, B) { return [-128, -104].map(function (x, i) { return foot21(x, i % 2 ? 2 : -4); }).join("") + '<g transform="translate(-52 0)"><g class="wlk21">' + A("", "") + '</g></g><g transform="translate(58 0)"><g class="wlk21 b">' + B("", "") + "</g></g>"; }
-  function clue21() { return scene21("deck", { night: 1 }) + gAt(280, 318, 1.12, fol21(who21("monkey"), who21("parrot"))) + gAt(488, 256, 0.42, map21("cm", 3)); }
+  function fol21(a, b) { return '<g class="fp21">' + [-150, -118, 6].map(function (x, i) { return foot21(x, i % 2 ? 2 : -4); }).join("") + "</g>" + walk21(a, b); }
+  function clue21() { return scene21("deck", { night: 1 }) + gAt(488, 256, 0.42, map21("cm", 3)) + gAt(290, 318, 1.12, '<g class="in21">' + fol21("monkey", "parrot") + "</g>"); }
   function nop21(h) { return kill19(h); }
   function mess21(n) { // the words lie all over the map
     return [["kicks", 216, 78, -12], ["Ben", 326, 60, 9], ["today", 424, 118, -8], ["the ducks", 240, 164, 10], ["at night", 366, 184, -9]].slice(0, n || 5).map(function (a, i) { return '<g transform="translate(' + a[1] + " " + a[2] + ") rotate(" + a[3] + ')"><g class="tmb21" style="animation-delay:-' + i * 0.3 + 's">' + block21("mw" + i, a[0], 0, 0, { fs: 27 }) + "</g></g>"; }).join("");
