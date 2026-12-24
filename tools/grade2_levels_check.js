@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // Browser check of the Grade 2 grammar levels played the way a child plays them (needs Playwright with Chromium):
-//   node tools/grade2_levels_check.js 1|2|…|13      (1 collective nouns, 2 and 3 reflexive pronouns: one, more than one, 4 complete sentences, 5 expanding sentences, 6 rearranging sentences, 7 compound sentences, 8 and 9 irregular past tense: a new vowel, very different words, 10 irregular plural nouns, 11 adjectives and adverbs, 12 adjective or adverb, 13 capital letters in names of places; SIZE=phone|tablet|laptop, SHOTS=dir)
+//   node tools/grade2_levels_check.js 1|2|…|14      (1 collective nouns, 2 and 3 reflexive pronouns: one, more than one, 4 complete sentences, 5 expanding sentences, 6 rearranging sentences, 7 compound sentences, 8 and 9 irregular past tense: a new vowel, very different words, 10 irregular plural nouns, 11 adjectives and adverbs, 12 adjective or adverb, 13 capital letters in names of places, 14 capital letters in names of holidays and products; SIZE=phone|tablet|laptop, SHOTS=dir)
 // Home page → English Skills → Grammar → Grade 2 → the level with the yellow "Next" ring → the lesson (Start, the voice loads from its file, then Skip)
 //   → the game page → every question of the four games, each game with a wrong try first → the child's own photo, show or party
 //   → the end screen → stars, the pet's stars, Smart Review cards, the parent report.
 const LV = process.argv[2] || "1", GAMES = [1, 2, 3, 4],
   // the levels on the site in the order of the Grade 2 page: the Next ring is on a level when all those before it are done
-  ORDER = ["collective-nouns", "irregular-plurals", "reflexive-pronouns-1", "reflexive-pronouns-2", "irregular-past-1", "irregular-past-2", "adjectives-adverbs", "choose-adjective-adverb", "complete-sentences", "expand-sentences", "rearrange-sentences", "compound-sentences", "capitals-places"].map((x) => "g2-" + x);
+  ORDER = ["collective-nouns", "irregular-plurals", "reflexive-pronouns-1", "reflexive-pronouns-2", "irregular-past-1", "irregular-past-2", "adjectives-adverbs", "choose-adjective-adverb", "complete-sentences", "expand-sentences", "rearrange-sentences", "compound-sentences", "capitals-places", "capitals-holidays-products"].map((x) => "g2-" + x);
 const [ID, WANT, TAGS, NAME, MISS] = {
   1: ["g2-collective-nouns", "4+5+5+4", /^t-g[mpat]$/, /集合名词/, /一整群|表示人|表示动物|表示东西/],
   2: ["g2-reflexive-pronouns-1", "5+5+5+4", /^t-r[mhvs]$/, /反身代词（单数）/, /myself|himself|反身代词/],
@@ -21,6 +21,7 @@ const [ID, WANT, TAGS, NAME, MISS] = {
   11: ["g2-adjectives-adverbs", "4+4+4+4", /^t-aa[abcd]$/, /形容词和副词各修饰什么/, /形容词|副词|描述/],
   12: ["g2-choose-adjective-adverb", "4+4+4+4", /^t-ip[abcd]$/, /选用形容词还是副词/, /-ly|形容词|well|动作/],
   13: ["g2-capitals-places", "4+4+4+3", /^t-cp[abcd]$/, /地名的大写/, /大写|专有名词/],
+  14: ["g2-capitals-holidays-products", "5+4+4+4", /^t-ch[abcd]$/, /节日和产品名称的大写/, /大写/],
 }[LV], TOTAL = WANT.split("+").reduce((a, x) => a + +x, 0), DONE = ORDER.slice(0, ORDER.indexOf(ID));
 const http = require("http"), fs = require("fs"), path = require("path");
 const SITE = path.join(__dirname, "..", "site");
@@ -108,7 +109,34 @@ setTimeout(() => { console.log("TIMED OUT: grade2_levels_check took over 540 s")
     const wrongFirst = async (f, act, wrong) => { const q = await can(f); if (wrong) { await act(q, wrong(q)); await sees("#note .bad"); await wrong.note(await bad()); } const z = await can(f); await act(z, z.want); };
     // level 1, game 1: tap where the dog should run until everybody is in the ring
     const drive = async () => { for (let k = 0; k < 90; k++) { const q = await G("__a"); if (q.st === "count") return true; const m = q.can && q.M.filter((m) => m[2] < 0)[0]; if (m) await at(m[0], m[1]); await sleep(120); } return false; };
-    for (const [gi, g] of GAMES.entries()) {
+    // level 14 on: one mission per game, nothing stops between the words, so there is no Next button; every right letter must appear in the word
+    const mission = async () => {
+      const pick = async (k, i) => { await fr.waitForFunction((k) => window.__k && window.__k().can && window.__k().k === k, k, { timeout: 40000 }); const q = await G("__k"); await at(q.X[i % q.X.length], q.Y); };
+      const explained = async (g) => { ok(await sees("#note .bad"), name + ": a wrong try is explained (game " + g + ")"); R.notes.push("g" + g + " wrong: " + await note()); await shot2(g + "-wrong"); };
+      for (const [gi, g] of GAMES.entries()) {
+        const F = "__" + "abcd"[gi];
+        if (g === 1) { await pick("seat", 1); await pick("sled", 1); } if (g === 2) await pick("drm", 0); if (g === 4) for (const k of ["a1", "a2", "a3"]) await pick(k, 1);
+        for (let i = 0; i < n[gi]; i++) {
+          const it = run["R" + g][i], W = i === 0; if (g === 4 && it.id === "hol") await pick("ah", 2);
+          await fr.waitForFunction(([F, i]) => window[F] && window[F]().can && window[F]().r === i, [F, i], { timeout: 40000 });
+          if (g === 4) { const q = await can(F), set = async (w) => { for (let z = 0; z < q.W.length; z++) for (let y = 0; y < 3 && (await G(F)).F[z] !== w[z]; y++) await at(q.X[z], q.Y); await at(...q.A); }; if (W) { await set(q.W.map((c, z) => (z ? c : c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase()))); await explained(g); await can(F); } await set(q.W); ok(await fr.waitForFunction((F) => window[F]().over, F, { timeout: 20000 }).then(() => true, () => false), name + ": the ad is on air " + it.id); }
+          else {
+            for (let z = 0; z < it.gaps.length; z++) {
+              const tapL = async (k) => { const q = await can(F); await at(...(g === 2 ? q.S[k ? q.w : 1 - q.w] : [q.X[k ? q.w : 1 - q.w], q.Y])); };
+              await fr.waitForFunction(([F, z]) => window[F]().can && window[F]().n === z, [F, z], { timeout: 40000 });
+              if (W && !z) { await tapL(0); await explained(g); await can(F); ok((await G(F)).n === 0, name + ": the wrong letter does not stay"); } await sleep(120); await tapL(1);
+              if (g !== 2) { const c = it.P[it.gaps[z]][0].charAt(0); ok(await fr.waitForFunction(([F, k, c]) => (window[F]().put || {})[k] === c, [F, it.gaps[z], c], { timeout: 20000 }).then(() => true, () => false), name + ": the letter " + c + " is in the word (" + it.id + ")"); }
+              else if (z < it.gaps.length - 1) await fr.waitForFunction(([F, z]) => window[F]().n > z, [F, z], { timeout: 20000 });
+            }
+            if (g === 3) { const q = await fr.waitForFunction(() => { const q = window.__c(); return q.light && q.can && q; }, null, { timeout: 20000 }).then((h) => h.jsonValue()); await at(...q.T); ok(await fr.waitForFunction(([F]) => window[F]().over, [F], { timeout: 20000 }).then(() => true, () => false), name + ": found behind the thing " + it.id); }
+          }
+          if (W) await shot2(g + "-right"); ok(!(await nextq()) || i === n[gi] - 1, name + ": the mission goes on without a stop");
+        }
+        if (g < 4) { await fr.waitForFunction(() => window.__q && window.__q().can && document.querySelector(".pk10"), null, { timeout: 40000 }); for (let z = 0; z < 20 && !(await nextq()); z++) { const q = await G("__q"); if (q.can) await at(...q.P); await sleep(150); } await shot2(g + "-clue"); await next(); }
+      }
+      await next(); await at(...(await G("__q")).P); await pick("c4b", 1); await can("__p"); for (let z = 0; z < 4; z++) { await at(300, 290); await sleep(150); } await next(); ok((await can("__e")).can, name + ": the song starts"); await sleep(600);
+    };
+    if (+LV > 13) await mission(); else for (const [gi, g] of GAMES.entries()) {
       for (let i = 0; i < n[gi]; i++) {
         const it = run["R" + g][i]; await fr.waitForSelector(+LV > 3 ? "#sv" : "#wds", { state: "attached", timeout: 60000 }); await sleep(200);
         if (it.opts) ok(it.opts.filter((x) => x === it.ans).length === 1 && it.opts.length >= 2 && new Set(it.opts).size === it.opts.length, name + ": one right answer (" + it.id + ")", it.opts);
@@ -188,7 +216,7 @@ setTimeout(() => { console.log("TIMED OUT: grade2_levels_check took over 540 s")
       if (g < 4) { await until(".pk10", nextq); await shot2(g + "-label"); await next(); }
     }
     // the big photo (1), the mirror show (2), the campfire party (3) or the show and the song (4 to 13)
-    if (+LV > 3) { // my own show, then the song of the level
+    if (+LV > 13) { /* played in the mission */ } else if (+LV > 3) { // my own show, then the song of the level
       if (LV !== "4") { if (LV === "10") { for (let k = 0; k < 4; k++) { await sees(".pk10"); await fr.locator(".pk10").nth(k).click({ force: true }); await sleep(300); } await next(); } else if (+LV < 10) { await until(".pk10", nextq); await next(); } const q = await can("__p"); if (LV === "5") await at(...q.P); else if (+LV > 7) { for (let z = 0; z < 4 && !(await nextq()); z++) { const q = await can("__p"); if (q.can) await at(...q.S); await sleep(700); } await next(); } else { await at(...q.S); await sleep(300); await at(...q.M); await next(); } }
       ok((await can("__e")).can, name + ": the song starts"); await sleep(600);
     } else if (LV === "1") { const e = await can("__e"); await at(...e.P); await sees(".tg16"); } else { for (let k = 0; k < 5; k++) { const e = await can("__e"); await at(...e.P[k]); await sleep(200); } ok(await sees("#swt"), name + ": the show starts"); }
