@@ -25,7 +25,7 @@ sen('G1', 'new', 'New Year!', '新年', [0, 1], [0, 1], 'a', hol('New Year', '')
 sen('G1', 'red', 'a red lantern', '一个红灯笼', [1, 2], [], 'a', None, ('A red lantern is a thing. It is not the name of a holiday, so we use small letters.', 'a red lantern 是一样东西，不是节日的名字，所以用小写。'))
 sen('G1', 'lan', 'Lantern Festival!', '元宵节', [0, 1], [0, 1], 'a', hol('Lantern Festival', ''), None)
 sen('G1', 'sno', 'a snowy day', '下雪天', [1, 2], [], 'a', None, ('Many days are snowy. A snowy day is not the name of a holiday, so we use small letters.', '下雪天有很多，a snowy day 不是节日的名字，所以用小写。'))
-sen('G1', 'lun', 'Lunar New Year!', '农历新年', [0, 1, 2], [0, 1, 2], 'a', hol('Lunar New Year', ''), None)
+sen('G1', 'lun', 'Chinese New Year!', '春节', [0, 1, 2], [0, 1, 2], 'a', hol('Chinese New Year', ''), None)
 for it in D['G1']: it['ans0'] = it['s'].strip('!')
 # ---------- game 2: Boom Drum ----------
 sen('G2', 'hal', 'We wear costumes on Halloween.', '万圣节我们穿扮装服。', [4], [4], 'b', hol('Halloween', ''), None)
@@ -34,7 +34,7 @@ sen('G2', 'sun', 'We play on a sunny day.', '晴天我们出去玩。', [4, 5], 
 sen('G2', 'bir', 'We sing at a birthday party.', '我们在生日派对上唱歌。', [4, 5], [], 'b', None, ('Any child can have a birthday party. It is not the name of a holiday.', '谁都可以开生日派对，它不是节日的名字。'))
 sen('G2', 'lab', 'We have a picnic on Labor Day.', '劳动节我们去野餐。', [5, 6], [5, 6], 'b', hol('Labor Day', ''), None)
 sen('G2', 'ear', 'We plant trees on Earth Day.', '地球日我们种树。', [4, 5], [4, 5], 'b', hol('Earth Day', ''), None)
-sen('G2', 'lun', 'We dance on Lunar New Year.', '农历新年我们跳舞。', [3, 4, 5], [3, 4, 5], 'b', hol('Lunar New Year', ''), None)
+sen('G2', 'lun', 'We dance on Chinese New Year.', '春节我们跳舞。', [3, 4, 5], [3, 4, 5], 'b', hol('Chinese New Year', ''), None)
 # ---------- game 3: Flashlight Hunt ----------
 PR = dict(cereal=('Zippy Pops', '麦片'), soap=('Moon Bubbles', '肥皂'), shoes=('Star Dash', '鞋'), crackers=('Crunchy Cloud', '饼干'))
 for k, (n, z) in PR.items():
@@ -42,7 +42,7 @@ for k, (n, z) in PR.items():
 sen('G3', 'psoap', 'I am behind the plain soap.', '我在普通的肥皂后面。', [4, 5], [], 'c', None, ('Plain soap has no name of its own. It can be any soap.', '普通的肥皂没有自己的名字，可以是任何一块肥皂。'), pic='soap', sp='b')
 sen('G3', 'pshoes', 'I am behind the old shoes.', '我在旧鞋子后面。', [4, 5], [], 'c', None, ('Old shoes can be any old shoes. It is not the name of a product.', '旧鞋子可以是任何一双，它不是产品的名字。'), pic='shoes', sp='b')
 # ---------- game 4: My TV Ad. The child makes the name: 3 x 3 ----------
-A1 = dict(Dragon='龙', Banana='香蕉', Rocket='火箭'); A2 = dict(Twirls='旋转', Wiggles='扭扭', Loops='圈圈'); HO = {'Halloween': '万圣节', 'Earth Day': '地球日', 'Lunar New Year': '农历新年'}
+A1 = dict(Dragon='龙', Banana='香蕉', Rocket='火箭'); A2 = dict(Twirls='旋转', Wiggles='扭扭', Loops='圈圈'); HO = {'Halloween': '万圣节', 'Earth Day': '地球日', 'Chinese New Year': '春节'}
 D['AD'] = dict(a=A1, b=A2, h=HO, X={}); X = D['AD']['X']
 kx = ('The word cookies only says what kind of thing it is. It is not part of the name.', '曲奇只说明这是什么东西，不是名字的一部分。')
 def adline(k, s, zh, gaps, caps, xc, xs):

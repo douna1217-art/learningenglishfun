@@ -83,8 +83,8 @@
       back: function (i) { $("p" + i).firstChild.innerHTML = bzz31(i); }, onOk: function () { SFX.clap(); lab(); H9(key + "ok", 700); } });
   }
   /* ---------- 6. the New Year street ---------- */
-  var HO31 = ["Halloween", "Earth Day", "Lunar New Year"];
-  function hol31(i, on) { var w = [170, 164, 236], x = [92, 268, 476]; return gAt(x[i], 48, 1, R30(-w[i] / 2, -34, w[i], 68, 14, on ? "#FFE98A" : "#fff", K19, on ? 7 : 5) + tt9(HO31[i], 0, 11, 30, K19, 800)); }
+  var HO31 = ["Halloween", "Earth Day", "Chinese New Year"];
+  function hol31(i, on) { var w = [156, 150, 252], x = [90, 251, 460]; return gAt(x[i], 48, 1, R30(-w[i] / 2, -34, w[i], 68, 14, on ? "#FFE98A" : "#fff", K19, on ? 7 : 5) + tt9(HO31[i], 0, 10, 26, K19, 800)); }
   function str31(o) { st28({ w: ny31({ off: o.off }), grp: (o.b ? bxP(o.x || 410, 312, 1.02, o.b) : "") + (o.g || ""), cast: moP28(66, 324, 0.95) + (o.nb ? "" : boP28(196, 324, 0.6)), its: o.its }); }
   function drmI31(id) { return '<g id="' + (id || "drm") + '">' + gAt(150, 316, 1.25, drum31({}) + gAt(-14, -80, 1, stick31())) + "</g>"; }
   function drumTask31(q, cb) {

@@ -269,7 +269,7 @@
   2. 节日：Halloween, Thanksgiving；两个词都大写：Labor Day。
   3. 产品名称：公司给一种东西起的名字。名字大写，东西本身不大写。
   4. 节日和产品混合练。
-- **例词 / 例句**：Halloween, Thanksgiving, Labor Day, Memorial Day, Independence Day, Lunar New Year；自编产品：Zippy Pops cereal, Moon Bubbles soap, Star Dash shoes, Crunchy Cloud crackers
+- **例词 / 例句**：Halloween, Thanksgiving, Labor Day, Memorial Day, Independence Day, Chinese New Year；自编产品：Zippy Pops cereal, Moon Bubbles soap, Star Dash shoes, Crunchy Cloud crackers
 - **常见错误**：labor Day；把 cereal, soap 也大写；把普通的 day, party 大写。
 - **和三年级的区别**：三年级没有教。产品名全部自编，不用真实商标；先避开带撇号的节日（New Year's Day, Mother's Day），因为撇号在 Unit 8。
 - **故事世界**：**Mo 的街角小店**：日历挂节日牌，货架贴产品牌，写错的牌子会自己掉下来。

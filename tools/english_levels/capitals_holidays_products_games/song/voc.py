@@ -2,7 +2,7 @@
 import asyncio, certifi
 certifi.where = lambda: "/root/.ccr/ca-bundle.crt"
 import edge_tts, os
-W = ['halloween','labor','day','capital','letters','lead','the','way','crunchy','cloud','what','aa','name','but','crackers','stay','same','lunar','new','year','boom','hooray']
+W = ['halloween','labor','day','capital','letters','lead','the','way','crunchy','cloud','what','aa','name','but','crackers','stay','same','chinese','new','year','boom','hooray']
 V = {'ana': 'en-US-AnaNeural', 'emma': 'en-US-EmmaNeural'}
 async def one(n, v, w):
     f = '%s_%s.mp3' % (n, w.replace(' ', '_'))

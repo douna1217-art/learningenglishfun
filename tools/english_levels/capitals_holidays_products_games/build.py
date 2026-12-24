@@ -12,7 +12,7 @@ def cut(a, b, new):
 s = s.replace('<title>Joining Words 2 ·', '<title>Capital Letters: Holidays and Products ·')
 r('<h1>Joining Words 2<small>从属连词 because, when, if · 三年级语法</small></h1>', '<h1>Who Is the Empty Seat For?<small>节日和产品名称的大写 · 二年级语法</small></h1>')
 i = s.index('/* English Skills'); j = s.index('*/', i) + 2
-s = s[:i] + '''/* English Skills · Grade 2 grammar · Capital letters in names of holidays and products (L.2.2.a): every word in the name of a holiday (Lunar New Year) or a product (Crunchy Cloud) begins with a capital letter; a sunny day and crackers do not.
+s = s[:i] + '''/* English Skills · Grade 2 grammar · Capital letters in names of holidays and products (L.2.2.a): every word in the name of a holiday (Chinese New Year) or a product (Crunchy Cloud) begins with a capital letter; a sunny day and crackers do not.
    Who Is the Empty Seat For?: Snow Sled, Boom Drum, Flashlight Hunt and My TV Ad, one evening with one secret guest. The games only practise: a rule is explained after a mistake, never before, and nothing stops between the sentences.
    Written for old Android WebViews: ES2017 at most. */''' + s[j:]
 s = s.replace('g3-conjunctions-2', ID)

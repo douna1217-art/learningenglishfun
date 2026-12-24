@@ -13,10 +13,10 @@
   var HN = "Every word in the name of a holiday begins with a capital letter.", HNZ = "节日名称里的每个词，第一个字母都要大写。";
   function nite31(z) { return shop31({ night: 1 }) + '<g id="bxx">' + gAt(330, 300, 1, '<g class="tk30">' + box31({ face: "sleep" }) + "</g>") + "</g>" + (z || ""); }
   function nyc31(n, L, C1) { return function () { setG("grp", bxP(464, 312, 1.02, { lit: n, shake: 1, open: n > 1 ? 1 : 0, face: n > 1 ? "none" : "" })); SFX.drm31(n); return 500; }; }
-  function nyW31(n) { return [["Today", ""], ["is", ""], ["Lunar", n > 0 ? Q : "gap"], ["New", n > 1 ? Q : "gap"], ["Year!", n > 2 ? Q : "gap"]]; }
+  function nyW31(n) { return [["Today", ""], ["is", ""], ["Chinese", n > 0 ? Q : "gap"], ["New", n > 1 ? Q : "gap"], ["Year!", n > 2 ? Q : "gap"]]; }
   function NY31(n, L, ans, en, ok, okzh) {
     var W = nyW31(n);
-    return CH30("gq" + (n + 1), W, 2 + n, L, ans, [], en, "今天是农历新年！", ok, okzh, ["gq" + (n + 1) + "no", ["A holiday has a name, and this is a word in the name. It begins with a capital letter.", "Look at the name again. " + HN, "The name has three words. Each word begins with a capital letter."][n], ["节日有名字，这个词就在名字里。它的第一个字母要大写。", "再看看这个名字。" + HNZ, "这个名字有三个词。每个词的第一个字母都要大写。"][n]],
+    return CH30("gq" + (n + 1), W, 2 + n, L, ans, [], en, "今天是春节！", ok, okzh, ["gq" + (n + 1) + "no", ["A holiday has a name, and this is a word in the name. It begins with a capital letter.", "Look at the name again. " + HN, "The name has three words. Each word begins with a capital letter."][n], ["节日有名字，这个词就在名字里。它的第一个字母要大写。", "再看看这个名字。" + HNZ, "这个名字有三个词。每个词的第一个字母都要大写。"][n]],
       { F: nyW31(n + 1), ini: function () { str31({ off: 1, b: { lit: n, open: n > 1 ? 1 : 0, face: n > 1 ? "none" : "" }, nb: 1, x: 464 }); }, C: [[182, 262], [288, 262]], good: nyc31(n + 1) });
   }
 
@@ -51,8 +51,8 @@
         ["c0", "Welcome to the shadow play! One word: <b>Halloween.</b> One capital letter: H.", "欢迎来看皮影戏！一个词：Halloween。一个大写字母：H。", function () { st28({ w: shp31(gAt(300, 268, 2, pump31())) }); SFX.gng31(); atW("c0", "halloween", function () { ln30([["Halloween", ""]], { y: 66, pop: 1 }); }, 1, -80); atW("c0", "h", function () { ln30([["Halloween", Q]], { y: 66 }); rg30(0, Q); SFX.ding(); }, 1, -80); H9("c0", 800); }],
         ["cq1", "Two words: <b>Labor Day.</b> Tap the capital letters!", "两个词：Labor Day。点一点大写字母！", function () { st28({ w: shp31(gAt(190, 268, 1.5, bask31()) + gAt(400, 268, 1.1, k31("Ben", "up"))) }); SFX.gng31(); setG("its", keys30(["Labor", "Day"], 300, 82, 46)); },
           { act9: "caps", items: [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return "c" + i; }), hint: "Tap the capital letters <small>点大写字母</small>", no: ["cq1no", "That is a small letter. Look at the beginning of each word.", "这是小写字母。看看每个词的开头。"], ok: ["cq1ok", "L and D! Two words, two capital letters!", "L 和 D！两个词，两个大写字母！"], onOk: function () { H9("cq1ok", 600); } }],
-        ["cq2", "Three words: <b>Lunar New Year.</b> Tap the capital letters!", "三个词：Lunar New Year（农历新年）。点一点大写字母！", function () { st28({ w: shp31(lshd31()) }); SFX.gng31(); setG("its", keys30(["Lunar", "New", "Year"], 300, 82, 31)); },
-          { act9: "caps", items: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(function (i) { return "c" + i; }), hint: "Tap the capital letters <small>点大写字母</small>", no: ["cq2no", "That is a small letter. A capital letter is at the beginning of each word.", "这是小写字母。大写字母在每个词的开头。"], ok: ["cq2ok", "L, N and Y! Every word in the name of a holiday has a capital letter.", "L、N 和 Y！节日名称里的每个词都有大写字母。"], onOk: function () { H9("cq2ok", 700); } }],
+        ["cq2", "Three words: <b>Chinese New Year.</b> Tap the capital letters!", "三个词：Chinese New Year（春节）。点一点大写字母！", function () { st28({ w: shp31(lshd31()) }); SFX.gng31(); setG("its", keys30(["Chinese", "New", "Year"], 300, 82, 31)); },
+          { act9: "caps", items: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(function (i) { return "c" + i; }), hint: "Tap the capital letters <small>点大写字母</small>", no: ["cq2no", "That is a small letter. A capital letter is at the beginning of each word.", "这是小写字母。大写字母在每个词的开头。"], ok: ["cq2ok", "C, N and Y! Every word in the name of a holiday has a capital letter.", "C、N 和 Y！节日名称里的每个词都有大写字母。"], onOk: function () { H9("cq2ok", 700); } }],
         ["cq3", "Now let's ask the box! First card: <b>a sunny day.</b> Tap the card!", "现在来问问箱子！第一张卡片：a sunny day。点一点卡片！", function () { shopx31({ b: { face: "sleep" }, its: card31b(0) }); SFX.mor30(); },
           { act9: "pull", sel: "crd", hint: "Tap the card <small>点卡片</small>", doit: function () { SFX.whoosh(); shopx31({ b: { face: "yawn" } }); return 500; }, ok: ["cq3ok", "Aaah! A sunny day? No lamp! Good night!", "啊——！a sunny day？没有灯！晚安！"], onOk: function () { ln30([["a", ""], ["sunny", ""], ["day", ""]]); H9("cq3ok", 500); } }],
         ["cq4", "Next card: <b>Halloween!</b> Tap the card!", "下一张卡片：Halloween！点一点卡片！", function () { shopx31({ b: { face: "sleep" }, its: card31b(1) }); },
@@ -101,22 +101,22 @@
     { // 6 the New Year street
       start: function () {},
       steps: [
-        PIC29("gq0", 3, 2, hol31, function () { str31({ off: 1, b: { face: "" } }); SFX.sbl30(); }, "A dark, cold street! Which holiday lights three lamps?", "又黑又冷的街道！哪个节日能点亮三盏灯？", "Yes! Three words, three capital letters: Lunar New Year!", "对！三个词，三个大写字母：Lunar New Year！", [["gq0no0", "Count again! This name has only one capital letter: one lamp.", "再数一数！这个名称只有一个大写字母：一盏灯。"], ["gq0no1", "Count again! This name has only two capital letters: two lamps.", "再数一数！这个名称只有两个大写字母：两盏灯。"], null], { hint: "Tap a holiday <small>点一个节日</small>", bad: function (i) { SFX.drm31(i + 1); setG("grp", bxP(410, 312, 1.02, { lit: i + 1, face: "grump", shake: 1 })); return 900; }, back: function () { setG("grp", bxP(410, 312, 1.02, { face: "" })); }, good: function (i) { $("p" + i).firstChild.innerHTML = hol31(i, 1); SFX.chime(); return 400; }, onOk: function () { H9("gq0ok", 600); } }),
-        NY31(0, ["L", "l"], 0, "Today is " + bw("L", "unar") + " " + bw("N", "ew") + " " + bw("Y", "ear!"), "One lamp! It tickles!", "一盏灯！好痒呀！"),
-        NY31(1, ["n", "N"], 1, "Today is Lunar " + bw("N", "ew") + " " + bw("Y", "ear!"), "Two lamps! Oh, oh, oh!", "两盏灯！哦，哦，哦！"),
-        NY31(2, ["Y", "y"], 0, "Today is Lunar New " + bw("Y", "ear!"), "Three lamps! Three capital letters! Look!", "三盏灯！三个大写字母！快看！"),
-        ["g4", "Boom! Happy Lunar New Year!", "砰！农历新年快乐！", function () { st28({ w: ny31({}), grp: gAt(330, 320, 1.15, box31({ lit: 3, open: 2, face: "", "in": gAt(0, -70, 0.95, '<g id="boo"><g class="tk30">' + boom31({ arm: "up", face: "o" }) + "</g></g>") })), cast: moP28(66, 324, 0.95) + boP28(540, 324, 0.62) }); SFX.lny31(); SFX.cheer(); confetti7(); H9("g4", 1400); }],
+        PIC29("gq0", 3, 2, hol31, function () { str31({ off: 1, b: { face: "" } }); SFX.sbl30(); }, "A dark, cold street! Which holiday lights three lamps?", "又黑又冷的街道！哪个节日能点亮三盏灯？", "Yes! Three words, three capital letters: Chinese New Year!", "对！三个词，三个大写字母：Chinese New Year！", [["gq0no0", "Count again! This name has only one capital letter: one lamp.", "再数一数！这个名称只有一个大写字母：一盏灯。"], ["gq0no1", "Count again! This name has only two capital letters: two lamps.", "再数一数！这个名称只有两个大写字母：两盏灯。"], null], { hint: "Tap a holiday <small>点一个节日</small>", bad: function (i) { SFX.drm31(i + 1); setG("grp", bxP(410, 312, 1.02, { lit: i + 1, face: "grump", shake: 1 })); return 900; }, back: function () { setG("grp", bxP(410, 312, 1.02, { face: "" })); }, good: function (i) { $("p" + i).firstChild.innerHTML = hol31(i, 1); SFX.chime(); return 400; }, onOk: function () { H9("gq0ok", 600); } }),
+        NY31(0, ["C", "c"], 0, "Today is " + bw("C", "hinese") + " " + bw("N", "ew") + " " + bw("Y", "ear!"), "One lamp! It tickles!", "一盏灯！好痒呀！"),
+        NY31(1, ["n", "N"], 1, "Today is Chinese " + bw("N", "ew") + " " + bw("Y", "ear!"), "Two lamps! Oh, oh, oh!", "两盏灯！哦，哦，哦！"),
+        NY31(2, ["Y", "y"], 0, "Today is Chinese New " + bw("Y", "ear!"), "Three lamps! Three capital letters! Look!", "三盏灯！三个大写字母！快看！"),
+        ["g4", "Boom! Happy Chinese New Year!", "砰！春节快乐！", function () { st28({ w: ny31({}), grp: gAt(330, 320, 1.15, box31({ lit: 3, open: 2, face: "", "in": gAt(0, -70, 0.95, '<g id="boo"><g class="tk30">' + boom31({ arm: "up", face: "o" }) + "</g></g>") })), cast: moP28(66, 324, 0.95) + boP28(540, 324, 0.62) }); SFX.lny31(); SFX.cheer(); confetti7(); H9("g4", 1400); }],
         BACK31(),
         ["g5", "I am shy, so I waited for my special holiday. Now I want to dance!", "我很害羞，所以一直在等我的特别节日。现在我想跳舞！", function () { st28({ w: ny31({}), grp: sti30(booP(300, 318, 1.6, { face: "shy", still: 1 })), cast: moP28(66, 324, 0.95) + boP28(530, 324, 0.62) }); atW("g5", "now", function () { setG("grp", booP(300, 318, 1.6, { arm: "up", face: "o" })); SFX.pop(); }); H9("g5", 600); }],
         ["gq5", "Play the drum! Tap it four times!", "敲鼓吧！点四下！", function () { st28({ w: ny31({ stage: 1 }), grp: '<g transform="translate(352 282)"><g id="lio">' + booms31({ still: 1 }) + "</g></g>", its: drmI31() }); },
-          { act9: "drum", items: ["drm", "drm", "drm", "drm"], hint: "Tap the drum four times <small>点四下鼓</small>", ok: ["gq5ok", "One, two, three, four! What a jump! Happy Lunar New Year!", "一，二，三，四！跳得真高！农历新年快乐！"], onOk: function () { setG("lio", '<g class="kick30">' + booms31({ run: 1, face: "o" }) + "</g>"); SFX.lny31(); confetti7(); H9("gq5ok", 700); } }]
+          { act9: "drum", items: ["drm", "drm", "drm", "drm"], hint: "Tap the drum four times <small>点四下鼓</small>", ok: ["gq5ok", "One, two, three, four! What a jump! Happy Chinese New Year!", "一，二，三，四！跳得真高！春节快乐！"], onOk: function () { setG("lio", '<g class="kick30">' + booms31({ run: 1, face: "o" }) + "</g>"); SFX.lny31(); confetti7(); H9("gq5ok", 700); } }]
       ]
     },
     { // 7 the New Year scroll and the empty chair
       start: function () {},
       steps: [
         ["z1", "A holiday is a special day with a name: Halloween.", "节日是有名称的特别日子：Halloween。", function () { document.body.classList.add("posterMode"); show('<div class="poster map9 tmap tmap17 tmap19 tmap20 tmap21 tmap22 tmap29 tmap30 tmap31" id="poster"></div>'); post31x(); $("pr_1").classList.add("lit"); light20("z1", { e1: "halloween" }); H9("z1", 900); }],
-        ["z2", "Every word in the name has a capital letter: Labor Day, Lunar New Year.", "名称里的每个词都有大写字母：Labor Day，Lunar New Year。", lit28(2, "z2", { e2a: "labor day", e2b: "lunar new year" })],
+        ["z2", "Every word in the name has a capital letter: Labor Day, Chinese New Year.", "名称里的每个词都有大写字母：Labor Day，Chinese New Year。", lit28(2, "z2", { e2a: "labor day", e2b: "chinese new year" })],
         ["z3", "A product name is a name, too: Crunchy Cloud.", "产品名称也是名称：Crunchy Cloud。", lit28(3, "z3", { e3: "crunchy cloud" })],
         ["z4", "The thing keeps a small letter: Crunchy Cloud crackers.", "表示东西的词用小写字母：Crunchy Cloud crackers。", lit28(4, "z4", { e4: "crunchy cloud crackers" })],
         ["z9", "Look, a giant empty chair! Who is it for? Play the games and find out!", "看，一把巨大的空椅子！是留给谁的呢？玩游戏，找答案吧！", function () { document.body.classList.remove("posterMode"); st28({ w: seats31({ snow: 1 }) }); SFX.sbl30(); saveAt(0); H9("z9", 900); }]
@@ -129,7 +129,7 @@
     function nm(t, id, s) { return '<b id="' + id + '" style="background:#fff;color:' + K19 + '">' + t.replace(/\S+/g, function (w) { return '<span style="color:' + (/[A-Z]/.test(w.charAt(0)) ? "#D6321E" : "#1D6FCB") + '">' + w.charAt(0) + "</span>" + w.slice(1); }) + "</b>"; }
     $("poster").innerHTML = '<div class="zhead"><svg viewBox="-62 -160 124 164">' + kill19(boom31({ arm: "up", face: "o" })) + "</svg>Boom's HOLIDAY SCROLL" + '<svg viewBox="-62 -160 124 164">' + kill19(boom31({ arm: "wave", c: "yellow" })) + "</svg></div>" +
       row(1, Q, "holiday", "节日", hal31(), "a special day with a name", nm("Halloween", "e1")) +
-      row(2, Q, "every word", "每个词", labr31(), "a capital letter for each word", nm("Labor Day", "e2a") + " " + nm("Lunar New Year", "e2b")) +
+      row(2, Q, "every word", "每个词", labr31(), "a capital letter for each word", nm("Labor Day", "e2a") + " " + nm("Chinese New Year", "e2b")) +
       row(3, Q, "product name", "产品名称", shop31({ goods: 0 }) + gAt(300, 312, 2.6, pack31("crackers")), "the name of a product", nm("Crunchy Cloud", "e3")) +
       row(4, C, "common noun", "普通名词", shop31({ goods: 0 }) + gAt(300, 304, 3, plain31("crackers")), "what kind of thing: small letter", nm("Crunchy Cloud crackers", "e4")); SFX.ding();
   }

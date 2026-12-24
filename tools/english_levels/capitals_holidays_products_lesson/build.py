@@ -19,7 +19,7 @@ def r(a, b, n=1):
     global s
     assert s.count(a) == n, (a[:70], s.count(a)); s = s.replace(a, b)
 r('<title>Past, Present &amp; Future · Lesson</title>', '<title>' + T['en'] + ' · Lesson · English Skills</title>')
-s = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="A short animated lesson for Grade 2 on capital letters in the names of holidays and products: Halloween, Labor Day, Lunar New Year. Light the lamps and open the box.">', s, count=1)
+s = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="A short animated lesson for Grade 2 on capital letters in the names of holidays and products: Halloween, Labor Day, Chinese New Year. Light the lamps and open the box.">', s, count=1)
 r('<h1>Past, Present &amp; Future<small>动词时态 · 三年级语法</small></h1>', '<h1>' + T['name'] + '<small>' + T['zh'] + ' · 二年级语法</small></h1>')
 r('<div class="big">Start the Time Machine!</div>', '<div class="big">Don&#39;t Open Me Yet!</div>')
 r('<div class="zh">坐时光机学时态：昨天、每天、明天</div>', '<div class="zh">' + T['zh'] + '</div>')
