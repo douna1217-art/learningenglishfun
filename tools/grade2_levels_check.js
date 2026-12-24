@@ -1,21 +1,27 @@
 #!/usr/bin/env node
 // Browser check of the Grade 2 grammar levels played the way a child plays them (needs Playwright with Chromium):
-//   node tools/grade2_levels_check.js 1|2|3|4|5|6|7|8|9      (1 collective nouns, 2 and 3 reflexive pronouns: one, more than one, 4 complete sentences, 5 expanding sentences, 6 rearranging sentences, 7 compound sentences, 8 and 9 irregular past tense: a new vowel, very different words; SIZE=phone|tablet|laptop, SHOTS=dir)
+//   node tools/grade2_levels_check.js 1|2|…|13      (1 collective nouns, 2 and 3 reflexive pronouns: one, more than one, 4 complete sentences, 5 expanding sentences, 6 rearranging sentences, 7 compound sentences, 8 and 9 irregular past tense: a new vowel, very different words, 10 irregular plural nouns, 11 adjectives and adverbs, 12 adjective or adverb, 13 capital letters in names of places; SIZE=phone|tablet|laptop, SHOTS=dir)
 // Home page → English Skills → Grammar → Grade 2 → the level with the yellow "Next" ring → the lesson (Start, the voice loads from its file, then Skip)
 //   → the game page → every question of the four games, each game with a wrong try first → the child's own photo, show or party
 //   → the end screen → stars, the pet's stars, Smart Review cards, the parent report.
-const LV = process.argv[2] || "1", GAMES = [1, 2, 3, 4], B3 = ["g2-collective-nouns", "g2-reflexive-pronouns-1", "g2-reflexive-pronouns-2"], B5 = B3.concat("g2-irregular-past-1", "g2-irregular-past-2");
-const [ID, WANT, TAGS, NAME, MISS, DONE] = {
-  1: ["g2-collective-nouns", "4+5+5+4", /^t-g[mpat]$/, /集合名词/, /一整群|表示人|表示动物|表示东西/, []],
-  2: ["g2-reflexive-pronouns-1", "5+5+5+4", /^t-r[mhvs]$/, /反身代词（单数）/, /myself|himself|反身代词/, ["g2-collective-nouns"]],
-  3: ["g2-reflexive-pronouns-2", "5+5+5+4", /^t-r[ypsv]$/, /反身代词（复数）/, /yourselves|ourselves|反身代词/, ["g2-collective-nouns", "g2-reflexive-pronouns-1"]],
-  4: ["g2-complete-sentences", "5+5+4+4", /^t-u[wdc]$/, /完整的句子/, /谁或什么|做什么|完整/, B5],
-  5: ["g2-expand-sentences", "5+5+4+4", /^t-q[kpwd]$/, /扩写句子/, /什么样|形容词|在哪里|细节/, B5.concat("g2-complete-sentences")],
-  6: ["g2-rearrange-sentences", "5+5+4+4", /^t-w[omgs]$/, /调整句子的词序/, /顺序|意思|整组/, B5.concat("g2-complete-sentences", "g2-expand-sentences")],
-  7: ["g2-compound-sentences", "5+5+4+4", /^t-b[wabtf]$/, /并列句/, /完整|再加|不一样|句子/, B5.concat("g2-complete-sentences", "g2-expand-sentences", "g2-rearrange-sentences")],
-  8: ["g2-irregular-past-1", "4+4+5+5", /^t-z[npvw]$/, /不规则过去式（元音变化）/, /每天|过去式|元音/, B3],
-  9: ["g2-irregular-past-2", "4+5+5+4", /^t-m[abcd]$/, /不规则过去式（变化较大的词）/, /过去式/, B3.concat("g2-irregular-past-1")],
-}[LV], TOTAL = WANT.split("+").reduce((a, x) => a + +x, 0);
+const LV = process.argv[2] || "1", GAMES = [1, 2, 3, 4],
+  // the levels on the site in the order of the Grade 2 page: the Next ring is on a level when all those before it are done
+  ORDER = ["collective-nouns", "irregular-plurals", "reflexive-pronouns-1", "reflexive-pronouns-2", "irregular-past-1", "irregular-past-2", "adjectives-adverbs", "choose-adjective-adverb", "complete-sentences", "expand-sentences", "rearrange-sentences", "compound-sentences", "capitals-places"].map((x) => "g2-" + x);
+const [ID, WANT, TAGS, NAME, MISS] = {
+  1: ["g2-collective-nouns", "4+5+5+4", /^t-g[mpat]$/, /集合名词/, /一整群|表示人|表示动物|表示东西/],
+  2: ["g2-reflexive-pronouns-1", "5+5+5+4", /^t-r[mhvs]$/, /反身代词（单数）/, /myself|himself|反身代词/],
+  3: ["g2-reflexive-pronouns-2", "5+5+5+4", /^t-r[ypsv]$/, /反身代词（复数）/, /yourselves|ourselves|反身代词/],
+  4: ["g2-complete-sentences", "5+5+4+4", /^t-u[wdc]$/, /完整的句子/, /谁或什么|做什么|完整/],
+  5: ["g2-expand-sentences", "5+5+4+4", /^t-q[kpwd]$/, /扩写句子/, /什么样|形容词|在哪里|细节/],
+  6: ["g2-rearrange-sentences", "5+5+4+4", /^t-w[omgs]$/, /调整句子的词序/, /顺序|意思|整组/],
+  7: ["g2-compound-sentences", "5+5+4+4", /^t-b[wabtf]$/, /并列句/, /完整|再加|不一样|句子/],
+  8: ["g2-irregular-past-1", "4+4+5+5", /^t-z[npvw]$/, /不规则过去式（元音变化）/, /每天|过去式|元音/],
+  9: ["g2-irregular-past-2", "4+5+5+4", /^t-m[abcd]$/, /不规则过去式（变化较大的词）/, /过去式/],
+  10: ["g2-irregular-plurals", "4+4+4+5", /^t-pn[abcd]$/, /不规则复数名词/, /复数名词|单复数/],
+  11: ["g2-adjectives-adverbs", "4+4+4+4", /^t-aa[abcd]$/, /形容词和副词各修饰什么/, /形容词|副词|描述/],
+  12: ["g2-choose-adjective-adverb", "4+4+4+4", /^t-ip[abcd]$/, /选用形容词还是副词/, /-ly|形容词|well|动作/],
+  13: ["g2-capitals-places", "4+4+4+3", /^t-cp[abcd]$/, /地名的大写/, /大写|专有名词/],
+}[LV], TOTAL = WANT.split("+").reduce((a, x) => a + +x, 0), DONE = ORDER.slice(0, ORDER.indexOf(ID));
 const http = require("http"), fs = require("fs"), path = require("path");
 const SITE = path.join(__dirname, "..", "site");
 const { chromium } = require(process.env.PLAYWRIGHT || "playwright");
@@ -144,6 +150,32 @@ setTimeout(() => { console.log("TIMED OUT: grade2_levels_check took over 540 s")
           if (LV === "9" && g === 2) { const snap = async (j) => { await can("__b"); for (let z = 0; z < 600; z++) { const q = await G("__b"); if (q.can && q.act === j) { await at(...q.S); if (await fr.$("#note .bad, #note .ok")) return; } await sleep(25); } }; if (W) { await snap(1); await sees("#note .bad"); await wrongNote(await bad()); } for (let z = 0; z < 4 && !(await right()); z++) { await snap(0); await sleep(500); } }
           else if (LV === "9" && g === 4) { let q = await can("__d"); if (W) { await at(q.FX[0], 34); await sees("#note .bad"); await wrongNote(await bad()); q = await can("__d"); } await at(q.FX[2], 34); for (let z = 0; z < 100 && !(await G("__d")).st; z++) await sleep(80); await go("__d", 0); }
           else { const f = ["__a", "__b", "__c", "__d"][g - 1]; if (W) { await go(f, 1); await sees("#note .bad"); await wrongNote(await bad()); } await go(f, 0); }
+        } else if (+LV > 9) {
+          const F = ["__a", "__b", "__c", "__d"][g - 1], no = async () => { await sees("#note .bad"); await wrongNote(await bad()); };
+          const pick = async (f, v) => { const q = await can(f), i = q.O.indexOf(v); await at(q.X[i], q.Y); };
+          // letters: capital or small, one box after the other
+          const letters = async (w) => { for (let z = 0; z < 6; z++) { let q = await can("__b"); if (w && !z) { await at(q.X[q.O.indexOf(q.ans) ? 0 : 1], q.Y); await no(); q = await can("__b"); } await at(q.X[q.O.indexOf(q.ans)], q.Y); await sleep(250); if ((await G("__b")).over) return; } };
+          if (LV === "10") {
+            if (g !== 3) { if (W) { await pick(F, 1); await no(); } await pick(F, 0); }
+            else { const gate = async (k) => { await fr.waitForFunction((k) => { const q = window.__c(); return q.can && q.n === k; }, k, { polling: 15, timeout: 40000 }); await at(...(await G("__c")).S); }; if (W) { if (it.n > 1) await gate(it.n - 1); await no(); } for (let z = 0; z < 4 && !(await right()); z++) { await gate(it.n); await sleep(400); } }
+          } else if (LV === "11") {
+            if (g === 1) { const box = async (v) => { let q = await can(F); const i = q.O.indexOf(v); if (!q.seen[i]) { await at(q.X[i], q.Y); await sleep(250); q = await can(F); } await at(q.X[i], q.G); }; if (W) { await box(1); await no(); } await box(0); }
+            else if (g === 2) { if (W) { await pick(F, 1); await no(); } await pick(F, 0); }
+            else if (g === 3) { for (let k = 0; k < it.F.length; k++) { const y = it.F[k].t === "n" ? ["N", "V"] : ["V", "N"]; if (W && !k) { await at(...(await can(F))[y[1]]); await no(); } await at(...(await can(F))[y[0]]); await sleep(400); } }
+            else if (it.id === "free") { for (const k of [1, 2]) { const q = await can("__f"); await at(q.X[k], 296); await sleep(250); } await at((await can("__f")).TX[4], 38); }
+            else { if (W) { await pick(F, 1); await no(); } await pick(F, 0); for (let z = 0; z < 100 && (await G(F)).st !== 1; z++) await sleep(60); await pick(F, 0); }
+          } else if (LV === "12") {
+            if (g === 1) { if (W) { await pick(F, 1); await no(); } await pick(F, 0); }
+            else if (g === 2) { const snap = async (k) => { const q = await can(F); await at(...(k ? q.C : q.N)); }; if (W) { await snap(1 - it.ly); await no(); } await snap(+it.ly); }
+            else if (g === 3) { let q = await can(F); for (let z = 0; z < 8 && !q.got; z++) { q = await G(F); await at(...q.G); await sleep(150); q = await G(F); } const put = async (k) => { const q = await can(F); await at(q.X, q.Y[q.O.indexOf(k)]); }; if (W) { await put(1 - q.R); await no(); } await put(q.R); }
+            else if (it.id === "free") { for (let s = 0; s < 4; s++) { const q = await can("__f"), i = s < 2 ? 0 : q.O.findIndex((x) => /ly$/.test(x) === (s === 3)); await at(q.X[i], q.Y); await sleep(250); } }
+            else { const q = await can(F); if (W) { await pick(F, q.O.filter((x) => x !== q.ans)[0]); await no(); } await pick(F, q.ans); }
+          } else {
+            if (g === 1) { const q = await can(F); if (W) { await pick(F, q.O.filter((x) => x !== q.ans)[0]); await no(); } await pick(F, q.ans); }
+            else if (g === 3) { const fly = async (k) => { let q = await can(F); for (let z = 0; z < k; z++) { await at(...q.F); await sleep(60); } await at(...q.G); }; if (W) { await fly((it.n + 1) % 3); await no(); } await fly(it.n); }
+            else if (it.id === "free") { for (let s = 0; s < 3; s++) { const q = await can("__f"); await at(q.X[s], q.Y); await sleep(250); await letters(false); for (let z = 0; z < 60 && s < 2 && (await G("__f")).st !== s + 1; z++) await sleep(60); } }
+            else await letters(W);
+          }
         } else {
           if (g === 3) { let q = await can("__c"); const L = async (k) => { await at(...(await can("__c")).L[k]); await sleep(150); }, R = async (k) => { await at(...(await can("__c")).Z[k]); await sleep(150); }; if (W) { await L(q.wl); await R(1 - q.wr); await sees("#note .bad"); await wrongNote(await bad()); await can("__c"); await R(q.wr); } else { await L(q.wl); await R(q.wr); } }
           else await wrongFirst({ 1: "__a", 2: "__b", 4: "__d" }[g], xy, W && other(g === 1 ? 2 : 3));
@@ -155,9 +187,9 @@ setTimeout(() => { console.log("TIMED OUT: grade2_levels_check took over 540 s")
       }
       if (g < 4) { await until(".pk10", nextq); await shot2(g + "-label"); await next(); }
     }
-    // the big photo (1), the mirror show (2), the campfire party (3) or the show and the song (4 to 9)
+    // the big photo (1), the mirror show (2), the campfire party (3) or the show and the song (4 to 13)
     if (+LV > 3) { // my own show, then the song of the level
-      if (LV !== "4") { await until(".pk10", nextq); await next(); const q = await can("__p"); if (LV === "5") await at(...q.P); else if (+LV > 7) { for (let z = 0; z < 4 && !(await nextq()); z++) { const q = await can("__p"); if (q.can) await at(...q.S); await sleep(700); } await next(); } else { await at(...q.S); await sleep(300); await at(...q.M); await next(); } }
+      if (LV !== "4") { if (LV === "10") { for (let k = 0; k < 4; k++) { await sees(".pk10"); await fr.locator(".pk10").nth(k).click({ force: true }); await sleep(300); } await next(); } else if (+LV < 10) { await until(".pk10", nextq); await next(); } const q = await can("__p"); if (LV === "5") await at(...q.P); else if (+LV > 7) { for (let z = 0; z < 4 && !(await nextq()); z++) { const q = await can("__p"); if (q.can) await at(...q.S); await sleep(700); } await next(); } else { await at(...q.S); await sleep(300); await at(...q.M); await next(); } }
       ok((await can("__e")).can, name + ": the song starts"); await sleep(600);
     } else if (LV === "1") { const e = await can("__e"); await at(...e.P); await sees(".tg16"); } else { for (let k = 0; k < 5; k++) { const e = await can("__e"); await at(...e.P[k]); await sleep(200); } ok(await sees("#swt"), name + ": the show starts"); }
     await shot2("5-show"); await next();
