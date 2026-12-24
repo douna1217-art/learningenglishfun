@@ -1,0 +1,25 @@
+import asyncio, os, json, certifi
+certifi.where = lambda: "/root/.ccr/ca-bundle.crt"
+import edge_tts
+V={'m':('en-US-AnaNeural','-6%','+22Hz'),'t':('en-US-JennyNeural','-16%','+0Hz'),'g':('en-US-MichelleNeural','-14%','+0Hz'),'v':('en-US-GuyNeural','-6%','+12Hz'),'b':('en-US-EmmaNeural','-4%','+60Hz'),'a':('en-US-EmmaNeural','-12%','+10Hz')}
+WB=json.load(open('wb.json')) if os.path.exists('wb.json') else {}
+async def one(k,s,t):
+    v,r,p=V[s]
+    c=edge_tts.Communicate(t,v,rate=r,pitch=p,boundary='WordBoundary',proxy=os.environ.get('HTTPS_PROXY'))
+    audio=b''; w=[]
+    async for ch in c.stream():
+        if ch['type']=='audio': audio+=ch['data']
+        elif ch['type']=='WordBoundary': w.append([ch['text'], round(ch['offset']/10000)])
+    open(k+'.mp3','wb').write(audio); WB[k]=w
+async def main():
+    Q=asyncio.Semaphore(6)
+    async def do(k,s,t):
+        async with Q:
+            for a in range(4):
+                try: await one(k,s,t); WB['_t_'+k]=t; return
+                except Exception as e: print('retry',k,e)
+    J=[l.strip().split('|',2) for l in open('lines.txt') if l.strip()]
+    await asyncio.gather(*[do(*j) for j in J if not (j[0] in WB and WB.get('_t_'+j[0])==j[2])])
+    json.dump(WB,open('wb.json','w'))
+asyncio.run(main())
+print(len([k for k in WB if not k.startswith('_')]))
