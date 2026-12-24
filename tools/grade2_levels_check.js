@@ -74,6 +74,7 @@ setTimeout(() => { console.log("TIMED OUT: grade2_levels_check took over 540 s")
     await page.waitForFunction((id) => document.getElementById("readerFrame").contentWindow.location.href.includes(id + "-lesson.html"), ID);
     let fr = page.frame({ url: /lesson\.html/ });
     await fr.waitForSelector("#startBtn");
+    await fr.waitForSelector("#pet svg", { state: "attached", timeout: 15000 }).catch(() => {}); // on a busy computer the pet comes a moment after the button
     ok((await fr.locator("#pet svg").count()) === 1, name + ": the pet is at the top left of the lesson");
     await tap(fr.locator("#startBtn"));
     await fr.waitForTimeout(2500);
