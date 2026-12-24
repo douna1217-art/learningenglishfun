@@ -11,27 +11,22 @@ def gen(k, sp, en, zh): D['GEN'][k] = say(k, en, zh, sp)
 box = lambda w: '☐' + w[1:]
 toks = lambda s: re.findall(r'[^\s.!]+|[.!]', s)
 def show(P): return ' '.join(box(p[0]) if p[1] else p[0] for p in P).replace(' .', '.').replace(' !', '!')
-# ---------- game 1: Snow Sled. Three signs, one holiday ----------
-def g1(id, zh, others):
-    o = [w for w, *_ in others]
-    D['G1'].append(dict(id=id, ans=id_name[id], zh=zh, w=[id_name[id]] + o, wz=[zh] + [q[1] for q in others], tag='a', wk=[line('w1_%s%d' % (id, i), 't', w + ('!' if i == 0 else '.')) for i, w in enumerate([id_name[id]] + o)],
-        x=[None] + [say('x1_%s%d' % (id, i + 1), q[2], q[3]) for i, q in enumerate(others)],
-        q='Which one is the name of a holiday?', opts=[id_name[id]] + o, vt=id_name[id] + ' is the name of a holiday, so every word begins with a capital letter.'))
-id_name = dict(hal='Halloween', lab='Labor Day', tha='Thanksgiving', ear='Earth Day', lun='Lunar New Year')
-g1('hal', '万圣节', [('birthday', '生日', 'Everybody has a birthday, but birthday is not the name of one holiday.', '每个人都有生日，可它不是一个节日的名字。'), ('party', '派对', 'A party can be on any day. It is not the name of a holiday.', '派对哪天都可以开，它不是节日的名字。')])
-g1('lab', '劳动节', [('school day', '上学日', 'There are many school days. It is not the name of a holiday.', '上学的日子有很多，它不是节日的名字。'), ('weekend', '周末', 'Every week has a weekend. It is not the name of a holiday.', '每个星期都有周末，它不是节日的名字。')])
-g1('tha', '感恩节', [('dinner', '晚餐', 'We eat dinner every day. It is not the name of a holiday.', '我们每天都吃晚餐，它不是节日的名字。'), ('vacation', '假期', 'A vacation can be at any time. It is not the name of a holiday.', '假期可以在任何时候，它不是节日的名字。')])
-g1('ear', '地球日', [('sunny day', '晴天', 'Any day can be sunny. It is not the name of a holiday.', '哪天都可能是晴天，它不是节日的名字。'), ('garden', '花园', 'A garden is a place. It is not a holiday.', '花园是一个地方，不是节日。')])
-g1('lun', '农历新年', [('snow day', '下雪天', 'It can snow on many days. It is not the name of a holiday.', '很多天都会下雪，它不是节日的名字。'), ('winter', '冬天', 'Winter is a season. It is not a holiday.', '冬天是一个季节，不是节日。')])
 # ---------- a sentence with missing first letters. names: words that belong to a name (capital), plain: other gaps (small) ----------
 def sen(G, id, s, zh, gaps, caps, tag, xc, xs, pic='', **kw):
     W = toks(s); P = [[w, 1 if i in gaps else 0] for i, w in enumerate(W)]; assert all((W[i][0].isupper()) == (i in caps) for i in gaps), (s, gaps, caps)
     ans = ' '.join(W[i] for i in gaps); sm = lambda f: ', '.join(('capital ' + W[i][0].upper()) if f(i) else ('small ' + W[i][0].lower()) for i in gaps)
     A = sm(lambda i: i in caps); O = [A] + [z for z in dict.fromkeys([sm(lambda i: 1), sm(lambda i: 0), sm(lambda i: i == gaps[0])]) if z != A]
-    pre = {'G2': '2', 'G3': '3', 'G4': '4'}[G]
+    pre = {'G1': '1', 'G2': '2', 'G3': '3', 'G4': '4'}[G]
     D[G].append(dict(id=id, s=s, zh=zh, P=P, gaps=gaps, caps=caps, tag=tag, pic=pic, p=line('p%s_%s' % (pre, id), kw.pop('sp', 't'), s), xc=say('xc%s_%s' % (pre, id), *xc) if xc else None, xs=say('xs%s_%s' % (pre, id), *xs) if xs else None,
         q=show(P) + '  Which first letters?', ans=A, opts=O[:3], vt=ans + ': ' + A + '.', **kw))
 hol = lambda n, z: ('%s is the name of a holiday. Every word in the name begins with a capital letter.' % n if ' ' in n else '%s is the name of a holiday. It begins with a capital letter.' % n, '%s 是节日的名字，%s。' % (n, '每个词的首字母都要大写' if ' ' in n else '首字母要大写'))
+# ---------- game 1: Snow Sled. New Year words; every missing letter, big or small, flies into its place ----------
+sen('G1', 'new', 'New Year!', '新年', [0, 1], [0, 1], 'a', hol('New Year', ''), None)
+sen('G1', 'red', 'a red lantern', '一个红灯笼', [1, 2], [], 'a', None, ('A red lantern is a thing. It is not the name of a holiday, so we use small letters.', 'a red lantern 是一样东西，不是节日的名字，所以用小写。'))
+sen('G1', 'lan', 'Lantern Festival!', '元宵节', [0, 1], [0, 1], 'a', hol('Lantern Festival', ''), None)
+sen('G1', 'sno', 'a snowy day', '下雪天', [1, 2], [], 'a', None, ('Many days are snowy. A snowy day is not the name of a holiday, so we use small letters.', '下雪天有很多，a snowy day 不是节日的名字，所以用小写。'))
+sen('G1', 'lun', 'Lunar New Year!', '农历新年', [0, 1, 2], [0, 1, 2], 'a', hol('Lunar New Year', ''), None)
+for it in D['G1']: it['ans0'] = it['s'].strip('!')
 # ---------- game 2: Boom Drum ----------
 sen('G2', 'hal', 'We wear costumes on Halloween.', '万圣节我们穿扮装服。', [4], [4], 'b', hol('Halloween', ''), None)
 sen('G2', 'tha', 'We eat turkey on Thanksgiving.', '感恩节我们吃火鸡。', [4], [4], 'b', hol('Thanksgiving', ''), None)
@@ -64,9 +59,9 @@ D['G4'] = [dict(id=i) for i in ('try', 'swt', 'hol', 'lov')]
 # ---------- the empty seat: the guess, the clues, the end ----------
 gen('seat', 't', 'Tonight Boom will dance! But look at this giant empty seat. Who is coming? What do you think?', '今晚 Boom 要表演！可是看，这个大大的空座位。谁会来呢？你猜一猜！')
 gen('gs_gma', 't', 'Grandma? We will see!', '是奶奶吗？等着瞧！'); gen('gs_ele', 't', 'An elephant? We will see!', '是一头大象吗？等着瞧！'); gen('gs_fur', 't', 'Somebody big and furry? We will see!', '是一个毛茸茸的大家伙吗？等着瞧！')
-gen('sled', 't', 'Choose a sled for Boom!', '给 Boom 选一个雪橇！'); gen('i1', 't', 'Steer the sled! Catch the holidays!', '开雪橇啦！接住节日的名字！')
+gen('sled', 't', 'Choose a sled for Boom!', '给 Boom 选一个雪橇！'); gen('i1', 't', 'Tap the right letter, and Boom will catch it!', '点一点正确的字母，Boom 就会去接住它！')
 gen('drm', 't', 'Choose a drum!', '选一面鼓！'); gen('i2', 't', 'Drum for the letters, and Boom will jump! The big drum plays a capital letter. The wood block plays a small letter.', '敲出首字母，Boom 就会跳！大鼓敲出大写字母，木鱼敲出小写字母。')
-gen('i3', 't', 'Bang! The firecrackers were too loud. Boom is hiding in the dark shop! Tap each word that needs a capital letter. Then turn on the light!', '砰！鞭炮太响了，Boom 躲进了黑黑的商店！点一点需要大写的词，再打开手电筒！'); gen('look', 't', 'Now find Boom!', '现在去找 Boom！')
+gen('i3', 't', 'Bang! The firecrackers were too loud. Boom is hiding in the dark shop! Tap the right letters to turn on the light!', '砰！鞭炮太响了，Boom 躲进了黑黑的商店！点一点正确的字母，打开手电筒！'); gen('look', 't', 'Now find Boom!', '现在去找 Boom！')
 gen('i4', 't', 'The seats are empty! Make a TV ad for your own cookies!', '座位还空着！为你自己的曲奇拍一个电视广告！'); gen('a1', 't', 'Choose the first word of the name!', '选名字的第一个词！'); gen('a2', 't', 'Choose the second word!', '选第二个词！'); gen('a3', 't', 'Choose the box!', '选包装盒！'); gen('ah', 't', 'On which holiday can people buy them?', '哪个节日可以买到？'); gen('flip', 't', 'Tap the letters to flip them. Then press On air!', '点一点字母，它就会翻面。都选好了，按 On air！')
 gen('c1', 't', 'Look! Giant footprints in the snow! Follow them!', '看！雪地上有巨大的脚印！跟着走！'); gen('c1b', 't', 'They go to the town. Somebody very big is here!', '脚印通向小镇。有一个很大的家伙来了！')
 gen('c2', 't', 'Now play your own beat!', '现在敲一段你自己的节奏！'); gen('c2b', 't', 'Shh! Listen! Somebody far away is drumming, too!', '嘘！听！远处也有人在敲鼓！')

@@ -31,55 +31,67 @@
     pick31({ t: ["🪑 The empty seat", "空座位是留给谁的？", "Who is coming? <b>Guess!</b>", "谁会来？猜一猜，点一点！"], k: "seat", O: ["gma", "ele", "fur"], bg: seats31({ off: 1, snow: 1 }), pic: gsh31, say: function (v) { return "gs_" + v; }, cb: function (v) { my17.g = v; cb(); } });
   }
 
-  /* ================= game 1: Snow Sled. Steer to the name of a holiday ================= */
-  var LN31 = [100, 300, 500];
+  /* ================= game 1: Snow Sled. New Year words with missing first letters; steer to the letter, and it flies into the word ================= */
+  var SM31 = [["#E5533D", "#8E2415"], ["#4FA3F0", "#1D4F8F"], ["#4FBF7F", "#1F7A4B"], ["#FFC23A", "#9C5E00"]];
+  function snowm31(c, t, o) { // feet at (0, 0), 150 high; t: the letter on its card; o.hat: a witch hat
+    c = SM31[c % 4]; o = o || {}; return '<circle cy="-36" r="38" fill="#fff"' + s19("#8FA4C4", 4) + '/><circle cy="-96" r="29" fill="#fff"' + s19("#8FA4C4", 4) + '/><circle cx="-10" cy="-101" r="4.400" fill="#1E2A4A"/><circle cx="11" cy="-101" r="4.400" fill="#1E2A4A"/><path d="M0 -94 L27 -88 L0 -85Z" fill="#FF9A3C"' + s19("#A8480A", 3) + '/><path d="M-12 -80 Q0 -72 12 -80" fill="none"' + s19(K19, 3.4) + '/><path d="M-26 -71 Q0 -60 26 -71" fill="none"' + s19(c[1], 14) + '/><path d="M-26 -71 Q0 -60 26 -71" fill="none"' + s19(c[0], 8) + "/>" + (o.hat ? gAt(0, -118, 1.15, hatw31()) : R30(-22, -152, 44, 32, 4, c[0], c[1], 4) + '<path d="M-34 -120 H34"' + s19(c[1], 8) + "/>") +
+      (t ? '<path d="M-36 -44 L-50 -30 M36 -44 L50 -30"' + s19("#6E3A0C", 6) + "/>" + R30(-37, -62, 74, 68, 10, "#FFFDF2", "#6E3A0C", 5) + tt9(t, 0, -10, 56, K19, 800) : "");
+  }
+  function fire31() { return [[110, 130, "#FFD84D"], [480, 120, "#FF8FB8"], [300, 150, "#8CE0FF"]].map(function (q, z) { var h = "", a; for (a = 0; a < 10; a++) h += '<path d="M' + (14 * Math.cos(a * 0.628)).toFixed(1) + " " + (14 * Math.sin(a * 0.628)).toFixed(1) + " L" + (44 * Math.cos(a * 0.628)).toFixed(1) + " " + (44 * Math.sin(a * 0.628)).toFixed(1) + '"' + s19(q[2], 6) + "/>"; return gAt(q[0], q[1], 1, '<g class="burst31" style="animation-delay:' + z * 0.25 + 's">' + h + "</g>"); }).join(""); }
+  function lantl31(t, c) { c = c ? ["#FFC23A", "#9C5E00", "#E5533D", "#8E2415"] : ["#E5533D", "#8E2415", "#FFC23A", "#9C5E00"]; return '<path d="M0 -84 V-66 M-18 66 V92 M0 66 V98 M18 66 V92"' + s19(c[3], 6) + '/><ellipse rx="70" ry="60" fill="' + c[0] + '"' + s19(c[1], 5) + '/><path d="M-36 -51 Q-60 0 -36 51 M36 -51 Q60 0 36 51" fill="none"' + s19(c[1], 4) + "/>" + R30(-32, -70, 64, 16, 5, c[2], c[3], 4) + R30(-32, 54, 64, 16, 5, c[2], c[3], 4) + (t ? '<circle r="40" fill="#FFFDF2"' + s19(c[1], 4) + "/>" + tt9(t, 0, 21, 62, K19, 800) : ""); }
+  function fire31() { return [[92, 128, "#FFD84D"], [508, 132, "#FF8FB8"], [300, 140, "#8CE0FF"]].map(function (q, z) { var h = "", a; for (a = 0; a < 10; a++) h += '<path d="M' + (14 * Math.cos(a * 0.628)).toFixed(1) + " " + (14 * Math.sin(a * 0.628)).toFixed(1) + " L" + (44 * Math.cos(a * 0.628)).toFixed(1) + " " + (44 * Math.sin(a * 0.628)).toFixed(1) + '"' + s19(q[2], 6) + "/>"; return gAt(q[0], q[1], 1, '<g class="burst31" style="animation-delay:' + z * 0.25 + 's">' + h + "</g>"); }).join(""); }
+  var WIN1 = { // what the finished words say
+    "new": function () { return ny31({}) + gAt(180, 316, 1.4, '<g class="dnc19">' + mo28({ still: 1, face: "o" }) + "</g>") + gAt(420, 316, 1.4, '<g class="dnc19">' + who22("bear")("up", "o") + "</g>") + fire31(); },
+    red: function () { return ny31({ off: 1 }) + gAt(326, 184, 1.05, '<g class="pop28">' + lantl31("") + "</g>") + gAt(150, 320, 1.5, gma30({ arm: "wave" })) + gAt(500, 320, 1.4, mo28({ still: 1, face: "o" })); },
+    lan: function () { return ny31({}) + [110, 300, 490].map(function (x, z) { return gAt(x, 318, 1.3, z === 0 ? mo28({ still: 1 }) : z === 1 ? gma30({ arm: "" }) : who22("bear")("", "")) + '<path d="M' + (x + 26) + " 268 L" + (x + 72) + ' 206"' + s19("#6E3A0C", 6) + "/>" + gAt(x + 72, 240, 0.4, lantl31("", z === 1)); }).join(""); },
+    sno: function () { var h = "", z; for (z = 0; z < 26; z++) h += '<circle class="snf31" style="animation-delay:-' + (z * 0.37 % 3).toFixed(2) + 's" cx="' + (z * 83 % 600) + '" cy="' + (z * 47 % 330) + '" r="' + (4 + z % 3) + '" fill="#fff"' + s19("#8FA4C4", 2) + "/>"; return ny31({ day: 1 }) + gAt(300, 320, 1.15, snowm31(0, "")) + gAt(140, 318, 1.35, mo28({ still: 1, face: "o" })) + gAt(466, 318, 1.35, who22("bear")("wave", "")) + h; },
+    lun: function () { return PIC31.lun() + fire31(); }
+  };
   function playG1(r, done, first) {
     if (first && !my17.g) return seat31(function () { playG1(r, done, first); });
     if (!my17.sled) { if (r) my17.sled = "blue"; else return pick31({ t: ["1. Snow Sled", "给 Boom 选一个雪橇", "Choose a <b>sled</b> for Boom!", "给 Boom 选一个雪橇！"], k: "sled", O: D.OWN.sled, bg: ny31({ off: 1 }), pic: function (v) { return gAt(0, 36, 1.12, side31(v)); }, cb: function (v) { my17.sled = v; playG1(r, done, first); } }); }
-    run++; var my = run, S = { busy: true }, lit = r, miss = false, it, O, out, lane = 1, p = 0, st = "", last = 0, tr = [], i, bump = 0;
+    run++; var my = run, S = { busy: true }, it, n = 0, put = {}, miss = false, KY = [], q, X = [130, 470], p = 0, last = 0, tr = [], i, bump = 0, BD = 42, lit = r;
     for (i = 0; i < 12; i++) tr.push([(i % 2 ? 1 : -1) * (300 + (i * 67) % 130), i / 12]);
-    function town() { var h = "", j; for (j = 0; j < 5; j++) h += gAt(204 + j * 48, 122, 1, R30(-20, -30, 40, 30, 2, ["#C9483A", "#E08A4A"][j % 2], "#5A1410", 3) + '<path d="M-26 -28 Q-14 -34 -10 -46 H10 Q14 -34 26 -28Z" fill="#3E5A8C"' + s19("#1B2A4E", 3) + "/>" + R30(-7, -20, 14, 13, 2, lit > j ? "#FFE27A" : "#5B6B86", "#5A1410", 2.6)); return h; }
-    function lamps() { var h = '<path d="M20 4 Q300 34 580 4" fill="none"' + s19("#5A3410", 4) + "/>", j; for (j = 0; j < 5; j++) { var l = lant31(80 + j * 110, 40 - Math.abs(j - 2) * 4, 0.62); h += lit > j ? l : l.replace(/#E5533D/g, "#7C86A8").replace(/#8E2415/g, "#3A4674").replace(/#FFC23A/g, "#9AA6C0").replace(/#9C5E00/g, "#3A4674"); } return h; }
-    world(sky30("#2A2F66", "#232757") + moon31(556, 92) + stars31([[30, 90], [96, 60], [160, 96], [430, 62], [500, 60], [360, 84]]) + '<g id="tn">' + town() + '</g><path d="M0 330 V206 Q150 126 300 120 Q450 126 600 206 V330Z" fill="#F2F7FF"' + s19("#9DB3D6", 4) + '/><g id="trk"></g><g id="trs"></g><g id="lmp">' + lamps() + '</g><g id="sgs"></g><g id="sl" class="mv drag6" style="transform:translate(300px,318px)"><g id="slb"><g class="bob21">' + gAt(0, 0, 0.9, sled31(my17.sled)) + gAt(0, -8, 0.66, bback31()) + "</g></g>" + hit20(120, 130) + '</g><g id="fx" pointer-events="none"></g>');
-    function sgn(j, full) { // a sign under two little balloons, hold place at (0, 0) = the middle of the board; snow hides the first letters
-      var ws = it.w[j].split(" "), gap = {}, fs = 27, q, up = ws.length > 2 ? 20 : 0; ws.forEach(function (_, z) { gap[z] = 1; }); do { q = nm30(ws, 0, 2, fs, full ? { kind: j ? "" : "pro" } : { gap: gap }); fs -= 1; } while (q.w > 158 && ws.length < 3); if (ws.length > 2) q.h = nm30([ws[0]], 0, -23, 23, full ? { kind: "pro" } : { gap: { 0: 1 } }).h + nm30(ws.slice(1), 0, 9, 23, full ? { kind: "pro" } : { gap: { 0: 1, 1: 1 } }).h;
-      return '<g transform="translate(0 ' + -up + ')"><path d="M-46 -26 L-54 -52 M46 -26 L54 -52"' + s19("#5B6B86", 3) + '/><circle cx="-54" cy="-64" r="14" fill="#FF8FB8"' + s19("#A81F52", 3) + '/><circle cx="54" cy="-64" r="14" fill="#4FA3F0"' + s19("#1D4F8F", 3) + "/></g>" + R30(-90, -27 - up, 180, 56 + up, 10, "#FFF6DC", "#8A5A08", 5) + (full ? "" : '<path transform="translate(0 ' + -up + ')" d="M-92 -20 Q-88 -36 -66 -32 Q-50 -42 -34 -33 Q-10 -42 6 -32 Q30 -42 48 -32 Q76 -40 92 -20 Q60 -26 40 -21 Q8 -28 -20 -21 Q-56 -27 -92 -20Z" fill="#fff"' + s19("#8FA4C4", 3) + "/>") + q.h;
+    function town() { var h = "", j; for (j = 0; j < 5; j++) h += gAt(204 + j * 48, 126, 1, R30(-20, -30, 40, 30, 2, ["#C9483A", "#E08A4A"][j % 2], "#5A1410", 3) + '<path d="M-26 -28 Q-14 -34 -10 -46 H10 Q14 -34 26 -28Z" fill="#3E5A8C"' + s19("#1B2A4E", 3) + "/>" + R30(-7, -20, 14, 13, 2, lit > j ? "#FFE27A" : "#5B6B86", "#5A1410", 2.6)); return h; }
+    world(sky30("#2A2F66", "#232757") + moon31(556, 100) + stars31([[30, 90], [96, 104], [160, 96], [450, 100], [500, 92]]) + '<g id="tn">' + town() + '</g><path d="M0 330 V206 Q150 130 300 124 Q450 130 600 206 V330Z" fill="#F2F7FF"' + s19("#9DB3D6", 4) + '/><g id="trs"></g><g id="wd"></g><rect id="hf0" class="tapc" x="0" y="90" width="300" height="240" fill="#fff" fill-opacity="0"/><rect id="hf1" class="tapc" x="300" y="90" width="300" height="240" fill="#fff" fill-opacity="0"/><g id="sgs"></g><g id="sl" class="mv drag6" style="transform:translate(300px,322px)"><g id="slb"><g class="bob21">' + gAt(0, 0, 0.84, sled31(my17.sled)) + gAt(0, -8, 0.62, bback31()) + "</g></g>" + hit20(120, 130) + '</g><g id="act" pointer-events="none"></g><g id="top" pointer-events="none"></g><g id="fly" pointer-events="none"></g><g id="fx" pointer-events="none"></g>');
+    function word(id, win) { // the word on its board; the gap to fill has a pink ring
+      var g = {}, ws = it.P.map(function (z) { return z[0]; }), fs = 48; it.gaps.forEach(function (z) { g[z] = 1; }); do { q = nm30(ws, 300, BD, fs, { gap: g, put: put }); fs -= 1; } while (q.w > 500); var gx = q.at[it.gaps[n]];
+      in28(id, R30(300 - q.w / 2 - 22, BD - 36, q.w + 44, 72, 14, "#FFF6DC", "#8A5A08", 6) + (win ? nm30(ws.map(function (z) { return z.replace("!", ""); }), 300, BD, fs + 1, it.caps.length ? { kind: "pro" } : {}).h : q.h + (n < it.gaps.length ? '<rect class="glp21" x="' + (gx - q.lw / 2 - 4) + '" y="' + (BD - fs * 0.7) + '" width="' + (q.lw + 8) + '" height="' + fs * 1.36 + '" rx="10" fill="none"' + s19("#F2558A", 5) + "/>" : "")));
     }
-    function put(pp) { O.forEach(function (j, l) { var e = $("sg" + l); if (!e || out[j] || e.getAttribute("data-go")) return; var s = 0.16 + 0.84 * pp; e.setAttribute("transform", "translate(" + (300 + (LN31[l] - 300) * pp).toFixed(1) + " " + (116 + 60 * pp).toFixed(1) + ") scale(" + s.toFixed(3) + ")"); }); }
-    function wave(again) {
-      if (!again) { it = R1[r]; O = shuffle([0, 1, 2]); out = {}; miss = false; title(GAMES[0], (r + 1) + " / " + R1.length); cl31(""); }
-      in28("sgs", O.map(function (j, l) { return out[j] ? "" : '<g id="sg' + l + '" class="tapc" data-l="' + l + '">' + sgn(j) + "</g>"; }).join("")); O.forEach(function (j, l) { if (!out[j]) $("sg" + l).addEventListener("click", function () { go(l); }); });
-      p = 0; put(0); st = "in"; S.over = false; S.busy = true; if (lane !== 1) { lane = 1; moveTo("sl", 300, 318, 0, T(300)); } read();
+    function ltr() { return it.P[it.gaps[n]][0].charAt(0); }
+    function lans() { // two lanterns come up the hill, the same letter big and small
+      KY = shuffle([1, 0]); p = 0; in28("sgs", KY.map(function (v, z) { var c = ltr(); return '<g id="sg' + z + '" class="tapc"><g class="tapme31' + (z ? " b" : "") + '">' + lantl31(v ? c.toUpperCase() : c.toLowerCase(), z) + '</g><rect x="-92" y="-88" width="184" height="190" fill="#fff" fill-opacity="0"/></g>'; }).join("")); [0, 1].forEach(function (z) { $("sg" + z).addEventListener("click", function () { go(z); }); }); place();
     }
-    function read(cb) { var K = O.filter(function (j) { return !out[j]; }).map(function (j) { return it.wk[j]; }); sayAll((first && r === 0 && !S.told ? ["i1"] : []).concat(K), cb); S.told = 1; }
-    function steer(l) { lane = l; $("slb").style.transform = "rotate(" + (l - 1) * 7 + "deg)"; moveTo("sl", 300 + (LN31[l] - 300) * 0.95, 318, 0, T(260)); SFX.whoosh(); later(function () { if ($("slb")) $("slb").style.transform = ""; }, T(300)); }
+    function place() { var e = 1 - (1 - p) * (1 - p); [0, 1].forEach(function (z) { var g = $("sg" + z); if (g && !g.getAttribute("data-go")) g.setAttribute("transform", "translate(" + (300 + (X[z] - 300) * e).toFixed(1) + " " + (130 + 58 * e).toFixed(1) + ") scale(" + (0.2 + 0.8 * e).toFixed(3) + ")"); }); }
+    function item() { it = R1[r]; n = 0; put = {}; miss = false; S.over = false; title(GAMES[0], (r + 1) + " / " + R1.length); cl31(""); in28("fs", it.zh); in28("act", ""); in28("top", ""); word("wd"); lans(); S.busy = false; sayAll((first && !S.told ? ["i1"] : []).concat([it.p])); S.told = 1; }
+    function back() { if ($("slb")) $("slb").style.transform = ""; moveTo("sl", 300, 322, 0, T(300)); }
     function go(l) {
-      if (!can28(my, S) || p < 1) return; var j = O[l]; if (out[j]) return; S.busy = true; try { player.pause(); } catch (e) {} steer(l); var e = $("sg" + l); e.setAttribute("data-go", 1);
-      O.forEach(function (q, z) { if (z !== l && $("sg" + z)) { $("sg" + z).setAttribute("data-go", 1); $("sg" + z).innerHTML = j === 0 ? '<g class="up31">' + sgn(q) + "</g>" : sgn(q); } });
+      if (!can28(my, S)) return; S.busy = true; try { player.pause(); } catch (e) {} say(""); p = 1; place(); var c = ltr(), ok = (c === c.toUpperCase()) === !!KY[l], e = $("sg" + l), a = [X[l], 188]; e.setAttribute("data-go", 1);
+      $("slb").style.transform = "rotate(" + (l ? 8 : -8) + "deg)"; moveTo("sl", X[l], 322, 0, T(320)); SFX.whoosh();
       later(function () {
-        if (j === 0) {
-          e.innerHTML = '<g class="pop28">' + sgn(0, 1) + "</g>"; $("sgs").appendChild(e); e.setAttribute("transform", "translate(300 172) scale(1.6)"); in28("fx", ""); sparkle(300, 150, true); SFX.ding(); SFX.chime(); confetti(14); lit = r + 1; in28("lmp", lamps()); in28("tn", town()); mark(!miss, rcq31(it, "ss-")); ok31("<b>" + it.ans + "</b> " + it.zh);
-          say(it.wk[0], function () { r++; if (r >= R1.length) return arrive(); wave(); });
-        } else {
-          miss = true; bump = 1; SFX.crash ? SFX.crash() : SFX.boing(); e.innerHTML = ""; $("sl").style.visibility = "hidden";
-          in28("fx", '<g transform="translate(' + (300 + (LN31[l] - 300) * 0.95) + ' 326)"><g class="pop28"><path d="M-86 0 Q-90 -34 -58 -36 Q-46 -66 -14 -52 Q14 -76 40 -48 Q82 -50 86 0Z" fill="#fff"' + s19("#8FA4C4", 5) + "/>" + gAt(0, -34, 0.72, boom31({ still: 1, snow: 1, face: "o" }).replace(bhead31({ still: 1, snow: 1, face: "o" }), bhead31({ snow: 1, face: "o" }))) + '<path d="M-86 0 Q-88 -20 -60 -22 Q-30 -40 0 -22 Q34 -40 60 -21 Q88 -20 86 0Z" fill="#fff"' + s19("#8FA4C4", 5) + "/></g></g>");
-          later(function () { var x = it.x[j]; SFX.boing(); bad(x[1], x[2]); say(x[0], function () { out[j] = 1; $("sl").style.visibility = ""; in28("fx", ""); lane = 1; moveTo("sl", 300, 318, 0, T(200)); bump = 0; wave(1); }); }, T(700));
+        if (ok) { // caught: the lantern pops and the letter flies into its place, a capital or a small one
+          SFX.pop(); in28("sgs", ""); in28("fly", '<g id="fl1" transform="translate(' + a.join(" ") + ')"><circle r="38" fill="#FFF3B0"' + s19("#C97A00", 5) + "/>" + tt9(c, 0, 20, 58, K19, 800) + "</g>"); sparkle(a[0], a[1], true); back(); var g = it.gaps[n];
+          later(function () { hop31("fl1", a, [q.at[g], BD], 14, T(560), function () { in28("fly", ""); put[g] = c; n++; word("wd"); SFX.ding(); sparkle(q.at[g], BD, true); cl31(""); if (n < it.gaps.length) { lans(); S.busy = false; } else fin(); }); }, T(200)); return;
         }
-      }, T(330));
+        miss = true; bump = 1; SFX.crash ? SFX.crash() : SFX.boing(); e.innerHTML = '<g class="up31">' + lantl31("", l) + "</g>"; $("sl").style.visibility = "hidden"; var bx = l ? 440 : 160;
+        in28("fx", '<g transform="translate(' + bx + ' 326)"><g class="pop28"><path d="M-86 0 Q-90 -34 -58 -36 Q-46 -66 -14 -52 Q14 -76 40 -48 Q82 -50 86 0Z" fill="#fff"' + s19("#8FA4C4", 5) + "/>" + gAt(0, -34, 0.72, boom31({ still: 1, snow: 1, face: "o" }).replace(bhead31({ still: 1, snow: 1, face: "o" }), bhead31({ snow: 1, face: "o" }))) + '<path d="M-86 0 Q-88 -20 -60 -22 Q-30 -40 0 -22 Q34 -40 60 -21 Q88 -20 86 0Z" fill="#fff"' + s19("#8FA4C4", 5) + "/></g></g>");
+        later(function () { var x = it.caps.indexOf(it.gaps[n]) >= 0 ? it.xc : it.xs; SFX.boing(); bad(x[1], x[2]); say(x[0], function () { $("sl").style.visibility = ""; in28("fx", ""); back(); bump = 0; lans(); S.busy = false; say(it.p); }); }, T(700));
+      }, T(340));
     }
-    function arrive() { S.over = true; in28("sgs", ""); SFX.cheer(); confetti(40); ok31("The whole street is bright! <span class=\"zhs\">整条街都亮了！</span>"); moveTo("sl", 300, 150, 0.2, T(1500)); later(done, T(1700)); }
+    function fin() { // the word is whole: it comes true, and one more house lights up
+      S.over = true; SFX.chime(); lit = r + 1; in28("tn", town()); mark(!miss, rcq31(it, "ss-")); ok31("<b>" + it.ans0 + "</b> " + it.zh);
+      later(function () { in28("act", '<g class="pop23">' + WIN1[it.id]() + "</g>"); word("top", 1); confetti(24); SFX.cheer(); if (it.id === "lun") [0, 350, 700].forEach(function (m) { later(SFX.don31, T(m)); }); say(it.p, function () { later(function () { r++; if (r >= R1.length) { confetti(40); return later(done, T(700)); } item(); }, T(900)); }); }, T(500));
+    }
     function frame(t) {
       if (my !== run || !$("trs")) return; var dt = last ? Math.min(60, t - last) / 1000 : 0; last = t;
-      if (!locked()) {
-        if (!bump) { var h = ""; tr.forEach(function (q) { q[1] += dt * 0.42; if (q[1] > 1.12) q[1] = 0; }); tr.slice().sort(function (a, b) { return a[1] - b[1]; }).forEach(function (q) { var z = q[1] * q[1]; h += pine23(300 + q[0] * (0.22 + 1.05 * z), 126 + 190 * z, 0.14 + 0.95 * z); }); in28("trs", h); }
-        if (st === "in" && p < 1) { p = Math.min(1, p + dt / (FAST ? 0.3 : 2.4)); put(1 - (1 - p) * (1 - p)); if (p >= 1) { st = "hold"; S.busy = false; } }
-      }
+      if (!locked()) { if (!bump) { var h = ""; tr.forEach(function (z) { z[1] += dt * 0.42; if (z[1] > 1.12) z[1] = 0; }); tr.slice().sort(function (a, b) { return a[1] - b[1]; }).forEach(function (o) { var z = o[1] * o[1]; h += pine23(300 + o[0] * (0.22 + 1.05 * z), 130 + 190 * z, 0.14 + 0.95 * z); }); in28("trs", h); } if (p < 1) { p = Math.min(1, p + dt / (FAST ? 0.2 : 0.8)); place(); } }
       window.requestAnimationFrame(frame);
     }
-    pn31("Catch the <b>holidays</b>!", "接住节日的名字！点一点牌子，或者拖雪橇。", listen17()); hear17(function () { return can28(my, S); }, function () { read(); });
-    drag12("sl", function () { return [300, 318]; }, function () { return can28(my, S); }, function () { go(1); }, function (x) { go(x < 200 ? 0 : x > 400 ? 2 : 1); });
-    window.__a = function () { return { can: can28(my, S) && p >= 1, O: O, out: out, X: LN31, Y: 180, B: [300, 280], r: r, over: S.over, id: it.id }; };
-    wave(); window.requestAnimationFrame(frame);
+    [0, 1].forEach(function (z) { $("hf" + z).addEventListener("click", function () { go(z); }); });
+    pn31("Tap the <b>right letter</b>!", "空格里是大写还是小写？点一点正确的字母灯笼！", listen17()); hear17(function () { return can28(my, S); }, function () { say(it.p); });
+    drag12("sl", function () { return [300, 322]; }, function () { return can28(my, S); }, function () { back(); }, function (x) { if (x < 240) go(0); else if (x > 360) go(1); else back(); });
+    window.__a = function () { var c = n < it.gaps.length ? ltr() : "A"; return { can: can28(my, S), X: X, Y: 188, B: [300, 280], w: KY.indexOf(c === c.toUpperCase() ? 1 : 0), n: n, put: put, r: r, over: S.over, id: it.id }; };
+    item(); window.requestAnimationFrame(frame);
   }
 
   /* ================= game 2: Boom Drum. The big drum: capital letter; the wood block: small letter ================= */
@@ -130,9 +142,10 @@
   }
 
   /* ================= game 3: Flashlight Hunt. Which words are the name? Then search the dark shop ================= */
+  function bulb31(t, off) { return '<path d="M0 -126 V-66"' + s19("#8A93B8", 5) + "/>" + R30(-18, -76, 36, 30, 5, "#8A93B8", "#2B3350", 4) + '<circle r="54" fill="' + (off ? "#4A5275" : "#FFE27A") + '"' + s19(off ? "#2B3350" : "#B87A00", 5) + "/>" + (t ? tt9(t, 0, 25, 72, K19, 800) : '<path d="M-20 -10 L-4 6 L-14 20 M10 -24 L16 -4 L4 12"' + s19("#1E2A4A", 4) + ' fill="none"/>'); }
   var SL31 = [62, 181, 300, 419, 538];
   function playG3(r, done, first) {
-    run++; var my = run, S = { busy: true }, it, on = {}, light = false, miss = false, B = [300, 190], G = [], spot, seen = {}, tail = false;
+    run++; var my = run, S = { busy: true }, it, on = {}, n = 0, KY = [], BX = [190, 410], light = false, miss = false, B = [300, 190], G = [], spot, seen = {}, tail = false;
     // ten places on two shelves: the four products, the four plain things, sleepy Mo and a mouse in a cookie jar
     var KS = shuffle(["cereal", "soap", "shoes", "crackers"]), K = [KS[0], "Pshoes", KS[1], "Pcereal", KS[2], "Psoap", "mo", KS[3], "Pcrackers", "jar"];
     if (Math.random() < 0.5) K = [K[5], K[2], K[8], K[0], K[3], K[7], K[9], K[4], K[6], K[1]];
@@ -143,22 +156,31 @@
       return k.charAt(0) === "P" ? gAt(0, -2, 1.05, plain31(k.slice(1))) + (k === "Pshoes" || k === "Psoap" ? "" : "") : gAt(0, 0, 0.93, pack31(k));
     }
     function shop(dark) { return R30(0, 0, 600, 330, 0, dark ? "#1A2044" : "#FFEBC2") + '<path d="M60 0 V330 M180 0 V330 M300 0 V330 M420 0 V330 M540 0 V330"' + s19(dark ? "#151A38" : "#F5DCA2", 12) + "/>" + [180, 306].map(function (y) { return R30(-6, y, 612, 13, 2, dark ? "#2E2A50" : "#D9964E", dark ? "#0E1128" : "#6E3A0C", 4); }).join("") + K.map(function (k, j) { var q = xy(j); return '<g transform="translate(' + q.join(" ") + ')">' + (dark ? shad23(thing(k, j).replace(/ id="[^"]*"/g, ""), "#0A0D22") : '<g id="th' + j + '">' + thing(k, j) + "</g>") + "</g>"; }).join(""); }
-    world('<clipPath id="bmc"><circle id="bmk" r="74" cx="300" cy="190"/></clipPath><g id="dk">' + shop(1) + '</g><g id="hd"></g><g id="lt" clip-path="url(#bmc)" style="display:none">' + shop(0) + '<g id="hl"></g></g><circle id="rim" cx="300" cy="190" r="74" fill="none"' + s19("#FFE27A", 6) + ' style="display:none"/>' + '<rect id="pad" y="64" width="600" height="266" fill="#fff" fill-opacity="0" style="cursor:pointer;touch-action:none"/>' + '<g id="ln"></g><g id="fl" class="tapc"><g transform="translate(562 32)"><g id="flb">' + R30(-32, -26, 64, 52, 14, "#FFD84D", "#8A5A08", 4) + '<path d="M8 -9 L28 -20 V20 L8 9Z" fill="#fff"' + s19("#8A5A08", 3) + "/>" + R30(-26, -7, 24, 14, 4, "#E5533D", "#8E2415", 3) + '<path d="M-4 -8 L9 -13 V13 L-4 8Z" fill="#8E2415"' + s19("#5A1410", 3) + '/><circle cx="-15" r="3" fill="#fff"/>' + "</g></g>" + '</g><g id="run"></g><g id="fx" pointer-events="none"></g>');
-    function lin() { var q = line30(it.P.map(function (w) { return [w[0], w[1] ? "gap" : ""]; }), 262, 32, 27, 520, light ? cur() : on); G = it.gaps.map(function (g) { return q.at[g]; }); in28("ln", R30(0, 0, 600, 64, 0, "#3E3560", "#0E1128", 4) + q.h + it.gaps.map(function (g, j) { var w = it.P[g][0], x = G[j]; return '<rect id="wd' + j + '" class="tapc" x="' + (x - 18) + '" y="2" width="' + (wd20(w, 27) + 22) + '" height="60" fill="#fff" fill-opacity="0"/>'; }).join("")); it.gaps.forEach(function (g, j) { $("wd" + j).addEventListener("click", function () { if (!can28(my, S) || light) return; SFX.pop(); if (on[g]) delete on[g]; else on[g] = it.P[g][0].charAt(0).toUpperCase(); lin(); }); }); $("fl").parentNode.appendChild($("fl")); $("fl").parentNode.appendChild($("run")); $("fl").parentNode.appendChild($("fx")); }
+    world('<clipPath id="bmc"><circle id="bmk" r="74" cx="300" cy="190"/></clipPath><g id="dk">' + shop(1) + '</g><g id="hd"></g><g id="lt" clip-path="url(#bmc)" style="display:none">' + shop(0) + '<g id="hl"></g></g><circle id="rim" cx="300" cy="190" r="74" fill="none"' + s19("#FFE27A", 6) + ' style="display:none"/>' + '<rect id="pad" y="64" width="600" height="266" fill="#fff" fill-opacity="0" style="cursor:pointer;touch-action:none"/>' + '<g id="ln"></g><g id="fl"><g transform="translate(562 32)"><g id="flb">' + R30(-32, -26, 64, 52, 14, "#FFD84D", "#8A5A08", 4) + '<path d="M8 -9 L28 -20 V20 L8 9Z" fill="#fff"' + s19("#8A5A08", 3) + "/>" + R30(-26, -7, 24, 14, 4, "#E5533D", "#8E2415", 3) + '<path d="M-4 -8 L9 -13 V13 L-4 8Z" fill="#8E2415"' + s19("#5A1410", 3) + '/><circle cx="-15" r="3" fill="#fff"/>' + "</g></g>" + '</g><g id="bul"></g><g id="fly" pointer-events="none"></g><g id="run"></g><g id="fx" pointer-events="none"></g>');
+    function ltr() { return it.P[it.gaps[n]][0].charAt(0); }
+    function lin() { var q = line30(it.P.map(function (w) { return [w[0], w[1] ? "gap" : ""]; }), 262, 32, 27, 520, light ? cur() : on); G = it.gaps.map(function (g) { return q.at[g]; }); in28("ln", R30(0, 0, 600, 64, 0, "#3E3560", "#0E1128", 4) + q.h + (!light && n < it.gaps.length ? '<rect class="glp21" x="' + (G[n] - 15) + '" y="11" width="30" height="42" rx="8" fill="none"' + s19("#F2558A", 5) + "/>" : "")); }
+    function bulbs() { // two bulbs hang in the dark: the same letter, big and small
+      KY = shuffle([1, 0]); in28("bul", KY.map(function (v, z) { var c = ltr(); return '<g id="bu' + z + '" class="tapc"><g transform="translate(' + BX[z] + ' 196)"><g id="bub' + z + '"><g class="tapme31' + (z ? " b" : "") + '">' + bulb31(v ? c.toUpperCase() : c.toLowerCase()) + '</g></g></g><rect x="' + (BX[z] - 90) + '" y="70" width="180" height="210" fill="#fff" fill-opacity="0"/></g>'; }).join("")); [0, 1].forEach(function (z) { $("bu" + z).addEventListener("click", function () { hit(z); }); });
+    }
     function cur() { var p = {}; it.gaps.forEach(function (g) { p[g] = it.P[g][0].charAt(0); }); return p; }
     function beam(x, y) { B = [Math.max(20, Math.min(580, x)), Math.max(84, Math.min(312, y))]; ["bmk", "rim"].forEach(function (i) { $(i).setAttribute("cx", B[0]); $(i).setAttribute("cy", B[1]); }); K.forEach(function (k, j) { var q = xy(j), d = Math.abs(q[0] - B[0]) < 46 && Math.abs(q[1] - 48 - B[1]) < 50; if (d && !seen[j]) { seen[j] = 1; if (k === "mo") { SFX.hic(); kick6("th" + j, "jmp31", T(400)); } else if (k === "jar") { SFX.pop(); kick6("th" + j, "jmp31", T(400)); } } if (!d) seen[j] = 0; }); }
     function lamp(v) { ["lt", "rim"].forEach(function (i) { $(i).style.display = v ? "" : "none"; }); }
     function item() {
-      it = R3[r]; on = {}; light = false; miss = false; S.over = false; S.busy = true; lamp(0); title(GAMES[2], (r + 1) + " / " + R3.length); cl31(""); in28("fs", it.zh); panel.querySelector(".task").innerHTML = "Tap the words that need a <b>capital letter</b>. Then press the light!<small>点一点需要大写的词，再按手电筒！没有就直接按。</small>";
-      spot = K.indexOf((it.id.charAt(0) === "p" ? "P" : "") + it.pic); lin(); hide(); sayAll((first && !S.told ? ["i3"] : []).concat([it.p]), done9(my, function () { S.busy = false; })); S.told = 1;
+      it = R3[r]; on = {}; n = 0; light = false; miss = false; S.over = false; S.busy = true; lamp(0); title(GAMES[2], (r + 1) + " / " + R3.length); cl31(""); in28("fs", it.zh); panel.querySelector(".task").innerHTML = "Tap the <b>right letter</b>!<small>空格里是大写还是小写？点一点正确的灯泡，字母填满了，手电筒就亮！</small>";
+      spot = K.indexOf((it.id.charAt(0) === "p" ? "P" : "") + it.pic); lin(); hide(); bulbs(); S.busy = false; sayAll((first && !S.told ? ["i3"] : []).concat([it.p])); S.told = 1;
     }
     // what peeps out behind the thing: only in the light
     function hide() { var q = xy(spot); in28("hl", ""); var h = r === R3.length - 1 ? gAt(q[0] + 34, q[1], 0.62, boom31({ face: "shy", arm: "up", still: 1 })) : gAt(q[0] + 40, q[1] - 14, 0.8, '<path d="M-20 0 Q14 -6 16 -34" fill="none"' + s19("#8E2415", 13) + '/><path d="M-20 0 Q14 -6 16 -34" fill="none"' + s19("#FFC23A", 6) + "/>" + '<g class="bob21">' + pom31(16, -40, 11, "#fff", "#8E2415") + "</g>"); var th = $("th" + spot); in28("hl", ""); K.forEach(function (_, j) { var e = $("hid" + j); if (e) e.parentNode.removeChild(e); }); var g = document.createElementNS(NS, "g"); g.setAttribute("id", "hid" + spot); g.innerHTML = '<g transform="translate(' + -q[0] + " " + -q[1] + ')">' + h + "</g>"; th.parentNode.insertBefore(g, th); }
-    function press() {
-      if (!can28(my, S) || light) return; S.busy = true; try { player.pause(); } catch (e) {} SFX.click(); kick6("flb", "hit31", T(240)); var lack = it.gaps.some(function (g) { return it.caps.indexOf(g) >= 0 && !on[g]; }), extra = it.gaps.some(function (g) { return on[g] && it.caps.indexOf(g) < 0; });
-      if (!lack && !extra) { light = true; lin(); beam(300, 190); lamp(1); SFX.chime(); cl31(""); panel.querySelector(".task").innerHTML = "Find <b>Boom</b>! Move the light and tap!<small>移动手电筒，找到了就点一点！</small>"; say(r === 0 || !S.lk ? "look" : "", done9(my, function () { S.busy = false; })); S.lk = 1; return; }
-      miss = true; var m = xy(K.indexOf("mo")), z = 0; (function fl() { if (my !== run) return; beam(m[0], m[1] - 62); lamp(++z % 2); SFX.click(); if (z < 5) later(fl, T(130)); else { kick6("th" + K.indexOf("mo"), "shk31", T(700)); SFX.hic(); later(function () { lamp(0); var x = lack ? it.xc : it.xs; bad(x[1], x[2]); say(x[0], function () { it.gaps.forEach(function (g) { if (on[g] && it.caps.indexOf(g) < 0) delete on[g]; }); lin(); say(it.p, done9(my, function () { S.busy = false; })); }); }, T(900)); } })();
+    function hit(l) {
+      if (!can28(my, S) || light) return; S.busy = true; try { player.pause(); } catch (e) {} say(""); SFX.click(); var c = ltr(), g = it.gaps[n], ok = (c === c.toUpperCase()) === !!KY[l];
+      if (ok) { // the letter flies into the sentence, a capital or a small one
+        in28("bul", ""); in28("fly", '<g id="fl3" transform="translate(' + BX[l] + ' 196)"><circle r="40" fill="#FFF3B0"' + s19("#C97A00", 5) + "/>" + tt9(c, 0, 21, 60, K19, 800) + "</g>"); SFX.whoosh();
+        later(function () { hop31("fl3", [BX[l], 196], [G[n], 44], 10, T(480), function () { in28("fly", ""); on[g] = c; n++; lin(); SFX.ding(); sparkle(G[n - 1], 36, true); cl31(""); if (n < it.gaps.length) { bulbs(); S.busy = false; } else later(shine, T(350)); }); }, T(150)); return;
+      }
+      miss = true; SFX.pop(); in28("bub" + l, bulb31("", 1)); kick6("bub" + l, "shk31", T(500)); var m = xy(K.indexOf("mo")), z = 0;
+      later(function () { in28("bul", ""); (function fl() { if (my !== run) return; beam(m[0], m[1] - 62); lamp(++z % 2); SFX.click(); if (z < 5) return later(fl, T(130)); kick6("th" + K.indexOf("mo"), "shk31", T(700)); SFX.hic(); later(function () { lamp(0); var x = it.caps.indexOf(g) >= 0 ? it.xc : it.xs; bad(x[1], x[2]); say(x[0], function () { bulbs(); S.busy = false; say(it.p); }); }, T(900)); })(); }, T(450));
     }
+    function shine() { light = true; lin(); kick6("flb", "hit31", T(240)); beam(300, 190); lamp(1); SFX.chime(); panel.querySelector(".task").innerHTML = "Find <b>Boom</b>! Move the light and tap!<small>手电筒亮了！移动它，找到 Boom 就点一点！</small>"; S.busy = false; say(r === 0 || !S.lk ? "look" : ""); S.lk = 1; }
     function tap(x, y) {
       if (!can28(my, S) || !light) return; beam(x, y); var j = -1; K.forEach(function (_, i) { var q = xy(i); if (Math.abs(q[0] - x) < 58 && y < q[1] + 14 && y > q[1] - 112) j = i; }); if (j < 0) return; if (j !== spot) { SFX.pop(); kick6("th" + j, "shake12", T(400)); return; }
       S.busy = true; S.over = true; SFX.ding(); confetti(12); mark(!miss, rcq31(it, "fh-")); ok31(it.s); var q = xy(spot);
@@ -171,9 +193,8 @@
     P0.addEventListener("pointerdown", function (e) { if (!light || !can28(my, S)) return; dn = pt(e); beam(dn[0], dn[1]); try { P0.setPointerCapture(e.pointerId); } catch (x) {} });
     P0.addEventListener("pointermove", function (e) { if (!light || locked() || S.over || my !== run || (e.pointerType !== "mouse" && !dn)) return; var q = pt(e); beam(q[0], q[1]); });
     P0.addEventListener("pointerup", function (e) { if (!dn) return; dn = null; var q = pt(e); tap(q[0], q[1]); });
-    $("fl").addEventListener("click", press);
     pn31("", "", listen17()); hear17(function () { return can28(my, S); }, function () { say(it.p); });
-    window.__c = function () { return { can: can28(my, S), light: light, W: it.gaps.map(function (g, j) { return [G[j] + 6, 32]; }), cap: it.gaps.map(function (g) { return it.caps.indexOf(g) >= 0; }), on: it.gaps.map(function (g) { return !!on[g]; }), F: [562, 32], T: [xy(spot)[0], xy(spot)[1] - 40], N: [xy((spot + 1) % 10)[0], xy((spot + 1) % 10)[1] - 40], r: r, over: S.over, id: it.id }; };
+    window.__c = function () { return { can: can28(my, S), light: light, X: BX, Y: 196, n: n, put: on, w: KY.indexOf(n < it.gaps.length && it.caps.indexOf(it.gaps[n]) < 0 ? 0 : 1), T: [xy(spot)[0], xy(spot)[1] - 40], N: [xy((spot + 1) % 10)[0], xy((spot + 1) % 10)[1] - 40], r: r, over: S.over, id: it.id }; };
     item();
   }
 

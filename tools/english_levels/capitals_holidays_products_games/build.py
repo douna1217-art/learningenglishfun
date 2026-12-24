@@ -40,7 +40,7 @@ keep = keep.replace('for (var i = 0; i < q.n; i++) if (solo < 0 || solo === i) P
 s = s[:i] + keep + P12 + rd('head.js') + rd('games31.js') + rd('party31.js') + s[j:]
 r("'Which fits? \"' + it.s + '\"'", "it.q || 'Which fits? \"' + it.s + '\"'"); r('tag: "t-j" + m,', 'tag: "t-ch" + m,')
 i = s.index('  var TAGNAME = {'); j = s.index('\n', i)
-s = s[:i] + '''  var TAGNAME = { "t-cha": ["Is it the name of a holiday?", "是不是节日的名字？"], "t-chb": ["Capital letters in names of holidays", "节日名称的首字母大写"], "t-chc": ["Capital letters in names of products", "产品名称的首字母大写"], "t-chd": ["Names in an ad", "广告里的名称"] };''' + s[j:]
+s = s[:i] + '''  var TAGNAME = { "t-cha": ["First letters of days and holidays", "节日和普通日子的首字母"], "t-chb": ["Capital letters in names of holidays", "节日名称的首字母大写"], "t-chc": ["Capital letters in names of products", "产品名称的首字母大写"], "t-chd": ["Names in an ad", "广告里的名称"] };''' + s[j:]
 s = s.replace('English Skills · Joining Words 2', "English Skills · Who Is the Empty Seat For?").replace('name: "Joining Words 2", nameZh: "从属连词 because, when, if"', 'name: "Who Is the Empty Seat For?", nameZh: "节日和产品名称的大写"')
 r('Great job, bridge builder!', 'Every seat is full!')
 cut('  // after each game: something goes into', '  function nextBtn(cb', '')
@@ -69,6 +69,7 @@ r('function () { bagScreen(i, function () { startGame(i + 1); }); }', 'function 
 # the smoke and the wheels of a train that already moves keep the reduced-motion rule of the page
 s = s.replace('</style>', css + '</style>', 1)
 s = s.replace("三年级", "二年级")
+import sys; sys.path.insert(0, H + '/..'); from sayfix import fix; s = fix(s)
 assert 'Tail Shop' not in s and 'Grade 3' not in re.sub('<meta name=.description.*', '', s, count=1), [s[m.start()-60:m.start()+60] for m in re.finditer('Grade 3|Tail Shop', s)]
 assert 'Comic Studio (' not in s and 'Joining' not in s, [s[m.start()-50:m.start()+60] for m in re.finditer('Joining', s)][:3]
 if not SITE:
