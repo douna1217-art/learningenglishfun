@@ -8,7 +8,7 @@
   function ok31(t) { note('<span class="ok">✓</span> ' + (t || "")); }
   function hush() { SAYN++; try { player.pause(); } catch (e) {} }
   function kim32() { return kid("k" + Math.floor(Math.random() * 1e6), 0, 0, 1, KIM); }
-  function bolt32() { return prof(0, 0, 1).replace(/ id="[^"]*"/g, ""); }
+  function bolt32() { return prof(0, 0, 1).replace(/ id="[^"]*"/g, "").replace('class="pop"', ""); }
   function cap33(k) { var w = C33[k][3]; return w.charAt(0).toUpperCase() + w.slice(1); }
   function wrong33(k) { var x = D.X[k]; bad(x[1], x[2]); return x[0]; }
   SFX.gong33 = function () { [98, 196, 271, 390].forEach(function (f, i) { beepX(f, 0, 0.3 - i * 0.06, "sine"); }); };
@@ -134,7 +134,7 @@
   function groove33(n) { var i, m; for (i = 0; i < 8; i++) { beepX(i % 2 ? 210 : 82, i * 0.24, i % 2 ? 0.05 : 0.12, i % 2 ? "square" : "sine"); if (n > 1) beepX([131, 98, 131, 98, 87, 131, 98, 131][i], i * 0.24, 0.2, "triangle"); if (n > 2 && i % 2) { beepX(523, i * 0.24, 0.12, "sawtooth"); beepX(659, i * 0.24, 0.12, "sawtooth"); } if (n > 3) { m = [659, 784, 659, 523, 698, 784, 880, 1047][i]; beepX(m, i * 0.24, 0.16, "square"); } } }
   // the band on its stage; n = how many places are filled; o.quiet = {drm: 1 ..}: stands still; o.go: everybody dances; o.x: letters of the accordion place
   function stage33(n, o) {
-    o = o || {}; var m = my33(), q = o.quiet || {}; function dn(k, h, d) { return '<g id="pl' + k + '" class="' + (o.tap ? "tapc" : "") + '"><g class="' + (o.go && !q[k] ? "pol33" : "") + '" style="animation-delay:-' + (d || 0) + 's">' + h + "</g></g>"; }
+    o = o || {}; var m = my33(), q = o.quiet || {}; function dn(k, h, d) { return '<g id="pl' + k + '" class="' + (o.tap ? "tapc" : "") + '"><g class="' + (o.go && !q[k] ? "pol33" : "") + '" style="animation-delay:-' + (d || 0) + 's">' + h + "</g>" + (o.tap ? gAt({ drm: 98, bas: 232, hrn: 390, you: 530 }[k], 220, 1, hit20({ drm: 130, bas: 120, hrn: 150, you: 120 }[k], 190)) : "") + "</g>"; }
     var h = band33({ on: n });
     if (n > 0) h += dn("drm", gAt(96, 280, 1.02, PL33[m.d][1]()) + gAt(66, 306, 0.56, drum31({ c: "blue" })) + gAt(130, 306, 0.56, drum31({ c: "red" })), 0);
     if (n > 1) h += dn("bas", gAt(222, 284, 1.02, PL33[m.b][1]()) + gAt(252, 304, 0.7, bass33()), 0.25);
