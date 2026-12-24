@@ -1,7 +1,7 @@
 import asyncio, os, json, certifi
 certifi.where = lambda: "/root/.ccr/ca-bundle.crt"
 import edge_tts
-V={'m':('en-US-AnaNeural','-6%','+22Hz'),'t':('en-US-JennyNeural','-16%','+0Hz'),'g':('en-US-MichelleNeural','-14%','+0Hz'),'v':('en-US-GuyNeural','-6%','+12Hz'),'b':('en-US-EmmaNeural','-4%','+60Hz'),'a':('en-US-EmmaNeural','-12%','+10Hz')}
+V={'m':('en-US-AnaNeural','-6%','+22Hz'),'t':('en-US-JennyNeural','-16%','+0Hz'),'g':('en-US-MichelleNeural','-14%','+0Hz'),'v':('en-US-GuyNeural','-6%','+12Hz'),'b':('en-US-BrianNeural','-6%','+62Hz'),'a':('en-US-EmmaNeural','-12%','+10Hz')}
 WB=json.load(open('wb.json')) if os.path.exists('wb.json') else {}
 async def one(k,s,t):
     v,r,p=V[s]
