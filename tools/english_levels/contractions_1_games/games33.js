@@ -43,7 +43,7 @@
       in28("dr", gAt(500, 152, 0.74, door33({ id: "d1", c: ["#8C5BD9", "#46208A"], open: n > 3, inn: '<rect x="-54" y="-172" width="108" height="172" fill="#1E1440"/>' + feet33(-34, -10, 30, -60, 6, "#FFE98A") }))); in28("ky", n === 3 ? gAt(462, 100, 0.8, gkey33()) : "");
     }
     function draw(st, o) { q = squ33(it.id, st, o || { tap: 1, id: "sq", eyes: 1 }); in28("ac", q.h); if (st === 0) Object.keys(q.at).forEach(function (i) { $("sq" + i).addEventListener("click", function () { go(+i); }); }); }
-    function item() { it = R1[r]; miss = false; S.over = false; S.busy = false; title(GAMES[0], (r + 1) + " / " + R1.length); note(""); in28("fs", it.zh); in28("lt", ""); chain(r); draw(0); sayAll((first && !S.told ? ["i1"] : []).concat(["l_" + it.id])); S.told = 1; }
+    function item() { it = R1[r]; miss = false; S.over = false; S.busy = false; title(GAMES[0], (r + 1) + " / " + R1.length); note("");  in28("lt", ""); chain(r); draw(0); sayAll((first && !S.told ? ["i1"] : []).concat(["l_" + it.id])); S.told = 1; }
     function tl(i) { return tile33(C33[it.id][1].charAt(i), "b"); }
     function go(i) {
       if (!can28(my, S)) return; S.busy = true; hush(); var a = q.at[i], p = [300 + a[0], AY + a[1]], cut = C33[it.id][1].indexOf(C33[it.id][2]); SFX.pop(); in28("lt", '<g id="fl" transform="translate(' + p.join(" ") + ')">' + tl(i) + "</g>");
@@ -83,7 +83,7 @@
       in28("ks", h); if (!full) each(document.querySelectorAll(".gp33"), function (e) { e.addEventListener("click", function () { go(+e.getAttribute("data-i")); }); });
     }
     function home(ms) { in28("apb", apo33(1.05, { up: 1 })); moveTo("ap", B[0], B[1], 0, ms); }
-    function item() { it = R2[r]; miss = false; S.over = false; S.busy = true; title(GAMES[1], (r + 1) + " / " + R2.length); note(""); in28("fs", it.zh); stairs(r); place(r, r ? T(500) : 0); home(0); keys(1); sayAll((first && !S.told ? ["i2"] : []).concat(["l_" + it.id])); S.told = 1; later(function () { SFX.whoosh(); $("out").setAttribute("class", "away33"); }, T(1200)); later(function () { keys(); S.busy = false; }, T(1750)); }
+    function item() { it = R2[r]; miss = false; S.over = false; S.busy = true; title(GAMES[1], (r + 1) + " / " + R2.length); note("");  stairs(r); place(r, r ? T(500) : 0); home(0); keys(1); sayAll((first && !S.told ? ["i2"] : []).concat(["l_" + it.id])); S.told = 1; later(function () { SFX.whoosh(); $("out").setAttribute("class", "away33"); }, T(1200)); later(function () { keys(); S.busy = false; }, T(1750)); }
     function go(i) {
       if (!can28(my, S)) return; S.busy = true; hush(); var g = G[i], right = i === C33[it.id][0].length - 1; SFX.whoosh(); moveTo("ap", g[1], g[2] - 18, 0, T(340));
       later(function () {
@@ -112,7 +112,7 @@
     function door(open) { var l = LF33[it.id]; in28("dr", gAt(108, 316, 1.36, door33({ id: "d3", lit: 1, open: open, inn: open === 2 ? "" : gAt(0, l[0], l[1], IN33[it.id]()) }))); }
     function sent(w) { var q = line30([[w ? cap33(it.w) : "☐", w ? "pro" : ""]].concat(it.rest.split(" ").map(function (z) { return [z, ""]; })), it.id === "mo" ? 320 : 402, 62, 38, 372), x = 320 - q.w / 2; in28("sn", q.h + (it.id === "mo" ? '<path d="M' + (x + 3) + " 58 L" + (x - 34) + " 98 L" + (x + 3) + ' 82" fill="#fff"' + s19("#5B6B86", 4) + '/><path d="M' + (x + 4) + ' 59 V81"' + s19("#fff", 6) + "/>" : "")); }
     function btns() { O = shuffle(it.o.slice()); in28("bs", O.map(function (k, i) { return '<g id="bq' + i + '" class="tapc"><g transform="translate(' + BX[i] + ' 146)"><g id="bqb' + i + '">' + R30(-54, -30, 108, 60, 14, "#fff", K33.p[0], 5) + tt9(cap33(k), 0, 9, 25, K33.p[1], 800) + "</g></g></g>"; }).join("")); O.forEach(function (k, i) { $("bq" + i).addEventListener("click", function () { hit(i); }); }); }
-    function item() { it = R3[r]; miss = false; S.over = false; S.busy = false; title(GAMES[2], (r + 1) + " / " + R3.length); note(""); in28("fs", it.zh); in28("ot", ""); row(); door(0); sent(); btns(); [0, 0.18, 0.36].forEach(function (t) { beepX(170, t, 0.07, "square"); }); sayAll((first && !S.told ? ["i3"] : []).concat([it.p])); S.told = 1; }
+    function item() { it = R3[r]; miss = false; S.over = false; S.busy = false; title(GAMES[2], (r + 1) + " / " + R3.length); note("");  in28("ot", ""); row(); door(0); sent(); btns(); [0, 0.18, 0.36].forEach(function (t) { beepX(170, t, 0.07, "square"); }); sayAll((first && !S.told ? ["i3"] : []).concat([it.p])); S.told = 1; }
     function hit(i) {
       if (!can28(my, S)) return; S.busy = true; hush(); kick6("bqb" + i, "hit31", T(240)); var k = O[i];
       if (k === it.w) { S.over = true; mark(!miss, rcq31(it, "kk-")); SFX.ding(); sent(1); in28("bs", ""); $("d3").setAttribute("class", "dor33 op"); ok31("<b>" + cap33(k) + "</b> " + it.rest); confetti(12); say(it.f, function () { door(2); line.push(it.id); row(); SFX.tune(); later(function () { r++; if (r >= R3.length) { SFX.cheer(); confetti(40); return later(done, T(1000)); } item(); }, T(1000)); }); return; }
@@ -155,7 +155,7 @@
     function sent(on) { in28("sn", line30([[on ? cap33(w) : "☐", on ? "pro" : ""]].concat(rest.split(" ").map(function (z) { return [z, ""]; })), 300, 38, 34, 420).h); }
     world('<g id="bg"></g><g id="sn"></g><g id="bs"></g><g id="fx" pointer-events="none"></g>'); title(GAMES[3], (r + 1) + " / 4"); scene(); sent();
     in28("bs", OP.map(function (k, i) { return '<g id="bq' + i + '" class="tapc"><g transform="translate(' + BX[i] + ' 110)"><g id="bqb' + i + '">' + R30(-54, -26, 108, 52, 14, "#fff", K33.p[0], 5) + tt9(cap33(k), 0, 9, 25, K33.p[1], 800) + "</g></g></g>"; }).join("")); OP.forEach(function (k, i) { $("bq" + i).addEventListener("click", function () { hit(i); }); });
-    pn31("<b>Build your band!</b> Tap the right word!", { drm: "……在打鼓！", bas: "……在拉低音提琴！", hrn: "……在吹号！", you: "奶奶对你说：……是明星！" }[id], listen17()); hear17(function () { return can28(my, S); }, function () { say(qk); });
+    pn31("<b>Build your band!</b> Tap the right word!", id === "you" ? "奶奶在对你说话。点一点对的词！" : "看看是谁上台了，点一点对的词！", listen17()); hear17(function () { return can28(my, S); }, function () { say(qk); });
     function hit(i) {
       if (!can28(my, S)) return; S.busy = true; hush(); kick6("bqb" + i, "hit31", T(240)); var k = OP[i];
       if (k === w) { S.over = true; mark(!miss, rcq31(card, "mb-")); SFX.ding(); sent(1); in28("bs", ""); scene({ go: 1 }); confetti(14); ok31("<b>" + cap33(w) + "</b> " + rest); say(fk, function () { groove33(r + 1); later(function () { if (r + 1 >= R4.length) { SFX.cheer(); return clue4(done); } playG4(r + 1, done, false); }, T(2300)); }); return; }

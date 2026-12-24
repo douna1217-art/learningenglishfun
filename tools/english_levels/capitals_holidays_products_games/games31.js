@@ -63,7 +63,7 @@
       KY = shuffle([1, 0]); p = 0; in28("sgs", KY.map(function (v, z) { var c = ltr(); return '<g id="sg' + z + '" class="tapc"><g class="tapme31' + (z ? " b" : "") + '">' + lantl31(v ? c.toUpperCase() : c.toLowerCase(), z) + '</g><rect x="-92" y="-88" width="184" height="190" fill="#fff" fill-opacity="0"/></g>'; }).join("")); [0, 1].forEach(function (z) { $("sg" + z).addEventListener("click", function () { go(z); }); }); place();
     }
     function place() { var e = 1 - (1 - p) * (1 - p); [0, 1].forEach(function (z) { var g = $("sg" + z); if (g && !g.getAttribute("data-go")) g.setAttribute("transform", "translate(" + (300 + (X[z] - 300) * e).toFixed(1) + " " + (130 + 58 * e).toFixed(1) + ") scale(" + (0.2 + 0.8 * e).toFixed(3) + ")"); }); }
-    function item() { it = R1[r]; n = 0; put = {}; miss = false; S.over = false; title(GAMES[0], (r + 1) + " / " + R1.length); cl31(""); in28("fs", it.zh); in28("act", ""); in28("top", ""); word("wd"); lans(); S.busy = false; sayAll((first && !S.told ? ["i1"] : []).concat([it.p])); S.told = 1; }
+    function item() { it = R1[r]; n = 0; put = {}; miss = false; S.over = false; title(GAMES[0], (r + 1) + " / " + R1.length); cl31("");  in28("act", ""); in28("top", ""); word("wd"); lans(); S.busy = false; sayAll((first && !S.told ? ["i1"] : []).concat([it.p])); S.told = 1; }
     function back() { if ($("slb")) $("slb").style.transform = ""; moveTo("sl", 300, 322, 0, T(300)); }
     function go(l) {
       if (!can28(my, S)) return; S.busy = true; try { player.pause(); } catch (e) {} say(""); p = 1; place(); var c = ltr(), ok = (c === c.toUpperCase()) === !!KY[l], e = $("sg" + l), a = [X[l], 188]; e.setAttribute("data-go", 1);
@@ -123,7 +123,7 @@
     function cam(j) { var q = P(j), z = P(0); $("cam").style.transform = "translate(" + (z[0] - q[0]) + "px," + (z[1] - q[1]) + "px)"; }
     function lin() { var g = {}, q; it.gaps.forEach(function (x) { g[x] = 1; }); q = line30(it.P.map(function (w) { return [w[0], w[1] ? "gap" : ""]; }), 300, 34, 31, 590, put); in28("ln", q.h + (n < it.gaps.length ? '<rect class="glp21" x="' + (q.at[it.gaps[n]] - 17) + '" y="12" width="34" height="44" rx="8" fill="none"' + s19("#F2558A", 5) + "/>" : "")); }
     function ins() { var f = it.P[it.gaps[Math.min(n, it.gaps.length - 1)]][0].charAt(0); in28("ins", kit31(my17.drm, f.toUpperCase(), f.toLowerCase(), "dr")); [0, 1].forEach(function (k) { $("dr" + k).addEventListener("click", function () { hit(k); }); }); }
-    function item() { it = R2[r]; n = 0; put = {}; miss = false; S.over = false; S.busy = true; title(GAMES[1], (r + 1) + " / " + R2.length); cl31(""); in28("fs", it.zh); in28("wn", win31("wni", 474, 128, 212, PIC31[it.id]())); lin(); ins(); sayAll((first && !S.told ? ["i2"] : []).concat([it.p]), done9(my, function () { S.busy = false; })); S.told = 1; }
+    function item() { it = R2[r]; n = 0; put = {}; miss = false; S.over = false; S.busy = true; title(GAMES[1], (r + 1) + " / " + R2.length); cl31("");  in28("wn", win31("wni", 474, 128, 212, PIC31[it.id]())); lin(); ins(); sayAll((first && !S.told ? ["i2"] : []).concat([it.p]), done9(my, function () { S.busy = false; })); S.told = 1; }
     function hit(k) {
       if (!can28(my, S)) return; S.busy = true; try { player.pause(); } catch (e) {} k ? SFX.don31() : SFX.tok31(); kick6("dr" + k + "b", "hit31", T(260)); var g = it.gaps[n], w = it.P[g][0].charAt(0), cap = it.caps.indexOf(g) >= 0;
       if (cap === !!k) {
@@ -166,7 +166,7 @@
     function beam(x, y) { B = [Math.max(20, Math.min(580, x)), Math.max(84, Math.min(312, y))]; ["bmk", "rim"].forEach(function (i) { $(i).setAttribute("cx", B[0]); $(i).setAttribute("cy", B[1]); }); K.forEach(function (k, j) { var q = xy(j), d = Math.abs(q[0] - B[0]) < 46 && Math.abs(q[1] - 48 - B[1]) < 50; if (d && !seen[j]) { seen[j] = 1; if (k === "mo") { SFX.hic(); kick6("th" + j, "jmp31", T(400)); } else if (k === "jar") { SFX.pop(); kick6("th" + j, "jmp31", T(400)); } } if (!d) seen[j] = 0; }); }
     function lamp(v) { ["lt", "rim"].forEach(function (i) { $(i).style.display = v ? "" : "none"; }); }
     function item() {
-      it = R3[r]; on = {}; n = 0; light = false; miss = false; S.over = false; S.busy = true; lamp(0); title(GAMES[2], (r + 1) + " / " + R3.length); cl31(""); in28("fs", it.zh); panel.querySelector(".task").innerHTML = "Tap the <b>right letter</b>!<small>空格里是大写还是小写？点一点正确的灯泡，字母填满了，手电筒就亮！</small>";
+      it = R3[r]; on = {}; n = 0; light = false; miss = false; S.over = false; S.busy = true; lamp(0); title(GAMES[2], (r + 1) + " / " + R3.length); cl31("");  panel.querySelector(".task").innerHTML = "Tap the <b>right letter</b>!<small>空格里是大写还是小写？点一点正确的灯泡，字母填满了，手电筒就亮！</small>";
       spot = K.indexOf((it.id.charAt(0) === "p" ? "P" : "") + it.pic); lin(); hide(); bulbs(); S.busy = false; sayAll((first && !S.told ? ["i3"] : []).concat([it.p])); S.told = 1;
     }
     // what peeps out behind the thing: only in the light
@@ -237,7 +237,7 @@
       later(function () { $("bbd").setAttribute("class", ""); in28("fx", ""); var x = it.caps.indexOf(it.gaps[bi]) >= 0 ? it.xc : it.xs; it.gaps.forEach(function (g, j) { if (W[j]) F[j] = ""; }); lin(); bad(x[1], x[2]); say(x[0], function () { say(it.p, done9(my, function () { S.busy = false; })); }); }, T(1100));
     }
     $("air").addEventListener("click", air); lin(); title(GAMES[3], (r + 1) + " / " + R4.length);
-    pn31("Flip the <b>letters</b>. Then press <b>On air</b>!", "点一点字母，它就会翻面。都选好了，按 ON AIR！", listen17(it.zh)); hear17(function () { return can28(my, S); }, function () { say(it.p); });
+    pn31("Flip the <b>letters</b>. Then press <b>On air</b>!", "点一点字母，它就会翻面。都选好了，按 ON AIR！", listen17()); hear17(function () { return can28(my, S); }, function () { say(it.p); });
     window.__d = function () { return { can: can28(my, S), X: G.slice(0, it.gaps.length), Y: 92, F: F, W: it.gaps.map(function (g) { return it.P[g][0].charAt(0); }), A: [300, 184], r: r, over: S.over, id: id }; };
     sayAll([r === 0 ? "flip" : "", it.p], done9(my, function () { S.busy = false; }));
   }
@@ -277,7 +277,7 @@
   function mail31(done) { // clue 4: a letter, and the child chooses earmuffs
     run++; var my = run; cT31("Clue 4", "线索四"); pn31("A letter! Tap to <b>open</b> it!", "一封信！点一点，打开它！"); var op = false;
     world(ny31({}) + gAt(120, 312, 1.05, boom31({})) + '<g id="ml" class="tapc pk10" transform="translate(376 186)"><g id="mlb" class="pop28">' + R30(-110, -70, 220, 140, 8, "#FFF6DC", "#8A5A08", 5) + '<path d="M-108 -66 L0 20 L108 -66" fill="none"' + s19("#8A5A08", 5) + "/>" + gAt(0, 26, 0.42, foot31(1)) + "</g></g>"); SFX.ding();
-    $("ml").addEventListener("click", function () { if (my !== run || locked() || op) return; op = true; SFX.pop(); $("ml").innerHTML = '<g class="pop28">' + gAt(0, 0, 1, note31("Dear Boom,|I saw the ad.|I want to come!|But is it loud?", 28)) + gAt(116, 84, 0.42, foot31(1)) + "</g>"; pn31("<b>I want to come! But is it loud?</b>", "我很想来！可是会不会很吵？"); say("c4", function () { pick31({ t: ["🎧 Earmuffs", "给神秘客人选一副耳罩", "Choose <b>earmuffs</b> for the secret guest!", "给这位神秘客人选一副耳罩！"], k: "c4b", O: D.OWN.mf, bg: ny31({}), pic: function (v) { return gAt(0, 22, 1.05, muff31(v, 42, -24)); }, cb: function (v) { my17.mf = v; end31(done); } }); }); });
+    $("ml").addEventListener("click", function () { if (my !== run || locked() || op) return; op = true; SFX.pop(); $("ml").innerHTML = '<g class="pop28">' + gAt(0, 0, 1, note31("Dear Boom,|I saw the ad.|I want to come!|But is it loud?", 28)) + gAt(116, 84, 0.42, foot31(1)) + "</g>"; pn31("<b>I want to come! But is it loud?</b>", "神秘客人来信了！听一听。"); say("c4", function () { pick31({ t: ["🎧 Earmuffs", "给神秘客人选一副耳罩", "Choose <b>earmuffs</b> for the secret guest!", "给这位神秘客人选一副耳罩！"], k: "c4b", O: D.OWN.mf, bg: ny31({}), pic: function (v) { return gAt(0, 22, 1.05, muff31(v, 42, -24)); }, cb: function (v) { my17.mf = v; end31(done); } }); }); });
     window.__q = function () { return { can: my === run && !op, P: [376, 186], open: op }; };
   }
   function full31() { var m = my31(); return { a: m.a, b: m.b, box: m.box, mf: my17.mf || "red", drm: my17.drm || "blue", sled: my17.sled || "blue", g: my17.g || "fur", hol: my17.hol || "Chinese New Year" }; }

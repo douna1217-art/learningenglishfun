@@ -16,7 +16,6 @@
   function bolt32() { return prof(0, 0, 1).replace(/ id="[^"]*"/g, ""); }
   function letq(l, o) { return let32({ g: l.g, b: l.b.join ? l.b : [l.b], c: l.c, n: l.n }, o); }
   function lines32(l) { return "<b>" + l.g + ",</b><br>" + (l.b.join ? l.b.join("<br>") : l.b) + "<br><b>" + l.c + ",</b><br>" + l.n; }
-  function wz(l) { return '<span class="zhs">' + l.zh + "</span>"; }
   // a card with a choice: O = values, pic(v), tapped once
   function pick31(o) {
     run++; var my = run, done = false; gtitle.innerHTML = "<b>" + o.t[0] + "</b><span>" + o.t[1] + "</span>";
@@ -49,7 +48,7 @@
       ["g", "b", "c", "n"].forEach(function (k) { var w = q.row[k], t = k === "b" ? it.b : it[k], x = 300 + w[0], y = CY + w[1] + 15; if ((k === "g" || k === "c") && put[k]) return; if ((k === "g" || k === "c") && t.indexOf(" ") > 0) P.push([k + "0", x + wd20(t.split(" ")[0], 28) + 4, y]); P.push([k, x + wd20(t, 28) + 9, y]); });
       in28("dots", P.map(function (p) { return '<circle cx="' + p[1] + '" cy="' + p[2] + '" r="6.500" fill="#FFC23A"' + s19("#9C5E00", 3) + "/>"; }).join(""));
     }
-    function item() { it = R1[r]; put = {}; miss = false; S.over = false; S.busy = true; title(GAMES[0], (r + 1) + " / " + R1.length); cl31(""); in28("fs", it.zh); in28("act", ""); sheet(); crab(); home(1); S.busy = false; sayAll((first && !S.told ? ["i1"] : []).concat([it.p])); S.told = 1; }
+    function item() { it = R1[r]; put = {}; miss = false; S.over = false; S.busy = true; title(GAMES[0], (r + 1) + " / " + R1.length); cl31("");  in28("act", ""); sheet(); crab(); home(1); S.busy = false; sayAll((first && !S.told ? ["i1"] : []).concat([it.p])); S.told = 1; }
     function home(full) { in28("gub", gull32({ hold: full })); moveTo("gu", 84, 276, 0, T(420)); }
     function near(x, y) { var b = null, bd = 1e9; P.forEach(function (p) { var dx = p[1] - x, dy = (p[2] - 10 - y) * 1.5, d = dx * dx + dy * dy; if (d < bd) { bd = d; b = p; } }); return bd < 11000 ? b : null; }
     function go(p) {
@@ -65,7 +64,7 @@
     }
     function win() { // the gull takes the letter away, and the reader does at once what the letter says
       S.over = true; sheet(1); SFX.chime(); mark(!miss, rcq31(it, "sd-")); ok31(it.g + ", …"); 
-      say(it.p, function () { SFX.whoosh(); $("shb").setAttribute("class", "send32"); moveTo("gu", 640, 40, 0, T(700)); later(function () { in28("act", '<g class="pop23">' + DO32[it.id]() + "</g>"); $("gu").style.visibility = "hidden"; confetti(14); it.id === "bear" ? [0, 300, 600].forEach(function (m) { later(SFX.don31, T(m)); }) : it.id === "mo" ? SFX.spl32() : SFX.tune(); ok31("<b>" + it.rt + '</b> <span class="zhs">' + it.rz + "</span>"); say(it.r, function () { later(function () { r++; if (r >= R1.length) { SFX.cheer(); confetti(40); return later(done, T(900)); } $("gu").style.visibility = ""; moveTo("gu", -60, 200, 0, 0); hats = 0; item(); }, T(900)); }); }, T(700)); });
+      say(it.p, function () { SFX.whoosh(); $("shb").setAttribute("class", "send32"); moveTo("gu", 640, 40, 0, T(700)); later(function () { in28("act", '<g class="pop23">' + DO32[it.id]() + "</g>"); $("gu").style.visibility = "hidden"; confetti(14); it.id === "bear" ? [0, 300, 600].forEach(function (m) { later(SFX.don31, T(m)); }) : it.id === "mo" ? SFX.spl32() : SFX.tune(); ok31("<b>" + it.rt + "</b>"); say(it.r, function () { later(function () { r++; if (r >= R1.length) { SFX.cheer(); confetti(40); return later(done, T(900)); } $("gu").style.visibility = ""; moveTo("gu", -60, 200, 0, 0); hats = 0; item(); }, T(900)); }); }, T(700)); });
     }
     pn31("<b>Fly the gull!</b> Drop the comma in the right place!", "把逗号投到正确的位置！点信上的小圆点，或者拖着海鸥飞过去。", listen17()); hear17(function () { return can28(my, S); }, function () { say(it.p); });
     $("pad").addEventListener("click", function (e) { if (!can28(my, S)) return; var b = $("sv").getBoundingClientRect(); var p = near((e.clientX - b.left) / b.width * 600, (e.clientY - b.top) / b.height * 330); if (p) go(p); });
@@ -93,7 +92,7 @@
       F.forEach(function (f, i) { if (f[4]) return; drag12("lo" + i, function () { return [f[2], f[3]]; }, function () { return can28(my, S); }, function () { fish(i); }, function (x) { if (x < 380) fish(i); else moveTo("lo" + i, f[2], f[3], 0, T(200)); }); });
     }
     function item() {
-      it = R2[r]; n = 0; put = {}; miss = false; S.over = false; S.busy = true; title(GAMES[1], (r + 1) + " / " + R2.length); cl31(""); in28("fs", it.zh); F = [];
+      it = R2[r]; n = 0; put = {}; miss = false; S.over = false; S.busy = true; title(GAMES[1], (r + 1) + " / " + R2.length); cl31("");  F = [];
       var Y = [120, 172, 224, 276];
       if (it.k === "ord") { var o; do { o = shuffle([0, 1, 2, 3]); } while (o[0] === 0 || o.join() === "0,1,2,3"); F = o.map(function (z, i) { return [ORD[z], part32(it, ORD[z]), 462 + (i % 2 ? 14 : -10), Y[i]]; }); }
       if (it.k === "miss") F = shuffle(it.o.slice()).map(function (z, i) { return [z[0], z[1], 462 + (i % 2 ? 14 : -10), 140 + i * 58]; });
@@ -127,10 +126,24 @@
     item();
   }
 
+  // what the body of the letter says, as a small picture (there is no Chinese line under an example)
+  function say3(id) {
+    var note = function (x, y, c) { return '<g transform="translate(' + x + " " + y + ')"><ellipse cx="0" cy="12" rx="8" ry="6" fill="' + c + '"/><path d="M7 11 V-14 q11 3 11 13" fill="none"' + s19(c, 4) + "/></g>"; };
+    var flo = function (x, c) { return '<g transform="translate(' + x + ' 0)"><path d="M0 2 V24"' + s19("#2F8F4E", 5) + "/>" + [0, 72, 144, 216, 288].map(function (d) { return '<circle cx="0" cy="-9" r="7" fill="' + c + '" transform="rotate(' + d + ')"/>'; }).join("") + '<circle r="6" fill="#FFD84D"/></g>'; };
+    var lh = function (x, k) { return '<g transform="translate(' + x + " 24) scale(" + k + ')"><path d="M-12 0 L-8 -34 H8 L12 0Z" fill="#fff"' + s19("#B93422", 3) + '/><path d="M-10.500 -12 H10.500 L9 -23 H-9Z" fill="#E5533D"/><rect x="-8" y="-46" width="16" height="12" fill="#FFE27A"' + s19(K19, 2.6) + '/><path d="M-11 -46 L0 -56 L11 -46Z" fill="#E5533D"' + s19("#B93422", 2.6) + "/></g>"; };
+    var P = {
+      kim: lh(-34, 1) + '<path d="M34 18 C6 -2 14 -22 26 -20 Q32 -19 34 -11 Q36 -19 42 -20 C54 -22 62 -2 34 18Z" fill="#F2558A"' + s19("#A32458", 3) + "/>",
+      mo: '<path d="M-46 -20 A22 22 0 1 0 -30 16 A17 17 0 1 1 -46 -20Z" fill="#FFD84D"' + s19("#9C5E00", 3) + "/>" + note(-8, 2, "#7A4FD8") + note(24, -6, "#E5533D") + note(52, 4, "#1F9E5A"),
+      bolt: lh(-62, 0.95) + '<path d="M-38 20 q8 -9 16 0 t16 0 t16 0 t16 0 t16 0 t16 0"  fill="none"' + s19("#2F7FC4", 4) + '/><path d="M46 -10 L64 -10 M57 -18 L66 -10 L57 -2" fill="none"' + s19("#E5533D", 5) + "/>",
+      gma: '<path d="M-68 0 Q-44 -24 -20 0 Q-44 24 -68 0Z" fill="#fff"' + s19(K19, 4) + '/><circle cx="-44" r="10" fill="#1D4F8F"/><circle cx="-41" cy="-3" r="3" fill="#fff"/>' + flo(10, "#F2558A") + flo(38, "#E5533D") + flo(64, "#7A4FD8")
+    };
+    return '<g class="crd30">' + R30(-86, -34, 172, 68, 14, "#EAF4FF", "#1D4F8F", 4) + (P[id] || "") + "</g>";
+  }
+
   /* ================= game 3: Take a Breath! Somebody in the sea reads on and on; tap in time and the water jet grows ================= */
   function playG3(r, done, first) {
     run++; var my = run, S = { busy: true }, it, put, miss, q, seg = "", open = false, tok = 0, lev = 0, slow = 0, tot = (R3.length - r) * 2, seen = 0, HX = 126, SX = 404, SY = 150, FS = 26;
-    world(sea32({ t: "night" }) + '<g id="star"></g><g id="jet"></g><g id="bb"></g>' + front32("night", 262) + '<g id="sh"></g><g id="dot"></g><g id="btn" class="tapc"><g transform="translate(126 292)"><g id="btb">' + R30(-92, -28, 184, 56, 28, "#FFD84D", "#9C5E00", 5) + tt9("Breathe!", 0, 10, 30, K19, 800) + "</g></g></g><g id=\"fx\" pointer-events=\"none\"></g>");
+    world(sea32({ t: "night" }) + '<g id="star"></g><g id="jet"></g><g id="bb"></g>' + front32("night", 262) + '<g id="sh"></g><g id="pc"></g><g id="dot"></g><g id="btn" class="tapc"><g transform="translate(126 292)"><g id="btb">' + R30(-92, -28, 184, 56, 28, "#FFD84D", "#9C5E00", 5) + tt9("Breathe!", 0, 10, 30, K19, 800) + "</g></g></g><g id=\"fx\" pointer-events=\"none\"></g>");
     function jet(h) { in28("jet", h > 0 ? spout32(HX, 236, h) : ""); }
     function top() { return 24 + 132 * lev / Math.max(1, tot); }
     function star() { in28("star", star31(HX, 38, 22, "#FFD84D", "#9C5E00")); }
@@ -139,7 +152,7 @@
     function dot(k, w) { // a light over the word that is read
       var t = (k === "b" ? it.b : it[k]).split(" "), row = q.row[k], a = wd20(t.slice(0, w).join(" ") + (w ? " " : ""), FS), b = k === "n" ? 80 : wd20(t[w] || "", FS); in28("dot", '<path d="M' + (SX + row[0] + a) + " " + (SY + row[1] + FS * 0.62) + " h" + Math.max(10, b) + '"' + s19("#F2558A", 6) + "/>");
     }
-    function item() { it = R3[r]; put = {}; miss = false; slow = 0; S.over = false; S.busy = true; title(GAMES[2], (r + 1) + " / " + R3.length); cl31(""); in28("fs", it.zh); sheet(); bub(); jet(lev ? top() : 0); in28("dot", ""); if (first && !S.told) { S.told = 1; say("i3", function () { read("g"); }); } else later(function () { read("g"); }, T(500)); }
+    function item() { it = R3[r]; put = {}; miss = false; slow = 0; S.over = false; S.busy = true; title(GAMES[2], (r + 1) + " / " + R3.length); cl31(""); sheet(); in28("pc", gAt(404, 288, 1, say3(it.id))); bub(); jet(lev ? top() : 0); in28("dot", ""); if (first && !S.told) { S.told = 1; say("i3", function () { read("g"); }); } else later(function () { read("g"); }, T(500)); }
     function read(k) {
       var me = ++tok, key = it.k[k], W = WB[key] || [], ws = (k === "b" ? it.b : k === "n" ? "x" : it[k]).split(" "), l = W.length ? W[W.length - 1][1] : 500; seg = k; open = false; S.busy = false; dot(k, 0);
       ws.forEach(function (_, i) { if (i) later(function () { if (tok === me) dot(k, i); }, T((W[i] || [0, i * 420])[1])); });
@@ -183,7 +196,7 @@
     world(room32({}) + '<g id="sh"></g><g id="bt" transform="translate(462 280)"></g><g id="ks"></g><g id="fx" pointer-events="none"></g>'); title(GAMES[3], (r + 1) + " / 4");
     sheet(); bot({ cork: 0 });
     var full = my32(), keys = id === "s" ? [] : ["w_" + id + Object.keys(O[id]).indexOf(full[id])];
-    if (id === "b") { S.over = true; SFX.chime(); mark(true, rcq31(it, "mb-")); pn31("<b>Come to my party!</b> " + full.b, "来参加我的派对！" + O.b[full.b]); ok31("Come to my party!"); return later(function () { playG4(r + 1, done, false); }, T(1300)); }
+    if (id === "b") { S.over = true; SFX.chime(); mark(true, rcq31(it, "mb-")); pn31("<b>Come to my party!</b> " + full.b, "正文写好了！"); ok31("Come to my party!"); return later(function () { playG4(r + 1, done, false); }, T(1300)); }
     pn31("<b>Comma</b> or <b>no comma</b>?", "这里要不要加逗号？", listen17()); hear17(function () { return can28(my, S); }, function () { sayAll(keys.concat(["dec"])); });
     in28("ks", KEY.map(function (v, i) { return '<g id="ky' + v + '" class="tapc"><g transform="translate(462 ' + (66 + i * 88) + ')"><g id="kyb' + v + '">' + R30(-96, -36, 192, 72, 14, "#fff", "#5A2A9E", 5) + (v ? gAt(-58, -2, 1.5, com32(1)) + tt9("comma", 22, 10, 28, K19, 800) : tt9("no comma", 0, 10, 28, K19, 800)) + "</g></g></g>"; }).join(""));
     [1, 0].forEach(function (v) { $("ky" + v).addEventListener("click", function () { hit(v); }); });
@@ -234,7 +247,7 @@
   function mail32(done) { // clue 4: the answer in the bottle
     run++; var my = run, op = false; cT31("Clue 4", "线索四"); pn31("The bottle is back! <b>Tap it!</b>", "瓶子回来了！点一点，打开它！");
     world(beach32({ t: "night", lh: 540, on: 1 }) + '<g id="ml" class="tapc pk10"><g transform="translate(270 270)"><g class="bob28">' + gAt(0, 0, 1.5, bot32({ cork: 1 })) + '</g></g><rect x="150" y="210" width="240" height="116" fill="#fff" fill-opacity="0"/></g><g id="fx" pointer-events="none"></g>'); SFX.ding(); say("m1");
-    $("ml").addEventListener("click", function () { if (my !== run || locked() || op) return; op = true; SFX.pop(); $("ml").innerHTML = '<g class="pop28">' + gAt(270, 160, 1, let32({ g: "Dear Friend", b: ["I am very big.", "May I come?"], c: "Your friend", n: "" }, { fs: 28, w: 400, put: { g: 1, c: 1 }, smear: 1 }).h) + "</g>"; pn31("<b>I am very big. May I come?</b>", "我个子很大，可以来吗？"); say("c4", function () { end31(done); }); });
+    $("ml").addEventListener("click", function () { if (my !== run || locked() || op) return; op = true; SFX.pop(); $("ml").innerHTML = '<g class="pop28">' + gAt(270, 160, 1, let32({ g: "Dear Friend", b: ["I am very big.", "May I come?"], c: "Your friend", n: "" }, { fs: 28, w: 400, put: { g: 1, c: 1 }, smear: 1 }).h) + "</g>"; pn31("<b>I am very big. May I come?</b>", "神秘的写信人回信了！听一听。"); say("c4", function () { end31(done); }); });
     window.__q = function () { return { can: my === run && !op, P: [270, 270], open: op, id: "mail" }; };
   }
   function end31(done) { // turn the lamp: an eye, a tail, the whole whale; then the one who holds the pen
