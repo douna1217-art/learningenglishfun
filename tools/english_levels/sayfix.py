@@ -1,5 +1,6 @@
 # A tap that interrupts the voice: the old line must never take the sound back (it froze the game). A stalled voice also lets the game go on.
 def fix(s):
+    if 'me = ++SAYN' in s: return s.replace('++still > 8)', '++still > 20)')  # built from a page that is already repaired
     def r(a, b):
         nonlocal s
         assert s.count(a) == 1, (a, s.count(a)); s = s.replace(a, b)

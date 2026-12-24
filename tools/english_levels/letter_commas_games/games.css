@@ -1,0 +1,21 @@
+/* The Writer with No Hands: games */
+.hit31{animation:hit31 .24s ease-out;transform-box:fill-box;transform-origin:50% 100%}@keyframes hit31{0%{transform:none}40%{transform:scale(1.08,.8)}100%{transform:none}}
+.jmp31{animation:jmp31a .3s ease-out}@keyframes jmp31a{50%{transform:translateY(-20px)}}
+.jmp31b{animation:jmp31b .42s ease-in-out infinite alternate}@keyframes jmp31b{0%{transform:translateY(0)}100%{transform:translateY(-14px)}}
+.jin32{animation:jin32 .8s ease-in both}@keyframes jin32{0%{transform:translate(-150px,-10px)}45%{transform:translate(-70px,-120px)}100%{transform:none}}
+.kt32{animation:kt32 1.1s ease-in-out infinite alternate}@keyframes kt32{0%{transform:translate(-10px,8px)}100%{transform:translate(12px,-10px)}}
+.jiv32{animation:jiv32 .4s ease-in-out infinite alternate}.jiv32.b{animation-delay:-.4s}@keyframes jiv32{0%{transform:translate(-10px,0) rotate(-7deg)}50%{transform:translate(0,-14px)}100%{transform:translate(10px,0) rotate(7deg)}}
+.reg32{animation:reg32 .5s ease-in-out infinite alternate}@keyframes reg32{0%{transform:translate(-7px,0) rotate(-6deg)}50%{transform:translate(0,5px) scale(1.03,.96)}100%{transform:translate(7px,0) rotate(6deg)}}
+.fall32{animation:fall32 .7s ease-in both}@keyframes fall32{0%{transform:none}30%{transform:translate(calc(var(--dx)*.3),-34px)}100%{transform:translate(var(--dx),var(--dy))}}
+.send32{animation:send32 .7s ease-in both;transform-origin:300px 120px}@keyframes send32{0%{transform:none}40%{transform:scale(.4)}100%{transform:translate(420px,-120px) scale(.2)}}
+.buck32{animation:buck32 .9s ease-out;transform-box:fill-box;transform-origin:50% 50%}@keyframes buck32{0%{transform:none}35%{transform:translateY(-52px) rotate(-22deg)}65%{transform:translateY(12px) rotate(12deg)}100%{transform:none}}
+.slip32{animation:slip32 1.1s ease-in-out;transform-box:fill-box;transform-origin:50% 60%}@keyframes slip32{0%{transform:none}30%{transform:translateY(-26px) rotate(120deg)}60%{transform:translateY(-10px) rotate(300deg)}100%{transform:rotate(360deg)}}
+.ride32{animation:ride32 1.1s ease-in-out 2;transform-box:fill-box;transform-origin:50% 60%}@keyframes ride32{0%{transform:none}25%{transform:translate(20px,-30px) rotate(-9deg)}60%{transform:translate(36px,12px) rotate(9deg)}100%{transform:none}}
+.wfast32{animation:wfast32 .55s linear infinite}@keyframes wfast32{0%{transform:translateX(0)}100%{transform:translateX(-60px)}}
+.crash32{animation:crash32 1.3s ease-in-out both}@keyframes crash32{0%{transform:translateX(320px)}55%{transform:translateX(-260px)}100%{transform:translateX(-720px)}}
+.whirl32{animation:whirl32 1.2s linear;transform-box:fill-box;transform-origin:50% 50%}@keyframes whirl32{0%{transform:none}100%{transform:rotate(1080deg)}}
+.up32{animation:up32 .9s ease-out both}@keyframes up32{0%{transform:translateY(20px) scale(1)}100%{transform:translateY(-70px)}}
+.boing32{animation:boing32 .4s ease-in-out infinite alternate}@keyframes boing32{0%{transform:translateY(6px)}100%{transform:translateY(-8px)}}
+.rise32{animation:rise32 1.2s ease-out both}@keyframes rise32{0%{transform:translateY(190px)}100%{transform:none}}
+.conf6,#conf6,.spk7{pointer-events:none}
+@media (prefers-reduced-motion:reduce){.jiv32,.reg32,.jmp31b,.kt32,.boing32{animation:none}}
