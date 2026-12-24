@@ -6,5 +6,5 @@ def fix(s):
     r('  function say(key, cb) {\n    var my = run, done = false,', '  var SAYN = 0;\n  function say(key, cb) {\n    var my = run, me = ++SAYN, done = false,')
     r('function fin() { if (done || my !== run) return; done = true;', 'function fin() { if (done || my !== run || me !== SAYN) return; done = true;')
     r('if (cb) wait(function () { if (my === run) cb(); }, 350); }', 'if (cb) wait(function () { if (my === run && me === SAYN) cb(); }, 350); }')
-    r('    player.onended = fin;\n', '    player.onended = fin;\n    var at0 = -1, still = 0, dog = setInterval(function () { if (done || my !== run || me !== SAYN) return clearInterval(dog); if (paused) return; if (player.ended) return fin(); if (player.paused) return; if (player.currentTime !== at0) { at0 = player.currentTime; still = 0; } else if (++still > 8) fin(); }, 500);\n')
+    r('    player.onended = fin;\n', '    player.onended = fin;\n    var at0 = -1, still = 0, dog = setInterval(function () { if (done || my !== run || me !== SAYN) return clearInterval(dog); if (paused) return; if (player.ended) return fin(); if (player.paused) return; if (player.currentTime !== at0) { at0 = player.currentTime; still = 0; } else if (++still > 20) fin(); }, 500);\n')
     return s

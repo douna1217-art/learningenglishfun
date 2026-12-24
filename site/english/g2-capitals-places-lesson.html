@@ -6386,20 +6386,22 @@ var LEVEL_ID = "g2-capitals-places";
   }
 
   /* ---------- player ---------- */
+  var SAYN = 0; // a tap that interrupts the voice: the old line must never take the sound back
   function say(key, cb) {
-    var my = run; window.__key = key; LITK = key; SAY9 = true;
+    var my = run, me = ++SAYN; window.__key = key; LITK = key; SAY9 = true;
     player.pause();
     player.ontimeupdate = player.onloadedmetadata = null; player.src = AUDIO[key] || ""; pitch13(true); player.playbackRate = player.defaultPlaybackRate || 1;
     var done = false;
     function fin() {
-      if (done || my !== run) return;
+      if (done || my !== run || me !== SAYN) return;
       done = true; SAY9 = false;
-      wait(cb, 650);
+      wait(function () { if (cb && my === run && me === SAYN) cb(); }, 650);
     }
     var who = speakerEl(key);
     if (who) who.classList.add("talking");
     var fin0 = fin; fin = function () { if (who) who.classList.remove("talking"); fin0(); };
     player.onended = fin;
+    var at0 = -1, still = 0, dog = setInterval(function () { if (done || my !== run || me !== SAYN) return clearInterval(dog); if (player.ended) return fin(); if (player.paused) return; if (player.currentTime !== at0) { at0 = player.currentTime; still = 0; } else if (++still > 20) fin(); }, 500);
     player.onerror = function () { wait(fin, 1800); };
     var p = player.play();
     if (p && p.catch) p.catch(function () { if (!paused) wait(fin, 2200); });

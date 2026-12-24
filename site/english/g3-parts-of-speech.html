@@ -297,13 +297,15 @@ var LEVEL_ID = "g3-parts-of-speech", AUDIO_DIR = "audio/g3-parts-of-speech/";
   function rnd(n) { return Math.floor(Math.random() * n); }
   function later(f, ms) { var my = run; setTimeout(function () { if (my === run) f(); }, ms); }
   function each(list, f) { Array.prototype.forEach.call(list, f); }
+  var SAYN = 0; // a tap that interrupts the voice: the old line must never take the sound back
   function say(key, cb) {
-    var my = run, done = false;
-    function fin() { if (done || my !== run) return; done = true; if (cb) setTimeout(cb, 250); }
+    var my = run, me = ++SAYN, done = false;
+    function fin() { if (done || my !== run || me !== SAYN) return; done = true; if (cb) setTimeout(function () { if (cb && my === run && me === SAYN) cb(); }, 250); }
     try { player.pause(); } catch (e) {}
     if (!key) return fin();
     player.src = AUDIO_DIR + key + ".mp3";
     player.onended = fin;
+    var at0 = -1, still = 0, dog = setInterval(function () { if (done || my !== run || me !== SAYN) return clearInterval(dog); if (player.ended) return fin(); if (player.paused) return; if (player.currentTime !== at0) { at0 = player.currentTime; still = 0; } else if (++still > 20) fin(); }, 500);
     player.onerror = function () { setTimeout(fin, 1200); };
     var p = player.play();
     if (p && p.catch) p.catch(function () { setTimeout(fin, 1500); });

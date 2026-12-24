@@ -1642,14 +1642,16 @@ var LEVEL_ID = "g2-capitals-places", PREVIEW = false, LESSON_URL = "g2-capitals-
   function each(list, f) { Array.prototype.forEach.call(list, f); }
   var SPKM = SPKM0;
   // say a line (pauses with the Pause button); Bolt or Mo moves his mouth while talking
+  var SAYN = 0; // a tap that interrupts the voice: the old line must never take the sound back
   function say(key, cb) {
-    var my = run, done = false, who = SPKM[key] ? $("mo") : $("prof");
+    var my = run, me = ++SAYN, done = false, who = SPKM[key] ? $("mo") : $("prof");
     try { player.pause(); } catch (e) {}
-    function fin() { if (done || my !== run) return; done = true; if (who) who.classList.remove("talking"); if (cb) wait(function () { if (my === run) cb(); }, 350); }
+    function fin() { if (done || my !== run || me !== SAYN) return; done = true; if (who) who.classList.remove("talking"); if (cb) wait(function () { if (my === run && me === SAYN) cb(); }, 350); }
     if (!key || !AUDIO[key] || FAST) { wait(fin, FAST ? 150 : 600); return; }
     if (who) who.classList.add("talking");
     player.src = AUDIO[key];
     player.onended = fin;
+    var at0 = -1, still = 0, dog = setInterval(function () { if (done || my !== run || me !== SAYN) return clearInterval(dog); if (player.ended) return fin(); if (player.paused) return; if (player.currentTime !== at0) { at0 = player.currentTime; still = 0; } else if (++still > 20) fin(); }, 500);
     player.onerror = function () { wait(fin, 1200); };
     var p = player.play();
     if (p && p.catch) p.catch(function () { if (!paused) wait(fin, 1500); });
