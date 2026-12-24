@@ -116,6 +116,7 @@ setTimeout(() => { console.log("TIMED OUT: english_skills_check took over 420 s"
     await page.waitForFunction(() => /g3-comparatives\.html\?play=1/.test(document.getElementById("readerFrame").contentWindow.location.href));
     fr = page.frame({ url: /g3-comparatives\.html/ });
     await fr.waitForSelector("#go");
+    await fr.waitForSelector("#pet svg", { state: "attached", timeout: 15000 }).catch(() => {}); // on a busy computer the pet comes a moment after the button
     ok((await fr.locator("#pet svg").count()) === 1, name + ": the pet is at the top left of the game");
     await tap(fr.locator("#go"));
     const run = await fr.evaluate(() => JSON.parse(JSON.stringify(window.__lefTest.run(), (k, v) => (typeof v === "function" ? undefined : v))));
