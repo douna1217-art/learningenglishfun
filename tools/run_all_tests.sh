@@ -15,7 +15,7 @@ lim() {
 said() {   # name, exit code, output
   if [ "$2" -eq 124 ] || [ "$2" -eq 142 ]; then printf "%s: TIMED OUT after %ss\n" "$1" "$LIMIT"
   else printf "%s: %s\n" "$1" "$(printf "%s" "$3" | tail -1)"; fi
-  [ "$2" -eq 0 ] || fail=1
+  [ "$2" -eq 0 ] || { fail=1; printf "%s\n" "$3" | grep -E "FAIL|ERROR|TIMED OUT" | cut -c1-300 | head -10; }   # what went wrong
 }
 run() {
   out=$(lim node "tools/$1.js" 2>&1)
