@@ -46,6 +46,7 @@ A kids' English and math site. The owner reviews in Chinese: report in Chinese, 
 - Every example sentence gets a matching animation and picture.
 - The action itself must be easy to see: a verb like chase, follow, run or walk needs characters drawn from the side (`side21`, `chase21`, `walk21`) with moving legs, who really travel, one behind the other. A front view that only tilts or hops is not enough.
 - A sentence with am, is or are + adjective has no action, so its picture stands completely still, like a photo (no blinking, no waving). Only a sentence with an action verb moves.
+- Follow what pictures usually mean: a gray or faded picture means long ago, a colorful one means now. Never show the past in color next to a gray today. If something loses its color in the story, let the child watch it happen.
 - A label or explanation sits right under the words it explains ("Who or what?" under "The bear"), in the same colour, never in the middle of the stage.
 - One example is not enough for a new idea: explain it fully with two examples, then let the child point out the parts in a third, then build a fourth.
 - Explain a rule one case at a time, each with its own example. For instance, the y rule:

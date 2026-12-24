@@ -180,7 +180,7 @@ let pass = 0, fail = 0, rr = 0; const ok = (c, n) => { if (c) pass++; else { fai
           else if (t.kind === "all") {
             const bad = t.items.map((x, i) => i).filter((i) => t.need.indexOf(i) < 0), rdy = () => p.waitForFunction(() => window.__t.ready, null, { timeout: 40000 });
             for (const i of bad) { await tapAt("#" + t.items[i]); await p.waitForTimeout(2000 / RATE); await snap("no-" + t.key + i); ok(await p.evaluate((k) => window.__key === k + "no", t.key), name + " wrong word explained " + t.key + i); await rdy(); await p.waitForTimeout(150); }
-            for (const i of t.need.slice().reverse()) { await rdy(); await tapAt("#" + t.items[i] + " circle:nth-of-type(" + (i % 2 + 1) + ")"); await p.waitForTimeout(700 / RATE); }
+            for (const i of t.need.slice().reverse()) { await rdy(); await tapAt("#" + t.items[i] + (/^f\d$/.test(t.items[i]) ? " rect" : " circle") + ":nth-of-type(" + (i % 2 + 1) + ")"); await p.waitForTimeout(700 / RATE); }
             await p.waitForFunction((k) => window.__key === k + "ok", t.key, { timeout: 20000 }); await p.waitForTimeout(2600 / RATE); await snap("ok-" + t.key);
             await p.waitForFunction((k) => window.__key !== k + "ok" || getComputedStyle(document.getElementById("next")).visibility === "visible", t.key, { timeout: 60000 });
           }

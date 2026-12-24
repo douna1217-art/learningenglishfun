@@ -18,9 +18,9 @@
     { // 0 the grey square
       start: function () {},
       steps: [
-        ["a0", "Oh no! Look at our town! What happened?", "哎呀！快看我们的小镇！出什么事了？", function () { st28({ w: town28({ plain: 1 }), cast: moP28(210, 316, 1.15) + boP28(400, 316, 0.78) }); SFX.whir(); H9("a0", 500); }],
-        ["aq0", "This is yesterday, and this is today. What is missing? Tap three places!", "这是昨天，这是今天。少了什么？点出三个地方！", function () { st28({ w: twin28(), its: [0, 1, 2].map(function (i) { return itm("f" + i, diff28(i)); }).join("") }); SFX.click(); },
-          { act9: "every", items: ["f0", "f1", "f2"], done: function (i) { return diff28(i, 1); }, hint: "Tap three places <small>点出三个地方</small>", snd: "pop", ok: ["aq0ok", "The colors are missing! Everything is gray!", "颜色不见了！什么都是灰色的！"], onOk: function () { H9("aq0ok", 500); } }],
+        ["a0", "This is our town. Oh no! What happened?", "这是我们的小镇。哎呀！出什么事了？", function () { st28({ w: drain28(), cast: moP28(250, 324, 0.95) + boP28(352, 324, 0.66) }); atW("a0", "oh", function () { SFX.whir(); drainGo28(2600); }, 1, 0); H9("a0", 2400); }],
+        ["aq0", "What is missing? Tap the houses, the trees, and the fountain!", "少了什么？点一点房子、树和喷泉！", function () { st28({ w: town28({ plain: 1 }), its: [0, 1, 2].map(function (i) { return itm("f" + i, diff28(i)); }).join("") }); SFX.click(); },
+          { act9: "every", items: ["f0", "f1", "f2"], done: function (i) { return diff28(i, 1); }, hint: "Tap three things <small>点三样东西</small>", snd: "pop", ok: ["aq0ok", "The colors are missing! Everything is gray!", "颜色不见了！什么都是灰色的！"], onOk: function () { H9("aq0ok", 500); } }],
         ["a1", "And look! Everybody walks in the same way!", "你看！大家走路的样子全都一样！", function () { st28({ w: town28({ plain: 1 }), grp: gAt(250, 304, 1, '<g class="wk28">' + same28() + "</g>") }); beat28(9, 440, 0.12); H9("a1", 900); }],
         ["a2", "Listen! Somebody is behind the wall!", "听！墙后面有人！", function () { st28({ w: sq28(0), cast: moP28(70, 320, 0.95) + boP28(530, 320, 0.68) }); atW("a2", "behind", function () { cls("wlb", "shk21"); SFX.stomp(); }); H9("a2", 500); }],
         ["a3", "I am more important! I always ask, <b>what kind?</b>", "我更重要！我总是问：什么样的？", function () { st28({ w: sq28(0) }); atW("a3", "what", function () { say28("adj", "What kind?"); }, 1, -200); H9("a3", 700); }],
