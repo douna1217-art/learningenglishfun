@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // Browser check of the Grade 2 grammar levels played the way a child plays them (needs Playwright with Chromium):
-//   node tools/grade2_levels_check.js 1|2|…|14      (1 collective nouns, 2 and 3 reflexive pronouns: one, more than one, 4 complete sentences, 5 expanding sentences, 6 rearranging sentences, 7 compound sentences, 8 and 9 irregular past tense: a new vowel, very different words, 10 irregular plural nouns, 11 adjectives and adverbs, 12 adjective or adverb, 13 capital letters in names of places, 14 capital letters in names of holidays and products; SIZE=phone|tablet|laptop, SHOTS=dir)
+//   node tools/grade2_levels_check.js 1|2|…|16      (1 collective nouns, 2 and 3 reflexive pronouns: one, more than one, 4 complete sentences, 5 expanding sentences, 6 rearranging sentences, 7 compound sentences, 8 and 9 irregular past tense: a new vowel, very different words, 10 irregular plural nouns, 11 adjectives and adverbs, 12 adjective or adverb, 13 capital letters in names of places, 14 capital letters in names of holidays and products; SIZE=phone|tablet|laptop, SHOTS=dir)
 // Home page → English Skills → Grammar → Grade 2 → the level with the yellow "Next" ring → the lesson (Start, the voice loads from its file, then Skip)
 //   → the game page → every question of the four games, each game with a wrong try first → the child's own photo, show or party
 //   → the end screen → stars, the pet's stars, Smart Review cards, the parent report.
 const LV = process.argv[2] || "1", GAMES = [1, 2, 3, 4],
   // the levels on the site in the order of the Grade 2 page: the Next ring is on a level when all those before it are done
-  ORDER = ["collective-nouns", "irregular-plurals", "reflexive-pronouns-1", "reflexive-pronouns-2", "irregular-past-1", "irregular-past-2", "adjectives-adverbs", "choose-adjective-adverb", "complete-sentences", "expand-sentences", "rearrange-sentences", "compound-sentences", "capitals-places", "capitals-holidays-products"].map((x) => "g2-" + x);
+  ORDER = ["collective-nouns", "irregular-plurals", "reflexive-pronouns-1", "reflexive-pronouns-2", "irregular-past-1", "irregular-past-2", "adjectives-adverbs", "choose-adjective-adverb", "complete-sentences", "expand-sentences", "rearrange-sentences", "compound-sentences", "capitals-places", "capitals-holidays-products", "letter-commas", "contractions-1"].map((x) => "g2-" + x);
 const [ID, WANT, TAGS, NAME, MISS] = {
   1: ["g2-collective-nouns", "4+5+5+4", /^t-g[mpat]$/, /集合名词/, /一整群|表示人|表示动物|表示东西/],
   2: ["g2-reflexive-pronouns-1", "5+5+5+4", /^t-r[mhvs]$/, /反身代词（单数）/, /myself|himself|反身代词/],
@@ -22,6 +22,8 @@ const [ID, WANT, TAGS, NAME, MISS] = {
   12: ["g2-choose-adjective-adverb", "4+4+4+4", /^t-ip[abcd]$/, /选用形容词还是副词/, /-ly|形容词|well|动作/],
   13: ["g2-capitals-places", "4+4+4+3", /^t-cp[abcd]$/, /地名的大写/, /大写|专有名词/],
   14: ["g2-capitals-holidays-products", "5+4+4+4", /^t-ch[abcd]$/, /节日和产品名称的大写/, /大写/],
+  15: ["g2-letter-commas", "4+5+4+4", /^t-le[abcd]$/, /书信中的逗号/, /逗号|书信/],
+  16: ["g2-contractions-1", "4+4+5+4", /^t-co[abcd]$/, /缩写形式（am, is, are）/, /缩写|撇号/],
 }[LV], TOTAL = WANT.split("+").reduce((a, x) => a + +x, 0), DONE = ORDER.slice(0, ORDER.indexOf(ID));
 const http = require("http"), fs = require("fs"), path = require("path");
 const SITE = path.join(__dirname, "..", "site");
@@ -136,7 +138,53 @@ setTimeout(() => { console.log("TIMED OUT: grade2_levels_check took over 540 s")
       }
       await next(); await at(...(await G("__q")).P); await pick("c4b", 1); await can("__p"); for (let z = 0; z < 4; z++) { await at(300, 290); await sleep(150); } await next(); ok((await can("__e")).can, name + ": the song starts"); await sleep(600);
     };
-    if (+LV > 13) await mission(); else for (const [gi, g] of GAMES.entries()) {
+    // levels 15 and 16: also one mission per game; each game has a wrong try first
+    const mission2 = async () => {
+      const L15 = LV === "15", pick = async (k, i) => { await fr.waitForFunction((k) => window.__k && window.__k().can && window.__k().k === k, k, { timeout: 40000 }); const q = await G("__k"); await at(q.X[i % q.X.length], q.Y); };
+      const explained = async (g) => { ok(await sees("#note .bad"), name + ": a wrong try is explained (game " + g + ")"); R.notes.push("g" + g + " wrong: " + await note()); await shot2(g + "-wrong"); };
+      const wait = (f, a) => fr.waitForFunction(f, a, { polling: 15, timeout: 40000 });
+      const clue = async () => { await wait(() => window.__q && window.__q().can && document.querySelector(".pk10")); for (let z = 0; z < 30 && !(await nextq()); z++) { const q = await G("__q"); if (q.can) await at(...q.P); await sleep(150); } };
+      for (const [gi, g] of GAMES.entries()) {
+        const F = "__" + "abcd"[gi]; if (g === 1) await pick(L15 ? "seat" : "guess", 1);
+        for (let i = 0; i < n[gi]; i++) {
+          const it = run["R" + g][i], W = i === 0, my = L15 && g === 4;
+          if (g === 4) await pick(L15 ? { g: "i4g", b: "i4b", c: "i4c", s: "i4s" }[it.id] : { drm: "pdr", bas: "pba", hrn: "phr", you: "pst" }[it.id], 1);
+          if (my && it.id === "b") { await wait(() => window.__k && window.__k().k === "i4c"); continue; } // the body of the letter: chosen, nothing to answer
+          await wait(([F, i]) => window[F] && window[F]().can && window[F]().r === i, [F, i]);
+          if (L15 && g === 1) {
+            const drop = async (k) => { const s = (await can(F)).P.find((z) => z[0] === k); await at(s[1], s[2]); };
+            if (W) { await drop("b"); await explained(g); ok(!Object.keys((await can(F)).put).length, name + ": the wrong comma does not stay"); }
+            for (const k of ["g", "c"]) { await drop(k); await wait(([i, k]) => window.__a().put[k] || window.__a().r > i, [i, k]); }
+          } else if (L15 && g === 2) {
+            const fish = async (k) => { const f = (await can(F)).F.find((z) => z[0] === k && !z[3]); await at(f[1], f[2]); }, knot = async (k) => { const s = (await can(F)).K.find((z) => z[0] === k); await at(s[1], s[2]); };
+            if (it.k === "ord") { if (W) { await fish("n"); await explained(g); } for (const [z, k] of ["g", "b", "c", "n"].entries()) { await fish(k); await wait((z) => window.__b().n > z || window.__b().over, z); } }
+            else if (it.k === "miss") { if (W) { await fish("g"); await explained(g); } await fish("c"); }
+            else { if (W) { await knot("b"); await explained(g); } for (const k of ["g", "c"]) { await knot(k); await wait((k) => window.__b().put[k], k); } }
+          } else if (L15 && g === 3) {
+            const seg = (s, o) => wait(([s, o, i]) => { const q = window.__c(); return q.r === i && q.can && q.seg === s && (o === null || q.open === o); }, [s, o, i]), blow = async () => at(...(await G("__c")).B);
+            if (W) { await seg("g", null); await blow(); await explained(g); }
+            for (const k of ["g", "c"]) { for (let z = 0; z < 5 && !((await G("__c")).put || {})[k] && (await G("__c")).r === i && !(await G("__c")).over; z++) { await seg(k, true); await blow(); await sleep(150); } }
+          } else if (my) {
+            let q = await can(F); if (W) { await at(q.X, q.Y[1 - q.w]); await explained(g); q = await can(F); } await at(q.X, q.Y[q.w]);
+          } else if (g < 3) {
+            const P = (q, k) => (g === 1 ? q.P[k] : [q.G[k][1], q.G[k][2]]); let q = await can(F);
+            if (W) { await at(...P(q, (g === 1 ? Object.keys(q.P).map(Number) : q.G.map((z) => z[0])).find((k) => k !== q.w))); await explained(g); q = await can(F); } await at(...P(q, q.w));
+          } else {
+            let q = await can(F); if (W) { await at(q.X[q.O.findIndex((k) => k !== q.w)], q.Y); await explained(g); q = await can(F); } await at(q.X[q.O.indexOf(q.w)], q.Y);
+          }
+          // the note is short in the fast mode: a mission that has gone on to the next one was right, too
+          ok(await wait(([F, i]) => document.querySelector("#note .ok") || (window[F] && window[F]().r > i), [F, i]).then(() => true, () => false), name + ": game " + g + " is right " + it.id); if (W) await shot2(g + "-right");
+          ok(!(await nextq()) || i === n[gi] - 1, name + ": the mission goes on without a stop");
+        }
+        if (g < 4) { await clue(); await shot2(g + "-clue"); await next(); }
+      }
+      // the end of the story: the bottle and the whale (15), the band and the crickets (16)
+      if (L15) for (const id of ["throw", "mail"]) { await wait((id) => window.__q && window.__q().id === id && window.__q().can, id); await at(...(await G("__q")).P); }
+      else { await wait(() => window.__q && window.__q().id === "band" && window.__q().can); for (let z = 0; z < 12; z++) { const q = await G("__q"); if (!q.can) break; await at(...q.P); await sleep(150); } }
+      for (let z = 0; z < (L15 ? 4 : 3); z++) { await wait((z) => window.__p && window.__p().n === z && window.__p().can, z); await at(...(await G("__p")).S); }
+      await next(); ok((await can("__e")).can, name + ": the song starts"); await sleep(600);
+    };
+    if (+LV > 14) await mission2(); else if (+LV > 13) await mission(); else for (const [gi, g] of GAMES.entries()) {
       for (let i = 0; i < n[gi]; i++) {
         const it = run["R" + g][i]; await fr.waitForSelector(+LV > 3 ? "#sv" : "#wds", { state: "attached", timeout: 60000 }); await sleep(200);
         if (it.opts) ok(it.opts.filter((x) => x === it.ans).length === 1 && it.opts.length >= 2 && new Set(it.opts).size === it.opts.length, name + ": one right answer (" + it.id + ")", it.opts);
