@@ -45,7 +45,9 @@
   function snd29(k) { if (SFX[SND29[k]]) SFX[SND29[k]](); }
   function rcq29(it, pre) { return rc(pre + it.id, it.tag, it.q, shuffle(it.opts.slice()), it.ans, it.vt); }
   // the whole screen shows the finished sentence and the action; the labels sit under the words
-  function big29(it) { world('<g class="zm12">' + SC29[it.pic](true) + "</g>" + pg29(it, 2, 300, 42, 36, 590).h + labs29(it, 300, 42, 36, 590, 1) + '<g id="fx" pointer-events="none"></g>'); }
+  // after am, is, are there is no action: the picture is a photo and stands still
+  function pho29(k) { return '<g class="still29">' + SC29[k](/^(lion|drum|bunny|room)$/.test(k)) + '</g><path d="M7 7 H593 V323 H7Z" fill="none"' + s19("#fff", 14) + "/>"; }
+  function big29(it) { world('<g class="zm12">' + (it.k === "b" ? pho29(it.pic) : SC29[it.pic](true)) + "</g>" + pg29(it, 2, 300, 42, 36, 590).h + labs29(it, 300, 42, 36, 590, 1) + '<g id="fx" pointer-events="none"></g>'); }
 
   /* ================= game 1: On Air! ================= */
   function playG1(r, done, first) {
@@ -128,7 +130,7 @@
       if (!can() || !S.got) return; S.busy = true; try { player.pause(); } catch (e) {} var j = O[i], q = Q[j], g = gapX29(q, PX, Y[i], FS, MX); SFX.whoosh();
       if (j === it.R) {
         moveTo("sc", g, Y[i], 0.75, T(460)); S.over = true;
-        later(function () { if (my !== run) return; var z = { k: q.k, P: q.P, tg: q.tg, ans: q.ans, pic: q.pic }; big29(z); add(gAt(44, 324, 0.8, goat29({ arm: "up" }))); snd29(q.pic); later(SFX.tune, T(350)); win17(it, "ok3"); $("fs").innerHTML = '<b class="fixed">' + it.s + "</b>"; mark(!missed, rcq29(it, "gc-")); sayAll(["ok3", it.v]); nextBtn(function () { playG3(r + 1, done); }); }, T(520)); return;
+        later(function () { if (my !== run) return; var z = { k: q.k, P: q.P, tg: q.tg, ans: q.ans, pic: q.pic }; big29(z); add(gAt(q.pic === "lion" ? 556 : 44, 324, 0.8, goat29({ arm: "up" }))); snd29(q.pic); later(SFX.tune, T(350)); win17(it, "ok3"); $("fs").innerHTML = '<b class="fixed">' + it.s + "</b>"; mark(!missed, rcq29(it, "gc-")); sayAll(["ok3", it.v]); nextBtn(function () { playG3(r + 1, done); }); }, T(520)); return;
       }
       missed = true; moveTo("sc", FX, Y[i] + 66, 0.9, T(360)); // it bounces off below the page
       later(function () { if (my !== run) return; SFX.boing(); moveTo("sc", FX, FY, 1, T(460)); in28("pgs", pages(i)); wire(); in28("lb", '<g transform="translate(0 0)">' + tag29(q.k === "v" ? "action" : "noun", wordX29(q, q.tg, PX, Y[i], FS, MX, 1), Y[i] + 46, q.k === "v" ? "verb" : "noun", 20) + "</g>"); kick6("pp" + i, "shake12", T(500)); bad(it.x[1], it.x[2]); say(it.x[0], function () { if (my !== run) return; in28("pgs", pages(-1)); in28("lb", ""); wire(); S.busy = false; say(it.p); }); }, T(380));
