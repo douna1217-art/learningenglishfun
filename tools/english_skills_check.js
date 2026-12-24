@@ -88,7 +88,7 @@ setTimeout(() => { console.log("TIMED OUT: english_skills_check took over 420 s"
     ok((await page.getAttribute("#viewSkills .lvt.next", "data-id")) === "g2-collective-nouns", name + ": the Grade 2 Next ring is on the first level");
     await wide("on the Grade 2 levels");
     await shot("3grade2");
-    await tap(page.locator('#viewSkills .lvt[data-id="g2-irregular-past-1"]'));
+    await tap(page.locator('#viewSkills .lvt[data-id="g2-dictionary"]'));
     ok(await page.isHidden("#readerOverlay"), name + ": a level that is not made yet does not open");
     await tap(page.locator("#viewSkills [data-sk=back]"));
     await page.evaluate(() => { localStorage.removeItem("lef_skills_grades"); });
