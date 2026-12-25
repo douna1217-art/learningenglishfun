@@ -1,0 +1,1 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto('file://'+__dirname+'/games.html?test=fast');await p.waitForTimeout(800);for(const x of process.argv.slice(2))console.log(await p.evaluate(x=>{try{return String((window.__ev||eval)(x))}catch(e){return e.message}},x),'\n');await b.close()})()
