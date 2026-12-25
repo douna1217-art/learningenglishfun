@@ -58,6 +58,7 @@ A kids' English and math site. The owner reviews in Chinese: report in Chinese, 
 - A sentence with am, is or are + adjective has no action, so its picture stands completely still, like a photo (no blinking, no waving). Only a sentence with an action verb moves.
 - Follow what pictures usually mean: a gray or faded picture means long ago, a colorful one means now. Never show the past in color next to a gray today. If something loses its color in the story, let the child watch it happen.
 - A label or explanation sits right under the words it explains ("Who or what?" under "The bear"), in the same colour, never in the middle of the stage.
+- **Learned words stay on the screen** (the owner's rule for vocabulary groups): each new word of a group flies to the side and stays there with the earlier ones (teacher, farmer, doctor, baker); at the end of the group all pictures with their words appear together and are read once more.
 - One example is not enough for a new idea: explain it fully with two examples, then let the child point out the parts in a third, then build a fourth.
 - Explain a rule one case at a time, each with its own example. For instance, the y rule:
   - vowel + y → just add s (toy → toys);

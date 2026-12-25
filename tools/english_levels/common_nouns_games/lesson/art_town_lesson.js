@@ -38,10 +38,10 @@
   function bad39(w, x, y, on) { return gAt(x, y, 1, '<g class="' + (on ? "pop28" : "") + '">' + wcd39(w, { fs: 40, g: G39[w] }) + "</g>"); }
   // two words, one names what the picture shows. o: scene function, g: the group
   function WRD39(key, W, ans, ini, en, zh, ok, okzh, no, o) {
-    var at = o.at || [[470, 120], [470, 210]];
+    var at = o.at || [[494, 120], [494, 210]];
     return PIC29(key, 2, ans, function (i) { return gAt(at[i][0], at[i][1], 1, wcd39(W[i], { fs: 42, w: 170 })); }, function () { ini(0); W.forEach(function (w, i) { at33(key, w, function () { var e = $("p" + i); if (e) { e.firstChild.classList.add("bp39"); later(function () { if (e.firstChild) e.firstChild.classList.remove("bp39"); }, 700); } }, 1, -60); }); }, en, zh, ok, okzh, W.map(function (w, i) { return i === ans ? null : no; }), Object.assign({ hint: "Tap the noun <small>点一点名词</small>", bad: function (i) { SFX.boing(); return shkc23("p" + i); }, good: function () { return 300; }, onOk: function () { setG("its", ""); ini(1); SFX.chime(); H9(key + "ok", 800); } }, o));
   }
-  function bkr39(ok) { sc33({ w: room39(), grp: boo39(220, 200, gAt(0, 276, 1.36, ppl39("baker", ok ? { arm: "up" } : {})), 1), cast: kim33(56, 322, 1.0), ui: ok ? bad39("baker", 474, 150, 1) : "" }); }
+  function bkr39(ok) { sc33({ w: room39(), grp: boo39(284, 200, gAt(0, 276, 1.36, ppl39("baker", ok ? { arm: "up" } : {})), 1), cast: kim33(56, 322, 0.86), ui: ok ? bad39("baker", 494, 150, 1) : "" }); }
   /* ---------- 3. the bus ---------- */
   function bus39(k) { var c = "#8A5A08"; return R30(-150, -136, 290, 112, 18, "#FFD84D", c, 6) + '<path d="M-148 -56 H138"' + s19("#E08A00", 7) + "/>" + [-136, -76, -16].map(function (x, i) { return R30(x, -122, 52, 50, 6, "#BDE6FF", c, 4) + '<svg x="' + (x + 2) + '" y="-120" width="48" height="46" viewBox="-24 -106 48 46">' + person17(["Mia", "Ben", "Kim"][i], { arm: "" }) + "</svg>"; }).join("") + R30(48, -122, 84, 58, 8, "#BDE6FF", c, 4) + '<svg x="50" y="-120" width="80" height="54" viewBox="0 0 80 54"><g id="bdr">' + bol37(40, 88, 0.62) + "</g></svg>" + '<circle cx="142" cy="-40" r="8" fill="#fff"' + s19(c, 4) + "/>" + [-92, 82].map(function (x) { return gAt(x, -20, 1, '<g class="' + (k ? "whl39" : "") + '"><circle r="23" fill="#33323F"' + s19("#10131F", 4) + '/><circle r="10" fill="#C9D2E0"/><path d="M-9 0 H9 M0 -9 V9"' + s19("#5B6B86", 3) + "/></g>"); }).join(""); }
   // the world moves past the bus: stops at 0 = school, 1 = park
@@ -73,6 +73,15 @@
     var Z = tls39(W, 62, W.length > 4 ? 40 : 46);
     return PIC29(key, W.length, ans, function (i) { return Z.one(i); }, function () { pic(); }, en, zh, ok, okzh, nos, Object.assign({ hint: "Tap the word <small>点一点句子里的词</small>", bad: function (i) { SFX.boing(); return shkc23("p" + i); }, good: function (i) { $("p" + i).firstChild.innerHTML = Z.one(i, o.g); sparkle(Z.X[i], 62, true); return 400; }, onOk: function () { SFX.chime(); H9(key + "ok", 5200); } }, o));
   }
+  /* ---------- the words we know stay on the screen: each new word flies to the others of its group ---------- */
+  var KP39 = "", LS39 = { person: ["teacher", "farmer", "doctor", "baker"], place: ["school", "park", "farm"], animal: ["cow", "duck", "frog"], thing: ["ball", "cup", "book", "apple"] };
+  var CL39 = { person: [84, 62, 0, 45, 26], place: [80, 34, 132, 0, 26], animal: [82, 34, 0, 45, 26], thing: [128, 62, 0, 40, 23] };
+  function slt39(g, i) { var c = CL39[g]; return [c[0] + i * c[2], c[1] + i * c[3]]; }
+  function kpc39(g, w) { return wcd39(w, { fs: CL39[g][4], g: g, w: g === "thing" ? 100 : 122 }); }
+  function col39(g, n) { return LS39[g].slice(0, n).map(function (w, i) { var p = slt39(g, i); return gAt(p[0], p[1], 1, kpc39(g, w)); }).join(""); }
+  function got39(g, i, x, y) { var w = LS39[g][i], p = slt39(g, i); add22('<g id="gt39"></g>'); SFX.whoosh(); tw33(700, function (u) { var e = es33(u); setG("gt39", gAt(x + (p[0] - x) * e, y + (p[1] - y) * e, 1.4 - 0.4 * e, kpc39(g, w))); }, function () { SFX.ding(); sparkle(p[0], p[1], true); }); }
+  // at the end of a group: every picture with its word, one after the other
+  function all39(key, g, bg) { var L = LS39[g], n = L.length, X = L.map(function (w, i) { return 300 + (i - (n - 1) / 2) * (n > 3 ? 144 : 190); }); sc33({ w: bg, grp: L.map(function (w, i) { return '<g id="al' + i + '"></g>'; }).join("") }); L.forEach(function (w, i) { at33(key, w, function () { setG("al" + i, gAt(X[i], 236, 1, '<g class="pop28">' + gAt(0, 0, { place: 1.5, thing: 1.7, animal: 1.5, person: 1.3 }[g], pic39(w, g === "person" ? { bare: 1 } : {})) + gAt(0, 42, 1, wcd39(w, { fs: 30, g: g, w: n > 3 ? 136 : 150 })) + "</g>")); SFX.pop(); }, 1, -100); }); }
   /* ---------- 7. the poster ---------- */
   function sheet33() { document.body.classList.add("posterMode"); TK33++; show('<div class="poster map9 tmap tmap17 tmap19 tmap20 tmap21 tmap22 tmap29 tmap30 tmap33 tmap35 tmap36 tmap37 tmap38 tmap39" id="poster"></div>'); post39p(); }
   function post39p() {

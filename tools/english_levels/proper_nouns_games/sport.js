@@ -46,5 +46,5 @@
   function pho40(n) {
     var i, h = "", X = [-140, -70, 0, 70], C = ["#8FA0C0", "#A9B6D0", "#7E8FB4", "#B6C1D8"], j;
     for (i = 0; i < 4; i++) if (i >= n) { h += '<rect x="' + X[i] + '" y="-90" width="70" height="180" fill="' + C[i] + '"/>'; for (j = 0; j < 8; j++) h += '<rect x="' + (X[i] + (j % 2) * 35) + '" y="' + (-90 + (j >> 1) * 45) + '" width="35" height="45" fill="' + C[(i + j) % 4] + '"/>'; }
-    return R30(-152, -102, 304, 204, 10, "#fff", K19, 5) + '<svg x="-140" y="-90" width="280" height="180" viewBox="60 90 400 257" preserveAspectRatio="xMidYMid slice">' + std40() + fin40(120) + gAt(330, 262, 1.7, pie39({ arm: "up", face: "happy" })) + "</svg>" + h + '<path d="M-140 -90 H140 V90 H-140Z" fill="none"' + s19("#8FA0C0", 3) + "/>";
+    return R30(-152, -102, 304, 204, 10, "#fff", K19, 5) + '<svg x="-140" y="-90" width="280" height="180" viewBox="60 73 400 257" preserveAspectRatio="xMidYMid slice">' + std40() + fin40(120) + gAt(330, 262, 1.7, pie39({ arm: "up", face: "happy" })) + "</svg>" + h + '<path d="M-140 -90 H140 V90 H-140Z" fill="none"' + s19("#8FA0C0", 3) + "/>";
   }
