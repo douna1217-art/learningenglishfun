@@ -1,4 +1,4 @@
-# Grade 1, level 8: plan, version 2, checked by a helper (draft, waiting for the owner)
+# Grade 1, level 8: plan, version 2, checked by a helper, approved by the owner
 `g1-possessive-pronouns`, "Whose Little Shoe?" 《谁的小红鞋？》 L.1.1.d Use personal, possessive, and indefinite pronouns (e.g., I, me, my; they, them, their; anyone, everything): my, your, his, her, its, our, their + thing.
 
 - Known: the king's hat (level 3, apostrophe s = the owner); I, you, he, she, it, we, they (6); me, him (7).
