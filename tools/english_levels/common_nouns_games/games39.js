@@ -7,7 +7,7 @@
     window.__k = function () { return { can: my === run && !done, X: o.X, Y: y, k: o.k }; };
   }
   // runs f(u) from 0 to 1 in ms, then cb
-  function run37(ms, f, cb) { var my = run, t0 = 0; function s(t) { if (my !== run) return; t0 = t0 || t; var u = Math.min(1, (t - t0) / Math.max(1, ms)); f(u); if (u < 1) window.requestAnimationFrame(s); else if (cb) cb(); } window.requestAnimationFrame(s); }
+  function run37(ms, f, cb) { var my = run, l = 0, g = 0; function s(t) { if (my !== run) return; if (!paused && l) g += t - l; l = t; if (paused) return window.requestAnimationFrame(s); var u = Math.min(1, g / Math.max(1, ms)); f(u); if (u < 1) window.requestAnimationFrame(s); else if (cb) cb(); } window.requestAnimationFrame(s); }
   function ends37(id, i, f) { var e = $(id + i); if (e) e.addEventListener("click", function () { f(i); }); }
   function es39(u) { return u * u * (3 - 2 * u); }
   /* ---------- sounds and pictures ---------- */
@@ -44,13 +44,13 @@
     function item() { it = R1[r]; miss = false; S.over = false; title(GAMES[0], (r + 1) + " / " + R1.length); note(""); in28("wh", ""); row(1); var a = r ? -140 : tx; truck(it.w, 0, a); if (r) drive(300, it.w); S.busy = false; sayAll((first && !S.told ? ["i1"] : []).concat(["w_" + it.w])); S.told = 1; }
     function live(i) { var k = it.w, x = X[i]; in28("wh", (k === "farm" ? [["cow", -60], ["duck", 66]] : k === "shop" ? [["baker", -58], ["Mia", 60]] : k === "school" ? [["teacher", -58], ["Ben", 58]] : [["monkey", -60], ["penguin", 30]]).map(function (q) { return gAt(x + q[1], 262, 0.72, '<g class="hop38">' + bas39(q[0], { arm: "up" }) + "</g>"); }).join("")); (k === "farm" ? SFX.moo39 : k === "school" ? SFX.bel39 : SFX.cheer)(); }
     function go(i) {
-      if (!can28(my, S)) return; S.busy = true; hush(); var k = it.opts[i], ok = k === it.w, old = sg[k];
+      if (!can28(my, S)) return; S.busy = true; hush(); note(""); var k = it.opts[i], ok = k === it.w, old = sg[k];
       drive(X[i] - 2, it.w, function () { SFX.whoosh(); run37(T(620), function (u) { truck("", u); in28("fx", gAt(X[i] - 34 * (1 - u), 281 + (250 + SY39[k] * 0.94 - 281) * u, 1, sgn39(it.w, { fs: 32, hang: false }))); }, function () {
         in28("fx", ""); sg[k] = it.w; row(); SFX.shut38();
         if (ok) { S.over = true; mark(!miss, rcq31(it, "lt-")); ok31("<b>" + it.w + "</b>"); say("y_" + it.w); SFX.ding(); sparkle(X[i], 130, true); live(i); later(function () { truck("", 0); }, T(500));
           return later(function () { drive(760, "", function () { r++; if (r >= R1.length) { SFX.cheer(); confetti(40); return later(done, T(900)); } item(); }); }, T(2400)); }
         miss = true; later(function () { // somebody who belongs to the sign comes out of the wrong house
-          SFX.boing(); if (it.who === "cow") SFX.moo39(); in28("wh", gAt(X[i], 266, 1.02, '<g class="wob39">' + bas39(it.who, { arm: "up", face: "o", bare: 1 }) + GO[k]() + "</g>")); drive(X[i] < 300 ? 480 : 116, "");
+          SFX.boing(); if (it.who === "cow") SFX.moo39(); in28("wh", gAt(X[i] + (i === 2 ? -46 : 46), 272, it.who === "baker" ? 0.66 : 0.8, '<g class="wob39">' + bas39(it.who, { arm: "up", face: "o", bare: 1 }) + GO[k]() + "</g>")); drive(X[i] < 300 ? 480 : 116, "");
           later(function () { say(wrong33("e1_" + it.w + "_" + k), function () { sg[k] = old; row(1); in28("wh", ""); SFX.pop(); truck(it.w, 0); S.busy = false; say("w_" + it.w); }); }, T(700)); }, T(500)); }); });
     }
     pn31("<b>Hang the new signs!</b> Tap the right place!", "这块牌子该挂在哪里？点一点那个地方！", listen17()); hear17(function () { return can28(my, S); }, function () { say("w_" + it.w); });
@@ -69,7 +69,7 @@
     function read(pre) { var my2 = ++S.rd || (S.rd = 1); sayAll(pre || [], function () { (function nx(i) { if (i > 2 || S.rd !== my2 || S.busy) return; var e = $("bi" + i); if (e) e.classList.add("bp39"); say("w_" + it.opts[i], function () { var q = $("bi" + i); if (q) q.classList.remove("bp39"); nx(i + 1); }); })(0); }); }
     function item() { it = R2[r]; miss = false; hide = -1; S.over = false; S.busy = false; title(GAMES[1], (r + 1) + " / " + R2.length); note(""); sn = Date.now(); in28("fl", ""); in28("ct", crt39(got)); X.forEach(function (x, i) { bub(i); }); read(first && !S.told ? ["i2"] : []); S.told = 1; }
     function go(i) {
-      if (!can28(my, S)) return; S.busy = true; hush(); var w = it.opts[i];
+      if (!can28(my, S)) return; S.busy = true; hush(); note(""); var w = it.opts[i];
       if (w === it.w) { S.over = true; hide = i; SFX.pop39(); sparkle(X[i], Y, true); mark(!miss, rcq31(it, "bp-")); ok31("<b>" + w + "</b>"); X.forEach(function (x, k) { if (k !== i) later(function () { in28("bb" + k, ""); SFX.pop39(); }, T(500 + k * 160)); });
         in28("fl", '<g id="fa">' + pic39(w, { arm: "up", face: "o" }) + "</g>"); say("y_" + w); var gx = 216 + got.length * 56, s1 = ({ zoo: 1, cup: 1.8 })[w] || 1.1; SFX.whoosh();
         return run37(T(1100), function (u) { var e = $("fa"), q = Math.max(0, (u - 0.25) / 0.75); if (e) e.setAttribute("transform", "translate(" + (X[i] + (gx - X[i]) * q) + " " + (Y + 40 + (238 - Y) * q * q) + ") scale(" + (s1 - (s1 - 0.7) * q) + ")"); }, function () {
@@ -107,7 +107,7 @@
     function loop(t) { if (my !== run) return; var dt = Math.min(60, t - (last || t)); last = t; if (!paused && moving) { var lim = go2 < 0 ? FK - 30 : FK + LN; if (d < lim) { d = Math.min(lim, d + dt * (go2 < 0 ? 0.13 : 0.36) * (FAST ? 5 : 1)); train(); if (d >= lim && go2 >= 0) { moving = false; arrive(); } } } window.requestAnimationFrame(loop); }
     function item() { it = R3[r]; miss = false; S.over = false; S.off = false; title(GAMES[2], (r + 1) + " / " + R3.length); note(""); start(first && !S.told ? ["i3"] : []); S.told = 1; }
     function start(pre) { d = -60; go2 = -1; moving = true; S.busy = false; in28("sc", ""); tracks(); stations(1); train(); SFX.chu39(); sayAll(pre.concat(["w_" + it.w])); }
-    function tap(i) { if (!can28(my, S)) return; S.busy = true; hush(); go2 = i; tracks(); SFX.shut38(); SFX.chu39(); }
+    function tap(i) { if (!can28(my, S)) return; S.busy = true; hush(); note(""); go2 = i; tracks(); SFX.shut38(); SFX.chu39(); }
     function arrive() {
       var g = SG39[go2]; if (g === it.ans) { S.over = true; bn[g] = it.w; S.off = true; stations(); train(); mark(!miss, rcq31(it, "tr-")); ok31("<b>" + it.w + "</b>"); SFX.bel39(); SFX.ding(); sparkle(SX39 - 60, YY[go2], true); say("g3_" + it.w); if (it.w === "cow") SFX.moo39();
         in28("sc", '<g class="pop28">' + gAt(150, 124, 1, R30(-116, -112, 232, 216, 16, K39[g][2], K39[g][0], 8) + gAt(0, PL39[it.w] ? 44 : 44, PL39[it.w] ? 1.38 : it.w === "cup" ? 1.9 : 0.98, '<g class="hop38">' + pic39(it.w, { arm: "up" }) + "</g>") + gAt(0, 76, 1, wcd39(it.w, { fs: 34, g: g }))) + "</g>");
@@ -123,7 +123,7 @@
   function fun39(i, w, on) { // the picture of sentence i with w
     var p = function (o, c, x, y, s) { return gAt(x, y, s, '<g class="' + (c || "") + '">' + pic39(w, o) + "</g>"); };
     if (i === 0) return lwn39() + tre39(90, 246, 1) + tre39(530, 246, 0.9) + (on ? '<g class="rid39">' + gAt(0, 268, 1.2, pic39(w, { arm: "up", bare: 1 })) + gAt(0, 314, 2.1, pic39("bike")) + "</g>" : p({}, "", 170, 244, 1.15));
-    if (i === 1) return twn39() + gAt(430, 252, 1.25, plc39("school", on ? { sign: "school" } : { sign: "" })) + (on ? '<g class="wtg39">' + gAt(0, 320, 1.3, '<g class="jmc38">' + pic39(w, { bare: 1 }) + "</g>") + "</g>" : p({}, "", 120, 246, 1.15));
+    if (i === 1) return twn39() + gAt(456, 252, 1.12, plc39("school", on ? { sign: "school" } : { sign: "" })) + (on ? '<g class="wtg39">' + gAt(0, 320, 1.3, '<g class="jmc38">' + pic39(w, { bare: 1 }) + "</g>") + "</g>" : p({}, "", 104, 246, 1.15));
     if (i === 2) return R30(0, 0, 600, 330, 0, "#FFE0EC") + '<rect y="222" width="600" height="108" fill="#C98F55"/><path d="M0 222 H600"' + s19("#7A4A1E", 6) + "/>" + '<path d="M300 -4 V26"' + s19("#5B6B86", 4) + '/><circle cx="300" cy="46" r="22" fill="#C9D2F5"' + s19("#5B6B86", 4) + "/>" + (on ? p({ arm: "up" }, "chc38", 210, 306, 1.5) + gAt(390, 306, 1.6, '<g class="chc38" style="animation-delay:-.4s">' + pic39("cat", { arm: "up" }) + "</g>") + note19(300, 130, "#E5533D") + note19(118, 110, "#2F6FD6") + note19(480, 106, "#8C5BD9") : p({}, "", 180, 246, 1.2));
     return twn39({ night: 1 }) + gAt(452, 252, 1.3, R30(-92, -170, 184, 172, 6, "#FFE0A8", "#7A4A1E", 6) + (on ? R30(-46, -140, 92, 84, 4, "#FFF3B0", "#7A4A1E", 6) + '<svg x="-43" y="-137" width="86" height="78" viewBox="-43 -124 86 78">' + pic39("teacher", { arm: "up" }) + "</svg>" : R30(-46, -140, 92, 84, 4, "#5B6B86", "#7A4A1E", 6))) + (on ? p({ arm: "up", face: "o" }, "brt38", 170, 318, 1.45) + note19(258, 160, "#FFD84D") + note19(300, 110, "#FF9DB5") + note19(84, 130, "#8FE0FF") : p({}, "", 150, 246, 1.15));
   }
@@ -141,11 +141,11 @@
   function gapg39(r, w, done) {
     run++; var my = run, it = R4[r], S = { busy: false }, miss = false, X = [108, 300, 492], Y = 286, i4 = D.G4.indexOf(it), H = function (t) { in28("sn", gap39(w, it.s, t, 38)); };
     title(GAMES[3], (r + 1) + " / 4"); world('<g id="bg"></g><g id="bx"></g><g id="sn"></g><g id="cs"></g><g id="fx" pointer-events="none"></g>');
-    function bx(h) { in28("bx", h === "" ? "" : gAt(404, 158, 1, '<g class="' + (h ? "pop28" : "bobp34") + '">' + R30(-62, -62, 124, 124, 16, "#FFF6DA", "#E08A00", 6) + (h || tt9("?", 0, 34, 96, "#7A3FD0", 800)) + "</g>")); }
+    function bx(h) { in28("bx", h === "" ? "" : gAt(i4 === 1 ? 252 : 404, i4 === 1 ? 166 : 158, 1, '<g class="' + (h ? "pop28" : "bobp34") + '">' + R30(-62, -62, 124, 124, 16, "#FFF6DA", "#E08A00", 6) + (h || tt9("?", 0, 34, 96, "#7A3FD0", 800)) + "</g>")); }
     function cards(on) { in28("cs", on ? it.O.map(function (t, i) { return btn37g("cd" + i, gAt(X[i], Y, 1, wcd39(t, { fs: 40, w: 178 }) + hitAt(0, 0, 186, 80))); }).join("") : ""); if (on) it.O.forEach(function (t, i) { ends37("cd", i, go); }); }
     function base() { in28("bg", fun39(i4, w, 0)); bx(); H(); cards(1); }
     function go(i) {
-      if (!can28(my, S)) return; S.busy = true; hush(); SFX.whoosh(); var t = it.O[i], g = D30.g39; cards(0); in28("fx", '<g id="fy">' + wcd39(t, { fs: 34 }) + "</g>");
+      if (!can28(my, S)) return; S.busy = true; hush(); note(""); SFX.whoosh(); var t = it.O[i], g = D30.g39; cards(0); in28("fx", '<g id="fy">' + wcd39(t, { fs: 34 }) + "</g>");
       arc34("fy", [X[i], Y], g, 30, T(420), function () {
         if (t === it.w) { S.over = true; in28("fx", ""); H(t); bx(""); in28("bg", '<g class="pop28">' + fun39(i4, w, 1) + "</g>"); mark(!miss, rcq31({ id: w, tag: "b", q: "Which word fits? The " + w + " " + it.s + " ☐.", opts: it.O, ans: it.w, vt: "The " + w + " " + it.s + " " + it.w + "." }, "ft-")); ok31("<b>" + t + "</b>"); SFX.ding(); my17.e = my17.e.slice(0, r).concat([w]); snd39(i4); var t0 = Date.now();
           return say("s_" + w, function () { later(function () { if (r + 1 >= R4.length) return show39(done); playG4(r + 1, done, false); }, Math.max(T(600), T(4200) - (Date.now() - t0))); }); }
@@ -180,16 +180,16 @@
   }
   function not39(v) { return R30(-88, -96, 176, 192, 14, "#fff", "#5B6B86", 5) + gAt(0, 0, 0.94, sup39(v)) + '<path d="M-60 -66 L60 60 M60 -66 L-60 60"' + s19("#D6321E", 13) + "/>"; }
   function mag39(h) { return '<path d="M74 74 L128 128"' + s19("#5A3410", 24) + '/><circle r="100" fill="#FFF7E6"' + s19("#5A3410", 13) + "/>" + h; }
-  function clue1(cb) { var f = [[80, 300, 60], [150, 280, 75], [220, 302, 80], [300, 278, 85], [380, 300, 90], [460, 276, 95], [540, 298, 95]].map(function (q) { return gAt(q[0], q[1], 1.5, '<g transform="rotate(' + q[2] + ')">' + fot39() + "</g>"); }).join(""); clu39(0, lwn39() + gAt(110, 236, 0.8, plc39("shop", { sign: "shop" })) + gAt(480, 236, 0.8, plc39("farm", { sign: "farm" })), [300, 280], f, "<b>Who walked here?</b> Tap the feet!", "地上有小脚印！点一点，看清楚！", function () { in28("ex", '<g class="pop28">' + gAt(176, 158, 1.05, mag39(gAt(0, 0, 4.6, fot39()))) + "</g>"); later(function () { in28("ex", gAt(176, 158, 1.05, mag39(gAt(0, 0, 4.6, fot39()))) + gAt(452, 160, 1.12, '<g class="pop28">' + not39("cat") + "</g>")); SFX.boing(); }, T(3300)); }, cb); }
+  function clue1(cb) { var f = [[80, 300, 60], [150, 280, 75], [220, 302, 80], [300, 278, 85], [380, 300, 90], [460, 276, 95], [540, 298, 95]].map(function (q) { return gAt(q[0], q[1], 1.5, '<g transform="rotate(' + q[2] + ')">' + fot39() + "</g>"); }).join(""); clu39(0, lwn39() + gAt(110, 236, 0.8, plc39("shop", { sign: "shop" })) + gAt(480, 236, 0.8, plc39("farm", { sign: "farm" })), [300, 280], f, "<b>Who walked here?</b> Tap the footprints!", "地上有小脚印！点一点，看清楚！", function () { in28("ex", '<g class="pop28">' + gAt(176, 158, 1.05, mag39(gAt(0, 0, 4.6, fot39()))) + "</g>"); later(function () { in28("ex", gAt(176, 158, 1.05, mag39(gAt(0, 0, 4.6, fot39()))) + gAt(452, 160, 1.12, '<g class="pop28">' + not39("cat") + "</g>")); SFX.boing(); }, T(3300)); }, cb); }
   function clue2(cb) { clu39(1, lwn39() + gAt(0, 0, 1, crt39(["duck", "cup", "farmer", "zoo"])), [300, 206], gAt(300, 226, 1.1, '<g class="bobp34">' + ftr39() + "</g>"), "<b>What is that?</b> Tap it!", "小车上有一样奇怪的东西！点一点！", function () { $("tp").innerHTML = ""; in28("ex", '<g class="pop28">' + gAt(176, 158, 1.05, mag39(gAt(0, -8, 1.7, ftr39()))) + "</g>"); later(function () { in28("ex", gAt(176, 158, 1.05, mag39(gAt(0, -8, 1.7, ftr39()))) + gAt(452, 160, 1.12, '<g class="pop28">' + not39("wind") + "</g>")); SFX.boing(); }, T(2400)); }, cb); }
   function clue3(cb) { clu39(2, big39({}), [300, 110], "", "<b>Where are the old signs?</b> Tap the tree!", "旧牌子到底在哪儿？点一点大树！", function () { SFX.whoosh(); in28("ex", '<g class="pop28">' + gAt(300, 112, 1.15, nst39(["farm", "cat", "ball", "duck", "park"])) + "</g>"); sparkle(300, 100, true); }, cb); }
 
   /* ---------- the end: three taps up the tree, one last sign, and the lights of the town ---------- */
-  function lad39(n) { var h = "", i; for (i = 0; i < 11; i++) h += "M206 " + (318 - i * 24) + " H254 "; return '<path d="M206 330 V' + 60 + " M254 330 V" + 60 + '"' + s19("#8A5A08", 8) + '/><path d="' + h + '"' + s19("#8A5A08", 6) + "/>" + gAt(230, [326, 262, 204, 160][n], 0.86, person17("Kim", { arm: "up" })); }
+  function lad39(n) { var h = "", i; for (i = 0; i < 11; i++) h += "M152 " + (318 - i * 24) + " H200 "; return '<path d="M152 330 V' + 60 + " M200 330 V" + 60 + '"' + s19("#8A5A08", 8) + '/><path d="' + h + '"' + s19("#8A5A08", 6) + "/>" + gAt(176, [326, 262, 204, 160][n], 0.86, person17("Kim", { arm: "up" })); }
   function end39(done) {
     run++; var my = run, n = 0, open = false, wt = false, st = 0, miss = false; window.__q = null; gtitle.innerHTML = "<b>🌳 Who is it?</b><span>到底是谁？</span>";
     function task(e, z) { panel.querySelector(".task").innerHTML = "<b>" + e + "</b><small>" + z + "</small>"; }
-    function tree() { in28("lf", gAt(0, 0, 1, '<g class="' + (n ? "" : "brt38") + '">' + gAt(340, 116, 1.1, nst39(["farm", "cat", "ball", "duck"], n > 2 ? gAt(0, -8, 1.2, '<g class="pop28">' + pie39({ face: "sad" }) + "</g>") : gAt(0, 10, 1.1, pie39({ sil: 1 })))) + "</g>") + lad39(n)); }
+    function tree() { in28("lf", gAt(0, 0, 1, '<g class="' + (n ? "" : "brt38") + '">' + gAt(372, 116, 1.1, nst39(["farm", "cat", "ball", "duck"], n > 2 ? gAt(0, -8, 1.2, '<g class="pop28">' + pie39({ face: "sad" }) + "</g>") : gAt(0, 10, 1.1, pie39({ sil: 1 })))) + "</g>") + lad39(n)); }
     world('<g id="bg">' + big39({ night: 1 }) + '</g><g id="tp" class="tapc pk10">' + hitAt(300, 170, 420, 300) + '<g id="lf"></g></g><g id="ex"></g><g id="fx" pointer-events="none"></g>'); tree();
     pn31("<b>Climb the tree! Tap, tap, tap!</b>", "树上有个小声音！点三下，爬上去看看！"); sayAll(["c4", "end"]);
     $("tp").addEventListener("click", function () {
@@ -202,7 +202,7 @@
     function two() { in28("ex", W.map(function (w, i) { return btn37g("bs" + i, gAt([104, 496][i], 150, 1, '<g class="bobp34">' + sgn39(w, { fs: 46, w: 160, hang: false }) + "</g>" + hitAt(0, 0, 190, 120))); }).join("")); W.forEach(function (w, i) { ends37("bs", i, give); }); }
     function ask() { st = 1; two(); task("Which word is the right name? Tap it!", "它是什么？把正确的牌子送给它！"); say("d1"); }
     function give(i) {
-      if (my !== run || locked() || st !== 1) return; st = 2; hush(); if (!i) { SFX.boing(); in28("lf", gAt(300, 290, 2.3, '<g class="jmb39">' + pie39({ arm: "up", face: "o" }) + "</g>")); bad("Jump is an action. Which word names an animal?", "jump（跳）是动作。哪个词是动物的名称？"); return say("ebird", function () { in28("lf", gAt(300, 290, 2.3, pie39({ face: "sad" }))); st = 1; say("d1"); }); }
+      if (my !== run || locked() || st !== 1) return; st = 2; hush(); note(""); if (!i) { SFX.boing(); in28("lf", gAt(300, 290, 2.3, '<g class="jmb39">' + pie39({ arm: "up", face: "o" }) + "</g>")); bad("Jump is an action. Which word names an animal?", "jump（跳）是动作。哪个词是动物的名称？"); return say("ebird", function () { in28("lf", gAt(300, 290, 2.3, pie39({ face: "sad" }))); st = 1; say("d1"); }); }
       note(""); SFX.fanfare(); confetti(50); in28("ex", gAt(300, 52, 1, '<g class="pop28">' + sgn39("bird", { fs: 52, hang: false }) + "</g>")); in28("lf", gAt(300, 312, 2.2, '<g class="hop38">' + pie39({ face: "happy", arm: "up" }) + "</g>")); task("I am a bird!", "它终于知道自己是什么了！");
       say("d2", function () { // the signs come back, one light after the other
         in28("ex", ""); in28("bg", twn39({ night: 1 }) + '<g id="rw">' + tw39(["", "", ""]) + "</g>"); in28("lf", gAt(300, 90, 1, '<g class="bobp34">' + pie39({ face: "happy", arm: "up" }) + "</g>")); task("The signs are back!", "牌子一块一块回来啦！"); var K = ["school", "farm", "shop"];

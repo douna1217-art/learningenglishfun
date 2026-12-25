@@ -40,7 +40,7 @@ for i, (A, s, n, O) in enumerate([(['cow', 'doctor'], 'rides a', 'bike', ['jump'
     D['G4'].append(dict(id=n, A=A, s=s, w=n, O=O, tag='b'))
 for k, sp, t in [('guess', 't', 'Who took all the signs? Guess!'), ('g_wind', 't', 'The wind? We will see!'), ('g_cat', 't', 'The cat? We will see!'), ('g_else', 't', 'Somebody else? We will see!'),
     ('i1', 't', 'Hang the new signs! Tap the right place!'), ('i2', 't', 'Pop the noun!'), ('i3', 't', 'Person, place, animal, or thing? Tap the right station!'), ('i4', 't', 'Make your own funny town!'), ('pwho', 't', 'Pick one!'), ('film', 't', 'And now, your funny town! Enjoy the show!'),
-    ('c1', 't', 'Look! Who walked here? Tap the feet!'), ('c1b', 't', 'Three toes! A cat has round feet. So it is not the cat!'),
+    ('c1', 't', 'Look! Who walked here? Tap the footprints!'), ('c1b', 't', 'Three toes! A cat has round feet. So it is not the cat!'),
     ('c2', 't', 'Something is in the cart! Tap it!'), ('c2b', 't', 'A feather! The wind has no feathers. So it is not the wind!'),
     ('c3', 't', 'Where are the old signs? Tap the tree!'), ('c3b', 't', 'All the signs are high up in the tree! Somebody can fly!'),
     ('c4', 'p', 'What am I? What am I?'), ('end', 't', 'Who is up there? Climb the tree! Tap, tap, tap!'), ('l1', 't', 'Up!'), ('l2', 't', 'Up, up!'), ('l3', 'p', 'Hello! I took the signs. I am sorry!'),

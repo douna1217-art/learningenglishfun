@@ -17,7 +17,7 @@ const SIZES = { phone: [390, 844], tablet: [820, 1180], laptop: [1366, 690], wid
       if (g === 4) await pick('pwho', PK + r);
       await p.waitForFunction(([H, r]) => window[H] && window[H]().r === r && window[H]().can, [H, r], { polling: 30 }); await T(SLOW ? 1500 : 250); await shot(n); q = await st(H);
       const act = async t => { q = await st(H); const i = q.O.indexOf(t); await click(q.X[i], Array.isArray(q.Y) ? q.Y[i] : q.Y); }, key = g === 4 ? q.n : 'w_' + it.w;
-      for (const t of q.O.filter(t => t !== q.w)) { const m = n + '-' + t; await act(t); if (SLOW) { await T(1300); await shot(m + '-a'); } const a = await again(m); await can(H); await T(SLOW ? (g === 2 ? 4200 : 1500) : 60); await reread(m, a, key); }
+      for (const t of q.O.filter(t => t !== q.w)) { const m = n + '-' + t; await act(t); ok(SLOW ? !(await p.$('#note .bad')) : 1, m + ' old explanation still there'); if (SLOW) { await T(1300); await shot(m + '-a'); } const a = await again(m); await can(H); await T(SLOW ? (g === 2 ? 4200 : 1500) : 60); await reread(m, a, key); }
       await act(q.w); if (SLOW && g < 4) { await T(700); await shot(n + '-go'); } ok(await has('#note .ok'), n + ' right'); await T(SLOW ? 900 : 60); await shot(n + '-ok'); await T(SLOW ? 800 : 100); await shot(n + '-ok2');
       ok(!(await p.$('#nextq')) || r === R.length - 1, n + ' has a Next button in the middle of the mission'); await side(n); }
     if (g < 4) { await p.waitForFunction(() => window.__q && __q().can, null, { polling: 30 }); await T(250); await shot('clue' + g); await click(...(await st('__q')).P); await T(SLOW ? 1200 : 100); await shot('clue' + g + 'a'); await T(SLOW ? 2600 : 700); await shot('clue' + g + 'b'); ok(await has('#nextq'), 'clue ' + g); await side('clue' + g); }
