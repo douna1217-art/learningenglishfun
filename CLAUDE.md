@@ -11,6 +11,7 @@ A kids' English and math site. The owner reviews in Chinese: report in Chinese, 
   4. `git push origin HEAD:main`
   5. Poll the live site with `curl -L` and `?nocache=$RANDOM`.
 - Discuss new games, big redesigns and new books in chat first. The owner previews every new game before it goes live.
+- **Always work together with a helper agent**, on every job (the owner's standing rule): split the work at the start, and if the main session made a part alone, a helper checks it.
 - Build every new level together with a helper agent: the helper makes the animated lesson from a written brief, the main session makes the shared art and the games.
 - Test like a real child before handing over:
   - type key by key, drag, click through the whole flow;
