@@ -1,0 +1,448 @@
+{
+"G1": [
+{
+"id": "cow_hat",
+"w": "cow",
+"thg": "hat",
+"tag": "a",
+"q": "The cow's hat. Who is the owner?",
+"ans": "cow",
+"opts": [
+"cow",
+"duck",
+"pig"
+],
+"vt": "The cow is the owner: the cow's hat."
+},
+{
+"id": "pig_umbrella",
+"w": "pig",
+"thg": "umbrella",
+"tag": "a",
+"q": "The pig's umbrella. Who is the owner?",
+"ans": "pig",
+"opts": [
+"dog",
+"pig",
+"cow"
+],
+"vt": "The pig is the owner: the pig's umbrella."
+},
+{
+"id": "cow_duck",
+"w": "cow",
+"thg": "duck",
+"tag": "b",
+"q": "The cow's duck. Who is the owner?",
+"ans": "cow",
+"opts": [
+"duck",
+"cow",
+"dog"
+],
+"vt": "The cow is the owner: the cow's duck."
+},
+{
+"id": "duck_cow",
+"w": "duck",
+"thg": "cow",
+"tag": "b",
+"q": "The duck's cow. Who is the owner?",
+"ans": "duck",
+"opts": [
+"cow",
+"pig",
+"duck"
+],
+"vt": "The duck is the owner: the duck's cow."
+}
+],
+"G2": [
+{
+"id": "pig",
+"w": "pig",
+"A": [
+"pig"
+],
+"T": [
+"pig",
+"cat",
+"dog",
+"cow",
+"peacock"
+],
+"tag": "a",
+"q": "The pig's tail. Whose tail do we need?",
+"ans": "pig",
+"opts": [
+"pig",
+"cat",
+"dog",
+"cow"
+],
+"vt": "We need the pig's tail."
+},
+{
+"id": "cat",
+"w": "cat",
+"A": [
+"cat"
+],
+"T": [
+"cat",
+"dog",
+"cow",
+"peacock",
+"duck"
+],
+"tag": "a",
+"q": "The cat's tail. Whose tail do we need?",
+"ans": "cat",
+"opts": [
+"cat",
+"dog",
+"cow",
+"peacock"
+],
+"vt": "We need the cat's tail."
+},
+{
+"id": "cow",
+"w": "cow",
+"A": [
+"dog",
+"cow",
+"duck"
+],
+"T": [
+"cow",
+"dog",
+"peacock",
+"duck"
+],
+"tag": "a",
+"q": "The cow's tail. Whose tail do we need?",
+"ans": "cow",
+"opts": [
+"cow",
+"dog",
+"peacock",
+"duck"
+],
+"vt": "We need the cow's tail."
+},
+{
+"id": "duck",
+"w": "duck",
+"A": [
+"dog",
+"duck"
+],
+"T": [
+"duck",
+"dog",
+"peacock"
+],
+"tag": "a",
+"q": "The duck's tail. Whose tail do we need?",
+"ans": "duck",
+"opts": [
+"duck",
+"dog",
+"peacock"
+],
+"vt": "We need the duck's tail."
+}
+],
+"G3": [
+{
+"id": "map",
+"a": "This is",
+"b": "map.",
+"own": "Kim",
+"s": 1,
+"tag": "c",
+"q": "This is ☐ map. Which fits?",
+"ans": "Kim's",
+"opts": [
+"Kim",
+"Kim's"
+],
+"vt": "This is Kim's map."
+},
+{
+"id": "waves",
+"a": "",
+"b": "waves.",
+"own": "Ben",
+"s": 0,
+"tag": "c",
+"q": " ☐ waves. Which fits?",
+"ans": "Ben",
+"opts": [
+"Ben",
+"Ben's"
+],
+"vt": "Ben waves."
+},
+{
+"id": "swims",
+"a": "The",
+"b": "swims.",
+"own": "dog",
+"s": 0,
+"tag": "c",
+"q": "The ☐ swims. Which fits?",
+"ans": "dog",
+"opts": [
+"dog",
+"dog's"
+],
+"vt": "The dog swims."
+},
+{
+"id": "boat",
+"a": "I see the",
+"b": "boat.",
+"own": "duck",
+"s": 1,
+"tag": "c",
+"q": "I see the ☐ boat. Which fits?",
+"ans": "duck's",
+"opts": [
+"duck",
+"duck's"
+],
+"vt": "I see the duck's boat."
+}
+],
+"G4": [
+{
+"id": "bike",
+"thg": "bike",
+"A": [
+"dog",
+"cat"
+],
+"act": "rides",
+"tag": "b"
+},
+{
+"id": "umbrella",
+"thg": "umbrella",
+"A": [
+"pig",
+"farmer"
+],
+"act": "holds",
+"tag": "b"
+},
+{
+"id": "boat",
+"thg": "boat",
+"A": [
+"duck",
+"cat"
+],
+"act": "sits in",
+"tag": "b"
+},
+{
+"id": "bed",
+"thg": "bed",
+"A": [
+"cow",
+"teacher"
+],
+"act": "sleeps in",
+"tag": "b"
+}
+],
+"X": {
+"e1_cow_hat_duck": [
+"e1_cow_hat_duck",
+"Not the duck! Look at apostrophe s: the cow’s hat. The cow is the owner!",
+"不是鸭子的！看撇号 s 跟着谁，谁就是主人！"
+],
+"e1_cow_hat_pig": [
+"e1_cow_hat_pig",
+"Not the pig! Look at apostrophe s: the cow’s hat. The cow is the owner!",
+"不是小猪的！看撇号 s 跟着谁，谁就是主人！"
+],
+"e1_pig_umbrella_dog": [
+"e1_pig_umbrella_dog",
+"Not the dog! Look at apostrophe s: the pig’s umbrella. The pig is the owner!",
+"不是小狗的！看撇号 s 跟着谁，谁就是主人！"
+],
+"e1_pig_umbrella_cow": [
+"e1_pig_umbrella_cow",
+"Not the cow! Look at apostrophe s: the pig’s umbrella. The pig is the owner!",
+"不是奶牛的！看撇号 s 跟着谁，谁就是主人！"
+],
+"e1_cow_duck_duck": [
+"e1_cow_duck_duck",
+"The duck is only the toy! Look at apostrophe s: the cow’s duck. The cow is the owner!",
+"鸭子在这里只是玩具！看撇号 s 跟着谁，谁就是主人！"
+],
+"e1_cow_duck_dog": [
+"e1_cow_duck_dog",
+"Not the dog! Look at apostrophe s: the cow’s duck. The cow is the owner!",
+"不是小狗的！看撇号 s 跟着谁，谁就是主人！"
+],
+"e1_duck_cow_cow": [
+"e1_duck_cow_cow",
+"The cow is only the toy! Look at apostrophe s: the duck’s cow. The duck is the owner!",
+"奶牛在这里只是玩具！看撇号 s 跟着谁，谁就是主人！"
+],
+"e1_duck_cow_pig": [
+"e1_duck_cow_pig",
+"Not the pig! Look at apostrophe s: the duck’s cow. The duck is the owner!",
+"不是小猪的！看撇号 s 跟着谁，谁就是主人！"
+],
+"e2_pig_cat": [
+"e2_pig_cat",
+"Oh no, the cat’s tail! We need the pig’s tail. The pig is the owner!",
+"抓错尾巴啦！看撇号 s 前面是谁，就抓谁的尾巴！"
+],
+"e2_pig_dog": [
+"e2_pig_dog",
+"Oh no, the dog’s tail! We need the pig’s tail. The pig is the owner!",
+"抓错尾巴啦！看撇号 s 前面是谁，就抓谁的尾巴！"
+],
+"e2_pig_cow": [
+"e2_pig_cow",
+"Oh no, the cow’s tail! We need the pig’s tail. The pig is the owner!",
+"抓错尾巴啦！看撇号 s 前面是谁，就抓谁的尾巴！"
+],
+"e2_pig_peacock": [
+"e2_pig_peacock",
+"Oh no, the peacock’s tail! We need the pig’s tail. The pig is the owner!",
+"抓错尾巴啦！看撇号 s 前面是谁，就抓谁的尾巴！"
+],
+"e2_cat_dog": [
+"e2_cat_dog",
+"Oh no, the dog’s tail! We need the cat’s tail. The cat is the owner!",
+"抓错尾巴啦！看撇号 s 前面是谁，就抓谁的尾巴！"
+],
+"e2_cat_cow": [
+"e2_cat_cow",
+"Oh no, the cow’s tail! We need the cat’s tail. The cat is the owner!",
+"抓错尾巴啦！看撇号 s 前面是谁，就抓谁的尾巴！"
+],
+"e2_cat_peacock": [
+"e2_cat_peacock",
+"Oh no, the peacock’s tail! We need the cat’s tail. The cat is the owner!",
+"抓错尾巴啦！看撇号 s 前面是谁，就抓谁的尾巴！"
+],
+"e2_cat_duck": [
+"e2_cat_duck",
+"Oh no, the duck’s tail! We need the cat’s tail. The cat is the owner!",
+"抓错尾巴啦！看撇号 s 前面是谁，就抓谁的尾巴！"
+],
+"e2_cow_dog": [
+"e2_cow_dog",
+"Oh no, the dog’s tail! We need the cow’s tail. The cow is the owner!",
+"抓错尾巴啦！看撇号 s 前面是谁，就抓谁的尾巴！"
+],
+"e2_cow_peacock": [
+"e2_cow_peacock",
+"Oh no, the peacock’s tail! We need the cow’s tail. The cow is the owner!",
+"抓错尾巴啦！看撇号 s 前面是谁，就抓谁的尾巴！"
+],
+"e2_cow_duck": [
+"e2_cow_duck",
+"Oh no, the duck’s tail! We need the cow’s tail. The cow is the owner!",
+"抓错尾巴啦！看撇号 s 前面是谁，就抓谁的尾巴！"
+],
+"e2_duck_dog": [
+"e2_duck_dog",
+"Oh no, the dog’s tail! We need the duck’s tail. The duck is the owner!",
+"抓错尾巴啦！看撇号 s 前面是谁，就抓谁的尾巴！"
+],
+"e2_duck_peacock": [
+"e2_duck_peacock",
+"Oh no, the peacock’s tail! We need the duck’s tail. The duck is the owner!",
+"抓错尾巴啦！看撇号 s 前面是谁，就抓谁的尾巴！"
+],
+"e3_map": [
+"e3_map",
+"The map has an owner: Kim! The owner needs apostrophe s.",
+"这个东西有主人！主人的后面要加撇号 s。"
+],
+"e3_waves": [
+"e3_waves",
+"Waves is an action, not a thing! Ben is not an owner here. No apostrophe s!",
+"这里后面是动作，不是东西！Ben 不是主人，不加撇号 s。"
+],
+"e3_swims": [
+"e3_swims",
+"Swims is an action, not a thing! The dog is not an owner here. No apostrophe s!",
+"这里后面是动作，不是东西！dog 不是主人，不加撇号 s。"
+],
+"e3_boat": [
+"e3_boat",
+"The boat has an owner: the duck! The owner needs apostrophe s.",
+"这个东西有主人！主人的后面要加撇号 s。"
+],
+"e4_bike_dog": [
+"e4_bike_dog",
+"The bike’s dog? Then the bike is the owner! First the owner, then the thing.",
+"这样自行车就成了主人！先说主人，再说东西。"
+],
+"e4_bike_cat": [
+"e4_bike_cat",
+"The bike’s cat? Then the bike is the owner! First the owner, then the thing.",
+"这样自行车就成了主人！先说主人，再说东西。"
+],
+"e4_umbrella_pig": [
+"e4_umbrella_pig",
+"The umbrella’s pig? Then the umbrella is the owner! First the owner, then the thing.",
+"这样雨伞就成了主人！先说主人，再说东西。"
+],
+"e4_umbrella_farmer": [
+"e4_umbrella_farmer",
+"The umbrella’s farmer? Then the umbrella is the owner! First the owner, then the thing.",
+"这样雨伞就成了主人！先说主人，再说东西。"
+],
+"e4_boat_duck": [
+"e4_boat_duck",
+"The boat’s duck? Then the boat is the owner! First the owner, then the thing.",
+"这样小船就成了主人！先说主人，再说东西。"
+],
+"e4_boat_cat": [
+"e4_boat_cat",
+"The boat’s cat? Then the boat is the owner! First the owner, then the thing.",
+"这样小船就成了主人！先说主人，再说东西。"
+],
+"e4_bed_cow": [
+"e4_bed_cow",
+"The bed’s cow? Then the bed is the owner! First the owner, then the thing.",
+"这样床就成了主人！先说主人，再说东西。"
+],
+"e4_bed_teacher": [
+"e4_bed_teacher",
+"The bed’s teacher? Then the bed is the owner! First the owner, then the thing.",
+"这样床就成了主人！先说主人，再说东西。"
+],
+"e5_bath": [
+"e5_bath",
+"The bath’s frog? Then the bath is the owner! First the owner, then the thing.",
+"这样浴缸就成了主人！先说主人，再说东西。"
+],
+"e5_Pip": [
+"e5_Pip",
+"Pip is only a name! The owner needs apostrophe s: Pip’s cup.",
+"Pip 只是一个名字！主人的后面要加撇号 s。"
+],
+"e5_Dot": [
+"e5_Dot",
+"Dot is only a name! The owner needs apostrophe s: Dot’s cup.",
+"Dot 只是一个名字！主人的后面要加撇号 s。"
+],
+"e5_Zip": [
+"e5_Zip",
+"Zip is only a name! The owner needs apostrophe s: Zip’s cup.",
+"Zip 只是一个名字！主人的后面要加撇号 s。"
+]
+}
+}
