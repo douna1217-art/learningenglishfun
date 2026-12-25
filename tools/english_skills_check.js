@@ -92,7 +92,7 @@ setTimeout(() => { console.log("TIMED OUT: english_skills_check took over 420 s"
     ok(await page.isHidden("#readerOverlay"), name + ": a Grade 1 level that is not made yet does not open");
     await tap(page.locator("#viewSkills [data-sk=back]"));
     await page.evaluate(() => { localStorage.removeItem("lef_skills_grades"); });
-    // Grade 2 shows its whole plan: 9 units, 21 levels; the ones that are not made yet say Coming soon and do not open
+    // Grade 2 shows its whole plan: 9 units, 21 levels, all made
     await tap(page.locator('#viewSkills [data-g="Grade 2"]'));
     await page.waitForSelector("#viewSkills .lvt");
     const g2 = await page.evaluate(() => { const L = window.EnglishSkills.levels("Grade 2", "grammar"), q = (s) => document.querySelectorAll("#viewSkills " + s).length; return { units: q(".sku"), casts: q(".sku .cast"), lv: q(".lvt"), off: q(".lvt.off"), ready: L.filter((l) => l.file).length, ids: new Set(L.map((l) => l.id)).size }; });
@@ -100,8 +100,6 @@ setTimeout(() => { console.log("TIMED OUT: english_skills_check took over 420 s"
     ok((await page.getAttribute("#viewSkills .lvt.next", "data-id")) === "g2-collective-nouns", name + ": the Grade 2 Next ring is on the first level");
     await wide("on the Grade 2 levels");
     await shot("3grade2");
-    await tap(page.locator('#viewSkills .lvt[data-id="g2-dictionary"]'));
-    ok(await page.isHidden("#readerOverlay"), name + ": a level that is not made yet does not open");
     await tap(page.locator("#viewSkills [data-sk=back]"));
     await page.evaluate(() => { localStorage.removeItem("lef_skills_grades"); });
     await tap(page.locator('#viewSkills [data-g="Grade 3"]'));

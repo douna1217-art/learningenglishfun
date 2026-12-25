@@ -6,7 +6,7 @@ x,_=sf.read('maisie_oink.wav'); e=np.convolve(np.abs(x),np.ones(240)/240,'same')
 def oink(f,l): # the piglet: a high short call
     m=call(sn,'To Manipulation',.005,110,500); pt=call('Create PitchTier','p',0,sn.xmax); [call(pt,'Add point',sn.xmax*q,f*z) for q,z in ((0,.85),(.45,1.25),(1,.95))]; dt=call('Create DurationTier','d',0,sn.xmax); call(dt,'Add point',0,l/sn.xmax); call([m,pt],'Replace pitch tier'); call([m,dt],'Replace duration tier'); y=call(m,'Get resynthesis (overlap-add)').values[0]; return y*.19/np.sqrt(np.mean(y**2))
 for i,b in enumerate(OINK): y=oink(430 if i%2 else 390,.27); p=int(tim(INTRO+b)*SR); v[p:p+len(y)]+=y
-v=air(v); m=band(''); L=min(len(v),len(m),int(tim(INTRO+TOTAL)*SR)); v=v[:L]; m=m[:L]; e=np.convolve(np.abs(v),np.ones(2400)/2400,'same'); y=v*1.9+m*.34*(1-.3*np.clip(e/.08,0,1)); f=int(.5*SR); y[-f:]*=np.linspace(1,0,f); y*=.92/np.abs(y).max(); sf.write('song_plain.wav',y,SR); subprocess.run(['ffmpeg','-loglevel','error','-y','-i','song_plain.wav','-b:a','112k','song_plain.mp3'],check=True)
+v=air(v); m=band(''); L=min(len(v),len(m),int(tim(INTRO+TOTAL)*SR)); v=v[:L]; m=m[:L]; e=np.convolve(np.abs(v),np.ones(2400)/2400,'same'); y=v*1.9+m*.34*(1-.3*np.clip(e/.08,0,1)); f=int(.5*SR); y[-f:]*=np.linspace(1,0,f); y*=.92/np.abs(y).max(); sf.write("V.wav",v*1.9,SR); sf.write("M.wav",m*.34,SR); sf.write("song_plain.wav",y,SR); subprocess.run(['ffmpeg','-loglevel','error','-y','-i','song_plain.wav','-b:a','112k','song_plain.mp3'],check=True)
 bad=0
 for vv,w,b,notes,nl in chk:
     x=INTRO+b

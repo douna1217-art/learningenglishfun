@@ -7,7 +7,7 @@ def achoo(n,f): # a sneeze that belongs to the tune: ah- climbs, -choo falls
     x,_=sf.read(n+'_achoo.wav'); e=np.convolve(np.abs(x),np.ones(240)/240,'same'); k=np.where(e>e.max()*.04)[0]; x=x[k[0]:k[-1]]; sn=parselmouth.Sound(x,SR); l=tim(1.35)
     m=call(sn,'To Manipulation',.005,75,600); pt=call('Create PitchTier','p',0,sn.xmax); [call(pt,'Add point',sn.xmax*q,f*z) for q,z in ((0,.85),(.4,1.2),(.55,1.35),(1,.8))]; dt=call('Create DurationTier','d',0,sn.xmax); call(dt,'Add point',0,l/sn.xmax); call([m,pt],'Replace pitch tier'); call([m,dt],'Replace duration tier'); y=call(m,'Get resynthesis (overlap-add)').values[0]; return y*.17/np.sqrt(np.mean(y**2))
 for b,(n,f) in zip(ACH,(('ana',300),('brian',150),('ava',230),('ana',300),('brian',165))): y=achoo(n,f); p=int(tim(INTRO+b)*SR); v[p:p+len(y)]+=y
-v=air(v); m=band(''); L=min(len(v),len(m),int(tim(INTRO+TOTAL)*SR)); v=v[:L]; m=m[:L]; e=np.convolve(np.abs(v),np.ones(2400)/2400,'same'); y=v*1.9+m*.34*(1-.3*np.clip(e/.08,0,1)); f=int(.5*SR); y[-f:]*=np.linspace(1,0,f); y*=.92/np.abs(y).max(); sf.write('song_plain.wav',y,SR); subprocess.run(['ffmpeg','-loglevel','error','-y','-i','song_plain.wav','-b:a','112k','song_plain.mp3'],check=True)
+v=air(v); m=band(''); L=min(len(v),len(m),int(tim(INTRO+TOTAL)*SR)); v=v[:L]; m=m[:L]; e=np.convolve(np.abs(v),np.ones(2400)/2400,'same'); y=v*1.9+m*.34*(1-.3*np.clip(e/.08,0,1)); f=int(.5*SR); y[-f:]*=np.linspace(1,0,f); y*=.92/np.abs(y).max(); sf.write("V.wav",v*1.9,SR); sf.write("M.wav",m*.34,SR); sf.write("song_plain.wav",y,SR); subprocess.run(['ffmpeg','-loglevel','error','-y','-i','song_plain.wav','-b:a','112k','song_plain.mp3'],check=True)
 bad=0
 for vv,w,b,notes,nl in chk:
     x=INTRO+b

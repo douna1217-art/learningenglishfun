@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // Browser check of the Grade 2 grammar levels played the way a child plays them (needs Playwright with Chromium):
-//   node tools/grade2_levels_check.js 1|2|…|19      (1 collective nouns, 2 and 3 reflexive pronouns: one, more than one, 4 complete sentences, 5 expanding sentences, 6 rearranging sentences, 7 compound sentences, 8 and 9 irregular past tense: a new vowel, very different words, 10 irregular plural nouns, 11 adjectives and adverbs, 12 adjective or adverb, 13 capital letters in names of places, 14 capital letters in names of holidays and products, 15 commas in letters, 16 and 17 contractions: am/is/are, not, 18 one owner: ’s, 19 spelling with ge and dge; SIZE=phone|tablet|laptop, SHOTS=dir)
+//   node tools/grade2_levels_check.js 1|2|…|21      (1 collective nouns, 2 and 3 reflexive pronouns: one, more than one, 4 complete sentences, 5 expanding sentences, 6 rearranging sentences, 7 compound sentences, 8 and 9 irregular past tense: a new vowel, very different words, 10 irregular plural nouns, 11 adjectives and adverbs, 12 adjective or adverb, 13 capital letters in names of places, 14 capital letters in names of holidays and products, 15 commas in letters, 16 and 17 contractions: am/is/are, not, 18 one owner: ’s, 19 and 20 spelling with ge and dge, oi and oy, 21 using a dictionary; SIZE=phone|tablet|laptop, SHOTS=dir)
 // Home page → English Skills → Grammar → Grade 2 → the level with the yellow "Next" ring → the lesson (Start, the voice loads from its file, then Skip)
 //   → the game page → every question of the four games, each game with a wrong try first → the child's own photo, show or party
 //   → the end screen → stars, the pet's stars, Smart Review cards, the parent report.
 const LV = process.argv[2] || "1", GAMES = [1, 2, 3, 4],
   // the levels on the site in the order of the Grade 2 page: the Next ring is on a level when all those before it are done
-  ORDER = ["collective-nouns", "irregular-plurals", "reflexive-pronouns-1", "reflexive-pronouns-2", "irregular-past-1", "irregular-past-2", "adjectives-adverbs", "choose-adjective-adverb", "complete-sentences", "expand-sentences", "rearrange-sentences", "compound-sentences", "capitals-places", "capitals-holidays-products", "letter-commas", "contractions-1", "contractions-2", "singular-possessives", "spelling-ge-dge"].map((x) => "g2-" + x);
+  ORDER = ["collective-nouns", "irregular-plurals", "reflexive-pronouns-1", "reflexive-pronouns-2", "irregular-past-1", "irregular-past-2", "adjectives-adverbs", "choose-adjective-adverb", "complete-sentences", "expand-sentences", "rearrange-sentences", "compound-sentences", "capitals-places", "capitals-holidays-products", "letter-commas", "contractions-1", "contractions-2", "singular-possessives", "spelling-ge-dge", "spelling-oi-oy", "dictionary"].map((x) => "g2-" + x);
 const [ID, WANT, TAGS, NAME, MISS] = {
   1: ["g2-collective-nouns", "4+5+5+4", /^t-g[mpat]$/, /集合名词/, /一整群|表示人|表示动物|表示东西/],
   2: ["g2-reflexive-pronouns-1", "5+5+5+4", /^t-r[mhvs]$/, /反身代词（单数）/, /myself|himself|反身代词/],
@@ -27,6 +27,8 @@ const [ID, WANT, TAGS, NAME, MISS] = {
   17: ["g2-contractions-2", "4+5+4+4", /^t-nt[abcd]$/, /缩写形式（not）/, /缩写|撇号|n't|not/],
   18: ["g2-singular-possessives", "4+5+4+4", /^t-ow[abcd]$/, /名词所有格（单数）/, /主人|撇号|dog's|’s/],
   19: ["g2-spelling-ge-dge", "4+5+4+4", /^t-gd[abc]$/, /拼写规律：ge 和 dge/, /元音/],
+  20: ["g2-spelling-oi-oy", "4+5+4+4", /^t-oy[abc]$/, /拼写规律：oi 和 oy/, /词尾|后面还有字母|听一听/],
+  21: ["g2-dictionary", "4+4+5+4", /^t-dic[abc]$/, /查字典检查拼写/, /字母|查字典/],
 }[LV], TOTAL = WANT.split("+").reduce((a, x) => a + +x, 0), DONE = ORDER.slice(0, ORDER.indexOf(ID));
 const http = require("http"), fs = require("fs"), path = require("path");
 const SITE = path.join(__dirname, "..", "site");
@@ -143,18 +145,20 @@ setTimeout(() => { console.log("TIMED OUT: grade2_levels_check took over 540 s")
       }
       await next(); await at(...(await G("__q")).P); await pick("c4b", 1); await can("__p"); for (let z = 0; z < 4; z++) { await at(300, 290); await sleep(150); } await next(); ok((await can("__e")).can, name + ": the song starts"); await sleep(600);
     };
-    // levels 15 to 19: also one mission per game; each game has a wrong try first
+    // levels 15 to 21: also one mission per game; each game has a wrong try first
     const mission2 = async () => {
-      const L15 = LV === "15", L17 = LV === "17", L18 = LV === "18", L19 = LV === "19", pick = async (k, i) => { await fr.waitForFunction((k) => window.__k && window.__k().can && window.__k().k === k, k, { timeout: 40000 }); const q = await G("__k"); await at(q.X[i % q.X.length], q.Y); };
+      const L15 = LV === "15", L17 = LV === "17", L18 = LV === "18", L19 = LV === "19", L20 = LV === "20", L21 = LV === "21", pick = async (k, i) => { await fr.waitForFunction((k) => window.__k && window.__k().can && window.__k().k === k, k, { timeout: 40000 }); const q = await G("__k"); await at(q.X[i % q.X.length], q.Y); };
       const explained = async (g) => { ok(await sees("#note .bad"), name + ": a wrong try is explained (game " + g + ")"); R.notes.push("g" + g + " wrong: " + await note()); await shot2(g + "-wrong"); };
       const wait = (f, a) => fr.waitForFunction(f, a, { polling: 15, timeout: 40000 });
-      const clue = async () => { await wait(() => window.__q && window.__q().can && document.querySelector(".pk10, #th")); for (let z = 0; z < 30 && !(await nextq()); z++) { const q = await G("__q"); if (q.can) await at(...q.P); await sleep(150); } };
+      const clue = async () => { await wait((n) => window.__q && window.__q().can && (n || document.querySelector(".pk10, #th")), L20 || L21); for (let z = 0; z < 30 && !(await nextq()); z++) { const q = await G("__q"); if (q.can) await at(...q.P); await sleep(150); } };
       for (const [gi, g] of GAMES.entries()) {
         const F = "__" + "abcd"[gi]; if (g === 1) await pick(L15 ? "seat" : "guess", 1);
         for (let i = 0; i < n[gi]; i++) {
           const it = run["R" + g][i], W = i === 0, my = L15 && g === 4;
           if (L17) { if (g === 4 && it.id !== "we") await pick({ who: "pwho", cat: "pcat", you: "pyou" }[it.id], 1); }
           else if (L18 || L19) { if (g === 4 && W) for (const k of [L18 ? "ppup" : "pstar", "pname"]) await pick(k, 1); }
+          else if (L20) { if (g === 4 && W) for (const k of ["ptoy", "pname"]) await pick(k, 1); }
+          else if (L21) { if (g === 4) for (const k of ["pani", "pact"]) await pick(k, i); }
           else if (g === 4) await pick(L15 ? { g: "i4g", b: "i4b", c: "i4c", s: "i4s" }[it.id] : { drm: "pdr", bas: "pba", hrn: "phr", you: "pst" }[it.id], 1);
           if (my && it.id === "b") { await wait(() => window.__k && window.__k().k === "i4c"); continue; } // the body of the letter: chosen, nothing to answer
           await wait(([F, i]) => window[F] && window[F]().can && window[F]().r === i, [F, i]);
@@ -167,6 +171,13 @@ setTimeout(() => { console.log("TIMED OUT: grade2_levels_check took over 540 s")
             const two = g < 3, good = (q) => (two ? q.w : q.O.indexOf(q.w)), go = async (q, k) => at(q.X[k], L19 && g === 2 ? 120 : q.Y), no = (q) => q.X.findIndex((_, k) => k !== good(q));
             let q = await can(F); if (W) { await go(q, no(q)); await explained(g); q = await can(F); } await go(q, good(q));
             if (L19 && g === 3) { await wait(() => window.__c().st === 1 && window.__c().can); q = await can(F); await go(q, good(q)); }
+          } else if (L20 || L21) {
+            // every place carries its word or letters (O); w is the right one
+            const go = async (q, t) => { const k = q.O.indexOf(t); await at(q.X[k], Array.isArray(q.Y) ? q.Y[k] : q.Y); }, no = (q) => q.O.find((t) => t && t !== q.w), step = async (w) => { let q = await can(F); if (w) { await go(q, no(q)); await explained(g); q = await can(F); } await go(q, q.w); };
+            if (L20 && g === 2) { const z = (await can(F)).n; await step(W); await wait((z) => window.__b().n === z + 1 && window.__b().can, z); await step(false); } // two words on each line
+            else if (L20 && g === 3) { await step(false); await wait(() => window.__c().st === 1 && window.__c().can); await step(W); } // open the right chest, then choose its letters
+            else if (L21 && g === 3) { for (const k of [0, 1]) { await wait((k) => window.__c().k === k && window.__c().can, k); await step(W && !k); } await wait(() => window.__c().st === 1 && window.__c().can); await step(false); } // back or forward twice, then the letters
+            else await step(W);
           } else if (L15 && g === 1) {
             const drop = async (k) => { const s = (await can(F)).P.find((z) => z[0] === k); await at(s[1], s[2]); };
             if (W) { await drop("b"); await explained(g); ok(!Object.keys((await can(F)).put).length, name + ": the wrong comma does not stay"); }
@@ -196,9 +207,10 @@ setTimeout(() => { console.log("TIMED OUT: grade2_levels_check took over 540 s")
       }
       // the end of the story: the bottle and the whale (15), the band and the crickets (16)
       if (L15) for (const id of ["throw", "mail"]) { await wait((id) => window.__q && window.__q().id === id && window.__q().can, id); await at(...(await G("__q")).P); }
-      else { await wait(() => window.__q && window.__q().id === "band" && window.__q().can); for (let z = 0; z < 12; z++) { const q = await G("__q"); if (!q.can) break; await at(...q.P); await sleep(150); } }
+      else { await wait(() => window.__q && window.__q().id === "band" && window.__q().can); for (let z = 0; z < (L21 ? 3 : 12); z++) { const q = L21 ? await can("__q") : await G("__q"); if (!q.can) break; await at(...q.P); await sleep(150); } }
       for (let z = 0; z < (L15 ? 4 : 3); z++) { await wait((z) => window.__p && window.__p().n === z && window.__p().can, z); await at(...(await G("__p")).S); }
       if (L18 || L19) { await wait(() => document.querySelector("#lt")); await sleep(300); await at(L18 ? 380 : 470, 230); } // the light: who is there?
+      if (L20 || L21) { await wait(() => document.querySelector("#lt")); await sleep(300); await at(...(L20 ? [400, 180] : [300, 296])); } // the last word goes home
       await next(); ok((await can("__e")).can, name + ": the song starts"); await sleep(600);
     };
     if (+LV > 14) await mission2(); else if (+LV > 13) await mission(); else for (const [gi, g] of GAMES.entries()) {

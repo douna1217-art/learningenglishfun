@@ -154,16 +154,18 @@
   function gal37s(n) { for (var i = 0; i < n; i++) [0, 0.09, 0.18].forEach(function (d, k) { beepX(150 + k * 24, i * 0.38 + d, 0.05, "square"); }); }
   // a little march for the parade (our own), one step = 0.25 s, 48 steps
   var MR37 = [72, 0, 76, 76, 79, 0, 76, 0, 77, 0, 74, 74, 71, 0, 67, 0, 72, 0, 76, 76, 79, 0, 84, 0, 83, 81, 79, 77, 76, 0, 0, 0, 81, 0, 77, 77, 79, 0, 76, 0, 74, 76, 77, 74, 72, 0, 72, 0];
-  function mar37(i) { var m = MR37[i], h = function (n) { return 440 * Math.pow(2, (n - 69) / 12); }; if (m) { beepX(h(m), 0, 0.2, "square"); beepX(h(m) * 2, 0, 0.06, "sine"); } if (i % 2 === 0) beepX(h([48, 55][i / 2 % 2]), 0, 0.16, "triangle"); }
-  function show37(done) { // the whole parade once from the beginning, about 12 seconds, with a march
+  function mar37(i) { var m = MR37[i], h = function (n) { return 440 * Math.pow(2, (n - 69) / 12); }; if (m) { beepX(h(m), 0, 0.045, "square"); beepX(h(m) * 2, 0, 0.02, "sine"); } if (i % 2 === 0) beepX(h([48, 55][i / 2 % 2]), 0, 0.07, "triangle"); }
+  function show37(done) { // the whole parade once from the beginning, with a voice and a soft march
     run++; var my = run, m = my37(); gtitle.innerHTML = "<b>🎉 " + m.n + "'s parade</b><span>你的玩具大游行！</span>"; window.__d = null;
     world('<g id="fr"></g><g id="cp"></g><g id="fx" pointer-events="none"></g>'); pn31("<b>Enjoy your toy parade!</b>", "请欣赏你的玩具大游行！");
     in28("fr", str37g() + gAt(300, 312, 1.7, '<g class="mch37g">' + mytoy37g() + "</g>")); in28("cp", gAt(300, 40, 1, R30(-190, -32, 380, 64, 14, "#FFD84D", "#9C5E00", 5) + tt9("Here comes " + m.n + "!", 0, 13, 38, "#5A2A5E", 800)));
     say("film", function () {
-      for (var i = 0; i < 48; i++) (function (i) { later(function () { if (!FAST) mar37(i); }, T(i * 250)); })(i);
-      R4.forEach(function (it, i) { later(function () { in28("fr", scn37g(it.w, 1)); in28("cp", sen37g(it.s.replace("N", m.n), it.w, 1, 300, 34, 35, 590)); window.__f = i + 1; }, T(i * 3000)); });
-      later(function () { in28("cp", ""); in28("fr", str37g() + gAt(110, 312, 1.1, '<g class="hop35">' + kid37g({ arm: "up" }) + "</g>") + gAt(490, 312, 1.1, '<g class="hop35">' + sailor37g({ arm: "up" }) + "</g>") + gAt(300, 308, 1.7, '<g class="mch37g">' + mytoy37g() + "</g>")); SFX.cheer(); confetti(50); }, T(12000));
-      later(function () { clue4(done); }, T(14200));
+      // soft music goes on while the voice tells what happens in the parade
+      var over = false; (function beat(i) { if (over || my !== run) return; if (!FAST) mar37(i % 48); later(function () { beat(i + 1); }, T(250)); })(0);
+      (function next(i) {
+        if (i === R4.length) { over = true; in28("cp", ""); in28("fr", str37g() + gAt(110, 312, 1.1, '<g class="hop35">' + kid37g({ arm: "up" }) + "</g>") + gAt(490, 312, 1.1, '<g class="hop35">' + sailor37g({ arm: "up" }) + "</g>") + gAt(300, 308, 1.7, '<g class="mch37g">' + mytoy37g() + "</g>")); SFX.cheer(); confetti(50); return later(function () { clue4(done); }, T(2200)); }
+        var it = R4[i], t = Date.now(); in28("fr", scn37g(it.w, 1)); in28("cp", sen37g(it.s.replace("N", m.n), it.w, 1, 300, 34, 35, 590)); window.__f = i + 1; say("s_" + it.w + "_" + m.n.toLowerCase(), function () { later(function () { next(i + 1); }, Math.max(T(300), T(3000) - (Date.now() - t))); });
+      })(0);
     });
   }
 

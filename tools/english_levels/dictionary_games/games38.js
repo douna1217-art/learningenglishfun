@@ -138,15 +138,18 @@
   function snd38(c) { if (c === "drum") [0, 240, 480, 960, 1200, 1440].forEach(function (d) { later(SFX.drum, T(d)); }); else if (c === "cup") SFX.spl34(); else if (c === "cake") SFX.boing(); else if (c === "moon") SFX.whoosh(); else SFX.chime(); }
   // a funny little tune for the book (our own), one step = 0.25 s, 48 steps
   var MR38 = [67, 0, 71, 0, 74, 74, 0, 72, 71, 0, 67, 0, 69, 0, 72, 0, 76, 76, 0, 74, 72, 0, 69, 0, 71, 0, 74, 0, 79, 79, 0, 78, 76, 0, 74, 72, 71, 0, 69, 0, 74, 0, 71, 0, 67, 0, 67, 0];
-  function mar38(i) { var m = MR38[i], h = function (n) { return 440 * Math.pow(2, (n - 69) / 12); }; if (m) { beepX(h(m), 0, 0.16, "triangle"); beepX(h(m + 12), 0, 0.07, "square"); } if (i % 2 === 0) beepX(h([43, 50][i / 2 % 2]), 0, 0.15, "triangle"); }
-  function show38(done) { // the whole little book from A to Z, about 13 seconds
+  function mar38(i) { var m = MR38[i], h = function (n) { return 440 * Math.pow(2, (n - 69) / 12); }; if (m) { beepX(h(m), 0, 0.06, "triangle"); beepX(h(m + 12), 0, 0.02, "square"); } if (i % 2 === 0) beepX(h([43, 50][i / 2 % 2]), 0, 0.07, "triangle"); }
+  function show38(done) { // the whole little book from A to Z, read aloud
     run++; var my = run, E = ent38g(); gtitle.innerHTML = "<b>📖 My Silly Dictionary</b><span>我的搞笑字典</span>"; window.__d = null;
     world('<g id="fr"></g><g id="fx" pointer-events="none"></g>'); pn31("<b>Enjoy your silly dictionary!</b>", "请欣赏你自己做的字典！");
     in28("fr", lib38({ day: 1 }) + '<g class="pop28">' + gAt(300, 322, 1.6, dic38({ face: "happy", t: "SILLY" })) + "</g>");
     say("film", function () {
-      for (var i = 0; i < 48; i++) (function (i) { later(function () { if (!FAST) mar38(i); }, T(i * 250)); })(i);
-      E.forEach(function (e, i) { later(function () { in28("fr", '<g class="pop28">' + slp38(e, 1) + "</g>"); SFX.pag38(); window.__f = i + 1; }, T(i * 3000)); });
-      later(function () { SFX.cheer(); confetti(50); }, T(11200)); later(function () { clue4(done); }, T(13200));
+      // soft music goes on while the voice reads every page
+      var over = false; (function beat(i) { if (over || my !== run) return; if (!FAST) mar38(i % 48); later(function () { beat(i + 1); }, T(250)); })(0);
+      (function next(i) {
+        if (i === E.length) { over = true; SFX.cheer(); confetti(50); return later(function () { clue4(done); }, T(2000)); }
+        var t = Date.now(); in28("fr", '<g class="pop28">' + slp38(E[i], 1) + "</g>"); SFX.pag38(); window.__f = i + 1; say("s_" + E[i].w + "_" + E[i].c, function () { later(function () { next(i + 1); }, Math.max(T(300), T(3000) - (Date.now() - t))); });
+      })(0);
     });
   }
 
