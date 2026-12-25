@@ -10,7 +10,14 @@
     return R30(-W / 2, -H / 2, W, H, 13, o.hide ? "#fff" : c[2], o.hide ? "#5B6B86" : c[0], 5) + (o.hide ? R30(-T / 2, -fs * 0.57, w1, fs * 1.14, 8, "#FFF3B0", "#E08A00", 4) : '<text x="' + -T / 2 + '" y="' + fs * 0.35 + '" ' + F + ' fill="' + (p ? c[0] : K19) + '">' + a + "</text>") + '<text x="' + (-T / 2 + w1 + fs * 0.3) + '" y="' + fs * 0.35 + '" ' + F + ' fill="' + K19 + '">' + v + (o.end || ".") + "</text>";
   }
   /* ---------- the people, about 115 high; o.arm "" | up | wave, o.face "" | o ---------- */
+  // somebody who waves: the hand is high, beside the head, and swings from side to side
+  function wav47(w, o) {
+    var q = { w47: 1, arm: "wave", face: o.face, cook: o.cook, jac: o.jac }, h;
+    if (w !== "queen") return prs47(w, q).replace('rotate(-160 17 -62)', 'rotate(-138 17 -62) translate(17 -62) scale(1 1.16) translate(-17 62)').replace('class="wv16"', 'class="wav47"');
+    q.arm = ""; h = prs47(w, q); return h.replace(/<path d="M20 -78 Q38 -64 32 -44"/, '<g class="wavq47"><path d="M20 -78 Q44 -76 50 -112"').replace(/<path d="M20 -78 Q38 -64 32 -44"/, '<path d="M20 -78 Q44 -76 50 -112"').replace(/<circle cx="32" cy="-38"([^>]*)\/>/, '<circle cx="51" cy="-120"$1/></g>');
+  }
   function prs47(w, o) {
+    if (o && o.arm === "wave" && !o.w47) return wav47(w, o);
     o = o || {}; var a = o.arm || "", m = function (q, x) { q.arm = a; return '<g transform="scale(1.1)">' + man16(q) + (x || "") + (o.face === "o" ? '<ellipse cx="0" cy="-73.500" rx="9" ry="5.500" fill="' + (q.skin || "#F6C9A0") + '"/><ellipse cx="0" cy="-73" rx="5" ry="5.500" fill="#8E2415"' + s19(K17, 2) + "/>" : "") + "</g>"; };
     if (w === "Dad" || w === "Mom" || w === "Kim" || w === "Mia" || w === "Ben") return person17(w, { arm: a, face: o.face });
     if (w === "Grandma") return '<circle cx="0" cy="-122" r="12" fill="#C9CDD6"' + s19(K17, 3) + "/>" + m({ hair: "#C9CDD6", shirt: o.jac ? "#3A3F55" : "#A97AE0", pants: "#33437F" }, (o.jac ? '<path d="M0 -66 V-32"' + s19("#D9DEE8", 3) + "/>" : '<path d="M-17 -40 H17 L25 -8 H-25Z" fill="#A97AE0"' + s19(K17, 2.6) + '/><circle cy="-60" r="4" fill="#FFD84D"' + s19(K17, 2) + "/>") + '<circle cx="-7" cy="-83" r="7" fill="none"' + s19("#7A3FC0", 2.6) + '/><circle cx="7" cy="-83" r="7" fill="none"' + s19("#7A3FC0", 2.6) + "/>");

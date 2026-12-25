@@ -6,7 +6,7 @@
   function one47(w, v, i, f) {
     var d = i ? ' style="animation-delay:-' + (i * 0.17).toFixed(2) + 's"' : "", G = function (c, h) { return c ? '<g class="' + c + '"' + d + ">" + h + "</g>" : h; };
     if (w === "ball") return G(v ? "jmp45" : "", bal47()); if (w === "clock") return G(v === "ring" ? "shv40" : v ? "dan47" : "", gAt(0, -46, 1, alr47(v === "ring"))); if (w === "kite") return G(v ? "dan47" : "", kite32(0.8));
-    return v === "sing" ? prs47(w, { face: "o" }) + nts47() : v === "wave" && w !== "king" ? prs47(w, { arm: "wave" }) : G(v === "jump" ? "jmp45" : v === "dance" ? "dan47" : v ? "shw45" : "", prs47(w, { arm: v === "wave" ? "wave" : v ? "up" : "", face: f || "" }));
+    return v === "sing" ? prs47(w, { face: "o" }) + nts47() : v === "wave" ? prs47(w, { arm: "wave" }) : G(v === "jump" ? "jmp45" : v === "dance" ? "dan47" : v ? "shw45" : "", prs47(w, { arm: v === "wave" ? "wave" : v ? "up" : "", face: f || "" }));
   }
   function wh47(w, v, f) { var k = { girls: "girl", boys: "boy" }[w], i, h = ""; if (!k) return one47(w, v, 0, f); for (i = 0; i < 3; i++) h += gAt([-66, 66, 0][i], i === 2 ? 6 : 0, 0.92, one47(k, v, i, f)); return h; }
   function cap47(p) { return p[0].toUpperCase() + p.slice(1); }

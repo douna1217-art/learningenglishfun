@@ -19,7 +19,7 @@
     if (v === "jump") return '<g class="jmp45"' + d + ">" + prs47(w, { arm: "up" }) + "</g>";
     if (v === "dance") return '<g class="dan47"' + d + ">" + prs47(w, { arm: "up" }) + "</g>";
     if (v === "sing") return prs47(w, { face: "o" }) + nts47();
-    if (v === "wave") return w === "king" ? '<g class="shw45">' + prs47(w, { arm: "wave" }) + "</g>" : prs47(w, { arm: "wave" });
+    if (v === "wave") return prs47(w, { arm: "wave" });
     return prs47(w, {});
   }
   function rol47(id, x0, x1, y, s, ms) { tw33(ms, function (u) { var x = x0 + (x1 - x0) * u; setG(id, gAt(x, y, s, '<ellipse cy="2" rx="26" ry="5" fill="#4A3A5E"/><g transform="rotate(' + ((x - x0) * 2.1).toFixed(0) + ' 0 -30)">' + bal47() + "</g>")); }); }
