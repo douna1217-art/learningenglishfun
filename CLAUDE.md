@@ -12,7 +12,7 @@ A kids' English and math site. The owner reviews in Chinese: report in Chinese, 
   5. Poll the live site with `curl -L` and `?nocache=$RANDOM`.
 - Discuss new games, big redesigns and new books in chat first. The owner previews every new game before it goes live.
 - **Always work together with a helper agent**, on every job (the owner's standing rule): split the work at the start, and if the main session made a part alone, a helper checks it.
-- Build every new level together with a helper agent: the helper makes the animated lesson from a written brief, the main session makes the shared art and the games.
+- Build every new level together with a helper agent: the main session makes the animated lesson and the shared art, the helper makes the four games and the song from a written brief (the approved plan, the shared art, the game rules below). Then each checks the other's part.
 - Test like a real child before handing over:
   - type key by key, drag, click through the whole flow;
   - at phone 390×844, tablet 820×1180 and laptop 1366×690;
