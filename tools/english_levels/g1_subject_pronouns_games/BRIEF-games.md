@@ -1,0 +1,38 @@
+# Brief for the helper: Grade 1 level 6, four games + ending + song. "Nobody Said the Name!" (g1-subject-pronouns)
+P = /tmp/claude-0/s/080531626677/scratchpad. Read first: `/home/user/learningenglishfun/CLAUDE.md` (strict), the plan `/home/user/learningenglishfun/tools/english_levels/grade1-l6-plan.md`, `P/ib/BRIEF-games.md` (general rules, tests, hand back) and `P/ie/BRIEF-games.md`.
+Model: the finished level 5 games in `P/ieg` (sources: mkdata.py, honk.py, art45g.js, games45b.js, party45.js, build.py, t.js, mash.js, pause.js, party.js, jump.js, genwb.py) and the song in `P/ies` (+ `P/asr/a.py` = recognizer).
+**Your folders:** `P/ifg` (copy the sources of ieg, no old sounds or pictures) and `P/ifs` (copy of ies). Do not touch: the repo, `P/if/walkie.js` + `walkie.css` (my shared art; put wishes into the report), `P/ifl` (my lesson), older folders. No git, no artifacts, nothing live. Never delete with wildcards.
+In ifg/build.py load after ie/theater.js: `../iq/quad.js` (the whole file; the lesson-only code is now in iq/break.js, do NOT load that), then `../if/walkie.js`, then your own art; css `../if/walkie.css`.
+
+## What it teaches (L.1.1.d): personal pronouns as subjects
+he = one man or boy, she = one woman or girl, it = one thing, they = more than one (people, animals, things), I = the speaker, you = the listener, we = the speaker and others. Verbs: plain action verbs, he/she/it + s, 2 to 4 words.
+NOT here: me, him, her, us, them, my, your; am / is / are; has / does. it = things only, NEVER Bolt or one animal; Kim, Mia, Ben, Mo, Bolt only say I / you / we (never he / she). Three animals together = they is fine. Never show a wrong sentence: a wrong pronoun never joins the verb.
+Explanations use: pronoun, speaker, listener, "one man", "one woman", "one thing", "more than one".
+
+## Story
+A walkie-talkie whispered: She comes at five! He cooks! It beeps! They hide! Nobody said the names. In my lesson the child pins guesses on a spy board and Grandma takes off a red helmet: she = Grandma. The rest stays secret: he cooks = Grandpa, it beeps = her red motorbike, they hide = the friends (pig, duck, frog; later everybody), the voice = Dad. **Do not give these away before the ending.** Mission of the games: bring everybody and the cake to the secret door. After each game a found object (one tap) that belongs to a party: balloon, flour bag, string of lamps, card "For You".
+
+## Shared art `P/if/walkie.js` (picture sheet: P/if/a.png, made with `CSS=all.css BASE=iel/lesson.html JS=walkie.js node sheet.js a.txt a.png` in P/if)
+prn47("He",{fs,plain,w}) pronoun card (own colour for each; `plain` = before the answer); snt47("She","waves",{fs,hide,end}) sentence card, `hide` = yellow box for the pronoun; prs47(w,{arm,face,cook,jac}) people: Dad Mom Grandma Grandpa king queen wizard captain boy girl Kim Mia Ben; rid47() with helmet, hlm47(), chf47(h) with cook's hat; wlk47({on}), mot47(), shp47(), wsh47(), bal47(), gho47(), umb47(c), box47({open}), tri47(f, gap) three of a kind; TH47, pho47(p,i,on), brd47(T) the spy board; msg47(p); SFX.krr47 / vrm47 / bip47. From my lesson you may copy (not load) do47, hmc47 (with a microphone), nts47, alr47 from `P/ifl/art_walkie_lesson.js`.
+
+## Four games, 4 rounds each, one tap per round, one continuous mission per game, no Next stops
+1. **Party Lift** 派对电梯: a glass lift in a house. The voice says who gets in: "She waves!" On the floor stand 3 (men, women, a thing that moves by itself: "It rolls!", a pair or group), only ONE fits. Tap: the right one hops in and does the action; everybody stays in and dances, the lift gets fuller, one floor up each round, higher and higher. Wrong: that one hops in, the lift drops into the jelly basement, wobble, one sentence, back up. Pronouns: she, it, he, they (all in the group sing...). The action is the same for all on the floor, so only the pronoun decides.
+2. **Hungry Frog** 贪吃的青蛙: a board says "The kites dance." (noun lit). Three flies carry He / It / They (also She, never more than one fitting). Tap a fly: the tongue shoots out; right: gulp, burp, the pronoun card flips over the noun: "They dance!", and the picture does it. Wrong: the fly tastes of pepper / soap, the frog spits it out with a rocket jump; one sentence. Nouns: the kites, the king, the clock, the queen or three ducks. The frog itself is never he or it.
+3. **Zip Line** 高空滑索: the microphone shows who speaks. 4 rounds: Kim about Kim: `I`; Kim points at Ben: `You`; now Ben has the microphone and points at himself: `I`; both arms in arm: `We`. Cards I / You / We under the line ("___ fly!"). Right: they zip over the town, past birds, through a cloud. Wrong: the wrong person or nobody is hooked in, a sleeping bear hangs on the line in the way / they turn upside down; one sentence. Make the speaker plainly visible: microphone in the hand, speech bubble from the mouth.
+4. **Cake Rescue** 抢救大蛋糕: a very tall cake on a cart leans on a hill road to the secret door. The picture shows who pulls the rope; "___ pulls!" / "___ pull!": Dad must not be shown here (he is the secret voice): use the king: He pulls; the girls or ducks: They pull; Kim (speaker, microphone) + Mia + Ben: We pull; a toy tractor: It pulls. Because the verb already shows s or no s, offer only pronouns that fit the verb form but not the picture (He / She / It; They / We), so the child must look at the picture. Right: the cart rolls up the hill, the cake grows a layer or candles. Wrong: the cake leans, cream splashes on somebody; one sentence.
+Vary the look (house at day, pond, sky at sunset, hill road in the evening) and the way of playing.
+
+## Ending
+The secret door, five to five on the clock `clk44`. The child taps the door: dark, "They hide!" ... light on: "Surprise!" One after the other steps into the light with the sentence: Grandma: She comes at five! Grandpa with a cook's hat: He cooks! the red motorbike: It beeps! the friends: They hide! Dad with the walkie-talkie: I ... "I talk!" and the card for the child: "You cut the cake!" (one tap cuts it; the party is for YOU, the child). Then the song "We dance!". On the finish card after the song a small teaser for level 7 (object pronouns: me, him, her), e.g. Dad's walkie-talkie: "Follow him!" with footprints. Is the lesson's guess (G47) reachable? No: do not try to load it.
+
+## Song (`P/ifs`): twist (1960s, walking bass, off-beat claps, twangy guitar), about 20 s, plays through
+Own tune, singers in turns, NO harmony, free voices. All seven pronouns, with the matching person on stage while it is sung, e.g. "I twist! You twist! He twists! She twists! It twists! We twist! They twist!" ("twists" is a hard cluster: test it, and choose dance / jump if the recognizer is unsure) and an end "We all dance!". Dance: twist steps (hips and knees). Every line right in the recognizer, alone AND in the mix; first consonant on the beat, band quiet under the voice.
+
+## Voices
+Jenny ('t', -16%) reads every task, question, explanation, right answer. Characters: at most a short fun line now and then; the walkie-talkie voice is Dad ('p').
+
+## Before the games: check my level 5 lesson (30 minutes at most)
+Read `P/iel/s.js` and look at a few scenes of `P/iel/lesson.html` (`node look.js SIZE scene:step[:ms]`, run in P/iel) as a strict teacher: wrong English or Chinese, picture and sentence that do not agree, common sense, text cut off. Report only real mistakes, at once with SendMessage to "main"; do not change it.
+
+## Hand back
+Fast at 4 sizes, every game once SLOW with wrong picks, mash, pause, party; at most 2 browsers; every command under 5 minutes. LOOK at every round, right and wrong, phone and laptop. Build `P/ifg/games.html`. Short report.

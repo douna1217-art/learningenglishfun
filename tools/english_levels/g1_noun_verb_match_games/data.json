@@ -1,0 +1,429 @@
+{
+"G1": [
+{
+"id": "frog",
+"w": "frog",
+"v": "hop",
+"n": 1,
+"tag": "a",
+"q": "The frog ☐. Which verb fits?",
+"ans": "hops",
+"opts": [
+"hop",
+"hops"
+],
+"vt": "The frog hops."
+},
+{
+"id": "duck",
+"w": "duck",
+"v": "swim",
+"n": 1,
+"tag": "a",
+"q": "The duck ☐. Which verb fits?",
+"ans": "swims",
+"opts": [
+"swim",
+"swims"
+],
+"vt": "The duck swims."
+},
+{
+"id": "pig",
+"w": "pig",
+"v": "dig",
+"n": 3,
+"tag": "a",
+"q": "The pigs ☐. Which verb fits?",
+"ans": "dig",
+"opts": [
+"dig",
+"digs"
+],
+"vt": "The pigs dig."
+},
+{
+"id": "dog",
+"w": "dog",
+"v": "jump",
+"n": 3,
+"tag": "a",
+"q": "The dogs ☐. Which verb fits?",
+"ans": "jump",
+"opts": [
+"jump",
+"jumps"
+],
+"vt": "The dogs jump."
+}
+],
+"G2": [
+{
+"id": "run",
+"w": "dog",
+"v": "run",
+"n": 1,
+"P": [
+[
+"dog",
+"run",
+1
+],
+[
+"cat",
+"run",
+3
+],
+[
+"pig",
+"dig",
+1
+],
+[
+"frog",
+"jump",
+3
+]
+],
+"tag": "b",
+"q": "The ☐ runs. How many?",
+"ans": "one",
+"opts": [
+"one",
+"more than one"
+],
+"vt": "The dog runs."
+},
+{
+"id": "dig",
+"w": "pig",
+"v": "dig",
+"n": 3,
+"P": [
+[
+"pig",
+"dig",
+3
+],
+[
+"frog",
+"dig",
+1
+],
+[
+"cat",
+"jump",
+1
+],
+[
+"duck",
+"run",
+3
+]
+],
+"tag": "b",
+"q": "The ☐ dig. How many?",
+"ans": "more than one",
+"opts": [
+"one",
+"more than one"
+],
+"vt": "The pigs dig."
+},
+{
+"id": "bark",
+"w": "dog",
+"v": "bark",
+"n": 3,
+"P": [
+[
+"dog",
+"bark",
+3
+],
+[
+"dog",
+"bark",
+1
+],
+[
+"pig",
+"jump",
+1
+],
+[
+"cat",
+"run",
+3
+]
+],
+"tag": "b",
+"q": "The ☐ bark. How many?",
+"ans": "more than one",
+"opts": [
+"one",
+"more than one"
+],
+"vt": "The dogs bark."
+},
+{
+"id": "jump",
+"w": "cat",
+"v": "jump",
+"n": 1,
+"P": [
+[
+"cat",
+"jump",
+1
+],
+[
+"frog",
+"jump",
+3
+],
+[
+"pig",
+"dig",
+3
+],
+[
+"duck",
+"run",
+1
+]
+],
+"tag": "b",
+"q": "The ☐ jumps. How many?",
+"ans": "one",
+"opts": [
+"one",
+"more than one"
+],
+"vt": "The cat jumps."
+}
+],
+"G3": [
+{
+"id": "he",
+"n": 1,
+"one": "He",
+"more": "We",
+"tag": "c",
+"q": "☐ slides. Who fits?",
+"ans": "He",
+"opts": [
+"He",
+"We"
+],
+"vt": "He slides."
+},
+{
+"id": "ducks",
+"n": 3,
+"one": "The duck",
+"more": "The ducks",
+"tag": "c",
+"q": "☐ slide. Who fits?",
+"ans": "The ducks",
+"opts": [
+"The duck",
+"The ducks"
+],
+"vt": "The ducks slide."
+},
+{
+"id": "we",
+"n": 3,
+"one": "He",
+"more": "We",
+"tag": "c",
+"q": "☐ slide. Who fits?",
+"ans": "We",
+"opts": [
+"He",
+"We"
+],
+"vt": "We slide."
+},
+{
+"id": "pig",
+"n": 1,
+"one": "The pig",
+"more": "The pigs",
+"tag": "c",
+"q": "☐ slides. Who fits?",
+"ans": "The pig",
+"opts": [
+"The pig",
+"The pigs"
+],
+"vt": "The pig slides."
+}
+],
+"G4": [
+{
+"id": "frog",
+"w": "frog",
+"v": "hop",
+"n": 3,
+"tag": "d",
+"q": "The frog☐ hop☐. (three) Where does s go?",
+"ans": "behind the noun",
+"opts": [
+"behind the noun",
+"behind the verb"
+],
+"vt": "The frogs hop."
+},
+{
+"id": "pig",
+"w": "pig",
+"v": "dig",
+"n": 1,
+"tag": "d",
+"q": "The pig☐ dig☐. (one) Where does s go?",
+"ans": "behind the verb",
+"opts": [
+"behind the noun",
+"behind the verb"
+],
+"vt": "The pig digs."
+},
+{
+"id": "dog",
+"w": "dog",
+"v": "run",
+"n": 3,
+"tag": "d",
+"q": "The dog☐ run☐. (three) Where does s go?",
+"ans": "behind the noun",
+"opts": [
+"behind the noun",
+"behind the verb"
+],
+"vt": "The dogs run."
+},
+{
+"id": "cat",
+"w": "cat",
+"v": "jump",
+"n": 1,
+"tag": "d",
+"q": "The cat☐ jump☐. (one) Where does s go?",
+"ans": "behind the verb",
+"opts": [
+"behind the noun",
+"behind the verb"
+],
+"vt": "The cat jumps."
+}
+],
+"X": {
+"e1_frog": [
+"e1_frog",
+"The frog: only one! The verb needs an s.",
+"只有一个！动词要加 s。"
+],
+"e1_duck": [
+"e1_duck",
+"The duck: only one! The verb needs an s.",
+"只有一个！动词要加 s。"
+],
+"e1_pig": [
+"e1_pig",
+"Pigs: more than one! The verb has no s.",
+"一个以上！动词不加 s。"
+],
+"e1_dog": [
+"e1_dog",
+"Dogs: more than one! The verb has no s.",
+"一个以上！动词不加 s。"
+],
+"e2_run_n": [
+"e2_run_n",
+"Runs has an s: only one!",
+"动词有 s：只有一个！"
+],
+"e2_run_v": [
+"e2_run_v",
+"Listen to the verb: runs!",
+"听清楚动词：他们在做什么？"
+],
+"e2_dig_n": [
+"e2_dig_n",
+"Dig has no s: more than one!",
+"动词没有 s：一个以上！"
+],
+"e2_dig_v": [
+"e2_dig_v",
+"Listen to the verb: dig!",
+"听清楚动词：他们在做什么？"
+],
+"e2_bark_n": [
+"e2_bark_n",
+"Bark has no s: more than one!",
+"动词没有 s：一个以上！"
+],
+"e2_bark_v": [
+"e2_bark_v",
+"Listen to the verb: bark!",
+"听清楚动词：他们在做什么？"
+],
+"e2_jump_n": [
+"e2_jump_n",
+"Jumps has an s: only one!",
+"动词有 s：只有一个！"
+],
+"e2_jump_v": [
+"e2_jump_v",
+"Listen to the verb: jumps!",
+"听清楚动词：他们在做什么？"
+],
+"e3_he": [
+"e3_he",
+"We: more than one! But slides has an s: only one!",
+"他们是一个以上！slides 有 s，只有一个。"
+],
+"e3_ducks": [
+"e3_ducks",
+"The duck: only one! But slide has no s: more than one!",
+"这里只有一个！slide 没有 s，要一个以上。"
+],
+"e3_we": [
+"e3_we",
+"He: only one! But slide has no s: more than one!",
+"这里只有一个！slide 没有 s，要一个以上。"
+],
+"e3_pig": [
+"e3_pig",
+"The pigs: more than one! But slides has an s: only one!",
+"他们是一个以上！slides 有 s，只有一个。"
+],
+"e4_frog": [
+"e4_frog",
+"Look: more than one! S sits behind the noun.",
+"一个以上！s 坐在名词后面。"
+],
+"e4_pig": [
+"e4_pig",
+"Look: only one pig! S sits behind the verb.",
+"只有一个！s 坐在动词后面。"
+],
+"e4_dog": [
+"e4_dog",
+"Look: more than one! S sits behind the noun.",
+"一个以上！s 坐在名词后面。"
+],
+"e4_cat": [
+"e4_cat",
+"Look: only one cat! S sits behind the verb.",
+"只有一个！s 坐在动词后面。"
+],
+"g1": [
+"g1",
+"Plays has an s: only one!",
+"plays 有 s：只有一个！再看看海报。"
+]
+}
+}
