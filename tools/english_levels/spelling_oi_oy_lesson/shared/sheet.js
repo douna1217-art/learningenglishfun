@@ -1,0 +1,6 @@
+// draws every scene once: node sheet.js -> sheet.png (borrows the finished level 18 games page for the older drawings)
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1980,height:1300}});p.on('pageerror',e=>console.log(e.message));
+let s=fs.readFileSync(__dirname+'/../hhg/games.html','utf8');s=s.replace('  function pup35(n, o) {',()=>fs.readFileSync(__dirname+'/harbor.js','utf8')+'\n window.__ev=function(c){return eval(c)};\n  function pup35(n, o) {').replace('</style>',()=>fs.readFileSync(__dirname+'/harbor.css','utf8')+'</style>');fs.writeFileSync(__dirname+'/.inv.html',s);await p.goto('file://'+__dirname+'/.inv.html?test=fast');
+const S=fs.readFileSync(process.argv[2]||__dirname+'/sheet.txt','utf8').split('\n').filter(x=>x.trim());
+const H=await p.evaluate(S=>S.map(c=>{try{return window.__ev(c)}catch(e){return '<text y="60" font-size="20">'+e.message+'</text>'}}),S);
+await p.evaluate(H=>{document.body.innerHTML='<div id="stage" style="display:flex;flex-wrap:wrap;gap:6px;width:1980px;max-width:none;background:#fff">'+H.map(h=>'<svg style="width:488px;height:268px" viewBox="0 0 600 330">'+h+'</svg>').join('')+'</div>'},H);await p.waitForTimeout(700);await p.screenshot({path:process.argv[3]||__dirname+'/sheet.png',fullPage:true});await b.close()})()
