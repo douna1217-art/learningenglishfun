@@ -26,6 +26,8 @@
     A.forEach(function (c) { h += gAt(x + W / 2, 0, 1, tile33(c, "a")); x += W; });
     if (st === 2) { R.gap = [x + 13, -14]; h += '<g transform="translate(' + (x + 13) + ' -14)"><g class="' + (o.pop ? "pop28" : "") + '">' + apo33(0.95, { plain: o.plain }) + "</g></g>"; x += 26; } else x += sp;
     B.forEach(function (c, i) { if (i === cut && st === 2) return; if (i === cut && st === 1) { R.gap = [x + W / 2, 0]; h += R30(x + 2, -26, W - 4, 52, 9, "#FBE3DC", "#7A1420", 3); x += W; return; } R.at[i] = [x + W / 2, 0]; h += '<g id="' + (o.id || "sq") + i + '" class="' + (o.tap ? "tapc" : "") + '"><g transform="translate(' + (x + W / 2) + ' 0)">' + tile33(c, "b", { on: o.on === i }) + "</g></g>"; x += W; });
+    // the same word in normal writing, right under the big letters: the acrobat is much larger than a real apostrophe
+    if (st === 2 && !o.nolab) { var lf = o.s > 1.4 ? 27 : 34, lw = wd20(q[3], lf) + 26; h += R30(-lw / 2, 31, lw, lf * 1.42, 9, "#fff", K33.p[0], 4) + tt9(q[3], 0, 31 + lf * 1.04, lf, K33.p[1], 800); }
     R.h = acc33(w, o) + h; return R;
   }
   // the whole short word on one card, middle at (0, 0); o.hide: ☐ in the place of the apostrophe is never needed: the word is shown only when it is right

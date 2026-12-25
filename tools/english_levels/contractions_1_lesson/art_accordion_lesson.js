@@ -32,7 +32,7 @@
   function fr33(key, p, hole, o) {
     o = o || {}; var q = C33[key], A = q[0].split(""), B = q[1].split("").slice(1), W = 46, g = 44 * (1 - p), H = hole === "l" ? 46 : 46 - 20 * p, tot = A.length * W + g + H + B.length * W, w = tot + 26, x = -tot / 2, h, R = { w: w, h: "", a: [], b: [], hole: null };
     A.forEach(function (c) { R.a.push(x + W / 2); x += W; }); x += g; R.hole = [x + H / 2, -14 * p - (hole === "a" ? 5 * (1 - p) : 0)]; x += H; B.forEach(function () { R.b.push(x + W / 2); x += W; });
-    if (!o.noB && !o.jig && ((p === 0 && hole !== "a") || p === 1)) { h = squ33(key, p === 1 ? 2 : hole ? 0 : 1, { on: o.on, eyes: o.eyes, face: o.face }); R.h = h.h; return R; }
+    if (!o.noB && !o.jig && ((p === 0 && hole !== "a") || p === 1)) { h = squ33(key, p === 1 ? 2 : hole ? 0 : 1, { on: o.on, eyes: o.eyes, face: o.face, s: o.s }); R.h = h.h; return R; }
     h = acc33(w, o); A.forEach(function (c, i) { h += gAt(R.a[i], 0, 1, tile33(c, "a")); });
     if (hole !== "l" && !o.noB && p < 0.7) h += R30(R.hole[0] - H / 2 + 2, -26, H - 4, 52, 9, "#FBE3DC", "#7A1420", 3);
     if (hole === "a") h += gAt(R.hole[0], R.hole[1], 0.95, apo33(1));
@@ -209,7 +209,7 @@
     function lt(c) { return '<b class="ltr33">' + c + "</b>"; }
     function fly(key, ch) { return im(fr33(key, 0, "").h + gAt(fr33(key, 0, "").hole[0], -78, 0.9, '<g transform="rotate(14)">' + tile33(ch, "b", { on: 1 }) + "</g>"), 0.73); }
     $("poster").innerHTML = '<div class="zhead"><svg viewBox="-110 -80 220 160">' + kill19(acc33(90, { eyes: 1 })) + '</svg>THE ACCORDION RULE<svg viewBox="-26 -28 52 56">' + kill19(apo33(1, { up: 1 })) + "</svg></div>" +
-      row(1, "p", "contraction", "缩写形式", im(squ33("hes", 2).h, 0.95), "two words in one", '<b class="wa33">he</b> + <b class="wb33">is</b> = ' + wd("he's", "e1")) +
+      row(1, "p", "contraction", "缩写形式", im(squ33("hes", 2, { nolab: 1 }).h, 0.95), "two words in one", '<b class="wa33">he</b> + <b class="wb33">is</b> = ' + wd("he's", "e1")) +
       row(2, "b", "am", "", fly("im", "a"), "the letter " + lt("a") + " leaves", wd("I'm", "e2")) +
       row(3, "b", "is", "", fly("hes", "i"), "the letter " + lt("i") + " leaves", wd("he's", "e3a") + wd("she's", "e3b") + wd("it's", "e3c")) +
       row(4, "b", "are", "", fly("were", "a"), "the letter " + lt("a") + " leaves", wd("you're", "e4a") + wd("we're", "e4b") + wd("they're", "e4c")) +
