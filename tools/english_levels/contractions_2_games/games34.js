@@ -26,7 +26,7 @@
     window.__k = function () { return { can: my === run && !done, X: o.O.map(function (_, i) { return 300 + (i - (n - 1) / 2) * (w + 14); }), Y: o.y || 214, k: o.k }; };
   }
   function guess34(cb) {
-    pick31({ t: ["🔎 The n't thief", "n't 不见了，是谁拿走的？", "Every <b>n't</b> is gone! Who took them? <b>Guess!</b>", "牌子上的 n't 都不见了！猜一猜是谁拿走的，点一点！"], k: "guess", w: 150, O: ["bird", "bunny", "snail"], bg: gar34({ t: "dawn" }) + gAt(300, 206, 1, sg34("Frogs do☐ drive here!", { bite: 1, H: 142, fs: 26 })), y: 238, h: 150, pic: function (v) { return v === "bird" ? gAt(-6, 0, 1.4, bird16({ stand: 1 })) : v === "bunny" ? gAt(0, 64, 0.86, bun22({})) : gAt(0, 28, 1, snail34()); }, say: function (v) { return "g_" + v; }, cb: function (v) { my17.g = v; cb(); } });
+    pick31({ t: ["🔎 The n't thief", "n't 不见了，是谁拿走的？", "Every <b>n't</b> is gone! Who took them? <b>Guess!</b>", "牌子上的 n't 都不见了！猜一猜是谁拿走的，点一点！"], k: "guess", w: 150, O: ["bird", "bunny", "snail"], bg: gar34({ t: "dawn" }) + gAt(300, 206, 1, sg34("Frogs do_ drive here!", { H: 142, fs: 26 })), y: 238, h: 150, pic: function (v) { return v === "bird" ? gAt(-6, 0, 1.4, bird16({ stand: 1 })) : v === "bunny" ? gAt(0, 64, 0.86, bun22({})) : gAt(0, 28, 1, snail34()); }, say: function (v) { return "g_" + v; }, cb: function (v) { my17.g = v; cb(); } });
   }
   // #id goes from a to b in an arc
   function arc34(id, a, b, hgt, ms, cb) { var my = run, t0 = 0; function f(t) { if (my !== run) return; t0 = t0 || t; var q = Math.min(1, (t - t0) / Math.max(1, ms)), e = $(id); if (!e) return; e.setAttribute("transform", "translate(" + (a[0] + (b[0] - a[0]) * q).toFixed(1) + " " + (a[1] + (b[1] - a[1]) * q - hgt * 4 * q * (1 - q)).toFixed(1) + ")"); if (q < 1) window.requestAnimationFrame(f); else if (cb) cb(); } window.requestAnimationFrame(f); }
@@ -79,7 +79,7 @@
   function playG2(r, done, first) {
     run++; var my = run, S = { busy: true }, it, miss = false, BX = { n: 236, k: 366 }, BY = 168;
     world(gar34({ bare: 1 }) + '<g id="bk"></g><g id="sn"></g><g id="dd" class="mv"></g><g id="ex"></g><g id="bs"></g><g id="fx" pointer-events="none"></g>');
-    function sign(n, on) { in28("sn", gAt(300, 214, 1, sg34(it.a + " " + it.v + (n ? "n't" : "") + " " + it.b + ".", { H: 144, fs: 31, bite: !on }))); }
+    function sign(n, on) { in28("sn", gAt(300, 214, 1, sg34(it.a + " " + it.v + (n ? "n't" : "") + " " + it.b + ".", { H: 144, fs: 31 }))); }
     function btn(on) { in28("bs", on ? '<g id="bn" class="tapc"><g transform="translate(' + BX.n + " " + BY + ')"><g id="bnb">' + ntp34(1.3) + hit20(110, 66) + '</g></g></g><g id="bk2" class="tapc"><g transform="translate(' + BX.k + " " + BY + ')"><g id="bk2b">' + R30(-44, -28, 88, 56, 16, "#DFF7E3", "#1F7A3E", 5) + '<path d="M-16 0 L-4 13 L18 -13" fill="none"' + s19("#1F7A3E", 9) + "/>" + hit20(110, 66) + "</g></g></g>" : ""); if (on) { $("bn").addEventListener("click", function () { hit(1); }); $("bk2").addEventListener("click", function () { hit(0); }); } }
     function walk(x0, x, ms, cb) { in28("dd", sdad34()); $("dd").style.transition = "none"; moveTo("dd", x0, 306, 0, 0); void $("dd").getBoundingClientRect(); moveTo("dd", x, 306, 0, ms); if (cb) later(cb, ms + 40); }
     function item() { it = R2[r]; miss = false; S.over = false; S.busy = false; title(GAMES[1], (r + 1) + " / " + R2.length); note(""); in28("ex", ""); in28("bk", SC34[it.id].pic()); sign(0); btn(1); walk(-50, 84, T(1300), function () { if (!S.busy && !S.over) { in28("dd", dad34()); } }); sayAll((first && !S.told ? ["i2"] : []).concat([it.p])); S.told = 1; }

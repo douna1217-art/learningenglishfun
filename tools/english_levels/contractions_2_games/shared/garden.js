@@ -12,11 +12,12 @@
   function cap34(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
   // text with every n't in purple
   function nt34(t) { return t.replace(/n't/g, '<tspan fill="#7A35D8">n\'t</tspan>'); }
-  /* ---------- a sign made of one big leaf on a stick; the ground at (0, 0), the middle of the leaf at (0, -H). t: the text, "|" = new line. o.bite: small bites at the edge, o.H height, o.fs, o.nostick, o.w ---------- */
+  /* ---------- a sign made of one big leaf on a stick; the ground at (0, 0), the middle of the leaf at (0, -H). t: the text, "|" = new line. "_" in the text or o.bite = [x, line]: the place where n't was bitten out, o.H height, o.fs, o.nostick, o.w ---------- */
   function sg34(t, o) {
-    o = o || {}; var L = t.split("|"), fs = o.fs || 28, w = o.w || Math.max.apply(null, L.map(function (x) { return wd20(x, fs); })) + 96, h = L.length * fs * 1.25 + 40, H = o.H === undefined ? h / 2 + 62 : o.H, k = "#2C6B1E", a = w / 2, b = h / 2, B = o.bite ? [[a * 0.66, -b * 0.92, 15], [a * 0.84, -b * 0.62, 13]] : [];
+    o = o || {}; var L = t.split("|"), fs = o.fs || 28, w = o.w || Math.max.apply(null, L.map(function (x) { return wd20(x, fs); })) + 96, h = L.length * fs * 1.25 + 40, H = o.H === undefined ? h / 2 + 62 : o.H, k = "#2C6B1E", a = w / 2, b = h / 2, B = [], bt = o.bite, TX; TX = L.map(function (x, i) { var y = (i - (L.length - 1) / 2) * fs * 1.2 + fs * 0.35, p = x.split("_"); if (p.length < 2) return tt9(nt34(x), 0, y, fs, K19, 800); var l = p[0].trim(), q = p[1].trim(), wl = l ? wd20(l, fs) : 0, wq = wd20(q, fs), G = fs * 1.4, x0 = -(wl + wq + G) / 2; bt = [x0 + wl + G / 2, i]; return (l ? tt9(nt34(l), x0 + wl / 2, y, fs, K19, 800) : "") + tt9(nt34(q), x0 + wl + G + wq / 2, y, fs, K19, 800); }).join("");
+    if (bt) { var by = (bt[1] - (L.length - 1) / 2) * fs * 1.2; B = [[bt[0] - 2, -b * 1.04, fs * 0.7], [bt[0] + 2, (by - b) * 0.5, fs * 0.6], [bt[0] - 1, by - fs * 0.02, fs * 0.53]]; }
     return (o.nostick ? "" : '<path d="M0 0 V' + -H + '"' + s19("#5A3410", 13) + '/><path d="M0 0 V' + -H + '"' + s19("#B97A3E", 7) + "/>") + '<g transform="translate(0 ' + -H + ')"><path d="M' + -a + " 0 L" + (-a - 16) + ' 5"' + s19(k, 7) + "/>" + cut34("M" + -a + " 0 Q" + -a * 0.72 + " " + -b * 1.25 + " 0 " + -b + " Q" + a * 0.74 + " " + -b * 1.2 + " " + a + " " + -b * 0.1 + " Q" + a * 0.74 + " " + b * 1.25 + " 0 " + b + " Q" + -a * 0.72 + " " + b * 1.22 + " " + -a + " 0Z", B, 5, '<path d="M' + (-a + 14) + " " + b * 0.12 + " Q0 " + b * 1.02 + " " + (a - 18) + " " + b * 0.1 + '" fill="none"' + s19("#7FBF4C", 4) + "/>") +
-      L.map(function (x, i) { return tt9(nt34(x), 0, (i - (L.length - 1) / 2) * fs * 1.2 + fs * 0.35, fs, K19, 800); }).join("") + "</g>";
+      TX + "</g>";
   }
   // the little purple n't that was taken away: a cut-out piece of leaf, middle at (0, 0). o.face: it has eyes
   function ntp34(s, o) { o = o || {}; return gAt(0, 0, s || 1, '<path d="M-34 4 Q-32 -24 -4 -22 Q30 -26 34 0 Q30 24 0 22 Q-30 26 -34 4Z" fill="#EDE4FF"' + s19("#46208A", 4) + "/>" + tt9("n't", 0, 11, 32, "#7A35D8", 800)); }
