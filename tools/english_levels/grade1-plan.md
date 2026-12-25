@@ -55,7 +55,7 @@
 ### Unit 3　Pronouns 代词
 | # | 关卡 | id | 新知识 | 例子 | 故事谜题 | 和其他年级的区别 |
 |---|---|---|---|---|---|---|
-| 6 | I, you, he, she, it, we, they 主格 | g1-subject-pronouns | 代词代替名词 | Kim runs. She runs. | 对讲机里只听到 "She is here!"，她是谁？ | 三年级练较长句子里的一致 |
+| 6 | I, you, he, she, it, we, they 主格 | g1-subject-pronouns | 代词代替名词 | Mom runs. She runs. | 对讲机里只听到 "She comes at five!"，她是谁？ | 三年级练较长句子里的一致 |
 | 7 | me, him, her, it, us, them 宾格 | g1-object-pronouns | 接受动作的人用另一个形式 | Ben sees her. Help me! | 泡泡机把谁包住了？快去救！ | 其他年级没有这一关 |
 | 8 | my, your, his, her, its, our, their 物主 | g1-possessive-pronouns | 说"谁的"，后面跟东西 | my hat, their kite | 洗衣店的衣服全混了，最后一件是谁的？ | 三年级只练 his / her / its / their；mine, yours 不教 |
 | 9 | everyone, someone, nothing 不定代词 | g1-indefinite-pronouns | 不说出具体是谁或什么 | Someone is here. Nothing is in the box. | 有人敲门，开门却没有人！ | 只教 everyone, someone, no one, everything, something, nothing；any- 只听不考 |
