@@ -1,4 +1,4 @@
-# Grade 1, level 7: plan, version 2, checked by a helper (draft, waiting for the owner)
+# Grade 1, level 7: plan, version 2, approved by the owner
 `g1-object-pronouns`, "Help Me!" 《泡泡里是谁？》 L.1.1.d Use personal, possessive, and indefinite pronouns (e.g., I, me, my; they, them, their; anyone, everything): the object forms me, you, him, her, it, us, them.
 
 - Known (level 6, review 30 s): he, she, it, they, I, you, we stand before the verb and do the action.
