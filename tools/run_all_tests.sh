@@ -39,7 +39,7 @@ if node -e 'require.resolve(process.env.PLAYWRIGHT || "playwright")' >/dev/null 
   printf '%s\n' stage_games_check finder_typing_check english_skills_check parts_of_speech_check plurals_check irregular_verbs_check \
     verb_tenses_check abstract_nouns_check subject_verb_check pronoun_agreement_check "joining_words_check 1" "joining_words_check 2" \
     sentence_train_check movie_house_check post_office_check comic_studio_check lost_found_check tail_shop_check \
-    "grade2_levels_check 1" "grade2_levels_check 2" "grade2_levels_check 3" "grade2_levels_check 4" "grade2_levels_check 5" "grade2_levels_check 6" "grade2_levels_check 7" "grade2_levels_check 8" "grade2_levels_check 9" "grade2_levels_check 10" "grade2_levels_check 11" "grade2_levels_check 12" "grade2_levels_check 13" "grade2_levels_check 14" "grade2_levels_check 15" "grade2_levels_check 16" "voice_tap_check 0/2" "voice_tap_check 1/2" "game_phrases --check" | xargs -P "${TEST_JOBS:-1}" -L 1 sh tools/run_all_tests.sh --one || fail=1
+    "grade2_levels_check 1" "grade2_levels_check 2" "grade2_levels_check 3" "grade2_levels_check 4" "grade2_levels_check 5" "grade2_levels_check 6" "grade2_levels_check 7" "grade2_levels_check 8" "grade2_levels_check 9" "grade2_levels_check 10" "grade2_levels_check 11" "grade2_levels_check 12" "grade2_levels_check 13" "grade2_levels_check 14" "grade2_levels_check 15" "grade2_levels_check 16" "grade2_levels_check 17" "voice_tap_check 0/2" "voice_tap_check 1/2" "game_phrases --check" | xargs -P "${TEST_JOBS:-1}" -L 1 sh tools/run_all_tests.sh --one || fail=1
 else
   echo "stage_games_check, game_phrases_check: skipped (Playwright is not installed)"
 fi
