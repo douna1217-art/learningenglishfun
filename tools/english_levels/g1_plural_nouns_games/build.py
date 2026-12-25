@@ -37,10 +37,10 @@ tune = [67, 0, 72, 0, 76, 0, 79, 0, 77, 0, 76, 74, 72, 0, 0, 0, 69, 0, 74, 0, 77
 chords = [[48, 64, 67, 72], [48, 64, 67, 72], [50, 65, 69, 74], [43, 62, 67, 71], [48, 64, 67, 72], [41, 65, 69, 72], [43, 62, 67, 71], [48, 64, 67, 72]]
 keep = re.sub(r'CH9 = \[\[.*\]\];', 'CH9 = ' + json.dumps(chords) + ';', keep, count=1); keep = re.sub(r'  var TUNE9 = .*', '  var TUNE9 = ' + json.dumps(tune) + ';', keep, count=1); keep = keep.replace('an original island tune', 'an original movie tune')
 keep = keep.replace('for (var i = 0; i < q.n; i++) if (solo < 0 || solo === i) PART9[i](c, out, next, b);', 'for (var i = 0; i < q.n; i++) if (solo < 0 || solo === i) PART9[i](c, out, next, b);\n      [0, 1, 2, 3].forEach(function (z) { hit4(c, out, next + z * PB9 / 4, "bandpass", z % 2 ? 420 : 620, 0.07, z ? 0.12 : 0.24); });')
-s = s[:i] + keep + P12 + rd('head.js') + rd('base.js') + rd('art38g.js') + rd('art41g.js') + rd('art44g.js') + rd('games41a.js') + rd('games44b.js') + rd('party44.js') + s[j:]
-r("'Which fits? \"' + it.s + '\"'", "it.q || 'Which fits? \"' + it.s + '\"'"); r('tag: "t-j" + m,', 'tag: "t-nou" + m,')
+s = s[:i] + keep + P12 + rd('head.js') + rd('base.js') + rd('art38g.js') + rd('art41g.js') + rd('art44g.js') + rd('../iq/quad.js') + rd('games41a.js') + rd('games44b.js') + rd('party44.js') + s[j:]
+r("'Which fits? \"' + it.s + '\"'", "it.q || 'Which fits? \"' + it.s + '\"'"); r('tag: "t-j" + m,', 'tag: "t-1s" + m,')
 i = s.index('  var TAGNAME = {'); j = s.index('\n', i)
-s = s[:i] + '''  var TAGNAME = { "t-noua": ["Hear the s: one or more than one", "听词尾的 s：一个还是一个以上"], "t-noub": ["Plural nouns name more than one thing", "复数名词表示一个以上"], "t-nouc": ["Add s or es", "加 s 还是 es"], "t-noud": ["One cake, two cakes", "one 后面用单数，two 后面用复数"] };''' + s[j:]
+s = s[:i] + '''  var TAGNAME = { "t-1sa": ["Hear the s: one or more than one", "听词尾的 s：一个还是一个以上"], "t-1sb": ["Plural nouns name more than one thing", "复数名词表示一个以上"], "t-1sc": ["Add s or es", "加 s 还是 es"], "t-1sd": ["One cake, two cakes", "one 后面用单数，two 后面用复数"] };''' + s[j:]
 s = s.replace('English Skills · Joining Words 2', "English Skills · Too Many Frogs!").replace('name: "Joining Words 2", nameZh: "从属连词 because, when, if"', 'name: "Too Many Frogs!", nameZh: "名词单复数"')
 r('Great job, bridge builder!', 'What a conga party!')
 cut('  // after each game: something goes into', '  function nextBtn(cb', '')

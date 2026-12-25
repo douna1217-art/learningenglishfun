@@ -37,10 +37,10 @@ tune = [67, 0, 72, 0, 76, 0, 79, 0, 77, 0, 76, 74, 72, 0, 0, 0, 69, 0, 74, 0, 77
 chords = [[48, 64, 67, 72], [48, 64, 67, 72], [50, 65, 69, 74], [43, 62, 67, 71], [48, 64, 67, 72], [41, 65, 69, 72], [43, 62, 67, 71], [48, 64, 67, 72]]
 keep = re.sub(r'CH9 = \[\[.*\]\];', 'CH9 = ' + json.dumps(chords) + ';', keep, count=1); keep = re.sub(r'  var TUNE9 = .*', '  var TUNE9 = ' + json.dumps(tune) + ';', keep, count=1); keep = keep.replace('an original island tune', 'an original movie tune')
 keep = keep.replace('for (var i = 0; i < q.n; i++) if (solo < 0 || solo === i) PART9[i](c, out, next, b);', 'for (var i = 0; i < q.n; i++) if (solo < 0 || solo === i) PART9[i](c, out, next, b);\n      [0, 1, 2, 3].forEach(function (z) { hit4(c, out, next + z * PB9 / 4, "bandpass", z % 2 ? 420 : 620, 0.07, z ? 0.12 : 0.24); });')
-s = s[:i] + keep + P12 + rd('head.js') + rd('base.js') + rd('art38g.js') + rd('art40g.js') + rd('games40.js') + rd('party40.js') + s[j:]
-r("'Which fits? \"' + it.s + '\"'", "it.q || 'Which fits? \"' + it.s + '\"'"); r('tag: "t-j" + m,', 'tag: "t-nou" + m,')
+s = s[:i] + keep + P12 + rd('head.js') + rd('base.js') + rd('art38g.js') + rd('art40g.js') + rd('../iq/quad.js') + rd('games40.js') + rd('party40.js') + s[j:]
+r("'Which fits? \"' + it.s + '\"'", "it.q || 'Which fits? \"' + it.s + '\"'"); r('tag: "t-j" + m,', 'tag: "t-1p" + m,')
 i = s.index('  var TAGNAME = {'); j = s.index('\n', i)
-s = s[:i] + '''  var TAGNAME = { "t-noua": ["The name of one special person", "一个人自己的名字"], "t-noub": ["A name begins with a capital letter", "名字的第一个字母要大写"], "t-nouc": ["Words for any person or animal", "可以指任何一个的词"] };''' + s[j:]
+s = s[:i] + '''  var TAGNAME = { "t-1pa": ["The name of one special person", "一个人自己的名字"], "t-1pb": ["A name begins with a capital letter", "名字的第一个字母要大写"], "t-1pc": ["Words for any person or animal", "可以指任何一个的词"] };''' + s[j:]
 s = s.replace('English Skills · Joining Words 2', "English Skills · Who Is the Winner?").replace('name: "Joining Words 2", nameZh: "从属连词 because, when, if"', 'name: "Who Is the Winner?", nameZh: "专有名词：人名"')
 r('Great job, bridge builder!', 'What a Sports Day!')
 cut('  // after each game: something goes into', '  function nextBtn(cb', '')

@@ -37,10 +37,10 @@ tune = [67, 0, 72, 0, 76, 0, 79, 0, 77, 0, 76, 74, 72, 0, 0, 0, 69, 0, 74, 0, 77
 chords = [[48, 64, 67, 72], [48, 64, 67, 72], [50, 65, 69, 74], [43, 62, 67, 71], [48, 64, 67, 72], [41, 65, 69, 72], [43, 62, 67, 71], [48, 64, 67, 72]]
 keep = re.sub(r'CH9 = \[\[.*\]\];', 'CH9 = ' + json.dumps(chords) + ';', keep, count=1); keep = re.sub(r'  var TUNE9 = .*', '  var TUNE9 = ' + json.dumps(tune) + ';', keep, count=1); keep = keep.replace('an original island tune', 'an original movie tune')
 keep = keep.replace('for (var i = 0; i < q.n; i++) if (solo < 0 || solo === i) PART9[i](c, out, next, b);', 'for (var i = 0; i < q.n; i++) if (solo < 0 || solo === i) PART9[i](c, out, next, b);\n      [0, 1, 2, 3].forEach(function (z) { hit4(c, out, next + z * PB9 / 4, "bandpass", z % 2 ? 420 : 620, 0.07, z ? 0.12 : 0.24); });')
-s = s[:i] + keep + P12 + rd('head.js') + rd('base.js') + rd('art38g.js') + rd('art41g.js') + rd('games41a.js') + rd('games41b.js') + rd('party41.js') + s[j:]
-r("'Which fits? \"' + it.s + '\"'", "it.q || 'Which fits? \"' + it.s + '\"'"); r('tag: "t-j" + m,', 'tag: "t-nou" + m,')
+s = s[:i] + keep + P12 + rd('head.js') + rd('base.js') + rd('art38g.js') + rd('art41g.js') + rd('../iq/quad.js') + rd('games41a.js') + rd('games41b.js') + rd('party41.js') + s[j:]
+r("'Which fits? \"' + it.s + '\"'", "it.q || 'Which fits? \"' + it.s + '\"'"); r('tag: "t-j" + m,', 'tag: "t-1o" + m,')
 i = s.index('  var TAGNAME = {'); j = s.index('\n', i)
-s = s[:i] + '''  var TAGNAME = { "t-noua": ["The word with apostrophe s is the owner", "撇号 s 前面的词是主人"], "t-noub": ["First the owner, then the thing", "先说主人，再说东西"], "t-nouc": ["Owner or not? With or without apostrophe s", "是主人才加撇号 s"] };''' + s[j:]
+s = s[:i] + '''  var TAGNAME = { "t-1oa": ["The word with apostrophe s is the owner", "撇号 s 前面的词是主人"], "t-1ob": ["First the owner, then the thing", "先说主人，再说东西"], "t-1oc": ["Owner or not? With or without apostrophe s", "是主人才加撇号 s"] };''' + s[j:]
 s = s.replace('English Skills · Joining Words 2', "English Skills · Where Is the Cup?").replace('name: "Joining Words 2", nameZh: "从属连词 because, when, if"', 'name: "Where Is the Cup?", nameZh: "名词所有格 ’s"')
 r('Great job, bridge builder!', 'What a surf party!')
 cut('  // after each game: something goes into', '  function nextBtn(cb', '')

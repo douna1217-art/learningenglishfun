@@ -70,7 +70,8 @@ setTimeout(() => { console.log("TIMED OUT: english_skills_check took over 420 s"
     ok(made >= 6 && new RegExp("Grade 2.*\\b" + made + " levels").test(await page.textContent('#viewSkills [data-g="Grade 2"]')), name + ": the Grade 2 card says how many levels are made (" + made + ")");
     ok(/Grade 3.*16 levels/.test(await page.textContent('#viewSkills [data-g="Grade 3"]')), name + ": the Grade 3 card says 16 levels");
     ok((await page.locator("#viewSkills .skp.gr.off").count()) === 4, name + ": the other grades say Coming soon");
-    ok(/Grade 1.*26 levels.*Coming soon/.test(await page.textContent('#viewSkills [data-g="Grade 1"]')), name + ": the Grade 1 card says 26 levels, coming soon");
+    const made1 = await page.evaluate(() => window.EnglishSkills.levels("Grade 1", "grammar").filter((l) => l.file).length), t1 = await page.textContent('#viewSkills [data-g="Grade 1"]');
+    ok(made1 >= 4 && new RegExp("Grade 1.*\\b" + made1 + " levels").test(t1) && !/Coming soon/.test(t1), name + ": the Grade 1 card says how many levels are made (" + made1 + ")", t1);
     await wide("on the grades");
     await shot("2grades");
     await tap(page.locator('#viewSkills [data-g="Grade 5"]'));
@@ -81,7 +82,7 @@ setTimeout(() => { console.log("TIMED OUT: english_skills_check took over 420 s"
       S.refresh(); out.push(my()); q('[data-g="Grade 1"]').click(); out.push(!!q(".lvt")); back(); out.push(my()); back(); q('[data-p="vocab"]').click(); out.push(my()); q('[data-g="Grade 2"]').click(); back(); out.push(my()); back(); q('[data-p="grammar"]').click(); out.push(my());
       C["Grade 1"] = G1; C["Grade 2"] = G2; localStorage.removeItem("lef_skills_grades"); S.refresh(); return out; });
     ok(JSON.stringify(own) === JSON.stringify(["", true, "Grade 1", "", "Grade 2", "Grade 1"]), name + ": each part keeps its own grade", own);
-    // Grade 1 shows its whole plan: 10 units, 26 levels, none made yet
+    // Grade 1 shows its whole plan: 10 units, 26 levels
     await tap(page.locator('#viewSkills [data-g="Grade 1"]'));
     await page.waitForSelector("#viewSkills .lvt");
     const g1 = await page.evaluate(() => { const L = window.EnglishSkills.levels("Grade 1", "grammar"), q = (s) => document.querySelectorAll("#viewSkills " + s).length; return { units: q(".sku"), casts: q(".sku .cast"), lv: q(".lvt"), off: q(".lvt.off"), ready: L.filter((l) => l.file).length, ids: new Set(L.map((l) => l.id)).size }; });
