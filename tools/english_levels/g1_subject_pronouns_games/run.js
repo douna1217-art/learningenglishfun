@@ -5,7 +5,7 @@
   window.__setR = function (g, ids) { var p = D["G" + g].filter(function (x) { return ids.indexOf(x.id) >= 0; }); if (g === 1) R1 = p; else if (g === 2) R2 = p; else if (g === 3) R3 = p; else R4 = p; };
   var GAMES = [
     { t: "Party Lift", zh: "派对电梯", n: 4, play: playG1 },
-    { t: "Hungry Frog", zh: "贪吃的青蛙", n: 4, play: playG2 },
+    { t: "Secret Radio", zh: "秘密对讲机", n: 4, play: playG2 },
     { t: "Zip Line", zh: "高空滑索", n: 4, play: playG3 },
     { t: "Cake Rescue", zh: "抢救大蛋糕", n: 4, play: playG4 }
   ];

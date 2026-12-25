@@ -5,7 +5,7 @@
   // somebody or something, alone or three of them; the feet at y = 0. v: "" stands still
   function one47(w, v, i, f) {
     var d = i ? ' style="animation-delay:-' + (i * 0.17).toFixed(2) + 's"' : "", G = function (c, h) { return c ? '<g class="' + c + '"' + d + ">" + h + "</g>" : h; };
-    if (w === "ball") return G(v ? "jmp45" : "", bal47()); if (w === "clock") return G(v === "ring" ? "shv40" : v ? "dan47" : "", gAt(0, -46, 1, alr47(v === "ring"))); if (w === "kite") return G(v ? "dan47" : "", kite32(0.8));
+    if (w === "ball") return G(v ? "jmp45" : "", bal47()); if (w === "clock") return G(v === "ring" ? "shv40" : v ? "dan47" : "", gAt(0, -46, 1, alr47(v === "ring")));
     return v === "sing" ? prs47(w, { face: "o" }) + nts47() : v === "wave" ? prs47(w, { arm: "wave" }) : G(v === "jump" ? "jmp45" : v === "dance" ? "dan47" : v ? "shw45" : "", prs47(w, { arm: v === "wave" ? "wave" : v ? "up" : "", face: f || "" }));
   }
   function wh47(w, v, f) { var k = { girls: "girl", boys: "boy" }[w], i, h = ""; if (!k) return one47(w, v, 0, f); for (i = 0; i < 3; i++) h += gAt([-66, 66, 0][i], i === 2 ? 6 : 0, 0.92, one47(k, v, i, f)); return h; }
@@ -29,19 +29,48 @@
   // places in the lift: the back row first
   var SEAT47 = { queen: [-50, 0, 0.62], ball: [52, 0, 0.62], wizard: [2, 0, 0.62], boys: [0, -44, 0.6] };
 
-  /* ---- game 2: the pond ---- */
-  function pnd47(r) {
-    var i, h = R30(0, 0, 600, 330, 0, ["#BDE6FF", "#C9E9F2", "#FFE1B8", "#FFC9A3"][r]) + '<path d="M0 196 Q80 150 190 176 T400 168 T600 184 V230 H0Z" fill="#7CC46C"' + s19("#3F8A3A", 4) + '/><path d="M0 214 H600 V330 H0Z" fill="#4FA9E6"/><path d="M0 214 H600"' + s19("#2F6F9E", 4) + "/>";
-    for (i = 0; i < 5; i++) h += '<path d="M' + (240 + i * 74) + " " + (240 + (i % 2) * 70) + ' q10 -8 20 0 t20 0"' + s19("#BFE3FA", 4) + ' fill="none"/>';
-    return h + [[566, 226], [584, 236], [548, 232]].map(function (p) { return '<path d="M' + p[0] + " " + (p[1] + 40) + " V" + (p[1] - 50) + '"' + s19("#2F6B34", 6) + "/>" + R30(p[0] - 7, p[1] - 84, 14, 40, 7, "#8A5A2E", "#4A2A10", 3); }).join("") +
-      '<ellipse cx="104" cy="318" rx="132" ry="34" fill="#A5D977"' + s19("#4C8A3A", 5) + "/>" + '<ellipse cx="400" cy="300" rx="104" ry="24" fill="#3F9E4A"' + s19("#1F5E2A", 5) + '/><path d="M400 300 L486 288"' + s19("#1F5E2A", 4) + "/>";
+  /* ---- game 2: the secret show. The floor of the stage at y = 206, the walkie-talkie and its three buttons below ---- */
+  function wtk47(o) { return wlk47(o).replace('class="wav47"', 'class="pls47"'); } // its waves get bigger and smaller, they do not swing like an arm
+  function cur47(x, d) { var i, h = '<path d="M' + x + " -4 H" + (x + d * 46) + " Q" + (x + d * 34) + " 110 " + (x + d * 44) + " 208 H" + x + 'Z" fill="#C7302B"' + s19("#5E0F0C", 4) + "/>"; for (i = 1; i < 3; i++) h += '<path d="M' + (x + d * i * 14) + " 0 Q" + (x + d * i * 11) + " 110 " + (x + d * i * 13) + ' 204"' + s19("#8E1F1B", 4) + ' fill="none"/>'; return h; }
+  // n rows of lamps are on
+  function stg47(n, spot) {
+    var i, k, x, h = R30(0, 0, 600, 330, 0, "#2B2553"); if (spot) h += '<path d="M420 -4 H460 L528 206 H352Z" fill="#6B5FA6"/>';
+    for (i = 0; i < 4; i++) for (k = 0; k < 17; k++) { x = 60 + k * 30; if (i < n) h += '<circle cx="' + x + '" cy="' + (82 + i * 22) + '" r="7" fill="' + ["#FFE27A", "#FF9DBB", "#9ADCF2", "#A6E3B0"][i] + '"' + s19("#1B1638", 2.4) + "/>"; else h += '<circle cx="' + x + '" cy="' + (82 + i * 22) + '" r="5" fill="#574F85"' + s19("#1B1638", 2.4) + "/>"; }
+    h += '<path d="M0 186 H600 V226 H0Z" fill="#9A6236"/><path d="M0 186 H600 M0 222 H600"' + s19("#4A2A10", 5) + "/>" + '<ellipse cx="440" cy="205" rx="88" ry="13" fill="' + (spot ? "#FFF3B0" : "#B5793F") + '"' + s19(spot ? "#E0B040" : "#7A4A24", 3) + "/>";
+    return h + cur47(-2, 1) + cur47(602, -1) + '<path d="M0 222 H600 V330 H0Z" fill="#1D1A38"/>';
   }
-  function nou47(id, v) { return id === "kites" ? [[-52, -168], [48, -186], [0, -86]].map(function (p, i) { return gAt(p[0], p[1], 0.86, one47("kite", v ? "dance" : "", i)); }).join("") : id === "clock" ? gAt(0, 0, 1.4, one47("clock", v ? "ring" : "")) : gAt(0, 0, 1.24, one47(id, v ? { king: "sing", queen: "jump" }[id] : "")); }
-  // the frog, big: m "" waits, "o" mouth open, "hot" red, "up" both arms up
-  function frg47(m) { var h = pic38("frog", { face: m === "o" || m === "hot" ? "o" : "", arm: m === "up" ? "up" : "" }); return m === "hot" ? h.replace(/#6CC24A/gi, "#F0644A") : h; }
-  function fly47(p, i) { return '<g class="hwv41" style="animation-delay:-' + i * 0.4 + 's"><g class="wng47"><ellipse cx="-20" cy="-52" rx="19" ry="11" fill="#E4F4FF"' + s19("#5B6B86", 3) + ' transform="rotate(24 -20 -52)"/><ellipse cx="20" cy="-52" rx="19" ry="11" fill="#E4F4FF"' + s19("#5B6B86", 3) + ' transform="rotate(-24 20 -52)"/></g><ellipse cy="-42" rx="15" ry="13" fill="#3A3F55"' + s19("#14182B", 3) + '/><circle cx="-6" cy="-46" r="5" fill="#fff"/><circle cx="6" cy="-46" r="5" fill="#fff"/><circle cx="-5" cy="-46" r="2.400" fill="#14182B"/><circle cx="7" cy="-46" r="2.400" fill="#14182B"/><path d="M-10 -30 L-18 -24 M10 -30 L18 -24"' + s19("#14182B", 4) + "/>" + prn47(p, { fs: 36, plain: 1, w: 104 }) + "</g>"; }
-  // "The kites dance." with a light on the noun
-  function nsn47(n, v) { var fs = 38, a = wd20(n, fs), b = wd20(v + ".", fs), T = a + b + fs * 0.62, F = 'y="13" font-size="38" font-weight="800" style="font-family:Fredoka,sans-serif" fill="' + K19 + '"'; return R30(-T / 2 - 18, -31, T + 36, 62, 13, "#fff", "#5B6B86", 5) + R30(-T / 2 - 7, -23, a + 14, 46, 8, "#FFE27A", "#E08A00", 4) + '<text x="' + -T / 2 + '" ' + F + ">" + n + '</text><text x="' + (T / 2 - b) + '" ' + F + ">" + v + ".</text>"; }
+  // the alarm clock of the show has legs and shoes; m: "" | "run" | "ring"
+  function clk47(m) { var L = function (x, b) { return '<g transform="translate(' + x + ' -38)"><g class="' + (m === "run" ? "lg21r" + (b ? " b" : "") : "") + '"><path d="M0 0 V32"' + s19("#1E2A4A", 8) + '/><path d="M-6 38 Q-6 26 4 27 Q17 28 16 38Z" fill="#E5533D"' + s19("#1E2A4A", 3) + "/></g></g>"; }; return L(-15, 1) + L(13) + gAt(0, -72, 1, alr47(m === "ring").replace(/^<path[^>]*>/, "")) + (m === "ring" ? '<path d="M0 -112 V-124"' + s19("#1E2A4A", 5) + '/><g class="ham47"><circle cx="0" cy="-128" r="7" fill="#E5533D"' + s19("#1E2A4A", 3) + "/></g>" : ""); }
+  // a bell with a handle, the hand at (0, 0); it swings
+  function bel47(k, c) { return '<g transform="scale(' + k + ')"><g class="bel47" style="animation-delay:-' + (c || 0) * 0.11 + 's"><path d="M0 -12 V10"' + s19("#5A3410", 9) + '/><path d="M-9 12 Q-10 34 -24 44 H24 Q10 34 9 12 Q0 6 -9 12Z" fill="#FFD84D"' + s19("#8A5A08", 4) + '/><circle cy="50" r="7" fill="#B5793F"' + s19("#5A3410", 3) + "/></g></g>"; }
+  // somebody runs across the stage, seen from the side, looks right. The king and the queen wear their crowns
+  function sid47(w, o) {
+    o = o || {}; if (w === "duck") return side21("duck", o); var K = w === "king", N = K ? "Ben" : "Mia", old = SD21[N], h;
+    if (!/king|queen/.test(w)) return side21(w, o);
+    SD21[N] = K ? ["#7A4FD8", K19, "#F6C9A0", "#6B3A1C"] : ["#C7306E", "#6B1238", "#D79A6C", "#5A2A16"]; h = side21(N, { face: o.face }).replace(/^<g transform="rotate\(0\)">/, "").replace(/<\/g>$/, ""); SD21[N] = old;
+    if (o.run) h = h.replace(/class="(lg21|ar21|bb21|pt21)/g, 'class="$1r');
+    var B = 'class="bb21' + (o.run ? "r" : "") + '"', cr = "<g " + B + ">" + gAt(5, -98, 0.8, '<g transform="rotate(-6)">' + crown36() + "</g>") + "</g>";
+    if (K) h = '<path d="M-2 -64 Q-26 -40 ' + (o.run ? "-54 -22 L-46 -6" : "-34 -4 L-20 -2") + ' Q-14 -26 8 -40Z" fill="#C7302B"' + s19("#5E0F0C", 4) + "/>" + h + "<g " + B + '><path d="M4 -72 Q10 -76 24 -76 Q28 -56 12 -52 Q0 -58 4 -72Z" fill="#6B3A1C"' + s19("#2E140A", 2.4) + '/><path d="M14 -71 Q18 -67 22 -72" fill="none"' + s19("#fff", 3) + "/></g>" + cr;
+    else h = h.replace(/<path d="M-11 -64 H12 L24 -20 Q0 -12 -22 -20Z"/, '<path d="M-11 -64 H12 L28 -12 Q0 -4 -30 -12Z"') + cr;
+    return '<g transform="rotate(' + (o.run ? 9 : 0) + ')">' + h + "</g>";
+  }
+  function run47(w) { return w === "clock" ? '<g transform="rotate(7)">' + clk47("run") + "</g>" : w === "ducks" ? [-58, 0, 58].map(function (x) { return gAt(x, 0, 0.8, side21("duck", { run: 1 })); }).join("") : sid47(w, { run: 1 }); }
+  function not47() { return nts47().replace(/#1E2A4A/g, "#fff"); }
+  // who waits (v "") or performs (v sing | dance | ring | jump | clap), from the front; the feet at y = 0
+  function act47(w, v) {
+    var d = function (h, i) { return v === "dance" ? '<g class="twi47' + (i % 2 ? " b" : "") + '">' + h + "</g>" : v === "clap" ? '<g class="bobp34">' + h + "</g>" : h; };
+    if (w === "clock") return d(clk47(v === "ring" ? "ring" : ""), 0).replace('class="ham47"', 'class="ham47"');
+    if (w === "ducks") return [[v ? -80 : -62, 0], [v ? 80 : 62, 0], [0, 5]].map(function (p, i) { return gAt(p[0], p[1], 0.8, d(pic38("duck", { arm: v ? "up" : "", face: v === "sing" ? "o" : "" }) + (v === "sing" ? '<g class="mth12"><ellipse cy="-57" rx="11" ry="9" fill="#8E2415"' + s19("#A84B0A", 4) + "/></g>" : v === "ring" ? gAt(39, -66, 1, bel47(0.66, i)) : ""), i)); }).join("") + (v === "sing" ? gAt(40, -20, 1, not47()) + gAt(-40, -20, 1, not47()) : "");
+    var h = prs47(w, { face: v === "sing" ? "o" : "", arm: v && v !== "sing" ? "up" : "" }); if (v === "ring") h += gAt(36, -101, 1, bel47(1, 0));
+    return d(h, 0) + (v === "sing" ? not47() : "");
+  }
+  // the sentence on the show card. k: 1 the noun, going to 0 it turns on its side; p: the pronoun that takes its place
+  function shc47(n, v, k, p) {
+    var fs = 37, a = wd20(p || n, fs), e = p ? "!" : ".", b = wd20(v + e, fs), T = a + b + fs * 0.66, c = p ? pk47(p) : ["#E08A00", K19, "#FFE27A"], F = 'y="13" font-size="37" font-weight="800" style="font-family:Fredoka,sans-serif" fill="';
+    return R30(-T / 2 - 17, -30, T + 34, 60, 13, "#fff", "#5B6B86", 5) + '<g transform="translate(' + (-T / 2 + a / 2) + " 0) scale(1 " + Math.max(0.02, k).toFixed(3) + ')">' + R30(-a / 2 - 7, -23, a + 14, 46, 8, c[2], c[0], 4) + '<text x="' + -a / 2 + '" ' + F + c[1] + '">' + (p || n) + "</text></g>" + '<text x="' + (T / 2 - b) + '" ' + F + K19 + '">' + v + e + "</text>";
+  }
+  // a big button of the walkie-talkie, 128 x 98, the middle at (0, 0); on: pressed, it lights up in the colour of the pronoun
+  function btn47(p, on) { var c = on ? pk47(p) : ["#5B6B86", K19, "#fff"]; return R30(-64, -42, 128, 91, 16, on ? c[1] : "#33425E", "#14182B", 4) + gAt(0, on ? 5 : 0, 1, R30(-64, -49, 128, 88, 16, c[2], c[0], 5) + tt9(p, 0, 11, 46, c[1], 800)); }
 
   /* ---- game 3: over the roofs ---- */
   var SK3 = ["#FFB98A", "#FFA784", "#F28C8C", "#C97FA8"];
@@ -69,16 +98,27 @@
     h += '<path d="M-2 268 L602 208 V332 H-2Z" fill="' + ["#A9713A", "#96623A", "#77503F", "#5A4048"][r] + '"/><path d="M-2 268 L602 208"' + s19("#3F2A1E", 6) + "/>"; for (i = 0; i < 8; i++) { x = ((i * 90 - s) % 720 + 720) % 720 - 60; h += '<path d="M' + x + " " + (hy47(x) + 14) + " l22 -2.200" + '"' + s19("#D9B27A", 4) + "/>"; } return h;
   }
   var CK47 = [["#FF9DBB", "#A81F52"], ["#FFF1C7", "#A8780A"], ["#C9A2F2", "#5A2A9E"], ["#9ADCF2", "#1D6F8F"], ["#FFC98A", "#9C5E00"], ["#A6E3B0", "#1F7A4B"], ["#FF9DBB", "#A81F52"]];
+  var HK47 = [84, -24]; // the ring on the front of the cart
+  // one unbroken rope through these places; t: 1 tight, 0 it hangs a little
+  function rop47(P, t) { var i, d = "M" + P[0][0].toFixed(1) + " " + P[0][1].toFixed(1), a, b; for (i = 1; i < P.length; i++) { a = P[i - 1]; b = P[i]; d += " Q" + ((a[0] + b[0]) / 2).toFixed(1) + " " + ((a[1] + b[1]) / 2 + (1 - t) * Math.min(30, Math.abs(b[0] - a[0]) * 0.42)).toFixed(1) + " " + b[0].toFixed(1) + " " + b[1].toFixed(1); } return '<path d="' + d + '" fill="none"' + s19("#5A3410", 9) + '/><path d="' + d + '" fill="none"' + s19("#E8C38A", 4.4) + "/>"; }
   // n layers on a cart, the wheels at y = 0; a: how far the cake leans
-  function cak47(n, a, o) { o = o || {}; var i, y = 0, h = "", w; for (i = 0; i < n; i++) { w = 104 - i * 10; h += R30(-w / 2, y - 25, w, 25, 6, CK47[i][0], CK47[i][1], 4) + '<path d="M' + (-w / 2 + 3) + " " + (y - 21) + " " + Array(5).join("q" + (w - 6) / 8 + " 13 " + (w - 6) / 4 + " 0 ") + '" fill="#fff"' + s19("#fff", 4) + "/>"; y -= 25; } h += '<circle cy="' + (y - 8) + '" r="9" fill="#E5533D"' + s19("#7A1D10", 3.4) + '/><path d="M0 ' + (y - 16) + ' q3 -10 10 -12" fill="none"' + s19("#2F6B34", 4) + "/>"; h = '<g transform="translate(0 -30) skewX(' + -(a || 0) + ') ">' + h + "</g>"; return o.bare ? h : R30(-66, -31, 132, 14, 5, "#C77B3A", "#5A2E0C", 4) + [-44, 44].map(function (x) { return '<circle cx="' + x + '" cy="-11" r="12" fill="#D9DEE8"' + s19("#1E2A4A", 6) + "/>"; }).join("") + '<path d="M66 -24 H80"' + s19("#5A2E0C", 7) + "/>" + h; }
+  function cak47(n, a, o) { o = o || {}; var i, y = 0, h = "", w; for (i = 0; i < n; i++) { w = 104 - i * 10; h += R30(-w / 2, y - 25, w, 25, 6, CK47[i][0], CK47[i][1], 4) + '<path d="M' + (-w / 2 + 3) + " " + (y - 21) + " " + Array(5).join("q" + (w - 6) / 8 + " 13 " + (w - 6) / 4 + " 0 ") + '" fill="#fff"' + s19("#fff", 4) + "/>"; y -= 25; } h += '<circle cy="' + (y - 8) + '" r="9" fill="#E5533D"' + s19("#7A1D10", 3.4) + '/><path d="M0 ' + (y - 16) + ' q3 -10 10 -12" fill="none"' + s19("#2F6B34", 4) + "/>"; h = '<g transform="translate(0 -30) skewX(' + -(a || 0) + ') ">' + h + "</g>"; return o.bare ? h : R30(-66, -31, 132, 14, 5, "#C77B3A", "#5A2E0C", 4) + [-44, 44].map(function (x) { return '<circle cx="' + x + '" cy="-11" r="12" fill="#D9DEE8"' + s19("#1E2A4A", 6) + "/>"; }).join("") + '<path d="M62 -24 H78"' + s19("#5A2E0C", 9) + '/><circle cx="' + HK47[0] + '" cy="' + HK47[1] + '" r="8" fill="none"' + s19("#1E2A4A", 8) + '/><circle cx="' + HK47[0] + '" cy="' + HK47[1] + '" r="8" fill="none"' + s19("#C9D2E0", 3.4) + "/>" + h + (o.rope ? rop47([[HK47[0], HK47[1]], [96, -4], [116, -1], [134, -5]], 1) : ""); }
   function trc47() { return '<path d="M-6 -72 V-94" fill="none"' + s19("#33425E", 7) + '/><path d="M-62 -30 V-84 H-18 L-12 -50 H52 V-22 H-62Z" fill="#E5533D"' + s19("#7A1D10", 5) + '/><path d="M-52 -76 H-26 L-21 -50 H-52Z" fill="#BDE6FF"' + s19("#7A1D10", 4) + '/><circle cx="52" cy="-38" r="7" fill="#FFF3B0"' + s19("#7A1D10", 3) + '/><circle cx="-36" cy="-25" r="25" fill="#3A3F55"' + s19("#14182B", 5) + '/><circle cx="-36" cy="-25" r="10" fill="#FFC93C"/><circle cx="36" cy="-14" r="14" fill="#3A3F55"' + s19("#14182B", 5) + '/><circle cx="36" cy="-14" r="5" fill="#FFC93C"/>' + gAt(14, -52, 1, '<path d="M0 0 V-14"' + s19("#8A5A08", 7) + '/><g class="trn47"><circle cx="-10" cy="-22" r="8" fill="#FFD84D"' + s19("#8A5A08", 4) + '/><circle cx="10" cy="-22" r="8" fill="#FFD84D"' + s19("#8A5A08", 4) + "/></g>"); }
-  // who pulls; the middle at x = 0, the rope is at (-60, -40); go: they really pull
-  function pul47(id, go, mud) {
-    var W = function (h, i) { return '<g class="' + (go ? "run45" : "") + '" style="animation-delay:-' + i * 0.13 + 's">' + h + "</g>"; }, R = function (L, h) { return '<path d="M-70 -44 H' + L + '"' + s19("#5A3410", 7) + '/><path d="M-70 -44 H' + L + '"' + s19("#E8C38A", 3) + "/>" + h; }, lean = function (h) { return '<g transform="rotate(9)">' + h + "</g>"; };
-    if (id === "king") return R(6, W(lean(gAt(0, 0, 1.06, nar47(nar47(prs47("king", {}), 1), -1) + arm47g([[17, -56], [22, -38], [2, -40]], "#7A4FD8") + arm47g([[-17, -56], [-30, -40], [-12, -41]], "#7A4FD8"))), 0));
-    if (id === "ducks") return R(120, [0, 1, 2].map(function (i) { return W(gAt(-30 + i * 74, 0, 0.8, side21("duck", { run: go ? 1 : 0 })), i); }).join("")); if (id === "tractor") return R(-50, gAt(14, 0, 1.1, go ? '<g class="mot47">' + trc47() + "</g>" : trc47()));
-    return R(150, ["Mia", "Ben"].map(function (w, i) { var c = { Mia: "#8C5BD9", Ben: "#2F6FD6" }[w]; return W(gAt(-20 + i * 76, 0, 0.92, lean(nar47(nar47(prs47(w, {}), 1), -1) + arm47g([[17, -56], [22, -40], [4, -43]], c) + arm47g([[-17, -56], [-30, -42], [-12, -44]], c))), i); }).join("") + W(gAt(134, 0, 0.92, lean(nar47(spk47("Kim", ""), 1) + arm47g([[17, -56], [24, -40], [6, -43]], "#FF7A9C"))), 2));
+  // who pulls, one after the other: x from the cart's middle, size, the body, what is drawn over the rope, and the places where the rope is held
+  function pul47(id) {
+    var BK = /<g transform="translate\((?:4 -56|2 -54)\) rotate\([^)]*\)"><g class="ar21r?(?: b)?">.*?<\/g><\/g>/g, still = function (h) { return h.replace(/class="lg21( b)?"/g, 'class="stn47$1"').replace(/class="(bb21|pt21)"/g, ""); };
+    function man(w, x, s, c, mic) {
+      return { x: x, s: s, H: mic ? [[24, -41]] : [[8, -41], [30, -41]], body: function (go) { var h = side21x(w, mic); return '<g transform="rotate(' + (go ? 13 : 5) + ')">' + (go ? h.replace(/class="(bb21|pt21)"/g, "") : still(h)) + "</g>"; },
+        over: function (go) { var S = go ? [15, -52] : [8, -54]; return mic ? arm47g([S, [10, -36], [24, -41]], c) + '<path d="M36 -61 L33 -68"' + s19("#1E2A4A", 7) + '/><circle cx="' + (go ? 38 : 32) + '" cy="-72" r="7.500" fill="#5B6B86"' + s19("#1E2A4A", 3.4) + "/>" + arm47g([S, [30, -46], [go ? 39 : 34, -60]], c) : arm47g([S, [2, -37], [8, -41]], c) + arm47g([S, [22, -35], [30, -41]], c); } };
+    }
+    function side21x(w, mic) { return sid47(w, { face: mic ? "o" : "" }).replace(BK, ""); }
+    if (id === "king") return [man("king", 176, 1.1, "#7A4FD8")];
+    if (id === "ducks") return [0, 1, 2].map(function (i) { return { x: 142 + i * 74, s: 0.92, H: [[-2, -47]], body: function (go) { var h = side21("duck", {}); return '<g transform="rotate(' + (go ? 8 : 0) + ')">' + (go ? h.replace('class="bb21"', "") : still(h)) + "</g>"; }, over: function () { return '<path d="M-6 -46 Q-16 -30 -7 -10" fill="none"' + s19("#8E1F1B", 9) + '/><path d="M-6 -46 Q-16 -30 -7 -10" fill="none"' + s19("#E5533D", 4.4) + '/><circle cx="-2" cy="-47" r="6" fill="none"' + s19("#1E2A4A", 7) + '/><circle cx="-2" cy="-47" r="6" fill="none"' + s19("#C9D2E0", 3) + "/>"; } }; });
+    if (id === "tractor") return [{ x: 232, s: 1.1, H: [[-76, -31]], body: function (go) { return (go ? '<g class="mot47">' : "<g>") + trc47() + "</g>"; }, over: function () { return '<path d="M-60 -31 H-68"' + s19("#1E2A4A", 9) + '/><circle cx="-76" cy="-31" r="7" fill="none"' + s19("#1E2A4A", 8) + '/><circle cx="-76" cy="-31" r="7" fill="none"' + s19("#C9D2E0", 3.4) + "/>"; } }];
+    return [man("Mia", 146, 0.95, "#8C5BD9"), man("Ben", 222, 0.95, "#2F6FD6"), man("Kim", 300, 0.95, "#FF7A9C", 1)];
   }
+  // a place inside a picture (drawn at X, Y with size s and turned by a degrees) seen from the stage
+  function pt47(X, Y, s, a, p) { var c = Math.cos(a * Math.PI / 180), n = Math.sin(a * Math.PI / 180); return [X + s * (p[0] * c - p[1] * n), Y + s * (p[0] * n + p[1] * c)]; }
   function spt47g(L) { return L.map(function (p) { return gAt(p[0], p[1], p[2], '<path d="M-20 0 Q-26 -16 -8 -18 Q4 -32 16 -16 Q32 -10 20 4 Q14 18 -2 12 Q-18 16 -20 0Z" fill="#fff"' + s19("#C99AB4", 3.4) + "/>"); }).join(""); }
 
   /* ---- the found things ---- */
@@ -96,5 +136,5 @@
   function tab47(cut) { return R30(-74, -52, 148, 14, 5, "#fff", "#8A6A3A", 4) + '<path d="M-66 -38 H66 L60 0 H-60Z" fill="#E5533D"' + s19("#7A1D10", 4) + "/>" + gAt(0, -22, 0.74, cak47(5, 0, { bare: 1 })) + (cut ? '<path d="M-8 -138 L6 -47 L30 -47Z" fill="#FFF6E0"' + s19("#8A6A3A", 3) + "/>" + gAt(52, -53, 1, R30(-24, -4, 48, 6, 3, "#fff", "#5B6B86", 3) + [0, 1, 2, 3, 4].map(function (i) { return R30(-17 + i * 2, -14 - i * 10, 34 - i * 4, 10, 2, CK47[i][0], CK47[i][1], 3); }).join("")) : ""); }
   function fri47(k) { return [["pig", 112], ["duck", 239]].map(function (w, i) { return gAt(w[1], 258, 0.82, '<g class="' + (k || "") + '" style="animation-delay:-' + i * 0.2 + 's">' + pic38(w[0], { arm: "up" }) + "</g>"); }).join(""); }
   function chef47(k) { return chf47(prs47("Grandpa", { cook: 1, arm: k ? "wave" : "" })); }
-  function dad47() { return prs47("Dad", { face: "o", arm: "" }) + gAt(36, -30, 0.4, wlk47({ on: 1 })); }
+  function dad47() { return prs47("Dad", { face: "o", arm: "" }) + gAt(36, -30, 0.4, wtk47({ on: 1 })); }
   function you47(o) { return prs47("Ben", o || { arm: "up" }) + gAt(0, -132, 1, R30(-34, -17, 68, 32, 9, "#D8F5F7", "#0F8F9E", 4) + tt9("You", 0, 7, 24, "#07505A", 800)); }

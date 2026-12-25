@@ -1,0 +1,58 @@
+  /* ===================== Whose Little Shoe?, shared by the lesson and the games (Grade 1, level 8; needs everything up to ig/bubble.js; styles: ih/shoe.css) =====================
+     A possessive pronoun has the colour of its partner (he, him, his blue ...). All places are 600 x 330, the floor at y = 300.
+     his = Dad, Grandpa, king, wizard, farmer; her = Mom, Grandma, queen, captain; its = things only; their = a group; Kim, Mia, Ben only my / your / our. */
+  PR47.my = PR47.i; PR47.your = PR47.you; PR47.his = PR47.he; PR47.its = PR47.it; PR47.our = PR47.we; PR47.their = PR47.they;
+  // a card "his bag", the middle at (0, 0). o: fs, pre ("The queen wears"), end ("." "!" ""), hide (a yellow box instead of the word), own (the owner instead of the pronoun: "the king's", on yellow)
+  function pos49(p, thing, o) {
+    o = o || {}; var fs = o.fs || 40, g = fs * 0.32, end = o.end || "", t = o.own || p, W = [o.pre ? wd20(o.pre, fs) : 0, o.hide ? fs * 2.3 : wd20(t, fs), wd20(thing, fs)], T = (o.pre ? W[0] + g : 0) + W[1] + g + W[2] + (end ? wd20(end, fs) : 0), H = fs * 1.6, w = o.w || T + fs * 0.9, x = -T / 2, k = pk47(p), F = 'font-size="' + fs + '" font-weight="800" style="font-family:Fredoka,sans-serif"', s = R30(-w / 2, -H / 2, w, H, 13, "#fff", "#5B6B86", 5);
+    if (o.pre) { s += '<text x="' + x + '" y="' + fs * 0.35 + '" ' + F + ' fill="' + K19 + '">' + o.pre + "</text>"; x += W[0] + g; }
+    s += o.hide || o.own ? R30(x - fs * 0.12, -fs * 0.6, W[1] + fs * 0.22, fs * 1.2, 8, "#FFF3B0", "#E08A00", 4) : R30(x - fs * 0.14, -fs * 0.6, W[1] + fs * 0.24, fs * 1.2, 8, k[2], k[0], 3);
+    if (!o.hide) s += '<text x="' + x + '" y="' + fs * 0.35 + '" ' + F + ' fill="' + (o.own ? K19 : k[1]) + '">' + t + "</text>"; x += W[1] + g;
+    return s + '<text x="' + x + '" y="' + fs * 0.35 + '" ' + F + ' fill="' + K19 + '">' + thing + end + "</text>";
+  }
+  /* ---------- the shoe and its owner ---------- */
+  // one little red shoe from the side, 60 long, the sole at y = 0, the toe right
+  function sho49(c) { c = c || ["#E0332B", "#7A0F0A"]; return '<path d="M-28 -34 H-4 Q2 -18 18 -17 Q32 -15 31 -4 H-29 Q-32 -18 -28 -34Z" fill="' + c[0] + '"' + s19(c[1], 4) + '/><path d="M-31 -3 H32"' + s19("#fff", 7) + '/><path d="M-32 1 H33"' + s19(c[1], 3) + '/><path d="M-6 -28 L6 -22 M-2 -20 L10 -16"' + s19("#fff", 3.5) + '/><path d="M2 -26 q12 -14 16 -2 q-6 6 -16 2 q-2 -16 -10 -10 q0 8 10 10Z" fill="#fff"' + s19(c[1], 2) + "/>"; }
+  // the alarm clock with legs, about 120 high, the feet at y = 0. o: L, R (true: this foot has its red shoe), face "" | o | shy, up (arms), run, ring
+  function clo49(o) {
+    o = o || {}; var leg = function (x, on, c) { return '<g class="' + (o.run ? "lg49 " + c : "") + '"><path d="M' + x + ' -34 V-6"' + s19("#1E2A4A", 8) + "/>" + (on ? gAt(x + 6, 0, 0.56, sho49()) : '<ellipse cx="' + (x + 5) + '" cy="-4" rx="12" ry="5" fill="#F6C9A0"' + s19("#1E2A4A", 3) + "/>") + "</g>"; }, m = o.face;
+    return leg(-15, o.L, "a") + leg(13, o.R, "b") + '<path d="M-37 -72 Q' + (o.up ? "-58 -84 -56 -106" : "-56 -62 -52 -44") + " M37 -72 Q" + (o.up ? "58 -84 56 -106" : "56 -62 52 -44") + '" fill="none"' + s19("#1E2A4A", 7) + '/><circle cx="' + (o.up ? -56 : -52) + '" cy="' + (o.up ? -110 : -40) + '" r="7" fill="#fff"' + s19("#1E2A4A", 3) + '/><circle cx="' + (o.up ? 56 : 52) + '" cy="' + (o.up ? -110 : -40) + '" r="7" fill="#fff"' + s19("#1E2A4A", 3) + '/><g class="' + (o.ring ? "shw45" : "") + '"><path d="M-36 -98 A18 18 0 0 1 -12 -116Z M36 -98 A18 18 0 0 0 12 -116Z" fill="#FFD84D"' + s19("#1E2A4A", 4) + '/><circle cy="-72" r="40" fill="#4FA3F0"' + s19("#1E2A4A", 5) + '/><circle cy="-72" r="31" fill="#fff"' + s19("#1E2A4A", 3) + '/><path d="M0 -99 V-93 M0 -51 V-45 M-27 -72 H-21 M21 -72 H27"' + s19("#1E2A4A", 3.5) + "/>" + (m === "shy" ? '<path d="M-15 -78 q5 5 10 0 M5 -78 q5 5 10 0" fill="none"' + s19("#1E2A4A", 3.5) + '/><circle cx="-17" cy="-68" r="5" fill="#FF9DBB"/><circle cx="17" cy="-68" r="5" fill="#FF9DBB"/><path d="M-5 -62 q5 -5 10 0" fill="none"' + s19("#1E2A4A", 3) + "/>" : '<circle cx="-10" cy="-79" r="5" fill="#1E2A4A"/><circle cx="10" cy="-79" r="5" fill="#1E2A4A"/><circle cx="-8.500" cy="-80.500" r="1.800" fill="#fff"/><circle cx="11.500" cy="-80.500" r="1.800" fill="#fff"/>' + (m === "o" ? '<ellipse cy="-62" rx="5" ry="6" fill="#8E2415"/>' : '<path d="M-9 -66 Q0 -55 9 -66" fill="none"' + s19("#8E2415", 3.5) + "/>")) + "</g>" + (o.ring ? '<path d="M-62 -104 q-10 20 0 42 M62 -104 q10 20 0 42" fill="none"' + s19("#E5533D", 6) + "/>" : "");
+  }
+  /* ---------- things that belong to somebody; the bottom at y = 0 ---------- */
+  function bag49(c, fl) { var F = function (x, y, k) { return [0, 72, 144, 216, 288].map(function (a) { return '<circle transform="rotate(' + a + " " + x + " " + y + ')" cx="' + x + '" cy="' + (y - 7) + '" r="5" fill="' + k + '"/>'; }).join("") + '<circle cx="' + x + '" cy="' + y + '" r="4" fill="#FFD84D"/>'; }; return '<path d="M-18 -66 Q-18 -86 0 -86 Q18 -86 18 -66" fill="none"' + s19("#5A3410", 7) + "/>" + R30(-48, -66, 96, 60, 11, c || "#FF9DC4", "#1E2A4A", 5) + '<path d="M-48 -38 H48"' + s19("#1E2A4A", 4) + "/>" + R30(-8, -45, 16, 14, 3, "#FFD84D", "#1E2A4A", 3) + (fl ? F(-30, -52, "#fff") + F(28, -52, "#fff") + F(-26, -20, "#E5486A") + F(24, -20, "#E5486A") : "") + '<circle cx="-34" cy="-3" r="5" fill="#1E2A4A"/><circle cx="34" cy="-3" r="5" fill="#1E2A4A"/>'; }
+  function cmb49() { var i, s = R30(-20, -8, 40, 9, 3, "#A97AE0", "#46258F", 3); for (i = 0; i < 6; i++) s += '<path d="M' + (-17 + i * 6.8) + ' 2 V12"' + s19("#46258F", 3) + "/>"; return s; }
+  // a pair of boots from the front, 60 wide, 60 high: k = "mud" | "gold" | "duck" (flippers) | "skate" | "red"
+  function bts49(k) {
+    var C = { mud: ["#3E8F5A", "#14402A"], gold: ["#C7302B", "#5E0F0C"], duck: ["#FF9D3A", "#7A3F08"], skate: ["#fff", "#33425E"], blue: ["#3B57C4", "#1B2A6B"] }[k] || ["#E0332B", "#7A0F0A"];
+    var one = function (d) { return '<g transform="scale(' + d + ' 1)">' + (k === "duck" ? '<path d="M6 -30 H22 V-14 L36 2 Q20 -2 14 4 Q8 -2 -2 2 L6 -14Z" fill="' + C[0] + '"' + s19(C[1], 4) + "/>" : '<path d="M4 -52 H25 V-14 Q34 -12 34 0 H4Z" fill="' + C[0] + '"' + s19(C[1], 4) + '/><path d="M3 -46 H26"' + s19(k === "gold" ? "#FFD84D" : k === "skate" ? "#E5486A" : C[1], 6) + "/>") + (k === "skate" ? '<circle cx="11" cy="6" r="6" fill="#E5486A"' + s19(C[1], 3) + '/><circle cx="27" cy="6" r="6" fill="#E5486A"' + s19(C[1], 3) + "/>" : "") + (k === "mud" ? '<g fill="#7A4A2A"><circle cx="12" cy="-8" r="6"/><circle cx="26" cy="-5" r="6"/><circle cx="16" cy="-30" r="4"/><circle cx="21" cy="-20" r="3"/></g>' : "") + (k === "gold" ? gAt(15, -26, 0.5, star28()) : "") + (k === "blue" ? gAt(15, -26, 0.5, star28()) : "") + "</g>"; };
+    return one(1) + one(-1);
+  }
+  // somebody in these boots (they stand higher)
+  function wrb49(h, k) { return gAt(0, -5, 1, h) + gAt(0, 2, 0.72, bts49(k)); }
+  // hats; the brim at y = 0: cook | bow | bonnet | crown | helm | sun | tophat
+  function hat49(k) {
+    if (k === "cook") return '<path d="M-21 2 V-12 Q-38 -16 -30 -31 Q-21 -43 -8 -36 Q0 -46 10 -36 Q26 -42 30 -28 Q34 -15 21 -12 V2Z" fill="#fff"' + s19("#5B6B86", 4) + "/>";
+    if (k === "bow") return '<path d="M0 -8 L-28 -24 V8Z M0 -8 L28 -24 V8Z" fill="#FF7AB0"' + s19("#8E1F5B", 4) + '/><circle cy="-8" r="8" fill="#FFB3D2"' + s19("#8E1F5B", 4) + "/>";
+    if (k === "bonnet") return '<path d="M-36 6 Q-40 -38 0 -40 Q40 -38 36 6 Q18 -4 0 -4 Q-18 -4 -36 6Z" fill="#FFB3D2"' + s19("#8E1F5B", 4) + '/><circle cx="-16" cy="-24" r="7" fill="#fff"/><circle cx="4" cy="-30" r="7" fill="#fff"/><circle cx="22" cy="-22" r="7" fill="#fff"/><circle cx="-16" cy="-24" r="3" fill="#FFD84D"/><circle cx="4" cy="-30" r="3" fill="#FFD84D"/><circle cx="22" cy="-22" r="3" fill="#FFD84D"/>';
+    if (k === "crown") return gAt(0, 0, 0.9, crown36());
+    if (k === "helm") return '<path d="M-28 4 Q-30 -34 0 -35 Q30 -34 28 4Z" fill="#E0332B"' + s19("#6B0F0A", 4) + '/><path d="M0 -35 V0"' + s19("#fff", 7) + '/><path d="M-32 4 H32"' + s19("#6B0F0A", 7) + "/>";
+    if (k === "sun") return '<ellipse rx="46" ry="10" fill="#FFD84D"' + s19("#8A5A08", 4) + '/><path d="M-22 -2 Q-22 -30 0 -30 Q22 -30 22 -2Z" fill="#FFD84D"' + s19("#8A5A08", 4) + '/><path d="M-22 -6 H22"' + s19("#E5486A", 8) + "/>";
+    return '<path d="M-20 0 L-23 -46 H23 L20 0Z" fill="#1E2A4A"' + s19("#0C1430", 4) + '/><path d="M-21 -10 H21"' + s19("#E5533D", 9) + '/><path d="M-36 2 H36"' + s19("#0C1430", 8) + "/>";
+  }
+  var TOP49 = { Dad: -118, Mom: -118, farmer: -118, Kim: -102, Mia: -102, Ben: -102, Grandma: -112, Grandpa: -112, king: -112, wizard: -112, captain: -112, boy: -112, girl: -112, queen: -109 };
+  // king, queen, wizard, captain, Grandpa, farmer without their own hats
+  function nak49(w, o) { var h = per48(w, o); if (w === "king") return h.replace(gAt(0, -100, 0.86, crown36()), ""); if (w === "queen") return h.replace(gAt(0, -126, 0.9, crown36()), ""); return h; }
+  // somebody with a hat: hat49 kind
+  function wrh49(w, k, o) { return nak49(w, o) + gAt(0, TOP49[w] + 9, 0.94, hat49(k)); }
+  // the toy car with eyes, 150 long; o.lost: it hops on three wheels (the front one is gone)
+  function toy49(o) { o = o || {}; return '<path d="M-72 -20 V-44 Q-70 -52 -52 -54 L-32 -80 H22 L42 -54 Q74 -52 74 -34 V-20Z" fill="#2FA36B"' + s19("#14402A", 5) + '/><path d="M-36 -56 L-24 -72 H-4 V-56Z M6 -56 V-72 H16 L28 -56Z" fill="#BDE6FF"' + s19("#14402A", 3) + '/><circle cx="52" cy="-40" r="8" fill="#fff"' + s19("#14402A", 3) + '/><circle cx="54" cy="-40" r="3.500" fill="#1E2A4A"/><path d="M58 -26 q8 4 12 -4" fill="none"' + s19("#14402A", 3) + "/>" + whl49(-42, -16) + (o.lost ? '<path d="M42 -20 v8"' + s19("#33425E", 7) + "/>" : whl49(42, -16)); }
+  function whl49(x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="16" fill="#D9DEE8"' + s19("#1E2A4A", 8) + '/><circle cx="' + x + '" cy="' + y + '" r="4" fill="#1E2A4A"/>'; }
+  function bel49() { return '<path d="M-22 -6 Q-22 -34 0 -34 Q22 -34 22 -6Z" fill="#FFD84D"' + s19("#8A5A08", 4) + '/><path d="M-27 -5 H27"' + s19("#8A5A08", 6) + '/><circle cy="2" r="5" fill="#8A5A08"/><path d="M-12 -24 Q-8 -28 -2 -28"' + s19("#fff", 4) + ' fill="none"/>'; }
+  function bik49(nb) { return [-44, 46].map(function (x) { return '<circle cx="' + x + '" cy="-28" r="26" fill="none"' + s19("#1E2A4A", 7) + '/><path d="M' + (x - 24) + " -28 H" + (x + 24) + " M" + x + ' -52 V-4"' + s19("#8A93A5", 2.5) + "/>"; }).join("") + '<path d="M-44 -28 L-18 -66 H30 L0 -28Z M-18 -66 L0 -28 M46 -28 L28 -78 L42 -84 M-26 -72 H-8" fill="none"' + s19("#E5533D", 7) + "/>" + (nb ? "" : gAt(28, -80, 0.42, bel49())); }
+  function ten49(c) { return '<path d="M-108 0 L0 -132 L108 0Z" fill="' + (c || "#FF9D3A") + '"' + s19("#7A3F08", 5) + '/><path d="M-34 0 L0 -88 L34 0Z" fill="#5A2A0A"' + s19("#7A3F08", 4) + '/><path d="M0 -132 V-148"' + s19("#5A3410", 6) + '/><path d="M0 -148 L26 -140 L0 -132Z" fill="#E5486A"' + s19("#7A1210", 3) + "/>"; }
+  /* ---------- sounds ---------- */
+  // the limping clock: tick, tock ... tick
+  SFX.lmp49 = function (n) { var i, t = 0; for (i = 0; i < (n || 2); i++) { bz(1250, t, 0.035, "square", 0.09); bz(880, t + 0.3, 0.035, "square", 0.08); bz(1250, t + 1.0, 0.035, "square", 0.09); t += 1.7; } };
+  SFX.tik49 = function (n) { for (var i = 0; i < (n || 4); i++) bz(i % 2 ? 880 : 1250, i * 0.4, 0.035, "square", 0.1); };
+  SFX.stp49 = function (n) { for (var i = 0; i < (n || 4); i++) { bz(95, i * 0.42, 0.13, "triangle", 0.3); bz(60, i * 0.42, 0.1, "square", 0.08); } };
+  SFX.zip49 = function () { for (var i = 0; i < 12; i++) bz(500 + i * 70, i * 0.025, 0.03, "sawtooth", 0.05); };

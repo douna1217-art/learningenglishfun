@@ -1,0 +1,15 @@
+# Brief: Grade 1 level 8, four games + ending + song. "Whose Little Shoe?" 《谁的小红鞋？》 (g1-possessive-pronouns)
+P = /tmp/claude-0/s/080531626677/scratchpad. Read first: `/home/user/learningenglishfun/CLAUDE.md` (strict), the approved plan `/home/user/learningenglishfun/tools/english_levels/grade1-l8-plan.md` (games, found things, ending, teaser, song are described there: build exactly this), `P/if/BRIEF-games.md` and `P/ig/BRIEF-games.md` (general rules, tests).
+Model: your level 6 games in `P/ifg`, song `P/ifs`, recognizer `P/asr/a.py`.
+**Your folders:** `P/ihg` (copy the sources of ifg, no old sounds or pictures) and `P/ihs` (copy of ifs). Do not touch: the repo, `P/ih`, `P/ihl` (my lesson; look at it for the story), older folders. No git, no artifacts, nothing live. Never delete with wildcards.
+build.py loads after ../if/walkie.js: `../ig/bubble.js`, `../ih/shoe.js`, then your own art; css `../ig/bubble.css`, `../ih/shoe.css`. Tag prefix `t-1h` + a..d, title "Whose Little Shoe?", subtitle "物主代词 · 一年级语法".
+## Teaches: possessive pronouns before a thing
+my, your, his, her, its, our, their. his = king, Grandpa, Dad, wizard, farmer, boy; her = queen, Mom, Grandma, captain, girl; its = THINGS only (never animals); their = a group; Kim, Mia, Ben only say my / your / our. NEVER show or say it's, mine, yours, hers. The word follows the OWNER, not the thing or the wearer. Explanations use: owner, speaker, listener, "one man", "one woman", "one thing", "more than one".
+## Shared art `P/ih/shoe.js` (picture P/ih/a.png)
+sho49(color) little shoe; clo49({L,R,up,run,face,ring}) alarm clock with feet (one red shoe R until the ending); bag49, bts49("mud|gold|duck|skate|blue|red"), wrb49(person, kind) wears boots; hat49("cook|bow|bonnet|crown|helm|sun|tophat"), wrh49(who, hat), nak49(who) without own crown; toy49({lost}), whl49, bik49, bel49, ten49; pos49(pronoun, thing, {pre, end, hide, own, fs}) card; per48(w,{L,R,arm,face}) from bubble.js; SFX.lmp49 limping tick, tik49, stp49, zip49.
+## Rules that matter most
+4 rounds per game, one tap per round, one mission, no Next stops; opening = one short task sentence; no hint before the first answer; after a mistake something funny, one sentence of explanation, the sentence read again, pick again. ONE fitting answer. The answer itself causes what happens. Hats and boots sit properly on heads and feet. Hands hold what they carry. Pictures must match every sentence. Nothing dashed or semi-transparent. The games look and play differently.
+Keep a small store of what the child won (hats, houses) for the parade and the ending; when a game is started from the preview jump, use the full set.
+Song: Irish jig, about 20 s, own tune, singers in turns, no harmony, free voices, every line right in the recognizer alone and in the mix.
+## Hand back
+Fast at 4 sizes, every game once SLOW with all wrong picks (laptop and phone), mash, pause, party, jump. At most 1 browser while `P/full4.log` does not end with "all checks passed" or "SOME CHECKS FAILED", then 2. Commands under 5 minutes, parts in parallel. LOOK at every round, right and wrong. Build `P/ihg/games.html`. Short report.
