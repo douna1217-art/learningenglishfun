@@ -1,0 +1,1 @@
+const { chromium } = require('playwright'); (async () => { const b = await chromium.launch(), p = await b.newPage(); await p.goto('file://' + __dirname + '/lesson.html'); await p.waitForTimeout(500); console.log(JSON.stringify(await p.evaluate(() => window.__S()[0].map(s => s.steps.map(t => t[0]))))); await b.close(); })();

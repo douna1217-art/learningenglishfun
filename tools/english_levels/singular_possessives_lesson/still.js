@@ -1,0 +1,8 @@
+// adjective sentences and photos of feeling must be completely still
+const { chromium } = require('playwright'); (async () => { const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] }); let bad = 0;
+for (const [w, h] of [[1366, 690], [390, 844]]) for (const k of ['a4', 'aq2', 'c3', 'eq4']) { const p = await b.newPage({ viewport: { width: w, height: h } }); await p.goto('file://' + __dirname + '/lesson.html');
+ const s = await p.evaluate(k => { const S = window.__S()[0]; for (let i = 0; i < S.length; i++) { const j = S[i].steps.findIndex(t => t[0] === k); if (j >= 0) { S[i].steps.splice(0, j); return i; } } }, k);
+ await p.click('#startBtn'); if (s) await p.click(`#dots i[data-s="${s}"]`); await p.waitForFunction(k => window.__key === k, k); await p.waitForTimeout(k === 'c3' || k === 'a4' ? 3700 : 2600);
+ const r = await p.evaluate(() => { const N = [...document.querySelectorAll('.still29')]; return [N.length, document.getAnimations().filter(x => x.effect.target.closest('.still29') && x.playState === 'running').length, N.map(e => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; }).filter(r => r.width > 5)]; });
+ let same = true; const sv = p.locator(k === 'eq4' ? '.still29' : '#sv'), A = await sv.screenshot(); for (let i = 0; i < 3; i++) { await p.waitForTimeout(200); if (!A.equals(await sv.screenshot())) same = false; } if (await p.evaluate(k => window.__key !== k, k)) { same = false; console.log('left the step'); }
+ const f = !r[0] || r[1] || !same; if (f) bad++; console.log(f ? 'FAIL' : 'ok', w, k, 'still groups', r[0], 'moving', r[1], 'same', same); await p.close(); } console.log('bad', bad); await b.close(); })();
