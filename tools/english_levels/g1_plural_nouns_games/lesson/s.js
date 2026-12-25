@@ -5,6 +5,8 @@
   spk44("q", "b0 b1 bq1 bq1ok bq1no0 bq1no1 bq1no2 b3 b4 g0 gq1 gq1ok gq1no0 gq2 gq2ok gq2no1 gq3 gq3ok gq3no1 g4");
   spk44("m", "c0 c1 cq1 cq1ok cq2 cq2ok cq2no0 c4 e0 e1 e2 eq1 eq1ok eq1no0 eq1no2 eq2 eq2ok eq2no1 eq2no2 e5");
   spk44("t", "d0 dq1 dq1ok dq2 dq2ok dq2no1 d3 dr drg");
+  // the grown-up voice (t) teaches everything; the characters only say these few fun lines (the owner's rule)
+  Object.keys(SPK9).forEach(function (k) { if ("c0 c4 b0".split(" ").indexOf(k) < 0) SPK9[k] = "t"; });
   function H9(k, more) { hold9((DUR[k] || 3500) + (more == null ? 700 : more) * 0.25); }
 
   var CK44 = [["cup", ""], ["box", ""], ["hat", ""]], CJ44 = [["bus", ""], ["ball", ""], ["duck", ""]];
@@ -104,7 +106,7 @@
   /* the learned words: how many stand at the side when a step begins */
   (function () {
     var F = { a2: [1, 0], bq1: [2, 0], c1: [3, 0], cq1: [4, 0], f0: [4, 1], fq1: [4, 2], fq2: [4, 3], f3: [4, 4] }, n = [0, 0];
-    S.forEach(function (sc) { sc.steps.forEach(function (s) { var f = s[3], k = s[0], m = /^z|^dr|^a[01]/.test(k) ? [0, 0] : n; if (F[k]) n = F[k]; s[3] = function () { KP44 = m; f(); }; }); });
+    S.forEach(function (sc) { var o = n; sc.steps.forEach(function (s) { var f = s[3], k = s[0], m = /^z|^dr|^a[01]/.test(k) ? [0, 0] : n; if (F[k]) n = F[k]; s[3] = function () { KP44 = m; KO44 = o; f(); }; }); });
   })();
   var sc44 = sc33; sc33 = function (o) { o.w = (o.w || "") + col44(KP44[0], KP44[1]); return sc44(o); };
   function lg33(key, m) { Object.keys(m).forEach(function (id) { var a = wAt(key, m[id][0]); glow20(id, a, a + 1500); }); }

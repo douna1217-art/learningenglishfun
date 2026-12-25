@@ -5,6 +5,8 @@
   spk41("m", "b0 bq1 bq1ok bq1no0 bq1no2 b2 b3 b4 d0 dq1 dq1ok dq1no1 dq2 dq2ok dq2no0 d3 d4 dr drg");
   spk41("t", "c0 c1 c2 cq1 cq1ok cq1no1 cq1no2 c4 g0 gq1 gq1ok gq1no0 gq1no1 gq1no3 gq2 gq2ok gq2no0 gq2no1 gq2no2 gq2no4 g3 g4");
   spk41("q", "e0 eq1 eq1ok eq1no0 eq1no2 eq2 eq2ok eq2no0 eq2no2 e3 e4");
+  // the grown-up voice (t) teaches everything; the characters only say these few fun lines (the owner's rule)
+  Object.keys(SPK9).forEach(function (k) { if ("b0 d0 e0".split(" ").indexOf(k) < 0) SPK9[k] = "t"; });
   function H9(k, more) { hold9((DUR[k] || 3500) + (more == null ? 700 : more) * 0.25); }
 
   var GS41 = null;
@@ -57,7 +59,7 @@
         PIC29("eq1", 3, 1, function (i) { return gAt(262 + i * 128, 312, 0.98, pic39(["cat", "pig", "cow"][i], {})); }, function () { sc33({ w: pst41(), cast: own38(92, 324, 0.8), grp: pht41("pig", 390, 88, 1.15) }); }, "Pink and curly! Whose tail is this?", "粉粉的，卷卷的！这是谁的尾巴？", O41("pig", "tail", 1).replace("the", "The") + "! Curly like a spring!", "the pig's tail！卷得像弹簧！", [["eq1no0", "The cat has a long tail. Who has a pink and curly tail?", "小猫的尾巴长长的。谁的尾巴又粉又卷？"], null, ["eq1no2", "The cow has a long tail. Who has a pink and curly tail?", "奶牛的尾巴长长的。谁的尾巴又粉又卷？"]], { hint: "Tap an animal <small>点一只动物</small>", bad: function (i) { SFX.boing(); return shkc23("p" + i); }, good: function () { return 200; }, onOk: function () { setG("its", ""); setG("grp", gAt(390, 306, 1.8, '<g class="pop28">' + bak41("pig", "pig") + "</g>")); add22('<g class="pop28">' + gAt(390, 48, 1, pcd41("pig", "tail", { the: 1, fs: 42 })) + "</g>"); SFX.chime(); fl41("eq1ok", "pig's", 4, 390, 48, 1, 1300); H9("eq1ok", 2600); } }),
         PIC29("eq2", 3, 1, function (i) { return pht41(["cow", "cat", "dog"][i], 262 + i * 126, 210, 1.1); }, function () { sc33({ w: pst41(), cast: own38(92, 324, 0.8), ui: gAt(390, 60, 1, pcd41("cat", "tail", { the: 1, fs: 42, plain: 1 })) }); }, "Now find the cat's tail! Tap the photo!", "现在找一找 the cat's tail！点那张照片！", O41("cat", "tail", 1).replace("the", "The") + "! Long, with stripes!", "the cat's tail！长长的，还有条纹！", [["eq2no0", "This is the cow's tail. We need the cat's tail!", "这是奶牛的尾巴。我们要找小猫的！"], null, ["eq2no2", "This is the dog's tail. We need the cat's tail!", "这是小狗的尾巴。我们要找小猫的！"]], { hint: "Tap a photo <small>点一张照片</small>", bad: function (i) { SFX.boing(); return shkc23("p" + i); }, good: function () { return 200; }, onOk: function () { setG("its", ""); setG("ui", ""); setG("grp", gAt(390, 306, 1.8, '<g class="pop28">' + bak41("cat", "cat") + "</g>")); add22('<g class="pop28">' + gAt(390, 48, 1, pcd41("cat", "tail", { the: 1, fs: 42 })) + "</g>"); SFX.chime(); fl41("eq2ok", "cat's", 5, 390, 48, 1, 1300); H9("eq2ok", 2600); } }),
         ["e3", "The pig's tail, the cat's tail! Apostrophe s tells us whose tail it is.", "the pig's tail，the cat's tail！撇号 s 告诉我们，这是谁的尾巴。", function () { all41("e3", [4, 5], pst41(), { x0: 290, dx: 200, c: 2, y0: 214, s: 1.3, fs: 28 }); H9("e3", 1200); }],
-        ["e4", "The pig was in my studio all night. So it was not the pig! Only one is left! But first: a magic show!", "小猪整晚都在我这里拍照，所以不是小猪！只剩一个了！不过，先来看一场魔术！", function () { sc33({ w: pst41(), grp: row41(254, 150, 1, ["dog"]) }); at33("e4", "not", function () { clr41("pig"); }, 1, 0); at33("e4", "one", function () { setG("su0", sus41("duck", { on: 1 })); SFX.drum(); }, 1, 0); H9("e4", 1200); }]
+        ["e4", "The pig was in the studio all night. So it was not the pig! Only one is left! But first: a magic show!", "小猪整晚都在我这里拍照，所以不是小猪！只剩一个了！不过，先来看一场魔术！", function () { sc33({ w: pst41(), grp: row41(254, 150, 1, ["dog"]) }); at33("e4", "not", function () { clr41("pig"); }, 1, 0); at33("e4", "one", function () { setG("su0", sus41("duck", { on: 1 })); SFX.drum(); }, 1, 0); H9("e4", 1200); }]
       ]
     },
     { // 5 the upside-down magic
@@ -96,7 +98,7 @@
   /* the clue wall: how many phrases hang there when a step begins */
   (function () {
     var F = { b2: 1, b3: 2, dq1: 3, dq2: 4, eq1: 5, eq2: 6, f2: 7 }, n = 0, no = { b4: 1, d3: 1, e3: 1 };
-    S.forEach(function (sc) { sc.steps.forEach(function (s) { var f = s[3], k = s[0], m = /^[az]|^dr/.test(k) ? 0 : n; if (F[k]) n = F[k]; s[3] = function () { KP41 = m; f(); }; }); });
+    S.forEach(function (sc) { var o = n; sc.steps.forEach(function (s) { var f = s[3], k = s[0], m = /^[az]|^dr/.test(k) ? 0 : n; if (F[k]) n = F[k]; s[3] = function () { KP41 = m; KO41 = o; f(); }; }); });
   })();
   var sc41 = sc33; sc33 = function (o) { if (KP41) o.w = (o.w || "") + wal41(KP41); return sc41(o); };
   function lg33(key, m) { Object.keys(m).forEach(function (id) { var a = wAt(key, m[id][0]); glow20(id, a, a + 1500); }); }

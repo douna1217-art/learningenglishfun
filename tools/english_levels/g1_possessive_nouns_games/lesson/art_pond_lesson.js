@@ -2,10 +2,10 @@
   function O41(own, thg, the) { return (the ? "the " : "") + '<b class="n39 n39place">' + own + "'s</b>" + (thg ? ' <b class="n39 n39thing">' + thg + "</b>" : ""); }
   function T41(own, thg) { return O41(own, thg).replace('n39place">', 'n39place">The '); }
   /* ---------- the clue wall: every phrase that was learned flies there and stays ---------- */
-  var LS41 = [["Kim", "shoe"], ["Dad", "shoe"], ["dog", "bone", 1], ["cow", "grass", 1], ["pig", "tail", 1], ["cat", "tail", 1], ["boy", "dog", 1]], KP41 = 0;
+  var LS41 = [["Kim", "shoe"], ["Dad", "shoe"], ["dog", "bone", 1], ["cow", "grass", 1], ["pig", "tail", 1], ["cat", "tail", 1], ["boy", "dog", 1]], KP41 = 0, KO41 = 0; // KO41: the first phrase of this scene (the wall shows only what this scene teaches)
   function wph41(i, fs, w) { var a = LS41[i]; return pcd41(a[0], a[1], { the: a[2], fs: fs || 21.5, w: w || 164 }); }
-  function wal41(n) { if (!n) return ""; var h = R30(2, 2, 172, 10 + n * 37, 8, "#D9A86A", "#8A5A2E", 5), i; for (i = 0; i < n; i++) h += gAt(88, 26 + i * 37, 1, wph41(i)); return h; }
-  function fly41(i, x, y) { var id = "gt41" + i; add22('<g id="' + id + '"></g>'); SFX.whoosh(); tw33(800, function (u) { var e = es33(u); setG(id, gAt(x + (88 - x) * e, y + (26 + i * 37 - y) * e, 1.7 - 0.7 * e, wph41(i))); }, function () { SFX.ding(); sparkle(88, 26 + i * 37, true); }); }
+  function wal41(n) { n -= KO41; if (n <= 0) return ""; var h = R30(2, 2, 172, 10 + n * 37, 8, "#D9A86A", "#8A5A2E", 5), i; for (i = 0; i < n; i++) h += gAt(88, 26 + i * 37, 1, wph41(KO41 + i)); return h; }
+  function fly41(i, x, y) { var id = "gt41" + i, r = i - KO41; add22('<g id="' + id + '"></g>'); SFX.whoosh(); tw33(800, function (u) { var e = es33(u); setG(id, gAt(x + (88 - x) * e, y + (26 + r * 37 - y) * e, 1.7 - 0.7 * e, wph41(i))); }, function () { SFX.ding(); sparkle(88, 26 + r * 37, true); }); }
   function fl41(key, w, i, x, y, nth, plus) { at33(key, w, function () { fly41(i, x, y); }, nth || 1, plus == null ? 1100 : plus); }
   // the picture of a phrase, about 100 high
   function ppc41(i) { return [
@@ -47,11 +47,11 @@
   function pht41(w, x, y, s, on) { return gAt(x, y, s || 1, R30(-54, -66, 108, 126, 5, on ? "#FFE98A" : "#fff", on ? "#E08A00" : "#5B6B86", 5) + R30(-44, -56, 88, 88, 3, "#8FD0F2") + gAt(-4, 26, 0.9, tal41(w))); }
   function mgs41(h) { var s = R30(0, 0, 600, 330, 0, "#3A1470"), i; for (i = 0; i < 7; i++) s += star31(210 + i * 62, 24 + (i % 3) * 24, 9, "#FFE45C", "#9C5E00"); return s + '<path d="M0 270 H600 V330 H0Z" fill="#7A3FD0"/><path d="M0 270 H600"' + s19("#FFD84D", 6) + "/>" + (h || ""); }
   // n = 0: the boy walks the dog; 1: the dog walks the boy. The one with the leash is the owner
-  function wlk41(n) { var a = sid40("Ben", {}), b = side21("dog", {}); return (n ? gAt(0, 0, 1, b) + gAt(122, 0, 1, a) : gAt(0, 0, 1, a) + gAt(114, 0, 1, b)) + '<path d="M' + (n ? "14 -34 Q60 -6 110 -40" : "14 -34 Q60 -8 116 -58") + '" fill="none"' + s19("#D91E3A", 5) + "/>" + (n ? "" : '<path d="M112 -64 h18"' + s19("#D91E3A", 7) + "/>"); }
-  function wlg41(n, g) { var a = n ? ["cat"] : 0; return ""; }
-  function gct41(n) { return (n ? gAt(0, 0, 1, side21("cat", {})) + gAt(118, 0, 1, sid40("Mia", {})) : gAt(0, 0, 1, sid40("Mia", {})) + gAt(114, 0, 1, side21("cat", {}))) + '<path d="M' + (n ? "14 -34 Q60 -6 106 -40" : "14 -34 Q60 -8 116 -58") + '" fill="none"' + s19("#2F6FD6", 5) + "/>" + (n ? "" : '<path d="M112 -64 h18"' + s19("#2F6FD6", 7) + "/>"); }
+  function lsh41(kid, w, col, n) { var a = sid40(kid, {}); return n ? gAt(4, 0, 1, qud46(w, {})) + gAt(138, 0, 1, a) + '<path d="M68 -58 Q98 -14 128 -40" fill="none"' + s19(col, 5) + '/><path d="M125 -40 h24"' + s19(col, 7) + "/>" : gAt(-20, 0, 1, a) + gAt(108, 0, 1, qud46(w, { collar: col })) + '<path d="M-8 -36 Q58 -92 132 -52" fill="none"' + s19(col, 5) + "/>"; }
+  function wlk41(n) { return lsh41("Ben", "dog", "#D91E3A", n); }
+  function gct41(n) { return lsh41("Mia", "cat", "#2F6FD6", n); }
   function frm41(h, x, y, w, ht) { return R30(x, y, w, ht, 8, "#CDEEFF", "#fff", 7) + '<path d="M' + (x + 4) + " " + (y + ht - 26) + " H" + (x + w - 4) + " V" + (y + ht - 4) + " H" + (x + 4) + 'Z" fill="#8FD07A"/>' + h; }
-  function mpc41(i, y, pic) { return frm41(gAt(232 + i * 208, y + 148, 0.86, pic(i)), 184 + i * 208, y, 198, 166); }
+  function mpc41(i, y, pic) { return frm41(gAt(233 + i * 208, y + 148, 0.8, pic(i)), 184 + i * 208, y, 198, 166); }
   function hel41(s) { return '<g class="hel41"><path d="M0 -62 V-48"' + s19("#33425E", 6) + '/><g class="rot41"><path d="M-74 -62 H74"' + s19("#33425E", 7) + '/></g><path d="M34 -30 H104 L112 -46" fill="none"' + s19("#33425E", 9) + '/><circle cx="112" cy="-46" r="9" fill="#FFD84D"' + s19("#33425E", 4) + '/><path d="M-50 -20 Q-46 -50 0 -50 Q46 -50 46 -20 Q40 4 0 4 Q-46 4 -50 -20Z" fill="#E5533D"' + s19("#7A1D10", 5) + '/><path d="M-44 -20 Q-42 -42 -12 -43 V-16 H-44Z" fill="#CDEEFF"' + s19("#7A1D10", 4) + '/><path d="M-34 16 H36 M-20 4 V16 M22 4 V16"' + s19("#33425E", 5) + "/></g>"; }
   // the duck lies on the grass and sleeps, with a hat
   function slp41(o) { return '<path d="M-52 -12 Q-54 -44 -12 -42 Q30 -46 50 -30 L62 -38 Q60 -2 22 0 H-28 Q-48 0 -52 -12Z" fill="#FFD23C"' + s19("#8A5A08", 5) + '/><path d="M-6 -30 Q24 -34 32 -18 Q14 -4 -6 -12Z" fill="#F0B020"' + s19("#8A5A08", 4) + '/><circle cx="-44" cy="-36" r="25" fill="#FFD23C"' + s19("#8A5A08", 5) + '/><path d="M-62 -30 L-88 -22 L-62 -16Z" fill="#F08A24"' + s19("#8A4300", 4) + '/><path d="M-56 -38 q6 7 13 0" fill="none"' + s19(K19, 4) + '/><g transform="rotate(-10 -44 -58)"><path d="M-74 -56 H-14"' + s19("#1D3F8A", 13) + '/><path d="M-74 -56 H-14"' + s19("#4C8DF0", 6) + '/><path d="M-62 -58 V-84 H-26 V-58Z" fill="#4C8DF0"' + s19("#1D3F8A", 4) + '/><path d="M-60 -64 H-28"' + s19("#FFD84D", 6) + "/></g>" + ((o || {}).z ? tt9("z", 2, -62, 26, "#33425E", 800) + tt9("Z", 22, -78, 36, "#33425E", 800) : ""); }

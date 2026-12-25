@@ -42,6 +42,7 @@ A kids' English and math site. The owner reviews in Chinese: report in Chinese, 
   - the games are fun and highly interactive: the child acts directly on the stage, every pick (wrong ones too) makes something happen, and the four games play differently.
 - **Every lesson is varied**: never one place and one kind of shot from start to end. Each lesson changes between at least three or four kinds of scene (for example a detective film, a concert, a magic show, a news broadcast, a comic page, a quiz show), each with its own look, sound and way for the child to act. Use close-ups and wide shots, day and night, and let the characters talk to each other instead of one voice explaining. The scene must fit the idea it teaches, and one story holds the lesson together.
 - **Common sense first**: before drawing or writing anything, ask "would somebody really do this here?". The action, the place and the things in the picture must belong together, in lessons, games and songs. On a parade float people sing, dance, play the drum, wave a flag or blow bubbles; they don't read, draw, sleep or eat soup there, and nobody draws or reads on a bike. If a sentence doesn't fit the place, change the sentence or the place. Animals may act like people, but in places that fit.
+- **Cats and dogs are pets: they walk, run and stand on four legs** (from the side) or sit (from the front), most of all beside people. Never upright on two legs (`qud46`, `sit46` in `tools/english_levels/shared/quad.js`).
 - Teach before asking, one thing at a time, then practise it right away. Go from easy to hard and mix everything at the end.
 - **Games practise, the lesson teaches** (for every new game; the levels made before level 14 stay as they are):
   - a game never teaches the rule again before the child has tried. Its opening is one short sentence that says the task (what to do, not the rule), and play starts at once;
@@ -59,10 +60,13 @@ A kids' English and math site. The owner reviews in Chinese: report in Chinese, 
 - Follow what pictures usually mean: a gray or faded picture means long ago, a colorful one means now. Never show the past in color next to a gray today. If something loses its color in the story, let the child watch it happen.
 - A label or explanation sits right under the words it explains ("Who or what?" under "The bear"), in the same colour, never in the middle of the stage.
 - **Learned words stay on the screen** (the owner's rule for vocabulary groups): each new word of a group flies to the side and stays there with the earlier ones (teacher, farmer, doctor, baker); at the end of the group all pictures with their words appear together and are read once more.
+- **The words at the side belong to the part that is being taught now**: when the scene or the topic changes, the side starts empty again. Words from an earlier part are not carried over; if the new part has nothing to collect, no board appears.
 - One example is not enough for a new idea: explain it fully with two examples, then let the child point out the parts in a third, then build a fourth.
 - Explain a rule one case at a time, each with its own example. For instance, the y rule:
   - vowel + y → just add s (toy → toys);
   - consonant + y → change y to i and add es (baby → babies).
+- **One grown-up woman's voice teaches** (Jenny, -16%): she reads every explanation, question, answer and rule in the lesson. Mo and the other characters may say a short fun line now and then (at most one in a scene), never the grammar.
+- **The break in a lesson is one step**: the question stands on the lesson page, and one tap on "I am ready! Go on! 继续" plays straight on into the next scene. No second Next button, and no way back over the start page.
 - Narration is slow. One Pause/Play toggle sits below the stage.
 - Narration never says "blank" for a gap in a sentence: the voice pauses there (about one second) instead.
 - Each game item has only ONE answer in its tray that fits.

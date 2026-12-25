@@ -4,6 +4,8 @@
   "b0 b1 bq1 bq1ok bq1no0 b3 b4 bq2 bq2ok bq2no0 b5 e0 eq1 eq1ok eq1no0 eq2 eq2ok eq2no0 e3 e4".split(" ").forEach(function (k) { SPK9[k] = "m"; });
   "d0 dq1 dq1ok d2 d9 dr drg z9".split(" ").forEach(function (k) { SPK9[k] = "k"; });
   "f0 fq1 fq1ok fq1no0 fq1no2 fq2 fq2ok fq2no0 fq2no2 f3".split(" ").forEach(function (k) { SPK9[k] = "q"; });
+  // the grown-up voice (t) teaches everything; the characters only say these few fun lines (the owner's rule)
+  Object.keys(SPK9).forEach(function (k) { if ("b0 e4 f0".split(" ").indexOf(k) < 0) SPK9[k] = "t"; });
   function H9(k, more) { hold9((DUR[k] || 3500) + (more == null ? 700 : more) * 0.25); }
 
   var GS40 = null;

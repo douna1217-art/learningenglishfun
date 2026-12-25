@@ -4,6 +4,8 @@
   "d3 b0 b1 bq1 bq1ok b2 b3 d0 d1 d2 dq1 dq1ok dq1no0 dq1no2 dr drg z0 z1 z2 z3 z4".split(" ").forEach(function (k) { SPK9[k] = "t"; });
   "e3 e0 e1 e2 eq1 eq1ok eq1no0 eq1no1".split(" ").forEach(function (k) { SPK9[k] = "q"; });
   "f3 f0 f1 f2 fq1 fq1ok fq2 fq2ok fq2no0 fq2no2".split(" ").forEach(function (k) { SPK9[k] = "m"; });
+  // the grown-up voice (t) teaches everything; the characters only say these few fun lines (the owner's rule)
+  Object.keys(SPK9).forEach(function (k) { if ("f0 e0".split(" ").indexOf(k) < 0) SPK9[k] = "t"; });
   function H9(k, more) { hold9((DUR[k] || 3500) + (more == null ? 700 : more) * 0.25); }
 
   var S = [
@@ -54,7 +56,7 @@
         ["e1", "Moo! A cow! " + N39("cow") + " names an animal.", "哞！是奶牛（cow）！cow 是动物的名称。", function () { ngt39(); lit39("cow", 0); SFX.moo39(); at33("e1", "cow", function () { lit39("cow", 1); SFX.pop(); }, 1, -200); at33("e1", "cow", function () { setG("ui", bad39("cow", 290, 40, 1)); SFX.ding(); }, 2, -100); H9("e1", 900); }],
         ["e2", "Quack! A duck! " + N39("duck") + " names an animal, too.", "嘎！是鸭子（duck）！duck 也是动物的名称。", function () { ngt39(); lit39("duck", 0); SFX.quack(); at33("e2", "duck", function () { lit39("duck", 1); SFX.pop(); }, 1, -200); at33("e2", "duck", function () { setG("ui", bad39("duck", 290, 40, 1)); SFX.ding(); }, 2, -100); H9("e2", 900); }],
         PIC29("eq1", 3, 2, function (i) { return '<rect x="' + (128 + i * 146) + '" y="180" width="140" height="146" fill="#fff" fill-opacity="0"/>' + drk39(["cow", "duck", "frog"][i], 0, 200 + i * 146, 320, 1.02); }, function () { ngt39(); lt33(SFX.rib39, 1500); lt33(SFX.rib39, 3200); }, "Listen! Ribbit! Tap the frog!", "听！呱呱！点一点青蛙（frog）！", N39("frog") + " names an animal, too!", "frog 也是动物的名称！", [["eq1no0", "This is the cow. Look for the small frog!", "这是奶牛。找找小小的青蛙！"], ["eq1no1", "This is the duck. Look for the small frog!", "这是鸭子。找找小小的青蛙！"], null], { hint: "Tap a shadow <small>点一个黑影</small>", bad: function (i) { var e = $("p" + i); (i ? SFX.quack : SFX.moo39)(); if (e) e.firstChild.innerHTML = drk39(["cow", "duck"][i], 1, 200 + i * 146, 320, 1.02); return 700; }, back: function (i) { var e = $("p" + i); if (e) e.firstChild.innerHTML = '<rect x="' + (128 + i * 146) + '" y="180" width="140" height="146" fill="#fff" fill-opacity="0"/>' + drk39(["cow", "duck"][i], 0, 200 + i * 146, 320, 1.02); }, good: function () { return 200; }, onOk: function () { setG("its", ""); ngt39(); lit39("frog", 1); setG("ui", bad39("frog", 290, 40, 1)); SFX.rib39(); H9("eq1ok", 1000); } }),
-        ["e3", N39("Cow", "animal") + ", " + N39("duck", "animal") + ", " + N39("frog", "animal") + "! All these nouns name an animal. Hoo! And what is that music?", "cow、duck、frog，这些名词都是动物的名称。呜！那是什么音乐？", function () { all39("e3", "animal", lwn39({ night: 1 })); H9("e3", 1500); }]
+        ["e3", N39("Cow", "animal") + ", " + N39("duck", "animal") + ", " + N39("frog", "animal") + "! All these nouns name an animal. And what is that music?", "cow、duck、frog，这些名词都是动物的名称。呜！那是什么音乐？", function () { all39("e3", "animal", lwn39({ night: 1 })); H9("e3", 1500); }]
       ]
     },
     { // 5 the magic show: things

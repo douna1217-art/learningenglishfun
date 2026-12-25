@@ -2,10 +2,10 @@
   function W44(w) { return '<b class="n44o">' + w + "</b>"; }
   function M44(w) { return '<b class="n44m">' + w + "</b>"; }
   /* ---------- the learned words stay at the side: s on the left, es on the right ---------- */
-  var LS44 = { s: ["frog", "cup", "duck", "hat"], es: ["box", "fox", "bus", "dish"] }, KP44 = [0, 0];
-  function slt44(g, i) { return [g === "s" ? 46 : 138, 26 + i * 37]; }
+  var LS44 = { s: ["frog", "cup", "duck", "hat"], es: ["box", "fox", "bus", "dish"] }, KP44 = [0, 0], KO44 = [0, 0]; // KO44: the first words of this scene (the side shows only what this scene teaches)
+  function slt44(g, i) { return g === "s" ? [46, 26 + (i - KO44[0]) * 37] : [54, 26 + (i - KO44[1]) * 37]; }
   function kpc44(g, w) { return wcd44(w, g, { fs: 21.5, w: g === "s" ? 82 : 94 }); }
-  function col44(a, b) { var n = Math.max(a, b), h; if (!n) return ""; h = R30(2, 2, b ? 184 : 90, 10 + n * 37, 8, "#D9A86A", "#8A5A2E", 5); [["s", a], ["es", b]].forEach(function (q) { LS44[q[0]].slice(0, q[1]).forEach(function (w, i) { var p = slt44(q[0], i); h += gAt(p[0], p[1], 1, kpc44(q[0], w)); }); }); return h; }
+  function col44(a, b) { var g = b > KO44[1] ? "es" : "s", o = KO44[g === "s" ? 0 : 1], n = (g === "s" ? a : b) - o, h, i; if (n <= 0) return ""; h = R30(2, 2, g === "s" ? 90 : 104, 10 + n * 37, 8, "#D9A86A", "#8A5A2E", 5); for (i = o; i < o + n; i++) { var p = slt44(g, i); h += gAt(p[0], p[1], 1, kpc44(g, LS44[g][i])); } return h; }
   function fly44(g, i, x, y) { var id = "gt44" + g + i, p = slt44(g, i); add22('<g id="' + id + '"></g>'); SFX.whoosh(); tw33(800, function (u) { var e = es33(u); setG(id, gAt(x + (p[0] - x) * e, y + (p[1] - y) * e, 1.8 - 0.8 * e, kpc44(g, LS44[g][i]))); }, function () { SFX.ding(); sparkle(p[0], p[1], true); }); }
   function fl44(key, w, g, i, x, y, nth, plus) { at33(key, w, function () { fly44(g, i, x, y); }, nth || 1, plus == null ? 900 : plus); }
   // all words of one ending with their pictures, one after the other as they are read
