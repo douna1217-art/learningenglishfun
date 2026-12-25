@@ -21,6 +21,20 @@
   ];
   // [unit name, 中文, [[level id, name, 中文, file or null], ...]]
   var CATALOG = {
+    "Grade 1": {
+      grammar: [
+        ["Nouns", "名词", [["g1-common-nouns", "Common nouns", "普通名词", null], ["g1-proper-nouns", "Proper nouns: names of people", "专有名词：人名的大写", null], ["g1-possessive-nouns", "Possessive nouns: whose is it?", "名词所有格：是谁的？", null]]],
+        ["Nouns with verbs", "名词和动词搭配", [["g1-plural-nouns", "Singular & plural nouns", "单数名词和复数名词（s, es）", null], ["g1-noun-verb-match", "He hops, we hop", "名词和动词搭配", null]]],
+        ["Pronouns", "代词", [["g1-subject-pronouns", "I, you, he, she, it, we, they", "人称代词（主格）", null], ["g1-object-pronouns", "me, him, her, it, us, them", "人称代词（宾格）", null], ["g1-possessive-pronouns", "my, your, his, her, its, our, their", "物主代词", null], ["g1-indefinite-pronouns", "everyone, someone, nothing", "不定代词", null]]],
+        ["Past & future", "过去和将来", [["g1-past-ed", "Past tense with ed", "过去式：加 ed", null], ["g1-future-will", "Future tense with will", "将来时：will", null]]],
+        ["Words before nouns", "名词前面的词", [["g1-adjectives", "Adjectives", "形容词", null], ["g1-articles", "a, an, the", "冠词", null], ["g1-this-that", "this, that, these, those", "指示词", null]]],
+        ["Prepositions", "介词", [["g1-prepositions-place", "Prepositions: where?", "表示地点和方向的介词", null], ["g1-prepositions-time", "Prepositions: when?", "表示时间的介词", null]]],
+        ["Conjunctions", "连词", [["g1-and-or-but", "Joining words: and, or, but", "用 and, or, but 连接单词", null], ["g1-because-so", "because and so", "原因和结果", null]]],
+        ["Kinds of sentences", "句子的种类", [["g1-telling-asking", "Telling & asking sentences", "陈述句和疑问句", null], ["g1-commands-exclamations", "Commands & exclamations", "祈使句和感叹句", null], ["g1-grow-sentences", "Growing & joining sentences", "扩写和连接句子", null]]],
+        ["Dates & lists", "日期和列举", [["g1-dates", "Capitals & commas in dates", "日期的大写和逗号", null], ["g1-list-commas", "Commas in a list", "列举中的逗号", null]]],
+        ["Spelling", "拼写", [["g1-spelling-sounds", "Spelling: sh, ch, th", "听音写词：sh, ch, th", null], ["g1-spelling-silent-e", "Spelling: silent e", "拼写规律：不发音的 e", null], ["g1-spelling-ai-ay", "Spelling: ai or ay", "拼写规律：ai 和 ay", null]]],
+      ],
+    },
     "Grade 2": {
       grammar: [
         ["Nouns", "名词", [["g2-collective-nouns", "Collective nouns", "集合名词", "english/g2-collective-nouns.html"], ["g2-irregular-plurals", "Irregular plural nouns", "不规则复数名词", "english/g2-irregular-plurals.html"]]],
@@ -50,7 +64,7 @@
   var st = { grade: null, part: null };
   // one colour pair per unit card (light header, strong edge) and an icon per workshop
   var UCOL = [["#E9E1FF", "#6C4BD8"], ["#DFF5E7", "#1F8F55"], ["#FFE9D6", "#D9621A"], ["#DDEBFF", "#2F6FD6"], ["#FFF1C7", "#B07A00"], ["#FFE0EA", "#C23A6B"], ["#DDF4F6", "#12808A"]];
-  var UICON = { "Parts of Speech": "🧩", Nouns: "📦", "Reflexive pronouns": "🪞", "Irregular past tense verbs": "⏰", "Adjectives & adverbs": "🎨", "Simple sentences": "🎪", "Rearranging & joining sentences": "🔀", "Capitals & commas": "🔠", Apostrophes: "🏷️", "Spelling & dictionary": "📖", Verbs: "🏃", Agreement: "🤝", "Comparatives & superlatives": "⚖️", Sentences: "🔗", "Capitals, punctuation & spelling": "✏️" };
+  var UICON = { "Parts of Speech": "🧩", Nouns: "📦", "Nouns with verbs": "🐸", Pronouns: "🎭", "Past & future": "🔮", "Words before nouns": "🖍️", Prepositions: "🔭", Conjunctions: "🧲", "Kinds of sentences": "💬", "Dates & lists": "📅", Spelling: "✏️", "Reflexive pronouns": "🪞", "Irregular past tense verbs": "⏰", "Adjectives & adverbs": "🎨", "Simple sentences": "🎪", "Rearranging & joining sentences": "🔀", "Capitals & commas": "🔠", Apostrophes: "🏷️", "Spelling & dictionary": "📖", Verbs: "🏃", Agreement: "🤝", "Comparatives & superlatives": "⚖️", Sentences: "🔗", "Capitals, punctuation & spelling": "✏️" };
 
   /* ---------- the cast: the characters from each unit's lessons, drawn on the unit's header ---------- */
   var CA = {
@@ -140,6 +154,15 @@
     "Capitals & commas": function () { return CA.bolt(46, 116, 0.6) + CA.kid(118, 116, 0.82, { girl: 1, shirt: "#8C5BC9", hair: "#1E1E1E", book: 1 }) + CA.mo(186, 116, 0.8); },
     Apostrophes: function () { return CA.kid(50, 116, 0.82, { shirt: "#2F6FD6", hair: "#1E1E1E", wave: 1 }) + CA.box(120, 116, 0.68) + CA.mo(186, 116, 0.8); },
     "Spelling & dictionary": function () { return CA.mo(48, 116, 0.8) + CA.bolt(114, 116, 0.6) + CA.kid(182, 116, 0.82, { girl: 1, shirt: KIM.shirt, book: 1 }); },
+    "Nouns with verbs": function () { return CA.mo(48, 116, 0.8) + CA.kid(116, 116, 0.82, { shirt: "#2FB36B", hop: 1, wave: 1 }) + CA.kid(180, 116, 0.82, { girl: 1, shirt: KIM.shirt, hop: 1 }); },
+    Pronouns: function () { return CA.kid(48, 116, 0.82, { girl: 1, shirt: KIM.shirt, wave: 1 }) + CA.mon("p", 118, 116, 0.5) + CA.kid(186, 116, 0.82, { shirt: "#2F6FD6", hair: "#1E1E1E" }); },
+    "Past & future": function () { return CA.clock(52, 116, 0.82) + CA.kid(118, 116, 0.82, { shirt: "#2FB36B", hop: 1 }) + CA.bolt(184, 116, 0.6); },
+    "Words before nouns": function () { return CA.mon("a", 56, 116, 0.5) + CA.mo(120, 116, 0.8) + CA.mon("n", 182, 116, 0.5); },
+    Prepositions: function () { return CA.box(56, 116, 0.68) + CA.mo(118, 116, 0.8) + CA.kid(184, 116, 0.82, { girl: 1, shirt: "#8C5BC9", hair: "#1E1E1E", reach: 1 }); },
+    Conjunctions: function () { return CA.mon("v", 54, 116, 0.46) + CA.bolt(118, 116, 0.6) + CA.mon("a", 184, 116, 0.46); },
+    "Kinds of sentences": function () { return CA.kid(50, 116, 0.82, { girl: 1, shirt: KIM.shirt, wave: 1 }) + CA.bolt(116, 116, 0.6) + CA.mo(184, 116, 0.8); },
+    "Dates & lists": function () { return CA.clock(50, 116, 0.82) + CA.mo(116, 116, 0.8) + CA.kid(182, 116, 0.82, { shirt: "#2F6FD6", hair: "#1E1E1E", book: 1 }); },
+    Spelling: function () { return CA.kid(50, 116, 0.82, { girl: 1, shirt: KIM.shirt, book: 1 }) + CA.mon("n", 118, 116, 0.46) + CA.mo(184, 116, 0.8); },
     Verbs: function () { return CA.bolt(46, 116, 0.6) + CA.clock(120, 116, 0.82) + CA.kid(186, 116, 0.82, { girl: 1, shirt: KIM.shirt, wave: 1, hop: 1 }); },
     Agreement: function () { return CA.kid(70, 116, 0.82, { girl: 1, shirt: KIM.shirt, reach: 1 }) + CA.kid(128, 116, 0.82, { shirt: "#2FB36B", wave: 1 }) + CA.mo(190, 116, 0.66); },
     "Comparatives & superlatives": function () { return CA.mon("a", 52, 116, 0.32) + CA.mon("a", 108, 116, 0.46) + CA.mon("a", 180, 116, 0.64); },
@@ -302,10 +325,13 @@
     var c = readJ("lef_sw_badge", null);
     return c && c.t ? "Words learned 已学会 " + esc(c.t) : "Learn the words you see most 学最常见的词";
   }
+  // a grade opens as soon as its plan is on the page, also when no level is made yet
+  function hasPlan(g, part) { return levels(g, part).length > 0; }
   function partReady(id) { return GRADES.some(function (g) { return hasLevels(g, id); }); }
   function gradeLine(g, id) {
     var ready = levels(g, id).filter(function (l) { return l.file; }), got = 0;
     ready.forEach(function (l) { got += bestOf(l.id); });
+    if (!ready.length) return levels(g, id).length + ' levels 关 <span class="soon">Coming soon 即将开放</span>';
     return ready.length + (ready.length === 1 ? " level" : " levels") + " 关 · " + got + " ★";
   }
   function render() {
@@ -327,7 +353,7 @@
       // the grades of a part, one card each; the grade the child had last time (or has in the reading-level test) wears a yellow ring
       var Q = PARTS.filter(function (p) { return p.id === st.part; })[0], mine = pickedGrade(st.part) || knownGrade();
       h += "<h2>" + Q.en + " " + Q.zh + '<small>Pick a grade 选一个年级</small></h2></div><div class="skparts">' + GRADES.map(function (g) {
-        var off = !hasLevels(g, st.part), my = g === mine && !off;
+        var off = !hasPlan(g, st.part), my = g === mine && !off;
         var c = GCOL[gradeNum(g)];
         return '<button class="skp gr' + (off ? " off" : "") + (my ? " my" : "") + '" data-sk="grade" data-g="' + g + '" style="background:' + c[0] + ";box-shadow:0 7px 0 " + c[1] + (my ? ",0 0 0 5px #FFC928" : "") + '">' + coverSvg(g) +
           '<span class="g">' + g + "</span><b>" + Q.en + ' <span class="z" style="color:' + c[1] + '">' + Q.zh + '</span></b><span class="s">' + (off ? '<span class="soon">Coming soon 即将开放</span>' : gradeLine(g, st.part) + (my ? ' <span class="tip">My grade 我的年级</span>' : "")) + "</span></button>";
@@ -335,7 +361,7 @@
     } else {
       var P = PARTS.filter(function (p) { return p.id === st.part; })[0], units = CATALOG[st.grade][st.part], list = levels(st.grade, st.part), nx = nextLevel(list), n = 0;
       h += "<h2>" + P.en + " " + P.zh + "<small>" + st.grade + "</small></h2></div>";
-      h += '<div class="skhead" style="background:' + P.c[1] + '"><b>' + P.e + " " + st.grade + " " + P.en + " · " + P.zh + "</b><span>Pick a level. Each one starts with a short lesson, then four games. 选一关：先看小动画，再玩四个小游戏。</span></div>";
+      h += '<div class="skhead" style="background:' + P.c[1] + '"><b>' + P.e + " " + st.grade + " " + P.en + " · " + P.zh + "</b><span>" + (hasLevels(st.grade, st.part) ? "Pick a level. Each one starts with a short lesson, then four games. 选一关：先看小动画，再玩四个小游戏。" : "These levels are on the way! 这些关卡正在制作中，很快就来！") + "</span></div>";
       h += '<div class="skus">';
       units.forEach(function (u, ui) {
         var c = UCOL[ui % UCOL.length], icon = UICON[u[0]] || "⭐";
