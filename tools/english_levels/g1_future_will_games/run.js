@@ -4,7 +4,7 @@
   function newRun() { R1 = D.G1.slice(); R2 = D.G2.slice(); R3 = D.G3.slice(); R4 = D.G4.slice(); my17 = {}; }
   window.__setR = function (g, ids) { var p = D["G" + g].filter(function (x) { return ids.indexOf(x.id) >= 0; }); if (g === 1) R1 = p; else if (g === 2) R2 = p; else if (g === 3) R3 = p; else R4 = p; };
   var GAMES = [
-    { t: "Bag or Dino?", zh: "装进书包，还是现在就用？", n: 4, play: playG1 },
+    { t: "Bag or Dino?", zh: "现在用，还是以后用？", n: 4, play: playG1 },
     { t: "The Time Bus", zh: "时光校车", n: 4, play: playG2 },
     { t: "Just in Time", zh: "刚好来得及", n: 4, play: playG3 },
     { t: "The Class Photo", zh: "班级照相机", n: 4, play: playG4 }

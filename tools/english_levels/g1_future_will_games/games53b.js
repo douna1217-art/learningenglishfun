@@ -14,19 +14,21 @@
   function book54(n) { in28("bk", '<g id="bb">' + gAt(BX54, BY54, BS54, bok54(n)) + "</g>"); }
   function fph54(inn, x, y, w, n, cb) { SFX.whoosh(); in28("fx", '<g id="ph">' + pho54("nph", inn, w) + "</g>"); run37(T(850), function (u) { var e = es39(u); pos40("ph", mix47(x, BX54, e), mix47(y, BY54, e) - 40 * Math.sin(u * 3.14), mix47(1, 0.16, e), 12 * Math.sin(u * 3.14)); }, function () { in28("fx", ""); SFX.pag38(); in28("bk", '<g class="pop28" style="transform-box:fill-box;transform-origin:50% 50%">' + gAt(BX54, BY54, BS54, bok54(n)) + "</g>"); confetti(12); if (cb) cb(); }); }
 
-  /* ================= game 1: Bag or Dino? Is the weather here now, or not yet? The door is closed, only the sentence tells it ================= */
+  /* ================= game 1: Bag or Dino? Dino gets ready for school: is the thing for now, or for later? The door is closed, only the sentence tells it ================= */
   SFX.rai54 = function () { var c = ac(); if (c) hit4(c, c.destination, c.currentTime, "highpass", 1800, 1.5, 0.16); };
   SFX.win54 = function () { var c = ac(); if (c) [0, 0.5, 1].forEach(function (d, i) { hit4(c, c.destination, c.currentTime + d, "bandpass", [420, 640, 500][i], 0.7, 0.5); }); };
   SFX.ket54 = function () { for (var i = 0; i < 9; i++) bz(1500 + i * 90, i * 0.09, 0.11, "sine", 0.1); };
   SFX.dor54 = function () { bz(150, 0, 0.3, "sawtooth", 0.06); bz(110, 0.28, 0.12, "triangle", 0.3); };
   function playG1(r, done, first) {
     bkp54(543, 45, 1);
-    run++; var my = run, S = { busy: true }, it, miss = false, BG = [98, 306], DN = [316, 310], DS = 1.5, HD = [316 - 58 * 1.5, 310 - 58 * 1.5], X = [98, 316], Y = [236, 236], drag = null;
-    world('<g id="bg">' + shl54() + '</g><g id="dr"></g>' + hor54() + '<g id="ld"></g><g id="ba"></g><g id="dn"></g><g id="it"></g><g id="ou" pointer-events="none"></g><g id="se" pointer-events="none"></g><g id="bk" pointer-events="none"></g><g id="fx" pointer-events="none"></g><g id="fl" pointer-events="none"></g>');
+    run++; var my = run, S = { busy: true }, it, miss = false, BG = [98, 288], DN = [316, 288], DS = 1.45, HD = [316 - 58 * 1.45, 288 - 58 * 1.45], X = [98, 316], Y = [236, 236], drag = null;
+    world('<g id="bg">' + shl54() + '</g><g id="dr"></g>' + hor54() + '<g id="ld"></g><g id="ba"></g><g id="dn"></g><g id="sg" pointer-events="none"></g><g id="it"></g><g id="ou" pointer-events="none"></g><g id="se" pointer-events="none"></g><g id="bk" pointer-events="none"></g><g id="fx" pointer-events="none"></g><g id="fl" pointer-events="none"></g>');
     // what is in the bag now, what Dino wears, what leans on the wall
     function bag(x) { var inn = ""; if (x === "umb") inn += gAt(-6, -58, 0.62, '<g transform="rotate(-10)">' + umc53() + "</g>"); if (r > 1 && x !== "nohat" || x === "hat") inn += gAt(-14, -62, 0.6, '<g transform="rotate(-24)">' + hat53() + "</g>"); if (x === "scf") inn += gAt(16, -66, 0.54, '<g transform="rotate(48)">' + scf53() + "</g>"); in28("ba", '<g id="bb0" class="tapc">' + gAt(BG[0], BG[1], 1.42, bag53({ open: 1, inn: inn })) + hitAt(X[0], Y[0], 158, 176) + "</g>"); var e = $("bb0"); if (e) e.addEventListener("click", function () { go("bag"); }); }
     function dino(o) { o = Object.assign({ L: [-58, -58] }, o || {}); in28("dn", '<g id="dd0" class="tapc">' + gAt(DN[0], DN[1], DS, dsc53(o)) + hitAt(DN[0] + 12, Y[1], 150, 176) + "</g>"); var e = $("dd0"); if (e) e.addEventListener("click", function () { go("dino"); }); }
     function wall() { in28("ld", r > 0 ? gAt(414, 266, 0.92, '<g transform="rotate(7)">' + umc53() + "</g>") : ""); }
+    // the two signs say what the two places mean: Dino = now, the bag = later; after a mistake the other place waves
+    function signs(hot) { in28("sg", [["Later", "以后用", X[0], "bag"], ["Now", "现在用", X[1], "dino"]].map(function (q) { var on = hot === q[3]; return gAt(q[2], 308, 1, '<g class="' + (on ? "wav56" : "") + '">' + R30(-68, -17, 136, 36, 10, on ? "#FFE27A" : "#fff", on ? "#E08A00" : "#33425E", on ? 6 : 4) + tt9(q[0], -20, 9, 25, "#1E2A4A", 800) + tt9(q[1], 40, 7, 14, "#5B6B86", 700) + (on ? '<path d="M96 -46 L76 -20 M76 -38 V-20 H94"' + s19("#E08A00", 7) + ' fill="none"/>' : "") + "</g>"); }).join("")); }
     function door(u, h) { in28("dr", dor54(u, h)); }
     function item(x, y, tw) { in28("it", '<g id="tg" class="drag6 tapc"><g class="' + (tw ? "tug51" : "") + '">' + thn54(it.th) + "</g>" + hitAt(0, it.th === "umb" ? -40 : 4, 104, it.th === "umb" ? 130 : 76) + "</g>"); pos40("tg", x, y, 1.1); hook(); }
     function xy(e) { var b = $("sv").getBoundingClientRect(); return [(e.clientX - b.left) * 600 / b.width, (e.clientY - b.top) * 330 / b.height]; }
@@ -38,7 +40,7 @@
       g.addEventListener("pointerup", up); g.addEventListener("pointercancel", function () { drag = null; pos40("tg", HD[0], HD[1], 1.1); });
     }
     function sent(on) { in28("se", '<path d="M300 52 L346 104 L330 48Z" fill="#fff"' + s19("#5B6B86", 5) + "/>" + gAt(214, 38, 1, (on ? '<g class="pop28">' : "<g>") + sen54(it.s === "It" ? "It" : it.s, it.v, "", 34, 400) + "</g>")); }
-    function ask(q) { in28("ou", ""); in28("fx", ""); drag = null; door(0); wall(); bag(); dino(); item(HD[0], HD[1]); sent(); S.busy = false; sayAll((q || []).concat(["q1_" + it.id])); }
+    function ask(q) { in28("ou", ""); in28("fx", ""); drag = null; door(0); wall(); bag(); dino(); signs(miss ? it.ans : ""); item(HD[0], HD[1]); sent(); S.busy = false; sayAll((q || []).concat(["q1_" + it.id])); }
     function next() {
       it = R1[r]; miss = false; S.over = false; title(GAMES[0], (r + 1) + " / " + R1.length); note(""); book54(r); var q = first && !S.told ? ["i1"] : []; S.told = 1;
       if (it.id !== "blow") return ask(q);
@@ -55,8 +57,8 @@
     }
     function snd(ok) { if (it.id === "blow") SFX.win54(); else SFX.rai54(); if (ok) return; later(function () { if (r === 0) SFX.spl34(); if (r === 1) { SFX.spl34(); SFX.quack(); } if (r === 2) SFX.ket54(); if (r === 3) for (var i = 0; i < 12; i++) bz(i % 2 ? 1500 : 1150, i * 0.07, 0.04, "square", 0.05); }, T(500)); }
     function keep(H) { fla54(function () { in28("se", ""); fph54(stl54(H), 300, 165, 300, r + 1, function () { r++; if (r >= R1.length) return last(); in28("ou", ""); later(next, T(200)); }); }); }
-    function last() { r = 3; in28("ou", ""); in28("it", ""); in28("ba", ""); in28("se", ""); in28("ld", ""); it = R1[3]; in28("dn", gAt(DN[0], DN[1], DS, pek54("hat") + dsc53({ bag: 1, scarf: 1, umb: 1, L: [-42, -50] }))); SFX.fanfare(); confetti(40); say("fin1", function () { later(done, T(500)); }); }
-    pn31("<b>Listen! On Dino, or into the bag?</b>", "船长在外面喊天气！现在就要用，拉到小恐龙身上；以后才用，放进书包！", listen17()); hear17(function () { return can28(my, S); }, function () { hush(); say("q1_" + it.id); });
+    function last() { r = 3; in28("ou", ""); in28("it", ""); in28("ba", ""); in28("se", ""); in28("ld", ""); in28("sg", ""); it = R1[3]; in28("dn", gAt(DN[0], DN[1], DS, pek54("hat") + dsc53({ bag: 1, scarf: 1, umb: 1, L: [-42, -50] }))); SFX.fanfare(); confetti(40); say("fin1", function () { later(done, T(500)); }); }
+    pn31("<b>Listen to the weather! Now? Tap Dino! Later? Tap the bag!</b>", "听天气：现在就用，点小恐龙；以后才用，点书包！", listen17()); hear17(function () { return can28(my, S); }, function () { hush(); say("q1_" + it.id); });
     window.__a = function () { return { can: can28(my, S), X: X, Y: [Y[0], 200], O: ["bag", "dino"], w: it.ans, r: r, over: S.over, id: it.id, n: "q1_" + it.id, H: HD }; };
     next();
   }
