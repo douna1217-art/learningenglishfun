@@ -99,7 +99,7 @@
   function lin59(u) { function sl(x) { return x < 330 ? 292 - Math.pow(Math.max(0, x) / 330, 1.55) * 100 : 192 - Math.pow((x - 330) / 190, 0.7) * 58; } return ["Mia", "Kim", "Ben", "dog", "cat", "duck"].map(function (w, i) { var x = 34 + i * 54 + u * 150, y = sl(x) + 9; return '<g transform="translate(' + x.toFixed(1) + " " + y.toFixed(1) + ') rotate(-16) scale(.66)"><g class="tip59" style="animation-delay:-' + i * 0.17 + 's">' + run59(w) + "</g></g>"; }).join(""); }
   // beyond the hill: the meadow with the balloon, trees of the same height
   function mdw59(o) {
-    o = o || {}; return lnd59({ t: o.t || "eve", g: 232, h: gAt(60, 250, 1.7, tre58()) + gAt(552, 246, 1.7, tre58()) }) + (o.noz ? "" : rop59(322, 280, 620, 300)) + (o.no ? "" : '<g id="bl">' + gAt(290, 294, 0.8, rbl59({ sleep: 0 })) + "</g>") + (o.h || "");
+    o = o || {}; return lnd59({ t: o.t || "eve", g: 232, h: gAt(60, 250, 1.7, tre58()) + gAt(552, 246, 1.7, tre58()) }) + (o.noz ? "" : rop59(322, 280, 620, 300)) + (o.no ? "" : '<g id="bl">' + gAt(290, o.k ? 300 : 294, o.k || 0.8, rbl59({ sleep: 0 })) + "</g>") + (o.h || "");
   }
   /* ---------- 6 the radio tower at night ---------- */
   function nig59(h) { var i, s = sky58("#141C44", "#1C2758"); for (i = 0; i < 18; i++) s += '<circle cx="' + i * 97 % 600 + '" cy="' + (12 + i * 47 % 180) + '" r="' + (i % 3 ? 2 : 3.2) + '" fill="#FFF3B0"/>'; return s + (h || ""); }
