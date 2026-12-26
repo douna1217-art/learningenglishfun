@@ -173,7 +173,7 @@
       run37(T(2300), function (u) { pos40(id + "f", 300 + dir * mix47(-64, 64, es39(u)), SY48, s); }, end);
     }
     if (it.v !== "hugs") return film();
-    var doer = it.S[1 - i], a = i ? 0 : 1; SFX.run47(); in28(id, gAt(300 + (a ? -1 : 1) * 34 * s, SY48, s, per48(got, {})) + '<g id="' + id + 'd">' + per48(doer, a ? { L: [-46, -66], R: [-34, -52] } : { L: [34, -52], R: [46, -66] }) + "</g>");
+    var doer = it.S[1 - i], a = i ? 0 : 1; SFX.run47(); in28(id, gAt(300 + (a ? -1 : 1) * 34 * s, SY48, s, per48(got, {})) + '<g id="' + id + 'd">' + per48(doer, { L: [-46, -78], R: [46, -78] }) + "</g>");
     run37(T(800), function (u) { pos40(id + "d", mix47(SX48[1 - i] + (a ? 70 : -70), 300 + (a ? 1 : -1) * 30 * s, u), SY48 - 9 * Math.abs(Math.sin(u * 13)), s); }, film);
   }
 
