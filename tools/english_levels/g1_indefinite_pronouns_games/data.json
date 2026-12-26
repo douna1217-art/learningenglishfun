@@ -1,0 +1,529 @@
+{
+"G1": [
+{
+"id": "sing",
+"p": "Everyone",
+"v": "sings",
+"ans": "all",
+"opts": [
+"all",
+"three",
+"zero",
+"blind"
+],
+"g": "egg",
+"tag": "a",
+"q": "Four people are in the train. All four people sing. ☐ sings!",
+"ro": [
+"Everyone",
+"Someone",
+"No one"
+],
+"ra": "Everyone",
+"vt": "Everyone sings!"
+},
+{
+"id": "zero",
+"p": "No one",
+"v": "sings",
+"ans": "zero",
+"opts": [
+"all",
+"three",
+"zero",
+"blind"
+],
+"g": "milk",
+"tag": "a",
+"q": "Four people are in the train. All four people sleep. ☐ sings!",
+"ro": [
+"Everyone",
+"Someone",
+"No one"
+],
+"ra": "No one",
+"vt": "No one sings!"
+},
+{
+"id": "voice",
+"p": "Someone",
+"v": "sings",
+"ans": "blind",
+"opts": [
+"all",
+"three",
+"zero",
+"blind"
+],
+"g": "flour",
+"tag": "a",
+"q": "The blinds are down. We hear one voice. ☐ sings!",
+"ro": [
+"Everyone",
+"Someone",
+"No one"
+],
+"ra": "Someone",
+"vt": "Someone sings!"
+},
+{
+"id": "sleep",
+"p": "Everyone",
+"v": "sleeps",
+"ans": "all",
+"opts": [
+"all",
+"three",
+"zero",
+"blind"
+],
+"g": "sugar",
+"tag": "a",
+"q": "Four people are in the train. All four people close their eyes. ☐ sleeps!",
+"ro": [
+"Everyone",
+"Someone",
+"No one"
+],
+"ra": "Everyone",
+"vt": "Everyone sleeps!"
+}
+],
+"G2": [
+{
+"id": "bowl",
+"r": "goes into the bowl",
+"T": [
+"egg",
+"milk",
+"flour",
+"sugar"
+],
+"ans": "Everything",
+"opts": [
+"Everything",
+"Something",
+"Nothing"
+],
+"tag": "b",
+"q": "The robot takes the egg, the milk, the flour and the sugar. All four things go into the bowl. ☐ goes into the bowl!",
+"ro": [
+"Everything",
+"Something",
+"Nothing"
+],
+"ra": "Everything",
+"vt": "Everything goes into the bowl!"
+},
+{
+"id": "boots",
+"r": "goes into the bowl",
+"T": [
+"boot",
+"boot",
+"boot"
+],
+"ans": "Nothing",
+"opts": [
+"Nothing",
+"Everything",
+"Something"
+],
+"tag": "b",
+"q": "Only old boots are on the table. The robot takes zero things. ☐ goes into the bowl!",
+"ro": [
+"Nothing",
+"Everything",
+"Something"
+],
+"ra": "Nothing",
+"vt": "Nothing goes into the bowl!"
+},
+{
+"id": "bag",
+"r": "is in the flour bag",
+"T": [],
+"ans": "Something",
+"opts": [
+"Something",
+"Nothing",
+"Everything"
+],
+"tag": "b",
+"q": "The flour bag moves. We do not know what it is. ☐ is in the flour bag!",
+"ro": [
+"Something",
+"Nothing",
+"Everything"
+],
+"ra": "Something",
+"vt": "Something is in the flour bag!"
+},
+{
+"id": "oven",
+"r": "goes into the oven",
+"T": [
+"tin",
+"tin",
+"tin"
+],
+"ans": "Everything",
+"opts": [
+"Everything",
+"Something",
+"Nothing"
+],
+"tag": "b",
+"q": "Three cakes are on the table. All three cakes go into the oven. ☐ goes into the oven!",
+"ro": [
+"Everything",
+"Something",
+"Nothing"
+],
+"ra": "Everything",
+"vt": "Everything goes into the oven!"
+}
+],
+"G3": [
+{
+"id": "one",
+"w": "Someone",
+"r": "is on the bridge",
+"ans": "HORN",
+"opts": [
+"GO",
+"HORN",
+"CRANE"
+],
+"tag": "c",
+"q": "A person is in the fog. We do not know who. ☐ is on the bridge!",
+"ro": [
+"Someone",
+"Something",
+"No one"
+],
+"ra": "Someone",
+"vt": "Someone is on the bridge!"
+},
+{
+"id": "thing",
+"w": "Something",
+"r": "is on the bridge",
+"ans": "CRANE",
+"opts": [
+"GO",
+"HORN",
+"CRANE"
+],
+"tag": "c",
+"q": "A thing is in the fog. We do not know what. ☐ is on the bridge!",
+"ro": [
+"Something",
+"Someone",
+"Nothing"
+],
+"ra": "Something",
+"vt": "Something is on the bridge!"
+},
+{
+"id": "all",
+"w": "Everyone",
+"r": "dances on the bridge",
+"ans": "HORN",
+"opts": [
+"GO",
+"HORN",
+"CRANE"
+],
+"tag": "c",
+"q": "All the people dance in the fog. ☐ dances on the bridge!",
+"ro": [
+"Everyone",
+"No one",
+"Everything"
+],
+"ra": "Everyone",
+"vt": "Everyone dances on the bridge!"
+},
+{
+"id": "free",
+"w": "No one",
+"r": "is on the bridge",
+"ans": "GO",
+"opts": [
+"GO",
+"HORN",
+"CRANE"
+],
+"tag": "c",
+"q": "Zero people are on the bridge. ☐ is on the bridge!",
+"ro": [
+"No one",
+"Someone",
+"Everyone"
+],
+"ra": "No one",
+"vt": "No one is on the bridge! Nothing is on the bridge!"
+}
+],
+"G4": [
+{
+"id": "hat",
+"r": "gets a hat",
+"ans": "Everyone",
+"opts": [
+"Everyone",
+"Everything",
+"Someone"
+],
+"tag": "d",
+"q": "All the people get a party hat. ☐ gets a hat!",
+"ro": [
+"Everyone",
+"Everything",
+"Someone"
+],
+"ra": "Everyone",
+"vt": "Everyone gets a hat!"
+},
+{
+"id": "shine",
+"r": "shines",
+"ans": "Everything",
+"opts": [
+"Everything",
+"Everyone",
+"Something"
+],
+"tag": "d",
+"q": "The lamp, the chair and the teapot shine. All the things shine. ☐ shines!",
+"ro": [
+"Everything",
+"Everyone",
+"Something"
+],
+"ra": "Everything",
+"vt": "Everything shines!"
+},
+{
+"id": "rug",
+"r": "is under the rug",
+"ans": "Something",
+"opts": [
+"Something",
+"Someone",
+"Everything"
+],
+"tag": "d",
+"q": "A round thing rolls under the rug. We do not know what. ☐ is under the rug!",
+"ro": [
+"Something",
+"Someone",
+"Everything"
+],
+"ra": "Something",
+"vt": "Something is under the rug!"
+},
+{
+"id": "door",
+"r": "is at the door",
+"ans": "Someone",
+"opts": [
+"Someone",
+"Something",
+"Everyone"
+],
+"tag": "d",
+"q": "We hear steps and see the shadow of one person. We do not know who. ☐ is at the door!",
+"ro": [
+"Someone",
+"Something",
+"Everyone"
+],
+"ra": "Someone",
+"vt": "Someone is at the door!"
+}
+],
+"X": {
+"e1_sing_three": [
+"e1_sing_three",
+"Everyone means: all people. But here only three people sing!",
+"everyone 指所有的人。可是这里只有三个人在唱歌！"
+],
+"e1_sing_zero": [
+"e1_sing_zero",
+"Everyone means: all people. But here zero people sing!",
+"everyone 指所有的人。可是这里没有人在唱歌！"
+],
+"e1_sing_blind": [
+"e1_sing_blind",
+"Everyone means: all people. But here we hear only one voice!",
+"everyone 指所有的人。可是这里只听到一个声音！"
+],
+"e1_zero_all": [
+"e1_zero_all",
+"No one means: zero people. But here all four people sing!",
+"no one 指一个人也没有。可是这里四个人都在唱歌！"
+],
+"e1_zero_three": [
+"e1_zero_three",
+"No one means: zero people. But here only three people sing!",
+"no one 指一个人也没有。可是这里只有三个人在唱歌！"
+],
+"e1_zero_blind": [
+"e1_zero_blind",
+"No one means: zero people. But here we hear only one voice!",
+"no one 指一个人也没有。可是这里只听到一个声音！"
+],
+"e1_voice_all": [
+"e1_voice_all",
+"Someone means: one person. We do not know who. But here all four people sing!",
+"someone 指某一个人，我们不知道是谁。可是这里四个人都在唱歌！"
+],
+"e1_voice_three": [
+"e1_voice_three",
+"Someone means: one person. We do not know who. But here only three people sing!",
+"someone 指某一个人，我们不知道是谁。可是这里只有三个人在唱歌！"
+],
+"e1_voice_zero": [
+"e1_voice_zero",
+"Someone means: one person. We do not know who. But here zero people sing!",
+"someone 指某一个人，我们不知道是谁。可是这里没有人在唱歌！"
+],
+"e1_sleep_three": [
+"e1_sleep_three",
+"Everyone means: all people. But here only three people sleep!",
+"everyone 指所有的人。可是这里只有三个人在睡觉！"
+],
+"e1_sleep_zero": [
+"e1_sleep_zero",
+"Everyone means: all people. But here zero people sleep!",
+"everyone 指所有的人。可是这里没有人在睡觉！"
+],
+"e1_sleep_blind": [
+"e1_sleep_blind",
+"Everyone means: all people. But here only one person snores!",
+"everyone 指所有的人。可是这里只有一个人在打呼噜！"
+],
+"e2_bowl_something": [
+"e2_bowl_something",
+"Something means: one thing. We do not know what. But the card shows all four things!",
+"something 指某一样东西，我们不知道是什么。可是卡片上四样东西都要放！"
+],
+"e2_bowl_nothing": [
+"e2_bowl_nothing",
+"Nothing means: zero things. But the card shows all four things!",
+"nothing 指一样东西也没有。可是卡片上四样东西都要放！"
+],
+"e2_boots_everything": [
+"e2_boots_everything",
+"Everything means: all things. But the card shows zero things!",
+"everything 指所有的东西。可是卡片上画着：一样都不放！"
+],
+"e2_boots_something": [
+"e2_boots_something",
+"Something means: one thing. We do not know what. But the card shows zero things!",
+"something 指某一样东西，我们不知道是什么。可是卡片上画着：一样都不放！"
+],
+"e2_bag_nothing": [
+"e2_bag_nothing",
+"Nothing means: zero things. But look! The bag moves!",
+"nothing 指一样东西也没有。可是你看，袋子在动！"
+],
+"e2_bag_everything": [
+"e2_bag_everything",
+"Everything means: all things. But look! There is only one bump!",
+"everything 指所有的东西。可是你看，只有一个鼓包！"
+],
+"e2_oven_something": [
+"e2_oven_something",
+"Something means: one thing. We do not know what. But the card shows all three cakes!",
+"something 指某一样东西，我们不知道是什么。可是卡片上三块蛋糕都要放！"
+],
+"e2_oven_nothing": [
+"e2_oven_nothing",
+"Nothing means: zero things. But the card shows all three cakes!",
+"nothing 指一样东西也没有。可是卡片上三块蛋糕都要放！"
+],
+"e3_one_GO": [
+"e3_one_GO",
+"Someone means: one person. We do not know who. But a person is in the way!",
+"someone 指某一个人，我们不知道是谁。可是有人挡在路上！"
+],
+"e3_one_CRANE": [
+"e3_one_CRANE",
+"Someone means: one person. We do not know who. But the crane is only for things!",
+"someone 指某一个人，我们不知道是谁。可是吊车只能吊东西！"
+],
+"e3_thing_GO": [
+"e3_thing_GO",
+"Something means: one thing. We do not know what. But a thing is in the way!",
+"something 指某一样东西，我们不知道是什么。可是有东西挡在路上！"
+],
+"e3_thing_HORN": [
+"e3_thing_HORN",
+"Something means: one thing. We do not know what. But a thing cannot hear the horn!",
+"something 指某一样东西，我们不知道是什么。可是东西听不见喇叭！"
+],
+"e3_all_GO": [
+"e3_all_GO",
+"Everyone means: all people. But all the people are in the way!",
+"everyone 指所有的人。可是大家都挡在路上！"
+],
+"e3_all_CRANE": [
+"e3_all_CRANE",
+"Everyone means: all people. But the crane is only for things!",
+"everyone 指所有的人。可是吊车只能吊东西！"
+],
+"e3_free_HORN": [
+"e3_free_HORN",
+"No one and nothing mean: zero. But zero people can hear the horn!",
+"no one 和 nothing 都表示“零”。可是没有人能听见喇叭！"
+],
+"e3_free_CRANE": [
+"e3_free_CRANE",
+"No one and nothing mean: zero. But the crane finds zero things!",
+"no one 和 nothing 都表示“零”。可是吊车什么也吊不到！"
+],
+"e4_hat_everything": [
+"e4_hat_everything",
+"Everything means: all things. But the card shows people!",
+"everything 指所有的东西。可是卡片上是人！"
+],
+"e4_hat_someone": [
+"e4_hat_someone",
+"Someone means: one person. We do not know who. But the card shows all the people!",
+"someone 指某一个人，我们不知道是谁。可是卡片上是所有的人！"
+],
+"e4_shine_everyone": [
+"e4_shine_everyone",
+"Everyone means: all people. But the card shows things!",
+"everyone 指所有的人。可是卡片上是东西！"
+],
+"e4_shine_something": [
+"e4_shine_something",
+"Something means: one thing. We do not know what. But the card shows all the things!",
+"something 指某一样东西，我们不知道是什么。可是卡片上是所有的东西！"
+],
+"e4_rug_someone": [
+"e4_rug_someone",
+"Someone means: one person. We do not know who. But a person has feet! Here are zero feet!",
+"someone 指某一个人，我们不知道是谁。可是人有脚！这里一只脚也没有！"
+],
+"e4_rug_everything": [
+"e4_rug_everything",
+"Everything means: all things. But there is only one bump!",
+"everything 指所有的东西。可是只有一个鼓包！"
+],
+"e4_door_something": [
+"e4_door_something",
+"Something means: one thing. We do not know what. But listen! Two feet walk there!",
+"something 指某一样东西，我们不知道是什么。可是你听！那里有两只脚在走路！"
+],
+"e4_door_everyone": [
+"e4_door_everyone",
+"Everyone means: all people. But there is only one shadow!",
+"everyone 指所有的人。可是只有一个影子！"
+]
+}
+}

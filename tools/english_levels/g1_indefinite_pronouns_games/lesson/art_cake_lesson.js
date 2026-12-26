@@ -3,10 +3,10 @@
   PR47.one = ON50; PR47.thing = TH50;
   var SD50 = {
     house: [["No one", function () { return gAt(6, 0, 0.36, dor50(1)); }], ["Someone", function () { return gAt(0, 0, 0.58, sht50()); }]],
-    dance: [["Everyone", function () { return gAt(0, -3, 0.44, gro50(["king", "queen", "Ben"], { arm: "up" }, 58)); }], ["No one", function () { return gAt(0, -34, 0.62, bal50()); }]],
+    dance: [["Everyone", function () { return gAt(0, -3, 0.44, gro50(["king", "queen", "Ben"], { arm: "up" }, 58)); }], ["No one", function () { return gAt(0, -3, 0.44, gro50(["king", "queen", "Ben"], { face: "o" }, 58)); }]],
     quiz: [["someone", function () { return gAt(0, 0, 0.5, sht50()); }], ["something", function () { return gAt(0, -4, 0.5, box50()); }], ["everything", function () { return gAt(0, -26, 0.5, gAt(-40, 0, 1, thg50("apple")) + gAt(16, 0, 1, thg50("book")) + gAt(66, 0, 0.9, thg50("cup"))); }], ["nothing", function () { return gAt(0, -14, 0.9, plt49()); }]],
     museum: [["Something", function () { return gAt(3, -2, 0.5, hlm50(0)); }], ["Nothing", function () { return gAt(3, -2, 0.5, hlm50(1)); }]],
-    space: [["Everything", function () { return gAt(0, -34, 0.62, gAt(-46, 0, 1, thg50("apple")) + gAt(4, -12, 1, thg50("book")) + gAt(50, 4, 1, thg50("cup"))); }], ["Nothing", function () { return gAt(0, -22, 0.56, gAt(-46, 0, 1, thg50("apple")) + gAt(4, 0, 1, thg50("book")) + gAt(50, 4, 1, thg50("cup")) + '<path d="M-80 30 H80"' + s19("#5B6B86", 7) + "/>"); }]]
+    space: [["Everything", function () { return gAt(0, -34, 0.62, gAt(-46, 0, 1, thg50("apple")) + gAt(4, -12, 1, thg50("book")) + gAt(50, 4, 1, thg50("cup"))); }], ["Nothing", function () { return R30(-30, -70, 60, 38, 8, "#1B2A6B", "#5B6B86", 5) + '<circle cx="-14" cy="-58" r="2.500" fill="#fff"/><circle cx="12" cy="-46" r="2.500" fill="#fff"/>'; }]]
   }, SK50 = "", SN50 = 0;
   function brh50(g) { return SD50[g].length > 2 ? 79 : 104; }
   function spt50(g, i) { return [57, 6 + brh50(g) * (i + 1)]; }
@@ -25,7 +25,8 @@
   function fru50() { return gAt(-18, -22, 0.7, thg50("apple")) + gAt(20, -22, 0.7, thg50("apple").replace("#E0332B", "#8FCB3B")) + gAt(0, -34, 0.7, thg50("apple").replace("#E0332B", "#FFB03A")) + '<path d="M-42 -16 H42 Q36 4 0 4 Q-36 4 -42 -16Z" fill="#7FD0F0"' + s19("#1D4F8F", 4) + "/>"; }
   function emp50(c) { if (c) return '<ellipse rx="44" ry="9" fill="#fff"' + s19("#5B6B86", 4) + "/>"; return '<ellipse rx="44" ry="9" fill="#fff"' + s19("#5B6B86", 4) + "/>" + crb50(5, 60); }
   // the long table, the top at y; what: 4 flags cake, jelly, cookies, fruit (1 there, 0 only crumbs)
-  function tab50(x, y, F, c) { return '<path d="M' + (x - 236) + " " + y + " H" + (x + 236) + " V" + (y + 66) + ' q-20 14 -39 0 t-39 0 t-39 0 t-39 0 t-39 0 t-39 0 t-39 0 t-39 0 t-39 0 t-39 0 t-39 0 t-43 0Z" fill="#fff"' + s19("#5B6B86", 5) + "/>" + '<path d="M' + (x - 236) + " " + y + " H" + (x + 236) + '"' + s19("#E5486A", 9) + "/>" + gAt(x - 184, y - 10, 0.92, F[1] ? jel50() : emp50(c)) + gAt(x + 106, y - 10, 0.92, F[2] ? cok50() : emp50(c)) + gAt(x + 194, y - 8, 0.92, F[3] ? fru50() : emp50(c)) + gAt(x - 40, y - 10, 0.8, F[0] ? cak50() : '<ellipse rx="112" ry="15" fill="#fff"' + s19("#5B6B86", 5) + "/>" + (c ? "" : crb50(14, 190))); }
+  function cut50(k) { return [[-56, 0], [52, 0], [-40, 1], [36, 1], [0, 0], [0, 2]].slice(0, k || 0).map(function (p) { var y = -52 * p[1]; return '<path d="M' + (p[0] - 17) + " " + (y - 53) + " H" + (p[0] + 17) + " L" + (p[0] + 11) + " " + (y - 4) + " H" + (p[0] - 11) + 'Z" fill="#2E1C14"/>'; }).join(""); }
+  function tab50(x, y, F, c, k) { return '<path d="M' + (x - 236) + " " + y + " H" + (x + 236) + " V" + (y + 66) + ' q-20 14 -39 0 t-39 0 t-39 0 t-39 0 t-39 0 t-39 0 t-39 0 t-39 0 t-39 0 t-39 0 t-39 0 t-43 0Z" fill="#fff"' + s19("#5B6B86", 5) + "/>" + '<path d="M' + (x - 236) + " " + y + " H" + (x + 236) + '"' + s19("#E5486A", 9) + "/>" + gAt(x - 184, y - 10, 0.92, F[1] ? jel50() : emp50(c)) + gAt(x + 106, y - 10, 0.92, F[2] ? cok50() : emp50(c)) + gAt(x + 194, y - 8, 0.92, F[3] ? fru50() : emp50(c)) + gAt(x - 40, y - 10, 0.8, F[0] ? cak50({ cherry: !k }) + cut50(k) : '<ellipse rx="112" ry="15" fill="#fff"' + s19("#5B6B86", 5) + "/>" + (c ? "" : crb50(14, 190))); }
   function PH50(i, on) { return R30(-75, -170, 150, 170, 10, on ? "#FFE98A" : "#fff", on ? "#E08A00" : "#5B6B86", 5) + gAt(0, -16, 1, per48(["king", "farmer", "wizard"][i])); }
   /* ---------- 1 the old house ---------- */
   // the door, 110 wide, 200 high, the floor at 0; u 0 closed ... 1 open (nobody outside, the moon)
