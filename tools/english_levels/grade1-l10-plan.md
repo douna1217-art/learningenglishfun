@@ -1,4 +1,4 @@
-# Grade 1, level 10: plan, version 3, checked by a helper (waits for the owner)
+# Grade 1, level 10: plan, version 3, checked by a helper, approved by the owner
 `g1-past-ed`, "Why Is Dino So Big?" 《小恐龙昨天做了什么？》 L.1.1.e Use verbs to convey a sense of past, present, and future (e.g., Yesterday I walked home; Today I walk home; Tomorrow I will walk home): the past with ed.
 
 - Known: action verbs, he hops / they hop (level 5), names and pronouns (2, 6 to 9).
