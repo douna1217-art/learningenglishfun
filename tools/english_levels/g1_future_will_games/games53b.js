@@ -41,24 +41,33 @@
     }
     function sent(on) { in28("se", '<path d="M300 52 L346 104 L330 48Z" fill="#fff"' + s19("#5B6B86", 5) + "/>" + gAt(214, 38, 1, (on ? '<g class="pop28">' : "<g>") + sen54(it.s === "It" ? "It" : it.s, it.v, "", 34, 400) + "</g>")); }
     function ask(q) { in28("ou", ""); in28("fx", ""); drag = null; door(0); wall(); bag(); dino(); signs(miss ? it.ans : ""); item(HD[0], HD[1]); sent(); S.busy = false; sayAll((q || []).concat(["q1_" + it.id])); }
+    function task() { pn31("<b>The " + it.nm + ": now or later?</b>", "现在就用，点小恐龙；以后才用，点书包！", listen17()); hear17(function () { return can28(my, S); }, function () { hush(); say("q1_" + it.id); }); }
+    // before the first question: where Dino goes and which three things there are; a tap on the picture goes on at once
+    function story() {
+      S.told = 1; pn31("<b>Dino goes to school! What does Dino need now? What is for later?</b>", "小恐龙要去上学。现在要用的，马上用；以后才用的，先放进书包。", "");
+      in28("ou", ""); in28("ld", ""); door(0); bag(); dino({}); signs(""); in28("it", ["umb", "hat", "scf"].map(function (k, i) { return '<g id="st' + i + '" style="visibility:hidden">' + gAt([174, 262, 374][i], [128, 56, 48][i], 1, thn54(k)) + "</g>"; }).join(""));
+      var on = 1, sv = $("sv"), go2 = function () { if (!on) return; on = 0; sv.removeEventListener("click", skip); if (my !== run) return; hush(); task(); ask(); }, skip = function () { if (!paused) go2(); };
+      /* the times (ms) of umbrella, hat, scarf, now, later in i1.mp3 */ [3150, 4050, 4950].forEach(function (t, i) { later(function () { var e = $("st" + i); if (on && e) { e.style.visibility = "visible"; e.firstChild.classList.add("pop28"); SFX.pop39(); } }, T(t)); });
+      [[7750, "dino"], [9800, "bag"]].forEach(function (q) { later(function () { if (on) signs(q[1]); }, T(q[0])); });
+      say("i1", function () { later(go2, T(500)); }); later(function () { sv.addEventListener("click", skip); }, T(600));
+    }
     function next() {
-      it = R1[r]; miss = false; S.over = false; title(GAMES[0], (r + 1) + " / " + R1.length); note(""); book54(r); var q = first && !S.told ? ["i1"] : []; S.told = 1;
+      it = R1[r]; miss = false; S.over = false; title(GAMES[0], (r + 1) + " / " + R1.length); note(""); book54(r); task(); if (first && !S.told) return story(); S.told = 1; var q = [];
       if (it.id !== "blow") return ask(q);
       // Dino needs the scarf again: it comes out of the bag
       in28("ou", ""); door(0); wall(); bag("scf"); dino(); in28("it", ""); in28("se", ""); later(function () { SFX.pop39(); bag(); item(BG[0], 200); run37(T(600), function (u) { pos40("tg", mix47(BG[0] + 20, HD[0], u), mix47(200, HD[1], u) - 70 * Math.sin(u * 3.14), 1.1); }, function () { ask(q); }); }, T(500));
     }
     function go(k, at) {
       if (!can28(my, S)) return; S.busy = true; hush(); note(""); var ok = k === it.ans, a = at || HD, t = k === "bag" ? [BG[0], 170] : [DN[0], DN[1] - 80]; SFX.pop39();
-      if (ok) { S.over = true; mark(!miss, rcq54(it, "bd-")); ok31("<b>" + it.vt + "</b>"); } else miss = true;
+      if (ok) { S.over = true; mark(!miss, rcq54(it, "bd-")); ok31("<b>" + it.why + '</b> <span class="zhs">' + it.whz + "</span>"); } else miss = true;
       run37(T(420), function (u) { pos40("tg", mix47(a[0], t[0], u), mix47(a[1], t[1], u) - (k === "bag" ? 60 : 20) * Math.sin(u * 3.14), mix47(1.1, 0.7, u)); }, function () {
         in28("it", ""); SFX.click(); if (k === "bag") { bag(it.th); dino({}); } else dino(it.th === "umb" ? { umb: 1 } : it.th === "hat" ? { hat: 1 } : { scarf: 1 });
         var H = out54(r, ok); later(function () { SFX.dor54(); run37(T(550), function (u) { door(u, stl54(H)); }, function () {
-          in28("ou", '<g id="oz">' + H + "</g>"); in28("se", ""); run37(T(450), function (u) { var e = es39(u); pos40("oz", mix47(435, 0, e), mix47(110, 0, e), mix47(0.24, 1, e)); }, function () { snd(ok); if (ok) { SFX.chime(); in28("se", gAt(236, 36, 1, '<g class="pop28">' + sen54(it.s, it.v, "", 36, 440) + "</g>")); var end = both47(function () { keep(H); }); say("q1_" + it.id, end); return later(end, T(2600)); } later(function () { say(wrong33("e1_" + it.id), function () { SFX.whoosh(); ask(); }); }, T(1500)); }); }); }, T(250)); });
+          in28("ou", '<g id="oz">' + H + "</g>"); in28("se", ""); run37(T(450), function (u) { var e = es39(u); pos40("oz", mix47(435, 0, e), mix47(110, 0, e), mix47(0.24, 1, e)); }, function () { snd(ok); if (ok) { SFX.chime(); in28("se", gAt(236, 36, 1, '<g class="pop28">' + sen54(it.s, it.v, "", 36, 440) + "</g>")); var end = both47(function () { keep(H); }); say("w1_" + it.id, end); return later(end, T(2600)); } later(function () { say(wrong33("e1_" + it.id), function () { SFX.whoosh(); ask(); }); }, T(1500)); }); }); }, T(250)); });
     }
     function snd(ok) { if (it.id === "blow") SFX.win54(); else SFX.rai54(); if (ok) return; later(function () { if (r === 0) SFX.spl34(); if (r === 1) { SFX.spl34(); SFX.quack(); } if (r === 2) SFX.ket54(); if (r === 3) for (var i = 0; i < 12; i++) bz(i % 2 ? 1500 : 1150, i * 0.07, 0.04, "square", 0.05); }, T(500)); }
     function keep(H) { fla54(function () { in28("se", ""); fph54(stl54(H), 300, 165, 300, r + 1, function () { r++; if (r >= R1.length) return last(); in28("ou", ""); later(next, T(200)); }); }); }
     function last() { r = 3; in28("ou", ""); in28("it", ""); in28("ba", ""); in28("se", ""); in28("ld", ""); in28("sg", ""); it = R1[3]; in28("dn", gAt(DN[0], DN[1], DS, pek54("hat") + dsc53({ bag: 1, scarf: 1, umb: 1, L: [-42, -50] }))); SFX.fanfare(); confetti(40); say("fin1", function () { later(done, T(500)); }); }
-    pn31("<b>Listen to the weather! Now? Tap Dino! Later? Tap the bag!</b>", "听天气：现在就用，点小恐龙；以后才用，点书包！", listen17()); hear17(function () { return can28(my, S); }, function () { hush(); say("q1_" + it.id); });
     window.__a = function () { return { can: can28(my, S), X: X, Y: [Y[0], 200], O: ["bag", "dino"], w: it.ans, r: r, over: S.over, id: it.id, n: "q1_" + it.id, H: HD }; };
     next();
   }

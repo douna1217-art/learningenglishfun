@@ -8,13 +8,14 @@ def line(k, sp, en):
 def ex(k, en, zh): line(k, 't', en); D['X'][k] = [k, en, zh]
 cap = lambda s: s[0].upper() + s[1:]
 # game 1: Bag or Dino? Is the weather here now (on Dino), or not here yet (into the bag)?
-for i, s, v, o, ans, th, en, zh, q in [
-    ('rain', 'It', 'rains', 'will rain', 'dino', 'umb', 'Rains is for now! Dino needs the umbrella now! Tap Dino!', 'rains 说的是现在，雨已经在下了！小恐龙现在就要用伞！点小恐龙！', 'The street is wet, and Dino opens the umbrella now.'),
-    ('sun', 'The sun', 'will shine', 'shines', 'bag', 'hat', 'Will shine: the sun is not here yet! The hat is for later! Tap the bag!', 'will shine 说的是以后，太阳还没出来呢！帽子以后才用！点书包！', 'Dino looks up and sees only rain. The sun hat waits in the bag.'),
-    ('wind', 'The wind', 'will blow', 'blows', 'bag', 'scf', 'Will blow: the wind is not here yet! The scarf is for later! Tap the bag!', 'will blow 说的是以后，风还没来呢！围巾以后才用！点书包！', 'All the leaves are still. The scarf waits in the bag.'),
-    ('blow', 'The wind', 'blows', 'will blow', 'dino', 'scf', 'Blows is for now! Dino needs the scarf now! Tap Dino!', 'blows 说的是现在，风已经来了！小恐龙现在就要围巾！点小恐龙！', 'The leaves fly, and Dino needs the scarf now.')]:
-    t = '%s %s!' % (s, v); line('q1_' + i, 't', t); ex('e1_' + i, en, zh)
-    D['G1'].append(dict(id=i, s=s, v=v, ans=ans, opts=['bag', 'dino'], th=th, tag='a', q='%s %s ☐!' % (q, s), ro=[v, o], ra=v, vt=t))
+for i, s, v, o, ans, th, nm, en, zh, q in [
+    ('rain', 'It', 'rains', 'will rain', 'dino', 'umb', 'umbrella', 'It rains now. Dino needs the umbrella now!', '因为现在正在下雨，所以小恐龙现在就要用伞。', 'The street is wet, and Dino opens the umbrella now.'),
+    ('sun', 'The sun', 'will shine', 'shines', 'bag', 'hat', 'hat', 'The sun will shine later. The hat is for later!', '因为太阳以后才出来，所以帽子先放进书包，以后再戴。', 'Dino looks up and sees only rain. The sun hat waits in the bag.'),
+    ('wind', 'The wind', 'will blow', 'blows', 'bag', 'scf', 'scarf', 'The wind will blow later. The scarf is for later!', '因为风以后才来，所以围巾先放进书包，以后再围。', 'All the leaves are still. The scarf waits in the bag.'),
+    ('blow', 'The wind', 'blows', 'will blow', 'dino', 'scf', 'scarf', 'The wind blows now. Dino needs the scarf now!', '因为现在刮风了，所以小恐龙现在就要围围巾。', 'The leaves fly, and Dino needs the scarf now.')]:
+    t = '%s %s!' % (s, v); line('q1_' + i, 't', '%s The %s, now or later?' % (t, nm)); line('w1_' + i, 't', en)
+    ex('e1_' + i, en + (' Tap Dino!' if ans == 'dino' else ' Tap the bag!'), zh + ('点小恐龙！' if ans == 'dino' else '点书包！'))
+    D['G1'].append(dict(id=i, s=s, v=v, ans=ans, opts=['bag', 'dino'], th=th, nm=nm, why=en, whz=zh, tag='a', q='%s %s ☐!' % (q, s), ro=[v, o], ra=v, vt=t))
 # game 2: The Time Bus. Three gates with three forms of the verb; the first word of the sentence tells which one
 for i, t, s, r, O, a in [('row', 'Yesterday', 'the boys', 'the flowers', ['watered', 'water', 'will water'], 0), ('dad', 'Now', 'Dad', 'breakfast', ['cooked', 'cooks', 'will cook'], 1),
     ('wall', 'Tomorrow', 'the girls', 'the wall', ['painted', 'paint', 'will paint'], 2), ('king', 'Tomorrow', 'the king', 'the drum', ['played', 'plays', 'will play'], 2)]:
@@ -43,10 +44,10 @@ for i, s, r, F, a, H in [('box', 'Ben', 'the lunch box', ['will open', 'opens', 
         elif j == 2: ex(k, 'Too late! In this picture, the action is over!', '太晚了！这张照片里，动作已经结束了！')
         else: ex(k, ('Too late! ' if a == 0 else 'Too early! ') + 'In this picture, %s %s now!' % (s if s in ('Ben', 'Mia', 'Dino') else s.lower(), F[1]), ('太晚了！' if a == 0 else '太早了！') + '这张照片里，动作正在进行：%s！' % F[1])
     D['G4'].append(dict(id=i, s=s, r=r, F=F, a=a, v=F[a], ans=str(a), opts=['0', '1', '2'], tag='d', q=['The action is not here yet.', 'Look! The action is here now.', 'The action is over.'][a] + ' %s ☐ %s!' % (s, r), ro=F, ra=F[a], vt=t))
-for k, sp, t in [('i1', 't', 'Dino goes to school! Listen to the weather! Now? Tap Dino! Later? Tap the bag!'), ('i2', 't', 'Which gate? Tap it, and the bus drives in!'), ('i3', 't', 'Listen! Help Dino! Tap the right thing!'), ('i4', 't', 'Listen! Press the camera at the right moment!'),
+for k, sp, t in [('i1', 't', 'Dino goes to school! Here are an umbrella, a hat, and a scarf. What does Dino need now? What is for later?'), ('i2', 't', 'Which gate? Tap it, and the bus drives in!'), ('i3', 't', 'Listen! Help Dino! Tap the right thing!'), ('i4', 't', 'Listen! Press the camera at the right moment!'),
     ('fin1', 't', 'Now Dino is ready! Off to the bus!'), ('fin2', 't', 'Now, Dino starts school!'), ('fin3', 't', 'Everything is safe! What a tower!'), ('fin4', 't', 'What a book! Four new photos!'),
     ('c1', 't', 'Look! The school bus is here! Tap the door!'), ('c1b', 't', 'Hop on, Dino!'), ('c2', 't', 'Here is the school! Ring the bell!'), ('c2b', 't', 'Ben and Mia open the door! Hello, Dino!'), ('c3', 't', 'A big box for the class! Open it!'), ('c3b', 't', 'A camera! Smile, everybody!'), ('c4', 't', "Dino's book is full of photos! Open it!"), ('c4b', 't', 'But look! The last page is empty! Why?'),
-    ('g0', 't', 'School is over! And look, no rain! Tap the bag!'), ('g1', 't', 'Now, the sun shines!'), ('g2', 't', 'And who waits at the gate?'), ('g3', 't', 'Everybody! Just like in the crystal ball!'), ('g3b', 'c', 'Hello, Dino!'), ('g4', 't', 'Oh! The snail!'), ('g5', 't', 'The snail jumps!'),
+    ('g0', 't', 'School is over! And look, no rain! Tap the bag!'), ('g1', 't', 'Now, the sun shines! Dino needs the hat now!'), ('g2', 't', 'And who waits at the gate?'), ('g3', 't', 'Everybody! Just like in the crystal ball!'), ('g3b', 'c', 'Hello, Dino!'), ('g4', 't', 'Oh! The snail!'), ('g5', 't', 'The snail jumps!'),
     ('g6', 't', 'The last page is empty. Tomorrow is not here yet, and you can choose! Tap one!'), ('g7a', 'w', 'Tomorrow, you will paint!'), ('g7b', 'w', 'Tomorrow, you will jump!'), ('g7c', 'w', 'Tomorrow, you will play ball!'), ('g8', 'w', 'Tomorrow, the ball will open!'),
     ('tz1', 't', 'Look! A wet sign at the gate!'), ('tz2', 't', 'Lost! My pet is big and ...')]: line(k, sp, t)
 bad = re.compile(r"\b(did|went|ate|slept|grew|was|were|had|got|came|fell|told|thought|stood|took|made|won't|going|he|she|him|her|his|hers|blank)\b|'ll", re.I); assert not [t for _, _, t in L if bad.search(t)], [t for _, _, t in L if bad.search(t)]

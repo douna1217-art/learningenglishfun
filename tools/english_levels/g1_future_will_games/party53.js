@@ -47,7 +47,7 @@
     function sun() {
       SFX.pop39(); in28("tp", gAt(250, 312, 1.5, dsc53({ bag: 1 }))); in28("fx", '<g id="hh">' + hat53() + "</g>"); var x0 = 250 - 46 * 1.5, y0 = 312 - 58 * 1.5;
       run37(T(900), function (u) { pos40("hh", mix47(x0, 250, u), mix47(y0, 312 - 94 * 1.5, u) - 70 * Math.sin(u * 3.14), mix47(1, 1.42, u), 360 * u); pos40("cl", -520 * es39(u), 0); if (u > 0.3) in28("sn", gAt(500, mix47(-60, 74, es39((u - 0.3) / 0.7)), 1, sun53(36))); }, function () {
-        in28("fx", ""); in28("tp", DD({ hat: 1, L: [-44, -58], R: [42, -58] })); SFX.chime(); confetti(16); task("Now, the sun <b>shines</b>!", ""); in28("se", gAt(300, 34, 1, '<g class="pop28">' + sen54("the sun", "shines", "", 34, 400, { time: "Now" }) + "</g>"));
+        in28("fx", ""); in28("tp", DD({ hat: 1, L: [-44, -58], R: [42, -58] })); SFX.chime(); confetti(16); task("Now, the sun <b>shines</b>! Dino needs the hat now!", "早上放进书包的帽子，现在用上了！"); in28("se", gAt(300, 34, 1, '<g class="pop28">' + sen54("the sun", "shines", "", 34, 400, { time: "Now" }) + "</g>"));
         var e2 = both47(gate); say("g1", e2); in28("mi", '<g id="mm">' + side21("Mia", { run: 1 }) + "</g>"); run37(T(2000), function (u) { pos40("mm", mix47(452, 680, u), 320, 1.1); }, e2); });
     }
     // the third picture of the crystal ball: chalk, then the colour comes
