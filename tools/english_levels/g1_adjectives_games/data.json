@@ -1,0 +1,516 @@
+{
+"G1": [
+{
+"id": "cat",
+"t": "The white cat",
+"adj": [
+"white"
+],
+"W": [
+[
+"white",
+"cat",
+"white",
+0.9
+],
+[
+"black",
+"cat",
+"black",
+0.9
+]
+],
+"ans": "white",
+"opts": [
+"white",
+"black"
+],
+"tag": "a",
+"q": "The cat is like snow. The ☐ cat!",
+"ro": [
+"white",
+"black"
+],
+"ra": "white",
+"vt": "The white cat!"
+},
+{
+"id": "dog",
+"t": "The small dog",
+"adj": [
+"small"
+],
+"W": [
+[
+"small",
+"dog",
+"black",
+0.62
+],
+[
+"big",
+"dog",
+"black",
+1.3
+]
+],
+"ans": "small",
+"opts": [
+"small",
+"big"
+],
+"tag": "a",
+"q": "The dog fits into a cup. The ☐ dog!",
+"ro": [
+"small",
+"big"
+],
+"ra": "small",
+"vt": "The small dog!"
+},
+{
+"id": "sbd",
+"t": "The small brown dog",
+"adj": [
+"small",
+"brown"
+],
+"W": [
+[
+"sb",
+"dog",
+"brown",
+0.62
+],
+[
+"bb",
+"dog",
+"brown",
+1.3
+],
+[
+"sw",
+"dog",
+"white",
+0.62
+]
+],
+"ans": "sb",
+"opts": [
+"sb",
+"bb",
+"sw"
+],
+"tag": "a",
+"q": "The dog is small and looks like chocolate. The small ☐ dog!",
+"ro": [
+"brown",
+"white"
+],
+"ra": "brown",
+"vt": "The small brown dog!"
+},
+{
+"id": "lgs",
+"t": "The long green snake",
+"adj": [
+"long",
+"green"
+],
+"W": [
+[
+"lg",
+"snake",
+"green",
+1
+],
+[
+"sg",
+"snake",
+"green",
+0
+],
+[
+"lr",
+"snake",
+"red",
+1
+]
+],
+"ans": "lg",
+"opts": [
+"lg",
+"sg",
+"lr"
+],
+"tag": "a",
+"q": "The green snake is as long as the bus. The ☐ green snake!",
+"ro": [
+"long",
+"short"
+],
+"ra": "long",
+"vt": "The long green snake!"
+}
+],
+"G2": [
+{
+"id": "par",
+"n": "parrot",
+"opts": [
+"red",
+"green",
+"blue"
+],
+"ans": "red",
+"tag": "b",
+"q": "The parrot looks like a tomato. A ☐ parrot!",
+"ro": [
+"red",
+"green",
+"blue"
+],
+"ra": "red",
+"vt": "I want a red parrot!"
+},
+{
+"id": "dog",
+"n": "dog",
+"opts": [
+"happy",
+"sad",
+"green"
+],
+"ans": "happy",
+"tag": "b",
+"q": "The dog smiles and jumps. A ☐ dog!",
+"ro": [
+"happy",
+"sad",
+"green"
+],
+"ra": "happy",
+"vt": "I want a happy dog!"
+},
+{
+"id": "pig",
+"n": "pig",
+"opts": [
+"small",
+"big",
+"wet"
+],
+"ans": "small",
+"tag": "b",
+"q": "The pig fits into a shoe. A ☐ pig!",
+"ro": [
+"small",
+"big"
+],
+"ra": "small",
+"vt": "I want a small pig!"
+},
+{
+"id": "shp",
+"n": "sheep",
+"opts": [
+"soft",
+"hard",
+"wet"
+],
+"ans": "soft",
+"tag": "b",
+"q": "The bird sinks into the wool. A ☐ sheep!",
+"ro": [
+"soft",
+"hard"
+],
+"ra": "soft",
+"vt": "I want a soft sheep!"
+}
+],
+"G3": [
+{
+"id": "snk",
+"t": "The long snake hides.",
+"opts": [
+"long",
+"snake",
+"hides"
+],
+"ans": "long",
+"tag": "c",
+"q": "The long snake hides. Which word tells what kind?",
+"ro": [
+"long",
+"snake",
+"hides"
+],
+"ra": "long",
+"vt": "The long snake hides."
+},
+{
+"id": "mky",
+"t": "The monkey has a small ball.",
+"opts": [
+"monkey",
+"small",
+"ball"
+],
+"ans": "small",
+"tag": "c",
+"q": "The monkey has a small ball. Which word tells what kind?",
+"ro": [
+"monkey",
+"small",
+"ball"
+],
+"ra": "small",
+"vt": "The monkey has a small ball."
+},
+{
+"id": "cat",
+"t": "Look, a wet cat!",
+"opts": [
+"Look",
+"wet",
+"cat"
+],
+"ans": "wet",
+"tag": "c",
+"q": "Look, a wet cat! Which word tells what kind?",
+"ro": [
+"Look",
+"wet",
+"cat"
+],
+"ra": "wet",
+"vt": "Look, a wet cat!"
+},
+{
+"id": "frg",
+"t": "The frog has a round hat.",
+"opts": [
+"frog",
+"round",
+"hat"
+],
+"ans": "round",
+"tag": "c",
+"q": "The frog has a round hat. Which word tells what kind?",
+"ro": [
+"frog",
+"round",
+"hat"
+],
+"ra": "round",
+"vt": "The frog has a round hat."
+}
+],
+"G4": [
+{
+"id": "e",
+"t": "Long ears",
+"w": "long",
+"ans": "long",
+"opts": [
+"short",
+"long"
+],
+"tag": "d",
+"q": "The ears of a rabbit! ☐ ears!",
+"ro": [
+"short",
+"long"
+],
+"ra": "long",
+"vt": "Long ears!"
+},
+{
+"id": "t",
+"t": "A short tail",
+"w": "short",
+"ans": "short",
+"opts": [
+"short",
+"long"
+],
+"tag": "d",
+"q": "The tail of a rabbit! A ☐ tail!",
+"ro": [
+"short",
+"long"
+],
+"ra": "short",
+"vt": "A short tail!"
+},
+{
+"id": "n",
+"t": "A big nose",
+"w": "big",
+"ans": "big",
+"opts": [
+"small",
+"big"
+],
+"tag": "d",
+"q": "The nose of an elephant! A ☐ nose!",
+"ro": [
+"small",
+"big"
+],
+"ra": "big",
+"vt": "A big nose!"
+},
+{
+"id": "m",
+"t": "A happy mouth",
+"w": "happy",
+"ans": "happy",
+"opts": [
+"sad",
+"happy"
+],
+"tag": "d",
+"q": "The pet smiles! A ☐ mouth!",
+"ro": [
+"sad",
+"happy"
+],
+"ra": "happy",
+"vt": "A happy mouth!"
+}
+],
+"X": {
+"e1_cat_black": [
+"e1_cat_black",
+"This cat is black, not white!",
+"这只猫是黑色的，不是 white！"
+],
+"e1_dog_big": [
+"e1_dog_big",
+"This dog is big, not small!",
+"这只狗很大，不是 small！"
+],
+"e1_sbd_bb": [
+"e1_sbd_bb",
+"This dog is brown, but it is big, not small!",
+"这只狗是棕色的，可是它很大，不是 small！"
+],
+"e1_sbd_sw": [
+"e1_sbd_sw",
+"This dog is small, but it is white, not brown!",
+"这只狗很小，可是它是白色的，不是 brown！"
+],
+"e1_lgs_sg": [
+"e1_lgs_sg",
+"This snake is green, but it is short, not long!",
+"这条蛇是绿色的，可是它很短，不是 long！"
+],
+"e1_lgs_lr": [
+"e1_lgs_lr",
+"This snake is long, but it is red, not green!",
+"这条蛇很长，可是它是红色的，不是 green！"
+],
+"e2_par_green": [
+"e2_par_green",
+"This parrot is green, but look at the colour in the photo!",
+"这只鹦鹉是绿色的，可是看看照片里的颜色！"
+],
+"e2_par_blue": [
+"e2_par_blue",
+"This parrot is blue, but look at the colour in the photo!",
+"这只鹦鹉是蓝色的，可是看看照片里的颜色！"
+],
+"e2_dog_sad": [
+"e2_dog_sad",
+"This dog is sad, but look at the face in the photo!",
+"这只狗很伤心，可是看看照片里的表情！"
+],
+"e2_dog_green": [
+"e2_dog_green",
+"This dog is green, but no dog in the photo is green!",
+"这只狗是绿色的，可是照片里的狗不是绿色的！"
+],
+"e2_pig_big": [
+"e2_pig_big",
+"This pig is big, but the pig in the photo fits into the bucket!",
+"这只猪很大，可是照片里的猪都能装进水桶！"
+],
+"e2_pig_wet": [
+"e2_pig_wet",
+"This pig is wet, but the pig in the photo is dry!",
+"这只猪湿淋淋的，可是照片里的猪是干的！"
+],
+"e2_shp_hard": [
+"e2_shp_hard",
+"This sheep is hard, but in the photo, the bird sinks into the wool!",
+"这只羊硬邦邦的，可是照片里小鸟都陷进羊毛里了！"
+],
+"e2_shp_wet": [
+"e2_shp_wet",
+"This sheep is wet, but the wool in the photo is dry!",
+"这只羊湿淋淋的，可是照片里的羊毛是干的！"
+],
+"e3_snk_snake": [
+"e3_snk_snake",
+"Snake is the noun, and there are two snakes!",
+"snake 是名词，可是这儿有两条蛇！"
+],
+"e3_snk_hides": [
+"e3_snk_hides",
+"Hides tells what the snake does, not what kind!",
+"hides 说的是蛇在做什么，不是“什么样的”！"
+],
+"e3_mky_monkey": [
+"e3_mky_monkey",
+"Monkey is a noun, and there are two monkeys!",
+"monkey 是名词，可是这儿有两只猴子！"
+],
+"e3_mky_ball": [
+"e3_mky_ball",
+"Ball is a noun, and there are two balls!",
+"ball 是名词，可是这儿有两个球！"
+],
+"e3_cat_Look": [
+"e3_cat_Look",
+"Look tells you what to do, not what kind!",
+"Look 是叫你看，不是说“什么样的”！"
+],
+"e3_cat_cat": [
+"e3_cat_cat",
+"Cat is the noun, and there are two cats!",
+"cat 是名词，可是这儿有两只猫！"
+],
+"e3_frg_frog": [
+"e3_frg_frog",
+"Frog is a noun, and there are two frogs!",
+"frog 是名词，可是这儿有两只青蛙！"
+],
+"e3_frg_hat": [
+"e3_frg_hat",
+"Hat is a noun, and there are two hats!",
+"hat 是名词，可是这儿有两顶帽子！"
+],
+"e4_e": [
+"e4_e",
+"These ears are short, not long!",
+"这两只耳朵很短，不是 long！"
+],
+"e4_t": [
+"e4_t",
+"This tail is long, not short!",
+"这条尾巴很长，不是 short！"
+],
+"e4_n": [
+"e4_n",
+"This nose is small, not big!",
+"这个鼻子很小，不是 big！"
+],
+"e4_m": [
+"e4_m",
+"This mouth is sad, not happy!",
+"这张嘴很伤心，不是 happy！"
+]
+}
+}
