@@ -1,4 +1,4 @@
-# Grade 1, level 9: plan, version 3, checked by a helper (waits for the owner)
+# Grade 1, level 9: plan, version 3, checked by a helper, approved by the owner (not started)
 `g1-indefinite-pronouns`, "Someone Ate Everything!" 《谁吃光了蛋糕？》 L.1.1.d Use personal, possessive, and indefinite pronouns (e.g., I, me, my; they, them, their; anyone, everything): everyone, someone, no one, everything, something, nothing.
 
 - Known: one person / one thing / more than one (levels 4, 6), he hops / they hop (5), I ... they, me ... them, my ... their (6 to 8).
