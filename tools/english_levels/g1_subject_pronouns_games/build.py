@@ -38,9 +38,9 @@ chords = [[48, 64, 67, 72], [48, 64, 67, 72], [50, 65, 69, 74], [43, 62, 67, 71]
 keep = re.sub(r'CH9 = \[\[.*\]\];', 'CH9 = ' + json.dumps(chords) + ';', keep, count=1); keep = re.sub(r'  var TUNE9 = .*', '  var TUNE9 = ' + json.dumps(tune) + ';', keep, count=1); keep = keep.replace('an original island tune', 'an original movie tune')
 keep = keep.replace('for (var i = 0; i < q.n; i++) if (solo < 0 || solo === i) PART9[i](c, out, next, b);', 'for (var i = 0; i < q.n; i++) if (solo < 0 || solo === i) PART9[i](c, out, next, b);\n      [0, 1, 2, 3].forEach(function (z) { hit4(c, out, next + z * PB9 / 4, "bandpass", z % 2 ? 420 : 620, 0.07, z ? 0.12 : 0.24); });')
 s = s[:i] + keep + P12 + rd('head.js') + rd('base.js') + rd('art38g.js') + rd('art41g.js') + rd('art47g.js') + rd('games41a.js') + rd('games47b.js') + rd('party47.js') + s[j:]
-r("'Which fits? \"' + it.s + '\"'", "it.q || 'Which fits? \"' + it.s + '\"'"); r('tag: "t-j" + m,', 'tag: "t-pr" + m,')
+r("'Which fits? \"' + it.s + '\"'", "it.q || 'Which fits? \"' + it.s + '\"'"); r('tag: "t-j" + m,', 'tag: "t-1u" + m,')
 i = s.index('  var TAGNAME = {'); j = s.index('\n', i)
-s = s[:i] + '''  var TAGNAME = { "t-pra": ["He, she, it, they: who is it?", "听代词，找对象：he, she, it, they"], "t-prb": ["A pronoun takes the place of the noun", "用代词代替名词"], "t-prc": ["I, you, we: who speaks?", "I, you, we：看谁在说话"], "t-prd": ["Look at the picture and pick the pronoun", "看图选代词"] };''' + s[j:]
+s = s[:i] + '''  var TAGNAME = { "t-1ua": ["He, she, it, they: who is it?", "听代词，找对象：he, she, it, they"], "t-1ub": ["A pronoun takes the place of the noun", "用代词代替名词"], "t-1uc": ["I, you, we: who speaks?", "I, you, we：看谁在说话"], "t-1ud": ["Look at the picture and pick the pronoun", "看图选代词"] };''' + s[j:]
 s = s.replace('English Skills · Joining Words 2', "English Skills · Nobody Said the Name!").replace('name: "Joining Words 2", nameZh: "从属连词 because, when, if"', 'name: "Nobody Said the Name!", nameZh: "人称代词（主格）"')
 r('Great job, bridge builder!', 'What a party!')
 cut('  // after each game: something goes into', '  function nextBtn(cb', '')

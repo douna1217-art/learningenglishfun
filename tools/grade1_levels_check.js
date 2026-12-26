@@ -1,15 +1,24 @@
 #!/usr/bin/env node
 // Browser check of the Grade 1 grammar levels played the way a child plays them (needs Playwright with Chromium):
-//   node tools/grade1_levels_check.js 1|2|3|4      (1 common nouns, 2 names of people, 3 possessive nouns, 4 singular and plural nouns)
+//   node tools/grade1_levels_check.js 1 … 12      (1 common nouns, 2 names of people, 3 possessive nouns, 4 singular and plural nouns, 5 nouns with verbs,
+//   6 I he she, 7 me him her, 8 my his her, 9 everyone nothing, 10 past ed, 11 will, 12 adjectives)
 // Home page → English Skills → Grammar → Grade 1 → the level with the yellow "Next" ring → the lesson (Start, the voice loads, then Skip)
 //   → the game page → every question of the four games, wrong picks first → the ending and the song → stars, Smart Review cards, the parent report.
 const LV = process.argv[2] || "1", GAMES = [1, 2, 3, 4],
-  ORDER = ["common-nouns", "proper-nouns", "possessive-nouns", "plural-nouns"].map((x) => "g1-" + x);
+  ORDER = ["common-nouns", "proper-nouns", "possessive-nouns", "plural-nouns", "noun-verb-match", "subject-pronouns", "object-pronouns", "possessive-pronouns", "indefinite-pronouns", "past-ed", "future-will", "adjectives"].map((x) => "g1-" + x);
 const [ID, WANT, TAGS, NAME, MISS] = {
   1: ["g1-common-nouns", "4+4+4+4", /^t-1c[abc]$/, /普通名词/, /名称|哪一类/],
   2: ["g1-proper-nouns", "4+4+4+4", /^t-1p[abc]$/, /人名的大写/, /名字|任何一个/],
   3: ["g1-possessive-nouns", "4+4+4+4", /^t-1o[abc]$/, /名词所有格/, /主人/],
   4: ["g1-plural-nouns", "4+4+4+4", /^t-1s[abcd]$/, /单数名词和复数名词/, /一个以上|es|复数/],
+  5: ["g1-noun-verb-match", "4+4+4+4", /^t-1v[abcd]$/, /名词和动词搭配/, /动词|slide/],
+  6: ["g1-subject-pronouns", "4+4+4+4", /^t-1u[abcd]$/, /人称代词（主格）/, /代词|谁在说话/],
+  7: ["g1-object-pronouns", "4+4+4+4", /^t-1b[abcd]$/, /人称代词（宾格）/, /代词|谁在说话|接受动作/],
+  8: ["g1-possessive-pronouns", "4+4+4+4", /^t-1h[abcd]$/, /物主代词/, /主人|谁在说话/],
+  9: ["g1-indefinite-pronouns", "4+4+4+4", /^t-1i[abcd]$/, /不定代词/, /多少|人还是东西/],
+  10: ["g1-past-ed", "4+4+4+4", /^t-1j[abcd]$/, /过去式：加 ed/, /动作|昨天|加 ed 的动词/],
+  11: ["g1-future-will", "4+4+4+4", /^t-1k[abcd]$/, /将来时：will/, /现在|正在/],
+  12: ["g1-adjectives", "4+4+4+4", /^t-1l[abcd]$/, /形容词/, /颜色|什么样|形容词|反义词/],
 }[LV], TOTAL = WANT.split("+").reduce((a, x) => a + +x, 0), DONE = ORDER.slice(0, ORDER.indexOf(ID));
 const http = require("http"), fs = require("fs"), path = require("path");
 const SITE = path.join(__dirname, "..", "site");
@@ -93,20 +102,25 @@ setTimeout(() => { console.log("TIMED OUT: grade1_levels_check took over 540 s")
     const until1 = (f, a) => fr.waitForFunction(f, a, { polling: 30, timeout: 40000 }), sees = (s) => fr.waitForSelector(s, { timeout: 40000 }).then(() => true, () => false);
     // a story card before some rounds (who is in the film?): any card is right
     const ready = async (H, r) => { for (;;) { await until1(([H, r]) => (window[H] && window[H]().r === r && window[H]().can) || (window.__k && window.__k().can), [H, r]); const k = await G("__k"); if (!k.can) return G(H); await at(k.X[r % k.X.length], k.Y); await sleep(150); } };
+    // things that roll by must be in the picture and not behind another one, a film must be at this moment; a tap that missed the moving thing is made again
+    const hit = async (H, t) => { for (let k = 0; k < 6; k++) {
+      const q = await until1(([H, t]) => { const q = window[H](), i = q.O.indexOf(t), x = q.X[i]; const Y = (j) => (Array.isArray(q.Y) ? q.Y[j] : q.Y); return q.can && x > 70 && x < 580 && (q.m !== undefined || q.X.every((z, j) => j === i || Math.abs(z - x) > 66 || Math.abs(Y(j) - Y(i)) > 50)) && (q.m === undefined || (q.m === +t && q.ms > 500 && q.ms < 2000)) && { x, y: Array.isArray(q.Y) ? q.Y[i] : q.Y }; }, [H, t]).then((h) => h.jsonValue()).catch(() => null);
+      if (!q) return; await at(q.x, q.y); await sleep(120); if (!(await G(H)).can || (await bad())) return; } };
     let count = 0;
     for (const g of GAMES) {
       const H = "__" + "abcd"[g - 1], n = +WANT.split("+")[g - 1];
       for (let r = 0; r < n; r++) {
         let q = await ready(H, r); if (!r) await shot2(g + "-a");
-        for (const t of q.O.filter((t) => t !== q.w)) { q = await G(H); const i = q.O.indexOf(t); await at(q.X[i], yy(q, i)); ok(await sees("#note .bad"), name + ": a wrong pick is explained (game " + g + ", " + t + ")"); if (!R["w" + g]) { R["w" + g] = 1; R.notes.push("g" + g + " wrong: " + await note()); await shot2(g + "-wrong"); } await until1((H) => window[H]().can, H); if (g > 1 || r) break; }
-        q = await G(H); const i = q.O.indexOf(q.w); await at(q.X[i], yy(q, i)); ok(await sees("#note .ok"), name + ": the right pick is right (game " + g + ", " + q.w + ")"); count++;
+        for (const t of q.O.filter((t) => t !== q.w)) { await hit(H, t); ok(await sees("#note .bad"), name + ": a wrong pick is explained (game " + g + ", " + t + ")"); if (!R["w" + g]) { R["w" + g] = 1; R.notes.push("g" + g + " wrong: " + await note()); await shot2(g + "-wrong"); } await until1((H) => window[H]().can, H); if (g > 1 || r) break; }
+        q = await G(H); await hit(H, q.w); ok(await sees("#note .ok"), name + ": the right pick is right (game " + g + ", " + q.w + ")"); count++;
         ok(r === n - 1 || !(await fr.$("#nextq")), name + ": no Next stop inside game " + g); }
-      if (g < 4) { await until1(() => window.__q && window.__q().can); await at(...(await G("__q")).P); ok(await sees("#nextq"), name + ": the found thing after game " + g); await shot2(g + "-clue"); await next(); } }
+      if (g < 4 && LV !== "12") { await until1(() => window.__q && window.__q().can); await at(...(await G("__q")).P); ok(await sees("#nextq"), name + ": the found thing after game " + g); await shot2(g + "-clue"); await next(); } }
     ok(count === TOTAL, name + ": all " + TOTAL + " questions", count);
     // the ending: every tap it waits for, until the song and the end screen come
     let taps = 0; for (let z = 0; z < 900 && !(await fr.$("#again")); z++) {
       const q = await G("__p"); if (await nextq()) { await shot2("5-next" + taps); await sleep(200); if (await nextq()) await tap(fr.locator("#nextq")); await sleep(300); continue; }
       if (LV === "1" && q.st === 1) { await at(496, 150); taps++; await sleep(400); }
+      else if (+LV > 4 && !q.can && (await G("__q")).can) { await at(...(await G("__q")).P); taps++; await sleep(400); } // the found thing after game 4
       else if (LV === "1" && q.can) { await at(...q.S); taps++; await sleep(150); }
       else if (q.can && q.O) { const i = Math.max(0, q.O.indexOf(q.w)); await at(q.X[i], yy(q, i)); taps++; await sleep(150); }
       await sleep(80); }
