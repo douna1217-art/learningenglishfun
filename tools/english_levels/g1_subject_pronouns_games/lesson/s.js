@@ -127,7 +127,7 @@
   ];
   /* the side board: how many pictures stand there when a step begins */
   (function () {
-    var F = { b4: ["she", 1], bq1: ["she", 2], cq2: ["he", 1], cq3: ["he", 2], cq4: ["he", 2], d3: ["it", 1], dq1: ["it", 2], e3: ["they", 1], eq1: ["they", 2], eq2: ["they", 3] };
+    var F = { b4: ["she", 1], bq1: ["she", 2], cq2: ["he", 1], d3: ["it", 1], e3: ["they", 1] };
     S.forEach(function (sc) { sc.steps.forEach(function (s) { var f = s[3], q = F[s[0]] || ["", 0]; s[3] = function () { SK47 = q[0]; SN47 = q[1]; f(); }; }); });
   })();
   var sc47 = sc33; sc33 = function (o) { o.w = (o.w || "") + sid47(SK47, SN47); return sc47(o); };

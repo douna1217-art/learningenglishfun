@@ -41,7 +41,7 @@
   }
   var TOP49 = { Dad: -118, Mom: -118, farmer: -118, Kim: -102, Mia: -102, Ben: -102, Grandma: -112, Grandpa: -112, king: -112, wizard: -112, captain: -112, boy: -112, girl: -112, queen: -109 };
   // king, queen, wizard, captain, Grandpa, farmer without their own hats
-  function nak49(w, o) { var h = per48(w, o); if (w === "king") return h.replace(gAt(0, -100, 0.86, crown36()), ""); if (w === "queen") return h.replace(gAt(0, -126, 0.9, crown36()), ""); return h; }
+  function nak49(w, o) { var h = per48(w, o); if (w === "king") return h.replace(gAt(0, -100, 0.86, crown36()), ""); if (w === "queen") return h.replace(gAt(0, -126, 0.9, crown36()), ""); if (w === "wizard") return h.replace(/<path d="M-32 -95[^>]*>/, "").replace(/<g transform="translate\(-1 -116\)[^]*?<\/g>/, ""); return h; }
   // somebody with a hat: hat49 kind
   function wrh49(w, k, o) { return nak49(w, o) + gAt(0, TOP49[w] + 9, 0.94, hat49(k)); }
   // the toy car with eyes, 150 long; o.lost: it hops on three wheels (the front one is gone)
