@@ -51,7 +51,7 @@
   function flr50(x, y, s) { return gAt(x, y, s || 1, '<g class="pop28">' + [[-50, 0, 26], [-20, -22, 32], [22, -20, 30], [52, 2, 24], [0, 8, 34]].map(function (q) { return '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + q[2] + '" fill="#FFFDF5"' + s19("#D9CBA8", 4) + "/>"; }).join("") + "</g>"); }
   function x50(w, h) { return '<path d="M' + -w + " " + -h + " L" + w + " " + h + " M" + w + " " + -h + " L" + -w + " " + h + '"' + s19("#D92B1C", 8) + "/>"; }
   function arr50(x, y) { return '<path d="M' + x + " " + y + " v12 M" + (x - 6) + " " + (y + 7) + " l6 7 l6 -7" + '" fill="none"' + s19("#1F9E5A", 4.500) + "/>"; }
-  function hed50(w, hat, x, s) { return gAt(x, 0, s, '<svg x="-30" y="-46" width="60" height="100" viewBox="-30 -152 60 100">' + (w === "?" ? "" : nak49(w)) + (hat ? gAt(0, TOP49[w] + 9, 0.94, con49(hat)) : "") + "</svg>"); }
+  function hed50(w, hat, x, s) { return gAt(x, 0, s, '<svg x="' + (w === "girl" ? -44 : -30) + '" y="-60" width="' + (w === "girl" ? 74 : 60) + '" height="114" viewBox="' + (w === "girl" ? "-44 -166 74" : "-30 -166 60") + ' 114">' + (w === "?" ? "" : nak49(w)) + (hat ? gAt(0, TOP49[w] + 9, 0.94, con49(hat)) : "") + "</svg>"); }
   // the goal card, 190 x 92, the middle at (0, 0): what should happen
   function gol50(k) {
     var h = R30(-95, -46, 190, 92, 10, "#fff", "#1F9E5A", 6) + R30(-95, -46, 190, 92, 10, "none", "#1F9E5A", 6);

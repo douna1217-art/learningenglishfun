@@ -49,7 +49,7 @@
           SFX.chu50(); run37(T(800), function (u) { X[i + 1] = 300 + 560 * u * u; put(i + 1); }, function () { r++; if (r >= R1.length) return last(); item(); }); }); });
     }
     function last() { in28("tr", ""); in28("se", ""); in28("ba", '<g class="bobp34">' + gAt(300, 316, 1.7, bsk50(got)) + "</g>"); SFX.fanfare(); confetti(40); say("fin1", function () { later(done, T(500)); }); }
-    pn31("<b>Listen! Tap the right carriage!</b>", "听一听，点对的车厢！它会给我们带来做蛋糕的东西。", listen17()); hear17(function () { return can28(my, S); }, function () { hush(); say("q1_" + it.id); });
+    pn31("<b>We need an egg, milk, flour, and sugar for a new cake! They are on the train. Listen, and tap the right carriage!</b>", "做新蛋糕要用的东西都在火车上。听句子，看看哪节车厢和句子说的一样，就点哪节，它会把东西送进篮子。<br>窗帘拉下来的车厢看不见里面，要用耳朵听！", listen17()); hear17(function () { return can28(my, S); }, function () { hush(); say("q1_" + it.id); });
     window.__a = function () { return { can: can28(my, S), X: X.slice(1), Y: 165, O: O, w: it.ans, r: r, over: S.over, id: it.id, n: "q1_" + it.id }; };
     item(); window.requestAnimationFrame(roll);
   }
@@ -107,7 +107,7 @@
     };
     function next() { r++; if (r >= R2.length) return last(); SFX.whoosh(); item(); }
     function last() { it = R2[3]; ["se", "bs", "cd", "th", "bw"].forEach(function (k) { in28(k, ""); }); in28("ov", gAt(OX, OY, 1.1, '<g class="bp39">' + ovn50({ n: 3 }) + "</g>")); rob(); arms([210, 130], [390, 130]); SFX.fanfare(); confetti(40); say("fin2", function () { later(done, T(500)); }); }
-    pn31("<b>Look at the card! Choose the word!</b>", "看卡片，选一个词。你说什么，机器人就做什么！", listen17()); hear17(function () { return can28(my, S); }, function () { hush(); say("q2_" + it.id); });
+    pn31("<b>The robot bakes the cake! Look at the card, and tap the word. The robot does it!</b>", "材料齐了，机器人要做蛋糕！看看卡片上画了什么，点一个词，让句子和卡片一样，机器人就照着句子做。", listen17()); hear17(function () { return can28(my, S); }, function () { hush(); say("q2_" + it.id); });
     window.__b = function () { return { can: can28(my, S), X: X, Y: Y, O: O, w: it.ans, r: r, over: S.over, id: it.id, n: "q2_" + it.id }; };
     item();
   }
@@ -229,7 +229,7 @@
     };
     function next() { r++; if (r >= R4.length) return last(); item(); }
     function last() { it = R4[3]; r = 4; ["se", "bs", "cd"].forEach(function (k) { in28(k, ""); }); S.rug = 0; people(); door({ walk: 1 }); SFX.stp50(); say("fin4", function () { later(function () { clue31(3, function () { end50(done); }); }, T(400)); }); }
-    pn31("<b>Look at the card! Which word?</b>", "看卡片：魔法要变人，还是变东西？点一个魔法词！", listen17()); hear17(function () { return can28(my, S); }, function () { hush(); say("q4_" + it.id); });
+    pn31("<b>The party starts soon! Look at the card, and tap the magic word. The wizard does the magic!</b>", "派对就要开始了，魔法师来帮忙布置！看看卡片上画了什么，点一个词，让句子和卡片一样，魔法师就照着句子变。", listen17()); hear17(function () { return can28(my, S); }, function () { hush(); say("q4_" + it.id); });
     window.__d = function () { return { can: can28(my, S), X: X, Y: Y, O: O, w: it.ans, r: r, over: S.over, id: it.id, n: "q4_" + it.id }; };
     item();
   }
