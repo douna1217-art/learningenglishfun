@@ -30,6 +30,9 @@ for i, r, O, T, E, q in [('bowl', 'goes into the bowl', ['Everything', 'Somethin
     for o, b in E.items(): ex('e2_%s_%s' % (i, key(o)), M[o], b)
     D['G2'].append(dict(id=i, r=r, T=T, ans=O[0], opts=O, tag='b', q='%s ☐ %s!' % (q, r), ro=O, ra=O[0], vt=t))
 # game 3: Fog Bridge. The tower calls, the child drives: GO, HORN or CRANE
+WHY3 = {'one': ('Someone is a person. People hear the horn and step to the side!', '因为 someone 是一个人，人听得见喇叭，所以按 HORN 请他让开。'), 'thing': ('Something is a thing. The crane lifts it!', '因为 something 是一样东西，东西不会自己走开，所以用 CRANE 把它吊走。'),
+    'all': ('Everyone means: all people. They hear the horn and step to the side!', '因为 everyone 是所有的人，人听得见喇叭，所以按 HORN 请大家让开。'), 'free': ('No one and nothing mean: zero. The bridge is empty. Go!', '因为 no one 和 nothing 都表示“零”，桥上是空的，所以按 GO 直接开过去。')}
+TAP3 = {'HORN': ('Tap the horn!', '请点 HORN！'), 'CRANE': ('Tap the crane!', '请点 CRANE！'), 'GO': ('Tap Go!', '请点 GO！')}
 way = ('But a person is in the way!', '可是有人挡在路上！'); crane = ('But the crane is only for things!', '可是吊车只能吊东西！')
 for i, w, r, a, E, q, ro in [('one', 'Someone', 'is on the bridge', 'HORN', {'GO': way, 'CRANE': crane}, 'A person is in the fog. We do not know who.', ['Someone', 'Something', 'No one']),
     ('thing', 'Something', 'is on the bridge', 'CRANE', {'GO': ('But a thing is in the way!', '可是有东西挡在路上！'), 'HORN': ('But a thing cannot hear the horn!', '可是东西听不见喇叭！')}, 'A thing is in the fog. We do not know what.', ['Something', 'Someone', 'Nothing']),
@@ -37,9 +40,9 @@ for i, w, r, a, E, q, ro in [('one', 'Someone', 'is on the bridge', 'HORN', {'GO
     ('free', 'No one', 'is on the bridge', 'GO', {'HORN': ('But zero people can hear the horn!', '可是没有人能听见喇叭！'), 'CRANE': ('But the crane finds zero things!', '可是吊车什么也吊不到！')}, 'Zero people are on the bridge.', ['No one', 'Someone', 'Everyone'])]:
     t = '%s %s!' % (w, r); m = M[w]
     if i == 'free': t += ' Nothing is on the bridge!'; m = ('No one and nothing mean: zero.', 'no one 和 nothing 都表示“零”。')
-    line('q3_' + i, 't', t)
-    for o, b in E.items(): ex('e3_%s_%s' % (i, o), m, b)
-    D['G3'].append(dict(id=i, w=w, r=r, ans=a, opts=['GO', 'HORN', 'CRANE'], tag='c', q='%s ☐ %s!' % (q, r), ro=ro, ra=w, vt=t))
+    line('q3_' + i, 't', t); y, z = WHY3[i]; line('w3_' + i, 't', y)
+    for o, b in E.items(): ex('e3_%s_%s' % (i, o), m, (b[0] + ' ' + TAP3[a][0], b[1] + TAP3[a][1]))
+    D['G3'].append(dict(id=i, w=w, r=r, ans=a, why=y, whz=z, opts=['GO', 'HORN', 'CRANE'], tag='c', q='%s ☐ %s!' % (q, r), ro=ro, ra=w, vt=t))
 # game 4: Magic Party Hall. The wand does what the word says
 P, T = ('But the card shows people!', '可是卡片上是人！'), ('But the card shows things!', '可是卡片上是东西！')
 for i, r, O, E, q in [('hat', 'gets a hat', ['Everyone', 'Everything', 'Someone'], {'Everything': P, 'Someone': ('But the card shows all the people!', '可是卡片上是所有的人！')}, 'All the people get a party hat.'),
@@ -49,7 +52,7 @@ for i, r, O, E, q in [('hat', 'gets a hat', ['Everyone', 'Everything', 'Someone'
     G['q4_' + i] = ['', r + '!']; t = '%s %s!' % (O[0], r); line('a4_' + i, 't', t)
     for o, b in E.items(): ex('e4_%s_%s' % (i, key(o)), M[o], b)
     D['G4'].append(dict(id=i, r=r, ans=O[0], opts=O, tag='d', q='%s ☐ %s!' % (q, r), ro=O, ra=O[0], vt=t))
-for k, sp, t in [('i1', 't', 'Listen! Tap the right carriage!'), ('i2', 't', 'Look at the card! Tell the robot what to do!'), ('i3', 't', 'So much fog! Listen to the tower, and drive!'), ('i4', 't', 'Look at the card! Which word does the magic?'),
+for k, sp, t in [('i1', 't', 'Listen! Tap the right carriage!'), ('i2', 't', 'Look at the card! Tell the robot what to do!'), ('i3', 't', 'The cake truck goes to the party. So much fog! The driver cannot see. The tower can see! People on the bridge? Horn! A thing? Crane! An empty bridge? Go!'), ('i4', 't', 'Look at the card! Which word does the magic?'),
     ('fin1', 't', 'An egg, milk, flour, sugar! Now we can bake!'), ('fin2', 't', 'The cakes are in the oven! Hooray!'), ('fin3', 't', 'The fog is gone! What a great drive!'), ('fin4', 't', 'Sh! Everyone is quiet!'),
     ('c1', 't', 'What is in the basket? Tap it!'), ('c1b', 't', 'What a big egg! Now to the kitchen!'), ('c2', 't', 'Ding! The oven is ready! Open it!'), ('c2b', 't', 'Our new cake! But where is the cherry?'), ('c3', 't', 'Quick! Hide the cake! Tap the box!'), ('c3b', 't', 'Sh! It is a surprise!'), ('c4', 't', 'Steps! Turn off the light! Tap the switch!'), ('c4b', 't', 'Sh! No one speaks!'),
     ('g0', 't', 'Someone is at the door! Open the door!'), ('g1', 'm', 'Surprise!'), ('g2', 't', 'A new cake for Grandma! Tap the cake!'), ('g3', 't', 'The first slice is for Grandma!'), ('g4', 't', 'Now everyone gets something! You, too!'),

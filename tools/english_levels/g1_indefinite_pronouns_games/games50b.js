@@ -114,7 +114,7 @@
 
   /* ================= game 3: Fog Bridge. Nobody can see anything: the tower calls, the child drives ================= */
   function playG3(r, done, first) {
-    run++; go50(3); var my = run, S = { busy: true }, it, O = ["GO", "HORN", "CRANE"], X = [104, 300, 496], Y = 294, DY = 232, TX = 104, FX = 372, WP = { one: ["king"], all: ["king", "wizard", "farmer"] }, TW = { one: "captain", thing: "Mom", all: "queen", free: "girl" }, miss = false;
+    run++; go50(3); var my = run, S = { busy: true }, it, O = ["GO", "HORN", "CRANE"], X = [104, 300, 496], Y = 294, hot = -1, DY = 232, TX = 104, FX = 372, WP = { one: ["king"], all: ["king", "wizard", "farmer"] }, TW = { one: "captain", thing: "Mom", all: "queen", free: "girl" }, miss = false;
     world('<g id="bg"></g><g id="cr"></g><g id="pe"></g><g id="tk"></g><g id="fg"></g><g id="cf"></g><g id="tw"></g><g id="se"></g><g id="db">' + dsh50() + '</g><g id="bs"></g><g id="fx" pointer-events="none"></g>');
     function truck(x, o) { o = o || {}; o.ch = r > 1 || !!S.ch; in28("tk", '<g id="tg">' + trk50(o) + "</g>"); pos40("tg", x, DY); S.x = x; }
     function drive(a, b, ms, cb) { SFX.chu50(); run37(ms, function (u) { S.x = mix47(a, b, u); pos40("tg", S.x, DY - 1.5 * Math.abs(Math.sin(u * 22))); }, cb); }
@@ -123,25 +123,39 @@
     function px(i) { return it.id === "one" ? FX : FX - 66 + i * 66; }
     // m: "way" on the road, "side" at the railing, "cream"
     function people(m) { var L = WP[it.id]; if (!L) return in28("pe", it.id === "thing" && m !== "none" ? gAt(FX, DY - 20, 1.2, chr50()) : ""); in28("pe", m === "none" ? "" : L.map(function (w, i) { var d = it.id === "all" && m !== "cream"; return gAt(px(i), m === "side" ? 224 : DY, m === "side" ? 0.88 : 1, '<g class="' + (d ? "bha50" + (i % 2 ? " b" : "") : "") + '">' + (m === "cream" ? cre50(w, { arm: "up", face: "o" }) : per48(w, { arm: "up", face: m === "way" ? "o" : "" })) + "</g>"); }).join("")); }
+    // everybody walks out of the lane to the front edge of the bridge and waves; the truck passes behind them
+    function aside(cb) {
+      var L = WP[it.id], n = L.length < 2 ? 84 : 34; SFX.boing(); in28("pe", ""); in28("cf", L.map(function (w, i) { return '<g id="as' + i + '">' + per48(w, { arm: "up" }) + "</g>"; }).join(""));
+      run37(T(800), function (u) { L.forEach(function (w, i) { pos40("as" + i, px(i) + n * u, DY + 11 * u - 5 * Math.abs(Math.sin(u * 9.4)), 1 + 0.08 * u); }); }, cb);
+    }
     function crane(t, y, h) { in28("cr", crn50(t, y, h)); }
     function sent() {
       var h = it.id === "free" ? gAt(268, 24, 1, snt50("No one", it.r, { fs: 25 })) + gAt(268, 70, 1, snt50("Nothing", it.r, { fs: 25 })) : gAt(272, 30, 1, snt50(it.w, it.r, { fs: 28 }));
       in28("se", '<path d="M' + (it.id === "free" ? "380 30 L536 138 L380 84Z" : "420 20 L534 138 L380 40Z") + '" fill="#fff"' + s19("#5B6B86", 5) + "/>" + h);
     }
-    function keys(k) { in28("bs", O.map(function (p, i) { return btn40("dv" + i, X[i], Y, dbt50(p, k === i), 176, 78); }).join("")); O.forEach(function (p, i) { ends37("dv", i, go); }); }
+    function keys(k) { in28("bs", O.map(function (p, i) { return btn40("dv" + i, X[i], Y, '<g' + (hot === i ? ' class="wav56"' : "") + ">" + dbt50(p, k === i || hot === i) + "</g>", 176, 78); }).join("")); O.forEach(function (p, i) { ends37("dv", i, go); }); }
+    function task() { pn31("<b>The truck must cross the bridge! What does the driver do?</b>", "雾太大，司机看不见路。听瞭望塔说桥上有什么，再替司机选一个按钮：<br>有人（people）：按 HORN，请他们让开<br>有东西（things）：用 CRANE 吊走<br>桥是空的（empty）：按 GO 开过去", listen17()); hear17(function () { return can28(my, S); }, function () { hush(); say("q3_" + it.id); }); }
+    // the story first: where the truck goes, who can see, and what each button is for. A tap on the picture skips it
+    function story() {
+      pn31("<b>The cake truck goes to the party. So much fog!</b>", "蛋糕车要过桥去派对，可是雾太大，司机什么也看不见！瞭望塔上的人看得见，会告诉司机桥上有什么：<br>有人（people）：按 HORN，请他们让开<br>有东西（things）：用 CRANE 吊走<br>桥是空的（empty）：按 GO 开过去", "");
+      in28("bg", brg50()); in28("fx", ""); in28("cf", ""); in28("se", ""); people("none"); crane(FX, 98); truck(TX); fog(0); in28("tw", twr50("queen")); keys();
+      var on = 1, sv = $("sv"), go2 = function () { if (!on) return; on = 0; sv.removeEventListener("click", skip); if (my !== run) return; hush(); task(); ask(); }, skip = function () { if (!paused) go2(); };
+      /* the times (ms) of People, thing, empty in i3.mp3 */ [[10432, 1, per48("king", { arm: "up" })], [14554, 2, gAt(0, -18, 1.3, chr50())], [17902, 0, '<path d="M-66 -24 H66"' + s19("#8A4B2E", 16) + '/><path d="M-66 -52 H66 M-54 -52 V-30 M0 -52 V-30 M54 -52 V-30"' + s19("#8A2A1C", 6) + "/>"]].forEach(function (q) { later(function () { if (!on) return; hot = q[1]; keys(); hot = -1; SFX.pop39(); in28("cf", gAt(FX, 232, 1, '<g class="pop28">' + R30(-92, -132, 184, 142, 18, "#fff", "#5B6B86", 5) + q[2] + "</g>")); }, T(q[0])); });
+      say("i3", function () { later(go2, T(700)); }); later(function () { sv.addEventListener("click", skip); }, T(600));
+    }
     function ask(q) { in28("bg", brg50()); in28("fx", ""); in28("cf", ""); people("none"); crane(FX, 98); truck(TX); fog(0); in28("tw", twr50(TW[it.id])); sent(); keys(); S.busy = false; sayAll((q || []).concat(["q3_" + it.id])); }
-    function item() { it = R3[r]; miss = false; S.over = false; title(GAMES[2], (r + 1) + " / " + R3.length); note(""); var q = first && !S.told ? ["i3"] : []; S.told = 1; ask(q); drive(-120, TX, T(700)); }
+    function item() { it = R3[r]; miss = false; S.over = false; title(GAMES[2], (r + 1) + " / " + R3.length); note(""); hot = -1; if (first && !S.told) { S.told = 1; S.busy = true; story(); } else { S.told = 1; ask(); } drive(-120, TX, T(700)); }
     function toot() { SFX.toot50(); in28("fx", wav50(TX + 96, DY - 42)); }
     function star(x, y, t) { return gAt(x, y, 1, '<g class="pop28">' + star31(0, 0, 40, "#FFD84D", "#C9562E") + tt9(t, 0, 7, 19, K19, 800) + "</g>"); }
-    function tell(p) { say(wrong33("e3_" + it.id + "_" + p), function () { SFX.whoosh(); ask(); }); }
+    function tell(p) { say(wrong33("e3_" + it.id + "_" + p), function () { SFX.whoosh(); hot = O.indexOf(it.ans); ask(); }); }
     function go(i) {
-      if (!can28(my, S)) return; S.busy = true; hush(); note(""); var p = O[i], ok = p === it.ans; keys(i); SFX.pop39();
-      if (ok) { S.over = true; mark(!miss, rcq50(it, "fb-")); ok31("<b>" + it.vt + "</b>"); var end = both47(next); say("q3_" + it.id, end); return right(end); }
+      if (!can28(my, S)) return; S.busy = true; hush(); note(""); hot = -1; var p = O[i], ok = p === it.ans; keys(i); SFX.pop39();
+      if (ok) { S.over = true; mark(!miss, rcq50(it, "fb-")); ok31("<b>" + it.why + "</b><br><small>" + it.whz + "</small>"); var end = both47(next); say("w3_" + it.id, end); return right(end); }
       miss = true; ({ GO: bump, HORN: horn, CRANE: hook })[p](p);
     }
     function pass(end) { SFX.cheer(); confetti(14); drive(TX, 760, T(1700), end); }
     function right(end) {
-      if (it.ans === "HORN") { toot(); people("way"); return lift(T(900), function () { in28("fx", ""); SFX.boing(); people("side"); later(function () { pass(end); }, T(500)); }); }
+      if (it.ans === "HORN") { toot(); people("way"); return lift(T(900), function () { in28("fx", ""); aside(function () { later(function () { pass(end); }, T(300)); }); }); }
       if (it.ans === "GO") { in28("bg", brg50(1)); return lift(T(900), function () { SFX.chime(); pass(end); }); }
       // the hook goes down into the fog and comes up with a big cherry: right for the top of the cake
       var CH = gAt(0, 41, 1.2, chr50()), k = mrk50().tilt, x1 = TX - 36 + (k ? 9 : 0), y1 = DY - 38 - 0.46 * 172; SFX.zip49 ? SFX.zip49() : 0;
@@ -164,7 +178,7 @@
     }
     function next() { r++; if (r >= R3.length) return last(); item(); }
     function last() { it = R3[3]; ["se", "bs", "fg", "cr", "tw", "db"].forEach(function (k) { in28(k, ""); }); in28("bg", brg50(1) + '<path d="M150 200 A150 150 0 0 1 450 200" fill="none"' + s19("#E5533D", 12) + '/><path d="M162 200 A138 138 0 0 1 438 200" fill="none"' + s19("#FFD84D", 12) + '/><path d="M174 200 A126 126 0 0 1 426 200" fill="none"' + s19("#4FA3F0", 12) + "/>"); S.ch = 1; r = 4; truck(-140); SFX.fanfare(); confetti(40); drive(-140, 300, T(1500), function () { in28("tk", gAt(300, DY, 1.6, trk50({ ch: 1 }))); }); say("fin3", function () { later(done, T(700)); }); }
-    pn31("<b>Listen to the tower! Drive!</b>", "听瞭望塔的话！有人就按喇叭 HORN，有东西就用吊车 CRANE，路上空空的就开车 GO！", listen17()); hear17(function () { return can28(my, S); }, function () { hush(); say("q3_" + it.id); });
+    if (!first) task();
     window.__c = function () { return { can: can28(my, S), X: X, Y: Y, O: O, w: it.ans, r: r, over: S.over, id: it.id, n: "q3_" + it.id }; };
     item();
   }
