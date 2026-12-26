@@ -1,4 +1,4 @@
-# Grade 1, level 12: plan, version 3, after the helper's check (waits for the owner)
+# Grade 1, level 12: plan, version 3, after the helper's check (approved by the owner)
 `g1-adjectives`, "Lost! What Kind of Pet?" 《走丢的是什么宠物？》 L.1.1.f Use frequently occurring adjectives.
 
 - Known: nouns (level 1), the dog's bone (3), one or many (4), pronouns (6 to 9), the three times (10, 11). Colour words from everyday life.
