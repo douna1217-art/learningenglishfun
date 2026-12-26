@@ -1,0 +1,12 @@
+.p60-before{color:#1E6FD9 !important}.p60-during{color:#E07A00 !important}.p60-after{color:#C2308A !important}
+.brt60{animation:brt60 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes brt60{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.045)}}
+.cld60{animation:cld60 .12s linear infinite alternate}@keyframes cld60{0%{transform:translateX(-1.6px)}100%{transform:translateX(1.6px)}}
+.fal60{animation:fal60 1.1s ease-in infinite}@keyframes fal60{0%{transform:translateY(0)}78%{transform:translateY(var(--h,100px))}79%,100%{transform:translateY(var(--h,100px)) scale(0)}}
+.clp60{animation:clp60 .26s ease-in-out infinite alternate}.clp60.b{animation-delay:-.13s}@keyframes clp60{0%{transform:translateY(2px)}100%{transform:translateY(-5px)}}
+.bow60{animation:bow60 1.9s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes bow60{0%,14%,100%{transform:rotate(0) scaleY(1)}45%,72%{transform:rotate(0) scaleY(.76)}}
+.snp60{animation:snp60 1s ease-in-out infinite alternate}@keyframes snp60{0%{transform:translateX(-3px)}100%{transform:translateX(3px)}}
+.wnd60{animation:wnd60 .5s ease-in-out infinite alternate}@keyframes wnd60{0%{transform:rotate(-3deg)}100%{transform:rotate(5deg)}}
+.rnf60{animation:rnf60 .55s linear infinite}@keyframes rnf60{0%{transform:translate(0,0)}100%{transform:translate(-40px,110px)}}
+.fly60{animation:fly60 .7s ease-in-out infinite alternate}@keyframes fly60{0%{transform:translate(-6px,7px) rotate(-14deg)}100%{transform:translate(6px,-8px) rotate(16deg)}}
+.saw60{animation:saw60 .35s ease-in-out infinite alternate}@keyframes saw60{0%{transform:translateX(-9px)}100%{transform:translateX(9px)}}
+@media (prefers-reduced-motion:reduce){.brt60,.cld60,.fal60,.clp60,.bow60,.snp60,.wnd60,.rnf60,.fly60,.saw60{animation:none}}
