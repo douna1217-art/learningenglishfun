@@ -1,0 +1,488 @@
+{
+"G1": [
+{
+"id": "her",
+"p": "her",
+"v": "Help",
+"P": [
+"queen",
+"farmer",
+"clock",
+"pigs"
+],
+"tag": "a",
+"q": "Help her! Who or what is it?",
+"ans": "the queen",
+"opts": [
+"the queen",
+"the farmer",
+"the clock",
+"the three pigs"
+],
+"vt": "Help her!"
+},
+{
+"id": "it",
+"p": "it",
+"v": "Catch",
+"P": [
+"ball",
+"king",
+"Mom",
+"frogs"
+],
+"tag": "a",
+"q": "Catch it! Who or what is it?",
+"ans": "the ball",
+"opts": [
+"the ball",
+"the king",
+"Mom",
+"the three frogs"
+],
+"vt": "Catch it!"
+},
+{
+"id": "them",
+"p": "them",
+"v": "Help",
+"P": [
+"ducks",
+"captain",
+"Dad",
+"umbrella"
+],
+"tag": "a",
+"q": "Help them! Who or what is it?",
+"ans": "the three ducks",
+"opts": [
+"the three ducks",
+"the captain",
+"Dad",
+"the umbrella"
+],
+"vt": "Help them!"
+},
+{
+"id": "him",
+"p": "him",
+"v": "Help",
+"P": [
+"wizard",
+"Grandma",
+"pigs",
+"clock"
+],
+"tag": "a",
+"q": "Help him! Who or what is it?",
+"ans": "the wizard",
+"opts": [
+"the wizard",
+"Grandma",
+"the three pigs",
+"the clock"
+],
+"vt": "Help him!"
+}
+],
+"G2": [
+{
+"id": "king",
+"a": "Grandma",
+"A": "Grandma",
+"b": "king",
+"pop": "captain",
+"tag": "b",
+"q": "Grandma helps the king. Grandma helps ☐.",
+"ans": "him",
+"opts": [
+"him",
+"he",
+"her"
+],
+"vt": "Grandma helps him."
+},
+{
+"id": "queen",
+"a": "king",
+"A": "The king",
+"b": "queen",
+"pop": "ducks",
+"tag": "b",
+"q": "The king helps the queen. The king helps ☐.",
+"ans": "her",
+"opts": [
+"her",
+"she",
+"them"
+],
+"vt": "The king helps her."
+},
+{
+"id": "farmer",
+"a": "queen",
+"A": "The queen",
+"b": "farmer",
+"pop": "Mom",
+"tag": "b",
+"q": "The queen helps the farmer. The queen helps ☐.",
+"ans": "him",
+"opts": [
+"him",
+"he",
+"her"
+],
+"vt": "The queen helps him."
+},
+{
+"id": "boys",
+"a": "farmer",
+"A": "The farmer",
+"b": "boys",
+"pop": "wizard",
+"tag": "b",
+"q": "The farmer helps the three boys. The farmer helps ☐.",
+"ans": "them",
+"opts": [
+"them",
+"they",
+"him"
+],
+"vt": "The farmer helps them."
+}
+],
+"G3": [
+{
+"id": "kim",
+"v": "Stop",
+"s": [
+"Kim"
+],
+"R": [
+"Kim"
+],
+"tag": "c",
+"q": "Kim is in the tub. Kim shouts: Stop ☐!",
+"ans": "me",
+"opts": [
+"me",
+"I",
+"us"
+],
+"vt": "Stop me!"
+},
+{
+"id": "us",
+"v": "Stop",
+"s": [
+"Mia",
+"Kim",
+"Ben"
+],
+"R": [
+"Mia",
+"Kim",
+"Ben"
+],
+"tag": "c",
+"q": "Three children are in the tub. All three shout: Stop ☐!",
+"ans": "us",
+"opts": [
+"us",
+"we",
+"them"
+],
+"vt": "Stop us!"
+},
+{
+"id": "you",
+"v": "I see",
+"s": [
+"Kim"
+],
+"R": [
+"Ben"
+],
+"tag": "c",
+"q": "Kim points at Ben. Kim shouts: I see ☐!",
+"ans": "you",
+"opts": [
+"you",
+"me",
+"them"
+],
+"vt": "I see you!"
+},
+{
+"id": "ben",
+"v": "Stop",
+"s": [
+"Ben"
+],
+"R": [
+"Ben"
+],
+"tag": "c",
+"q": "Ben is in the tub. Ben shouts: Stop ☐!",
+"ans": "me",
+"opts": [
+"me",
+"I",
+"you"
+],
+"vt": "Stop me!"
+}
+],
+"G4": [
+{
+"id": "pulls",
+"a": "captain",
+"v": "pulls",
+"b": "farmer",
+"S": [
+"captain",
+"farmer"
+],
+"s": "She",
+"o": "him",
+"bs": "He",
+"bo": "her",
+"tag": "d",
+"q": "She pulls him. Who gets the action?",
+"ans": "the farmer",
+"opts": [
+"the farmer",
+"the captain"
+],
+"vt": "She pulls him."
+},
+{
+"id": "pushes",
+"a": "wizard",
+"v": "pushes",
+"b": "queen",
+"S": [
+"queen",
+"wizard"
+],
+"s": "He",
+"o": "her",
+"bs": "She",
+"bo": "him",
+"tag": "d",
+"q": "He pushes her. Who gets the action?",
+"ans": "the queen",
+"opts": [
+"the queen",
+"the wizard"
+],
+"vt": "He pushes her."
+},
+{
+"id": "splashes",
+"a": "Mom",
+"v": "splashes",
+"b": "Dad",
+"S": [
+"Dad",
+"Mom"
+],
+"s": "She",
+"o": "him",
+"bs": "He",
+"bo": "her",
+"tag": "d",
+"q": "She splashes him. Who gets the action?",
+"ans": "Dad",
+"opts": [
+"Dad",
+"Mom"
+],
+"vt": "She splashes him."
+},
+{
+"id": "hugs",
+"a": "king",
+"v": "hugs",
+"b": "Grandma",
+"S": [
+"king",
+"Grandma"
+],
+"s": "He",
+"o": "her",
+"bs": "She",
+"bo": "him",
+"tag": "d",
+"q": "He hugs her. Who gets the action?",
+"ans": "Grandma",
+"opts": [
+"Grandma",
+"the king"
+],
+"vt": "He hugs her."
+}
+],
+"X": {
+"e1_her_farmer": [
+"e1_her_farmer",
+"Her means one woman or one girl. But the farmer is one man!",
+"her 指一个女人或女孩。可是农夫是一个男人！"
+],
+"e1_her_clock": [
+"e1_her_clock",
+"Her means one woman or one girl. But the clock is one thing!",
+"her 指一个女人或女孩。可是闹钟是一样东西！"
+],
+"e1_her_pigs": [
+"e1_her_pigs",
+"Her means one woman or one girl. But here are three pigs!",
+"her 指一个女人或女孩。可是这里有三只小猪！"
+],
+"e1_it_king": [
+"e1_it_king",
+"It means one thing. But the king is one man!",
+"it 指一样东西。可是国王是一个男人！"
+],
+"e1_it_Mom": [
+"e1_it_Mom",
+"It means one thing. But Mom is one woman!",
+"it 指一样东西。可是妈妈是一个女人！"
+],
+"e1_it_frogs": [
+"e1_it_frogs",
+"It means one thing. But here are three frogs!",
+"it 指一样东西。可是这里有三只青蛙！"
+],
+"e1_them_captain": [
+"e1_them_captain",
+"Them means more than one. But the captain is one woman!",
+"them 指一个以上。可是船长是一个女人！"
+],
+"e1_them_Dad": [
+"e1_them_Dad",
+"Them means more than one. But Dad is one man!",
+"them 指一个以上。可是爸爸是一个男人！"
+],
+"e1_them_umbrella": [
+"e1_them_umbrella",
+"Them means more than one. But the umbrella is one thing!",
+"them 指一个以上。可是雨伞是一样东西！"
+],
+"e1_him_Grandma": [
+"e1_him_Grandma",
+"Him means one man or one boy. But Grandma is one woman!",
+"him 指一个男人或男孩。可是奶奶是一个女人！"
+],
+"e1_him_pigs": [
+"e1_him_pigs",
+"Him means one man or one boy. But here are three pigs!",
+"him 指一个男人或男孩。可是这里有三只小猪！"
+],
+"e1_him_clock": [
+"e1_him_clock",
+"Him means one man or one boy. But the clock is one thing!",
+"him 指一个男人或男孩。可是闹钟是一样东西！"
+],
+"e2_king_he": [
+"e2_king_he",
+"He comes before the verb. But this place is after the verb!",
+"he 放在动词前面。可是这里是动词的后面！"
+],
+"e2_king_her": [
+"e2_king_her",
+"Her means one woman. But the king is one man!",
+"her 指一个女人。可是国王是一个男人！"
+],
+"e2_queen_she": [
+"e2_queen_she",
+"She comes before the verb. But this place is after the verb!",
+"she 放在动词前面。可是这里是动词的后面！"
+],
+"e2_queen_them": [
+"e2_queen_them",
+"Them means more than one. But the queen is one woman!",
+"them 指一个以上。可是女王是一个女人！"
+],
+"e2_farmer_he": [
+"e2_farmer_he",
+"He comes before the verb. But this place is after the verb!",
+"he 放在动词前面。可是这里是动词的后面！"
+],
+"e2_farmer_her": [
+"e2_farmer_her",
+"Her means one woman. But the farmer is one man!",
+"her 指一个女人。可是农夫是一个男人！"
+],
+"e2_boys_they": [
+"e2_boys_they",
+"They comes before the verb. But this place is after the verb!",
+"they 放在动词前面。可是这里是动词的后面！"
+],
+"e2_boys_him": [
+"e2_boys_him",
+"Him means one man. But here are three boys!",
+"him 指一个男人。可是这里有三个男孩！"
+],
+"e3_kim_I": [
+"e3_kim_I",
+"I comes before the verb. But this place is after the verb!",
+"I 放在动词前面。可是这里是动词的后面！"
+],
+"e3_kim_us": [
+"e3_kim_us",
+"Us means the speaker and others. But Kim is alone!",
+"us 指说话的人和别的人。可是浴缸里只有 Kim 一个人！"
+],
+"e3_us_we": [
+"e3_us_we",
+"We comes before the verb. But this place is after the verb!",
+"we 放在动词前面。可是这里是动词的后面！"
+],
+"e3_us_them": [
+"e3_us_them",
+"Them means others, not the speaker. But the speakers are in the tub!",
+"them 指别人，不包括说话的人。可是说话的人就在浴缸里！"
+],
+"e3_you_me": [
+"e3_you_me",
+"Me means the speaker. But Kim points at Ben, the listener!",
+"me 指说话的人。可是 Kim 指着听话的人 Ben！"
+],
+"e3_you_them": [
+"e3_you_them",
+"Them means more than one. But Kim points at Ben. Ben is only one!",
+"them 指一个以上。可是 Kim 只指着 Ben 一个人！"
+],
+"e3_ben_I": [
+"e3_ben_I",
+"I comes before the verb. But this place is after the verb!",
+"I 放在动词前面。可是这里是动词的后面！"
+],
+"e3_ben_you": [
+"e3_ben_you",
+"You means the listener. But the speaker is in the tub!",
+"you 指听话的人。可是坐在浴缸里的是说话的人！"
+],
+"e4_pulls_captain": [
+"e4_pulls_captain",
+"She pulls him. Him comes after the verb: he gets the action.",
+"him 在动词后面：接受动作的是他。"
+],
+"e4_pushes_wizard": [
+"e4_pushes_wizard",
+"He pushes her. Her comes after the verb: she gets the action.",
+"her 在动词后面：接受动作的是她。"
+],
+"e4_splashes_Mom": [
+"e4_splashes_Mom",
+"She splashes him. Him comes after the verb: he gets the action.",
+"him 在动词后面：接受动作的是他。"
+],
+"e4_hugs_king": [
+"e4_hugs_king",
+"He hugs her. Her comes after the verb: she gets the action.",
+"her 在动词后面：接受动作的是她。"
+]
+}
+}

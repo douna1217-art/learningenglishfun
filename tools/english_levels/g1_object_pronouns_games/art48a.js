@@ -1,0 +1,7 @@
+  /* ---------- pictures for the four games of Help Me! ---------- */
+  // from the games of level 6
+  function wtk47(o) { return wlk47(o).replace('class="wav47"', 'class="pls47"'); } // its waves get bigger and smaller, they do not swing like an arm
+  function nar47(h, k) { return h.replace(k > 0 ? /<g transform="rotate\(-14 17 -62\)">.*?<\/g><\/g>/ : /<g transform="rotate\(14 -17 -62\)">.*?<\/g><\/g>/, ""); }
+  function arm47g(P, c, fin) { var d = "M" + P.map(function (p) { return p[0] + " " + p[1]; }).join(" L"), e = P[P.length - 1]; return '<path d="' + d + '" fill="none"' + s19(K19, 13) + '/><path d="' + d + '" fill="none"' + s19(c, 8) + "/>" + (fin ? '<path d="M' + e[0] + " " + e[1] + " l" + fin[0] + " " + fin[1] + '"' + s19(K19, 9) + '/><path d="M' + e[0] + " " + e[1] + " l" + fin[0] + " " + fin[1] + '"' + s19("#F6C9A0", 5) + "/>" : "") + '<circle cx="' + e[0] + '" cy="' + e[1] + '" r="6.500" fill="#F6C9A0"' + s19(K19, 2.4) + "/>"; }
+  function alr47(on) { return '<path d="M-26 34 L-34 46 M26 34 L34 46"' + s19("#1E2A4A", 7) + '/><path d="M-36 -26 A18 18 0 0 1 -12 -44Z M36 -26 A18 18 0 0 0 12 -44Z" fill="#FFD84D"' + s19("#1E2A4A", 4) + '/><circle r="38" fill="#4FA3F0"' + s19("#1E2A4A", 5) + '/><circle r="28" fill="#fff"' + s19("#1E2A4A", 3) + '/><path d="M0 -20 V0 L13 10"' + s19("#1E2A4A", 5) + ' fill="none"/>' + (on ? '<path d="M-58 -30 q-10 20 0 42 M58 -30 q10 20 0 42" fill="none"' + s19("#E5533D", 6) + "/>" : ""); }
+  function cap47(p) { return p[0].toUpperCase() + p.slice(1); }
