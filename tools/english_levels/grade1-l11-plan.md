@@ -1,4 +1,4 @@
-# Grade 1, level 11: plan, version 3, after the helper's check (waits for the owner)
+# Grade 1, level 11: plan, version 3, after the helper's check (approved by the owner)
 `g1-future-will`, "What Will Dino Do?" 《小恐龙明天要做什么？》 L.1.1.e Use verbs to convey a sense of past, present, and future (e.g., Yesterday I walked home; Today I walk home; Tomorrow I will walk home): the future with will, then the three times together.
 
 - Known: Dino plays / the girls play (level 5); yesterday + ed (level 10); names, pronouns, everyone (2, 6 to 9).
