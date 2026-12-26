@@ -104,7 +104,7 @@ setTimeout(() => { console.log("TIMED OUT: grade1_levels_check took over 540 s")
     const ready = async (H, r) => { for (;;) { await until1(([H, r]) => (window[H] && window[H]().r === r && window[H]().can) || (window.__k && window.__k().can), [H, r]); const k = await G("__k"); if (!k.can) return G(H); await at(k.X[r % k.X.length], k.Y); await sleep(150); } };
     // things that roll by must be in the picture and not behind another one, a film must be at this moment; a tap that missed the moving thing is made again
     const hit = async (H, t) => { for (let k = 0; k < 6; k++) {
-      const q = await until1(([H, t]) => { const q = window[H](), i = q.O.indexOf(t), x = q.X[i]; const Y = (j) => (Array.isArray(q.Y) ? q.Y[j] : q.Y); return q.can && x > 70 && x < 580 && (q.m !== undefined || q.X.every((z, j) => j === i || Math.abs(z - x) > 66 || Math.abs(Y(j) - Y(i)) > 50)) && (q.m === undefined || (q.m === +t && q.ms > 500 && q.ms < 2000)) && { x, y: Array.isArray(q.Y) ? q.Y[i] : q.Y }; }, [H, t]).then((h) => h.jsonValue()).catch(() => null);
+      const q = await until1(([H, t, roll]) => { const q = window[H](), i = q.O.indexOf(t), x = q.X[i]; const Y = (j) => (Array.isArray(q.Y) ? q.Y[j] : q.Y); return q.can && (!roll || (x > 70 && x < 580)) && (!roll || q.m !== undefined || q.X.every((z, j) => j === i || Math.abs(z - x) > 66 || Math.abs(Y(j) - Y(i)) > 50)) && (q.m === undefined || (q.m === +t && q.ms > 500 && q.ms < 2000)) && { x, y: Array.isArray(q.Y) ? q.Y[i] : q.Y }; }, [H, t, +LV > 4]).then((h) => h.jsonValue()).catch(() => null);
       if (!q) return; await at(q.x, q.y); await sleep(120); if (!(await G(H)).can || (await bad())) return; } };
     let count = 0;
     for (const g of GAMES) {
