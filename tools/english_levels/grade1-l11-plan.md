@@ -1,0 +1,35 @@
+# Grade 1, level 11: plan, version 2, after the helper's check (waits for the owner)
+`g1-future-will`, "What Will Dino Do?" 《小恐龙明天要做什么？》 L.1.1.e Use verbs to convey a sense of past, present, and future (e.g., Yesterday I walked home; Today I walk home; Tomorrow I will walk home): the future with will, then the three times together.
+
+- Known: Dino plays / the girls play (level 5); yesterday + ed (level 10); names, pronouns, everyone (2, 6 to 9).
+- New: an action that is not here yet: will + verb. Clue word tomorrow. will stands before the verb; the verb stays plain (no s, no ed), for one and for many. Then the three times side by side: played, plays, will play.
+- Left: won't, 'll, going to, questions with will; irregular past (Grade 2); three tenses in long sentences and with spelling changes (Grade 3). A verb that is also shown in the past must simply add ed. No irregular past form in any narration (not: was, went, came, told, thought, stood, fell); safe lines: "Look, a lunch box!", "The bus is here!", "Everybody waited!"
+- Pictures: yesterday = gray film; now = colour; **tomorrow = a white chalk drawing on dark blue paper, not coloured yet.** When tomorrow comes, the drawing fills with colour before the child's eyes.
+- Every choose-the-word sentence has yesterday, now or tomorrow in it; in a now round the action already runs before the pick. Dino has a name only.
+
+Main idea: **yesterday is over, nobody can change it. Tomorrow is not here yet, and you can choose it.**
+
+Mystery: the wizard's crystal ball gets the hiccups and says only half: "Tomorrow, Dino will ... hic!" Three chalk flashes: a big bag, two bright lights in the rain, everybody at a gate, waving. The village guesses like mad.
+Truth: tomorrow is Dino's first day at school: a school bag, the lights of the school bus, and the friends at the gate, who wave hello after school. Dino is a little afraid, Grandma keeps the secret: "Sh! Tomorrow is a big day!"
+Heart: "We will wait for you!", and after school they really stand there: the third flash comes true at the end of the games.
+Second secret, for the child: why does the ball never finish? It is not broken. Tomorrow is not here yet: **the child says the end.**
+
+Lesson (8 scenes, about 8 min; guess first, then the rule; each scene ends with a new question)
+1 The wizard's tent at night: the ball, the hiccup, the three flashes. First guess (kept to the end): a boat trip, a balloon trip, a night in a tent. All three are wrong!
+2 The weather show: today the sun shines on a colour map, tomorrow's map is only chalk on blue. A gray cloud comes nearer, the child guesses: "Tomorrow, it will rain!" 2nd: "The wind will blow!" Not here yet: will.
+3 The dark tunnel with a very narrow door: plays gets stuck with its s, played gets stuck with its ed. The child tries: only the plain verb fits, behind will with the lantern: Dino will play. 2nd: the girls will play. One or many: the same.
+4 The diving show with a pause button (sports film, slow motion): the captain stands on the high board in full uniform, with a rubber duck. Really? The captain will jump! ... jumps! ... jumped! (wet, with a towel). The child stops the film at each moment.
+5 The comic page, a detective looks at the bag: gray box, colour box, chalk box. Yesterday, Dino washed the bag. Now, Dino opens the bag. The chalk box is empty: "Tomorrow, Dino ___ the bag." The child picks. Break.
+6 The village at night, funny, not sad: everybody has a wrong idea and prepares: We will cook! We will paint a flag! The child finishes the third line. Then Kim finds a tiny lunch box with "Dino" on it. Grandma: "Sh! Tomorrow is a big day!"
+7 Sunrise, tomorrow becomes now: the chalk drawing fills with colour piece by piece. It rains, the umbrella opens. Two bright lights come round the corner: a yellow bus! "Now, Dino starts school!" Dino's knees shake: "We will wait for you!"
+8 The bus stop: the side of the yellow bus is the poster: yesterday, verb + ed; now, plays / play; tomorrow, will + verb, one row lights up after the other. The ball asks: "Tomorrow, you will ... hic!" and rolls into Dino's bag. No answer yet: it comes after the games.
+
+Games (4 rounds each, one action; one mission: Dino's first day at school. Every right answer puts a photo into Dino's book "My first day")
+1 Bag or Dino? 装进书包，还是现在就用？ (at the front door, will or now, by ear): the door is closed, the captain calls the crazy weather from outside. Dino holds an umbrella. "It rains!": pull it onto Dino, it opens. "It will rain!": pull it into the bag, for later. (A tap on Dino or the bag works, too.) Then the door opens and the weather is really there, or not yet. Umbrella, sun hat, snow boots, kite. Wrong: an open umbrella in dry wind carries Dino up to the roof; or it stays in the bag and Dino drips like a sponge.
+2 The Time Bus 时光校车 (the ride, choose the form, steer): one drive without stops. The bus rolls slowly towards three gates in the same colour, on them only the words: painted / paint / will paint. "Tomorrow, the girls ___ the wall." A tap changes the lane. Behind the gate the world turns gray, colourful or chalk, and one more child gets on. Wrong: the gate leads through a car wash or a duck pond, ducks ride along, and back to the same sentence.
+3 Just in Time 刚好来得及 (the classroom, will or now, quick eyes): three cups: one wobbles on the edge, one is already in the air (slow), one stands safely. "The cup will fall!": tap the wobbling one, Dino pushes a cushion under it. "The cup falls!": tap the one in the air, Dino catches it with the tail. Will means: there is still time to help! Then a tower of blocks, a rolling ball, a balloon near a cactus. Wrong: Dino dives to the wrong place and lands in the paint.
+4 The Class Photo 班级照相机 (all three times, press at the right moment): a short film with three clear moments (before, during, after, three seconds each), then it rewinds noisily and starts again, without any time limit. "Ben will open the lunch box!" "Mia paints a star!" "The girls washed the brushes!" "Dino will kick the ball!" The child presses the big camera button at the right moment. Wrong: somebody's funny face right in front of the camera; the sentence comes again. (The picture counts at the moment the finger goes down, 0.4 s of grace after each change, camera locked while rewinding.)
+Ending: the bell rings. Dino looks out: everybody stands at the gate and waves, just like in the ball! The last page of the book is empty, chalk on blue: "Tomorrow, you will ...": read, paint or play ball. Every choice is right, it fills with colour, and the ball says the whole sentence without a hiccup.
+Teaser for level 12 (adjectives): at the school gate hangs a wet sign: "Lost! My pet is big and ..." The rain has washed away the rest and the picture.
+Song (at the school gate): Afrobeat with drums, shakers and clapping (new style), about 20 s, own tune, singers in turns, no harmony:
+Yesterday, we painted! Now, we dance and play! Tomorrow, we will jump and sing! Tomorrow is a brand-new day! Will and jump! Will and play! We will, we will, every day!
