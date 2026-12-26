@@ -44,7 +44,7 @@
     s += o.nofar ? "" : '<g id="ff">' + frf58(o.far, o.on === "far" || o.on === "both") + "</g>";
     s += '<path d="M60 330 Q120 258 300 262 Q440 266 520 330Z" fill="' + C.b + '"' + s19(C.bk, 5) + "/>";
     if (d) return s + (o.h || "");
-    return s + gAt(166, 318, 1.04, kid40("Mia", {})) + '<g id="nf">' + frn58(o.near, o.on === "near" || o.on === "both") + "</g>" + '<g id="mh">' + (o.near ? limb48(180, 262, 226, 250, "#8C5BD9") : "") + "</g>" + (o.h || "");
+    return s + gAt(166, 318, 1.04, kid40("Mia", {})) + '<g id="nf">' + frn58(o.near, o.on === "near" || o.on === "both") + "</g>" + '<g id="mh">' + (o.near ? (o.on === "far" ? limb48(180, 262, 214, 186, "#8C5BD9") : limb48(180, 262, 226, 250, "#8C5BD9")) : "") + "</g>" + (o.h || "");
   }
   function frn58(n, sing) { var s = "", i; for (i = 0; i < (n || 0); i++) s += sng58(248 + i * 84, 318, 1, sing); return s; }
   function frf58(n, sing) { var s = "", i; for (i = 0; i < (n || 0); i++) s += sng58(466 + i * 38, 176, 0.42, sing); return s; }
@@ -69,7 +69,7 @@
   /* ---------- 4 the phone call: two pictures side by side. o.L, o.R: lit (the one who speaks), o.tree ---------- */
   function pct58(x, w, inn, lit, c) { return '<svg x="' + x + '" y="8" width="' + w + '" height="314" viewBox="0 0 ' + w + ' 314">' + inn + "</svg>" + R30(x, 8, w, 314, 8, "none", lit ? c || "#E08A00" : "#1E2A4A", lit ? 10 : 6); }
   function cal58(o) {
-    o = o || {}; var n = '<path d="M-10 250 H300 V320 H-10Z" fill="#B97B42"' + s19("#5A3410", 5) + "/>", L = '<g transform="translate(0 -6)">' + shr58({ t: "night", norock: 1 }).replace(/<path d="M0 262[^>]*>/, "") + "</g>" + '<path d="M0 206 H300"' + s19("#5A3410", 13) + '/><path d="M0 206 H300"' + s19("#D8A05A", 6) + "/>" + [20, 80, 140, 200, 260].map(function (x) { return '<path d="M' + x + ' 212 V250"' + s19("#D8A05A", 6) + "/>"; }).join("") + n + gAt(236, 118, 0.42, '<path d="M-110 6 Q-60 -76 0 -76 Q70 -74 110 6Z" fill="#2F6B3C"' + s19("#15331D", 8) + "/>" + (o.tree ? gAt(-20, -66, 0.7, tre58()) : "") + gAt(34, -56, 0.34, bab57())) + gAt(96, 300, 1.5, cpt58({ L: [-26, -80], R: o.Lh || null, face: o.L ? "o" : "" }) + gAt(-29, -64, 0.3, wlk47({ on: 1 })));
+    o = o || {}; var n = '<path d="M-10 250 H300 V320 H-10Z" fill="#B97B42"' + s19("#5A3410", 5) + "/>", L = '<g transform="translate(0 -6)">' + shr58({ t: "night", norock: 1 }).replace(/<path d="M0 262[^>]*>/, "") + "</g>" + '<path d="M0 206 H300"' + s19("#5A3410", 13) + '/><path d="M0 206 H300"' + s19("#D8A05A", 6) + "/>" + [20, 80, 140, 200, 260].map(function (x) { return '<path d="M' + x + ' 212 V250"' + s19("#D8A05A", 6) + "/>"; }).join("") + n + gAt(236, 162, 0.42, '<path d="M-110 6 Q-60 -76 0 -76 Q70 -74 110 6Z" fill="#2F6B3C"' + s19("#15331D", 8) + "/>" + (o.tree ? gAt(-20, -66, 0.7, tre58()) : "") + gAt(34, -56, 0.34, bab57())) + gAt(96, 300, 1.5, cpt58({ L: [-26, -80], R: o.Lh || null, face: o.L ? "o" : "" }) + gAt(-29, -64, 0.3, wlk47({ on: 1 })));
     var R = R30(0, 0, 320, 330, 0, "#17204C") + [[30, 40], [90, 24], [150, 60], [250, 30], [280, 80], [200, 96]].map(function (q) { return '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="3" fill="#FFF3B0"/>'; }).join("") + '<path d="M-10 330 V210 Q120 176 310 214 V330Z" fill="#2F6B3C"' + s19("#15331D", 5) + "/>" + (o.tree ? gAt(226, 250, 1.24, tre58()) : "") + gAt(110, 292, 1.35, bab57({ face: o.R ? "o" : "", arm: o.R ? "up" : "" })) + gAt(52, 252, 0.42, wlk47({ on: 1 }));
     return R30(0, 0, 600, 330, 0, "#0F1626") + pct58(8, 288, L, o.L, NR58[0]) + pct58(304, 288, R, o.R, NR58[0]) + '<path d="M300 0 L292 60 L308 110 L292 170 L308 220 L292 280 L300 330" fill="none"' + s19("#FFD23F", 6) + "/>" + (o.h || "");
   }
@@ -83,7 +83,7 @@
     o = o || {}; var i, s = sky58("#141C44", "#1C2758"), b = o.br == null ? -1 : o.br, e; for (i = 0; i < 16; i++) s += '<circle cx="' + (((i * 97 - dx * 0.06) % 640 + 640) % 640) + '" cy="' + (12 + i * 41 % 120) + '" r="' + (i % 3 ? 2 : 3.2) + '" fill="#FFF3B0"/>'; s += moo58(90, 56, 0.8);
     s += '<path d="M0 176 H600 V330 H0Z" fill="#23407F"/>';
     if (o.hill != null) { e = o.hill; s += gAt(560 - 80 * e, 186 + 46 * e, 0.42 + 0.72 * e, '<path d="M-190 8 Q-110 -112 10 -114 Q130 -110 200 8Z" fill="#2F6B3C"' + s19("#15331D", 6) + "/>" + gAt(-20, -106, 0.6, bab57({ arm: "up", face: "laugh" })) + gAt(84, -88, 0.6, tre58())); }
-    if (b >= 0) { e = b; s += gAt(500 - 116 * e, 178 + 62 * e, 0.34 + 0.86 * e, brg58()); }
+    if (b >= 0) { e = b; s += gAt(500 - 82 * e, 178 + 62 * e, 0.34 + 0.86 * e, brg58()); }
     s += '<path d="M0 238 q30 -12 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 V330 H0Z" fill="#1F3873"/>';
     for (i = 0; i < 6; i++) { var x = ((i * 118 - dx) % 700 + 700) % 700 - 50; s += '<path d="M' + x + " " + (200 + (i % 3) * 12) + ' q14 -8 28 0 t28 0" fill="none"' + s19("#4F6FB5", 4) + "/>"; }
     s += '<g class="bo58">' + gAt(214, 274, 1, boa58(o)) + "</g>";
