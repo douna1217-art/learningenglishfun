@@ -91,7 +91,7 @@ setTimeout(() => { console.log("TIMED OUT: grade1_levels_check took over 540 s")
     const note = async () => (await fr.textContent("#note")).replace(/\s+/g, " ").trim();
     // keep tapping until something shows up (taps wait while the voice talks)
     const until = async (sel, done, tries) => { for (let i = 0; i < (tries || 200); i++) { if (await done()) return true; const l = fr.locator(sel).first(); if (await l.count()) { if (touch) await l.tap({ timeout: 500, force: true }).catch(() => {}); else await l.click({ timeout: 500, force: true }).catch(() => {}); } await sleep(200); } return done(); };
-    const bad = async () => !!(await fr.$("#note .bad"));
+    const bad = async () => !!(await fr.$("#note .bad:not(.seen)"));
     const nextq = async () => !!(await fr.$("#nextq"));
     const next = async () => { await fr.waitForSelector("#nextq", { timeout: 60000 }); await sleep(300); await tap(fr.locator("#nextq")); await sleep(500); };
     const card = (w) => `#tray .card[data-w="${w}"]`;
@@ -103,15 +103,19 @@ setTimeout(() => { console.log("TIMED OUT: grade1_levels_check took over 540 s")
     // a story card before some rounds (who is in the film?): any card is right
     const ready = async (H, r) => { for (;;) { await until1(([H, r]) => (window[H] && window[H]().r === r && window[H]().can) || (window.__k && window.__k().can), [H, r]); const k = await G("__k"); if (!k.can) return G(H); await at(k.X[r % k.X.length], k.Y); await sleep(150); } };
     // things that roll by must be in the picture and not behind another one, a film must be at this moment; a tap that missed the moving thing is made again
-    const hit = async (H, t) => { for (let k = 0; k < 6; k++) {
-      const q = await until1(([H, t, roll]) => { const q = window[H](), i = q.O.indexOf(t), x = q.X[i]; const Y = (j) => (Array.isArray(q.Y) ? q.Y[j] : q.Y); return q.can && (!roll || (x > 70 && x < 580)) && (!roll || q.m !== undefined || q.X.every((z, j) => j === i || Math.abs(z - x) > 66 || Math.abs(Y(j) - Y(i)) > 50)) && (q.m === undefined || (q.m === +t && q.ms > 500 && q.ms < 2000)) && { x, y: Array.isArray(q.Y) ? q.Y[i] : q.Y }; }, [H, t, +LV > 4]).then((h) => h.jsonValue()).catch(() => null);
-      if (!q) return; await at(q.x, q.y); await sleep(120); if (!(await G(H)).can || (await bad())) return; } };
+    const hit = async (H, t) => { const [ox, oy] = await page.evaluate(() => { const b = document.getElementById("readerFrame").getBoundingClientRect(); return [b.x, b.y]; });
+      for (let k = 0; k < 6; k++) {
+      const q = await until1(([H, t, roll]) => { const q = window[H](), i = q.O.indexOf(t), x = q.X[i]; const Y = (j) => (Array.isArray(q.Y) ? q.Y[j] : q.Y); return q.can && (!roll || (x > 50 && x < 570)) && (!roll || q.m !== undefined || q.X.every((z, j) => j === i || Math.abs(z - x) > 66 || Math.abs(Y(j) - Y(i)) > 50)) && (q.m === undefined || (q.m === +t && q.ms > 500 && q.ms < 2000)) && { x, y: Array.isArray(q.Y) ? q.Y[i] : q.Y }; }, [H, t, +LV > 4]).catch(() => null);
+      if (!q) return;
+      // the place is read at the last moment, so a moving thing cannot get away; an old explanation is marked as seen
+      const [x, y] = await fr.evaluate(([H, t]) => { const q = window[H](), i = q.O.indexOf(t), s = document.getElementById("sv").getBoundingClientRect(), k = s.width / 600; document.querySelectorAll("#note .bad").forEach((e) => e.classList.add("seen")); return [s.x + q.X[i] * k, s.y + (Array.isArray(q.Y) ? q.Y[i] : q.Y) * k]; }, [H, t]);
+      if (touch) await page.touchscreen.tap(ox + x, oy + y); else await page.mouse.click(ox + x, oy + y); await sleep(120); if (!(await G(H)).can || (await bad())) return; } };
     let count = 0;
     for (const g of GAMES) {
       const H = "__" + "abcd"[g - 1], n = +WANT.split("+")[g - 1];
       for (let r = 0; r < n; r++) {
         let q = await ready(H, r); if (!r) await shot2(g + "-a");
-        for (const t of q.O.filter((t) => t !== q.w)) { await hit(H, t); ok(await sees("#note .bad"), name + ": a wrong pick is explained (game " + g + ", " + t + ")"); if (!R["w" + g]) { R["w" + g] = 1; R.notes.push("g" + g + " wrong: " + await note()); await shot2(g + "-wrong"); } await until1((H) => window[H]().can, H); if (g > 1 || r) break; }
+        for (const t of q.O.filter((t) => t !== q.w)) { await hit(H, t); ok(await sees("#note .bad:not(.seen)"), name + ": a wrong pick is explained (game " + g + ", " + t + ")"); if (!R["w" + g]) { R["w" + g] = 1; R.notes.push("g" + g + " wrong: " + await note()); await shot2(g + "-wrong"); } await until1((H) => window[H]().can, H); if (g > 1 || r) break; }
         q = await G(H); await hit(H, q.w); ok(await sees("#note .ok"), name + ": the right pick is right (game " + g + ", " + q.w + ")"); count++;
         ok(r === n - 1 || !(await fr.$("#nextq")), name + ": no Next stop inside game " + g); }
       if (g < 4 && LV !== "12") { await until1(() => window.__q && window.__q().can); await at(...(await G("__q")).P); ok(await sees("#nextq"), name + ": the found thing after game " + g); await shot2(g + "-clue"); await next(); } }
