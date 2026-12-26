@@ -1,4 +1,4 @@
-# Grade 1, level 14: plan, version 3, the upgrade (waits for the owner)
+# Grade 1, level 14: plan, version 3 (approved by the owner)
 `g1-this-that`, "What Is That?" 《那边那个是什么？》 L.1.1.h Use determiners (e.g., articles, demonstratives). This level: the demonstratives. The articles were level 13.
 
 - Known: nouns (1), one or many (4), adjectives (12), a / an / the (13). Reviewed for half a minute: one frog, three frogs.
