@@ -1,0 +1,10 @@
+# Brief: games, ending, teaser and song for Grade 1 level 21 (g1-grow-sentences, "The Hungry Sentence")
+Read first: /home/user/learningenglishfun/CLAUDE.md, then the approved plan tools/english_levels/grade1-l21-plan.md (Rule, Games, Ending, Teaser, Song). P = /tmp/claude-0/s/080531626677/scratchpad.
+- Work in P/seedg (games) and P/seeds (song). Model: your own level 20 folders P/humg and P/hums (newest). Take over build, start screen, question picker, tests and every fix. Everything in P/hum/BRIEF.md under "Hard rules" and "Tests" counts here, too.
+- Shared art: P/seed/seed.js + seed.css (prefix 65, needs hum.js; loaded after it). `node sh.js list.txt out.png HEIGHT` draws a sheet; see a.png. nap65 sleeping cat, sld65 sleeping dog (white|black|spotted|brown, star), pot65(color, sticker), stk65, plt65/hed65 plant (f open|chew|happy|hic), bud65, bok65 book shut, opn65 book open, pcat65 paper cat, sed65, pig65({white,sing}), brd65, bed65, tab65, box65, log65, pnd65, clk65, mon65, txt65. More pictures of whole sentences (P65.*) and two65/pad65 in P/seedl/art_seed_lesson.js: copy what you need. Don't change seed.js, tell me instead. Own art: art65n.js, prefix 65n.
+- Finished = P/seedg/games.html: 4 games x 4 rounds, book page after every sentence with its living picture, ending, choice of pot/sticker at the start (colour and sticker come back on the cover), teaser, song (surf rock, about 20 s, two singers taking turns one at a time, no harmony, words clear; recognizer).
+- Never show or read a wrong sentence. Before the pick the picture must not yet show the answer (pig white, bird big, frog on the floor, bear asleep). What was picked right comes true at once.
+- Colours of parts: PR64.kind, .where, .when, .and. A phrase is one card.
+- Each game plays differently: 1 catch and throw into a mouth, 2 railway switch, 3 kites, 4 the lantern finds the one dog. No Next stops inside a game.
+- ", and" with the comma is always one piece. In "the cat and the dog nap" no comma.
+Do not commit, do not touch the repo or P/seedl. No paid services. Report under 400 words: what is there, test numbers as they really came out, what you are unsure about.

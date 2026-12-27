@@ -1,0 +1,614 @@
+{
+"G1": [
+{
+"id": "pig",
+"vt": "The pink pig sings.",
+"tag": "a",
+"q": "The pig sings. Where does “pink” go?",
+"ro": [
+"before the noun",
+"at the end"
+],
+"ra": "before the noun",
+"W": [
+"The",
+"pig",
+"sings"
+],
+"p": "pink",
+"k": "kind",
+"w": 0
+},
+{
+"id": "bird",
+"vt": "The little bird sings.",
+"tag": "a",
+"q": "The bird sings. Where does “little” go?",
+"ro": [
+"before the noun",
+"at the end"
+],
+"ra": "before the noun",
+"W": [
+"The",
+"bird",
+"sings"
+],
+"p": "little",
+"k": "kind",
+"w": 0
+},
+{
+"id": "frog",
+"vt": "The frog jumps on the bed.",
+"tag": "b",
+"q": "The frog jumps. Where does “on the bed” go?",
+"ro": [
+"before the noun",
+"at the end"
+],
+"ra": "at the end",
+"W": [
+"The",
+"frog",
+"jumps"
+],
+"p": "on the bed",
+"k": "where",
+"w": 1
+},
+{
+"id": "bear",
+"vt": "The bear dances after lunch.",
+"tag": "c",
+"q": "The bear dances. Where does “after lunch” go?",
+"ro": [
+"before the noun",
+"at the end"
+],
+"ra": "at the end",
+"W": [
+"The",
+"bear",
+"dances"
+],
+"p": "after lunch",
+"k": "when",
+"w": 1
+}
+],
+"G2": [
+{
+"id": "frogw",
+"vt": "The frog sleeps on the log.",
+"tag": "b",
+"q": "Where? The frog sleeps ☐.",
+"ro": [
+"at night",
+"on the log",
+"green"
+],
+"ra": "on the log",
+"B": [
+"The frog sleeps"
+],
+"bk": [],
+"ask": "where",
+"O": [
+[
+"at night",
+"when"
+],
+[
+"on the log",
+"where"
+],
+[
+"green",
+"kind"
+]
+]
+},
+{
+"id": "frogt",
+"vt": "The frog sleeps on the log at night.",
+"tag": "c",
+"q": "When? The frog sleeps on the log ☐.",
+"ro": [
+"little",
+"in the pond",
+"at night"
+],
+"ra": "at night",
+"B": [
+"The frog sleeps",
+"on the log"
+],
+"bk": [
+"where"
+],
+"ask": "when",
+"O": [
+[
+"little",
+"kind"
+],
+[
+"in the pond",
+"where"
+],
+[
+"at night",
+"when"
+]
+]
+},
+{
+"id": "bandw",
+"vt": "The band plays in the park.",
+"tag": "b",
+"q": "Where? The band plays ☐.",
+"ro": [
+"in the park",
+"loud",
+"after lunch"
+],
+"ra": "in the park",
+"B": [
+"The band plays"
+],
+"bk": [],
+"ask": "where",
+"O": [
+[
+"in the park",
+"where"
+],
+[
+"loud",
+"kind"
+],
+[
+"after lunch",
+"when"
+]
+]
+},
+{
+"id": "bandt",
+"vt": "The band plays in the park after lunch.",
+"tag": "c",
+"q": "When? The band plays in the park ☐.",
+"ro": [
+"big",
+"after lunch",
+"in the park"
+],
+"ra": "after lunch",
+"B": [
+"The band plays",
+"in the park"
+],
+"bk": [
+"where"
+],
+"ask": "when",
+"O": [
+[
+"big",
+"kind"
+],
+[
+"after lunch",
+"when"
+],
+[
+"in the park",
+"where"
+]
+]
+}
+],
+"G3": [
+{
+"id": "cat",
+"vt": "The cat naps, and the dog plays.",
+"tag": "d",
+"q": "The cat naps, and ☐.",
+"ro": [
+"the dog plays",
+"the dog",
+"on the mat"
+],
+"ra": "the dog plays",
+"A": "The cat naps",
+"O": [
+"the dog",
+"the dog plays",
+"on the mat"
+],
+"w": "the dog plays",
+"n": "the dog"
+},
+{
+"id": "bird3",
+"vt": "The bird sings, and the frog jumps.",
+"tag": "d",
+"q": "The bird sings, and ☐.",
+"ro": [
+"the frog jumps",
+"the frog",
+"in the tree"
+],
+"ra": "the frog jumps",
+"A": "The bird sings",
+"O": [
+"the frog jumps",
+"in the tree",
+"the frog"
+],
+"w": "the frog jumps",
+"n": "the frog"
+},
+{
+"id": "pig3",
+"vt": "The pig dances, and the bear claps.",
+"tag": "d",
+"q": "The pig dances, and ☐.",
+"ro": [
+"the bear claps",
+"the bear",
+"on the bed"
+],
+"ra": "the bear claps",
+"A": "The pig dances",
+"O": [
+"on the bed",
+"the bear",
+"the bear claps"
+],
+"w": "the bear claps",
+"n": "the bear"
+},
+{
+"id": "sun",
+"vt": "The sun shines, and the bee buzzes.",
+"tag": "d",
+"q": "The sun shines, and ☐.",
+"ro": [
+"the bee buzzes",
+"the bee",
+"in the garden"
+],
+"ra": "the bee buzzes",
+"A": "The sun shines",
+"O": [
+"the bee",
+"in the garden",
+"the bee buzzes"
+],
+"w": "the bee buzzes",
+"n": "the bee"
+}
+],
+"G4": [
+{
+"id": "d1",
+"vt": "The spotted dog sleeps.",
+"tag": "a",
+"q": "What kind? The ☐ dog sleeps.",
+"ro": [
+"spotted",
+"under the table"
+],
+"ra": "spotted",
+"Z": [
+[
+"black",
+"grass"
+],
+[
+"spotted",
+"grass"
+],
+[
+"white",
+"grass"
+]
+],
+"t": 1,
+"S": [
+"kind"
+]
+},
+{
+"id": "d2",
+"vt": "The dog sleeps under the table.",
+"tag": "b",
+"q": "Where? The dog sleeps ☐.",
+"ro": [
+"under the table",
+"brown"
+],
+"ra": "under the table",
+"Z": [
+[
+"brown",
+"under the table"
+],
+[
+"brown",
+"on the bench"
+],
+[
+"brown",
+"behind the tree"
+]
+],
+"t": 0,
+"S": [
+"where"
+]
+},
+{
+"id": "d3",
+"vt": "The black dog sleeps under the table.",
+"tag": "a",
+"q": "What kind? The ☐ dog sleeps under the table.",
+"ro": [
+"black",
+"at night"
+],
+"ra": "black",
+"Z": [
+[
+"black",
+"under the table"
+],
+[
+"white",
+"under the table"
+],
+[
+"black",
+"on the bench"
+],
+[
+"spotted",
+"behind the tree"
+]
+],
+"t": 0,
+"S": [
+"kind",
+"where"
+]
+},
+{
+"id": "d4",
+"vt": "The white dog sleeps behind the tree.",
+"tag": "b",
+"q": "Where? The white dog sleeps ☐.",
+"ro": [
+"behind the tree",
+"white"
+],
+"ra": "behind the tree",
+"Z": [
+[
+"black",
+"under the table"
+],
+[
+"spotted",
+"under the table"
+],
+[
+"white",
+"on the bench"
+],
+[
+"black",
+"on the bench"
+],
+[
+"spotted",
+"behind the tree"
+],
+[
+"white",
+"behind the tree"
+]
+],
+"t": 5,
+"S": [
+"kind",
+"where"
+]
+}
+],
+"X": {
+"e1_pig": [
+"e1_pig",
+"Pink tells what kind. An adjective stands before the noun!",
+"pink 说明“什么样的”。形容词放在名词前面！"
+],
+"e1_bird": [
+"e1_bird",
+"Little tells what kind. An adjective stands before the noun!",
+"little 说明“什么样的”。形容词放在名词前面！"
+],
+"e1_frog": [
+"e1_frog",
+"On the bed tells where. This part goes to the end of the sentence!",
+"on the bed 说明“在哪里”，放在句子最后！"
+],
+"e1_bear": [
+"e1_bear",
+"After lunch tells when. This part goes to the end of the sentence!",
+"after lunch 说明“什么时候”，放在句子最后！"
+],
+"e2_frogw_at_night": [
+"e2_frogw_at_night",
+"At night tells when. The sign asks: Where?",
+"at night 说明“什么时候”。牌子问的是“在哪里”！"
+],
+"e2_frogw_green": [
+"e2_frogw_green",
+"Green tells what kind. The sign asks: Where?",
+"green 说明“什么样的”。牌子问的是“在哪里”！"
+],
+"e2_frogt_little": [
+"e2_frogt_little",
+"Little tells what kind. The sign asks: When?",
+"little 说明“什么样的”。牌子问的是“什么时候”！"
+],
+"e2_frogt_in_the_pond": [
+"e2_frogt_in_the_pond",
+"In the pond tells where. The sign asks: When?",
+"in the pond 说明“在哪里”。牌子问的是“什么时候”！"
+],
+"e2_bandw_loud": [
+"e2_bandw_loud",
+"Loud tells what kind. The sign asks: Where?",
+"loud 说明“什么样的”。牌子问的是“在哪里”！"
+],
+"e2_bandw_after_lunch": [
+"e2_bandw_after_lunch",
+"After lunch tells when. The sign asks: Where?",
+"after lunch 说明“什么时候”。牌子问的是“在哪里”！"
+],
+"e2_bandt_big": [
+"e2_bandt_big",
+"Big tells what kind. The sign asks: When?",
+"big 说明“什么样的”。牌子问的是“什么时候”！"
+],
+"e2_bandt_in_the_park": [
+"e2_bandt_in_the_park",
+"In the park tells where. The sign asks: When?",
+"in the park 说明“在哪里”。牌子问的是“什么时候”！"
+],
+"e3_cat_n": [
+"e3_cat_n",
+"The dog is only the noun. We tie two whole sentences! Who does what?",
+"the dog 只有名词。要系上一个完整的句子：谁做什么！"
+],
+"e3_cat_p": [
+"e3_cat_p",
+"On the mat tells only where. We tie two whole sentences! Who does what?",
+"on the mat 只说明“在哪里”。要系上一个完整的句子：谁做什么！"
+],
+"e3_bird3_n": [
+"e3_bird3_n",
+"The frog is only the noun. We tie two whole sentences! Who does what?",
+"the frog 只有名词。要系上一个完整的句子：谁做什么！"
+],
+"e3_bird3_p": [
+"e3_bird3_p",
+"In the tree tells only where. We tie two whole sentences! Who does what?",
+"in the tree 只说明“在哪里”。要系上一个完整的句子：谁做什么！"
+],
+"e3_pig3_n": [
+"e3_pig3_n",
+"The bear is only the noun. We tie two whole sentences! Who does what?",
+"the bear 只有名词。要系上一个完整的句子：谁做什么！"
+],
+"e3_pig3_p": [
+"e3_pig3_p",
+"On the bed tells only where. We tie two whole sentences! Who does what?",
+"on the bed 只说明“在哪里”。要系上一个完整的句子：谁做什么！"
+],
+"e3_sun_n": [
+"e3_sun_n",
+"The bee is only the noun. We tie two whole sentences! Who does what?",
+"the bee 只有名词。要系上一个完整的句子：谁做什么！"
+],
+"e3_sun_p": [
+"e3_sun_p",
+"In the garden tells only where. We tie two whole sentences! Who does what?",
+"in the garden 只说明“在哪里”。要系上一个完整的句子：谁做什么！"
+],
+"e4_spotted": [
+"e4_spotted",
+"This dog is spotted. Look at the poster again!",
+"这只狗是 spotted。再看看海报！"
+],
+"e4_white": [
+"e4_white",
+"This dog is white. Look at the poster again!",
+"这只狗是 white。再看看海报！"
+],
+"e4_black": [
+"e4_black",
+"This dog is black. Look at the poster again!",
+"这只狗是 black。再看看海报！"
+],
+"e4_under_the_table": [
+"e4_under_the_table",
+"This dog is under the table. Look at the poster again!",
+"这只狗在 under the table。再看看海报！"
+],
+"e4_on_the_bench": [
+"e4_on_the_bench",
+"This dog is on the bench. Look at the poster again!",
+"这只狗在 on the bench。再看看海报！"
+],
+"e4_behind_the_tree": [
+"e4_behind_the_tree",
+"This dog is behind the tree. Look at the poster again!",
+"这只狗在 behind the tree。再看看海报！"
+],
+"e4_n_black": [
+"e4_n_black",
+"No black dog sleeps behind the tree. Look at the poster again!",
+"树后面没有 black 的狗。再看看海报！"
+],
+"e4_n_white": [
+"e4_n_white",
+"No white dog sleeps under the table. Look at the poster again!",
+"桌子下面没有 white 的狗。再看看海报！"
+]
+},
+"T": {
+"pig": "The pink pig sings.",
+"bird": "The little bird sings.",
+"frog": "The frog jumps on the bed.",
+"bear": "The bear dances after lunch.",
+"frog2": "The frog sleeps on the log at night.",
+"band": "The band plays in the park after lunch.",
+"cat": "The cat naps, and the dog plays.",
+"bird3": "The bird sings, and the frog jumps.",
+"pig3": "The pig dances, and the bear claps.",
+"sun": "The sun shines, and the bee buzzes.",
+"d1": "The spotted dog sleeps.",
+"d2": "The dog sleeps under the table.",
+"d3": "The black dog sleeps under the table.",
+"d4": "The white dog sleeps behind the tree."
+},
+"KI": [
+"spotted",
+"white",
+"black"
+],
+"PL": [
+"under the table",
+"on the bench",
+"behind the tree"
+],
+"E": [
+[
+"tiny",
+"huge",
+"green"
+],
+[
+"on the moon",
+"on the bed",
+"in the park"
+],
+[
+"at night",
+"after lunch"
+]
+]
+}
