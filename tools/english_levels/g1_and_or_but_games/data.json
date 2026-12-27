@@ -1,0 +1,434 @@
+{
+"G1": [
+{
+"id": "soup",
+"ans": "and",
+"vt": "I want soup and cake!",
+"tag": "a",
+"q": "The monster wants both. I want soup ☐ cake!",
+"ro": [
+"and",
+"or"
+],
+"ra": "and",
+"f": [
+"soup",
+"cake"
+],
+"m": "blue"
+},
+{
+"id": "milk",
+"ans": "or",
+"vt": "I want milk or juice!",
+"tag": "b",
+"q": "The monster wants only one. I want milk ☐ juice!",
+"ro": [
+"and",
+"or"
+],
+"ra": "or",
+"f": [
+"milk",
+"juice"
+],
+"m": "green"
+},
+{
+"id": "bread",
+"ans": "or",
+"vt": "I want bread or cheese!",
+"tag": "b",
+"q": "The monster wants only one. I want bread ☐ cheese!",
+"ro": [
+"and",
+"or"
+],
+"ra": "or",
+"f": [
+"bread",
+"cheese"
+],
+"m": "purple"
+},
+{
+"id": "noodles",
+"ans": "and",
+"vt": "I want noodles and peas!",
+"tag": "a",
+"q": "The monster wants both. I want noodles ☐ peas!",
+"ro": [
+"and",
+"or"
+],
+"ra": "and",
+"f": [
+"noodles",
+"peas"
+],
+"m": "orange"
+}
+],
+"G2": [
+{
+"id": "ant",
+"ans": "but",
+"vt": "The ant is small but strong!",
+"tag": "c",
+"q": "Here is a surprise. The ant is small ☐ strong!",
+"ro": [
+"or",
+"but"
+],
+"ra": "but",
+"a": "small",
+"r": "strong",
+"x": "little"
+},
+{
+"id": "bear",
+"ans": "but",
+"vt": "The bear is big but quiet!",
+"tag": "c",
+"q": "Here is a surprise. The bear is big ☐ quiet!",
+"ro": [
+"or",
+"but"
+],
+"ra": "but",
+"a": "big",
+"r": "quiet",
+"x": "strong"
+},
+{
+"id": "turtle",
+"ans": "but",
+"vt": "The turtle is old but fast!",
+"tag": "c",
+"q": "Here is a surprise. The turtle is old ☐ fast!",
+"ro": [
+"or",
+"but"
+],
+"ra": "but",
+"a": "old",
+"r": "fast",
+"x": "slow"
+},
+{
+"id": "frog",
+"ans": "but",
+"vt": "The baby frog is little but loud!",
+"tag": "c",
+"q": "Here is a surprise. The baby frog is little ☐ loud!",
+"ro": [
+"or",
+"but"
+],
+"ra": "but",
+"a": "little",
+"r": "loud",
+"x": "quiet"
+}
+],
+"G3": [
+{
+"id": "ry",
+"ans": "and",
+"vt": "Pepper on red and yellow!",
+"tag": "a",
+"q": "We need both. Pepper on red ☐ yellow!",
+"ro": [
+"and",
+"or"
+],
+"ra": "and",
+"f": [
+"red",
+"yellow"
+],
+"s": [
+[
+"red"
+],
+[
+"green"
+],
+[
+"red",
+"yellow"
+],
+[
+"yellow"
+]
+]
+},
+{
+"id": "rg",
+"ans": "or",
+"vt": "Pepper on red or green!",
+"tag": "b",
+"q": "We need only one. Pepper on red ☐ green!",
+"ro": [
+"and",
+"or"
+],
+"ra": "or",
+"f": [
+"red",
+"green"
+],
+"s": [
+[
+"red",
+"green"
+],
+[
+"red"
+],
+[
+"blue"
+],
+[
+"green"
+]
+]
+},
+{
+"id": "gw",
+"ans": "and",
+"vt": "Pepper on green and white!",
+"tag": "a",
+"q": "We need both. Pepper on green ☐ white!",
+"ro": [
+"and",
+"or"
+],
+"ra": "and",
+"f": [
+"green",
+"white"
+],
+"s": [
+[
+"green",
+"white"
+],
+[
+"white"
+],
+[
+"green"
+],
+[
+"red"
+]
+]
+},
+{
+"id": "by",
+"ans": "or",
+"vt": "Pepper on blue or yellow!",
+"tag": "b",
+"q": "We need only one. Pepper on blue ☐ yellow!",
+"ro": [
+"and",
+"or"
+],
+"ra": "or",
+"f": [
+"blue",
+"yellow"
+],
+"s": [
+[
+"yellow"
+],
+[
+"white"
+],
+[
+"blue",
+"yellow"
+],
+[
+"blue"
+]
+]
+}
+],
+"G4": [
+{
+"id": "milk",
+"ans": "and",
+"vt": "Milk and juice!",
+"tag": "a",
+"q": "The monster wants both. Milk ☐ juice!",
+"ro": [
+"and",
+"or"
+],
+"ra": "and",
+"su": "Milk",
+"en": "juice!",
+"cue": "I want both!"
+},
+{
+"id": "red",
+"ans": "or",
+"vt": "Red or blue?",
+"tag": "b",
+"q": "The monster wants only one. Red ☐ blue?",
+"ro": [
+"and",
+"or"
+],
+"ra": "or",
+"su": "Red",
+"en": "blue?",
+"cue": "Only one!"
+},
+{
+"id": "hot",
+"ans": "but",
+"vt": "The pepper is small but hot!",
+"tag": "c",
+"q": "Here is a surprise. The pepper is small ☐ hot!",
+"ro": [
+"or",
+"but"
+],
+"ra": "but",
+"su": "The pepper is small",
+"en": "hot!",
+"cue": ""
+},
+{
+"id": "you",
+"ans": "and",
+"vt": "You and me, both of us!",
+"tag": "a",
+"q": "You ☐ me, both of us!",
+"ro": [
+"and",
+"or"
+],
+"ra": "and",
+"su": "You",
+"en": "me, both of us!",
+"cue": ""
+}
+],
+"X": {
+"e1_soup": [
+"e1_soup",
+"That was only one thing. The conjunction and means both, so throw the soup and the cake!",
+"刚才只扔了一个。连词 and：两个都要，把两样都扔进去！"
+],
+"e1_milk": [
+"e1_milk",
+"Those were two things. The conjunction or means only one, so throw the milk or the juice!",
+"刚才扔了两个。连词 or：只要一个，随便选一样扔进去！"
+],
+"e1_bread": [
+"e1_bread",
+"Those were two things. The conjunction or means only one, so throw the bread or the cheese!",
+"刚才扔了两个。连词 or：只要一个，随便选一样扔进去！"
+],
+"e1_noodles": [
+"e1_noodles",
+"That was only one thing. The conjunction and means both, so throw the noodles and the peas!",
+"刚才只扔了一个。连词 and：两个都要，把两样都扔进去！"
+],
+"e2_ant": [
+"e2_ant",
+"Small and little mean the same. The conjunction but shows a surprise, so find the surprise!",
+"small 和 little 意思一样。连词 but：后面是意外，找出让人意外的那一个！"
+],
+"e2_bear": [
+"e2_bear",
+"Big and strong go together. The conjunction but shows a surprise, so find the surprise!",
+"big 和 strong 很相配，不意外。连词 but：后面是意外，找出让人意外的那一个！"
+],
+"e2_turtle": [
+"e2_turtle",
+"Old and slow go together. The conjunction but shows a surprise, so find the surprise!",
+"old 和 slow 很相配，不意外。连词 but：后面是意外，找出让人意外的那一个！"
+],
+"e2_frog": [
+"e2_frog",
+"Little and quiet go together. The conjunction but shows a surprise, so find the surprise!",
+"little 和 quiet 很相配，不意外。连词 but：后面是意外，找出让人意外的那一个！"
+],
+"e3_ry_0": [
+"e3_ry_0",
+"That is only red. The conjunction and means both, so look for red and yellow!",
+"这面墙只有一种颜色。连词 and：两个都要，找两种颜色都有的墙！"
+],
+"e3_ry_1": [
+"e3_ry_1",
+"That is green. The conjunction and means both, so look for red and yellow!",
+"这面墙的颜色不对。连词 and：两个都要，找两种颜色都有的墙！"
+],
+"e3_ry_3": [
+"e3_ry_3",
+"That is only yellow. The conjunction and means both, so look for red and yellow!",
+"这面墙只有一种颜色。连词 and：两个都要，找两种颜色都有的墙！"
+],
+"e3_rg_0": [
+"e3_rg_0",
+"That is red and green. The conjunction or means only one, so look for red or green!",
+"这面墙有两种颜色。连词 or：只要一个，找只有其中一种颜色的墙！"
+],
+"e3_rg_2": [
+"e3_rg_2",
+"That is blue. The conjunction or means only one, so look for red or green!",
+"这面墙的颜色不对。连词 or：只要一个，找只有其中一种颜色的墙！"
+],
+"e3_gw_1": [
+"e3_gw_1",
+"That is only white. The conjunction and means both, so look for green and white!",
+"这面墙只有一种颜色。连词 and：两个都要，找两种颜色都有的墙！"
+],
+"e3_gw_2": [
+"e3_gw_2",
+"That is only green. The conjunction and means both, so look for green and white!",
+"这面墙只有一种颜色。连词 and：两个都要，找两种颜色都有的墙！"
+],
+"e3_gw_3": [
+"e3_gw_3",
+"That is red. The conjunction and means both, so look for green and white!",
+"这面墙的颜色不对。连词 and：两个都要，找两种颜色都有的墙！"
+],
+"e3_by_1": [
+"e3_by_1",
+"That is white. The conjunction or means only one, so look for blue or yellow!",
+"这面墙的颜色不对。连词 or：只要一个，找只有其中一种颜色的墙！"
+],
+"e3_by_2": [
+"e3_by_2",
+"That is blue and yellow. The conjunction or means only one, so look for blue or yellow!",
+"这面墙有两种颜色。连词 or：只要一个，找只有其中一种颜色的墙！"
+],
+"e4_milk": [
+"e4_milk",
+"The conjunction or means only one. The monster wants both, so we say and!",
+"连词 or：只要一个。小怪兽两样都要，所以说 and！"
+],
+"e4_red": [
+"e4_red",
+"The conjunction and means both. The monster wants only one, so we say or!",
+"连词 and：两个都要。小怪兽只要一个，所以说 or！"
+],
+"e4_hot": [
+"e4_hot",
+"The conjunction or means only one. A small pepper with a big fire is a surprise, so we say but!",
+"连词 or：只要一个。小小的辣椒，却会喷火，真意外，所以说 but！"
+],
+"e4_you": [
+"e4_you",
+"The conjunction or means only one. We both sit at table 7, so we say and!",
+"连词 or：只要一个。我们两个都坐 7 号桌，所以说 and！"
+]
+}
+}
