@@ -95,6 +95,8 @@ def game_files(html):
                 for mp3 in sorted(glob.glob(os.path.join(SITE, "..", "tools", "voice_clips", vm.group(1), "*.mp3"))):
                     with open(mp3, "rb") as fh:
                         clips[os.path.basename(mp3)[:-4]] = "data:audio/mpeg;base64," + base64.b64encode(fh.read()).decode()
+                if not clips:
+                    print("  %s: no recorded voice in this preview. Get the clips first: git fetch origin voice-clips-archive && git archive FETCH_HEAD tools/voice_clips | tar x" % vm.group(1))
                 js += "\nwindow.GAME_VOICE.data=" + json.dumps(clips) + ";"
             return "<script>/* " + rel + " */" + script_safe(js) + "</script>"
         g = re.sub(r'<script src="((?:\.\./)?[^":]+?\.js(?:\?[^"]*)?)"></script>', inline, g)

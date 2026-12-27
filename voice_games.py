@@ -233,7 +233,8 @@ def odd(text, lang, mp3):
 
 
 def manifest(vdir, game):
-    # The clips stay in tools/voice_clips/<game>/ (not on the site: the host takes at most 20,000 files per deploy).
+    # The clips are in tools/voice_clips/<game>/ (not on the site: the host takes at most 20,000 files per deploy; and not
+    # on main: see need_clips). After a recording, commit the new clips to the branch voice-clips-archive.
     # The site gets one file per game, voice/<game>.pack.mp3 (the clips one after the other), and voice/<game>.js says
     # where each clip is in it: files[key] = [start byte, length]. The game fetches only the bytes of the clip it says.
     files = sorted(os.path.basename(f)[:-4] for f in glob.glob(os.path.join(CLIPS, game, "*.mp3")))
@@ -284,6 +285,19 @@ def manifest(vdir, game):
     return len(files)
 
 
+def need_clips(vdir, game):
+    # The clips are not on main (the site's build machine has a small disk): they are in the branch voice-clips-archive.
+    # Without them every sentence would be recorded (and paid for) again, and the game's packs would be replaced: stop instead.
+    js = os.path.join(vdir, game + ".js")
+    if not os.path.exists(js):
+        return   # a new game: nothing has been recorded yet
+    keys = re.findall(r'"([\w-]+)":\[\d+,\d+,\d+\]', open(js, encoding="utf-8").read())
+    gone = [k for k in keys if not os.path.exists(os.path.join(CLIPS, game, k + ".mp3"))]
+    if gone:
+        sys.exit("%s: %d of %d recorded clips are not in tools/voice_clips. Nothing was recorded. Get them back first:\n"
+                 "  git fetch origin voice-clips-archive && git archive FETCH_HEAD tools/voice_clips | tar x" % (game, len(gone), len(keys)))
+
+
 def try_azure(site):
     # --try: six sample clips (English and Chinese, each mood) from the Fun Park in Azure's voices, to listen to before recording a game
     d = json.load(open(os.path.join(site, "math-game", "voice", "bunny-run.phrases.json"), encoding="utf-8"))
@@ -317,6 +331,7 @@ def main():
     for lf in lists:
         d = json.load(open(lf, encoding="utf-8"))
         game = d["game"]
+        need_clips(vdir, game)
         os.makedirs(os.path.join(CLIPS, game), exist_ok=True)
         # the voice and mood each clip was recorded in (voice/<game>.moods.json, "nova/happy"); a clip made with another voice,
         # or whose sentence now asks for another mood, is recorded again
