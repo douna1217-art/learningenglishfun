@@ -22,13 +22,17 @@
     wind: function () { return fbg62({ nocl: 1 }) + wnd62(200, 130, 2) + wnd62(420, 220, 1.5); },
     shut: function () { return fbg62({}) + gAt(300, 322, 1.9, barn62({})) + '<path d="M196 130 l-26 -18 M186 190 h-34 M404 130 l26 -18 M414 190 h34"' + s19("#fff", 15) + '/><path d="M196 130 l-26 -18 M186 190 h-34 M404 130 l26 -18 M414 190 h34"' + s19("#E5324E", 8) + "/>"; },
     grass: function () { return fbg62({}) + gAt(230, 300, 1.8, cow62({ eat: 1 }).replace(/<g transform="translate\(58 -52\).*?<\/g>/, "")) + grs62(330) + grs62(420) + grs62(480) + '<path d="M326 196 q-18 26 -34 28 M336 198 q0 26 -8 36 M346 196 q12 22 24 24" fill="none"' + s19("#2E6B1F", 6) + "/>"; },
-    warm: function () { return ins62({}) + gAt(300, -40, 1.1, lmp62(1, { len: 260 })) + gAt(300, 296, 2.6, nst62()); },
+    warm: function () { return ins62({}) + gAt(415, 312, 1.4, stv62(1)) + gAt(158, 306, 2.1, nst62()); },
     happy: function () { return ins62({}) + gAt(300, 296, 2.9, nst62(gAt(0, -8, 1, chk62({})))) + '<path d="M150 130 q-14 -20 -28 -4 q-6 20 28 40 q34 -20 28 -40 q-14 -16 -28 4Z M450 110 q-14 -20 -28 -4 q-6 20 28 40 q34 -20 28 -40 q-14 -16 -28 4Z" fill="#E5324E"' + s19("#8E1230", 5) + "/>"; },
     sun: function () { return fbg62({ nocl: 1 }).replace('<circle r="30"', '<circle r="0"') + gAt(300, 130, 1, sun62(1.35)); },
     swim: function () { return fbg62({ nofe: 1 }) + pnd62() + [[170, 262], [420, 266]].map(function (p) { return '<svg x="' + (p[0] - 120) + '" y="' + (p[1] - 150) + '" width="240" height="150" viewBox="0 0 240 150">' + gAt(110, 172, 2, dck62({})) + "</svg>" + '<path d="M' + (p[0] - 90) + " " + p[1] + ' q15 -10 30 0 t30 0 t30 0 t30 0 t30 0" fill="none"' + s19("#D6F0FF", 7) + "/>"; }).join(""); },
     eat: function () { return fbg62({}) + gAt(110, 306, 1.35, pig62({ f: "happy" })) + gAt(480, 306, 1.4, dck62({})) + gAt(290, 312, 1, hep62(230, 96)) + gAt(290, 196, 1, '<path d="M-20 0 h40"' + s19("#fff", 1) + "/>") + tt9("munch!", 110, 170, 40, K19, 800) + tt9("munch!", 470, 190, 40, K19, 800); },
     down: function () { return fbg62({}) + gAt(300, 322, 1, barn62({ door: "open" })) + gAt(150, 306, 1.3, cow62({ chk: 1, sh: 2 })) + '<path d="M150 50 V130 M126 104 L150 132 L174 104" fill="none"' + s19("#fff", 17) + '/><path d="M150 50 V130 M126 104 L150 132 L174 104" fill="none"' + s19("#0B8C8C", 9) + "/>"; },
-    slp: function () { return fbg62({ nofe: 1, nocl: 1, sx: 60 }) + gAt(270, 440, 3.1, cow62({ chk: 1, sh: 2 })); }
+    slp: function () { return fbg62({ nofe: 1, nocl: 1, sx: 60 }) + gAt(270, 440, 3.1, cow62({ chk: 1, sh: 2 })); },
+    csh: function () { return fbg62({ nofe: 1, nocl: 1, sx: 60 }) + gAt(250, 424, 2.4, cow62({ chk: 1, sh: 1 })); },
+    stay: function () { return PC62.roof({ cow: { chk: 1, sh: 2 } }); },
+    // what the cow thinks: it lands with a boom, the chick wakes up
+    wake: function () { return R30(0, 0, 600, 330, 0, "#FFF8E8") + gAt(92, 312, 0.95, cow62({ chk: 1, sh: 1 })) + '<circle cx="150" cy="176" r="8" fill="#fff"' + s19("#5B6B86", 4) + '/><circle cx="172" cy="152" r="12" fill="#fff"' + s19("#5B6B86", 4) + "/>" + frm62(390, 140, 380, fbg62({ nofe: 1 }) + gAt(270, 300, 1.7, cow62({ sh: 1 })) + gAt(210, 146, 1.2, chk62({ loud: 1 })) + '<path d="M120 306 l-34 10 M130 286 l-34 -8 M410 306 l34 10 M400 286 l34 -8"' + s19("#E5324E", 10) + "/>" + tt9("Boom!", 504, 238, 40, "#E5324E", 800) + tt9("peep!", 98, 190, 36, K19, 800)); }
   };
   function pcs62(n) { return (PC62[n] || PX62[n])(); }
   function th62(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
@@ -44,7 +48,7 @@
     return pop59(gAt(300, 27, 1, R30(-230, -23, 460, 46, 14, c[1], c[0], 5) + tt9(bc ? "because + the reason" : ", so + what happens then", 0, 10, 28, c[2], 800)));
   }
   /* ---------- the Why Chain: every reason is a new link; n links ---------- */
-  var CH62 = ["roof", "full", "pops", "lamp", "cold"];
+  var CH62 = ["roof", "full", "pops", "stove", "cold"];
   function rng62(x, y) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="24" ry="13" fill="none"' + s19("#5A3410", 13) + '/><ellipse cx="' + x + '" cy="' + y + '" rx="24" ry="13" fill="none"' + s19("#FFC93C", 6) + "/>"; }
   function lnk62(i, y) { return frm62(62 + i * 119, y, 82, i === 1 ? PX62.fat() : pcs62(CH62[i]), "#D9720B") + (i ? rng62(62 + i * 119 - 59.500, y) : ""); }
   function chn62(n, y) { var s = "", i; for (i = 0; i < n; i++) s += lnk62(i, y || 70); return s; }
@@ -82,7 +86,7 @@ function row62(n, gap) { var s = "", i; for (i = 0; i < 9; i++) if (!(gap === 1 
     var P = { because: gAt(0, 2, 0.95, sgn62("because")), so: gAt(0, 6, 0.95, sgn62("so")) };
     function row(n, w, mn, ex) { return '<div class="prow" id="pr_' + n + '" style="border-color:' + PR61[w][0] + ';background:#fff"><div class="pn"><span class="pr48">' + L61(w) + '</span></div><svg class="ptr" viewBox="-90 -56 180 112" preserveAspectRatio="xMidYMid meet">' + kill19(P[w]) + '</svg><div class="pt"><span class="mn" style="color:' + PR61[w][2] + '">' + mn + '</span><span class="exm">' + ex + "</span></div></div>"; }
     $("poster").innerHTML = '<div class="zhead"><svg viewBox="-90 -140 210 146">' + kill19(cow62({ still: 1 })) + "</svg>WHY? AND WHAT THEN?</div>" +
-      row(1, "because", "the reason", "The corn pops " + L61("because") + " the lamp is hot.") + row(2, "so", "what happens then", "The lamp is hot, " + L61("so") + " the corn pops.") +
+      row(1, "because", "the reason", "The corn pops " + L61("because") + " the stove is hot.") + row(2, "so", "what happens then", "The stove is hot, " + L61("so") + " the corn pops.") +
       '<div class="prow r61" id="pr_3" style="border-color:#5B6B86;background:#F4F6FF"><span>the reason? ' + L61("because") + "</span><span>what happens then? " + L61("so") + '</span></div><div class="prow r61" id="pr_4" style="border-color:#5B6B86;background:#F4F6FF"><span>sentence + <b class="n61">conjunction</b> + sentence</span></div>';
   }
   function hero20() { return '<svg viewBox="0 0 600 330">' + kill19(PC62.roof({ sec: 1, cow: { cap: 1, sh: 1 } }) + gAt(90, 312, 0.95, pig62({ f: "o" })) + gAt(500, 312, 0.95, goat62({ f: "o" }))) + "</svg>"; }
