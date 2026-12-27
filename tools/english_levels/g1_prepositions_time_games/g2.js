@@ -2,7 +2,7 @@
   var WY60 = [92, 186, 280], WX60 = 518, WW60 = 134, TR60 = [78, 226];
   var OR60 = [["during", "before", "after"], ["after", "before", "during"], ["after", "during", "before"], ["during", "after", "before"]];
   function wnd60(h, W, id) { var H = W * 0.6; return R30(-W / 2 - 5, -H / 2 - 5, W + 10, H + 10, 7, "#FFF6E0", "#5A3410", 5) + sbx60(h, "72 12 456 273.600", -W / 2, -H / 2, W, H, id); }
-  function got60(id, z) { var L = lac60(id); return id === "crown" ? mom60(z, L + gAt(34, 0, 0.92, mic19()), { top: nte57(170, 120, "#E5324E") + nte57(410, 110, "#8A4FE0") }) : mom60(z, L); }
+  function got60(id, z) { var L = lac60(id); return id === "crown" ? mom60(z, L + gAt(34, 0, 0.92, mic19()), { top: nte57(170, 120, "#E5324E") + nte57(410, 110, "#8A4FE0") }) : mom60(z, L, id === "spaghetti" ? { tbl: gAt(398, 246, 1.15, spg60()) } : {}); }
   function bad60(id, z) { var L = lwr60(id, z); return mom60(z, z === "during" ? L + gAt(40, 0, 0.92, mic19()) : L); }
   function mea60() { return R30(0, 0, 600, 330, 0, "#8FCB62") + '<path d="M0 46 H600 V0 H0Z" fill="#575BA8"/><path d="M0 46 Q300 34 600 46" fill="none"' + s19("#2F6B38", 5) + "/>" + [[150, 120], [252, 90], [330, 200], [214, 170], [396, 110], [300, 250], [120, 90]].map(function (p, i) { return gAt(p[0], p[1], 0.42, TH58.flower(i % 2 ? "#FFD23F" : "#fff")); }).join("") + '<path d="M170 210 l6 -10 l6 10 M360 140 l6 -10 l6 10 M80 130 l6 -10 l6 10 M284 140 l6 -10 l6 10"' + ' fill="none"' + s19("#4B8A32", 4) + "/>" + R30(8, 268, 416, 60, 8, "#C98A45", "#5A3410", 5); }
   function playG2(r, done, first, seen) {

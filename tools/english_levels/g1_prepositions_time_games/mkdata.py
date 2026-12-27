@@ -8,17 +8,17 @@ def line(k, sp, en):
 def ex(k, en, zh): line(k, 't', en); D['X'][k] = [k, en, zh]
 W = ('before', 'during', 'after'); TAG = dict(before='a', during='b', after='c')
 def item(g, i, ans, vt, q, **o): D['G%d' % g].append(dict(id=i, ans=ans, vt=vt, tag=TAG[ans], q=q, ro=list(W), ra=ans, **o))
-SEE = dict(before='The curtain is closed.', during='The curtain is open, and the lamps are on.', after='The flowers are on the floor, and everybody claps.')
+SEE = dict(before='The curtain is closed.', during='The curtain is open, and the lamps are on.', after='The board says The End, and everybody claps.')
 ME = dict(before='Before means: earlier than the show', during='During means: while the show is on', after='After means: the show is over')
 MZ = dict(before='before：演出开始以前', during='during：演出期间，开始以后、结束以前', after='after：演出结束以后')
 MS = {k: v.replace('show', 'song') for k, v in ME.items()}; MY = {k: v.replace('演出', '唱歌') for k, v in MZ.items()}; MY = {k: v.replace('唱歌结束', '唱完') for k, v in MY.items()}
 # what a wrong pick was, and what to do now: game 1 (turn the film) and game 2 (draw the rails)
 WS = dict(before='That was before the show', during='That was during the show', after='That was after the show')
 WZ = dict(before='刚才是演出开始以前', during='刚才是演出期间', after='刚才是演出结束以后')
-G1 = dict(before='so turn to the closed curtain!', during='so turn to the lamps!', after='so turn to the flowers!')
-Z1 = dict(before='转到幕布还关着的时候！', during='转到灯亮着的时候！', after='转到地上有花的时候！')
-G2 = dict(before='so draw to the closed curtain!', during='so draw to the lamps!', after='so draw to the flowers!')
-Z2 = dict(before='把铁轨画到幕布关着的那幅图！', during='把铁轨画到灯亮着的那幅图！', after='把铁轨画到地上有花的那幅图！')
+G1 = dict(before='so turn to the closed curtain!', during='so turn to the lamps!', after='so turn to the board The End!')
+Z1 = dict(before='转到幕布还关着的时候！', during='转到灯亮着的时候！', after='转到挂着 The End 牌子的时候！')
+G2 = dict(before='so draw to the closed curtain!', during='so draw to the lamps!', after='so draw to the board The End!')
+Z2 = dict(before='把铁轨画到幕布关着的那幅图！', during='把铁轨画到灯亮着的那幅图！', after='把铁轨画到挂着 The End 牌子的那幅图！')
 for a in W:
     for w in W:
         if a != w: ex('e1_%s_%s' % (a, w), WS[w] + '. ' + ME[a] + ', ' + G1[a], WZ[w] + '。' + MZ[a] + '，' + Z1[a]); ex('e2_%s_%s' % (a, w), WS[w] + '. ' + ME[a] + ', ' + G2[a], WZ[w] + '。' + MZ[a] + '，' + Z2[a])
@@ -36,8 +36,8 @@ S3 = dict(before='The curtain is closed, and the lion does not sing yet.', durin
 for i, a, vt, th in [('light', 'during', 'Shine the light during the song!', 'Shine the light'), ('bubbles', 'before', 'Blow the bubbles before the song!', 'Blow the bubbles'), ('flowers', 'after', 'Throw the flowers after the song!', 'Throw the flowers'), ('drum', 'during', 'Beat the drum during the song!', 'Beat the drum')]:
     line('q3_' + i, 't', vt); item(3, i, a, vt, S3[a] + ' %s \u2610 the song!' % th)
 # game 4: the switchboard
-EV = dict(before='The curtain is closed, so we say before the show!', during='The lamps are on, so we say during the show!', after='The flowers are on the floor, so we say after the show!')
-EZ = dict(before='图里幕布还关着，所以说 before the show！', during='图里灯亮着，所以说 during the show！', after='图里地上有花，所以说 after the show！')
+EV = dict(before='The curtain is closed, so we say before the show!', during='The lamps are on, so we say during the show!', after='The board says The End, so we say after the show!')
+EZ = dict(before='图里幕布还关着，所以说 before the show！', during='图里灯亮着，所以说 during the show！', after='图里挂着 The End 牌子，所以说 after the show！')
 for a in W:
     for w in W:
         if a != w: ex('e4_%s_%s' % (a, w), ME[w] + '. ' + EV[a], MZ[w] + '。' + EZ[a])

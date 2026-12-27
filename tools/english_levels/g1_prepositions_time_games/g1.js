@@ -19,13 +19,13 @@
   // the film at the moment p (0 ... 1): nothing moves by itself
   function flmst60() { // the parts that change have ids
     var L = function (k) { return '<g id="' + k + '"></g>'; };
-    return stl54(gdn60()) + '<ellipse cx="36" cy="262" rx="38" ry="11" fill="#8A5628"' + s19("#4A2C10", 4) + "/>" + L("fpg") + L("fbk") + flo60() + L("ffl") + '<g id="fac"><g id="fa2"></g></g>' + L("fcu") + L("fla") + frm60() + L("fau") + L("fpo") + L("fmo");
+    return stl54(gdn60()) + '<ellipse cx="36" cy="262" rx="38" ry="11" fill="#8A5628"' + s19("#4A2C10", 4) + "/>" + L("fpg") + L("fbk") + flo60() + L("ffl") + '<g id="fac"><g id="fa2"></g></g>' + L("fcu") + L("fla") + frm60() + L("fen") + L("fau") + L("fpo") + L("fmo");
   }
   function zon60(p) { return p < 0.335 ? "before" : p < 0.665 ? "during" : "after"; }
   function film60(F, p) {
     var u = p < 0.3 ? 0 : p < 0.37 ? (p - 0.3) / 0.07 : 1, on = p > 0.315 && p < 0.665 ? 1 : 0, n = p < 0.3 ? Math.round(p / 0.3 * 8) : 8, cl = p > 0.67, fl = p > 0.69 ? Math.min(9, Math.ceil((p - 0.69) / 0.018)) : 0, ac = p < 0.3 ? 0 : p < 0.665 ? 1 : 2, i, s = "", v;
     if (F.u !== u) { F.u = u; in28("fcu", cur60(u)); } if (F.on !== on) { if (F.on !== undefined) SFX.lon60(); F.on = on; in28("fbk", bak60(on)); in28("fla", lms60(on)); }
-    if (F.n !== n || F.cl !== cl) { F.n = n; F.cl = cl; in28("fau", stl54(aud60(n, cl))); } if (F.fl !== fl) { F.fl = fl; in28("ffl", flr60(fl)); }
+    if (F.n !== n || F.cl !== cl) { F.n = n; F.cl = cl; in28("fau", stl54(aud60(n, cl))); } if (F.en !== cl) { F.en = cl; in28("fen", cl ? enb60(1) : ""); } if (F.fl !== fl) { F.fl = fl; in28("ffl", flr60(fl)); }
     if (F.ac !== ac) { F.ac = ac; in28("fa2", ac === 1 ? stl54(lio60({ bow: 1, crown: 1, arm: "out", face: "o" }) + gAt(38, 0, 0.92, mic19())) : ac ? stl54(lio60({ bow: 1, crown: 1 })) : ""); }
     if (ac === 1) pos40("fac", 300 + 26 * Math.sin(p * 74), 236 - 9 * Math.abs(Math.sin(p * 148)), 1.2); if (ac === 2) { v = Math.abs(Math.sin((p - 0.665) * 30)); $("fac").setAttribute("transform", "translate(300 236) scale(1.2 " + (1.2 - 0.3 * v).toFixed(3) + ")"); }
     // the pig comes out of the mud before the show (or jumps back)

@@ -69,15 +69,31 @@
   function set60() { return '<path d="M-26 34 V-6 Q-26 -20 0 -20 Q26 -20 26 -6 V34Z" fill="#C93A52"' + s19("#6B1024", 4) + '/><path d="M-15 30 V-2 M15 30 V-2 M0 30 V-6"' + s19("#9A2238", 3) + "/>"; }
   var SO60 = [3, 5, 1, 6, 0, 4, 2, 7]; // the order in which the seats fill up
   // the row in front: n guests (0 ... 8), up: they stand and clap
-  function aud60(n, up) { var s = "", i; for (i = 0; i < 8; i++) { var x = 41 + i * 74; if (SO60.indexOf(i) < n) s += gAt(x, up ? 308 : 314, 1, hbk60(HB60[i], { up: up, b: i % 2 })); s += gAt(x, 308, 1, set60()); } return s; }
-  /* the whole theatre. st "before" | "during" | "after"; o changes single things:
+  function aud60(n, up, gap) { var s = "", i; for (i = 0; i < 8; i++) { if (gap && gap.indexOf(i) >= 0) continue; var x = 41 + i * 74; if (SO60.indexOf(i) < n) s += gAt(x, up ? 308 : 314, 1, hbk60(HB60[i], { up: up, b: i % 2 })); s += gAt(x, 308, 1, set60()); } return s; }
+  // the board that comes down when the show is over; hi: on the roof (the moon hangs in the stage)
+  function enb60(hi) { return (hi ? "" : '<path d="M240 58 V70 M360 58 V70"' + s19("#5A3410", 5) + "/>") + gAt(300, hi ? 28 : 84, 1, R30(-84, -20, 168, 42, 8, "#FFF7DC", "#7A4A08", 5) + tt9("The End", 0, 11, 30, "#8E1230", 800)); }
+  /* o.gap: the seats that are left out (somebody stands there on the grass), o.end: false no board
+     the whole theatre. st "before" | "during" | "after"; o changes single things:
      o.moon 0 ... 1 (size; false: no moon), o.mit 0 ... 1 (the red thing inside), o.mx, o.my (where the moon hangs), o.mo (more for mon60), o.drops (n), o.pud (width of the puddle on the stage),
      o.act (what stands on the stage; feet at y = 236), o.front (in front of the stage, before the seats), o.top (over everything), o.back (behind the stage),
      o.cur 0 ... 1, o.lamps 0 | 1, o.fl (flowers on the floor), o.n (guests), o.clap 0 | 1, o.noseats */
   function the60(st, o) {
-    o = o || {}; var d = { before: [0, 0, 0, 5, 0], during: [1, 1, 0, 8, 0], after: [1, 0, 9, 8, 1] }[st], g = function (k, i) { return o[k] === undefined ? d[i] : o[k]; }, on = g("lamps", 1), mx = o.mx === undefined ? 300 : o.mx, my = o.my === undefined ? 116 : o.my, M = o.moon === undefined ? 1 : o.moon;
-    return gdn60() + (o.back || "") + bak60(on) + flo60() + (M === false ? "" : gAt(mx, my, 1, mon60(M, o.mit || 0, Object.assign({ rope: my - 44, wet: M < 1 }, o.mo))) + (o.drops ? dro60(mx, my + rad60(M) + 12, 232 - my - rad60(M) - 12, o.drops, rad60(M)) : "") + (o.pud ? gAt(mx, 238, 1, pud60(o.pud)) : "")) + flr60(g("fl", 2)) + (o.act || "") + cur60(g("cur", 0)) + lms60(on) + frm60() + (o.front || "") + (o.noseats ? "" : aud60(g("n", 3), g("clap", 4))) + (o.top || "");
+    o = o || {}; var d = { before: [0, 0, 0, 5, 0], during: [1, 1, 0, 8, 0], after: [1, 0, 0, 8, 1] }[st], g = function (k, i) { return o[k] === undefined ? d[i] : o[k]; }, on = g("lamps", 1), mx = o.mx === undefined ? 300 : o.mx, my = o.my === undefined ? 116 : o.my, M = o.moon === undefined ? 1 : o.moon;
+    return gdn60() + (o.back || "") + bak60(on) + flo60() + (M === false ? "" : gAt(mx, my, 1, mon60(M, o.mit || 0, Object.assign({ rope: my - 44, wet: M < 1 }, o.mo))) + (o.drops ? dro60(mx, my + rad60(M) + 12, 232 - my - rad60(M) - 12, o.drops, rad60(M)) : "") + (o.pud ? gAt(mx, 238, 1, pud60(o.pud)) : "")) + flr60(g("fl", 2)) + (o.act || "") + cur60(g("cur", 0)) + lms60(on) + frm60() + (st === "after" && o.end !== false ? enb60(o.end === "hi" || (M !== false && M > 0.05) || (typeof EHI60 !== "undefined" && EHI60)) : "") + (o.front || "") + (o.noseats ? "" : aud60(g("n", 3), g("clap", 4), o.gap)) + (o.top || "");
   }
+  // backstage, before the show: the dressing room; through the door the closed curtain; h: who is there (feet at y = 268, the middle at x = 280)
+  function dre60(h, over) {
+    var i, b = "", c = "", d = ""; for (i = 0; i < 4; i++) b += [96, 182].map(function (x) { return '<circle cx="' + x + '" cy="' + (76 + i * 28) + '" r="7" fill="#FFF27A"' + s19("#C28A1E", 3) + "/>"; }).join("");
+    for (i = 1; i < 6; i++) c += "M" + (408 + i * 19) + " 62 V244 "; for (i = 0; i < 6; i++) d += " q-9.500 11 -19 0";
+    return R30(0, 0, 600, 252, 0, "#FBE3BC") + '<path d="M0 30 H600" ' + s19("#EFC98C", 8) + "/>" + R30(0, 250, 600, 80, 0, "#C08A58") + '<path d="M0 250 H600"' + s19("#7A4A20", 5) + "/>" + R30(84, 56, 110, 124, 10, "#B5733A", "#5A3410", 5) + R30(108, 70, 62, 96, 6, "#CFEFFF", "#5A3410", 4) + '<path d="M118 104 L136 82 M124 122 L154 86"' + s19("#fff", 5) + "/>" + b + R30(72, 184, 136, 14, 4, "#D79A5E", "#5A3410", 5) + '<path d="M84 198 V262 M196 198 V262"' + s19("#5A3410", 9) + "/>" + gAt(100, 184, 0.62, bou60()) +
+      R30(400, 42, 130, 214, 6, "#F0B64A", "#7A4A08", 5) + R30(408, 54, 114, 196, 0, "#6A5AA8") + (over ? star31(430, 140, 6, "#8C7CC8", "#8C7CC8") + star31(500, 170, 5, "#8C7CC8", "#8C7CC8") + '<path d="M408 54 h16 V246 h-16Z M506 54 h16 V246 h-16Z" fill="#E0452F"' + s19("#7A1210", 4) + "/>" + '<g transform="translate(465 84) scale(0.56)">' + '<g transform="translate(-300 -105)">' + enb60(0) + "</g></g>" : '<path d="M408 54 H522 V240' + d + 'Z" fill="#E0452F"' + s19("#7A1210", 4) + '/><path d="' + c + '"' + s19("#A82A1C", 4) + "/>") + R30(408, 244, 114, 12, 0, "#D28A4C", "#6E3A0C", 3) + (h || "");
+  }
+  // outside, after the show: the empty stage is far behind (The End, the lamps are off), the grass is in front; h: who is there; o.moon: the ice moon is still on the stage
+  function out60(h, o) {
+    o = o || {}; return gdn60() + '<g transform="translate(40 60) scale(0.62)">' + bak60(0) + flo60() + (o.moon ? gAt(400, 124, 0.8, mon60(1, 0, { rope: 80 })) : "") + cur60(1) + lms60(0) + frm60() + aud60(0) + "</g>" + '<g transform="translate(40 50)">' + enb60(1) + "</g>" + (h || "");
+  }
+  // a garden table with a cloth; its top is at y
+  function gtb60(x, y, w) { return '<path d="M' + (x - w / 2 + 16) + " " + (y + 10) + " V" + (y + 56) + " M" + (x + w / 2 - 16) + " " + (y + 10) + " V" + (y + 56) + '"' + s19("#5A3410", 10) + '/><path d="M' + (x - w / 2) + " " + y + " H" + (x + w / 2) + " l6 26 H" + (x - w / 2 - 6) + 'Z" fill="#fff"' + s19("#5A3410", 4) + '/><path d="M' + (x - w / 2 - 3) + " " + (y + 15) + " H" + (x + w / 2 + 3) + '"' + s19("#E5324E", 5) + "/>"; }
   // the little stage picture for the side board, the wall and the poster: W wide, the middle at (0, 0); st as above; o.f: colour of its frame
   function ico60(st, W, o) { W = W || 120; var h = W * 0.6, c = o && o.f; return R30(-W / 2 - 4, -h / 2 - 4, W + 8, h + 8, 6, "#fff", c || "#33425E", 5) + '<svg x="' + -W / 2 + '" y="' + -h / 2 + '" width="' + W + '" height="' + h + '" viewBox="72 12 456 273.600" preserveAspectRatio="xMidYMid slice">' + the60(st, Object.assign({ moon: false, act: st === "before" ? "" : gAt(300, 236, 1, st === "after" ? bwg60(perf19("lion", {})) : perf19("lion", { arm: "out", face: "o" }) + gAt(0, 0, 0.9, mic19())) }, o)).replace(/ class="[^"]*"/g, "") + "</svg>"; }
   // somebody bows (h: a figure from the front, feet at (0, 0)); bwg60: the same, but still, for pictures

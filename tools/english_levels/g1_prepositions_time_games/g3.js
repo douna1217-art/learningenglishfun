@@ -4,11 +4,11 @@
   function kept60(n) { return (n > 1 ? [[92, 60, 17], [66, 96, 12], [508, 66, 18], [536, 104, 13], [118, 26, 10], [486, 24, 11]].map(function (q) { return bbl60(q[0], q[1], q[2]); }).join("") : "") + (n > 2 ? gAt(92, 236, 1.1, bou60()) + gAt(508, 236, 1.1, bou60()) : ""); }
   function playG3(r, done, first, seen) {
     run++; window.__o = 0; if (r === 0 && !seen) return open3g60(function () { playG3(0, done, 0, 1); });
-    var my = run, S = { busy: true }, it, miss = false, t = 0, Z = "", st = 0, go = 0, held = 0, hz = "", hg = 0, tg = 0, tn = 0, lp, eN = 0, au = {}, PH = 5000, lastG = 0;
+    var my = run, S = { busy: true }, it, miss = false, t = 0, Z = "", st = 0, go = 0, held = 0, hz = "", hg = 0, tg = 0, tn = 0, lp, eN = 0, au = {}, PH = [1900, 5100, 8300], shk = 0, lastG = 0;
     world(gdn60() + lay59(["bk", "sp", "bm"]) + flo60() + '<g id="ac"></g><g id="cu"></g><g id="cx"></g>' + '<g id="la"></g>' + frm60() + lay59(["kp", "ef"]) + gue60() + lay59(["cr", "se", "ax", "fx"]) + '<g id="dz" class="tapc" style="touch-action:none;cursor:pointer">' + hitAt(300, 165, 600, 330) + "</g>");
     function phase(z) {
       if (Z === z) return; var o = Z; Z = z; if (z === "during") { SFX.crt60(); SFX.lon60(); tg = 0; tn = 0; } else if (z === "after") SFX.apl60(); else if (o) SFX.crt60();
-      in28("bk", bak60(z === "during")); in28("la", lms60(z === "during")); in28("ac", z === "before" ? "" : gAt(300, 236, 1.12, sng60(z))); au.k = z === "after"; guests();
+      in28("bk", bak60(z === "during")); in28("la", lms60(z === "during") + (z === "after" ? enb60(0) : "")); in28("ac", z === "before" ? "" : gAt(300, 236, 1.12, sng60(z))); au.k = z === "after"; guests();
       var a = o === "" ? (z === "before" ? 0 : 1) : o === "before" ? 0 : 1, b = z === "before" ? 0 : 1; if (a === b) in28("cu", cur60(b)); else run37(T(420), function (u) { if (Z === z) in28("cu", cur60(mix47(a, b, u))); });
     }
     function guests() { for (var i = 1; i < 8; i++) { in28("gu" + i, SO60.indexOf(i) < (Z === "before" ? 6 : 8) ? stl54("<g>" + hbk60(HB60[i], {}) + "</g>").replace(/^/, "") : ""); if (au.k && $("gu" + i)) in28("gu" + i, hbk60(HB60[i], { up: 1, b: i % 2 })); pos40("gu" + i, 41 + i * 74, au.k ? 308 : 314, 1); } }
@@ -22,10 +22,11 @@
     lp = lop55(function (g) {
       var d = g - lastG, i, y; lastG = g; if (Z === "during" && !S.mute) { tg += d; if (tg >= tn * 250) { i = tn % 20; bz(440 * Math.pow(2, (TU60[i] - 69) / 12), 0, 0.24, "triangle", 0.26); if (i % 4 === 0) bz(440 * Math.pow(2, ([43, 45, 50, 48, 43][i / 4] - 57) / 12), 0, 0.3, "sine", 0.3); tn++; if (tn % 4 === 1 && !held) in28("fx", gAt(360 + (tn % 3) * 34, 118 - (tn % 5) * 7, 1, '<g class="pop28">' + nte57(0, 0, SP60[tn % 5]) + "</g>")); } }
       if (held) { hg += d; grow(); if (hg > 900 && !S.down || hg > 5200) finish(); return; }
-      if (S.busy || !go) return; t += d; var z = t < PH ? "before" : t < 2 * PH ? "during" : "after"; if (t >= 3 * PH) { t = 0; z = "before"; } if (z !== Z) { in28("fx", ""); phase(z); }
+      if (S.busy || !go) return; t += d; var z = t < PH[0] ? "before" : t < PH[1] ? "during" : "after"; if (t >= PH[2]) { t = -900; z = "before"; }
+      if (z === "before" && t > PH[0] - 1000) { if (!shk) { shk = 1; SFX.boing(); } pos40("cu", 4 * Math.sin(t / 28), 0, 1); } else if (shk) { shk = 0; pos40("cu", 0, 0, 1); } if (z !== Z) { in28("fx", ""); phase(z); }
     });
-    function sinceP() { return t % PH; }
-    drag60("dz", function () { if (!can28(my, S) || held) return false; if (!go) { hush(); go = 1; return true; } if (sinceP() < 450) return true; press(); return true; }, function () {}, function () { S.down = 0; });
+    function sinceP() { return t - (t < PH[0] ? 0 : t < PH[1] ? PH[0] : PH[1]); }
+    drag60("dz", function () { if (!can28(my, S) || held) return false; if (!go) { hush(); go = 1; return true; } if (t >= PH[0] && sinceP() < 350) return true; press(); return true; }, function () {}, function () { S.down = 0; });
     function press() {
       hz = Z; S.busy = true; S.down = 1; hush(); note(""); in28("ax", ""); var ok = hz === it.ans; if (!ok) { miss = true; return wrong(hz); }
       held = 1; hg = 0; eN = 0; S.over = true; mark(!miss, rcq55(it, "st-")); ok31("<b>" + it.vt + "</b>"); sent({ plain: 0, pop: 1 }); in28("fx", ""); crew(1); grow(1);
@@ -46,7 +47,7 @@
     function wrong(z) {
       var w = it.id, tell = function () { later(function () { say(wrong33("e3_" + it.ans + "_" + z), function () { S.mute = 0; ask(); }); }, T(1300)); }, L = function (h) { in28("ac", gAt(300, 236, 1.12, h)); }; S.mute = 1; crew(1); in28("fx", "");
       if (w === "light") { // the light finds something else
-        if (z === "before") { in28("cx", '<path d="M104 262 L252 100 L352 216Z" fill="#FFF27A"/><circle cx="300" cy="158" r="70" fill="#FFF27A"' + s19("#fff", 4) + "/>" + gAt(300, 226, 1.1, lio60({ mess: 1, face: "o", arm: "up" }))); SFX.boing(); } else { in28("bm", '<path d="M104 262 L388 100 L470 216Z" fill="#FFF27A"/><circle cx="430" cy="160" r="66" fill="#FFF27A"' + s19("#fff", 4) + "/>"); in28("ac", gAt(300, 236, 1.12, bwg60(lio60({ bow: 1, crown: 1 }))) + gAt(434, 236, 1.1, '<g class="wob39">' + mky60({ arm: "wave", pop: 1, face: "o" }) + "</g>")); SFX.gig55(); }
+        if (z === "before") { in28("cx", '<path d="M104 262 L252 100 L352 216Z" fill="#FFF27A"/><circle cx="300" cy="158" r="70" fill="#FFF27A"' + s19("#fff", 4) + "/>" + gAt(300, 184, 1.5, snl60({}))); SFX.boing(); } else { in28("bm", '<path d="M104 262 L388 100 L470 216Z" fill="#FFF27A"/><circle cx="430" cy="160" r="66" fill="#FFF27A"' + s19("#fff", 4) + "/>"); in28("ac", gAt(300, 236, 1.12, bwg60(lio60({ bow: 1, crown: 1 }))) + gAt(434, 236, 1.1, '<g class="wob39">' + mky60({ arm: "wave", pop: 1, face: "o" }) + "</g>")); SFX.gig55(); }
         return tell();
       }
       if (w === "bubbles") {
@@ -64,7 +65,7 @@
     }
     function last() { r = 3; if (lp) lp.on = 0; world(the60("during", { moon: false, act: spots(5) + gAt(300, 236, 1.12, '<g class="sng12">' + lio60({ bow: 1, crown: 1, arm: "up", face: "o" }) + "</g>"), top: kept60(4), noseats: 1, front: gAt(64, 322, 1.05, crw60("light", 1)) + gAt(186, 322, 1.05, crw60("bubbles", 1)) + gAt(300, 322, 1.05, crw60("flowers", 1)) + gAt(410, 318, 1, crw60("drum", 1)) + gAt(516, 320, 1, ber60()) })); SFX.fanfare(); confetti(40); later(snore60, T(1400)); say("fin3", function () { later(done, T(400)); }); }
     pn31("<b>Listen! Press at the right time, and hold!</b>", "听一听，等到对的时间，手指按住不放！按得越久越精彩！", listen17()); hear17(function () { return can28(my, S); }, function () { hush(); say("q3_" + it.id, function () { go = 1; }); });
-    window.__c = function () { return { can: can28(my, S) && !!go && !held, X: [300, 300, 300], Y: [170, 170, 170], O: ["before", "during", "after"], w: it.ans, r: r, over: S.over, id: it.id, z: go && sinceP() > 500 && sinceP() < 4300 ? Z : "", n: "q3_" + it.id }; };
+    window.__c = function () { return { can: can28(my, S) && !!go && !held, X: [300, 300, 300], Y: [170, 170, 170], O: ["before", "during", "after"], w: it.ans, r: r, over: S.over, id: it.id, z: go && (t < PH[0] ? t < PH[0] - 500 : sinceP() > 450 && sinceP() < 2500) ? Z : "", n: "q3_" + it.id }; };
     item();
   }
   function open3g60(cb) {
