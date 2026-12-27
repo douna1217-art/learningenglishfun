@@ -1,0 +1,502 @@
+{
+"G1": [
+{
+"id": "tree",
+"vt": "Hug the tree.",
+"tag": "a",
+"q": "Start the command: ☐ the tree.",
+"ro": [
+"tree",
+"hug",
+"tall"
+],
+"ra": "hug",
+"W": [
+"Hug",
+"the",
+"tree",
+"."
+],
+"O": [
+"tree",
+"hug",
+"tall"
+],
+"v": "hug"
+},
+{
+"id": "bus",
+"vt": "Lift the bus.",
+"tag": "a",
+"q": "Start the command: ☐ the bus.",
+"ro": [
+"lift",
+"yellow",
+"mud"
+],
+"ra": "lift",
+"W": [
+"Lift",
+"the",
+"bus",
+"."
+],
+"O": [
+"lift",
+"yellow",
+"mud"
+],
+"v": "lift"
+},
+{
+"id": "train",
+"vt": "Pull the train.",
+"tag": "a",
+"q": "Start the command: ☐ the train.",
+"ro": [
+"long",
+"hill",
+"pull"
+],
+"ra": "pull",
+"W": [
+"Pull",
+"the",
+"train",
+"."
+],
+"O": [
+"long",
+"hill",
+"pull"
+],
+"v": "pull"
+},
+{
+"id": "birds",
+"vt": "Clap your hands.",
+"tag": "a",
+"q": "Start the command: ☐ your hands.",
+"ro": [
+"bird",
+"clap",
+"green"
+],
+"ra": "clap",
+"W": [
+"Clap",
+"your",
+"hands",
+"."
+],
+"O": [
+"bird",
+"clap",
+"green"
+],
+"v": "clap"
+}
+],
+"G2": [
+{
+"id": "door",
+"vt": "Please close the door.",
+"tag": "a",
+"q": "The baby sleeps: Please close the door ☐",
+"ro": [
+".",
+"!"
+],
+"ra": ".",
+"W": [
+"Please",
+"close",
+"the",
+"door",
+"."
+]
+},
+{
+"id": "fish",
+"vt": "What a huge fish!",
+"tag": "b",
+"q": "A big surprise: What a huge fish ☐",
+"ro": [
+".",
+"!"
+],
+"ra": "!",
+"W": [
+"What",
+"a",
+"huge",
+"fish",
+"!"
+]
+},
+{
+"id": "stop",
+"vt": "Stop!",
+"tag": "a",
+"q": "There is danger: Stop ☐",
+"ro": [
+".",
+"!"
+],
+"ra": "!",
+"W": [
+"Stop",
+"!"
+]
+},
+{
+"id": "song",
+"vt": "Please sing a song.",
+"tag": "a",
+"q": "A calm command: Please sing a song ☐",
+"ro": [
+".",
+"!"
+],
+"ra": ".",
+"W": [
+"Please",
+"sing",
+"a",
+"song",
+"."
+]
+}
+],
+"G3": [
+{
+"id": "giraffe",
+"vt": "What a tall giraffe!",
+"tag": "b",
+"q": "What ☐ tall giraffe!",
+"ro": [
+"a",
+"an"
+],
+"ra": "a",
+"P": [
+"What a",
+"tall",
+"giraffe"
+],
+"O": [
+"tall",
+"giraffe",
+"What a"
+],
+"E": {}
+},
+{
+"id": "clown",
+"vt": "What a funny clown!",
+"tag": "b",
+"q": "What ☐ funny clown!",
+"ro": [
+"a",
+"an"
+],
+"ra": "a",
+"P": [
+"What a",
+"funny",
+"clown"
+],
+"O": [
+"clown",
+"What a",
+"funny"
+],
+"E": {}
+},
+{
+"id": "train",
+"vt": "What a long train!",
+"tag": "b",
+"q": "What ☐ long train!",
+"ro": [
+"a",
+"an"
+],
+"ra": "a",
+"P": [
+"What a",
+"long",
+"train"
+],
+"O": [
+"What an",
+"train",
+"What a",
+"long"
+],
+"E": {
+"What an": "e3_an_train"
+}
+},
+{
+"id": "robot",
+"vt": "What an old robot!",
+"tag": "b",
+"q": "What ☐ old robot!",
+"ro": [
+"a",
+"an"
+],
+"ra": "an",
+"P": [
+"What an",
+"old",
+"robot"
+],
+"O": [
+"old",
+"What a",
+"robot",
+"What an"
+],
+"E": {
+"What a": "e3_an_robot"
+}
+}
+],
+"G4": [
+{
+"id": "cat",
+"vt": "Can you see the cat?",
+"tag": "c",
+"q": "Can you see the cat ☐",
+"ro": [
+".",
+"?",
+"!"
+],
+"ra": "?",
+"W": [
+"Can",
+"you",
+"see",
+"the",
+"cat",
+"?"
+],
+"O": [
+".",
+"?",
+"!"
+]
+},
+{
+"id": "gate",
+"vt": "Please open the gate.",
+"tag": "a",
+"q": "Please open the gate ☐",
+"ro": [
+"!",
+".",
+"?"
+],
+"ra": ".",
+"W": [
+"Please",
+"open",
+"the",
+"gate",
+"."
+],
+"O": [
+"!",
+".",
+"?"
+]
+},
+{
+"id": "hole",
+"vt": "What a deep hole!",
+"tag": "b",
+"q": "What a deep hole ☐",
+"ro": [
+"?",
+".",
+"!"
+],
+"ra": "!",
+"W": [
+"What",
+"a",
+"deep",
+"hole",
+"!"
+],
+"O": [
+"?",
+".",
+"!"
+]
+},
+{
+"id": "bridge",
+"vt": "The bridge is wet.",
+"tag": "d",
+"q": "The bridge is wet ☐",
+"ro": [
+"?",
+"."
+],
+"ra": ".",
+"W": [
+"The",
+"bridge",
+"is",
+"wet",
+"."
+],
+"O": [
+"?",
+"."
+]
+}
+],
+"X": {
+"e1_tree_tree": [
+"e1_tree_tree",
+"The word tree is a noun. A command starts with a verb. Find the verb!",
+"tree 是名词。祈使句用动词开头，找一找动词！"
+],
+"e1_tree_tall": [
+"e1_tree_tall",
+"The word tall is an adjective. A command starts with a verb. Find the verb!",
+"tall 是形容词。祈使句用动词开头，找一找动词！"
+],
+"e1_bus_yellow": [
+"e1_bus_yellow",
+"The word yellow is an adjective. A command starts with a verb. Find the verb!",
+"yellow 是形容词。祈使句用动词开头，找一找动词！"
+],
+"e1_bus_mud": [
+"e1_bus_mud",
+"The word mud is a noun. A command starts with a verb. Find the verb!",
+"mud 是名词。祈使句用动词开头，找一找动词！"
+],
+"e1_train_long": [
+"e1_train_long",
+"The word long is an adjective. A command starts with a verb. Find the verb!",
+"long 是形容词。祈使句用动词开头，找一找动词！"
+],
+"e1_train_hill": [
+"e1_train_hill",
+"The word hill is a noun. A command starts with a verb. Find the verb!",
+"hill 是名词。祈使句用动词开头，找一找动词！"
+],
+"e1_birds_bird": [
+"e1_birds_bird",
+"The word bird is a noun. A command starts with a verb. Find the verb!",
+"bird 是名词。祈使句用动词开头，找一找动词！"
+],
+"e1_birds_green": [
+"e1_birds_green",
+"The word green is an adjective. A command starts with a verb. Find the verb!",
+"green 是形容词。祈使句用动词开头，找一找动词！"
+],
+"e2_door": [
+"e2_door",
+"Too loud! The baby must sleep. A calm command ends with a period. Say it softly!",
+"太大声了！宝宝要睡觉。平静的祈使句，句末用句号，要轻轻说！"
+],
+"e2_fish": [
+"e2_fish",
+"Nobody hears this! What a surprise! An exclamation ends with an exclamation mark. Say it loudly!",
+"没有人听见！这是很惊讶的感觉。感叹句句末用感叹号，要大声说！"
+],
+"e2_stop": [
+"e2_stop",
+"Mo does not hear this! In danger we shout. A shouted command ends with an exclamation mark!",
+"Mo 没听见！有危险时要大喊。大喊的祈使句，句末用感叹号！"
+],
+"e2_song": [
+"e2_song",
+"Too loud! Now the baby cries more. A calm command ends with a period. Say it softly!",
+"太大声了，宝宝哭得更厉害了！平静的祈使句，句末用句号，要轻轻说！"
+],
+"e3_an_train": [
+"e3_an_train",
+"The word long starts with a consonant sound. So we say: What a!",
+"long 以辅音音素开头，所以用 What a！"
+],
+"e3_an_robot": [
+"e3_an_robot",
+"The word old starts with a vowel sound. So we say: What an!",
+"old 以元音音素开头，所以用 What an！"
+],
+"e3_0": [
+"e3_0",
+"This exclamation starts with the word What. Find it!",
+"这种感叹句用 What 开头，找一找！"
+],
+"e3_1": [
+"e3_1",
+"First the adjective, then the noun! Find the adjective!",
+"先放形容词，再放名词。找一找形容词！"
+],
+"e4_cat": [
+"e4_cat",
+"The sentence starts with Can and asks something. A question ends with a question mark!",
+"句子以 Can 开头，在提问。疑问句句末用问号！"
+],
+"e4_gate": [
+"e4_gate",
+"The dog sleeps, so we ask Hum calmly. A calm command ends with a period!",
+"小狗在睡觉，要平静地说。平静的祈使句，句末用句号！"
+],
+"e4_hole": [
+"e4_hole",
+"The sentence starts with What a and shows a big feeling. An exclamation ends with an exclamation mark!",
+"句子以 What a 开头，表达强烈的感情。感叹句句末用感叹号！"
+],
+"e4_bridge": [
+"e4_bridge",
+"The sentence tells something. A statement ends with a period!",
+"句子告诉别人一件事。陈述句句末用句号！"
+]
+},
+"F": [
+[
+"big",
+"red",
+"funny"
+],
+[
+"cat",
+"cake",
+"fish"
+]
+],
+"C": {
+"wave": "Wave your hand.",
+"clap": "Clap your hands.",
+"spin": "Spin around.",
+"sing": "Sing a song.",
+"sea": "What a big sea!",
+"day": "What a sunny day!",
+"party": "What a great party!"
+},
+"Q": [
+[
+"wave",
+"clap"
+],
+[
+"spin",
+"sing"
+],
+[
+"sea",
+"day",
+"party"
+]
+]
+}
