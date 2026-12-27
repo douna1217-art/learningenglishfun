@@ -13,7 +13,7 @@ s = s.replace('<title>Joining Words 2 ·', '<title>Before, during, after ·')
 r('<h1>Joining Words 2<small>从属连词 because, when, if · 三年级语法</small></h1>', '<h1>Oh No, the Moon!<small>时间介词 before, during, after · 一年级语法</small></h1>')
 i = s.index('/* English Skills'); j = s.index('*/', i) + 2
 s = s[:i] + '''/* English Skills · Grade 1 grammar · prepositions of time: before, during, after (L.1.1.i).
-   Oh No, the Moon!: Turn Back Time, Draw the Rails, On the Stage and Save the Moon, one mission: the show runs once more, and the moon must stay. The games only practise: a rule is explained after a mistake, never before, and nothing stops inside a mission.
+   Oh No, the Moon!: Catch the Thief!, Draw the Rails, On the Stage and Save the Moon, one mission: the show runs once more, and the moon must stay. The games only practise: a rule is explained after a mistake, never before, and nothing stops inside a mission.
    Written for old Android WebViews: ES2017 at most. */''' + s[j:]
 s = s.replace('g3-conjunctions-2', ID)
 if not SITE: s = s.replace('PREVIEW = false', 'PREVIEW = true')
@@ -37,7 +37,7 @@ tune = [67, 0, 72, 0, 76, 0, 79, 0, 77, 0, 76, 74, 72, 0, 0, 0, 69, 0, 74, 0, 77
 chords = [[48, 64, 67, 72], [48, 64, 67, 72], [50, 65, 69, 74], [43, 62, 67, 71], [48, 64, 67, 72], [41, 65, 69, 72], [43, 62, 67, 71], [48, 64, 67, 72]]
 keep = re.sub(r'CH9 = \[\[.*\]\];', 'CH9 = ' + json.dumps(chords) + ';', keep, count=1); keep = re.sub(r'  var TUNE9 = .*', '  var TUNE9 = ' + json.dumps(tune) + ';', keep, count=1); keep = keep.replace('an original island tune', 'an original movie tune')
 keep = keep.replace('for (var i = 0; i < q.n; i++) if (solo < 0 || solo === i) PART9[i](c, out, next, b);', 'for (var i = 0; i < q.n; i++) if (solo < 0 || solo === i) PART9[i](c, out, next, b);\n      [0, 1, 2, 3].forEach(function (z) { hit4(c, out, next + z * PB9 / 4, "bandpass", z % 2 ? 420 : 620, 0.07, z ? 0.12 : 0.24); });')
-s = s[:i] + keep + P12 + rd('head.js') + rd('base.js') + rd('art38g.js') + rd('art41g.js') + rd('art0.js') + rd('games41a.js') + rd('art60h.js') + rd('art60n.js') + rd('g0.js') + rd('g1.js') + rd('g2.js') + rd('g3.js') + rd('g4.js') + rd('party60g.js') + s[j:]
+s = s[:i] + keep + P12 + rd('head.js') + rd('base.js') + rd('art38g.js') + rd('art41g.js') + rd('art0.js') + rd('games41a.js') + rd('art60h.js') + rd('art60n.js') + rd('art60t.js') + rd('g0.js') + rd('g1.js') + rd('g2.js') + rd('g3.js') + rd('g4.js') + rd('party60g.js') + s[j:]
 r("'Which fits? \"' + it.s + '\"'", "it.q || 'Which fits? \"' + it.s + '\"'"); r('tag: "t-j" + m,', 'tag: "t-1p" + m,')
 i = s.index('  var TAGNAME = {'); j = s.index('\n', i)
 s = s[:i] + '''  var TAGNAME = { "t-1pa": ["before: earlier than the show", "before 在……之前"], "t-1pb": ["during: while the show is on", "during 在……期间：开始以后、结束以前"], "t-1pc": ["after: when it is over", "after 在……之后"] };''' + s[j:]
@@ -48,7 +48,7 @@ i = s.index("""      '<svg class="museum\""""); j = s.index('"</svg>" +', i) + l
 s = s[:i] + """      '<svg class="museum" viewBox="0 0 600 330">' + '<g transform="translate(300 168)">' + photo17("fp", mine17()) + "</g>" + "</svg>" + tzr60() +""" + s[j:]
 r('The party table is full! 派对桌摆满了！', 'The moon is still big! 月亮还是大大的！')
 i = s.index('  stage.innerHTML = heroHTML({'); j = s.index('\n  $("go").onclick', i)
-s = s[:i] + '''  stage.innerHTML = heroHTML({ kick: "Grade 1 Grammar", theme: "words", title: "Oh No, the Moon!", zh: "时间介词：月亮越来越小！", icons: ["🎞️", "🚂", "💡", "🌙"], games: HERO,
+s = s[:i] + '''  stage.innerHTML = heroHTML({ kick: "Grade 1 Grammar", theme: "words", title: "Oh No, the Moon!", zh: "时间介词：月亮越来越小！", icons: ["📷", "🚂", "💡", "🌙"], games: HERO,
     art: her60() });''' + s[j:]
 r('    say("done");', '    tz60();')
 s = s.replace(' party energy · 派对能量 ', ' party power · 派对能量 ')
@@ -80,7 +80,7 @@ if not SITE:
     s = s.replace('</style>', '.hstop.pjump{cursor:pointer}.hstop.pjump:hover{border-color:#1E2A4A}\n.pjbar i{cursor:pointer}.pjbar i:hover{background:#7A4FD8}\n.pnote{margin-top:8px;font-size:13px;font-weight:700;color:#7A4FD8;text-align:center}\n</style>', 1).replace('src="../', 'src="https://www.learning-english-fun.com/')
     s = s.replace('  window.__lefTest = {', '  window.__v9 = 1; window.__own = mine17; window.__ev = function (c) { return eval(c); };\n  window.__lefTest = {')
 import re as _re
-s = _re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Grade 1 prepositions of time: before, during and after. Four games on one mission: turn back time, draw the rails, help on the stage and save the moon.">', s, count=1)
+s = _re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Grade 1 prepositions of time: before, during and after. Four games on one mission: catch the thief, draw the rails, help on the stage and save the moon.">', s, count=1)
 # the site uses its own fonts: Google Fonts is blocked in mainland China
 if SITE: s = re.sub(r'<link[^>]*fonts\.googleapis\.com/css2[^>]*>', '<link href="/fonts/fonts.css" rel="stylesheet">', re.sub(r'<link rel="preconnect"[^>]*fonts\.[^>]*>\n?', '', s)); assert 'fonts.googleapis' not in s and '/fonts/fonts.css' in s
 open(REPO + '/site/english/' + ID + '.html' if SITE else H + '/games.html', 'w').write(s); print(len(s) // 1024, 'KB')

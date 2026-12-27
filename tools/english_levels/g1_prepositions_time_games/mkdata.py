@@ -12,18 +12,28 @@ SEE = dict(before='The curtain is closed.', during='The curtain is open, and the
 ME = dict(before='Before means: earlier than the show', during='During means: while the show is on', after='After means: the show is over')
 MZ = dict(before='before：演出开始以前', during='during：演出期间，开始以后、结束以前', after='after：演出结束以后')
 MS = {k: v.replace('show', 'song') for k, v in ME.items()}; MY = {k: v.replace('演出', '唱歌') for k, v in MZ.items()}; MY = {k: v.replace('唱歌结束', '唱完') for k, v in MY.items()}
-# what a wrong pick was, and what to do now: game 1 (turn the film) and game 2 (draw the rails)
+# what a wrong pick was, and what to do now: game 2 (draw the rails)
 WS = dict(before='That was before the show', during='That was during the show', after='That was after the show')
 WZ = dict(before='刚才是演出开始以前', during='刚才是演出期间', after='刚才是演出结束以后')
-G1 = dict(before='so turn to the closed curtain!', during='so turn to the lamps!', after='so turn to the board The End!')
-Z1 = dict(before='转到幕布还关着的时候！', during='转到灯亮着的时候！', after='转到挂着 The End 牌子的时候！')
 G2 = dict(before='so draw to the closed curtain!', during='so draw to the lamps!', after='so draw to the board The End!')
 Z2 = dict(before='把铁轨画到幕布关着的那幅图！', during='把铁轨画到灯亮着的那幅图！', after='把铁轨画到挂着 The End 牌子的那幅图！')
 for a in W:
     for w in W:
-        if a != w: ex('e1_%s_%s' % (a, w), WS[w] + '. ' + ME[a] + ', ' + G1[a], WZ[w] + '。' + MZ[a] + '，' + Z1[a]); ex('e2_%s_%s' % (a, w), WS[w] + '. ' + ME[a] + ', ' + G2[a], WZ[w] + '。' + MZ[a] + '，' + Z2[a])
-for i, a, vt, th, c in [('drum', 'after', 'The monkey packed the drum after the show!', 'packed the drum', 'red'), ('hat', 'during', 'The monkey dropped the hat during the show!', 'dropped the hat', 'blue'), ('ladder', 'before', 'The monkey carried the ladder before the show!', 'carried the ladder', 'green'), ('bubbles', 'during', 'The monkey opened the bubbles during the show!', 'opened the bubbles', 'yellow')]:
-    line('q1_' + i, 't', vt); item(1, i, a, vt, SEE[a] + ' The monkey %s \u2610 the show!' % th, c=c)
+        if a != w: ex('e2_%s_%s' % (a, w), WS[w] + '. ' + ME[a] + ', ' + G2[a], WZ[w] + '。' + MZ[a] + '，' + Z2[a])
+# game 1: three photos [when, who] in this order; the one with the right time shows the thief
+SE1 = dict(SEE, after='The board says The End.'); AN = dict(duck='小鸭子', cow='奶牛', monkey='小猴子', eleph='大象', frog='青蛙', seal='小海豹', goat='山羊', pig='小猪', owl='猫头鹰'); EN = dict(eleph='elephant')
+P1 = dict(before='the curtain is closed!', during='the lamps are on!', after='the board says The End!'); PZ = dict(before='幕布还关着！', during='灯亮着！', after='挂着 The End 的牌子！')
+F1 = dict(before='Look for the closed curtain!', during='Look for the lamps!', after='Look for the board The End!'); FZ = dict(before='找幕布还关着的照片！', during='找灯亮着的照片！', after='找挂着 The End 牌子的照片！')
+TZ = dict(before='演出开始以前', during='演出期间', after='演出结束以后')
+for i, a, th, sh, zh, ph in [
+    ('popcorn', 'before', 'eats the popcorn', 'eats popcorn', '吃爆米花', [('during', 'cow'), ('before', 'duck'), ('after', 'monkey')]),
+    ('juice', 'during', 'drinks the juice', 'drinks juice', '喝果汁', [('after', 'seal'), ('before', 'frog'), ('during', 'eleph')]),
+    ('drum', 'after', 'plays the drum', 'plays the drum', '打鼓', [('before', 'cow'), ('after', 'goat'), ('during', 'monkey')]),
+    ('hat', 'before', 'wears the hat', 'wears the hat', '戴帽子', [('before', 'pig'), ('after', 'owl'), ('during', 'seal')])]:
+    vt = 'The thief %s %s the show!' % (th, a); line('q1_' + i, 't', vt); item(1, i, a, vt, SE1[a] + ' The thief %s \u2610 the show!' % th, ph=ph)
+    for w, n in ph:
+        if w != a: ex('e1_%s_%s' % (i, w), 'The %s %s %s the show: %s %s. %s' % (EN.get(n, n), sh, w, P1[w], ME[a], F1[a]), '%s在%s%s：%s%s。%s' % (AN[n], TZ[w], zh, PZ[w], MZ[a], FZ[a]))
+for i, v in enumerate(('k', 'm', 'b')): line('nm%d' % (i + 1), v, 'Not me!')
 for i, a, vt, th in [('tea', 'before', 'The lion drinks tea before the show!', 'drinks tea'), ('crown', 'during', 'The lion wears the crown during the show!', 'wears the crown'), ('spaghetti', 'after', 'The lion eats spaghetti after the show!', 'eats spaghetti'), ('comb', 'before', 'The lion combs the mane before the show!', 'combs the mane')]:
     line('q2_' + i, 't', vt); item(2, i, a, vt, SEE[a] + ' The lion %s \u2610 the show!' % th)
 # game 3: the song
@@ -44,11 +54,11 @@ for a in W:
 for i, a, su in [('moon', 'before', 'We hang the moon'), ('monkey', 'during', 'The monkey swings'), ('ice', 'after', 'We eat ice cream'), ('lamps', 'during', 'The cool lamps shine')]:
     vt = '%s %s the show!' % (su, a); line('a4_' + i, 't', vt); G['q4_' + i] = [su, 'the show!']; item(4, i, a, vt, SEE[a] + ' %s \u2610 the show!' % su)
 for k, sp, t in [
-    ('i1', 't', 'Oh no! All the things for the show are gone! This film is from last night. Listen, turn the film, and stop at the right time!'),
+    ('i1', 't', 'Oh no! Every day, the things for the show are gone! Look at the photos! Listen, and tap the thief!'),
     ('i2', 't', 'The lion gets ready, and the train brings everything! Listen, and draw the rails to the right window!'),
     ('i3', 't', 'Now you help on the stage! The lion sings again and again. Listen, press at the right time, and hold it long!'),
     ('i4', 't', 'Look! The penguin has a new ice moon and a picture for you! Look at the picture, and tap the right word!'),
-    ('fin1', 't', 'The drum, the hat, the ladder, and the bubbles! Everything is here!'), ('fin2', 't', 'The lion is ready! What a star!'), ('fin3', 't', 'Light, bubbles, flowers, and drums! The crew is ready!'), ('fin4', 't', 'The show is over, and look! The moon is still big! You saved the moon!'),
+    ('fin1', 't', 'The popcorn, the juice, the drum, and the hat! Everything is back!'), ('fin2', 't', 'The lion is ready! What a star!'), ('fin3', 't', 'Light, bubbles, flowers, and drums! The crew is ready!'), ('fin4', 't', 'The show is over, and look! The moon is still big! You saved the moon!'),
     ('f1', 't', 'Now the lion must get ready! Run to the theater!'), ('f2', 't', 'Now the lion needs a crew! Run to the stage!'), ('f3', 't', 'But the lamps are hot! Who saves the moon?'),
     ('g0', 't', 'We make one more ice moon! What do you put in? Tap it!'), ('g1', 't', 'The show is over! Tap the moon!'),
     ('g2', 'bear', 'Is it time for the show?'), ('g3', 'm', 'Hello, bear! The show is over!'), ('g9', 't', 'Come on, bear! Now we sing and dance!'),

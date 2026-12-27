@@ -1,60 +1,112 @@
 {
 "G1": [
 {
-"id": "drum",
-"ans": "after",
-"vt": "The monkey packed the drum after the show!",
-"tag": "c",
-"q": "The board says The End, and everybody claps. The monkey packed the drum ☐ the show!",
-"ro": [
-"before",
-"during",
-"after"
-],
-"ra": "after",
-"c": "red"
-},
-{
-"id": "hat",
-"ans": "during",
-"vt": "The monkey dropped the hat during the show!",
-"tag": "b",
-"q": "The curtain is open, and the lamps are on. The monkey dropped the hat ☐ the show!",
-"ro": [
-"before",
-"during",
-"after"
-],
-"ra": "during",
-"c": "blue"
-},
-{
-"id": "ladder",
+"id": "popcorn",
 "ans": "before",
-"vt": "The monkey carried the ladder before the show!",
+"vt": "The thief eats the popcorn before the show!",
 "tag": "a",
-"q": "The curtain is closed. The monkey carried the ladder ☐ the show!",
+"q": "The curtain is closed. The thief eats the popcorn ☐ the show!",
 "ro": [
 "before",
 "during",
 "after"
 ],
 "ra": "before",
-"c": "green"
+"ph": [
+[
+"during",
+"cow"
+],
+[
+"before",
+"duck"
+],
+[
+"after",
+"monkey"
+]
+]
 },
 {
-"id": "bubbles",
+"id": "juice",
 "ans": "during",
-"vt": "The monkey opened the bubbles during the show!",
+"vt": "The thief drinks the juice during the show!",
 "tag": "b",
-"q": "The curtain is open, and the lamps are on. The monkey opened the bubbles ☐ the show!",
+"q": "The curtain is open, and the lamps are on. The thief drinks the juice ☐ the show!",
 "ro": [
 "before",
 "during",
 "after"
 ],
 "ra": "during",
-"c": "yellow"
+"ph": [
+[
+"after",
+"seal"
+],
+[
+"before",
+"frog"
+],
+[
+"during",
+"eleph"
+]
+]
+},
+{
+"id": "drum",
+"ans": "after",
+"vt": "The thief plays the drum after the show!",
+"tag": "c",
+"q": "The board says The End. The thief plays the drum ☐ the show!",
+"ro": [
+"before",
+"during",
+"after"
+],
+"ra": "after",
+"ph": [
+[
+"before",
+"cow"
+],
+[
+"after",
+"goat"
+],
+[
+"during",
+"monkey"
+]
+]
+},
+{
+"id": "hat",
+"ans": "before",
+"vt": "The thief wears the hat before the show!",
+"tag": "a",
+"q": "The curtain is closed. The thief wears the hat ☐ the show!",
+"ro": [
+"before",
+"during",
+"after"
+],
+"ra": "before",
+"ph": [
+[
+"before",
+"pig"
+],
+[
+"after",
+"owl"
+],
+[
+"during",
+"seal"
+]
+]
 }
 ],
 "G2": [
@@ -220,65 +272,75 @@
 }
 ],
 "X": {
-"e1_before_during": [
-"e1_before_during",
-"That was during the show. Before means: earlier than the show, so turn to the closed curtain!",
-"刚才是演出期间。before：演出开始以前，转到幕布还关着的时候！"
-],
 "e2_before_during": [
 "e2_before_during",
 "That was during the show. Before means: earlier than the show, so draw to the closed curtain!",
 "刚才是演出期间。before：演出开始以前，把铁轨画到幕布关着的那幅图！"
-],
-"e1_before_after": [
-"e1_before_after",
-"That was after the show. Before means: earlier than the show, so turn to the closed curtain!",
-"刚才是演出结束以后。before：演出开始以前，转到幕布还关着的时候！"
 ],
 "e2_before_after": [
 "e2_before_after",
 "That was after the show. Before means: earlier than the show, so draw to the closed curtain!",
 "刚才是演出结束以后。before：演出开始以前，把铁轨画到幕布关着的那幅图！"
 ],
-"e1_during_before": [
-"e1_during_before",
-"That was before the show. During means: while the show is on, so turn to the lamps!",
-"刚才是演出开始以前。during：演出期间，开始以后、结束以前，转到灯亮着的时候！"
-],
 "e2_during_before": [
 "e2_during_before",
 "That was before the show. During means: while the show is on, so draw to the lamps!",
 "刚才是演出开始以前。during：演出期间，开始以后、结束以前，把铁轨画到灯亮着的那幅图！"
-],
-"e1_during_after": [
-"e1_during_after",
-"That was after the show. During means: while the show is on, so turn to the lamps!",
-"刚才是演出结束以后。during：演出期间，开始以后、结束以前，转到灯亮着的时候！"
 ],
 "e2_during_after": [
 "e2_during_after",
 "That was after the show. During means: while the show is on, so draw to the lamps!",
 "刚才是演出结束以后。during：演出期间，开始以后、结束以前，把铁轨画到灯亮着的那幅图！"
 ],
-"e1_after_before": [
-"e1_after_before",
-"That was before the show. After means: the show is over, so turn to the board The End!",
-"刚才是演出开始以前。after：演出结束以后，转到挂着 The End 牌子的时候！"
-],
 "e2_after_before": [
 "e2_after_before",
 "That was before the show. After means: the show is over, so draw to the board The End!",
 "刚才是演出开始以前。after：演出结束以后，把铁轨画到挂着 The End 牌子的那幅图！"
 ],
-"e1_after_during": [
-"e1_after_during",
-"That was during the show. After means: the show is over, so turn to the board The End!",
-"刚才是演出期间。after：演出结束以后，转到挂着 The End 牌子的时候！"
-],
 "e2_after_during": [
 "e2_after_during",
 "That was during the show. After means: the show is over, so draw to the board The End!",
 "刚才是演出期间。after：演出结束以后，把铁轨画到挂着 The End 牌子的那幅图！"
+],
+"e1_popcorn_during": [
+"e1_popcorn_during",
+"The cow eats popcorn during the show: the lamps are on! Before means: earlier than the show. Look for the closed curtain!",
+"奶牛在演出期间吃爆米花：灯亮着！before：演出开始以前。找幕布还关着的照片！"
+],
+"e1_popcorn_after": [
+"e1_popcorn_after",
+"The monkey eats popcorn after the show: the board says The End! Before means: earlier than the show. Look for the closed curtain!",
+"小猴子在演出结束以后吃爆米花：挂着 The End 的牌子！before：演出开始以前。找幕布还关着的照片！"
+],
+"e1_juice_after": [
+"e1_juice_after",
+"The seal drinks juice after the show: the board says The End! During means: while the show is on. Look for the lamps!",
+"小海豹在演出结束以后喝果汁：挂着 The End 的牌子！during：演出期间，开始以后、结束以前。找灯亮着的照片！"
+],
+"e1_juice_before": [
+"e1_juice_before",
+"The frog drinks juice before the show: the curtain is closed! During means: while the show is on. Look for the lamps!",
+"青蛙在演出开始以前喝果汁：幕布还关着！during：演出期间，开始以后、结束以前。找灯亮着的照片！"
+],
+"e1_drum_before": [
+"e1_drum_before",
+"The cow plays the drum before the show: the curtain is closed! After means: the show is over. Look for the board The End!",
+"奶牛在演出开始以前打鼓：幕布还关着！after：演出结束以后。找挂着 The End 牌子的照片！"
+],
+"e1_drum_during": [
+"e1_drum_during",
+"The monkey plays the drum during the show: the lamps are on! After means: the show is over. Look for the board The End!",
+"小猴子在演出期间打鼓：灯亮着！after：演出结束以后。找挂着 The End 牌子的照片！"
+],
+"e1_hat_after": [
+"e1_hat_after",
+"The owl wears the hat after the show: the board says The End! Before means: earlier than the show. Look for the closed curtain!",
+"猫头鹰在演出结束以后戴帽子：挂着 The End 的牌子！before：演出开始以前。找幕布还关着的照片！"
+],
+"e1_hat_during": [
+"e1_hat_during",
+"The seal wears the hat during the show: the lamps are on! Before means: earlier than the show. Look for the closed curtain!",
+"小海豹在演出期间戴帽子：灯亮着！before：演出开始以前。找幕布还关着的照片！"
 ],
 "e3_during_before": [
 "e3_during_before",

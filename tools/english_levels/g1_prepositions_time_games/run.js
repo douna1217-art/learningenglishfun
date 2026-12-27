@@ -4,7 +4,7 @@
   function newRun() { R1 = D.G1.slice(); R2 = D.G2.slice(); R3 = D.G3.slice(); R4 = D.G4.slice(); my17 = {}; }
   window.__setR = function (g, ids) { var p = D["G" + g].filter(function (x) { return ids.indexOf(x.id) >= 0; }); if (g === 1) R1 = p; else if (g === 2) R2 = p; else if (g === 3) R3 = p; else R4 = p; };
   var GAMES = [
-    { t: "Turn Back Time", zh: "倒转时间", n: 4, play: playG1 },
+    { t: "Catch the Thief!", zh: "抓小偷", n: 4, play: playG1 },
     { t: "Draw the Rails", zh: "画铁轨", n: 4, play: playG2 },
     { t: "On the Stage", zh: "灯光师", n: 4, play: playG3 },
     { t: "Save the Moon", zh: "保住月亮", n: 4, play: playG4 }
