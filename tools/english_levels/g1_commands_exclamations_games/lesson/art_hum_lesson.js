@@ -15,16 +15,27 @@
   function gma64(x, y, k, o) { o = o || {}; o.c = "purple"; return gAt(x, y, k, gma30(o)); }
   // Bolt; no: the knob is gone (a hole with two wires)
   function blt64(x, y, k, no) { return gAt(x, y, k, np23(prof(0, 0, 1)) + (no ? '<circle cy="-40" r="14" fill="#1E2A4A"' + s19("#5B6B86", 4) + '/><path d="M-5 -40 q-10 8 -4 20 M5 -40 q10 6 5 18" fill="none"' + s19("#FFC93C", 4) + "/>" : gAt(0, -40, 0.62, knb64(30)))); }
-  // somebody sits on the ground: the upper part comes down, the feet point to us. up: height that is cut away below
-  function sit64(h, cut, c, foot) { return '<path d="M-10 -8 L-15 -3 M10 -8 L15 -3"' + s19(K19, 17) + '/><path d="M-10 -8 L-15 -3 M10 -8 L15 -3"' + s19(c || "#33437F", 12) + '/><g transform="translate(0 ' + (cut - 9) + ')"><svg x="-80" y="' + (-190 - cut) + '" width="160" height="190" viewBox="-80 ' + (-190 - cut) + ' 160 190">' + h + "</svg></g>" + [-16, 16].map(function (x) { return '<ellipse cx="' + x + '" cy="-4" rx="9" ry="10" fill="' + (foot || K19) + '"' + s19(K19, 2.4) + "/>"; }).join(""); }
-  function smi64(x, y, k, o) { return gAt(x, y, k, sit64(person17("Mia", o || {}), 22, "#8C5BD9")); }
+  // a log to sit on; w: its width
+  function log64(w, h) { h = h || 24; return R30(-w / 2, -h, w, h, h / 2, "#A8703A", "#5A3410", 4.500) + '<path d="M' + (-w / 2 + 16) + " " + (-h * 0.62) + " H" + (w / 2 - 26) + " M" + (-w / 2 + 28) + " " + (-h * 0.3) + " H" + (w / 2 - 34) + '"' + s19("#7E4E22", 3) + '/><ellipse cx="' + (w / 2 - 5) + '" cy="' + -h / 2 + '" rx="7" ry="' + (h / 2 - 1) + '" fill="#F2D3A2"' + s19("#5A3410", 4) + '/><ellipse cx="' + (w / 2 - 5) + '" cy="' + -h / 2 + '" rx="2.500" ry="' + h * 0.2 + '" fill="none"' + s19("#A8703A", 2.500) + "/>"; }
+  // somebody really sits on a log: the body rests on it, the knees are bent in front, the lower legs hang down to the feet.
+  // cut: the standing legs that are taken away, q: seat height, g: half the distance of the knees, t: thickness, c: legs, foot: shoes
+  function sit64(h, cut, c, foot, q, g, t) {
+    q = q || 24; g = g || 17; t = t || 11; var L = [-1, 1].map(function (e) { return "M" + e * g * 0.45 + " " + (-q - 1) + " L" + e * g + " " + (-q + 2) + " V-7"; }).join(" ");
+    return '<svg x="-80" y="' + (-190 - q) + '" width="160" height="190" viewBox="-80 ' + (-190 - cut) + ' 160 190">' + h + '</svg><path d="' + L + '" fill="none"' + s19(K19, t + 5) + '/><path d="' + L + '" fill="none"' + s19(c || "#33437F", t) + "/>" + [-1, 1].map(function (e) { return '<ellipse cx="' + (e * (g + 3)) + '" cy="-4" rx="' + t + '" ry="6" fill="' + (foot || K19) + '"' + s19(K19, 2.4) + "/>"; }).join("");
+  }
+  function smi64(x, y, k, o) { return gAt(x, y, k, sit64(person17("Mia", o || {}), 22, "#F6C9A0")); }
   function sbe64(x, y, k, o) { return gAt(x, y, k, sit64(person17("Ben", o || {}), 26, "#33437F")); }
+  function smo64(x, y, k) { return gAt(x, y, k, sit64(np23(mo(0, 0, 1)), 8, "#AEB8C8", "#FF8FB1", 24, 15, 9)); }
+  function sgm64(x, y, k) { return gAt(x, y, k, sit64(gma30({ c: "purple" }), 8, "#8A4FE0", "#FF8FB1", 24, 16, 10)); }
+  function sbl64(x, y, k, no) { return gAt(x, y, k, sit64(np23(prof(0, 0, 1)) + (no ? '<circle cy="-40" r="14" fill="#1E2A4A"' + s19("#5B6B86", 4) + '/><path d="M-5 -40 q-10 8 -4 20 M5 -40 q10 6 5 18" fill="none"' + s19("#FFC93C", 4) + "/>" : gAt(0, -40, 0.62, knb64(30))), 8, "#5FA8A6", "#3E8E8C", 24, 18, 11)); }
   function rug64(x, y, k) { return gAt(x, y, k, '<path d="M-150 14 L-116 -24 H116 L150 14Z" fill="#F4F6FA"' + s19("#5B6B86", 5) + '/><path d="M-60 -22 L-78 12 M0 -22 V12 M60 -22 L78 12 M-132 -6 H132"' + s19("#A9B4C6", 6) + "/>"); }
   function bsk64(x, y, k) { return gAt(x, y, k, '<path d="M-24 -26 Q0 -62 24 -26" fill="none"' + s19("#5A3410", 6) + '/><path d="M-32 -28 H32 L25 0 H-25Z" fill="#C98A45"' + s19("#5A3410", 5) + '/><path d="M-28 -14 H28"' + s19("#5A3410", 3) + "/>"); }
   // the picnic at the foot of the hill; sit: all sit, no: the knob is gone, n: colours
   function pic64(o) {
     o = o || {}; var q = o.o ? { face: "o" } : {}, s = o.sit;
-    return twn64(o.n || 0, { up: o.up !== 0 }) + rug64(286, 306, 1) + bsk64(286, 296, 0.8) + (s ? smi64(196, 306, 0.86, q) + sbe64(370, 306, 0.86, q) + gAt(440, 312, 0.5, sit64(np23(mo(0, 0, 1)), 8, "#AEB8C8", "#FF8FB1")) + gAt(486, 316, 0.62, sitd64()) + gAt(530, 316, 0.62, sitd64()) : mia64(196, 300, 0.86, q) + ben64(370, 300, 0.86, q) + mo64(440, 312, 0.5) + gAt(486, 316, 0.62, duck18({})) + gAt(530, 316, 0.62, duck18({}))) + blt64(96, 314, 0.76, o.no) + (o.sign ? gAt(300, 214, 0.8, sgn64()) : "") + (o.knob ? gAt(314, 186, 0.3, knb64(20)) : "");
+    // everybody has a log: they stand in front of it, and when they sit, they really sit on it (the ducks sit in the grass)
+    var lg = function (x, w) { return gAt(x, 306, 1, log64(w, 20.500)); }, g = function (x, y, k, w, f) { return s ? lg(x, w) + f : lg(x, w); };
+    return twn64(o.n || 0, { up: o.up !== 0 }) + rug64(284, 306, 0.66) + bsk64(284, 298, 0.8) + g(90, 0, 0, 74, sbl64(90, 306, 0.8, o.no)) + g(178, 0, 0, 72, smi64(178, 306, 0.86, q)) + g(390, 0, 0, 72, sbe64(390, 306, 0.86, q)) + gAt(452, 306, 1, log64(50, 15)) + (s ? smo64(452, 306, 0.6) + gAt(504, 316, 0.62, sitd64()) + gAt(546, 316, 0.62, sitd64()) : blt64(90, 318, 0.76, o.no) + mia64(178, 316, 0.86, q) + ben64(390, 316, 0.86, q) + mo64(452, 316, 0.5) + gAt(504, 316, 0.62, duck18({})) + gAt(546, 316, 0.62, duck18({}))) + (o.sign ? gAt(300, 214, 0.8, sgn64()) : "") + (o.knob ? gAt(314, 186, 0.3, knb64(20)) : "");
   }
   function sitd64() { return '<svg x="-60" y="-80" width="120" height="90" viewBox="-60 -90 120 90">' + '<svg x="-60" y="-90" width="120" height="80" viewBox="-60 -90 120 80">' + duck18({}) + "</svg></svg>"; }
   /* ---------- the sports show on TV ---------- */
@@ -63,8 +74,11 @@
   function cam64(x, y, k, o) { o = o || {}; return gAt(x, y, k, (o.arm ? '<path d="M40 -44 L' + o.arm[0] + " " + o.arm[1] + '"' + s19("#1E2A4A", 13) + '/><path d="M40 -44 L' + o.arm[0] + " " + o.arm[1] + '"' + s19("#FFC93C", 6) + '/><path d="M' + (o.arm[0] - 13) + " " + (o.arm[1] - 13) + " q-10 13 4 24 M" + (o.arm[0] + 13) + " " + (o.arm[1] - 13) + ' q10 13 -4 24" fill="none"' + s19("#1E2A4A", 7) + "/>" + (o.fth ? gAt(o.arm[0], o.arm[1] - 26, 1.5, fth62(0)) : "") : "") + R30(-62, -52, 124, 36, 12, "#4FBF7A", "#1F6B33", 6) + gAt(-26, -48, 0.62, np23(prof(0, 0, 1))) + '<path d="M-54 -146 Q-52 -172 -26 -172 Q0 -172 2 -146Z" fill="#FFC93C"' + s19("#8A5A08", 5) + '/><circle cx="-26" cy="-158" r="8" fill="#fff"' + s19("#8A5A08", 4) + "/>" + mo64(26, -48, 0.66) + '<path d="M4 -108 Q8 -128 26 -128 Q46 -128 48 -108Z" fill="#FFC93C"' + s19("#8A5A08", 4) + "/>" + [-38, 38].map(function (q) { return '<circle cx="' + q + '" cy="-14" r="17" fill="#2B313C"' + s19("#111", 5) + '/><circle cx="' + q + '" cy="-14" r="6" fill="#D9DEE8"/>'; }).join("")); }
   /* ---------- sunrise ---------- */
   function sun64(o) { o = o || {}; return R30(0, 0, 600, 330, 0, "#FFD0A6") + '<circle cx="90" cy="150" r="46" fill="#FFE14D"' + s19("#E08A00", 6) + '/><path d="M0 200 Q160 176 330 198 T600 190 V330 H0Z" fill="#9AD678"/><path d="M0 268 Q260 246 600 266 V330 H0Z" fill="#7ABB57"/>' + gAt(46, 214, 0.42, hse64(84, 70, "#FF9BB3", "#C2378A", "#7E1257")) + gAt(126, 212, 0.42, hse64(78, 84, "#FFD84D", "#E5723A", "#7A3C00")) + gAt(540, 212, 0.42, hse64(84, 74, "#8CC0F5", "#2F6FD6", "#163E86")) + tre64(186, 212, 0.26) + tre64(490, 212, 0.26); }
-  // Hum sits; the friends are tiny in front; stand: they stand and cheer
-  function hms64(o) { o = o || {}; return gAt(o.x || 320, 306, o.k || 0.94, hum64({ sit: 1, f: o.f || "happy", look: [-0.7, 1], R: [96, -60], L: [-96, -60] })) + (o.stand ? mia64(96, 316, 0.46, { arm: "up" }) + ben64(134, 316, 0.46, { arm: "up" }) + gma64(172, 316, 0.46, { arm: "up" }) + mo64(204, 316, 0.3) + blt64(56, 316, 0.4) : smi64(96, 316, 0.46, {}) + sbe64(134, 316, 0.46, {}) + gAt(172, 316, 0.46, gma30({ c: "purple" })) + mo64(204, 316, 0.3) + blt64(56, 316, 0.4)); }
+  // Hum sits; the friends are tiny in front, on one long log; stand: they stand and cheer; st: they only stand
+  function hms64(o) {
+    o = o || {}; var a = o.stand ? { arm: "up" } : {}, y = 318;
+    return gAt(o.x || 344, 306, o.k || 0.94, hum64({ sit: 1, f: o.f || "happy", look: [-0.7, 1], R: [96, -60], L: [-96, -60] })) + gAt(124, o.stand || o.st ? 308 : y, 1, log64(212, 13)) + (o.stand || o.st ? blt64(42, y, 0.46) + mia64(90, y, 0.54, a) + ben64(130, y, 0.54, a) + gma64(172, y, 0.54, a) + mo64(208, y, 0.36) : sbl64(42, y, 0.5) + smi64(90, y, 0.54, {}) + sbe64(130, y, 0.54, {}) + sgm64(172, y, 0.54) + smo64(208, y, 0.46));
+  }
   /* ---------- the poster ---------- */
   function sheet33() { document.body.classList.add("posterMode"); TK33++; show('<div class="poster map9 tmap tmap17 tmap19 tmap20 tmap21 tmap22 tmap29 tmap30 tmap33 tmap35 tmap36 tmap37 tmap38 tmap39 tmap40 tmap44 tmap45 tmap47 tmap48 tmap50 tmap51 tmap54 tmap58 tmap59 tmap62 tmap63 tmap64" id="poster"></div>'); pst64(); }
   function pst64() {
