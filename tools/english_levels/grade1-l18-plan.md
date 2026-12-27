@@ -1,4 +1,4 @@
-# Grade 1, level 18: plan, version 3, the upgrade (waits for the owner)
+# Grade 1, level 18: plan, version 3, the upgrade (approved)
 `g1-because-so`, "Why Is the Cow on the Roof?" 《牛怎么上了屋顶？》 L.1.1.g Use frequently occurring conjunctions (e.g., and, but, or, so, because). This level: because, so. (and, or, but: level 17)
 
 - Known: conjunction = a word that joins (17); the question word why (Kindergarten); simple present; adjectives (12).

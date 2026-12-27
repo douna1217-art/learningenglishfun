@@ -1,4 +1,4 @@
-# Grade 1, level 19: plan, version 3, the upgrade (waits for the owner)
+# Grade 1, level 19: plan, version 3, the upgrade (approved)
 `g1-telling-asking`, "The Rocket That Answers" 《会回答的火箭》 L.1.1.j Produce and expand complete simple and compound declarative, interrogative, imperative, and exclamatory sentences in response to prompts. (here: declarative and interrogative, simple); L.1.2.b Use end punctuation for sentences.
 
 - Known (Kindergarten): capital letter at the start; the names period and question mark; question words who, what, where, when, why, how. Known here: am, is, are and can in simple sentences; adjectives.
