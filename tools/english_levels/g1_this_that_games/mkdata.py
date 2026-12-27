@@ -12,9 +12,9 @@ MZH = {'this': 'this：一个，在船长身边！', 'that': 'that：一个，�
 pair = lambda w: ['this', 'that'] if w in ('this', 'that') else ['these', 'those']
 # game 1: Bolt's long arm; [name, how many, far?] the first one is right
 for i, w, noun, s, a, b, C, rq in [
-    ('umb', 'that', 'umbrella', 'It rains!', 'Bring me ', '!', [['umbrella', 1, 1], ['umbrella', 1, 0]], 'The umbrella is far away. Bring me \u2610 umbrella!'),
+    ('umb', 'that', 'umbrella', 'It rains! One umbrella is broken!', 'Bring me ', '!', [['umbrella', 1, 1], ['umbrella', 2, 1], ['umbrella', 1, 0]], 'The umbrella is far away. Bring me \u2610 umbrella!'),
     ('cake', 'this', 'cake', 'The baby is hungry!', 'Give the baby ', '!', [['cake', 1, 0], ['cake', 1, 1]], 'The cake is near me. Give the baby \u2610 cake!'),
-    ('boots', 'those', 'boots', 'Oh no! Wet feet!', 'Bring me ', '!', [['boot', 2, 1], ['boot', 1, 1], ['boot', 2, 0]], 'The two boots are far away. Bring me \u2610 boots!'),
+    ('boots', 'those', 'boots', 'Oh no! Wet feet! And look, a crab!', 'Bring me ', '!', [['boot', 2, 1], ['boot', 1, 1], ['boot', 2, 0]], 'The two boots are far away. Bring me \u2610 boots!'),
     ('bkt', 'these', 'buckets', 'Oh no! Water in the boat!', 'Give Bolt ', '!', [['bucket', 2, 0], ['bucket', 1, 0], ['bucket', 2, 1]], 'The two buckets are near me. Give Bolt \u2610 buckets!')]:
     t = a + w + ' ' + noun + b; line('s1_' + i, 't', s); line('q1_' + i, 't', t); line('a1_' + i, 't', '%s %s!' % (w.capitalize(), noun)); ex('e1_' + i, 'The captain says: %s %s. %s' % (w, noun, MEAN[w]), '船长说的是 %s %s。%s' % (w, noun, MZH[w]))
     D['G1'].append(dict(id=i, w=w, s=s, t=t, C=C, tag=TAG[w], q=rq, ro=pair(w), ra=w, vt=t))
@@ -47,7 +47,7 @@ NM = ['Dot', 'Berry', 'Button']
 for k, sp, t in [
     ('i1', 't', 'The boat must go, but the captain needs help! Listen to the captain, and tap the thing. The long arm of Bolt brings it!'),
     ('i2', 't', 'We make photos for the family of the ladybug! Tap the word. The word sends the camera!'),
-    ('i3', 't', 'So much fog! Somebody calls from a hill. Who says it? Listen, and tap the hill!'),
+    ('i3', 't', 'Two friends stand in the fog! Somebody calls! Who says it? Listen, and tap the cloud!'),
     ('fin1', 't', 'The boat is dry! Off we go!'), ('fin2', 't', 'What a lot of photos!'), ('fin3', 't', 'The fog is gone! Now we see the way!'), ('fin4', 't', 'Look! The island! The family is there!'),
     ('f1', 't', 'The boat sails out to sea!'), ('f2', 't', 'The boat sails into the fog!'), ('f3', 't', 'Night comes. The boat sails to the island!'),
     ('g1', 't', 'The photo party! The family looks at the photos!'), ('g2', 't', 'Now you have the telescope! Where do you look?'),

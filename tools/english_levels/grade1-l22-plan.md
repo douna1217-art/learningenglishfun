@@ -1,4 +1,4 @@
-# Grade 1, level 22: plan, version 2, the upgrade (proposal, waiting for the owner)
+# Grade 1, level 22: plan, version 2, the upgrade (approved)
 `g1-dates`, "The Box That Says Wait" 《不许现在打开的盒子》 L.1.2.a Capitalize dates and names of people. (here: dates); L.1.2.c Use commas in dates and to separate single words in a series. (here: dates)
 
 - Known: names of people start with a capital letter (2), before / after (16), the comma in front of so (18) and and (21), commands (20).

@@ -56,7 +56,7 @@
   };
   function ph58(k, w, r) { return pho58(PH58[k](), w, w * 0.55, { r: r || 0 }); }
   /* ---------- two hills in the fog ---------- */
-  function shp58() { return '<path d="M-36 0 Q-50 -66 -30 -98 Q-24 -138 0 -138 Q24 -138 30 -98 Q50 -66 36 0Z" fill="#5A6788"' + s19("#3A4566", 5) + "/>"; } // who is it?
+  function shp58() { return '<path d="M-36 0 Q-50 -66 -30 -98 Q-24 -138 0 -138 Q24 -138 30 -98 Q50 -66 36 0Z" fill="#5A6788"' + s19("#3A4566", 5) + '/><circle cx="-13" cy="-100" r="10" fill="#fff"/><circle cx="13" cy="-100" r="10" fill="#fff"/><circle cx="-11" cy="-99" r="4.500" fill="#1E2A4A"/><circle cx="15" cy="-99" r="4.500" fill="#1E2A4A"/>'; } // who is it? somebody with two eyes
   function fog58() { return [[-62, -10, 30], [58, -12, 32], [-34, -34, 32], [30, -38, 34], [-2, -14, 38], [-54, -58, 22], [56, -60, 20]].map(function (c) { return '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + c[2] + '" fill="#EDF2F9"/>'; }).join("") + '<path d="M-52 -30 q14 -14 28 0 M10 -36 q14 -14 28 0 M-20 -6 q14 -14 28 0" fill="none"' + s19("#C3CEE0", 5) + "/>"; }
   function bbl58(t, w, d, e) { w = w || 84; var x = e ? -d * (w / 2 - 22) : d * -16; return '<g class="pop28"><path d="M' + (x - 10) + " 20 L" + (x - d * (e ? 30 : 10)) + " " + (e ? 42 : 48) + " L" + (x + 12) + ' 20Z" fill="#fff"' + s19("#1E2A4A", 4) + "/>" + R30(-w / 2, -26, w, 50, 16, "#fff", "#1E2A4A", 4) + '<path d="M' + (x - 6) + " 22 H" + (x + 8) + '"' + s19("#fff", 6) + "/>" + (t ? txt58(t, 0, 9, 26) : [-20, 0, 20].map(function (z) { return '<circle cx="' + z + '" cy="0" r="6" fill="#5B6B86"/>'; }).join("")) + "</g>"; }
   // the ostrich with one or both wings where you want them (from the front, feet at (0, 0), 230 high): o.L, o.R = [x, y]
