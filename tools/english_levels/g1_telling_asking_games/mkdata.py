@@ -43,13 +43,13 @@ for i, a, job, voice, C, ok, no, en, zh in [
     assert sorted(C) == sorted(ok) == sorted(no) and C != ok and C != no
     e = '?.' if a == 'ask' else '.?'; so, sn = CAP(' '.join(ok)) + e[0], CAP(' '.join(no)) + e[1]; line('q4_' + i, 't', voice); line('a4_' + i, 't', so); line('w4_' + i, 't', sn)
     item(4, i, a, so, job + ' \u2610', [so, sn], so, job=job, C=C, good=ok, other=no); ex('e4_' + i, en, zh)
-ex('e4_fit', 'This word does not fit here. Try another word!', '这个词放在这里接不上，换一个词试试！')
+ex('e4_fit', 'Not here! Try another word first!', '这张卡先不放这里，换一张试试！')
 for k, sp, t in [
     ('i1', 't', 'Zuzu comes from the dark planet Huh. We need stars for Zuzu! Push the right sentence into the box!'),
     ('i2', 't', 'The words sit in the pond! One word must jump! Pull it back, and let go!'),
     ('i3', 't', 'Here comes a plane with a sentence! But the end mark is gone! Fly to the period, or to the question mark!'),
     ('i4', 't', 'Zuzu walks through the town! Put the words in order, and Zuzu says the sentence!'),
-    ('box', 'mons', 'Yes!'), ('oh', 'mons', 'Oh.'), ('yes', 't', 'Yes!'), ('no', 't', 'No!'), ('drv', 'w', 'Yes! Come in!'), ('cok', 'p', 'Yes! Very hot!'), ('mia', 'k2', 'Thank you!'), ('mia0', 'k2', 'I do not know!'), ('fr', 'm', 'We see you!'), ('fr0', 'm', 'We do not know!'), ('nod', 'w', 'Oh, good! Bye!'), ('nod2', 'p', 'Oh, good! Bye!'),
+    ('box', 'mons', 'Yes!'), ('oh', 'mons', 'Oh.'), ('yes', 't', 'Yes!'), ('no', 't', 'No!'), ('drv', 'w', 'Yes! Hop on!'), ('cok', 'p', 'Yes! Very hot!'), ('mia', 'k2', 'Thank you!'), ('mia0', 'k2', 'I do not know!'), ('fr', 'm', 'We see you!'), ('fr0', 'm', 'We do not know!'), ('nod', 'w', 'Oh, good! Bye!'), ('nod2', 'p', 'Oh, good! Bye!'),
     ('fin1', 't', 'Listen! The box band! Four more stars!'), ('fin2', 't', 'What a jump! Look at all the stars!'), ('fin3', 't', 'Good job, parrot! And good night, pilot!'), ('fin4', 't', 'There is the rocket! And all the friends!'),
     ('f1', 't', 'Come on, Zuzu! To the pond!'), ('f2', 't', 'Come on, Zuzu! To the tower!'), ('f3', 't', 'Come on, Zuzu! To the town!'),
     ('g0', 't', 'Three more stars! Ask your own questions! Tap a picture!'), ('g1', 't', 'All the stars are on! Now press the red button!'), ('g2', 't', 'Three! Two! One! Go!'), ('g3', 't', 'Look at the dark planet Huh! The stars bring the light! One window! Two windows! All the windows!'), ('g4', 't', 'Oh! A paper plane! A letter from Huh!'), ('lt', 'k', 'We are happy. Are you happy?'), ('g5', 't', 'Now you answer! Tap a sentence!'), ('g6', 't', 'Huh learned to answer! And now we sing!'),
