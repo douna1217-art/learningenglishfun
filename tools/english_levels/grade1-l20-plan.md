@@ -1,4 +1,4 @@
-# Grade 1, level 20: plan, version 2, the upgrade
+# Grade 1, level 20: plan, version 2, the upgrade (approved)
 `g1-commands-exclamations`, "The Hill That Snores" 《会打呼噜的小山》 L.1.1.j Produce and expand complete simple and compound declarative, interrogative, imperative, and exclamatory sentences in response to prompts. (here: imperative and exclamatory, simple); L.1.2.b Use end punctuation for sentences.
 
 - Known (level 19): statement + period, question + question mark, capital letter. Known: action verbs, adjectives, a / an. Kindergarten: names of the end marks.

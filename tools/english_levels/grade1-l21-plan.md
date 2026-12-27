@@ -1,4 +1,4 @@
-# Grade 1, level 21: plan, version 2, the upgrade
+# Grade 1, level 21: plan, version 2, the upgrade (approved)
 `g1-grow-sentences`, "The Hungry Sentence" 《肚子饿的句子》 L.1.1.j Produce and expand complete simple and compound declarative, interrogative, imperative, and exclamatory sentences in response to prompts. (here: expand a simple statement, and join two into a compound one)
 
 - Known: nouns, verbs, adjectives (12), where: under, behind, between, in, on (15), when: before, during, after + noun (16), and between two words (17), a comma in front of so (18), statement + period (19).
