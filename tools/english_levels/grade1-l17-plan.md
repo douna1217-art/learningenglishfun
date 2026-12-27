@@ -1,4 +1,4 @@
-# Grade 1, level 17: plan, version 3, the upgrade (waits for the owner)
+# Grade 1, level 17: plan, version 3, the upgrade (approved)
 `g1-and-or-but`, "Who Sits at Table 7?" 《7 号桌坐着谁？》 L.1.1.g Use frequently occurring conjunctions (e.g., and, but, or, so, because). This level: and, or, but between two words. because, so are level 18.
 
 - Known: nouns, adjectives (12), a / an / the (13), colours, food words.
@@ -34,3 +34,10 @@ Ending: the child makes its own party menu with two dishes and the word and or o
 Teaser for level 18: in the morning a trail of strange footprints leads out of the restaurant. "Why?"
 Song: twist with saxophone, guitar and claps (new style), about 20 s, singers in turns, no harmony:
 Soup and cake, a yummy plate! / Milk or juice? Pick one, don't wait! / Red or blue? Now you decide! / Big but shy, come out, don't hide! / Small but strong, we twist all night! / You and I can dance just right!
+
+## The rule, taught clearly (the owner's rule)
+- Name: and, or, but are conjunctions: words that join two words.
+- and: both! noun + and + noun (soup and cake). or: only one! noun + or + noun (soup or cake). but: a surprise! adjective + but + adjective (small but strong).
+- How the phrase is built: word + conjunction + word; the conjunction stands in the middle. Shown as a lit formula with labels in the scenes and, or, but, and on the poster.
+- How to choose: Do I want both? and. Only one? or. Is it a surprise? but.
+- After two examples the child points out the conjunction in a third.
