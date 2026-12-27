@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 // Browser check of the Grade 1 grammar levels played the way a child plays them (needs Playwright with Chromium):
-//   node tools/grade1_levels_check.js 1 … 12      (1 common nouns, 2 names of people, 3 possessive nouns, 4 singular and plural nouns, 5 nouns with verbs,
-//   6 I he she, 7 me him her, 8 my his her, 9 everyone nothing, 10 past ed, 11 will, 12 adjectives)
+//   node tools/grade1_levels_check.js 1 … 22      (1 common nouns, 2 names of people, 3 possessive nouns, 4 singular and plural nouns, 5 nouns with verbs,
+//   6 I he she, 7 me him her, 8 my his her, 9 everyone nothing, 10 past ed, 11 will, 12 adjectives,
+//   13 a an the, 14 this that these those, 15 where, 16 when, 17 and or but, 18 because so, 19 telling and asking, 20 commands and exclamations, 21 growing sentences, 22 dates)
 // Home page → English Skills → Grammar → Grade 1 → the level with the yellow "Next" ring → the lesson (Start, the voice loads, then Skip)
 //   → the game page → every question of the four games, wrong picks first → the ending and the song → stars, Smart Review cards, the parent report.
 const LV = process.argv[2] || "1", GAMES = [1, 2, 3, 4],
-  ORDER = ["common-nouns", "proper-nouns", "possessive-nouns", "plural-nouns", "noun-verb-match", "subject-pronouns", "object-pronouns", "possessive-pronouns", "indefinite-pronouns", "past-ed", "future-will", "adjectives"].map((x) => "g1-" + x);
+  ORDER = ["common-nouns", "proper-nouns", "possessive-nouns", "plural-nouns", "noun-verb-match", "subject-pronouns", "object-pronouns", "possessive-pronouns", "indefinite-pronouns", "past-ed", "future-will", "adjectives",
+    "articles", "this-that", "prepositions-place", "prepositions-time", "and-or-but", "because-so", "telling-asking", "commands-exclamations", "grow-sentences", "dates"].map((x) => "g1-" + x);
 const [ID, WANT, TAGS, NAME, MISS] = {
   1: ["g1-common-nouns", "4+4+4+4", /^t-1c[abc]$/, /普通名词/, /名称|哪一类/],
   2: ["g1-proper-nouns", "4+4+4+4", /^t-1p[abc]$/, /人名的大写/, /名字|任何一个/],
@@ -19,6 +21,16 @@ const [ID, WANT, TAGS, NAME, MISS] = {
   10: ["g1-past-ed", "4+4+4+4", /^t-1j[abcd]$/, /过去式：加 ed/, /动作|昨天|加 ed 的动词/],
   11: ["g1-future-will", "4+4+4+4", /^t-1k[abcd]$/, /将来时：will/, /现在|正在/],
   12: ["g1-adjectives", "4+4+4+4", /^t-1l[abcd]$/, /形容词/, /颜色|什么样|形容词|反义词/],
+  13: ["g1-articles", "4+4+4+4", /^t-1m[abcd]$/, /冠词/, /a 还是 an|开头的音|用 a/],
+  14: ["g1-this-that", "4+4+4+4", /^t-1n[ab]$/, /指示词/, /近的用/],
+  15: ["g1-prepositions-place", "4+4+4+4", /^t-1f[abcde]$/, /表示地点和方向的介词/, /在|朝着/],
+  16: ["g1-prepositions-time", "4+4+4+4", /^t-1g[abc]$/, /表示时间的介词/, /在……/],
+  17: ["g1-and-or-but", "4+4+4+4", /^t-1q[abc]$/, /用 and, or, but 连接单词/, /和|或者|但是/],
+  18: ["g1-because-so", "4+4+4+4", /^t-1d[ab]$/, /原因和结果/, /原因|结果/],
+  19: ["g1-telling-asking", "4+4+4+4", /^t-1e[ab]$/, /陈述句和疑问句/, /陈述句|疑问句/],
+  20: ["g1-commands-exclamations", "4+4+4+4", /^t-1y[abcd]$/, /祈使句和感叹句/, /祈使句|感叹句|疑问句|陈述句/],
+  21: ["g1-grow-sentences", "4+4+4+4", /^t-1z[abcd]$/, /扩写和连接句子/, /形容词|短语|两个句子/],
+  22: ["g1-dates", "4+4+4+4", /^t-1w[abc]$/, /日期的大写和逗号/, /首字母|逗号|日期/],
 }[LV], TOTAL = WANT.split("+").reduce((a, x) => a + +x, 0), DONE = ORDER.slice(0, ORDER.indexOf(ID));
 const http = require("http"), fs = require("fs"), path = require("path");
 const SITE = path.join(__dirname, "..", "site");
@@ -110,25 +122,51 @@ setTimeout(() => { console.log("TIMED OUT: grade1_levels_check took over 540 s")
       // the place is read at the last moment, so a moving thing cannot get away; an old explanation is marked as seen
       const [x, y] = await fr.evaluate(([H, t]) => { const q = window[H](), i = q.O.indexOf(t), s = document.getElementById("sv").getBoundingClientRect(), k = s.width / 600; document.querySelectorAll("#note .bad").forEach((e) => e.classList.add("seen")); return [s.x + q.X[i] * k, s.y + (Array.isArray(q.Y) ? q.Y[i] : q.Y) * k]; }, [H, t]);
       if (touch) await page.touchscreen.tap(ox + x, oy + y); else await page.mouse.click(ox + x, oy + y); await sleep(120); if (!(await G(H)).can || (await bad())) return; } };
+    // levels 13 to 22: one pick t in game g, round r, made with taps only
+    const seen = () => fr.evaluate(() => document.querySelectorAll("#note .bad").forEach((e) => e.classList.add("seen")));
+    const pick = async (H, g, r, t) => {
+      const free = (z) => until1(([H, z, t]) => window[H] && window[H]().can && (!z || window[H]().z === t), [H, z, t]), lg = LV + "." + g;
+      await free(lg === "15.3" || lg === "16.3"); await seen(); let q = await G(H), i = q.O.indexOf(t); // a moment that comes and goes: the tap waits for it
+      if (lg === "17.1") { await at(q.X[0], yy(q, 0)); if (t === "and") { await sleep(120); await at(q.X[1], yy(q, 1)); } return; } // and: both, or: only one
+      if (lg === "18.3") { await at(q.X[i], yy(q, i)); await until1(() => window.__c && window.__c().st === 1 && window.__c().can); await at(...(await G(H)).L); return; } // a thing on the machine, then the lever
+      if (lg === "19.4") { for (let k = 0; k < q.C.length; k++) { await free(); q = await G(H); await at(q.X[i], yy(q, i)); await sleep(150); } return; } // the whole sentence, card by card
+      await at(q.X[i], yy(q, i));
+    };
+    // every round: a wrong pick first (in the first round all of them), then the right one; some rounds have two or three steps
+    const round = async (H, g, r) => {
+      // the child's own picks on the way (a pot, a sticker, a free firework): any one is right
+      for (;;) { await until1(([H, r]) => (window[H] && window[H]().r === r && window[H]().can) || (window.__k && window.__k().can) || (window.__c && window.__c().free && window.__c().can), [H, r]);
+        const k = await G("__k"), c = await G("__c"), o = k.can ? k : c.free && c.can ? c : 0; if (!o) break; await at(o.X[r % o.X.length], yy(o, 0)); await sleep(300); }
+      if (!r) await shot2(g + "-a");
+      const steps = LV === "20" && g === 3 ? 3 : (await G(H)).steps || 1;
+      for (let z = 0; z < steps; z++) {
+        if (z) await until1(([H, z]) => window[H]().can && window[H]().st === z, [H, z]);
+        let q = await G(H); const good = q.G ? q.O.filter((x) => q.G[x]) : [q.w];
+        for (const t of z ? [] : q.O.filter((t) => !good.includes(t))) { await pick(H, g, r, t); ok(await sees("#note .bad:not(.seen)"), name + ": a wrong pick is explained (game " + g + ", " + t + ")"); if (!R["w" + g]) { R["w" + g] = 1; R.notes.push("g" + g + " wrong: " + await note()); await shot2(g + "-wrong"); } if (r) break; }
+        await pick(H, g, r, good[0]);
+      }
+      ok(await sees("#note .ok"), name + ": the right pick is right (game " + g + ", round " + (r + 1) + ")");
+    };
     let count = 0;
     for (const g of GAMES) {
       const H = "__" + "abcd"[g - 1], n = +WANT.split("+")[g - 1];
       for (let r = 0; r < n; r++) {
+        if (+LV > 12) { await round(H, g, r); count++; ok(r === n - 1 || !(await fr.$("#nextq")), name + ": no Next stop inside game " + g); continue; }
         let q = await ready(H, r); if (!r) await shot2(g + "-a");
         for (const t of q.O.filter((t) => t !== q.w)) { await hit(H, t); ok(await sees("#note .bad:not(.seen)"), name + ": a wrong pick is explained (game " + g + ", " + t + ")"); if (!R["w" + g]) { R["w" + g] = 1; R.notes.push("g" + g + " wrong: " + await note()); await shot2(g + "-wrong"); } await until1((H) => window[H]().can, H); if (g > 1 || r) break; }
         q = await G(H); await hit(H, q.w); ok(await sees("#note .ok"), name + ": the right pick is right (game " + g + ", " + q.w + ")"); count++;
         ok(r === n - 1 || !(await fr.$("#nextq")), name + ": no Next stop inside game " + g); }
-      if (g < 4 && LV !== "12") { await until1(() => window.__q && window.__q().can); await at(...(await G("__q")).P); ok(await sees("#nextq"), name + ": the found thing after game " + g); await shot2(g + "-clue"); await next(); } }
+      if (g < 4 && +LV < 12) { await until1(() => window.__q && window.__q().can); await at(...(await G("__q")).P); ok(await sees("#nextq"), name + ": the found thing after game " + g); await shot2(g + "-clue"); await next(); } }
     ok(count === TOTAL, name + ": all " + TOTAL + " questions", count);
     // the ending: every tap it waits for, until the song and the end screen come
     let taps = 0; for (let z = 0; z < 900 && !(await fr.$("#again")); z++) {
-      const q = await G("__p"); if (await nextq()) { await shot2("5-next" + taps); await sleep(200); if (await nextq()) await tap(fr.locator("#nextq")); await sleep(300); continue; }
+      const q = await G("__p"); if (await nextq()) { await shot2("5-next" + taps); await sleep(200); if (await nextq()) await tap(fr.locator("#nextq").last()); await sleep(300); continue; }
       if (LV === "1" && q.st === 1) { await at(496, 150); taps++; await sleep(400); }
       else if (+LV > 4 && !q.can && (await G("__q")).can) { await at(...(await G("__q")).P); taps++; await sleep(400); } // the found thing after game 4
       else if (LV === "1" && q.can) { await at(...q.S); taps++; await sleep(150); }
-      else if (q.can && q.O) { const i = Math.max(0, q.O.indexOf(q.w)); await at(q.X[i], yy(q, i)); taps++; await sleep(150); }
+      else if (q.can && q.O) { const i = Math.max(0, q.O.indexOf(q.w), q.O.indexOf("key"), LV === "22" && !q.st ? taps % 2 : 0); await at(q.X[i], yy(q, i)); taps++; await sleep(150); }
       await sleep(80); }
-    ok(taps >= 2, name + ": the ending is played", taps);
+    ok(taps >= (LV === "14" ? 1 : 2), name + ": the ending is played", taps);
     await fr.waitForSelector("#again", { timeout: 60000 }); await sleep(1500); await shot2("5-end");
     ok(R.notes.filter((x) => /wrong/.test(x) && /✗/.test(x)).length === GAMES.length, name + ": each wrong pick is explained", R.notes);
     const end = await fr.evaluate(() => ({ t: document.getElementById("stage").textContent, missed: window.__lefTest.missed().length }));

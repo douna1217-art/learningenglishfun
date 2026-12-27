@@ -40,9 +40,9 @@ chords = [[48, 64, 67, 72], [48, 64, 67, 72], [50, 65, 69, 74], [43, 62, 67, 71]
 keep = re.sub(r'CH9 = \[\[.*\]\];', 'CH9 = ' + json.dumps(chords) + ';', keep, count=1); keep = re.sub(r'  var TUNE9 = .*', '  var TUNE9 = ' + json.dumps(tune) + ';', keep, count=1); keep = keep.replace('an original island tune', 'an original movie tune')
 keep = keep.replace('for (var i = 0; i < q.n; i++) if (solo < 0 || solo === i) PART9[i](c, out, next, b);', 'for (var i = 0; i < q.n; i++) if (solo < 0 || solo === i) PART9[i](c, out, next, b);\n      [0, 1, 2, 3].forEach(function (z) { hit4(c, out, next + z * PB9 / 4, "bandpass", z % 2 ? 420 : 620, 0.07, z ? 0.12 : 0.24); });')
 s = s[:i] + keep + P12 + rd('head.js') + rd('base.js') + rd('art38g.js') + rd('art41g.js') + rd('art0.js') + rd('games41a.js') + rd('art60h.js') + rd('art60n.js') + rd('art60t.js') + rd('g0.js') + rd('g1.js') + rd('g2.js') + rd('g3.js') + rd('g4.js') + rd('party60g.js') + s[j:]
-r("'Which fits? \"' + it.s + '\"'", "it.q || 'Which fits? \"' + it.s + '\"'"); r('tag: "t-j" + m,', 'tag: "t-1p" + m,')
+r("'Which fits? \"' + it.s + '\"'", "it.q || 'Which fits? \"' + it.s + '\"'"); r('tag: "t-j" + m,', 'tag: "t-1g" + m,')
 i = s.index('  var TAGNAME = {'); j = s.index('\n', i)
-s = s[:i] + '''  var TAGNAME = { "t-1pa": ["before: earlier than the show", "before 在……之前"], "t-1pb": ["during: while the show is on", "during 在……期间：开始以后、结束以前"], "t-1pc": ["after: when it is over", "after 在……之后"] };''' + s[j:]
+s = s[:i] + '''  var TAGNAME = { "t-1ga": ["before: earlier than the show", "before 在……之前"], "t-1gb": ["during: while the show is on", "during 在……期间：开始以后、结束以前"], "t-1gc": ["after: when it is over", "after 在……之后"] };''' + s[j:]
 s = s.replace('English Skills · Joining Words 2', "English Skills · Oh No, the Moon!").replace('name: "Joining Words 2", nameZh: "从属连词 because, when, if"', 'name: "Oh No, the Moon!", nameZh: "时间介词 before, during, after"')
 r('Great job, bridge builder!', 'The moon is saved!')
 cut('  // after each game: something goes into', '  function nextBtn(cb', '')
