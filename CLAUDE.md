@@ -87,7 +87,10 @@ A kids' English and math site. The owner reviews in Chinese: report in Chinese, 
   - consonant + y → change y to i and add es (baby → babies).
 - **One grown-up woman's voice teaches** (Jenny, -16%): she reads every explanation, question, answer and rule in the lesson. Mo and the other characters may say a short fun line now and then (at most one in a scene), never the grammar.
 - **The break in a lesson is one step**: the question stands on the lesson page, and one tap on "I am ready! Go on! 继续" plays straight on into the next scene. No second Next button, and no way back over the start page.
-- **Sound words are heard as sounds, never spelled**: the voice reads "Sh!" as "S, H", and "Brrr", "Psst", "Achoo", "Ssss" wrongly too, and "Hm" as "H, M" (write "Hmm"). After the voices of a level are made, run `python3 tools/english_levels/fixono.py FOLDER` (it puts the real sound into the mp3 and changes no time), then check with the recognizer: **cut the sound out and listen to it alone** (in a whole sentence the recognizer writes "Hm" also for the letters).
+- **Sound words are heard as sounds, never spelled** (the owner's standing rule: find them yourself and give them the right sound, without being asked):
+  - the voice spells "Sh!" as "S, H" and "Hm" as "H, M", and reads "Brrr", "Psst", "Achoo", "Ssss", "Fffff" wrongly too;
+  - every new `build.py` starts with the check from `g1_dates_games/build.py`: `tools/english_levels/fixono.py` finds every sound word, puts the real sound into the mp3 (no time changes), cuts it out and listens to it alone. A wrong or unknown sound word stops the build;
+  - an unknown one ("Pfft") is taught to `fixono.py` first. Sound words that are real words (Moo, Boom, Vroom) are checked with the speech recognizer.
 - Narration is slow. One Pause/Play toggle sits below the stage.
 - Narration never says "blank" for a gap in a sentence: the voice pauses there (about one second) instead.
 - Each game item has only ONE answer in its tray that fits.

@@ -1,3 +1,5 @@
+# every sound word (Sh, Hm, Fffff, Achoo ...) is found, said as a sound and heard alone; a wrong one stops the build
+if 'scan' not in __import__('sys').argv and __import__('subprocess').run(['python3', '/home/user/learningenglishfun/tools/english_levels/fixono.py', __import__('os').path.dirname(__import__('os').path.abspath(__file__))], env=dict(__import__('os').environ, BANK=__import__('os').path.dirname(__import__('os').path.abspath(__file__)) + '/../ono/bank')).returncode: raise SystemExit('SOUND WORD WRONG')
 # Builds The Box That Says Wait (days, months, dates, Grade 1) games from the joining-words games page (cjg/build.py output). SITE=1 writes the site version.
 import json, os, re, base64, shutil, subprocess
 SITE = os.environ.get('SITE') == '1'; H = os.path.dirname(os.path.abspath(__file__)); REPO = '/home/user/learningenglishfun'; ID = 'g1-dates'

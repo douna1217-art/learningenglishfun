@@ -37,9 +37,10 @@ def lpc(x,p=22):
 rng=np.random.RandomState(7)
 def fric(v,word,ms,vibr=0): # the noise of the first consonant of a word, in this voice, held for ms
     x=tts(v,word+'!'); a,_=segs(x)[0]; best=None
-    y=x[a:a+int(.16*SR)]; n=720
+    a=max(0,a-int(.12*SR)) if word=='fee' else a; y=x[a:a+int(.28*SR if word=='fee' else .16*SR)]; n=720
     for i in range(0,len(y)-n,120):
         z=y[i:i+n]; zc=np.mean(np.abs(np.diff(np.sign(z))))/2; q=zc*np.sqrt((z**2).mean())
+        if zc>(.5 if word=='fee' else .25) and (z**2).mean()>1e-6: q+=1 # only the breath of the consonant: the f is so weak that the vowel after it would win
         if best is None or q>best[0]: best=(q,z)
     N=int(ms/1000*SR); e=lfilter([1],lpc(best[1]),rng.randn(N+400))[400:]; e/=np.sqrt((e**2).mean())
     if vibr: t=np.arange(N)/SR; e=e*.45+.9*lfilter([.08],[1,-.92],np.sign(np.sin(2*np.pi*vibr*t))); e/=np.sqrt((e**2).mean())
@@ -104,6 +105,37 @@ def folder(d):
         if ok: save(x,f); W['_o_'+k]=hashlib.md5(open(f,'rb').read()).hexdigest()
     if out: json.dump(W,open(d+'/wb.json','w')) if os.path.exists(d+'/wb.json') else json.dump({k:v for k,v in W.items()},open(d+'/ono.json','w'))
     return out
+OK={'tv','dj','mr','mrs','dr','pj','pjs','zip','nth','cd','pc'} # letters and short forms, no sounds
+KNOWN=re.compile(r"(h+m+|m{2,}|a+h+|o+h+|w+h+e+|e+k+|y+a+y+|u+g+h+)$")
+def feel(x): # the parts of the sound that are low (a voice) and high (a breath)
+    f=np.fft.rfftfreq(720,1/SR); A=[]
+    for i in range(0,len(x)-720,240): q=np.abs(np.fft.rfft(x[i:i+720]*np.hanning(720)))**2; A.append((q[(f>80)&(f<1000)].sum(),q[f>2000].sum(),q.sum()+1e-12))
+    A=np.array(A); on=A[:,2]>A[:,2].max()*.01; return ((A[:,0]/A[:,2]>.6)&on).sum()/on.sum(),((A[:,1]/A[:,2]>.6)&on).sum()/on.sum()
+def check(d): # cut every sound word out and listen to it alone; also find words that nobody knows how to say
+    d=d.rstrip('/'); d=d+'/voice' if os.path.exists(d+'/voice/lines.txt') else d; bad=[]; n=0
+    W=json.load(open(d+'/wb.json')) if os.path.exists(d+'/wb.json') else {}
+    for l in open(d+'/lines.txt'):
+        p=l.rstrip('\n').split('|',2)
+        if len(p)<3 or re.search(r"ends? (with|in) \w+",p[2]) and not PAT.search(re.sub(r"ends? (with|in) \w+",'',p[2])): continue
+        mp=f'{d}/{p[0]}.mp3'; used=set()
+        for w in re.findall(r"(?<![\w'-])[A-Za-z]{2,}(?![\w'-])",p[2]):
+            lw=w.lower(); snd=PAT.fullmatch(lw) or re.fullmatch(r"h+m+|m{2,}",lw)
+            if not snd:
+                if (not re.search('[aeiouy]',lw) or re.search(r'(.)\1\1',lw)) and lw not in OK and not w.isupper() and not KNOWN.match(lw): bad.append((mp,w,'unknown sound word: teach fixono.py how it sounds'))
+                continue
+            if not os.path.exists(mp): continue
+            wb=W.get(p[0]) or []; t=[i for i in range(len(wb)) if i not in used and wb[i][0].lower().strip(".,!?'\"")==lw]
+            if not t: bad.append((mp,w,'no time for this word')); continue
+            i=t[0]; used.add(i); x=load(mp); a=wb[i][1]/1000; b=next((q[1]/1000 for q in wb[i+1:] if q[1]>wb[i][1]+60),len(x)/SR); y=x[int(max(0,a-.03)*SR):int(min(b-.04,a+1.6)*SR)]
+            if len(y)<2400 or np.abs(y).max()<.01: bad.append((mp,w,'nothing is heard')); continue
+            n+=1; lo,hi=feel(y); k='hum' if re.fullmatch(r"h+m+|m{2,}",lw) else kind(lw)
+            if k in('sh','ss','ff','pst') and (hi<.6 or lo>.25): bad.append((mp,w,f'should be a breath, sounds like a voice (low {lo:.2f}, high {hi:.2f})'))
+            if k=='hum' and (lo<.9 or hi>.05): bad.append((mp,w,f'should be a hum, sounds like letters (low {lo:.2f}, high {hi:.2f})'))
+    return n,bad
 if __name__=='__main__':
     for d in sys.argv[1:]:
         for o in folder(d): print(*o)
+    B=[]
+    for d in sys.argv[1:]: n,b=check(d); B+=b; print('sound words heard alone:',d,n,'right' if not b else 'NOT RIGHT')
+    for b in B: print('  WRONG',*b)
+    if B: sys.exit(1)

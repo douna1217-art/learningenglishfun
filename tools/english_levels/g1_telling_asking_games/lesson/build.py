@@ -1,3 +1,5 @@
+# every sound word (Sh, Hm, Fffff, Achoo ...) is found, said as a sound and heard alone; a wrong one stops the build
+if 'scan' not in __import__('sys').argv and __import__('subprocess').run(['python3', '/home/user/learningenglishfun/tools/english_levels/fixono.py', __import__('os').path.dirname(__import__('os').path.abspath(__file__))], env=dict(__import__('os').environ, BANK=__import__('os').path.dirname(__import__('os').path.abspath(__file__)) + '/../ono/bank')).returncode: raise SystemExit('SOUND WORD WRONG')
 import json, base64, subprocess, sys, os, re
 SITE = os.environ.get('SITE') == '1'; SCAN = 'scan' in sys.argv; D = 'voice/'; ST = '../mt/'
 CP = '../cp/'; FC = '../fc/'; ID = 'g1-telling-asking'; WM = '../wm/'; PO = '../mp/'; CS = '../cs/'; LF = '../lf/'; CN = '../cn/'; CR = '../cr/'
