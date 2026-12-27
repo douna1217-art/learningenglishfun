@@ -32,19 +32,23 @@ for i, a, s, en, zh in [
     ('pilot', 'ask', 'Is the pilot asleep', 'The word Is stands first. The sentence asks something, so it ends with a question mark!', 'Is 在最前面，是疑问句，句末用问号！')]:
     e = '.' if a == 'tell' else '?'; line('q3_' + i, 't', s + e); item(3, i, a, s + e, s + ' \u2610', ['.', '?'], e, s=s, side=1 if i in ('sun', 'pilot') else 0); ex('e3_' + i, en, zh)
 line('z3_sun', 'k', 'Is the sun hot?'); line('p3_sun', 'v', 'The sun is hot.'); line('z3_clouds', 'k', 'Are the clouds white?'); line('p3_clouds', 'v', 'The clouds are white.')
-# game 4: Zuzu in town. f = the two first words, ok first; r = the rest after each of them
-for i, a, job, voice, f, r, en, zh in [
-    ('bus', 'ask', 'Ask the driver!', 'Zuzu does not know the bus. Ask the driver!', ['Is', 'This'], ['this the bus?', 'is the bus.'], 'The word This stands first, so the sentence only tells. Zuzu wants an answer: put the word Is first!', 'This is... 是陈述句，只是告诉。Zuzu 想得到回答：把 is 放在最前面！'),
-    ('hat', 'tell', 'Tell Mia!', 'Mia asks: Is your hat blue? Tell Mia!', ['My', 'Is'], ['hat is red.', 'my hat red?'], 'The word Is stands first, so this is a question. Mia wants an answer: put the word My first!', 'Is 在最前面，这是疑问句。Mia 想得到回答：把 My 放在最前面！'),
-    ('soup', 'ask', 'Ask the cook!', 'Is the soup hot or cold? Zuzu does not know. Ask the cook!', ['Is', 'The'], ['the soup hot?', 'soup is hot.'], 'The soup stands first, so the sentence only tells. Zuzu wants an answer: put the word Is first!', 'The soup is... 是陈述句，只是告诉。Zuzu 想得到回答：把 is 放在最前面！'),
-    ('here', 'tell', 'Tell the friends!', 'The friends call: Where are you? Tell the friends!', ['We', 'Are'], ['are here.', 'we here?'], 'The word Are stands first, so this is a question. The friends want an answer: put the word We first!', 'Are 在最前面，这是疑问句。朋友们想得到回答：把 We 放在最前面！')]:
-    ok, no = f[0] + ' ' + r[0], f[1] + ' ' + r[1]; line('q4_' + i, 't', voice.replace('Is the soup hot or cold?', 'Hot or cold?')); line('a4_' + i, 't', ok); line('w4_' + i, 't', no)
-    item(4, i, a, ok, job + ' \u2610', [ok, no], ok, job=job, f=f, rs=r, side=0 if i in ('hat', 'soup') else 1); ex('e4_' + i, en, zh)
+# game 4: Zuzu in town. The child builds the whole sentence. C = the cards as they lie there (small letters), ok / no = the two sentences these cards can make; only ok fits the situation.
+# Words that can also start another good sentence ("Here we are.") are not used: one answer only.
+CAP = lambda s: s[0].upper() + s[1:]
+for i, a, job, voice, C, ok, no, en, zh in [
+    ('bus', 'ask', 'Ask the driver!', 'Zuzu must go to the rocket, but Zuzu does not know the bus. Ask the driver!', ['the bus', 'this', 'is'], ['is', 'this', 'the bus'], ['this', 'is', 'the bus'], 'The word This stands first, so the sentence only tells. Zuzu wants an answer: put the word Is first!', 'This is... 是陈述句，只是告诉。Zuzu 想得到回答：把 is 放在最前面！'),
+    ('hat', 'tell', 'Tell Mia!', 'Mia asks: Is your hat blue? Look at the hat, and tell Mia!', ['is', 'red', 'my hat'], ['my hat', 'is', 'red'], ['is', 'my hat', 'red'], 'The word Is stands first, so this is a question. Mia wants an answer: put the words My hat first!', 'Is 在最前面，这是疑问句。Mia 想得到回答：把 my hat 放在最前面！'),
+    ('soup', 'ask', 'Ask the cook!', 'The soup smells good! Hot or cold? Zuzu does not know. Ask the cook!', ['the', 'hot', 'is', 'soup'], ['is', 'the', 'soup', 'hot'], ['the', 'soup', 'is', 'hot'], 'The soup stands first, so the sentence only tells. Zuzu wants an answer: put the word Is first!', 'The soup is... 是陈述句，只是告诉。Zuzu 想得到回答：把 is 放在最前面！'),
+    ('here', 'tell', 'Tell the friends!', 'The friends call: Can you see the rocket? Tell the friends!', ['see', 'can', 'it', 'we'], ['we', 'can', 'see', 'it'], ['can', 'we', 'see', 'it'], 'The word Can stands first, so this is a question. The friends want an answer: put the word We first!', 'Can 在最前面，这是疑问句。朋友们想得到回答：把 we 放在最前面！')]:
+    assert sorted(C) == sorted(ok) == sorted(no) and C != ok and C != no
+    e = '?.' if a == 'ask' else '.?'; so, sn = CAP(' '.join(ok)) + e[0], CAP(' '.join(no)) + e[1]; line('q4_' + i, 't', voice); line('a4_' + i, 't', so); line('w4_' + i, 't', sn)
+    item(4, i, a, so, job + ' \u2610', [so, sn], so, job=job, C=C, good=ok, other=no); ex('e4_' + i, en, zh)
+ex('e4_fit', 'This word does not fit here. Try another word!', '这个词放在这里接不上，换一个词试试！')
 for k, sp, t in [
     ('i1', 't', 'Zuzu comes from the dark planet Huh. We need stars for Zuzu! Push the right sentence into the box!'),
     ('i2', 't', 'The words sit in the pond! One word must jump! Pull it back, and let go!'),
     ('i3', 't', 'Here comes a plane with a sentence! But the end mark is gone! Fly to the period, or to the question mark!'),
-    ('i4', 't', 'Zuzu walks through the town! Tap the first word, and Zuzu says the sentence!'),
+    ('i4', 't', 'Zuzu walks through the town! Put the words in order, and Zuzu says the sentence!'),
     ('box', 'mons', 'Yes!'), ('oh', 'mons', 'Oh.'), ('yes', 't', 'Yes!'), ('no', 't', 'No!'), ('drv', 'w', 'Yes! Come in!'), ('cok', 'p', 'Yes! Very hot!'), ('mia', 'k2', 'Thank you!'), ('mia0', 'k2', 'I do not know!'), ('fr', 'm', 'We see you!'), ('fr0', 'm', 'We do not know!'), ('nod', 'w', 'Oh, good! Bye!'), ('nod2', 'p', 'Oh, good! Bye!'),
     ('fin1', 't', 'Listen! The box band! Four more stars!'), ('fin2', 't', 'What a jump! Look at all the stars!'), ('fin3', 't', 'Good job, parrot! And good night, pilot!'), ('fin4', 't', 'There is the rocket! And all the friends!'),
     ('f1', 't', 'Come on, Zuzu! To the pond!'), ('f2', 't', 'Come on, Zuzu! To the tower!'), ('f3', 't', 'Come on, Zuzu! To the town!'),
