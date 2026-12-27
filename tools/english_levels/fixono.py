@@ -57,6 +57,8 @@ def clip(v,k,room):
         m=len(x)//2; g=int(.05*SR); core=x[m-2*g:m+2*g]; mid=np.zeros(int(.3*SR)+len(core)); h=np.hanning(len(core)); W=np.zeros(len(mid)); i=0
         while i+len(core)<=len(mid): mid[i:i+len(core)]+=core*h; W[i:i+len(core)]+=h; i+=g+rng.randint(-60,60)
         mid=mid/np.maximum(W,.2); f=int(.03*SR); u=np.linspace(0,1,f); y=np.concatenate([x[:m-f],x[m-f:m]*(1-u)+mid[f:2*f]*u,mid[2*f:-2*f],mid[-2*f:-f]*(1-u)+x[m:m+f]*u,x[m+f:]]); t=np.arange(len(y))/SR; y=y*np.where(t<.07,1,.5+.5*np.sin(2*np.pi*24*t)**2*1.0); x=y
+    if k=='hm' and len(x)<.45*SR: # Jenny's hmm is too short to be noticed: longer, the same pitch
+        y=subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af',f'atempo={max(.5,len(x)/(.55*SR)):.3f}','-f','f32le','-'],input=x.astype('<f4').tobytes(),stdout=subprocess.PIPE).stdout; x=np.frombuffer(y,dtype='<f4').astype(float)
     x=x/np.sqrt((x**2).mean()+1e-9)
     n=int(room/1000*SR)
     if len(x)>n: # a little faster, the same pitch
@@ -83,8 +85,7 @@ def folder(d):
         if len(p)<3: continue
         k,vv,t=p; J=[m for m in PAT.finditer(t)]
         if 'ends with sh' in t or not J or not os.path.exists(f'{d}/{k}.mp3'): continue
-        v=V[vv]; J=[m for m in J if kind(m[0])!='hm' or 'Jenny' not in v[0]]
-        if not J: continue
+        v=V[vv]
         f=f'{d}/{k}.mp3'; md=hashlib.md5(open(f,'rb').read()).hexdigest()
         if W.get('_o_'+k)==md: continue
         wb=W.get(k) or fresh(v,t); x=load(f); sp=np.sqrt((x[np.abs(x)>.02]**2).mean()); low=[re.sub(r"[^a-z']","",w[0].lower()) for w in wb]; S=segs(x); used=-1; ok=1
