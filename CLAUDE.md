@@ -10,6 +10,7 @@ A kids' English and math site. The owner reviews in Chinese: report in Chinese, 
   3. `git checkout -q -- tools/audit/`
   4. `git push origin HEAD:main`
   5. Poll the live site with `curl -L` and `?nocache=$RANDOM`.
+- The live site is built by Tencent EdgeOne (free edition) from `main`, usually within ten minutes. Limits per build: 20 minutes, 20,000 files, 25 MB a file. `site/` has 17,254 files and 1,028 MB (December 2026), so big audio has to move to the media bucket before many more levels are added. When the site stays old after a push, the build failed: only the owner can read the build log in the EdgeOne console.
 - Discuss new games, big redesigns and new books in chat first. The owner previews every new game before it goes live.
 - **Always work together with a helper agent**, on every job (the owner's standing rule): split the work at the start, and if the main session made a part alone, a helper checks it.
 - Build every new level together with a helper agent: the main session makes the animated lesson and the shared art, the helper makes the four games and the song from a written brief (the approved plan, the shared art, the game rules below). Then each checks the other's part.
