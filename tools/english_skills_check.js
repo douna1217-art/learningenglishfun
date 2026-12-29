@@ -69,7 +69,9 @@ setTimeout(() => { console.log("TIMED OUT: english_skills_check took over 420 s"
     const made = await page.evaluate(() => window.EnglishSkills.levels("Grade 2", "grammar").filter((l) => l.file).length);
     ok(made >= 6 && new RegExp("Grade 2.*\\b" + made + " levels").test(await page.textContent('#viewSkills [data-g="Grade 2"]')), name + ": the Grade 2 card says how many levels are made (" + made + ")");
     ok(/Grade 3.*16 levels/.test(await page.textContent('#viewSkills [data-g="Grade 3"]')), name + ": the Grade 3 card says 16 levels");
-    ok((await page.locator("#viewSkills .skp.gr.off").count()) === 3, name + ": the other grades say Coming soon");
+    ok((await page.locator("#viewSkills .skp.gr.off").count()) === 2, name + ": grades 5 and 6 say Coming soon");
+    const all4 = await page.evaluate(() => window.EnglishSkills.levels("Grade 4", "grammar")), t4 = await page.textContent('#viewSkills [data-g="Grade 4"]'), made4 = all4.filter((l) => l.file).length;
+    ok(all4.length === 23 && (made4 ? new RegExp("\\b" + made4 + " levels?").test(t4) : /23 levels.*Coming soon/.test(t4)), name + ": the Grade 4 card shows its 23 levels (" + made4 + " made)", t4);
     ok(/Kindergarten.*Coming soon|Kindergarten.*\d+ levels?/.test(await page.textContent('#viewSkills [data-g="Kindergarten"]')), name + ": the Kindergarten card shows its levels");
     const made1 = await page.evaluate(() => window.EnglishSkills.levels("Grade 1", "grammar").filter((l) => l.file).length), t1 = await page.textContent('#viewSkills [data-g="Grade 1"]');
     ok(made1 >= 4 && new RegExp("Grade 1.*\\b" + made1 + " levels").test(t1) && !/Coming soon/.test(t1), name + ": the Grade 1 card says how many levels are made (" + made1 + ")", t1);
