@@ -1,4 +1,4 @@
-# Kindergarten, level 12: plan, version 2, the upgrade (2026-12-29, checked by the helper, waits for the owner)
+# Kindergarten, level 12: plan, version 2, the upgrade (2026-12-29, checked by the helper, approved by the owner 2026-12-29)
 `k-to-from`, "The Boat with One Sock" 《只装了一只袜子的小船》 L.K.1.e Use the most frequently occurring prepositions (e.g., to, from, in, out, on, off, for, of, by, with). (to, from; third level of the unit Prepositions)
 
 - Known: in, out of (10), on, off, by (11; one sentence of review: "The sock is in the boat."), where (8), names of places (2), action words.
