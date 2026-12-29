@@ -21,6 +21,18 @@
   ];
   // [unit name, 中文, [[level id, name, 中文, file or null], ...]]
   var CATALOG = {
+    // Kindergarten: the whole plan is on the page (tools/english_levels/kindergarten-plan.md); a level opens when it has a file
+    "Kindergarten": {
+      grammar: [
+        ["Naming words", "名词", [["k-nouns-people-animals", "People & animals", "人和动物的名称", null], ["k-nouns-things-places", "Things & places", "东西和地方的名称", null]]],
+        ["Action words", "动词", [["k-verbs", "Action words", "表示动作的词", null], ["k-nouns-verbs", "Who can do it?", "谁会做什么（can）", null]]],
+        ["One & many", "单数和复数", [["k-plural-s", "Add s", "一个和多个：加 s", null], ["k-plural-es", "Add es", "一个和多个：加 es", null]]],
+        ["Question words", "疑问词", [["k-who-what", "Who? What?", "问人、问东西", null], ["k-where-when", "Where? When?", "问地方、问时间", null], ["k-why-how", "Why? How?", "问原因、问方法", null]]],
+        ["Prepositions", "介词", [["k-in-out", "in, out", "里面和外面", null], ["k-on-off-by", "on, off, by", "上面、离开、旁边", null], ["k-to-from", "to, from", "到哪里去、从哪里来", null], ["k-for-with", "for, with", "给谁、和谁一起", null]]],
+        ["Whole sentences", "完整的句子", [["k-whole-sentence", "A whole sentence", "谁 + 做什么", null], ["k-longer-sentence", "Make it longer", "把句子变长", null]]],
+        ["Capitals & end marks", "大写和句末标点", [["k-capital-first", "Big letter first", "句首第一个字母大写", null], ["k-capital-i", "I is always big", "“我”永远写大写 I", null], ["k-end-marks", "The marks . ? !", "认识句号、问号、感叹号", null]]],
+      ],
+    },
     "Grade 1": {
       grammar: [
         ["Nouns", "名词", [["g1-common-nouns", "Common nouns", "普通名词", "english/g1-common-nouns.html"], ["g1-proper-nouns", "Proper nouns: names of people", "专有名词：人名的大写", "english/g1-proper-nouns.html"], ["g1-possessive-nouns", "Possessive nouns: whose is it?", "名词所有格：是谁的？", "english/g1-possessive-nouns.html"]]],
@@ -63,7 +75,7 @@
   var st = { grade: null, part: null };
   // one colour pair per unit card (light header, strong edge) and an icon per workshop
   var UCOL = [["#E9E1FF", "#6C4BD8"], ["#DFF5E7", "#1F8F55"], ["#FFE9D6", "#D9621A"], ["#DDEBFF", "#2F6FD6"], ["#FFF1C7", "#B07A00"], ["#FFE0EA", "#C23A6B"], ["#DDF4F6", "#12808A"]];
-  var UICON = { "Parts of Speech": "🧩", Nouns: "📦", "Nouns with verbs": "🐸", Pronouns: "🎭", "Past & future": "🔮", "Words before nouns": "🖍️", Prepositions: "🔭", Conjunctions: "🧲", "Kinds of sentences": "💬", "Dates & lists": "📅", Spelling: "✏️", "Reflexive pronouns": "🪞", "Irregular past tense verbs": "⏰", "Adjectives & adverbs": "🎨", "Simple sentences": "🎪", "Rearranging & joining sentences": "🔀", "Capitals & commas": "🔠", Apostrophes: "🏷️", "Spelling & dictionary": "📖", Verbs: "🏃", Agreement: "🤝", "Comparatives & superlatives": "⚖️", Sentences: "🔗", "Capitals, punctuation & spelling": "✏️" };
+  var UICON = { "Parts of Speech": "🧩", Nouns: "📦", "Nouns with verbs": "🐸", Pronouns: "🎭", "Past & future": "🔮", "Words before nouns": "🖍️", Prepositions: "🔭", Conjunctions: "🧲", "Kinds of sentences": "💬", "Dates & lists": "📅", "Naming words": "🐶", "Action words": "🏃", "One & many": "🐥", "Question words": "❓", "Whole sentences": "🧱", "Capitals & end marks": "🔠", "Reflexive pronouns": "🪞", "Irregular past tense verbs": "⏰", "Adjectives & adverbs": "🎨", "Simple sentences": "🎪", "Rearranging & joining sentences": "🔀", "Capitals & commas": "🔠", Apostrophes: "🏷️", "Spelling & dictionary": "📖", Verbs: "🏃", Agreement: "🤝", "Comparatives & superlatives": "⚖️", Sentences: "🔗", "Capitals, punctuation & spelling": "✏️" };
 
   /* ---------- the cast: the characters from each unit's lessons, drawn on the unit's header ---------- */
   var CA = {
@@ -161,7 +173,12 @@
     Conjunctions: function () { return CA.mon("v", 54, 116, 0.46) + CA.bolt(118, 116, 0.6) + CA.mon("a", 184, 116, 0.46); },
     "Kinds of sentences": function () { return CA.kid(50, 116, 0.82, { girl: 1, shirt: KIM.shirt, wave: 1 }) + CA.bolt(116, 116, 0.6) + CA.mo(184, 116, 0.8); },
     "Dates & lists": function () { return CA.clock(50, 116, 0.82) + CA.mo(116, 116, 0.8) + CA.kid(182, 116, 0.82, { shirt: "#2F6FD6", hair: "#1E1E1E", book: 1 }); },
-    Spelling: function () { return CA.kid(50, 116, 0.82, { girl: 1, shirt: KIM.shirt, book: 1 }) + CA.mon("n", 118, 116, 0.46) + CA.mo(184, 116, 0.8); },
+    "Naming words": function () { return CA.mo(50, 116, 0.8) + CA.mon("n", 118, 116, 0.5) + CA.kid(184, 116, 0.82, { girl: 1, shirt: "#8C5BC9", hair: "#1E1E1E", wave: 1 }); },
+    "Action words": function () { return CA.kid(50, 116, 0.82, { shirt: "#2FB36B", hop: 1, wave: 1 }) + CA.mon("v", 118, 116, 0.46) + CA.mo(184, 116, 0.8); },
+    "One & many": function () { return CA.bolt(46, 116, 0.6) + CA.mo(108, 116, 0.6) + CA.mo(152, 116, 0.6) + CA.mo(196, 116, 0.6); },
+    "Question words": function () { return CA.kid(50, 116, 0.82, { girl: 1, shirt: KIM.shirt, wave: 1 }) + CA.box(118, 116, 0.68) + CA.bolt(186, 116, 0.6); },
+    "Whole sentences": function () { return CA.mon("n", 52, 116, 0.46) + CA.mon("v", 116, 116, 0.46) + CA.kid(184, 116, 0.82, { shirt: "#2F6FD6", hair: "#1E1E1E", wave: 1 }); },
+    "Capitals & end marks": function () { return CA.mo(48, 116, 0.8) + CA.kid(116, 116, 0.82, { shirt: "#FF9F43", book: 1 }) + CA.bolt(184, 116, 0.6); },
     Verbs: function () { return CA.bolt(46, 116, 0.6) + CA.clock(120, 116, 0.82) + CA.kid(186, 116, 0.82, { girl: 1, shirt: KIM.shirt, wave: 1, hop: 1 }); },
     Agreement: function () { return CA.kid(70, 116, 0.82, { girl: 1, shirt: KIM.shirt, reach: 1 }) + CA.kid(128, 116, 0.82, { shirt: "#2FB36B", wave: 1 }) + CA.mo(190, 116, 0.66); },
     "Comparatives & superlatives": function () { return CA.mon("a", 52, 116, 0.32) + CA.mon("a", 108, 116, 0.46) + CA.mon("a", 180, 116, 0.64); },
