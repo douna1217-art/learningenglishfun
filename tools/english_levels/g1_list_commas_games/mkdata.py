@@ -45,7 +45,7 @@ for k, t in FOOD: line('w_' + k, 't', t.capitalize() + '!'); line('l_' + k, 't',
 D['FOOD'] = dict(FOOD)
 for i, n, q, F in [('snack', 2, 'First, a little snack! Tap two things!', ['milk', 'fish', 'cheese', 'berries', 'eggs', 'cookies']), ('lunch', 3, 'Now it is time for lunch! Tap three things!', ['corn', 'bread', 'jelly', 'chicken', 'soup', 'milk']), ('two', 2, 'More friends are coming! Tap two things!', ['icecream', 'cookies', 'eggs', 'cheese', 'soup', 'berries']), ('all', 3, 'And now something for everybody! Tap three things!', ['bread', 'corn', 'fish', 'jelly', 'icecream', 'chicken'])]:
     line('q4_' + i, 't', q); item(4, i, 'd', '', 'Two things and one and: how many commas?' if n == 2 else 'Three things in a list: how many commas?', ['no comma', 'one comma'] if n == 2 else ['two commas', 'one comma'], 'no comma' if n == 2 else 'two commas', N=n, F=F)
-line('c4', 't', 'Check the list. Then tap Bolt!')
+line('c4', 't', 'Does the list need commas? Tap a yellow box! No comma? Tap Go!')
 ex('e4_2', 'Only two things: and is enough, no comma!', '只有两样东西，用 and 就够了，不加逗号！')
 ex('e4_a', 'No comma before the first thing! A comma goes between two things.', '第一样东西前面不加逗号！逗号放在两样东西中间。')
 ex('e4_d', 'No comma after and! The comma goes before and.', 'and 后面不加逗号！逗号放在 and 前面。')
