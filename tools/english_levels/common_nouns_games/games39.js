@@ -185,7 +185,14 @@
   function clue3(cb) { clu39(2, big39({}), [300, 110], "", "<b>Where are the old signs?</b> Tap the tree!", "旧牌子到底在哪儿？点一点大树！", function () { SFX.whoosh(); in28("ex", '<g class="pop28">' + gAt(300, 112, 1.15, nst39(["farm", "cat", "ball", "duck", "park"])) + "</g>"); sparkle(300, 100, true); }, cb); }
 
   /* ---------- the end: three taps up the tree, one last sign, and the lights of the town ---------- */
-  function lad39(n) { var h = "", i; for (i = 0; i < 11; i++) h += "M152 " + (318 - i * 24) + " H200 "; return '<path d="M152 330 V' + 60 + " M200 330 V" + 60 + '"' + s19("#8A5A08", 8) + '/><path d="' + h + '"' + s19("#8A5A08", 6) + "/>" + gAt(176, [326, 262, 204, 160][n], 0.86, person17("Kim", { arm: "up" })); }
+  function lad39(n) { var h = "", i; for (i = 0; i < 11; i++) h += "M152 " + (318 - i * 24) + " H200 "; return '<path d="M152 330 V' + 60 + " M200 330 V" + 60 + '"' + s19("#8A5A08", 8) + '/><path d="' + h + '"' + s19("#8A5A08", 6) + "/>" + gAt(176, [318, 270, 222, 174][n], 1, kmb39(n)); }
+  // Kim climbs: from behind, the face to the ladder, hands and feet on the rungs (24 apart)
+  function kmb39(n) {
+    var r = n % 2 ? -1 : 1, H = "#6B4423", S = "#F6C9A0"; function l(d, c, w) { return '<path d="' + d + '" fill="none"' + s19(K19, w + 5) + '/><path d="' + d + '" fill="none"' + s19(c, w) + "/>"; }
+    return '<g transform="scale(' + r + ' 1)">' + l("M-7 -30 Q-13 -16 -9 -4", S, 6) + l("M7 -30 Q18 -34 10 -27", S, 6) + '<ellipse cx="-9" cy="-3" rx="8" ry="4.500" fill="#fff"' + s19(K19, 2.6) + '/><ellipse cx="11" cy="-27" rx="8" ry="4.500" fill="#fff"' + s19(K19, 2.6) + "/>" +
+      l("M-13 -52 Q-26 -66 -18 -94", "#FF7A9C", 6) + l("M13 -52 Q28 -58 19 -71", "#FF7A9C", 6) + '<circle cx="-18" cy="-96" r="5.500" fill="' + S + '"' + s19(K19, 2.6) + '/><circle cx="19" cy="-73" r="5.500" fill="' + S + '"' + s19(K19, 2.6) + "/>" +
+      '<path d="M-14 -56 Q0 -62 14 -56 L15 -40 L21 -25 Q0 -18 -21 -25 L-15 -40Z" fill="#FF7A9C"' + s19(K19, 2.8) + '/><circle cx="0" cy="-74" r="19" fill="' + H + '"' + s19(K19, 2.8) + '/><path d="M-4 -80 Q-9 -58 -2 -46 Q9 -56 5 -80Z" fill="' + H + '"' + s19(K19, 2.6) + '/><path d="M-7 -81 H8" ' + s19("#FFC93C", 5) + "/></g>";
+  }
   function end39(done) {
     run++; var my = run, n = 0, open = false, wt = false, st = 0, miss = false; window.__q = null; gtitle.innerHTML = "<b>🌳 Who is it?</b><span>到底是谁？</span>";
     function task(e, z) { panel.querySelector(".task").innerHTML = "<b>" + e + "</b><small>" + z + "</small>"; }
