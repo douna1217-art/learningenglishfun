@@ -1,4 +1,4 @@
-# Kindergarten, level 6: plan, the upgrade (2026-12-29, checked by the helper, waiting for the owner)
+# Kindergarten, level 6: plan, the upgrade (2026-12-29, checked by the helper, approved by the owner)
 `k-plural-es`, "Who Drums in the Kitchen?" 《厨房里谁在敲鼓？》 L.K.1.c Form regular plural nouns orally by adding /s/ or /es/ (e.g., dog, dogs; wish, wishes). (es)
 
 - Known: one dog, more than one dogs: we add s (level 5).

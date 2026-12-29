@@ -1,4 +1,4 @@
-# Kindergarten, level 5: plan, the upgrade (2026-12-29, waiting for the owner)
+# Kindergarten, level 5: plan, the upgrade (2026-12-29, approved by the owner)
 `k-plural-s`, "Who Says Peep?" 《叽叽叽，是谁在叫？》 L.K.1.c Form regular plural nouns orally by adding /s/ or /es/ (e.g., dog, dogs; wish, wishes). (s only)
 
 - Known: naming words (nouns) for people, animals, things, places (levels 1, 2): dog, cat, duck, bird. 
