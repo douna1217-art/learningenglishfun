@@ -1,0 +1,303 @@
+{
+"G1": [
+{
+"id": "mia",
+"k": "who",
+"vt": "👧 Mia",
+"tag": "a",
+"q": "Who is under the blanket?",
+"ro": [
+"⏰ clock",
+"👧 Mia",
+"🪑 chair"
+],
+"ra": "👧 Mia",
+"A": [
+"clock",
+"mia",
+"chair"
+],
+"w": "mia",
+"s": "q1_who",
+"X": {
+"clock": "x_clock",
+"chair": "x_chair"
+}
+},
+{
+"id": "ben",
+"k": "who",
+"vt": "👦 Ben",
+"tag": "a",
+"q": "Who is under the blanket?",
+"ro": [
+"🪑 chair",
+"🪴 plant",
+"👦 Ben"
+],
+"ra": "👦 Ben",
+"A": [
+"chair",
+"plant",
+"ben"
+],
+"w": "ben",
+"s": "q1_who",
+"X": {
+"chair": "x_chair",
+"plant": "x_plant"
+}
+},
+{
+"id": "lamp",
+"k": "what",
+"vt": "💡 lamp",
+"tag": "a",
+"q": "What is under the blanket?",
+"ro": [
+"👦 Sam",
+"💡 lamp",
+"👧 Zoe"
+],
+"ra": "💡 lamp",
+"A": [
+"sam",
+"lamp",
+"zoe"
+],
+"w": "lamp",
+"s": "q1_what",
+"X": {
+"sam": "x_sam",
+"zoe": "x_zoe"
+}
+}
+],
+"G2": [
+{
+"id": "parcel",
+"k": "what",
+"vt": "🎁 parcel",
+"tag": "b",
+"q": "What is at the door?",
+"ro": [
+"🧑‍🍳 baker",
+"🎁 parcel",
+"🪴 plant"
+],
+"ra": "🎁 parcel",
+"A": [
+"bak",
+"parcel",
+"plant"
+],
+"w": "parcel",
+"s": "q2_whatd",
+"X": {
+"bak": "x_bak",
+"plant": "p_plant"
+}
+},
+{
+"id": "mal",
+"k": "who",
+"vt": "👮 mail carrier",
+"tag": "b",
+"q": "Who is at the door?",
+"ro": [
+"👮 mail carrier",
+"📦 box",
+"👵 Grandma"
+],
+"ra": "👮 mail carrier",
+"A": [
+"mal",
+"box",
+"gma"
+],
+"w": "mal",
+"s": "q2_whod",
+"X": {
+"box": "x_box",
+"gma": "p_gma"
+}
+},
+{
+"id": "gma",
+"k": "who",
+"vt": "👵 Grandma",
+"tag": "b",
+"q": "Who is at the window?",
+"ro": [
+"🧑‍🍳 baker",
+"🪴 plant",
+"👵 Grandma"
+],
+"ra": "👵 Grandma",
+"A": [
+"bak",
+"plant",
+"gma"
+],
+"w": "gma",
+"s": "q2_whow",
+"X": {
+"bak": "p_bak",
+"plant": "x_plant"
+}
+}
+],
+"G3": [
+{
+"id": "kite",
+"k": "what",
+"vt": "🪁 What is it?",
+"tag": "c",
+"q": "Tap the right question: a parcel nobody can guess",
+"ro": [
+"Who is it?",
+"What is it?"
+],
+"ra": "What is it?",
+"A": [
+"who",
+"what"
+],
+"w": "what",
+"s": "q3",
+"X": {
+"who": "x3_who",
+"what": "x3_what"
+}
+},
+{
+"id": "drum",
+"k": "what",
+"vt": "🥁 What is it?",
+"tag": "c",
+"q": "Tap the right question: a parcel nobody can guess",
+"ro": [
+"Who is it?",
+"What is it?"
+],
+"ra": "What is it?",
+"A": [
+"what",
+"who"
+],
+"w": "what",
+"s": "q3",
+"X": {
+"who": "x3_who",
+"what": "x3_what"
+}
+},
+{
+"id": "leo",
+"k": "who",
+"vt": "🧒 Who is it?",
+"tag": "c",
+"q": "Tap the right question: somebody knocks at the door",
+"ro": [
+"Who is it?",
+"What is it?"
+],
+"ra": "Who is it?",
+"A": [
+"what",
+"who"
+],
+"w": "who",
+"s": "q3",
+"X": {
+"who": "x3_who",
+"what": "x3_what"
+}
+}
+],
+"G4": [
+{
+"id": "gpa",
+"k": "who",
+"vt": "👴 Grandpa",
+"tag": "d",
+"q": "Who has the drum?",
+"ro": [
+"👴 Grandpa",
+"🥁 drum",
+"🧑‍🍳 baker",
+"🪁 kite"
+],
+"ra": "👴 Grandpa",
+"A": [
+"gpa",
+"drum",
+"bak",
+"kite"
+],
+"w": "gpa",
+"s": "q4_gpa",
+"X": {
+"drum": "x_drum",
+"bak": "o_bak",
+"kite": "x_kite"
+}
+},
+{
+"id": "kite",
+"k": "what",
+"vt": "🪁 kite",
+"tag": "d",
+"q": "What does the baker have?",
+"ro": [
+"👮 mail carrier",
+"🎈 balloons",
+"🪁 kite",
+"🧑‍🍳 baker"
+],
+"ra": "🪁 kite",
+"A": [
+"mal",
+"balloons",
+"kite",
+"bak"
+],
+"w": "kite",
+"s": "q4_kite",
+"X": {
+"mal": "x_mal",
+"balloons": "o_mal",
+"bak": "x_bak"
+}
+},
+{
+"id": "balloons",
+"k": "what",
+"vt": "🎈 balloons",
+"tag": "d",
+"q": "What does the mail carrier have?",
+"ro": [
+"💡 lamp",
+"👵 Grandma",
+"👮 mail carrier",
+"🎈 balloons"
+],
+"ra": "🎈 balloons",
+"A": [
+"lamp",
+"gma",
+"mal",
+"balloons"
+],
+"w": "balloons",
+"s": "q4_balloons",
+"X": {
+"lamp": "o_gma",
+"gma": "x_gma",
+"mal": "x_mal"
+}
+}
+],
+"X": {},
+"T": {}
+}
