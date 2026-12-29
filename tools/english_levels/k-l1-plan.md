@@ -1,22 +1,22 @@
-# Kindergarten, level 1: plan (draft 2026-12-29, waiting for the owner)
+# Kindergarten, level 1: plan, the upgrade (2026-12-29, waiting for the owner)
 `k-nouns-people-animals`, "Who Made the Sticky Marks?" 《谁留下的果酱印？》 L.K.1.b Use frequently occurring nouns and verbs. (nouns only; verbs are level 3)
 
-- Known: nothing is assumed, no reading. New: 8 words, 4 people (mom, dad, baby, grandma), 4 animals (dog, cat, duck, rabbit), and "A naming word is a name for a person or an animal. Another name for a naming word is noun." (level 2 adds things and places)
+- Known: nothing is assumed, no reading. New: 8 words, 4 people (mom, dad, grandma, baby), 4 animals (dog, cat, duck, rabbit). Rule: "A naming word is a name for a person or an animal. Another name for a naming word is noun." (level 2 adds things and places)
 - Left for Grade 1 level 1: the full definition and the four groups. We never ask "person or animal?".
-- Mystery: the family album lies open on the rug, red sticky marks are on every photo. Who did it? The marks have five fingers (a paw has not), and they are small (the hands of Mom, Dad and Grandma are big). It is the baby, with jam on the fingers. Nobody is angry.
+- All in one morning. New human family (not the mouse `gma30`); mom, dad and grandma differ at first sight. Dog: long ears. Cat: striped tail.
+- Mystery: red sticky marks on the photos of the family album. Wrong track: the dog has a red mouth (it ate strawberries). Answer: the baby, with a piece of toast and jam. Nobody is angry.
 
-All in one morning. The family are people (a new human grandma, not the mouse `gma30`); mom, dad and grandma differ at first sight.
+## Lesson (6 short scenes, 5 minutes at most; each: something strange, the child tries, the answer, a new question)
+1 living room, wide: marks on the album. Tap one: squish! Jam! A red trail runs over the floor into the hall. Who did it? Who lives here?
+2 the living album: only a part of each photo shows (glasses and gray hair...). Guess, rub the jam away: the person comes alive (Mom waves, Dad claps, Grandma blows a kiss, the baby giggles; no speaking). One mark on the album cover stays for scene 4. The words collect at the side. The baby photo: only a blanket, then peekaboo! New question: who barks outside?
+3 sunny garden: bushes shake. Woof! Meow! Quack! Tap, the animal jumps out. The fourth bush is silent, two ears show: the rabbit. Side starts empty. Surprise: the dog has a red mouth! Was it the dog?
+4 detective table, curtains closed, lamp: the child presses stamps beside the mark: the paw of the dog (a round paw, but the mark has five long fingers: not the dog, those were strawberries), the hand of Dad (much too big). Rule with dog and dad, formula and the word noun. New question: whose hand is so small?
+5 low camera along the floor: follow the trail, past the sleeping cat, to a curtain that shakes. The child pulls the curtain: the baby with toast and jam! It gives Mom a kiss: a mark on her cheek too.
+6 say it with me: 8 pictures, a pause after each. Poster.
 
-## Lesson (5 scenes, 3 to 4 minutes)
-1 living room, morning: the album with the marks; tap a mark, it is sticky: jam!
-2 the photos: wipe one, first only a part shows (glasses and gray hair), guess, then the whole person; mom, dad, baby, grandma collect at the side. One mark stays uncleaned for scene 4. The word is heard and lit up under the picture. "Mom is a naming word."
-3 sunny garden, listening: Woof! Meow! Quack! from three hiding places, the rabbit makes no sound, only its ears show. The side starts empty again: dog, cat, duck, rabbit.
-4 detective table, curtains closed, lamp on (still morning): compare the mark with a paw, a big hand, a small hand. The child picks. Rule: naming word = noun, with mom and dog.
-5 kitchen, close-up: the baby with jam on the fingers. Say it with me (8 words, a pause after each). Poster.
-
-## Games (3 rounds each, heard not read)
-1 Family Photo 全家福: Dad's camera stands on a tripod. "Call Grandma!" Tap her, she walks into the picture (the baby crawls). After three rounds the camera flashes: exactly the three who were called. Wrong: that one comes, waves, and goes back at once.
-2 Peekaboo! 躲猫猫: "Where is the rabbit?" A tail, two ears, orange feet stick out of three places. Tap the place. Dog (long ears) and cat (striped tail) never in the same round. Wrong: the one hiding there jumps out.
-3 Garden Train 花园小火车: "Pick up the duck!" Tap the duck (or drag the train to it): the train goes there and stops, the duck gets on, the train gets longer. Passing somebody never counts.
-4 Wipe and Name 擦一擦，叫名字: three new photos (from game 1 and the garden) with jam on them, a part of each can be seen. "Find the duck!" The child wipes that photo clean with the finger, and the word sticks under it. Wrong: the photo gets clean, the voice names it ("This is the cat."), asks again. The album is complete.
+## Games (3 rounds each, heard not read; one story: the baby hugged everybody, now all are sticky and nobody wants to be washed)
+1 Peekaboo! 躲猫猫: "Find the rabbit!" Laundry room: something shows in a basket, a big boot, under a towel. Pull the cover away. Wrong: that one jumps out, makes its sound and hides in the free fourth place, a part of it shows again. Dog and cat never in one round.
+2 Splash! 洗香香: "Wash the dog!" (dog, duck, baby: only hands and face.) Rub the sponge anywhere on the right one: foam grows, the jam goes, the dog shakes itself and all get wet. The word appears on its tag. Wrong: that one kicks the tub, Dad gets wet, "This is the duck.", asked again.
+3 Music Train 音乐小火车: "Pick up Grandma!" Tap her (or drag the train to her). She gets on, the train gets longer, and each passenger adds an instrument to the music. Passing somebody never counts. Wrong: that one blows a funny wrong note, the train jumps, asked again.
+4 Say Cheese! 拍全家福: "Call Dad!" Tap him, he runs into the picture (the baby comes on the arm of Mom). Three called: tap the camera, flash. Wrong: that one runs across, a funny photo is taken (kept at the side), then goes back. Then one free photo: "Now you choose!" The child taps anybody, the voice says the word, that one comes; no pick is wrong. The new photos go into the clean album.
 Song: ukulele clap-along, 20 seconds. The one who is named dances.
