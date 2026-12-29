@@ -17,7 +17,7 @@ NEW, **the child is in the box, too** (scene 4): the whole screen is cardboard w
 NEW, each word has its own sound and movement, always after the pick, never before: in = plop, and the lid nods shut; out of = pop, and the lid springs open. They follow what really happens, also after a wrong pick, so they never sound like praise.
 
 Mystery: tomorrow Rabbit opens a toy shop. All the toys come in boxes, every box is on Rabbit's list, only one is not. And this box WALKS! It has four feet, it giggles, cookies disappear near it. Who is in the box?
-Fair clues: two orange feet and two brown feet; a trail of cookie crumbs; once a thin gray tail looks out.
+Fair clues: two orange feet and two brown feet; a trail of cookie crumbs; once a thin pink tail looks out.
 Answer: Duck and Monkey, and, the extra surprise, Mouse on Monkey's shoulder. So much work for Rabbit alone: they want to help! Bear, the driver, knows it all the time: the box stood beside Bear in the front, a little open, and Bear winks at the child.
 
 ## Lesson (6 short scenes, 5 minutes at most; each looks different; the child guesses or acts first; each ends with a new question)
