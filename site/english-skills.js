@@ -74,7 +74,7 @@
     // Grade 4: the whole plan is on the page (tools/english_levels/grade4-plan.md); a level opens when it has a file
     "Grade 4": {
       grammar: [
-        ["Relative words", "关系词", [["g4-relative-pronouns-1", "who, which, that", "关系代词 who, which, that", null], ["g4-relative-pronouns-2", "whose, whom", "关系代词 whose, whom", null], ["g4-relative-adverbs", "where, when, why", "关系副词 where, when, why", null]]],
+        ["Relative words", "关系词", [["g4-relative-pronouns-1", "who, which, that", "关系代词 who, which, that", "english/g4-relative-pronouns-1.html"], ["g4-relative-pronouns-2", "whose, whom", "关系代词 whose, whom", "english/g4-relative-pronouns-2.html"], ["g4-relative-adverbs", "where, when, why", "关系副词 where, when, why", null]]],
         ["Progressive verbs", "进行时", [["g4-present-progressive", "am, is, are + -ing", "现在进行时", null], ["g4-past-progressive", "was, were + -ing", "过去进行时", null], ["g4-future-progressive", "will be + -ing", "将来进行时，三种进行时总复习", null]]],
         ["Modal verbs", "情态动词", [["g4-modals-1", "can, could, may, might", "情态动词：能力、允许、可能", null], ["g4-modals-2", "must, should, will, would", "情态动词：必须、建议、礼貌请求", null]]],
         ["Adjective order", "形容词的顺序", [["g4-adjective-order-1", "Opinion, size, color", "形容词的顺序（看法、大小、颜色）", null], ["g4-adjective-order-2", "Age, shape, material, purpose", "形容词的顺序（新旧、形状、材料、用途）", null]]],
