@@ -16,8 +16,8 @@
   // Bolt pours the sea water out, to the left
   function por67(x, y, k) { return '<g transform="translate(' + x + " " + y + ") scale(" + -k + " " + k + ')">' + np23(prof(0, 0, 1)) + '<g transform="translate(112 -62) rotate(100) scale(.62) translate(0 72)">' + bkt67({ no: 1, emp: 1 }) + "</g>" + arm67("M22 -48 Q40 -40 66 -52") + '<circle cx="66" cy="-52" r="8" fill="#4DB0AE"' + s19("#1E5F63", 4) + "/></g>"; }
   function han67(x, y, c, d) { return '<circle cx="' + x + '" cy="' + y + '" r="7" fill="' + c + '"' + s19(d, 3.4) + "/>"; }
-  // a table on the stage with the magic hat, n things have come out of it
-  function tbl67(L, n) { return shw66(R30(24, 206, 552, 16, 5, "#8A5628", "#3A2010", 5) + gAt(82, 206, 1.35, magicHat(0, 0, 1)) + L.slice(0, n).map(function (f, i) { return gAt(220 + i * 140, 204, 1.4, fod67(f)); }).join("")); }
+  // a table on the stage; the hat floats upside down over it (h = [x, y]) and the things fall out; it is gone before the question, only the things are left to count
+  function tbl67(L, n, u, h) { return shw66(R30(24, 206, 552, 16, 5, "#8A5628", "#3A2010", 5) + L.slice(0, n).map(function (f, i) { var t = i === n - 1 && u != null ? u : 1; return gAt(150 + i * 150, 96 + 108 * t * t, 0.5 + 0.9 * t, fod67(f)); }).join("") + (h ? '<g transform="translate(' + h[0] + " " + h[1] + ') rotate(180) scale(1.15)">' + magicHat(0, 0, 1) + "</g>" : "")); }
   /* the comic page: three animals; n = lines drawn between them (0, 1, 2) */
   function cmc67(n, o) {
     o = o || {}; var X = n === 0 ? [236, 300, 364] : n === 1 ? [112, 370, 452] : [112, 300, 488], C = ["#FFE1A8", "#CDEBFF", "#D9F3C9"];
@@ -26,7 +26,7 @@
     return R30(0, 0, 600, 330, 0, "#F4F6FA") + P.map(function (p) { return R30(p[0], 22, p[1], 208, 6, p[2], K19, 7); }).join("") + (n === 0 ? '<g class="shiver">' + ani(0) + ani(1) + ani(2) + "</g>" : ani(0) + ani(1) + ani(2)) + (o.h || "");
   }
   /* the magic show */
-  function mgc67(h) { return shw66(gAt(110, 300, 1.35, np23(moM(0, 0, 1))) + gAt(300, 316, 1.5, magicHat(0, 0, 1)) + (h || "")); }
+  function mgc67(h, y) { return shw66(gAt(110, 300, 1.35, np23(moM(0, 0, 1))) + (y === false ? "" : gAt(300, 316 - (y || 0), 1.5, magicHat(0, 0, 1))) + (h || "")); }
   /* the laboratory: a table with two glasses of water */
   function gls67(o) { o = o || {}; return '<path d="M-50 -112 L-42 0 H42 L50 -112" fill="#fff"' + s19("#5B6B86", 6) + '/><path d="M-47 -84 L-41 -4 H41 L47 -84Z" fill="' + (o.w || "#CDEEFF") + '"/>' + R30(-30, -66, 60, 48, 3, "#fff", "#5B6B86", 3) + (o.m || ""); }
   function lab67(h) { return R30(0, 0, 600, 330, 0, "#D7E3F7") + R30(30, 26, 150, 84, 8, "#23407F", "#141C44", 6) + '<path d="M50 60 q14 -20 28 0 t28 0 t28 0 t26 0" fill="none"' + s19("#8FD8FF", 5) + "/>" + [0, 1, 2].map(function (i) { return gAt(440 + i * 50, 104, 1, '<path d="M-7 -46 V-26 L-19 0 H19 L7 -26 V-46Z" fill="' + ["#FF9BB3", "#FFD84D", "#8FD8B0"][i] + '"' + s19(K19, 4) + "/>"); }).join("") + R30(400, 106, 180, 10, 3, "#8A5628", "#5A3410", 4) + R30(0, 270, 600, 60, 0, "#B98A5A", "#5A3410", 5) + (h || ""); }
