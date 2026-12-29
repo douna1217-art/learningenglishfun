@@ -29,6 +29,7 @@
   /* ---------- the cup that never falls, very near: a table that ends at x = 390; k "eng": the ledge in the cab of the toy engine ---------- */
   function cup94(my, k, key, cb) {
     var day = k !== "night", h = k === "eng" ? R30(0, 0, 600, 340, 0, "#5DB85C") + R30(60, 34, 480, 196, 12, "#BFE6FB", K19, 9) + '<path d="M64 200 Q200 150 330 196 T536 176 V226 H64Z" fill="#9BD27F"/>' + gAt(502, 306, 1.6, ber82("stand", {})) : R30(0, 0, 600, 340, 0, day ? "#FFE3C2" : "#33427C") + [0, 1, 2, 3, 4, 5].map(function (i) { return R30(i * 110 + 30, 0, 26, 340, 0, day ? "#FFD9AF" : "#3B4B8A"); }).join("") + gAt(556, 334, 1.25, rob93({})) + gAt(474, 344, 1.25, mnk94());
+    if (k === "dark") h = R30(0, 0, 600, 340, 0, "#202C5C") + '<circle cx="262" cy="180" r="176" fill="#FFE3C2"' + s19("#FFD23F", 6) + "/>" + gAt(520, 334, 1.7, mfl94().replace(/^/, '<g transform="scale(-1 1)">') + "</g>");
     in28("ov", "<g>" + h + R30(k === "eng" ? 60 : -10, 226, k === "eng" ? 330 : 400, 32, 7, "#D9974F", K19, 7) + (k === "eng" ? "" : R30(310, 258, 26, 90, 2, "#B87738", K19, 6)) + gAt(116, 228, 1.9, gls93(3)) + '<g id="cq">' + cup93() + "</g></g>"); SFX.rum93(); SFX.cho93(0.4);
     run37(T(1300), function (u) { mv73("cq", mix47(214, 352, u) + 2 * Math.sin(u * 60), 228, 2, 3 * Math.sin(u * 50)); }, function () { run37(T(900), function (u) { mv73("cq", 352, 228, 2, 17 * Math.sin(u * 14) * (1 - u)); }, function () { SFX.on93(); say(key, function () { later(function () { if (my === run) { in28("ov", ""); cb(); } }, T(250)); }); }); });
   }
@@ -51,7 +52,7 @@
   function hil94(x) { if (x <= 290) return 296; var u, d; if (x < 430) { u = (x - 290) / 140; d = 0.45 * u + 0.55 * es39(u); } else if (x <= 540) d = 1; else { u = Math.min(1, (x - 540) / 120); d = 1 - 0.7 * (0.45 * u + 0.55 * es39(u)); } return 296 - 126 * d; }
   var PT94 = (function () { var A = [], x; for (x = 66; x <= 690; x += 3) A.push([x, hil94(x), Math.atan2(hil94(x + 3) - hil94(x - 3), 6) * 57.3, 0]); for (x = 650; x >= 484; x -= 3) A.push([x, 306, 0, 1]); return A; })();
   function pt94(x, c) { var i, b = 0, d = 1e9; for (i = 0; i < PT94.length; i++) if (PT94[i][3] === c && Math.abs(PT94[i][0] - x) < d) { d = Math.abs(PT94[i][0] - x); b = i; } return b; }
-  var ST94 = { by: [226, 0], on: [500, 0], in: [502, 1] }, SZ94 = { by: [226, 250], on: [486, 106], in: [486, 257] };
+  var ST94 = { by: [226, 0], on: [460, 0], in: [502, 1] }, SZ94 = { by: [226, 250], on: [466, 106], in: [486, 257] };
   function trk94(A) { var d = A.map(function (p, i) { return (i ? "L" : "M") + p[0] + " " + (p[1] + 2); }).join(" "), z = ""; A.forEach(function (p, i) { if (i % 6 === 0) z += '<g transform="translate(' + p[0] + " " + (p[1] + 4) + ") rotate(" + p[2].toFixed(0) + ')">' + R30(-6, 0, 12, 8, 2, "#7A4E22") + "</g>"; }); return z + '<path d="' + d + '" fill="none"' + s19(K19, 7) + '/><path d="' + d + '" fill="none"' + s19("#C9D2E3", 2.6) + "/>"; }
   function land94() {
     var x, d = "M268 340 V304 L290 300"; for (x = 294; x <= 640; x += 6) d += " L" + x + " " + (hil94(x) + 4);

@@ -7,7 +7,7 @@
     function item() {
       it = R1[r]; r = ["duck", "penguin", "boat"].indexOf(it.id); f = r === 1 ? -1 : 1; miss = false; title(GAMES[0], (r + 1) + " / 3"); note(""); ["fx", "gl", "bl", "cu"].forEach(function (k) { in28(k, ""); });
       ["pon", "pby", "pof"].forEach(function (k) { in28(k, tyy94(it.id)); }); mv73("pby", mx(126), 310, 1); X = [300, mx(474), mx(126)]; Y = [104, 184, 254]; S.X = X; S.Y = Y; [0, 1, 2].forEach(function (i) { in28("t" + i, hitAt(X[i], Y[i], 150, 148)); });
-      in28("be", bea94()); mv73("be", mx(276), 324, 0.84); in28("ro", gAt(0, 0, 0.86, rob93({})) + gAt(0, -4, 0.5, cus93("#7CC7F2"))); mv73("ro", mx(352), 324, 1); cush(mx(276), 322); start(); ask();
+      in28("be", bea94()); mv73("be", mx(276), 324, 0.84); in28("ro", gAt(0, 0, 0.86, rob93({})) + gAt(0, -4, 0.5, cus93("#7CC7F2"))); mv73("ro", mx(382), 324, 1); cush(mx(276), 322); start(); ask();
     }
     function cush(x, y) { in28("cu", cus93()); mv73("cu", x, y, 0.8); }
     // the toy goes over the edge, falls half way, and the film runs back

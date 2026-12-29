@@ -1,6 +1,6 @@
   /* ================= game 4: The Shaking Machine. After every pick the train rumbles past and the machine really runs, as far as it is built =================
      world: ramp 50 .. 236, table 240 .. 540 (top 200), bucket on the rope x 596, Jack's box x 800, bell x 900, sign x 1130; floor y = 306 */
-  function mbg94() { var i, h = R30(-200, -320, 1600, 680, 0, "#BFE6FB") + '<path d="M-200 150 Q100 96 420 142 T1000 130 T1400 150 V340 H-200Z" fill="#9BD27F"/>'; h += '<g transform="translate(-200 176)">' + rai93(1600) + "</g>" + '<g id="bt"></g>'; h += R30(-200, 222, 1600, 140, 0, "#E9D3A8", "#B98F4E", 5); for (i = -160; i < 1400; i += 120) h += '<path d="M' + i + ' 226 L' + (i - 40) + ' 360"' + s19("#D9BE8A", 4) + "/>"; return h; }
+  function mbg94() { var i, h = R30(-200, -320, 1600, 680, 0, "#BFE6FB") + '<path d="M-200 150 Q100 96 420 142 T1000 130 T1400 150 V340 H-200Z" fill="#9BD27F"/>'; h += '<g transform="translate(-200 176)">' + rai93(1600) + "</g>" + '<g id="bt"></g>'; h += R30(-200, 222, 1600, 280, 0, "#E9D3A8", "#B98F4E", 5); for (i = -160; i < 1400; i += 120) h += '<path d="M' + i + ' 226 L' + (i - 80) + ' 494"' + s19("#D9BE8A", 4) + "/>"; return h; }
   // o: ball, car = [x, y, rotation]; road; sink 0..1; lid open; jack u, lean; bell "" | by | on | in; sign u, bow
   function mch94(o) {
     return ram94() + gAt(390, 306, 1, '<path d="M-134 -100 V-4 M134 -100 V-4"' + s19(K19, 17) + '/><path d="M-134 -100 V-5 M134 -100 V-5"' + s19("#B87738", 8) + "/>" + R30(-150, -106, 300, 17, 5, "#D9974F", K19, 5)) + gAt(494, 200, 0.92, lmp94()) + (o.road ? gAt(390, 200, 1, '<path d="M-116 -3 H146"' + s19("#5B6585", 12) + '/><path d="M-110 -3 H142"' + s19("#fff", 2.4) + "/>") : "")
@@ -43,10 +43,15 @@
     function train(cb) { SFX.rum93(); SFX.cho93(0.5); in28("bt", '<g id="tn">' + gAt(0, 176, 0.92, trn93(2, { roll: 1, day: 1 })) + "</g>"); shk94("mm", 1); var x = V[1], w = 600 / V[0]; run37(T(1500), function (u) { mv73("tn", mix47(x - 170, x + w + 330, u), 0, 1); }, function () { in28("bt", ""); }); later(function () { shk94("mm", 0); cb(); }, T(900)); }
     function rollB(cb) { SFX.rll94(); run37(T(620), function (u) { u = u * u; var x = mix47(82, 254, u); ball(x, x < 104 ? 110 : Math.min(200, 110 + (x - 104) * 0.682), u * 420); }, function () { SFX.tap94(); SFX.boi55(); cb(); }); }
     function wrong(w) {
-      function tell() { say(it.X[w], function () { SFX.whoosh(); if (r === 1) { setup(); run37(T(360), function (u) { mv73("dc", 0, 170 * (1 - u), 1); }); } else { setup(); choices(); } var v = VW94[r]; put(v[0], v[1], v[2]); ask(); }); }
-      if (r === 0) return train(function () { if (w === "by") run37(T(700), function (u) { ball(2 - 20 * u, 306 - 14 * Math.abs(Math.sin(u * 9.4)), -80 * u); }); later(tell, T(500)); });
+      function tell(f) { say(it.X[w], function () { if (f) return f(again); again(); }); }
+      function again() { SFX.whoosh(); if (r === 1) { setup(); run37(T(360), function (u) { mv73("dc", 0, 170 * (1 - u), 1); }); } else { setup(); choices(); } var v = VW94[r]; put(v[0], v[1], v[2]); ask(); }
+      if (r === 0) return train(function () { if (w === "by") run37(T(700), function (u) { ball(2, 306 - 14 * Math.abs(Math.sin(u * 9.4)), 14 * Math.sin(u * 9.4)); }); later(tell, T(500)); });
       if (r === 1) { return camTo(1.05, 30, 20, 420, function () { train(function () { rollB(function () { if (w === "on") { SFX.rll94(); run37(T(2200), function (u) { var a = -2.4 + u * 12.57; car(350 + 84 * Math.cos(a), 197 + 9 * Math.sin(a), 0); }); later(tell, T(700)); } else run37(T(700), function (u) { car(mix47(292, 444, es39(u)), 197); }, function () { SFX.by93(); tell(); }); }); }); }); }
-      return train(function () { M.lid = 1; SFX.sqz33(); if (w === "on") run37(T(600), function (u) { jack(Math.max(0.01, es39(u) * 0.5), 0); in28("mb", '<g transform="translate(' + (800 - 110 * u) + " " + (200 + 100 * u * u - 60 * Math.sin(u * 3.14)) + ") rotate(" + -200 * u + ')">' + bll94(1) + "</g>"); }, function () { SFX.boi55(); tell(); }); else run37(T(700), function (u) { jack(Math.max(0.01, es39(u) * 0.62), 14 * Math.sin(u * 12)); }, function () { SFX.gig55(); tell(); }); });
+      // on: the bell stands on the lid while the voice reads; then Jack throws it off. in: the lid springs open, the bell looks out of the box
+      return train(function () {
+        if (w === "on") return later(function () { tell(function (cb) { M.lid = 1; SFX.sqz33(); run37(T(600), function (u) { jack(Math.max(0.01, es39(u) * 0.5), 0); in28("mb", '<g transform="translate(' + (800 - 110 * u) + " " + (200 + 100 * u * u - 60 * Math.sin(u * 3.14)) + ") rotate(" + -200 * u + ')">' + bll94(1) + "</g>"); }, function () { SFX.boi55(); SFX.gig55(); later(cb, T(500)); }); }); }, T(300));
+        SFX.sqz33(); M.op = 1; buck(0); run37(T(600), function (u) { in28("mj", gAt(800, 306, 1, jbx94(gAt(0, -8 - 38 * es39(u), 0.84, bll94(1)), 1))); }, function () { SFX.gig55(); tell(); });
+      });
     }
     function right() {
       var n = wait60(3, more); confetti(12); in28("fx", tag94(it, 300, r ? 56 : 300, 0.86)); say("a4_" + it.id, n); fst69(9 + r, X[it.A.indexOf(it.w)], Y[it.A.indexOf(it.w)], n);

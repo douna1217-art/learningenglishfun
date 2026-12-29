@@ -1,5 +1,5 @@
   /* ---------- lesson pictures of level k-11 (prefix 95) ---------- */
-  var C95 = ["#1D6FB8", "#D2470E", "#2B8A3E"], W95 = ["on", "off", "by"], M95 = ["on top", "away from the top", "next to"];
+  var C95 = ["#1D6FB8", "#D2470E", "#2B8A3E"], W95 = ["on", "off", "by"], E95 = ["The cup is <i>on</i> the plate.", "The penguin slides <i>off</i> the drum.", "The dog is <i>by</i> the chair."], M95 = ["on top", "away from the top", "next to"];
   SFX.rol95 = function () { for (var i = 0; i < 26; i++) bz(170 + (i % 3) * 14, i * 0.045, 0.04, "triangle", 0.14 + i * 0.006); };
   SFX.clk95 = function () { bz(1500, 0, 0.03, "square", 0.2); bz(700, 0.07, 0.05, "square", 0.2); };
   function wrd95(i, x, y) { var w = [128, 136, 128][i]; return '<g class="pop">' + R30(x - w / 2, y - 38, w, 76, 18, "#fff", C95[i], 6) + txt80(W95[i], x, y + 17, 52, C95[i]) + "</g>"; }
@@ -39,7 +39,7 @@
   function hit95(f, ms) { tw33(ms, function (u) { setG("wld", drx95(u < 0.12 ? 2 : 1, f(u), u < 0.3 ? 4 * Math.sin(u * 90) : 0)); }); }
   function off95(i) {
     var p = act74("penguin", "stand", { still: 1 }), q = act74("penguin", "stand", { still: 1 }), x = 104 + i * 196;
-    return gAt(x, 0, 1, R30(-90, 70, 180, 240, 18, "#fff", K19, 6) + (i === 1 ? gAt(-26, 292, 0.62, drm93({})) + gAt(54, 236, 0.88, '<g transform="rotate(34 0 -40)">' + q + "</g>") + arr95(4, 146, 70, 164) : gAt(0, 292, 0.72, drm93({})) + gAt(i ? 6 : -14, 228, 0.95, q)));
+    return gAt(x, 0, 1, R30(-90, 70, 180, 240, 18, "#fff", K19, 6) + (i === 1 ? gAt(-26, 292, 0.62, drm93({})) + gAt(54, 236, 0.88, '<g transform="rotate(34 0 -40)">' + q + "</g>") + arr95(-30, 140, 44, 142) : gAt(0, 292, 0.72, drm93({})) + (i ? gAt(8, 232, 0.9, '<g transform="translate(0 -26) rotate(84) translate(0 26)">' + q + "</g>") + txt80("z", 44, 176, 30, C95[0]) + txt80("z", 66, 152, 22, C95[0]) : gAt(-14, 228, 0.95, q))));
   }
   // garden and photo
   function tre95() { return R30(-13, -60, 26, 60, 4, "#A8653A", K19, 5) + '<circle cy="-112" r="58" fill="#5DB85C"' + s19(K19, 5) + '/><circle cx="-22" cy="-124" r="7" fill="#E5324E"/><circle cx="20" cy="-100" r="7" fill="#E5324E"/><circle cx="12" cy="-140" r="7" fill="#E5324E"/>'; }
@@ -53,7 +53,7 @@
   // the friends watch: Bear, Duck, Monkey, Rabbit on cushions; the window on the right
   function wch95(o) {
     var T = o.tx != null ? R30(0, 0, 190, 130, 0, "#17204A") + gAt(o.tx, 124, 1, trn93(4, { roll: 1 })) : 0;
-    return nig93({ swing: o.sw, cur: o.cur || 0, win: T || undefined, h: (o.sw ? '<g class="shk93">' : "<g>") + shl93(16, 128, 230, gAt(50, 0, 0.7, toy90("duck")) + gAt(116, 0, 0.7, rob93({})) + gAt(180, 0, 0.7, toy90("teddy")), 0) + "</g>" + gAt(76, 320, 0.94, ber82("sit", {})) + gAt(178, 322, 1.1, act72(o.laugh ? "jump" : "sit", "monkey", { still: 1 })) + gAt(262, 322, 1, dck62({})) + gAt(410, 322, 1, tbl93(gAt(-44, 0, 1.25, gls93(o.r || 0)) + gAt(48, 0, 1.1, cup93()), 200)) });
+    return nig93({ swing: o.sw, cur: o.cur || 0, win: T || undefined, h: (o.sw ? '<g class="shk93">' : "<g>") + shl93(16, 128, 230, gAt(50, 0, 0.7, toy90("duck")) + gAt(116, 0, 0.7, rob93({})) + gAt(180, 0, 0.7, toy90("teddy")), 0) + "</g>" + gAt(76, 320, 0.94, ber82("sit", {})) + gAt(178, 322, 1.1, act72(o.laugh ? "jump" : "sit", "monkey", { still: 1 })) + gAt(262, 326, 1, dck62({})) + R30(216, 306, 92, 22, 11, "#FF8FB3", K19, 5) + gAt(410, 322, 1, tbl93(gAt(-44, 0, 1.25, gls93(o.r || 0)) + gAt(48, 0, 1.1, cup93()), 200)) });
   }
   // from the driver's seat: the track runs to us, the shop comes closer at the side of the track
   function fro95(u) {
@@ -69,6 +69,6 @@
   function pst70() {
     function ic(h, b) { return '<svg viewBox="' + (b || "-96 -130 192 136") + '">' + kill19(h) + "</svg>"; }
     var P2 = [gAt(0, 0, 0.62, drm93({})) + gAt(0, -54, 0.8, act74("penguin", "stand", { still: 1 })), gAt(-30, 0, 0.6, drm93({})) + '<circle cx="66" cy="-60" r="16" fill="#E5324E"' + s19(K19, 4) + "/>" + arr95(-10, -76, 62, -88), '<ellipse cx="-34" cy="-14" rx="60" ry="18" fill="#6FC0F0"' + s19("#2F7FA8", 5) + "/>" + gAt(60, 0, 1.2, ani76("frog", "stand", { still: 1 }))];
-    $("poster").innerHTML = '<div class="zhead">' + ic(gAt(0, 0, 1.3, rob93({ cap: 1 })), "-60 -132 120 138") + "PREPOSITIONS</div>" + [0, 1, 2].map(function (i) { return '<div class="prow r74" id="pr_' + (i + 1) + '" style="border-color:' + C95[i] + ';background:#fff"><span class="w95"><b class="q85" style="color:' + C95[i] + '">' + W95[i] + '</b><b class="t85">' + M95[i] + '</b><span class="i85">' + ic(pic95(i)) + ic(P2[i]) + "</span></span></div>"; }).join("");
+    $("poster").innerHTML = '<div class="zhead">' + ic(gAt(0, 0, 1.3, rob93({ cap: 1 })), "-60 -132 120 138") + "PREPOSITIONS</div>" + [0, 1, 2].map(function (i) { return '<div class="prow r74" id="pr_' + (i + 1) + '" style="border-color:' + C95[i] + ';background:#fff"><span class="w95"><b class="q85" style="color:' + C95[i] + '">' + W95[i] + '</b><b class="t85">' + M95[i] + '<em class="s85">' + E95[i] + '</em></b><span class="i85">' + ic(pic95(i)) + ic(P2[i]) + "</span></span></div>"; }).join("");
   }
   function hero20() { return '<svg viewBox="0 0 600 330">' + kill19('<g transform="rotate(5 300 200)">' + shl93(60, 210, 480, gAt(80, 0, 1.3, toy90("duck")) + gAt(220, 0, 1.45, toy90("teddy")) + gAt(352, 0, 1.45, toy90("car"))) + "</g>" + gAt(560, 200, 1.25, '<g transform="rotate(30 0 -40)">' + rob93({ arms: 1 }) + "</g>")) + "</svg>"; }
