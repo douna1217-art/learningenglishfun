@@ -71,11 +71,25 @@
           ["g3-dialogue", "Commas & quotation marks in dialogue", "对话中的逗号和引号", "english/g3-dialogue.html"], ["g3-possessives", "Possessives", "名词所有格", "english/g3-possessives.html"], ["g3-suffix-spelling", "Spelling with suffixes", "加后缀的拼写规则", "english/g3-suffix-spelling.html"]]],
       ],
     },
+    // Grade 4: the whole plan is on the page (tools/english_levels/grade4-plan.md); a level opens when it has a file
+    "Grade 4": {
+      grammar: [
+        ["Relative words", "关系词", [["g4-relative-pronouns-1", "who, which, that", "关系代词 who, which, that", null], ["g4-relative-pronouns-2", "whose, whom", "关系代词 whose, whom", null], ["g4-relative-adverbs", "where, when, why", "关系副词 where, when, why", null]]],
+        ["Progressive verbs", "进行时", [["g4-present-progressive", "am, is, are + -ing", "现在进行时", null], ["g4-past-progressive", "was, were + -ing", "过去进行时", null], ["g4-future-progressive", "will be + -ing", "将来进行时，三种进行时总复习", null]]],
+        ["Modal verbs", "情态动词", [["g4-modals-1", "can, could, may, might", "情态动词：能力、允许、可能", null], ["g4-modals-2", "must, should, will, would", "情态动词：必须、建议、礼貌请求", null]]],
+        ["Adjective order", "形容词的顺序", [["g4-adjective-order-1", "Opinion, size, color", "形容词的顺序（看法、大小、颜色）", null], ["g4-adjective-order-2", "Age, shape, material, purpose", "形容词的顺序（新旧、形状、材料、用途）", null]]],
+        ["Prepositional phrases", "介词短语", [["g4-prepositional-phrases-1", "Find the phrase", "找出介词短语", null], ["g4-prepositional-phrases-2", "Phrases that describe", "用介词短语说明“哪一个”和“怎么做”", null]]],
+        ["Whole sentences", "完整的句子", [["g4-fragments", "Fragments", "半句话（fragment）", null], ["g4-run-ons", "Run-ons", "连写句（run-on）", null], ["g4-compound-commas", "Comma + and, but, or, so, yet", "并列句的逗号", null]]],
+        ["Confused words", "易混词", [["g4-to-too-two", "to, too, two", "易混词 to, too, two", null], ["g4-there-their", "there, their, they're", "易混词 there, their, they're", null]]],
+        ["Capitals & quotation marks", "大写和引号", [["g4-capitals", "Correct capitals", "大写的规则", null], ["g4-quotation-marks", "Commas and quotation marks in speech", "对话中的逗号和引号", null], ["g4-quoting-text", "Quoting from a text", "引用书上的原话", null]]],
+        ["Choosing words", "用词和语气", [["g4-precise-words", "Precise words", "用更准确的词", null], ["g4-punctuation-effect", "Punctuation for effect", "用标点表达效果", null], ["g4-formal-informal", "Formal or informal", "正式和非正式英语", null]]],
+      ],
+    },
   };
   var st = { grade: null, part: null };
   // one colour pair per unit card (light header, strong edge) and an icon per workshop
   var UCOL = [["#E9E1FF", "#6C4BD8"], ["#DFF5E7", "#1F8F55"], ["#FFE9D6", "#D9621A"], ["#DDEBFF", "#2F6FD6"], ["#FFF1C7", "#B07A00"], ["#FFE0EA", "#C23A6B"], ["#DDF4F6", "#12808A"]];
-  var UICON = { "Parts of Speech": "🧩", Nouns: "📦", "Nouns with verbs": "🐸", Pronouns: "🎭", "Past & future": "🔮", "Words before nouns": "🖍️", Prepositions: "🔭", Conjunctions: "🧲", "Kinds of sentences": "💬", "Dates & lists": "📅", "Naming words": "🐶", "Action words": "🏃", "One & many": "🐥", "Question words": "❓", "Whole sentences": "🧱", "Capitals & end marks": "🔠", "Reflexive pronouns": "🪞", "Irregular past tense verbs": "⏰", "Adjectives & adverbs": "🎨", "Simple sentences": "🎪", "Rearranging & joining sentences": "🔀", "Capitals & commas": "🔠", Apostrophes: "🏷️", "Spelling & dictionary": "📖", Verbs: "🏃", Agreement: "🤝", "Comparatives & superlatives": "⚖️", Sentences: "🔗", "Capitals, punctuation & spelling": "✏️" };
+  var UICON = { "Relative words": "🔗", "Progressive verbs": "🎬", "Modal verbs": "🗝️", "Adjective order": "🚂", "Prepositional phrases": "🧭", "Confused words": "👯", "Capitals & quotation marks": "💬", "Choosing words": "🎯", "Parts of Speech": "🧩", Nouns: "📦", "Nouns with verbs": "🐸", Pronouns: "🎭", "Past & future": "🔮", "Words before nouns": "🖍️", Prepositions: "🔭", Conjunctions: "🧲", "Kinds of sentences": "💬", "Dates & lists": "📅", "Naming words": "🐶", "Action words": "🏃", "One & many": "🐥", "Question words": "❓", "Whole sentences": "🧱", "Capitals & end marks": "🔠", "Reflexive pronouns": "🪞", "Irregular past tense verbs": "⏰", "Adjectives & adverbs": "🎨", "Simple sentences": "🎪", "Rearranging & joining sentences": "🔀", "Capitals & commas": "🔠", Apostrophes: "🏷️", "Spelling & dictionary": "📖", Verbs: "🏃", Agreement: "🤝", "Comparatives & superlatives": "⚖️", Sentences: "🔗", "Capitals, punctuation & spelling": "✏️" };
 
   /* ---------- the cast: the characters from each unit's lessons, drawn on the unit's header ---------- */
   var CA = {
