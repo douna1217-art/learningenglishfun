@@ -1,4 +1,4 @@
-# Kindergarten, level 7: plan, the upgrade (2026-12-29, checked by the helper, waits for the owner)
+# Kindergarten, level 7: plan, the upgrade (2026-12-29, checked by the helper, approved by the owner)
 `k-who-what`, "Knock, Knock! Who Is It?" 《咚咚咚，是谁呀？》 L.K.1.d Understand and use question words (interrogatives) (e.g., who, what, where, when, why, how). (who and what)
 
 - Known: naming words for people and things (levels 1, 2), one and more than one (levels 5, 6).
