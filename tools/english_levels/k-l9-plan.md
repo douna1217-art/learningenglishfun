@@ -1,4 +1,4 @@
-# Kindergarten, level 9: plan, version 2, the upgrade (2026-12-29, checked by the helper, not approved yet)
+# Kindergarten, level 9: plan, version 2, the upgrade (2026-12-29, checked by the helper, approved by the owner 2026-12-29)
 `k-why-how`, "Who Needs So Many Socks?" 《谁要这么多袜子？》 L.K.1.d Understand and use question words (interrogatives) (e.g., who, what, where, when, why, how). (why and how)
 
 - Known: who, what (level 7), where, when (level 8); action words, can (levels 3, 4).

@@ -1,4 +1,4 @@
-# Kindergarten, level 8: plan, version 2, the upgrade (2026-12-29, checked by the helper, not approved yet)
+# Kindergarten, level 8: plan, version 2, the upgrade (2026-12-29, checked by the helper, approved by the owner 2026-12-29)
 `k-where-when`, "The Party with No Where and No When" 《没写地方，也没写时间的派对》 L.K.1.d Understand and use question words (interrogatives) (e.g., who, what, where, when, why, how). (where and when)
 
 - Known: names of places: park, school, store, home (level 2); who and what (level 7).
