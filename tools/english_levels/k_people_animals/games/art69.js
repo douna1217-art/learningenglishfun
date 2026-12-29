@@ -69,6 +69,13 @@
   }
   // the washtub, the middle of its foot at (0, 0); r = it tips (degrees)
   function tub69(r) { return '<g transform="rotate(' + (r || 0).toFixed(1) + ' -50 0)"><path d="M-62 -58 Q0 -76 62 -58 Q0 -42 -62 -58Z" fill="#6DC5F2"' + s19("#33437F", 5) + '/><circle cx="-24" cy="-60" r="9" fill="#fff"' + s19("#8FC5F5", 3) + '/><circle cx="-8" cy="-64" r="7" fill="#fff"' + s19("#8FC5F5", 3) + '/><path d="M-62 -58 Q0 -40 62 -58 L52 0 H-52Z" fill="#B9C6DA"' + s19("#33437F", 5) + '/><path d="M-59 -38 Q0 -22 59 -38 M-55 -16 Q0 -4 55 -16"' + s19("#7C8CA8", 4) + ' fill="none"/></g>'; }
+  // game 2: the big tub in two parts, somebody can sit between them (the water with foam behind, the wall in front); Dad with the sponge
+  function tin69(r, h) { return '<g transform="translate(' + TB69[0] + " " + TB69[1] + ") scale(" + TB69[2] + ") rotate(" + (r || 0).toFixed(1) + ' 0 0)">' + h + "</g>"; }
+  function tbk69(r) { return tin69(r, '<path d="M-62 -58 Q0 -76 62 -58 Q0 -42 -62 -58Z" fill="#6DC5F2"' + s19("#33437F", 5) + "/>" + bub69(-34, -60, 8) + bub69(34, -61, 9)); }
+  function tfr69(r) { return tin69(r, bub69(-42, -54, 8) + bub69(-26, -50, 9) + bub69(-8, -49, 7) + bub69(10, -49, 9) + bub69(28, -50, 8) + bub69(44, -54, 7) + '<path d="M-62 -58 Q0 -40 62 -58 L52 0 H-52Z" fill="#B9C6DA"' + s19("#33437F", 5) + '/><path d="M-59 -38 Q0 -22 59 -38 M-55 -16 Q0 -4 55 -16"' + s19("#7C8CA8", 4) + ' fill="none"/>'); }
+  function dds69(o) { return fam68("dad", { face: o.face || "", L: [-42, -62], R: o.R || [46, -92] }) + (o.wet ? [[-20, -150], [18, -162], [-30, -112], [24, -116], [4, -134], [-12, -92], [14, -84]].map(function (p) { return drp69(p[0], p[1], 1); }).join("") : ""); }
+  // the arm with the sponge, in front of the one who is washed
+  function scr69(o) { var R = o.R || [46, -92]; return arm68(26, -106, R, "#2F7FD9") + gAt(R[0] + 5, R[1] + 7, 0.72, spg69()) + '<circle cx="' + (R[0] - 4).toFixed(1) + '" cy="' + (R[1] - 3).toFixed(1) + '" r="8" fill="' + SK68 + '"' + s19(K19, 3.4) + "/>"; }
   function spg69(k) { return gAt(0, 0, k || 1, '<rect x="-30" y="-19" width="60" height="38" rx="11" fill="#FFD84D"' + s19("#8A5A08", 5) + '/><circle cx="-14" cy="-6" r="4" fill="#E8A21A"/><circle cx="6" cy="6" r="5" fill="#E8A21A"/><circle cx="16" cy="-8" r="3.500" fill="#E8A21A"/><circle cx="-10" cy="9" r="3" fill="#E8A21A"/>'); }
   function bub69(x, y, r) { return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(1) + '" fill="#fff"' + s19("#7FB4E0", 3) + "/>"; }
   // foam on somebody; the baby gets it only on the hands and the face
