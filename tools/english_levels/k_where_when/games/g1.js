@@ -12,7 +12,7 @@
       // the page is turned over
       SFX.pag38(); var sw = 0; run37(T(620), function (u) { if (!sw && u > 0.5) { sw = 1; [0, 1, 2].forEach(function (i) { flap(i, 0); }); } var k = Math.cos(u * 3.1416); in28("pg", '<path d="M300 32 L' + (300 + 290 * k).toFixed(0) + " " + (32 - 26 * Math.sin(u * 3.14)).toFixed(0) + " V" + (208 - 26 * Math.sin(u * 3.14)).toFixed(0) + ' L300 216Z" fill="#F3E4BE"' + s19("#D9B98A", 4) + "/>"); }, function () { in28("pg", ""); ask(); });
     }
-    function ask() { S.busy = false; ask69(my, S, it.s); }
+    function ask() { S.busy = false; ask69(my, S, it.s, it.q); }
     function tap(i) { if (!can28(my, S)) return; S.busy = true; hush(); note(""); SFX.pag38(); var ok = it.A[i] === it.w; run37(T(760), function (u) { flap(i, Math.min(1, u * 1.5)); if (u > 0.5) flap(i, 1, beh83(it.A[i], (u - 0.4) / 0.6)); }, function () { flap(i, 1, beh83(it.A[i], 1)); ok ? right(i) : wrong(i); }); }
     // the wrong picture does its own funny thing, then the flap closes
     function wrong(i) {
@@ -33,7 +33,7 @@
     }
     function next() { later(function () { r++; r < R1.length ? item(1) : last(); }, T(500)); }
     function last() { S.busy = S.over = true; in28("fx", ""); cart(2, "clap"); [0, 1, 2].forEach(function (i) { in28("b" + i, ""); }); in28("fx", gAt(120, 200, 1.15, wal83("clap", "monkey")) + gAt(300, 200, 1.5, dck62({ laugh: 1 })) + gAt(490, 200, 0.94, ber82("stand", { L: [-54, -98], R: [54, -98], face: "yum" }))); SFX.fanfare(); confetti(36); say("fin1", function () { later(done, T(500)); }); }
-    pnl69("听一听，点一点书里的一幅图！", my, S, function () { ask69(my, S, it.s); });
+    pnl69("听一听，点一点书里的一幅图！", my, S, function () { ask69(my, S, it.s, it.q); });
     window.__a = function () { return hk73(S, my, X, [124, 124, 124], it.A, { w: it.w, r: r, id: it.id }); };
     item();
   }

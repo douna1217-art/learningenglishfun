@@ -9,7 +9,7 @@
     function base() { return it.id === "breakfast" ? 0 : it.id === "band" ? "morning" : "noon"; }
     function set(o) { o = o || {}; in28("ky", psk83(o.sky === undefined ? base() : o.sky)); mv73("ky", 0, 0, 1); in28("pl", o.pl || (it.id === "bed" ? gAt(456, 158, 0.86, wht70("home")) : "")); mv73("pl", 0, 0, 1); in28("ac", o.ac || actors(o.m)); mv73("ac", 0, 0, 1); in28("tr", ""); mv73("tr", 0, 0, 1); }
     function item(old) { it = R2[r]; miss = false; title(GAMES[1], (r + 1) + " / " + R2.length); note(""); in28("fx", ""); in28("cu", ""); set(); [0, 1, 2].forEach(function (i) { but(i, 0); }); if (old) { SFX.whoosh(); cur83(1, 0, ask); } else ask(); if (it.id === "bed") later(function () { SFX.yawn34(); }, T(200)); }
-    function ask() { S.busy = false; ask69(my, S, it.s); }
+    function ask() { S.busy = false; ask69(my, S, it.s, it.q); }
     // the new paper sky comes down over the old one
     function sky(t, cb) { SFX.whir ? SFX.whir() : SFX.whoosh(); var o = $("ky").innerHTML; in28("ky", o + '<g id="nk">' + psk83(t) + "</g>"); run37(T(800), function (u) { mv73("nk", 0, -176 * (1 - es39(u)), 1); }, function () { in28("ky", psk83(t)); cb(); }); }
     // Bear rides in the wagon to the place
@@ -35,7 +35,7 @@
     }
     function next() { later(function () { in28("fx", ""); SFX.whoosh(); cur83(0, 1, function () { r++; r < R2.length ? item(1) : last(); }); }, T(500)); }
     function last() { S.busy = S.over = true; SFX.apl60(); in28("ky", psk83("night")); in28("pl", ""); in28("ac", gAt(260, F, 0.96, ber82("stand", { L: [-54, -98], R: [54, -98] })) + gAt(120, F + 8, 0.9, wal83("wave", "monkey")) + gAt(400, F + 8, 1.1, frog20({}))); in28("tr", ""); cur83(1, 0, function () { confetti(36); SFX.fanfare(); }); say("fin2", function () { later(done, T(500)); }); }
-    pnl69("听一听，点一点按钮上的一幅图，让木偶戏演下去！", my, S, function () { ask69(my, S, it.s); });
+    pnl69("听一听，点一点按钮上的一幅图，让木偶戏演下去！", my, S, function () { ask69(my, S, it.s, it.q); });
     window.__b = function () { return hk73(S, my, X, [256, 256, 256], it.A, { w: it.w, r: r, id: it.id }); };
     item();
   }

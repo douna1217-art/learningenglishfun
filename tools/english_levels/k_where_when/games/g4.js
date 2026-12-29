@@ -6,7 +6,7 @@
     function lan(i, on) { in28("b" + i, gAt(X[i], Y, 1, lan83(it.A[i], on))); mv73("b" + i, 0, 0, 1); }
     function item(old) { it = R4[r]; miss = false; title(GAMES[3], (r + 1) + " / " + R4.length); note(""); in28("fx", ""); in28("bg", drk83(r, 0)); [0, 1, 2].forEach(function (i) { lan(i, 1); }); if (old) { SFX.pop39(); run37(T(500), function (u) { [0, 1, 2].forEach(function (i) { mv73("b" + i, 0, -190 * (1 - es39(u)), 1); }); }, ask); } else ask(); }
     // the voice comes out of the tree
-    function ask() { S.busy = false; in28("vo", voi83()); ask69(my, S, it.s); }
+    function ask() { S.busy = false; in28("vo", voi83()); ask69(my, S, it.s, it.q); }
     function tap(i) { if (!can28(my, S)) return; S.busy = true; hush(); note(""); in28("vo", ""); SFX.pop(); it.A[i] === it.w ? right(i) : wrong(i); }
     function wrong(i) {
       miss = true; no69(); var w = it.A[i], n = 0; SFX.bz83(); run37(T(1000), function (u) { var k = Math.floor(u * 9); if (k !== n) { n = k; lan(i, k % 2 ? 0 : 2); } mv73("b" + i, 3 * Math.sin(u * 40), 0, 1); }, function () { SFX.poof(); lan(i, 0); say(it.X[w], function () { SFX.pop39(); lan(i, 1); ask(); }); });
@@ -21,7 +21,7 @@
       S.busy = S.over = true; in28("fx", ""); [0, 1, 2].forEach(function (i) { lan(i, 2); }); in28("bg", drk83(3, 0)); say("fin4", function () { if (my !== run) return; SFX.owl83(); in28("bg", drk83(3, 1)); in28("fx", shn69(92, 140) + shn69(168, 140)); say("o_hi", function () { if (my !== run) return;
         SFX.whoosh(); in28("bg", drk83(3, 2, "clap")); in28("fx", '<g id="ow">' + owl82({ fly: 1 }) + "</g>"); confetti(40); run37(T(1300), function (u) { mv73("ow", mix47(130, 156, u), mix47(190, 316, es39(u)) - 40 * Math.sin(u * 3.14), mix47(0.5, 1.1, u)); }, function () { in28("fx", gAt(150, 316, 1.2, owl82({ wave: 1 }))); }); say("fin5", function () { if (my === run) later(function () { fre83(done); }, T(600)); }); }); });
     }
-    pnl69("树里有个声音在说话！听一听，点一点一盏灯笼！", my, S, function () { ask69(my, S, it.s); });
+    pnl69("树里有个声音在说话！听一听，点一点一盏灯笼！", my, S, function () { ask69(my, S, it.s, it.q); });
     window.__d = function () { return hk73(S, my, X, [122, 122, 122], it.A, { w: it.w, r: r, id: it.id }); };
     item();
   }

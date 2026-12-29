@@ -9,7 +9,7 @@
     function thg(i, off) { var w = it.A[i], p = P(w, i); in28("b" + i, off ? "" : w === "tunnel" ? "" : glo88(p[0], p[1]) + (w === "dogs" ? gAt(p[0] - 14, p[1] + 38, 0.6, who68("dog", {})) + gAt(p[0] + 22, p[1] + 46, 0.6, who68("dog", {})) : gAt(p[0], p[1], w === "log" && it.id === "stop" ? 1.3 : 1.14, thi86(w)))); mv73("b" + i, 0, 0, 1); if (w === "tunnel" && !off) in28("b" + i, '<g class="glo88"><path d="M402 306 V226 Q406 134 494 130 Q582 134 586 226 V306" fill="none"' + s19("#FFC21F", 9) + "/></g>"); }
     function item() { it = R2[r]; r = ["hill", "stop", "tunnel"].indexOf(it.id); miss = false; S.dg = 0; x = SX88[r]; wld(); title(GAMES[1], (r + 1) + " / 3"); note(""); X = []; Y = []; it.A.forEach(function (w, i) { var p = P(w, i); X.push(p[0]); Y.push(p[1]); in28("t" + i, hitAt(p[0], p[1], p[2] || 148, p[3] || 148)); }); set(); ask(); }
     function set() { sled({}); dogs(0); put88(x, r > 0); [0, 1, 2].forEach(function (i) { thg(i); }); }
-    function ask() { S.busy = false; ask69(my, S, it.s); }
+    function ask() { S.busy = false; ask69(my, S, it.s, it.q); }
     function tap(i) { if (!can28(my, S)) return; S.busy = true; hush(); note(""); SFX.pop(); it.A[i] === it.w ? right(i) : wrong(i); }
     // the wrong thing goes to the sledge, the sledge slides back into the snow, everybody wears a white hat
     function wrong(i) {
@@ -29,13 +29,13 @@
     function right(i) {
       var n = wait60(3, next); mark(!miss, rcq55(it, "ps-")); yes88(it); confetti(16); SFX.chime(); say("a2_" + it.id, n); fst69(3 + r, X[i], Y[i], n); [0, 1, 2].forEach(function (j) { if (j !== i) thg(j, 1); }); in28("fx", tag88(it, 300, 60, 0.8));
       if (r === 0) { thg(i, 1); SFX.wof45(); S.dg = 1; dogs(1); run37(T(700), function (u) { [0, 1].forEach(function (j) { mv73("d" + j, mix47(90 + j * 50, 110 + DX88[j], es39(u)), mix47(140, 312, u), DK88); }); }, function () { SFX.wof45(); go(SX88[1], 1900, function () { dogs(0); SFX.boi55(); n(); }); }); }
-      else if (r === 1) { thg(i, 1); in28("fly", '<g id="ot">' + thi86("log") + "</g>"); SFX.rlg88(); run37(T(900), function (u) { mv73("ot", mix47(516, 730, u * u), mix47(268, 290, u), 1.5, 900 * u * u); }, function () { in28("fly", ""); SFX.poof(); SFX.wof45(); dogs(1); go(SX88[2], 1900, function () { dogs(0); n(); }); }); }
+      else if (r === 1) { thg(i, 1); in28("fly", '<g id="ot">' + thi86("log") + "</g>"); mv73("ot", 516, 268, 1.5); later(function () { SFX.rlg88(); run37(T(900), function (u) { mv73("ot", mix47(516, 730, u * u), mix47(268, 290, u), 1.5, 900 * u * u); }, function () { in28("fly", ""); SFX.poof(); SFX.wof45(); dogs(1); go(SX88[2], 1900, function () { dogs(0); n(); }); }); }, T(1900)); }
       else { thg(i, 1); in28("fly", '<g id="ot">' + thi86("lamp") + "</g>"); SFX.whoosh(); run37(T(520), function (u) { mv73("ot", mix47(X[i], 203, es39(u)), mix47(Y[i], 242, es39(u)), mix47(1.3, 0.62, u)); }, function () { in28("fly", ""); sled({ lamp: 1 }); SFX.chime(); dogs(1); go(SX88[2] + 150, 700, function () { [["sl", ""], ["d0", ""], ["d1", ""], ["rp", ""], ["b2", ""]].forEach(function (q) { in28(q[0], q[1]); }); SFX.chime(); in28("fx", tun88(1) + ins88({ lamp: 1 }) + tag88(it, 300, 60, 0.8)); run37(T(1500), function (u) { mv73("in", mix47(-60, 130, u), 0, 1); }, n); }); }); }
     }
     function go(to, ms, cb) { var a = x, k = 0; run37(T(ms), function (u) { x = mix47(a, to, es39(u)); put88(x, 1, 2 * Math.abs(Math.sin(u * 40))); if (Math.floor(u * 6) > k) { k = Math.floor(u * 6); SFX.stp61(); } }, function () { x = to; put88(x, 1); cb(); }); }
     function next() { later(function () { r++; r < R2.length ? item() : last(); }, T(400)); }
     function last() { S.busy = S.over = true; world('<g pointer-events="none">' + yrd88({ house: [430, 124, 168], warm: 0 }) + "</g>" + lay59(["fx", "st"])); in28("st", bar69(6)); SFX.fanfare(); confetti(36); in28("fx", ins88({ lamp: 1 }, 316)); run37(T(1500), function (u) { mv73("in", mix47(-330, 0, es39(u)), 0, 1); }, function () { SFX.wof45(); in28("fx", ins88({ lamp: 1 }, 316, 1)); }); say("fin2", function () { later(done, T(500)); }); }
-    pnl69("听一听，点一点路边三个发亮的东西中的一个！", my, S, function () { ask69(my, S, it.s); });
+    pnl69("听一听，点一点路边三个发亮的东西中的一个！", my, S, function () { ask69(my, S, it.s, it.q); });
     window.__b = function () { return hk73(S, my, X, Y, it.A, { w: it.w, r: r, id: it.id }); };
     item();
   }

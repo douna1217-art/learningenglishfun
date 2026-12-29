@@ -9,7 +9,7 @@
     function scr(h, g) { in28("fi", h); var e = $("fi"); if (e) e.setAttribute("class", g ? "gry88" : ""); }
     function base() { scr(fst88(it.id)); zom88(0); }
     function item() { it = R3[r]; miss = false; title(GAMES[2], (r + 1) + " / 3"); note(""); in28("fx", ""); in28("wl", ""); wrk(0); in28("sc", sca88(["boat", "nose", "car"].slice(0, ["boat", "nose", "car"].indexOf(it.id)))); mv73("sc", 0, 0, 1); [0, 1, 2].forEach(function (i) { but(i, 0); }); base(); ask(); }
-    function ask() { S.busy = false; ask69(my, S, it.s); }
+    function ask() { S.busy = false; ask69(my, S, it.s, it.q); }
     function tap(i) { if (!can28(my, S)) return; S.busy = true; hush(); note(""); SFX.pop(); but(i, 1); wrk(1); it.A[i] === it.w ? right(i) : wrong(i); }
     // the silly story really plays, the machine coughs, wool flies about
     function wrong(i) {
@@ -28,7 +28,7 @@
     function next() { later(function () { r++; r < R3.length ? item() : last(); }, T(400)); }
     function last() { S.busy = S.over = true; in28("fx", ""); in28("zb", ""); in28("ma", R30(0, 0, 600, 330, 0, "#F3D9B0") + R30(0, 262, 600, 80, 0, "#C98A5A", "#8A5628", 4)); in28("sc", ""); [0, 1, 2].forEach(function (i) { in28("b" + i, ""); }); SFX.fanfare(); confetti(36);
       world('<g pointer-events="none">' + R30(0, 0, 600, 330, 0, "#F3D9B0") + R30(0, 252, 600, 90, 0, "#C98A5A", "#8A5628", 4) + gAt(94, 316, 1.16, per80("monkey", "wave", {})) + gAt(506, 316, 1.06, ber82("stand", { L: [-60, -96], face: "yum" })) + "</g>" + lay59(["sc", "st"])); in28("st", bar69(9)); in28("sc", '<g id="lg">' + ["boat", "nose", "car"].map(function (id, i) { return gAt(170 + i * 130, 150, 1.14, stp88(id)); }).join("") + "</g>"); run37(T(700), function (u) { mv73("lg", 0, -120 * (1 - es39(u)), 1); }); say("fin3", function () { later(done, T(500)); }); }
-    pnl69("看一看小电影，听一听问题，点一点一幅图！", my, S, function () { ask69(my, S, it.s); });
+    pnl69("看一看小电影，听一听问题，点一点一幅图！", my, S, function () { ask69(my, S, it.s, it.q); });
     window.__c = function () { return hk73(S, my, X, [256, 256, 256], it.A, { w: it.w, r: r, id: it.id }); };
     item();
   }

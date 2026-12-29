@@ -1,10 +1,10 @@
   /* ===================== the four games of Who Made the Sticky Marks? =====================
      The child cannot read: every task is heard, the loudspeaker says it again, and the person or the animal itself is the answer.
      The word is seen only after a right pick. One story: everybody is sticky, hides, gets a bath, rides on the train and comes into the picture. */
-  function lis69() { return '<button class="big69" id="hear">🔊 <small>再听一遍</small></button>'; }
+  function lis69() { return '<button class="big69" id="hear">🔊 <small>再听一遍</small></button><div id="qtx" style="flex-basis:100%;width:100%;margin-top:12px;font-weight:800;font-size:clamp(24px,3.2vw,34px);color:#1E2A4A"></div>'; }
   function pnl69(zh, my, S, f) { pn31("<b>👂 Listen and tap!</b>", zh, lis69()); $("hear").addEventListener("click", function () { if (can28(my, S)) { hush(); f(); } }); }
   // ask, and ask again when nothing happens for a long time (twice at most)
-  function ask69(my, S, k) { var t = S.tk = (S.tk || 0) + 1, n = 0; S.k = k; say(k); (function w() { later(function () { if (S.tk !== t || S.busy || paused || ++n > 2) return; say(k); w(); }, T(FAST ? 90000 : 9500)); })(); }
+  function ask69(my, S, k, q) { if ($("qtx")) $("qtx").textContent = (q || "").replace("Little Owl: ", "");  var t = S.tk = (S.tk || 0) + 1, n = 0; S.k = k; say(k); (function w() { later(function () { if (S.tk !== t || S.busy || paused || ++n > 2) return; say(k); w(); }, T(FAST ? 90000 : 9500)); })(); }
   function no69() { note('<span class="bad">✗</span> 不是这一个，再听一听！'); }
   function yes69(it) { ok31('<span class="wd69">' + it.vt + "</span>"); }
   function hits69(n) { var h = "", i; for (i = 0; i < n; i++) h += '<g id="t' + i + '" class="tapc"></g>'; return h; }

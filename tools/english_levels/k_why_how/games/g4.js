@@ -14,7 +14,7 @@
     // Giraffe laughs and shakes
     function shk(k) { var t = S.lk = (S.lk || 0) + 1; lop55(function (g, L) { if (S.lk !== t || !$("gg")) { L.on = 0; return; } mv73("gg", GX88 + k * 2.4 * Math.sin(g / 60), 324 - k * 1.4 * Math.abs(Math.sin(g / 90)), GK88); }); }
     function item() { it = R4[r]; r = ["scarf", "laugh", "socks"].indexOf(it.id); miss = false; title(GAMES[3], (r + 1) + " / 3"); note(""); in28("fx", ""); in28("fly", ""); X = it.A.map(function (w) { return P(w)[0]; }); Y = it.A.map(function (w) { return P(w)[1]; }); it.A.forEach(function (w, i) { var p = P(w); in28("t" + i, hitAt(p[0], p[1], p[2] || 148, p[3] || 148)); }); set(); if (r === 1) SFX.gig55(); ask(); }
-    function ask() { S.busy = false; ask69(my, S, it.s); }
+    function ask() { S.busy = false; ask69(my, S, it.s, it.q); }
     function tap(i) { if (!can28(my, S)) return; S.busy = true; hush(); note(""); SFX.pop(); it.A[i] === it.w ? right(i) : wrong(i); }
     function wrong(i) {
       miss = true; no69(); var w = it.A[i], a = [X[i], Y[i]], on = 1; thg(i, 1);
@@ -45,7 +45,7 @@
       later(function () { in28("fx", ""); in28("bg", yrd88({ tree: 0, smoke: 1, warm: 1 })); gir({ face: "happy" }); mv73("gg", GX88, 324, GK88); in28("mo", gAt(290, 322, 0.94, act72("clap", "monkey", { bare: 1 })) + gAt(400, 324, 0.86, ber82("stand", { L: [-54, -98], R: [54, -98], face: "yum" })) + gAt(500, 324, 1.05, dck62({ laugh: 1 }))); SFX.fanfare(); confetti(40); }, T(4600));
       say("fin4", function () { later(function () { fre88(done); }, T(700)); });
     }
-    pnl69("听一听，点一点三个发亮的地方中的一个！", my, S, function () { ask69(my, S, it.s); });
+    pnl69("听一听，点一点三个发亮的地方中的一个！", my, S, function () { ask69(my, S, it.s, it.q); });
     window.__d = function () { return hk73(S, my, X, Y, it.A, { w: it.w, r: r, id: it.id }); };
     item();
   }
