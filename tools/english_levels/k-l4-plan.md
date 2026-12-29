@@ -1,4 +1,4 @@
-# Kindergarten, level 4: plan, the upgrade (2026-12-29, waiting for the owner)
+# Kindergarten, level 4: plan, the upgrade (2026-12-29, approved by the owner 2026-12-29)
 `k-nouns-verbs`, "What Can the Penguin Do?" 《小企鹅会什么？》 L.K.1.b Use frequently occurring nouns and verbs. (now together)
 
 - Known: naming words (nouns, levels 1 and 2), action words (verbs, level 3).

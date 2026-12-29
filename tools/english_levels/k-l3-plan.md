@@ -1,4 +1,4 @@
-# Kindergarten, level 3: plan, the upgrade (2026-12-29, waiting for the owner)
+# Kindergarten, level 3: plan, the upgrade (2026-12-29, approved by the owner 2026-12-29)
 `k-verbs`, "What Did the Monkey See?" 《小猴子看见了什么？》 L.K.1.b Use frequently occurring nouns and verbs. (verbs only)
 
 - Known: levels 1 and 2, a naming word (noun) is a name for a person, an animal, a thing or a place.
