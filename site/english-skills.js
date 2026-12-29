@@ -24,9 +24,9 @@
     // Kindergarten: the whole plan is on the page (tools/english_levels/kindergarten-plan.md); a level opens when it has a file
     "Kindergarten": {
       grammar: [
-        ["Naming words", "名词", [["k-nouns-people-animals", "People & animals", "人和动物的名称", null], ["k-nouns-things-places", "Things & places", "东西和地方的名称", null]]],
-        ["Action words", "动词", [["k-verbs", "Action words", "表示动作的词", null], ["k-nouns-verbs", "Who can do it?", "谁会做什么（can）", null]]],
-        ["One & many", "单数和复数", [["k-plural-s", "Add s", "一个和多个：加 s", null], ["k-plural-es", "Add es", "一个和多个：加 es", null]]],
+        ["Naming words", "名词", [["k-nouns-people-animals", "People & animals", "人和动物的名称", "english/k-nouns-people-animals.html"], ["k-nouns-things-places", "Things & places", "东西和地方的名称", "english/k-nouns-things-places.html"]]],
+        ["Action words", "动词", [["k-verbs", "Action words", "表示动作的词", "english/k-verbs.html"], ["k-nouns-verbs", "Who can do it?", "谁会做什么（can）", "english/k-nouns-verbs.html"]]],
+        ["One & many", "单数和复数", [["k-plural-s", "Add s", "一个和多个：加 s", "english/k-plural-s.html"], ["k-plural-es", "Add es", "一个和多个：加 es", "english/k-plural-es.html"]]],
         ["Question words", "疑问词", [["k-who-what", "Who? What?", "问人、问东西", null], ["k-where-when", "Where? When?", "问地方、问时间", null], ["k-why-how", "Why? How?", "问原因、问方法", null]]],
         ["Prepositions", "介词", [["k-in-out", "in, out", "里面和外面", null], ["k-on-off-by", "on, off, by", "上面、离开、旁边", null], ["k-to-from", "to, from", "到哪里去、从哪里来", null], ["k-for-with", "for, with", "给谁、和谁一起", null]]],
         ["Whole sentences", "完整的句子", [["k-whole-sentence", "A whole sentence", "谁 + 做什么", null], ["k-longer-sentence", "Make it longer", "把句子变长", null]]],
@@ -456,6 +456,30 @@
   }
   // the parent report: each level played, its best stars, and what went wrong in the last run
   var TAGS = {
+    "t-k1a": "naming words: find the person or the animal 名词：听名称，找到人或动物",
+    "t-k1b": "naming words: who gets the bath 名词：听名称，找到要洗澡的人或动物",
+    "t-k1c": "naming words: who gets on the train 名词：听名称，找到要上车的人或动物",
+    "t-k1d": "naming words: who comes into the picture 名词：听名称，找到来拍照的人或动物",
+    "t-k2a": "naming words: toys 名词：听名称，找到玩具",
+    "t-k2b": "naming words: places 名词：听名称，找到地方",
+    "t-k2c": "naming words: places seen from the air 名词：听名称，从空中找到地方",
+    "t-k2d": "naming words: the thing that is missing 名词：听名称，找到缺的东西",
+    "t-k3a": "action words: the right picture 动词：听动词，找到图片",
+    "t-k3b": "action words: the toy that does it 动词：听动词，找到做动作的玩具",
+    "t-k3c": "action words: find who does it 动词：听动词，找到谁在做",
+    "t-k3d": "action words: show the action 动词：听动词，选出动作",
+    "t-k4a": "who can do it 名词 + can + 动词：谁会做这个动作",
+    "t-k4b": "what it can do 名词 + can + 动词：它会做什么",
+    "t-k4c": "naming words for the friends 名词：听名称，找到动物朋友",
+    "t-k4d": "who and what together 名词 + can + 动词：谁会做什么",
+    "t-k5a": "one or more than one: animals 单数和复数：一个还是多个动物",
+    "t-k5b": "one or more than one: things 单数和复数：一个还是多个东西",
+    "t-k5c": "hear the s at the end 单数和复数：听词尾的 s",
+    "t-k5d": "one frog, more than one: cows 单数和复数：混合练习",
+    "t-k6a": "one dish, more than one: dishes 单数和复数：一个还是多个东西（es）",
+    "t-k6b": "hear one more beat: dish, dishes 单数和复数：听 es 多出来的一拍",
+    "t-k6c": "listen to the end of the word 单数和复数：听词尾的 es",
+    "t-k6d": "one bus, more than one: buses 单数和复数：混合练习（es）",
     er: "Two things: -er + than 两者比较：-er + than",
     est: "Three or more: the + -est 三者以上：the + -est",
     spell: "Spelling changes (bigger, happier) 拼写变化（双写、y 变 i）",
