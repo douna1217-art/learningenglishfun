@@ -1,0 +1,289 @@
+{
+"G1": [
+{
+"id": "robot",
+"k": "out",
+"vt": "🤖 The robot is out of the box!",
+"tag": "a",
+"q": "The robot comes out of the box!",
+"ro": [
+"📦 in the box",
+"⬆️ out of the box",
+"🪣 in the bucket"
+],
+"ra": "⬆️ out of the box",
+"A": [
+"in",
+"up",
+"other"
+],
+"w": "up",
+"s": "q1_robot",
+"X": {
+"in": "x1_robot_in",
+"other": "x1_robot_other"
+}
+},
+{
+"id": "teddy",
+"k": "out",
+"vt": "🧸 The teddy is out of the bag!",
+"tag": "a",
+"q": "The teddy comes out of the bag!",
+"ro": [
+"⬆️ out of the bag",
+"🪴 in the pot",
+"👜 in the bag"
+],
+"ra": "⬆️ out of the bag",
+"A": [
+"up",
+"other",
+"in"
+],
+"w": "up",
+"s": "q1_teddy",
+"X": {
+"in": "x1_teddy_in",
+"other": "x1_teddy_other"
+}
+},
+{
+"id": "ball",
+"k": "in",
+"vt": "🏐 The ball is in the basket!",
+"tag": "a",
+"q": "The ball goes in the basket!",
+"ro": [
+"🏗️ on the crane",
+"🟫 on the floor",
+"🧺 in the basket"
+],
+"ra": "🧺 in the basket",
+"A": [
+"up",
+"by",
+"in"
+],
+"w": "in",
+"s": "q1_ball",
+"X": {
+"up": "x1_ball_up",
+"by": "x1_ball_by"
+}
+}
+],
+"G2": [
+{
+"id": "ground",
+"k": "in",
+"vt": "🐻 Bear gets in the lift!",
+"tag": "b",
+"q": "Who gets in the lift?",
+"ro": [
+"🐱 Cat",
+"🐻 Bear",
+"🐶 Dog"
+],
+"ra": "🐻 Bear",
+"A": [
+"cat",
+"bear",
+"dog"
+],
+"w": "bear",
+"s": "q2_ground",
+"X": {
+"cat": "x2_ground_cat",
+"dog": "x2_ground_dog"
+}
+},
+{
+"id": "one",
+"k": "out",
+"vt": "🐻 Bear gets out of the lift!",
+"tag": "b",
+"q": "Who gets out of the lift?",
+"ro": [
+"🐻 Bear",
+"🐸 Frog",
+"🐧 Penguin"
+],
+"ra": "🐻 Bear",
+"A": [
+"bear",
+"frog",
+"penguin"
+],
+"w": "bear",
+"s": "q2_one",
+"X": {
+"frog": "x2_one_frog",
+"penguin": "x2_one_penguin"
+}
+},
+{
+"id": "two",
+"k": "in",
+"vt": "🐰 Rabbit gets in the lift!",
+"tag": "b",
+"q": "Who gets in the lift?",
+"ro": [
+"🐸 Frog",
+"🐧 Penguin",
+"🐰 Rabbit"
+],
+"ra": "🐰 Rabbit",
+"A": [
+"frog",
+"penguin",
+"rabbit"
+],
+"w": "rabbit",
+"s": "q2_two",
+"X": {
+"frog": "x2_two_frog",
+"penguin": "x2_two_penguin"
+}
+}
+],
+"G3": [
+{
+"id": "duck",
+"k": "out",
+"vt": "🦆 Duck is out of the bathtub!",
+"tag": "c",
+"q": "Take a photo: Duck is out of the bathtub!",
+"ro": [
+"🦆 in the bathtub",
+"🦆 out of the bathtub"
+],
+"ra": "🦆 out of the bathtub",
+"A": [
+"in",
+"out"
+],
+"w": "out",
+"s": "q3_duck",
+"X": {
+"in": "x3_duck_in"
+}
+},
+{
+"id": "mouse",
+"k": "out",
+"vt": "🐭 Mouse is out of the teacup!",
+"tag": "c",
+"q": "Take a photo: Mouse is out of the teacup!",
+"ro": [
+"🐭 in the teacup",
+"🐭 out of the teacup"
+],
+"ra": "🐭 out of the teacup",
+"A": [
+"in",
+"out"
+],
+"w": "out",
+"s": "q3_mouse",
+"X": {
+"in": "x3_mouse_in"
+}
+},
+{
+"id": "monkey",
+"k": "in",
+"vt": "🐵 Monkey is in the flowerpot!",
+"tag": "c",
+"q": "Take a photo: Monkey is in the flowerpot!",
+"ro": [
+"🐵 in the flowerpot",
+"🐵 out of the flowerpot"
+],
+"ra": "🐵 in the flowerpot",
+"A": [
+"in",
+"out"
+],
+"w": "in",
+"s": "q3_monkey",
+"X": {
+"out": "x3_monkey_out"
+}
+}
+],
+"G4": [
+{
+"id": "one",
+"k": "in",
+"vt": "🦆 Duck is in a box!",
+"tag": "d",
+"q": "Who is in a box?",
+"ro": [
+"🐵 Monkey",
+"🦆 Duck",
+"🐭 Mouse"
+],
+"ra": "🦆 Duck",
+"A": [
+"monkey",
+"duck",
+"mouse"
+],
+"w": "duck",
+"s": "q4_one",
+"X": {
+"monkey": "x4_one_monkey",
+"mouse": "x4_one_mouse"
+}
+},
+{
+"id": "two",
+"k": "in",
+"vt": "🐭 Mouse is in a box!",
+"tag": "d",
+"q": "Who is in a box?",
+"ro": [
+"🦆 Duck",
+"🐵 Monkey",
+"🐭 Mouse"
+],
+"ra": "🐭 Mouse",
+"A": [
+"duck",
+"monkey",
+"mouse"
+],
+"w": "mouse",
+"s": "q4_two",
+"X": {
+"duck": "x4_two_duck",
+"monkey": "x4_two_monkey"
+}
+},
+{
+"id": "three",
+"k": "out",
+"vt": "🐵 Monkey is out of the box!",
+"tag": "d",
+"q": "Who is out of the box?",
+"ro": [
+"🐵 Monkey",
+"🐭 Mouse",
+"🦆 Duck"
+],
+"ra": "🐵 Monkey",
+"A": [
+"monkey",
+"mouse",
+"duck"
+],
+"w": "monkey",
+"s": "q4_three",
+"X": {
+"mouse": "x4_three_mouse",
+"duck": "x4_three_duck"
+}
+}
+]
+}

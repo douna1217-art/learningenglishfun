@@ -1,0 +1,2 @@
+// the next right tap of a game (hook q) as [x, y]; and a wrong one. Game 2: a place on another screen = first the arrow
+module.exports = `window.__at = function (q, i) { return q.sc === undefined || (q.X[i] > 0 && q.X[i] < 600) ? [q.X[i], q.Y[i]] : [q.X[i] < 0 ? 30 : 570, 110]; }; window.__nx = function (q) { var i = q.O.indexOf(q.w); if (i < 0) i = 0; return __at(q, i); }; window.__no = function (q) { var i = q.O.findIndex(function (z) { return z && z !== q.w; }); return __at(q, i); };`;

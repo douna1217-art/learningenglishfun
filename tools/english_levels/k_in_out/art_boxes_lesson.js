@@ -18,7 +18,7 @@
     [214, 330, 446].forEach(function (x, i) { h += gAt(x, 262, 0.72, box90({ feet: "", s: ["robot", "ball", "teddy"][i] })) + (o.n > i && !o.list && !o.up ? '<g class="pop">' + '<circle cx="' + x + '" cy="172" r="24" fill="#fff"' + s19(C92[0], 5) + "/>" + txt80(i + 1, x, 184, 34, C92[0]) + "</g>" : ""); });
     h += gAt(92, 318, 1.35, act72(o.list ? "stand" : o.up ? "stand" : "point", "rabbit", { still: 1 })) + (o.list ? gAt(92, 0, 1, R30(-38, 178, 76, 78, 5, "#fff", K19, 5) + '<path d="M-24 198 H24 M-24 215 H24 M-24 232 H12"' + s19("#8FA0B8", 6) + "/>") : "");
     if (o.n === 4) h += gAt(400, 318, 0.92, box90({ feet: "", tilt: 0 }));
-    if (o.bx) h += '<g id="wbx">' + gAt(o.bx, 316, 0.92, box90(o.up ? { feet: "", tilt: -9 } : { walk: o.walk })) + "</g>";
+    if (o.bx) h += '<g id="wbx">' + gAt(o.bx, 316, 0.92, box90(o.up ? { feet: "", tilt: 0 } : { walk: o.walk })) + "</g>";
     return h;
   }
   function near92() { return R30(0, 0, 600, 330, 0, "#BFE6FB") + cld90(110, 50) + cld90(520, 44) + R30(-6, 112, 612, 230, 0, "#E8D3B0", "#A8875A", 4); }
@@ -66,8 +66,8 @@
   }
   function crb92(k, big) { return k ? gAt(-44, 0, 0.8, con90("box", "")) + gAt(52, 0, 0.95, dck62({})) + '<path d="M-44 -84 Q4 -138 52 -88 M52 -88 l-2 -20 M52 -88 l-20 -3" fill="none"' + s19(C92[1], 7) + "/>" : gAt(0, 0, 1, con90("box", dck62({}), { dy: 32 })); }
   function rul92(n, m) { return R30(0, 0, 600, 330, 0, "#FFF1DC") + [0, 1].slice(0, n).map(function (i) { var x = 14 + i * 292; return '<g class="' + (m === i + 1 ? "pop" : "") + '">' + R30(x, 12, 280, 306, 22, "#fff", C92[i], 7) + txt80(W92[i], x + 140, 76, 60, C92[i]) + gAt(x + 140, 234, 1.1, crb92(i)) + R30(x + 18, 252, 244, 52, 16, C92[i]) + txt80(i ? "from inside" : "inside", x + 140, 290, 36, "#fff") + "</g>"; }).join(""); }
-  function say92(m) { return shp90({ n: 9 }) + (m === 2 ? gAt(170, 312, 1.5, con90("box", "")) + gAt(340, 316, 1.5, dck62({})) : gAt(230, 312, 1.7, con90("box", m ? dck62({}) : "", { dy: 32 }))); }
-  function end92() { return shp90({}) + gAt(120, 312, 1.1, box90({ feet: "", s: "robot" })) + gAt(480, 312, 1.1, box90({ feet: "", c: 1, s: "teddy" })) + gAt(248, 318, 1, act72("wave", "monkey", { still: 1 })) + gAt(330, 318, 1.1, act72("stand", "rabbit", { still: 1 })) + gAt(396, 320, 0.8, dck62({})); }
+  function say92(m) { return shp90({ t: "eve" }) + (m === 2 ? gAt(170, 312, 1.5, con90("box", "")) + gAt(340, 316, 1.5, dck62({})) : gAt(230, 312, 1.7, con90("box", m ? dck62({}) : "", { dy: 32 }))); }
+  function end92() { return shp90({ t: "eve" }) + gAt(120, 312, 1.1, box90({ feet: "", s: "robot" })) + gAt(512, 312, 1.1, box90({ feet: "", c: 1, s: "teddy" })) + gAt(248, 318, 1, act72("wave", "monkey", { still: 1 })) + gAt(330, 318, 1.1, act72("stand", "rabbit", { still: 1 })) + gAt(390, 320, 0.8, dck62({})); }
   function pst70() {
     function ic(h, b) { return '<svg viewBox="' + (b || "-96 -130 192 136") + '">' + kill19(h) + "</svg>"; }
     function row(n, q, t, a) { return '<div class="prow r74" id="pr_' + n + '" style="border-color:' + C92[n - 1] + ';background:#fff"><span class="w92"><b class="q85" style="color:' + C92[n - 1] + '">' + q + '</b><b class="t85">' + t + '</b><span class="i85">' + a.join("") + "</span></span></div>"; }
