@@ -1,4 +1,7 @@
 # Grade 1, level 24: plan, the upgrade (approved 2026-12-28)
+
+**ON HOLD (2026-12-29): the owner does not want phonics (自然拼读) levels for now. Do not start it before the owner asks for it.**
+
 `g1-spelling-sounds`, "What Does Bolt Want?" 《Bolt 到底想要什么？》 L.1.2.e Spell untaught words phonetically, drawing on phonemic awareness and spelling conventions.
 
 - Known: single letters and short words (cat, pig). New: say the word slowly, hear each sound, write each sound, read it again; sh, ch, th are digraphs 辅音字母组合: two letters, one sound (ship: 4 letters, 3 sounds). At the start (ship) or at the end (fish). Not in this level: tch, ck, the voiced th (this), silent e (25), ai / ay (26).

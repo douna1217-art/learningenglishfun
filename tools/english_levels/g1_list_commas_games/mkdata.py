@@ -61,7 +61,7 @@ for k, sp, t in [
     ('f1', 't', 'Now to the zip line! The friends on the island are hungry, too!'), ('f2', 't', 'Now the wind comes! Hold on to your hat, Mo!'), ('f3', 't', 'The hat is back! And now a picnic of your own!'),
     ('g0', 't', 'The picnic is saved, and everybody is full!'), ('g1', 't', 'But who ordered the jellyfish? Nobody! Tap the bucket, and let the jellyfish go home!'), ('g2', 't', 'Look! The jellyfish glow in the dark. Now the beach has lamps!'),
     ('g3', 't', 'What else does a party need? Tap all three things!'), ('g4', 't', 'Shoes off! Now we dance in the sand!'),
-    ('tz1', 'k2', 'Good morning, Bolt! What do you want?')]: line(k, sp, t)
+    ('tz1', 't', 'Great job! You saved the picnic!')]: line(k, sp, t)
 al = [t for _, _, t in L] + [q['q'] + ' ' + q['vt'] for g in ('G1', 'G2', 'G3', 'G4') for q in D[g]]
 bad = re.compile(r"\b(he|she|him|her|his|hers|blank|lunar|boss)\b|'ll", re.I); assert not [t for t in al if bad.search(t)], [t for t in al if bad.search(t)]
 # when each verb of game 3 is heard (ms), from the word times of the voice

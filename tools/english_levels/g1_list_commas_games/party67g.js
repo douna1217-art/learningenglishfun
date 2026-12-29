@@ -52,17 +52,14 @@
     window.__e = function () { return { can: my === run, open: open }; }; sing(); frame();
   }
 
-  /* ---------- the finish card: a photo of the own picnic (a tap: everybody waves); then the teaser for the next level ---------- */
+  /* ---------- the finish card: a photo of the own picnic (a tap: everybody waves) ---------- */
   function mine17() { return null; }
   function pho67(u) { var A = my17.food && my17.food.length ? my17.food : ["milk", "fish", "bread", "corn", "jelly"]; return bch67([["Mo", 150], ["Mia", 226], ["Kim", 374], ["Ben", 450]].map(function (p) { return gAt(p[1], 250, 0.9, u ? '<g class="hop65">' + sit64(p[0], { up: 1, f: "laugh" }) + "</g>" : sit64(p[0], {})); }).join("") + blk67(300, 294, 1) + bnk67(A, 300, 294, 1.08) + gAt(70, 306, 0.9, bot67(u ? { L: [-40, -84], R: [40, -84] } : {})) + gAt(534, 306, 0.9, who67("Dino", { up: u }))) + (u ? gAt(300, 150, 0.8, '<g class="hop65">' + jfs67({}) + "</g>") : ""); }
   function photo17(id) { return '<g id="' + id + '" class="tapc" style="cursor:pointer" transform="translate(-300 -168)">' + pho67(0) + "</g>"; }
-  function tzr67() { return '<div style="font-weight:800;margin-top:4px">Tap your picnic! <small>点一点你的野餐照片！</small></div><div id="tz49" style="visibility:hidden"><svg id="tzs" viewBox="0 0 420 176" style="width:100%;max-width:440px;display:block;margin:6px auto 0"></svg></div>'; }
-  // the strange thing of the next level: Bolt only speaks in single sounds, a square on the chest is empty, foam on the hands
+  function tzr67() { return '<div style="font-weight:800;margin-top:4px">Tap your picnic! <small>点一点你的野餐照片！</small></div>'; }
   function tz67() {
     var J = 0, fp = $("fp"); if (fp) fp.addEventListener("click", function () { J++; SFX.cheer(); SFX.spl67(); fp.innerHTML = pho67(1); }); window.__fb = function () { return J; };
-    function blt(x) { return gAt(x, 160, 0.92, bot67({ L: [-40, -44], R: [40, -44] }).replace(/<rect x="-18" y="-52"[^>]*><circle[^>]*><circle[^>]*>/, '<rect x="-15" y="-55" width="30" height="30" rx="3" fill="#1E2A4A" stroke="#1E5E5C" stroke-width="4"/>') + [[-40, -44], [40, -44]].map(function (p) { return [[-6, 0, 8], [5, -4, 9], [3, 7, 7]].map(function (q) { return '<circle cx="' + (p[0] + q[0]) + '" cy="' + (p[1] + q[1]) + '" r="' + q[2] + '" fill="#fff"' + s19("#9FC4E8", 3) + "/>"; }).join(""); }).join("")); }
-    function pic(c) { return R30(4, 4, 412, 168, 12, "#FFF0D2", "#33425E", 5) + '<path d="M8 140 H412 V166 Q412 168 408 168 H12 Q8 168 8 166Z" fill="#E9B872"/>' + gAt(66, 160, 0.86, fr59("Mia", { f: c > 1 ? "o" : "" })) + blt(250) + (c === 0 ? "" : cue61(["", "ch ...", "ch ... i ...", "ch ... i ... p!"][c], 336, 32, 282, 74, 21)) + (c > 2 ? tt9("?", 112, 60, 44, "#E5324E", 800) : ""); }
-    later(function () { var e = $("tz49"); if (!e) return; in28("tzs", pic(0)); e.style.visibility = "visible"; say("tz1", function () { [1, 2, 3].forEach(function (c) { later(function () { if (!$("tzs")) return; bz(520 + 90 * c, 0, 0.09, "square", 0.12); bz(760 - 60 * c, 0.11, 0.1, "square", 0.12); in28("tzs", pic(c)); }, T(700 * (c - 1) + 100)); }); }); }, T(1400));
+    say("tz1");
   }
   function her67() { return '<svg viewBox="0 0 600 375"><clipPath id="hcl"><rect width="600" height="375" rx="26"/></clipPath><g clip-path="url(#hcl)"><g transform="translate(0 -4) scale(1 1.15)">' + bch67("") + "</g>" + gAt(300, 336, 1.15, blk67(0, 0, 1)) + gAt(96, 346, 1.2, fr59("Mia", { f: "o" })) + gAt(506, 346, 1.2, bot67({ L: [-40, -84], R: [40, -84] })) + gAt(300, 344, 1.75, bkt67({})) + gAt(190, 350, 0.95, fod67("bread")) + gAt(300, 54, 1, R30(-226, -34, 452, 68, 10, "#FFFDF3", "#8A5628", 5)) + gAt(300, 54, 1, sg67(["jelly", "fish", "and", "bread"], { 0: 0, 1: 0 }, 0, 0, { fs: 38 }).h) + "</g></svg>"; }
   window.__party = function () { my17 = {}; end67g(function () { __lefTest.startGame(4, 0); }); };
