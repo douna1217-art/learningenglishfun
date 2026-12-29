@@ -10,6 +10,17 @@
   function mat80(c) { return R30(0, 0, 600, 330, 0, "#EBD8B4") + [60, 120, 180, 240, 300].map(function (y) { return '<path d="M0 ' + y + ' H600"' + s19("#D6BD90", 5) + "/>"; }).join("") + R30(60, 150, 480, 160, 12, "#7A5AB8", K19, 6) + '<path d="M78 172 H522 M78 200 H522 M78 228 H522 M78 256 H522 M78 284 H522"' + s19("#9A7AD6", 6) + "/>" + (c ? clo80(300, 270, 1.9) : gAt(300, 270, 2.6, tng80("cup", { k: 1 }))); }
   function clo80(x, y, k) { return gAt(x, y, k, '<path d="M-52 0 Q-46 -14 -34 -30 Q-28 -74 0 -74 Q28 -74 34 -30 Q46 -14 52 0 Q38 8 26 0 Q13 8 0 0 Q-13 8 -26 0 Q-38 8 -52 0Z" fill="#FF9DB4"' + s19(K19, 3.4) + '/><path d="M-22 -30 Q-20 -12 -26 -4 M20 -32 Q18 -14 26 -4"' + ' fill="none"' + s19("#D9688A", 3) + "/>"); }
   // the test table; m: 0 the cup under the cloth, 1 cup, 2 water runs through, 3 as a hat
+  // the cup in a hand, its bottom turned to the child: the hole is seen; w: 1 = water drips out, who: gpa or kim holds it
+  function hol80(w, who) {
+    var W = WHO72[who], B = [230, 178, 84], T = [318, 134, 110], i, a = "", b = "", h = R30(0, 0, 600, 330, 0, "#D6F0E4") + R30(0, 292, 600, 60, 0, "#C98A55", "#7A4A22", 5);
+    function c(t, e, f) { return '<circle cx="' + (T[0] + (B[0] - T[0]) * t).toFixed(1) + '" cy="' + (T[1] + (B[1] - T[1]) * t).toFixed(1) + '" r="' + (T[2] + (B[2] - T[2]) * t + e).toFixed(1) + '" fill="' + f + '"/>'; }
+    for (i = 0; i <= 24; i++) { a += c(i / 24, 6, K19); b += c(i / 24, 0, i > 6 && i < 17 ? "#FFC93C" : "#fff"); }
+    h += c(0, 14, K19) + c(0, 8, "#fff") + a + b + '<circle cx="230" cy="178" r="84" fill="#fff"' + s19(K19, 5) + '/><circle cx="230" cy="178" r="68" fill="#EDF1F7"' + s19("#B9C4D8", 5) + "/>";
+    h += '<circle cx="230" cy="178" r="15" fill="' + K19 + '"/>';
+    if (w) h += '<ellipse cx="236" cy="306" rx="86" ry="13" fill="#7CC4EE"' + s19("#2F7FB8", 4) + '/><path d="M230 180 Q222 230 230 300" fill="none"' + s19("#2F7FB8", 15) + '/><path d="M230 180 Q222 230 230 300" fill="none"' + s19("#7CC4EE", 8) + "/>";
+    h += '<path d="M640 300 L432 196"' + s19(K19, 62) + '/><path d="M640 300 L450 205"' + s19(W.a, 52) + "/>" + '<circle cx="418" cy="184" r="33" fill="' + W.s + '"' + s19(K19, 5) + "/>" + [[388, 158], [382, 180], [388, 202]].map(function (q) { return '<path d="M' + (q[0] + 26) + " " + (q[1] + 4) + " L" + q[0] + " " + q[1] + '"' + s19(K19, 24) + '/><path d="M' + (q[0] + 26) + " " + (q[1] + 4) + " L" + q[0] + " " + q[1] + '"' + s19(W.s, 15) + "/>"; }).join("");
+    return h;
+  }
   function tst80(m) {
     var h = R30(0, 0, 600, 330, 0, "#D6F0E4") + R30(0, 262, 600, 70, 0, "#C98A55", "#7A4A22", 5) + R30(24, 30, 120, 92, 6, "#BDE6FB", K19, 5) + '<path d="M84 32 V120 M26 76 H142"' + s19(K19, 4) + "/>";
     h += gAt(452, 304, 1, m === 2 ? '<g transform="scale(-1 1)">' + per80("gpa", "pour") + "</g>" : per80("gpa", "stand")) + gAt(176, 304, 1.12, per80("kim", m === 2 ? "point" : "stand"));

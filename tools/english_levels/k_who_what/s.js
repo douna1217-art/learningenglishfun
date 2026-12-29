@@ -29,8 +29,8 @@ function sd72(L, hi) { setG("ui", sde72(L, hi)); }
       start: function () {},
       steps: [
         TAP48("bq0", "What is it? Say it with me: What is it? Now tap the cloth!", "这是什么？跟我一起说，再点一下布！", "Tap the cloth <small>点一下布</small>", function () { sc33({ w: tst80(0) }); }, zon48(300, 118, 130, 100), "It is a cup! A cup is a thing. The word what asks about a thing.", "是一个杯子！what 用来问东西。", function (k) { SFX.whoosh(); setG("wld", tst80(1)); say68(k, "word", function () { SFX.ding(); setG("ui", '<g class="pop">' + R30(206, 20, 188, 74, 18, "#fff", C80[1], 6) + txt80("What?", 300, 74, 50, C80[1]) + "</g>"); }); H9(k, 1400); }),
-        ["b1", "Grandpa puts water in the cup. Oh no! There is a little hole in it!", "爷爷往里倒水。哎呀，杯底有个小洞！", function () { sc33({ w: tst80(1) }); say68("b1", "puts", function () { SFX.bub48(); setG("wld", tst80(2)); [600, 1100, 1600, 2100, 2600].forEach(function (t) { lt33(SFX.drp80, t); }); }); H9("b1", 1400); }],
-        ["b2", "Is it a hat? No! It is too small! A cup with a hole! What is it for?", "是帽子吗？太小了！它是干什么用的？", function () { sc33({ w: tst80(3) }); SFX.boing(); say68("b2", "cup", function () { SFX.pop(); setG("wld", mat80(0)); }); say68("b2", "What", function () { add22(qst72(470, 90)); }); H9("b2", 1300); }]
+        ["b1", "Grandpa puts water in the cup. Oh no! There is a little hole in it!", "爷爷往里倒水。哎呀，杯底有个小洞！", function () { sc33({ w: tst80(1) }); say68("b1", "puts", function () { SFX.bub48(); setG("wld", tst80(2)); [600, 1100, 1600, 2100, 2600].forEach(function (t) { lt33(SFX.drp80, t); }); }); say68("b1", "Oh", function () { setG("wld", hol80(1, "gpa")); }); H9("b1", 1800); }],
+        ["b2", "Is it a hat? No! It is too small! A cup with a hole! What is it for?", "是帽子吗？太小了！它是干什么用的？", function () { sc33({ w: tst80(3) }); SFX.boing(); say68("b2", "cup", function () { SFX.pop(); setG("wld", hol80(0, "kim")); }); say68("b2", "What", function () { add22(qst72(520, 80)); }); H9("b2", 1300); }]
       ]
     },
     { // 2 the shadow on the curtain
