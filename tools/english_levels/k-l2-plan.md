@@ -1,4 +1,4 @@
-# Kindergarten, level 2: plan, the upgrade (2026-12-29, waiting for the owner)
+# Kindergarten, level 2: plan, the upgrade (2026-12-29, approved by the owner 2026-12-29)
 `k-nouns-things-places`, "Where Is Teddy?" 《小熊去哪儿了？》 L.K.1.b Use frequently occurring nouns and verbs. (nouns only)
 
 - Known: level 1, a naming word (noun) is a name for a person or an animal. New: 8 words, 4 things (bed, desk, slide, bus), 4 places (home, school, park, store), and the rule grows: "A naming word is also a name for a thing or a place."
