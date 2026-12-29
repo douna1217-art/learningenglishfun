@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // Browser check of the Kindergarten grammar levels played the way a child plays them, with taps only (needs Playwright with Chromium):
-//   node tools/kinder_levels_check.js 1 … 6      (1 people and animals, 2 things and places, 3 action words, 4 who can do it, 5 add s, 6 add es)
+//   node tools/kinder_levels_check.js 1 … 7      (1 people and animals, 2 things and places, 3 action words, 4 who can do it, 5 add s, 6 add es, 7 who and what)
 // Home page → English Skills → Grammar → Kindergarten → the level with the yellow "Next" ring → the lesson (Start, the voice loads, then Skip)
 //   → the game page → every question of the four games, a wrong pick first → the free part, the ending and the song → stars, Smart Review cards, the parent report.
 const LV = process.argv[2] || "1", GAMES = [1, 2, 3, 4], TOTAL = 12,
-  ORDER = ["nouns-people-animals", "nouns-things-places", "verbs", "nouns-verbs", "plural-s", "plural-es"].map((x) => "k-" + x);
+  ORDER = ["nouns-people-animals", "nouns-things-places", "verbs", "nouns-verbs", "plural-s", "plural-es", "who-what"].map((x) => "k-" + x);
 const ID = ORDER[+LV - 1], TAGS = new RegExp("^t-k" + LV + "[abcd]$"), DONE = ORDER.slice(0, +LV - 1);
-const [NAME, MISS] = { 1: [/人和动物的名称/, /名词：听名称/], 2: [/东西和地方的名称/, /名词：听名称/], 3: [/表示动作的词/, /动词：听动词/], 4: [/谁会做什么（can）/, /can \+ 动词：|找到动物朋友/], 5: [/一个和多个：加 s/, /单数和复数：/], 6: [/一个和多个：加 es/, /单数和复数：/] }[LV];
+const [NAME, MISS] = { 1: [/人和动物的名称/, /名词：听名称/], 2: [/东西和地方的名称/, /名词：听名称/], 3: [/表示动作的词/, /动词：听动词/], 4: [/谁会做什么（can）/, /can \+ 动词：|找到动物朋友/], 5: [/一个和多个：加 s/, /单数和复数：/], 6: [/一个和多个：加 es/, /单数和复数：/], 7: [/问人、问东西/, /疑问词：/] }[LV];
 const http = require("http"), fs = require("fs"), path = require("path");
 const SITE = path.join(__dirname, "..", "site");
 const { chromium } = require(process.env.PLAYWRIGHT || "playwright");
