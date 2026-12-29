@@ -1,0 +1,293 @@
+{
+"G1": [
+{
+"id": "climb",
+"vt": "🐒 monkey",
+"tag": "a",
+"q": "Who can climb?",
+"ro": [
+"🐇 rabbit",
+"🐒 monkey",
+"🐕 dog"
+],
+"ra": "🐒 monkey",
+"A": [
+"rabbit",
+"monkey",
+"dog"
+],
+"w": "monkey"
+},
+{
+"id": "swim",
+"vt": "🐟 fish",
+"tag": "a",
+"q": "Who can swim?",
+"ro": [
+"🐒 monkey",
+"🐇 rabbit",
+"🐟 fish"
+],
+"ra": "🐟 fish",
+"A": [
+"monkey",
+"rabbit",
+"fish"
+],
+"w": "fish"
+},
+{
+"id": "fly",
+"vt": "🐦 bird",
+"tag": "a",
+"q": "Who can fly?",
+"ro": [
+"🐦 bird",
+"🐕 dog",
+"🐧 penguin"
+],
+"ra": "🐦 bird",
+"A": [
+"bird",
+"dog",
+"penguin"
+],
+"w": "bird"
+}
+],
+"G2": [
+{
+"id": "dog",
+"vt": "🏃 run",
+"tag": "b",
+"q": "The dog can run!",
+"ro": [
+"🦘 jump",
+"🏃 run",
+"🌊 swim"
+],
+"ra": "🏃 run",
+"A": [
+"jump",
+"run",
+"swim"
+],
+"w": "run"
+},
+{
+"id": "monkey",
+"vt": "🧗 climb",
+"tag": "b",
+"q": "The monkey can climb!",
+"ro": [
+"🏃 run",
+"🦘 jump",
+"🧗 climb"
+],
+"ra": "🧗 climb",
+"A": [
+"run",
+"jump",
+"climb"
+],
+"w": "climb"
+},
+{
+"id": "rabbit",
+"vt": "🦘 jump",
+"tag": "b",
+"q": "The rabbit can jump!",
+"ro": [
+"🦘 jump",
+"🥕 eat",
+"🏃 run"
+],
+"ra": "🦘 jump",
+"A": [
+"jump",
+"eat",
+"run"
+],
+"w": "jump"
+}
+],
+"G3": [
+{
+"id": "bird",
+"vt": "🐦 bird",
+"tag": "c",
+"q": "The bird can fly. Send the bird!",
+"ro": [
+"🐕 dog",
+"🐦 bird",
+"🐟 fish"
+],
+"ra": "🐦 bird",
+"A": [
+"dog",
+"bird",
+"fish"
+],
+"w": "bird"
+},
+{
+"id": "fish",
+"vt": "🐟 fish",
+"tag": "c",
+"q": "The fish can swim. Send the fish!",
+"ro": [
+"🐟 fish",
+"🐇 rabbit",
+"🐒 monkey"
+],
+"ra": "🐟 fish",
+"A": [
+"fish",
+"rabbit",
+"monkey"
+],
+"w": "fish"
+},
+{
+"id": "monkey",
+"vt": "🐒 monkey",
+"tag": "c",
+"q": "The monkey can climb. Send the monkey!",
+"ro": [
+"🐕 dog",
+"🐧 penguin",
+"🐒 monkey"
+],
+"ra": "🐒 monkey",
+"A": [
+"dog",
+"penguin",
+"monkey"
+],
+"w": "monkey"
+}
+],
+"G4": [
+{
+"id": "penguin",
+"vt": "🐧 penguin",
+"tag": "d",
+"q": "The penguin can swim!",
+"ro": [
+"🐕 dog + 🏃 run",
+"🐧 penguin + 🌊 swim",
+"🐇 rabbit + 🦘 jump"
+],
+"ra": "🐧 penguin + 🌊 swim",
+"A": [
+"dog",
+"penguin",
+"rabbit"
+],
+"w": "penguin",
+"B": [
+"fly",
+"climb",
+"swim"
+],
+"v": "swim"
+},
+{
+"id": "bird",
+"vt": "🐦 bird",
+"tag": "d",
+"q": "The bird can fly!",
+"ro": [
+"🐦 bird + 🪽 fly",
+"🐟 fish + 🌊 swim",
+"🐒 monkey + 🧗 climb"
+],
+"ra": "🐦 bird + 🪽 fly",
+"A": [
+"bird",
+"fish",
+"monkey"
+],
+"w": "bird",
+"B": [
+"eat",
+"fly",
+"sleep"
+],
+"v": "fly"
+},
+{
+"id": "rabbit",
+"vt": "🐇 rabbit",
+"tag": "d",
+"q": "The rabbit can jump!",
+"ro": [
+"🐧 penguin + 🌊 swim",
+"🐕 dog + 🏃 run",
+"🐇 rabbit + 🦘 jump"
+],
+"ra": "🐇 rabbit + 🦘 jump",
+"A": [
+"penguin",
+"dog",
+"rabbit"
+],
+"w": "rabbit",
+"B": [
+"jump",
+"run",
+"eat"
+],
+"v": "jump"
+}
+],
+"X": {},
+"T": {
+"F": [
+{
+"penguin": [
+"swim",
+"fly",
+"climb"
+],
+"dog": [
+"run",
+"jump",
+"fly"
+],
+"fish": [
+"fly",
+"swim",
+"climb"
+],
+"monkey": [
+"jump",
+"fly",
+"climb"
+]
+},
+{
+"rabbit": [
+"fly",
+"jump",
+"run"
+],
+"fish": [
+"climb",
+"fly",
+"swim"
+],
+"bird": [
+"eat",
+"fly",
+"sleep"
+],
+"dog": [
+"jump",
+"swim",
+"fly"
+]
+}
+]
+}
+}
