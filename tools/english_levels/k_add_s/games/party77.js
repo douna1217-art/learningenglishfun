@@ -29,7 +29,7 @@
   }
 
   /* ---------- the song: a jug band in the farmyard, with the singers the child has chosen; who is sung about comes to the front. song_plain.mp3 (our own words and tune) ---------- */
-  var BT77 = 0.4, IN77 = 4, SQ77 = ["dog", "cat", "duck", "pig", "chick"], BS77 = [[148, 206], [352, 206], [452, 200]];
+  var BT77 = 0.4, IN77 = 4, SQ77 = ["dog", "cat", "duck", "pig", "chick"], BS77 = [[148, 206], [352, 214], [446, 222]];
   function nig77(b, u) { return frm76("", { t: "night", bx: 110, bk: 0.95 }) + [[236, 74], [210, 24], [340, 74], [460, 110], [575, 130], [30, 24], [130, 20]].map(function (q) { return '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="4" fill="#FFF3B0"/>'; }).join("") + '<g transform="translate(330 290) scale(1.3)">' + nst76({ shut: 1, up: u || 0, under: "chicks", still: 1 }) + "</g>" + (b ? pip77(300, 118) : ""); }
   function song77(done) {
     run++; var my = run, open = false, S1 = 0, lz = 0, now = "", fin = function () { player.pause(); player.ontimeupdate = null; done(); }, BN = my17.band || ["frogs", "duck", "cat"]; window.__p = null; gtitle.innerHTML = "<b>🪕 One Dog, Lots of Dogs!</b><span>农场陶罐乐队</span>";
