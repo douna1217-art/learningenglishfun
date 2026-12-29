@@ -2,7 +2,7 @@
      act74(who, verb, o): moving friend by css frames (class fr72 of kv/act.css).
      monkey, rabbit, bear (captain): act72, feet at (0, 0), about 112 high.  dog, penguin, bird: feet at (0, 0), dog 76, penguin 88, bird 66 high.
      fish (always), bird fly, penguin swim: the middle of the body at (0, 0), looks to the right.
-     dog: stand run jump swim   penguin: stand point flap sad swim happy slide   bird: stand fly   fish: swim fly (its funny try: out of the water and back)
+     dog: stand run jump swim   penguin: stand point flap sad swim happy climb slide   bird: stand fly   fish: swim fly (its funny try: out of the water and back)
      o: still, bare, off, t, rope (dog and penguin hold a rope end in the mouth / flippers) */
   var CAN74 = { fish: "swim", bird: "fly", monkey: "climb", dog: "run", rabbit: "jump", penguin: "swim" };
   function fr74(n, T, off, f) { return n.map(function (q, i) { return '<g class="fr72" style="animation-duration:' + T + "s;animation-delay:" + (i * T / 4 - T - (off || 0)).toFixed(3) + 's">' + f(q, i) + "</g>"; }).join(""); }
@@ -29,6 +29,10 @@
   // the little penguin from the front (with a puddle, if o.wet) and swimming from the side
   function pen74(v, i, o) {
     var K = "#2B3A63", u = i % 2, s = "", W = { stand: [[-34, -30], [34, -30]], point: [[-34, -30], [46, -58 - u * 3]], flap: u ? [[-46, -72], [46, -72]] : [[-42, -28], [42, -28]], sad: [[-28, -24], [28, -24]], happy: u ? [[-44, -76], [44, -76]] : [[-46, -64], [46, -64]], slide: [[14, -70], [16, -44]] }[v];
+    // on a pole (the pole stands at x = 20): from the side, the belly at the pole, both flippers and both feet around it. climb: hand over hand; slide: holds on and looks scared
+    if (v === "climb" || v === "slide") { var c = v === "climb", a = c ? [-74, -66, -56, -64][i] : -66, d = c ? [-56, -64, -74, -66][i] : -58, f = c ? [-14, -9, -4, -9][i] : -8, N = s19(K19, 4.4), by = c ? [0, -3, 0, -3][i] : 0;
+      function fl(y, x) { return '<path d="M-12 -50 Q6 -42 ' + x + " " + y + '" fill="none"' + s19(K19, 17) + '/><path d="M-12 -50 Q6 -42 ' + x + " " + y + '" fill="none"' + s19(K, 9.5) + "/>"; }
+      return '<path d="M32 ' + d + ' q8 3 5 10 q-3 7 -8 4" fill="' + K + '"' + s19(K19, 3.6) + '/><ellipse cx="30" cy="' + (-22 - f) + '" rx="8" ry="6" fill="#FF9A2E"' + s19(K19, 3.4) + '/><path d="M-34 -14 L-50 -4 L-30 -2Z" fill="' + K + '"' + N + '/><g transform="translate(0 ' + by + ')"><path d="M-10 -84 Q-44 -70 -40 -28 Q-36 0 -10 -2 Q8 -4 9 -30 Q10 -62 4 -80Z" fill="' + K + '"' + N + '/><path d="M3 -56 Q-10 -48 -9 -28 Q-8 -8 2 -10 Q8 -18 8 -34 Q8 -50 3 -56Z" fill="#fff"/><g transform="translate(-9 0) rotate(' + (c ? -14 : 8) + ' -8 -76)"><circle cx="-8" cy="-80" r="21" fill="' + K + '"' + N + '/><path d="M-8 -84 Q0 -96 10 -88 Q15 -76 6 -66 Q-10 -64 -8 -84Z" fill="#fff"/><path d="M10 -84 L29 -78 L10 -70Z" fill="#FF9A2E"' + s19(K19, 3) + "/>" + eye74(3, -81, c ? 3.6 : 4.6) + "</g></g>" + '<path d="M-14 -8 Q4 -4 18 ' + f + '" fill="none"' + s19(K19, 14) + '/><path d="M-14 -8 Q4 -4 18 ' + f + '" fill="none"' + s19(K, 7) + '/><ellipse cx="20" cy="' + f + '" rx="13" ry="6.500" fill="#FF9A2E"' + s19(K19, 3.4) + "/>" + fl(a, 30); }
     if (v === "swim") return '<g transform="rotate(' + [-3, 0, 3, 0][i] + ')"><path d="M-44 -4 L-68 ' + (-14 + u * 6) + " L-58 0 L-68 " + (16 - u * 6) + ' L-42 6Z" fill="#FF9A2E"' + s19(K19, 3.6) + '/><path d="M-50 0 Q-30 -26 14 -24 Q44 -22 48 -4 Q44 20 10 22 Q-32 22 -50 0Z" fill="' + K + '"' + s19(K19, 4.4) + '/><path d="M-38 6 Q-10 4 22 8 Q30 14 10 20 Q-24 20 -38 6Z" fill="#fff"/><circle cx="37" cy="-8" r="19" fill="' + K + '"' + s19(K19, 4.4) + '/><path d="M30 -10 Q36 -20 50 -14 Q56 -4 46 6 Q32 6 30 -10Z" fill="#fff"/><path d="M53 -10 L74 -4 L53 3Z" fill="#FF9A2E"' + s19(K19, 3) + "/>" + eye74(44, -8, 3.6) + '<path d="M4 -6 Q-22 ' + [-34, -8, 24, 8][i] + " -36 " + [-40, -6, 32, 14][i] + ' Q-20 -2 2 8Z" fill="#1B2747"' + s19(K19, 3) + "/>" + (o.rope ? '<path d="M66 0 Q50 30 0 30 T-130 20" fill="none"' + s19(K19, 9) + '/><path d="M66 0 Q50 30 0 30 T-130 20" fill="none"' + s19("#F0D49A", 5) + "/>" : "") + "</g>" + (o.bare ? "" : bub74([[-84 - i * 5, -10, 6], [-102 - i * 5, 4, 4.4], [-94 - i * 4, 16, 3.6]]));
     if (o.wet) s += '<path d="M-44 2 Q-48 -6 -20 -6 Q20 -9 40 -5 Q58 2 34 8 Q-20 12 -44 2Z" fill="#7CCBF2"' + s19("#2F8FC9", 3) + "/>";
     s += '<ellipse cx="-12" cy="-3" rx="13" ry="6" fill="#FF9A2E"' + s19(K19, 3.4) + '/><ellipse cx="12" cy="-3" rx="13" ry="6" fill="#FF9A2E"' + s19(K19, 3.4) + "/>";
@@ -36,7 +40,7 @@
     return s;
   }
   function act74(w, v, o) {
-    o = o || {}; var I = [0, 1, 2, 3], T = o.t || { fish: 0.7, bird: v === "fly" ? 0.5 : 1, dog: { run: 0.44, jump: 0.9, swim: 0.8 }[v] || 1, penguin: { swim: 0.5, flap: 0.4, happy: 0.6 }[v] || 1 }[w];
+    o = o || {}; var I = [0, 1, 2, 3], T = o.t || { fish: 0.7, bird: v === "fly" ? 0.5 : 1, dog: { run: 0.44, jump: 0.9, swim: 0.8 }[v] || 1, penguin: { swim: 0.5, flap: 0.4, happy: 0.6, climb: 0.8 }[v] || 1 }[w];
     var F = w === "fish" ? function (i) { return v === "fly" ? '<g transform="translate(0 ' + [0, -34, -46, -20][i] + ") rotate(" + [-40, -20, 20, 50][i] + ')">' + fis74(i, { bare: 1 }) + "</g>" : fis74(i, o); } : w === "bird" ? function (i) { return brd74(i, o, v === "fly"); } : w === "dog" ? function (i) { return dog74(v, i, o); } : w === "penguin" ? function (i) { return pen74(v, i, o); } : 0;
     if (!F) { if (w === "rabbit" && v === "eat") { o = Object.assign({ food: "carrot" }, o); } return act72(v, w, o); }
     return o.still ? F({ run: 0, jump: 2, happy: 1, flap: 1, fly: 0 }[v] || 0) : fr74(I, T, o.off, F);

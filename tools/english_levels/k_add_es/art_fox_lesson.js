@@ -1,3 +1,5 @@
+  // the cook washes up: both hands in the foam
+  POS72.wash = [0, 1, 2, 1].map(function (i) { return { x: 0, y: 0, r: 4, A: [[6, -46], [44, -60 + 5 * i]], B: [[36, -66], [58 - 4 * i, -72 + 5 * i]], C: [[-9, -18], [-10, 0]], D: [[9, -18], [10, 0]] }; }); STL72.wash = 0; SPD72.wash = 0.8;
   /* ---------- lesson pictures of level k-6 ---------- */
   // a wooden spoon on a pan
   SFX.tin78 = function () { bz(740, 0, 0.16, "triangle", 0.34); bz(1870, 0, 0.09, "sine", 0.16); bz(210, 0, 0.05, "square", 0.12); };
@@ -10,9 +12,11 @@
   // send a word into the pipe: two cards; on: the one that was sent
   function snd78(on) { return R30(0, 0, 600, 330, 0, "#3C4A7C") + [0, 1].map(function (i) { return on != null && on !== i ? "" : gAt(on == null ? [160, 440][i] : 300, 160, 1, R30(-116, -112, 232, 228, 20, "#fff", K19, 6) + crd78("brush", i, -104, -104, 208, 150) + (on == null ? wrd78("brush", i, 0, 96, 46) : wrd78("brush", i, 0, 96, 46, 1))); }).join(""); }
   // the sink full of foam; u: 0 all foam .. 1 all blown away
+  // the dish that lies on the floor, seen a little from above
+  function dsh78(y) { return '<ellipse cx="400" cy="' + (y - 12) + '" rx="50" ry="17" fill="#DCE4F0"' + s19(K19, 4.5) + '/><ellipse cx="400" cy="' + (y - 13) + '" rx="31" ry="9" fill="#fff"' + s19("#7F90AE", 2.6) + "/>"; }
   function foa78(u) {
     var s = "", L = [[300, 210, 40], [352, 196, 46], [410, 190, 50], [468, 198, 46], [520, 212, 38], [330, 160, 38], [382, 142, 44], [440, 140, 44], [492, 160, 38], [410, 100, 36], [364, 112, 28], [456, 106, 28]];
-    s = gAt(108, 318, 1.75, cok78(u > 0 ? "stand" : "clap")) + gAt(410, 214, 1.45, mny78("glass", { gap: 50 }));
+    s = (u > 0 ? gAt(120, 318, 1.75, cok78("stand")) : gAt(196, 318, 1.75, cok78("wash"))) + gAt(410, 214, 1.45, mny78("glass", { gap: 50 }));
     s += L.map(function (q, i) { var r = q[2] * Math.max(0, 1 - u * (1 + i % 3 * 0.2)); return r < 2 ? "" : '<circle cx="' + (q[0] + 160 * u) + '" cy="' + (q[1] - 60 * u) + '" r="' + r.toFixed(1) + '" fill="' + (i % 2 ? "#fff" : "#EAF6FF") + '"' + s19("#8FC3E6", 4) + "/>"; }).join("");
     return ktc78(s + R30(268, 206, 292, 96, 14, "#DCE4F0", K19, 6) + R30(284, 222, 260, 14, 6, "#B8C6DC") + '<path d="M556 206 V130 Q556 108 534 108 H520 V122" fill="none"' + s19(K19, 15) + '/><path d="M556 206 V130 Q556 108 534 108 H520 V122" fill="none"' + s19("#B8C6DC", 8) + "/>", {});
   }

@@ -24,7 +24,9 @@
       point: [f({ B: [[26, -66], [13, -88]], m: "o" }), f({ B: [[26, -66], [13, -88]], m: "o" }), f({ B: [[27, -68], [18, -90]], m: "o" }), f({ B: [[27, -68], [18, -90]], m: "o" })],
       run: [f(r0), f(r1), f({ y: -6, r: 9, A: [[-6, -46], [16, -58]], B: [[4, -44], [-14, -40]], C: [[14, -26], [26, -4]], D: [[-10, -20], [-30, -20]] }), f({ y: 0, r: 9, A: [[-10, -46], [8, -38]], B: [[14, -44], [12, -32]], C: [[-6, -18], [-8, 0]], D: [[6, -22], [-8, -26]] })],
       jump: [f({ y: 9, A: [[-24, -48], [-30, -34]], B: [[24, -48], [30, -34]], C: [[-16, -20], [-9, -9]], D: [[16, -20], [9, -9]] }), f({ y: -20, A: [[-26, -70], [-30, -90]], B: [[26, -70], [30, -90]], C: [[-9, -18], [-10, 0]], D: [[9, -18], [10, 0]], m: "O" }), f({ y: -38, A: [[-28, -74], [-34, -94]], B: [[28, -74], [34, -94]], C: [[-18, -26], [-14, -10]], D: [[18, -26], [14, -10]], m: "O" }), f({ y: -20, A: [[-28, -68], [-36, -84]], B: [[28, -68], [36, -84]], C: [[-12, -20], [-12, -2]], D: [[12, -20], [12, -2]], m: "O" })],
-      climb: [f({ y: -22, A: [[-24, -78], [-15, -112]], B: [[25, -66], [15, -88]], C: [[-17, -26], [-9, -2]], D: [[18, -34], [9, -20]] }), f({ y: -26, A: [[-25, -74], [-15, -104]], B: [[25, -70], [15, -96]], C: [[-17, -28], [-9, -8]], D: [[18, -30], [9, -12]] }), f({ y: -30, A: [[-25, -66], [-15, -88]], B: [[24, -78], [15, -112]], C: [[-18, -34], [-9, -20]], D: [[17, -26], [9, -2]] }), f({ y: -26, A: [[-25, -70], [-15, -96]], B: [[25, -74], [15, -104]], C: [[-18, -30], [-9, -12]], D: [[17, -28], [9, -8]] })],
+      // seen from behind, the face to the ladder. The rungs come down 12 in every frame, 24 apart: a hand or foot holds its rung for three frames, then it reaches up
+      climb: (function () { function h(x, i) { return [[[1.9, -92], [1, -122]], [[1.95, -86], [1, -110]], [[1.9, -78], [1, -98]], [[2.1, -88], [1.35, -112]]][i].map(function (q) { return [x * q[0], q[1]]; }); } function g(x, i) { return [[[2.3, -30], [1, -26]], [[2.2, -24], [1, -14]], [[1.7, -18], [1, -2]], [[2.3, -24], [1.3, -16]]][i].map(function (q) { return [x * q[0], q[1]]; }); }
+        return [0, 1, 2, 3].map(function (i) { var k = (i + 2) % 4; return f({ y: -14, A: h(-17, i), B: h(17, k), C: g(-10, k), D: g(10, i) }); }); })(),
       kick: [f({ r: 5, A: [[-22, -56], [-30, -44]], B: [[20, -54], [24, -40]], D: [[-6, -18], [-24, -14]], C: [[2, -18], [-2, 0]] }), f({ r: -10, A: [[-24, -66], [-34, -80]], B: [[24, -62], [38, -66]], C: [[-6, -18], [-6, 0]], D: [[20, -30], [40, -24]] }), f({ r: -12, A: [[-24, -68], [-34, -84]], B: [[24, -64], [38, -72]], C: [[-6, -18], [-6, 0]], D: [[22, -34], [42, -34]], m: "O" }), f({ r: -4, C: [[-6, -18], [-6, 0]], D: [[16, -22], [24, -6]] })],
       clap: [f({ A: [[-26, -54], [-26, -72]], B: [[26, -54], [26, -72]] }), f({ A: [[-24, -48], [-4, -54]], B: [[24, -48], [4, -54]], m: "O" }), f({ A: [[-26, -54], [-26, -72]], B: [[26, -54], [26, -72]] }), f({ A: [[-24, -48], [-4, -54]], B: [[24, -48], [4, -54]], m: "O" })],
       dance: [f(d0), f({ y: 2, r: 0, A: [[-26, -62], [-36, -76]], B: [[26, -62], [36, -76]], C: [[-12, -18], [-12, 0]], D: [[12, -18], [12, 0]] }), f({ r: 6, A: mir72(d0.B), B: mir72(d0.A), C: mir72(d0.D), D: mir72(d0.C) }), f({ y: 2, r: 0, A: [[-26, -62], [-36, -76]], B: [[26, -62], [36, -76]], C: [[-12, -18], [-12, 0]], D: [[12, -18], [12, 0]] })],
@@ -51,26 +53,48 @@
     if (o.cream) s += '<circle cx="0" cy="-82" r="5" fill="#fff"' + s19(k, 2) + "/>";
     return s;
   }
+  // the head from behind: no face
+  function bhd72(w, W, o) {
+    var k = W.k || K19, s = "", C = function (r, c) { return '<circle cy="-86" r="' + r + '" fill="' + c + '"' + s19(k, 3) + "/>"; };
+    if (w === "shadow") s = '<circle cy="-85" r="20" fill="' + W.b + '"/>';
+    else if (w === "monkey") s = '<circle cx="-20" cy="-86" r="8.500" fill="' + W.b + '"' + s19(k, 3) + '/><circle cx="20" cy="-86" r="8.500" fill="' + W.b + '"' + s19(k, 3) + "/>" + C(19.5, W.b) + '<path d="M-3 -104 Q0 -112 5 -111" fill="none"' + s19(k, 3) + "/>";
+    else if (w === "bear") s = '<circle cx="-14" cy="-102" r="7" fill="' + W.b + '"' + s19(k, 3) + '/><circle cx="14" cy="-102" r="7" fill="' + W.b + '"' + s19(k, 3) + "/>" + C(20, W.b);
+    else if (w === "rabbit") s = '<path d="M-6 -102 Q-18 -136 -8 -137 Q1 -134 0 -103Z M6 -102 Q18 -136 8 -137 Q-1 -134 0 -103Z" fill="' + W.b + '"' + s19(k, 3) + "/>" + C(19, W.b);
+    else s = '<circle cx="-19" cy="-83" r="4.500" fill="' + W.s + '"' + s19(k, 2.6) + '/><circle cx="19" cy="-83" r="4.500" fill="' + W.s + '"' + s19(k, 2.6) + "/>" + C(19.5, W.h) + (W.g ? '<path d="M-19 -92 Q-26 -66 -17 -56 H17 Q26 -66 19 -92Z" fill="' + W.h + '"' + s19(K19, 2.6) + "/>" : "");
+    if (W.keep && !o.hat) s += '<path d="M-20 -92 Q-18 -111 0 -111 Q18 -111 20 -92Z" fill="#2F7A45"' + s19(K19, 2.8) + "/>";
+    if (o.hat) s += '<path d="M-12 -101 L0 -130 L12 -101 Q0 -96 -12 -101Z" fill="#FFC93C"' + s19(k, 2.8) + '/><circle cy="-131" r="4.500" fill="#E5324E"' + s19(k, 2.4) + "/>";
+    return s;
+  }
+  // the whole figure from behind on a ladder: arms first, the body and the head cover them
+  function bck72(w, W, p, o) {
+    var k = W.k || K19, F = w === "monkey" || w === "bear" || w === "rabbit", u = "", tl = "M4 -36 Q30 -20 36 -38 Q38 -54 27 -53 Q20 -49 26 -43";
+    function ft(L) { return '<ellipse cx="' + L[1][0] + '" cy="' + (L[1][1] - 2) + '" rx="7" ry="5" fill="' + W.f + '"' + s19(k, 2.6) + "/>"; }
+    [[-7, p.C], [7, p.D]].forEach(function (q) { u += ft(q[1]) + lim72(q[0], -36, q[1], W.l, 7, k); });
+    [[-12, p.A], [12, p.B]].forEach(function (q) { var L = q[1], x = L[1][0], y = L[1][1]; u += lim72(q[0], -62, L, W.a, 7, k) + '<circle cx="' + x + '" cy="' + y + '" r="6" fill="' + W.s + '"' + s19(k, 2.6) + "/>" + (W.sh ? "" : '<path d="M' + (x - 2) + " " + (y - 5) + " v4 M" + (x + 2) + " " + (y - 5) + ' v4"' + s19(k, 1.6) + "/>"); });
+    u += '<path d="M-14 -66 Q0 -72 14 -66 L17 -34 Q0 -26 -17 -34Z" fill="' + W.b + '"' + s19(k, 3) + "/>" + (F || W.sh ? "" : '<path d="M-17 -34 Q0 -26 17 -34 L17.500 -30 Q0 -20 -17.500 -30Z" fill="' + W.l + '"' + s19(k, 2) + "/>");
+    if (w === "monkey") u += '<path d="' + tl + '" fill="none"' + s19(k, 8) + '/><path d="' + tl + '" fill="none"' + s19(W.b, 4) + "/>"; if (w === "rabbit") u += '<circle cy="-36" r="7.500" fill="#fff"' + s19(k, 2.6) + "/>"; if (w === "bear") u += '<circle cy="-35" r="5" fill="' + W.b + '"' + s19(k, 2.6) + "/>";
+    return u + bhd72(w, W, o);
+  }
   function fod72(f, x, y, bite) { return gAt(x, y, 1, f === "apple" ? '<circle r="9" cy="-4" fill="#E5324E"' + s19(K19, 2.6) + "/>" : f === "carrot" ? '<path d="M14 14 Q6 -8 ' + (bite ? "-3 -8 L-8 -4" : "-12 -16") + ' Q-6 8 14 14Z" fill="#FF8A2E"' + s19(K19, 2.6) + '/><path d="M14 14 l8 -2 M14 14 l5 7"' + s19("#3FA653", 4) + "/>" : f === "spoon" ? '<path d="M10 14 L0 -4"' + s19(K19, 6) + '/><path d="M10 14 L0 -4"' + s19("#C9D2E3", 3) + '/><ellipse cx="-3" cy="-8" rx="7" ry="6" fill="#fff"' + s19(K19, 2.6) + "/>" : '<path d="M12 12 Q-10 10 -12 ' + (bite ? "-4 L-3 -8" : "-14 Q-10 -20 -5 -17") + ' Q0 -2 14 4Z" fill="#FFD84D"' + s19(K19, 2.8) + "/>"); }
   function nte72(x, y, c) { return '<path d="M' + x + " " + y + " v-15 l9 -3 v14" + '" fill="none"' + s19(c, 3) + '/><ellipse cx="' + (x - 3) + '" cy="' + y + '" rx="4" ry="3" fill="' + c + '"/><ellipse cx="' + (x + 6) + '" cy="' + (y - 4) + '" rx="4" ry="3" fill="' + c + '"/>'; }
-  function wal72(h) { var i, s = ""; h = h || 150; s += '<path d="M-15 8 V' + -h + " M15 8 V" + -h + '"' + s19("#5A3410", 9) + '/><path d="M-15 8 V' + -h + " M15 8 V" + -h + '"' + s19("#E0A555", 4) + "/>"; for (i = 6; i < h - 4; i += 18) s += '<path d="M-15 ' + (8 - i) + ' H15"' + s19("#5A3410", 8) + '/><path d="M-15 ' + (8 - i) + ' H15"' + s19("#E0A555", 3.4) + "/>"; return s; }
+  // a ladder, h high; i = the frame: its rungs are where the hands and feet of "climb" are (12 lower in every frame)
+  function wal72(h, i) { var y, s = ""; h = h || 150; s += '<path d="M-19 8 V' + -h + " M19 8 V" + -h + '"' + s19("#5A3410", 9) + '/><path d="M-19 8 V' + -h + " M19 8 V" + -h + '"' + s19("#E0A555", 4) + "/>"; for (y = -16 + ((i || 0) % 2) * 12; y > 4 - h; y -= 24) s += '<path d="M-19 ' + y + ' H19"' + s19("#5A3410", 8) + '/><path d="M-19 ' + y + ' H19"' + s19("#E0A555", 3.4) + "/>"; return s; }
   function bal72(r) { return '<circle r="' + r + '" fill="#fff"' + s19(K19, 3) + '/><path d="M' + -r * 0.4 + " " + -r * 0.3 + " L0 " + -r * 0.6 + " L" + r * 0.4 + " " + -r * 0.3 + " L" + r * 0.25 + " " + r * 0.35 + " H" + -r * 0.25 + 'Z" fill="' + K19 + '"/>'; }
   function frm72(v, w, i, o) {
     var W = WHO72[w], p = (W.sh && v === "clap" ? SHC72 : POS72[v])[i], k = W.k || K19, x = p.x || 0, y = p.y || 0, b = o.bare, s = "", big = W.big ? 1.06 : 1, u = '<g transform="translate(' + x + " " + y + ") rotate(" + (p.r || 0) + ' 0 -36)">';
+    if (v === "climb") return (b ? "" : wal72(o.wall, i)) + (big !== 1 ? '<g transform="scale(' + big + ')">' : "<g>") + u + bck72(w, W, p, o) + "</g></g>";
     u += w === "monkey" ? '<path d="M-8 -38 Q-34 -26 -38 -44 Q-40 -60 -28 -58 Q-20 -54 -27 -48" fill="none"' + s19(k, 8) + '/><path d="M-8 -38 Q-34 -26 -38 -44 Q-40 -60 -28 -58 Q-20 -54 -27 -48" fill="none"' + s19(W.b, 4) + "/>" : w === "rabbit" ? '<circle cx="-15" cy="-34" r="7" fill="#fff"' + s19(k, 2.6) + "/>" : "";
     function foot(L) { return '<ellipse cx="' + (L[1][0] + 3) + '" cy="' + (L[1][1] - 1) + '" rx="8" ry="4.600" fill="' + W.f + '"' + s19(k, 2.6) + "/>"; }
     function hand(L) { return '<circle cx="' + L[1][0] + '" cy="' + L[1][1] + '" r="5.600" fill="' + W.s + '"' + s19(k, 2.6) + "/>"; }
     u += foot(p.C) + lim72(-7, -34, p.C, W.l, 7, k) + foot(p.D) + lim72(7, -34, p.D, W.l, 7, k);
-    var back = v === "climb" ? "" : lim72(-12, -62, p.A, W.a, 7, k) + hand(p.A);
+    var back = lim72(-12, -62, p.A, W.a, 7, k) + hand(p.A);
     u += back + '<path d="M-14 -66 Q0 -72 14 -66 L17 -34 Q0 -26 -17 -34Z" fill="' + W.b + '"' + s19(k, 3) + "/>" + (w === "monkey" || w === "bear" || w === "rabbit" ? '<ellipse cy="-46" rx="9" ry="11" fill="' + W.s + '"/>' : W.sh ? "" : '<path d="M-17 -34 Q0 -26 17 -34 L17.500 -30 Q0 -20 -17.500 -30Z" fill="' + W.l + '"' + s19(k, 2) + "/>");
     u += hed72(w, W, p, o);
-    if (v === "climb") u += lim72(-12, -62, p.A, W.a, 7, k) + hand(p.A);
     if (v === "eat" && !b) u += W.sh ? gAt(p.B[1][0], p.B[1][1], 1, '<path d="M0 0 L6 -22"' + s19(k, 5) + '/><ellipse cx="8" cy="-30" rx="9" ry="7" fill="' + k + '"/>') : fod72(o.food || "banana", p.B[1][0] - 7, p.B[1][1] - 5, i > 1);
     u += lim72(12, -62, p.B, W.a, 7, k) + hand(p.B);
     if (v === "clap" && i % 2 && !b) u += '<path d="' + (W.sh ? 'M-14 -132 l-7 -9 M0 -136 v-11 M14 -132 l7 -9' : 'M-28 -64 l-9 -7 M-31 -52 l-11 0 M28 -64 l9 -7 M31 -52 l11 0') + '" fill="none"' + s19(W.sh ? k : "#E08A00", 4) + "/>";
     if (v === "dance" && !b) u += [p.A, p.B].map(function (L, j) { return '<path d="M' + L[1][0] + " " + L[1][1] + " q" + (j ? 14 : -14) + " -12 " + (j ? 20 : -20) + " 0 t" + (j ? 16 : -16) + ' 4" fill="none"' + s19(W.sh ? k : j ? "#E5324E" : "#7A3FB8", 5) + "/>"; }).join("");
     u += "</g>";
-    if (v === "climb") return (b ? "" : wal72(o.wall)) + u;
     if (v === "sleep") return '<g transform="translate(52 ' + (-15) + ') rotate(-90)"><g transform="translate(0 0)">' + u + "</g></g>" + (W.sh || b ? "" : "") + zzz72(i, W.sh ? k : "#2F6FD6");
     if (v === "jump") s += '<ellipse cx="0" cy="3" rx="' + (24 + y * 0.25) + '" ry="4" fill="' + (W.sh ? k : "#4A5270") + '"/>';
     if (v === "run" && !b) s += [[-46, -6, 7], [-60, -12, 5], [-54, -2, 4]].map(function (q, j) { return '<circle cx="' + (q[0] - (i * 5 + j * 3) % 14) + '" cy="' + q[1] + '" r="' + q[2] + '" fill="#fff"' + s19(W.sh ? k : "#8A93B0", 2.4) + "/>"; }).join("");
@@ -79,12 +103,14 @@
     return s + (big !== 1 ? '<g transform="scale(' + big + ')">' + u + "</g>" : u);
   }
   function zzz72(i, c) { return [0, 1, 2].map(function (j) { var q = 6 + j * 3, x = -58 - j * 15, y = -36 - j * 16 - (i % 2) * 4; return '<path d="M' + x + " " + y + " h" + q + " l" + -q + " " + q + " h" + q + '" fill="none"' + s19(c, 3.4) + "/>"; }).join(""); }
+  // really up a ladder that stands still: n = steps from its foot (12 each)
+  function clm72(w, n, h, bot) { return wal72(h, 0) + gAt(0, (bot || 0) - 12 * n, 1, frm72("climb", w, n % 4, { bare: 1 })); }
   function act72(v, w, o) {
     o = o || {}; if (o.still) return frm72(v, w, STL72[v], o); var T = o.t || SPD72[v];
     return [0, 1, 2, 3].map(function (i) { return '<g class="fr72" style="animation-duration:' + T + "s;animation-delay:" + (i * T / 4 - T - (o.off || 0)).toFixed(3) + 's">' + frm72(v, w, i, o) + "</g>"; }).join("");
   }
   // a card window: the figure in the middle of W x H at (x, y); sleep lies, climb is high
-  function crd72(v, w, x, y, W, H, o) { var b = { sleep: "-72 -98 150 118", climb: "-60 -146 120 156", kick: "-52 -126 156 138", dance: "-74 -138 150 150", run: "-84 -128 146 140", jump: "-62 -158 124 166", eat: "-54 -112 108 124", clap: w === "shadow" ? "-66 -152 132 160" : "-62 -124 124 132" }[v] || "-54 -122 108 130"; return '<svg x="' + x + '" y="' + y + '" width="' + W + '" height="' + H + '" viewBox="' + b + '">' + act72(v, w, o) + "</svg>"; }
+  function crd72(v, w, x, y, W, H, o) { var b = w === "rabbit" && v === "jump" ? "-70 -188 140 200" : { sleep: "-72 -98 150 118", climb: "-60 -146 120 156", kick: "-52 -126 156 138", dance: "-74 -138 150 150", run: "-84 -128 146 140", jump: "-62 -158 124 166", eat: "-54 -112 108 124", clap: w === "shadow" ? "-66 -152 132 160" : "-62 -124 124 132" }[v] || "-54 -122 108 130"; return '<svg x="' + x + '" y="' + y + '" width="' + W + '" height="' + H + '" viewBox="' + b + '">' + act72(v, w, o) + "</svg>"; }
   /* ---------- the zoo ---------- */
   function tre72(x, y, k, c) { return gAt(x, y, k, '<path d="M0 0 V-60"' + s19("#5A3410", 18) + '/><path d="M0 0 V-60"' + s19("#8A5A34", 11) + '/><path d="M-46 -62 Q-62 -96 -30 -108 Q-20 -138 12 -128 Q46 -130 46 -98 Q62 -72 34 -58 Q0 -42 -46 -62Z" fill="' + (c || "#4FB35A") + '"' + s19("#1F6B2A", 5) + "/>"); }
   function bln72(c, st) { return '<path d="M0 0 Q-6 -16 0 -34"' + s19(K19, 2.6) + ' fill="none"/><path d="M0 -34 Q-24 -52 -20 -72 Q-14 -92 0 -92 Q14 -92 20 -72 Q24 -52 0 -34Z" fill="' + (c || "#E5324E") + '"' + s19(K19, 4) + '/><path d="M-9 -76 q3 -8 9 -8" fill="none"' + s19("#fff", 4) + "/>"; }

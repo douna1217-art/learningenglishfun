@@ -16,7 +16,7 @@
   function mor72(v, o) { o = o || {}; return zoo72(gAt(200, 246, 1, hom72(gAt(-10, -56, 1.05, act72(v, "monkey")))) + tre72(500, 244, 1.15) + gAt(500, 142, 0.8 * (o.bs || 1), bln72()) + gAt(410, 300, 1.15, pot72(1)) + cnf72(34, 30, 266, 540, 52) + prt72(268, 300, 70, 0)); }
   // a round window: only one part of the monkey is seen
   function pep72(v, vb) { return '<g transform="translate(5 28) scale(0.83)"><circle cx="106" cy="165" r="96" fill="#5B6B86"' + s19(K19, 5) + '/><svg x="26" y="85" width="160" height="160" viewBox="0 0 160 160"><defs><clipPath id="pc72"><circle cx="80" cy="80" r="78"/></clipPath></defs><g clip-path="url(#pc72)"><rect width="160" height="160" fill="#BDE6FB"/><rect y="92" width="160" height="68" fill="#EBD2A0"/><svg width="160" height="160" viewBox="' + vb + '">' + act72(v, "monkey") + "</svg></g></svg></g>"; }
-  function pec72() { return [["-26 -146 52 46", 18], ["-26 -40 52 46", 172]].map(function (q) { return R30(222, q[1], 156, 142, 20, "#BDE6FB", K19, 7) + '<svg x="228" y="' + (q[1] + 6) + '" width="144" height="130" viewBox="' + q[0] + '">' + act72("climb", "monkey") + "</svg>"; }).join(""); }
+  function pec72() { return [["-26 -146 52 46", 18], ["-26 -52 52 46", 172]].map(function (q) { return R30(222, q[1], 156, 142, 20, "#BDE6FB", K19, 7) + '<svg x="228" y="' + (q[1] + 6) + '" width="144" height="130" viewBox="' + q[0] + '">' + act72("climb", "monkey") + "</svg>"; }).join(""); }
   // three shadow cards at the right
   function shc72(i, v) { return gAt(249 + i * 134, 165, 1, R30(-63, -112, 126, 224, 16, "#A9BDF2", K19, 6) + crd72(v, "shadow", -58, -102, 116, 204)); }
   // the monkey thinks of last night

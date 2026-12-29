@@ -12,7 +12,7 @@
     if (v === "climb" && ok) return run75("ac", w, k, [[0, 330, GY75, "run"], [420, 472, GY75, "run"], [1000, 472, 112, "climb", { bare: 1 }]], bye);
     // the funny tries: a hop and plop; up the pole and down again
     if (v === "fly") return run75("ac", w, k, [[0, w === "fish" ? 220 : 200, y, w === "fish" ? "swim" : "fly"], [500, w === "fish" ? 220 : 200, y, w === "fish" ? "swim" : "fly"], [700, 320, 178, w === "fish" ? "swim" : "fly", {}, w === "dog" ? 40 : 60, 0, 74]], function () { SFX.spl68(); run37(T(500), function (u) { in28("fz", spl73(320, 174, u)); }, function () { in28("ac", fig75(w, w === "penguin" ? "sad" : st, w === "penguin" ? { wet: 1 } : {})); mv73("ac", 320, w === "fish" ? 176 : 170, k); in28("fz", sts73(320, 62)); bye(); }); });
-    run75("ac", w, k, w === "fish" ? [[0, 240, y, "swim"], [600, 452, 128, "swim", {}, -60, 0, 40], [700, 452, 178, "swim", {}, -60]] : [[0, 390, GY75, "stand"], [260, 456, GY75, "slide"], [520, 456, 128, "slide"], [700, 456, GY75, "slide"]], function () { pf(456, 70); in28("ac", fig75(w, w === "fish" ? "swim" : "sad", { wet: 1 })); mv73("ac", 440, GY75 + 4, k); bye(); });
+    run75("ac", w, k, w === "fish" ? [[0, 240, y, "swim"], [600, 452, 128, "swim", {}, -60, 0, 40], [700, 452, 178, "swim", {}, -60]] : [[0, 390, GY75, "stand"], [260, 452, GY75, "stand"], [900, 452, 128, "climb"], [600, 452, GY75, "slide"]], function () { pf(456, 70); in28("ac", fig75(w, w === "fish" ? "swim" : "sad", { wet: 1 })); mv73("ac", 440, GY75 + 4, k); bye(); });
   }
   function playG4(r, done, first, seen) {
     run++; window.__o = 0; if (r === 0 && !seen) return open4g75(function () { playG4(0, done, 0, 1); });

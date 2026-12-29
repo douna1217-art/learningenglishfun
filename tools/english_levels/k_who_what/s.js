@@ -67,7 +67,7 @@ function sd72(L, hi) { setG("ui", sde72(L, hi)); }
       steps: [
         ["f0", "Say it with me on the telephone! Who is it?", "跟我一起说！", function () { sc33({ w: tel80() }); say68("f0", "Who", function () { SFX.pop(); setG("wld", tel80(0)); }); H9("f0", 10000); }],
         ["f1", "And now: What is it?", "跟我一起说！", function () { sc33({ w: tel80() }); say68("f1", "What", function () { SFX.pop(); setG("wld", tel80(1)); }); H9("f1", 10000); }],
-        ["z1", "Who is it? The word who asks about a person.", "who 用来问人", lit33(1, "z1", {})],
+        ["z1", "Who and what are question words. Who is it? The word who asks about a person.", "who 和 what 是疑问词。who 用来问人", lit33(1, "z1", {})],
         ["z2", "What is it? The word what asks about a thing.", "what 用来问东西", lit33(2, "z2", {})],
         ["z4", "Kim says: Come over, Leo! There is a street parade! Leo does not say a word. But look! Two eyes! Can you help? Play the games!", "Kim 请 Leo 过来看游行，Leo 还是不好意思。你来帮帮忙吧！", function () { document.body.classList.remove("posterMode"); sc33({ w: gdn80(1, 1) }); say68("z4", "eyes", function () { SFX.pop(); setG("wld", R30(0, 0, 600, 330, 0, "#BDE6FB") + cld65(110, 60, 0.8, "#fff") + '<svg x="0" y="0" width="600" height="330" viewBox="150 100 300 165">' + hdg80(110, 270, 380, 2) + "</svg>"); }); at33("z4", "Play", function () { SFX.fan29(); }, 1, 0); saveAt(0); H9("z4", 1300); }]
       ]

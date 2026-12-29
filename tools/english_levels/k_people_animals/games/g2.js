@@ -38,7 +38,7 @@
       var w = it.id, n = wait60(2, next), a = [TB69[0], 226]; p = 1; dad({ face: "laugh" }); SFX.shk69(); SFX.spl34();
       run37(T(650), function (v) { put("tw", TB69[0], mix47(dep(w), 226, v), gla69(w, {}) + foa69(w, 1 - v)); in28("fx", spr69(TB69[0], 210, v, 14, 150, 80)); }, function () { in28("tw", ""); in28("fx", ""); SFX.pop39();
         run37(T(480), function (v) { var q = arcp(a, [X[i], Y], v, 40); put("fly", q[0], q[1], gla69(w, {})); }, function () { in28("fly", "");
-          in28("c" + i, gAt(X[i], Y, K, gla69(w, {}))); in28("fx", shn69(X[i] - 50, Y - 86) + shn69(X[i] + 46, Y - 104) + shn69(X[i] + 50, Y - 30) + tag69(w, X[i], 302)); snd69(w); yes69(it); confetti(16); say("a2_" + w, n); later(function () { fst69(3 + r, X[i], 200, n); }, T(500)); }); });
+          in28("c" + i, gAt(X[i], Y, K, gla69(w, {}))); in28("fx", shn69(X[i] - 50, Y - 86) + shn69(X[i] + 46, Y - 104) + shn69(X[i] + 50, Y - 30) + tag69(w, X[i], 311, 0.74)); snd69(w); yes69(it); confetti(16); say("a2_" + w, n); later(function () { fst69(3 + r, X[i], 200, n); }, T(500)); }); });
       function next() { later(function () { note(""); in28("fx", ""); in28("c" + i, ""); var y = X[i]; SFX.pop39(); run37(T(700), function (v) { in28("fly", trv69(w, mix47(y, 720, v * v), Y, K, 1, v, 6)); }, function () { in28("fly", ""); var old = A.slice(); old[i] = ""; r++; r < R2.length ? item(old) : last(); }); }, T(500)); }
     }
     // the wrong one splashes Dad and jumps out again, still sticky
@@ -48,7 +48,7 @@
         say("x_" + w, function () { run37(T(220), function (v) { put("tw", b[0], mix47(dep(w), 226, v), omg69(w, { j: 3 })); }, function () { in28("tw", ""); SFX.spl34();
           run37(T(480), function (v) { var q = arcp(b, a, v, 40); put("fly", q[0], q[1], ppl69(w, { j: 3 })); }, function () { in28("fly", ""); one(i); dad(); ask(); }); }); }); });
     }
-    function last() { S.busy = true; ["c0", "c1", "c2", "fly", "fx", "tw"].forEach(function (k) { in28(k, ""); }); dad({ face: "laugh" }); in28("fx", [["dog", X[0]], ["duck", X[1]], ["baby", X[2]]].map(function (q) { return gAt(q[1], 274, K, gla69(q[0], {})) + shn69(q[1] - 50, 190) + shn69(q[1] + 52, 210) + tag69(q[0], q[1], 300, 0.9); }).join("")); confetti(40); SFX.fanfare(); say("fin2", function () { later(done, T(400)); }); }
+    function last() { S.busy = true; ["c0", "c1", "c2", "fly", "fx", "tw"].forEach(function (k) { in28(k, ""); }); dad({ face: "laugh" }); in28("fx", [["dog", X[0]], ["duck", X[1]], ["baby", X[2]]].map(function (q) { return gAt(q[1], 274, K, gla69(q[0], {})) + shn69(q[1] - 50, 190) + shn69(q[1] + 52, 210) + tag69(q[0], q[1], 306, 0.8); }).join("")); confetti(40); SFX.fanfare(); say("fin2", function () { later(done, T(400)); }); }
     pnl69("听一听要洗谁，把它拖进洗澡桶（点一点也行），爸爸来洗！", my, S, function () { ask69(my, S, "q2_" + it.id); });
     window.__b = function () { return { can: can28(my, S) && hi < 0, X: X, Y: [262, 262, 262], O: A, w: it.id, r: r, id: it.id, p: p, B: B, k: S.k }; };
     item();
