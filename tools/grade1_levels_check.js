@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // Browser check of the Grade 1 grammar levels played the way a child plays them (needs Playwright with Chromium):
-//   node tools/grade1_levels_check.js 1 … 22      (1 common nouns, 2 names of people, 3 possessive nouns, 4 singular and plural nouns, 5 nouns with verbs,
+//   node tools/grade1_levels_check.js 1 … 23      (1 common nouns, 2 names of people, 3 possessive nouns, 4 singular and plural nouns, 5 nouns with verbs,
 //   6 I he she, 7 me him her, 8 my his her, 9 everyone nothing, 10 past ed, 11 will, 12 adjectives,
-//   13 a an the, 14 this that these those, 15 where, 16 when, 17 and or but, 18 because so, 19 telling and asking, 20 commands and exclamations, 21 growing sentences, 22 dates)
+//   13 a an the, 14 this that these those, 15 where, 16 when, 17 and or but, 18 because so, 19 telling and asking, 20 commands and exclamations, 21 growing sentences, 22 dates, 23 commas in a list)
 // Home page → English Skills → Grammar → Grade 1 → the level with the yellow "Next" ring → the lesson (Start, the voice loads, then Skip)
 //   → the game page → every question of the four games, wrong picks first → the ending and the song → stars, Smart Review cards, the parent report.
 const LV = process.argv[2] || "1", GAMES = [1, 2, 3, 4],
   ORDER = ["common-nouns", "proper-nouns", "possessive-nouns", "plural-nouns", "noun-verb-match", "subject-pronouns", "object-pronouns", "possessive-pronouns", "indefinite-pronouns", "past-ed", "future-will", "adjectives",
-    "articles", "this-that", "prepositions-place", "prepositions-time", "and-or-but", "because-so", "telling-asking", "commands-exclamations", "grow-sentences", "dates"].map((x) => "g1-" + x);
+    "articles", "this-that", "prepositions-place", "prepositions-time", "and-or-but", "because-so", "telling-asking", "commands-exclamations", "grow-sentences", "dates", "list-commas"].map((x) => "g1-" + x);
 const [ID, WANT, TAGS, NAME, MISS] = {
   1: ["g1-common-nouns", "4+4+4+4", /^t-1c[abc]$/, /普通名词/, /名称|哪一类/],
   2: ["g1-proper-nouns", "4+4+4+4", /^t-1p[abc]$/, /人名的大写/, /名字|任何一个/],
@@ -31,6 +31,7 @@ const [ID, WANT, TAGS, NAME, MISS] = {
   20: ["g1-commands-exclamations", "4+4+4+4", /^t-1y[abcd]$/, /祈使句和感叹句/, /祈使句|感叹句|疑问句|陈述句/],
   21: ["g1-grow-sentences", "4+4+4+4", /^t-1z[abcd]$/, /扩写和连接句子/, /形容词|短语|两个句子/],
   22: ["g1-dates", "4+4+4+4", /^t-1w[abc]$/, /日期的大写和逗号/, /首字母|逗号|日期/],
+  23: ["g1-list-commas", "4+4+4+4", /^t-1x[abcd]$/, /列举中的逗号/, /逗号/],
 }[LV], TOTAL = WANT.split("+").reduce((a, x) => a + +x, 0), DONE = ORDER.slice(0, ORDER.indexOf(ID));
 const http = require("http"), fs = require("fs"), path = require("path");
 const SITE = path.join(__dirname, "..", "site");
@@ -132,6 +133,18 @@ setTimeout(() => { console.log("TIMED OUT: grade1_levels_check took over 540 s")
       if (lg === "19.4") { for (let k = 0; k < q.C.length; k++) { await free(); q = await G(H); await at(q.X[i], yy(q, i)); await sleep(150); } return; } // the whole sentence, card by card
       await at(q.X[i], yy(q, i));
     };
+    // level 23: two commas in a row; My Picnic: tap the food, then the commas (three things) or Go! (two things)
+    const round23 = async (H, g, r) => {
+      const free = () => until1(([H, r]) => window[H] && window[H]().r === r && window[H]().can, [H, r]), wrong = async (f, n) => { await free(); await seen(); await f(await G(H)); ok(await sees("#note .bad:not(.seen)"), name + ": a wrong pick is explained (game " + g + ", " + n + ")"); if (!R["w" + g]) { R["w" + g] = 1; R.notes.push("g" + g + " wrong: " + await note()); await shot2(g + "-wrong"); } };
+      const box = (t) => (q) => at(q.X[q.O.indexOf(t)], yy(q, q.O.indexOf(t)));
+      await free(); if (!r) await shot2(g + "-a"); let q = await G(H);
+      if (g === 4) { ok(q.F.length >= q.N + 2, name + ": enough food on the stand", q.F.length); for (let k = 0; k < q.N; k++) { await free(); q = await G(H); await at(q.X[k], yy(q, k)); await sleep(150); } await until1((H) => window[H]().st === 1 && window[H]().can, H); q = await G(H); }
+      const W = q.W, two = g === 4 && q.N === 2;
+      if (g === 4 && !two) await wrong((q) => at(...q.G), "Go");
+      for (const t of q.O.filter((t) => !W.includes(t))) { await wrong(box(t), t); if (r) break; }
+      await free(); if (two) await at(...(await G(H)).G); else for (const t of W) { await free(); await box(t)(await G(H)); await sleep(150); }
+      ok(await sees("#note .ok"), name + ": the right pick is right (game " + g + ", round " + (r + 1) + ")");
+    };
     // every round: a wrong pick first (in the first round all of them), then the right one; some rounds have two or three steps
     const round = async (H, g, r) => {
       // the child's own picks on the way (a pot, a sticker, a free firework): any one is right
@@ -151,7 +164,7 @@ setTimeout(() => { console.log("TIMED OUT: grade1_levels_check took over 540 s")
     for (const g of GAMES) {
       const H = "__" + "abcd"[g - 1], n = +WANT.split("+")[g - 1];
       for (let r = 0; r < n; r++) {
-        if (+LV > 12) { await round(H, g, r); count++; ok(r === n - 1 || !(await fr.$("#nextq")), name + ": no Next stop inside game " + g); continue; }
+        if (+LV > 12) { await (LV === "23" && g !== 2 ? round23 : round)(H, g, r); count++; ok(r === n - 1 || !(await fr.$("#nextq")), name + ": no Next stop inside game " + g); continue; }
         let q = await ready(H, r); if (!r) await shot2(g + "-a");
         for (const t of q.O.filter((t) => t !== q.w)) { await hit(H, t); ok(await sees("#note .bad:not(.seen)"), name + ": a wrong pick is explained (game " + g + ", " + t + ")"); if (!R["w" + g]) { R["w" + g] = 1; R.notes.push("g" + g + " wrong: " + await note()); await shot2(g + "-wrong"); } await until1((H) => window[H]().can, H); if (g > 1 || r) break; }
         q = await G(H); await hit(H, q.w); ok(await sees("#note .ok"), name + ": the right pick is right (game " + g + ", " + q.w + ")"); count++;
@@ -164,7 +177,7 @@ setTimeout(() => { console.log("TIMED OUT: grade1_levels_check took over 540 s")
       if (LV === "1" && q.st === 1) { await at(496, 150); taps++; await sleep(400); }
       else if (+LV > 4 && !q.can && (await G("__q")).can) { await at(...(await G("__q")).P); taps++; await sleep(400); } // the found thing after game 4
       else if (LV === "1" && q.can) { await at(...q.S); taps++; await sleep(150); }
-      else if (q.can && q.O) { const i = Math.max(0, q.O.indexOf(q.w), q.O.indexOf("key"), LV === "22" && !q.st ? taps % 2 : 0); await at(q.X[i], yy(q, i)); taps++; await sleep(150); }
+      else if (q.can && q.O) { const i = Math.max(0, q.O.indexOf(q.w), q.O.indexOf("key"), LV === "22" && !q.st ? taps % 2 : LV === "23" && q.st === 1 ? Math.min(q.P, q.X.length - 1) : 0); await at(q.X[i], yy(q, i)); taps++; await sleep(150); }
       await sleep(80); }
     ok(taps >= (LV === "14" ? 1 : 2), name + ": the ending is played", taps);
     await fr.waitForSelector("#again", { timeout: 60000 }); await sleep(1500); await shot2("5-end");

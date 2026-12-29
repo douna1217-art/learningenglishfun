@@ -82,15 +82,13 @@ setTimeout(() => { console.log("TIMED OUT: english_skills_check took over 420 s"
       S.refresh(); out.push(my()); q('[data-g="Grade 1"]').click(); out.push(!!q(".lvt")); back(); out.push(my()); back(); q('[data-p="vocab"]').click(); out.push(my()); q('[data-g="Grade 2"]').click(); back(); out.push(my()); back(); q('[data-p="grammar"]').click(); out.push(my());
       C["Grade 1"] = G1; C["Grade 2"] = G2; localStorage.removeItem("lef_skills_grades"); S.refresh(); return out; });
     ok(JSON.stringify(own) === JSON.stringify(["", true, "Grade 1", "", "Grade 2", "Grade 1"]), name + ": each part keeps its own grade", own);
-    // Grade 1 shows its whole plan: 10 units, 26 levels
+    // Grade 1: 9 units, 23 levels, all made (the phonics levels are on hold)
     await tap(page.locator('#viewSkills [data-g="Grade 1"]'));
     await page.waitForSelector("#viewSkills .lvt");
     const g1 = await page.evaluate(() => { const L = window.EnglishSkills.levels("Grade 1", "grammar"), q = (s) => document.querySelectorAll("#viewSkills " + s).length; return { units: q(".sku"), casts: q(".sku .cast"), lv: q(".lvt"), off: q(".lvt.off"), ready: L.filter((l) => l.file).length, ids: new Set(L.map((l) => l.id)).size }; });
-    ok(g1.units === 10 && g1.casts === 10 && g1.lv === 26 && g1.ids === 26 && g1.off === 26 - g1.ready, name + ": Grade 1 shows 10 units and 26 levels", g1);
+    ok(g1.units === 9 && g1.casts === 9 && g1.lv === 23 && g1.ids === 23 && g1.off === 0 && g1.ready === 23, name + ": Grade 1 shows 9 units and 23 levels, all open", g1);
     await wide("on the Grade 1 levels");
     await shot("3grade1");
-    await tap(page.locator('#viewSkills .lvt[data-id="g1-spelling-ai-ay"]'));
-    ok(await page.isHidden("#readerOverlay"), name + ": a Grade 1 level that is not made yet does not open");
     await tap(page.locator("#viewSkills [data-sk=back]"));
     await page.evaluate(() => { localStorage.removeItem("lef_skills_grades"); });
     // Grade 2 shows its whole plan: 9 units, 21 levels, all made
