@@ -17,7 +17,7 @@ function sd72(L, hi) { setG("ui", sde72(L, hi)); }
     { // 0 the news
       start: function () {},
       steps: [
-        ["a0", "This is Duck with the news! No socks! No socks! A thief!", "小鸭播报新闻：袜子不见了！", function () { sc33({ w: nws87({ L: SOX87, tree: 380, h: duk87() }) }); say68("a0", "No", function () { SFX.whoosh(); setG("wld", nws87({ L: MIT87, tree: 380, h: duk87() })); }); H9("a0", 900); }],
+        ["a0", "Good morning! Here is the news! No socks! No socks! A thief!", "小鸭播报新闻：袜子不见了！", function () { sc33({ w: nws87({ L: SOX87, tree: 380, h: duk87() }) }); say68("a0", "No", function () { SFX.whoosh(); setG("wld", nws87({ L: MIT87, tree: 380, h: duk87() })); }); H9("a0", 900); }],
         ["a1", "Look at the string! The mittens are still here. But all the long socks are gone!", "手套还在，长袜子却全都不见了！", function () { sc33({ w: nws87({ L: MIT87, tree: 0, v: "40 6 520 256" }) }); say68("a1", "mittens", SFX.pop); say68("a1", "But", function () { add22(qst72(110, 130)); add22(qst72(330, 146)); }); H9("a1", 1100); }],
         TAP48("aq0", "And what is this in the snow? Tap the big prints!", "雪地里是什么？点一下大脚印！", "Tap the prints <small>点一下大脚印</small>", function () { sc33({ w: prt87() }); }, zon48(236, 90, 330, 230), "They go behind the houses! Why are only the socks gone? And how does somebody get up so high?", "脚印一直走到房子后面！为什么只有袜子不见了？那么高，又是怎么拿到的呢？", function (k) { SFX.stp72(); setG("wld", str86({ L: MIT87, tree: 380, prints: 1, shv: 1 })); say68(k, "Why", function () { add22(wrd87(0, 120, 180)); }); say68(k, "how", function () { add22(wrd87(1, 496, 180)); }); H9(k, 1500); })
       ]
