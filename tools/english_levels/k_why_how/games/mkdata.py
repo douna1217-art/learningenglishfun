@@ -27,9 +27,9 @@ al4 = [x for g in range(1, 5) for x in D['G%d' % g]]; assert [x['k'] for x in al
 for k, sp, t in [
     ('i1', 't', "Bear has the wool. But Bear's house is so cold! Help Bear. Listen, and tap!"),
     ('i2', 't', 'The wool goes to Giraffe. Drive the sledge! Listen, and tap!'),
-    ('i3', 't', 'This machine knits a scarf with stories! Every story needs one picture. Listen, and tap!'),
+    ('i3', 't', 'This machine knits a scarf from stories! Every story needs one picture. Listen, and tap!'),
     ('i4', 't', 'Giraffe waits in the snow. Help Giraffe! Listen, and tap!'),
-    ('fin1', 't', 'The house is warm and dry! Bear gives us a big basket of wool!'), ('fin2', 't', "Out of the tunnel! There is Giraffe's house!"), ('fin3', 't', 'The scarf is ready! It tells three stories!'),
+    ('fin1', 't', 'The house is warm and dry! Bear gives us a big basket of wool!'), ('fin2', 't', "Out of the tunnel! There is Giraffe's house!"), ('fin3', 't', 'The scarf is ready! It is so long and so warm!'),
     ('fin4', 't', 'All the socks are back! Now Bear repairs the heater. Look, the chimney smokes! Giraffe is warm!'),
     ('f1', 't', 'Put the wool on the sledge! Off to Giraffe!'), ('f2', 't', 'Now we need a scarf. Here is the knitting machine!'), ('f3', 't', 'The scarf is so long! Carry it to Giraffe!'),
     ('free', 't', 'Now make your own scarf! Tap a friend! Tap the big yellow sign to sing!'),
