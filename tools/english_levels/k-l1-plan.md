@@ -1,4 +1,4 @@
-# Kindergarten, level 1: plan, the upgrade (2026-12-29, waiting for the owner)
+# Kindergarten, level 1: plan, the upgrade (approved by the owner 2026-12-29)
 `k-nouns-people-animals`, "Who Made the Sticky Marks?" 《谁留下的果酱印？》 L.K.1.b Use frequently occurring nouns and verbs. (nouns only; verbs are level 3)
 
 - Known: nothing is assumed, no reading. New: 8 words, 4 people (mom, dad, grandma, baby), 4 animals (dog, cat, duck, rabbit). Rule: "A naming word is a name for a person or an animal. Another name for a naming word is noun." (level 2 adds things and places)
@@ -19,4 +19,4 @@
 2 Splash! 洗香香: "Wash the dog!" (dog, duck, baby: only hands and face.) Rub the sponge anywhere on the right one: foam grows, the jam goes, the dog shakes itself and all get wet. The word appears on its tag. Wrong: that one kicks the tub, Dad gets wet, "This is the duck.", asked again.
 3 Music Train 音乐小火车: "Pick up Grandma!" Tap her (or drag the train to her). She gets on, the train gets longer, and each passenger adds an instrument to the music. Passing somebody never counts. Wrong: that one blows a funny wrong note, the train jumps, asked again.
 4 Say Cheese! 拍全家福: "Call Dad!" Tap him, he runs into the picture (the baby comes on the arm of Mom). Three called: tap the camera, flash. Wrong: that one runs across, a funny photo is taken (kept at the side), then goes back. Then one free photo: "Now you choose!" The child taps anybody, the voice says the word, that one comes; no pick is wrong. The new photos go into the clean album.
-Song: surf rock (the ukulele was Grade 1 level 14), 20 seconds. The one who is named dances.
+Song: tiptoe tango, 20 seconds: sneaky steps like the baby with the jam, then a big "Olé!". The one who is named dances.
