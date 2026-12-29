@@ -1,0 +1,74 @@
+  /* ================= game 4: The Long Scarf. In the snow with Giraffe: the thing or the way in the scene itself is the answer ================= */
+  var ST88 = ["boat", "nose", "car"], GX88 = 120, GK88 = 0.84;
+  function playG4(r, done, first, seen) {
+    run++; window.__o = 0; if (r === 0 && !seen) return open4g88(function () { playG4(0, done, 0, 1); });
+    var my = run, S = { busy: true }, it, miss = false, X, Y;
+    world('<g pointer-events="none"><g id="bg"></g><g id="ts"></g></g>' + lay59(["gl", "b0", "b1", "b2", "gi", "mo", "fly", "fx"]) + hits69(3) + lay59(["st", "sf"])); in28("st", bar69(9 + r)); [0, 1, 2].forEach(function (i) { ends37("t", i, tap); });
+    function P(w) { return r === 0 ? { drum: [372, 240], ladder: [524, 240], snow: [530, 88] }[w] : r === 1 ? { bird: [238, 75], cake: [380, 240], ladder: [532, 240] }[w] : { neck: [124, 160, 184, 300], heater: [352, 250], ball: [510, 250] }[w]; }
+    function thg(i, off) { var w = it.A[i], p = P(w); in28("b" + i, off || w === "bird" ? "" : w === "neck" ? "" : glo88(p[0], p[1]) + (w === "drum" ? gAt(p[0], p[1] + 44, 0.98, tng80("drum")) : w === "cake" ? gAt(p[0], p[1] + 44, 1.1, cak82()) : gAt(p[0], p[1], 1.24, thi86(w)))); mv73("b" + i, 0, 0, 1); if (w === "bird") in28("gl", off ? "" : glo88(236, 72, 62)); if (w === "neck") in28("gl", off ? "" : '<g class="glo88">' + R30(118, 34, 88, 190, 40, "#FFF3B0", "#FFC21F", 6) + "</g>"); }
+    function gir(o) { in28("gi", '<g id="gg">' + gir88(Object.assign({ face: r === 0 ? "cold" : r === 1 ? "laugh" : "", bird: r === 1, L: r ? ST88 : 0 }, o || {})) + "</g>"); mv73("gg", r === 2 ? 110 : GX88, r === 2 ? 326 : 324, r === 2 ? 0.9 : GK88); }
+    function mon(v, x, y) { in28("mo", '<g id="mm">' + act72(v || "stand", "monkey", { bare: 1 }) + "</g>"); mv73("mm", x || 266, y || 322, 0.94); }
+    function set() {
+      in28("bg", r === 2 ? str86({ L: ["", "", "", "", "", "", "", ""] }) + gAt(256, 322, 0.66, bks88(6)) : yrd88({ tree: 0 }) + (r === 0 ? gAt(230, 326, 0.8, rol88()) : "")); in28("ts", r === 2 ? "" : tsn88()); mv73("ts", 0, 0, 1); gir(); r === 2 ? in28("mo", "") : mon("stand", r === 0 ? 288 : 284); in28("gl", ""); [0, 1, 2].forEach(function (i) { thg(i); }); if (r === 1) shk(1);
+    }
+    // Giraffe laughs and shakes
+    function shk(k) { var t = S.lk = (S.lk || 0) + 1; lop55(function (g, L) { if (S.lk !== t || !$("gg")) { L.on = 0; return; } mv73("gg", GX88 + k * 2.4 * Math.sin(g / 60), 324 - k * 1.4 * Math.abs(Math.sin(g / 90)), GK88); }); }
+    function item() { it = R4[r]; r = ["scarf", "laugh", "socks"].indexOf(it.id); miss = false; title(GAMES[3], (r + 1) + " / 3"); note(""); in28("fx", ""); in28("fly", ""); X = it.A.map(function (w) { return P(w)[0]; }); Y = it.A.map(function (w) { return P(w)[1]; }); it.A.forEach(function (w, i) { var p = P(w); in28("t" + i, hitAt(p[0], p[1], p[2] || 148, p[3] || 148)); }); set(); if (r === 1) SFX.gig55(); ask(); }
+    function ask() { S.busy = false; ask69(my, S, it.s); }
+    function tap(i) { if (!can28(my, S)) return; S.busy = true; hush(); note(""); SFX.pop(); it.A[i] === it.w ? right(i) : wrong(i); }
+    function wrong(i) {
+      miss = true; no69(); var w = it.A[i], a = [X[i], Y[i]], on = 1; thg(i, 1);
+      function to(h, b, k0, k1, cb) { in28("fly", '<g id="ot">' + h + "</g>"); SFX.whoosh(); run37(T(620), function (u) { mv73("ot", mix47(a[0], b[0], es39(u)), mix47(a[1], b[1], es39(u)) - 40 * Math.sin(u * 3.14), mix47(k0, k1, u)); }, cb); }
+      if (w === "drum") to(tng80("drum"), [222, 324], 0.98, 0.98, function () { mon("jump", 222, 274); SFX.bom57(); lop55(function (g, L) { if (!on || !$("mm")) { L.on = 0; return; } if (Math.floor(g / 800) !== S.bt) { S.bt = Math.floor(g / 800); SFX.bom57(); } }); });
+      else if (w === "snow") to(thi86("snow"), [186, 36], 1.24, 0.9, function () { SFX.wnd88(); in28("fly", ""); in28("fx", cap88(170, 34, 0.8) + cap88(288, 226, 0.8) + [90, 130, 180, 220, 260, 300].map(function (x, j) { return '<g id="fk' + j + '"><circle r="8" fill="#fff"' + s19("#8FA9CC", 3) + "/></g>"; }).join("")); lop55(function (g, L) { if (!on || !$("fk0")) { L.on = 0; return; } [90, 130, 180, 220, 260, 300].forEach(function (x, j) { mv73("fk" + j, x + 8 * Math.sin(g / 200 + j), 40 + (g / 6 + j * 57) % 280, 1); }); mv73("gg", GX88 + 3 * Math.sin(g / 30), 324, GK88); mv73("mm", 288 + 3 * Math.sin(g / 34), 322, 0.94); }); });
+      else if (w === "cake") to(cak82(), [262, 118], 1.1, 0.7, function () { SFX.gig55(); lop55(function (g, L) { if (!on || !$("ot")) { L.on = 0; return; } mv73("ot", 262, 118 - 14 * Math.abs(Math.sin(g / 230)), 0.7, 9 * Math.sin(g / 230)); }); });
+      else if (w === "ladder") to(thi86("ladder"), [214, 270], 1.24, 1.24, function () { in28("fly", ""); SFX.stp61(); lop55(function (g, L) { if (!on) { L.on = 0; return; } var q = Math.floor(g / 130) % 24, n = q < 12 ? q : 24 - q; if (n !== S.cn) { S.cn = n; in28("mo", gAt(222, 324, 0.8, clm72("monkey", n, 236))); } }); });
+      else if (w === "ball") to(gAt(0, 0, 1, thi86("ball")), [300, 280], 1.24, 1, function () { lop55(function (g, L) { if (!on || !$("ot")) { L.on = 0; return; } var u = (g % 1100) / 1100, y = 280 - 190 * Math.sin(u * 3.14); if (Math.floor(g / 1100) !== S.bt) { S.bt = Math.floor(g / 1100); SFX.boi55(); } mv73("ot", 300, y, 1, g / 3); in28("fx", '<g transform="translate(300 ' + (y - 100 - 26 * Math.sin(u * 3.14)).toFixed(1) + ") rotate(" + (12 * Math.sin(g / 130)).toFixed(1) + ')">' + sok86(0, 0.86) + "</g>"); }); });
+      else { SFX.brp61(); in28("fly", '<g id="ot">' + thi86("heater") + gAt(-4, -104, 0.9, sok86(1)) + "</g>" + '<g id="pf"><circle r="14" fill="#8FA0B8"' + s19(K19, 3) + '/><circle cx="16" cy="-14" r="10" fill="#8FA0B8"' + s19(K19, 3) + "/></g>"); lop55(function (g, L) { if (!on || !$("ot")) { L.on = 0; return; } mv73("ot", a[0] + 4 * Math.sin(g / 28), a[1], 1.24, 3 * Math.sin(g / 40)); mv73("pf", a[0] + 50, a[1] - 40 - (g / 9) % 70, 0.7 + ((g / 9) % 70) / 90); }); }
+      say(it.X[w], function () { on = 0; SFX.whoosh(); later(function () { in28("fly", ""); in28("fx", ""); S.cn = S.bt = -1; set(); ask(); }, T(80)); });
+    }
+    function right(i) {
+      var n = wait60(3, next); mark(!miss, rcq55(it, "ps-")); yes88(it); confetti(16); SFX.chime(); say("a4_" + it.id, n); fst69(9 + r, X[i], Y[i], n); [0, 1, 2].forEach(function (j) { thg(j, 1); });
+      if (r === 0) {
+        in28("fx", tag88(it, 440, 200, 0.8)); in28("bg", yrd88({ tree: 0 })); in28("mo", ""); var k = -1; SFX.stp61(); run37(T(2200), function (u) { var q = Math.floor(u * 13); if (q === k) return; k = q; in28("mo", gAt(226, 324, 0.8, clm72("monkey", q, 236))); gir({ L: ST88.slice(0, Math.floor(u * 3.2)), face: u > 0.9 ? "happy" : "" }); if (q % 4 === 3) SFX.zip61(); }, function () { gir({ L: ST88, face: "happy" }); SFX.chime(); in28("mo", '<g id="mm">' + gAt(226, 324, 0.8, wal72(236, 0)) + gAt(290, 322, 0.94, act72("clap", "monkey", { bare: 1 })) + "</g>"); later(n, T(600)); });
+      } else if (r === 1) {
+        shk(2.4); SFX.gig55(); in28("fx", tag88(it, 404, 172, 0.58)); later(function () { SFX.gig55(); }, T(700)); later(function () { SFX.whoosh(); in28("mo", gAt(300, 322, 0.94, act72("stand", "monkey", { still: 1 })) + gAt(386, 324, 0.86, ber82("stand", { face: "o" })) + gAt(478, 324, 1.05, dck62({}))); run37(T(560), function (u) { mv73("ts", -90 * u, 30 * u + 170 * u * u, 1); }, function () { SFX.poof(); in28("ts", ""); in28("fly", cap88(300, 230, 0.92) + cap88(386, 216, 1.05) + cap88(494, 250, 0.72) + '<path d="M250 330 Q270 304 320 316 Q360 296 420 314 Q480 300 540 330Z" fill="#fff"' + s19("#8FA9CC", 4) + "/>"); gir({ bird: 0 }); in28("fx", tag88(it, 404, 172, 0.58) + '<g id="bi">' + bir86() + "</g>"); run37(T(800), function (u) { mv73("bi", mix47(228, 520, u), mix47(66, 96, u) - 40 * Math.sin(u * 3.14) + 5 * Math.sin(u * 30), 1.1); }, function () { later(n, T(300)); }); }); }, T(900));
+      } else {
+        var Q = ["s0", "s1", "m0", "s2", "s3", "m1", "s4", "s5"], j = -1; in28("bg", str86({ L: ["", "", "", "", "", "", "", ""] })); in28("fx", tag88(it, 300, 300, 0.8)); run37(T(2700), function (u) { var q = Math.min(8, Math.floor(u * 8.5)); if (q !== j) { j = q; if (q > 0) SFX.not88(q); in28("bg", str86({ L: Q.map(function (s, z) { return z < q ? s : ""; }) }) + (q < 7 ? gAt(256, 322, 0.66, bks88(6 - q)) : "")); gir({ sock: q < 8 ? +Q[q][1] : undefined }); } mv73("gg", mix47(-50, 424, Math.min(1, u * 1.05)), 326, 0.9); }, function () { gir({ face: "happy" }); mv73("gg", 424, 326, 0.9); SFX.apl60(); confetti(20); later(n, T(400)); });
+      }
+    }
+    function next() { later(function () { r++; r < R4.length ? item() : last(); }, T(400)); }
+    // the socks hang there, Bear repairs the heater, smoke comes out of the chimney
+    function last() {
+      S.busy = S.over = true; S.lk = -1; ["fx", "fly", "mo", "gl", "ts", "b0", "b1", "b2"].forEach(function (k) { in28(k, ""); }); in28("bg", str86({ L: SKS88 })); gir({ face: "happy" }); mv73("gg", 424, 326, 0.9);
+      later(function () { SFX.clang(); in28("gi", ""); in28("bg", rep88(0)); in28("fx", '<g id="wr">' + wre88() + "</g>"); run37(T(1500), function (u) { mv73("wr", 262, 200, 1, 26 * Math.sin(u * 24)); if (Math.floor(u * 4) !== S.wk) { S.wk = Math.floor(u * 4); SFX.clang(); } }, function () { in28("bg", rep88(1)); SFX.poof(); SFX.chime(); }); }, T(1500));
+      later(function () { in28("fx", ""); in28("bg", yrd88({ tree: 0, smoke: 1, warm: 1 })); gir({ face: "happy" }); mv73("gg", GX88, 324, GK88); in28("mo", gAt(290, 322, 0.94, act72("clap", "monkey", { bare: 1 })) + gAt(400, 324, 0.86, ber82("stand", { L: [-54, -98], R: [54, -98], face: "yum" })) + gAt(500, 324, 1.05, dck62({ laugh: 1 }))); SFX.fanfare(); confetti(40); }, T(4600));
+      say("fin4", function () { later(function () { fre88(done); }, T(700)); });
+    }
+    pnl69("听一听，点一点三个发亮的地方中的一个！", my, S, function () { ask69(my, S, it.s); });
+    window.__d = function () { return hk73(S, my, X, Y, it.A, { w: it.w, r: r, id: it.id }); };
+    item();
+  }
+  // the snow on the tree of the yard; it falls when Giraffe laughs
+  function tsn88() { return gAt(536, 276, 1.06, '<path d="M-76 -126 Q-78 -186 -18 -186 Q10 -210 44 -184 Q88 -178 78 -128 q-14 14 -28 2 q-16 14 -32 0 q-16 14 -34 0 q-18 14 -34 2 q-14 12 -26 -2Z" fill="#fff"' + s19("#A9BCD6", 4) + "/>"); }
+  // a basket with n socks
+  function bks88(n) { return [0, 1, 2, 3, 4, 5].slice(0, Math.max(0, n)).map(function (c, i) { return '<g transform="translate(' + (-28 + i * 12) + " " + (-66 - (i % 2) * 10) + ") rotate(" + (i * 9 - 24) + ')">' + sok86(c, 0.86) + "</g>"; }).join("") + '<path d="M-48 -38 H48 L40 0 H-40Z" fill="#C98A45"' + s19("#5A3410", 4.6) + '/><path d="M-44 -25 H44 M-42 -12 H42"' + s19("#8A5226", 4) + "/>"; }
+  function wre88() { return '<path d="M0 0 H92"' + s19(K19, 19) + '/><path d="M0 0 H92"' + s19("#C9D2E3", 10) + '/><path d="M104 -20 Q84 -20 84 0 Q84 20 104 20 L104 9 L95 5 V-5 L104 -9Z" fill="#C9D2E3"' + s19(K19, 5) + '/><circle r="13" fill="#B9793A"' + s19("#5A3410", 4.6) + "/>"; }
+  function rep88(on) { return R30(0, 0, 600, 340, 0, on ? "#FFDDA6" : "#C9DCEC") + R30(0, 270, 600, 70, 0, on ? "#C98A5A" : "#A89A90", "#8A5628", 4) + (on ? hot88(430, 214, 2.1) : gAt(430, 222, 2.3, thi86("heater"))) + gAt(180, 322, 1.5, ber82("stand", on ? { L: [-58, -100], R: [58, -100], face: "yum" } : { R: [55, -82] })); }
+  function open4g88(cb) {
+    world('<g pointer-events="none">' + yrd88({ tree: 0 }) + tsn88() + "</g>" + lay59(["gi", "sl", "mo", "st"])); in28("st", bar69(9)); in28("gi", gAt(GX88, 324, GK88, gir88({ face: "cold" }))); in28("mo", '<g id="mm">' + act72("run", "monkey", { bare: 1 }) + "</g>" + '<g id="rl">' + rol88() + "</g>"); SFX.wnd88(); run37(T(1500), function (u) { var x = mix47(660, 300, es39(u)); mv73("mm", x, 322, 0.94, 0, 1); mv73("rl", x - 64, 324, 0.8, -500 * u); }, function () { in28("mm", act72("stand", "monkey", { still: 1 })); mv73("mm", 300, 322, 0.94); mv73("rl", 236, 324, 0.8); });
+    opn60("i4", 3, [[2400, function () { SFX.wnd88(); }]], cb);
+  }
+  /* ---- free: Your Scarf. Every friend knits a stripe in its own colour and pattern; it goes round Giraffe, then round the house ---- */
+  var FR88 = [["monkey", 4], ["bear", 0], ["rabbit", 3], ["duck", 1]];
+  function fre88(done) {
+    run++; var my = run, S = { busy: true }, L = [], n = 0, X = [77, 226, 374, 523, 500], Y = [256, 256, 256, 256, 96]; title(GAMES[3], "🎁");
+    world('<g pointer-events="none">' + R30(0, 0, 600, 340, 0, "#CFE6F7") + '<path d="M0 150 Q120 120 260 140 T600 134 V340 H0Z" fill="#E6F1FA"/>' + gAt(0, -74, 1, hou86(250, 130, 96, "#FFD9A0", "#D9583A", 1, 1)) + "</g>" + lay59(["gi", "hs"]) + '<g pointer-events="none"><path d="M-10 196 Q150 184 300 196 T610 190 V340 H-10Z" fill="#fff"' + s19("#A9BCD6", 4) + '/><g class="sng12">' + R30(406, 58, 188, 74, 16, "#FFE14D", K19, 6) + tt9("🪗 Song ▶", 500, 108, 32, "#1E2A4A", 800) + "</g></g>" + lay59(["k0", "k1", "k2", "k3", "fly"]) + hits69(5) + lay59(["st"])); in28("st", bar69(12));
+    FR88.forEach(function (f, i) { in28("k" + i, fri88(f[0])); mv73("k" + i, X[i], 318, 1); in28("t" + i, hitAt(X[i], 256, 148, 148)); ends37("t", i, knit); }); in28("t4", hitAt(500, 98, 196, 164)); ends37("t", 4, function () { if (!can28(my, S)) return; S.busy = S.over = true; hush(); SFX.fanfare(); end88(done); });
+    // first the neck (8 stripes), then the house (6), then the new stripes take the places of the old ones
+    function draw() { in28("gi", gAt(150, 204, 1, nek86(98, { face: L.length > 3 ? "laugh" : "happy" }) + scf88(L.slice(0, 8), 98, 8))); in28("hs", L.slice(8).map(function (c, i) { return gAt(315, 184 - i * 16, 1, str88(c, 140, 17)); }).join("") + (L.length > 8 ? '<path d="M176 178 Q212 196 248 184"' + s19(K19, 15) + ' fill="none"/><path d="M176 178 Q212 196 248 184"' + s19(SOC86[L[8] % 6][0], 8) + ' fill="none"/>' : "")); }
+    function knit(i) { if (!can28(my, S)) return; S.busy = true; S.tk = (S.tk || 0) + 1; hush(); n++; SFX.not88(i); var c = FR88[i][1]; in28("fly", '<g id="ot">' + wol88(c, 1.3) + "</g>"); var hx = L.length < 8 || L.length > 13 ? 150 : 315; run37(T(420), function (u) { mv73("ot", mix47(X[i], hx, es39(u)), mix47(230, 150, u) - 30 * Math.sin(u * 3.14), 1, 400 * u); mv73("k" + i, X[i], 318 - 26 * Math.sin(u * 3.14), 1); }, function () { in28("fly", ""); L.push(c); if (L.length > 14) L.shift(); draw(); SFX.pop39(); if (L.length === 9) confetti(20); if (n % 8 === 0) SFX.gig55(); S.busy = false; }); }
+    draw(); S.busy = false; pnl69("点一点一个朋友，给围巾织一条花纹！点黄色的大牌子，一起唱歌！", my, S, function () { ask69(my, S, "free"); }); ask69(my, S, "free");
+    window.__d = function () { return hk73(S, my, X, Y, ["monkey", "bear", "rabbit", "duck", "song"], { w: "song", fr: 0, on: n, sp: L.length, r: -1 }); };
+  }
+  function fri88(w) { return w === "duck" ? gAt(0, 0, 1.24, dck62({ laugh: 1 })) : w === "bear" ? gAt(0, 2, 0.86, ber82("stand", {})) : act72("wave", w, { still: 1, bare: 1 }); }
