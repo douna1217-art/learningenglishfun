@@ -1,4 +1,4 @@
-# Kindergarten, level 5: plan (2026-12-29, waiting for the owner)
+# Kindergarten, level 5: plan, the upgrade (2026-12-29, waiting for the owner)
 `k-plural-s`, "Who Says Peep?" 《叽叽叽，是谁在叫？》 L.K.1.c Form regular plural nouns orally by adding /s/ or /es/ (e.g., dog, dogs; wish, wishes). (s only)
 
 - Known: naming words (nouns) for people, animals, things, places (levels 1, 2): dog, cat, duck, bird. 
@@ -8,20 +8,21 @@
 - Never: sheep, fish, mouse, goose; words that need es; a number in the task. No phonics: we do not teach the sound of the letter.
 - Hearing the s: always in a whole sentence ("Find the pigs!", "Find the pig!"); tested with 11 pairs, the lesson voice and a speech recognizer: s heard every time (a computer, not a child). After a mistake both slowly, each picture lights up: "One pig. Pigs. Find the pigs!" No animal sound before the pick, it would give the answer away.
 - Fair: 6 rounds with one, 6 with more than one, another order in every game; always three choices, one of them the same animal in the other number.
-- Mystery: morning on the farm. One little chick stands in front of Mama Hen. Its beak is shut, but we hear peep, peep, peep, peep! Who else says peep? Clue: Mama Hen is very round, and she wobbles. Answer (true, hens do this): rain comes, the chick runs and is gone, under the feathers. Lift the wing: heads come out everywhere. Chicks! The answer of the mystery is the new grammar.
+- Mystery: this morning the farmer (Ann of level 3) says good morning to everybody. "Good morning, chicks!" But only one little chick is there! Its beak is shut, and still we hear peep, peep, peep. The s itself is the clue: chicks means more than one. So where are the others? Answer (true, hens do this): under the feathers of Mama Hen. She sits on her nest under a bush, very round, and wobbles.
+- Second secret, only at the end of the lesson: one late egg. The other chicks are brand new; the egg must stay warm, so Mama Hen cannot leave the nest. That is why she needs the child. It hatches by itself when it is ready (a tiny crack in the afternoon, bigger after every game); the song is a welcome, it does not open the egg.
 
-## Lesson (6 short scenes, 5 minutes at most)
-1 Farmyard, sunrise, wide: the chick with the shut beak, peep from everywhere. The child taps the chick: it says peep once, and the peeping goes on. Who else?
-2 The dark barn, close: only eyes shine, two eyes, or many. Who is it? Tap the lamp: dog! And there: dogs! Side by side, first full explanation, the s lights up. Second example: cat, cats.
-3 The pond in the mist, low camera: only tails stick out of the water. "Find the ducks!" The child taps, and up they come.
-4 Magic show: the rabbit is the magician, with a top hat. Tap: a pig comes out! Tap: pigs, pigs, pigs, the card grows an s. Tap: puff, one pig, the s is gone. Here the rule as a formula.
-5 Rain, close to the hen: the chick is gone! Where? Lift the wing: chicks!
-6 Say it with me: first one, then more: dog, dogs; cat, cats; duck, ducks; pig, pigs; chick, chicks. Poster with two columns: one / more than one.
-End: the sun is back, all chicks run off to play. In the evening there is music on the farm. Mama Hen wants all her chicks back by then.
+## Lesson (6 short scenes, 5 minutes at most; each ends with a new question)
+1 Farmyard, sunrise, wide: "Good morning, Mama Hen! Good morning, chicks!" Chicks? The child taps the chick: it says peep once, shuts its beak, and the peeping goes on.
+2 The dark barn, only eyes shine: one pair here, many pairs there. "Good morning, dogs!" Where are the dogs? The child taps a dark corner: the lamp goes on. Next to them: one dog. First full explanation: one: dog; more than one: dogs; the s lights up. Second example: cat, cats.
+3 The pond in the mist: tails stick out of the water. "Good morning, ducks!" The child picks; the camera dives under water and shows who belongs to the tails.
+4 Magic show in the hay: the rabbit has a top hat. "Pig!" One pig. It wants more, but it says "Pig!" again, and only one pig looks out. How do we say more than one? The child says "Pigs!" and taps the magic wand: whoosh, pigs everywhere, the s appears on the card by itself. Then the rabbit says "Pig!" by mistake: puff, only one is left. Here the rule as a formula.
+5 Back to the mystery, dark clouds: the farmer said chicks! So there is more than one. The first drops fall, the last chick runs and is gone, too. Lift the wing: chicks!
+6 Flip book: the child turns the pages, one, then more: dog, dogs; cat, cats; duck, ducks; pig, pigs; chick, chicks. Say it with me. Poster with two columns.
+End: the sun is back, three chicks run off to look for worms. Mama Hen stands up to follow... and sits down again. Why? Lift the wing: an egg, still warm! She must stay. Who brings the three chicks home before the evening? You!
 
-## Games (3 rounds each, heard not read; one day on the farm; at the end of each game, peep! one chick pops out and follows Mama Hen)
-1 Pull the Tail! 拉尾巴: tails look out of the hay. "Find the pigs!" Pull the curly tail (or tap): out comes a whole train of pigs, each holding on to the one before, or just one. (pigs, cat, dogs)
-2 Dress the Scarecrow 打扮稻草人: it wants to go to the music, too. "Put on the carrot!": a new nose. Wrong: the pile of carrots covers its face, it sneezes them off. "Put on the hats!": a wobbly tower. (carrot, flower, hats)
-3 Seesaw Lights 跷跷板挂灯: lanterns must go up into the tree. The lantern sits on one end of the seesaw, the friends jump on the other. "Call the frogs!": hop, hop, hop, up it goes and hangs. One frog is too light, the lantern only bounces. "Call the cow!": one is enough; cows are too heavy, the lantern flies over the tree and comes back. (frogs, ducks, cow)
-4 Farm Band 农场乐队: evening, lamps, hay wagons, the scarecrow keeps time. "Let's hear the frog!": a solo; "Let's hear the cows!": a whole choir. Every right pick adds its part to the music. (frog, cows, pig: the other number than in games 1 and 3) Then free play: the child taps who sings.
-End: all are there but one: peep! Under the hat tower. "Chicks!" Song: jug band (jug and washboard lead, no pot lids: they are for level 6), 20 seconds: "One dog! Lots of dogs!", with the band the child put together. Last picture: stars, all under Mama Hen, one last peep.
+## Games (3 rounds each, heard not read; one day; three chicks are lost, one is found in each of games 1 to 3; the third choice is always another animal or thing)
+1 Tickle the Tail! 挠挠小尾巴: a chick has run into the hay, but the hay is full of sleepers. "Find the pigs!" Tickle the curly tail (tap or rub): somebody giggles, and out comes a whole train of pigs, or just one. The hay gets lower with every right pick, at last the chick sits on top. (pigs, cat, dogs) No pulling: nobody pulls an animal by the tail.
+2 Dress the Scarecrow 打扮稻草人: a chick slips into the pile of hats on the grass. For the music in the evening the scarecrow wants to look nice. "The scarecrow wants the carrot!": a new nose. Wrong: a pile of carrots covers its face, it sneezes them off. "The scarecrow wants the hats!": a wobbly tower, and the chick looks out from under the top one. (carrot, flower, hats)
+3 Seesaw Lights 跷跷板挂灯: it gets dark. A string of electric lamps must go up into the tree; every round has its own load: a little lamp for the frogs, a bigger one for the ducks, the huge moon lamp for the cow. "Call the frogs!": hop, hop, hop, up it goes and lights up. Every choice moves the seesaw, each with its own funny end (one frog: the lamp only nods; cows: the moon lamp flies over the tree and swings back). In the light of the moon lamp: the last chick. (frogs, ducks, cow)
+4 Hello, Egg! 小鸡蛋，你好！: all three are home, and the egg under Mama Hen has a crack. The farm sings a welcome. "Let's hear the frog!": a solo; "Let's hear the cows!": a whole choir. Every right pick adds its part to the music, and somebody in the egg answers: peep! Wrong: they sing out of time, everybody laughs. (frog, cows, pig) Then the child chooses three singers, as it likes; after the third the egg opens: one chick! And the others come: chicks!
+Song: jug band (jug and washboard lead, no pot lids: they are for level 6), 20 seconds: "One dog! Lots of dogs!", with the band the child put together; the new chick peeps the last note. Last picture: stars, all under Mama Hen. Nobody to see, only: peep!
