@@ -25,7 +25,7 @@
       else { for (var t = 0; t < 2900; t += 700) later(it.id === "drum" ? SFX.drm109 : SFX.tot109, T(t)); run106(D, function (u) { $("wd").setAttribute("transform", "translate(" + (-600 * es39(u)).toFixed(1) + " 0)"); }, n); }
     }
     function over() { later(function () { fst69(r, 300, 150, function () { later(function () { r++; r < R1.length ? item() : last(); }, T(400)); }); }, T(900)); }
-    function twin(x, w) { SFX.boi66(); in28("fx", gAt(x + 122, 112, 0.66, mir112(w))); say(it.X[w], back); }
+    function twin(x, w) { SFX.boi66(); in28("fx", gAt(w === "cat" ? 60 : 140, 180, 0.6, mir112(w, 206))); say(it.X[w], back); }
     function idle(x, w) { SFX.wrg69(); in28("wt", wat112(it.id, 1)); say(it.X[w], function () { in28("wt", wat112(it.id)); back(); }); }
     function back() { in28("fx", ""); ask(); }
     function last() { S.busy = S.over = true; SFX.fanfare(); confetti(30); later(done, T(1200)); }

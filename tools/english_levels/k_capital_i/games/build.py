@@ -12,7 +12,7 @@ def cut(a, b, new):
     global s
     i = s.index(a); i = s.rindex('\n', 0, i) + 1; j = s.index(b, i); j = s.rindex('\n', 0, j) + 1; s = s[:i] + new + s[j:]
 s = s.replace('<title>Joining Words 2 ·', '<title>The word I ·')
-r('<h1>Joining Words 2<small>从属连词 because, when, if · 三年级语法</small></h1>', '<h1>The Letter That Stays Tall<small>单词 I 要大写 · 幼儿园语法</small></h1>')
+r('<h1>Joining Words 2<small>从属连词 because, when, if · 三年级语法</small></h1>', '<h1>The Letter That Stays Tall<small>单词 <span class="I113">I</span> 要大写 · 幼儿园语法</small></h1>')
 i = s.index('/* English Skills'); j = s.index('*/', i) + 2
 s = s[:i] + '''/* English Skills · Kindergarten grammar · the word I is a capital letter (L.K.2.a).
    The Letter That Stays Tall: Who Says I?, The Tent Pole, Turtle Stones and The Trampoline; the big show gets ready. The child cannot read: every task is heard, and nothing stops inside a game.
@@ -45,13 +45,13 @@ r("'Which fits? \"' + it.s + '\"'", "it.q || 'Which fits? \"' + it.s + '\"'"); r
 i = s.index('  var TAGNAME = {'); j = s.index('\n', i)
 s = s[:i] + '''  var TAGNAME = { "t-kha": ["who says I", "谁在说 I"], "t-khb": ["the word I and a small i inside a word: the tent pole", "单词 I 和单词里的小写 i：帐篷杆"], "t-khc": ["capital or small: turtle stones", "大写还是小写：乌龟石头"], "t-khd": ["two capital letters: the trampoline", "两个大写字母：蹦床"] };''' + s[j:]
 s = s.replace('English Skills · Joining Words 2', "English Skills · The Letter That Stays Tall").replace('name: "Joining Words 2", nameZh: "从属连词 because, when, if"', 'name: "The Letter That Stays Tall", nameZh: "单词 I 要大写"')
-r('Great job, bridge builder!', 'You know the word I!')
+r('Great job, bridge builder!', 'You know the word <span class=\\"I113\\">I</span>!')
 cut('  // after each game: something goes into', '  function nextBtn(cb', '')
 i = s.index("""      '<svg class="museum\""""); j = s.index('"</svg>" +', i) + len('"</svg>" +')
 s = s[:i] + """      '<svg class="museum" viewBox="0 0 600 330">' + '<g transform="translate(300 168)">' + photo17("fp", mine17()) + "</g>" + "</svg>" + tzr67() +""" + s[j:]
 r('The party table is full! 派对桌摆满了！', 'What a show! 演出真棒！')
 i = s.index('  stage.innerHTML = heroHTML({'); j = s.index('\n  $("go").onclick', i)
-s = s[:i] + '''  stage.innerHTML = heroHTML({ kick: "Kindergarten Grammar", theme: "words", title: "The Letter That Stays Tall", zh: "不肯变小的字母：单词 I 永远大写。", icons: ["💬", "🎪", "🐢", "⭐"], games: HERO,
+s = s[:i] + '''  stage.innerHTML = heroHTML({ kick: "Kindergarten Grammar", theme: "words", title: "The Letter That Stays Tall", zh: "不肯变小的字母：单词 <span class=\\"I113\\">I</span> 永远大写。", icons: ["💬", "🎪", "🐢", "⭐"], games: HERO,
     art: her112() });''' + s[j:]
 r('    say("done");', '    tz67();')
 s = s.replace(' party energy · 派对能量 ', ' party power · 派对能量 ')

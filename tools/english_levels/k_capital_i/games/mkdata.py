@@ -57,7 +57,7 @@ for k, t in [
     ('fin1', 'The curtain, the drum and the hoop are ready!'), ('fin2', 'The big tent is up!'), ('fin3', 'The box with the lamps is here!'), ('fin4', 'Everything is ready! The show begins!'),
     ('free', 'And now it is your show! Tap a friend!'), ('fdo', 'What do you two do?'),
     ('g1', 'What a show! Now sing and dance with us!'),
-    ('tz1', 'Look at the old card on the tree! Tap it!'), ('z_sign', 'The big dog signs the card with its paw! Now everybody knows who says I!'),
+    ('tz1', 'Look at the old card on the tree! Tap it!'), ('z_sign', 'The dog signs the card with its paw! Now everybody knows who says I!'),
     ('z_own', 'And this card is for you!'), ('z_next', 'The next morning, there are strange tracks in the sand! They go down to the beach. Who was here?')]: line(k, 't', t)
 al = [t for _, _, t in L]; bad = re.compile(r"\b(he|she|him|her|his|hers|blank|lunar|noun|verb|adjective|achoo|big letter|always|only|I is)\b", re.I); hit = [t for t in al if bad.search(t)]; assert not hit, hit
 json.dump(D, open('data.json', 'w'), ensure_ascii=False, indent=0); open('lines.txt', 'w').write('\n'.join('|'.join(x) for x in L) + '\n'); json.dump({}, open('gaps.json', 'w')); print(len(L), 'lines')

@@ -30,7 +30,7 @@
   has112();
   function cp112(t) { return String(t).split(/(<[^>]*>)/).map(function (p) { return p.charAt(0) === "<" ? p : p.replace(/(^|[^A-Za-z'’])I(?![A-Za-z'’])/g, '$1<span class="I113 g112">I</span>'); }).join(""); }
   function yes112(it) { ok31('<span class="wd69">' + cp112(it.vt) + "</span>"); }
-  function no112(t) { note('<span class="bad">✗</span> ' + t); }
+  function no112(t) { note('<span class="bad">✗</span> ' + cp112(t)); }
   SFX.swi112 = function () { for (var i = 0; i < 10; i++) bz(420 - i * 24, i * 0.03, 0.04, "sine", 0.18); };
   SFX.lit112 = function () { bz(1200, 0, 0.03, "square", 0.12); [784, 988, 1318].forEach(function (f, i) { bz(f, 0.05 + i * 0.05, 0.3, "triangle", 0.18); }); };
   SFX.sha112 = function () { for (var i = 0; i < 16; i++) bz(700 + (i * 531) % 900, i * 0.035, 0.02, "square", 0.05); };
@@ -57,18 +57,18 @@
   }
 
   /* ---- game 1: three friends and a thing ---- */
-  var X1 = { rope: [215, 372, 526], drum: [82, 218, 446], hoop: [80, 222, 478] }, MO1 = { dog: { rope: [352, 150] }, bear: { drum: [446, 158] }, me: { hoop: [478, 178] } };
+  var X1 = { rope: [206, 384, 528], drum: [82, 218, 446], hoop: [80, 222, 478] }, MO1 = { dog: { rope: [352, 150] }, bear: { drum: [446, 158] }, me: { hoop: [478, 178] } };
   function wlk112(P) { return fr74([0, 1, 2, 3], 0.7, 0, function (z, i) { return P(i); }); }
   function rop112(d) { return '<path d="' + d + '" fill="none"' + s19("#6E4A1E", 9) + '/><path d="' + d + '" fill="none"' + s19("#E0B26A", 4) + "/>"; }
   // go: 1 they do it; the one who only watches is drawn alone
   function grp112(id, go) {
-    if (id === "rope") return rop112("M96 92 L160 238 L296 250 L330 268") + gAt(215, 304, 1, '<g transform="scale(-1 1)">' + who112("cat", "stand") + "</g>") + gAt(372, 306, 1.12, '<g transform="scale(-1 1)">' + act74("dog", "stand", { bare: 1, still: 1 }) + "</g>") + rop112("M96 92 L160 238 L170 239") + rop112("M282 249 L304 251");
+    if (id === "rope") return gAt(206, 304, 1, '<g transform="scale(-1 1)">' + who112("cat", "stand") + "</g>") + gAt(384, 306, 1.12, '<g transform="scale(-1 1)">' + act74("dog", "stand", { bare: 1, still: 1 }) + "</g>") + rop112("M96 92 L154 238 Q236 262 314 251");
     if (id === "drum") { var f = function (i) { var L = go ? [[0, -9], [0, 0], [-9, 0], [0, 0]][i] : [0, 0], y = go && i % 2 ? -4 : 0; return gAt(218, 304, 1.5, frg99("frog", { A: [-27, -18], B: [31, -44], L: L, y: y }, {}, 0)) + gAt(446, 304, 1.12, frg99("bear", { A: [-46, -58], B: [36, -36], L: [L[1], L[0]], y: y }, {}, 0)) + gAt(330, 264 + y, 0.8, drm93()) + gAt(218, 304 + y * 1.5, 1.5, '<circle cx="31" cy="-44" r="6.5" fill="#58C36A"' + s19(K19, 3.4) + "/>") + gAt(446, 304 + y, 1.12, '<circle cx="-42" cy="-56" r="10" fill="#B9793E"' + s19("#5E3A14", 4) + "/>"); }; return go ? wlk112(f) : f(1); }
     var c = K19, r = 62; return '<g id="hp">' + gAt(362, 304 - r, 1, '<g class="' + (go ? "rol112" : "") + '"><circle r="' + r + '" fill="none"' + s19(c, 17) + '/><circle r="' + r + '" fill="none"' + s19("#E5324E", 8) + '/><path d="M0 ' + -r + ' v0.1 M0 ' + r + " v0.1 M" + r + " 0 h0.1 M" + -r + ' 0 h0.1"' + s19("#FFE08A", 8) + "/></g>") + "</g>" + gAt(222, 306, 1.05, act74("dog", go ? "run" : "stand", go ? { bare: 1 } : { bare: 1, still: 1 }))
       + gAt(478, 304, 1.2, go ? wlk112(function (i) { return mef111(ME112, { side: 1, y: i % 2 ? -3 : 0, A: [-42, -60], B: [[20, -40], [6, -36], [-4, -38], [6, -36]][i], L: [[[-17, 0], [17, 0]], [[2, -5], [2, 3]], [[17, 0], [-17, 0]], [[2, 3], [2, -5]]][i] }, {}); }) : mef111(ME112, { A: [-42, -60], B: [30, -36] }, {}));
   }
-  function wat112(id, no) { var q = { rope: ["duck", 526, 1.45, 1], drum: ["rabbit", 74, 1.5, 0], hoop: ["monkey", 80, 1.12, 0] }[id]; return gAt(q[1], 304, q[2], '<g class="' + (no ? "shk112" : "") + '">' + (q[0] === "duck" ? fig99("duck", no ? "wave" : "stand", {}) : q[0] === "rabbit" ? rab105(0, "stand", { still: 1 }) : act72(no ? "wave" : "stand", "monkey", { still: no ? 0 : 1 })) + "</g>"); }
-  function mir112(w) { return '<g class="pop69">' + '<path d="M0 142 V88"' + s19(K19, 20) + '/><path d="M0 142 V88"' + s19("#C98A00", 11) + '/><ellipse rx="66" ry="86" fill="#D9F1FF"' + s19("#C98A00", 13) + '/><svg x="-56" y="-76" width="112" height="152" viewBox="-56 -76 112 152"><ellipse rx="58" ry="78" fill="#D9F1FF"/>' + gAt(-8, 50, 0.9, (w === "cat" ? '<g transform="scale(1 1)">' : "<g>") + who112(w, "stand", { still: 1 }) + "</g>") + '<path d="M-40 -30 L-16 -62 M-34 -8 L4 -58"' + s19("#fff", 6) + "/></svg></g>"; }
+  function wat112(id, no) { var q = { rope: ["duck", 526, 1.45, 1], drum: ["rabbit", 74, 1.5, 0], hoop: ["monkey", 80, 1.12, 0] }[id]; return gAt(q[1], 304, q[2], '<g class="' + (no ? "shk112" : "") + '">' + (q[0] === "duck" ? fig99("duck", no ? "wave" : "stand", {}) : q[0] === "rabbit" ? rab105(0, no ? "hop" : "stand", no ? {} : { still: 1 }) : act72(no ? "wave" : "stand", "monkey", { still: no ? 0 : 1 })) + "</g>"); }
+  function mir112(w, P) { P = P || 142; return '<g class="pop69">' + '<path d="M0 ' + P + ' V88 M-26 ' + P + ' H26"' + s19(K19, 20) + '/><path d="M0 ' + P + ' V88 M-26 ' + P + ' H26"' + s19("#C98A00", 11) + '/><ellipse rx="66" ry="86" fill="#D9F1FF"' + s19("#C98A00", 13) + '/><svg x="-56" y="-76" width="112" height="152" viewBox="-56 -76 112 152"><ellipse rx="58" ry="78" fill="#D9F1FF"/>' + gAt(-8, 50, 0.9, (w === "cat" ? '<g transform="scale(1 1)">' : "<g>") + who112(w, "stand", { still: 1 }) + "</g>") + '<path d="M-40 -30 L-16 -62 M-34 -8 L4 -58"' + s19("#fff", 6) + "/></svg></g>"; }
 
   /* ---- game 2: the tent. n tops, feet at y = 0, 280 wide and 170 high ---- */
   var TC2 = ["#F2784B", "#FFF1D6"];
@@ -138,6 +138,6 @@
   function fair112(n, o) {
     o = o || {}; var s = o.eve ? R30(0, 0, 600, 330, 0, "#FFB98A") + '<path d="M-4 238 Q300 220 604 238 V334 H-4Z" fill="#86C267"' + s19("#4C9A3A", 5) + "/>" : mea112(0);
     s += '<ellipse cx="410" cy="296" rx="176" ry="26" fill="#F5DE9B"' + s19("#C99B4A", 5) + "/>" + (n > 1 ? gAt(134, 266, 0.76, ten112(3)) : "") + [262, 568].map(function (x) { return '<path d="M' + x + ' 268 V62"' + s19(K19, 15) + '/><path d="M' + x + ' 268 V62"' + s19("#A8713A", 8) + "/>"; }).join("") + '<path d="M262 70 H568"' + s19("#6E4A1E", 6) + "/>";
-    if (n > 0) s += gAt(148.6, -8, 0.85, cut111(o.u || 0)).replace("scale(0.85)", "scale(0.89 0.95)") + gAt(330, 312, 0.5, drm93()) + gAt(492, 312, 0.72, hop111(0) + hop111(1));
-    return s + (n > 2 ? gAt(414, 314, 1.15, box112(1)) : "") + (o.h || "");
+    if (n > 0) s += gAt(148.6, -8, 0.85, cut111(o.u || 0)).replace("scale(0.85)", "scale(0.89 0.95)") + gAt(332, 304, 0.46, drm93()) + gAt(492, 312, 0.72, hop111(0) + hop111(1));
+    return s + (n > 2 ? gAt(424, 316, 1.05, box112(1)) : "") + (o.h || "");
   }

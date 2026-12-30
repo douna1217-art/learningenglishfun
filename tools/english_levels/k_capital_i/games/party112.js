@@ -2,10 +2,10 @@
   function flw79(i, cb) {
     run++; ["__a", "__b", "__c", "__d"].forEach(function (k) { window[k] = null; }); var my = run, N = ["幕布、大鼓和圈都准备好了！", "大帐篷搭好了！", "彩灯运到了！"][i]; gtitle.innerHTML = "<b>🎪 The big show</b><span>" + N + "</span>";
     world('<g pointer-events="none"><g id="bg">' + fair112(i) + "</g></g>" + lay59(["fx", "st"])); in28("st", bar69(3 * i + 3)); pn31("<b>Look and listen!</b>", N);
-    later(function () { SFX.pop105(); SFX.cho102(); in28("bg", fair112(i + 1, { h: gAt(210, 318, 0.95, who112("me", "jump", {})) })); confetti(20); say("fin" + (i + 1), function () { later(cb, T(700)); }); }, T(900));
+    later(function () { SFX.pop105(); SFX.cho102(); in28("bg", fair112(i + 1, { h: gAt(278, 322, 0.8, who112("me", "jump", {})) })); confetti(20); say("fin" + (i + 1), function () { later(cb, T(700)); }); }, T(900));
   }
   /* ---------- evening: everything that was made ready is used in the show ---------- */
-  function rng112(h, u) { return hil111({ t: "eve", sand: 1, u: u == null ? 1 : u }) + lgt112() + (h || ""); }
+  function rng112(h, u) { return hil111({ t: "eve", sand: 1, u: u == null ? 1 : u, b: gAt(300, 262, 0.74, ten112(3)) }) + lgt112() + (h || ""); }
   function lgt112() { var i, x, s = "", C = ["#FFD23F", "#FF8FA8", "#7CC4EE", "#9BE07A"]; for (i = 0; i < 6; i++) { x = 158 + i * 57; s += '<circle cx="' + x + '" cy="' + (108 + 3 * Math.sin(i)) + '" r="10" fill="' + C[i % 4] + '"' + s19(K19, 4) + "/>"; } return s; }
   function bdr112() { return gAt(-40, 0, 1, frg99("bear", { A: [-24, -44], B: [30, -44] }, {}, 0)); }
   // Bear behind the big drum, one stick up, one stick down
@@ -14,7 +14,7 @@
     var my = run; gtitle.innerHTML = "<b>🎪 The big show!</b><span>演出开始了！</span>"; pn31("<b>Look and listen!</b>", "看一看，听一听！"); window.__d = null;
     function sc(h) { world('<g pointer-events="none"><g id="bg">' + h + "</g></g>" + lay59(["fx", "st"])); in28("st", bar69(12)); }
     var pull = '<g id="pl">' + gAt(150, 312, 1, '<g transform="scale(-1 1)">' + who112("cat", "stand") + "</g>") + "</g>";
-    sc(rng112("", 0) + pull); SFX.crk111(); say("fin4", function () { if (my !== run) return; one(); }); run106(T(2200), function (u) { in28("bg", rng112('<g transform="translate(' + (14 * Math.sin(u * 20)).toFixed(1) + ' 0)"><path d="M96 92 L118 246 L250 262" fill="none"' + s19("#6E4A1E", 9) + '/><path d="M96 92 L118 246 L250 262" fill="none"' + s19("#E0B26A", 4) + "/>" + gAt(172, 306, 1, '<g transform="scale(-1 1)">' + qudc112() + "</g>") + gAt(310, 308, 1.05, '<g transform="scale(-1 1)">' + act74("dog", "stand", { bare: 1, still: 1 }) + "</g>") + "</g>", es39(u))); });
+    sc(rng112("", 0) + pull); SFX.crk111(); say("fin4", function () { if (my !== run) return; one(); }); run106(T(2200), function (u) { in28("bg", rng112('<g transform="translate(' + (14 * Math.sin(u * 20)).toFixed(1) + ' 0)">' + gAt(172, 306, 1, '<g transform="scale(-1 1)">' + qudc112() + "</g>") + gAt(332, 308, 1.05, '<g transform="scale(-1 1)">' + act74("dog", "stand", { bare: 1, still: 1 }) + "</g>") + rop112("M96 92 L120 242 Q196 270 266 256") + "</g>", es39(u))); });
     function one() { sc(rng112(gAt(300, 300, 1.25, bbd112()))); SFX.drm109(); later(SFX.drm109, T(700)); later(SFX.drm109, T(1400)); later(two, T(2200)); }
     function two() { sc(rng112(gAt(320, 300, 1.35, hop111(0)) + '<g id="dg">' + act74("dog", "run", { bare: 1 }) + "</g>" + gAt(320, 300, 1.35, hop111(1)))); SFX.bar111(); run106(T(1900), function (u) { var x = mix47(60, 560, u), d = Math.max(0, 1 - Math.pow((x - 320) / 130, 2)); mv73("dg", x, 300 - 70 * d, 0.92, x < 320 ? -12 * d : 12 * d); }, function () { SFX.apl60(); confetti(16); three(); }); }
     function three() { sc(rng112([[190, "frog"], [410, "monkey"]].map(function (q, i) { return '<path d="M' + (q[0] - 84) + " 276 v28 M" + (q[0] + 84) + ' 276 v28"' + s19(K19, 11) + '/><ellipse cx="' + q[0] + '" cy="276" rx="92" ry="17" fill="#CFE2FF"' + s19("#2F6FD6", 9) + "/>" + gAt(q[0], 274, 1, '<g class="tmp112" style="animation-delay:-' + i * 0.45 + 's">' + (q[1] === "frog" ? gAt(0, 0, 1.2, fig99("frog", "wave", { still: 1, op: 1 })) : gAt(0, 0, 1.1, act72("wave", "monkey", { still: 1, bare: 1 }))) + "</g>"); }).join("") + gAt(300, 128, 0.9, str112(1)))); SFX.boi111(); later(SFX.boi111, T(900)); later(SFX.apl60, T(1200)); later(cb, T(2600)); }
@@ -39,7 +39,7 @@
   }
   function two112(a, v) { return gAt(200, 312, a === "bear" ? 0.94 : 1.04, who112(a, v, {})) + gAt(404, 312, 1.02, who112("me", v, {})) + (v === "sing" ? not109(300, 200, 40, "#2F6FD6") + not109(488, 190, 36, "#E5324E") : ""); }
   /* ---------- the party ---------- */
-  var CR112 = ["bear", "duck", "frog", "monkey"], XD112 = [62, 152, 450, 536];
+  var CR112 = ["bear", "duck", "frog", "monkey"], XD112 = [54, 134, 466, 544];
   function end112(done) {
     run++; var my = run; ["__a", "__b", "__c", "__d"].forEach(function (k) { window[k] = null; }); gtitle.innerHTML = "<b>🎶 The show party!</b><span>演出派对！</span>"; window.__p = function () { return { can: false, open: false, X: [], Y: [], O: [], st: 0 }; };
     world('<g pointer-events="none">' + rng112() + CR112.map(function (w, i) { return gAt(XD112[i], 318, 0.92, who112(w, "wave", {})); }).join("") + gAt(300, 312, 1.15, who112("me", "wave", {})) + "</g>" + lay59(["st"])); in28("st", bar69(12)); pn31("<b>Look and listen!</b>", "看一看，听一听！"); confetti(40); SFX.apl60(); say("g1", function () { if (my === run) later(function () { song112(done); }, T(300)); });
@@ -51,14 +51,14 @@
     world('<g class="tapc" id="swt"><g pointer-events="none">' + rng112() + lay59(["mi", "d0", "d1", "d2", "d3"]) + '</g><rect width="600" height="330" fill="#fff" fill-opacity="0"/></g>' + lay59(["fx"])); panel.innerHTML = '<div class="q"><div class="task">🎶 <b>Sing and dance with us!</b><small>跟着音乐一起唱，一起跳！</small></div><div class="note" id="note"></div></div>'; nextBtn(fin, "Finish ▶ <small>完成</small>", true); var nb = $("nextq"); nb.disabled = true; nb.style.opacity = 1; later(function () { if ($("nextq") === nb) nb.disabled = false; }, T(1200));
     function set(l) {
       var up = l === 1 || l === 6 || l === 7 || l === 8; CR112.forEach(function (w, i) { in28("d" + i, who112(w, up ? "wave" : l === 2 ? "clap" : "dance", {})); }); var me = function (v, x) { return gAt(x || 300, 312, 1.08, who112("me", v, {})); }, big = function (k) { return '<g class="pop69" style="transform-origin:300px 180px">' + gI111(300, 128, 104, { k: k || 1 }) + "</g>"; };
-      in28("mi", l === 0 ? bbl111(300, 84, 150, 88, 300, 150, "") + me("dance") : l === 1 || l === 6 || l === 7 ? bbl111(300, 84, 130, 100, 300, 154, gI111(0, 34, 92)) + me("wave") : l === 2 ? '<g class="gro112">' + gI111(210, 190, 130) + "</g>" + me("jump", 330) : l === 3 ? gI111(210, 190, 150) + me("wave", 330) : l === 4 || l === 5 ? brd112(l === 4 ? "The cat and I jump!" : "The dog and I jump!", 300, 66, 34) + gAt(222, 318, 0.86, who112(l === 4 ? "cat" : "dog", "jump", {})) + gAt(372, 318, 0.86, who112("me", "jump", {})) : big() + gAt(300, 318, 0.86, who112("me", "jump", {})));
+      in28("mi", l === 0 ? bbl111(300, 84, 150, 88, 300, 150, "") + me("dance") : l === 1 || l === 6 || l === 7 ? bbl111(300, 84, 130, 100, 300, 154, gI111(0, 34, 92)) + me("wave") : l === 2 ? '<g class="gro112">' + gI111(210, 190, 130) + "</g>" + me("jump", 330) : l === 3 ? gI111(210, 190, 150) + me("wave", 330) : l === 4 || l === 5 ? brd112(l === 4 ? "The cat and I jump!" : "The dog and I jump!", 300, 66, 34) + gAt(238, 318, 0.8, who112(l === 4 ? "cat" : "dog", "jump", {})) + gAt(366, 318, 0.82, who112("me", "jump", {})) : big() + gAt(300, 318, 0.86, who112("me", "jump", {})));
     }
     function frame() {
       if (my !== run) return; var b = (FAST ? 0 : player.currentTime || 0) / SB112 - IN112, t = Date.now(), l = -1, i; for (i = 0; i < 9; i++) if (b >= SL112[i]) l = i;
-      if (!open && t - lz > 30) { lz = t; if (l !== now) { if (l === 4 || l === 8) confetti(50); set(l); now = l; } var u = Math.abs(Math.sin(b * 1.5708)); CR112.forEach(function (w, i) { mv73("d" + i, XD112[i], 320 - 14 * (i % 2 ? 1 - u : u), 0.82); }); }
+      if (!open && t - lz > 30) { lz = t; if (l !== now) { if (l === 4 || l === 8) confetti(50); set(l); now = l; } var u = Math.abs(Math.sin(b * 1.5708)); CR112.forEach(function (w, i) { mv73("d" + i, XD112[i], 320 - 14 * (i % 2 ? 1 - u : u), 0.74); }); }
       window.__sb = b; window.requestAnimationFrame(frame);
     }
-    function after() { open = true; set(-1); CR112.forEach(function (w, i) { mv73("d" + i, XD112[i], 320, 0.82); }); confetti(40); SFX.apl60(); note("🎶 Tap the stage to sing again! 点一点舞台，再唱一遍！"); }
+    function after() { open = true; set(-1); CR112.forEach(function (w, i) { mv73("d" + i, XD112[i], 320, 0.74); }); confetti(40); SFX.apl60(); note("🎶 Tap the stage to sing again! 点一点舞台，再唱一遍！"); }
     function sing() { open = false; now = -9; note(""); say("song_plain", function () { if (my === run) after(); }); }
     $("swt").addEventListener("click", function () { if (my !== run || locked()) return; if (open) sing(); else { SFX.tap97(); confetti(12); } });
     window.__e = function () { return { can: my === run, open: open }; }; sing(); frame();
