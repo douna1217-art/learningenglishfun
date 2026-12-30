@@ -1,0 +1,2 @@
+// the next right / wrong point of a game
+module.exports = () => { const at = (q, i) => i < 0 ? null : [q.X[i], q.Y[i]]; window.__nx = q => q.now === undefined ? at(q, q.O.indexOf(q.w)) : q.now === q.w ? at(q, 0) : null; window.__no = q => q.now === undefined ? at(q, q.O.findIndex(k => k !== q.w)) : q.now && q.now !== q.w ? at(q, 0) : null; try { if (!window.__nome) localStorage.setItem('lef_k17_me', '2'); } catch (e) {} };

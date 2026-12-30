@@ -1,0 +1,52 @@
+  /* ===================== Who Sits at Table 7?, the games: things that only the games need ===================== */
+  function hat61(c) { return '<path d="M-17 0 L0 -40 L17 0Z" fill="' + (c || "#FFD23F") + '"' + s19("#8A4B0C", 4) + '/><path d="M-11 -13 H11 M-6 -25 H6"' + s19("#E5324E", 4) + '/><circle cy="-42" r="6" fill="#E5324E"' + s19("#8E1230", 3) + "/>"; }
+  function bln61(c, d) { return '<path d="M0 0 Q-6 -20 0 -40" fill="none"' + s19("#5B6B86", 3) + '/><path d="M-6 -36 L0 -44 L6 -36Z" fill="' + c + '"' + s19(d, 3) + '/><ellipse cy="-64" rx="19" ry="23" fill="' + c + '"' + s19(d, 4) + '/><ellipse cx="-7" cy="-72" rx="4" ry="7" fill="#fff"/>'; }
+  var BC61 = [["#E5324E", "#8E1230"], ["#2F7FE0", "#143F86"], ["#FFD23F", "#8A4B0C"], ["#5CC48A", "#1F6B40"]];
+  // a lamp on a cord: its lower rim at (x, y)
+  function lmp61(x, y, c, on) { return '<path d="M' + x + " 0 V" + (y - 26) + '"' + s19("#5A3410", 5) + '/><path d="M' + (x - 26) + " " + y + " Q" + (x - 22) + " " + (y - 26) + " " + x + " " + (y - 26) + " Q" + (x + 22) + " " + (y - 26) + " " + (x + 26) + " " + y + 'Z" fill="' + (c || "#E5533D") + '"' + s19("#7A1D10", 4) + '/><ellipse cx="' + x + '" cy="' + (y + 1) + '" rx="13" ry="7" fill="' + (on === 0 ? "#A9B4C8" : "#FFF3B0") + '"/>'; }
+  // a monster with a mouth that closes slowly: u 1 wide open ... 0 closed
+  function mth61(k, u, o) {
+    var h = mon61(k, Object.assign({}, o, { mouth: "", sad: 0 })), i = h.lastIndexOf('<path d="M-18 -58 Q0 -40'), d = MO61[k][1], y = -62 + 38 * u; h = h.slice(0, i);
+    if (u < 0.08) return h + '<path d="M-20 -56 Q0 -48 20 -56" fill="none"' + s19(d, 5) + "/>";
+    return h + '<path d="M-25 -62 Q0 -70 25 -62 Q27 ' + (y - 2) + " 0 " + y + " Q-27 " + (y - 2) + ' -25 -62Z" fill="#6B1420"' + s19(d, 4) + "/>" + (u > 0.45 ? '<ellipse cy="' + (y - 6) + '" rx="12" ry="' + (6 * u) + '" fill="#FF7A8A"/>' : "") + '<path d="M-17 -64 l5 9 l5 -10 M8 -65 l5 10 l5 -9" fill="#fff"' + s19(d, 2) + "/>";
+  }
+  // the sentence with an empty box where "☐" stands; o.fs, o.max, o.pop, o.plain
+  function gcd61(t, x, y, fs, o) {
+    o = o || {}; var g, P, T, f = function () { g = fs * 0.32; P = t.split(" ").map(function (w) { var h = w.charAt(0) === "☐", a = !o.plain && prp61(w); return { t: w.replace("☐", ""), h: h, a: a, w: (h ? fs * 2.3 : 0) + (h && w.length < 2 ? 0 : wd20(w.replace("☐", "") || "l", fs)) }; }); T = P.reduce(function (s, p) { return s + p.w + g; }, -g); }; f(); while (T + fs > (o.max || 588)) { fs *= 0.97; f(); }
+    var W = T + fs * 0.9, X = -T / 2, s = R30(-W / 2, -fs * 0.8, W, fs * 1.6, 13, "#fff", "#5B6B86", 5);
+    P.forEach(function (p) { var w = p.w, X0 = X; if (p.h) { s += R30(X, -fs * 0.58, fs * 2.2, fs * 1.16, 8, "#FFF3B0", "#E08A00", 4); X0 = X + fs * 2.3; } if (p.a) s += R30(X0 - fs * 0.12, -fs * 0.6, w + fs * 0.24, fs * 1.2, 8, p.a[1], p.a[0], 3); if (p.t) s += '<text x="' + X0 + '" y="' + fs * 0.35 + '" ' + F54(fs) + ' fill="' + (p.a ? p.a[2] : K19) + '">' + p.t + "</text>"; X += w + g; });
+    return gAt(x, y, 1, '<g class="' + (o.pop ? "pop28" : "") + '">' + s + "</g>");
+  }
+  // a balloon of speech with a short cue ("I want both!"); the tip points to (tx, ty)
+  function cue61(t, x, y, tx, ty, fs) { fs = fs || 27; var w = wd20(t, fs) + 34, h = fs * 1.75; return '<path d="M' + (x - 14) + " " + (y + h / 2 - 6) + " L" + tx + " " + ty + " L" + (x + 16) + " " + (y + h / 2 - 6) + 'Z" fill="#fff"' + s19(K19, 5) + "/>" + R30(x - w / 2, y - h / 2, w, h, 20, "#fff", K19, 5) + '<path d="M' + (x - 11) + " " + (y + h / 2 - 4) + " H" + (x + 13) + '"' + s19("#fff", 7) + "/>" + tt9(t, x, y + fs * 0.35, fs, K19, 800); }
+  /* ---------- things that a helper puts on ---------- */
+  function dmb61() { return '<path d="M-26 0 H26"' + s19("#33425E", 9) + "/>" + [-1, 1].map(function (d) { return R30(d * 26 - 8, -20, 16, 40, 5, "#E5533D", "#7A1D10", 4) + R30(d * 40 - 5, -13, 10, 26, 4, "#FFB347", "#7A1D10", 4); }).join(""); }
+  function bow61() { return '<path d="M0 0 L-24 -14 Q-32 0 -24 14Z M0 0 L24 -14 Q32 0 24 14Z" fill="#FF7AB8"' + s19("#A81F62", 4) + '/><circle r="7" fill="#FFB9D6"' + s19("#A81F62", 4) + "/>"; }
+  function spr61() { return [-20, 20].map(function (x) { return '<path d="M' + (x - 17) + " 10 Q" + (x - 20) + " -14 " + (x - 3) + " -14 Q" + (x + 18) + " -14 " + (x + 18) + " 4 Q" + (x + 18) + " 10 " + (x + 10) + ' 10Z" fill="#B79AF0"' + s19("#4A2388", 4) + '/><circle cx="' + (x + 9) + '" cy="-10" r="8" fill="#fff"' + s19("#4A2388", 3) + "/>"; }).join(""); }
+  function skt61() { return R30(-34, -8, 68, 11, 5, "#E5324E", "#8E1230", 4) + [-22, 22].map(function (x) { return '<circle cx="' + x + '" cy="10" r="9" fill="#FFD23F"' + s19("#8A4B0C", 4) + "/>"; }).join("") + '<path d="M30 -8 V-24 H18"' + s19("#8E1230", 6) + ' fill="none"/>'; }
+  function cne61() { return '<path d="M4 34 V-20 Q4 -34 -8 -34 Q-20 -34 -20 -20" fill="none"' + s19("#5A3410", 13) + '/><path d="M4 34 V-20 Q4 -34 -8 -34 Q-20 -34 -20 -20" fill="none"' + s19("#D9A55B", 6) + "/>"; }
+  function meg61() { return '<path d="M-26 -9 L22 -25 V25 L-26 9Z" fill="#FFD23F"' + s19("#8A4B0C", 4) + '/><ellipse cx="22" rx="8" ry="25" fill="#E5533D"' + s19("#7A1D10", 4) + "/>" + R30(-34, -11, 12, 22, 4, "#E5533D", "#7A1D10", 4) + '<path d="M-10 6 V24 H2 V4" fill="none"' + s19("#8A4B0C", 5) + "/>"; }
+  // the hot pepper; u 1: with a bite
+  function chl61(b) { return '<path d="M-20 -14 Q-16 22 24 26 Q2 6 10 -14 Q-4 -24 -20 -14Z" fill="#F0342E"' + s19("#7A1210", 4) + '/><path d="M-6 -18 Q-6 -30 4 -34" fill="none"' + s19("#1F6B2A", 7) + "/>" + (b ? '<circle cx="21" cy="20" r="10" fill="' + b + '"/>' : ""); }
+  function fir61(k) { return '<path d="M0 0 Q30 -34 74 -30 Q62 -16 92 -6 Q66 2 78 24 Q32 26 0 0Z" fill="#FF7A1F"' + s19("#B3240F", 4) + '/><path d="M8 0 Q28 -16 52 -14 Q46 -4 62 0 Q46 4 48 13 Q26 13 8 0Z" fill="#FFE14D"/>'; }
+  // a sleeping bat that hangs upside down (from (0, 0) down, about 74 high); o.o awake, sneezes
+  function bat61(o) { o = o || {}; var w = o.o, c = "#7A5AA8", d = "#33215C"; return '<path d="M-7 0 V12 M7 0 V12"' + s19(d, 6) + (w ? '/><path d="M-14 34 Q-58 4 -72 44 Q-58 38 -50 52 Q-38 42 -30 58 Q-20 48 -12 56Z M14 34 Q58 4 72 44 Q58 38 50 52 Q38 42 30 58 Q20 48 12 56Z" fill="' + c + '"' + s19(d, 4) : "") + '/><path d="M-17 68 L-21 90 L-5 80Z M17 68 L21 90 L5 80Z" fill="' + c + '"' + s19(d, 4) + '/><path d="M0 8 Q24 8 24 44 Q24 80 0 80 Q-24 80 -24 44 Q-24 8 0 8Z" fill="' + c + '"' + s19(d, 4) + "/>" + (w ? '<circle cx="-9" cy="62" r="7" fill="#fff"' + s19(d, 3) + '/><circle cx="9" cy="62" r="7" fill="#fff"' + s19(d, 3) + '/><circle cx="-9" cy="62" r="3" fill="#1E2A4A"/><circle cx="9" cy="62" r="3" fill="#1E2A4A"/><ellipse cy="43" rx="9" ry="8" fill="#6B1420"' + s19(d, 3) + "/>" : '<path d="M-15 62 q5 -6 11 0 M4 62 q5 -6 11 0 M-6 46 Q0 41 6 46" fill="none"' + s19(d, 4) + "/>"); }
+  function ppd61(n, x, y, w, h) { var s = "", i; for (i = 0; i < n; i++) s += '<circle cx="' + (x + (i * 47 % 100) / 100 * w).toFixed(1) + '" cy="' + (y + (i * 71 % 97) / 97 * h).toFixed(1) + '" r="' + (3 + i % 3) + '" fill="#33425E"/>'; return s; }
+  // the shaker upside down, held by a hand
+  function shk61() { return '<g transform="rotate(150)">' + gAt(0, 26, 1.1, fd61("pepper", 1)) + "</g>"; }
+  // the chameleon with a party pattern: p 0 stripes, 1 dots, 2 checks, 3 all together
+  var CK61 = { red: ["#EE4B3C", "#8E2415"], yellow: ["#FFD42E", "#8A6A08"], green: ["#4DB84A", "#1F5A18"], white: ["#FFFFFF", "#5B6B86"], blue: ["#3F86EE", "#143F86"] }, PN61 = 0;
+  function chm61(a, b, p, o) {
+    var A = CK61[a][0], B = CK61[b][0], id = "cx" + (++PN61), h = cha61(Object.assign({ c: [A, B], k: a === "white" ? CK61[b][1] : CK61[a][1] }, o || {})), q = p === 1 ? '<rect width="34" height="34" fill="' + B + '"/><circle cx="17" cy="17" r="11" fill="' + A + '"/>' : p === 2 ? '<rect width="34" height="34" fill="' + B + '"/><path d="M0 0 H17 V17 H0Z M17 17 H34 V34 H17Z" fill="' + A + '"/>' : p === 3 ? '<rect width="34" height="34" fill="#FFD42E"/><path d="M0 0 H12 V34 H0Z" fill="#EE4B3C"/><path d="M23 0 H34 V34 H23Z" fill="#4DB84A"/><circle cx="17" cy="9" r="6" fill="#3F86EE"/><circle cx="17" cy="26" r="6" fill="#fff"/>' : '<rect width="34" height="34" fill="' + B + '"/><rect width="17" height="34" fill="' + A + '"/>';
+    return h.replace(/<pattern id="([^"]*)"([^>]*)>.*?<\/pattern>/, '<pattern id="' + id + '"$2>' + q + "</pattern>").replace(/url\(#[^)]*\)/, "url(#" + id + ")");
+  }
+  function gar61(y, n) { if (n === undefined) n = 12; var s = '<path d="M0 ' + y + " Q75 " + (y + 34) + " 150 " + y + " T300 " + y + " T450 " + y + " T600 " + y + '" fill="none"' + s19("#5A3410", 4) + "/>", i; s = '<path d="M0 ' + y + " Q75 " + (y + 30) + " 150 " + y + " Q225 " + (y + 30) + " 300 " + y + " Q375 " + (y + 30) + " 450 " + y + " Q525 " + (y + 30) + " 600 " + y + '" fill="none"' + s19("#5A3410", 4) + "/>"; for (i = 0; i < 12; i++) { var u = (i % 3 + 0.5) / 3, x = Math.floor(i / 3) * 150 + u * 150, yy = y + 60 * u * (1 - u); s += '<path d="M' + x + " " + yy + " v7" + '"' + s19("#5A3410", 4) + '/><circle cx="' + x + '" cy="' + (yy + 16) + '" r="10" fill="' + (i >= n ? "#C9D3E3" : BC61[i % 4][0]) + '"' + s19(i >= n ? "#5B6B86" : BC61[i % 4][1], 3) + "/>"; } return s; }
+  SFX.gul61 = function () { bz(300, 0, 0.08, "sine", 0.4); bz(170, 0.09, 0.14, "sine", 0.5); bz(420, 0.22, 0.06, "sine", 0.3); };
+  SFX.brp61 = function () { for (var i = 0; i < 22; i++) bz(95 + 26 * Math.sin(i * 1.9) + i * 2, i * 0.055, 0.075, "sawtooth", 0.24); };
+  SFX.grw61 = function () { for (var i = 0; i < 24; i++) bz(66 + 22 * Math.sin(i * 0.9), i * 0.06, 0.09, "sawtooth", 0.26); };
+  SFX.shk61 = function () { var c = ac(); if (c) hit61(c, c.currentTime, "highpass", 4200, 0.07, 0.3); };
+  SFX.ach61 = function () { var c = ac(), i; for (i = 0; i < 8; i++) bz(330 + i * 34, i * 0.05, 0.06, "sawtooth", 0.09); if (c) { hit61(c, c.currentTime + 0.46, "bandpass", 1500, 0.4, 0.95); hit61(c, c.currentTime + 0.46, "highpass", 3500, 0.25, 0.6); } bz(520, 0.46, 0.09, "sawtooth", 0.24); bz(300, 0.54, 0.24, "sawtooth", 0.18); };
+  SFX.pou61 = function () { for (var i = 0; i < 16; i++) bz(420 + 24 * i + 90 * (i % 2), i * 0.07, 0.07, "sine", 0.16); };
+  SFX.stp61 = function () { bz(70, 0, 0.18, "sine", 0.7); };
+  SFX.cry61 = function () { for (var i = 0; i < 14; i++) bz(560 + 170 * Math.sin(i * 0.9), i * 0.075, 0.09, "sawtooth", 0.12); };
+  SFX.pno61 = function () { [262, 330, 392, 523, 659, 523, 659, 784].forEach(function (f, i) { bz(f, i * 0.13, 0.32, "triangle", 0.26); }); };
