@@ -1,4 +1,4 @@
-# Kindergarten, level 17: plan, version 3 (2026-12-30, checked twice by the helper, not yet approved by the owner)
+# Kindergarten, level 17: plan, version 3 (2026-12-30, checked twice by the helper, approved by the owner 2026-12-30)
 `k-capital-i`, "The Letter That Stays Tall" 《不肯变小的字母》 L.K.2.a Capitalize the first word in a sentence and the pronoun I. (the pronoun I; second level of the unit Write It Right)
 
 - Known: small and capital letters, a sentence starts with a capital letter (16); who + does what (14).
