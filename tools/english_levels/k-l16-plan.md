@@ -1,4 +1,4 @@
-# Kindergarten, level 16: plan, version 3 (2026-12-30, checked twice by the helper, not yet approved by the owner)
+# Kindergarten, level 16: plan, version 3 (2026-12-30, checked twice by the helper, approved by the owner 2026-12-30)
 `k-capital-first`, "The Big Blue Letter" 《大大的蓝字母》 L.K.2.a Capitalize the first word in a sentence (and the pronoun I: level 17). First level of the last unit, Write It Right.
 
 - Known: a sentence tells who and does what (14); a sentence can be longer (15).
