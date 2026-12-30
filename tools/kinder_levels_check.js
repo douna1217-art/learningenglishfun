@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 // Browser check of the Kindergarten grammar levels played the way a child plays them, with taps only (needs Playwright with Chromium):
-//   node tools/kinder_levels_check.js 1 … 9      (1 people and animals, 2 things and places, 3 action words, 4 who can do it, 5 add s, 6 add es, 7 who and what, 8 where and when, 9 why and how)
+//   node tools/kinder_levels_check.js 1 … 18     (1 people and animals, 2 things and places, 3 action words, 4 who can do it, 5 add s, 6 add es, 7 who and what, 8 where and when, 9 why and how,
+//   10 in and out, 11 on, off, by, 12 to and from, 13 for and with, 14 a whole sentence, 15 a longer sentence, 16 the first letter, 17 the word I, 18 end marks)
 // Home page → English Skills → Grammar → Kindergarten → the level with the yellow "Next" ring → the lesson (Start, the voice loads, then Skip)
 //   → the game page → every question of the four games, a wrong pick first → the free part, the ending and the song → stars, Smart Review cards, the parent report.
 const LV = process.argv[2] || "1", GAMES = [1, 2, 3, 4], TOTAL = 12,
-  ORDER = ["nouns-people-animals", "nouns-things-places", "verbs", "nouns-verbs", "plural-s", "plural-es", "who-what", "where-when", "why-how"].map((x) => "k-" + x);
-const ID = ORDER[+LV - 1], TAGS = new RegExp("^t-k" + LV + "[abcd]$"), DONE = ORDER.slice(0, +LV - 1);
-const [NAME, MISS] = { 1: [/人和动物的名称/, /名词：听名称/], 2: [/东西和地方的名称/, /名词：听名称/], 3: [/表示动作的词/, /动词：听动词/], 4: [/谁会做什么（can）/, /can \+ 动词：|找到动物朋友/], 5: [/一个和多个：加 s/, /单数和复数：/], 6: [/一个和多个：加 es/, /单数和复数：/], 7: [/问人、问东西/, /疑问词：/], 8: [/问地方、问时间/, /疑问词：/], 9: [/问原因、问方法/, /疑问词：/] }[LV];
+  ORDER = ["nouns-people-animals", "nouns-things-places", "verbs", "nouns-verbs", "plural-s", "plural-es", "who-what", "where-when", "why-how", "in-out", "on-off-by", "to-from", "for-with", "whole-sentence", "longer-sentence", "capital-first", "capital-i", "end-marks"].map((x) => "k-" + x);
+const ID = ORDER[+LV - 1], TAGS = new RegExp("^t-k" + (LV > 9 ? "abcdefghi"[LV - 10] : LV) + "[abcd]$"), DONE = ORDER.slice(0, +LV - 1);
+const [NAME, MISS] = { 1: [/人和动物的名称/, /名词：听名称/], 2: [/东西和地方的名称/, /名词：听名称/], 3: [/表示动作的词/, /动词：听动词/], 4: [/谁会做什么（can）/, /can \+ 动词：|找到动物朋友/], 5: [/一个和多个：加 s/, /单数和复数：/], 6: [/一个和多个：加 es/, /单数和复数：/], 7: [/问人、问东西/, /疑问词：/], 8: [/问地方、问时间/, /疑问词：/], 9: [/问原因、问方法/, /疑问词：/],
+  10: [/里面和外面/, /介词：/], 11: [/上面、离开、旁边/, /介词：/], 12: [/到哪里去、从哪里来/, /介词：/], 13: [/给谁、和谁一起/, /介词：/], 14: [/谁 \+ 做什么/, /完整的句子：/], 15: [/把句子变长/, /完整的句子：/], 16: [/句首第一个字母大写/, /大写字母：/], 17: [/永远写大写 I/, /大写字母：/], 18: [/认识句号、问号、感叹号/, /句末标点：/] }[LV];
 const http = require("http"), fs = require("fs"), path = require("path");
 const SITE = path.join(__dirname, "..", "site");
 const { chromium } = require(process.env.PLAYWRIGHT || "playwright");
@@ -90,8 +92,38 @@ setTimeout(() => { console.log("TIMED OUT: kinder_levels_check took over 540 s")
     // tap place i of the hook q; the answers sit at X, Y
     const press = (q, i, dx) => at((Array.isArray(q.X) ? q.X[i] : q.X) + (dx || 0), yy(q, i) === undefined ? 268 : yy(q, i));
     const score = () => fr.evaluate(() => window.__lefTest.res().length);
+    // games that are not played by one tap on the answer: how to pick t, what is right now, and one wrong pick
+    const MAP = { farm: [92, 96], store: [508, 96], house: [92, 250], sea: [512, 254] }, now = (H, t, not) => until1(([H, t, not]) => { const q = window[H] && window[H](); return q && q.can && q.now && (not ? q.now !== t : q.now === t); }, [H, t, not]);
+    const spot = async (q, t) => { const i = q.O.indexOf(t); if (i >= 0) await press(q, i); }, wrongOf = (q) => q.O.find((t) => t !== "" && t !== undefined && t !== q.w);
+    const HOW = {
+      "11.2": { pick: async (H, t) => { let q = await G(H); const i = q.O.indexOf(t); for (let z = 0; z < 8 && (q.X[i] < 0 || q.X[i] > 600); z++) { await at(q.X[i] < 0 ? 30 : 570, 120); await sleep(150); await until1((H) => window[H]().can, H); q = await G(H); } await press(q, i); await sleep(300); await press(await G(H), i); } }, // move the light, then tap twice
+      "11.3": { pick: async (H, t) => { if ((await G(H)).now) await now(H, t); await spot(await G(H), t); } }, // the train rolls: tap at the right moment
+      "12.2": { bad: (q) => (q.w === "house_sea" ? "store_sea" : "house_sea"), pick: async (H, t) => { const [a, b] = t.split("_"); await at(...MAP[a]); await sleep(100); await at(...MAP[b]); } }, // the way on the map: from, then to
+      "14.3": { pick: async (H, t) => { await spot(await G(H), t); await until1(([H, t]) => { const q = window[H](); return q.lit === t && q.still; }, [H, t]); await spot(await G(H), t); } }, // the spyglass: look, then pick
+      "14.4": { bad: (q) => wrongOf(q), pick: async (H, t) => { const q = await G(H); await spot(q, t); if (!q.st && t !== q.w) { await until1((H) => { const q = window[H](); return q.st === 1 && q.can; }, H); await press(await G(H), 0); } } }, // the friend, then the floor
+      "15.2": { good: () => 1, bad: () => 0, pick: async (H, t) => { const w = (await G(H)).w; await now(H, w, !t); await at(523, 240); } }, // the pilot hears three places, one after the other
+      "15.3": { good: (q) => q.who + "_" + q.pl, bad: (q) => (q.who === "big" ? "little_" : "big_") + q.pl, pick: async (H, t) => { const [a, b] = t.split("_"), q = await G(H); await spot(q, a); await sleep(100); await spot(await G(H), b); } }, // the rabbit, then the place
+      "16.3": { bad: (q) => q.O[0] }, // the first word keeps its capital letter
+      "17.4": { bad: (q) => q.O.find((t, i) => i > 0 && t !== "i") }, // the first word and i both need a capital letter
+      "16.4": { bad: (q) => (q.w === 1 ? 2 : 1), pick: async (H, t) => { await until1(([H, t]) => { const q = window[H](), i = q.O.indexOf(t); return q.st === 1 || (q.can && i >= 0 && q.X[i] > 80 && q.X[i] < 520); }, [H, t]); await spot(await G(H), t); } }, // the train rolls past
+      "18.4": { good: () => 1, bad: () => 0, pick: async (H, t) => { await now(H, (await G(H)).w, !t); await press(await G(H), 0); } }, // the switch, when the name is heard
+    };
+    if (+LV > 16) { await until1(() => window.__m); await sleep(300); await tap(fr.locator("#m2")); } // who are you?
     for (const g of GAMES) {
-      const H = "__" + "abcd"[g - 1];
+      const H = "__" + "abcd"[g - 1], how = HOW[LV + "." + g];
+      if (how || +LV > 13) {
+        const ready = (r) => until1(([H, r]) => window[H] && window[H]().r === r && window[H]().can, [H, r]), good = (how && how.good) || ((q) => q.w), bad = (how && how.bad) || wrongOf, pick = (how && how.pick) || (async (H, t) => spot(await G(H), t));
+        for (let r = 0; r < 3; r++) {
+          if (process.env.DEBUG) console.log(name, "game", g, "round", r + 1, Math.round(performance.now() / 1000) + " s");
+          await ready(r); await sleep(120); const n = await score(); if (!r) await shot2(g + "-a"); let q = await G(H);
+          for (let z = 0; z < 60 && bad(q) === undefined && (await score()) === n; z++) { if (q.can && q.r === r) await pick(H, good(q)); await sleep(200); q = await G(H); } // a first step with only one thing to tap
+          if ((await score()) > n) { ok(LV + "." + g + "." + r === "15.4.0", name + ": only the first round of the owl game has nothing to choose"); continue; }
+          const t = bad(q); await pick(H, t); ok(await sees("#note .bad"), name + ": a wrong pick is explained (game " + g + ", " + t + ")"); if (R.notes.length < g) { R.notes.push("g" + g + " wrong: " + await note()); await shot2(g + "-wrong"); }
+          await ready(r); ok((await score()) === n, name + ": the same question goes on after a mistake (game " + g + ", round " + (r + 1) + ")");
+          for (let z = 0; z < 60 && (await score()) === n; z++) { q = await G(H); if (q.can && q.r === r) await pick(H, good(q)); await sleep(150); }
+          ok((await score()) === n + 1, name + ": the right pick is right (game " + g + ", round " + (r + 1) + ")");
+          if (LV + "." + g === "16.4") { await until1(() => window.__d().st === 1 && window.__d().can); await pick(H, "pull"); } } // the rope: the second train drives off
+        continue; }
       for (let r = 0; r < 3; r++) {
         await until1(([H, r]) => window[H] && window[H]().r === r && window[H]().can, [H, r]); await sleep(120);
         let q = await G(H); const good = (q) => (q.w && q.O.includes(q.w) ? q.w : q.id), n = await score();
@@ -110,7 +142,11 @@ setTimeout(() => { console.log("TIMED OUT: kinder_levels_check took over 540 s")
     // the free part (any pick is right), the party and the song, until the end screen comes
     let taps = 0; for (let z = 0; z < 900 && !(await fr.$("#again")); z++) {
       if (await nextq()) { await shot2("5-next" + taps); await sleep(200); if (await nextq()) await tap(fr.locator("#nextq").last()); await sleep(300); continue; }
-      const P = await G("__p"), D = await G("__d"), q = P.can ? P : D.can ? D : 0;
+      if (await fr.$("#wh button") && (await G("__f")).can) { // the beach: take each wheel and draw a track with it
+        for (let i = 1; i < 4; i++) { await tap(fr.locator("#wh button:nth-child(" + i + ")")); await sleep(100); const go = async (x, y) => { const [px, py] = await fr.evaluate(([x, y]) => { const s = document.getElementById("sv").getBoundingClientRect(), k = s.width / 600; return [s.x + x * k, s.y + y * k]; }, [x, y]), o = await page.evaluate(() => { const b = document.getElementById("readerFrame").getBoundingClientRect(); return [b.x, b.y]; }); await page.mouse.move(px + o[0], py + o[1]); };
+          await go(80, 20 + i * 80); await page.mouse.down(); for (let x = 120; x < 540; x += 40) { await go(x, 20 + i * 80); await sleep(20); } await page.mouse.up(); await sleep(150); taps++; }
+        await shot2("5-draw"); await fr.waitForSelector("#nextq"); await tap(fr.locator("#nextq")); await sleep(600); continue; }
+      const P = await G("__p"), D = await G("__d"), E = await G("__g"), q = P.can ? P : D.can ? D : E.can ? E : 0;
       if (q && q.X) { const c = q.O ? q.O.map((t, i) => (t ? i : -1)).filter((i) => i >= 0) : [...Array([].concat(q.X).length).keys()]; await press(q, c[taps % c.length]); taps++; await sleep(150); }
       await sleep(80); }
     ok(taps >= 2, name + ": the ending is played", taps);
@@ -138,4 +174,4 @@ setTimeout(() => { console.log("TIMED OUT: kinder_levels_check took over 540 s")
   server.close();
   console.log("kinder_levels_check " + LV + ": " + passed + " passed, " + failed + " failed");
   process.exit(failed ? 1 : 0);
-})().catch((e) => { console.log("ERROR", e.message); process.exit(1); });
+})().catch((e) => { console.log("ERROR", process.env.DEBUG ? e.stack : e.message); process.exit(1); });
