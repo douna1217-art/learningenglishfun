@@ -1,0 +1,368 @@
+{
+"G1": [
+{
+"id": "frog",
+"vt": "🐸 Frog brings the nails!",
+"tag": "a",
+"ro": [
+"👤 Monkey",
+"🔨 brings the nails",
+"👤 Rabbit"
+],
+"ra": "🔨 brings the nails",
+"A": [
+"monkey",
+"nails",
+"rabbit"
+],
+"w": "nails",
+"q": "Frog ...",
+"have": "who",
+"who": "frog",
+"job": "nails",
+"h": "h_frog",
+"X": {
+"monkey": "x1_frog",
+"rabbit": "x1_frog"
+}
+},
+{
+"id": "monkey",
+"vt": "🐵 Monkey climbs the ladder!",
+"tag": "a",
+"ro": [
+"🔨 carries the wood",
+"🔨 digs a hole",
+"👤 Monkey"
+],
+"ra": "👤 Monkey",
+"A": [
+"wood",
+"hole",
+"monkey"
+],
+"w": "monkey",
+"q": "... climbs the ladder!",
+"have": "job",
+"who": "monkey",
+"job": "ladder",
+"h": "p_ladder",
+"X": {
+"wood": "x1_monkey",
+"hole": "x1_monkey"
+}
+},
+{
+"id": "rabbit",
+"vt": "🐰 Rabbit builds the wall!",
+"tag": "a",
+"ro": [
+"🔨 builds the wall",
+"👤 Bear",
+"👤 Frog"
+],
+"ra": "🔨 builds the wall",
+"A": [
+"wall",
+"bear",
+"frog"
+],
+"w": "wall",
+"q": "Rabbit ...",
+"have": "who",
+"who": "rabbit",
+"job": "wall",
+"h": "h_rabbit",
+"X": {
+"bear": "x1_rabbit",
+"frog": "x1_rabbit"
+}
+}
+],
+"G2": [
+{
+"id": "rope",
+"vt": "🐻 Bear pulls the rope!",
+"tag": "b",
+"ro": [
+"🙂 who",
+"🔨 does what",
+"🔔 all there"
+],
+"ra": "🙂 who",
+"A": [
+"who",
+"job",
+"none"
+],
+"w": "who",
+"q": "... pulls the rope!",
+"who": "bear",
+"job": "rope",
+"c": "c2_rope",
+"noise": "before",
+"X": {
+"job": "x2_rope",
+"none": "x2_rope"
+}
+},
+{
+"id": "key",
+"vt": "🐰 Rabbit finds the key!",
+"tag": "b",
+"ro": [
+"🙂 who",
+"🔨 does what",
+"🔔 all there"
+],
+"ra": "🔔 all there",
+"A": [
+"who",
+"job",
+"none"
+],
+"w": "none",
+"q": "Rabbit finds the key!",
+"who": "rabbit",
+"job": "key",
+"c": "c2_key",
+"noise": "",
+"X": {
+"who": "x2_key",
+"job": "x2_key"
+}
+},
+{
+"id": "door",
+"vt": "🐸 Frog carries the door!",
+"tag": "b",
+"ro": [
+"🙂 who",
+"🔨 does what",
+"🔔 all there"
+],
+"ra": "🔨 does what",
+"A": [
+"who",
+"job",
+"none"
+],
+"w": "job",
+"q": "Frog ...",
+"who": "frog",
+"job": "door",
+"c": "h_frog",
+"noise": "after",
+"X": {
+"who": "x2_door",
+"none": "x2_door"
+}
+}
+],
+"G3": [
+{
+"id": "paint",
+"vt": "🐸 Frog paints the door!",
+"tag": "c",
+"ro": [
+"Frog paints the door",
+"Frog sleeps",
+"Bear paints the door"
+],
+"ra": "Frog paints the door",
+"A": [
+"ok",
+"act",
+"who"
+],
+"w": "ok",
+"q": "Frog paints the door!",
+"s": "q3_paint",
+"P": {
+"ok": [
+"frog",
+"paint"
+],
+"act": [
+"frog",
+"sleeps"
+],
+"who": [
+"bear",
+"paint"
+]
+},
+"X": {
+"act": "x3_paint_act",
+"who": "x3_paint_who"
+}
+},
+{
+"id": "lamp",
+"vt": "🐵 Monkey hangs the lamp!",
+"tag": "c",
+"ro": [
+"Rabbit hangs the lamp",
+"Monkey jumps",
+"Monkey hangs the lamp"
+],
+"ra": "Monkey hangs the lamp",
+"A": [
+"who",
+"act",
+"ok"
+],
+"w": "ok",
+"q": "Monkey hangs the lamp!",
+"s": "q3_lamp",
+"P": {
+"ok": [
+"monkey",
+"lamp"
+],
+"act": [
+"monkey",
+"jumps"
+],
+"who": [
+"rabbit",
+"lamp"
+]
+},
+"X": {
+"act": "x3_lamp_act",
+"who": "x3_lamp_who"
+}
+},
+{
+"id": "floor",
+"vt": "🐰 Rabbit sweeps the floor!",
+"tag": "c",
+"ro": [
+"Frog sweeps the floor",
+"Rabbit sweeps the floor",
+"Rabbit sings"
+],
+"ra": "Rabbit sweeps the floor",
+"A": [
+"who",
+"ok",
+"act"
+],
+"w": "ok",
+"q": "Rabbit sweeps the floor!",
+"s": "q3_floor",
+"P": {
+"ok": [
+"rabbit",
+"floor"
+],
+"act": [
+"rabbit",
+"sings"
+],
+"who": [
+"frog",
+"floor"
+]
+},
+"X": {
+"act": "x3_floor_act",
+"who": "x3_floor_who"
+}
+}
+],
+"G4": [
+{
+"id": "window",
+"vt": "🐵 Monkey opens the window!",
+"tag": "d",
+"ro": [
+"Monkey opens the window!",
+"Monkey brings the cake!",
+"Frog opens the window!"
+],
+"ra": "Monkey opens the window!",
+"q": "Monkey opens the window!",
+"s": "s4_monkey_window",
+"who": "monkey",
+"job": "window",
+"F": [
+"monkey",
+"frog",
+"rabbit"
+],
+"J": [
+"flag",
+"window",
+"cake"
+]
+},
+{
+"id": "cake",
+"vt": "🐸 Frog brings the cake!",
+"tag": "d",
+"ro": [
+"Frog brings the cake!",
+"Frog hangs the flag!",
+"Rabbit brings the cake!"
+],
+"ra": "Frog brings the cake!",
+"q": "Frog brings the cake!",
+"s": "s4_frog_cake",
+"who": "frog",
+"job": "cake",
+"F": [
+"monkey",
+"frog",
+"rabbit"
+],
+"J": [
+"flag",
+"window",
+"cake"
+]
+},
+{
+"id": "flag",
+"vt": "🐰 Rabbit hangs the flag!",
+"tag": "d",
+"ro": [
+"Rabbit hangs the flag!",
+"Rabbit opens the window!",
+"Monkey hangs the flag!"
+],
+"ra": "Rabbit hangs the flag!",
+"q": "Rabbit hangs the flag!",
+"s": "s4_rabbit_flag",
+"who": "rabbit",
+"job": "flag",
+"F": [
+"monkey",
+"frog",
+"rabbit"
+],
+"J": [
+"flag",
+"window",
+"cake"
+]
+}
+],
+"FREE": {
+"who": [
+"bear",
+"frog",
+"rabbit",
+"monkey"
+],
+"job": [
+"lamp",
+"sing",
+"cake",
+"sleep",
+"jump",
+"sweep"
+]
+}
+}
