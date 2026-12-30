@@ -8,7 +8,7 @@
   // the sentence in two parts, middle at x = 300; n: how many parts are there
   function sen104(a, b, y, n) { var w = [a.length * 17 + 44, b.length * 16.5 + 44], x = (600 - w[0] - w[1] - 8) / 2; return (n > 0 ? prt104(0, a, x, y, w[0], n === 1 ? "pop" : "") : "") + (n > 1 ? prt104(1, b, x + w[0] + 8, y, w[1], n === 2 ? "pop" : "") : ""); }
   // the rule as a formula at the top, n 1..3 pieces
-  function frm104(n, y) { y = y == null ? 8 : y; return R30(20, y, 560, 62, 16, "#fff", K19, 5) + (n > 0 ? gAt(50, y + 31, 0.68, sig102(0)) + txt80("who", 108, y + 42, 32, B102) : "") + (n > 1 ? txt80("+", 156, y + 42, 32, K19) + gAt(192, y + 31, 0.68, sig102(1)) + txt80("does what", 296, y + 42, 31, OD102) : "") + (n > 2 ? '<g class="pop">' + txt80("= a sentence", 476, y + 42, 30, K19) + "</g>" : ""); }
+  function frm104(n, y) { y = y == null ? 8 : y; return R30(20, y, 560, 62, 16, "#fff", K19, 5) + (n > 0 ? gAt(50, y + 31, 0.68, sig102(0)) + txt80("who", 108, y + 42, 32, B102) : "") + (n > 1 ? txt80("+", 156, y + 42, 32, K19) + gAt(192, y + 31, 0.68, sig102(1)) + txt80("does what", 290, y + 42, 29, OD102) : "") + (n > 2 ? '<g class="pop">' + txt80("= a sentence", 472, y + 42, 29, K19) + "</g>" : ""); }
   // the split screen of the telephone: Duck at the left, the friends at the right
   function spl104(o) {
     o = o || {}; var F = o.fr == null ? ["bear", "frog", "rabbit", "monkey"].map(function (w, i) { return gAt(286 + i * 76, 312, 0.78, wrk102(w, w === "frog" ? "phone" : "stand", { still: 1, op: w === "frog" ? !!o.talk : 0 })); }).join("") : o.fr;
@@ -62,3 +62,5 @@
       + '<div class="prow r74" id="pr_3" style="border-color:#1E9E57;background:#fff"><span class="x104"><b class="s98"><i style="color:' + B102 + '">who</i> + <i style="color:' + OD102 + '">does what</i> = a sentence</b><b class="s98"><i style="color:' + B102 + '">Bear</i> <i style="color:' + OD102 + '">carries the wood</i>.</b><small>两部分都有，才是一个句子</small></span></div>';
   }
   function hero20() { return '<svg viewBox="0 0 600 330">' + kill19(gAt(150, 300, 2.1, bok102(0)) + gAt(340, 300, 1.75, wrk102("bear", "carry", {})) + gAt(520, 300, 1.4, wrk102("frog", "stand", {}))) + "</svg>"; }
+  // the hole for the first post
+  function hol104(x, y) { return gAt(x, y, 1, '<ellipse rx="30" ry="10" fill="#4A2C17"' + s19(K19, 4) + "/>"); }
