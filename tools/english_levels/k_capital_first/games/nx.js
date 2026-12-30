@@ -1,0 +1,2 @@
+// the next right / wrong point of a game; game 4: only a wagon that is on the stage
+module.exports = () => { const at = (q, i) => i < 0 || (q.mv !== undefined && (q.X[i] < 60 || q.X[i] > 540)) ? null : [q.X[i], q.Y[i]]; window.__nx = q => at(q, q.O.indexOf(q.w)); window.__no = q => q.st ? null : at(q, q.O.findIndex((k, i) => k !== q.w && k !== undefined && !(q.id === 'sings' && k === 'Bird') && !(q.id === 'runs' && k !== 'The') && (q.mv === undefined || (q.X[i] > 60 && q.X[i] < 540)))); };

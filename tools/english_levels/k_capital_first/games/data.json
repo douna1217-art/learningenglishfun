@@ -1,0 +1,401 @@
+{
+"G1": [
+{
+"id": "two",
+"vt": "🐕 Two dogs run.",
+"tag": "a",
+"ro": [
+"Two dogs run.",
+"Dogs two run.",
+"Run two dogs."
+],
+"ra": "Two dogs run.",
+"q": "Who goes first?",
+"W": [
+"two",
+"dogs",
+"run"
+],
+"M": [
+"dogs",
+"run",
+"two"
+],
+"w": "two",
+"s": "s_two",
+"X": {
+"dogs": "o1_two_dogs",
+"run": "o1_two_run"
+},
+"E": {
+"dogs": "e1_dogs",
+"run": "e1_run"
+}
+},
+{
+"id": "birds",
+"vt": "🐦 Birds sing here.",
+"tag": "a",
+"ro": [
+"Birds sing here.",
+"Sing birds here.",
+"Here birds sing."
+],
+"ra": "Birds sing here.",
+"q": "Who goes first?",
+"W": [
+"birds",
+"sing",
+"here"
+],
+"M": [
+"here",
+"birds",
+"sing"
+],
+"w": "birds",
+"s": "s_birds",
+"X": {
+"sing": "o1_birds_sing",
+"here": "o1_birds_here"
+},
+"E": {
+"sing": "e1_sing",
+"here": "e1_here"
+}
+},
+{
+"id": "red",
+"vt": "🐟 Red fish swim.",
+"tag": "a",
+"ro": [
+"Red fish swim.",
+"Fish red swim.",
+"Swim red fish."
+],
+"ra": "Red fish swim.",
+"q": "Who goes first?",
+"W": [
+"red",
+"fish",
+"swim"
+],
+"M": [
+"swim",
+"fish",
+"red"
+],
+"w": "red",
+"s": "s_red",
+"X": {
+"fish": "o1_red_fish",
+"swim": "o1_red_swim"
+},
+"E": {
+"fish": "e1_fish",
+"swim": "e1_swim"
+}
+}
+],
+"G2": [
+{
+"id": "frog",
+"vt": "🐸 The frog jumps.",
+"tag": "b",
+"ro": [
+"capital T",
+"capital F",
+"capital R",
+"small t"
+],
+"ra": "capital T",
+"q": "small t → capital letter?",
+"W": [
+"the",
+"frog",
+"jumps"
+],
+"c": "t",
+"w": "T",
+"A": [
+"R",
+"t",
+"F",
+"T"
+],
+"s": "s_frog",
+"n": "q2_t",
+"X": {
+"t": "x2_t",
+"F": "x2_t_F",
+"R": "x2_t_R"
+}
+},
+{
+"id": "fish",
+"vt": "🐟 Fish swim.",
+"tag": "b",
+"ro": [
+"capital T",
+"capital F",
+"capital R",
+"small f"
+],
+"ra": "capital F",
+"q": "small f → capital letter?",
+"W": [
+"fish",
+"swim"
+],
+"c": "f",
+"w": "F",
+"A": [
+"F",
+"T",
+"f",
+"R"
+],
+"s": "s_fish",
+"n": "q2_f",
+"X": {
+"f": "x2_f",
+"T": "x2_f_T",
+"R": "x2_f_R"
+}
+},
+{
+"id": "rab",
+"vt": "🐇 Rabbits hop.",
+"tag": "b",
+"ro": [
+"capital T",
+"capital F",
+"capital R",
+"small r"
+],
+"ra": "capital R",
+"q": "small r → capital letter?",
+"W": [
+"rabbits",
+"hop"
+],
+"c": "r",
+"w": "R",
+"A": [
+"r",
+"F",
+"R",
+"T"
+],
+"s": "s_rab",
+"n": "q2_r",
+"X": {
+"r": "x2_r",
+"T": "x2_r_T",
+"F": "x2_r_F"
+}
+}
+],
+"G3": [
+{
+"id": "jumps",
+"vt": "🐸 The frog jumps.",
+"tag": "c",
+"ro": [
+"The frog jumps.",
+"The Frog jumps.",
+"the frog jumps."
+],
+"ra": "The frog jumps.",
+"q": "The Frog jumps.",
+"W": [
+"The",
+"Frog",
+"jumps"
+],
+"C": [
+1
+],
+"s": "s_jumps",
+"n": "q3_1"
+},
+{
+"id": "sings",
+"vt": "🐦 The big bird sings.",
+"tag": "c",
+"ro": [
+"The big bird sings.",
+"The Big Bird sings.",
+"the big bird sings."
+],
+"ra": "The big bird sings.",
+"q": "The Big Bird sings.",
+"W": [
+"The",
+"Big",
+"Bird",
+"sings"
+],
+"C": [
+1,
+2
+],
+"s": "s_sings",
+"n": "q3_2"
+},
+{
+"id": "runs",
+"vt": "🐕 The red dog runs.",
+"tag": "c",
+"ro": [
+"The red dog runs.",
+"The Red Dog Runs.",
+"the red dog runs."
+],
+"ra": "The red dog runs.",
+"q": "The Red Dog Runs.",
+"W": [
+"The",
+"Red",
+"Dog",
+"Runs"
+],
+"C": [
+1,
+2,
+3
+],
+"s": "s_runs",
+"n": "q3_3"
+}
+],
+"G4": [
+{
+"id": "ducks",
+"vt": "🦆 Ducks swim. Frogs sit.",
+"tag": "d",
+"ro": [
+"Ducks swim. Frogs sit.",
+"Ducks swim. frogs sit.",
+"ducks swim. Frogs sit."
+],
+"ra": "Ducks swim. Frogs sit.",
+"q": "Ducks swim. frogs sit.",
+"W": [
+"ducks",
+"swim",
+"frogs",
+"sit"
+],
+"n": 2,
+"s": "s_ducks",
+"a": "a4_ducks",
+"b": "b4_ducks",
+"X": {
+"1": "o4_ducks_1",
+"3": "o4_ducks_3"
+},
+"E": {
+"1": "e4_swim",
+"3": "e4_sit"
+}
+},
+{
+"id": "birds2",
+"vt": "🐦 Two birds sing. Dogs run.",
+"tag": "d",
+"ro": [
+"Two birds sing. Dogs run.",
+"Two birds sing. dogs run.",
+"two birds sing. Dogs run."
+],
+"ra": "Two birds sing. Dogs run.",
+"q": "Two birds sing. dogs run.",
+"W": [
+"two",
+"birds",
+"sing",
+"dogs",
+"run"
+],
+"n": 3,
+"s": "s_birds2",
+"a": "a4_birds2",
+"b": "b4_birds2",
+"X": {
+"1": "o4_birds2_1",
+"2": "o4_birds2_2",
+"4": "o4_birds2_4"
+},
+"E": {
+"1": "e4_birds",
+"2": "e4_sing",
+"4": "e4_run"
+}
+},
+{
+"id": "fish2",
+"vt": "🐟 Red fish swim. The baby naps.",
+"tag": "d",
+"ro": [
+"Red fish swim. The baby naps.",
+"Red fish swim. the baby naps.",
+"red fish swim. The baby naps."
+],
+"ra": "Red fish swim. The baby naps.",
+"q": "Red fish swim. the baby naps.",
+"W": [
+"red",
+"fish",
+"swim",
+"the",
+"baby",
+"naps"
+],
+"n": 3,
+"s": "s_fish2",
+"a": "a4_fish2",
+"b": "b4_fish2",
+"X": {
+"1": "o4_fish2_1",
+"2": "o4_fish2_2",
+"4": "o4_fish2_4",
+"5": "o4_fish2_5"
+},
+"E": {
+"1": "e4_fish",
+"2": "e4_swim",
+"4": "e4_baby",
+"5": "e4_naps"
+}
+}
+],
+"FREE": {
+"an": [
+"dog",
+"cat",
+"duck"
+],
+"do": [
+"runs",
+"jumps",
+"sings"
+],
+"st": [
+"star",
+"heart",
+"sun"
+],
+"S": {
+"f_dog_runs": "The dog runs.",
+"f_dog_jumps": "The dog jumps.",
+"f_dog_sings": "The dog sings.",
+"f_cat_runs": "The cat runs.",
+"f_cat_jumps": "The cat jumps.",
+"f_cat_sings": "The cat sings.",
+"f_duck_runs": "The duck runs.",
+"f_duck_jumps": "The duck jumps.",
+"f_duck_sings": "The duck sings."
+}
+}
+}

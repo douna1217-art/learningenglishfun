@@ -25,6 +25,7 @@
     s += gAt(x, 196, 1, leg + big108(u < 0.5 ? a : A));
     return s + gAt(300, 280, 1, [-74, 0, 74].map(function (d, i) { return '<path d="M' + (d - 37) + " " + (i % 2 ? 0 : 8) + " V-196 L" + (d + 37) + " " + (i % 2 ? -188 : -196) + " V" + (i % 2 ? 8 : 0) + 'Z" fill="' + (i % 2 ? "#8C5BD9" : "#A77BEA") + '"' + s19(K19, 5) + "/>" + '<path d="M' + d + ' -120 l6 13 14 2 -10 10 2 14 -12 -7 -12 7 2 -14 -10 -10 14 -2Z" fill="#FFD84D"/>'; }).join(""));
   }
+  function two110() { return R30(0, 0, 600, 330, 0, "#FBE3C6") + gAt(170, 150, 1.5, big108("w")) + txt80("small letter", 170, 300, 34, K19) + gAt(430, 150, 1.5, big108("W")) + txt80("capital letter", 430, 300, 34, C108); }
   function prs110(n) { return R30(0, 0, 600, 330, 0, "#FBE3C6") + ["t", "f", "r"].slice(0, n).map(function (a, i) { var x = n === 1 ? 300 : n === 2 ? 170 + i * 260 : 104 + i * 196; return gAt(x, 94, 0.78, big108(a)) + '<path d="M' + x + " 152 v16 m-10 -8 l10 11 10 -11" + '" fill="none"' + s19(C108, 7) + "/>" + gAt(x, 230, 0.78, big108(a.toUpperCase())); }).join("") + txt80("small letter", 300, 32, 27, K19) + txt80("capital letter", 300, 310, 27, C108); }
   function lcd110(L) { return function (i) { return gAt(104 + i * 196, 176, 1.32, big108(L[i], { c: K19 })); }; }
   // the puppet theatre: words on sticks, frogs in front. L like lin108, o.fr: "stand" | "jump", o.big (two big frogs), o.dx offset per word
