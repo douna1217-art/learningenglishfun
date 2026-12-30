@@ -1,0 +1,307 @@
+{
+"G1": [
+{
+"id": "blanket",
+"k": "for",
+"vt": "🐘 The blanket is for Elephant!",
+"tag": "a",
+"q": "Mom has a blanket for Elephant!",
+"ro": [
+"🐘 Elephant",
+"🐭 Mouse",
+"👩 Mom"
+],
+"ra": "🐘 Elephant",
+"A": [
+"elephant",
+"mouse",
+"mom"
+],
+"w": "elephant",
+"s": "q1_blanket",
+"X": {
+"mom": "x1_blanket_mom",
+"mouse": "x1_blanket_mouse"
+},
+"fr": "mom"
+},
+{
+"id": "pillow",
+"k": "for",
+"vt": "🐭 The pillow is for Mouse!",
+"tag": "a",
+"q": "Mom has a pillow for Mouse!",
+"ro": [
+"🐘 Elephant",
+"🐭 Mouse",
+"👩 Mom"
+],
+"ra": "🐭 Mouse",
+"A": [
+"elephant",
+"mouse",
+"mom"
+],
+"w": "mouse",
+"s": "q1_pillow",
+"X": {
+"mom": "x1_pillow_mom",
+"elephant": "x1_pillow_elephant"
+},
+"fr": "mom"
+},
+{
+"id": "drawing",
+"k": "for",
+"vt": "👩 The drawing is for Mom!",
+"tag": "a",
+"q": "Mouse has a drawing for Mom!",
+"ro": [
+"🐘 Elephant",
+"🐭 Mouse",
+"👩 Mom"
+],
+"ra": "👩 Mom",
+"A": [
+"elephant",
+"mouse",
+"mom"
+],
+"w": "mom",
+"s": "q1_drawing",
+"X": {
+"mouse": "x1_drawing_mouse",
+"elephant": "x1_drawing_elephant"
+},
+"fr": "mouse"
+}
+],
+"G2": [
+{
+"id": "ride",
+"k": "with",
+"vt": "🚠 Frog rides with Bear!",
+"tag": "b",
+"q": "Frog rides with Bear!",
+"ro": [
+"🐸 → 🌷 → 🐻",
+"🐸🐻 in one car",
+"🐸 in the car, 🐻 outside"
+],
+"ra": "🐸🐻 in one car",
+"A": [
+"give",
+"both",
+"alone"
+],
+"w": "both",
+"s": "q2_ride",
+"X": {
+"give": "x2_ride_give",
+"alone": "x2_ride_alone"
+}
+},
+{
+"id": "flower",
+"k": "for",
+"vt": "🌷 The flower is for Bear!",
+"tag": "b",
+"q": "Frog has a flower for Bear!",
+"ro": [
+"🐸🐻 in one car",
+"🐻 → 🌷 → 🐸",
+"🐸 → 🌷 → 🐻"
+],
+"ra": "🐸 → 🌷 → 🐻",
+"A": [
+"both",
+"back",
+"give"
+],
+"w": "give",
+"s": "q2_flower",
+"X": {
+"both": "x2_flower_both",
+"back": "x2_flower_back"
+}
+},
+{
+"id": "sing",
+"k": "with",
+"vt": "🎵 Duck sings with the cat!",
+"tag": "b",
+"q": "Duck sings with the cat!",
+"ro": [
+"🐤🎵 🐱",
+"🐤 🐱🎵",
+"🐤🎵 🐱🎵"
+],
+"ra": "🐤🎵 🐱🎵",
+"A": [
+"duck",
+"cat",
+"both"
+],
+"w": "both",
+"s": "q2_sing",
+"X": {
+"duck": "x2_sing_duck",
+"cat": "x2_sing_cat"
+}
+}
+],
+"G3": [
+{
+"id": "bear",
+"k": "for",
+"vt": "🍲 Duck cooks for Bear! Bear gets the soup.",
+"tag": "c",
+"q": "Duck cooks for Bear!",
+"ro": [
+"🍲 to the pot",
+"🪑 to the table",
+"🛋️ to the sofa"
+],
+"ra": "🪑 to the table",
+"A": [
+"pot",
+"table",
+"sofa"
+],
+"w": "table",
+"s": "q3_bear",
+"X": {
+"pot": "x3_bear_pot",
+"sofa": "x3_bear_sofa"
+},
+"a": "duck",
+"b": "bear"
+},
+{
+"id": "cat",
+"k": "with",
+"vt": "🍲 Frog cooks with the cat!",
+"tag": "c",
+"q": "Frog cooks with the cat!",
+"ro": [
+"🍲 to the pot",
+"🪑 to the table",
+"🛋️ to the sofa"
+],
+"ra": "🍲 to the pot",
+"A": [
+"pot",
+"table",
+"sofa"
+],
+"w": "pot",
+"s": "q3_cat",
+"X": {
+"table": "x3_cat_table",
+"sofa": "x3_cat_sofa"
+},
+"a": "frog",
+"b": "cat"
+},
+{
+"id": "duck",
+"k": "for",
+"vt": "🍲 Bear cooks for Duck! Duck gets the soup.",
+"tag": "c",
+"q": "Bear cooks for Duck!",
+"ro": [
+"🍲 to the pot",
+"🪑 to the table",
+"🛋️ to the sofa"
+],
+"ra": "🪑 to the table",
+"A": [
+"pot",
+"table",
+"sofa"
+],
+"w": "table",
+"s": "q3_duck",
+"X": {
+"pot": "x3_duck_pot",
+"sofa": "x3_duck_sofa"
+},
+"a": "bear",
+"b": "duck"
+}
+],
+"G4": [
+{
+"id": "jump",
+"k": "with",
+"vt": "🐶 The dog jumps with the cat!",
+"tag": "d",
+"q": "The dog jumps with the cat!",
+"ro": [
+"🐶 jumps, 🐱 watches",
+"🐶🐱 jump",
+"🐱 jumps, 🐶 sleeps"
+],
+"ra": "🐶🐱 jump",
+"A": [
+"a",
+"both",
+"b"
+],
+"w": "both",
+"s": "q4_jump",
+"X": {
+"a": "x4_jump_a",
+"b": "x4_jump_b"
+}
+},
+{
+"id": "sing",
+"k": "for",
+"vt": "🐸 Frog sings for Mom! Mom listens.",
+"tag": "d",
+"q": "Frog sings for Mom!",
+"ro": [
+"🐸👩 sing",
+"👩 sings, 🐸 listens",
+"🐸 sings, 👩 listens"
+],
+"ra": "🐸 sings, 👩 listens",
+"A": [
+"both",
+"b",
+"a"
+],
+"w": "a",
+"s": "q4_sing",
+"X": {
+"both": "x4_sing_both",
+"b": "x4_sing_b"
+}
+},
+{
+"id": "drum",
+"k": "with",
+"vt": "🥁 Bear plays the drum with Duck!",
+"tag": "d",
+"q": "Bear plays the drum with Duck!",
+"ro": [
+"🐻🐤 play",
+"🐻 plays, 🐤 claps",
+"🐤 plays, 🐻 sleeps"
+],
+"ra": "🐻🐤 play",
+"A": [
+"both",
+"a",
+"b"
+],
+"w": "both",
+"s": "q4_drum",
+"X": {
+"a": "x4_drum_a",
+"b": "x4_drum_b"
+}
+}
+]
+}
