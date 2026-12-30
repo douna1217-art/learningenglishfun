@@ -77,3 +77,5 @@
       + '<div class="prow r74" id="pr_3" style="border-color:' + K19 + ';background:#FFF3C8"><span class="x104"><b class="q85">A new part tells more. <small>加上一个部分，说得更清楚</small></b><b class="q85"><i style="color:' + B102 + '">The</i> <i style="color:' + GD105 + '">little</i> <i style="color:' + B102 + '">dog</i> <i style="color:' + OD102 + '">runs</i> <i style="color:' + GD105 + '">to the barn.</i></b></span></div>';
   }
   function hero20() { return '<svg viewBox="0 0 600 330">' + kill19(gAt(300, 150, 1.36, pht105("", { fog: 3, sil: SIL107(), bar: ["w", "w"] })) + gAt(84, 306, 1.5, dck107({})) + gAt(524, 306, 1.4, act72("wave", "monkey", { still: 1 }))) + "</svg>"; }
+  // like CHS54, and q.bad(i) runs as well (sounds that belong to the wrong pick)
+  function CHS107(key, q) { return PIC29(key, q.n, q.ans, q.card, q.ini, q.en, q.zh, q.ok, q.okzh, q.nos, { free: q.free, hint: q.hint, bad: function (i) { SFX.boing(); if (q.bad) q.bad(i); return shkc23("p" + i); }, back: q.back, good: function (i) { SFX.pop(); PK104 = i; return 200; }, onOk: function () { TK33++; q.done(key + "ok"); } }); }
