@@ -36,7 +36,7 @@ Answer: the missing half sticks on Duck's back. "Duck opens the door!" The tree 
 Free part, Your Plan: any who + any job, everything is right, and it happens at once at the tree house; the child is the one who plans. The last two pages hang on the wall of the tree house in the end.
 Song: ragtime piano with claps (new style), about 20 seconds, two voices in turns: "Frog paints the door! Monkey hangs the lamp! Bear pulls the rope! Rabbit sweeps the floor! Who opens the door? Duck opens the door!"
 Last surprise on the finish page: Duck is well, puts on the red boots, and stands before the door. The child taps the key that Rabbit found, Duck turns it and opens the door, exactly like the last page. Inside: all friends, the child's own pages, and the other red book, "Get well, Duck!", which Duck can read at last.
-Teaser for level 15: Monkey takes a photo of the party, but it is all fog: "The dog runs." There are two dogs! Which one?
+Teaser for level 15: the next morning Monkey takes a photo in the cold, but it is all fog: "The dog runs." There are two dogs! Which one?
 Small change in level 13 first: on its finish page the red boots stand beside the bed, the book is red, and the flying halves are the friends of this level, cut at the neck.
 Speed: every action takes 2 seconds at most; every place to tap is at least 90 px wide on a phone.
 Sound: Duck's sneeze is the recording; crackle, wind and telephone are sound effects, the narrator never says them. No thunderstorm: nobody builds in a tree then.
