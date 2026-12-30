@@ -5,7 +5,7 @@
   window.__setR = function (g, ids) { var p = D["G" + g].filter(function (x) { return ids.indexOf(x.id) >= 0; }); if (g === 1) R1 = p; else if (g === 2) R2 = p; else if (g === 3) R3 = p; else R4 = p; };
   var GAMES = [
     { t: "The Crane", zh: "吊车开箱", n: 3, play: playG1 },
-    { t: "The Shop Lift", zh: "商店电梯", n: 3, play: playG2 },
+    { t: "The Shop Elevator", zh: "商店电梯", n: 3, play: playG2 },
     { t: "Click!", zh: "咔嚓！", n: 3, play: playG3 },
     { t: "The Walking Boxes", zh: "会走路的纸箱", n: 3, play: playG4 }
   ];

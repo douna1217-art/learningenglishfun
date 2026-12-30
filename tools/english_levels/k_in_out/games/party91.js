@@ -1,5 +1,5 @@
   /* ---------- between the games: the key, the camera, the photo ---------- */
-  var FL91 = [["The lift works!", "小熊玩具拿着电梯钥匙！"], ["A camera!", "楼上有一台照相机！"], ["Who walks there?", "照片里有三个纸箱在走！"]];
+  var FL91 = [["The elevator works!", "小熊玩具拿着电梯钥匙！"], ["A camera!", "楼上有一台照相机！"], ["Who walks there?", "照片里有三个纸箱在走！"]];
   function flw79(i, cb) {
     run++; ["__a", "__b", "__c", "__d"].forEach(function (k) { window[k] = null; }); var N = FL91[i], end = wait60(2, function () { cb(); }); gtitle.innerHTML = "<b>" + N[0] + "</b><span>" + N[1] + "</span>"; world('<g pointer-events="none"><g id="bg"></g></g>' + lay59(["fx", "st"])); in28("st", bar69([3, 6, 9][i])); pn31("<b>Look and listen!</b>", N[1]); say("f" + (i + 1), end);
     if (i === 0) {

@@ -15,7 +15,7 @@ s = s.replace('<title>Joining Words 2 ·', '<title>In and out of ·')
 r('<h1>Joining Words 2<small>从属连词 because, when, if · 三年级语法</small></h1>', '<h1>The Box That Walks<small>介词 in 和 out of · 幼儿园语法</small></h1>')
 i = s.index('/* English Skills'); j = s.index('*/', i) + 2
 s = s[:i] + '''/* English Skills · Kindergarten grammar · the prepositions in and out of (L.K.1.e).
-   The Box That Walks: The Crane, The Shop Lift, Click! and The Walking Boxes; the new toys go to the shelves of the toy shop. The child cannot read: every task is heard, pictures are the answer, and nothing stops inside a game.
+   The Box That Walks: The Crane, The Shop Elevator, Click! and The Walking Boxes; the new toys go to the shelves of the toy shop. The child cannot read: every task is heard, pictures are the answer, and nothing stops inside a game.
    Written for old Android WebViews: ES2017 at most. */''' + s[j:]
 s = s.replace('g3-conjunctions-2', ID)
 if not SITE: s = s.replace('PREVIEW = false', 'PREVIEW = true')
@@ -42,7 +42,7 @@ keep = keep.replace('for (var i = 0; i < q.n; i++) if (solo < 0 || solo === i) P
 s = s[:i] + keep + P12 + rd('head.js') + rd('base.js') + rd('art38g.js') + rd('art41g.js') + rd('art0.js') + rd('games41a.js') + rd('art60h.js') + rd('art61h.js') + rd('art61n.js') + rd('art62n.js') + rd('../rock/rock.js') + rd('../hum/hum.js') + rd('art64n.js') + rd('../seed/seed.js') + rd('art65l.js') + rd('art65n.js') + rd('../box/box.js') + rd('art66n.js') + rd('../kj/jam.js') + rd('../kk/ted.js') + rd('art69.js') + rd('../kv/act.js') + rd('art71.js') + rd('../kw/ship.js') + rd('art73.js') + rd('../kx/farm.js') + rd('../ky/fox.js') + rd('art75.js') + rd('../kz/knock.js') + rd('../k8/party.js') + rd('../k9/socks.js') + rd('../ka/box.js') + rd('art91.js') + rd('g0.js') + rd('g0k.js') + rd('g1.js') + rd('g2.js') + rd('g3.js') + rd('g4.js') + rd('party91.js') + s[j:]
 r("'Which fits? \"' + it.s + '\"'", "it.q || 'Which fits? \"' + it.s + '\"'"); r('tag: "t-j" + m,', 'tag: "t-ka" + m,')
 i = s.index('  var TAGNAME = {'); j = s.index('\n', i)
-s = s[:i] + '''  var TAGNAME = { "t-kaa": ["in or out of: the crane", "in 还是 out of：吊车开箱"], "t-kab": ["in or out of: the shop lift", "in 还是 out of：商店电梯"], "t-kac": ["in or out of: the photos", "in 还是 out of：拍照片"], "t-kad": ["in or out of: the walking boxes", "in 还是 out of：会走路的纸箱"] };''' + s[j:]
+s = s[:i] + '''  var TAGNAME = { "t-kaa": ["in or out of: the crane", "in 还是 out of：吊车开箱"], "t-kab": ["in or out of: the shop elevator", "in 还是 out of：商店电梯"], "t-kac": ["in or out of: the photos", "in 还是 out of：拍照片"], "t-kad": ["in or out of: the walking boxes", "in 还是 out of：会走路的纸箱"] };''' + s[j:]
 s = s.replace('English Skills · Joining Words 2', "English Skills · The Box That Walks").replace('name: "Joining Words 2", nameZh: "从属连词 because, when, if"', 'name: "The Box That Walks", nameZh: "介词 in 和 out of"')
 r('Great job, bridge builder!', 'You can say in and out of!')
 cut('  // after each game: something goes into', '  function nextBtn(cb', '')
@@ -82,7 +82,7 @@ if not SITE:
     s = s.replace('</style>', '.hstop.pjump{cursor:pointer}.hstop.pjump:hover{border-color:#1E2A4A}\n.pjbar i{cursor:pointer}.pjbar i:hover{background:#7A4FD8}\n.pnote{margin-top:8px;font-size:13px;font-weight:700;color:#7A4FD8;text-align:center}\n</style>', 1).replace('src="../', 'src="https://www.learning-english-fun.com/')
     s = s.replace('  window.__lefTest = {', '  window.__v9 = 1; window.__own = mine17; window.__ev = function (c) { return eval(c); };\n  window.__lefTest = {')
 import re as _re
-s = _re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Kindergarten grammar: in tells that something is inside, out of tells that it comes from inside. Four listening games: the crane, the shop lift, the photos and the walking boxes.">', s, count=1)
+s = _re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Kindergarten grammar: in tells that something is inside, out of tells that it comes from inside. Four listening games: the crane, the shop elevator, the photos and the walking boxes.">', s, count=1)
 # the site uses its own fonts: Google Fonts is blocked in mainland China
 if SITE: s = re.sub(r'<link[^>]*fonts\.googleapis\.com/css2[^>]*>', '<link href="/fonts/fonts.css" rel="stylesheet">', re.sub(r'<link rel="preconnect"[^>]*fonts\.[^>]*>\n?', '', s)); assert 'fonts.googleapis' not in s and '/fonts/fonts.css' in s
 if not SITE:
