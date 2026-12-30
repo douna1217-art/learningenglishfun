@@ -72,14 +72,14 @@
   function use116(k, n) {
     var c = C114[k], s = brd116(R30(38, 40, 140, 250, 18, "#fff", c, 7) + mrk114(k, 108, 236, 190, { c: c }));
     if (n > 0) s += '<g class="' + (n === 1 ? "pop" : "") + '"><path d="M190 72 H228 m-13 -13 l14 13 -14 13" fill="none"' + s19(K19, 7) + "/>" + R30(240, 40, 326, 62, 16, { ".": "#E3EDFF", "?": "#F0E3FF", "!": "#FFE6E1" }[k], c, 5) + txt80(USE116[k], 403, 83, 38, c) + "</g>";
-    if (k === "!") s += (n > 1 ? vig116(320, gAt(0, 48, 1.4, mef111(ME113, { A: [-40, -92], B: [40, -92], op: 1 }, {})), "happy", 156, n === 2) : "") + (n > 2 ? vig116(488, gAt(0, 48, 1.4, srp116()), "surprised", 156, 1) : "");
+    if (k === "!") s += (n > 1 ? vig116(320, gAt(0, 48, 1.4, mef111(ME113, { A: [-40, -92], B: [40, -92], x: '<path d="M-13 -85 H13 Q12 -69 0 -69 Q-12 -69 -13 -85Z" fill="#7A1F2B"' + s19(K19, 2.6) + '/><path d="M-10 -83.500 H10 V-80 H-10Z" fill="#fff"/>' }, {})), "happy", 156, n === 2) : "") + (n > 2 ? vig116(488, gAt(0, 48, 1.4, srp116()), "surprised", 156, 1) : "");
     else if (n > 1) s += k === "." ? '<g class="pop">' + R30(240, 126, 326, 166, 20, "#D6F0C6", K19, 5) + gAt(400, 272, 1, dog105(1, "run", { still: 1 })) + "</g>" : '<g class="pop">' + R30(240, 126, 326, 166, 20, "#FFE9CF", K19, 5) + gAt(326, 278, 1, act72("point", "monkey", { still: 1 })) + mrk114("?", 440, 252, 96, { c: c }) + "</g>";
     return s;
   }
   // the same words twice: calm, and with a strong feeling
   function two116(n) {
     function pan(x, bg, on, k, h) { return R30(x, 16, 276, 298, 20, on ? bg : "#fff", K19, 5) + (on ? h + R30(x + 14, 30, 248, 84, 16, "#fff", K19, 5) + lin114([["I"], ["jump"]], k, x + 138, 92, 54, { g: 18, mz: 66 }) : txt80(k === "." ? "1" : "2", x + 138, 206, 120, K19)); }
-    return R30(0, 0, 600, 330, 0, "#EAF2FF") + pan(16, "#DDE6EE", n > 0, ".", '<g class="' + "hp116" + '">' + gAt(154, 300, 1.16, me111(ME113, "stand", {})) + "</g>") + pan(308, "#FFE36B", n > 1, "!", (n > 1 ? '<path d="M346 150 l-14 -12 M338 190 h-18 M546 150 l14 -12 M554 190 h18"' + s19(C114["!"], 7) + "/>" : "") + gAt(446, 304, 1.1, me111(ME113, "jump", {})));
+    return R30(0, 0, 600, 330, 0, "#EAF2FF") + pan(16, "#DDE6EE", n > 0, ".", '<path d="M18 306 H290"' + s19("#8FA0B8", 6) + '/><ellipse cx="154" cy="306" rx="42" ry="6" fill="#8FA0B8"/><g class="hp116">' + gAt(154, 304, 1.1, me111(ME113, "stand", {})) + "</g>") + pan(308, "#FFE36B", n > 1, "!", (n > 1 ? '<path d="M346 150 l-14 -12 M338 190 h-18 M546 150 l14 -12 M554 190 h18"' + s19(C114["!"], 7) + "/>" : "") + gAt(446, 304, 1.1, me111(ME113, "jump", {})));
   }
   var FX116 = [];
   function fish116(m, hi) {
@@ -117,9 +117,9 @@
   function hel116() { return acc116(0.8); }
   function pst70() {
     function ic(h, b) { return '<svg viewBox="' + b + '">' + kill19(h) + "</svg>"; }
-    function row(n, k, z, L, w) { var c = C114[k], h = lin114(L, k, 0, 0, 42, { mz: 58 }); return '<div class="prow r74 r116" id="pr_' + n + '" style="border-color:' + c + ';background:#fff"><span class="w116">' + ic(mrk114(k, 0, 0, 100, { c: c }), "-36 -86 72 92") + '<b class="q85">' + NAM114[k] + "<u>" + USE116[k] + "</u><small>" + z + "</small></b>" + ic(h, -w / 2 + " -44 " + w + " 56").replace("<svg", '<svg class="s116"') + "</span></div>"; }
+    function row(n, k, z, L, w) { var c = C114[k], h = lin114(L, k, 0, 0, 42, { mz: 58 }); return '<div class="prow r74 r116" id="pr_' + n + '" style="border-color:' + c + ';background:#fff"><span class="w116">' + ic(mrk114(k, 0, 0, 100, { c: c }), "-36 -86 72 92") + '<b class="q85">' + NAM114[k] + '<u style="color:' + c + '">' + USE116[k] + "</u><small>" + z + "</small></b>" + ic(h, -w / 2 + " -44 " + w + " 56").replace("<svg", '<svg class="s116"') + "</span></div>"; }
     $("poster").innerHTML = '<div class="zhead">THE END MARKS</div>'
       + '<div class="prow r74 r116" id="pr_1" style="border-color:#E08A00;background:#fff"><span class="w116 f116"><b class="q85">capital letter<small>大写字母</small></b><i>…</i><b class="q85">end mark<small>句末标点</small></b></span></div>'
-      + row(2, ".", "句号 · 告诉一件事", [["The"], ["dog"], ["runs"]], 280) + row(3, "?", "问号 · 提问", [["Who"], ["is"], ["it"]], 220) + row(4, "!", "感叹号 · 强烈的感情", [["I"], ["jump"]], 170);
+      + row(2, ".", "句号 · 说一件事", [["The"], ["dog"], ["runs"]], 280) + row(3, "?", "问号 · 提问", [["Who"], ["is"], ["it"]], 220) + row(4, "!", "感叹号 · 强烈的感情", [["I"], ["jump"]], 170);
   }
   function hero20() { return '<svg viewBox="0 0 600 330">' + kill19(R30(10, 60, 580, 262, 30, "#F6D49A", "#C4935A", 7) + [".", "?", "!"].map(function (k, i) { return trk114(k, ofs116(crv114([[190, 316], [250, 230], [380, 180], [420, 84]]), (i - 1) * 70, (i - 1) * 56), { t: "dawn", z: 62, z1: 46, d: 78 }); }).join("") + gAt(84, 312, 1.12, act72("wave", "monkey", { still: 1 })) + gAt(520, 312, 1.12, fig99("frog", "stand", { still: 1 }))) + "</svg>"; }
