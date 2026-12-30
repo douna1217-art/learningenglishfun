@@ -18,7 +18,7 @@
   function ftp116(x, y, k) { return gAt(x, y, k, '<g fill="#9A5A24"><ellipse cx="0" cy="8" rx="9" ry="14"/><circle cx="-10" cy="-10" r="4"/><circle cx="-3" cy="-13" r="4"/><circle cx="4" cy="-13" r="4"/><circle cx="11" cy="-9" r="4"/></g>'); }
   function umt116(n) { // Monkey and the umbrella: the tip makes dots, but the feet leave prints, too
     var i, s = ""; if (n) for (i = 0; i < 5; i++) s += mrk114(".", 78 + i * 62, 296, 70, { c: "#9A5A24" }) + ftp116(100 + i * 62, 262 + (i % 2) * 14, 0.9);
-    return dun114({ t: "dawn", pier: 1, h: s + gAt(n ? 440 : 250, 306, 1.35, act72("point", "monkey", { still: 1 })) + gAt(n ? 505 : 315, 300, 1.18, umb114({ r: 8 })) });
+    return dun114({ t: "dawn", pier: 1, h: s + gAt(n ? 440 : 250, 306, 1.35, act72("wave", "monkey", { still: 1 })) + gAt(n ? 495 : 305, 300, 1.18, umb114({ r: 8 })) + '<circle cx="' + (n ? 481 : 291) + '" cy="186" r="10" fill="#F6D2A2"' + s19("#4A2410", 4.5) + "/>" });
   }
   /* the scooter */
   var DOT116 = [52, 300, 548];
@@ -30,6 +30,7 @@
     return s + sct116(x, 284 - (o.up || 0)) + (o.h || "");
   }
   function rid116(from, to, ms, o, hop, end) { mov98(ms, function (u) { var x = from + (to - from) * u, d = hop == null ? 999 : Math.abs(x - hop); o.up = d < 90 ? 58 * Math.cos(d / 90 * 1.57) : 0; return rod116(x, o); }, end); }
+  function rlp116(ms) { rid116(-80, 690, ms, {}, null, function () { rlp116(ms); }); }
   function per116(n) {
     var s = brd116(lin114([["The"], ["dog"], ["runs"]], ".", 300, 122, 78, { g: 30, mz: 110, max: 500 })), M = lin114.M;
     if (n > 0) s += '<g class="pop"><path d="M' + M + " 178 V136 m-13 14 l13 -15 13 15" + '" fill="none"' + s19(C114["."], 8) + "/>" + R30(Math.min(M, 440) - 118, 184, 236, 60, 14, "#E3EDFF", C114["."], 5) + txt80(n > 1 ? "the end" : "period", Math.min(M, 440), 226, 38, C114["."]) + "</g>" + gAt(180, 300, 0.9, dog105(1, "run", { still: 1 }));
@@ -43,12 +44,13 @@
     return s;
   }
   // one sentence with its picture; m the mark is lit
-  function exa116(L, k, pic, bg, m, zz) { return R30(0, 0, 600, 330, 0, bg) + pic + R30(24, 14, 552, 104, 18, "#fff", K19, 5) + lin114(L, k, 300, 88, zz || 70, { g: 26, mz: (zz || 70) * 1.4, no: !m, max: 500 }) + (m ? '<circle cx="' + lin114.M + '" cy="' + (k === "." ? 76 : 88 - (zz || 70) * 0.47) + '" r="' + (k === "." ? 26 : (zz || 70) * 0.62) + '" fill="none" class="pop"' + s19("#FFB52E", 6) + "/>" : ""); }
+  function lit116(k, y, mz) { var w = k === "?" ? mz * 0.62 : k === "!" ? mz * 0.36 : mz * 0.4, h = k === "." ? mz * 0.4 : mz * 0.98; return '<g class="pop">' + R30(lin114.M - w / 2, y + mz * 0.08 - h, w, h, 10, "#FFE36B") + "</g>"; }
+  function exa116(L, k, pic, bg, m, zz) { var z = zz || 70, t = lin114(L, k, 300, 92, z, { g: 26, mz: z * 1.2, no: !m, max: 500 }); return R30(0, 0, 600, 330, 0, bg) + pic + R30(24, 14, 552, 108, 18, "#fff", K19, 5) + (m ? lit116(k, 92, Math.min(z, 70) * 1.2) : "") + t; }
   function wat116(h) { return h + '<path d="M-10 262 q20 -14 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V334 H-10Z" fill="#7CC8F2"' + s19("#fff", 5) + "/>"; }
-  function exS116(m) { return exa116([["I"], ["swim"]], ".", wat116(gAt(300, 262, 1.3, me111(ME113, "swim", {}))), "#BDE6FB", m); }
+  function exS116(m) { return exa116([["I"], ["swim"]], ".", wat116(gAt(300, 262, 1.3, me111(ME113, "swim", {}).replace(/<ellipse cy="-79" rx="6" ry="7"[^>]*>/g, '<path d="M-8 -82 q8 9 16 0" fill="none" stroke="#1E2A4A" stroke-width="3.2" stroke-linecap="round"/>'))), "#BDE6FB", m); }
   function exW116(m) { return exa116([["Who"], ["is"], ["it"]], "?", '<path d="M-10 262 Q300 226 610 262 V340 H-10Z" fill="#E9C27E"/><path d="M190 322 C170 200 240 176 250 216 C262 160 340 160 346 214 C366 176 432 206 414 322Z" fill="#3DAA5C"' + s19("#1F7A45", 6) + '/><ellipse cx="276" cy="262" rx="19" ry="21" fill="#fff"' + s19(K19, 5) + '/><ellipse cx="326" cy="262" rx="19" ry="21" fill="#fff"' + s19(K19, 5) + '/><circle cx="280" cy="265" r="8" fill="#1E2A4A"/><circle cx="330" cy="265" r="8" fill="#1E2A4A"/>', "#BDE6FB", m); }
   function exC116(m) { return exa116([["Where"], ["is"], ["the"], ["cat"]], "?", R30(0, 276, 600, 60, 0, "#C98F58", K19, 5) + gAt(150, 312, 1.3, fig99("duck", "stand", { still: 1 })) + '<path d="M448 300 q34 -10 30 -50" fill="none"' + s19(K19, 17) + '/><path d="M448 300 q34 -10 30 -50" fill="none"' + s19("#F2A33A", 9) + "/>" + R30(330, 196, 124, 116, 8, "#D9A066", K19, 5) + '<path d="M330 232 H454 M392 196 V232"' + s19("#8A5A34", 5) + "/>", "#FFE3C4", m, 56); }
-  function cjp116(m) { var s = lin114([["The"], ["cat"], ["jumps"]], ".", 300, 112, 80, { g: 30, mz: 112, max: 510, mc: m ? C114["."] : K19 }), M = lin114.M; return R30(0, 0, 600, 330, 0, "#D6F0C6") + R30(0, 284, 600, 50, 0, "#8ED06A", K19, 5) + '<ellipse cx="300" cy="300" rx="52" ry="8" fill="#6DB24C"/><g class="jmp116">' + gAt(300, 300, 1, qud46("cat", {})) + "</g>" + R30(16, 22, 568, 128, 18, "#fff", K19, 5) + s + (m ? '<circle cx="' + M + '" cy="104" r="27" fill="none"' + s19("#FFB52E", 7) + "/>" : ""); }
+  function cjp116(m) { var s = lin114([["The"], ["cat"], ["jumps"]], ".", 300, 112, 80, { g: 30, mz: 112, max: 510, mc: m ? C114["."] : K19 }), M = lin114.M; return R30(0, 0, 600, 330, 0, "#D6F0C6") + R30(0, 284, 600, 50, 0, "#8ED06A", K19, 5) + '<ellipse cx="300" cy="300" rx="52" ry="8" fill="#6DB24C"/><g class="jmp116">' + gAt(300, 300, 1, qud46("cat", {})) + "</g>" + R30(16, 22, 568, 128, 18, "#fff", K19, 5) + (m ? lit116(".", 112, 100) : "") + s; }
   /* under water */
   function glb116(x, y, k) { return gAt(x, y, k, '<circle cy="-6" r="92" fill="#DDF2FF"' + s19("#fff", 7) + "/>" + gAt(-34, 58, 0.92, me111(ME113, "stand", {})) + gAt(40, 58, 0.92, fig99("duck", "stand", { still: 1 })) + '<path d="M-92 24 H92 Q84 88 40 92 H-40 Q-84 88 -92 24Z" fill="#FFC93C"' + s19(K19, 6) + '/><circle cx="104" cy="34" r="15" fill="#FFF6A8"' + s19(K19, 5) + "/>"); }
   function deep116(n) { // n 0 far away, 1 near, 2 in the light, 3 and the mark beside it
@@ -60,7 +62,7 @@
   var FX116 = [];
   function fish116(m, hi) {
     var L = [["The"], ["fish"], ["swims"]], z = 78, s = lin114(L, ".", 300, 134, z, { g: 30, mz: 104, mc: K19, max: 510 }), X = lin114.X, W = lin114.W; FX116 = [X[1] - W[1] * 0.13, X[2] + W[2] * 0.075, lin114.M];
-    return und114({ h: R30(16, 40, 568, 128, 18, "#fff", K19, 5) + s.replace(">fish<", '>f<tspan dx=".1em">ish</tspan><') + (m ? '<circle cx="' + lin114.M + '" cy="124" r="25" fill="none"' + s19("#FFB52E", 7) + "/>" : "") + gAt(300, 262, 0.9, fsw110(1)) });
+    return und114({ h: R30(16, 40, 568, 128, 18, "#fff", K19, 5) + (m ? lit116(".", 134, 92) : "") + s.replace(">fish<", '>f<tspan dx=".1em">ish</tspan><') + gAt(300, 262, 0.9, fsw110(1)) });
   }
   /* the pier */
   function ham116(a) { return '<g transform="rotate(' + a + ')"><path d="M0 0 V-92"' + s19(K19, 13) + '/><path d="M0 0 V-92"' + s19("#C98A4B", 6) + "/>" + R30(-34, -122, 68, 36, 8, "#E5533D", K19, 5) + "</g>"; }
@@ -84,7 +86,7 @@
   function wlr116(o) { o = o || {}; return dun114({ t: "day", pier: 1, h: flg116(FLG116, 516, 314, 0.9) + gAt(o.x || 190, 316, 1.12, tri114({ who: 1, wave: o.wave, a: o.a })) + (o.h || "") }); }
   function crd116(n) { return dun114({ t: "day", h: gAt(96, 318, 1.04, wal114("stand", {})) + '<g class="pop">' + gAt(388, 164, 1.06, cer114({ me: ME113, n: 3 })) + "</g>" }); }
   function acc116(u) { // down the dune: bump, the wheels roll away
-    var s = "", a = 700 * u, W = [[".", 250, -190], ["?", 330, 210], ["!", 280, 60]];
+    var s = "", a = 700 * u, W = [[".", 250, -190], ["?", 330, 210], ["!", 280, 250]];
     if (u < 0.42) { var v = u / 0.42; return dun114({ t: "day", h: '<ellipse cx="330" cy="304" rx="30" ry="14" fill="#8FA0B8"' + s19(K19, 5) + "/>" + '<g transform="translate(' + (60 + 200 * v) + " " + (250 + 50 * v) + ') rotate(8)">' + tri114({ who: 1, a: 500 * v }) + "</g>" }); }
     var w = (u - 0.42) / 0.58; s = '<ellipse cx="330" cy="304" rx="30" ry="14" fill="#8FA0B8"' + s19(K19, 5) + "/>" + gAt(452, 318 - 46 * Math.sin(Math.PI * Math.min(1, w * 1.6)), 1, wal114("sit")) + gAt(262, 318, 0.95, tri114({ w: [0, 0, 0] }));
     s += W.map(function (q, i) { return gAt(q[1] + q[2] * w * 1.7, 250 - 36 * Math.abs(Math.sin(w * 7 + i)) - 34 * w * (i === 2 ? 1.6 : 1) + (i === 0 ? 24 : 0), 0.95 - 0.3 * w, whl114(q[0], 34, a * (i ? 1 : -1))); }).join("");
