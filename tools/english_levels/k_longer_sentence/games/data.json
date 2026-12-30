@@ -1,0 +1,1104 @@
+{
+"G1": [
+{
+"id": "straw",
+"vt": "🐶 The little dog comes!",
+"tag": "a",
+"ro": [
+"📯 big",
+"📯 little"
+],
+"ra": "📯 little",
+"A": [
+"big",
+"little"
+],
+"w": "little",
+"P": [
+[
+"The",
+"b"
+],
+[
+"little",
+"g"
+],
+[
+"dog",
+"b"
+],
+[
+"comes!",
+"o"
+]
+],
+"q": "The ... dog comes!",
+"an": "dog",
+"n": "n1_straw",
+"c": "c1_straw",
+"X": {
+"big": "x1_straw_big"
+}
+},
+{
+"id": "moss",
+"vt": "🐸 The big frog comes!",
+"tag": "a",
+"ro": [
+"📯 big",
+"📯 little"
+],
+"ra": "📯 big",
+"A": [
+"big",
+"little"
+],
+"w": "big",
+"P": [
+[
+"The",
+"b"
+],
+[
+"big",
+"g"
+],
+[
+"frog",
+"b"
+],
+[
+"comes!",
+"o"
+]
+],
+"q": "The ... frog comes!",
+"an": "frog",
+"n": "n1_moss",
+"c": "c1_moss",
+"X": {
+"little": "x1_moss_little"
+}
+},
+{
+"id": "feather",
+"vt": "🐦 The red bird comes!",
+"tag": "a",
+"ro": [
+"📯 yellow",
+"📯 red",
+"📯 blue"
+],
+"ra": "📯 red",
+"A": [
+"yellow",
+"red",
+"blue"
+],
+"w": "red",
+"P": [
+[
+"The",
+"b"
+],
+[
+"red",
+"g"
+],
+[
+"bird",
+"b"
+],
+[
+"comes!",
+"o"
+]
+],
+"q": "The ... bird comes!",
+"an": "bird",
+"n": "n1_feather",
+"c": "c1_feather",
+"X": {
+"yellow": "x1_feather_yellow",
+"blue": "x1_feather_blue"
+}
+}
+],
+"G2": [
+{
+"id": "hill",
+"vt": "🛩️ The airship flies to the hill!",
+"tag": "b",
+"ro": [
+"📍 to the pond",
+"📍 to the hill",
+"📍 to the yard"
+],
+"ra": "📍 to the hill",
+"A": [
+"pond",
+"hill",
+"yard"
+],
+"w": "hill",
+"P": [
+[
+"The airship",
+"b"
+],
+[
+"flies",
+"o"
+],
+[
+"to the hill!",
+"g"
+]
+],
+"q": "The airship flies ...",
+"X": {
+"pond": "x2_hill_pond",
+"yard": "x2_hill_yard"
+}
+},
+{
+"id": "pond",
+"vt": "🛩️ The airship flies to the pond!",
+"tag": "b",
+"ro": [
+"📍 to the hill",
+"📍 to the yard",
+"📍 to the pond"
+],
+"ra": "📍 to the pond",
+"A": [
+"hill",
+"yard",
+"pond"
+],
+"w": "pond",
+"P": [
+[
+"The airship",
+"b"
+],
+[
+"flies",
+"o"
+],
+[
+"to the pond!",
+"g"
+]
+],
+"q": "The airship flies ...",
+"X": {
+"hill": "x2_pond_hill",
+"yard": "x2_pond_yard"
+}
+},
+{
+"id": "yard",
+"vt": "🛩️ The airship flies to the yard!",
+"tag": "b",
+"ro": [
+"📍 to the hill",
+"📍 to the yard",
+"📍 to the pond"
+],
+"ra": "📍 to the yard",
+"A": [
+"hill",
+"yard",
+"pond"
+],
+"w": "yard",
+"P": [
+[
+"The airship",
+"b"
+],
+[
+"flies",
+"o"
+],
+[
+"to the yard!",
+"g"
+]
+],
+"q": "The airship flies ...",
+"X": {
+"hill": "x2_yard_hill",
+"pond": "x2_yard_pond"
+}
+}
+],
+"G3": [
+{
+"id": "bridge",
+"vt": "🐇 The little rabbit hops to the bridge!",
+"tag": "c",
+"ro": [
+"The little rabbit hops to the bridge!",
+"The big rabbit hops to the bridge!",
+"The little rabbit hops to the house!"
+],
+"ra": "The little rabbit hops to the bridge!",
+"q": "The little rabbit hops to the bridge!",
+"s": "s3_little_bridge",
+"who": "little",
+"pl": "bridge",
+"P": [
+[
+"The",
+"b"
+],
+[
+"little",
+"g"
+],
+[
+"rabbit",
+"b"
+],
+[
+"hops",
+"o"
+],
+[
+"to the bridge!",
+"g"
+]
+],
+"XW": "x3w_little",
+"XP": {
+"house": "x3p_bridge_house",
+"tree": "x3p_bridge_tree"
+}
+},
+{
+"id": "house",
+"vt": "🐇 The big rabbit hops to the house!",
+"tag": "c",
+"ro": [
+"The big rabbit hops to the house!",
+"The little rabbit hops to the house!",
+"The big rabbit hops to the tree!"
+],
+"ra": "The big rabbit hops to the house!",
+"q": "The big rabbit hops to the house!",
+"s": "s3_big_house",
+"who": "big",
+"pl": "house",
+"P": [
+[
+"The",
+"b"
+],
+[
+"big",
+"g"
+],
+[
+"rabbit",
+"b"
+],
+[
+"hops",
+"o"
+],
+[
+"to the house!",
+"g"
+]
+],
+"XW": "x3w_big",
+"XP": {
+"bridge": "x3p_house_bridge",
+"tree": "x3p_house_tree"
+}
+},
+{
+"id": "tree",
+"vt": "🐇 The little rabbit hops to the tree!",
+"tag": "c",
+"ro": [
+"The little rabbit hops to the tree!",
+"The big rabbit hops to the tree!",
+"The little rabbit hops to the bridge!"
+],
+"ra": "The little rabbit hops to the tree!",
+"q": "The little rabbit hops to the tree!",
+"s": "s3_little_tree",
+"who": "little",
+"pl": "tree",
+"P": [
+[
+"The",
+"b"
+],
+[
+"little",
+"g"
+],
+[
+"rabbit",
+"b"
+],
+[
+"hops",
+"o"
+],
+[
+"to the tree!",
+"g"
+]
+],
+"XW": "x3w_little",
+"XP": {
+"bridge": "x3p_tree_bridge",
+"house": "x3p_tree_house"
+}
+}
+],
+"G4": [
+{
+"id": "one",
+"vt": "🦉 The frog sings.",
+"tag": "d",
+"ro": [
+"The frog sings.",
+"The bird sings.",
+"The dog runs."
+],
+"ra": "The frog sings.",
+"q": "Who sings?",
+"P": [
+[
+"The frog",
+"b"
+],
+[
+"sings.",
+"o"
+]
+],
+"N": [
+[
+"leaf",
+1,
+1
+]
+],
+"Q": []
+},
+{
+"id": "two",
+"vt": "🦉 The big frog sings.",
+"tag": "d",
+"ro": [
+"The big frog sings.",
+"The little frog sings.",
+"The big dog runs."
+],
+"ra": "The big frog sings.",
+"q": "Who sings?",
+"P": [
+[
+"The",
+"b"
+],
+[
+"big",
+"g"
+],
+[
+"frog",
+"b"
+],
+[
+"sings.",
+"o"
+]
+],
+"N": [
+[
+"stone",
+1,
+1
+],
+[
+"log",
+0,
+0
+]
+],
+"Q": [
+{
+"k": "which",
+"A": [
+"little",
+"big"
+],
+"w": "big"
+}
+]
+},
+{
+"id": "three",
+"vt": "🦉 The little frog sings on the log.",
+"tag": "d",
+"ro": [
+"The little frog sings on the log.",
+"The big frog sings on the log.",
+"The little frog sings on the stone."
+],
+"ra": "The little frog sings on the log.",
+"q": "Who sings?",
+"P": [
+[
+"The",
+"b"
+],
+[
+"little",
+"g"
+],
+[
+"frog",
+"b"
+],
+[
+"sings",
+"o"
+],
+[
+"on the log.",
+"g"
+]
+],
+"N": [
+[
+"log",
+0,
+1
+],
+[
+"log2",
+1,
+0
+],
+[
+"stone",
+0,
+0
+]
+],
+"Q": [
+{
+"k": "which",
+"A": [
+"big",
+"little"
+],
+"w": "little"
+},
+{
+"k": "where",
+"A": [
+"stone",
+"log"
+],
+"w": "log"
+}
+]
+}
+],
+"FREE": {
+"an": [
+"dog",
+"frog",
+"rabbit"
+],
+"ki": [
+"",
+"big",
+"little"
+],
+"wo": [
+"",
+"barn",
+"pond"
+],
+"S": {
+"f_dog_x_x": [
+"The dog runs!",
+[
+[
+"The dog",
+"b"
+],
+[
+"runs!",
+"o"
+]
+]
+],
+"f_dog_x_barn": [
+"The dog runs to the barn!",
+[
+[
+"The dog",
+"b"
+],
+[
+"runs",
+"o"
+],
+[
+"to the barn!",
+"g"
+]
+]
+],
+"f_dog_x_pond": [
+"The dog runs to the pond!",
+[
+[
+"The dog",
+"b"
+],
+[
+"runs",
+"o"
+],
+[
+"to the pond!",
+"g"
+]
+]
+],
+"f_dog_big_x": [
+"The big dog runs!",
+[
+[
+"The",
+"b"
+],
+[
+"big",
+"g"
+],
+[
+"dog",
+"b"
+],
+[
+"runs!",
+"o"
+]
+]
+],
+"f_dog_big_barn": [
+"The big dog runs to the barn!",
+[
+[
+"The",
+"b"
+],
+[
+"big",
+"g"
+],
+[
+"dog",
+"b"
+],
+[
+"runs",
+"o"
+],
+[
+"to the barn!",
+"g"
+]
+]
+],
+"f_dog_big_pond": [
+"The big dog runs to the pond!",
+[
+[
+"The",
+"b"
+],
+[
+"big",
+"g"
+],
+[
+"dog",
+"b"
+],
+[
+"runs",
+"o"
+],
+[
+"to the pond!",
+"g"
+]
+]
+],
+"f_dog_little_x": [
+"The little dog runs!",
+[
+[
+"The",
+"b"
+],
+[
+"little",
+"g"
+],
+[
+"dog",
+"b"
+],
+[
+"runs!",
+"o"
+]
+]
+],
+"f_dog_little_barn": [
+"The little dog runs to the barn!",
+[
+[
+"The",
+"b"
+],
+[
+"little",
+"g"
+],
+[
+"dog",
+"b"
+],
+[
+"runs",
+"o"
+],
+[
+"to the barn!",
+"g"
+]
+]
+],
+"f_dog_little_pond": [
+"The little dog runs to the pond!",
+[
+[
+"The",
+"b"
+],
+[
+"little",
+"g"
+],
+[
+"dog",
+"b"
+],
+[
+"runs",
+"o"
+],
+[
+"to the pond!",
+"g"
+]
+]
+],
+"f_frog_x_x": [
+"The frog jumps!",
+[
+[
+"The frog",
+"b"
+],
+[
+"jumps!",
+"o"
+]
+]
+],
+"f_frog_x_barn": [
+"The frog jumps to the barn!",
+[
+[
+"The frog",
+"b"
+],
+[
+"jumps",
+"o"
+],
+[
+"to the barn!",
+"g"
+]
+]
+],
+"f_frog_x_pond": [
+"The frog jumps to the pond!",
+[
+[
+"The frog",
+"b"
+],
+[
+"jumps",
+"o"
+],
+[
+"to the pond!",
+"g"
+]
+]
+],
+"f_frog_big_x": [
+"The big frog jumps!",
+[
+[
+"The",
+"b"
+],
+[
+"big",
+"g"
+],
+[
+"frog",
+"b"
+],
+[
+"jumps!",
+"o"
+]
+]
+],
+"f_frog_big_barn": [
+"The big frog jumps to the barn!",
+[
+[
+"The",
+"b"
+],
+[
+"big",
+"g"
+],
+[
+"frog",
+"b"
+],
+[
+"jumps",
+"o"
+],
+[
+"to the barn!",
+"g"
+]
+]
+],
+"f_frog_big_pond": [
+"The big frog jumps to the pond!",
+[
+[
+"The",
+"b"
+],
+[
+"big",
+"g"
+],
+[
+"frog",
+"b"
+],
+[
+"jumps",
+"o"
+],
+[
+"to the pond!",
+"g"
+]
+]
+],
+"f_frog_little_x": [
+"The little frog jumps!",
+[
+[
+"The",
+"b"
+],
+[
+"little",
+"g"
+],
+[
+"frog",
+"b"
+],
+[
+"jumps!",
+"o"
+]
+]
+],
+"f_frog_little_barn": [
+"The little frog jumps to the barn!",
+[
+[
+"The",
+"b"
+],
+[
+"little",
+"g"
+],
+[
+"frog",
+"b"
+],
+[
+"jumps",
+"o"
+],
+[
+"to the barn!",
+"g"
+]
+]
+],
+"f_frog_little_pond": [
+"The little frog jumps to the pond!",
+[
+[
+"The",
+"b"
+],
+[
+"little",
+"g"
+],
+[
+"frog",
+"b"
+],
+[
+"jumps",
+"o"
+],
+[
+"to the pond!",
+"g"
+]
+]
+],
+"f_rabbit_x_x": [
+"The rabbit hops!",
+[
+[
+"The rabbit",
+"b"
+],
+[
+"hops!",
+"o"
+]
+]
+],
+"f_rabbit_x_barn": [
+"The rabbit hops to the barn!",
+[
+[
+"The rabbit",
+"b"
+],
+[
+"hops",
+"o"
+],
+[
+"to the barn!",
+"g"
+]
+]
+],
+"f_rabbit_x_pond": [
+"The rabbit hops to the pond!",
+[
+[
+"The rabbit",
+"b"
+],
+[
+"hops",
+"o"
+],
+[
+"to the pond!",
+"g"
+]
+]
+],
+"f_rabbit_big_x": [
+"The big rabbit hops!",
+[
+[
+"The",
+"b"
+],
+[
+"big",
+"g"
+],
+[
+"rabbit",
+"b"
+],
+[
+"hops!",
+"o"
+]
+]
+],
+"f_rabbit_big_barn": [
+"The big rabbit hops to the barn!",
+[
+[
+"The",
+"b"
+],
+[
+"big",
+"g"
+],
+[
+"rabbit",
+"b"
+],
+[
+"hops",
+"o"
+],
+[
+"to the barn!",
+"g"
+]
+]
+],
+"f_rabbit_big_pond": [
+"The big rabbit hops to the pond!",
+[
+[
+"The",
+"b"
+],
+[
+"big",
+"g"
+],
+[
+"rabbit",
+"b"
+],
+[
+"hops",
+"o"
+],
+[
+"to the pond!",
+"g"
+]
+]
+],
+"f_rabbit_little_x": [
+"The little rabbit hops!",
+[
+[
+"The",
+"b"
+],
+[
+"little",
+"g"
+],
+[
+"rabbit",
+"b"
+],
+[
+"hops!",
+"o"
+]
+]
+],
+"f_rabbit_little_barn": [
+"The little rabbit hops to the barn!",
+[
+[
+"The",
+"b"
+],
+[
+"little",
+"g"
+],
+[
+"rabbit",
+"b"
+],
+[
+"hops",
+"o"
+],
+[
+"to the barn!",
+"g"
+]
+]
+],
+"f_rabbit_little_pond": [
+"The little rabbit hops to the pond!",
+[
+[
+"The",
+"b"
+],
+[
+"little",
+"g"
+],
+[
+"rabbit",
+"b"
+],
+[
+"hops",
+"o"
+],
+[
+"to the pond!",
+"g"
+]
+]
+]
+}
+}
+}
