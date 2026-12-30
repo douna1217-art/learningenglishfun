@@ -1,4 +1,4 @@
-# Kindergarten, level 18: plan, version 2, the upgrade (2026-12-30, checked by the helper, waits for the owner)
+# Kindergarten, level 18: plan, version 2, the upgrade (2026-12-30, checked by the helper, approved by the owner 2026-12-30)
 `k-end-marks`, "Three Strange Tracks" 《三串怪脚印》 L.K.2.b Recognize and name end punctuation. Third level of the unit Write It Right and the last level of Kindergarten: it ends with the graduation party.
 
 - Known: a sentence tells who and does what (14); it starts with a capital letter (16); the word I (17). The period was printed all the time, but never asked.
