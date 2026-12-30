@@ -8,7 +8,7 @@ def line(k, sp, en):
 RU = {'for': 'The word for, tells who gets it.', 'with': 'The word with, tells who is together.'}
 def item(g, id, k, w, q, yes, em, A, X, R, **o):
     assert w in A and set(X) == set(A) - {w} and set(R) == set(A); line('q%d_%s' % (g, id), 't', q); line('a%d_%s' % (g, id), 't', yes)
-    for x, t in X.items(): line('x%d_%s_%s' % (g, id, x), 't', t + ' ' + RU[k])
+    for x, t in X.items(): line('x%d_%s_%s' % (g, id, x), 't', t + ' ' + ('The word for, tells who gets the song.' if (g, id) == (4, 'sing') else RU[k]))
     D['G%d' % g].append(dict(id=id, k=k, vt=em + ' ' + yes, tag='abcd'[g - 1], q=q, ro=[R[x] for x in A], ra=R[w], A=A, w=w, s='q%d_%s' % (g, id), X={x: 'x%d_%s_%s' % (g, id, x) for x in X}, **o))
 # game 1: three windows, always the same
 W = ['elephant', 'mouse', 'mom']; R1 = dict(elephant='🐘 Elephant', mouse='🐭 Mouse', mom='👩 Mom')
@@ -42,7 +42,7 @@ for k, sp, t in [
     ('fin3', 't', 'Good soup! Elephant tries again.'), ('n3', 't', 'That is much better!'),
     ('fin4', 't', 'What a show! Now, Elephant!'), ('n4', 't', 'Elephant and Mouse are well!'),
     ('free', 't', 'Now you write the card! Tap a gift. Then tap a friend!'), ('m_fr', 't', 'Who gets it? Tap a friend!'), ('m_gi', 't', 'First, tap a gift!'), ('m_sw', 't', 'Now tap the word switch!'),
-    ('g1', 't', 'The party starts! Sing for Elephant, and dance with Mouse!'),
+    ('g1', 't', 'The party starts! Sing for Elephant, and sing with Mouse!'),
     ('tz1', 't', 'The next morning, everybody is well. But where is Duck? Tap the picture!'), ('z_sick', 't', 'Oh no! Now Duck is sick!'), ('z_card', 't', 'Look, the little cart! The soup is for Duck.'), ('z_with', 't', 'Elephant and Mouse stay with Duck.'),
     ('z_next', 't', 'Duck reads a book in bed. Oh no! The pages fly away! Who does what?')]: line(k, sp, t)
 al = [t for _, _, t in L]; bad = re.compile(r"\b(he|she|him|her|his|hers|blank|lunar|into|which|under|behind|turn|without|because|of|achoo)\b", re.I); hit = [t for t in al if bad.search(t)]; assert not hit, hit

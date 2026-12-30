@@ -1,0 +1,301 @@
+{
+"G1": [
+{
+"id": "barn",
+"k": "to",
+"vt": "🐑 The sheep walks to the barn!",
+"tag": "a",
+"q": "Get the sheep! It walks to the barn!",
+"ro": [
+"from the tree to the barn",
+"from the barn to the tree",
+"from the tree to the pond"
+],
+"ra": "from the tree to the barn",
+"A": [
+"tb",
+"bt",
+"tp"
+],
+"w": "tb",
+"s": "q1_barn",
+"X": {
+"bt": "x1_barn_bt",
+"tp": "x1_barn_tp"
+}
+},
+{
+"id": "barn2",
+"k": "from",
+"vt": "🐑 The sheep walks from the barn!",
+"tag": "a",
+"q": "Get the sheep! It walks from the barn!",
+"ro": [
+"from the tree to the pond",
+"from the tree to the barn",
+"from the barn to the tree"
+],
+"ra": "from the barn to the tree",
+"A": [
+"tp",
+"tb",
+"bt"
+],
+"w": "bt",
+"s": "q1_barn2",
+"X": {
+"tp": "x1_barn2_tp",
+"tb": "x1_barn2_tb"
+}
+},
+{
+"id": "pond",
+"k": "to",
+"vt": "🐑 The sheep walks to the pond!",
+"tag": "a",
+"q": "Get the sheep! It walks to the pond!",
+"ro": [
+"from the pond to the barn",
+"from the barn to the pond",
+"from the tree to the barn"
+],
+"ra": "from the barn to the pond",
+"A": [
+"pb",
+"bp",
+"tb"
+],
+"w": "bp",
+"s": "q1_pond",
+"X": {
+"pb": "x1_pond_pb",
+"tb": "x1_pond_tb"
+}
+}
+],
+"G2": [
+{
+"id": "wool",
+"k": "both",
+"vt": "🧶 Grandma goes from the farm to the house!",
+"tag": "b",
+"q": "Go from the farm to the house!",
+"ro": [
+"from the farm to the house",
+"from the house to the farm",
+"from the farm to the store"
+],
+"ra": "from the farm to the house",
+"A": [
+"farm_house",
+"house_farm",
+"farm_store"
+],
+"w": "farm_house",
+"s": "q2_wool",
+"X": {},
+"a": "farm",
+"b": "house"
+},
+{
+"id": "bask",
+"k": "both",
+"vt": "🧺 Grandma goes from the store to the house!",
+"tag": "b",
+"q": "Go from the store to the house!",
+"ro": [
+"from the store to the house",
+"from the house to the store",
+"from the store to the farm"
+],
+"ra": "from the store to the house",
+"A": [
+"store_house",
+"house_store",
+"store_farm"
+],
+"w": "store_house",
+"s": "q2_bask",
+"X": {},
+"a": "store",
+"b": "house"
+},
+{
+"id": "sock",
+"k": "both",
+"vt": "🧦 Grandma goes from the house to the sea!",
+"tag": "b",
+"q": "Go from the house to the sea!",
+"ro": [
+"from the house to the sea",
+"from the sea to the house",
+"from the store to the sea"
+],
+"ra": "from the house to the sea",
+"A": [
+"house_sea",
+"sea_house",
+"store_sea"
+],
+"w": "house_sea",
+"s": "q2_sock",
+"X": {},
+"a": "house",
+"b": "sea"
+}
+],
+"G3": [
+{
+"id": "one",
+"k": "from",
+"vt": "⛵ The boat sails from the island to the red hut!",
+"tag": "c",
+"q": "The boat sails from the island to the red hut. Put it in the water!",
+"ro": [
+"🏝️ the island",
+"🗼 the lighthouse",
+"🛖 the red hut"
+],
+"ra": "🏝️ the island",
+"A": [
+"isl",
+"lig",
+"hut"
+],
+"w": "isl",
+"s": "q3_one",
+"X": {
+"lig": "x3_one_lig",
+"hut": "x3_one_hut"
+},
+"a": "isl",
+"b": "hut"
+},
+{
+"id": "two",
+"k": "to",
+"vt": "⛵ The boat sails from the lighthouse to the island!",
+"tag": "c",
+"q": "The boat sails from the lighthouse to the island. Wake up the flamingo there!",
+"ro": [
+"🏝️ the island",
+"🗼 the lighthouse",
+"🛖 the red hut"
+],
+"ra": "🏝️ the island",
+"A": [
+"isl",
+"lig",
+"hut"
+],
+"w": "isl",
+"s": "q3_two",
+"X": {
+"lig": "x3_two_lig",
+"hut": "x3_two_hut"
+},
+"a": "lig",
+"b": "isl"
+},
+{
+"id": "three",
+"k": "from",
+"vt": "⛵ The boat sails from the red hut to the lighthouse!",
+"tag": "c",
+"q": "The boat sails from the red hut to the lighthouse. Put it in the water!",
+"ro": [
+"🏝️ the island",
+"🗼 the lighthouse",
+"🛖 the red hut"
+],
+"ra": "🛖 the red hut",
+"A": [
+"isl",
+"lig",
+"hut"
+],
+"w": "hut",
+"s": "q3_three",
+"X": {
+"isl": "x3_three_isl",
+"lig": "x3_three_lig"
+},
+"a": "hut",
+"b": "lig"
+}
+],
+"G4": [
+{
+"id": "cake",
+"k": "both",
+"vt": "🎂 The cake goes from the store to the table!",
+"tag": "d",
+"q": "The cake is still at the store. We want it on the table!",
+"ro": [
+"From the table to the store!",
+"From the store to the table!"
+],
+"ra": "From the store to the table!",
+"A": [
+"table_store",
+"store_table"
+],
+"w": "store_table",
+"s": "q4_cake",
+"X": {
+"table_store": "x4_cake_table_store"
+},
+"at": "store"
+},
+{
+"id": "drum",
+"k": "both",
+"vt": "🥁 The drum goes from the farm to the table!",
+"tag": "d",
+"q": "The drum is at the farm. We want it on the table!",
+"ro": [
+"From the farm to the table!",
+"From the table to the farm!",
+"From the farm to the store!"
+],
+"ra": "From the farm to the table!",
+"A": [
+"farm_table",
+"table_farm",
+"farm_store"
+],
+"w": "farm_table",
+"s": "q4_drum",
+"X": {
+"table_farm": "x4_drum_table_farm",
+"farm_store": "x4_drum_farm_store"
+},
+"at": "farm"
+},
+{
+"id": "lamps",
+"k": "both",
+"vt": "🏮 The lamps go from the house to the table!",
+"tag": "d",
+"q": "The lamps are at the house. We want them on the table!",
+"ro": [
+"From the house to the store!",
+"From the house to the table!",
+"From the table to the house!"
+],
+"ra": "From the house to the table!",
+"A": [
+"house_store",
+"house_table",
+"table_house"
+],
+"w": "house_table",
+"s": "q4_lamps",
+"X": {
+"house_store": "x4_lamps_house_store",
+"table_house": "x4_lamps_table_house"
+},
+"at": "house"
+}
+]
+}

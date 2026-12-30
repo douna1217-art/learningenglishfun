@@ -13,7 +13,7 @@
     }
     function wrong(v) { var h = gAt(300, 266, 1.12, sho100(it.id, v)); say(it.X[v], function () { SFX.whoosh(); run37(T(300), function (u) { in28("cu", cur99(1 - u, h)); }, function () { SFX.boi55(); in28("cu", cur99(0, "") + '<g class="sha100">' + nos100(it.id) + "</g>"); later(function () { wall(); ask(); }, T(1000)); }); }); }
     function right() {
-      var n = wait60(3, function () { in28("fx", ""); r++; r < R4.length ? shut(item) : last(); }); confetti(20); if (it.k === "with") SFX.wit99(); else SFX.for99(); in28("fx", (it.k === "with" ? '<g class="pop69">' + rin99(it.id === "jump" ? 214 : 300, 78, 0.9) + "</g>" : '<g class="pop69">' + rib99(244, 116, 338, 150) + "</g>") + gAt(0, 246, 1, tag100(sen100(it), 300, 52, 0.8)));
+      var n = wait60(3, function () { in28("fx", ""); r++; r < R4.length ? shut(item) : last(); }); confetti(20); if (it.k === "with") SFX.wit99(); else SFX.for99(); in28("fx", (it.k === "with" ? '<g class="pop69">' + rin99(it.id === "jump" ? 214 : 300, 78, 0.9) + "</g>" : '<g class="pop69">' + rib99(238, 128, 322, 178) + "</g>") + gAt(0, 246, 1, tag100(sen100(it), 300, 52, 0.8)));
       say("a4_" + it.id, n); later(snd, T(1500)); later(n, T(3000)); fst69(9 + r, 300, 120, n);
     }
     function shut(f) { SFX.whoosh(); run37(T(320), function (u) { in28("cu", cur99(1 - u, "")); }, f); }
@@ -22,7 +22,7 @@
     window.__d = function () { return hk73(S, my, X, Y, it.A, { w: it.w, r: r, id: it.id }); };
     item();
   }
-  function aud100() { return rom99({ t: "night" }).replace(/<rect x="452"[^]*$/, "") + R30(-6, 268, 612, 72, 0, "#C98A4B", K19, 5) + gAt(300, 330, 0.5, bed99({ red: 1, mouse: 1, wave: 1, face: "happy" })); }
+  function aud100() { return rom99({ t: "night" }).replace(/<rect x="452"[^]*$/, "") + R30(-6, 268, 612, 72, 0, "#C98A4B", K19, 5) + gAt(300, 340, 0.5, bed99({ red: 1, mouse: 1, wave: 1, face: "happy" })); }
   function open4g100(cb) { world('<g pointer-events="none"><g id="cv">' + cur99(0, "") + "</g>" + gAt(118, 330, 0.44, bed99({ red: 1, mouse: 1, wave: 1, face: "happy" })) + "</g>" + lay59(["st"])); in28("st", bar69(9)); SFX.mus100(); var h = [["bear", 250], ["frog", 338], ["duck", 408]].map(function (q) { return gAt(q[1], 266, 1.1, fig99(q[0], "wave", {})); }).join("") + gAt(474, 266, 0.86, sit46("cat", {})), k = -1; later(function () { run37(T(700), function (u) { var q = Math.floor(u * 12); if (q !== k) { k = q; in28("cv", cur99(u, h)); } }, null); }, T(1200)); opn60("i4", 3, [], cb); }
   /* ---- free: Your Card. A gift, a friend, and the word switch ---- */
   var GF100 = ["kite", "ball", "drum"], FR100 = ["bear", "frog", "duck"];

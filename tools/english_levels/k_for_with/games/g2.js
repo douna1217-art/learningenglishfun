@@ -14,7 +14,7 @@
     }
     function tap() { if (!can28(my, S)) return; S.busy = true; hush(); note(""); SFX.tap97(); if (L) L.on = 0; mv73("cd", 1000, 170, 1); var v = it.A[cur], ok = v === it.w; if (ok) { mark(!miss, rcq55(it, "kd-")); yes100(it); } else { miss = true; no69(); } SFX.clo55(); var x0 = cx; run37(T(260), function (u) { cx = mix47(x0, 190, u); put(); }, function () { ok ? right(v) : wrong(v); }); }
     // this car gets a rain cloud
-    function wrong(v) { SFX.rai99(); in28("rn", '<g id="rc">' + gAt(0, 0, 1.7, fog100().replace("#F4F6FB", "#6C7A94").replace("#C5CFE2", "#4A5670")) + '</g><svg y="96" width="600" height="190" viewBox="0 96 600 190">' + drp99(38) + "</svg>"); run37(T(420), function (u) { mv73("rc", mix47(-200, 250, es39(u)), 78, 1); }, function () { later(function () { say(it.X[v], function () { in28("rn", ""); film(0); ask(); }); }, T(450)); }); }
+    function wrong(v) { SFX.rai99(); in28("rn", '<g id="rc">' + gAt(0, 0, 1.7, fog100().replace("#F4F6FB", "#6C7A94").replace("#C5CFE2", "#4A5670")) + '</g><svg y="96" width="600" height="190" viewBox="0 96 600 190">' + drp99(38) + "</svg>"); run37(T(420), function (u) { mv73("rc", mix47(-200, 250, es39(u)), 78, 1); }, function () { if (v === "back") later(function () { car(v, 1); SFX.ding(); }, T(1300)); later(function () { say(it.X[v], function () { in28("rn", ""); cur = (cur + 1) % it.A.length; film(1); ask(); }); }, T(450)); }); }
     function right(v) {
       var n = wait60(2, function () { later(away, T(600)); }); confetti(14); in28("fx", tag100(sen100(it), 300, 62, 0.86));
       if (it.k === "with") { SFX.wit99(); in28("fx", tag100(sen100(it), 300, 62, 0.86) + '<g class="pop69">' + rin99(440, 190, 1.3) + "</g>"); if (it.id === "sing") SFX.mus100(); }

@@ -56,12 +56,14 @@
   function car100(id, v, g) {
     var F = function (o) { return gAt(48, -4, 1.18, o); };
     if (id === "sing") { var D = function (p, s) { return gAt(-44, 0, 1.02, fig99("duck", p, {})) + (s ? gAt(-44, -114, 0.72, sin100(0, 0)) : ""); }; return v === "both" ? [D("sing", 1) + gAt(42, -30, 0.8, sit46("cat", { face: "o" })) + gAt(46, -114, 0.72, sin100(0, 0)), ""] : v === "duck" ? [D("sing", 1), gAt(420, 262, 1.1, sit46("cat", {}))] : [D("clap"), gAt(420, 262, 1.1, sit46("cat", { face: "o" })) + sin100(420, 140)]; }
-    if (v === "both") return [gAt(-40, -2, 0.96, fig99("bear", "wave", {})) + F(fig99("frog", "wave", {})), ""];
+    if (v === "both") return [gAt(-42, -2, 0.8, fig99("bear", "wave", {})) + F(fig99("frog", "wave", {})), ""];
     if (v === "alone") return [F(fig99("frog", "stand", { still: 1 })), gAt(424, 262, 1.02, fig99("bear", "wave", {}))];
     if (v === "give") return [F(hnd100("frog", [44, -46], { x: g ? "" : gAt(47, -56, 0.76, flr100(0, 0)) })), gAt(430, 262, 1.02, '<g transform="scale(-1 1)">' + hnd100("bear", [62, -66], { x: g ? flr100(66, -78) : "", op: g }) + "</g>")];
-    return [F(hnd100("frog", [44, -46], {})), gAt(430, 262, 1.02, '<g transform="scale(-1 1)">' + hnd100("bear", [66, -66], { x: flr100(72, -78) }) + "</g>")];
+    return [F(hnd100("frog", [44, -46], { x: g ? gAt(47, -56, 0.76, flr100(0, 0)) : "" })), gAt(430, 262, 1.02, '<g transform="scale(-1 1)">' + hnd100("bear", [66, -66], { x: g ? "" : flr100(72, -78), op: g }) + "</g>")];
   }
   /* ---------- game 3: the kitchen. The pot is high, so the little ones stand on a box ---------- */
+  // an empty bowl and a spoon on the table: here somebody eats
+  var kit100 = kit99; kit99 = function (o) { o = o || {}; var q = {}, k; for (k in o) q[k] = o[k]; if (!o.soup) q.h = gAt(306, 233, 1, '<path d="M-22 -14 H22 Q20 2 9 4 H-9 Q-20 2 -22 -14Z" fill="#2F7FD9"' + s19(K19, 4) + '/><ellipse cy="-14" rx="22" ry="5.500" fill="#fff"' + s19(K19, 3.4) + "/>") + (o.h || ""); return kit100(q); };
   function box100(x, h) { return R30(x - 34, 300 - h, 68, h, 5, "#7DB3E8", K19, 5) + '<path d="M' + (x - 26) + " " + (300 - h / 2) + " H" + (x + 26) + '"' + s19("#fff", 5) + "/>"; }
   function stc100(w, wild) {
     var b = w === "bear", H = b ? [50, -112] : w === "duck" ? [34, -66] : [36, -58], E = b ? [66, -100] : [58, -50], f = F99[w], dn = [f.sh[0] - f.A * 0.35, f.sh[1] + f.A * 0.95];
