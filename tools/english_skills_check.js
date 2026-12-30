@@ -85,15 +85,18 @@ setTimeout(() => { console.log("TIMED OUT: english_skills_check took over 420 s"
       S.refresh(); out.push(my()); q('[data-g="Grade 1"]').click(); out.push(!!q(".lvt")); back(); out.push(my()); back(); q('[data-p="vocab"]').click(); out.push(my()); q('[data-g="Grade 2"]').click(); back(); out.push(my()); back(); q('[data-p="grammar"]').click(); out.push(my());
       C["Grade 1"] = G1; C["Grade 2"] = G2; localStorage.removeItem("lef_skills_grades"); S.refresh(); return out; });
     ok(JSON.stringify(own) === JSON.stringify(["", true, "Grade 1", "", "Grade 2", "Grade 1"]), name + ": each part keeps its own grade", own);
-    // Kindergarten shows its whole plan: 7 units, 18 levels
+    // Kindergarten: 7 units, 18 levels, all made
     await tap(page.locator('#viewSkills [data-g="Kindergarten"]'));
     await page.waitForSelector("#viewSkills .lvt");
     const kg = await page.evaluate(() => { const L = window.EnglishSkills.levels("Kindergarten", "grammar"), q = (s) => document.querySelectorAll("#viewSkills " + s).length; return { units: q(".sku"), casts: q(".sku .cast"), lv: q(".lvt"), off: q(".lvt.off"), ready: L.filter((l) => l.file).length, ids: new Set(L.map((l) => l.id)).size }; });
-    ok(kg.units === 7 && kg.casts === 7 && kg.lv === 18 && kg.ids === 18 && kg.off === 18 - kg.ready, name + ": Kindergarten shows 7 units and 18 levels", kg);
+    ok(kg.units === 7 && kg.casts === 7 && kg.lv === 18 && kg.ids === 18 && kg.off === 0 && kg.ready === 18, name + ": Kindergarten shows 7 units and 18 levels, all open", kg);
     await wide("on the Kindergarten levels");
     await shot("3kinder");
     await tap(page.locator('#viewSkills .lvt[data-id="k-end-marks"]'));
-    ok(await page.isHidden("#readerOverlay"), name + ": a Kindergarten level that is not made yet does not open");
+    await page.waitForSelector("#readerOverlay", { state: "visible" });
+    ok(await page.waitForFunction(() => document.getElementById("readerFrame").contentWindow.location.href.includes("k-end-marks-lesson.html")).then(() => true, () => false), name + ": the last Kindergarten level opens with its lesson");
+    await page.evaluate(() => document.getElementById("readerBack").click());
+    await page.waitForSelector("#readerOverlay", { state: "hidden" });
     await tap(page.locator("#viewSkills [data-sk=back]"));
     await page.evaluate(() => { localStorage.removeItem("lef_skills_grades"); });
     // Grade 1: 9 units, 23 levels, all made (the phonics levels are on hold)
