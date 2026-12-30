@@ -10,9 +10,10 @@ LN = [('a', 'emma', 0, [[1, 'C5'], [.8, 'C5'], [2.2, 'E5'], [1, 'C5'], [.8, 'D5'
       ('d', 'brian', 36, [[1, 'C5'], [.8, 'D5'], [2, 'E5'], [1, 'E5'], [.8, 'G5'], [2.2, 'A5', 'G5'], [.9, 'G5'], [1.1, 'E5'], [.9, 'D5'], [1.5, 'A4']])]
 GN = {}
 def band(verb=''):
+    hz = lambda m: 440 * 2 ** ((m + 2 - 69) / 12)   # the voices sound 10 (22) half tones lower than written = 2 above C, so the band plays 2 higher, too
     L = int(tim(INTRO + TOTAL) * SR) + SR; o = np.zeros(L); rng = np.random.default_rng(97)
     def put(y, b, g): p = int(tim(b) * SR); y = y[:max(0, L - p)]; o[p:p + len(y)] += g * y
-    U = lambda d: np.arange(int(d * SR)) / SR; fq = lambda m: 440 * 2 ** ((m - 69) / 12)
+    U = lambda d: np.arange(int(d * SR)) / SR; fq = hz
     def flt(y, lo, hi): f = np.fft.rfft(y); h = np.maximum(np.fft.rfftfreq(len(y), 1 / SR), 1); return np.fft.irfft(f / (1 + (h / hi) ** 4) / (1 + (lo / h) ** 4), len(y))
     nz = lambda d: rng.normal(size=int(d * SR))
     def gui(d): # the scraper: a stick over the ribs, every rib one tick

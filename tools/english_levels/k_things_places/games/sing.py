@@ -19,6 +19,7 @@ GN = dict(hey=1.3)
 CH = 'Am E  Am Am Am E  Am Am Dm Am  C C F C  Dm Am E Am  Am Am'.split()
 CHD = dict(Am=(69, 72, 76), E=(68, 71, 76), Dm=(69, 74, 77), C=(67, 72, 76), F=(69, 72, 77)); RT = dict(Am=45, E=40, Dm=50, C=48, F=41)
 def band(verb=''):
+    hz = lambda m: 440 * 2 ** ((m + 2 - 69) / 12)   # the voices sound 10 (22) half tones lower than written = 2 above C, so the band plays 2 higher, too
     L = int(tim(INTRO + TOTAL) * SR) + SR; o = np.zeros(L); rng = np.random.default_rng(15)
     def put(y, b, g): p = int(tim(b) * SR); y = y[:max(0, L - p)]; o[p:p + len(y)] += g * y
     U = lambda d: np.arange(int(d * SR)) / SR; nz = lambda d: rng.normal(size=int(d * SR))

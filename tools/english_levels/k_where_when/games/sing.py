@@ -11,6 +11,7 @@ def four(k, b, up): # one round of eight beats: a call and its answer
 LN = four(1, 0, 0) + four(2, 16, 1) + [('end', 'emma', 32, [[.75, 'E5'], [.75, 'G5'], [1.5, 'A5', 'G5']]), ('end2', 'brian', 36, [[.4, 'E5'], [.4, 'E5'], [.9, 'G5'], [.4, 'D5'], [1.4, 'D5', 'C5']])]
 GN = {}
 def band(verb=''):
+    hz = lambda m: 440 * 2 ** ((m + 2 - 69) / 12)   # the voices sound 10 (22) half tones lower than written = 2 above C, so the band plays 2 higher, too
     L = int(tim(INTRO + TOTAL) * SR) + SR; o = np.zeros(L); rng = np.random.default_rng(83)
     def put(y, b, g): p = int(tim(b) * SR); y = y[:max(0, L - p)]; o[p:p + len(y)] += g * y
     U = lambda d: np.arange(int(d * SR)) / SR
@@ -20,10 +21,10 @@ def band(verb=''):
     def tilli(): u = U(.1); return np.sin(2 * np.pi * (330 + 60 * np.exp(-u * 80)) * u) * np.exp(-u * 42) * .7 + flt(nz(.1), 1200, 5200) * np.exp(-u * 90) * .5 # the thin stick on the high side
     def clap(): u = U(.16); e = sum(np.where(u > t, np.exp(-(u - t) * 80), 0) for t in (0, .012, .026)); return flt(nz(.16), 900, 3400) * e
     def pluck(m, d): # one bright string, a finger on every note
-        P = max(2, int(SR / (440 * 2 ** ((m - 69) / 12)))); n = int(d * SR); b = rng.uniform(-1, 1, P); y = np.zeros(n); y[:P] = b[:n]
+        P = max(2, int(SR / (hz(m)))); n = int(d * SR); b = rng.uniform(-1, 1, P); y = np.zeros(n); y[:P] = b[:n]
         for i in range(P, n, P): q = y[i - P:i]; r = np.roll(q, 1); y[i:i + P] = (.62 * q + .38 * r)[:max(0, min(P, n - i))] * .985
         return flt(y, 350, 6500) * np.minimum(1, (d - U(d)[:n]) / .02)
-    def bass(m, d): u = U(d); f = 440 * 2 ** ((m - 69) / 12); return (np.sin(2 * np.pi * f * u) + .4 * np.sin(4 * np.pi * f * u) + .15 * np.sin(6 * np.pi * f * u)) * np.minimum(1, u / .006) * np.minimum(1, (d - u) / .03) * np.exp(-u * 1.5)
+    def bass(m, d): u = U(d); f = hz(m); return (np.sin(2 * np.pi * f * u) + .4 * np.sin(4 * np.pi * f * u) + .15 * np.sin(6 * np.pi * f * u)) * np.minimum(1, u / .006) * np.minimum(1, (d - u) / .03) * np.exp(-u * 1.5)
     D1, D2, T, CL = dagga(), dagga(.6), tilli(), clap(); E = INTRO + 40; sw = .64
     RT = [36, 36, 36, 36, 41, 41, 43, 36]; RF = [(0, 72), (sw, 72), (1, 76), (1 + sw, 72), (2, 77), (2 + sw, 76), (3, 72), (3 + sw, 70)]; RG = [(0, 72), (sw, 72), (1, 79), (1 + sw, 77), (2, 76), (2 + sw, 77), (3, 76), (3 + sw, 72)]
     for b in range(0, E):

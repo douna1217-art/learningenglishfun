@@ -1,4 +1,4 @@
-# Kindergarten, level 15: plan, version 2 (2026-12-30, checked by the helper, waits for the owner)
+# Kindergarten, level 15: plan, version 2 (2026-12-30, checked by the helper, approved by the owner 2026-12-30)
 `k-longer-sentence`, "The Foggy Photo" 《模糊的照片》 L.K.1.f Produce and expand complete sentences in shared language activities. (expand; second and last level of the unit Sentences)
 
 - Known: a sentence = who + does what (14); big, little and colours as everyday words; where-words: in, on, by, to, from (10 to 12); where (8).

@@ -15,6 +15,7 @@ GN = {}
 # the knocks at the door, in beats after the intro
 KN = [-4, -3.33, -2, -1.33] + [k * 8 + x for k in range(4) for x in (7, 7.67)] + [39.4, 43.6, 44]
 def band(verb=''):
+    hz = lambda m: 440 * 2 ** ((m + 2 - 69) / 12)   # the voices sound 10 (22) half tones lower than written = 2 above C, so the band plays 2 higher, too
     L = int(tim(INTRO + TOTAL) * SR) + SR; o = np.zeros(L); rng = np.random.default_rng(31)
     def put(y, b, g): p = int(tim(b) * SR); y = y[:max(0, L - p)]; o[p:p + len(y)] += g * y
     U = lambda d: np.arange(int(d * SR)) / SR

@@ -1,4 +1,4 @@
-# Kindergarten, level 14: plan, version 3, the upgrade (2026-12-30, checked by the helper, waits for the owner)
+# Kindergarten, level 14: plan, version 3, the upgrade (2026-12-30, checked by the helper, approved by the owner 2026-12-30)
 `k-whole-sentence`, "The Wrong Book" 《送错的书》 L.K.1.f Produce and expand complete sentences in shared language activities. (produce; expand is level 15. First level of the unit Sentences)
 
 - Known: naming words (nouns, levels 1, 2), action words (verbs, 3), who + can + action (4), who (7).

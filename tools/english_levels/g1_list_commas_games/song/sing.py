@@ -18,6 +18,7 @@ CLP = [2, 4.5, 7, 15, 22.6, 23.3, 31.2, 47, 50, 52.5, 55]
 CH = 'C C G G  C C C C  D D G G  C C E E  A A A A  D D G G  C C C C  F F C C  D D G C  C C C'.split()
 CHD = dict(C=(64, 67, 72), G=(65, 67, 71), F=(65, 69, 72), A=(64, 67, 73), D=(66, 69, 72), E=(64, 68, 74)); RT = dict(C=48, G=43, F=41, A=45, D=50, E=40)
 def band(verb=''):
+    hz = lambda m: 440 * 2 ** ((m + 2 - 69) / 12)   # the voices sound 10 (22) half tones lower than written = 2 above C, so the band plays 2 higher, too
     L = int(tim(INTRO + TOTAL) * SR) + SR; o = np.zeros(L); rng = np.random.default_rng(15); n = INTRO + 44
     def put(y, b, g): p = int(tim(b) * SR); y = y[:max(0, L - p)]; o[p:p + len(y)] += g * y
     U = lambda d: np.arange(int(d * SR)) / SR; nz = lambda d: rng.normal(size=int(d * SR))

@@ -12,6 +12,7 @@ GN = {}
 # when the feet stomp (in beats after the intro): as many as the word has
 ST = [b for k in range(5) for b in (k * 8 + 2, k * 8 + 6, k * 8 + 6.75)]
 def band(verb=''):
+    hz = lambda m: 440 * 2 ** ((m + 2 - 69) / 12)   # the voices sound 10 (22) half tones lower than written = 2 above C, so the band plays 2 higher, too
     L = int(tim(INTRO + TOTAL) * SR) + SR; o = np.zeros(L); rng = np.random.default_rng(23)
     def put(y, b, g): p = int(tim(b) * SR); y = y[:max(0, L - p)]; o[p:p + len(y)] += g * y
     U = lambda d: np.arange(int(d * SR)) / SR
@@ -23,7 +24,7 @@ def band(verb=''):
     def broom(d): u = U(d); return flt(nz(d), 2600, 7000) * np.sin(np.pi * u / d) ** 1.4
     def clap(): u = U(.16); e = sum(np.where(u > t, np.exp(-(u - t) * 90), 0) for t in (0, .011, .023)); return flt(nz(.16), 900, 3200) * e
     def bass(m, d): u = U(d); return (np.sin(2 * np.pi * hz(m) * u) + .5 * np.sin(4 * np.pi * hz(m) * u) + .25 * np.sin(6 * np.pi * hz(m) * u)) * np.exp(-u * 5) * np.minimum(1, u / .005) * np.minimum(1, (d - u) / .03)
-    S, B1, B2, B3, C = stomp(), bucket(196), bucket(262), bucket(147), clap(); P1, P2 = spoon(1550), spoon(1960)
+    S, B1, B2, B3, C = stomp(), bucket(220), bucket(294), bucket(165), clap(); P1, P2 = spoon(1550), spoon(1960)
     RT = [36, 43, 41, 43, 36, 41]
     E = INTRO + 44
     for b in range(E):

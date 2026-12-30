@@ -10,9 +10,10 @@ def verse(k, b, up):
 LN = verse(1, 0, 0) + verse(2, 16, 1) + [('end', 'emma', 32, [[.5, 'E5'], [1, 'G5'], [.6, 'E5'], [1.5, 'A5', 'G5']]), ('end2', 'brian', 36, [[.8, 'D5'], [1.2, 'G5'], [1.7, 'D5', 'C5']])]
 GN = {}
 def band(verb=''):
+    hz = lambda m: 440 * 2 ** ((m + 2 - 69) / 12)   # the voices sound 10 (22) half tones lower than written = 2 above C, so the band plays 2 higher, too
     L = int(tim(INTRO + TOTAL) * SR) + SR; o = np.zeros(L); rng = np.random.default_rng(88)
     def put(y, b, g): p = int(tim(b) * SR); y = y[:max(0, L - p)]; o[p:p + len(y)] += g * y
-    U = lambda d: np.arange(int(d * SR)) / SR; fq = lambda m: 440 * 2 ** ((m - 69) / 12)
+    U = lambda d: np.arange(int(d * SR)) / SR; fq = hz
     def flt(y, lo, hi): f = np.fft.rfft(y); h = np.maximum(np.fft.rfftfreq(len(y), 1 / SR), 1); return np.fft.irfft(f / (1 + (h / hi) ** 4) / (1 + (lo / h) ** 4), len(y))
     nz = lambda d: rng.normal(size=int(d * SR))
     def acc(m, d): # the accordion: two reeds a little apart, the bellows push

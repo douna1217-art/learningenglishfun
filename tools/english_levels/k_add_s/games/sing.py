@@ -23,6 +23,7 @@ def ani(w):
     else: u = U(.12); y = np.sin(2 * np.pi * np.cumsum(3100 + 1500 * np.sin(np.pi * u / .12)) / SR) * np.sin(np.pi * u / .12)
     return y / np.abs(y).max()
 def band(verb=''):
+    hz = lambda m: 440 * 2 ** ((m + 2 - 69) / 12)   # the voices sound 10 (22) half tones lower than written = 2 above C, so the band plays 2 higher, too
     L = int(tim(INTRO + TOTAL) * SR) + SR; o = np.zeros(L); rng = np.random.default_rng(17)
     def put(y, b, g): p = int(tim(b) * SR); y = y[:max(0, L - p)]; o[p:p + len(y)] += g * y
     U = lambda d: np.arange(int(d * SR)) / SR
