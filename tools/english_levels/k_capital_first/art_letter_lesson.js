@@ -16,7 +16,7 @@
   function dfo110(n) { return dsk110(gAt(130, 296, 1.7, fig99("duck", "stand", { still: 1 })) + (n > 0 ? gAt(206, 196, 0.9, fth108("blue")) : "") + (n > 1 ? gAt(300, 0, 1, gAt(120, 130, 1, lup110(0, 0, 1, gAt(0, 2, 1.7, ftp108("web", "#F08A24"))))) : "")); }
   function prc110(k) { return function (i) { return gAt(170 + i * 260, 0, 1, R30(-112, 84, 224, 210, 18, "#fff", K19, 5) + gAt(0, 190, 2.4, ftp108(k[i], C108))); }; }
   function cmp110() { return dsk110([["thin", 170, C108], ["web", 430, "#F08A24"]].map(function (q) { return gAt(q[1], 0, 1, R30(-112, 60, 224, 210, 18, "#fff", K19, 5) + gAt(0, 166, 2.3, ftp108(q[0], q[2]))); }).join("") + '<path d="M286 146 H314 M286 170 H314 M284 184 L316 132"' + s19("#fff", 8) + "/>"); }
-  function ph110(hi) { return dsk110('<g transform="translate(0 6) scale(1)">' + gAt(0, 0, 1, row110(80, 0, -1, "#E9E4D6")) + gAt(0, 0, 1, row110(224, 1, hi, "#FFFDF4")) + "</g>") + tag110(300, 144, "yesterday", "#8FA0B8") + tag110(300, 288, "today", "#FFD23F"); }
+  function ph110(hi) { return dsk110('<g transform="translate(0 6) scale(1)">' + gAt(0, 0, 1, row110(80, 0, -1, "#E9E4D6")) + gAt(0, 0, 1, row110(224, 1, hi, "#FFFDF4")) + "</g>") + tag110(300, 144, "old card", "#8FA0B8") + tag110(300, 288, "new card", "#FFD23F"); }
   function tag110(x, y, t, c) { return R30(x - 76, y - 20, 152, 36, 18, c, K19, 4) + txt80(t, x, y + 7, 24, K19); }
   // the small letter goes behind the screen and comes out as a capital letter; u 0..1
   function scn110(a, u, done) {
