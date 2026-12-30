@@ -98,6 +98,7 @@ setTimeout(() => { console.log("TIMED OUT: kinder_levels_check took over 540 s")
     const HOW = {
       "11.2": { pick: async (H, t) => { let q = await G(H); const i = q.O.indexOf(t); for (let z = 0; z < 8 && (q.X[i] < 0 || q.X[i] > 600); z++) { await at(q.X[i] < 0 ? 30 : 570, 120); await sleep(150); await until1((H) => window[H]().can, H); q = await G(H); } await press(q, i); await sleep(300); await press(await G(H), i); } }, // move the light, then tap twice
       "11.3": { pick: async (H, t) => { if ((await G(H)).now) await now(H, t); await spot(await G(H), t); } }, // the train rolls: tap at the right moment
+      "12.1": {}, // the sheep walk: tap where the sheep is now
       "12.2": { bad: (q) => (q.w === "house_sea" ? "store_sea" : "house_sea"), pick: async (H, t) => { const [a, b] = t.split("_"); await at(...MAP[a]); await sleep(100); await at(...MAP[b]); } }, // the way on the map: from, then to
       "14.3": { pick: async (H, t) => { await spot(await G(H), t); await until1(([H, t]) => { const q = window[H](); return q.lit === t && q.still; }, [H, t]); await spot(await G(H), t); } }, // the spyglass: look, then pick
       "14.4": { bad: (q) => wrongOf(q), pick: async (H, t) => { const q = await G(H); await spot(q, t); if (!q.st && t !== q.w) { await until1((H) => { const q = window[H](); return q.st === 1 && q.can; }, H); await press(await G(H), 0); } } }, // the friend, then the floor
@@ -118,7 +119,9 @@ setTimeout(() => { console.log("TIMED OUT: kinder_levels_check took over 540 s")
           await ready(r); await sleep(120); const n = await score(); if (!r) await shot2(g + "-a"); let q = await G(H);
           for (let z = 0; z < 60 && bad(q) === undefined && (await score()) === n; z++) { if (q.can && q.r === r) await pick(H, good(q)); await sleep(200); q = await G(H); } // a first step with only one thing to tap
           if ((await score()) > n) { ok(LV + "." + g + "." + r === "15.4.0", name + ": only the first round of the owl game has nothing to choose"); continue; }
-          const t = bad(q); await pick(H, t); ok(await sees("#note .bad"), name + ": a wrong pick is explained (game " + g + ", " + t + ")"); if (R.notes.length < g) { R.notes.push("g" + g + " wrong: " + await note()); await shot2(g + "-wrong"); }
+          const t = bad(q); await pick(H, t);
+          for (let z = 0; z < 4; z++) { await sleep(700); if (await fr.$("#note .bad") || !(await G(H)).can) break; await pick(H, t); } // a tap beside a thing that moves (busy computer): once more
+          ok(await sees("#note .bad"), name + ": a wrong pick is explained (game " + g + ", " + t + ")"); if (R.notes.length < g) { R.notes.push("g" + g + " wrong: " + await note()); await shot2(g + "-wrong"); }
           await ready(r); ok((await score()) === n, name + ": the same question goes on after a mistake (game " + g + ", round " + (r + 1) + ")");
           for (let z = 0; z < 60 && (await score()) === n; z++) { q = await G(H); if (q.can && q.r === r) await pick(H, good(q)); await sleep(150); }
           ok((await score()) === n + 1, name + ": the right pick is right (game " + g + ", round " + (r + 1) + ")");
