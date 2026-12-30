@@ -20,17 +20,23 @@
     var i, s = ""; if (n) for (i = 0; i < 5; i++) s += mrk114(".", 78 + i * 62, 296, 70, { c: "#9A5A24" }) + ftp116(100 + i * 62, 262 + (i % 2) * 14, 0.9);
     return dun114({ t: "dawn", pier: 1, h: s + gAt(n ? 440 : 250, 306, 1.35, act72("wave", "monkey", { still: 1 })) + gAt(n ? 495 : 305, 300, 1.18, umb114({ r: 8 })) + '<circle cx="' + (n ? 481 : 291) + '" cy="186" r="10" fill="#F6D2A2"' + s19("#4A2410", 4.5) + "/>" });
   }
-  /* the scooter */
+  /* the dog that cannot stop */
   var DOT116 = [52, 300, 548];
-  function sct116(x, y) { return gAt(x, y, 1, whe22(-44, 14) + whe22(46, 14) + tube22("M-44 -14 H36 L46 -14 L30 -88", ["#E5533D", "#8E2415"]) + tube22("M20 -88 H42", ["#8FA4C4", K19]) + gAt(-14, -18, 0.95, act72("point", "monkey", { still: 1 }))); }
+  // the running dog of the sentence: the place on the road picks one of the four pictures of the stride; st 1: it stands still
+  function rdg116(x, y, st, air) {
+    var f = air ? 0 : ((Math.floor(x / 34) % 4) + 4) % 4, H = st ? dog105(1, "stand", { still: 1 }) : rdg116.F[f] || (rdg116.F[f] = gAt(0, 0, K105[1], frm76116(f)));
+    return '<ellipse cx="' + (x - 4) + '" cy="292" rx="58" ry="7" fill="#74859F"/>' + gAt(x, y, 1.05, H);
+  }
+  rdg116.F = {};
+  function frm76116(f) { var h = ani76("dog", "run", { off: 0 }), d = document.createElement("div"); d.innerHTML = "<svg>" + h + "</svg>"; var g = d.querySelectorAll(".fr72"); return g.length ? g[f % g.length].innerHTML : h; }
   function rod116(x, o) {
     o = o || {}; var s = R30(0, 0, 600, 330, 0, "#BDE6FB") + cld65(90, 30, 0.5, "#fff") + cld65(520, 28, 0.5, "#fff") + R30(0, 176, 600, 40, 0, "#5FB4EA") + '<path d="M-6 214 Q300 196 606 214 V334 H-6Z" fill="#F8DFA3"' + s19("#C99B4A", 5) + "/>" + R30(-10, 286, 620, 60, 0, "#8FA0B8", K19, 5) + '<path d="M20 318 H90 M150 318 H220 M280 318 H350 M410 318 H480 M540 318 H590"' + s19("#fff", 6) + "/>";
     s += R30(14, 38, 572, 104, 18, "#fff", K19, 5) + lin114([["The"], ["dog"], ["runs"]], o.end ? "." : "", 300, 112, 74, { g: 44, mz: 100 });
     if (o.dot != null) s += '<circle cx="' + DOT116[o.dot] + '" cy="280" r="17" fill="' + C114["."] + '"' + s19(K19, 5) + "/>";
-    return s + sct116(x, 284 - (o.up || 0)) + (o.h || "");
+    return s + (o.wait ? gAt(300, 174 + 5 * Math.sin(x / 45), 1, '<circle r="24" fill="' + C114["."] + '"' + s19(K19, 5) + "/>") : "") + rdg116(x, 290 - (o.up || 0), o.end, o.up);
   }
-  function rid116(from, to, ms, o, hop, end) { mov98(ms, function (u) { var x = from + (to - from) * u, d = hop == null ? 999 : Math.abs(x - hop); o.up = d < 90 ? 58 * Math.cos(d / 90 * 1.57) : 0; return rod116(x, o); }, end); }
-  function rlp116(ms) { rid116(-80, 690, ms, {}, null, function () { rlp116(ms); }); }
+  function rid116(from, to, ms, o, hop, end) { mov98(ms, function (u) { var x = from + (to - from) * u, d = hop == null ? 999 : Math.abs(x - hop); o.up = d < 90 ? 34 * Math.cos(d / 90 * 1.57) : 0; return rod116(x, o); }, end); }
+  function rlp116(ms, o, hop) { rid116(-80, 690, ms, o || {}, hop, function () { rlp116(ms, o, hop); }); }
   function per116(n) {
     var s = brd116(lin114([["The"], ["dog"], ["runs"]], ".", 300, 122, 78, { g: 30, mz: 110, max: 500 })), M = lin114.M;
     if (n > 0) s += '<g class="pop"><path d="M' + M + " 178 V136 m-13 14 l13 -15 13 15" + '" fill="none"' + s19(C114["."], 8) + "/>" + R30(Math.min(M, 440) - 118, 184, 236, 60, 14, "#E3EDFF", C114["."], 5) + txt80(n > 1 ? "the end" : "period", Math.min(M, 440), 226, 38, C114["."]) + "</g>" + gAt(180, 300, 0.9, dog105(1, "run", { still: 1 }));
