@@ -31,7 +31,7 @@ Answer: the mother bird. At night she wanted to read the card to her baby and co
 Free part, Your Card: the child picks who and does what, taps the first letter, and it becomes a capital letter; then a sticker. All combinations are right.
 Song: klezmer with clarinet and claps (new style), about 20 seconds, two voices: "Who goes first? Who goes first? Capital letter! The dog runs! The dog runs! Capital T! And the next one? Capital letter! Birds sing!"
 Last surprise on the finish page: the child opens the barn door, and the birds fly off with all cards; the whole bird post comes, at least 14 birds with white cards, each with one thick blue capital letter; in the orange evening sky they make one big heart. The child's own card is bigger, in the middle.
-Teaser for level 17: on the last card the letters in the middle are small, but one stands there all alone and will not become small.
+Teaser for level 17: under the post office tree lies one more card, in thick crooked letters: not the bird's writing! One letter in the middle stands there all alone and tall and will not become small.
 
 On a phone: at most two words on a line of a card; in game 4 at most three wagons on the screen; the whole word is the place to tap, at least 90 px wide; the asked letter is 40 px high.
 Different from K14 and K15: there the child finds the parts by their meaning, here only the written form of the first word. No night with frogs and light (K15 game 4).
