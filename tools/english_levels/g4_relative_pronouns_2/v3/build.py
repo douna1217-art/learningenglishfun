@@ -5,7 +5,7 @@ SITE = os.environ.get('SITE') == '1'; SCAN = 'scan' in sys.argv; D = 'voice/'; S
 CP = '../cp/'; FC = '../fc/'; ID = 'g4-relative-pronouns-2'; WM = '../wm/'; PO = '../mp/'; CS = '../cs/'; LF = '../lf/'; CN = '../cn/'; CR = '../cr/'
 G12 = open('games12.js').read(); G12 = G12[G12.index('  // a friend, feet'):G12.index('  // the presents')]
 PICS = open('pics.js').read(); assert PICS.count('  return pic9;') == 1; PICS = PICS.replace('  return pic9;', G12 + '  pic9.fig12 = fig12; pic9.back9 = back9; return pic9;')
-T = dict(en="whose, whom", name="Whose Box Is This?", zh='关系代词 whose 和 whom', stops='["whose + noun","who + verb","to whom"]')
+T = dict(en="whose, whom", name="Whose Box Is This?", zh='关系代词 whose, whom', stops='["whose + noun","who + verb","to whom"]')
 L = open('base_page.html').read().split('\n')
 def find(t, start=0):
     for i in range(start, len(L)):
