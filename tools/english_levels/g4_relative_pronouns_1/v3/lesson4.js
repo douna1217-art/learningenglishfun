@@ -46,12 +46,20 @@
     function b(i, y, t, h) { return R30(40, y, 520, 118, 18, "#fff", ["#C2255C", "#1E7A40"][i], 6) + '<circle cx="84" cy="' + (y + 59) + '" r="27" fill="' + ["#C2255C", "#1E7A40"][i] + '"/>' + tt9(i + 1, 84, y + 71, 34, "#fff", 800) + tx30(t, 128, y + 71, 34) + h; }
     return R30(0, 0, 600, 330, 0, "#4A2070") + (n > 0 ? b(0, 32, "Person or thing?", gAt(446, 142, 0.82, fr4("Leo")) + gAt(512, 138, 0.8, thg4("clock"))) : "") + (n > 1 ? b(1, 178, "Only one?", '<path d="M418 190 h24 l26 92 h-76Z" fill="#F7E08A"/>' + gAt(430, 288, 0.78, fr4("Kim", { hat: "#E5533D" }))) : "");
   }
-  // the comic page: left the Chinese order, right the English order
-  function cmc4(n) {
-    var L = "", R = ""; function pn(x, bg) { return R30(x, 20, 276, 290, 4, bg, K19, 6); }
-    if (n > 0) L = R30(26, 226, 128, 56, 10, Q4.c[1], Q4.c[0], 4) + tt9("修自行车的", 90, 262, 23, Q4.c[0], 800) + '<path d="M160 254 h22 m-9 -9 l9 9 l-9 9" fill="none"' + s19(K19, 5) + "/>" + R30(192, 226, 78, 56, 10, Q4.n[1], Q4.n[0], 4) + tt9("女孩", 231, 262, 23, Q4.n[0], 800);
-    if (n > 1) R = R30(322, 226, 82, 56, 10, Q4.n[1], Q4.n[0], 4) + tt9("the girl", 363, 261, 21, Q4.n[0], 800) + '<path d="M410 254 h20 m-8 -9 l8 9 l-8 9" fill="none"' + s19(K19, 5) + "/>" + R30(438, 226, 142, 56, 10, Q4.c[1], Q4.c[0], 4) + tt9("who fixes bikes", 509, 261, 19, Q4.c[0], 800);
-    return R30(0, 0, 600, 330, 0, "#FFC928") + pn(14, "#FFE3EA") + pn(310, "#D9F0FF") + tt9("中文", 60, 54, 22, K19, 800) + tt9("English", 366, 54, 22, K19, 800) + gAt(144, 212, 1.05, fix4("Kim", 0.2)) + gAt(440, 212, 1.05, fix4("Kim", 0.2)) + L + R;
+  // the comic page: the relative clause moves from one noun to the other, and the red hat goes with it (q: 0 the boy, 1 the girl; o.ask: whose hat is it?)
+  function wdc4b(t, x, y, w, k) { return (k ? R30(x, y - 29, w, 39, 9, Q4[k][1], Q4[k][0], 4) : "") + tt9(t, x + w / 2, y, 29, k ? Q4[k][0] : K19, 800); }
+  function cmc4(q, u, o) {
+    o = o || {}; var e = es33(q), m = function (a, b) { return a + (b - a) * e; }, w = Math.sin((u || 0) * 6.283), h = R30(0, 0, 600, 330, 0, "#FFC928") + R30(14, 14, 572, 302, 4, "#D9F0FF", K19, 6) + R30(17, 170, 566, 34, 0, "#A9DB82");
+    h += gAt(180, 194, 1.2, fr4("Ben", { face: "joy", R: [34 + 9 * w, -96], hat: !o.ask && q === 0 ? "#E5533D" : "" })) + gAt(420, 194, 1.2, fr4("Mia", { hat: q === 1 ? "#E5533D" : "" }));
+    if (o.ask) return h + gAt(300, 236, 1.2, hat4("#E5533D")) + tt9("?", 300, 76, 50, Q4.c[0], 800) + R30(130, 226, 340, 62, 14, Q4.c[1], Q4.c[0], 5) + tt9("who wears a red hat", 300, 267, 31, Q4.c[0], 800);
+    if (q > 0 && q < 1) h += gAt(m(180, 420), 194 - 34 * Math.sin(q * 3.14), 1.2, hat4("#E5533D"));
+    h += R30(34, 208, 532, 100, 12, "#fff", K19, 4) + wdc4b("The boy", 52, 247, 132, "n") + (q > 0.15 && q < 0.85 ? "" : wdc4b("waves to", m(46, 190), m(296, 247), 140)) + wdc4b(q > 0.5 ? "the girl" : "the girl.", m(188, 52), 296, 134, q > 0.5 ? "n" : "") + wdc4b("who wears a red hat", m(196, 198), m(247, 296), 312, "c");
+    return h + (q > 0.5 ? tt9(".", 518, 296, 30, K19, 800) : "");
+  }
+  function cmr4() { // the rule: noun + relative clause
+    function lb(x, w, y, t, k) { return R30(x, y, w, 34, 9, Q4[k][0], Q4[k][0], 1) + tt9(t, x + w / 2, y + 25, 23, "#fff", 800); }
+    function rw(y, n, nm) { return gAt(76, y + 30, 0.8, fr4(nm, { hat: "#E5533D" })) + wdc4b(n, 132, y, 128, "n") + wdc4b("who wears a red hat", 268, y, 306, "c"); }
+    return R30(0, 0, 600, 330, 0, "#FFC928") + R30(14, 14, 572, 302, 4, "#D9F0FF", K19, 6) + lb(132, 128, 34, "noun", "n") + lb(268, 306, 34, "relative clause", "c") + rw(138, "the boy", "Ben") + rw(262, "the girl", "Mia");
   }
   // the page that Mo mixed up: the clause has to go behind the noun
   function mix4(k) { return R30(0, 0, 600, 330, 0, "#FFC928") + R30(14, 14, 572, 302, 4, "#D9F0FF", K19, 6) + (k ? gAt(220, 196, 1.2, fr4("Ben", { R: [42, -26] })) + gAt(281, 164, 0.62, thg4("bowl")) + gAt(340, 196, 1.2, cat4({})) : gAt(230, 196, 1.2, fr4("Ben", { face: "sad" })) + gAt(400, 196, 1.2, cat4({})) + gAt(520, 196, 1.2, np23(mo(0, 0, 1)))) + (k ? "" : R30(252, 224, 130, 58, 10, Q4.n[1], Q4.n[0], 4) + tt9("the boy", 317, 262, 29, Q4.n[0], 800) + R30(392, 224, 180, 58, 10, "#fff", "#8FA0BA", 5)); }
@@ -106,8 +114,22 @@
   function ngt4(u, c) { var h = shp4({ dark: 1 }) + gAt(420 - 50 * u, 318, 1.1, din51({ L: [-52 - 10 * u, -52], face: "" })) + gAt(300, 318, 1.12, bolt4({ face: u > 0.9 ? "lost" : "" })) + '<circle cx="349" cy="262" r="9" fill="' + (u > 0.9 ? "#FFD84D" : "#E5533D") + '"' + s19(K19, 3) + "/>" + gAt(110, 318, 1.15, fr4("Kim", { L: [-7, -86], R: [7, -86] })); return c ? h : gry4(h); }
   function flt4(u) { var m = [[70, 70, gAt(0, 26, 0.42, fr4("Kim"))], [176, 50, gAt(0, 12, 0.42, thg4("clock"))], [420, 54, gAt(0, 22, 0.55, cat4({}))], [528, 84, gAt(0, 26, 0.42, fr4("Leo"))]]; return shp4({ plain: 1 }) + m.map(function (p, i) { return gAt(p[0], p[1] + 10 * Math.sin(u * 6.283 + i), 1, bub4(40, p[2])); }).join("") + gAt(230, 320, 1.1, bolt4({ face: "lost" })) + gAt(390, 320, 1.2, din51({ L: [-40, -70], R: [40, -70] })); }
   function hero4() { return '<svg viewBox="0 0 600 330">' + shp4({ plain: 1 }) + gAt(76, 320, 1.25, fr4("Kim", { face: "o" })) + gAt(176, 320, 1.25, fr4("Ben", { R: [38, -92] })) + gAt(320, 318, 1.55, bolt4({ face: "lost" })) + gAt(454, 320, 1.25, fr4("Ava", { face: "o" })) + gAt(546, 322, 1.2, cat4({})) + "</svg>"; }
+  // the summary poster: a title with Bolt and Mo, and one row for every rule: picture, rule (coloured parts), example. R: [colour, light colour, picture (200 x 124), rule, example]
+  function chG4(c, t) { return '<span class="cg4" style="background:' + c + '">' + t + "</span>"; }
+  function sgG4(t) { return '<span class="sg4">' + t + "</span>"; }
+  function sceG4(sky, gr, h) { return R30(0, 0, 200, 124, 0, sky) + R30(-4, 96, 208, 40, 0, gr) + h; }
+  function pstG4(title, R) {
+    $("poster").innerHTML = '<div class="hd4"><svg viewBox="-54 -152 108 156">' + kill19(bolt4({ face: "joy", L: [-48, -64] })) + "</svg><span>" + title + '</span><svg viewBox="-46 -88 92 92">' + kill19(np23(mo(0, 0, 0.9))) + "</svg></div>" +
+      R.map(function (r, i) { return '<div class="prow g4r" id="pr_' + (i + 1) + '" style="border-color:' + r[0] + ";background:" + r[1] + '"><svg class="pc4" viewBox="0 0 200 124" style="border-color:' + r[0] + '">' + kill19(r[2]) + '</svg><div class="tx4"><div class="ru4">' + r[3] + '</div><div class="xm4">' + r[4] + "</div></div></div>"; }).join("");
+  }
   function pst4() {
-    function row(n, k, a, b) { return '<div class="prow r4" id="pr_' + n + '" style="border-color:' + Q4[k][0] + ';background:#fff"><span class="m4" style="color:' + Q4[k][0] + '">' + a + '</span><span class="x4">' + b + "</span></div>"; }
     function i(k, t) { return '<b style="color:' + Q4[k][0] + '">' + t + "</b>"; }
-    $("poster").innerHTML = '<div class="zhead">RELATIVE CLAUSES</div>' + row(1, "c", "noun + relative clause", "the " + i("n", "girl") + " " + i("c", "who fixes bikes")) + row(2, "r", "person → who", "the boy " + i("r", "who") + " feeds the cat") + row(3, "n", "thing, animal → which, that", "the box " + i("r", "which") + " ticks<br>the box " + i("r", "that") + " ticks") + row(4, "c", "Does it fit only one?", "the girl " + i("c", "who wears a red hat")) + row(5, "v", "The verb goes with the noun.", "The " + i("n", "girl") + " who has two cats " + i("v", "is") + " happy.");
+    var G = "#A9DB82", O = "#C2410C";
+    pstG4("RELATIVE CLAUSES", [
+      [Q4.c[0], "#EAF8EC", sceG4("#CDEEFF", G, gAt(84, 114, 0.86, fix4("Kim", 0.2))), chG4(Q4.n[0], "noun") + sgG4("+") + chG4(Q4.c[0], "relative clause"), "the " + i("n", "girl") + " " + i("c", "who fixes bikes")],
+      [Q4.r[0], "#FFEDF4", sceG4("#FFE9C8", "#D9A25F", gAt(62, 116, 0.92, fr4("Ben", { R: [42, -26] })) + gAt(108, 92, 0.48, thg4("bowl")) + gAt(152, 116, 0.95, cat4({}))), chG4("#1E2A4A", "person") + sgG4("→") + chG4(Q4.r[0], "who"), "the boy " + i("r", "who") + " feeds the cat"],
+      [Q4.n[0], "#EAF2FF", sceG4("#FFF3C4", "#C98A45", gAt(100, 114, 0.86, box4({ tick: 1, u: 0.1 }))), chG4("#1E2A4A", "thing, animal") + sgG4("→") + chG4(Q4.r[0], "which") + chG4(Q4.r[0], "that"), "the box " + i("r", "which") + " ticks = the box " + i("r", "that") + " ticks"],
+      [O, "#FFF1E3", R30(0, 0, 200, 124, 0, "#4A2070") + '<path d="M44 0 H76 L112 124 H8Z" fill="#F7E08A"/>' + gAt(60, 114, 0.86, fr4("Kim", { hat: "#E5533D", face: "joy" })) + gAt(152, 114, 0.86, fr4("Ava", {})), chG4(O, "Does it fit only one?"), "the girl " + i("c", "who wears a red hat")],
+      [Q4.v[0], "#FFF6E0", sceG4("#CDEEFF", G, gAt(100, 116, 0.92, fr4("Kim", { face: "joy" })) + gAt(40, 116, 0.8, cat4({})) + gAt(162, 116, 0.8, cat4({ c: "#B9C2D0" }))), "The " + chG4(Q4.v[0], "verb") + " goes with the " + chG4(Q4.n[0], "noun"), "The " + i("n", "girl") + " who has two cats " + i("v", "is") + " happy."]
+    ]);
   }

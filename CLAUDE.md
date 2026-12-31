@@ -66,6 +66,7 @@ A kids' English and math site. The owner reviews in Chinese: report in Chinese, 
   - shows how the sentence is built, with an example whose parts are lit up and labelled (before + the show = preposition + noun), and where the words stand;
   - says how to choose between words that are easy to mix up ("Is the show over? Then: after");
   - has the rule on the screen as a formula while the voice says it, with the grammar explanation in small Chinese letters, and once more on the summary poster.
+- **English grammar only, no comparison with Chinese** (the owner's rule, 2026-12-31): a lesson, game or plan never explains a rule by saying how Chinese does it, and no Chinese sentence stands on the stage. Show the rule with two English sentences instead (the relative clause moves from the boy to the girl, and the red hat goes with it).
 - Teach before asking, one thing at a time, then practise it right away. Go from easy to hard and mix everything at the end.
 - **Games practise, the lesson teaches** (for every new game; the levels made before level 14 stay as they are):
   - a game never teaches the rule again before the child has tried. Its opening is one short sentence that says the task (what to do, not the rule), and play starts at once;
@@ -111,7 +112,7 @@ A kids' English and math site. The owner reviews in Chinese: report in Chinese, 
 - In spelling questions, show only the base word (stop), never "stop + ed": children read it as the right spelling. The suffix sits on its own (a tail, a wagon label).
 - Choices shown side by side must look clearly different (colours included).
 - Numbers are not adjectives. Use only pronouns that were taught.
-- Every lesson ends with a summary poster (like Level 4's "Bolt's TIME MAP"): one row per idea; each row first says what it means, then its clue words, then the rule with an example, lit up one by one as the narration reads it. It goes at the end of the lesson, not in the game.
+- Every lesson ends with a summary poster (like Level 4's "Bolt's TIME MAP"): one row per idea; each row first says what it means, then its clue words, then the rule with an example, lit up one by one as the narration reads it. It goes at the end of the lesson, not in the game. **The poster is pretty and has pictures** (the owner's rule): a title bar with the characters, and in every row a small colorful picture of the example, the rule in colored labels and the example sentence, never rows of text only (`pstG4` in `tools/english_levels/g4_relative_pronouns_1/v3/lesson4.js`).
 - The games of a level end with a party: a song of about 20 seconds made from the level's own rule, with its own tune, and the characters sing and dance. The song plays through to the end without stopping: a stop that waits for a tap looks like the end of the song.
 - **Songs take turns in style**: each new level's party song has a different style from the ones before it (for example disco, rock and roll, samba, funk clap-along, hip-hop beat, reggae, country hoedown, marching band). Always happy, with a strong beat children want to dance to. The dance and the scene match the style.
 

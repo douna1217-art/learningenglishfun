@@ -16,8 +16,8 @@
 ### 讲解 7 场（每场最后一句是引到下一场的问题）
 1. **Bolt 的眼睛**（从 Bolt 眼里看出去，雪花屏）：朋友们的脸一张张出现，每张都显示 NAME NOT FOUND。Who are you? 是提问。→ 名字没有用，那说什么才有用？
 2. **记忆控制室**（一排暗着的灯）：Kim 拿着扳手真的在拧自行车。说 the girl who fixes bikes，灯亮。名词、关系代词、关系从句依次点亮并标出来。第二例 the boy who plays the drums；第三例孩子点出从句。→ 两个人都符合怎么办？
-3. **猜人电视秀**：喊 the girl who rides a bike，聚光灯裂成两束，照着两个骑车的女孩。孩子换一句，两束光并成一束，只照 Kim。→ 中文也这样说吗？
-4. **漫画页**：左格中文、右格英文，说明的位置相反。旁白不念中文。孩子把从句放到名词后面。休息。→ 那东西呢？也用 who 吗？
+3. **猜人电视秀**：喊 the girl who rides a bike，聚光灯裂成两束，照着两个骑车的女孩。孩子换一句，两束光并成一束，只照 Kim。→ 关系从句站在哪里？
+4. **漫画页**：只有一顶红帽子。从句站在 the boy 后面，男孩戴帽子；从句移到 the girl 后面，帽子就飞到女孩头上。不和中文对比。孩子把从句放到名词后面。休息。→ 那东西呢？也用 who 吗？
 5. **黑漆漆的储藏室**（白天，灯坏了）：滴答响、有影子。开灯：会响的盒子里是 Leo 的闹钟，盘子里只剩蛋糕屑（Dino 吃了 Mo 做的蛋糕，嘴边有奶油）。the box that ticks / the cake which Mo made；对比 the robot who forgot everyone。→ 两句话怎么变成一句？
 6. **合句工厂**：The cake is gone. Mo made it. → it 和 which 抢同一把椅子，只能坐一个，which 坐下，it 走开；从句放到 cake 后面。再看动词：The girl who fixes bikes is my friend，动词跟着 girl。→ 到底谁按了 Bolt 的按钮？
 7. **侦探片**（黑白变彩色）：三条线索一步步缩小，最后只剩 Dino（昨晚捉迷藏，靠到了按钮）。海报。Bolt 知道是谁了，可是记忆泡泡还飘在工作室里，**游戏里把它们送回去**。

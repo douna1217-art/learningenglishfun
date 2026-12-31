@@ -42,3 +42,4 @@ For every piece the coordinating session sends back: what was good, what must ch
 ## Corrections so far
 1. 2026-12-31, levels 1 and 2: eight games were all "read and tap a card"; story time was impossible; verbs not visible; a rule broken by our own sentence (the mouse THAT has a banana, but Mo has a name).
 - 2026-12-31, art of level 2 (art2.js): good: one object, hands reach their things and a list proves it. To change: a thing in the hand never covers a face; tool, hand, head and wheel stay apart; nothing ends below the stage; who walks moves the feet; the action fills the stage (small pictures get tiny on a phone).
+- 2026-12-31 (owner): English grammar only. No comparison with Chinese in plans, lessons or games, and no Chinese sentence on the stage. Show a rule with two English sentences whose pictures differ. The summary poster has a picture in every row.

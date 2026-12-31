@@ -9,7 +9,7 @@
   2. 说明可以夹在句子中间：The cake which Mo made is gone. 后面的动词跟着前面的名词走：The girl who fixes bikes **is** my friend（不是 are）。
   3. 疑问句和说明句分开：Who fixed it? 是提问；the girl who fixed it 是说明（加州版写了 interrogative）。
 - **留给后面**：whose、whom（第 2 关）；where、when、why（第 3 关）；带逗号的说明（以后的年级）。
-- **规则**：人和有名字、像人一样的角色（Bolt、Dino）用 who；东西和普通动物用 which 或 that。中文把说明放在前面（修自行车的那个女孩），英语放在后面（the girl who fixes bikes）。
+- **规则**：人和有名字、像人一样的角色（Bolt、Dino）用 who；东西和普通动物用 which 或 that。关系从句紧跟在它所修饰的名词后面（the girl who fixes bikes）。不和中文对比。
 - **只有一个答案**：that 也能说人，所以说人的题只在 who 和 which 里选，不放 that；说东西时 which 和 that 都算对。
 
 ## 谜题（升级：线索本身就是关系从句）
