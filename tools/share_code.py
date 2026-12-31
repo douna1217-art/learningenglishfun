@@ -9,33 +9,54 @@ at the same moment as before. Nothing else changes.
   python3 tools/share_code.py --all             share everything anew (all pages, new files in code/)
   python3 tools/share_code.py LEVEL-ID ...      share a new or rebuilt level with the files that are there (last step, after pack_voice.py)
   python3 tools/share_code.py --undo [LEVEL-ID ...]   the whole pages again, byte for byte
-  python3 tools/share_code.py --check           do all pages come out, does every file exist, is one left over?
+  python3 tools/share_code.py --clean           remove the files no page uses. Only when the new pages have been live for some days:
+                                                a page somebody still has open, or a browser has kept, needs the old files
+  python3 tools/share_code.py --check           do all pages come out, does every file exist, which are left over?
+
+To build or pack a level again: --undo LEVEL-ID first, then build.py, shrink_voice.py, pack_voice.py, and this tool last.
 """
 import collections, glob, hashlib, heapq, json, os, re, sys
 
 ENG = os.path.join(os.environ.get("SITE_DIR") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "site"), "english")
 CODE = os.path.join(ENG, "code")
+STAY = "function say(key, cb) {"  # tools/voice_tap_check.js looks for this line in the page
 LEAST = 60       # shorter pieces stay in the page
+SMALL = 150000   # a page with a program smaller than this stays whole: it would only get slower (the oldest Grade 3 levels)
 REQUEST = 40000  # one more file for a page is worth as much as this many bytes
 CUT = re.compile(r"(?m)^(?=  (?:  )?(?:function|var) )")
 MARK = re.compile(r"/\*@([0-9a-f]{8}):(\d+)-(\d+)\*/")
-SHARED = re.compile(r'(?:<script src="code/[0-9a-f]{8}\.js"></script>)*<script type="text/plain" id="program">(.*?)</script><script>/\* share_code \*/.*?</script>', re.S)
+SHARED = re.compile(r'(?:<link rel="preload" as="script" href="code/[0-9a-f]{8}\.js">)*<script type="text/plain" id="program">(.*?)</script><script>/\* share_code \*/.*?</script>', re.S)
 RUN = r"""/* share_code */
 (function () {
-  var C = window.CODE || {}, own = document.getElementById("program").textContent, need = [], tries = 0;
+  var C = window.CODE = window.CODE || {}, own = document.getElementById("program").textContent, need = [], done = false, last = Date.now(), round = 0;
   own.replace(/\/\*@([0-9a-f]{8}):/g, function (m, f) { if (need.indexOf(f) < 0) need.push(f); });
-  function go() {
-    var s = document.createElement("script");
+  function look() {
+    if (done || need.some(function (f) { return !C[f]; })) return;
+    done = true; var s = document.createElement("script");
     s.text = own.replace(/\/\*@([0-9a-f]{8}):(\d+)-(\d+)\*\//g, function (m, f, a, z) { return C[f].slice(+a, +z + 1).join(""); });
     document.body.appendChild(s);
   }
-  function look() { // a file that did not come is asked for again
-    C = window.CODE || {}; var miss = need.filter(function (f) { return !C[f]; }), n = miss.length;
-    if (!n) { go(); return; }
-    if (++tries > 4) return;
-    miss.forEach(function (f) { var t = document.createElement("script"); t.src = "code/" + f + ".js" + (tries > 1 ? "?again=" + tries : ""); t.onload = t.onerror = function () { if (!--n) setTimeout(look, C[f] ? 0 : 700 * tries); }; document.head.appendChild(t); });
+  function give() { // it did not work: the child can try again
+    if (done || document.getElementById("codeAgain")) return;
+    var b = document.createElement("button"); b.id = "codeAgain"; b.type = "button"; b.innerHTML = "Tap to try again<br><small>\u7f51\u7edc\u4e0d\u597d\uff0c\u70b9\u8fd9\u91cc\u518d\u8bd5\u4e00\u6b21</small>";
+    b.style.cssText = "position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:99999;padding:22px 34px;border:4px solid #1B2440;border-radius:24px;background:#FFD23F;color:#1B2440;font:bold 24px sans-serif;line-height:1.4";
+    b.onclick = function () { location.reload(); }; document.body.appendChild(b);
   }
-  look();
+  function get(f, n) { // n: which try. A file that failed is asked for again
+    var t = document.createElement("script");
+    t.onload = function () { last = Date.now(); look(); };
+    t.onerror = function () { if (n < 4) setTimeout(function () { get(f, n + 1); }, 400 * n); else give(); };
+    t.src = "code/" + f + ".js" + (n > 1 ? "?again=" + n : ""); document.head.appendChild(t);
+  }
+  need.forEach(function (f) { get(f, 1); });
+  var iv = setInterval(function () {
+    look(); var b = document.getElementById("codeAgain");
+    if (done) { clearInterval(iv); if (b) b.parentNode.removeChild(b); return; }
+    if (Date.now() - last < 12000) return;
+    last = Date.now(); round++; // nothing came for 12 seconds: ask for the missing files again
+    if (round > 1) give();
+    if (round < 4) need.forEach(function (f) { if (!C[f]) get(f, 10 + round); });
+  }, 1000);
 })();
 """
 
@@ -64,7 +85,10 @@ def files():
     F = {}
     for p in sorted(glob.glob(os.path.join(CODE, "*.js"))):
         t = read(p)
-        F[os.path.basename(p)[:-3]] = json.loads(t[t.index("] = [") + 4:].rstrip().rstrip(";"))
+        try:
+            F[os.path.basename(p)[:-3]] = json.loads(t[t.index("] = [") + 4:].rstrip().rstrip(";"))
+        except ValueError:
+            sys.exit("code/%s is damaged: get it back with git" % os.path.basename(p))
     return F
 
 
@@ -72,19 +96,24 @@ def whole(s, F):
     m = SHARED.search(s)
     if not m:
         return s
+    for x in MARK.finditer(m.group(1)):
+        if int(x.group(3)) >= len(F.get(x.group(1), [])):
+            sys.exit("code/%s.js is missing or too short: get it back with git" % x.group(1))
     return s[:m.start()] + "<script>" + MARK.sub(lambda x: "".join(F[x.group(1)][int(x.group(2)):int(x.group(3)) + 1]), m.group(1)) + "</script>" + s[m.end():]
 
 
 def shared(s, W):
     """W: {piece: (file, number)}"""
     m = program(s); out = []; used = []; run = None
+    if len(m.group(1)) < SMALL:
+        return s
 
     def close():
         if run:
             out.append("/*@%s:%d-%d*/" % tuple(run))
     assert not MARK.search(m.group(1))
     for u in CUT.split(m.group(1)):
-        w = W.get(u)
+        w = None if STAY in u else W.get(u)
         if w and run and run[0] == w[0] and run[2] + 1 == w[1]:
             run[2] += 1
             continue
@@ -96,7 +125,7 @@ def shared(s, W):
     close()
     if not used:
         return s
-    return s[:m.start()] + "".join('<script src="code/%s.js"></script>' % f for f in used) + '<script type="text/plain" id="program">' + "".join(out) + "</script><script>" + RUN + "</script>" + s[m.end():]
+    return s[:m.start()] + "".join('<link rel="preload" as="script" href="code/%s.js">' % f for f in used) + '<script type="text/plain" id="program">' + "".join(out) + "</script><script>" + RUN + "</script>" + s[m.end():]
 
 
 def group(S):
@@ -123,11 +152,11 @@ def everything():
     F = files(); T = {p: whole(read(p), F) for p in pages()}
     order, use = [], collections.defaultdict(int)
     for i, p in enumerate(T):
-        for u in CUT.split(program(T[p]).group(1)):
+        for u in CUT.split(program(T[p]).group(1)) if len(program(T[p]).group(1)) >= SMALL else ():
             if u not in use:
                 order.append(u)
             use[u] |= 1 << i
-    S = collections.defaultdict(int); keep = [u for u in order if use[u] & (use[u] - 1) and len(u) >= LEAST]
+    S = collections.defaultdict(int); keep = [u for u in order if use[u] & (use[u] - 1) and len(u) >= LEAST and STAY not in u]
     for u in keep:
         S[use[u]] += len(u.encode())
     W = {}; new = {}
@@ -145,11 +174,16 @@ def everything():
         write(os.path.join(CODE, f + ".js"), '(window.CODE = window.CODE || {})["%s"] = %s;\n' % (f, b))
     for p in out:
         write(p, out[p])
-    for f in F:
-        if f not in new:
-            os.remove(os.path.join(CODE, f + ".js"))
     a, b = sum(len(s.encode()) for s in T.values()), sum(len(s.encode()) for s in out.values()) + sum(len(x.encode()) for x in new.values())
     print("%d pages, %d files in code/: %.1f MB -> %.1f MB" % (len(T), len(new), a / 1e6, b / 1e6))
+
+
+def clean():
+    used = {x.group(1) for p in pages() for x in MARK.finditer(read(p))}; n = 0
+    for f in glob.glob(os.path.join(CODE, "*.js")):
+        if os.path.basename(f)[:-3] not in used:
+            os.remove(f); n += 1
+    print("%d old files removed" % n)
 
 
 def some(ids):
@@ -182,17 +216,18 @@ def check():
             bad.append(f + ".js: changed by hand")
     for p in pages():
         s = read(p); m = SHARED.search(s); b = os.path.basename(p)
+        if not m and len(program(s).group(1)) < SMALL:
+            continue
         if not m:
             bad.append(b + ": not shared yet (python3 tools/share_code.py %s)" % re.sub(r"(-lesson)?\.html$", "", b)); continue
         n += 1
         if "<script>" + RUN + "</script>" not in s:
             bad.append(b + ": an old program")
         fs = {x.group(1) for x in MARK.finditer(m.group(1))}; seen |= fs
-        if fs != set(re.findall(r'<script src="code/([0-9a-f]{8})\.js">', s)):
+        if fs != set(re.findall(r'<link rel="preload" as="script" href="code/([0-9a-f]{8})\.js">', s)):
             bad.append(b + ": files named and files used differ")
         bad += ["%s: %s-%s of %s.js is missing" % (b, x.group(2), x.group(3), x.group(1)) for x in MARK.finditer(m.group(1)) if int(x.group(3)) >= len(F.get(x.group(1), []))]
-    bad += [f + ".js: no page uses it" for f in F if f not in seen]
-    print("\n".join(bad + ["share_code: %d pages, %d files, %d wrong" % (n, len(F), len(bad))]))
+    print("\n".join(bad + ["share_code: %d pages, %d files (%d from before), %d wrong" % (n, len(F), len(set(F) - seen), len(bad))]))
     sys.exit(1 if bad else 0)
 
 
@@ -202,6 +237,8 @@ if __name__ == "__main__":
         everything()
     elif a == ["--check"]:
         check()
+    elif a == ["--clean"]:
+        clean()
     elif a and a[0] == "--undo":
         undo(a[1:])
     elif a and not a[0].startswith("-"):

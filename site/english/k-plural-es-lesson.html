@@ -1381,7 +1381,7 @@ b.aj54,b.aj54 .cwT{color:#8E24AA !important}
   </div>
 </div>
 <script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="../math-game/pet.js?v=20261128a"></script>
-<script>window.VOICE_PACK = {"u":"audio/k-plural-es/lesson-c8aee0aa.mp3","n":1220988,"f":["L-a0",32973,"L-a1",22413,"L-aq0",16173,"L-aq0ok",36237,"L-b0",34893,"L-b1",26925,"L-b2",37965,"L-b3",40653,"L-bq0",21165,"L-bq0ok",4269,"L-bq1",10221,"L-bq1ok",13677,"L-c0",33165,"L-cq0",24813,"L-cq0ok",20013,"L-cq0no0",33069,"L-cq1",21453,"L-cq1ok",25485,"L-d0",39309,"L-d1",24525,"L-d2",48717,"L-dq0",28269,"L-dq0ok",20685,"L-dq0no0",25965,"L-dq0no2",15885,"L-dq1",27597,"L-dq1ok",18957,"L-dq1no1",14925,"L-dq1no2",36429,"L-e0",42957,"L-e1",28461,"L-eq0",24909,"L-eq0ok",39021,"L-eq0no1",35373,"L-e3",38157,"L-e4",46797,"L-f0",22221,"L-f1",12525,"L-f2",12237,"L-f3",12813,"L-z1",18189,"L-z2",23853,"L-z3",40653,"L-z4",65997]};</script><script>/* voice-pack */
+<script>window.VOICE_PACK = {"u":"audio/k-plural-es/lesson-c8aee0aa.mp3","n":1220988,"f":["L-a0",32973,"L-a1",22413,"L-aq0",16173,"L-aq0ok",36237,"L-b0",34893,"L-b1",26925,"L-b2",37965,"L-b3",40653,"L-bq0",21165,"L-bq0ok",4269,"L-bq1",10221,"L-bq1ok",13677,"L-c0",33165,"L-cq0",24813,"L-cq0ok",20013,"L-cq0no0",33069,"L-cq1",21453,"L-cq1ok",25485,"L-d0",39309,"L-d1",24525,"L-d2",48717,"L-dq0",28269,"L-dq0ok",20685,"L-dq0no0",25965,"L-dq0no2",15885,"L-dq1",27597,"L-dq1ok",18957,"L-dq1no1",14925,"L-dq1no2",36429,"L-e0",42957,"L-e1",28461,"L-eq0",24909,"L-eq0ok",39021,"L-eq0no1",35373,"L-e3",38157,"L-e4",46797,"L-f0",22221,"L-f1",12525,"L-f2",12237,"L-f3",12813,"L-z1",18189,"L-z2",23853,"L-z3",40653,"L-z4",65997],"s":[]};</script><script>/* voice-pack */
 /* All spoken lines of a page lie one after the other in ONE file (made by tools/pack_voice.py), because the host allows only 20,000 files.
    The page still says  player.src = "audio/LEVEL/L-a0.mp3": this script fetches just that line out of the big file
    (an HTTP range request) and the next few lines while the child listens.
@@ -1413,11 +1413,11 @@ b.aj54,b.aj54 .cwT{color:#8E24AA !important}
     }
     x.open("GET", P.u); x.responseType = "arraybuffer"; x.setRequestHeader("Range", "bytes=" + l.a + "-" + (l.z - 1));
     x.onload = function () {
-      var r = x.response, len = r ? r.byteLength : 0;
+      var r = x.response, len = r ? r.byteLength : 0, now = l.w.length;
       if (x.status === 206 && len === l.z - l.a) fill(r, l.a);
       else if (x.status === 200 && len === P.n) fill(r, 0); // a server that always sends the whole file
       else { bad(); return; }
-      var more = soft && soft.x === x; off(); l.x = 0; if (more) ahead(l, adv - 1);
+      var more = soft && soft.x === x; off(); l.x = 0; if (more) ahead(l, now ? AHEAD : adv - 1); // now: it is playing already
     };
     x.onerror = x.onabort = bad; x.send();
     if (adv) soft = { l: l, x: x };

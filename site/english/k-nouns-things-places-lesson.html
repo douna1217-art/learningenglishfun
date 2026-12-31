@@ -1374,7 +1374,7 @@ b.aj54,b.aj54 .cwT{color:#8E24AA !important}
   </div>
 </div>
 <script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="../math-game/pet.js?v=20261128a"></script>
-<script>window.VOICE_PACK = {"u":"audio/k-nouns-things-places/lesson-324777d3.mp3","n":1172553,"f":["L-a0",24525,"L-a1",14829,"L-aq0",26157,"L-aq0ok",23949,"L-a3",30765,"L-a4",31053,"L-b0",39789,"L-bq0",18285,"L-bq0ok",19533,"L-bq1",36717,"L-bq1ok",21645,"L-b4",21549,"L-c0",19341,"L-cq0",18477,"L-cq0ok",12237,"L-cq1",34989,"L-cq1ok",22701,"L-c3",32973,"L-c4",31245,"L-cq2",24429,"L-cq2ok",13773,"L-cq2no0",24429,"L-cq2no1",25485,"L-cq2no3",25869,"L-d0",20013,"L-dq0",36333,"L-dq0ok",23085,"L-dq0no0",18189,"L-dq0no2",17709,"L-sto1",8013,"L-e0",37581,"L-eq0",31821,"L-eq0ok",22317,"L-eq0no0",24141,"L-eq0no1",26829,"L-eq1",30285,"L-eq1ok",27213,"L-e3",28749,"L-f0",35565,"L-f1",50541,"L-f2",51597,"L-z1",21453,"L-z2",24813,"L-z3",11277,"L-z5",30285]};</script><script>/* voice-pack */
+<script>window.VOICE_PACK = {"u":"audio/k-nouns-things-places/lesson-324777d3.mp3","n":1172553,"f":["L-a0",24525,"L-a1",14829,"L-aq0",26157,"L-aq0ok",23949,"L-a3",30765,"L-a4",31053,"L-b0",39789,"L-bq0",18285,"L-bq0ok",19533,"L-bq1",36717,"L-bq1ok",21645,"L-b4",21549,"L-c0",19341,"L-cq0",18477,"L-cq0ok",12237,"L-cq1",34989,"L-cq1ok",22701,"L-c3",32973,"L-c4",31245,"L-cq2",24429,"L-cq2ok",13773,"L-cq2no0",24429,"L-cq2no1",25485,"L-cq2no3",25869,"L-d0",20013,"L-dq0",36333,"L-dq0ok",23085,"L-dq0no0",18189,"L-dq0no2",17709,"L-sto1",8013,"L-e0",37581,"L-eq0",31821,"L-eq0ok",22317,"L-eq0no0",24141,"L-eq0no1",26829,"L-eq1",30285,"L-eq1ok",27213,"L-e3",28749,"L-f0",35565,"L-f1",50541,"L-f2",51597,"L-z1",21453,"L-z2",24813,"L-z3",11277,"L-z5",30285],"s":[]};</script><script>/* voice-pack */
 /* All spoken lines of a page lie one after the other in ONE file (made by tools/pack_voice.py), because the host allows only 20,000 files.
    The page still says  player.src = "audio/LEVEL/L-a0.mp3": this script fetches just that line out of the big file
    (an HTTP range request) and the next few lines while the child listens.
@@ -1406,11 +1406,11 @@ b.aj54,b.aj54 .cwT{color:#8E24AA !important}
     }
     x.open("GET", P.u); x.responseType = "arraybuffer"; x.setRequestHeader("Range", "bytes=" + l.a + "-" + (l.z - 1));
     x.onload = function () {
-      var r = x.response, len = r ? r.byteLength : 0;
+      var r = x.response, len = r ? r.byteLength : 0, now = l.w.length;
       if (x.status === 206 && len === l.z - l.a) fill(r, l.a);
       else if (x.status === 200 && len === P.n) fill(r, 0); // a server that always sends the whole file
       else { bad(); return; }
-      var more = soft && soft.x === x; off(); l.x = 0; if (more) ahead(l, adv - 1);
+      var more = soft && soft.x === x; off(); l.x = 0; if (more) ahead(l, now ? AHEAD : adv - 1); // now: it is playing already
     };
     x.onerror = x.onabort = bad; x.send();
     if (adv) soft = { l: l, x: x };

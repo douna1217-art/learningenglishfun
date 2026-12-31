@@ -1390,7 +1390,7 @@ b.aj54,b.aj54 .cwT{color:#8E24AA !important}
   </div>
 </div>
 <script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="../math-game/pet.js?v=20261128a"></script>
-<script>window.VOICE_PACK = {"u":"audio/k-why-how/lesson-b2c65640.mp3","n":1012206,"f":["L-a0",35757,"L-a1",28749,"L-aq0",17997,"L-aq0ok",32685,"L-b0",25869,"L-bq0",15885,"L-bq0ok",32589,"L-b1",34797,"L-bq1",15981,"L-bq1ok",25293,"L-bq1no0",18669,"L-bq1no2",18861,"L-cq0",26925,"L-cq0ok",30285,"L-cq0no0",27021,"L-cq0no1",25005,"L-c1",37389,"L-c2",24429,"L-cq1",16653,"L-cq1ok",20973,"L-cq1no1",19821,"L-cq1no2",19533,"L-d0",34413,"L-d1",13677,"L-dq0",20877,"L-dq0ok",41997,"L-eq0",13773,"L-eq0ok",41901,"L-e1",39501,"L-e2",27117,"L-e3",49005,"L-f0",26541,"L-f1",15693,"L-f2",21261,"L-f3",27885,"L-z1",33261,"L-z2",24621,"L-z4",29517]};</script><script>/* voice-pack */
+<script>window.VOICE_PACK = {"u":"audio/k-why-how/lesson-b2c65640.mp3","n":1012206,"f":["L-a0",35757,"L-a1",28749,"L-aq0",17997,"L-aq0ok",32685,"L-b0",25869,"L-bq0",15885,"L-bq0ok",32589,"L-b1",34797,"L-bq1",15981,"L-bq1ok",25293,"L-bq1no0",18669,"L-bq1no2",18861,"L-cq0",26925,"L-cq0ok",30285,"L-cq0no0",27021,"L-cq0no1",25005,"L-c1",37389,"L-c2",24429,"L-cq1",16653,"L-cq1ok",20973,"L-cq1no1",19821,"L-cq1no2",19533,"L-d0",34413,"L-d1",13677,"L-dq0",20877,"L-dq0ok",41997,"L-eq0",13773,"L-eq0ok",41901,"L-e1",39501,"L-e2",27117,"L-e3",49005,"L-f0",26541,"L-f1",15693,"L-f2",21261,"L-f3",27885,"L-z1",33261,"L-z2",24621,"L-z4",29517],"s":[]};</script><script>/* voice-pack */
 /* All spoken lines of a page lie one after the other in ONE file (made by tools/pack_voice.py), because the host allows only 20,000 files.
    The page still says  player.src = "audio/LEVEL/L-a0.mp3": this script fetches just that line out of the big file
    (an HTTP range request) and the next few lines while the child listens.
@@ -1422,11 +1422,11 @@ b.aj54,b.aj54 .cwT{color:#8E24AA !important}
     }
     x.open("GET", P.u); x.responseType = "arraybuffer"; x.setRequestHeader("Range", "bytes=" + l.a + "-" + (l.z - 1));
     x.onload = function () {
-      var r = x.response, len = r ? r.byteLength : 0;
+      var r = x.response, len = r ? r.byteLength : 0, now = l.w.length;
       if (x.status === 206 && len === l.z - l.a) fill(r, l.a);
       else if (x.status === 200 && len === P.n) fill(r, 0); // a server that always sends the whole file
       else { bad(); return; }
-      var more = soft && soft.x === x; off(); l.x = 0; if (more) ahead(l, adv - 1);
+      var more = soft && soft.x === x; off(); l.x = 0; if (more) ahead(l, now ? AHEAD : adv - 1); // now: it is playing already
     };
     x.onerror = x.onabort = bad; x.send();
     if (adv) soft = { l: l, x: x };

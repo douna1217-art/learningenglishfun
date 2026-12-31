@@ -1197,7 +1197,7 @@ b.glo20{background:#FFEB3B!important;border-radius:8px;box-shadow:0 0 0 3px #E55
   </div>
 </div>
 <script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="../math-game/pet.js?v=20261128a"></script>
-<script>window.VOICE_PACK = {"u":"audio/g1-proper-nouns/lesson-daed1cb9.mp3","n":1471791,"f":["L-a0",18765,"L-a1",11661,"L-a2",18957,"L-a3",32877,"L-aq0",14637,"L-aq0ok",13965,"L-b0",13101,"L-b1",23085,"L-bq1",16845,"L-bq1ok",20973,"L-bq1no0",21837,"L-b3",25965,"L-b4",17805,"L-bq2",20109,"L-bq2ok",16461,"L-bq2no0",27693,"L-b5",21165,"L-c0",19053,"L-c1",24813,"L-c2",19341,"L-cq1",19341,"L-cq1ok",21165,"L-cq1no0",30285,"L-cq2",18381,"L-cq2ok",18861,"L-cq2no0",27405,"L-c5",26829,"L-d0",25869,"L-dq1",12909,"L-dq1ok",18381,"L-d2",15789,"L-dq2",18189,"L-dq2ok",13773,"L-dq2no0",22221,"L-dq2no1",20301,"L-d9",20589,"L-dr",13581,"L-drg",9357,"L-e0",22893,"L-eq1",20781,"L-eq1ok",24333,"L-eq1no0",23757,"L-eq2",18669,"L-eq2ok",20781,"L-eq2no0",21069,"L-e3",25005,"L-e4",28077,"L-f0",18285,"L-fq1",13293,"L-fq1ok",16557,"L-fq1no0",18669,"L-fq1no2",17709,"L-fq2",14061,"L-fq2ok",15981,"L-fq2no0",22509,"L-fq2no1",23469,"L-f3",13869,"L-g0",11757,"L-gq1",16845,"L-gq1ok",7821,"L-gq1no0",22413,"L-gq1no1",20109,"L-gq1no2",19725,"L-gq2",16941,"L-gq2ok",8013,"L-gq2no0",23469,"L-gq2no1",17805,"L-gq2no2",20493,"L-g3",23277,"L-g4",37965,"L-z1",15981,"L-z2",19341,"L-z3",16173,"L-z4",14445,"L-z9",27117]};</script><script>/* voice-pack */
+<script>window.VOICE_PACK = {"u":"audio/g1-proper-nouns/lesson-daed1cb9.mp3","n":1471791,"f":["L-a0",18765,"L-a1",11661,"L-a2",18957,"L-a3",32877,"L-aq0",14637,"L-aq0ok",13965,"L-b0",13101,"L-b1",23085,"L-bq1",16845,"L-bq1ok",20973,"L-bq1no0",21837,"L-b3",25965,"L-b4",17805,"L-bq2",20109,"L-bq2ok",16461,"L-bq2no0",27693,"L-b5",21165,"L-c0",19053,"L-c1",24813,"L-c2",19341,"L-cq1",19341,"L-cq1ok",21165,"L-cq1no0",30285,"L-cq2",18381,"L-cq2ok",18861,"L-cq2no0",27405,"L-c5",26829,"L-d0",25869,"L-dq1",12909,"L-dq1ok",18381,"L-d2",15789,"L-dq2",18189,"L-dq2ok",13773,"L-dq2no0",22221,"L-dq2no1",20301,"L-d9",20589,"L-dr",13581,"L-drg",9357,"L-e0",22893,"L-eq1",20781,"L-eq1ok",24333,"L-eq1no0",23757,"L-eq2",18669,"L-eq2ok",20781,"L-eq2no0",21069,"L-e3",25005,"L-e4",28077,"L-f0",18285,"L-fq1",13293,"L-fq1ok",16557,"L-fq1no0",18669,"L-fq1no2",17709,"L-fq2",14061,"L-fq2ok",15981,"L-fq2no0",22509,"L-fq2no1",23469,"L-f3",13869,"L-g0",11757,"L-gq1",16845,"L-gq1ok",7821,"L-gq1no0",22413,"L-gq1no1",20109,"L-gq1no2",19725,"L-gq2",16941,"L-gq2ok",8013,"L-gq2no0",23469,"L-gq2no1",17805,"L-gq2no2",20493,"L-g3",23277,"L-g4",37965,"L-z1",15981,"L-z2",19341,"L-z3",16173,"L-z4",14445,"L-z9",27117],"s":[]};</script><script>/* voice-pack */
 /* All spoken lines of a page lie one after the other in ONE file (made by tools/pack_voice.py), because the host allows only 20,000 files.
    The page still says  player.src = "audio/LEVEL/L-a0.mp3": this script fetches just that line out of the big file
    (an HTTP range request) and the next few lines while the child listens.
@@ -1229,11 +1229,11 @@ b.glo20{background:#FFEB3B!important;border-radius:8px;box-shadow:0 0 0 3px #E55
     }
     x.open("GET", P.u); x.responseType = "arraybuffer"; x.setRequestHeader("Range", "bytes=" + l.a + "-" + (l.z - 1));
     x.onload = function () {
-      var r = x.response, len = r ? r.byteLength : 0;
+      var r = x.response, len = r ? r.byteLength : 0, now = l.w.length;
       if (x.status === 206 && len === l.z - l.a) fill(r, l.a);
       else if (x.status === 200 && len === P.n) fill(r, 0); // a server that always sends the whole file
       else { bad(); return; }
-      var more = soft && soft.x === x; off(); l.x = 0; if (more) ahead(l, adv - 1);
+      var more = soft && soft.x === x; off(); l.x = 0; if (more) ahead(l, now ? AHEAD : adv - 1); // now: it is playing already
     };
     x.onerror = x.onabort = bad; x.send();
     if (adv) soft = { l: l, x: x };

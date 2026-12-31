@@ -62,6 +62,8 @@ def pack(i):
     folder = sorted((n for n in os.listdir(d) if n.endswith(".mp3") and not PACKED.match(n)), key=natural)
     for kind, p in pages(i):
         s = read(p)
+        if '<script type="text/plain" id="program">' in s:
+            sys.exit(p + " shares its code: python3 tools/share_code.py --undo %s first, and share it again after packing" % i)
         if TAG.search(s):
             sys.exit(p + " is packed already (use --unpack first)")
         rows = table(s, i, folder)
@@ -81,7 +83,7 @@ def pack(i):
         b = b"".join(data)
         big = "audio/%s/%s-%s.mp3" % (i, kind, hashlib.md5(b).hexdigest()[:8])
         at = s.rfind("<script>", 0, s.index("new Audio()"))
-        todo.append((p, s[:at] + tag({"u": big, "n": len(b), "f": f}) + s[at:], os.path.join(ENG, big), b)); used.update(names)
+        todo.append((p, s[:at] + tag({"u": big, "n": len(b), "f": f, "s": [n for n in map(lambda u: u.split("/")[-1][:-4], rows) if n not in names]}) + s[at:], os.path.join(ENG, big), b)); used.update(names)
     for n in os.listdir(d):  # packs of an earlier build
         if PACKED.match(n):
             os.remove(os.path.join(d, n))
@@ -105,12 +107,20 @@ def unpack(i):
         print("%s: %d single files again" % (os.path.basename(p), len(P["f"]) // 2))
 
 
+def singles(p, s, P):
+    """the lines of a packed page that are files of their own"""
+    d = os.path.join(ENG, os.path.dirname(P["u"])); i = os.path.basename(d)
+    folder = [n for n in os.listdir(d) if n.endswith(".mp3") and not PACKED.match(n)]
+    return sorted({u.split("/")[-1][:-4] for u in table(s, i, folder) or []} - set(P["f"][::2]))
+
+
 def refresh():
     n = 0
     for p in sorted(glob.glob(os.path.join(ENG, "*.html"))):
         s = read(p); m = TAG.search(s)
         if m:
-            t = s[:m.start()] + tag(json.loads(m.group(1))) + s[m.end():]; n += t != s
+            P = json.loads(m.group(1)); P.setdefault("s", singles(p, s, P))
+            t = s[:m.start()] + tag(P) + s[m.end():]; n += t != s
             if t != s:
                 write(p, t)
     print("%d pages changed" % n)
@@ -139,6 +149,7 @@ def check(ids):
             if not (b[at:at + 3] == b"ID3" or (b[at] == 255 and b[at + 1] >= 224)):
                 bad.append("%s: %s does not start like an mp3" % (p, name))
             at += l; have.add("audio/%s/%s.mp3" % (i, name))
+        bad += ["%s: %s.mp3 is missing" % (p, x) for x in P.get("s", []) if not os.path.exists(os.path.join(os.path.dirname(big), x + ".mp3"))]
         bad += ["%s: %s is not in the pack and not a file" % (p, u) for u in table(s, i) or [] if u not in have and not os.path.exists(os.path.join(ENG, u))]
     if not ids:
         bad += [f + ": a pack that no page uses" for f in glob.glob(os.path.join(ENG, "audio", "*", "*.mp3")) if PACKED.match(os.path.basename(f)) and f not in seen]

@@ -274,7 +274,7 @@ position:relative;display:flex;align-items:center;gap:6px;padding:26px 28px;min-
   <div class="panel" id="panel"></div>
 </div>
 <script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="../math-game/pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script>
-<script>window.VOICE_PACK = {"u":"audio/g3-parts-of-speech/games-de1840fa.mp3","n":582912,"f":["bonus",27501,"done",18765,"i1",17613,"i2",27021,"i3",23757,"i4",25005,"s2_0",12717,"s2_1",10029,"s2_2",11757,"s2_3",12141,"s2_4",11469,"s2_5",12141,"s2_6",10413,"s2_7",13005,"s2_8",14253,"s2_9",13389,"s2_10",15213,"s2_11",13965,"s2_12",17709,"s2_13",20685,"s2_14",20685,"s2_15",20877,"s2_16",20877,"s2_17",20973,"s3_0",22605,"s3_1",19437,"s3_2",21165,"s3_3",20493,"s3_4",20589,"s3_5",23373,"s3_6",19437,"s3_7",23853]};</script><script>/* voice-pack */
+<script>window.VOICE_PACK = {"u":"audio/g3-parts-of-speech/games-de1840fa.mp3","n":582912,"f":["bonus",27501,"done",18765,"i1",17613,"i2",27021,"i3",23757,"i4",25005,"s2_0",12717,"s2_1",10029,"s2_2",11757,"s2_3",12141,"s2_4",11469,"s2_5",12141,"s2_6",10413,"s2_7",13005,"s2_8",14253,"s2_9",13389,"s2_10",15213,"s2_11",13965,"s2_12",17709,"s2_13",20685,"s2_14",20685,"s2_15",20877,"s2_16",20877,"s2_17",20973,"s3_0",22605,"s3_1",19437,"s3_2",21165,"s3_3",20493,"s3_4",20589,"s3_5",23373,"s3_6",19437,"s3_7",23853],"s":[]};</script><script>/* voice-pack */
 /* All spoken lines of a page lie one after the other in ONE file (made by tools/pack_voice.py), because the host allows only 20,000 files.
    The page still says  player.src = "audio/LEVEL/L-a0.mp3": this script fetches just that line out of the big file
    (an HTTP range request) and the next few lines while the child listens.
@@ -306,11 +306,11 @@ position:relative;display:flex;align-items:center;gap:6px;padding:26px 28px;min-
     }
     x.open("GET", P.u); x.responseType = "arraybuffer"; x.setRequestHeader("Range", "bytes=" + l.a + "-" + (l.z - 1));
     x.onload = function () {
-      var r = x.response, len = r ? r.byteLength : 0;
+      var r = x.response, len = r ? r.byteLength : 0, now = l.w.length;
       if (x.status === 206 && len === l.z - l.a) fill(r, l.a);
       else if (x.status === 200 && len === P.n) fill(r, 0); // a server that always sends the whole file
       else { bad(); return; }
-      var more = soft && soft.x === x; off(); l.x = 0; if (more) ahead(l, adv - 1);
+      var more = soft && soft.x === x; off(); l.x = 0; if (more) ahead(l, now ? AHEAD : adv - 1); // now: it is playing already
     };
     x.onerror = x.onabort = bad; x.send();
     if (adv) soft = { l: l, x: x };

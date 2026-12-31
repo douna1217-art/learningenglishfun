@@ -1175,7 +1175,7 @@ b.glo20{background:#FFEB3B!important;border-radius:8px;box-shadow:0 0 0 3px #E55
   </div>
 </div>
 <script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="../math-game/pet.js?v=20261128a"></script>
-<script>window.VOICE_PACK = {"u":"audio/g2-spelling-oi-oy/lesson-be8e77ee.mp3","n":2099037,"f":["L-j0",17133,"L-j1",27453,"L-j2",18861,"L-j3",7725,"L-a0",22221,"L-a1",14829,"L-a2",32877,"L-aq0",16845,"L-aq0ok",31437,"L-a3",21261,"L-a4",23661,"L-aq1",13485,"L-aq1ok",33069,"L-b0",30669,"L-b1",29805,"L-bq1",20205,"L-bq1ok",26253,"L-bq1no1",22125,"L-bq1no2",21837,"L-bq2",43437,"L-bq2ok",16173,"L-bq2no1",26445,"L-bq2no2",27021,"L-b2",44877,"L-b3",34413,"L-c0",35373,"L-c1",31533,"L-c2",45549,"L-cq1",24141,"L-cq1ok",18765,"L-cq2",21741,"L-cq2ok",23949,"L-cq2no",28365,"L-cq3",19149,"L-cq3ok",11277,"L-xjoy",19533,"L-c3",34893,"L-d0",20109,"L-d1",33357,"L-d2",22413,"L-dq1",16077,"L-dq1ok",20397,"L-dq2",18765,"L-dq2ok",24333,"L-dq2no1",15213,"L-dq2no2",20973,"L-d3",29901,"L-dr",24909,"L-drg",11085,"L-e0",42765,"L-eq0",32685,"L-eq0ok",29133,"L-eq1",29133,"L-eq1ok",17805,"L-eq1no",27789,"L-eq2",27405,"L-eq2ok",22893,"L-eq2no",30765,"L-e2",37197,"L-f0",33165,"L-fq1",26445,"L-fq1ok",14541,"L-xpoint",27597,"L-fq2",34125,"L-fq2ok",23085,"L-xcoin",27693,"L-fq3",45309,"L-fq3ok",32109,"L-fq3no",27789,"L-g0",31629,"L-gq1",22221,"L-gq1ok",22701,"L-gq1no",19725,"L-gq2",20301,"L-gq2ok",25389,"L-gq2no",25485,"L-g1",35181,"L-z1",13293,"L-z2",27693,"L-z3",27597,"L-z9",42477]};</script><script>/* voice-pack */
+<script>window.VOICE_PACK = {"u":"audio/g2-spelling-oi-oy/lesson-be8e77ee.mp3","n":2099037,"f":["L-j0",17133,"L-j1",27453,"L-j2",18861,"L-j3",7725,"L-a0",22221,"L-a1",14829,"L-a2",32877,"L-aq0",16845,"L-aq0ok",31437,"L-a3",21261,"L-a4",23661,"L-aq1",13485,"L-aq1ok",33069,"L-b0",30669,"L-b1",29805,"L-bq1",20205,"L-bq1ok",26253,"L-bq1no1",22125,"L-bq1no2",21837,"L-bq2",43437,"L-bq2ok",16173,"L-bq2no1",26445,"L-bq2no2",27021,"L-b2",44877,"L-b3",34413,"L-c0",35373,"L-c1",31533,"L-c2",45549,"L-cq1",24141,"L-cq1ok",18765,"L-cq2",21741,"L-cq2ok",23949,"L-cq2no",28365,"L-cq3",19149,"L-cq3ok",11277,"L-xjoy",19533,"L-c3",34893,"L-d0",20109,"L-d1",33357,"L-d2",22413,"L-dq1",16077,"L-dq1ok",20397,"L-dq2",18765,"L-dq2ok",24333,"L-dq2no1",15213,"L-dq2no2",20973,"L-d3",29901,"L-dr",24909,"L-drg",11085,"L-e0",42765,"L-eq0",32685,"L-eq0ok",29133,"L-eq1",29133,"L-eq1ok",17805,"L-eq1no",27789,"L-eq2",27405,"L-eq2ok",22893,"L-eq2no",30765,"L-e2",37197,"L-f0",33165,"L-fq1",26445,"L-fq1ok",14541,"L-xpoint",27597,"L-fq2",34125,"L-fq2ok",23085,"L-xcoin",27693,"L-fq3",45309,"L-fq3ok",32109,"L-fq3no",27789,"L-g0",31629,"L-gq1",22221,"L-gq1ok",22701,"L-gq1no",19725,"L-gq2",20301,"L-gq2ok",25389,"L-gq2no",25485,"L-g1",35181,"L-z1",13293,"L-z2",27693,"L-z3",27597,"L-z9",42477],"s":[]};</script><script>/* voice-pack */
 /* All spoken lines of a page lie one after the other in ONE file (made by tools/pack_voice.py), because the host allows only 20,000 files.
    The page still says  player.src = "audio/LEVEL/L-a0.mp3": this script fetches just that line out of the big file
    (an HTTP range request) and the next few lines while the child listens.
@@ -1207,11 +1207,11 @@ b.glo20{background:#FFEB3B!important;border-radius:8px;box-shadow:0 0 0 3px #E55
     }
     x.open("GET", P.u); x.responseType = "arraybuffer"; x.setRequestHeader("Range", "bytes=" + l.a + "-" + (l.z - 1));
     x.onload = function () {
-      var r = x.response, len = r ? r.byteLength : 0;
+      var r = x.response, len = r ? r.byteLength : 0, now = l.w.length;
       if (x.status === 206 && len === l.z - l.a) fill(r, l.a);
       else if (x.status === 200 && len === P.n) fill(r, 0); // a server that always sends the whole file
       else { bad(); return; }
-      var more = soft && soft.x === x; off(); l.x = 0; if (more) ahead(l, adv - 1);
+      var more = soft && soft.x === x; off(); l.x = 0; if (more) ahead(l, now ? AHEAD : adv - 1); // now: it is playing already
     };
     x.onerror = x.onabort = bad; x.send();
     if (adv) soft = { l: l, x: x };

@@ -1376,7 +1376,7 @@ b.aj54,b.aj54 .cwT{color:#8E24AA !important}
   </div>
 </div>
 <script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="../math-game/pet.js?v=20261128a"></script>
-<script>window.VOICE_PACK = {"u":"audio/k-nouns-verbs/lesson-776b0a72.mp3","n":1149909,"f":["L-a0",35853,"L-aq0",21741,"L-aq0ok",32973,"L-a2",31149,"L-a3",40269,"L-bq0",35085,"L-bq0ok",15885,"L-b1",32205,"L-b2",25389,"L-cq0",31629,"L-cq0ok",22029,"L-cq0no0",27405,"L-cq0no1",26733,"L-c1",27405,"L-cq1",29421,"L-cq1ok",26061,"L-cq2",32493,"L-cq2ok",24141,"L-cq2no0",34605,"L-cq2no1",25869,"L-c4",43053,"L-c5",44493,"L-dq0",16077,"L-dq0ok",23565,"L-d1",35757,"L-dq1",26637,"L-dq1ok",28173,"L-d3",43533,"L-dq2",25293,"L-dq2ok",14829,"L-dq2no0",25677,"L-dq2no2",27405,"L-e0",22317,"L-e1",14253,"L-e2",25293,"L-e3",18381,"L-e4",21837,"L-z1",17325,"L-z2",27021,"L-z3",26733,"L-z5",43917]};</script><script>/* voice-pack */
+<script>window.VOICE_PACK = {"u":"audio/k-nouns-verbs/lesson-776b0a72.mp3","n":1149909,"f":["L-a0",35853,"L-aq0",21741,"L-aq0ok",32973,"L-a2",31149,"L-a3",40269,"L-bq0",35085,"L-bq0ok",15885,"L-b1",32205,"L-b2",25389,"L-cq0",31629,"L-cq0ok",22029,"L-cq0no0",27405,"L-cq0no1",26733,"L-c1",27405,"L-cq1",29421,"L-cq1ok",26061,"L-cq2",32493,"L-cq2ok",24141,"L-cq2no0",34605,"L-cq2no1",25869,"L-c4",43053,"L-c5",44493,"L-dq0",16077,"L-dq0ok",23565,"L-d1",35757,"L-dq1",26637,"L-dq1ok",28173,"L-d3",43533,"L-dq2",25293,"L-dq2ok",14829,"L-dq2no0",25677,"L-dq2no2",27405,"L-e0",22317,"L-e1",14253,"L-e2",25293,"L-e3",18381,"L-e4",21837,"L-z1",17325,"L-z2",27021,"L-z3",26733,"L-z5",43917],"s":[]};</script><script>/* voice-pack */
 /* All spoken lines of a page lie one after the other in ONE file (made by tools/pack_voice.py), because the host allows only 20,000 files.
    The page still says  player.src = "audio/LEVEL/L-a0.mp3": this script fetches just that line out of the big file
    (an HTTP range request) and the next few lines while the child listens.
@@ -1408,11 +1408,11 @@ b.aj54,b.aj54 .cwT{color:#8E24AA !important}
     }
     x.open("GET", P.u); x.responseType = "arraybuffer"; x.setRequestHeader("Range", "bytes=" + l.a + "-" + (l.z - 1));
     x.onload = function () {
-      var r = x.response, len = r ? r.byteLength : 0;
+      var r = x.response, len = r ? r.byteLength : 0, now = l.w.length;
       if (x.status === 206 && len === l.z - l.a) fill(r, l.a);
       else if (x.status === 200 && len === P.n) fill(r, 0); // a server that always sends the whole file
       else { bad(); return; }
-      var more = soft && soft.x === x; off(); l.x = 0; if (more) ahead(l, adv - 1);
+      var more = soft && soft.x === x; off(); l.x = 0; if (more) ahead(l, now ? AHEAD : adv - 1); // now: it is playing already
     };
     x.onerror = x.onabort = bad; x.send();
     if (adv) soft = { l: l, x: x };
