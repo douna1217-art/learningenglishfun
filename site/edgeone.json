@@ -1,0 +1,3 @@
+{
+  "buildCommand": "pwd ; df -m . ; mkdir -p .edgeone/assets && find . -mindepth 1 -maxdepth 1 ! -name .edgeone ! -name edgeone.json -exec mv -t .edgeone/assets {} + && df -m ."
+}
