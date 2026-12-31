@@ -1,19 +1,21 @@
 #!/usr/bin/env node
-// node tools/voice_pack_test.js : site/english/voice-pack.js plays single lines out of one big file (the pack of k-end-marks) on a good, slow, broken and simple server
+// node tools/voice_pack_test.js : tools/english_level_kit/voice-pack.js plays single lines out of one big file (the pack of k-end-marks) on a good, slow, broken and simple server
 const { chromium } = require("playwright"), http = require("http"), fs = require("fs"), path = require("path");
 const SITE = path.join(__dirname, "..", "site"), T = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".mp3": "audio/mpeg" };
 const src = fs.readFileSync(SITE + "/english/k-end-marks.html", "utf8"), P = JSON.parse(/window\.VOICE_PACK = (\{.*?\});<\/script>/.exec(src)[1]);
 const N = P.f.filter((x, i) => i % 2 === 0), dir = "/english/audio/k-end-marks/";
+const KIT = fs.readFileSync(__dirname + "/english_level_kit/voice-pack.js", "utf8");
 let good = 0; const bad = []; const ok = (c, m, x) => { if (c) good++; else { bad.push(m); console.log("  FAIL:", m, x === undefined ? "" : JSON.stringify(x)); } };
+const at = (k) => P.f.slice(0, P.f.indexOf(k)).filter((x, i) => i % 2).reduce((a, c) => a + c, 0), FAR = at(N[30]), g0 = (q) => +(/bytes=(\d+)/.exec(q.headers.range || "") || [0, -1])[1];
 function server(mode) {
-  let n = 0; const log = [];
+  let n = 0, hung = 0; const log = [];
   const s = http.createServer((q, r) => {
-    const u = q.url.split("?")[0]; if (u === "/english/t.html") { r.writeHead(200, { "content-type": "text/html" }); return r.end("<button id=b>go</button><script>window.VOICE_PACK=" + JSON.stringify(P) + '</script><script src="voice-pack.js"></script><script>window.pl = new Audio();</script>'); }
+    const u = q.url.split("?")[0]; if (u === "/english/t.html") { r.writeHead(200, { "content-type": "text/html" }); return r.end("<button id=b>go</button><script>window.VOICE_PACK=" + JSON.stringify(P) + '</script><script>' + KIT + '</script><script>window.pl = new Audio();</script>'); }
     const f = SITE + u; if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
     let b = fs.readFileSync(f); const h = { "content-type": T[path.extname(f)] || "application/octet-stream" };
     if (!f.endsWith(".mp3")) { r.writeHead(200, h); return r.end(b); }
     const g = /bytes=(\d+)-(\d+)/.exec(q.headers.range || ""); log.push(q.headers.range || "all"); n++;
-    if (mode === "dead" || (mode === "once" && n % 2)) return q.socket.destroy(); if (mode === "404") { r.writeHead(404); return r.end(); } if (mode === "hang") return;
+    if (mode === "dead" || (mode === "once" && n % 2)) return q.socket.destroy(); if (mode === "404") { r.writeHead(404); return r.end(); } if (mode === "hang" || (mode === "hangfar" && u && g0(q) === FAR && !hung++)) return;
     if (g && mode !== "whole") { b = b.slice(+g[1], +g[2] + 1); h["content-range"] = "bytes " + g[1] + "-" + g[2] + "/" + P.n; }
     r.writeHead(g && mode !== "whole" ? 206 : 200, h); setTimeout(() => r.end(b), mode === "slow" ? 1500 : 0);
   });
@@ -47,6 +49,15 @@ const PLAY = `window.go = function (k, o) { o = o || {}; return new Promise(func
     run("dead", async (p) => { const r = await go(p, `go("${far}")`); ok(r.L.includes("error") && r.L.includes("NotSupportedError") && !r.L.includes("playing") && !r.L.includes("ended"), "dead: the page hears of the error", r); }),
     run("404", async (p) => { const r = await go(p, `go("${far}")`); ok(r.L.includes("error") && !r.L.includes("playing"), "404: the page hears of the error", r); }),
     run("hang", async (p) => { const r = await go(p, `go("${far}", { stop: 3000 })`); ok(r.L.length === 0 && r.rs === 0, "hang: no false event", r); }),
+    run("hangfar", async (p) => {
+      const x = await go(p, `go("${far}", { then: function () { setTimeout(function () { window.t9 = Date.now(); pl.src = "audio/k-end-marks/${far2}.mp3"; pl.playbackRate = 4; pl.play(); pl.addEventListener("playing", function () { window.t8 = window.t8 || Date.now(); }); }, 400); } })`);
+      const w = await p.evaluate(() => t8 - t9); ok(x.L.includes("ended") && w < 1500, "a line that hangs does not hold up the next one", [w, x.L]);
+    }),
+    run("hangfar", async (p) => { const r = await go(p, `go("${far}")`); line(r, far, "a line that hangs is asked for again"); ok(r.ms < 14000, "a line that hangs comes within 14 s", r.ms); }),
+    run("good", async (p) => {
+      await go(p, `go("${far}")`); const v = await p.evaluate(([a, c]) => new Promise((y) => { pl.playbackRate = 0.7; pl.src = "audio/k-end-marks/" + a + ".mp3"; const r = pl.playbackRate; pl.src = "audio/k-end-marks/" + c + ".mp3"; pl.currentTime = 0.6; pl.playbackRate = 1.5; const d = pl.duration; setTimeout(() => y([r, d, pl.currentTime, pl.playbackRate]), 700); }), [far, N[50]]);
+      ok(v[0] === 1 && v[1] !== v[1] && Math.abs(v[2] - 0.6) < 0.05 && v[3] === 1.5, "speed, length and a jump behave like a normal player", v);
+    }),
     run("noblob", async (p) => { await p.evaluate(() => { const o = URL.createObjectURL; URL.createObjectURL = () => "blob:http://localhost/none"; }); line(await go(p, `go("${far}")`), far, "a browser that cannot play a blob"); }),
   ]);
   await b.close(); console.log("voice_pack_test: " + good + " passed, " + bad.length + " failed"); process.exit(bad.length ? 1 : 0);

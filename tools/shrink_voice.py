@@ -11,7 +11,7 @@ These keep their full quality:
   - a file where a hiss (the s in "She's") would get much weaker, also with the second way of encoding.
 Every new file has the same length as the old one. Files that are small already are left alone. Exit code 1 when something went wrong.
 """
-import os, subprocess, sys, tempfile
+import os, re, subprocess, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -90,7 +90,7 @@ def main():
     if a[:1] == ["--from"]:
         src, a = a[1], a[2:]
     top = [os.path.join(ROOT, x) for x in a] or [ROOT]
-    fs = sorted(os.path.join(d, n) for t in top for d, _, ns in os.walk(t) for n in ns if n.endswith(".mp3") and "song" not in n)
+    fs = sorted(os.path.join(d, n) for t in top for d, _, ns in os.walk(t) for n in ns if n.endswith(".mp3") and "song" not in n and not re.match(r"(games|lesson)-[0-9a-f]{8}\.mp3$", n))  # the last: packs of tools/pack_voice.py
     with ProcessPoolExecutor(4) as e:
         res = list(e.map(one, [(os.path.join(src, os.path.relpath(f, ROOT)), f) for f in fs], chunksize=16))
     for k in sorted({r[0] for r in res}):
