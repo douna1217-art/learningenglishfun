@@ -73,3 +73,113 @@
 - 骑车就画骑着、脚踩踏板；修车就画扳手碰到车轮；动词都看得见。
 - 朋友和 Bolt 不用 he / she；例句没有中文翻译；旁白没有中文。
 - 配音 Jenny -16%，拟声词检查，歌一口气唱完；声音打包；四种屏幕像孩子一样点一遍。
+
+---
+
+# 第三版（在上面的基础上再升级；两处写法不同时，以这里为准）
+
+## 升级了什么
+1. **一条故事线走到底**：讲解的结尾就是第 1 个游戏的开头，每个游戏的成果下一个游戏马上用到，最后有一个让人心里一暖的结局。
+2. **答错看到的是“错的意思”**，不是随便一个笑话。
+3. **每题写清楚**，一题比一题难，第 5 题是大题；迷惑项都有原因。
+4. **讲解里孩子每场做的事都不一样**（喊、转、拖、点、拼、当侦探），并且每关有一次“Mo 说错了，你来按铃”。
+5. **规则更清楚**：每关只留一个“两步问法”，讲解、错题解释、海报、歌词说的是同一句话。
+
+## 第 1 关 The Robot Who Forgot Everyone
+**两步问法**：① Person or thing? → who / which, that。② Only one? → 说明要只剩一个。
+
+**故事线**：Bolt 忘了所有人 → 讲解结尾查出是 Dino 不小心按到按钮 → Dino 很难过，要和孩子一起把记忆找回来 → 游戏里 Bolt 一点点好起来：先认得“是人还是东西”，再认得每个朋友，再会说长句子，最后会自己破案。**结局**：Bolt 转过来看着孩子说：*You are the friend who helped me!* 屏幕上亮起一张空相框，写着 YOU。
+
+**讲解里孩子做什么**：1 点出哪句是提问；2 用手电筒照亮从句；3 换一句话让两束光并成一束；4 把从句拖到名词后面；5 开灯前先听声音猜，再选 who 还是 which；6 让 which 坐下、it 走开；7 逐条排除嫌疑人。第 5 场按铃：Mo 说 *the clock who rings*，时钟长出两条腿要去上学，孩子按铃改正。
+
+### 游戏 1　Memory Tubes（拖）
+| 题 | 句子 | 答案 | 为什么会犹豫 |
+|---|---|---|---|
+| 1 | the boy ___ waters the plant | who | 热身 |
+| 2 | the clock ___ rings at noon | which | 东西也会“做”动作 |
+| 3 | the cat ___ sleeps on the girl's bed | which | 句子里有 girl |
+| 4 | the girl ___ feeds the cat | who | 句子里有 cat |
+| 5 | Dino is the friend ___ dropped the clock | who | 前后有两个名词 |
+
+放错：大钟坐进朋友房的沙发，等着喝茶；男孩站到货架上，被当成东西挂上价签。
+
+### 游戏 2　One Chair!（喊一句，看谁来坐）
+朋友：Kim（红帽子、眼镜）、Ava（红帽子、在看书）、Mia（眼镜、在画画）、Lily（什么都没有），男孩 Ben（红帽子）、Leo（眼镜、在看书）。
+| 题 | 要请 | 三句话（来的人） |
+|---|---|---|
+| 1 | Ben | the friend who wears a red hat（3 人）/ **the boy who wears a red hat** / the boy who wears glasses（Leo）|
+| 2 | Ava | the girl who wears a red hat（2 人）/ the friend who reads a book（2 人）/ **the girl who reads a book** |
+| 3 | Mia | **the girl who paints** / the girl who wears glasses（2 人）/ the friend who wears glasses（3 人）|
+| 4 | Kim | 接着说完 the girl who wears a red hat and …：reads a book（Ava 来了）/ **wears glasses** / paints（没人来）|
+| 5 | Bolt 自己的杯子 | the cup that is blue（2 个滑过来）/ **the cup that has a star** / the cup that has a crack（汤漏一桌）|
+
+### 游戏 3　Plug It In（选插头，再选插到哪个名词）
+| 题 | 两句话 | 对 | 插错名词时看到 |
+|---|---|---|---|
+| 1 | The girl feeds the dog. She fixes bikes. | The girl **who fixes bikes** feeds the dog. | 狗拿着扳手修车 |
+| 2 | The boy waves to the robot. It has a red light. | The boy waves to the robot **which has a red light**. | 男孩头顶亮着红灯 |
+| 3 | Mia opens the box. It ticks. | Mia opens the box **which ticks**. | Mia 滴答滴答响 |
+| 4 | The cat sits beside the girl. She wears boots. | The cat sits beside the girl **who wears boots**. | 猫穿着大靴子 |
+| 5 | The boy who feeds the dogs ___ my friend. | **is** | 选 are：狗全跑过来，以为说的是它们 |
+
+### 游戏 4　Step Forward!（推理，最后自己写）
+| 线索 | Mia | Kim | Ben | Leo | Lily | Dino |
+|---|---|---|---|---|---|---|
+| 1 the friend who wears boots | ✓ | ✓ | ✓ | ✓ | | |
+| 2 the friend who has a cat | ✓ | ✓ | ✓ | | ✓ | |
+| 3 the friend who has the cat that wears a hat | ✓ | | ✓ | | | |
+| 4 the friend who stands next to the box that ticks | ✓ | | | | | |
+
+第 3 条要认真读：Kim **自己**戴帽子，猫没戴。第 5 题用词块写破案句：Mia is the friend who took the bow tie.（多一个 which 迷惑）。领结洗干净了，晾在绳子上。Bolt 戴上领结，说出结局那句话。
+
+## 第 2 关 Whose Box Is This?
+**两步问法**：① Look before: to / for / with? → whom。② No? Look after: noun → whose, verb → who。
+
+**故事线**：鼹鼠顶出没名字的盒子 → 讲解里读懂卡片，查出是 Mia 准备的 → **一阵大风把礼物全吹跑了** → 游戏 1 把礼物追回来 → 游戏 2 大家一个传一个，把礼物运过池塘 → 游戏 3 最后两份挂在树上，用风筝拉下来 → 游戏 4 天黑前送到。**结局**：大家都有礼物，只有 Mia 没有，孩子写一张卡片送给 Mia：*To the friend whose box made us happy.*
+
+**讲解里孩子做什么**：1 点出提问句；2 用放大镜看空格后面的词；3 让 whose 坐下、his 走开；4 连动词和名词；5 告诉记者礼物该给谁；6 点亮 to / for / with 的灯；7 逐条排除。第 6 场按铃：Mo 说 *to who*，灯不亮，孩子按铃改成 whom。
+
+### 游戏 1　Windy Day（抓慢慢飞的词）
+| 题 | 句子 | 答案 |
+|---|---|---|
+| 1 | The girl ___ hat flies away is Ava. | whose |
+| 2 | The boy ___ flies a kite is Ben. | who |
+| 3 | Dino is the friend ___ scarf is green. | whose |
+| 4 | Kim is the friend ___ catches the scarf. | who |
+| 5 | ___ umbrella is this? | whose（提问句）|
+
+第 1、2 题都有 flies，只看这个词会错，要看空格后面**第一个**词。选错时：the girl who hat… 帽子不知道自己是谁的，落到 Bolt 头上；the boy whose flies… 风筝落地，男孩手里空空的。
+
+### 游戏 2　Pass It On!（传礼物；第 3 题起三个词里选）
+| 题 | 句子 | 答案 | 画面 |
+|---|---|---|---|
+| 1 | Ben is the friend to ___ Kim throws the box. | whom | 盒子飞到 Ben 手里 |
+| 2 | Kim is the friend ___ throws the box to Ben. | who | Kim 把盒子扔出去（to 在后面，是迷惑）|
+| 3 | Leo is the friend with ___ Mia rows the boat. | whom | 两个人一起划 |
+| 4 | Dino is the friend ___ boat has a hole. | whose | Dino 的船在漏水 |
+| 5 | Ava is the friend for ___ Leo holds the rope. | whom | Ava 拉着绳子上岸 |
+
+选错：盒子停在半空，掉进池塘，鸭子把它顶回来；船在原地转圈。
+
+### 游戏 3　Tie the Kites（点动词，再点它跟着的名词）
+| 题 | 句子 |
+|---|---|
+| 1 | The boy whose kites **are** stuck **is** sad. |
+| 2 | The boys whose kite **is** stuck **are** sad. |
+| 3 | The girl whose dogs **are** muddy **is** happy. |
+| 4 | The friends whose bus **was** late **were** cold. |
+| 5 | The boy whose sisters **were** asleep **was** quiet. |
+
+多和少有两个方向，不能靠习惯猜。系错：一个 is 拉不动两只风筝，线松开，风筝掉下来。
+
+### 游戏 4　Read It Right!（把礼物送给对的人，最后自己写卡片）
+| 题 | 卡片 | 给 | 读错会给 |
+|---|---|---|---|
+| 1 | To the friend whose kite Leo pulls | Ben | Leo（在拉风筝的人）|
+| 2 | To the friend whose bike Kim fixes | Dino | Kim |
+| 3 | To the friend who fixes Dino's bike | Kim | Dino |
+| 4 | To the friend who gives Ava a flower | Mo | Ava |
+| 5 | 自己拼：To the friend **whose** box made us happy | Mia | — |
+
+## 仍然遵守
+不做自然拼读；例句没有中文翻译；朋友不用 he / she；动作看得见；一把椅子、一根绳子都真的接触；先选后出画面；歌一个声音、不加和声、一口气唱完；上线前先给负责人预览。
