@@ -31,7 +31,7 @@
       in28("rb", ""); var c = row4([[W[W.indexOf(it.w)] + " " + it.B.replace(/\.$/, "").trim(), "c"]], 320, 294, 29, 420); in28("cl", '<path d="M0 306 Q40 326 ' + (c.C[0][0] - c.C[0][1] / 2 - 4) + ' 294" fill="none"' + s19("#FFD84D", 8) + "/>" + c.h);
       in28("ra", '<g class="soc4">' + row4(it.A.map(function (p) { return typeof p === "string" ? [p.trim(), ""] : [p[0], "n"]; }), 300, 226, 29, 560, "#fff").h + "</g>" ); in28("fx", NX.map(function (q) { return '<g class="soc4"><path d="M' + (q[0] - 9) + " 257 V266 M" + (q[0] + 9) + ' 257 V266"' + s19("#FFD84D", 6) + "/></g>"; }).join("")); X = NX; hits();
     }
-    function one(k, bad) { in28("fx", ""); in28("cl", ""); in28("ra", row4(lit4(it.R[k][0], bad ? "x" : it.k < 0 ? "v" : "c"), 300, 226, 30, 570, "#fff").h); in28("rb", row4(lit4(it.R[k][1], bad ? "x" : it.k < 0 ? "v" : "c"), 300, 292, 30, 570, "#fff").h); }
+    function one(k, bad) { in28("fx", ""); in28("cl", ""); in28("ra", row4(lit4(it.R[k][0], bad ? "f" : it.k < 0 ? "v" : "c"), 300, 226, 30, 570, "#fff").h); in28("rb", row4(lit4(it.R[k][1], bad ? "f" : it.k < 0 ? "v" : "c"), 300, 292, 30, 570, "#fff").h); }
     function noun(k) {
       $("ta").innerHTML = ""; var q = NX[k]; run106(T(400), function (u) { in28("fx", '<path d="M' + mix47(120, q[0], u) + " " + mix47(294, 262, u) + ' Q200 320 60 320" fill="none"' + s19("#FFD84D", 8) + "/>"); }, function () {
         one(k, k !== it.k); PC = { k: k }; SFX.on4(); if (k === it.k) return right(k); miss = true; later(function () { SFX.boing(); if (it.n === 3) SFX.tick4(); if (it.n === 1) SFX.woof4(); }, T(200));

@@ -8,3 +8,6 @@
 .soc4{animation:soc4 .5s ease-in-out infinite alternate}@keyframes soc4{0%{transform:translateY(0)}100%{transform:translateY(-4px)}}
 .swg4{animation:swg4 1.2s ease-in-out infinite alternate}@keyframes swg4{0%{transform:rotate(-5deg)}100%{transform:rotate(5deg)}}
 #stage svg{-webkit-user-select:none;user-select:none}.tapc{cursor:pointer}#sv{touch-action:manipulation}#sv.dr97{touch-action:none}
+
+/* a wrong word: it stands in the gap for a moment, shakes, and falls out; the gap is empty again */
+.drp4{animation:drp4 2.1s both;transform-box:fill-box;transform-origin:center}@keyframes drp4{0%,32%{transform:none;animation-timing-function:linear}38%{transform:rotate(-7deg)}44%{transform:rotate(7deg)}50%{transform:rotate(-7deg)}56%{transform:rotate(7deg)}62%{transform:none;animation-timing-function:cubic-bezier(.5,0,.9,.6)}99%{transform:translateY(340px) rotate(24deg);visibility:visible}100%{transform:translateY(340px) rotate(24deg);visibility:hidden}}

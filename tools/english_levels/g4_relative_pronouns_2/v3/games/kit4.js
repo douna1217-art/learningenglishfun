@@ -11,16 +11,16 @@
   function rc4(id, m, q, ch, a, ex) { return { id: "rf-" + id, tag: "t-g4b" + m, q: q, choices: ch, answer: a, explain: ex || "" }; }
   // one line of text on the stage. P: [text, kind, id]; kinds: "" plain, gap, w (the word that joins), c (the relative clause), n (noun with a socket), p (the word that must go), v (verb)
   // the colours of the lesson: noun blue, relative pronoun pink, clause green; x = wrong, red
-  var KD4 = { w: ["#C2255C", "#C2255C", "#FFE0EA"], c: ["#1E7A40", "#1E7A40", "#DDF5E4"], n: ["#1D5FB8", "#1D5FB8", "#DCEBFF"], p: ["#C2255C", "#C2255C", "#FFE0EA"], v: ["#8A4B00", "#8A4B00", "#FFE9C2"], x: ["#E5533D", "#9C2313", "#FFE7E2"] };
+  var KD4 = { w: ["#C2255C", "#C2255C", "#FFE0EA"], c: ["#1E7A40", "#1E7A40", "#DDF5E4"], n: ["#1D5FB8", "#1D5FB8", "#DCEBFF"], p: ["#C2255C", "#C2255C", "#FFE0EA"], v: ["#8A4B00", "#8A4B00", "#FFE9C2"], x: ["#E5533D", "#9C2313", "#FFE7E2"], f: ["#E5533D", "#9C2313", "#FFE7E2"] }; // f = wrong, and falls out of the gap
   // the three words have the colours of the lesson
   var WC2 = { who: "#C2255C", whose: "#6B3FA0", whom: "#0B7285" }, WB2 = { who: "#FFE0EA", whose: "#EBDFFA", whom: "#D9F1F5" };
   function row4(P, x, y, fs, max, col) {
     function w0(p, f) { return p[1] === "gap" ? f * 2.3 : wd20(p[0], f) + (KD4[p[1]] ? f * 0.7 : 0); }
     function g0(i, f) { return i >= P.length - 1 || /^[.,]/.test(P[i + 1][0]) ? 2 : f * 0.28; }
     function sum(f) { return P.reduce(function (a, p, i) { return a + w0(p, f) + g0(i, f); }, 0); }
-    while (sum(fs) > (max || 560)) fs *= 0.98; var X = x - sum(fs) / 2, h = "", C = [], hh = fs * 1.7;
-    P.forEach(function (p, i) { var w = w0(p, fs), m = X + w / 2, k = KD4[p[1]], q = "", z = p[0].toLowerCase().replace(/[^a-z]/g, ""); if (p[1] === "w" && WC2[z]) k = [WC2[z], WC2[z], WB2[z]]; if (p[1] === "gap") q = R30(X + 2, y - hh / 2, w - 4, hh, 10, "#FFF1F0", "#D6321E", 4) + tt9("?", m, y + fs * 0.35, fs, "#D6321E", 800); else { if (k) q = R30(X, y - hh / 2, w, hh, 10, k[2], k[0], 4); var c = p[1] === "c" && p[0].match(/^(whose|whom|who) (.*)$/), a, b; if (c) { a = wd20(c[1], fs); b = wd20(c[2], fs); q += tt9(c[1], m - (a + b + fs * 0.26) / 2 + a / 2, y + fs * 0.35, fs, WC2[c[1]], 700) + tt9(c[2], m + (a + b + fs * 0.26) / 2 - b / 2, y + fs * 0.35, fs, k[1], 700); } else q += tt9(p[0], m, y + fs * 0.35, fs, k ? k[1] : col || K19, 700); } h += (p[2] ? '<g id="' + p[2] + '">' : "<g>") + q + "</g>"; C.push([m, w]); X += w + g0(i, fs); });
-    return { h: h, C: C, fs: fs };
+    while (sum(fs) > (max || 560)) fs *= 0.98; var X = x - sum(fs) / 2, h = "", F = "", C = [], hh = fs * 1.7;
+    P.forEach(function (p, i) { var w = w0(p, fs), m = X + w / 2, k = KD4[p[1]], q = "", z = p[0].toLowerCase().replace(/[^a-z]/g, ""); if (p[1] === "w" && WC2[z]) k = [WC2[z], WC2[z], WB2[z]]; if (p[1] === "gap") q = R30(X + 2, y - hh / 2, w - 4, hh, 10, "#FFF1F0", "#D6321E", 4) + tt9("?", m, y + fs * 0.35, fs, "#D6321E", 800); else { if (k) q = R30(X, y - hh / 2, w, hh, 10, k[2], k[0], 4); var c = p[1] === "c" && p[0].match(/^(whose|whom|who) (.*)$/), a, b; if (c) { a = wd20(c[1], fs); b = wd20(c[2], fs); q += tt9(c[1], m - (a + b + fs * 0.26) / 2 + a / 2, y + fs * 0.35, fs, WC2[c[1]], 700) + tt9(c[2], m + (a + b + fs * 0.26) / 2 - b / 2, y + fs * 0.35, fs, k[1], 700); } else q += tt9(p[0], m, y + fs * 0.35, fs, k ? k[1] : col || K19, 700); } if (p[1] === "f") { F += '<g class="drp4">' + q + "</g>"; q = R30(X, y - hh / 2, w, hh, 10, "#FFF1F0", "#D6321E", 4); } h += (p[2] ? '<g id="' + p[2] + '">' : "<g>") + q + "</g>"; C.push([m, w]); X += w + g0(i, fs); });
+    return { h: h + F, C: C, fs: fs };
   }
   // "*...*" is the lit part of a merged sentence
   function lit4(t, k) { return t.split("*").map(function (p, i) { return [p.trim(), i % 2 ? k || "c" : ""]; }).filter(function (p) { return p[0]; }); }

@@ -23,7 +23,7 @@
   function bx4(u) { return gAt(86, 306, 0.95, box4({ tick: 1, u: u })); }
   function alb4(u) { return gAt(204, 306, 1.2, fr4("Leo", { face: "joy" })) + bx4(u); }
   function ck4(k) { return gAt(130, 306, 1.35, np23(mo(0, 0, 1))) + (k ? crm4(280, 298) : gAt(280, 304, 1.25, thg4("cake"))) + (k > 1 ? gAt(430, 312, 1.35, crmD4()) : ""); }
-  function wch4(w) { return R30(0, 0, 600, 330, 0, "#FFE9C8") + R30(0, 244, 600, 86, 0, "#D9A25F") + gAt(300, 296, 1.35, box4({})) + gAt(300, 202, 1.2, cat4({})) + sen4([["the", ""], ["cat", "n"], [w || "_", "r"], ["sits on the box", "c"]], 300, 62, 33, w ? "nr" : "", { nolab: 1 }); }
+  function wch4(w) { return R30(0, 0, 600, 330, 0, "#FFE9C8") + R30(0, 244, 600, 86, 0, "#D9A25F") + gAt(300, 296, 1.35, box4({})) + gAt(300, 202, 1.2, cat4({})) + sen4([["the", ""], ["cat", "n"], [w || "_", "r", w === "who" ? 1 : 0], ["sits on the box", "c"]], 300, 62, 33, w ? "nr" : "", { nolab: 1 }); }
   function crd4(x, y, w, k) { return R30(x - 88, y, 176, 62, 16, "#fff", Q4[k][0], 6) + tt9(w, x, y + 44, 38, Q4[k][0], 800); }
   function sho4c(T, i, w) { var x = [104, 300, 496][i]; return R30(x - 94, 18, 188, 74, 12, "#fff", K19, 5) + tt9("the girl who", x, 49, 21, K19, 800) + tt9(T[i], x, 77, 21, K19, 800); }
   var CL4 = ["rides a bike", "wears a red hat", "reads a book"];

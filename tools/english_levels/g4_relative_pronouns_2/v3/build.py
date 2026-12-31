@@ -28,7 +28,9 @@ r('<div class="zh">坐时光机学时态：昨天、每天、明天</div>', '<di
 r('var LEVEL_ID = "g3-verb-tenses";', 'var LEVEL_ID = "' + ID + '";')
 i0 = s.index('stage.innerHTML = lessonHero({'); i1 = s.index('\n', i0)
 s = s[:i0] + ('''stage.innerHTML = lessonHero({ kick: "Grade 4 Grammar · Lesson", theme: "words", title: "@@name@@", zh: "@@zh@@ · @@en@@", stops: @@stops@@, art: hero20() });''').replace('@@name@@', T['name']).replace('@@zh@@', T['zh']).replace('@@en@@', T['en']).replace('@@stops@@', T['stops']) + s[i1:]
-css = """@media (max-width:600px){.withBoard .board{gap:5px !important}.withBoard .pin{min-width:0 !important;padding:3px 7px !important}.withBoard .pin .pr{font-size:10.5px !important}}
+css = """.alo43{animation:alo43 .7s ease-in-out infinite alternate}@keyframes alo43{0%{transform:translate(-14px,0)}50%{transform:translate(0,-10px)}100%{transform:translate(14px,0)}}
+.lp43{background:#FFD84D;border-radius:9px;padding:0 7px;color:#1E2A4A}.lp43 .cwT.on{color:#1E2A4A}
+@media (max-width:600px){.withBoard .board{gap:5px !important}.withBoard .pin{min-width:0 !important;padding:3px 7px !important}.withBoard .pin .pr{font-size:10.5px !important}}
 @media (min-width:900px){.withBoard .pin{min-width:0 !important;padding:5px 11px !important}.withBoard .pin .pr{font-size:13px}.withBoard .board{gap:7px}}
 .spk7{animation:spk7 .9s ease-out both}
 @keyframes spk7{0%{transform:translateY(-4px) scale(.3)}70%{transform:translateY(-40px) scale(1)}100%{transform:translateY(-48px) scale(0)}}

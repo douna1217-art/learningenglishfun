@@ -18,7 +18,7 @@
     $("sv").addEventListener("click", function (e) { if (my !== run || locked() || !can28(my, S) || !it) return; var p = pt97(e), k = -1, z = 1e9; B.forEach(function (b, i) { var d = Math.hypot((p[0] - b.p[0]) / 1.5, p[1] - b.p[1]); if (d < 62 && d < z) { z = d; k = i; } }); if (k >= 0) go(k); });
     function go(k) {
       S.busy = true; hush(); note(""); S.tk++; SFX.tap(); var b = B[k], a = b.p.slice(), ok = W[k] === it.w, gx = it.a ? 300 : 90; B[1 - k].gone = 1; b.to = a;
-      later(function () { SFX.whoosh(); run106(T(550), function (u) { var v = es39(u); b.to = [mix47(a[0], gx, v), mix47(a[1], 46, v), a[2]]; b.z = 1 - 0.5 * v; }, function () { b.gone = 1; line(W[k], ok ? "w" : "x"); SFX.pop(); pic = { t: now, bad: !ok, got: 0 }; ok ? right() : wrong(); }); }, T(150));
+      later(function () { SFX.whoosh(); run106(T(550), function (u) { var v = es39(u); b.to = [mix47(a[0], gx, v), mix47(a[1], 46, v), a[2]]; b.z = 1 - 0.5 * v; }, function () { b.gone = 1; line(W[k], ok ? "w" : "f"); SFX.pop(); pic = { t: now, bad: !ok, got: 0 }; ok ? right() : wrong(); }); }, T(150));
     }
     function right() {
       mark(!miss, rc4(it.id, "a", (it.a ? it.a + " ___ " : "___ ") + it.b, ["who", "whose"], it.w, D.TX["n1_" + it.n][0])); note('<span class="ok">✓</span>'); confetti(18); SFX.chime();

@@ -50,6 +50,7 @@ for i, (en, zh) in enumerate([['A card starts with these words: To the friend.',
 why('n4_5w', 'Next comes box. Box is a noun, so we use whose.', '后面是名词 box，用 whose。')
 D['G4'].append(dict(id='build', n=5, S=['To the friend', 'whose', 'box', 'made', 'us happy'], T=['box', 'who', 'us happy', 'To the friend', 'made', 'whose']))
 for k, sp, t in [('i1', 't', 'The wind takes everything! Catch the right word, and help the friends.'), ('i2', 't', 'The presents are back in the box. Now everything must cross the pond! Tap the right stone.'), ('i3', 't', 'Oh no, the wind again! Two presents hang in the tree. Tie the verbs to the nouns, and the kites can help.'), ('i4', 't', 'It is getting dark. Read the cards, and give every present to the right friend!'),
+    ('q3_x', 't', 'Good! One more verb is left. Tie it to its noun!'),
     ('y1', 't', "It is Mia's umbrella!"), ('b1', 'a', 'A present for me? Thank you!'), ('b2', 'v', 'And thank you for your help! You read every card.'), ('g1', 't', 'Now clap and sing with us!')]: line(k, sp, t)
 bad = re.compile(r'\b(he|him|her|his|hers|blank|lunar)\b', re.I); hit = [t for _, _, t in L if bad.search(t)]; assert not hit, hit
 D['TX'] = TX; json.dump(D, open('data.json', 'w'), ensure_ascii=False); json.dump(GAPS, open('gaps.json', 'w')); open('lines.txt', 'w').write('\n'.join('|'.join(x) for x in L) + '\n'); print(len(L), 'lines')

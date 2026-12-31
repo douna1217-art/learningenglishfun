@@ -74,7 +74,7 @@
     // Grade 4: the whole plan is on the page (tools/english_levels/grade4-plan.md); a level opens when it has a file
     "Grade 4": {
       grammar: [
-        ["Relative words", "关系词", [["g4-relative-pronouns-1", "who, which, that", "关系代词 who, which, that", null], ["g4-relative-pronouns-2", "whose, whom", "关系代词 whose, whom", null], ["g4-relative-adverbs", "where, when, why", "关系副词 where, when, why", null]]],
+        ["Relative words", "关系词", [["g4-relative-pronouns-1", "who, which, that", "关系代词 who, which, that", "english/g4-relative-pronouns-1.html"], ["g4-relative-pronouns-2", "whose, whom", "关系代词 whose, whom", "english/g4-relative-pronouns-2.html"], ["g4-relative-adverbs", "where, when, why", "关系副词 where, when, why", null]]],
         ["Progressive verbs", "进行时", [["g4-present-progressive", "am, is, are + -ing", "现在进行时", null], ["g4-past-progressive", "was, were + -ing", "过去进行时", null], ["g4-future-progressive", "will be + -ing", "将来进行时，三种进行时总复习", null]]],
         ["Modal verbs", "情态动词", [["g4-modals-1", "can, could, may, might", "情态动词：能力、允许、可能", null], ["g4-modals-2", "must, should, will, would", "情态动词：必须、建议、礼貌请求", null]]],
         ["Adjective order", "形容词的顺序", [["g4-adjective-order-1", "Opinion, size, color", "形容词的顺序（看法、大小、颜色）", null], ["g4-adjective-order-2", "Age, shape, material, purpose", "形容词的顺序（新旧、形状、材料、用途）", null]]],
@@ -521,6 +521,14 @@
   }
   // the parent report: each level played, its best stars, and what went wrong in the last run
   var TAGS = {
+    "t-g4aa": "who, which, that: who for a person, which for a thing or an animal 关系代词：人用 who，东西和动物用 which",
+    "t-g4ab": "who, which, that: say enough, so that only one fits 关系代词：说清楚，只剩一个符合",
+    "t-g4ac": "who, which, that: the clause goes right after its noun 关系代词：从句紧跟它说明的名词",
+    "t-g4ad": "who, which, that: read every word of the clause 关系代词：读懂从句里的每个词",
+    "t-g4ba": "whose, whom: whose + noun, who + verb 关系代词：whose 后面是名词，who 后面是动词",
+    "t-g4bb": "whose, whom: whom after to, for, with 关系代词：to, for, with 后面用 whom",
+    "t-g4bc": "whose, whom: the verb agrees with its own noun 关系代词：动词和它自己的名词保持一致",
+    "t-g4bd": "whose, whom: read every word of the clause 关系代词：读懂从句里的每个词",
     "t-k1a": "naming words: find the person or the animal 名词：听名称，找到人或动物",
     "t-k1b": "naming words: who gets the bath 名词：听名称，找到要洗澡的人或动物",
     "t-k1c": "naming words: who gets on the train 名词：听名称，找到要上车的人或动物",

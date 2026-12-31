@@ -106,6 +106,11 @@ A kids' English and math site. The owner reviews in Chinese: report in Chinese, 
   - an unknown one ("Pfft") is taught to `fixono.py` first. Sound words that are real words (Moo, Boom, Vroom) are checked with the speech recognizer.
 - Narration is slow. One Pause/Play toggle sits below the stage.
 - Narration never says "blank" for a gap in a sentence: the voice pauses there (about one second) instead.
+- **A wrong word never stays in the sentence** (the owner's rule, 2026-12-31, for every level from now on): it goes into the gap, shakes, and falls out, and the gap is empty again while the voice explains the mistake (`.drp4` in `tools/english_levels/g4_relative_pronouns_1/v3/lesson4.css`).
+- **A gap is never read as "underscore"**: in the text for the voice every gap (`___`, any length) becomes a pause of one second; `scan.js` stops the build when an underscore is left.
+- **Never ask for a word when half of the answer is already there**: if "with" is lit in the sentence, "with ___" gives whom away. Let the child choose "with whom", "with who" or "who".
+- **Words the picture lights up are lit in the text below, too, in the same colour** (the lamp "to" is yellow, so "to" in the caption has the yellow ground).
+- **A name beside a thing is misread as the one who gets it**: show who lends or gives what to whom with the giver, the thing and an arrow. A dog has a long muzzle and hanging ears, so that nobody takes it for a cat.
 - Each game item has only ONE answer in its tray that fits.
 - Use academic language in narration, rules, questions and explanations: apostrophe, singular noun, plural noun, suffix, silent e, consonant, vowel. A cartoon nickname (like Hook) is said once, when the character is introduced. Chinese uses the textbook terms too (撇号, 单数名词, 后缀).
 - Answer buttons and boxes show only the rule, never a worked example (that gives the answer away). Practise one suffix at a time; don't mix suffixes in one round.

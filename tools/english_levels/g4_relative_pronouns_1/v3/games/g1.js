@@ -2,7 +2,7 @@
   var SL4 = [-76, 6, 88, -62, 44]; // where the memories stand in their room: boy, girl, Dino; clock, cat
   function bbl4(L, w, bad) { // the words in the bubble
     var h = '<ellipse rx="196" ry="56" fill="#fff"' + s19("#4FA3E0", 5) + '/><path d="M-160 -20 Q-140 -42 -96 -46" fill="none"' + s19("#BFE3FA", 7) + "/>";
-    return h + L.map(function (t, i) { return row4(t.split(" _").reduce(function (a, p, j) { if (j) a.push(w ? [w, bad ? "x" : "w"] : ["", "gap"]); if (p) a.push([p, ""]); return a; }, []), 0, i ? 26 : -20, 28, 350).h; }).join("");
+    return h + L.map(function (t, i) { return row4(t.split(" _").reduce(function (a, p, j) { if (j) a.push(w ? [w, bad ? "f" : "w"] : ["", "gap"]); if (p) a.push([p, ""]); return a; }, []), 0, i ? 26 : -20, 28, 350).h; }).join("");
   }
   function rms4(r, u, sk) { // the memories that are home already
     var P = [["", ""], ["", ""]], S = [[0, -80, 0.58], [1, -62, 0.86], [1, 44, 0.8], [0, 4, 0.5], [0, 88, 0.52]]; for (var i = 0; i < r; i++) if (i !== sk) P[S[i][0]][0] += at4(S[i][1], 312, i === 0 ? '<g transform="translate(-6 0)">' + IT4[0](u) + "</g>" : IT4[i](i === 4 ? 0.9 : u), S[i][2] * (i === 0 ? 0.9 : 1)); return [P[0][0], P[1][0]];

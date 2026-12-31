@@ -2,17 +2,18 @@
   var Q4 = { n: ["#1D5FB8", "#DCEBFF"], r: ["#C2255C", "#FFE0EA"], c: ["#1E7A40", "#DDF5E4"], v: ["#8A4B00", "#FFE9C2"], g: ["#8A93A5", "#EEF1F6"] };
   // a sentence, middle at (x, y). P: [[word(s), kind]]; lit: the kinds that are lit ("nrc"). noun and relative pronoun get their name below, the relative clause a bracket above
   function sen4(P, x, y, fs, lit, o) {
-    o = o || {}; lit = lit || ""; var g = fs * 0.3, W = P.map(function (p) { return p[0] === "_" ? fs * 2 : wd20(p[0], fs); }), T = W.reduce(function (a, b) { return a + b; }, 0) + g * (P.length - 1), X = x - T / 2, h = "", c0 = null, c1 = 0, H = R30(x - T / 2 - 16, y - fs * 0.95, T + 32, fs * 1.5, 14, o.bg || "#fff", K19, 4);
+    o = o || {}; lit = lit || ""; var g = fs * 0.3, W = P.map(function (p) { return p[0] === "_" ? fs * 2 : wd20(p[0], fs); }), T = W.reduce(function (a, b) { return a + b; }, 0) + g * (P.length - 1), X = x - T / 2, h = "", c0 = null, c1 = 0, F = "", H = R30(x - T / 2 - 16, y - fs * 0.95, T + 32, fs * 1.5, 14, o.bg || "#fff", K19, 4);
     P.forEach(function (p, i) {
       var k = p[1], on = k && lit.indexOf(k) >= 0, C = Q4[k] || ["", ""], m = X + W[i] / 2;
       if (p[0] === "_") h += R30(X + 3, y - fs * 0.78, W[i] - 6, fs * 1.1, 8, "#FFF3B0", "#E0A500", 4);
+      else if (p[2]) { h += R30(X - 5, y - fs * 0.8, W[i] + 10, fs * 1.14, 9, "#FFF3B0", "#E0A500", 4); F += '<g class="drp4">' + R30(X - 5, y - fs * 0.8, W[i] + 10, fs * 1.14, 9, C[1], C[0], 3) + tt9(p[0], m, y + fs * 0.06, fs, C[0], 800) + "</g>"; } // a wrong word falls out of the sentence
       else { if (on) h += R30(X - 5, y - fs * 0.8, W[i] + 10, fs * 1.14, 9, C[1], C[0], 3); h += tt9(p[0], m, y + fs * 0.06, fs, on ? C[0] : K19, 800); }
       if ((k === "r" || k === "c") && lit.indexOf("c") >= 0) { if (c0 == null) c0 = X; c1 = X + W[i]; }
       if (on && !o.nolab && (k === "n" || k === "r")) { var t = k === "n" ? "noun" : "relative pronoun", w = wd20(t, 19) + 16; m = k === "n" ? X + W[i] - w / 2 + 2 : Math.max(m, X + w / 2 - 2); h += R30(m - w / 2, y + fs * 0.66, w, 27, 8, C[0], C[0], 1) + tt9(t, m, y + fs * 0.66 + 20, 19, "#fff", 700); }
       X += W[i] + g;
     });
     if (c0 != null && !o.nolab) { var a = y - fs * 1.12, q = (c0 + c1) / 2, z = wd20("relative clause", 19) + 18; h += '<path d="M' + (c0 - 4) + " " + (a + 6) + " V" + (a - 6) + " H" + (c1 + 4) + " V" + (a + 6) + '" fill="none"' + s19(Q4.c[0], 4) + "/>" + R30(q - z / 2, a - 34, z, 27, 8, Q4.c[0], Q4.c[0], 1) + tt9("relative clause", q, a - 14, 19, "#fff", 700); }
-    return H + h;
+    return H + h + F;
   }
   function say4(t, x, y, fs, tx, ty) { var w = wd20(t, fs) + 32, a = tx > x ? 14 : -14; return '<path d="M' + (x + a - 10) + " " + (y + fs * 0.6) + " L" + tx + " " + ty + " L" + (x + a + 14) + " " + (y + fs * 0.6) + 'Z" fill="#fff"' + s19(K19, 4) + "/>" + R30(x - w / 2, y - fs, w, fs * 1.7, 16, "#fff", K19, 4) + '<path d="M' + (x + a - 7) + " " + (y + fs * 0.69) + " H" + (x + a + 11) + '"' + s19("#fff", 5) + "/>" + tt9(t, x, y + fs * 0.2, fs, K19, 800); }
   // a picture inside a frame; inner is drawn for 0..w, 0..h
@@ -95,7 +96,7 @@
   function vrb4(k) { var P = k < 2 ? [["The", ""], ["girl", "n"], ["who fixes" + (k ? " bikes" : ""), "c"]].concat(k ? [] : [["bikes", "g"]], [["is", "v"], ["my friend.", ""]]) : null; return fct4(0, sen4(P, 300, 92, 28, k ? "ncv" : "gv", { nolab: k ? 0 : 1 }) + gAt(214, 278, 1.05, fix4("Kim", 0.2)) + gAt(480, 278, 0.8, bolt4({}))); }
   function isa4(w) { return fct4(0, sen4([["The", ""], ["girl", "n"], ["who has two cats", "c"], [w ? w : "_", "v"], ["happy.", ""]], 300, 78, 28, w ? "nv" : "", { nolab: 1 }) + gAt(210, 278, 1.2, fr4("Lily", { face: "joy" })) + gAt(110, 278, 1.05, cat4({})) + gAt(306, 278, 1.05, cat4({ c: "#B9C2D0" }))); }
   // wrong picks: with "are" the cats think that they are meant; with "it" the sentence breaks in two
-  function are4() { return fct4(0, sen4([["The", ""], ["girl who has two", ""], ["cats", "n"], ["are", "v"], ["happy.", ""]], 300, 78, 28, "nv", { nolab: 1 }) + gAt(210, 278, 1.2, fr4("Lily", { face: "sad" })) + gAt(110, 268, 1.05, cat4({})) + gAt(306, 268, 1.05, cat4({ c: "#B9C2D0" })) + '<path d="M66 190 L54 178 M110 182 V166 M154 190 L166 178 M262 190 L250 178 M306 182 V166 M350 190 L362 178"' + s19("#E0A500", 6) + "/>"); }
+  function are4() { return fct4(0, sen4([["The", ""], ["girl who has two", ""], ["cats", "n"], ["are", "v", 1], ["happy.", ""]], 300, 78, 28, "nv", { nolab: 1 }) + gAt(210, 278, 1.2, fr4("Lily", { face: "sad" })) + gAt(110, 268, 1.05, cat4({})) + gAt(306, 268, 1.05, cat4({ c: "#B9C2D0" })) + '<path d="M66 190 L54 178 M110 182 V166 M154 190 L166 178 M262 190 L250 178 M306 182 V166 M350 190 L362 178"' + s19("#E0A500", 6) + "/>"); }
   function brk4() { return fct4(0, '<g transform="rotate(-5 170 90)">' + sen4([["Mia opens the box", ""]], 170, 92, 29, "") + '</g><g transform="rotate(6 470 90)">' + sen4([["it ticks.", ""]], 470, 92, 29, "") + '</g><path d="M326 48 L340 74 L322 92 L338 122" fill="none"' + s19("#E5533D", 7) + "/>" + gAt(300, 278, 1.1, chr4()) + gAt(300, 262, 1.1, wrp4("it", "#8A4B00", 1)) + gAt(420, 278, 1.15, wrp4("which", Q4.r[0]))); }
   // the film: black and white by changing every colour
   function gry4(h) { return h.replace(/#([0-9A-Fa-f]{6})\b/g, function (m, c) { var v = Math.round(parseInt(c.slice(0, 2), 16) * 0.3 + parseInt(c.slice(2, 4), 16) * 0.59 + parseInt(c.slice(4), 16) * 0.11), s = ("0" + v.toString(16)).slice(-2); return "#" + s + s + s; }); }

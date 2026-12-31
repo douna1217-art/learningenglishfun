@@ -11,7 +11,7 @@
       $("ta").innerHTML = X.map(function (x, i) { return '<rect id="h' + i + '" class="tapc" x="' + (x - 78) + '" y="264" width="156" height="66" fill="#fff" fill-opacity="0"/>'; }).join(""); X.forEach(function (x, i) { $("h" + i).addEventListener("click", function () { pick(i); }); }); ask4(my, S, "q2_" + it.n);
     }
     function pick(i) {
-      if (!can28(my, S)) return; S.busy = true; hush(); S.tk++; note(""); SFX.tap(); on = i; stones(); var ok = it.W[i] === it.w; line(it.W[i], ok ? "w" : "x"); m = ok ? 1 : 2; v = 0;
+      if (!can28(my, S)) return; S.busy = true; hush(); S.tk++; note(""); SFX.tap(); on = i; stones(); var ok = it.W[i] === it.w; line(it.W[i], ok ? "w" : "f"); m = ok ? 1 : 2; v = 0;
       if (ok) {
         mark(!miss, rc4(it.id, "b", it.a + " ___ " + it.b, it.W, it.w, /to$|with$|for$/.test(it.a) ? "After to, for, and with, we use whom." : it.w === "who" ? "After the gap comes a verb, so we use who." : "After the gap comes a noun, so we use whose.")); note('<span class="ok">✓</span>'); confetti(18);
         it.id === "hole" ? SFX.drip4() : it.id === "row" ? SFX.splash() : SFX.whoosh(); var n = 0; function both() { if (++n === 2) later(function () { r++; r < 5 ? item() : last(); }, T(800)); }

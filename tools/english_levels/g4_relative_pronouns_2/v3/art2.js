@@ -58,12 +58,14 @@ var A42X = (function () {
     o = o || {}; var D = DOG[n], st = s19(D.k, 3), w = (u || 0) * Math.PI * 4, h = "";
     function lg(x, ph, back) { var a = 22 * Math.sin(w + ph); return rot(x, -24, a, '<path d="M0 0 V22"' + s19(D.k, 12) + '/><path d="M0 0 V22"' + s19(back ? D.e : D.c, 6.5) + '/><ellipse cx="3" cy="24" rx="6" ry="3.500" fill="' + (back ? D.e : D.c) + '"' + s19(D.k, 2.4) + "/>"); }
     h += lg(-22, Math.PI, 1) + lg(12, 0, 1);
-    h += (n === 2 ? '<path d="M-28 -34 Q-46 -44 -38 -56 Q-30 -60 -32 -50"' + s19(D.k, 9) + ' fill="none"/><path d="M-28 -34 Q-46 -44 -38 -56 Q-30 -60 -32 -50"' + s19(D.c, 4) + ' fill="none"/>' : '<path d="M-28 -34 Q-48 -38 -52 -58"' + s19(D.k, 10) + ' fill="none"/><path d="M-28 -34 Q-48 -38 -52 -58"' + s19(D.c, 5) + ' fill="none"/>');
-    h += '<ellipse cx="0" cy="-32" rx="32" ry="14" fill="' + D.c + '"' + st + "/>" + (n === 0 ? '<path d="M-6 -20 Q4 -30 18 -22 Q8 -18 -6 -20Z" fill="' + D.l + '"/>' : "") + (n === 2 ? '<circle cx="-12" cy="-36" r="5" fill="' + D.e + '"/><circle cx="6" cy="-28" r="4" fill="' + D.e + '"/>' : "");
+    h += n === 1 ? '<path d="M-28 -38 Q-40 -44 -42 -58"' + s19(D.k, 15) + ' fill="none"/><path d="M-28 -38 Q-40 -44 -42 -58"' + s19(D.c, 9.5) + ' fill="none"/><path d="M-41.600 -54 L-42 -58"' + s19("#FFFFFF", 9.5) + "/>" : (n === 2 ? '<path d="M-28 -34 Q-46 -44 -38 -56 Q-30 -60 -32 -50"' + s19(D.k, 9) + ' fill="none"/><path d="M-28 -34 Q-46 -44 -38 -56 Q-30 -60 -32 -50"' + s19(D.c, 4) + ' fill="none"/>' : '<path d="M-28 -34 Q-48 -38 -52 -58"' + s19(D.k, 10) + ' fill="none"/><path d="M-28 -34 Q-48 -38 -52 -58"' + s19(D.c, 5) + ' fill="none"/>');
+    h += '<ellipse cx="0" cy="-32" rx="32" ry="14" fill="' + D.c + '"' + st + "/>" + (n < 2 ? '<path d="M-6 -20 Q4 -30 18 -22 Q8 -18 -6 -20Z" fill="' + D.l + '"/>' : "") + (n === 2 ? '<circle cx="-12" cy="-36" r="5" fill="' + D.e + '"/><circle cx="6" cy="-28" r="4" fill="' + D.e + '"/>' : "");
     h += lg(-14, 0) + lg(20, Math.PI);
     h += '<path d="M18 -40 H30" ' + s19(o.collar || "#E5533D", 6) + '/><circle cx="26" cy="-36" r="3.500" fill="#FFD84D"' + s19(D.k, 2) + "/>";
     h += '<circle cx="34" cy="-50" r="14" fill="' + D.c + '"' + st + '/><path d="M40 -48 Q54 -48 54 -42 Q52 -36 40 -38Z" fill="' + D.l + '"' + st + '/><ellipse cx="53" cy="-45" rx="3.500" ry="3" fill="' + K19 + '"/><circle cx="37" cy="-54" r="2.600" fill="' + K19 + '"/>';
-    h += n === 1 ? '<path d="M24 -60 L26 -76 L36 -63Z" fill="' + D.e + '"' + st + "/>" : '<path d="M26 -60 Q14 -58 18 -40 Q26 -44 30 -56Z" fill="' + D.e + '"' + st + "/>";
+    // dog 1: long muzzle, tongue, light eyebrow and a long hanging ear, so that nobody takes it for a cat
+    if (n === 1) h += '<path d="M48 -36 Q50 -24 56 -27 Q59 -32 56 -38Z" fill="#FF7E9D"' + st + '/><path d="M38 -52 Q50 -53 62 -49 Q66 -42 60 -38 Q50 -35 38 -37Z" fill="#FFFFFF"' + st + '/><ellipse cx="61" cy="-48" rx="4.500" ry="3.600" fill="' + K19 + '"/><circle cx="39" cy="-57" r="4" fill="#FFFFFF"/><circle cx="39.500" cy="-56" r="2.400" fill="' + K19 + '"/><path d="M35 -62 Q39 -65 43 -62"' + s19("#E8A25A", 3) + ' fill="none"/>';
+    h += n === 1 ? '<path d="M27 -62 Q11 -62 13 -38 Q17 -28 25 -36 Q31 -46 32 -58Z" fill="' + D.e + '"' + st + "/>" : '<path d="M26 -60 Q14 -58 18 -40 Q26 -44 30 -56Z" fill="' + D.e + '"' + st + "/>";
     return h;
   }
   /* ---------- the school garden. t: dawn | day | eve; kites: how many are stuck in the tree; tree: 0 leaves it out. The left part (x 20 ... 300, y 250 ... 325) is left free for the pond ---------- */

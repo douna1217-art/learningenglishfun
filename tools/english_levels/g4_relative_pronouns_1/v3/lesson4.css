@@ -14,3 +14,5 @@
 @media (max-width:600px){#poster.tmapG4 .g4r{padding:5px 7px}#poster.tmapG4 .hd4{padding:2px 8px}}
 @media (min-width:900px) and (orientation:landscape){#poster.tmapG4{padding:1.1vh 12px 1.3vh;gap:.6vh}#poster.tmapG4 .hd4{font-size:min(2.5vw,4.4vh)}#poster.tmapG4 .hd4 svg{height:8.2vh}#poster.tmapG4 .g4r{padding:.7vh 10px}#poster.tmapG4 .pc4{width:min(10vw,15.6vh)}#poster.tmapG4 .ru4{font-size:min(1.7vw,3.2vh,26px)}#poster.tmapG4 .xm4{font-size:min(1.75vw,3.3vh,27px)}}
 #poster.tmapG4 .nw4{white-space:nowrap}
+/* a wrong word: it stands in the gap for a moment, shakes, and falls out; the gap is empty again */
+.drp4{animation:drp4 2.1s both;transform-box:fill-box;transform-origin:center}@keyframes drp4{0%,32%{transform:none;animation-timing-function:linear}38%{transform:rotate(-7deg)}44%{transform:rotate(7deg)}50%{transform:rotate(-7deg)}56%{transform:rotate(7deg)}62%{transform:none;animation-timing-function:cubic-bezier(.5,0,.9,.6)}99%{transform:translateY(340px) rotate(24deg);visibility:visible}100%{transform:translateY(340px) rotate(24deg);visibility:hidden}}
