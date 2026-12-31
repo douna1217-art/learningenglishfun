@@ -159,6 +159,10 @@ def main():
     if not os.path.isdir(top):
         sys.exit("没有这个文件夹：" + top)
     d = os.path.join(top, "learningenglishfun-backup")
+    # the owner may have given the folder another name: it is the one with the history file in it
+    made = [os.path.join(top, n) for n in os.listdir(top) if os.path.isfile(os.path.join(top, n, "website-history.bundle"))]
+    if made and d not in made:
+        d = max(made, key=lambda x: os.path.getmtime(os.path.join(x, "website-history.bundle")))
     if not LIMIT and shutil.disk_usage(top).free < 12e9 and not os.path.isdir(os.path.join(d, "media")):
         sys.exit("硬盘剩余空间不到 12 GB，请先腾出空间。")
     os.makedirs(d, exist_ok=True)

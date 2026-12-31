@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """旧备份能不能删？(for the owner's Mac: what do older backup folders hold that the new backup does not?)
 
-  python3 compare_backups.py            # looks for learningenglishfun-backup on the drives and compares the other learningengli... folders
+  python3 compare_backups.py            # looks for the new backup on the drives (any name) and compares the other learningengli... folders
   python3 compare_backups.py DRIVE
 
 Only reads. A file counts as saved when the same bytes are in learningenglishfun-backup (any name) or in the history of the
@@ -9,9 +9,17 @@ git repository this is started in. The rest is listed in ~/Desktop/只有旧备�
 """
 import collections, hashlib, os, subprocess, sys
 
-NEW = "learningenglishfun-backup"
 SKIP_DIRS = {".git", "node_modules", "__pycache__", ".Trashes", ".Spotlight-V100", ".fseventsd"}
 SKIP = {".DS_Store", "Thumbs.db", ".localized"}
+
+
+def newest(drive):
+    """the folder that backup_to_drive.py made, whatever its name is now"""
+    try:
+        fs = [n for n in os.listdir(drive) if os.path.isfile(os.path.join(drive, n, "website-history.bundle")) and os.path.isdir(os.path.join(drive, n, "media"))]
+    except OSError:
+        return None
+    return max(fs, key=lambda n: os.path.getmtime(os.path.join(drive, n, "website-history.bundle"))) if fs else None
 
 
 def walk(top):
@@ -47,10 +55,10 @@ def main():
         drives = [sys.argv[1]]
     else:
         drives = [os.path.join("/Volumes", n) for n in sorted(os.listdir("/Volumes"))]
-    drives = [d for d in drives if os.path.isdir(os.path.join(d, NEW))]
+    drives = [d for d in drives if newest(d)]
     if not drives:
-        sys.exit("没有找到 %s。请插上移动硬盘再试。" % NEW)
-    top = drives[0]
+        sys.exit("没有找到新备份（里面有 website、media 和 website-history.bundle 的文件夹）。请插上移动硬盘再试。")
+    top = drives[0]; NEW = newest(top)
     old = [n for n in sorted(os.listdir(top)) if n.lower().startswith("learningengli") and n != NEW and os.path.isdir(os.path.join(top, n))]
     if not old:
         sys.exit("没有旧的备份文件夹。")
