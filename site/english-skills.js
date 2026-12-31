@@ -164,6 +164,49 @@
         '<text x="0" y="-43" text-anchor="middle" font-size="15" font-weight="700" fill="#7CF2A8" style="font-family:Fredoka,sans-serif">x2</text><rect x="-30" y="-26" width="60" height="10" rx="3" fill="#fff"/>' +
         '<g class="ccopy"><rect x="-22" y="-90" width="44" height="26" rx="3" fill="#fff" stroke="#8FA3C0" stroke-width="2.5"/><path d="M-14 -82 h28 M-14 -74 h20" stroke="#8FA3C0" stroke-width="2.5"/></g></g>';
     },
+    // Dino, from the stories
+    dino: function (x, y, s) {
+      return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><g class="chop"><path d="M20 -12 Q58 -4 62 -34 Q44 -20 24 -34Z" fill="#2E8B57"/><ellipse cx="-13" cy="-4" rx="13" ry="7" fill="#2E8B57"/><ellipse cx="13" cy="-4" rx="13" ry="7" fill="#2E8B57"/>' +
+        '<path d="M-20 -108 L-12 -128 L-3 -110 L4 -130 L12 -110 L22 -124 L24 -104Z" fill="#FFB020"/><ellipse cx="0" cy="-34" rx="29" ry="31" fill="#3FAE6A"/><ellipse cx="0" cy="-28" rx="18" ry="21" fill="#D9F2C4"/>' +
+        '<path d="M-26 -46 L-40 -34 M26 -46 L40 -56" stroke="#3FAE6A" stroke-width="10" stroke-linecap="round"/><rect x="-32" y="-112" width="64" height="54" rx="25" fill="#3FAE6A"/>' +
+        '<g class="cblink"><circle cx="-13" cy="-92" r="9" fill="#fff"/><circle cx="13" cy="-92" r="9" fill="#fff"/><circle cx="-11" cy="-91" r="4.5" fill="#1E2A4A"/><circle cx="15" cy="-91" r="4.5" fill="#1E2A4A"/></g>' +
+        '<path d="M-14 -73 q14 11 28 0" stroke="#1E2A4A" stroke-width="4" fill="none" stroke-linecap="round"/></g></g>';
+    },
+    // two cards joined by a chain (relative words)
+    chain: function (x, y) {
+      return '<g transform="translate(' + x + ' ' + y + ')"><g class="cbob"><rect x="-36" y="-88" width="30" height="24" rx="6" fill="#fff" stroke="#2F6FD6" stroke-width="4"/><rect x="6" y="-88" width="30" height="24" rx="6" fill="#fff" stroke="#D9621A" stroke-width="4"/>' +
+        '<rect x="-16" y="-81" width="18" height="10" rx="5" fill="none" stroke="#6C4BD8" stroke-width="4"/><rect x="-2" y="-81" width="18" height="10" rx="5" fill="none" stroke="#6C4BD8" stroke-width="4"/></g></g>';
+    },
+    // a film camera (progressive verbs: we watch it happen)
+    cam: function (x, y) {
+      return '<g transform="translate(' + x + ' ' + y + ')"><path d="M0 -44 L-22 0 M0 -44 L22 0 M0 -44 V0" stroke="#5B6B86" stroke-width="5" stroke-linecap="round"/><rect x="-26" y="-74" width="46" height="32" rx="6" fill="#1E2A4A"/><path d="M20 -64 L36 -72 V-44 L20 -52Z" fill="#5B6B86"/><g class="cspin" style="transform-origin:-14px -84px"><circle cx="-14" cy="-84" r="11" fill="#E5533D"/><circle cx="-14" cy="-90" r="3" fill="#fff"/><circle cx="-14" cy="-78" r="3" fill="#fff"/></g><circle cx="10" cy="-83" r="9" fill="#FFB020"/><circle cx="-16" cy="-64" r="4" fill="#FF6B6B"/></g>';
+    },
+    // a door with a key (modal verbs: may I? can I?)
+    door: function (x, y) {
+      return '<g transform="translate(' + x + ' ' + y + ')"><path d="M-30 0 V-76 Q-30 -104 0 -104 Q30 -104 30 -76 V0Z" fill="#7A4A1A"/><path d="M-23 0 V-74 Q-23 -97 0 -97 Q23 -97 23 -74 V0Z" fill="#E5533D"/><circle cx="14" cy="-46" r="4.5" fill="#FFD84D"/><text x="-2" y="-62" text-anchor="middle" font-size="26" font-weight="700" fill="#fff" style="font-family:Fredoka,sans-serif">?</text></g>';
+    },
+    // a little train: big red square cars in the right order (adjective order)
+    train: function (x, y) {
+      function w(dx) { return '<circle cx="' + dx + '" cy="-6" r="6.5" fill="#1E2A4A"/><circle cx="' + dx + '" cy="-6" r="2.4" fill="#fff"/>'; }
+      return '<g transform="translate(' + x + ' ' + y + ')"><g class="cbob"><path d="M-56 -16 H58" stroke="#1E2A4A" stroke-width="4"/><rect x="-66" y="-44" width="28" height="34" rx="5" fill="#FFB020"/><rect x="-32" y="-40" width="28" height="30" rx="5" fill="#E5533D"/><rect x="2" y="-40" width="28" height="30" rx="5" fill="#2F6FD6"/>' +
+        '<path d="M36 -10 V-54 H56 V-34 H74 V-10Z" fill="#1F8F55"/><rect x="41" y="-48" width="10" height="11" rx="2" fill="#DDF4F6"/><rect x="62" y="-48" width="8" height="15" fill="#1E2A4A"/>' + w(-59) + w(-45) + w(-25) + w(-11) + w(9) + w(23) + w(44) + w(65) + "</g></g>";
+    },
+    // a signpost (prepositional phrases: where?)
+    post: function (x, y) {
+      return '<g transform="translate(' + x + ' ' + y + ')"><rect x="-4" y="-104" width="8" height="104" rx="3" fill="#8A5A2B"/><path d="M-30 -98 H22 L34 -87 L22 -76 H-30Z" fill="#FFD84D" stroke="#1E2A4A" stroke-width="3"/><path d="M30 -70 H-22 L-34 -59 L-22 -48 H30Z" fill="#6DC1F5" stroke="#1E2A4A" stroke-width="3"/><g style="font-family:Fredoka,sans-serif" font-size="14" font-weight="700" fill="#1E2A4A" text-anchor="middle"><text x="-1" y="-82">under</text><text x="2" y="-54">near</text></g></g>';
+    },
+    // a word on a card (confused words)
+    card: function (x, y, t, c) {
+      return '<g transform="translate(' + x + ' ' + y + ')"><g class="cbob"><rect x="-19" y="-14" width="38" height="25" rx="7" fill="#fff" stroke="' + c + '" stroke-width="3.5"/><text y="4.5" text-anchor="middle" font-size="17" font-weight="700" fill="#1E2A4A" style="font-family:Fredoka,sans-serif">' + t + "</text></g></g>";
+    },
+    // a speech bubble with quotation marks
+    quote: function (x, y) {
+      return '<g transform="translate(' + x + ' ' + y + ')"><g class="cbob"><path d="M-26 -34 H26 Q34 -34 34 -26 V-6 Q34 2 26 2 H-8 L-22 14 L-20 2 H-26 Q-34 2 -34 -6 V-26 Q-34 -34 -26 -34Z" fill="#fff" stroke="#1E2A4A" stroke-width="3.5"/><path d="M-18 -14 q0 -9 7 -11 M-6 -14 q0 -9 7 -11" stroke="#C23A6B" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M9 -10 q7 -2 7 -11 M20 -10 q7 -2 7 -11" stroke="#C23A6B" stroke-width="5" fill="none" stroke-linecap="round"/></g></g>';
+    },
+    // a target with an arrow in the middle (choosing the right word)
+    aim: function (x, y) {
+      return '<g transform="translate(' + x + ' ' + y + ')"><path d="M-14 -40 L-24 0 M14 -40 L24 0" stroke="#8A5A2B" stroke-width="6" stroke-linecap="round"/><circle cy="-62" r="33" fill="#E5533D"/><circle cy="-62" r="23" fill="#fff"/><circle cy="-62" r="13" fill="#E5533D"/><path d="M0 -62 L32 -86" stroke="#1E2A4A" stroke-width="4" stroke-linecap="round"/><path d="M26 -90 L42 -98 L38 -82Z" fill="#FFD84D" stroke="#1E2A4A" stroke-width="2"/></g>';
+    },
     star: function (x, y, s, c) { return '<g class="ctw" transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M0 -12 l3.5 8 8.5 1 -6.5 6 2 8.5 -7.5 -4.5 -7.5 4.5 2 -8.5 -6.5 -6 8.5 -1Z" fill="' + (c || "#FFD84D") + '"/></g>'; }
   };
   var KIM = { girl: 1, shirt: "#FF7A9A", hair: "#5A3A1E" };
@@ -193,6 +236,14 @@
     "Question words": function () { return CA.kid(50, 116, 0.82, { girl: 1, shirt: KIM.shirt, wave: 1 }) + CA.box(118, 116, 0.68) + CA.bolt(186, 116, 0.6); },
     "Whole sentences": function () { return CA.mon("n", 52, 116, 0.46) + CA.mon("v", 116, 116, 0.46) + CA.kid(184, 116, 0.82, { shirt: "#2F6FD6", hair: "#1E1E1E", wave: 1 }); },
     "Capitals & end marks": function () { return CA.mo(48, 116, 0.8) + CA.kid(116, 116, 0.82, { shirt: "#FF9F43", book: 1 }) + CA.bolt(184, 116, 0.6); },
+    "Relative words": function () { return CA.kid(38, 116, 0.82, { girl: 1, shirt: KIM.shirt, wave: 1 }) + CA.chain(110, 116) + CA.mo(110, 116, 0.5) + CA.bolt(186, 116, 0.6); },
+    "Progressive verbs": function () { return CA.cam(44, 116) + CA.kid(118, 116, 0.82, { shirt: "#2FB36B", hop: 1, wave: 1 }) + CA.dino(184, 116, 0.78); },
+    "Modal verbs": function () { return CA.kid(46, 116, 0.82, { girl: 1, shirt: "#8C5BC9", hair: "#1E1E1E", wave: 1 }) + CA.door(118, 116) + CA.bolt(188, 116, 0.6); },
+    "Adjective order": function () { return CA.train(73, 116) + CA.mo(39, 72, 0.42) + CA.dino(192, 116, 0.74); },
+    "Prepositional phrases": function () { return CA.mo(44, 116, 0.8) + CA.post(116, 116) + CA.kid(188, 116, 0.82, { shirt: "#FF9F43", wave: 1 }); },
+    "Confused words": function () { return CA.mo(42, 116, 0.68) + CA.mo(114, 116, 0.68) + CA.mo(186, 116, 0.68) + CA.card(42, 24, "to", "#2F6FD6") + CA.card(114, 24, "too", "#1F8F55") + CA.card(186, 24, "two", "#D9621A"); },
+    "Capitals & quotation marks": function () { return CA.kid(48, 116, 0.82, { shirt: "#2F6FD6", hair: "#1E1E1E", book: 1 }) + CA.quote(116, 40) + CA.mo(120, 116, 0.56) + CA.bolt(188, 116, 0.6); },
+    "Choosing words": function () { return CA.dino(44, 116, 0.78) + CA.aim(116, 116) + CA.kid(188, 116, 0.82, { girl: 1, shirt: KIM.shirt, book: 1 }); },
     Verbs: function () { return CA.bolt(46, 116, 0.6) + CA.clock(120, 116, 0.82) + CA.kid(186, 116, 0.82, { girl: 1, shirt: KIM.shirt, wave: 1, hop: 1 }); },
     Agreement: function () { return CA.kid(70, 116, 0.82, { girl: 1, shirt: KIM.shirt, reach: 1 }) + CA.kid(128, 116, 0.82, { shirt: "#2FB36B", wave: 1 }) + CA.mo(190, 116, 0.66); },
     "Comparatives & superlatives": function () { return CA.mon("a", 52, 116, 0.32) + CA.mon("a", 108, 116, 0.46) + CA.mon("a", 180, 116, 0.64); },
