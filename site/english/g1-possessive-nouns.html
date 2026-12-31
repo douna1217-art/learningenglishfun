@@ -1093,6 +1093,132 @@ position:relative;display:flex;align-items:center;gap:6px;padding:26px 28px;min-
   <div class="panel" id="panel"></div>
 </div>
 <script src="../pet-art.js?v=20261015b"></script><script src="../sightwords-prizes.js?v=20261104a"></script><script src="../game-prizes.js?v=20261128c"></script><script src="../egg-prizes.js?v=20261128a"></script><script src="../math-game/pet.js?v=20261128a"></script><script src="../game-progress.js?v=20261203a"></script>
+<script>window.VOICE_PACK = {"u":"audio/g1-possessive-nouns/games-60c8d629.mp3","n":2397510,"f":["g-q1_cow_hat",9357,"g-e1_cow_hat_duck",34221,"g-e1_cow_hat_pig",34125,"g-q1_pig_umbrella",10029,"g-e1_pig_umbrella_dog",34701,"g-e1_pig_umbrella_cow",34605,"g-q1_cow_duck",9549,"g-e1_cow_duck_duck",36717,"g-e1_cow_duck_dog",34125,"g-q1_duck_cow",9165,"g-e1_duck_cow_cow",36525,"g-e1_duck_cow_pig",33933,"g-q2_pig",9453,"g-e2_pig_cat",32493,"g-e2_pig_dog",32493,"g-e2_pig_cow",32493,"g-e2_pig_peacock",33357,"g-q2_cat",9549,"g-e2_cat_dog",32685,"g-e2_cat_cow",32781,"g-e2_cat_peacock",33549,"g-e2_cat_duck",32301,"g-q2_cow",9453,"g-e2_cow_dog",32301,"g-e2_cow_peacock",33165,"g-e2_cow_duck",31821,"g-q2_duck",9261,"g-e2_duck_dog",32397,"g-e2_duck_peacock",33261,"g-s3_map",10413,"g-e3_map",26061,"g-s3_waves",8973,"g-e3_waves",35661,"g-s3_swims",10413,"g-e3_swims",36621,"g-s3_boat",10701,"g-e3_boat",26829,"g-w_dog",7917,"g-s4_bike_dog",11661,"g-p4_bike_dog",9741,"g-u4_bike_dog",9549,"g-e4_bike_dog",32109,"g-w_cat",7917,"g-s4_bike_cat",11373,"g-p4_bike_cat",9549,"g-u4_bike_cat",9741,"g-e4_bike_cat",32493,"g-w_pig",7917,"g-s4_umbrella_pig",11949,"g-p4_umbrella_pig",10029,"g-u4_umbrella_pig",10413,"g-e4_umbrella_pig",34605,"g-w_farmer",7917,"g-s4_umbrella_farmer",12141,"g-p4_umbrella_farmer",10605,"g-u4_umbrella_farmer",10701,"g-e4_umbrella_farmer",34797,"g-w_duck",7917,"g-s4_boat_duck",11373,"g-p4_boat_duck",9357,"g-u4_boat_duck",9453,"g-e4_boat_duck",31917,"g-s4_boat_cat",11661,"g-p4_boat_cat",9645,"g-u4_boat_cat",9549,"g-e4_boat_cat",32301,"g-w_cow",7917,"g-s4_bed_cow",11565,"g-p4_bed_cow",9165,"g-u4_bed_cow",9261,"g-e4_bed_cow",31821,"g-w_teacher",7917,"g-s4_bed_teacher",11949,"g-p4_bed_teacher",9741,"g-u4_bed_teacher",9741,"g-e4_bed_teacher",32493,"g-i1",8781,"g-i2",19917,"g-i3",17325,"g-i3b",17421,"g-fin2",10701,"g-i4",11373,"g-pwho",17133,"g-i4b",12525,"g-act",7917,"g-film",20013,"g-oops",18957,"g-c1",18477,"g-c1b",18669,"g-c1m",8589,"g-c2",16557,"g-c2b",18573,"g-c2m",7917,"g-c3",26829,"g-c3s",10893,"g-c3b",18189,"g-c3m",8877,"g-g0",18189,"g-g1",18093,"g-g2",17613,"g-f1",21261,"g-g_duck",27309,"g-g_dog",27213,"g-g_pig",27213,"g-h1",15213,"g-f3",21165,"g-h3",21645,"g-f4",22221,"g-b4",12813,"g-e5_bath",32493,"g-f2_Pip",27021,"g-p_Pip",20205,"g-e5_Pip",27117,"g-v_Pip",8397,"g-f2_Dot",27501,"g-p_Dot",20205,"g-e5_Dot",27501,"g-v_Dot",8493,"g-f2_Zip",27501,"g-p_Zip",20205,"g-e5_Zip",27213,"g-v_Zip",8589,"g-q3_map",9741,"g-q3_waves",7437,"g-q3_boat",9933,"g-q3_swims",8973]};</script><script>/* voice-pack */
+/* All spoken lines of a page lie one after the other in ONE file (made by tools/pack_voice.py), because the host allows only 20,000 files.
+   The page still says  player.src = "audio/LEVEL/L-a0.mp3": this script fetches just that line out of the big file
+   (an HTTP range request) and the next few lines while the child listens.
+   window.VOICE_PACK = { u: address of the big file, n: total bytes, f: [name, length, name, length ...] in the order of the file }
+   Written for old Android WebViews: ES2017 at most. */
+(function () {
+  "use strict";
+  var P = window.VOICE_PACK, A = window.Audio;
+  if (!P || !A || !window.XMLHttpRequest || !window.Blob || !window.URL) return;
+  var DIR = P.u.slice(0, P.u.lastIndexOf("/") + 1), L = {}, list = [], at = 0, AHEAD = 3, i;
+  for (i = 0; i < P.f.length; i += 2) { list.push(L[DIR + P.f[i] + ".mp3"] = { i: i / 2, a: at, z: at + P.f[i + 1], b: null, w: [], x: 0 }); at += P.f[i + 1]; }
+
+  // put the bytes from..to (at offset "from" of the big file) into the lines that lie wholly inside them
+  function fill(buf, from) {
+    list.forEach(function (l) { if (!l.b && l.a >= from && l.z <= from + buf.byteLength) l.b = new Blob([buf.slice(l.a - from, l.z - from)], { type: "audio/mpeg" }); });
+    list.forEach(function (l) { if (l.b && l.w.length) { var w = l.w; l.w = []; w.forEach(function (f) { f(l); }); } });
+  }
+  // fetch one line; try three times. "soft": only in advance, one at a time, and it makes way when the child needs another line
+  var soft = null, live = []; // live: all running requests
+  function load(l, n, adv) {
+    var x = new XMLHttpRequest(), done = false, idle = 0; l.x = 1; live.push({ l: l, x: x });
+    var tick = setInterval(function () { if (++idle > 7) x.abort(); }, 1000); x.onprogress = function () { idle = 0; }; // nothing came for 8 seconds: ask again
+    function off() { done = true; clearInterval(tick); live = live.filter(function (q) { return q.x !== x; }); if (soft && soft.x === x) soft = null; }
+    function bad() {
+      if (done) return; off();
+      if (!l.w.length) { l.x = 0; return; } // nobody waits for it any more
+      if (n < 2) { setTimeout(function () { if (l.w.length) load(l, n + 1, 0); else l.x = 0; }, 500 + 1000 * n); return; }
+      l.x = 0; var w = l.w; l.w = []; w.forEach(function (f) { f(null); });
+    }
+    x.open("GET", P.u); x.responseType = "arraybuffer"; x.setRequestHeader("Range", "bytes=" + l.a + "-" + (l.z - 1));
+    x.onload = function () {
+      var r = x.response, len = r ? r.byteLength : 0;
+      if (x.status === 206 && len === l.z - l.a) fill(r, l.a);
+      else if (x.status === 200 && len === P.n) fill(r, 0); // a server that always sends the whole file
+      else { bad(); return; }
+      var more = soft && soft.x === x; off(); l.x = 0; if (more) ahead(l, adv - 1);
+    };
+    x.onerror = x.onabort = bad; x.send();
+    if (adv) soft = { l: l, x: x };
+  }
+  function ahead(l, n) { // the next n lines, one after the other, while this one plays
+    var k = l.i + 1; while (n > 0 && k < list.length && (list[k].b || list[k].x)) { k++; n--; }
+    if (n > 0 && k < list.length && !soft) load(list[k], 0, n);
+  }
+  function need(l, cb) {
+    if (l.b) { cb(l); return; }
+    // all lines have the same address, and Chrome lets a second request for it wait for the first: stop those nobody waits for
+    live.slice().forEach(function (q) { if (q.l !== l && !q.l.w.length) q.x.abort(); });
+    l.w.push(cb); if (!l.x) load(l, 0, 0);
+  }
+  function find(u) { u = String(u).split("?")[0]; return L.hasOwnProperty(u) ? L[u] : null; }
+
+  // half a second of silence. It plays while a line is on its way: phones allow sound only when play() runs in the tap itself
+  var HUSH = (function () { var n = 4000, s = "", k; function d(v) { return String.fromCharCode(v & 255, v >> 8 & 255, v >> 16 & 255, v >> 24 & 255); } for (k = 0; k < n; k++) s += "\x80"; return "data:audio/wav;base64," + btoa("RIFF" + d(36 + n) + "WAVEfmt " + d(16) + "\x01\x00\x01\x00" + d(8000) + d(8000) + "\x01\x00\x08\x00data" + d(n) + s); })();
+  var EV = ["play", "playing", "pause", "ended", "timeupdate", "loadstart", "loadedmetadata", "loadeddata", "durationchange", "canplay", "canplaythrough", "seeking", "seeked", "waiting", "stalled", "suspend", "progress", "emptied", "abort", "error"];
+
+  function VoiceAudio(url) {
+    var el = new A(), M = window.HTMLMediaElement.prototype, S = Object.getOwnPropertyDescriptor(M, "src"), T = Object.getOwnPropertyDescriptor(M, "currentTime"), R = Object.getOwnPropertyDescriptor(M, "readyState"), D = Object.getOwnPropertyDescriptor(M, "duration");
+    var turn = 0, held = false, want = null, name = "", own = false, now = null, going = false, leave = null, jump = 0; // now: the line in the player; leave: stop waiting for a line
+    EV.forEach(function (e) { el.addEventListener(e, function (v) { if (held && !own) v.stopImmediatePropagation(); }, true); });
+    function drop() { var w = want; want = null; return w; }
+    function giveUp(m, nm) { var w = drop(); if (w) w.no(new window.DOMException(m, nm)); }
+    // a browser that cannot play a blob gets the same bytes as text (the error or the refused play() comes first, both lead here)
+    function asText(l, my) {
+      if (l.t) return l.t;
+      return l.t = new Promise(function (ok, no) {
+        var fr = new FileReader(); fr.onerror = no;
+        fr.onload = function () { l.u = fr.result; if (my !== turn || held) return no(new window.DOMException("a new line", "AbortError")); put(l.u, true); if (going) M.play.call(el).then(ok, no); else ok(); };
+        fr.readAsDataURL(l.b);
+      });
+    }
+    function put(v, keep) { var rate = el.playbackRate; S.set.call(el, v); if (keep) el.playbackRate = rate; }
+    function start() {
+      var p = M.play.call(el), l = now, my = turn; if (!p || !p.then) return Promise.resolve();
+      return p.catch(function (e) { if (l && my === turn && e && e.name === "NotSupportedError" && String(l.u).slice(0, 5) !== "data:") return asText(l, my); throw e; });
+    }
+    function real(l) {
+      var w = drop(), late = held; held = false; el.loop = false; now = l; put(l.u || (l.u = URL.createObjectURL(l.b)), late); if (late && jump) T.set.call(el, jump);
+      if (w) start().then(w.ok, w.no);
+    }
+    el.addEventListener("error", function (v) { if (own || held || !now || String(now.u).slice(0, 5) === "data:") return; v.stopImmediatePropagation(); asText(now, turn).catch(function () {}); }, true);
+    Object.defineProperty(el, "src", {
+      configurable: true,
+      get: function () { return name || S.get.call(el); },
+      set: function (v) {
+        var l = find(v), my = ++turn; giveUp("a new line", "AbortError"); going = false; now = null; jump = 0; if (leave) { leave(); leave = null; }
+        if (!l) { name = ""; held = false; el.loop = false; S.set.call(el, v); return; }
+        var a = document.createElement("a"); a.href = v; name = a.href;
+        if (l.b) { real(l); ahead(l, AHEAD); return; }
+        held = true; el.loop = true; S.set.call(el, HUSH);
+        var cb = function (got) {
+          if (my !== turn) return;
+          if (got) { real(l); ahead(l, AHEAD); return; }
+          M.pause.call(el); held = false; el.loop = false; own = true; el.dispatchEvent(new Event("error")); own = false; giveUp("the line did not load", "NotSupportedError");
+        };
+        leave = function () { l.w = l.w.filter(function (f) { return f !== cb; }); }; need(l, cb);
+      }
+    });
+    el.play = function () {
+      going = true;
+      if (!held) return start();
+      if (!want) { want = {}; want.p = new Promise(function (ok, no) { want.ok = ok; want.no = no; }); }
+      var p = M.play.call(el); if (p && p.catch) p.catch(function (e) { if (held && e && e.name === "NotAllowedError") giveUp(e.message, e.name); });
+      return want ? want.p : p;
+    };
+    el.pause = function () { going = false; if (held) giveUp("paused", "AbortError"); M.pause.call(el); };
+    // as long as the line is on its way the player looks like one that is still loading
+    Object.defineProperty(el, "currentTime", { configurable: true, get: function () { return held ? 0 : T.get.call(el); }, set: function (v) { if (held) jump = v; else T.set.call(el, v); } });
+    Object.defineProperty(el, "duration", { configurable: true, get: function () { return held ? NaN : D.get.call(el); } });
+    Object.defineProperty(el, "readyState", { configurable: true, get: function () { return held ? 0 : R.get.call(el); } });
+    if (url) el.src = url;
+    return el;
+  }
+  VoiceAudio.prototype = A.prototype; window.Audio = VoiceAudio;
+
+  // some lessons read a line as data (the robot voice)
+  var F = window.fetch;
+  if (F && window.Response) window.fetch = function (u) {
+    var l = typeof u === "string" ? find(u) : null; if (!l) return F.apply(window, arguments);
+    return new Promise(function (ok, no) { need(l, function (g) { if (g) ok(new Response(g.b, { status: 200, headers: { "Content-Type": "audio/mpeg" } })); else no(new TypeError("the line did not load")); }); });
+  };
+  // the first lines are there before the child taps Start
+  ahead({ i: -1 }, AHEAD);
+})();
+</script>
 <script>
 /* English Skills · Grade 1 grammar · possessive nouns with apostrophe s (L.1.1.b).
    Where Is the Cup?: Trampoline Catch, Runaway Tails, Bubble Submarine and My Upside-Down Film, one mystery at the pond. The games only practise: a rule is explained after a mistake, never before, and nothing stops inside a mission.
