@@ -25,7 +25,7 @@
     function wrong(i, k) {
       miss = true; SFX.boing(); in28("fx", ring(i, "#E5533D")); var bad = 3 - num(1 - k); if (k) T1 = bad; else W1 = bad; // the verb k claims the other number
       no4("n3_" + it.n + k); run106(T(500), function (u) { strings(Math.floor(u * 8) % 2 ? "" : rope(vb, i, 1, "#E5533D")); }, function () { strings(); });
-      say("n3_" + it.n + k, function () { state(); in28("fx", ""); SFX.pop(); st = 0; task(); hits(); ask4(my, S, tied.length ? "q3_x" : "q3_" + it.n); });
+      say("n3_" + it.n + k, function () { state(); in28("fx", ""); SFX.pop(); st = 0; task(); hits(); ask4(my, S, "q3_" + it.n); });
     }
     // what the picture shows: only what is tied already
     function state() { W1 = tied.indexOf(1) >= 0 ? num(1) : 0; T1 = tied.indexOf(0) >= 0 ? num(0) : 0; }
