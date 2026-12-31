@@ -11,6 +11,7 @@ the mp3 files one after the other, unchanged. The list of names and lengths (win
 plays single lines out of the big file (tools/english_level_kit/voice-pack.js) stand in the page itself.
 Songs and other files over 90 KB stay single: a normal player starts them while they still load.
 A level that is built again (build.py with SITE=1) is unpacked then: run shrink_voice.py and this tool again.
+To build only one of its two pages again: --unpack LEVEL-ID first.
 """
 import glob, hashlib, json, os, re, sys
 ENG = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "site", "english")
@@ -123,6 +124,8 @@ def check(ids):
             continue
         s = read(p); m = TAG.search(s)
         if not m:
+            if glob.glob(os.path.join(ENG, "audio", i, "*.mp3")):
+                bad.append(p + ": not packed yet (python3 tools/pack_voice.py %s)" % i)
             continue
         n += 1; P = json.loads(m.group(1)); big = os.path.join(ENG, P["u"]); seen.add(big)
         if m.group(0) != tag(P):
