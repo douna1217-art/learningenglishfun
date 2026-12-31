@@ -1,0 +1,43 @@
+# Guide for the second session ("Duet"): how to make levels that Donna accepts
+
+Read CLAUDE.md first (all rules), then this page. The coordinating session gives the tasks and checks every piece; Donna decides. Nothing goes to `main` from here.
+
+## Steps (a new step starts when two pieces in a row needed only small changes)
+1. **Plans** of levels, one at a time.
+2. **Shared art** of a level: characters and scenes drawn from an approved plan.
+3. **One game** of a level, then all four games.
+4. **A lesson**, then a whole level.
+
+For every piece the coordinating session sends back: what was good, what must change and why. Add each new correction to the list at the end of this page, so it happens only once.
+
+## A plan is ready when all of this is true
+- [ ] Standard, known, new, left for later, difference from every level on the site with the same topic.
+- [ ] The rule as one or two short questions the child can ask in the same order every time ("Look before: to, for, with? whom. No? Look after..."). Try the steps on EVERY question; one wrong result means the steps are wrong.
+- [ ] Every lesson scene: strange start, what the child does (a different action each time), the rule, the question that leads on.
+- [ ] Every question of every game is written out: sentence, answer, why a child would hesitate, what the picture shows when right, what it shows when wrong.
+- [ ] Exactly one answer fits (say every option aloud in the sentence).
+- [ ] A wrong pick shows the wrong MEANING: "The girl feeds the dog who fixes bikes" shows a dog with a wrench.
+- [ ] The picture does not give the answer before the pick; position, length or habit don't either (mix the directions).
+- [ ] The four games are played in different ways, and one game's result is used in the next.
+- [ ] For a mystery: a table of all friends and all clues; any two clues still leave two friends.
+- [ ] Time and cause make sense: who did it, when, why, would somebody really do this?
+- [ ] Not used before: `grep -ril "WORD" tools/english_levels site/english` for the idea, the song style and the title.
+- [ ] No phonics; no he/she for named friends; no Chinese in the narration; no translation of example sentences; one singing voice.
+
+## Good and bad
+| Bad | Why | Better |
+|---|---|---|
+| Read a sentence, tap one of three cards, five times | a worksheet | everybody who fits the sentence comes and sits down; two on one chair, it tips over |
+| A letter buried a year ago speaks of a kite stuck today | impossible | the box was buried last evening |
+| "rides a bike": a girl stands beside a wheel | the verb is not seen | she sits on the bike, feet on the pedals, the wheels turn |
+| Two rabbits fall out of a hat for "whose his kite" | the joke has nothing to do with the rule | his and whose want the same chair, only one can sit |
+| who = first card three times in a row | solved by position | change sides |
+
+## Before you build pages (from step 2 on)
+- Look at the newest finished level (k_end_marks) for build, voices and checks; don't start from an old level.
+- Work in your own branch, only in the folder of your level. Relative paths in scripts, no paths of your own machine.
+- Look at screenshots of every scene and every round, right and wrong, at 390x844, 820x1180, 1366x690, 1920x1000. Write what you saw, not that it "should work".
+- Hand over: branch and commit, what is done, what is missing, what you are unsure about.
+
+## Corrections so far
+1. 2026-12-31, levels 1 and 2: eight games were all "read and tap a card"; story time was impossible; verbs not visible; a rule broken by our own sentence (the mouse THAT has a banana, but Mo has a name).

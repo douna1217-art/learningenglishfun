@@ -23,6 +23,7 @@ A kids' English and math site. The owner reviews in Chinese: report in Chinese, 
 - Discuss new games, big redesigns and new books in chat first. The owner previews every new game before it goes live.
 - **Always work together with a helper agent**, on every job (the owner's standing rule): split the work at the start, and if the main session made a part alone, a helper checks it.
 - Build every new level together with a helper agent: the main session makes the animated lesson and the shared art, the helper makes the four games and the song from a written brief (the approved plan, the shared art, the game rules below). Then each checks the other's part.
+- **Give the second session ("Duet") work it can do, and train it** (the owner's standing rule, 2026-12-31): the main session hands out the tasks, checks every piece and sends back what was good and what must change. Its guide, steps and list of corrections: `tools/english_levels/duet-guide.md`.
 - Test like a real child before handing over:
   - type key by key, drag, click through the whole flow;
   - at phone 390×844, tablet 820×1180 and laptop 1366×690;
