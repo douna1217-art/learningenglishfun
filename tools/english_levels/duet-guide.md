@@ -49,3 +49,10 @@ For every piece the coordinating session sends back: what was good, what must ch
 - **Words the picture lights up are lit in the text below, too, in the same colour** (the lamp "to" is yellow, so "to" in the caption has the yellow ground).
 - **A name beside a thing is misread as the one who gets it**: show who lends or gives what to whom with the giver, the thing and an arrow. A dog has a long muzzle and hanging ears, so that nobody takes it for a cat.
 - **The child does every step of a task**: if a sentence has two pairs, the child ties both; the game never does the second one alone. The happy ending (the kite comes free) starts only after the sentence has been read, so that the picture agrees with the words.
+
+## Sound words: what the recognizer writes for a good recording (checked 2027-01-01)
+The main session made the same lines again, and compared a real "Boo" with "Ooh". These are right, not "not sure":
+- Ana's "Ooh!" is written "Boo" or "poo"; the sound itself is different from her real "Boo" (no low hum before it).
+- "Beep" is written "Beat", "B" or "Pete"; "Phew" is written "few" or "hue"; "Ding dong" cut in two gives nonsense, so test it as one piece.
+- A repaired Brrr is about 0.7 seconds long, a hum (low 1.0), written "Buh", "Buhr" or nothing. The spelled one is written "B.R.R.".
+Mark as wrong: letters with dots or spaces ("S. H."), a word with other sounds (not only a changed first or last consonant), or silence where a word should be.
